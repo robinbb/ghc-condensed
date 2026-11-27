@@ -1,4 +1,4 @@
-{-# LANGUAGE FlexibleInstances, FunctionalDependencies #-}
+{-# LANGUAGE FunctionalDependencies #-}
 module Bug where
 
 class FunDep lista a | lista -> a

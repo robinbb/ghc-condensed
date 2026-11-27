@@ -3,8 +3,6 @@
 {-# LANGUAGE NoImplicitPrelude    #-}
 {-# LANGUAGE BangPatterns         #-}
 {-# LANGUAGE GADTs                #-}
-{-# LANGUAGE TypeSynonymInstances #-}
-{-# LANGUAGE FlexibleInstances    #-}
 -- Whether there are identities depends on the platform
 {-# OPTIONS_HADDOCK hide #-}
 

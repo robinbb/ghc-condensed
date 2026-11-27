@@ -1,5 +1,4 @@
 {-# LANGUAGE TypeOperators           #-}
-{-# LANGUAGE FlexibleInstances       #-}
 {-# LANGUAGE UndecidableInstances    #-}
 {-# LANGUAGE TypeApplications        #-}
 {-# LANGUAGE AllowAmbiguousTypes     #-}

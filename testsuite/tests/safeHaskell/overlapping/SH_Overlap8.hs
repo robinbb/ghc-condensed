@@ -1,6 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# LANGUAGE Safe #-}
-{-# LANGUAGE FlexibleInstances #-}
 
 -- | Overlapping instances, but with a single parameter type-class and no
 -- orphans. So `SH_Overlap8` decided to explicitly depend on `SH_Overlap8_A`

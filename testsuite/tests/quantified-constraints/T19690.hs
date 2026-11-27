@@ -1,4 +1,4 @@
-{-# LANGUAGE UndecidableInstances, UndecidableSuperClasses, ConstraintKinds, FlexibleInstances,
+{-# LANGUAGE UndecidableInstances, UndecidableSuperClasses, ConstraintKinds,
   GADTs, QuantifiedConstraints, TypeApplications #-}
 
 module T19690 where

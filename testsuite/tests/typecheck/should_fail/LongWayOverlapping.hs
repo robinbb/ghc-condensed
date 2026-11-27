@@ -1,6 +1,6 @@
 {-# LANGUAGE TypeFamilies
-, FlexibleInstances, UndecidableInstances
-  , TypeSynonymInstances, GeneralizedNewtypeDeriving
+, UndecidableInstances
+, GeneralizedNewtypeDeriving
   #-}
 
 module LongWayOverlapping where

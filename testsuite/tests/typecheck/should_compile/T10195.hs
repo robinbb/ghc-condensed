@@ -1,7 +1,6 @@
 {-# OPTIONS_GHC -Wno-redundant-constraints -Wno-simplifiable-class-constraints #-}
 {-# LANGUAGE TypeFamilies, GADTs,
-             ConstraintKinds,
-             FlexibleInstances #-}
+             ConstraintKinds #-}
 
 module T10195 where
 

@@ -1,6 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# LANGUAGE Unsafe #-}
-{-# LANGUAGE FlexibleInstances #-}
 
 -- | Same as SH_Overlap1, but module where overlap occurs (SH_Overlap3) is
 -- marked `Unsafe`. Compilation should succeed (symmetry with inferring safety).

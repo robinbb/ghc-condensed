@@ -1,6 +1,5 @@
 {-# OPTIONS_GHC -w #-}
 {-# LANGUAGE UndecidableInstances, EmptyDataDecls #-}
-{-# LANGUAGE FlexibleInstances #-}
 
 -- Works with new constraint solver
 

@@ -2,7 +2,6 @@
 {-# Language    TypeApplications    #-}
 {-# Language    TypeOperators       #-}
 {-# Language    GADTs               #-}
-{-# Language    FlexibleInstances   #-}
 
 module T15797 where
 import Data.Kind

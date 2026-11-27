@@ -1,6 +1,6 @@
 # Deleted language extensions
 
-**49 language extensions deleted.**
+**51 language extensions deleted.**
 
 This fork deletes language extensions rather than deprecating them: the flag
 disappears from the compiler, its behaviour is hard-coded, and the tests,
@@ -228,6 +228,18 @@ The entries below are alphabetical. For each extension it gives:
 - Notes: A class constraint may have any argument types, `Eq [a]` as well
   as `Eq a`, wherever one appears. Stable, in both editions and named by 216
   of the 542 corpus packages; the Haskell 98 form only rejected programs.
+
+`FlexibleInstances`
+
+- Category: Classes & Instances.
+- Hard-coded: On.
+- Editions: GHC2021, GHC2024; also implies TypeSynonymInstances.
+- Lines: +656 −1455, net −799 (shared with TypeSynonymInstances).
+- Stability: Stable.
+- Notes: An instance head may be any type, `C (Maybe Int)` or `C [a]` as
+  well as `C (T a b)`; the termination rules still apply. Stable, in both
+  editions and, with TypeSynonymInstances, named by 246 of the 542 corpus
+  packages.
 
 `HexFloatLiterals`
 
@@ -558,5 +570,16 @@ The entries below are alphabetical. For each extension it gives:
 - Stability: Deprecated.
 - Notes: A deprecated spelling of PolyKinds, DataKinds and KindSignatures
   together, all now always on.
+
+`TypeSynonymInstances`
+
+- Category: Classes & Instances.
+- Hard-coded: On.
+- Editions: GHC2021, GHC2024; also implied by FlexibleInstances.
+- Lines: +656 −1455, net −799 (shared with FlexibleInstances).
+- Stability: Stable.
+- Notes: An instance head may mention a type synonym, which stands for its
+  expansion as everywhere else. Stable and in both editions; the Haskell 98
+  rule only rejected programs.
 
 [669]: https://github.com/ghc-proposals/ghc-proposals/pull/669

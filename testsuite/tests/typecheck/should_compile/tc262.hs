@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleInstances #-}
 
 -- Liberated incoherent-instance behaviour (#8141)
 

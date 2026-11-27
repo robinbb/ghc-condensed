@@ -1,5 +1,4 @@
-{-# LANGUAGE RankNTypes, LambdaCase, ScopedTypeVariables,
-  FlexibleInstances #-}
+{-# LANGUAGE RankNTypes, LambdaCase, ScopedTypeVariables #-}
 
 {-# OPTIONS -fexpose-all-unfoldings #-}
 

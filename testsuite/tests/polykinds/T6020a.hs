@@ -1,5 +1,5 @@
 {-# OPTIONS_GHC -Wno-redundant-constraints -Wno-simplifiable-class-constraints #-}
-{-# LANGUAGE FunctionalDependencies, FlexibleInstances,
+{-# LANGUAGE FunctionalDependencies,
               UndecidableInstances,
               ConstraintKinds, GADTs #-}
 

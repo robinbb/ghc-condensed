@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleInstances #-}
 unit p where
     signature A where
         data K a

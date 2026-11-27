@@ -1,5 +1,4 @@
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE FlexibleInstances #-}
 
 -- | This module defines the core data types for Backpack.  For more
 -- details, see:

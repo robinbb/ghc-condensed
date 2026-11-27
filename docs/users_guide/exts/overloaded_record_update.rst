@@ -19,7 +19,7 @@ Example:
 
 .. code-block:: haskell
 
-  {-# LANGUAGE AllowAmbiguousTypes, FunctionalDependencies, TypeApplications, FlexibleInstances #-}
+  {-# LANGUAGE AllowAmbiguousTypes, FunctionalDependencies, TypeApplications #-}
   {-# LANGUAGE NamedFieldPuns, RecordWildCards #-}
   {-# LANGUAGE OverloadedRecordDot, OverloadedRecordUpdate, RebindableSyntax #-}
 

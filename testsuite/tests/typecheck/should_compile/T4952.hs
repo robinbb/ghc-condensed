@@ -1,6 +1,5 @@
 {-# OPTIONS_GHC -fno-warn-redundant-constraints #-}
 {-# LANGUAGE UndecidableInstances,
-             FlexibleInstances,
              FunctionalDependencies #-}
 
 module Storage.Hashed.Monad () where

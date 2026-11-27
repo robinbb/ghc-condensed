@@ -1,6 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# OPTIONS_GHC -fwarn-unsafe #-}
-{-# LANGUAGE FlexibleInstances #-}
 module UnsafeInfered18 where
 
 class C a where

@@ -17,7 +17,6 @@ the following GHC extensions:
 -}
 
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE StandaloneDeriving #-}
 module Main where
 

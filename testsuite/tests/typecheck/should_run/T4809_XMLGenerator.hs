@@ -1,6 +1,6 @@
 {-# LANGUAGE CPP, TypeFamilies, FunctionalDependencies,
-      FlexibleInstances, UndecidableInstances,
-      TypeSynonymInstances, GeneralizedNewtypeDeriving #-}
+      UndecidableInstances,
+      GeneralizedNewtypeDeriving #-}
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  HSX.XMLGenerator

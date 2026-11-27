@@ -1,4 +1,4 @@
-{-# Language FlexibleInstances, TypeFamilies,
+{-# Language TypeFamilies,
              MagicHash #-}
 
 module Main where

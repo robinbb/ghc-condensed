@@ -1,5 +1,5 @@
 {-# LANGUAGE TypeOperators, DefaultSignatures,
-             FlexibleInstances, MagicHash #-}
+             MagicHash #-}
 
 module GEq1A where
 

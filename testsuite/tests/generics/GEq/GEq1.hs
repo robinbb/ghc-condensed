@@ -1,5 +1,5 @@
 {-# LANGUAGE TypeOperators, DeriveGeneric, TypeFamilies,
-             FlexibleInstances, MagicHash #-}
+             MagicHash #-}
 
 module Main where
 

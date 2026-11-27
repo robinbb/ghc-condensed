@@ -1,4 +1,4 @@
-{-# LANGUAGE UndecidableInstances, FlexibleInstances,
+{-# LANGUAGE UndecidableInstances,
              FunctionalDependencies #-}
 
 -- Test for trac #816

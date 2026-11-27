@@ -1,4 +1,4 @@
-RecordDotSyntaxFail13.hs:26:11: error: [GHC-39999]
+RecordDotSyntaxFail13.hs:25:11: error: [GHC-39999]
     • No instance for ‘HasField "foo" Foo (Foo -> Int)’
         arising from a record update
       NB: ‘HasField’ is not the built-in ‘HasField’ class.

@@ -182,8 +182,6 @@ module Language.Haskell.TH where
     | DeriveLift
     | DerivingStrategies
     | DerivingVia
-    | TypeSynonymInstances
-    | FlexibleInstances
     | FunctionalDependencies
     | UnicodeSyntax
     | ExistentialQuantification
@@ -747,8 +745,6 @@ module Language.Haskell.TH.LanguageExtensions where
     | DeriveLift
     | DerivingStrategies
     | DerivingVia
-    | TypeSynonymInstances
-    | FlexibleInstances
     | FunctionalDependencies
     | UnicodeSyntax
     | ExistentialQuantification
@@ -1446,8 +1442,6 @@ module Language.Haskell.TH.Syntax where
     | DeriveLift
     | DerivingStrategies
     | DerivingVia
-    | TypeSynonymInstances
-    | FlexibleInstances
     | FunctionalDependencies
     | UnicodeSyntax
     | ExistentialQuantification

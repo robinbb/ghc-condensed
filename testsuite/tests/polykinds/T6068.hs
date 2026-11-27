@@ -1,7 +1,7 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# OPTIONS_GHC -fno-warn-redundant-constraints #-}
 {-# LANGUAGE TypeFamilies, GADTs,
-             FunctionalDependencies, FlexibleInstances, UndecidableInstances, ExistentialQuantification #-}
+             FunctionalDependencies, UndecidableInstances, ExistentialQuantification #-}
 
 module T6068 where
 

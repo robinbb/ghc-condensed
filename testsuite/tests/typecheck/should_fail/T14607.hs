@@ -3,7 +3,6 @@
 
 {-# Language GADTs #-}
 {-# Language TypeFamilies #-}
-{-# Language FlexibleInstances #-}
 
 module T14607 where
 

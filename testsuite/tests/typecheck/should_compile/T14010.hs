@@ -1,6 +1,5 @@
 {-# LANGUAGE NoImplicitPrelude, TypeFamilies,
              UndecidableSuperClasses, TypeOperators,
-             TypeSynonymInstances, FlexibleInstances,
              UndecidableInstances #-}
 module Monolith where
 

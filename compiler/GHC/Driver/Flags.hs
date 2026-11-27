@@ -144,8 +144,6 @@ extensionName = \case
   LangExt.DeriveLift -> "DeriveLift"               -- Allow deriving Lift
   LangExt.DerivingStrategies -> "DerivingStrategies"
   LangExt.DerivingVia -> "DerivingVia"              -- Derive through equal representation
-  LangExt.TypeSynonymInstances -> "TypeSynonymInstances"
-  LangExt.FlexibleInstances -> "FlexibleInstances"
   LangExt.FunctionalDependencies -> "FunctionalDependencies"
   LangExt.UnicodeSyntax -> "UnicodeSyntax"
   LangExt.ExistentialQuantification -> "ExistentialQuantification"
@@ -202,8 +200,7 @@ extensionNames ext = extensionName ext : extensionAlternateNames ext
 impliedXFlags :: [(LangExt.Extension, OnOff LangExt.Extension)]
 impliedXFlags
 -- See Note [Updating flag description in the User's Guide]
-  = [ (LangExt.FlexibleInstances,         On LangExt.TypeSynonymInstances)
-    , (LangExt.TypeFamilyDependencies,    On LangExt.TypeFamilies)
+  = [ (LangExt.TypeFamilyDependencies,    On LangExt.TypeFamilies)
 
     , (LangExt.RebindableSyntax, Off LangExt.ImplicitPrelude)      -- NB: turn off!
 
@@ -270,7 +267,6 @@ glasgowExtsFlags = [
            , LangExt.DeriveTraversable
            , LangExt.EmptyDataDecls
            , LangExt.ExistentialQuantification
-           , LangExt.FlexibleInstances
            , LangExt.ForeignFunctionInterface
            , LangExt.FunctionalDependencies
            , LangExt.GeneralizedNewtypeDeriving
@@ -281,7 +277,6 @@ glasgowExtsFlags = [
            , LangExt.PostfixOperators
            , LangExt.StandaloneDeriving
            , LangExt.TypeOperators
-           , LangExt.TypeSynonymInstances
            , LangExt.UnboxedTuples
            , LangExt.UnicodeSyntax
            , LangExt.UnliftedFFITypes ]

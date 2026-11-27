@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedLabels, TransformListComp, MonadComprehensions, MagicHash #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE UnboxedTuples, UnboxedSums #-}
 
 module Main where

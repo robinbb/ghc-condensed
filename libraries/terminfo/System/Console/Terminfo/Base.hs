@@ -1,5 +1,4 @@
 {-# LANGUAGE CApiFFI #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE Trustworthy #-}
 -- |
 -- Maintainer  : judah.jacobson@gmail.com

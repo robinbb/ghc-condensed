@@ -1,6 +1,16 @@
+--- a/external-packages/alex/alex.cabal
++++ b/external-packages/alex/alex.cabal
+@@ -109,6 +109,7 @@ source-repository head
+ executable alex
+   hs-source-dirs: src
+   main-is: Main.hs
++  build-tool-depends: happy:happy
+ 
+   build-depends:
+       base >= 4.9 && < 5
 --- a/external-packages/alex/src/Data/Ranged/RangedSet.hs
 +++ b/external-packages/alex/src/Data/Ranged/RangedSet.hs
-@@ -41,7 +41,7 @@
+@@ -41,7 +41,7 @@ infixl 5 -<=-, -<-, -?-
  
  -- | An RSet (for Ranged Set) is a list of ranges.  The ranges must be sorted
  -- and not overlap.
@@ -11,7 +21,7 @@
  instance DiscreteOrdered a => Semigroup (RSet a) where
 --- a/external-packages/alex/src/Main.hs
 +++ b/external-packages/alex/src/Main.hs
-@@ -165,75 +165,75 @@
+@@ -165,75 +165,75 @@ alex cli file basename script = do
          (\h -> do hClose h; removeFile o_file)
          $ \out_h -> do
  
@@ -104,9 +114,7 @@
           | i <- cppDefs ]
 -       str <- alexReadFile wrapper_name
 -       hPutStr out_h str
-+       tmplt <- alexReadFile $ template_dir ++ "/AlexTemplate.hs"
-+       hPutStr out_h tmplt
- 
+-
 -   -- Inject the tab size
 -   hPutStrLn out_h $ "alex_tab_size :: Int"
 -   hPutStrLn out_h $ "alex_tab_size = " ++ show (tab_size :: Int)
@@ -140,12 +148,16 @@
 -       | i <- cppDefs ]
 -     tmplt <- alexReadFile $ template_dir ++ "/AlexTemplate.hs"
 -     hPutStr out_h tmplt
-+     injectCode maybe_footer file out_h
- 
+-
 -   injectCode maybe_footer file out_h
 -
 -   hClose out_h
 -   finish_info
++       tmplt <- alexReadFile $ template_dir ++ "/AlexTemplate.hs"
++       hPutStr out_h tmplt
++
++     injectCode maybe_footer file out_h
++
 +     hClose out_h
 +     finish_info
  

@@ -1,5 +1,4 @@
 {-# LANGUAGE DefaultSignatures, DeriveGeneric #-}
-{-# LANGUAGE FlexibleInstances #-}
 
 module T7437 where
 

@@ -1,5 +1,5 @@
 {-# LANGUAGE RecordWildCards, DeriveGeneric, GeneralizedNewtypeDeriving,
-    BangPatterns, CPP, MagicHash, FlexibleInstances,
+    BangPatterns, CPP, MagicHash,
     TypeApplications, UnboxedTuples, UndecidableInstances #-}
 module GHCi.ResolvedBCO
   ( ResolvedBCO(..)

@@ -1,6 +1,5 @@
 {-# OPTIONS_GHC -w -fno-warn-redundant-constraints #-}
 {-# LANGUAGE FunctionalDependencies,
-             FlexibleInstances,
              UndecidableInstances #-}
 
 -- Cut down from a larger core-lint error

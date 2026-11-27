@@ -1,4 +1,4 @@
- {-# OPTIONS  -XFunctionalDependencies  -XFlexibleInstances #-}
+ {-# OPTIONS  -XFunctionalDependencies #-}
 module HaskellBug where
 
 data Relation c -- The basic Relation

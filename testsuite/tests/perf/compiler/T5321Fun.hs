@@ -1,7 +1,6 @@
 {-# OPTIONS_GHC -freduction-depth=1000 #-} 
 {-# LANGUAGE 
-     FlexibleInstances, FunctionalDependencies, 
-     TypeSynonymInstances, 
+     FunctionalDependencies,
      TypeOperators, UndecidableInstances, TypeFamilies #-} 
 module T5321Fun where
 

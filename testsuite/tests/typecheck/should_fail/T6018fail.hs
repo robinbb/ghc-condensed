@@ -1,5 +1,4 @@
-{-# LANGUAGE TypeFamilyDependencies, UndecidableInstances,
-             FlexibleInstances #-}
+{-# LANGUAGE TypeFamilyDependencies, UndecidableInstances #-}
 
 module T6018fail where
 

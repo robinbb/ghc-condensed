@@ -1,4 +1,4 @@
-{-# LANGUAGE FlexibleInstances, TypeFamilies #-}
+{-# LANGUAGE TypeFamilies #-}
 module PushedInAsGivens where
 
 

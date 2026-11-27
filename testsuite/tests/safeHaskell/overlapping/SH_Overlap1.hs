@@ -1,6 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# LANGUAGE Trustworthy #-}
-{-# LANGUAGE FlexibleInstances #-}
 
 -- | Compilation should fail as we have overlapping instances that don't obey
 -- our heuristics.

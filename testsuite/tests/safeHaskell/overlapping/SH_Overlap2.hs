@@ -1,6 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# LANGUAGE Trustworthy #-}
-{-# LANGUAGE FlexibleInstances #-}
 
 -- | Same as SH_Overlap1, but SH_Overlap2_A is not imported as 'safe'.
 --

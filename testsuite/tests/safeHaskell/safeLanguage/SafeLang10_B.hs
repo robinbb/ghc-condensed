@@ -1,5 +1,4 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE Safe #-}
 
 -- Untrusted plugin! Don't wan't it changing behaviour of our

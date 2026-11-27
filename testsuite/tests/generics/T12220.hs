@@ -1,6 +1,5 @@
 {-# LANGUAGE TypeApplications#-}
 {-# LANGUAGE AllowAmbiguousTypes #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE DefaultSignatures #-}
 module T12220 where
 

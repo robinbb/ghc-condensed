@@ -1,4 +1,4 @@
-{-# LANGUAGE FlexibleInstances, GHC2021 #-}
+{-# LANGUAGE GHC2021 #-}
 
 module T13526 where
 

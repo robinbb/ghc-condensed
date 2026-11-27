@@ -1,4 +1,4 @@
-{-# LANGUAGE RebindableSyntax, FlexibleInstances,
+{-# LANGUAGE RebindableSyntax,
              FunctionalDependencies #-}
 
 -- #1537

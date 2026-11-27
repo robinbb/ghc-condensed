@@ -1,5 +1,4 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# LANGUAGE FlexibleInstances #-}
 unit p where
     signature A where
         import Data.Kind (Type)

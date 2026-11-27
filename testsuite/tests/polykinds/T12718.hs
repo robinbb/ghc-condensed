@@ -1,5 +1,5 @@
 {-# Language RebindableSyntax, NoImplicitPrelude, MagicHash,
-             ViewPatterns, FlexibleInstances #-}
+             ViewPatterns #-}
 
 module Main where
 

@@ -89,7 +89,7 @@ module Text.Printf(
 -- instances are 'PrintfType' instances.)
   PrintfType, HPrintfType,
 -- | This class is needed as a Haskell98 compatibility
--- workaround for the lack of FlexibleInstances.
+-- workaround for the Haskell 98 restriction on instance heads.
   IsChar(..)
 ) where
 

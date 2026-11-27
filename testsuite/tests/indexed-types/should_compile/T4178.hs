@@ -1,6 +1,5 @@
 {-# LANGUAGE
-        TypeFamilies,
-        FlexibleInstances #-}
+        TypeFamilies #-}
 
 -- See #4178
 

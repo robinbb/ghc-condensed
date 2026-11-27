@@ -1,6 +1,17 @@
+--- a/external-packages/vendored/happy-lib/backend-lalr/src/Happy/Backend/LALR.hs
++++ b/external-packages/vendored/happy-lib/backend-lalr/src/Happy/Backend/LALR.hs
+@@ -52,7 +52,7 @@ importsToInject debug = concat ["\n", import_prelude, import_array, import_bits,
+         []
+ 
+ langExtsToInject :: [String]
+-langExtsToInject = ["MagicHash", "BangPatterns", "TypeSynonymInstances", "FlexibleInstances", "PatternGuards", "NoStrictData", "UnboxedTuples", "PartialTypeSignatures"]
++langExtsToInject = ["MagicHash", "BangPatterns", "PatternGuards", "NoStrictData", "UnboxedTuples", "PartialTypeSignatures"]
+ 
+ defines :: Bool -> Bool -> String
+ defines debug coerce = unlines [ "#define " ++ d ++ " 1" | d <- vars_to_define ]
 --- a/external-packages/vendored/happy-lib/backend-lalr/src/Happy/Backend/LALR/ProduceCode.lhs
 +++ b/external-packages/vendored/happy-lib/backend-lalr/src/Happy/Backend/LALR/ProduceCode.lhs
-@@ -1136,13 +1136,13 @@
+@@ -1136,13 +1136,13 @@ slot is free or not.
  >     -- offset 0 isn't allowed
  >   if off == 0 then try_next else do
  >

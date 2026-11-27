@@ -1,5 +1,4 @@
-{-# LANGUAGE TypeFamilies,
-             FlexibleInstances #-}
+{-# LANGUAGE TypeFamilies #-}
 
 module T7938 where
 

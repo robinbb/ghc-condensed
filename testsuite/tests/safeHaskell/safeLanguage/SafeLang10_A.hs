@@ -1,5 +1,4 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE Trustworthy #-}
 
 -- | Trusted library that unsafe plugins can use

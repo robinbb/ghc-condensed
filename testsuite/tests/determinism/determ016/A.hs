@@ -1,5 +1,5 @@
 
-{-# LANGUAGE UnicodeSyntax, FlexibleInstances #-}
+{-# LANGUAGE UnicodeSyntax #-}
 {-# OPTIONS -w #-}
 
 module A where

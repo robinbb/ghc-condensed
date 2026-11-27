@@ -1,6 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# LANGUAGE Trustworthy #-}
-{-# LANGUAGE FlexibleInstances #-}
 
 -- | Trusted library that unsafe plugins can use
 module SafeLang17_A where

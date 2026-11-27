@@ -1,5 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# LANGUAGE FunctionalDependencies, UndecidableInstances, FlexibleInstances #-}
+{-# LANGUAGE FunctionalDependencies, UndecidableInstances #-}
 
 module T2247 where
 

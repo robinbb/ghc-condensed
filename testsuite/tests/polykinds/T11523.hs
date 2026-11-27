@@ -2,7 +2,6 @@
 {-# language NoImplicitPrelude #-}
 {-# language GADTs #-}
 {-# language ConstraintKinds #-}
-{-# language FlexibleInstances #-}
 {-# LANGUAGE TypeAbstractions #-}
 {-# language TypeOperators #-}
 {-# language DefaultSignatures #-}

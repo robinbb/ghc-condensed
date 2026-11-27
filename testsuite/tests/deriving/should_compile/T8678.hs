@@ -1,4 +1,4 @@
-{-# LANGUAGE DeriveFunctor, FlexibleInstances, GADTs, StandaloneDeriving #-}
+{-# LANGUAGE DeriveFunctor, GADTs, StandaloneDeriving #-}
 module T8678 where
 
 import Data.Kind (Type)

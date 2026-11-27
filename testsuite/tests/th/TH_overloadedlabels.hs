@@ -1,6 +1,5 @@
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE OverloadedLabels #-}
-{-# LANGUAGE FlexibleInstances #-}
 module TH_overloadedlabels where
 
 import Language.Haskell.TH

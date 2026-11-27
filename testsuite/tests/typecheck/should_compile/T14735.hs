@@ -3,7 +3,6 @@
 {-# Language StandaloneDeriving #-}
 {-# Language TypeOperators #-}
 {-# Language GADTs #-}
-{-# Language FlexibleInstances #-}
 {-# Language UndecidableInstances #-}
 {-# Language ConstraintKinds #-}
 

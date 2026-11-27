@@ -1,5 +1,4 @@
-{-# LANGUAGE TemplateHaskell, FlexibleInstances,
-          TypeSynonymInstances #-}
+{-# LANGUAGE TemplateHaskell #-}
 module Main where
 
 import Language.Haskell.TH

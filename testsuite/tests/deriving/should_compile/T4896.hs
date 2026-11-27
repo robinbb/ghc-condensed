@@ -1,4 +1,4 @@
-{-# LANGUAGE FlexibleInstances, UndecidableInstances, TypeFamilies, StandaloneDeriving #-}
+{-# LANGUAGE UndecidableInstances, TypeFamilies, StandaloneDeriving #-}
 
 module T4896 where
 

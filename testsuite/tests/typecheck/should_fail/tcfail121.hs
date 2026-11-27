@@ -1,5 +1,4 @@
 
-{-# LANGUAGE FlexibleInstances #-}
 
 module ShouldFail where
 

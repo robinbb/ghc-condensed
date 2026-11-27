@@ -6695,13 +6695,6 @@ pprIllegalClassInstanceReason head_ty = \case
 pprIllegalInstanceHeadReason :: TypedThing
                              -> IllegalInstanceHeadReason -> SDoc
 pprIllegalInstanceHeadReason head_ty = \case
-  InstHeadTySynArgs -> with_illegal_instance_header head_ty $
-    text "All instance types must be of the form (T t1 ... tn)" $$
-    text "where T is not a synonym."
-  InstHeadNonTyVarArgs -> with_illegal_instance_header head_ty $ vcat [
-    text "All instance types must be of the form (T a1 ... an)",
-    text "where a1 ... an are *distinct type variables*,",
-    text "and each type variable appears at most once in the instance head."]
   InstHeadAbstractClass cls ->
     text "Cannot define instance for abstract class" <+>
     quotes (ppr cls)
@@ -6809,10 +6802,6 @@ illegalClassInstanceReason = \case
 
 illegalInstanceHeadHints :: IllegalInstanceHeadReason -> [GhcHint]
 illegalInstanceHeadHints = \case
-  InstHeadTySynArgs ->
-    [suggestExtension LangExt.TypeSynonymInstances]
-  InstHeadNonTyVarArgs ->
-    [suggestExtension LangExt.FlexibleInstances]
   InstHeadAbstractClass {} ->
     noHints
   InstHeadNonClassHead {} ->
@@ -6820,16 +6809,9 @@ illegalInstanceHeadHints = \case
 
 illegalInstanceHeadReason :: IllegalInstanceHeadReason -> DiagnosticReason
 illegalInstanceHeadReason = \case
-  -- These are serious
   InstHeadAbstractClass {} ->
     ErrorWithoutFlag
   InstHeadNonClassHead {} ->
-    ErrorWithoutFlag
-
-  -- These are less serious (enable an extension)
-  InstHeadTySynArgs ->
-    ErrorWithoutFlag
-  InstHeadNonTyVarArgs ->
     ErrorWithoutFlag
 
 illegalHasFieldInstanceHints :: IllegalHasFieldInstance -> [GhcHint]

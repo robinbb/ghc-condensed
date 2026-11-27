@@ -156,7 +156,7 @@ Is every call to 'g' ambiguous?  After all, we might have
    instance C [a] where ...
 at the call site.  So maybe that type is ok!  Indeed even f's
 quintessentially ambiguous type might, just possibly be callable:
-with -XFlexibleInstances we could have
+we could have
   instance C a where ...
 and now a call could be legal after all!  Well, we'll reject this
 unless the instance is available *here*.
@@ -1446,11 +1446,6 @@ check_special_inst_head dflags hs_src ctxt clas cls_args
     this_mod <- fmap tcg_mod getGblEnv
     when (this_mod /= gHC_CLASSES) (failWithTc (TcRnTupleConstraintInst clas))
 
-  -- Check language restrictions on the args to the class
-  | check_h98_arg_shape
-  , Just illegal_head <- mb_ty_args_type
-  = fail_with_inst_err $ IllegalInstanceHead illegal_head
-
   | otherwise
   = pure ()
   where
@@ -1462,7 +1457,6 @@ check_special_inst_head dflags hs_src ctxt clas cls_args
                  $ err
 
     clas_key = getUnique clas
-    ty_args = filterOutInvisibleTypes (classTyCon clas) cls_args
 
     hand_written_bindings
       = case ctxt of
@@ -1478,85 +1472,11 @@ check_special_inst_head dflags hs_src ctxt clas cls_args
             DerivClauseCtxt         -> True
             _                       -> False
 
-    check_h98_arg_shape = case ctxt of
-                            SpecInstCtxt    -> False
-                            DerivClauseCtxt -> False
-                            SigmaCtxt       -> False
-                            _               -> True
-        -- SigmaCtxt: once we are in quantified-constraint land, we
-        -- aren't so picky about enforcing H98-language restrictions
-        -- E.g. we want to allow a head like Coercible (m a) (m b)
-
-
     -- When we are looking at the head of a quantified constraint,
     -- check_quant_pred sets ctxt to SigmaCtxt
     quantified_constraint = case ctxt of
                               SigmaCtxt -> True
                               _         -> False
-
-    mb_ty_args_type
-      | not (xopt LangExt.TypeSynonymInstances dflags)
-      , not (all tcInstHeadTyNotSynonym ty_args)
-      = Just InstHeadTySynArgs
-
-      | not (xopt LangExt.FlexibleInstances dflags)
-      , not (all tcInstHeadTyAppAllTyVars ty_args)
-      = Just InstHeadNonTyVarArgs
-
-      | otherwise
-      = Nothing
-
-tcInstHeadTyNotSynonym :: Type -> Bool
--- Used in Haskell-98 mode, for the argument types of an instance head
--- These must not be type synonyms, but everywhere else type synonyms
--- are transparent, so we need a special function here
-tcInstHeadTyNotSynonym ty
-  = case ty of  -- Do not use splitTyConApp,
-                -- because that expands synonyms!
-        TyConApp tc _ -> not (isTypeSynonymTyCon tc) || tc == unrestrictedFunTyCon
-                -- Allow (->), e.g. instance Category (->),
-                -- even though it's a type synonym for FUN 'Many
-        _ -> True
-
-tcInstHeadTyAppAllTyVars :: Type -> Bool
--- Used in Haskell-98 mode, for the argument types of an instance head
--- These must be a constructor applied to type variable arguments
--- or a type-level literal.
--- But we allow
--- 1) kind instantiations
--- 2) the type (->) = FUN 'Many, even though it's not in this form.
-tcInstHeadTyAppAllTyVars ty
-  | Just (tc, tys) <- tcSplitTyConApp_maybe (dropCasts ty)
-  = let tys' = filterOutInvisibleTypes tc tys  -- avoid kinds
-        tys'' | tc `hasKey` fUNTyConKey
-              , ManyTy : tys_t <- tys'
-              = tys_t
-              | otherwise = tys'
-    in ok tys''
-  | LitTy _ <- ty = True  -- accept type literals (#13833)
-  | otherwise
-  = False
-  where
-        -- Check that all the types are type variables,
-        -- and that each is distinct
-    ok tys = equalLength tvs tys && hasNoDups tvs
-           where
-             tvs = mapMaybe getTyVar_maybe tys
-
-dropCasts :: Type -> Type
--- See Note [Casts during validity checking]
--- This function can turn a well-kinded type into an ill-kinded
--- one, so I've kept it local to this module
--- To consider: drop only HoleCo casts
-dropCasts (CastTy ty _)       = dropCasts ty
-dropCasts (AppTy t1 t2)       = mkAppTy (dropCasts t1) (dropCasts t2)
-dropCasts ty@(FunTy _ w t1 t2)  = ty { ft_mult = dropCasts w, ft_arg = dropCasts t1, ft_res = dropCasts t2 }
-dropCasts (TyConApp tc tys)   = mkTyConApp tc (map dropCasts tys)
-dropCasts (ForAllTy b ty)     = ForAllTy (dropCastsB b) (dropCasts ty)
-dropCasts ty                  = ty  -- LitTy, TyVarTy, CoercionTy
-
-dropCastsB :: TyVarBinder -> TyVarBinder
-dropCastsB b = b   -- Don't bother in the kind of a forall
 
 -- | See Note [Validity checking of HasField instances]
 checkHasFieldInst :: Class -> [Type] -> TcM ()

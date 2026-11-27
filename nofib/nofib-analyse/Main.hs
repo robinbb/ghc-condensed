@@ -1,4 +1,4 @@
-{-# LANGUAGE RankNTypes, ExistentialQuantification, FlexibleInstances #-}
+{-# LANGUAGE RankNTypes, ExistentialQuantification #-}
 -----------------------------------------------------------------------------
 -- (c) Simon Marlow 1997-2005
 -----------------------------------------------------------------------------

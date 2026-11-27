@@ -80,7 +80,6 @@ Similarly, language extensions can be controlled (either enabled or disabled):
      * :extension:`EmptyDataDeriving`
      * :extension:`ExistentialQuantification`
      * :extension:`FieldSelectors`
-     * :extension:`FlexibleInstances`
      * :extension:`ForeignFunctionInterface`
      * :extension:`GADTs`
      * :extension:`GADTSyntax`
@@ -97,7 +96,6 @@ Similarly, language extensions can be controlled (either enabled or disabled):
      * :extension:`TupleSections`
      * :extension:`TypeApplications`
      * :extension:`TypeOperators`
-     * :extension:`TypeSynonymInstances`
      * :extension:`ImplicitStagePersistence`
 
 .. extension:: GHC2021
@@ -129,7 +127,6 @@ Similarly, language extensions can be controlled (either enabled or disabled):
      * :extension:`EmptyDataDeriving`
      * :extension:`ExistentialQuantification`
      * :extension:`FieldSelectors`
-     * :extension:`FlexibleInstances`
      * :extension:`ForeignFunctionInterface`
      * :extension:`GADTSyntax`
      * :extension:`GeneralisedNewtypeDeriving`
@@ -143,7 +140,6 @@ Similarly, language extensions can be controlled (either enabled or disabled):
      * :extension:`TupleSections`
      * :extension:`TypeApplications`
      * :extension:`TypeOperators`
-     * :extension:`TypeSynonymInstances`
      * :extension:`ImplicitStagePersistence`
 
 

@@ -38,44 +38,20 @@ resolution rules.
 
 .. _flexible-instance-head:
 
-Relaxed rules for the instance head
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. extension:: TypeSynonymInstances
-    :shortdesc: Allow type synonyms to be mentioned in instance heads.
-
-    :implied by: :extension:`FlexibleInstances`
-    :since: 6.8.1
-
-    :status: Included in :extension:`GHC2024`, :extension:`GHC2021`
-
-    Allow definition of type class instances for type synonyms.
-
-.. extension:: FlexibleInstances
-    :shortdesc: Allow instance heads to mention arbitrary nested types.
-
-    :implies: :extension:`TypeSynonymInstances`
-
-    :since: 6.8.1
-
-    :status: Included in :extension:`GHC2024`, :extension:`GHC2021`
-
-    Allow definition of type class instances with arbitrary nested types in the
-    instance head.
+The form of the instance head
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 In Haskell 2010 the head of an instance declaration must be of the form
 ``C (T a1 ... an)``, where ``C`` is the class, ``T`` is a data type
 constructor, and the ``a1 ... an`` are distinct type variables. In the
 case of multi-parameter type classes, this rule applies to each
-parameter of the instance head (Arguably it should be okay if just one
-has this form and the others are type variables, but that's the rules at
-the moment).
+parameter of the instance head.
 
-GHC relaxes this rule in two ways:
+GHC drops this rule in two ways:
 
--  With the :extension:`TypeSynonymInstances` extension, instance heads may use type
-   synonyms. As always, using a type synonym is just shorthand for
-   writing the RHS of the type synonym definition. For example: ::
+-  Instance heads may use type synonyms. As always, using a type synonym
+   is just shorthand for writing the RHS of the type synonym definition.
+   For example: ::
 
          type Point a = (a,a)
          instance C (Point a) where ...
@@ -89,16 +65,12 @@ GHC relaxes this rule in two ways:
 
          instance Monad Point where ...
 
--  The :extension:`FlexibleInstances` extension allows the head of the instance
-   declaration to mention arbitrary nested types. For example, this
-   becomes a legal instance declaration ::
+-  The head of the instance declaration may mention arbitrary nested
+   types. For example, this is a legal instance declaration ::
 
          instance C (Maybe Int) where ...
 
    See also the `rules on overlap <#instance-overlap>`__.
-
-   The :extension:`FlexibleInstances` extension implies
-   :extension:`TypeSynonymInstances`.
 
 However, the instance declaration must still conform to the rules for
 instance termination: see :ref:`instance-termination`.
@@ -182,7 +154,7 @@ syntactically allowed. Some further various observations about this grammar:
 Instance termination rules
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Regardless of :extension:`FlexibleInstances`,
+Whatever the form of the head,
 instance declarations must conform to some rules that ensure that
 instance resolution will terminate. The restrictions can be lifted with
 :extension:`UndecidableInstances` (see :ref:`undecidable-instances`).
@@ -500,7 +472,6 @@ As a more substantial example of the rules in action, consider ::
       instance {-# OVERLAPPABLE #-} context3 => C a   [b]   where ...  -- (C)
       instance {-# OVERLAPPING  #-} context4 => C Int [Int] where ...  -- (D)
 
-(These all need :extension:`FlexibleInstances`.)
 Now suppose that the type inference engine needs to solve the constraint
 ``C Int [Int]``. This constraint matches instances (A), (C) and (D), but
 the last is more specific, and hence is chosen.
@@ -594,7 +565,6 @@ matches a top-level instance.  The flag :ghc-flag:`-Wsimplifiable-class-constrai
             showHelp :: MyShow a => [a] -> String
             showHelp xs = myshow xs
 
-        {-# LANGUAGE FlexibleInstances #-}
         module Main where
             import Help
 

@@ -1,5 +1,5 @@
 {-# LANGUAGE ExistentialQuantification,
-              FunctionalDependencies, FlexibleInstances
+              FunctionalDependencies
  #-}
 
 module XMonad.Layout.MultiToggle where

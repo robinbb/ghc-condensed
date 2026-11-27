@@ -11,5 +11,5 @@ import GHC.LanguageExtensions
 main = do
   print $(isExtEnabled Cpp                  >>= lift)
   print $(isExtEnabled LiberalTypeSynonyms  >>= lift)
-  print $(isExtEnabled TypeSynonymInstances >>= lift)
+  print $(isExtEnabled OverloadedStrings    >>= lift)
   print $(isExtEnabled MagicHash            >>= lift)

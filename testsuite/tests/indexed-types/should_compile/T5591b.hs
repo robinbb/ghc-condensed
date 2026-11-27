@@ -1,5 +1,5 @@
 {-# LANGUAGE FunctionalDependencies, 
-    GADTs, FlexibleInstances #-}
+    GADTs #-}
 module T5591b where
 
 import Data.Kind (Type)

@@ -12,5 +12,5 @@ perfectly okay::
       g :: Ord (T a ()) => ...
 
 The same holds for the context of a class, an instance or a data
-constructor. The restriction on the head of an instance declaration is a
-separate one; see :extension:`FlexibleInstances`.
+constructor. The head of an instance declaration may likewise be any
+type; see :ref:`flexible-instance-head`.

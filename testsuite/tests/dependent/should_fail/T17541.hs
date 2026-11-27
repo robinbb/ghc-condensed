@@ -1,6 +1,5 @@
 {-# LANGUAGE
              MagicHash,
-             FlexibleInstances,
              TypeFamilies,
              FunctionalDependencies,
              TypeFamilyDependencies #-}

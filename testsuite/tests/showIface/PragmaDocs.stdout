@@ -38,8 +38,6 @@ docs:
          DeriveGeneric
          DeriveLift
          DerivingStrategies
-         TypeSynonymInstances
-         FlexibleInstances
          ExistentialQuantification
          EmptyDataDecls
          RoleAnnotations

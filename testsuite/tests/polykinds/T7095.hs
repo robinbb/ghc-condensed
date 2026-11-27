@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeOperators, FlexibleInstances #-}
+{-# LANGUAGE TypeOperators #-}
 
 module T7095 where
 

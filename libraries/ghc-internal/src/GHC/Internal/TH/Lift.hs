@@ -10,7 +10,6 @@
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE DeriveLift #-}
 {-# LANGUAGE StandaloneDeriving #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# OPTIONS_GHC -fno-warn-inline-rule-shadowing #-}
 
 {-# OPTIONS_GHC -fdefines-known-key-names #-}

@@ -99,5 +99,7 @@ expectedCabalOnlyExtensions = ["Generics",
                                "NumDecimals",
                                "NumericUnderscores",
                                "MultilineStrings",
-                               "FlexibleContexts"
+                               "FlexibleContexts",
+                               "FlexibleInstances",
+                               "TypeSynonymInstances"
                               ]

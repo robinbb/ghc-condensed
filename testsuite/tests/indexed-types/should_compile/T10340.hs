@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleInstances #-}
 
 module T10340 where
 

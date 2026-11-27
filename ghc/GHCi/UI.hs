@@ -443,7 +443,7 @@ defFullHelpText =
   "    +t            print type after evaluation\n" ++
   "    +c            collect type/location info after loading modules\n" ++
   "    -<flags>      most GHC command line flags can also be set here\n" ++
-  "                         (eg. -v2, -XFlexibleInstances, etc.)\n" ++
+  "                         (eg. -v2, -XOverloadedStrings, etc.)\n" ++
   "                    for GHCi-specific flags, see User's Guide,\n"++
   "                    Flag reference, Interactive-mode options\n" ++
   "\n" ++

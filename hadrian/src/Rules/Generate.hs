@@ -5,6 +5,7 @@ module Rules.Generate (
     ) where
 
 import Development.Shake.FilePath
+import qualified Data.ByteString.Char8 as BS
 import qualified Data.Set as Set
 import Base
 import BindistConfig
@@ -117,6 +118,20 @@ generate file context expr = do
     writeFileChanged file contents
     putSuccess $ "| Successfully generated " ++ file ++ "."
 
+-- | Happy writes a LANGUAGE pragma for each of a fixed list of extensions
+-- at the top of every parser it generates. Two of them,
+-- TypeSynonymInstances and FlexibleInstances, this compiler has removed and
+-- hard-coded on: the bootstrap compiler still accepts the pragmas, but the
+-- stage 0 compiler, which compiles the same generated sources for stage 1,
+-- rejects them as unsupported, so those two lines go.
+dropRemovedPragmas :: FilePath -> Action ()
+dropRemovedPragmas file = do
+    src <- liftIO $ BS.readFile file
+    let removed = map BS.pack [ "{-# LANGUAGE TypeSynonymInstances #-}"
+                              , "{-# LANGUAGE FlexibleInstances #-}" ]
+        kept = filter (`notElem` removed) (BS.lines src)
+    liftIO $ BS.writeFile file (BS.unlines kept)
+
 generatePackageCode :: Context -> Rules ()
 generatePackageCode context@(Context stage pkg _ _) = do
     root <- buildRootRules
@@ -130,6 +145,7 @@ generatePackageCode context@(Context stage pkg _ _) = do
         pkg_setup <- pkgSetupConfigFile context
         need [src, pkg_setup]
         build $ target context builder [src] [file]
+        when (builder == Happy) $ dropRemovedPragmas file
         let boot = src -<.> "hs-boot"
         whenM (doesFileExist boot) $ do
             let target = file -<.> "hs-boot"

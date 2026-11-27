@@ -1,4 +1,4 @@
-{-# LANGUAGE FunctionalDependencies, FlexibleInstances, UndecidableInstances,
+{-# LANGUAGE FunctionalDependencies, UndecidableInstances,
              TypeFamilies, TypeApplications,
              AllowAmbiguousTypes, ExtendedDefaultRules #-}
 

@@ -14,8 +14,9 @@
     `BinaryLiterals`, `HexFloatLiterals`, `NumDecimals`,
     `NumericUnderscores`, `MultilineStrings`, `QualifiedStrings`,
     `DuplicateRecordFields`, `Arrows`, `LambdaCase`,
-    `TraditionalRecordSyntax`, `MonomorphismRestriction` and
-    `FlexibleContexts` constructors of `Extension`.
+    `TraditionalRecordSyntax`, `MonomorphismRestriction`,
+    `FlexibleContexts`, `FlexibleInstances` and `TypeSynonymInstances`
+    constructors of `Extension`.
     GHC no longer has those extensions: there is one layout rule, every type
     has a `Typeable` instance, a data type declaration never has a context
     (a `DataD` or `NewtypeD` with one is refused), class methods may always
@@ -58,9 +59,11 @@
     always accepted, record syntax, `C {f = x}` in declarations,
     construction, update and patterns, is always available, a binding
     without a type signature is generalised over its class constraints
-    whatever its shape: there is no monomorphism restriction, and a class
+    whatever its shape: there is no monomorphism restriction, a class
     constraint may have any types as arguments, `Eq [a]` as well as `Eq a`,
-    wherever constraints are written.
+    wherever constraints are written, and an instance head may be any type,
+    a synonym or a nested type as well as a constructor applied to distinct
+    variables.
 
   * Remove the `MDoE` constructor of `Exp`, the `RecS` constructor of `Stmt`
     and the `mdoE` and `recS` functions of `Language.Haskell.TH.Lib`. With

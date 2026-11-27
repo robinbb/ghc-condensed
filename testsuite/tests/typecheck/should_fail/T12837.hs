@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleInstances #-}
 
 module T12837 where
 

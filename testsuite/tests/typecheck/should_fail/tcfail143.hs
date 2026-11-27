@@ -1,5 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# LANGUAGE UndecidableInstances, FlexibleInstances,
+{-# LANGUAGE UndecidableInstances,
              FunctionalDependencies #-}
 
 module Foo  where

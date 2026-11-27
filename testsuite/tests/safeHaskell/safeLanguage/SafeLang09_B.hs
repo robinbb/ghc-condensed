@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleInstances #-}
 
 -- Untrusted plugin! Don't wan't it changing behaviour of our
 -- trusted code

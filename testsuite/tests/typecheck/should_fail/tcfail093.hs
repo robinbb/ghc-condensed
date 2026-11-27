@@ -1,5 +1,5 @@
 {-# LANGUAGE FunctionalDependencies,
-             FlexibleInstances, UndecidableInstances #-}
+             UndecidableInstances #-}
 -- UndecidableInstances now needed because the Coverage Condition fails
 
 module ShouldFail where

@@ -1,4 +1,4 @@
-{-# LANGUAGE FlexibleInstances, GADTs #-}
+{-# LANGUAGE GADTs #-}
 {-# LANGUAGE TypeFamilies,
              TypeOperators #-}
 

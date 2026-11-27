@@ -1,5 +1,5 @@
 {-# OPTIONS_GHC -fno-warn-redundant-constraints #-}
-{-# LANGUAGE UndecidableInstances, FlexibleInstances,
+{-# LANGUAGE UndecidableInstances,
              FunctionalDependencies #-}
 -- UndecidableInstances now needed because the Coverage Condition fails
 

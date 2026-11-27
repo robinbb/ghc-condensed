@@ -1,6 +1,6 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# OPTIONS_GHC -fno-warn-redundant-constraints -fno-warn-missing-methods #-}
-{-# LANGUAGE ExistentialQuantification, FunctionalDependencies, FlexibleInstances, PatternGuards #-}
+{-# LANGUAGE ExistentialQuantification, FunctionalDependencies, PatternGuards #-}
 
 module T4355 where
 

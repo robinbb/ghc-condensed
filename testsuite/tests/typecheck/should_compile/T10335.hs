@@ -1,4 +1,4 @@
-{-# LANGUAGE FlexibleInstances, ConstraintKinds #-}
+{-# LANGUAGE ConstraintKinds #-}
 
 module Foo where
 

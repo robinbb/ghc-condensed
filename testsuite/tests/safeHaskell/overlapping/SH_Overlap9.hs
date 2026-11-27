@@ -1,6 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# OPTIONS_GHC -fwarn-safe #-}
-{-# LANGUAGE FlexibleInstances #-}
 
 -- | Same as `SH_Overlap6`, but now we are inferring safety. Should be inferred
 -- unsafe due to overlapping instances at call site `f`.

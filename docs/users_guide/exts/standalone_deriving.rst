@@ -46,9 +46,8 @@ number of important ways:
    :extension:`PartialTypeSignatures` (:ref:`partial-type-signatures`).
 
 -  Unlike a ``deriving`` declaration attached to a ``data`` declaration,
-   the instance can be more specific than the data type (assuming you
-   also use :extension:`FlexibleInstances`, :ref:`instance-rules`). Consider
-   for example ::
+   the instance can be more specific than the data type (see
+   :ref:`instance-rules`). Consider for example ::
 
          data Foo a = Bar a | Baz String
 

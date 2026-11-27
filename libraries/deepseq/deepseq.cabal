@@ -50,7 +50,6 @@ library
     CPP
     DefaultSignatures
     EmptyCase
-    FlexibleInstances
     GADTs
     Safe
     TypeOperators

@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, FlexibleInstances, UndecidableInstances,
+{-# LANGUAGE TypeFamilies, UndecidableInstances,
              FunctionalDependencies #-}
 {-# OPTIONS_GHC -fno-warn-redundant-constraints #-}
 

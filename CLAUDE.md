@@ -73,6 +73,17 @@ Read first:
   cabal-install, benchmarks, test fixtures, or `hadrian/` itself, whose
   sources are bootstrap-compiled and keep their pragmas. `Win32` is
   Windows-only, unbuildable here, and has not been kept in step.
+- happy writes a LANGUAGE pragma for each of MagicHash, BangPatterns,
+  TypeSynonymInstances, FlexibleInstances, PatternGuards, NoStrictData,
+  UnboxedTuples and PartialTypeSignatures at the top of every parser it
+  generates, and the compiler's two parsers are compiled by the stage 0
+  compiler, which rejects a removed name. `dropRemovedPragmas` in
+  `hadrian/src/Rules/Generate.hs` deletes the removed ones after happy runs,
+  and the corpus's two happy-lib copies carry the same deletion in their
+  `langExtsToInject`; removing another name from that list means extending
+  both. A corpus package that runs happy at build time must name it in
+  `build-tool-depends`, or cabal takes the unpatched happy on the nix PATH
+  (alex's patch adds the field). alex injects only CPP and MagicHash.
 
 ## Building and testing
 

@@ -6,7 +6,6 @@
  * :extension:`DeriveTraversable`
  * :extension:`EmptyDataDecls`
  * :extension:`ExistentialQuantification`
- * :extension:`FlexibleInstances`
  * :extension:`ForeignFunctionInterface`
  * :extension:`FunctionalDependencies`
  * :extension:`GeneralizedNewtypeDeriving`
@@ -18,7 +17,6 @@
  * :extension:`PostfixOperators`
  * :extension:`StandaloneDeriving`
  * :extension:`TypeOperators`
- * :extension:`TypeSynonymInstances`
  * :extension:`UnboxedTuples`
  * :extension:`UnicodeSyntax`
  * :extension:`UnliftedFFITypes`

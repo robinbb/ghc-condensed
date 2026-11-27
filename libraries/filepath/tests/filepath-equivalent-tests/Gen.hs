@@ -1,5 +1,4 @@
 {-# LANGUAGE OverlappingInstances #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingVia, TypeOperators #-}
 {-# LANGUAGE ScopedTypeVariables #-}

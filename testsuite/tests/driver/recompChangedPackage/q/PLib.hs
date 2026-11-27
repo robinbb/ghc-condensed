@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleInstances #-}
 module PLib where
 
 p = 'e'

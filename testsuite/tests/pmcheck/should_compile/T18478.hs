@@ -1,4 +1,4 @@
-{-# LANGUAGE UndecidableSuperClasses, FunctionalDependencies, RoleAnnotations, TypeFamilies, TypeApplications, DerivingStrategies, TypeOperators, GADTs, TypeFamilyDependencies, ConstraintKinds, UndecidableInstances, TypeSynonymInstances, FlexibleInstances, DeriveGeneric, AllowAmbiguousTypes, StrictData #-}
+{-# LANGUAGE UndecidableSuperClasses, FunctionalDependencies, RoleAnnotations, TypeFamilies, TypeApplications, DerivingStrategies, TypeOperators, GADTs, TypeFamilyDependencies, ConstraintKinds, UndecidableInstances, DeriveGeneric, AllowAmbiguousTypes, StrictData #-}
 {-# OPTIONS_GHC -Wno-redundant-constraints -fforce-recomp -Wincomplete-patterns #-}
 
 {- | Module, containing restrictions imposed by instruction or value scope.

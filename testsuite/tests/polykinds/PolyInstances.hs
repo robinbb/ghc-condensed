@@ -1,5 +1,4 @@
-{-# LANGUAGE FlexibleInstances,
-             UndecidableInstances #-}
+{-# LANGUAGE UndecidableInstances #-}
 {-# OPTIONS_GHC -fno-warn-redundant-constraints #-}
 
 module PolyInstances where

@@ -1,5 +1,4 @@
 {-# LANGUAGE TypeOperators         #-}
-{-# LANGUAGE FlexibleInstances     #-}
 {-# LANGUAGE GADTs                 #-}
 {-# LANGUAGE TypeFamilies          #-}
 

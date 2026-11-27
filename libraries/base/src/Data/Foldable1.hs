@@ -7,7 +7,6 @@
 -- @since 4.18.0.0
 
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleInstances          #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE NoImplicitPrelude          #-}
 {-# LANGUAGE StandaloneDeriving         #-}

@@ -1,5 +1,4 @@
-{-# LANGUAGE TypeSynonymInstances,
-             FlexibleInstances, TypeFamilies,
+{-# LANGUAGE TypeFamilies,
              UndecidableSuperClasses #-}
 
 module T10318 where

@@ -1,5 +1,4 @@
-{-# LANGUAGE FlexibleInstances
-, UndecidableInstances
+{-# LANGUAGE UndecidableInstances
            , TypeFamilies #-}
 
 {-# OPTIONS_GHC -Wall #-}

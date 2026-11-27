@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, EmptyDataDecls, TypeFamilies, TypeOperators, FlexibleInstances #-}
+{-# LANGUAGE GADTs, EmptyDataDecls, TypeFamilies, TypeOperators #-}
 
 {- Defines a C-like printf function using promoted data types. -}
 

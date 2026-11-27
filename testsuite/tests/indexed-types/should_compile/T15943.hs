@@ -1,7 +1,5 @@
 {-# Language TypeFamilyDependencies #-}
 {-# Language GADTs                  #-}
-{-# Language TypeSynonymInstances   #-}
-{-# Language FlexibleInstances      #-}
 {-# Language QuantifiedConstraints  #-}
 
 module T15943 where

@@ -1,5 +1,4 @@
-{-# LANGUAGE FlexibleInstances
-           , GADTs
+{-# LANGUAGE GADTs
            , OverloadedLabels
            , TypeApplications
            , TypeOperators

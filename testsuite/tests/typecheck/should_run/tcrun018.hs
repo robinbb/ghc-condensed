@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleInstances #-}
 
 class Monad m => C1 m x
 

@@ -1,7 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# LANGUAGE ConstraintKinds #-}
-{-# LANGUAGE TypeSynonymInstances #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE RoleAnnotations #-}
 unit user where
     signature Map where

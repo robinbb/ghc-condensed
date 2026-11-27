@@ -1,5 +1,4 @@
-{-# LANGUAGE FlexibleInstances,
-    UndecidableInstances, FunctionalDependencies #-}
+{-# LANGUAGE UndecidableInstances, FunctionalDependencies #-}
 
 module Main where
 

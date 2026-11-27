@@ -4,7 +4,7 @@
 {-# LANGUAGE TypeOperators, TypeFamilies, TypeApplications, AllowAmbiguousTypes,
              GADTs, TypeFamilyDependencies,
              ConstraintKinds, UndecidableInstances,
-             FlexibleInstances, FunctionalDependencies,
+             FunctionalDependencies,
              StandaloneDeriving,
              UndecidableSuperClasses #-}
 

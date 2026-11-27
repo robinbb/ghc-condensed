@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, ScopedTypeVariables, DataKinds, TypeSynonymInstances #-}
+{-# LANGUAGE CPP, ScopedTypeVariables, DataKinds #-}
 module Main ( main ) where
 
 #if MIN_VERSION_base(4,8,0)

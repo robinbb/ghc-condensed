@@ -78,7 +78,6 @@ Library
         ConstraintKinds
         DeriveGeneric
         ExistentialQuantification
-        FlexibleInstances
         FunctionalDependencies
         GADTs
         GeneralizedNewtypeDeriving
@@ -92,7 +91,6 @@ Library
         Trustworthy
         TypeFamilies
         TypeOperators
-        TypeSynonymInstances
         UnboxedTuples
         UndecidableInstances
         UnliftedFFITypes

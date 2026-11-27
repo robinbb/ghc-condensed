@@ -31,14 +31,16 @@
    Exts.PatternSignatures          -> Nothing
    Exts.ImplicitParams             -> Just TH.ImplicitParams
 -  Exts.FlexibleContexts           -> Just TH.FlexibleContexts
+-  Exts.FlexibleInstances          -> Just TH.FlexibleInstances
 +  Exts.FlexibleContexts           -> Nothing
-   Exts.FlexibleInstances          -> Just TH.FlexibleInstances
++  Exts.FlexibleInstances          -> Nothing
    Exts.EmptyDataDecls             -> Just TH.EmptyDataDecls
    Exts.CPP                        -> Just TH.Cpp
 -  Exts.KindSignatures             -> Just TH.KindSignatures
 +  Exts.KindSignatures             -> Nothing
    Exts.BangPatterns               -> Just TH.BangPatterns
-   Exts.TypeSynonymInstances       -> Just TH.TypeSynonymInstances
+-  Exts.TypeSynonymInstances       -> Just TH.TypeSynonymInstances
++  Exts.TypeSynonymInstances       -> Nothing
    Exts.TemplateHaskell            -> Just TH.TemplateHaskell
    Exts.ForeignFunctionInterface   -> Just TH.ForeignFunctionInterface
 -  Exts.Arrows                     -> Just TH.Arrows
@@ -199,12 +201,13 @@
    TH.DeriveFunctor                     -> Just Exts.DeriveFunctor
    TH.DeriveTraversable                 -> Just Exts.DeriveTraversable
    TH.DeriveFoldable                    -> Just Exts.DeriveFoldable
-@@ -264,44 +241,26 @@ fromExtension e = case e of
+@@ -263,45 +240,25 @@ fromExtension e = case e of
+   TH.DeriveAnyClass                    -> Just Exts.DeriveAnyClass
    TH.DeriveLift                        -> Nothing
    TH.DerivingStrategies                -> Just Exts.DerivingStrategies
-   TH.TypeSynonymInstances              -> Just Exts.TypeSynonymInstances
+-  TH.TypeSynonymInstances              -> Just Exts.TypeSynonymInstances
 -  TH.FlexibleContexts                  -> Just Exts.FlexibleContexts
-   TH.FlexibleInstances                 -> Just Exts.FlexibleInstances
+-  TH.FlexibleInstances                 -> Just Exts.FlexibleInstances
 -  TH.ConstrainedClassMethods           -> Just Exts.ConstrainedClassMethods
 -  TH.MultiParamTypeClasses             -> Just Exts.MultiParamTypeClasses
 -  TH.NullaryTypeClasses                -> Nothing
@@ -244,7 +247,7 @@
    TH.OverloadedLabels                  -> Just Exts.OverloadedLabels
    TH.EmptyCase                         -> Just Exts.EmptyCase
    TH.PatternSynonyms                   -> Just Exts.PatternSynonyms
-@@ -317,7 +276,6 @@ fromExtension e = case e of
+@@ -317,7 +274,6 @@ fromExtension e = case e of
  
  -- 2.13.0 ----------------------------------------
  #if MIN_VERSION_template_haskell(2,13,0)
@@ -252,7 +255,7 @@
    TH.EmptyDataDeriving                 -> Nothing
  #endif
  
-@@ -345,15 +303,11 @@ fromExtension e = case e of
+@@ -345,15 +301,11 @@ fromExtension e = case e of
      Nothing
  #endif
  
@@ -268,7 +271,7 @@
    TH.ImportQualifiedPost               ->
  #if MIN_VERSION_haskell_src_exts(1,24,0)
      Just Exts.ImportQualifiedPost
-@@ -362,12 +316,6 @@ fromExtension e = case e of
+@@ -362,12 +314,6 @@ fromExtension e = case e of
  #endif
  #endif
  
@@ -281,7 +284,7 @@
  -- 2.20.0 ---------------------------------------
  
  #if MIN_VERSION_template_haskell(2,20,0)
-@@ -391,7 +339,6 @@ fromExtension e = case e of
+@@ -391,7 +337,6 @@ fromExtension e = case e of
  -- 2.23.0 ---------------------------------------
  
  #if MIN_VERSION_template_haskell(2,23,0)
@@ -291,7 +294,7 @@
  #endif
 --- a/external-packages/haskell-src-meta/haskell-src-meta/src/Language/Haskell/Meta/Syntax/Translate.hs
 +++ b/external-packages/haskell-src-meta/haskell-src-meta/src/Language/Haskell/Meta/Syntax/Translate.hs
-@@ -272,7 +272,7 @@ instance ToExp (Exts.Exp l) where
+@@ -270,7 +270,7 @@ instance ToExp (Exts.Exp l) where
    toExp (Exts.If _ a b c)              = TH.CondE (toExp a) (toExp b) (toExp c)
    toExp (Exts.MultiIf _ ifs)           = TH.MultiIfE (map toGuard ifs)
    toExp (Exts.Case _ e alts)           = TH.CaseE (toExp e) (map toMatch alts)

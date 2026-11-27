@@ -814,8 +814,8 @@ type family GhcDiagnosticCode c = n | n -> c where
     -- IllegalInstanceHead
   GhcDiagnosticCode "InstHeadAbstractClass"                         = 51758
   GhcDiagnosticCode "InstHeadNonClassHead"                          = 53946
-  GhcDiagnosticCode "InstHeadTySynArgs"                             = 93557
-  GhcDiagnosticCode "InstHeadNonTyVarArgs"                          = 48406
+  GhcDiagnosticCode "InstHeadTySynArgs"                             = Outdated 93557
+  GhcDiagnosticCode "InstHeadNonTyVarArgs"                          = Outdated 48406
   GhcDiagnosticCode "InstHeadMultiParam"                            = Outdated 91901
 
     -- IllegalHasFieldInstance

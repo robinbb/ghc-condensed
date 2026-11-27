@@ -1,9 +1,7 @@
 -- Using overloaded labels as strings, slightly pointlessly
 
 {-# LANGUAGE OverloadedLabels
-           , FlexibleInstances
            , TypeFamilies
-           , TypeSynonymInstances
   #-}
 
 import GHC.OverloadedLabels

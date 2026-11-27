@@ -1,5 +1,4 @@
 {-# language EmptyCase #-}
-{-# language FlexibleInstances #-}
 {-# language QuantifiedConstraints #-}
 {-# language TypeApplications #-}
 {-# language TypeFamilies #-}

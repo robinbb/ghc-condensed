@@ -4,7 +4,6 @@
 {-# Language GADTs             #-}
 {-# Language TypeFamilies      #-}
 {-# Language TypeApplications  #-}
-{-# Language FlexibleInstances #-}
 
 module T15799 where
 import qualified GHC.TypeLits as TypeLits

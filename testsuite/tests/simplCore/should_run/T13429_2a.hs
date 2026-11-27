@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleInstances     #-}
 module T13429_2a where
 
 data D

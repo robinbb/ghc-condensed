@@ -1,4 +1,3 @@
-{-# Language FlexibleInstances #-}
 
 {-# Options_GHC -dcore-lint #-}
 

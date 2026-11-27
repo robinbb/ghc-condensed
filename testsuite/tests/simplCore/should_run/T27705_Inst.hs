@@ -1,4 +1,4 @@
-{-# LANGUAGE UndecidableInstances, UndecidableSuperClasses, FlexibleInstances #-}
+{-# LANGUAGE UndecidableInstances, UndecidableSuperClasses #-}
 module T27705_Inst where
 
 -- The two dictionaries are mutually recursive, and we have to ensure the specialiser

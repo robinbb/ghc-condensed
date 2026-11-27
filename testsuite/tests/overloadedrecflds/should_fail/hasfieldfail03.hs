@@ -1,5 +1,4 @@
-{-# LANGUAGE FlexibleInstances,
-             TypeFamilies #-}
+{-# LANGUAGE TypeFamilies #-}
 
 import GHC.Records (HasField(..))
 

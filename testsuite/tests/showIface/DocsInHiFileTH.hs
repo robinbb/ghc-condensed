@@ -1,4 +1,4 @@
-{-# LANGUAGE TemplateHaskell, FlexibleInstances, TypeFamilies, GHC2021 #-}
+{-# LANGUAGE TemplateHaskell, TypeFamilies, GHC2021 #-}
 {-# LANGUAGE PatternSynonyms #-}
 
 -- |This is the module header

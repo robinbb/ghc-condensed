@@ -84,8 +84,6 @@ data Extension
    | DerivingStrategies
    | DerivingVia              -- Derive through equal representation
 
-   | TypeSynonymInstances
-   | FlexibleInstances
    | FunctionalDependencies
    | UnicodeSyntax
    | ExistentialQuantification

@@ -112,8 +112,6 @@ docs:
          DeriveFoldable
          DeriveGeneric
          DeriveLift
-         TypeSynonymInstances
-         FlexibleInstances
          ExistentialQuantification
          EmptyDataDecls
          GeneralizedNewtypeDeriving

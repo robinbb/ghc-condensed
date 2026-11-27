@@ -1,4 +1,4 @@
-{-# LANGUAGE GADTs, UndecidableInstances, FlexibleInstances #-}
+{-# LANGUAGE GADTs, UndecidableInstances #-}
 {-# LANGUAGE UndecidableSuperClasses #-}
 {-# OPTIONS_GHC -fno-worker-wrapper #-}
 module Callee where

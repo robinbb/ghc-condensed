@@ -1,7 +1,5 @@
 -- /tmp/panic.hs
-{-# LANGUAGE FlexibleInstances       #-}
 {-# LANGUAGE TypeFamilies            #-}
-{-# LANGUAGE TypeSynonymInstances    #-}
 {-# LANGUAGE UndecidableSuperClasses #-}
 {-# OPTIONS_GHC -fdefer-type-errors #-}
 

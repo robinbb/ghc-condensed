@@ -1,4 +1,4 @@
-{-# LANGUAGE FunctionalDependencies, FlexibleInstances, 
+{-# LANGUAGE FunctionalDependencies,
              TypeFamilies #-}
 
 module T8391 where

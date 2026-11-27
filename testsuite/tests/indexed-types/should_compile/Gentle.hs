@@ -1,6 +1,5 @@
 {-# OPTIONS_GHC -Wno-redundant-constraints -Wno-simplifiable-class-constraints #-}
 {-# LANGUAGE FunctionalDependencies,
-             FlexibleInstances,
              UndecidableInstances #-}
 
 -- Rather exotic example posted to Haskell mailing list 17 Oct 07

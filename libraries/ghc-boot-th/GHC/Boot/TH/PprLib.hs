@@ -1,4 +1,4 @@
-{-# LANGUAGE FlexibleInstances, Safe #-}
+{-# LANGUAGE Safe #-}
 
 -- | Monadic front-end to Text.PrettyPrint
 

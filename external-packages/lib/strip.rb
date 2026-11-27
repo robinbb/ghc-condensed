@@ -23,14 +23,14 @@ module Strip
     Arrows AutoDeriveTypeable BinaryLiterals ConstrainedClassMethods CUSKs
     DataKinds DatatypeContexts DeepSubsumption DeriveDataTypeable
     DisambiguateRecordFields DoRec DuplicateRecordFields ExplicitForAll
-    ExplicitNamespaces FlexibleContexts HexFloatLiterals IncoherentInstances
-    InstanceSigs KindSignatures LambdaCase MonomorphismRestriction
-    MultilineStrings MultiParamTypeClasses NondecreasingIndentation
-    NPlusKPatterns NullaryTypeClasses NumDecimals NumericUnderscores
-    OverlappingInstances ParallelArrays ParallelListComp PatternSignatures
-    PolyKinds QualifiedDo QualifiedStrings RankNTypes RecursiveDo
-    RelaxedPolyRec ScopedTypeVariables StandaloneKindSignatures StarIsType
-    TraditionalRecordSyntax TypeInType
+    ExplicitNamespaces FlexibleContexts FlexibleInstances HexFloatLiterals
+    IncoherentInstances InstanceSigs KindSignatures LambdaCase
+    MonomorphismRestriction MultilineStrings MultiParamTypeClasses
+    NondecreasingIndentation NPlusKPatterns NullaryTypeClasses NumDecimals
+    NumericUnderscores OverlappingInstances ParallelArrays ParallelListComp
+    PatternSignatures PolyKinds QualifiedDo QualifiedStrings RankNTypes
+    RecursiveDo RelaxedPolyRec ScopedTypeVariables StandaloneKindSignatures
+    StarIsType TraditionalRecordSyntax TypeInType TypeSynonymInstances
   ].freeze
 
   # Deprecated aliases this compiler has removed, with the name it still
@@ -132,7 +132,9 @@ module Strip
     lines = body.split("\n", -1)
     first_was_blank = lines.first.match?(/\A\s*\z/)
     lines = lines.each_with_index.map do |line, i|
-      pats.each { |p| line = drop_token(line, p) }
+      # A name may be repeated in one pragma (wizards lists
+      # FlexibleInstances twice), so drop every occurrence.
+      pats.each { |p| line = drop_token(line, p) while line.match?(p) }
       # A continuation line left blank goes; the first line is the one
       # carrying the pragma opener and the last the closer, so they stay.
       line.match?(/\A\s*\z/) && i.positive? && i < lines.size - 1 ? nil : line

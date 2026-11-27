@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE Safe #-}
 
 #if MIN_VERSION_base(4,9,0)

@@ -34,7 +34,6 @@ Library
         CPP
         DefaultSignatures
         DeriveGeneric
-        FlexibleInstances
         RoleAnnotations
 
 

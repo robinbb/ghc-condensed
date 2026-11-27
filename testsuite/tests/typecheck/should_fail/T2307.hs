@@ -1,6 +1,5 @@
 {-# LANGUAGE FunctionalDependencies,
-              UndecidableInstances,
-              FlexibleInstances #-}
+              UndecidableInstances #-}
 
 -- #2307
 

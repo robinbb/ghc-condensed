@@ -1409,7 +1409,6 @@ languageExtensions (Just GHC2021)
        LangExt.EmptyCase,
        LangExt.EmptyDataDeriving,
        LangExt.ExistentialQuantification,
-       LangExt.FlexibleInstances,
        LangExt.GADTSyntax,
        LangExt.GeneralizedNewtypeDeriving,
        LangExt.ImportQualifiedPost,
@@ -1420,7 +1419,6 @@ languageExtensions (Just GHC2021)
        LangExt.TupleSections,
        LangExt.TypeApplications,
        LangExt.TypeOperators,
-       LangExt.TypeSynonymInstances,
        LangExt.ImplicitStagePersistence
        ]
 

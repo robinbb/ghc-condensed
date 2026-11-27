@@ -3,7 +3,6 @@
 {-# language DerivingStrategies #-}
 {-# language EmptyCase #-}
 {-# language ImportQualifiedPost #-}
-{-# language FlexibleInstances #-}
 {-# language FunctionalDependencies #-}
 {-# language GADTs #-}
 {-# language LinearTypes #-}

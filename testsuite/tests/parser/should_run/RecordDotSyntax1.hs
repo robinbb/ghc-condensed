@@ -5,7 +5,6 @@
 -- For "higher kinded data" test.
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# LANGUAGE FlexibleInstances #-}
 
 {-# LANGUAGE RebindableSyntax #-}
 import Prelude

@@ -1,5 +1,4 @@
-{-# LANGUAGE FlexibleInstances,
-             TypeFamilies, GADTs #-}
+{-# LANGUAGE TypeFamilies, GADTs #-}
 
 import Data.Kind
 import Data.Proxy

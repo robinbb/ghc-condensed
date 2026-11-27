@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, GADTs, FlexibleInstances #-}
+{-# LANGUAGE TypeFamilies, GADTs #-}
 
 module T14045a where
 

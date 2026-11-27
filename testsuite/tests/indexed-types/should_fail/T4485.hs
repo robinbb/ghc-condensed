@@ -10,8 +10,8 @@
 -- simplified the test case here.
 
 {-# LANGUAGE TypeFamilies
-, FlexibleInstances, UndecidableInstances
-  , TypeSynonymInstances, GeneralizedNewtypeDeriving
+, UndecidableInstances
+, GeneralizedNewtypeDeriving
   #-}
 module XMLGenerator where
 

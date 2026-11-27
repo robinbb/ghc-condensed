@@ -1,6 +1,6 @@
 {-# OPTIONS_GHC -fno-warn-redundant-constraints #-}
 {-# LANGUAGE FunctionalDependencies,
-             FlexibleInstances, UndecidableInstances #-}
+             UndecidableInstances #-}
 -- UndecidableInstances because (L a b) is no smaller than (C a b)
 
 -- This one shows up another rather subtle functional-dependency

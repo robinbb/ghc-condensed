@@ -1,6 +1,6 @@
 {-# OPTIONS_GHC -fno-warn-redundant-constraints #-}
 {-# LANGUAGE TypeFamilies #-}
-{-# LANGUAGE EmptyDataDecls, FlexibleInstances, UndecidableInstances #-}
+{-# LANGUAGE EmptyDataDecls, UndecidableInstances #-}
 
 module InstContextNorm
 where

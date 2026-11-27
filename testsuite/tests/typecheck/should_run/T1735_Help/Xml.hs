@@ -1,5 +1,5 @@
-{-# LANGUAGE TemplateHaskell, FlexibleInstances,
-             GADTs, TypeSynonymInstances,
+{-# LANGUAGE TemplateHaskell,
+             GADTs,
              PatternGuards,
              UndecidableInstances, CPP #-}
 

@@ -1,5 +1,5 @@
 {-# OPTIONS_GHC -fno-warn-redundant-constraints #-}
-{-# LANGUAGE FlexibleInstances, UndecidableInstances,
+{-# LANGUAGE UndecidableInstances,
              FunctionalDependencies #-}
 module T4401 where
 

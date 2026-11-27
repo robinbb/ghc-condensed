@@ -5,7 +5,6 @@
 {-# Language NoImplicitPrelude #-}
 {-# Language GADTs #-}
 {-# Language ConstraintKinds #-}
-{-# Language FlexibleInstances #-}
 {-# Language TypeOperators #-}
 {-# Language DefaultSignatures #-}
 {-# Language FunctionalDependencies #-}

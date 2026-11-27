@@ -4616,25 +4616,6 @@ data IllegalInstanceHeadReason
   --             polykinds/T13267
   --             deriving/should_fail/T23522
   | InstHeadNonClassHead InstHeadNonClassHead
-
-  -- | Instance head was headed by a type synonym.
-  --
-  -- Example:
-  --    type MyInt = Int
-  --    class C a where {..}
-  --    instance C MyInt where {..}
-  --
-  -- Test cases: drvfail015, mod42, TidyClassKinds, tcfail139
-  | InstHeadTySynArgs
-  -- | Instance head was not of the form @T a1 ... an@,
-  -- where @a1, ..., an@ are all type variables or literals.
-  --
-  -- Example:
-  --
-  --    instance Num [Int] where {..}
-  --
-  -- Test cases: mod41, mod42, tcfail044, tcfail047.
-  | InstHeadNonTyVarArgs
   deriving Generic
 
 

@@ -2,7 +2,6 @@
 
 -------------------- FUNCTIONAL DEPENDENCY VERSION ----------------
 
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE FunctionalDependencies #-}
 {-# LANGUAGE TypeOperators #-}

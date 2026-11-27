@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, StandaloneDeriving, FlexibleInstances #-}
+{-# LANGUAGE TypeFamilies, StandaloneDeriving #-}
 
 module T1769 where
 

@@ -1,7 +1,6 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# LANGUAGE EmptyDataDecls, TypeFamilies, UndecidableInstances,
-             TypeOperators,
-             FlexibleInstances #-}
+             TypeOperators #-}
 module IndTypesPerfMerge where
 
 

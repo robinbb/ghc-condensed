@@ -1,4 +1,4 @@
-{-# OPTIONS -XFunctionalDependencies -XUndecidableInstances -XFlexibleInstances #-}
+{-# OPTIONS -XFunctionalDependencies -XUndecidableInstances #-}
 
 module T5684 where
 

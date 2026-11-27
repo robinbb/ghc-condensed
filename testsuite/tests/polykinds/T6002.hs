@@ -10,7 +10,7 @@ These are basically the constructs from Many,
 reimplemented in Haskell for our purposes. -}
 
 {-# LANGUAGE GADTs, StandaloneDeriving,
-             TypeFamilies, FlexibleInstances #-}
+             TypeFamilies #-}
 module TypeMachinery where
 
 import Data.Kind (Type)

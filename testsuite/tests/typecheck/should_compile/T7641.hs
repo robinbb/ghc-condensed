@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleInstances #-}
 
 module T7641 where
 

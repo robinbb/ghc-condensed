@@ -1,5 +1,5 @@
 {-# LANGUAGE GADTs, ConstraintKinds, QuantifiedConstraints #-}
-{-# LANGUAGE UndecidableInstances, FlexibleInstances #-}
+{-# LANGUAGE UndecidableInstances #-}
 {-# OPTIONS_GHC -fno-worker-wrapper #-}
 module Callee where
 

@@ -1,5 +1,5 @@
 {-# LANGUAGE PatternSynonyms, ViewPatterns, GADTs,
- StandaloneDeriving, FlexibleInstances #-}
+ StandaloneDeriving #-}
 module ShouldCompile where
 
 -- Testing that selectors work properly with prov and req thetas

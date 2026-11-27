@@ -91,7 +91,6 @@ common language
     BangPatterns
     DeriveGeneric
     DeriveLift
-    FlexibleInstances
     MagicHash
     MultiWayIf
     NamedFieldPuns

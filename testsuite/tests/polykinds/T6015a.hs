@@ -1,5 +1,5 @@
 {-# OPTIONS_GHC -fno-warn-redundant-constraints #-}
-{-# LANGUAGE FunctionalDependencies,  FlexibleInstances,
+{-# LANGUAGE FunctionalDependencies,
               UndecidableInstances, TypeOperators #-}
 
 module T6015a where

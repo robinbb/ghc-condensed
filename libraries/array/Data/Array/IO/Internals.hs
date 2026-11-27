@@ -1,6 +1,4 @@
-{-# LANGUAGE
-    FlexibleInstances
-  , RoleAnnotations
+{-# LANGUAGE RoleAnnotations
  #-}
 
 {-# OPTIONS_HADDOCK not-home #-}

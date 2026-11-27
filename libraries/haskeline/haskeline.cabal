@@ -74,8 +74,7 @@ Library
       , exceptions   == 0.10.*
     Default-Language: Haskell98
     Default-Extensions:
-                ForeignFunctionInterface, FlexibleInstances,
-                TypeSynonymInstances
+                ForeignFunctionInterface,
                 ExistentialQuantification
                 GeneralizedNewtypeDeriving
                 StandaloneDeriving

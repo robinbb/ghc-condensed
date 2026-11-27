@@ -1,5 +1,5 @@
 {-# LANGUAGE TypeFamilies, TemplateHaskell,
-             FlexibleInstances, UndecidableInstances #-}
+             UndecidableInstances #-}
 
 module T8953 where
 

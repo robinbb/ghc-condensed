@@ -1,5 +1,4 @@
-{-# LANGUAGE FlexibleInstances,
-              UndecidableInstances,
+{-# LANGUAGE UndecidableInstances,
               EmptyDataDecls, GHC2021 #-}
 
 {-# OPTIONS_GHC -Wall #-}

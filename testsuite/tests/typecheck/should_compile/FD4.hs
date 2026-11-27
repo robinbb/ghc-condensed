@@ -1,7 +1,6 @@
 {-# LANGUAGE
     FunctionalDependencies,
     UndecidableInstances,
-    FlexibleInstances,
     EmptyDataDecls #-}
 
 -- #1797

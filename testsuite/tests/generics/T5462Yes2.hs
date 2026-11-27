@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleInstances             #-}
 {-# LANGUAGE DeriveGeneric                 #-}
 {-# LANGUAGE DefaultSignatures             #-}
 {-# LANGUAGE StandaloneDeriving            #-}

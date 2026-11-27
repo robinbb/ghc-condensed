@@ -1,6 +1,5 @@
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE OverloadedRecordDot #-}
-{-# LANGUAGE FlexibleInstances #-}
 module Main where
 
 import Language.Haskell.TH

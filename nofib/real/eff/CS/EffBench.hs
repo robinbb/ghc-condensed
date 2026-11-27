@@ -1,5 +1,4 @@
-{-# LANGUAGE RankNTypes, BangPatterns, ScopedTypeVariables,
-  FlexibleInstances #-}
+{-# LANGUAGE RankNTypes, BangPatterns, ScopedTypeVariables #-}
 
 {-# OPTIONS -fexpose-all-unfoldings #-}
 

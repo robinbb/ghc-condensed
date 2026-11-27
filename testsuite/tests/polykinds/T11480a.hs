@@ -1,7 +1,7 @@
 {-# language TypeFamilies,
   NoImplicitPrelude,
   GADTs,
-  ConstraintKinds, FlexibleInstances, UndecidableInstances,
+  ConstraintKinds, UndecidableInstances,
   FunctionalDependencies, UndecidableSuperClasses #-}
 
 module T11480a where

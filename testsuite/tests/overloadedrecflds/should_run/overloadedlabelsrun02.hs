@@ -2,7 +2,6 @@
 -- term representation using de Bruijn indices
 
 {-# LANGUAGE OverloadedLabels
-           , FlexibleInstances
            , GADTs
            , StandaloneDeriving
            , TypeOperators

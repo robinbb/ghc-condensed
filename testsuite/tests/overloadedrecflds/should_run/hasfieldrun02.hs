@@ -1,6 +1,5 @@
 {-# LANGUAGE OverloadedLabels,
              ExistentialQuantification,
-             FlexibleInstances,
              TypeApplications #-}
 
 import GHC.OverloadedLabels

@@ -2,7 +2,6 @@
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# OPTIONS_GHC -fobject-code #-}
 
 module Random.Lehmer64Mut (Gen, gen, GenState, mkGenState) where

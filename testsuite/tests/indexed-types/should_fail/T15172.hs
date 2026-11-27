@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, ConstraintKinds, FlexibleInstances #-}
+{-# LANGUAGE TypeFamilies, ConstraintKinds #-}
 module ShouldFail where
 
 import GHC.Exts( Constraint )

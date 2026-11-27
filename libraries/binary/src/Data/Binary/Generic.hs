@@ -1,5 +1,5 @@
-{-# LANGUAGE BangPatterns, CPP, FlexibleInstances,
-    TypeOperators, TypeSynonymInstances #-}
+{-# LANGUAGE BangPatterns, CPP,
+    TypeOperators #-}
 {-# LANGUAGE Safe #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 

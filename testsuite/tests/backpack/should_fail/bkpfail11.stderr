@@ -14,6 +14,6 @@ bkpfail11.out/sig/sig-HyoWTHt34SDIRGEX0vZ8iN/../A.hi:1:1: error: [GHC-39999]
     • No instance for ‘GHC.Internal.Show.Show X’
         arising from attempting to show that
         instance [safe] GHC.Internal.Show.Show T
-          -- Defined at bkpfail11.bkp:5:18
+          -- Defined at bkpfail11.bkp:4:18
         is provided by ‘mod:A’
     • While checking that ‘mod:A’ implements signature ‘A’ in ‘sig[A=mod:A]’.

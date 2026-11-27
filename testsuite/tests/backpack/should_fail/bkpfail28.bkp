@@ -1,5 +1,4 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# LANGUAGE FlexibleInstances #-}
 -- This doesn't work: GHC MUST pick the wrong one!
 unit p where
     signature A where

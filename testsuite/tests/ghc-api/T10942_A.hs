@@ -9,7 +9,6 @@ A normal comment, to check if we can still pick up the CPP directive after it.
 -- * haddock
 -- | haddock
 -- $ haddock
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE CPP #-}
 module T10942 where
 

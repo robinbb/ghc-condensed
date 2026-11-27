@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedLabels, TransformListComp, MonadComprehensions, MagicHash #-}
-{-# LANGUAGE FlexibleInstances #-}
 
 module T25065a where
 import GHC.OverloadedLabels (IsLabel (..))

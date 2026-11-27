@@ -4,7 +4,7 @@
              RoleAnnotations, CPP, TypeOperators,
              NegativeLiterals,
              TypeApplications, GADTs,
-             FlexibleInstances, UndecidableInstances, UnboxedSums,
+             UndecidableInstances, UnboxedSums,
              BangPatterns, UnliftedFFITypes #-}
 -- NegativeLiterals: see Note [Fixity of (->)]
 

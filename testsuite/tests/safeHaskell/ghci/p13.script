@@ -2,7 +2,6 @@
 -- Test restricted functionality: Overlapping
 :unset +s
 :set -XSafe
-:set -XFlexibleInstances
 
 :l P13_A
 

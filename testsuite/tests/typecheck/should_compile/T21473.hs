@@ -1,5 +1,5 @@
 {-# LANGUAGE ConstraintKinds, TypeOperators, GADTs #-}
-{-# LANGUAGE TypeFamilies, FlexibleInstances #-}
+{-# LANGUAGE TypeFamilies #-}
 module Reproducer where
 
 import Data.Kind (Type, Constraint)

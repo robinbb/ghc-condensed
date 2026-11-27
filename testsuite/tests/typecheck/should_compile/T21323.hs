@@ -1,5 +1,4 @@
 {-# Language ConstraintKinds          #-}
-{-# Language FlexibleInstances        #-}
 {-# Language GADTs                    #-}
 {-# Language ImpredicativeTypes       #-}
 {-# Language QuantifiedConstraints    #-}

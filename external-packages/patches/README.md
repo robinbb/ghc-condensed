@@ -28,8 +28,12 @@ run it after each removal.
 
 - `alex.patch`: drops the datatype context of `Data.Ranged.RangedSet.RSet`
   (`newtype DiscreteOrdered v => RSet v`), which this compiler rejects. A
-  datatype context only adds a requirement at construction sites, so
-  nothing else changes. alex is a build tool of half the corpus.
+  datatype context only adds a requirement at construction sites, so nothing
+  else changes. alex is a build tool of half the corpus. A later hunk gives
+  the alex executable `build-tool-depends: happy:happy`, so that cabal
+  generates its parser with the corpus's patched happy rather than the one
+  on the PATH, whose output names TypeSynonymInstances and FlexibleInstances
+  in a pragma this compiler rejects.
 - `crypton-x509.patch`: the same for `Data.X509.Signed.Signed` and
   `SignedExact`.
 - `regex-tdfa.patch`, `lifted-base.patch`, `ShellCheck.patch`,
@@ -48,6 +52,12 @@ run it after each removal.
   that block alone; it now sits one column short of the inner block, which
   keeps that reading. `purescript-happy-lib.patch` is the same change for
   PureScript's private happy-lib 2.0.2.
+- `happy-lib.patch` and `purescript-happy-lib.patch`, second hunk:
+  `Happy.Backend.LALR` no longer injects `TypeSynonymInstances` and
+  `FlexibleInstances` into the `LANGUAGE` pragma of the parsers happy
+  generates, since this compiler rejects the names; without it every parser
+  built from a `.y` file at build time (haskell-src, language-javascript,
+  PureScript's own) would fail to compile.
 - `wizards.patch`: one `OVERLAPPING` pragma, on the `f :<: (f :+: g)`
   instance of `System.Console.Wizard.Internal`. The cabal file enabled
   OverlappingInstances for the package; this is the only instance that
@@ -108,8 +118,9 @@ run it after each removal.
   `TypeInType`, `DeriveDataTypeable`, `RankNTypes`, `ParallelListComp`,
   `ScopedTypeVariables`, `NPlusKPatterns`, `NondecreasingIndentation`,
   `DisambiguateRecordFields`, `ExplicitNamespaces`, `BinaryLiterals`,
-  `Arrows`, `LambdaCase` and `MonomorphismRestriction`) to `Nothing`, and
-  drops those constructors, `CUSKs`, `StarIsType`, `DeepSubsumption`,
+  `Arrows`, `LambdaCase`, `MonomorphismRestriction`, `FlexibleContexts`,
+  `FlexibleInstances` and `TypeSynonymInstances`) to `Nothing`, and drops
+  those constructors, `CUSKs`, `StarIsType`, `DeepSubsumption`,
   `NullaryTypeClasses`, `AutoDeriveTypeable`, `ApplicativeDo`,
   `QualifiedDo`, `StandaloneKindSignatures`, `HexFloatLiterals`,
   `NumDecimals`, `NumericUnderscores`, `MultilineStrings`,
@@ -239,18 +250,22 @@ run it after each removal.
   criterion and then git-annex, once reachable, needed rounds of their own;
   PureScript's 131 packages built unchanged.
 - `persistent.patch`: `Database.Persist.TH.Internal` no longer lists
-  `MultiParamTypeClasses` or `DataKinds` among the extensions its
-  Template Haskell code requires, since template-haskell lost those
-  constructors with this compiler (and both are always on). Blocks the
-  yesod family, hledger-web, persistent-sqlite and git-annex. The same
-  patch declares the backend parameter of
-  `Database.Persist.Class.PersistStore.PersistCore`, and so of its
-  associated data family `BackendKey`, at kind `Type`, and likewise the
-  phantom backend parameter of
+  `MultiParamTypeClasses`, `DataKinds` or `FlexibleInstances` among the
+  extensions its Template Haskell code requires, nor `FlexibleInstances` for
+  its JSON instances, since template-haskell lost those constructors with
+  this compiler (and all three are always on). Blocks the yesod family,
+  hledger-web, persistent-sqlite and git-annex. The same patch declares the
+  backend parameter of `Database.Persist.Class.PersistStore.PersistCore`,
+  and so of its associated data family `BackendKey`, at kind `Type`, and
+  likewise the phantom backend parameter of
   `Database.Persist.Compatible.Types.Compatible`. The thirteen instances
   derived via `BackendKey b` in the latter module constrain `b` with
   `BackendCompatible`, a class at kind `Type`, and the via type is
   kind-checked first.
+- `optics-th.patch`: `Optics.TH.Internal.Utils` no longer lists
+  `FlexibleInstances` among the extensions its Template Haskell code checks
+  for `LabelOptic` instances and field optics, since template-haskell lost
+  the constructor with this compiler. Blocks optics.
 - `vector.patch`: `Data.Vector.Storable.Mutable.MVector` declares its
   state parameter at kind `Type`. The parameter is phantom (a storable
   vector holds a `ForeignPtr`), so with kinds always generalised it

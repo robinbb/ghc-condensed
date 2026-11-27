@@ -1,5 +1,5 @@
 {-# LANGUAGE FunctionalDependencies,
-             UndecidableInstances, FlexibleInstances #-}
+             UndecidableInstances #-}
 
 module T10109 where
 

@@ -1,6 +1,6 @@
 {-# OPTIONS_GHC -fno-warn-redundant-constraints #-}
 {-# LANGUAGE FunctionalDependencies,
-             FlexibleInstances, UndecidableInstances #-}
+             UndecidableInstances #-}
 
 -- Example of improvement, due to George Russel
 

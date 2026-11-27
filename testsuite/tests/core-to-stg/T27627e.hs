@@ -1,4 +1,4 @@
-{-# LANGUAGE QuantifiedConstraints, UndecidableInstances, FlexibleInstances,
+{-# LANGUAGE QuantifiedConstraints, UndecidableInstances,
              UndecidableSuperClasses #-}
 -- T27627b's class shape, with a method and a recursive instance.
 module Main where

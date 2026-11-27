@@ -4,7 +4,6 @@
 {-# LANGUAGE KindSignatures #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE UndecidableInstances #-} -- Used for instance (MatchPatCount a) => MultiFileRule a where
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE TypeOperators #-}

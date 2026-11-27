@@ -68,8 +68,7 @@ showing how an overloaded label can be used as a record selector:
 
 ::
 
-    {-# LANGUAGE FunctionalDependencies, FlexibleInstances,
-                 OverloadedLabels #-}
+    {-# LANGUAGE FunctionalDependencies, OverloadedLabels #-}
 
     import GHC.OverloadedLabels (IsLabel(..))
     import GHC.TypeLits (Symbol)

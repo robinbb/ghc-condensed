@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleInstances          #-}
 
 module PolyKinds03 where
 

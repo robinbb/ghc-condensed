@@ -3,7 +3,6 @@
   , CPP
   , MagicHash
   , UnboxedTuples
-  , FlexibleInstances
   , UnliftedFFITypes
   , RoleAnnotations
  #-}

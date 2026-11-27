@@ -1,5 +1,4 @@
-{-# LANGUAGE FlexibleInstances,
-             TypeFamilies, AllowAmbiguousTypes #-}
+{-# LANGUAGE TypeFamilies, AllowAmbiguousTypes #-}
 
 module InstanceGivenOverlap where
 

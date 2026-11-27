@@ -1,5 +1,4 @@
 {-# LANGUAGE AllowAmbiguousTypes     #-}
-{-# LANGUAGE FlexibleInstances       #-}
 {-# LANGUAGE GADTs                   #-}
 {-# LANGUAGE TypeFamilies            #-}
 {-# LANGUAGE ConstraintKinds         #-}

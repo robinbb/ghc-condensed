@@ -1,6 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# LANGUAGE
-  FlexibleInstances,
   UndecidableInstances #-}
 
 module T19977b where

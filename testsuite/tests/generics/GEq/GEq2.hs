@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeOperators, DefaultSignatures, FlexibleInstances, DeriveGeneric #-}
+{-# LANGUAGE TypeOperators, DefaultSignatures, DeriveGeneric #-}
 
 module Main where
 

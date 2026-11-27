@@ -495,10 +495,13 @@ packages:
   note: no tag for 2.2 in https://github.com/haskell/happy.git
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: two do blocks that began
-    at the indentation of their enclosing block are indented further, as the
-    Haskell 2010 layout rule requires; the package is Haskell 98, whose
-    NondecreasingIndentation this compiler no longer has (patches/happy-lib.patch;
+    deliberate exception to the no-modification rule: two do blocks that
+    began at the indentation of their enclosing block are indented further,
+    as the Haskell 2010 layout rule requires; the package is Haskell 98,
+    whose NondecreasingIndentation this compiler no longer has. Later hunk:
+    Happy.Backend.LALR no longer injects TypeSynonymInstances and
+    FlexibleInstances into the LANGUAGE pragma of the parsers it generates,
+    since this compiler rejects the names (patches/happy-lib.patch;
     PureScript's 2.0.2 copy takes patches/purescript-happy-lib.patch)
 - name: hashable
   version: 1.5.1.0
@@ -558,7 +561,8 @@ packages:
     QualifiedDo, ExplicitNamespaces, StandaloneKindSignatures,
     BinaryLiterals, HexFloatLiterals, NumDecimals, NumericUnderscores,
     MultilineStrings, Arrows, LambdaCase, TraditionalRecordSyntax,
-    MonomorphismRestriction and the deprecated aliases) to or from
+    MonomorphismRestriction, FlexibleContexts, FlexibleInstances,
+    TypeSynonymInstances and the deprecated aliases) to or from
     template-haskell, whose Extension type lost those constructors, and
     Language.Haskell.Meta.Syntax.Translate builds a DoE without the module
     qualifier field that template-haskell dropped with QualifiedDo
@@ -1884,11 +1888,15 @@ packages:
     tag: v3.5.4.2
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: drops the datatype context
-    of Data.Ranged.RangedSet.RSet, which this compiler no longer accepts, and
-    indents Main's output block, which began at the indentation of its
-    enclosing do block, as the Haskell 2010 layout rule requires now that
-    NondecreasingIndentation is gone (patches/alex.patch)
+    deliberate exception to the no-modification rule: drops the datatype
+    context of Data.Ranged.RangedSet.RSet, which this compiler no longer
+    accepts, and indents Main's output block, which began at the indentation
+    of its enclosing do block, as the Haskell 2010 layout rule requires now
+    that NondecreasingIndentation is gone. Later hunk: the cabal file names
+    happy as the build tool of the alex executable, so that cabal generates
+    its parser with the corpus's happy, whose output carries no pragma this
+    compiler rejects, rather than with the one on the PATH
+    (patches/alex.patch)
 - name: ansi-wl-pprint
   version: 1.1.1
   tier: 2
@@ -4156,6 +4164,12 @@ packages:
     git: https://github.com/well-typed/optics.git
     tag: optics-core-0.4.2
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule:
+    Optics.TH.Internal.Utils no longer lists FlexibleInstances among the
+    extensions that LabelOptic instances and field optics require, since
+    template-haskell lost the constructor with this compiler
+    (patches/optics-th.patch)
 - name: optional-args
   version: 1.0.2
   tier: 2
@@ -4326,9 +4340,10 @@ packages:
   tests: true
   patched: >-
     deliberate exception to the no-modification rule:
-    Database.Persist.TH.Internal no longer lists MultiParamTypeClasses or
-    DataKinds among the extensions it requires, since template-haskell lost
-    those constructors with this compiler;
+    Database.Persist.TH.Internal no longer lists MultiParamTypeClasses,
+    DataKinds or FlexibleInstances among the extensions it requires, and its
+    JSON instances no longer require FlexibleInstances, since
+    template-haskell lost those constructors with this compiler;
     Database.Persist.Class.PersistStore.PersistCore and
     Database.Persist.Compatible.Types.Compatible declare their backend
     parameter at kind Type, which Compatible's standalone-derived instances

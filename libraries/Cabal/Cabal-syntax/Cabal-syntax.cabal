@@ -211,7 +211,6 @@ library
     DeriveGeneric
     DeriveTraversable
     ExistentialQuantification
-    FlexibleInstances
     GeneralizedNewtypeDeriving
     ImplicitParams
     OverloadedStrings
@@ -221,5 +220,4 @@ library
     Trustworthy
     TypeFamilies
     TypeOperators
-    TypeSynonymInstances
     UndecidableInstances

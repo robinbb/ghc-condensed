@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleInstances #-}
 
 -- !!! prelude class name in an instance-tycon position
 --

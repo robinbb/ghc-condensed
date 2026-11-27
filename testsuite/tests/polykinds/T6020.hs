@@ -1,4 +1,4 @@
-{-# LANGUAGE FunctionalDependencies, FlexibleInstances,
+{-# LANGUAGE FunctionalDependencies,
              UndecidableInstances,
              ConstraintKinds #-}
 

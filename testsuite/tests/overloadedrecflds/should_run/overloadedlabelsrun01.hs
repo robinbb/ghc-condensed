@@ -1,7 +1,6 @@
 -- Basic tests of overloaded labels
 
 {-# LANGUAGE OverloadedLabels
-           , FlexibleInstances
   #-}
 
 import GHC.OverloadedLabels

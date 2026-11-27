@@ -2,8 +2,7 @@
 -- This was accepted due to a bug in GHC
 
 {-# LANGUAGE FunctionalDependencies,
-             UndecidableInstances,
-             FlexibleInstances #-}
+             UndecidableInstances #-}
 
 module Foo where
 

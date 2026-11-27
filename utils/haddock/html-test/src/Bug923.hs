@@ -1,5 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# LANGUAGE FlexibleInstances, GADTs #-}
+{-# LANGUAGE GADTs #-}
 module Bug923 where
 
 import Data.Kind (Type)
