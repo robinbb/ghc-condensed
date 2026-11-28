@@ -237,9 +237,8 @@ run it after each removal.
   ByteString`; typst's regex match at `(Text, Text, Text, [Text])`; x509's
   and crypton-x509's `nints :: [Word8]`; wizards' initial state annotated
   `PureState`. The patches of bitvec, half, streaming-commons and tagsoup
-  apply to PureScript's same-version copies too; PureScript's cryptonite
-  copy, an sdist whose layout differs from the corpus checkout, gets the
-  same hunks through `purescript-cryptonite.patch`. In tier 2 they broke 29
+  apply to PureScript's same-version copies too, cryptonite's among them.
+  In tier 2 they broke 29
   builds and two test suites and blocked 80 more of its 340 packages on the
   first run, ten builds and a test suite on the second, four builds and the
   same test suite on the third, four builds and crypton's test suite on the
@@ -379,15 +378,11 @@ run it after each removal.
   `Type`, for the reason given under `aeson.patch`; `valErr` in the same
   module quantifies the `Typeable` argument of its `Tagged` at kind
   `Type`, which `typeOf` needs. Blocks git-annex.
-- `purescript-aeson.patch`, `purescript-cryptonite.patch`: PureScript's
-  private copies of aeson (2.2.5.1) and cryptonite (0.30, crypton's
-  ancestor) differ in version from the corpus, so `aeson.patch` and
-  `crypton.patch` do not apply to them; these two carry the same kind pins
-  against the copies' paths under `projects/purescript/vendored/`. `add.rb
-  --fetch` applies them like any other patch, since their paths are relative
-  to the repository root. `purescript-cryptonite.patch` also carries the
-  type annotations that `cryptonite.patch` adds for the removal of the
-  monomorphism restriction.
+- `purescript-aeson.patch`: PureScript's private copy of aeson (2.2.5.1)
+  differs in version from the corpus, so `aeson.patch` does not apply to
+  it; this one carries the same kind pins against the copy's path under
+  `projects/purescript/vendored/`. `add.rb --fetch` applies it like any
+  other patch, since its paths are relative to the repository root.
 - `servant.patch`: the kind-indexed closed family `Arity'` in
   `Servant.API.TypeErrors` gets a standalone kind signature, for the
   reason given under `barbies.patch`. Blocks servant-server,
@@ -446,9 +441,8 @@ run it after each removal.
   `StarT` for the kind `*` in the quoted type it compares against;
   `StarIsType` is off with this compiler.
 - `invariant.patch`: `test/THSpec.hs` writes `Type` for `*` in three kind
-  signatures; `StarIsType` is off with this compiler.
-  `purescript-invariant.patch` is the same hunk for PureScript's private
-  copy of invariant 0.6.5.
+  signatures; `StarIsType` is off with this compiler. `add.rb --fetch`
+  applies it to PureScript's private copy of the same version as well.
 - `microlens-th.patch`: `test/T917.hs` writes `Type` for `*` in five kind
   annotations and `test/templates.hs` in one; `StarIsType` is off with this
   compiler.
@@ -468,8 +462,8 @@ run it after each removal.
   refused for overlap.
 - `cryptonite.patch`: as `crypton.patch`, `Crypto.Cipher.Types.Block.IV`
   declares its phantom cipher parameter at kind `Type`. Only the x509 test
-  suite needs cryptonite; PureScript's private copy already had the change
-  from `purescript-cryptonite.patch`.
+  suite needs cryptonite; `add.rb --fetch` applies the patch to PureScript's
+  private copy of the same version as well.
 - `safecopy.patch`: `Data.SafeCopy.Instances` fixes the `SafeCopy (Fixed a)`
   instance and the `typeName` helpers at kind `Type`; `Fixed` is
   kind-polymorphic in base, and `typeOf1` wants a parameter of kind `Type`.

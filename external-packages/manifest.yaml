@@ -6619,11 +6619,12 @@ packages:
     accepts any happy, so one copy serves both
   constraints: any.happy ==2.0.2
   patched: >-
-    deliberate exception to the no-modification rule, for three private copies
-    whose versions differ from the corpus: aeson-2.2.5.1 takes the kinds of aeson.patch,
-    cryptonite-0.30 the IV kind of crypton.patch and optparse-applicative-0.18.1.0
-    the combinator-form example of optparse-applicative.patch (patches/purescript-aeson.patch,
-    patches/purescript-cryptonite.patch, patches/purescript-optparse-applicative.patch)
+    deliberate exception to the no-modification rule, for two private copies
+    whose versions differ from the corpus: aeson-2.2.5.1 takes the kinds of aeson.patch
+    and optparse-applicative-0.18.1.0 the combinator-form example of
+    optparse-applicative.patch (patches/purescript-aeson.patch,
+    patches/purescript-optparse-applicative.patch); cryptonite-0.30 is the corpus
+    version and takes cryptonite.patch like any same-version copy
 - name: SafeSemaphore
   version: 0.10.1
   tier: 3
