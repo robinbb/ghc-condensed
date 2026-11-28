@@ -38,31 +38,22 @@ library
   exposed-modules:
     Distribution.Simple.SetupHooks
 
-  other-extensions:
+  other-extensions: 
     BangPatterns
     CPP
     DefaultSignatures
-    DeriveDataTypeable
     DeriveFoldable
     DeriveFunctor
     DeriveGeneric
     DeriveTraversable
     ExistentialQuantification
-    FlexibleContexts
-    FlexibleInstances
     GeneralizedNewtypeDeriving
     ImplicitParams
-    KindSignatures
-    LambdaCase
-    NondecreasingIndentation
     OverloadedStrings
     PatternSynonyms
-    RankNTypes
     RecordWildCards
-    ScopedTypeVariables
     StandaloneDeriving
     Trustworthy
     TypeFamilies
     TypeOperators
-    TypeSynonymInstances
     UndecidableInstances

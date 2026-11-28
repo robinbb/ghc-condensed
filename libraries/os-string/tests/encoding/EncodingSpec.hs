@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE ViewPatterns #-}
 {-# LANGUAGE TypeApplications #-}
 
@@ -37,7 +36,9 @@ tests =
       in (BS8.fromShort <$> encoded) === Right ba)
   , ("utf16 doesn't handle invalid surrogate pairs",
      property $
-      let str = [toEnum 55296, toEnum 55297]
+      -- annotated: without the monomorphism restriction the list would
+      -- generalise over Enum and `show (head str)` be ambiguous
+      let str = [toEnum 55296, toEnum 55297] :: String
           encoded = encodeWithTE utf16le str
           decoded = decodeWithTE utf16le =<< encoded
 #if __GLASGOW_HASKELL__ >= 912
@@ -51,7 +52,9 @@ tests =
 #endif
   , ("ucs2 handles invalid surrogate pairs",
      property $
-      let str = [toEnum 55296, toEnum 55297]
+      -- annotated: without the monomorphism restriction the list would
+      -- generalise over Enum and `show (head str)` be ambiguous
+      let str = [toEnum 55296, toEnum 55297] :: String
           encoded = encodeWithTE ucs2le str
           decoded = decodeWithTE ucs2le =<< encoded
       in decoded === Right str)
@@ -71,7 +74,7 @@ tests =
 
   , ("utf-8 roundtrip encode cannot deal with some surrogates",
      property $
-      let str = [toEnum 0xDFF0, toEnum 0xDFF2]
+      let str = [toEnum 0xDFF0, toEnum 0xDFF2] :: String
           encoded = encodeWithTE (mkUTF8 RoundtripFailure) str
           decoded = decodeWithTE (mkUTF8 RoundtripFailure) =<< encoded
 #if __GLASGOW_HASKELL__ >= 912

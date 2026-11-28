@@ -1,4 +1,4 @@
-{-# LANGUAGE RankNTypes, BangPatterns, ScopedTypeVariables #-}
+{-# LANGUAGE BangPatterns #-}
 
 {-# OPTIONS -fexpose-all-unfoldings #-}
 

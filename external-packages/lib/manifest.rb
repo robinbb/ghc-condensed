@@ -10,16 +10,26 @@
 #               external-packages/
 #     tier:     1, 2 or 3
 #     role:     root (chosen for coverage) or dep (pulled in by a root)
-#     tests:    whether its test suites are run
+#     tests:    whether its test suites are run; `build` enables them for
+#               the build without running them (optional)
+#     benchmarks: whether its benchmarks are built (never run) (optional)
 #     flags:    cabal flags for the package, e.g. "+os-string" (optional)
 #     constraints: extra solver constraints for the package's project,
 #               e.g. "any.happy ==2.0.2" (optional)
-#     env:      environment variables for its test run, e.g. {CI: 'true'}
-#               (optional)
+#     env:      environment variables for its test run, e.g. {CI: 'true'};
+#               values may use the placeholders of test_exec (optional)
 #     test_runs: argument strings for the test executable, one cabal test
 #               run each, when a subset of its tests is wanted (optional)
-#     source:   { git: URL, tag: TAG }, { git: URL, commit: SHA } or
-#               { sdist: NAME-VERSION }
+#     test_exec: { exe: NAME, args: [...], cwd: DIR } when the package's
+#               tests are run by one of its executables rather than a
+#               test suite (cabal-testsuite); args and env values may use
+#               {ghc}, {ghc-pkg}, {builddir}, {pkgbuilddir}, {jobs} and
+#               {bin:PKG:exe:NAME}; see check.rb (optional)
+#     source:   { git: URL, tag: TAG }, { git: URL, commit: SHA },
+#               { sdist: NAME-VERSION }, or { tree: DIR } for a package of
+#               this repository (DIR relative to its root), linked at its
+#               path by intree.rb; with wrapper: true as well the entry is
+#               a wrapper package around the library at DIR (see intree.rb)
 #     project:  name of the standalone project the package belongs to
 #               (optional). Such packages live under projects/NAME/ and
 #               are solved and built in their own cabal project, with the

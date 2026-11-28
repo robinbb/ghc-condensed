@@ -31,7 +31,9 @@ readPackageDescriptionCache amount = do
         putStrLn (cacheFilePath ++ " missing, aborting")
         exitFailure
   let str = LC8.unpack (GZip.decompress bs)
-      pds = take amount (read str)
+      -- annotated: without the monomorphism restriction `pds` generalises
+      -- over Read and `show pds` is ambiguous
+      pds = take amount (read str) :: [PackageDescription]
   -- PackageDescription doesn't implement NFData, let's force with the following line
   (length (show pds)) `seq` putStrLn "done reading the cache file"
   return pds

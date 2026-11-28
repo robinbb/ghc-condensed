@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase #-}
 
 module Distribution.Client.Nix
   ( findNixExpr

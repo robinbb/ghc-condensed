@@ -10,9 +10,10 @@ import Distribution.Simple.Utils
 import Distribution.Types.LocalBuildInfo
 import Distribution.Types.ModuleRenaming
 import Distribution.Types.UnqualComponentName
-import Distribution.Utils.Path (getSymbolicPath)
+import Distribution.Utils.Path (getSymbolicPath, makeSymbolicPath)
 import Distribution.Verbosity
 
+import Data.List (intercalate)
 import System.Directory
 import System.FilePath
 
@@ -31,7 +32,7 @@ generateScriptEnvModule lbi verbosity = do
     createDirectoryIfMissing True moduledir
     rewriteFileEx verbosity (moduledir </> "ScriptEnv0.hs") $ unlines
       [ "{-# LANGUAGE OverloadedStrings #-}"
-      , "{-# LANGUAGE FlexibleInstances #-}"
+      , ""
       , "{-# OPTIONS_GHC -Wno-orphans   #-}"
       , "module Test.Cabal.ScriptEnv0 where"
       , ""
@@ -45,7 +46,11 @@ generateScriptEnvModule lbi verbosity = do
       , "import Distribution.Utils.Path"
       , ""
       , "lbiPackageDbStack :: PackageDBStackCWD"
-      , "lbiPackageDbStack = " ++ show lbiPackageDbStack
+      -- Rendered by hand: in the in-tree Cabal (3.16) `show` of a specific
+      -- database names the SymbolicPath constructor, which is not exported;
+      -- a string literal reaches makeSymbolicPath through the IsString
+      -- instance below.
+      , "lbiPackageDbStack = [" ++ intercalate ", " (map showPackageDB lbiPackageDbStack) ++ "]"
       , ""
       , "lbiPlatform :: Platform"
       , "lbiPlatform = " ++ show (hostPlatform lbi)
@@ -68,13 +73,19 @@ generateScriptEnvModule lbi verbosity = do
   where
     moduledir = libAutogenDir </> "Test" </> "Cabal"
     -- fixme: use component-specific folder
-    libAutogenDir = autogenPackageModulesDir lbi
+    libAutogenDir = getSymbolicPath (autogenPackageModulesDir lbi)
+
+showPackageDB :: PackageDB -> String
+showPackageDB (SpecificPackageDB path) = "SpecificPackageDB " ++ show (getSymbolicPath path)
+showPackageDB db = show db
 
 -- | Convert package database into absolute path, so that
 -- if we change working directories in a subprocess we get the correct database.
 canonicalizePackageDB :: PackageDB -> IO PackageDB
+-- The in-tree Cabal (3.16) keeps a symbolic path here, where 3.12 had a
+-- FilePath.
 canonicalizePackageDB (SpecificPackageDB path)
-    = SpecificPackageDB `fmap` canonicalizePath path
+    = fmap (SpecificPackageDB . makeSymbolicPath) (canonicalizePath (getSymbolicPath path))
 canonicalizePackageDB x = return x
 
 -- | Compute the set of @-package-id@ flags which would be passed when

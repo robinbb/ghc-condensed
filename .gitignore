@@ -280,4 +280,12 @@ dist-newstyle/
 # are tracked, their clones and vendored sdists are not.
 !/external-packages/projects/
 /external-packages/projects/*/*/
+# The libtests wrapper packages (a cabal file and symbolic links, written
+# by intree.rb) are committed; the vendored copies are not.
+!/external-packages/projects/libtests/*/
+/external-packages/projects/libtests/vendored/
 /external-packages/projects/*/.ghc.environment*
+# Written into the tree by test runs of the corpus harnesses: hpc-bin's
+# markup tests (libtests) and cabal-install's haddock-project test (cabal).
+/utils/hpc/test/Markup/input/Recip/*.html
+/libraries/Cabal/cabal-install/tests/IntegrationTests2/haddock-project/dependencies/store/

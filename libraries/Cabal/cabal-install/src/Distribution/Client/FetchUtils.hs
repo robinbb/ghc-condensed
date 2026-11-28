@@ -3,7 +3,6 @@
 {-# LANGUAGE RecordWildCards #-}
 -----------------------------------------------------------------------------
 -----------------------------------------------------------------------------
-{-# LANGUAGE ScopedTypeVariables #-}
 
 -- |
 -- Module      :  Distribution.Client.FetchUtils

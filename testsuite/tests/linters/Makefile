@@ -77,6 +77,7 @@ whitespace:
 				libraries/unix\
 				libraries/xhtml\
 				nofib\
+				external-packages/projects\
 			--ignore-files\
 				libraries/base/GHC/IO/Encoding/CodePage/Table.hs\
 				libraries/base/Control/Concurrent/QSem.hs\

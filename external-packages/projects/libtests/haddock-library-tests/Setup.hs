@@ -1,0 +1,1 @@
+../../../../utils/haddock/haddock-library/Setup.hs

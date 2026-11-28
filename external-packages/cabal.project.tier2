@@ -89,6 +89,7 @@ packages:
   free
   generic-data
   generic-deriving
+  generic-random
   generically
   generics-sop/generics-sop
   generics-sop/sop-core
@@ -96,6 +97,7 @@ packages:
   gitrev
   glob
   gridtables
+  hackage-security/hackage-security
   hakyll
   half
   happstack-static-routing
@@ -343,6 +345,7 @@ packages:
   vendored/data-clist
   vendored/data-default-class
   vendored/digest
+  vendored/directory-ospath-streaming
   vendored/dlist
   vendored/easy-file
   vendored/encoding
@@ -438,10 +441,13 @@ packages:
   vendored/swagger2
   vendored/syb-with-class
   vendored/tagged
+  vendored/tar
   vendored/tasty
+  vendored/tasty-bench
   vendored/tasty-hunit
   vendored/tasty-quickcheck
   vendored/tasty-smallcheck
+  vendored/test-framework
   vendored/text-ansi
   vendored/text-builder-linear
   vendored/text-conversions
@@ -452,6 +458,7 @@ packages:
   vendored/turtle
   vendored/typed-process
   vendored/uglymemo
+  vendored/universe-base
   vendored/unliftio
   vendored/unliftio-core
   vendored/userid
@@ -494,6 +501,7 @@ packages:
   yaml/yaml
   yamlet
   yamlet/yamlet-aeson
+  zinza
   zip-archive
   zlib/zlib
 

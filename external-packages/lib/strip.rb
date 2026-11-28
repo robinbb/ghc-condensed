@@ -50,9 +50,15 @@ module Strip
 
   module_function
 
-  # Parser test fixtures: Haskell sources a package reads as data, which its
-  # golden tests expect verbatim. The strip leaves them alone.
-  FIXTURES = %w[haskell-src-exts/tests/examples/].freeze
+  # Parser test fixtures: Haskell sources and cabal files a package reads
+  # as data, which its golden tests expect verbatim. The strip leaves them
+  # alone.
+  # cabal-install's init tests hold Haskell sources as string literals, and
+  # the strip does not see strings: the one real pragma of the module that
+  # named a removed extension was dropped by hand.
+  FIXTURES = %w[haskell-src-exts/tests/examples/ Cabal-tests/tests/ParserTests/
+                cabal-testsuite/PackageTests/Check/
+                cabal-install/tests/UnitTests/Distribution/Client/Init/NonInteractive.hs].freeze
 
   # Rewrites every source and cabal file under dir. Returns the changed paths.
   def tree(dir, names = REMOVED, renamed = RENAMED)

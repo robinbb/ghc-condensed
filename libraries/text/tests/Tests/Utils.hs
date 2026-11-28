@@ -1,6 +1,5 @@
 -- | Miscellaneous testing utilities
 --
-{-# LANGUAGE ScopedTypeVariables #-}
 module Tests.Utils
     (
       (=^=)

@@ -2,7 +2,6 @@
 {- cabal:
 build-depends: base >= 4.3 && <5
 -}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 import Prelude
 

@@ -59,7 +59,9 @@ esac
 # Create Input
 #
 set -x
-${HC} -O2 ${src}/../fasta/fasta-c.c -c -o ${output}/fasta-c.o
+FASTA_C=${src}/fasta-c.c
+[ -f "$FASTA_C" ] || FASTA_C=${src}/../fasta/fasta-c.c
+${HC} -O2 ${FASTA_C} -c -o ${output}/fasta-c.o
 ${HC} -O2 ${output}/fasta-c.o -o ${output}/fasta-c$EXE -no-hs-main
 ${output}/fasta-c${EXE} $MODE_ARGS | tr -d '\r' > ${output}/${INPUT_FILE}
 

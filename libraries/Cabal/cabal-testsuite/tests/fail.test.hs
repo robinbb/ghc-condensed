@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 import Test.Cabal.Prelude
 import Data.IORef
 import Control.Monad.IO.Class

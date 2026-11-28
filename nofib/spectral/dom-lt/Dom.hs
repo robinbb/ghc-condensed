@@ -1,4 +1,4 @@
-{-# LANGUAGE RankNTypes, BangPatterns, Strict #-}
+{-# LANGUAGE BangPatterns, Strict #-}
 
 {- |
   Module      :  Data.Graph.Dom

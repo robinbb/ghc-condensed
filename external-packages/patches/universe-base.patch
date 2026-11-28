@@ -1,0 +1,38 @@
+--- a/external-packages/vendored/universe-base/src/Data/Universe/Class.hs
++++ b/external-packages/vendored/universe-base/src/Data/Universe/Class.hs
+@@ -248,7 +248,8 @@ instance (Finite a, Ord a, Universe b) => Universe (a -> b) where
+   universe = map tableToFunction tables where
+     tables          = choices [universe | _ <- monoUniverse]
+     tableToFunction = (!) . fromList . zip monoUniverse
+-    monoUniverse    = universeF
++    -- annotated: without the monomorphism restriction it generalises
++    monoUniverse    = universeF :: [a]
+ 
+ instance Finite ()       where cardinality = 1
+ instance Finite Bool     where cardinality = 2
+@@ -333,7 +334,7 @@ instance (Ord a, Finite a, Finite b) => Finite (a -> b) where
+   universeF = map tableToFunction tables where
+     tables          = sequence [universeF | _ <- monoUniverse]
+     tableToFunction = (!) . fromList . zip monoUniverse
+-    monoUniverse    = universeF
++    monoUniverse    = universeF :: [a]
+   cardinality = liftM2 (^)
+     (retag (cardinality :: Tagged b Natural))
+     (retag (cardinality :: Tagged a Natural))
+@@ -400,14 +401,14 @@ instance (Ord k, Finite k, Universe v) => Universe (Map.Map k v) where
+   universe = map tableToFunction tables where
+     tables          = choices [universe | _ <- monoUniverse]
+     tableToFunction = fromList' . zip monoUniverse
+-    monoUniverse    = universeF
++    monoUniverse    = universeF :: [k]
+     fromList' xs = fromList [ (k,v) | (k, Just v) <- xs ]
+ 
+ instance (Ord k, Finite k, Finite v) => Finite (Map.Map k v) where
+   universeF = map tableToFunction tables where
+     tables          = sequence [universeF | _ <- monoUniverse]
+     tableToFunction = fromList' . zip monoUniverse
+-    monoUniverse    = universeF
++    monoUniverse    = universeF :: [k]
+     fromList' xs = fromList [ (k,v) | (k, Just v) <- xs ]
+ 
+   cardinality = liftM2 (\b a -> (1 + b) ^ a)

@@ -1,5 +1,3 @@
-{-# LANGUAGE DataKinds #-}
-{-# LANGUAGE NondecreasingIndentation #-}
 -- | A module for running commands in a chatty way.
 module Test.Cabal.Run (
     run,
@@ -84,33 +82,35 @@ runAction _verbosity mb_cwd env_overrides path0 args input action = do
             putStr r -- forces the output
             hClose readh
             return r
+    -- The two do blocks below are indented: this compiler has no
+    -- NondecreasingIndentation.
     withAsync drain $ \sync -> do
 
-    let prc = (proc path args)
-          { cwd = mb_cwd
-          , env = mb_env
-          , std_in = case input of { Just _ -> CreatePipe; Nothing -> Inherit }
-          , std_out = UseHandle writeh
-          , std_err = UseHandle writeh
-          }
+      let prc = (proc path args)
+            { cwd = mb_cwd
+            , env = mb_env
+            , std_in = case input of { Just _ -> CreatePipe; Nothing -> Inherit }
+            , std_out = UseHandle writeh
+            , std_err = UseHandle writeh
+            }
 
-    withCreateProcess prc $ \stdin_h _ _ procHandle -> do
+      withCreateProcess prc $ \stdin_h _ _ procHandle -> do
 
-    case input of
-      Just x ->
-        case stdin_h of
-          Just h -> hPutStr h x >> hClose h
-          Nothing -> error "No stdin handle when input was specified!"
-      Nothing -> return ()
+        case input of
+          Just x ->
+            case stdin_h of
+              Just h -> hPutStr h x >> hClose h
+              Nothing -> error "No stdin handle when input was specified!"
+          Nothing -> return ()
 
-    action procHandle
+        action procHandle
 
-    -- wait for the program to terminate
-    exitcode <- waitForProcess procHandle
-    out <- wait sync
+        -- wait for the program to terminate
+        exitcode <- waitForProcess procHandle
+        out <- wait sync
 
-    return Result {
-            resultExitCode = exitcode,
-            resultCommand = showCommandForUser path args,
-            resultOutput = out
-        }
+        return Result {
+                resultExitCode = exitcode,
+                resultCommand = showCommandForUser path args,
+                resultOutput = out
+            }

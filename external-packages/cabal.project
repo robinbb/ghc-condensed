@@ -11,6 +11,7 @@ packages:
   aeson/text-iso8601
   ansi-terminal/ansi-terminal
   ansi-terminal/ansi-terminal-types
+  ansi-wl-pprint
   assoc
   attoparsec
   base-compat/base-compat
@@ -33,6 +34,7 @@ packages:
   filepattern
   free
   generic-deriving
+  generic-random
   generically
   happstack-static-routing
   haskell-filesystem/system-filepath
@@ -83,6 +85,7 @@ packages:
   quickcheck-unicode
   reflection
   regex-base
+  regex-posix
   regex-tdfa
   safe
   scientific
@@ -127,6 +130,7 @@ packages:
   vendored/happy
   vendored/happy-lib
   vendored/hashable
+  vendored/hostname
   vendored/hsx2hs
   vendored/html
   vendored/monad-control
@@ -147,13 +151,16 @@ packages:
   vendored/strict
   vendored/tagged
   vendored/tasty
+  vendored/tasty-bench
   vendored/tasty-hunit
   vendored/tasty-quickcheck
   vendored/tasty-smallcheck
+  vendored/test-framework
   vendored/time-compat
   vendored/typed-process
   vendored/unliftio-core
   vendored/witherable
+  vendored/xml
   wherefrom-compat
   zlib/zlib
 

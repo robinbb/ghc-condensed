@@ -1,0 +1,21 @@
+--- a/external-packages/vendored/tar/Codec/Archive/Tar/Index/StringTable.hs
++++ b/external-packages/vendored/tar/Codec/Archive/Tar/Index/StringTable.hs
+@@ -126,13 +126,15 @@ finalise (StringTableBuilder smap _) =
+     (StringTable strs offsets ids ixs)
+   where
+     strs    = BS.concat (Map.keys smap)
++    -- annotated: without the monomorphism restriction the array types
++    -- generalise and are ambiguous
+     offsets = A.listArray (0, fromIntegral (Map.size smap))
+             . scanl (\off str -> off + fromIntegral (BS.length str)) 0
+-            $ Map.keys smap
++            $ Map.keys smap :: A.UArray Int32 Word32
+     ids     = A.listArray (0, fromIntegral (Map.size smap) - 1)
+             . map (fromIntegral . fromEnum)
+-            $ Map.elems smap
+-    ixs     = A.array (A.bounds ids) [ (id,ix) | (ix,id) <- A.assocs ids ]
++            $ Map.elems smap :: A.UArray Int32 Int32
++    ixs     = A.array (A.bounds ids) [ (id,ix) | (ix,id) <- A.assocs ids ] :: A.UArray Int32 Int32
+ 
+ unfinalise :: Enum id => StringTable id -> StringTableBuilder id
+ unfinalise (StringTable strs offsets ids _) =

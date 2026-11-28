@@ -57,11 +57,11 @@ Library {
             GHC.Weak,
             GHC.Word,
             System.Timeout
-        extensions: MagicHash, ExistentialQuantification, Rank2Types,
-                    ScopedTypeVariables, UnboxedTuples,
+        extensions: MagicHash, ExistentialQuantification,
+                    UnboxedTuples,
                     ForeignFunctionInterface, UnliftedFFITypes,
-                    DeriveDataTypeable, GeneralizedNewtypeDeriving,
-                    FlexibleInstances, PatternSignatures, StandaloneDeriving,
+                    GeneralizedNewtypeDeriving,
+                    StandaloneDeriving,
                     PatternGuards, EmptyDataDecls
     }
     exposed-modules:

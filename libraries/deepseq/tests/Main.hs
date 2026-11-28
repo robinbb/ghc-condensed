@@ -1,5 +1,4 @@
 -- Code reused from http://hackage.haskell.org/package/deepseq-generics
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE TupleSections #-}
 

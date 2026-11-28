@@ -1,6 +1,5 @@
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE RecordWildCards #-}
-{-# LANGUAGE FlexibleContexts #-}
 module Test.Cabal.DecodeShowBuildInfo where
 
 import           Test.Cabal.Prelude

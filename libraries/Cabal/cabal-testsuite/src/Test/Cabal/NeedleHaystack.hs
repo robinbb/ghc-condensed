@@ -90,7 +90,6 @@ been replaced by spaces in the actual value, modified before the comparison.
 >              \bar\n\
 >              \baz"
 
-> {-# LANGUAGE MultilineStrings #-}
 >
 > let expect = """
 >              foo

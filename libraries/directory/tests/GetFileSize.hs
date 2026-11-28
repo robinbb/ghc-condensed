@@ -16,4 +16,8 @@ main _t = do
   T.expectEq _t () (fromIntegral (length string)) =<< getFileSize "testfile"
 
   where
+    -- Annotated because this compiler has no monomorphism restriction:
+    -- under OverloadedStrings the binding would generalise and its
+    -- length would be ambiguous.
+    string :: String
     string = "The quick brown fox jumps over the lazy dog."

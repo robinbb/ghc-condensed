@@ -69,7 +69,8 @@ common benchmark-deps
   import: deps
   build-depends:
       containers-tests
-    , tasty-bench       >=0.3.1   && <0.5
+    -- the bound is widened so that one tasty-bench serves the corpus
+    , tasty-bench       >=0.3.1   && <0.6
 
   if impl(ghc < 9.8)
     build-depends:

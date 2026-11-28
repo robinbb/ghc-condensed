@@ -9,7 +9,10 @@
 	forced :: a -> Bool
 
  	parseFile string | all forced x = x
-			where x = map parseLine (lines' string)
+			-- The where-bound list is annotated because this compiler
+			-- has no monomorphism restriction: unannotated it generalises
+			-- and `forced` becomes ambiguous.
+			where x = map parseLine (lines' string) :: [a]
 	parseLine = pl.parse where pl (a,_) = a
  	parse = parseType.whiteSpace
 	forced x = True

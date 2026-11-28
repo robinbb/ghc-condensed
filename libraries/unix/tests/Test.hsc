@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE CPP #-}
 
 {-# OPTIONS_GHC -fno-warn-deprecations #-}

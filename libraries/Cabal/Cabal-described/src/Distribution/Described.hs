@@ -1,6 +1,4 @@
-{-# LANGUAGE FlexibleInstances   #-}
 {-# LANGUAGE OverloadedStrings   #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 module Distribution.Described (
     Described (..),
     describeDoc,
@@ -318,6 +316,9 @@ testDescribed _ = testGroup name
         Left _  -> False
       where
         str = prettyShow x
+        -- annotated: without the monomorphism restriction `res` generalises
+        -- and `show res` is ambiguous
+        res :: Either String a
         res = eitherParsec str
 
 newtype Ex a = Example String

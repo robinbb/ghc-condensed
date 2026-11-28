@@ -24,7 +24,9 @@ module Main(main) where
 
 import System.Environment
 import Data.List hiding (foldl', foldl1')
-import Prelude hiding (null, length, or, foldr, maximum, concat, concatMap, foldl, foldr1, foldl1, sum, all, elem)
+-- foldl' is hidden too: the Prelude exports it since base 4.20 and
+-- this module defines its own.
+import Prelude hiding (null, length, or, foldr, maximum, concat, concatMap, foldl, foldr1, foldl1, sum, all, elem, foldl')
 
 import ListAux
 import Control.DeepSeq

@@ -29,6 +29,8 @@ tests = testGroup "Distribution.CabalSpecVersion"
         Left _  -> False
       where
         str = prettyShow x
+        -- annotated: without the monomorphism restriction `res` generalises
+        res :: Either String SpecVersion
         res = eitherParsec str
 
     propViaVersionDigits :: CabalSpecVersion -> Property

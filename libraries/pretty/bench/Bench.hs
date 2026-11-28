@@ -1,8 +1,9 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE PackageImports #-}
 module Main where
 
+-- the Prelude exports its own (<>) since base 4.11
+import Prelude hiding ((<>))
 import Criterion.Main
 import Data.List
 import Text.PrettyPrint.HughesPJ

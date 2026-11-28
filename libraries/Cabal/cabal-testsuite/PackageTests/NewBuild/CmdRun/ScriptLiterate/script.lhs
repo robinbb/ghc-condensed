@@ -8,7 +8,6 @@ build-depends: base >= 4.3 && <5
 \begin{code}
 
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 import Prelude
 

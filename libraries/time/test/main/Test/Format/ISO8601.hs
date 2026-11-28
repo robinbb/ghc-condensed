@@ -24,7 +24,10 @@ readShowProperty _ fmt val =
         Nothing -> property Discard
         Just str ->
             let
-                found = formatParseM fmt str
+                -- `found` is tied to `expected`: without the monomorphism
+                -- restriction it generalises over MonadFail and `show found`
+                -- is ambiguous
+                found = formatParseM fmt str `asTypeOf` expected
                 expected = Just val
             in
                 property $

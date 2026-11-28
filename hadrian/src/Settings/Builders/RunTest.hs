@@ -244,7 +244,9 @@ runTestBuilderArgs = builder Testsuite ? do
     top         <- expr $ topDirectory
     ghcFlags    <- expr (runTestGhcFlags stage)
     cmdrootdirs <- expr (testRootDirs <$> userSetting defaultTestArgs)
-    let defaultRootdirs = ("testsuite" -/- "tests") : libTests
+    -- nofib is a test root too: nofib/make-tests.rb writes an all.T
+    -- beside every program.
+    let defaultRootdirs = ("testsuite" -/- "tests") : "nofib" : libTests
         rootdirs | null cmdrootdirs = defaultRootdirs
                  | otherwise        = cmdrootdirs
     root        <- expr buildRoot

@@ -1,4 +1,3 @@
-{-# LANGUAGE ParallelListComp #-}
 
 module UnitTests.Distribution.Solver.Modular.WeightedPSQ
   ( tests

@@ -52,7 +52,8 @@ await_end done = atomically $ do x <- readTVar done
 main :: IO ()
 main = do
   _ <- Foreign.newStablePtr stdout
-  setStdGen (read "526454551 6356")
+  -- random 1.2 has no Read instance for StdGen; the seed is what matters
+  setStdGen (mkStdGen 526454551)
   let init_vals = [1..n_elems] -- take n_elems
   tvars <- atomically $ mapM newTVar init_vals
   let elements = listArray (1,n_elems) tvars

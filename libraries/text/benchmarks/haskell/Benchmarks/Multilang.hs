@@ -1,4 +1,4 @@
-{-# LANGUAGE BangPatterns, OverloadedStrings, RankNTypes #-}
+{-# LANGUAGE BangPatterns, OverloadedStrings #-}
 
 module Benchmarks.Multilang (benchmark) where
 

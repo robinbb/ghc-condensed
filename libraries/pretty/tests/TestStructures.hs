@@ -12,6 +12,8 @@ module TestStructures (
         text', annotToTd, tdToStr, genericCProp
     ) where
 
+-- the Prelude exports its own (<>) since base 4.11
+import Prelude hiding ((<>))
 import PrettyTestVersion
 
 data CDoc = CEmpty           -- empty

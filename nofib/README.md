@@ -86,6 +86,31 @@ with the `prod.py` script attached to #15999.
 
 If in doubt, ask Sebastian Graf for help.
 
+## Testsuite
+
+In this fork nofib is part of the GHC testsuite: `hadrian/build test`
+has `nofib` among its root directories, and every program directory
+holds an `all.T` that `make-tests.rb` generates from the program's
+Makefile and files (rerun it rather than edit one; `--check` reports
+stale files). A test compiles the program with `-O2 -w`, runs it in fast
+mode with that mode's arguments and standard input, and compares the
+output with nofib's expected output for the mode; a program nofib has no
+expected output for prints nothing, and its test expects nothing. The
+programs are the SUBDIRS of the category Makefiles (151); OTHER_SUBDIRS
+and parallel/OLD are not programs. The five programs whose boot.sh
+generates the input or the expected output (banner, awards, fasta,
+k-nucleotide, reverse-complement) run the script in the test and
+compare the output themselves. Test names are `nofib_<category>_<dir>`.
+
+The `parallel` package's three modules live in `nofib-common` (from
+Hackage's parallel 3.3.0.0, BSD, see `LICENSE.parallel`), so the
+Strategies programs compile without the package. The five programs that
+import random, old-time or unboxed-ref are skipped, since the
+compiler's database has none of them. hartel's programs include
+`Fast2haskell.hs` from their parent directory: the sources include it by
+bare name and the Makefiles add `-I..`, which lets the test copy the
+file beside them.
+
 ## Important notes
 
 Note that some of these tests (e.g. `spectral/fish`) tend to be very sensitive

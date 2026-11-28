@@ -83,7 +83,9 @@ instance Random (F.Fixed res) where
             (MkFixed v, newgen)
     random oldgen =
         let
-            (v, newgen) = random oldgen
+            -- annotated: without the monomorphism restriction the pattern
+            -- binding generalises over Random and is ambiguous
+            (v :: Integer, newgen) = random oldgen
         in
             (MkFixed v, newgen)
 

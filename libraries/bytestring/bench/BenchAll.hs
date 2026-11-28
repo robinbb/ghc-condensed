@@ -218,7 +218,9 @@ partitionStrict p = nf (S.partition p) . randomStrict $ mkStdGen 98423098
 partitionLazy p = nf (L.partition p) . randomLazy $ (0, mkStdGen 98423098)
   where step (k, g)
           | k >= 10000 = Nothing
-          | otherwise  = let (x, g') = random g in Just (x, (k + 1, g'))
+          -- annotated: without the monomorphism restriction the pattern
+          -- binding generalises over Random and is ambiguous
+          | otherwise  = let (x, g') = random g :: (Word8, StdGen) in Just (x, (k + 1, g'))
         randomLazy = L.unfoldr step
 
 easySubstrings, randomSubstrings :: Int -> Int -> (S.ByteString, S.ByteString)

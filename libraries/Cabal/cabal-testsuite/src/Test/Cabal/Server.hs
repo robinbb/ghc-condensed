@@ -1,7 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DataKinds #-}
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE NondecreasingIndentation #-}
 -- | A GHC run-server, which supports running multiple GHC scripts
 -- without having to restart from scratch.
 module Test.Cabal.Server (
@@ -155,43 +152,43 @@ runOnServer s mb_cwd env_overrides script_path args = do
     -- Drain the output produced by the script as we are running so that
     -- we do not deadlock over a full pipe.
     withAsync (readUntilEnd s IsOut) $ \a_exit_out -> do
-    withAsync (readUntilSigil s end_sigil IsErr) $ \a_err -> do
-    -- NB: No :set prog; don't rely on this value in test scripts,
-    -- we pass it in via the arguments
-    -- NB: load drops all bindings, which is GOOD.  Avoid holding onto
-    -- garbage.
-    write s $ ":load " ++ script_path
-    -- Create a ref which will record the exit status of the command
-    -- NB: do this after :load so it doesn't get dropped
-    write s $ "ref <- Data.IORef.newIORef Test.Cabal.TestCode.TestCodeFail"
-    -- TODO: What if an async exception gets raised here?  At the
-    -- moment, there is no way to recover until we get to the top-level
-    -- bracket; then stopServer which correctly handles this case.
-    -- If you do want to be able to abort this computation but KEEP
-    -- USING THE SERVER SESSION, you will need to have a lot more
-    -- sophisticated logic.
-    write s $ "Test.Cabal.Server.runMain ref Main.main"
-    -- Output end sigil.
-    -- NB: We're line-oriented, so we MUST add an extra newline
-    -- to ensure that we see the end sigil.
-    write s $ "System.IO.hPutStrLn System.IO.stdout " ++ show ""
-    write s $ "System.IO.hPutStrLn System.IO.stderr " ++ show ""
-    write s $ "Data.IORef.readIORef ref >>= \\e -> " ++
-              " System.IO.hPutStrLn System.IO.stdout (" ++ show end_sigil ++ " ++ \" \" ++ show e)"
-    write s $ "System.IO.hPutStrLn System.IO.stderr " ++ show end_sigil
-    (code, out) <- wait a_exit_out
-    err <- wait a_err
+      withAsync (readUntilSigil s end_sigil IsErr) $ \a_err -> do
+        -- NB: No :set prog; don't rely on this value in test scripts,
+        -- we pass it in via the arguments
+        -- NB: load drops all bindings, which is GOOD.  Avoid holding onto
+        -- garbage.
+        write s $ ":load " ++ script_path
+        -- Create a ref which will record the exit status of the command
+        -- NB: do this after :load so it doesn't get dropped
+        write s $ "ref <- Data.IORef.newIORef Test.Cabal.TestCode.TestCodeFail"
+        -- TODO: What if an async exception gets raised here?  At the
+        -- moment, there is no way to recover until we get to the top-level
+        -- bracket; then stopServer which correctly handles this case.
+        -- If you do want to be able to abort this computation but KEEP
+        -- USING THE SERVER SESSION, you will need to have a lot more
+        -- sophisticated logic.
+        write s $ "Test.Cabal.Server.runMain ref Main.main"
+        -- Output end sigil.
+        -- NB: We're line-oriented, so we MUST add an extra newline
+        -- to ensure that we see the end sigil.
+        write s $ "System.IO.hPutStrLn System.IO.stdout " ++ show ""
+        write s $ "System.IO.hPutStrLn System.IO.stderr " ++ show ""
+        write s $ "Data.IORef.readIORef ref >>= \\e -> " ++
+                  " System.IO.hPutStrLn System.IO.stdout (" ++ show end_sigil ++ " ++ \" \" ++ show e)"
+        write s $ "System.IO.hPutStrLn System.IO.stderr " ++ show end_sigil
+        (code, out) <- wait a_exit_out
+        err <- wait a_err
 
-    -- Give the user some indication about how they could run the
-    -- command by hand.
-    (real_path, real_args) <- runnerCommand (serverScriptEnv s) mb_cwd env_overrides script_path args
-    return $
-      ServerResult {
-              serverResultTestCode = code,
-              serverResultCommand = showCommandForUser real_path real_args,
-              serverResultStdout = out,
-              serverResultStderr = err
-          }
+        -- Give the user some indication about how they could run the
+        -- command by hand.
+        (real_path, real_args) <- runnerCommand (serverScriptEnv s) mb_cwd env_overrides script_path args
+        return $
+          ServerResult {
+                  serverResultTestCode = code,
+                  serverResultCommand = showCommandForUser real_path real_args,
+                  serverResultStdout = out,
+                  serverResultStderr = err
+              }
 
 -- | Helper function which we use in the GHCi session to communicate
 -- the exit code of the process.
@@ -324,38 +321,38 @@ stopServer s = do
             return r
 
     withAsync (drain serverStdout) $ \a_out -> do
-    withAsync (drain serverStderr) $ \a_err -> do
+      withAsync (drain serverStderr) $ \a_err -> do
 
-    r <- case mb_exit of
-        Nothing -> do
-            log ServerMeta s $ "Terminating GHCi"
-            race hardKiller softKiller
-        Just exit -> do
-            log ServerMeta s $ "GHCi died unexpectedly"
-            return (Right exit)
+        r <- case mb_exit of
+            Nothing -> do
+                log ServerMeta s $ "Terminating GHCi"
+                race hardKiller softKiller
+            Just exit -> do
+                log ServerMeta s $ "GHCi died unexpectedly"
+                return (Right exit)
 
-    -- Drain the output buffers
-    rest_out <- wait a_out
-    rest_err <- wait a_err
-    if r /= Right ExitSuccess &&
-       r /= Right (ExitFailure (-2)) -- SIGINT; happens frequently for some reason
-        then do withMVar (serverStdoutAccum s) $ \acc ->
-                    mapM_ (info ServerOut s) (reverse acc)
-                info ServerOut  s rest_out
-                withMVar (serverStderrAccum s) $ \acc ->
-                    mapM_ (info ServerErr s) (reverse acc)
-                info ServerErr  s rest_err
-                info ServerMeta s $
-                    (case r of
-                        Left () -> "GHCi was forcibly terminated"
-                        Right exit -> "GHCi exited with " ++ show exit) ++
-                    if verbosity < verbose
-                        then " (use -v for more information)"
-                        else ""
-        else log ServerOut s rest_out
+        -- Drain the output buffers
+        rest_out <- wait a_out
+        rest_err <- wait a_err
+        if r /= Right ExitSuccess &&
+           r /= Right (ExitFailure (-2)) -- SIGINT; happens frequently for some reason
+            then do withMVar (serverStdoutAccum s) $ \acc ->
+                        mapM_ (info ServerOut s) (reverse acc)
+                    info ServerOut  s rest_out
+                    withMVar (serverStderrAccum s) $ \acc ->
+                        mapM_ (info ServerErr s) (reverse acc)
+                    info ServerErr  s rest_err
+                    info ServerMeta s $
+                        (case r of
+                            Left () -> "GHCi was forcibly terminated"
+                            Right exit -> "GHCi exited with " ++ show exit) ++
+                        if verbosity < verbose
+                            then " (use -v for more information)"
+                            else ""
+            else log ServerOut s rest_out
 
-    log ServerMeta s $ "Done"
-    return ()
+        log ServerMeta s $ "Done"
+        return ()
   where
     verbosity = runnerVerbosity (serverScriptEnv s)
 

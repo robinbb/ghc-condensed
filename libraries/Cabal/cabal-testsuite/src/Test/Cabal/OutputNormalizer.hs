@@ -11,6 +11,7 @@ import Distribution.Pretty
 import Distribution.Package
 import Distribution.System
 
+import Data.List (isPrefixOf)
 import Text.Regex.Base
 import Text.Regex.TDFA
 import Data.Array ((!))
@@ -19,9 +20,12 @@ import qualified Data.Foldable as F
 
 normalizeOutput :: NormalizerEnv -> String -> String
 normalizeOutput nenv =
+    -- The in-tree Cabal does not know this GHC yet and warns about it on
+    -- every run; the golden outputs predate the warning.
+    dropUnsupportedGhcWarning
     -- Normalize backslashes to forward slashes to normalize
     -- file paths
-    backslashToSlash
+  . backslashToSlash
     -- Install path frequently has architecture specific elements, so
     -- nub it out
   . resub "Installing (.+) in .+" "Installing \\1 in <PATH>"
@@ -195,3 +199,10 @@ resub regexp repl inp =
 mkRegex :: String -> Regex
 mkRegex s = makeRegexOpts opt defaultExecOpt s
   where opt = defaultCompOpt { newSyntax = True, multiline = True }
+
+-- | Drops the "Unknown/unsupported 'ghc' version detected" warning, which
+-- the in-tree Cabal emits for the GHC under test.
+dropUnsupportedGhcWarning :: String -> String
+dropUnsupportedGhcWarning = unlines . filter (not . isUnsupported) . lines
+  where
+    isUnsupported l = "Warning: Unknown/unsupported 'ghc' version detected" `isPrefixOf` dropWhile (== ' ') l

@@ -1,9 +1,6 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE NamedFieldPuns #-}
-{-# LANGUAGE NondecreasingIndentation #-}
 {-# LANGUAGE RecordWildCards #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE ViewPatterns #-}
 
 -- | Generally useful definitions that we expect most test scripts
@@ -208,44 +205,44 @@ setup'' prefix cmd args = do
                           Just wd -> ["--working-dir", wd]
         full_args = work_dir_arg ++ (cmd : [marked_verbose, "--distdir", rel_dist_dir] ++ args')
     defaultRecordMode RecordMarked $ do
-    recordHeader ["Setup", cmd]
+      recordHeader ["Setup", cmd]
 
-    -- We test `cabal act-as-setup` when running cabal-tests.
-    --
-    -- `cabal` and `Setup.hs` do have different interface.
-    --
-    let pkgDir = makeSymbolicPath $ testTmpDir env </> testRelativeCurrentDir env </> prefix
-    pdfile <- liftIO $ tryFindPackageDesc (testVerbosity env) (Just pkgDir)
-    pdesc <- liftIO $ readGenericPackageDescription (testVerbosity env) (Just pkgDir) $ relativeSymbolicPath pdfile
-    if testCabalInstallAsSetup env
-    then if buildType (packageDescription pdesc) == Simple
-         then runProgramM' (Just (testTmpDir env)) cabalProgram ("act-as-setup" : "--" : full_args) Nothing
-         else fail "Using act-as-setup for not 'build-type: Simple' package"
-    else do
-        if buildType (packageDescription pdesc) == Simple
-            then runM' (Just $ testTmpDir env) (testSetupPath env) (full_args) Nothing
-            -- Run the Custom script!
-            else do
-              r <- liftIO $ runghc (testScriptEnv env)
-                                   (Just $ testTmpDir env)
-                                   (testEnvironment env)
-                                   (testRelativeCurrentDir env </> prefix </> "Setup.hs")
-                                   (full_args)
-              recordLog r
-              requireSuccess r
+      -- We test `cabal act-as-setup` when running cabal-tests.
+      --
+      -- `cabal` and `Setup.hs` do have different interface.
+      --
+      let pkgDir = makeSymbolicPath $ testTmpDir env </> testRelativeCurrentDir env </> prefix
+      pdfile <- liftIO $ tryFindPackageDesc (testVerbosity env) (Just pkgDir)
+      pdesc <- liftIO $ readGenericPackageDescription (testVerbosity env) (Just pkgDir) $ relativeSymbolicPath pdfile
+      if testCabalInstallAsSetup env
+      then if buildType (packageDescription pdesc) == Simple
+           then runProgramM' (Just (testTmpDir env)) cabalProgram ("act-as-setup" : "--" : full_args) Nothing
+           else fail "Using act-as-setup for not 'build-type: Simple' package"
+      else do
+          if buildType (packageDescription pdesc) == Simple
+              then runM' (Just $ testTmpDir env) (testSetupPath env) (full_args) Nothing
+              -- Run the Custom script!
+              else do
+                r <- liftIO $ runghc (testScriptEnv env)
+                                     (Just $ testTmpDir env)
+                                     (testEnvironment env)
+                                     (testRelativeCurrentDir env </> prefix </> "Setup.hs")
+                                     (full_args)
+                recordLog r
+                requireSuccess r
 
-    -- This code is very tempting (and in principle should be quick:
-    -- after all we are loading the built version of Cabal), but
-    -- actually it costs quite a bit in wallclock time (e.g. 54sec to
-    -- 68sec on AllowNewer, working with un-optimized Cabal.)
-    {-
-    r <- liftIO $ runghc (testScriptEnv env)
-                         (Just (testCurrentDir env))
-                         (testEnvironment env)
-                         "Setup.hs"
-                         (cmd : ["-v", "--distdir", testDistDir env] ++ args')
-    -- don't forget to check results...
-    -}
+      -- This code is very tempting (and in principle should be quick:
+      -- after all we are loading the built version of Cabal), but
+      -- actually it costs quite a bit in wallclock time (e.g. 54sec to
+      -- 68sec on AllowNewer, working with un-optimized Cabal.)
+      {-
+      r <- liftIO $ runghc (testScriptEnv env)
+                           (Just (testCurrentDir env))
+                           (testEnvironment env)
+                           "Setup.hs"
+                           (cmd : ["-v", "--distdir", testDistDir env] ++ args')
+      -- don't forget to check results...
+      -}
 
 definitelyMakeRelative :: FilePath -> FilePath -> FilePath
 definitelyMakeRelative base0 path0 =
@@ -368,8 +365,8 @@ cabalGArgs global_args cmd args input = do
                   ++ extra_args
                   ++ args
     defaultRecordMode RecordMarked $ do
-    recordHeader ["cabal", cmd]
-    cabal_raw' cabal_args input
+      recordHeader ["cabal", cmd]
+      cabal_raw' cabal_args input
 
 cabal_raw' :: [String] -> Maybe String -> TestM Result
 cabal_raw' cabal_args input = runProgramM cabalProgram cabal_args input
@@ -403,8 +400,8 @@ runPlanExe' :: String {- package name -} -> String {- component name -}
 runPlanExe' pkg_name cname args = do
     exePath <- planExePath pkg_name cname
     defaultRecordMode RecordAll $ do
-    recordHeader [pkg_name, cname]
-    runM exePath args Nothing
+      recordHeader [pkg_name, cname]
+      runM exePath args Nothing
 
 planExePath :: String {- package name -} -> String {- component name -}
             -> TestM FilePath
@@ -485,8 +482,8 @@ runExe' :: String -> [String] -> TestM Result
 runExe' exe_name args = do
     env <- getTestEnv
     defaultRecordMode RecordAll $ do
-    recordHeader [exe_name]
-    runM (testDistDir env </> "build" </> exe_name </> exe_name) args Nothing
+      recordHeader [exe_name]
+      runM (testDistDir env </> "build" </> exe_name </> exe_name) args Nothing
 
 -- | Run an executable that was installed by cabal.  The @exe_name@
 -- is precisely the name of the executable.
@@ -500,8 +497,8 @@ runInstalledExe' :: String -> [String] -> TestM Result
 runInstalledExe' exe_name args = do
     env <- getTestEnv
     defaultRecordMode RecordAll $ do
-    recordHeader [exe_name]
-    runM (testPrefixDir env </> "bin" </> exe_name) args Nothing
+      recordHeader [exe_name]
+      runM (testPrefixDir env </> "bin" </> exe_name) args Nothing
 
 -- | Run a shell command in the current directory.
 shell :: String -> [String] -> TestM Result

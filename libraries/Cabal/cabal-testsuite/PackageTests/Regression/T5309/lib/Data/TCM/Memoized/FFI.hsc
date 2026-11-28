@@ -6,7 +6,7 @@
 -- an FFI binding for the memoizing TCM structure.
 -----------------------------------------------------------------------------
 
-{-# LANGUAGE BangPatterns, DeriveGeneric, FlexibleInstances, ForeignFunctionInterface, TypeSynonymInstances #-}
+{-# LANGUAGE BangPatterns, DeriveGeneric, ForeignFunctionInterface #-}
 
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 

@@ -114,6 +114,32 @@ haddock-library 1.11.0 for pandoc while the tree ships 1.12.0).
   that `allow-newer` relaxes (path chooses its os-string branch by
   `filepath < 1.5`), the manifest's `flags:` field forces the right
   value in the generated project files.
+- **In-tree test suites.** Two standalone projects test code of this
+  repository rather than Hackage packages, with the same driver: the
+  `libtests` project (tier 1) holds the cabal test suites and benchmarks
+  of the in-tree libraries and utilities, which no other harness
+  compiles, and the `cabal` project (tier 2) holds the packages of the
+  in-tree Cabal repository (cabal-install, Cabal-tests, cabal-testsuite
+  and the rest; Cabal and Cabal-syntax come from the compiler). Their
+  manifest entries carry `source: {tree: DIR}`, and `intree.rb` links
+  each one at its path; `add.rb --fetch` neither fetches nor strips them
+  (the tree is stripped as a whole). A library the compiler ships cannot
+  be a local package (see Closed corpus), so `intree.rb` writes a
+  wrapper package `<lib>-tests` for it (`source: {tree: DIR, wrapper:
+  true}`): the library's cabal file without its library stanza, renamed,
+  with build type Simple, in a directory of symbolic links into the
+  library. Rerun `intree.rb` after editing one of those cabal files; its
+  `--check` mode says whether a wrapper is stale. Benchmarks are built,
+  never run, where the entry says `benchmarks: true`, and so is a test
+  stanza that is really a benchmark where it says `tests: build`.
+  cabal-testsuite's harness is an executable rather than a test suite:
+  the entry's `test_exec` field names it and its arguments, and the
+  driver runs it with `cabal run` after the build; `env:` values and
+  those arguments may name the compiler, the build directories and built
+  executables through placeholders (see `lib/manifest.rb`). A dump build
+  of a project for the import measurement must start from an empty
+  project build directory, since cabal re-runs GHC only where it sees a
+  source change.
 - **Packages are not modified.** The point is to discover which packages do
   not build or pass with this compiler, so sources stay as released, except
   where the manifest's `patched` field records a deliberate exception
@@ -151,11 +177,14 @@ haddock-library 1.11.0 for pandoc while the tree ships 1.12.0).
 - `add.rb`: adds packages. `lib/hackage.rb` reads the local Hackage
   index (cached in `dist/hackage-index.cache`); `lib/manifest.rb` reads
   and writes the manifest.
+- `intree.rb`: links the in-tree packages into their projects and writes
+  the wrapper packages (see the policies).
 - `vendored/`: unpacked sdists for packages without a git repository
   (not committed; see below).
 - `projects/NAME/`: a standalone project's generated `cabal.project` and
   its `cabal.project.freeze`, both committed; its clones and its
-  `vendored/` copies are not.
+  `vendored/` copies are not. The links and wrappers of `libtests` and
+  `cabal` are committed.
 - `patches/`: the deliberate exceptions, as diffs (see its README).
 - `audit-patches.rb`: checks every patch against a freshly fetched and
   stripped copy of its package, as `add.rb --fetch` would apply it. Run
@@ -199,4 +228,8 @@ A standalone project is added by hand: write its manifest entries with
 for the clones, `add.rb --freeze NAME --build-root DIR` for the freeze
 file, and `add.rb --fetch` again for the private copies. To re-freeze
 after a bump, run `--freeze` again and remove the stale directories
-under `projects/NAME/vendored/`.
+under `projects/NAME/vendored/`. The freeze solves against Hackage's
+unstripped cabal files, which name extensions this compiler has
+removed in `other-extensions`, so it solves with a wrapper around the
+compiler that reports those names as supported; the vendored copies are
+stripped before anything is built.

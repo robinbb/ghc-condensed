@@ -1,5 +1,4 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 
 -- TODO: remove this
 {-# OPTIONS -Wno-incomplete-uni-patterns #-}

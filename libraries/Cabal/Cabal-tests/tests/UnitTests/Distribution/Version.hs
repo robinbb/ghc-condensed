@@ -343,6 +343,9 @@ prop_parsec_disp_inv :: VersionRange -> Property
 prop_parsec_disp_inv vr =
     parseDisp vr === (parseDisp vr >>= parseDisp)
   where
+    -- annotated: without the monomorphism restriction the point-free
+    -- binding generalises and the result type is ambiguous
+    parseDisp :: VersionRange -> Maybe VersionRange
     parseDisp = simpleParsec . prettyShow
 
 prop_parse_disp :: VersionRange -> Property
@@ -379,7 +382,8 @@ prop_parse_disp3 vr =
 prop_parse_disp4 :: VersionRange -> Property
 prop_parse_disp4 vr =
   let a = Just vr
-      b = (simpleParsec (prettyShow vr))
+      -- annotated: without the monomorphism restriction `b` generalises
+      b = (simpleParsec (prettyShow vr)) :: Maybe VersionRange
   in
    counterexample ("Expected: " ++ show a) $
    counterexample ("But got: " ++ show b) $
@@ -388,7 +392,7 @@ prop_parse_disp4 vr =
 prop_parse_disp5 :: VersionRange -> Property
 prop_parse_disp5 vr =
   let a = Just vr
-      b = simpleParsec (displayRaw vr)
+      b = simpleParsec (displayRaw vr) :: Maybe VersionRange
   in
    counterexample ("Expected: " ++ show a) $
    counterexample ("But got: " ++ show b) $

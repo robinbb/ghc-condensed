@@ -1,0 +1,1 @@
+../../../../libraries/os-string/Setup.hs

@@ -42,7 +42,12 @@ Read first:
 - Decisions already taken, not to be reopened: RecursiveDo is hard-coded off
   (it was first done on and reverted); OverloadedStrings was withdrawn after
   measuring its blast radius; Elm was dropped from the corpus; stage-0
-  warnings stay out of the baseline and the sources stay unfixed.
+  warnings stay out of the baseline and the sources stay unfixed;
+  MonomorphismRestriction stays hard-coded off (decided 2026-11-28 with
+  the blast radius known: 44 corpus packages and the in-tree test suites
+  carry annotations, and each new harness brings more), so a binding
+  that generalises into ambiguity gets a signature or an annotation, as
+  a corpus patch or an in-tree edit, never a reconsideration.
 
 ## Layout facts
 
@@ -53,6 +58,13 @@ Read first:
   `testsuite/tests/linters/Makefile`, `regex-linters/check-cpp.py` beside
   it, and `linters/lint-notes/Main.hs` (which reads `git ls-tree HEAD`, not
   the working tree).
+- nofib is a testsuite root: `hadrian/build test` runs its 151 programs
+  (about 20 seconds) from the `all.T` beside each, which
+  `nofib/make-tests.rb` generates from the program's Makefile and files;
+  rerun it after changing either, and run `--test-root-dirs=nofib` to run
+  nofib alone. The parallel package's modules live in
+  `nofib/nofib-common`; programs needing random, old-time or unboxed-ref
+  are skipped (see `nofib/README.md`, "Testsuite").
 - `changelog.d` entries need upstream MR and issue numbers, which fork
   changes do not have, so the fork adds none. A library API change goes in
   that library's `changelog.md` under the in-tree version.
@@ -213,6 +225,16 @@ regenerate the parser and lexer for the same check.
 - Never run cabal by hand inside a `dist/` directory, and never add a
   package the compiler's global database already provides at the same
   version.
+- Two standalone projects test in-tree code with the corpus driver:
+  `libtests` (tier 1; the libraries' and utilities' cabal test suites and
+  benchmarks, through wrapper packages `<lib>-tests` that
+  `external-packages/intree.rb` writes from each library's cabal file)
+  and `cabal` (tier 2; the Cabal repository's packages, cabal-testsuite
+  run through the manifest's `test_exec`). Rerun `intree.rb` after
+  editing a library's cabal file. `add.rb --freeze` solves with a
+  compiler wrapper that reports the removed extensions as supported,
+  since Hackage's metadata is unstripped; the vendored copies are
+  stripped before they build.
 
 ## Removing an extension
 

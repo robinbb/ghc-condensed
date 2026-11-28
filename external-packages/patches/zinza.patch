@@ -1,0 +1,20 @@
+--- a/external-packages/zinza/src/Zinza.hs
++++ b/external-packages/zinza/src/Zinza.hs
+@@ -207,6 +207,7 @@ module Zinza (
+     ) where
+ 
+ import Control.Exception (throwIO)
++import Data.Kind         (Type)
+ import Data.Typeable     (Typeable, typeRep)
+ 
+ import Zinza.Check
+@@ -265,7 +266,8 @@ parseAndCompileModuleIO mc name = do
+ -- | Simple configuration to use with 'parseAndCompileModule' or
+ -- 'parseAndCompileModuleIO'.
+ simpleConfig
+-    :: forall a. Typeable a
++    -- the kind is fixed: PolyKinds is always on in this compiler
++    :: forall (a :: Type). Typeable a
+     => String    -- ^ module name
+     -> [String]  -- ^ imports
+     -> ModuleConfig a

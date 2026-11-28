@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 
 -- | The test monad
 module Test.Cabal.Monad (
@@ -319,129 +318,129 @@ runTestM mode m =
     execParser (info testArgParser Data.Monoid.mempty) >>= \args ->
     withTestDir' verbosity (defaultTempFileOptions { optKeepTempFiles = argKeepTmpFiles (testCommonArgs args) })
                                "cabal-testsuite" $ \tmp_dir -> do
-    let dist_dir = testArgDistDir args
-        (script_dir0, script_filename) = splitFileName (testArgScriptPath args)
+      let dist_dir = testArgDistDir args
+          (script_dir0, script_filename) = splitFileName (testArgScriptPath args)
 
-        stripped = stripExtension ".test.hs" script_filename
-               <|> stripExtension ".multitest.hs" script_filename
-        script_base = fromMaybe (dropExtensions script_filename) stripped
+          stripped = stripExtension ".test.hs" script_filename
+                 <|> stripExtension ".multitest.hs" script_filename
+          script_base = fromMaybe (dropExtensions script_filename) stripped
 
-    -- Canonicalize this so that it is stable across working directory changes
-    script_dir <- canonicalizePath script_dir0
-    senv <- mkScriptEnv verbosity
-    -- Add test suite specific programs
-    let program_db0 =
-            addKnownPrograms
-                ([gitProgram, hackageRepoToolProgram, cabalProgram, diffProgram, python3Program] ++ builtinPrograms)
-                (runnerProgramDb senv)
-    -- Reconfigure according to user flags
-    let cargs = testCommonArgs args
+      -- Canonicalize this so that it is stable across working directory changes
+      script_dir <- canonicalizePath script_dir0
+      senv <- mkScriptEnv verbosity
+      -- Add test suite specific programs
+      let program_db0 =
+              addKnownPrograms
+                  ([gitProgram, hackageRepoToolProgram, cabalProgram, diffProgram, python3Program] ++ builtinPrograms)
+                  (runnerProgramDb senv)
+      -- Reconfigure according to user flags
+      let cargs = testCommonArgs args
 
-    -- Reconfigure GHC
-    (comp, platform, program_db2) <- case argGhcPath cargs of
-        Nothing -> return (runnerCompiler senv, runnerPlatform senv, program_db0)
-        Just ghc_path -> do
-            -- All the things that get updated paths from
-            -- configCompilerEx.  The point is to make sure
-            -- we reconfigure these when we need them.
-            let program_db1 = unconfigureProgram "ghc"
-                            . unconfigureProgram "ghc-pkg"
-                            . unconfigureProgram "hsc2hs"
-                            . unconfigureProgram "haddock"
-                            . unconfigureProgram "hpc"
-                            . unconfigureProgram "runghc"
-                            . unconfigureProgram "gcc"
-                            . unconfigureProgram "ld"
-                            . unconfigureProgram "ar"
-                            . unconfigureProgram "strip"
-                            $ program_db0
-            -- TODO: this actually leaves a pile of things unconfigured.
-            -- Optimal strategy for us is to lazily configure them, so
-            -- we don't pay for things we don't need.  A bit difficult
-            -- to do in the current design.
-            configCompilerEx
-                (Just (compilerFlavor (runnerCompiler senv)))
-                (Just ghc_path)
-                Nothing
-                program_db1
-                verbosity
+      -- Reconfigure GHC
+      (comp, platform, program_db2) <- case argGhcPath cargs of
+          Nothing -> return (runnerCompiler senv, runnerPlatform senv, program_db0)
+          Just ghc_path -> do
+              -- All the things that get updated paths from
+              -- configCompilerEx.  The point is to make sure
+              -- we reconfigure these when we need them.
+              let program_db1 = unconfigureProgram "ghc"
+                              . unconfigureProgram "ghc-pkg"
+                              . unconfigureProgram "hsc2hs"
+                              . unconfigureProgram "haddock"
+                              . unconfigureProgram "hpc"
+                              . unconfigureProgram "runghc"
+                              . unconfigureProgram "gcc"
+                              . unconfigureProgram "ld"
+                              . unconfigureProgram "ar"
+                              . unconfigureProgram "strip"
+                              $ program_db0
+              -- TODO: this actually leaves a pile of things unconfigured.
+              -- Optimal strategy for us is to lazily configure them, so
+              -- we don't pay for things we don't need.  A bit difficult
+              -- to do in the current design.
+              configCompilerEx
+                  (Just (compilerFlavor (runnerCompiler senv)))
+                  (Just ghc_path)
+                  Nothing
+                  program_db1
+                  verbosity
 
-    (configuredGhcProg, _) <- requireProgram verbosity ghcProgram program_db2
+      (configuredGhcProg, _) <- requireProgram verbosity ghcProgram program_db2
 
-    program_db3 <-
-        reconfigurePrograms verbosity
-            ([("cabal", p)   | p <- maybeToList (argCabalInstallPath cargs)] ++
-             [("hackage-repo-tool", p)
-                             | p <- maybeToList (argHackageRepoToolPath cargs)] ++
-             [("haddock", p) | p <- maybeToList (argHaddockPath cargs)])
-            [] -- --prog-options not supported ATM
-            program_db2
-    -- configCompilerEx only marks some programs as known, so to pick
-    -- them up we must configure them
-    program_db <- configureAllKnownPrograms verbosity program_db3
+      program_db3 <-
+          reconfigurePrograms verbosity
+              ([("cabal", p)   | p <- maybeToList (argCabalInstallPath cargs)] ++
+               [("hackage-repo-tool", p)
+                               | p <- maybeToList (argHackageRepoToolPath cargs)] ++
+               [("haddock", p) | p <- maybeToList (argHaddockPath cargs)])
+              [] -- --prog-options not supported ATM
+              program_db2
+      -- configCompilerEx only marks some programs as known, so to pick
+      -- them up we must configure them
+      program_db <- configureAllKnownPrograms verbosity program_db3
 
-    let db_stack = [GlobalPackageDB]
-        env = TestEnv {
-                    testSourceDir = script_dir,
-                    testTmpDir = tmp_dir,
-                    testSubName = script_base,
-                    testMode = mode,
-                    testProgramDb = program_db,
-                    testPlatform = platform,
-                    testCompiler = comp,
-                    testCompilerPath = programPath configuredGhcProg,
-                    testPackageDBStack = db_stack,
-                    testVerbosity = verbosity,
-                    testMtimeChangeDelay = Nothing,
-                    testScriptEnv = senv,
-                    testSetupPath = dist_dir </> "build" </> "setup" </> "setup",
-                    testPackageDbPath = case testArgPackageDb args of [] -> Nothing; xs -> Just xs,
-                    testSkipSetupTests =  argSkipSetupTests (testCommonArgs args),
-                    testHaveCabalShared = runnerWithSharedLib senv,
-                    testEnvironment =
-                        -- Use UTF-8 output on all platforms.
-                        [ ("LC_ALL", Just "en_US.UTF-8")
-                        -- Hermetic builds (knot-tied)
-                        , ("HOME", Just (testHomeDir env))
-                        -- Set CABAL_DIR in addition to HOME, since HOME has no
-                        -- effect on Windows.
-                        , ("CABAL_DIR", Just (testCabalDir env))
-                        , ("CABAL_CONFIG", Just (testUserCabalConfigFile env))
-                        -- Set `TMPDIR` so that temporary files aren't created in the global `TMPDIR`.
-                        , ("TMPDIR", Just (testSystemTmpDir env))
-                        -- Windows uses `TMP` for the `TMPDIR`.
-                        , ("TMP", Just (testSystemTmpDir env))
-                        ],
-                    testShouldFail = False,
-                    testRelativeCurrentDir = ".",
-                    testHavePackageDb = False,
-                    testHaveRepo = False,
-                    testCabalInstallAsSetup = False,
-                    testCabalProjectFile = Nothing,
-                    testPlan = Nothing,
-                    testRecordDefaultMode = DoNotRecord,
-                    testRecordUserMode = Nothing,
-                    testMaybeStoreDir = Nothing
-                }
-    runReaderT cleanup env
-    join $ E.catch (runReaderT
-                (do
-                    withSourceCopy m
-                    check_expect (argAccept (testCommonArgs args)) Nothing
-                )
-                env
-        )
-        (\(e :: TestCode) -> do
-            -- A test that resulted in unexpected success should check its output
-            -- because maybe it is the output the one that makes it fail!
-            case isTestCodeUnexpectedSuccess e of
-                Just t  -> runReaderT (check_expect (argAccept (testCommonArgs args)) (Just (t, False))) env
-                Nothing ->
-                    -- A test that is reported flaky but passed might fail because of the output
-                    case isTestCodeFlaky e of
-                        Flaky True t  -> runReaderT (check_expect (argAccept (testCommonArgs args)) (Just (t, True))) env
-                        _             -> E.throwIO e
-        )
+      let db_stack = [GlobalPackageDB]
+          env = TestEnv {
+                      testSourceDir = script_dir,
+                      testTmpDir = tmp_dir,
+                      testSubName = script_base,
+                      testMode = mode,
+                      testProgramDb = program_db,
+                      testPlatform = platform,
+                      testCompiler = comp,
+                      testCompilerPath = programPath configuredGhcProg,
+                      testPackageDBStack = db_stack,
+                      testVerbosity = verbosity,
+                      testMtimeChangeDelay = Nothing,
+                      testScriptEnv = senv,
+                      testSetupPath = dist_dir </> "build" </> "setup" </> "setup",
+                      testPackageDbPath = case testArgPackageDb args of [] -> Nothing; xs -> Just xs,
+                      testSkipSetupTests =  argSkipSetupTests (testCommonArgs args),
+                      testHaveCabalShared = runnerWithSharedLib senv,
+                      testEnvironment =
+                          -- Use UTF-8 output on all platforms.
+                          [ ("LC_ALL", Just "en_US.UTF-8")
+                          -- Hermetic builds (knot-tied)
+                          , ("HOME", Just (testHomeDir env))
+                          -- Set CABAL_DIR in addition to HOME, since HOME has no
+                          -- effect on Windows.
+                          , ("CABAL_DIR", Just (testCabalDir env))
+                          , ("CABAL_CONFIG", Just (testUserCabalConfigFile env))
+                          -- Set `TMPDIR` so that temporary files aren't created in the global `TMPDIR`.
+                          , ("TMPDIR", Just (testSystemTmpDir env))
+                          -- Windows uses `TMP` for the `TMPDIR`.
+                          , ("TMP", Just (testSystemTmpDir env))
+                          ],
+                      testShouldFail = False,
+                      testRelativeCurrentDir = ".",
+                      testHavePackageDb = False,
+                      testHaveRepo = False,
+                      testCabalInstallAsSetup = False,
+                      testCabalProjectFile = Nothing,
+                      testPlan = Nothing,
+                      testRecordDefaultMode = DoNotRecord,
+                      testRecordUserMode = Nothing,
+                      testMaybeStoreDir = Nothing
+                  }
+      runReaderT cleanup env
+      join $ E.catch (runReaderT
+                  (do
+                      withSourceCopy m
+                      check_expect (argAccept (testCommonArgs args)) Nothing
+                  )
+                  env
+          )
+          (\(e :: TestCode) -> do
+              -- A test that resulted in unexpected success should check its output
+              -- because maybe it is the output the one that makes it fail!
+              case isTestCodeUnexpectedSuccess e of
+                  Just t  -> runReaderT (check_expect (argAccept (testCommonArgs args)) (Just (t, False))) env
+                  Nothing ->
+                      -- A test that is reported flaky but passed might fail because of the output
+                      case isTestCodeFlaky e of
+                          Flaky True t  -> runReaderT (check_expect (argAccept (testCommonArgs args)) (Just (t, True))) env
+                          _             -> E.throwIO e
+          )
 
   where
     verbosity = normal -- TODO: configurable
@@ -588,14 +587,14 @@ requireSuccess :: Result -> TestM Result
 requireSuccess r@Result { resultCommand = cmd
                         , resultExitCode = exitCode
                         , resultOutput = output } = withFrozenCallStack $ do
-    env <- getTestEnv
-    when (exitCode /= ExitSuccess && not (testShouldFail env)) $
-        assertFailure $ "Command " ++ cmd ++ " failed.\n" ++
-        "Output:\n" ++ output ++ "\n"
-    when (exitCode == ExitSuccess && testShouldFail env) $
-        assertFailure $ "Command " ++ cmd ++ " succeeded.\n" ++
-        "Output:\n" ++ output ++ "\n"
-    return r
+      env <- getTestEnv
+      when (exitCode /= ExitSuccess && not (testShouldFail env)) $
+          assertFailure $ "Command " ++ cmd ++ " failed.\n" ++
+          "Output:\n" ++ output ++ "\n"
+      when (exitCode == ExitSuccess && testShouldFail env) $
+          assertFailure $ "Command " ++ cmd ++ " succeeded.\n" ++
+          "Output:\n" ++ output ++ "\n"
+      return r
 
 assertFailure :: String -> m ()
 assertFailure msg = withFrozenCallStack $ error msg

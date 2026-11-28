@@ -1,5 +1,3 @@
-{-# LANGUAGE NondecreasingIndentation #-}
-{-# LANGUAGE ScopedTypeVariables      #-}
 {-# LANGUAGE TypeApplications         #-}
 
 import Test.Cabal.Workdir
@@ -311,93 +309,93 @@ main = do
             -- Make sure we pump out all the logs before quitting
             (\m -> finally m (logEnd >> wait async_logger)) $ do
 
-            -- NB: Need to use withAsync so that if the main thread dies
-            -- (due to ctrl-c) we tear down all of the worker threads.
-            let go server = do
-                    let split [] = return ([], Nothing)
-                        split (y:ys) = return (ys, Just y)
-                        logMeta msg = writeChan chan
-                                    $ ServerLogMsg
-                                        (ServerMeta (serverProcessId server))
-                                        msg
-                    mb_work <- modifyMVar work_queue split
-                    case mb_work of
-                        Nothing -> return ()
-                        Just path -> do
-                            when (verbosity >= verbose) $
-                                logMeta $ "Running " ++ path
-                            start <- getTime
-                            r <- runTest (runOnServer server) path
-                            end <- getTime
-                            let time = end - start
-                                code = serverResultTestCode r
+              -- NB: Need to use withAsync so that if the main thread dies
+              -- (due to ctrl-c) we tear down all of the worker threads.
+              let go server = do
+                      let split [] = return ([], Nothing)
+                          split (y:ys) = return (ys, Just y)
+                          logMeta msg = writeChan chan
+                                      $ ServerLogMsg
+                                          (ServerMeta (serverProcessId server))
+                                          msg
+                      mb_work <- modifyMVar work_queue split
+                      case mb_work of
+                          Nothing -> return ()
+                          Just path -> do
+                              when (verbosity >= verbose) $
+                                  logMeta $ "Running " ++ path
+                              start <- getTime
+                              r <- runTest (runOnServer server) path
+                              end <- getTime
+                              let time = end - start
+                                  code = serverResultTestCode r
 
-                            unless (mainArgHideSuccesses args && code == TestCodeOk) $ do
-                                logMeta $
-                                    path ++ replicate (margin - length path) ' ' ++ displayTestCode code ++
-                                    if time >= 0.01
-                                        then printf " (%.2fs)" time
-                                        else ""
+                              unless (mainArgHideSuccesses args && code == TestCodeOk) $ do
+                                  logMeta $
+                                      path ++ replicate (margin - length path) ' ' ++ displayTestCode code ++
+                                      if time >= 0.01
+                                          then printf " (%.2fs)" time
+                                          else ""
 
-                            when (code == TestCodeFail) $ do
-                                let description
-                                      | mainArgQuiet args = serverResultStderr r
-                                      | otherwise =
-                                       "$ " ++ serverResultCommand r ++ "\n" ++
-                                       "stdout:\n" ++ serverResultStdout r ++ "\n" ++
-                                       "stderr:\n" ++ serverResultStderr r ++ "\n"
-                                logMeta $
-                                          description
-                                       ++ "*** unexpected failure for " ++ path ++ "\n\n"
-                                modifyMVar_ unexpected_fails_var $ \paths ->
-                                    return (path:paths)
+                              when (code == TestCodeFail) $ do
+                                  let description
+                                        | mainArgQuiet args = serverResultStderr r
+                                        | otherwise =
+                                         "$ " ++ serverResultCommand r ++ "\n" ++
+                                         "stdout:\n" ++ serverResultStdout r ++ "\n" ++
+                                         "stderr:\n" ++ serverResultStderr r ++ "\n"
+                                  logMeta $
+                                            description
+                                         ++ "*** unexpected failure for " ++ path ++ "\n\n"
+                                  modifyMVar_ unexpected_fails_var $ \paths ->
+                                      return (path:paths)
 
-                            when (isJust $ isTestCodeUnexpectedSuccess code) $
-                                modifyMVar_ unexpected_passes_var $ \paths ->
-                                    return (path:paths)
+                              when (isJust $ isTestCodeUnexpectedSuccess code) $
+                                  modifyMVar_ unexpected_passes_var $ \paths ->
+                                      return (path:paths)
 
-                            when (isTestCodeSkip code) $
-                                modifyMVar_ skipped_var $ \paths ->
-                                    return (path:paths)
+                              when (isTestCodeSkip code) $
+                                  modifyMVar_ skipped_var $ \paths ->
+                                      return (path:paths)
 
-                            case isTestCodeFlaky code of
-                              NotFlaky  -> pure ()
-                              Flaky b _ ->
-                                modifyMVar_ (if b then flaky_pass_var else flaky_fail_var) $ \paths ->
-                                    return (path:paths)
+                              case isTestCodeFlaky code of
+                                NotFlaky  -> pure ()
+                                Flaky b _ ->
+                                  modifyMVar_ (if b then flaky_pass_var else flaky_fail_var) $ \paths ->
+                                      return (path:paths)
 
-                            go server
+                              go server
 
-            -- Start as many threads as requested by -j to spawn
-            -- GHCi servers and start running tests off of the
-            -- run queue.
-            replicateConcurrently_ (mainArgThreads args) (withNewServer chan senv go)
+              -- Start as many threads as requested by -j to spawn
+              -- GHCi servers and start running tests off of the
+              -- run queue.
+              replicateConcurrently_ (mainArgThreads args) (withNewServer chan senv go)
 
-            unexpected_fails  <- takeMVar unexpected_fails_var
-            unexpected_passes <- takeMVar unexpected_passes_var
-            skipped           <- takeMVar skipped_var
-            flaky_passes      <- takeMVar flaky_pass_var
-            flaky_fails       <- takeMVar flaky_fail_var
+              unexpected_fails  <- takeMVar unexpected_fails_var
+              unexpected_passes <- takeMVar unexpected_passes_var
+              skipped           <- takeMVar skipped_var
+              flaky_passes      <- takeMVar flaky_pass_var
+              flaky_fails       <- takeMVar flaky_fail_var
 
-            -- print summary
-            let sl = show . length
-                testSummary =
-                  sl all_tests ++ " tests, " ++ sl skipped ++ " skipped, "
-                    ++ sl unexpected_passes ++ " unexpected passes, "
-                    ++ sl unexpected_fails ++ " unexpected fails, "
-                    ++ sl flaky_passes ++ " flaky passes, "
-                    ++ sl flaky_fails ++ " flaky fails."
-            logAll testSummary
+              -- print summary
+              let sl = show . length
+                  testSummary =
+                    sl all_tests ++ " tests, " ++ sl skipped ++ " skipped, "
+                      ++ sl unexpected_passes ++ " unexpected passes, "
+                      ++ sl unexpected_fails ++ " unexpected fails, "
+                      ++ sl flaky_passes ++ " flaky passes, "
+                      ++ sl flaky_fails ++ " flaky fails."
+              logAll testSummary
 
-            -- print failed or unexpected ok
-            if null (unexpected_fails ++ unexpected_passes)
-            then logAll "OK"
-            else do
-                unless (null unexpected_passes) . logAll $
-                    "UNEXPECTED OK: " ++ intercalate " " unexpected_passes
-                unless (null unexpected_fails) . logAll $
-                    "UNEXPECTED FAIL: " ++ intercalate " " unexpected_fails
-                exitFailure
+              -- print failed or unexpected ok
+              if null (unexpected_fails ++ unexpected_passes)
+              then logAll "OK"
+              else do
+                  unless (null unexpected_passes) . logAll $
+                      "UNEXPECTED OK: " ++ intercalate " " unexpected_passes
+                  unless (null unexpected_fails) . logAll $
+                      "UNEXPECTED FAIL: " ++ intercalate " " unexpected_fails
+                  exitFailure
 
 findTests :: IO [FilePath]
 findTests = getDirectoryContentsRecursive "."

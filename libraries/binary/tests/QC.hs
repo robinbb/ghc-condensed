@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, ScopedTypeVariables, DataKinds #-}
+{-# LANGUAGE CPP #-}
 module Main ( main ) where
 
 #if MIN_VERSION_base(4,8,0)
@@ -21,6 +21,7 @@ import           Data.ByteString.Short                (ShortByteString)
 #endif
 import           Data.Int
 import           Data.Ratio
+import           Data.Kind                            (Type)
 import           Data.Typeable
 import           System.IO.Unsafe
 
@@ -170,12 +171,14 @@ atomicTypeReps =
     , typeRep (Proxy :: Proxy (,))
     , typeRep (Proxy :: Proxy ((,) (Maybe Int)))
     , typeRep (Proxy :: Proxy Maybe)
-    , typeRep (Proxy :: Proxy 'Nothing)
-    , typeRep (Proxy :: Proxy 'Left)
+    -- kinds annotated: PolyKinds is always on in this compiler, so the
+    -- promoted constructors' kind variables would be ambiguous
+    , typeRep (Proxy :: Proxy ('Nothing :: Maybe Type))
+    , typeRep (Proxy :: Proxy ('Left :: Type -> Either Type Type))
     , typeRep (Proxy :: Proxy "Hello")
     , typeRep (Proxy :: Proxy 42)
     , typeRep (Proxy :: Proxy '[1,2,3,4])
-    , typeRep (Proxy :: Proxy ('Left Int))
+    , typeRep (Proxy :: Proxy ('Left Int :: Either Type Type))
     , typeRep (Proxy :: Proxy (Either Int String))
     , typeRep (Proxy :: Proxy (() -> ()))
     ]
@@ -286,7 +289,7 @@ prop_partialOnlyOnce = property $
        _ -> error $ "not partial, error!"
 
 -- read too much
-prop_readTooMuch :: (Eq a, Binary a) => a -> Bool
+prop_readTooMuch :: forall a. (Eq a, Binary a) => a -> Bool
 prop_readTooMuch x = mustThrowError $ x == a && x /= b
   where
     -- encode 'a', but try to read 'b' too
@@ -506,10 +509,10 @@ genFingerprint = liftM2 Fingerprint arbitrary arbitrary
 
 #ifdef HAS_FIXED_CONSTRUCTOR
 
-fixedPut :: forall a. Fixed.HasResolution a => Fixed.Fixed a -> Put
+fixedPut :: forall (a :: Type). Fixed.HasResolution a => Fixed.Fixed a -> Put
 fixedPut x = put (truncate (x * fromInteger (Fixed.resolution (undefined :: Maybe a))) :: Integer)
 
-fixedGet :: forall a. Fixed.HasResolution a => Get (Fixed.Fixed a)
+fixedGet :: forall (a :: Type). Fixed.HasResolution a => Get (Fixed.Fixed a)
 fixedGet = (\x -> fromInteger x / fromInteger (Fixed.resolution (undefined :: Maybe a))) `liftA` get
 
 -- | Serialise using base >=4.7 and <4.7 methods agree

@@ -1,0 +1,15 @@
+--- a/external-packages/vendored/tasty-bench/src/Test/Tasty/Bench.hs
++++ b/external-packages/vendored/tasty-bench/src/Test/Tasty/Bench.hs
+@@ -2068,8 +2068,10 @@ svgRenderItem i iMax xMax name est@(Estimate m stdev) =
+     scale w       = word64ToDouble w * (svgCanvasWidth - 2 * svgCanvasMargin) / xMax
+     boxWidth      = scale (measTime m)
+     whiskerWidth  = scale (2 * stdev)
+-    boxHeight     = 22
+-    whiskerMargin = 5
++    -- Annotated: without the monomorphism restriction these would
++    -- generalise and the printf arguments become ambiguous.
++    boxHeight     = 22 :: Word64
++    whiskerMargin = 5 :: Word64
+ 
+     box = printf boxTemplate
+       (prettyEstimate est)

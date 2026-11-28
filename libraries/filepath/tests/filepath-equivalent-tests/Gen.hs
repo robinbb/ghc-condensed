@@ -1,10 +1,7 @@
-{-# LANGUAGE OverlappingInstances #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingVia, TypeOperators #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE DeriveAnyClass #-}
-{-# LANGUAGE DataKinds #-}
 
 module Gen where
 
@@ -169,7 +166,7 @@ instance Arbitrary FileName where
   shrink = genericShrink
 
 
-instance Arbitrary (Maybe DataStream) where
+instance {-# OVERLAPPING #-} Arbitrary (Maybe DataStream) where
   arbitrary = genericArbitraryRec (1 % 1 % ())
   shrink = genericShrink
 
@@ -191,7 +188,7 @@ instance Arbitrary WindowsFilePaths where
   arbitrary = WindowsFilePaths <$> listOf' arbitrary
   shrink = genericShrink
 
-instance Arbitrary [Separator] where
+instance {-# OVERLAPPING #-} Arbitrary [Separator] where
   arbitrary = listOf' arbitrary
   shrink = genericShrink
 

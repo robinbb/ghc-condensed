@@ -12,9 +12,8 @@ packages:
     tag: v4.4.4
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: kind annotations written with * are spelt Type, since this compiler
-    no longer reads * as a kind
-    (patches/adjunctions.patch)
+    deliberate exception to the no-modification rule: kind annotations written
+    with * are spelt Type, since this compiler no longer reads * as a kind (patches/adjunctions.patch)
 - name: aeson
   version: 2.3.2.0
   tier: 1
@@ -26,16 +25,15 @@ packages:
     tag: v2.3.2.0
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: the continuation kinds
-    of Data.Aeson.Types.Internal.Parser and the phantom tag of
-    Data.Aeson.Encoding.Internal.Encoding' are pinned to Type; generalised,
-    the former made the newtype constructor existential and the latter left
-    the test suite's generated encoders ambiguous; the two mdo parsers of
-    the MonadFix unit test tie their knots with mfix, since this compiler
-    has no recursive do-notation. Later hunk: the test suite's roundTripOmit
-    gives its where-bound omittedField the type Maybe a, since it
-    generalised into ambiguity without the monomorphism restriction, which
-    this compiler no longer has (patches/aeson.patch)
+    deliberate exception to the no-modification rule: the continuation kinds of
+    Data.Aeson.Types.Internal.Parser and the phantom tag of Data.Aeson.Encoding.Internal.Encoding'
+    are pinned to Type; generalised, the former made the newtype constructor existential
+    and the latter left the test suite's generated encoders ambiguous; the two
+    mdo parsers of the MonadFix unit test tie their knots with mfix, since this
+    compiler has no recursive do-notation. Later hunk: the test suite's roundTripOmit
+    gives its where-bound omittedField the type Maybe a, since it generalised
+    into ambiguity without the monomorphism restriction, which this compiler no
+    longer has (patches/aeson.patch)
 - name: ansi-terminal
   version: 1.1.5
   tier: 1
@@ -91,11 +89,10 @@ packages:
     continuation bytes as 2-byte leaders and reads past the array, so the two
     buffers decode different garbage. Passes with text 2.1.2 on GHC 9.12.2
   patched: >-
-    deliberate exception to the no-modification rule: the new-generation
-    counter of Data.Attoparsec.ByteString.Buffer is written 1 :: Int: a
-    let-bound literal is generalised and its poke ambiguous without the
-    monomorphism restriction, which this compiler no longer has
-    (patches/attoparsec.patch)
+    deliberate exception to the no-modification rule: the new-generation counter
+    of Data.Attoparsec.ByteString.Buffer is written 1 :: Int: a let-bound literal
+    is generalised and its poke ambiguous without the monomorphism restriction,
+    which this compiler no longer has (patches/attoparsec.patch)
 - name: base-compat
   version: 0.15.0
   tier: 1
@@ -149,9 +146,28 @@ packages:
   patched: >-
     test suite: the kinds of OneTwoCompose's two functor parameters are written
     out, since once they are generalised the derived Functor instance no longer
-    serves as Traversable's superclass, and its kind annotations written with *
-    are spelt Type, since this compiler no longer reads * as a kind
-    (patches/bifunctors.patch)
+    serves as Traversable's superclass, and its kind annotations written with
+    * are spelt Type, since this compiler no longer reads * as a kind (patches/bifunctors.patch)
+- name: binary-tests
+  version: 0.8.9.3
+  tier: 1
+  role: root
+  expected: test-failure
+  path: projects/libtests/binary-tests
+  project: libtests
+  source:
+    tree: libraries/binary
+    wrapper: true
+  tests: true
+  benchmarks: true
+  note: >-
+    cabal test suites and benchmarks of the in-tree binary (wrapper written by
+    intree.rb)
+  reason: >-
+    the qc suite's TypeRep round trip fails on `() -> ()`: getSomeTypeRep rejects
+    FUN's argument of kind Type where it expects TYPE (BoxedRep Lifted); binary's
+    TypeRep instance against this GHC's representation of (->), apparently not
+    a fork effect, see the phase 0 report, section 10
 - name: blaze-builder
   version: 0.4.4.1
   tier: 1
@@ -192,6 +208,25 @@ packages:
     git: https://github.com/phadej/boring.git
     tag: v0.2.2.1
   tests: false
+- name: bytestring-tests
+  version: 0.12.2.0
+  tier: 1
+  role: root
+  expected: test-failure
+  path: projects/libtests/bytestring-tests
+  project: libtests
+  source:
+    tree: libraries/bytestring
+    wrapper: true
+  tests: true
+  benchmarks: true
+  note: >-
+    cabal test suites and benchmarks of the in-tree bytestring (wrapper written
+    by intree.rb)
+  reason: >-
+    the breakEnd lazy and spanEnd lazy properties of the lazy Word8 and Char suites
+    fail (a lazy sub-expression was unexpectedly evaluated); whether this compiler
+    or the test is at fault is open, see the phase 0 report, section 10
 - name: call-stack
   version: 0.4.0
   tier: 1
@@ -244,9 +279,9 @@ packages:
     tag: 0.8.4
   tests: true
   reason: >-
-    the property Seconds truncate is Nano truncate is falsified by
-    -1.000000000, a boundary case of the test itself; nothing in it touches
-    what this compiler changed
+    the property Seconds truncate is Nano truncate is falsified by -1.000000000,
+    a boundary case of the test itself; nothing in it touches what this compiler
+    changed
 - name: colour
   version: 2.3.7
   tier: 1
@@ -258,12 +293,10 @@ packages:
   note: no source repository listed
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule:
-    Data.Colour.Internal.quantize gives its where-bound minBound and
-    maxBound the result type and Data.Colour.SRGB.toSRGBBounded its
-    where-bound scale the component type: they generalised into ambiguity
-    without the monomorphism restriction, which this compiler no longer has
-    (patches/colour.patch)
+    deliberate exception to the no-modification rule: Data.Colour.Internal.quantize
+    gives its where-bound minBound and maxBound the result type and Data.Colour.SRGB.toSRGBBounded
+    its where-bound scale the component type: they generalised into ambiguity
+    without the monomorphism restriction, which this compiler no longer has (patches/colour.patch)
 - name: comonad
   version: 5.0.10
   tier: 1
@@ -285,9 +318,24 @@ packages:
     tag: v0.14.4
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: kind annotations written with * are spelt Type, since this compiler
-    no longer reads * as a kind
-    (patches/constraints.patch)
+    deliberate exception to the no-modification rule: kind annotations written
+    with * are spelt Type, since this compiler no longer reads * as a kind (patches/constraints.patch)
+- name: containers-tests
+  version: '0'
+  tier: 1
+  role: root
+  expected: build-failure
+  path: projects/libtests/containers-tests
+  project: libtests
+  source:
+    tree: libraries/containers/containers-tests
+  tests: true
+  benchmarks: true
+  note: in-tree test package, linked by intree.rb
+  reason: >-
+    transient, phase 0 state: it compiles containers' sources with -Werror=unused-imports,
+    and the collected listed imports are redundant while the implicit Prelude
+    remains; clears in phase 1
 - name: contravariant
   version: 1.5.6
   tier: 1
@@ -299,9 +347,8 @@ packages:
     tag: v1.5.6
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: kind annotations written with * are spelt Type, since this compiler
-    no longer reads * as a kind
-    (patches/contravariant.patch)
+    deliberate exception to the no-modification rule: kind annotations written
+    with * are spelt Type, since this compiler no longer reads * as a kind (patches/contravariant.patch)
 - name: data-fix
   version: 0.3.4
   tier: 1
@@ -312,6 +359,18 @@ packages:
     git: https://github.com/spell-music/data-fix.git
     tag: v0.3.4
   tests: false
+- name: deepseq-tests
+  version: 1.5.2.0
+  tier: 1
+  role: root
+  expected: ok
+  path: projects/libtests/deepseq-tests
+  project: libtests
+  source:
+    tree: libraries/deepseq
+    wrapper: true
+  tests: true
+  note: cabal test suites of the in-tree deepseq (wrapper written by intree.rb)
 - name: Diff
   version: 2.0.1
   tier: 1
@@ -322,6 +381,18 @@ packages:
     git: https://github.com/seereason/Diff.git
     tag: 2.0.1
   tests: false
+- name: directory-tests
+  version: 1.3.10.1
+  tier: 1
+  role: root
+  expected: ok
+  path: projects/libtests/directory-tests
+  project: libtests
+  source:
+    tree: libraries/directory
+    wrapper: true
+  tests: true
+  note: cabal test suites of the in-tree directory (wrapper written by intree.rb)
 - name: distributive
   version: 0.6.3
   tier: 1
@@ -356,6 +427,18 @@ packages:
     git: https://github.com/jcristovao/enclosed-exceptions.git
     tag: enclosed-exceptions-1.0.3
   tests: false
+- name: exceptions-tests
+  version: 0.10.12
+  tier: 1
+  role: root
+  expected: ok
+  path: projects/libtests/exceptions-tests
+  project: libtests
+  source:
+    tree: libraries/exceptions
+    wrapper: true
+  tests: true
+  note: cabal test suites of the in-tree exceptions (wrapper written by intree.rb)
 - name: extra
   version: 1.8.1
   tier: 1
@@ -386,6 +469,33 @@ packages:
     sdist: file-embed-0.0.16.0
   note: no tag for 0.0.16.0 in https://github.com/snoyberg/file-embed.git
   tests: true
+- name: file-io-tests
+  version: 0.2.0
+  tier: 1
+  role: root
+  expected: ok
+  path: projects/libtests/file-io-tests
+  project: libtests
+  source:
+    tree: libraries/file-io
+    wrapper: true
+  tests: true
+  note: cabal test suites of the in-tree file-io (wrapper written by intree.rb)
+- name: filepath-tests
+  version: 1.5.4.0
+  tier: 1
+  role: root
+  expected: ok
+  path: projects/libtests/filepath-tests
+  project: libtests
+  source:
+    tree: libraries/filepath
+    wrapper: true
+  tests: true
+  benchmarks: true
+  note: >-
+    cabal test suites and benchmarks of the in-tree filepath (wrapper written
+    by intree.rb)
 - name: filepattern
   version: 0.1.3
   tier: 1
@@ -417,13 +527,27 @@ packages:
     tag: 1.14.7
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: in the test suite,
-    kind annotations written with * are spelt Type, since this compiler no
-    longer reads * as a kind. Later hunk, in the library:
-    Generics.Deriving.Enum.toEnumDefault gives its let-bound enumeration the
-    type [Rep a ()], since it generalised into ambiguity without the
-    monomorphism restriction, which this compiler no longer has
-    (patches/generic-deriving.patch)
+    deliberate exception to the no-modification rule: in the test suite, kind
+    annotations written with * are spelt Type, since this compiler no longer reads
+    * as a kind. Later hunk, in the library: Generics.Deriving.Enum.toEnumDefault
+    gives its let-bound enumeration the type [Rep a ()], since it generalised
+    into ambiguity without the monomorphism restriction, which this compiler no
+    longer has (patches/generic-deriving.patch)
+- name: generic-random
+  version: 1.5.0.1
+  tier: 1
+  role: dep
+  expected: ok
+  path: generic-random
+  source:
+    git: https://github.com/lysxia/generic-random.git
+    tag: 1.5.0.1
+  tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: the pattern bindings of
+    uniformWeight in uniform and in the (:|) instance are annotated, since without
+    the monomorphism restriction, which this compiler no longer has, they generalise
+    and the weights are ambiguous (patches/generic-random.patch)
 - name: generically
   version: 0.1.1
   tier: 1
@@ -434,6 +558,41 @@ packages:
     git: https://github.com/haskell-compat/generically.git
     tag: v0.1.1
   tests: false
+- name: haddock-api-tests
+  version: 2.30.0
+  tier: 1
+  role: root
+  expected: unsolvable
+  path: projects/libtests/haddock-api-tests
+  project: libtests
+  source:
+    tree: utils/haddock/haddock-api
+    wrapper: true
+  tests: false
+  note: cabal test suite of the in-tree haddock-api (wrapper written by intree.rb)
+  reason: >-
+    its only suite, spec, depends on ghc-paths, a GHC-API package that breaks
+    on development compilers (FRAGILE), and cabal refuses a package with nothing
+    to build
+- name: haddock-library-tests
+  version: 1.12.0
+  tier: 1
+  role: root
+  expected: test-failure
+  path: projects/libtests/haddock-library-tests
+  project: libtests
+  source:
+    tree: utils/haddock/haddock-library
+    wrapper: true
+  tests: true
+  note: >-
+    cabal test suites of the in-tree haddock-library (wrapper written by intree.rb)
+  reason: >-
+    two causes: its fixtures suite passes a String where the in-tree haddock-library
+    takes Text (the test is out of step with the library it ships with); and,
+    transient from the phase 0 state, its spec suite compiles the library sources
+    with -Werror=unused-imports while the collected imports are redundant under
+    the implicit Prelude
 - name: happstack-lite
   version: 7.3.8
   tier: 1
@@ -455,11 +614,10 @@ packages:
   note: no tag for 7.9.5 in https://github.com/Happstack/happstack-server.git
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule:
-    Happstack.Server.Internal.Cookie.cookiesParser gives its six where-bound
-    sub-parsers GenParser signatures, since they generalised into Stream
-    constraints without the monomorphism restriction, which this compiler no
-    longer has (patches/happstack-server.patch)
+    deliberate exception to the no-modification rule: Happstack.Server.Internal.Cookie.cookiesParser
+    gives its six where-bound sub-parsers GenParser signatures, since they generalised
+    into Stream constraints without the monomorphism restriction, which this compiler
+    no longer has (patches/happstack-server.patch)
 - name: happstack-static-routing
   version: 0.7.0.1
   tier: 1
@@ -481,9 +639,9 @@ packages:
   note: no tag for 2.2 in https://github.com/haskell/happy.git
   tests: false
   reason: >-
-    the Makefile harness runs the happy found on PATH, which is the Nix
-    shell's 2.1.7 rather than the built 2.2, so its golden outputs cannot
-    match; not this compiler's doing
+    the Makefile harness runs the happy found on PATH, which is the Nix shell's
+    2.1.7 rather than the built 2.2, so its golden outputs cannot match; not this
+    compiler's doing
 - name: happy-lib
   version: '2.2'
   tier: 1
@@ -495,13 +653,12 @@ packages:
   note: no tag for 2.2 in https://github.com/haskell/happy.git
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: two do blocks that
-    began at the indentation of their enclosing block are indented further,
-    as the Haskell 2010 layout rule requires; the package is Haskell 98,
-    whose NondecreasingIndentation this compiler no longer has. Later hunk:
-    Happy.Backend.LALR no longer injects TypeSynonymInstances and
-    FlexibleInstances into the LANGUAGE pragma of the parsers it generates,
-    since this compiler rejects the names (patches/happy-lib.patch;
+    deliberate exception to the no-modification rule: two do blocks that began
+    at the indentation of their enclosing block are indented further, as the Haskell
+    2010 layout rule requires; the package is Haskell 98, whose NondecreasingIndentation
+    this compiler no longer has. Later hunk: Happy.Backend.LALR no longer injects
+    TypeSynonymInstances and FlexibleInstances into the LANGUAGE pragma of the
+    parsers it generates, since this compiler rejects the names (patches/happy-lib.patch;
     PureScript's 2.0.2 copy takes patches/purescript-happy-lib.patch)
 - name: hashable
   version: 1.5.1.0
@@ -517,6 +674,18 @@ packages:
     deliberate exception to the no-modification rule: adds ghc-bignum to build-depends
     for GHC >= 9.13, whose base no longer re-exports GHC.Num.BigNat, GHC.Num.Integer
     and GHC.Num.Natural
+- name: haskeline-tests
+  version: 0.8.4.1
+  tier: 1
+  role: root
+  expected: ok
+  path: projects/libtests/haskeline-tests
+  project: libtests
+  source:
+    tree: libraries/haskeline
+    wrapper: true
+  tests: true
+  note: cabal test suites of the in-tree haskeline (wrapper written by intree.rb)
 - name: haskell-lexer
   version: 1.2.1
   tier: 1
@@ -550,23 +719,20 @@ packages:
     tag: 0.8.16
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule:
-    Language.Haskell.Meta.Extensions no longer maps the extensions this
-    compiler removed (ConstrainedClassMethods, DataKinds, DatatypeContexts,
-    ExplicitForAll, IncoherentInstances, MultiParamTypeClasses,
-    OverlappingInstances, ParallelArrays, PolyKinds, RelaxedPolyRec,
-    TypeInType, CUSKs, StarIsType, DeepSubsumption, DeriveDataTypeable,
-    RankNTypes, ParallelListComp, ScopedTypeVariables, NPlusKPatterns,
-    NondecreasingIndentation, DisambiguateRecordFields, ApplicativeDo,
-    QualifiedDo, ExplicitNamespaces, StandaloneKindSignatures,
-    BinaryLiterals, HexFloatLiterals, NumDecimals, NumericUnderscores,
-    MultilineStrings, Arrows, LambdaCase, TraditionalRecordSyntax,
-    MonomorphismRestriction, FlexibleContexts, FlexibleInstances,
-    TypeSynonymInstances, ExplicitLevelImports, ImplicitStagePersistence,
-    ListTuplePuns and the deprecated aliases) to or from template-haskell,
-    whose Extension type lost those constructors, and
-    Language.Haskell.Meta.Syntax.Translate builds a DoE without the module
-    qualifier field that template-haskell dropped with QualifiedDo
+    deliberate exception to the no-modification rule: Language.Haskell.Meta.Extensions
+    no longer maps the extensions this compiler removed (ConstrainedClassMethods,
+    DataKinds, DatatypeContexts, ExplicitForAll, IncoherentInstances, MultiParamTypeClasses,
+    OverlappingInstances, ParallelArrays, PolyKinds, RelaxedPolyRec, TypeInType,
+    CUSKs, StarIsType, DeepSubsumption, DeriveDataTypeable, RankNTypes, ParallelListComp,
+    ScopedTypeVariables, NPlusKPatterns, NondecreasingIndentation, DisambiguateRecordFields,
+    ApplicativeDo, QualifiedDo, ExplicitNamespaces, StandaloneKindSignatures,
+    BinaryLiterals, HexFloatLiterals, NumDecimals, NumericUnderscores, MultilineStrings,
+    Arrows, LambdaCase, TraditionalRecordSyntax, MonomorphismRestriction, FlexibleContexts,
+    FlexibleInstances, TypeSynonymInstances, ExplicitLevelImports, ImplicitStagePersistence,
+    ListTuplePuns and the deprecated aliases) to or from template-haskell, whose
+    Extension type lost those constructors, and Language.Haskell.Meta.Syntax.Translate
+    builds a DoE without the module qualifier field that template-haskell dropped
+    with QualifiedDo
 - name: heaps
   version: 0.4.1
   tier: 1
@@ -577,6 +743,22 @@ packages:
     git: https://github.com/ekmett/heaps.git
     tag: v0.4.1
   tests: false
+- name: hpc-bin
+  version: '0.69'
+  tier: 1
+  role: root
+  expected: ok
+  path: projects/libtests/hpc-bin
+  project: libtests
+  source:
+    tree: utils/hpc
+  tests: true
+  note: >-
+    in-tree test package, linked by intree.rb; its harness takes the compiler
+    and the hpc binary from GHC and HPC
+  env:
+    GHC: "{ghc}"
+    HPC: "{bin:hpc-bin:exe:hpc}"
 - name: hsc2hs
   version: 0.68.10
   tier: 1
@@ -587,6 +769,20 @@ packages:
     git: https://github.com/haskell/hsc2hs.git
     tag: v0.68.10
   tests: false
+- name: hsc2hs-tests
+  version: 0.68.10
+  tier: 1
+  role: root
+  expected: ok
+  path: projects/libtests/hsc2hs-tests
+  project: libtests
+  source:
+    tree: utils/hsc2hs
+    wrapper: true
+  tests: true
+  note: >-
+    cabal test suites of the in-tree hsc2hs (wrapper written by intree.rb; the
+    corpus already holds Hackage's hsc2hs as a dependency)
 - name: hslogger
   version: 1.3.2.0
   tier: 1
@@ -708,11 +904,10 @@ packages:
     tag: 2.11.18
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule:
-    Test.Hspec.Core.FailureReport reads the saved report at Maybe
-    FailureReport, since the let-bound readMaybe generalised into ambiguity
-    without the monomorphism restriction, which this compiler no longer has
-    (patches/hspec-core.patch)
+    deliberate exception to the no-modification rule: Test.Hspec.Core.FailureReport
+    reads the saved report at Maybe FailureReport, since the let-bound readMaybe
+    generalised into ambiguity without the monomorphism restriction, which this
+    compiler no longer has (patches/hspec-core.patch)
 - name: hspec-discover
   version: 2.11.18
   tier: 1
@@ -814,8 +1009,8 @@ packages:
     tag: 0.6.5
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: test/THSpec.hs writes
-    Type for * in three kind signatures, since StarIsType is off
+    deliberate exception to the no-modification rule: test/THSpec.hs writes Type
+    for * in three kind signatures, since StarIsType is off
 - name: js-dgtable
   version: 0.5.2
   tier: 1
@@ -867,15 +1062,13 @@ packages:
     tag: v5.3.6
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: handlerCatchIO in
-    Control.Lens.Internal.Exception declares its monad parameter at kind
-    Type -> Type, since Control.Monad.Catch.Handler is now kind-polymorphic
-    and no longer fixes it; the templates test suite gives T917GadtOne and
-    T917GadtTwo standalone kind signatures, their complete user-supplied
-    kinds no longer being detected; Language.Haskell.TH.Lens drops the _MDoE
-    and _RecS prisms and gives _DoE the one-field DoE, since
-    template-haskell lost those constructors and DoE's module qualifier with
-    this compiler (patches/lens.patch)
+    deliberate exception to the no-modification rule: handlerCatchIO in Control.Lens.Internal.Exception
+    declares its monad parameter at kind Type -> Type, since Control.Monad.Catch.Handler
+    is now kind-polymorphic and no longer fixes it; the templates test suite gives
+    T917GadtOne and T917GadtTwo standalone kind signatures, their complete user-supplied
+    kinds no longer being detected; Language.Haskell.TH.Lens drops the _MDoE and
+    _RecS prisms and gives _DoE the one-field DoE, since template-haskell lost
+    those constructors and DoE's module qualifier with this compiler (patches/lens.patch)
 - name: lifted-async
   version: 0.11.0
   tier: 1
@@ -898,9 +1091,9 @@ packages:
   tests: false
   patched: >-
     deliberate exception to the no-modification rule: two do blocks that began
-    at the indentation of their enclosing block are indented further, as the
-    Haskell 2010 layout rule requires; the package is Haskell 98, whose
-    NondecreasingIndentation this compiler no longer has (patches/lifted-base.patch)
+    at the indentation of their enclosing block are indented further, as the Haskell
+    2010 layout rule requires; the package is Haskell 98, whose NondecreasingIndentation
+    this compiler no longer has (patches/lifted-base.patch)
 - name: list-tries
   version: 0.6.7.1
   tier: 1
@@ -941,14 +1134,12 @@ packages:
     git: https://github.com/mrkkrp/megaparsec.git
     tag: 9.8.3
   patched: >-
-    deliberate exception to the no-modification rule: the abstract
-    ParseError and Reply in the hs-boot files of Text.Megaparsec.Error and
-    .Internal get the kinds of their definitions, since an abstract
-    declaration is now generalised. Later hunk: Text.Megaparsec.Debug's dbg
-    gives its let-bound logger and stream slicer the instance's stream type,
-    since they generalised into Token s ambiguity without the monomorphism
-    restriction, which this compiler no longer has
-    (patches/megaparsec.patch)
+    deliberate exception to the no-modification rule: the abstract ParseError
+    and Reply in the hs-boot files of Text.Megaparsec.Error and .Internal get
+    the kinds of their definitions, since an abstract declaration is now generalised.
+    Later hunk: Text.Megaparsec.Debug's dbg gives its let-bound logger and stream
+    slicer the instance's stream type, since they generalised into Token s ambiguity
+    without the monomorphism restriction, which this compiler no longer has (patches/megaparsec.patch)
   tests: false
 - name: monad-control
   version: 1.0.3.1
@@ -961,9 +1152,8 @@ packages:
   note: no tag for 1.0.3.1 in https://github.com/basvandijk/monad-control.git
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: kind annotations written with * are spelt Type, since this compiler
-    no longer reads * as a kind
-    (patches/monad-control.patch)
+    deliberate exception to the no-modification rule: kind annotations written
+    with * are spelt Type, since this compiler no longer reads * as a kind (patches/monad-control.patch)
 - name: network
   version: 3.2.12.0
   tier: 1
@@ -985,11 +1175,10 @@ packages:
     tag: v2.8.1.0
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: five do blocks in
-    Network.BSD that began at the indentation of their enclosing block are
-    indented further, as the Haskell 2010 layout rule requires; the module
-    enabled NondecreasingIndentation, which this compiler no longer has
-    (patches/network-bsd.patch)
+    deliberate exception to the no-modification rule: five do blocks in Network.BSD
+    that began at the indentation of their enclosing block are indented further,
+    as the Haskell 2010 layout rule requires; the module enabled NondecreasingIndentation,
+    which this compiler no longer has (patches/network-bsd.patch)
 - name: network-uri
   version: 2.6.4.2
   tier: 1
@@ -1036,11 +1225,10 @@ packages:
   note: 'not a git repository: https://github.com/haskell/old-time.git'
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule:
-    System.Time.addToClockTime gives its where-bound month and year
-    adjustment the type (Month, Int): the pattern-bound pair generalised
-    into ambiguity without the monomorphism restriction, which this compiler
-    no longer has (patches/old-time.patch)
+    deliberate exception to the no-modification rule: System.Time.addToClockTime
+    gives its where-bound month and year adjustment the type (Month, Int): the
+    pattern-bound pair generalised into ambiguity without the monomorphism restriction,
+    which this compiler no longer has (patches/old-time.patch)
 - name: OneTuple
   version: 0.4.3
   tier: 1
@@ -1063,13 +1251,27 @@ packages:
     no tag for 0.19.0.0 in https://github.com/pcapriotti/optparse-applicative.git
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: the proc blocks of
-    tests/Examples/Cabal.hs are written with the arrow combinators of the
-    package's own Options.Applicative.Arrows, since this compiler has no
-    arrow notation. Later hunk: the test suite's subparser test gives its
-    let-bound parser the type Parser [String], since it generalised over
-    IsString into ambiguity without the monomorphism restriction, which this
+    deliberate exception to the no-modification rule: the proc blocks of tests/Examples/Cabal.hs
+    are written with the arrow combinators of the package's own Options.Applicative.Arrows,
+    since this compiler has no arrow notation. Later hunk: the test suite's subparser
+    test gives its let-bound parser the type Parser [String], since it generalised
+    over IsString into ambiguity without the monomorphism restriction, which this
     compiler no longer has (patches/optparse-applicative.patch)
+- name: os-string-tests
+  version: 2.0.8
+  tier: 1
+  role: root
+  expected: ok
+  path: projects/libtests/os-string-tests
+  project: libtests
+  source:
+    tree: libraries/os-string
+    wrapper: true
+  tests: true
+  benchmarks: true
+  note: >-
+    cabal test suites and benchmarks of the in-tree os-string (wrapper written
+    by intree.rb)
 - name: parallel
   version: 3.3.0.0
   tier: 1
@@ -1081,10 +1283,21 @@ packages:
   note: no tag for 3.3.0.0 in https://github.com/haskell/parallel.git
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule:
-    Control.Parallel.Strategies.parListChunk ties its knot with mfix rather
-    than mdo, since this compiler has no recursive do-notation
-    (patches/parallel.patch)
+    deliberate exception to the no-modification rule: Control.Parallel.Strategies.parListChunk
+    ties its knot with mfix rather than mdo, since this compiler has no recursive
+    do-notation (patches/parallel.patch)
+- name: parsec-tests
+  version: 3.1.18.0
+  tier: 1
+  role: root
+  expected: ok
+  path: projects/libtests/parsec-tests
+  project: libtests
+  source:
+    tree: libraries/parsec
+    wrapper: true
+  tests: true
+  note: cabal test suites of the in-tree parsec (wrapper written by intree.rb)
 - name: parser-combinators
   version: 1.3.1
   tier: 1
@@ -1095,6 +1308,31 @@ packages:
     git: https://github.com/mrkkrp/parser-combinators.git
     tag: 1.3.1
   tests: false
+- name: pretty-show
+  version: '1.10'
+  tier: 1
+  role: dep
+  expected: ok
+  path: vendored/pretty-show
+  source:
+    sdist: pretty-show-1.10
+  note: no tag for 1.10 in https://github.com/yav/pretty-show.git
+  tests: false
+- name: pretty-tests
+  version: 1.1.3.6
+  tier: 1
+  role: root
+  expected: ok
+  path: projects/libtests/pretty-tests
+  project: libtests
+  source:
+    tree: libraries/pretty
+    wrapper: true
+  tests: true
+  benchmarks: true
+  note: >-
+    cabal test suites and benchmarks of the in-tree pretty (wrapper written by
+    intree.rb)
 - name: prettyprinter
   version: 1.7.2
   tier: 1
@@ -1129,6 +1367,17 @@ packages:
     test suite: its Arbitrary instances for ByteArray, Down and the Semigroup
     First, Last, Min and Max wrappers are guarded by #if !MIN_VERSION_QuickCheck(2,19,0),
     since QuickCheck 2.19 provides them (patches/primitive.patch)
+- name: process-tests
+  version: 1.6.30.0
+  tier: 1
+  role: root
+  expected: ok
+  path: projects/libtests/process-tests
+  project: libtests
+  source:
+    tree: libraries/process/test
+  tests: true
+  note: in-tree test package, linked by intree.rb
 - name: profunctors
   version: 5.6.3
   tier: 1
@@ -1140,9 +1389,8 @@ packages:
     tag: v5.6.3
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: kind annotations written with * are spelt Type, since this compiler
-    no longer reads * as a kind
-    (patches/profunctors.patch)
+    deliberate exception to the no-modification rule: kind annotations written
+    with * are spelt Type, since this compiler no longer reads * as a kind (patches/profunctors.patch)
 - name: QuickCheck
   version: 2.19.0.0
   tier: 1
@@ -1164,9 +1412,8 @@ packages:
   note: no tag for 0.6.2.0 in https://github.com/andrewthad/quickcheck-classes.git
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: kind annotations written with * are spelt Type, since this compiler
-    no longer reads * as a kind
-    (patches/quickcheck-classes-base.patch)
+    deliberate exception to the no-modification rule: kind annotations written
+    with * are spelt Type, since this compiler no longer reads * as a kind (patches/quickcheck-classes-base.patch)
 - name: quickcheck-instances
   version: '0.4'
   tier: 1
@@ -1222,12 +1469,11 @@ packages:
     tag: v2.1.9
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: kind annotations
-    written with * are spelt Type, since this compiler no longer reads * as
-    a kind. Later hunk: the StableBox instance's where-bound proxy s names
-    its type, since it generalised into ambiguity without the monomorphism
-    restriction, which this compiler no longer has
-    (patches/reflection.patch)
+    deliberate exception to the no-modification rule: kind annotations written
+    with * are spelt Type, since this compiler no longer reads * as a kind. Later
+    hunk: the StableBox instance's where-bound proxy s names its type, since it
+    generalised into ambiguity without the monomorphism restriction, which this
+    compiler no longer has (patches/reflection.patch)
 - name: regex-base
   version: 0.94.0.3
   tier: 1
@@ -1249,16 +1495,14 @@ packages:
     tag: v1.3.2.7
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: three do blocks that
-    began at the indentation of their enclosing block are indented further,
-    as the Haskell 2010 layout rule requires; the package enabled
-    NondecreasingIndentation, which this compiler no longer has; the five
-    mdo blocks of Text.Regex.TDFA.CorePattern and .TNFA tie their knots with
-    mfix, since this compiler has no recursive do-notation. Later hunks:
-    Text.Regex.TDFA.ReadRegex reads its bound counts at Int, since the
-    let-bound reads generalised into Read ambiguity without the monomorphism
-    restriction, which this compiler no longer has
-    (patches/regex-tdfa.patch)
+    deliberate exception to the no-modification rule: three do blocks that began
+    at the indentation of their enclosing block are indented further, as the Haskell
+    2010 layout rule requires; the package enabled NondecreasingIndentation, which
+    this compiler no longer has; the five mdo blocks of Text.Regex.TDFA.CorePattern
+    and .TNFA tie their knots with mfix, since this compiler has no recursive
+    do-notation. Later hunks: Text.Regex.TDFA.ReadRegex reads its bound counts
+    at Int, since the let-bound reads generalised into Read ambiguity without
+    the monomorphism restriction, which this compiler no longer has (patches/regex-tdfa.patch)
 - name: safe
   version: 0.3.21
   tier: 1
@@ -1270,10 +1514,10 @@ packages:
     tag: v0.3.21
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: Safe.toEnumMay gives
-    its let-bound r the result type: the bounds compared against it
-    generalised into ambiguity without the monomorphism restriction, which
-    this compiler no longer has (patches/safe.patch)
+    deliberate exception to the no-modification rule: Safe.toEnumMay gives its
+    let-bound r the result type: the bounds compared against it generalised into
+    ambiguity without the monomorphism restriction, which this compiler no longer
+    has (patches/safe.patch)
 - name: scientific
   version: 0.3.10.0
   tier: 1
@@ -1284,6 +1528,20 @@ packages:
     git: https://github.com/basvandijk/scientific.git
     tag: v0.3.10.0
   tests: true
+- name: semaphore-compat-tests
+  version: 2.0.1
+  tier: 1
+  role: root
+  expected: ok
+  path: projects/libtests/semaphore-compat-tests
+  project: libtests
+  source:
+    tree: libraries/semaphore-compat
+    wrapper: true
+  tests: true
+  flags: "+build-testing"
+  note: >-
+    cabal test suites of the in-tree semaphore-compat (wrapper written by intree.rb)
 - name: semialign
   version: '1.4'
   tier: 1
@@ -1347,13 +1605,12 @@ packages:
   - util test
   - verbosity test
   patched: >-
-    deliberate exception to the no-modification rule: General.Binary gives
-    unsafeBinarySplit's where-bound value its result type and the (String,
-    [String]) instance's getEx list the type [String], and
-    Development.Shake.Command's let- and where-bound cmdString and cmdResult
-    pairs name their instance types: both generalised into ambiguity or over
-    a constraint on a concrete type without the monomorphism restriction,
-    which this compiler no longer has (patches/shake.patch)
+    deliberate exception to the no-modification rule: General.Binary gives unsafeBinarySplit's
+    where-bound value its result type and the (String, [String]) instance's getEx
+    list the type [String], and Development.Shake.Command's let- and where-bound
+    cmdString and cmdResult pairs name their instance types: both generalised
+    into ambiguity or over a constraint on a concrete type without the monomorphism
+    restriction, which this compiler no longer has (patches/shake.patch)
 - name: shakespeare
   version: 2.2.0
   tier: 1
@@ -1365,13 +1622,11 @@ packages:
   note: no tag for 2.2.0 in https://github.com/yesodweb/shakespeare.git
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: Text.Hamlet builds a
-    DoE without the module qualifier field that template-haskell dropped
-    with QualifiedDo. Later hunks: Text.Shakespeare.Base.parseDeref gives
-    its six where-bound sub-parsers UserParser signatures, since they
-    generalised into Stream constraints without the monomorphism
-    restriction, which this compiler no longer has
-    (patches/shakespeare.patch)
+    deliberate exception to the no-modification rule: Text.Hamlet builds a DoE
+    without the module qualifier field that template-haskell dropped with QualifiedDo.
+    Later hunks: Text.Shakespeare.Base.parseDeref gives its six where-bound sub-parsers
+    UserParser signatures, since they generalised into Stream constraints without
+    the monomorphism restriction, which this compiler no longer has (patches/shakespeare.patch)
 - name: ShellCheck
   version: 0.11.0
   tier: 1
@@ -1383,18 +1638,17 @@ packages:
     tag: v0.11.0
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: eight do blocks that
-    began at the indentation of their enclosing block are indented further,
-    as the Haskell 2010 layout rule requires; the package is Haskell 98,
-    whose NondecreasingIndentation this compiler no longer has. Later hunks:
-    ShellCheck.Formatter.TTY's line bounds are Int and
-    ShellCheck.CFG.findPostDominators' arrays are Array Node [Node], since
-    the bindings generalised into ambiguity or an IArray constraint without
-    the monomorphism restriction, which this compiler no longer has. Later
-    hunk: the executable's printErr is a String -> ExceptT Status IO (),
-    since the point-free binding generalised and every function using it
-    inherited its constraint without the monomorphism restriction, which
-    this compiler no longer has (patches/ShellCheck.patch)
+    deliberate exception to the no-modification rule: eight do blocks that began
+    at the indentation of their enclosing block are indented further, as the Haskell
+    2010 layout rule requires; the package is Haskell 98, whose NondecreasingIndentation
+    this compiler no longer has. Later hunks: ShellCheck.Formatter.TTY's line
+    bounds are Int and ShellCheck.CFG.findPostDominators' arrays are Array Node
+    [Node], since the bindings generalised into ambiguity or an IArray constraint
+    without the monomorphism restriction, which this compiler no longer has. Later
+    hunk: the executable's printErr is a String -> ExceptT Status IO (), since
+    the point-free binding generalised and every function using it inherited its
+    constraint without the monomorphism restriction, which this compiler no longer
+    has (patches/ShellCheck.patch)
 - name: shelly
   version: 1.12.1.1
   tier: 1
@@ -1406,10 +1660,9 @@ packages:
     tag: v1.12.1.1
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: Shelly's where-bound
-    shelly_dir is a FilePath: an overloaded string literal generalised into
-    ambiguity without the monomorphism restriction, which this compiler no
-    longer has (patches/shelly.patch)
+    deliberate exception to the no-modification rule: Shelly's where-bound shelly_dir
+    is a FilePath: an overloaded string literal generalised into ambiguity without
+    the monomorphism restriction, which this compiler no longer has (patches/shelly.patch)
 - name: simple-reflect
   version: 0.3.3
   tier: 1
@@ -1450,6 +1703,17 @@ packages:
     git: https://github.com/haskell-opengl/StateVar.git
     tag: v1.2.2
   tests: false
+- name: stm-testsuite
+  version: '0'
+  tier: 1
+  role: root
+  expected: ok
+  path: projects/libtests/stm-testsuite
+  project: libtests
+  source:
+    tree: libraries/stm/testsuite
+  tests: true
+  note: in-tree test package, linked by intree.rb
 - name: strict
   version: 0.5.1
   tier: 1
@@ -1471,12 +1735,11 @@ packages:
     tag: syb-0.7.4
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule:
-    Data.Generics.Text.gread gives its where-bound allButString parser the
-    result type, and the unit tests' where-bound workers (Bits, GenUpTo,
-    Perm, Polymatch, Tree, XML) theirs: it generalised and the dataTypeOf of
-    its argument went ambiguous without the monomorphism restriction, which
-    this compiler no longer has (patches/syb.patch)
+    deliberate exception to the no-modification rule: Data.Generics.Text.gread
+    gives its where-bound allButString parser the result type, and the unit tests'
+    where-bound workers (Bits, GenUpTo, Perm, Polymatch, Tree, XML) theirs: it
+    generalised and the dataTypeOf of its argument went ambiguous without the
+    monomorphism restriction, which this compiler no longer has (patches/syb.patch)
 - name: system-filepath
   version: 0.4.14.1
   tier: 1
@@ -1507,6 +1770,21 @@ packages:
     sdist: tasty-1.5.5
   note: no tag for 1.5.5 in https://github.com/UnkindPartition/tasty.git
   tests: false
+- name: tasty-bench
+  version: 0.5.1
+  tier: 1
+  role: dep
+  expected: ok
+  path: vendored/tasty-bench
+  source:
+    sdist: tasty-bench-0.5.1
+  note: no tag for 0.5.1 in https://github.com/Bodigrim/tasty-bench.git
+  tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: two where-bound numbers
+    in the SVG writer are annotated Int, since without the monomorphism restriction,
+    which this compiler no longer has, they generalise and the printf arguments
+    are ambiguous (patches/tasty-bench.patch)
 - name: tasty-golden
   version: 2.3.6
   tier: 1
@@ -1577,6 +1855,20 @@ packages:
     git: https://github.com/biegunka/terminal-size.git
     tag: 0.3.4
   tests: false
+- name: test-framework
+  version: 0.8.2.3
+  tier: 1
+  role: dep
+  expected: ok
+  path: vendored/test-framework
+  source:
+    sdist: test-framework-0.8.2.3
+  note: no tag for 0.8.2.3 in https://github.com/haskell/test-framework.git
+  tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: a do block in runImprovingIO
+    is indented one step further, since this compiler has no NondecreasingIndentation
+    (patches/test-framework.patch)
 - name: text-iso8601
   version: 0.2.0.0
   tier: 1
@@ -1597,6 +1889,24 @@ packages:
     git: https://github.com/hvr/text-short.git
     tag: v0.1.6.1
   tests: false
+- name: text-tests
+  version: 2.1.4
+  tier: 1
+  role: root
+  expected: ok
+  path: projects/libtests/text-tests
+  project: libtests
+  source:
+    tree: libraries/text
+    wrapper: true
+  tests: false
+  benchmarks: true
+  note: >-
+    cabal test suites and benchmarks of the in-tree text (wrapper written by intree.rb)
+  reason: >-
+    its tests suite depends on tasty-inspection-testing, a GHC-API package that
+    breaks on development compilers (FRAGILE), and inspection-testing does not
+    build here; the benchmarks are built
 - name: th-abstraction
   version: 0.7.2.0
   tier: 1
@@ -1608,13 +1918,11 @@ packages:
     tag: v0.7.2.0
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: in the test suite,
-    kind annotations written with * are spelt Type, since this compiler no
-    longer reads * as a kind. Later hunk, in the library:
-    Language.Haskell.TH.Datatype's let-bound renamedTyvars is a
-    [TyVarBndrUnit], since it generalised over the binder flag without the
-    monomorphism restriction, which this compiler no longer has
-    (patches/th-abstraction.patch)
+    deliberate exception to the no-modification rule: in the test suite, kind
+    annotations written with * are spelt Type, since this compiler no longer reads
+    * as a kind. Later hunk, in the library: Language.Haskell.TH.Datatype's let-bound
+    renamedTyvars is a [TyVarBndrUnit], since it generalised over the binder flag
+    without the monomorphism restriction, which this compiler no longer has (patches/th-abstraction.patch)
 - name: th-compat
   version: 0.1.7
   tier: 1
@@ -1626,9 +1934,9 @@ packages:
     tag: 0.1.7
   tests: true
   reason: >-
-    unsafeQToQuote fails at splice time with no instance for qRunQ:
-    th-compat 0.1.7 predates the abstract Q of upstream GHC 10.1
-    (7bf9e3c51c), so this is an upstream incompatibility, not this fork's
+    unsafeQToQuote fails at splice time with no instance for qRunQ: th-compat
+    0.1.7 predates the abstract Q of upstream GHC 10.1 (7bf9e3c51c), so this is
+    an upstream incompatibility, not this fork's
 - name: th-expand-syns
   version: 0.4.12.0
   tier: 1
@@ -1640,11 +1948,10 @@ packages:
     tag: 0.4.12.0
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: the ForAll synonym of
-    testing/Types.hs declares its variable at kind Type, which PolyKinds,
-    always on in this compiler, would otherwise generalise, and
-    testing/Main.hs splices StarT for the kind * in the quoted type it
-    compares against, since StarIsType is off (patches/th-expand-syns.patch)
+    deliberate exception to the no-modification rule: the ForAll synonym of testing/Types.hs
+    declares its variable at kind Type, which PolyKinds, always on in this compiler,
+    would otherwise generalise, and testing/Main.hs splices StarT for the kind
+    * in the quoted type it compares against, since StarIsType is off (patches/th-expand-syns.patch)
 - name: th-lift
   version: 0.8.7
   tier: 1
@@ -1656,9 +1963,8 @@ packages:
     tag: v0.8.7
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: t/Foo.hs drops the
-    datatype context of Foo, since DatatypeContexts is removed; Lift
-    deriving is unaffected
+    deliberate exception to the no-modification rule: t/Foo.hs drops the datatype
+    context of Foo, since DatatypeContexts is removed; Lift deriving is unaffected
 - name: th-orphans
   version: 0.13.17
   tier: 1
@@ -1709,6 +2015,20 @@ packages:
     sdist: time-compat-1.9.9
   note: no tag for 1.9.9 in https://github.com/haskellari/time-compat.git
   tests: false
+- name: time-tests
+  version: '1.15'
+  tier: 1
+  role: root
+  expected: ok
+  path: projects/libtests/time-tests
+  project: libtests
+  source:
+    tree: libraries/time
+    wrapper: true
+  tests: true
+  benchmarks: true
+  note: >-
+    cabal test suites and benchmarks of the in-tree time (wrapper written by intree.rb)
 - name: transformers-base
   version: 0.4.6.1
   tier: 1
@@ -1749,6 +2069,21 @@ packages:
     git: https://github.com/haskell-pkg-janitors/unix-compat.git
     tag: v0.7.4.1
   tests: false
+- name: unix-tests
+  version: 2.8.8.0
+  tier: 1
+  role: root
+  expected: ok
+  path: projects/libtests/unix-tests
+  project: libtests
+  source:
+    tree: libraries/unix
+    wrapper: true
+  tests: true
+  note: >-
+    cabal test suites of the in-tree unix (wrapper written by intree.rb); +os-string:
+    the T13660 suite imports os-string, which the flag adds to its build-depends
+  flags: "+os-string"
 - name: unliftio-core
   version: 0.2.1.0
   tier: 1
@@ -1799,13 +2134,12 @@ packages:
     git: https://github.com/haskell/vector.git
     tag: vector-0.13.2.0
   patched: >-
-    deliberate exception to the no-modification rule: the phantom state
-    parameter of Data.Vector.Storable.Mutable.MVector is pinned to kind
-    Type, which the MVector class instance requires. Later hunk: the
-    benchmark library's HybCC enumerates indices at Int, since a
-    pattern-bound pair generalised into Unbox ambiguity without the
-    monomorphism restriction, which this compiler no longer has
-    (patches/vector.patch)
+    deliberate exception to the no-modification rule: the phantom state parameter
+    of Data.Vector.Storable.Mutable.MVector is pinned to kind Type, which the
+    MVector class instance requires. Later hunk: the benchmark library's HybCC
+    enumerates indices at Int, since a pattern-bound pair generalised into Unbox
+    ambiguity without the monomorphism restriction, which this compiler no longer
+    has (patches/vector.patch)
   tests: false
   reason: >-
     test suite vector-doctest, vector-inspection needs doctest, tasty-inspection-testing
@@ -1850,10 +2184,9 @@ packages:
     tag: 0.7.1.1
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: the test suite's
-    large-chunk length is an Int64, since the where-bound length defaulted
-    into ambiguity without the monomorphism restriction, which this compiler
-    no longer has (patches/zlib.patch)
+    deliberate exception to the no-modification rule: the test suite's large-chunk
+    length is an Int64, since the where-bound length defaulted into ambiguity
+    without the monomorphism restriction, which this compiler no longer has (patches/zlib.patch)
 - name: acid-state
   version: 0.17.0
   tier: 2
@@ -1865,9 +2198,8 @@ packages:
     tag: v0.17.0
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule:
-    test/Data/Acid/StateMachineTest.hs writes Type for * in four kind
-    annotations, since StarIsType is off
+    deliberate exception to the no-modification rule: test/Data/Acid/StateMachineTest.hs
+    writes Type for * in four kind annotations, since StarIsType is off
 - name: aeson-pretty
   version: 0.8.11
   tier: 2
@@ -1889,18 +2221,17 @@ packages:
     tag: v3.5.4.2
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: drops the datatype
-    context of Data.Ranged.RangedSet.RSet, which this compiler no longer
-    accepts, and indents Main's output block, which began at the indentation
-    of its enclosing do block, as the Haskell 2010 layout rule requires now
-    that NondecreasingIndentation is gone. Later hunk: the cabal file names
-    happy as the build tool of the alex executable, so that cabal generates
-    its parser with the corpus's happy, whose output carries no pragma this
-    compiler rejects, rather than with the one on the PATH
-    (patches/alex.patch)
+    deliberate exception to the no-modification rule: drops the datatype context
+    of Data.Ranged.RangedSet.RSet, which this compiler no longer accepts, and
+    indents Main's output block, which began at the indentation of its enclosing
+    do block, as the Haskell 2010 layout rule requires now that NondecreasingIndentation
+    is gone. Later hunk: the cabal file names happy as the build tool of the alex
+    executable, so that cabal generates its parser with the corpus's happy, whose
+    output carries no pragma this compiler rejects, rather than with the one on
+    the PATH (patches/alex.patch)
 - name: ansi-wl-pprint
   version: 1.1.1
-  tier: 2
+  tier: 1
   role: dep
   expected: ok
   path: ansi-wl-pprint
@@ -2020,11 +2351,11 @@ packages:
   tests: false
   patched: >-
     deliberate exception to the no-modification rule: Barbies.Internal.Containers.Container
-    declares the kind of its barbie parameter, (Type -> Type) -> Type, which
-    the Bifunctor instance of Const used in its Functor instance needs; the
-    kind-indexed families Indexed and FilterIndex in Data.Generics.GenericN and
-    the class ConstraintsT get standalone kind signatures, their complete
-    user-supplied kinds no longer being detected (patches/barbies.patch)
+    declares the kind of its barbie parameter, (Type -> Type) -> Type, which the
+    Bifunctor instance of Const used in its Functor instance needs; the kind-indexed
+    families Indexed and FilterIndex in Data.Generics.GenericN and the class ConstraintsT
+    get standalone kind signatures, their complete user-supplied kinds no longer
+    being detected (patches/barbies.patch)
 - name: base-compat-batteries
   version: 0.15.0
   tier: 2
@@ -2079,8 +2410,8 @@ packages:
     deliberate exception to the no-modification rule: Basement.Block.Base.Block
     declares its phantom element parameter at kind Type, which the Eq, Ord and
     other instances that BlockN derives through it require, and Basement.Monad
-    spells a kind annotation written with * as Type, since this compiler no
-    longer reads * as a kind (patches/basement.patch)
+    spells a kind annotation written with * as Type, since this compiler no longer
+    reads * as a kind (patches/basement.patch)
 - name: bimap
   version: 0.5.0
   tier: 2
@@ -2112,10 +2443,10 @@ packages:
     tag: 1.1.6.0
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: Data.Bit.Immutable
-    gives the where-bound words of its counting loops the type Word, since
-    they generalised into Bits ambiguity without the monomorphism
-    restriction, which this compiler no longer has (patches/bitvec.patch)
+    deliberate exception to the no-modification rule: Data.Bit.Immutable gives
+    the where-bound words of its counting loops the type Word, since they generalised
+    into Bits ambiguity without the monomorphism restriction, which this compiler
+    no longer has (patches/bitvec.patch)
 - name: boomerang
   version: 1.4.9.4
   tier: 2
@@ -2146,6 +2477,17 @@ packages:
     git: https://github.com/sjakobi/bsb-http-chunked.git
     tag: v0.0.0.4
   tests: false
+- name: buildinfo-reference-generator
+  version: '0'
+  tier: 2
+  role: root
+  expected: ok
+  path: projects/cabal/buildinfo-reference-generator
+  project: cabal
+  source:
+    tree: libraries/Cabal/buildinfo-reference-generator
+  tests: false
+  note: package of the in-tree Cabal repository, linked by intree.rb
 - name: byteable
   version: 0.1.1
   tier: 2
@@ -2178,9 +2520,8 @@ packages:
     tag: v0.17.5
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: kind annotations written with * are spelt Type, since this compiler
-    no longer reads * as a kind
-    (patches/bytes.patch)
+    deliberate exception to the no-modification rule: kind annotations written
+    with * are spelt Type, since this compiler no longer reads * as a kind (patches/bytes.patch)
 - name: bytestring-builder
   version: 0.10.8.2.0
   tier: 2
@@ -2191,6 +2532,58 @@ packages:
     git: https://github.com/lpsmith/bytestring-builder.git
     tag: v0.10.8.2.0
   tests: false
+- name: cabal-benchmarks
+  version: '3'
+  tier: 2
+  role: root
+  expected: ok
+  path: projects/cabal/cabal-benchmarks
+  project: cabal
+  source:
+    tree: libraries/Cabal/cabal-benchmarks
+  tests: build
+  note: >-
+    package of the in-tree Cabal repository, linked by intree.rb; its test-suite
+    stanza is a tasty-bench benchmark, built and not run
+- name: cabal-bootstrap-gen
+  version: '0'
+  tier: 2
+  role: root
+  expected: unsolvable
+  path: projects/cabal/cabal-bootstrap-gen
+  project: cabal
+  source:
+    tree: libraries/Cabal/bootstrap
+  tests: false
+  note: package of the in-tree Cabal repository, linked by intree.rb
+  reason: >-
+    depends on cabal-plan 0.7.6.1, which pins aeson 2.2, while the corpus patches
+    aeson 2.3.2.0 only; one version per project
+- name: Cabal-described
+  version: 3.16.0.0
+  tier: 2
+  role: dep
+  expected: ok
+  path: projects/cabal/Cabal-described
+  project: cabal
+  source:
+    tree: libraries/Cabal/Cabal-described
+  tests: false
+  note: package of the in-tree Cabal repository, linked by intree.rb
+- name: cabal-dev-scripts
+  version: '0'
+  tier: 2
+  role: root
+  expected: unsolvable
+  path: projects/cabal/cabal-dev-scripts
+  project: cabal
+  source:
+    tree: libraries/Cabal/cabal-dev-scripts
+  tests: false
+  note: package of the in-tree Cabal repository, linked by intree.rb
+  reason: >-
+    wants optparse-applicative 0.15 or 0.16 while cabal-validate wants 0.18 or
+    later; one version per project
 - name: cabal-doctest
   version: 1.0.13
   tier: 2
@@ -2201,6 +2594,125 @@ packages:
     git: https://github.com/ulidtko/cabal-doctest.git
     tag: v1.0.13
   tests: false
+- name: Cabal-hooks
+  version: '3.16'
+  tier: 2
+  role: dep
+  expected: ok
+  path: projects/cabal/Cabal-hooks
+  project: cabal
+  source:
+    tree: libraries/Cabal/Cabal-hooks
+  tests: false
+  note: package of the in-tree Cabal repository, linked by intree.rb
+- name: cabal-install
+  version: 3.16.1.0
+  tier: 2
+  role: root
+  expected: test-failure
+  path: projects/cabal/cabal-install
+  project: cabal
+  source:
+    tree: libraries/Cabal/cabal-install
+  tests: true
+  flags: "-git-rev"
+  note: >-
+    git-rev off: the fork's Cabal is not a git checkout of its own; semaphore-compat
+    pinned at 1.0.0, the API it is written for (the tree ships 2.0.1, whose API
+    differs), vendored as a private copy
+  constraints: any.semaphore-compat ==1.0.0
+  reason: >-
+    integration-tests2's haddock-project/dependencies test lets the cabal under
+    test solve a real project against Hackage with this base (4.23), and the only
+    async that fits is the unrelated async-1.4 of 2009, so the fixture's import
+    fails; the other 29 of its tests and the unit, mem-use and long suites pass
+- name: cabal-install-solver
+  version: 3.16.1.0
+  tier: 2
+  role: root
+  expected: ok
+  path: projects/cabal/cabal-install-solver
+  project: cabal
+  source:
+    tree: libraries/Cabal/cabal-install-solver
+  tests: false
+  note: package of the in-tree Cabal repository, linked by intree.rb
+- name: Cabal-QuickCheck
+  version: 3.16.0.0
+  tier: 2
+  role: dep
+  expected: ok
+  path: projects/cabal/Cabal-QuickCheck
+  project: cabal
+  source:
+    tree: libraries/Cabal/Cabal-QuickCheck
+  tests: false
+  note: package of the in-tree Cabal repository, linked by intree.rb
+- name: Cabal-tests
+  version: '3'
+  tier: 2
+  role: root
+  expected: ok
+  path: projects/cabal/Cabal-tests
+  project: cabal
+  source:
+    tree: libraries/Cabal/Cabal-tests
+  tests: true
+  note: package of the in-tree Cabal repository, linked by intree.rb
+- name: cabal-testsuite
+  version: '3'
+  tier: 2
+  role: root
+  expected: test-failure
+  path: projects/cabal/cabal-testsuite
+  project: cabal
+  source:
+    tree: libraries/Cabal/cabal-testsuite
+  tests: false
+  test_exec:
+    exe: cabal-tests
+    cwd: projects/cabal/cabal-testsuite
+    args:
+    - "--builddir"
+    - "{pkgbuilddir}"
+    - "--with-cabal"
+    - "{bin:cabal-install:exe:cabal}"
+    - "--with-ghc"
+    - "{ghc}"
+    - "-j"
+    - "{jobs}"
+    - "--hide-successes"
+  note: >-
+    the Cabal repository's integration tests, run by its cabal-tests executable
+    against the cabal built here (test_exec), as cabal-validate runs them: --builddir
+    is the package's own build directory, where its setup helper lives
+  reason: >-
+    17 of its 612 integration tests fail (595 pass, 17 skipped): the seven Backpack
+    tests, the seven SetupHooks tests, MultiRepl/ReexportedModule, NewBuild/CmdClean/CleanSourceRepositoryPackage
+    and postCheckoutCommand; not yet triaged against this GHC and the in-tree
+    Cabal (phase 0 report, section 10)
+- name: Cabal-tree-diff
+  version: 3.16.0.0
+  tier: 2
+  role: dep
+  expected: ok
+  path: projects/cabal/Cabal-tree-diff
+  project: cabal
+  source:
+    tree: libraries/Cabal/Cabal-tree-diff
+  tests: false
+  note: package of the in-tree Cabal repository, linked by intree.rb
+- name: cabal-validate
+  version: 1.0.0
+  tier: 2
+  role: root
+  expected: ok
+  path: projects/cabal/cabal-validate
+  project: cabal
+  source:
+    tree: libraries/Cabal/cabal-validate
+  tests: false
+  note: package of the in-tree Cabal repository, linked by intree.rb
 - name: cassava
   version: 0.5.4.1
   tier: 2
@@ -2212,13 +2724,12 @@ packages:
     tag: v0.5.4.1
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: kind annotations
-    written with * are spelt Type, since this compiler no longer reads * as
-    a kind. Later hunk: the generic record parsers' instances give their
-    pattern-bound sub-parsers types under instance signatures that scope p,
-    since the pattern-bound pairs generalised into ambiguity without the
-    monomorphism restriction, which this compiler no longer has
-    (patches/cassava.patch)
+    deliberate exception to the no-modification rule: kind annotations written
+    with * are spelt Type, since this compiler no longer reads * as a kind. Later
+    hunk: the generic record parsers' instances give their pattern-bound sub-parsers
+    types under instance signatures that scope p, since the pattern-bound pairs
+    generalised into ambiguity without the monomorphism restriction, which this
+    compiler no longer has (patches/cassava.patch)
 - name: cassava-megaparsec
   version: 2.1.1
   tier: 2
@@ -2230,11 +2741,10 @@ packages:
     tag: 2.1.1
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule:
-    Data.Csv.Parser.Megaparsec.Internals gives normalChar and escapedDq the
-    type Parser Word8, since they generalised into Num (Token s) and
-    IsString (Tokens s) constraints without the monomorphism restriction,
-    which this compiler no longer has (patches/cassava-megaparsec.patch)
+    deliberate exception to the no-modification rule: Data.Csv.Parser.Megaparsec.Internals
+    gives normalChar and escapedDq the type Parser Word8, since they generalised
+    into Num (Token s) and IsString (Tokens s) constraints without the monomorphism
+    restriction, which this compiler no longer has (patches/cassava-megaparsec.patch)
 - name: cborg
   version: 0.2.10.0
   tier: 2
@@ -2256,9 +2766,8 @@ packages:
   note: no tag for 0.5.8.3 in https://github.com/GaloisInc/cereal.git
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: kind annotations written with * are spelt Type, since this compiler
-    no longer reads * as a kind
-    (patches/cereal.patch)
+    deliberate exception to the no-modification rule: kind annotations written
+    with * are spelt Type, since this compiler no longer reads * as a kind (patches/cereal.patch)
 - name: cgi
   version: 3001.5.2.0
   tier: 2
@@ -2310,11 +2819,10 @@ packages:
   note: no tag for 0.9.3.0 in https://github.com/yesodweb/clientsession.git
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule:
-    Web.ClientSession.chaChaRNG annotates its generated bytes as
-    (S.ByteString, ChaChaDRG), since the pattern-bound pair generalised into
-    ByteArray ambiguity without the monomorphism restriction, which this
-    compiler no longer has (patches/clientsession.patch)
+    deliberate exception to the no-modification rule: Web.ClientSession.chaChaRNG
+    annotates its generated bytes as (S.ByteString, ChaChaDRG), since the pattern-bound
+    pair generalised into ByteArray ambiguity without the monomorphism restriction,
+    which this compiler no longer has (patches/clientsession.patch)
 - name: cmdargs
   version: 0.10.22
   tier: 2
@@ -2326,11 +2834,10 @@ packages:
   note: no tag for 0.10.22 in https://github.com/ndmitchell/cmdargs.git
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule:
-    Data.Generics.Any.recompose pins its rebuilt value to the input's type
-    with asTypeOf, since the pattern-bound pair generalised into Data
-    ambiguity without the monomorphism restriction, which this compiler no
-    longer has (patches/cmdargs.patch)
+    deliberate exception to the no-modification rule: Data.Generics.Any.recompose
+    pins its rebuilt value to the input's type with asTypeOf, since the pattern-bound
+    pair generalised into Data ambiguity without the monomorphism restriction,
+    which this compiler no longer has (patches/cmdargs.patch)
 - name: commonmark
   version: 0.3.1
   tier: 2
@@ -2342,13 +2849,13 @@ packages:
     tag: 0.3.0.2
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: Commonmark.Html fixes
-    the phantom parameter of Html at kind Type, so that IsBlock (Html a)
-    (Html a) stays the more specific instance under PolyKinds, always on in
-    this compiler; commonmark-extensions' tests depend on it. Later hunk:
-    Commonmark.Inlines.unChunks gives its attribute function the type a ->
-    a, since the pattern-bound pair generalised into HasAttributes ambiguity
-    without the monomorphism restriction, which this compiler no longer has
+    deliberate exception to the no-modification rule: Commonmark.Html fixes the
+    phantom parameter of Html at kind Type, so that IsBlock (Html a) (Html a)
+    stays the more specific instance under PolyKinds, always on in this compiler;
+    commonmark-extensions' tests depend on it. Later hunk: Commonmark.Inlines.unChunks
+    gives its attribute function the type a -> a, since the pattern-bound pair
+    generalised into HasAttributes ambiguity without the monomorphism restriction,
+    which this compiler no longer has
 - name: commonmark-extensions
   version: 0.2.7.3
   tier: 2
@@ -2360,11 +2867,10 @@ packages:
     tag: 0.3.0.2
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule:
-    Commonmark.Extensions.Footnote defaults its footnote data at (Int,
-    Text), since the pattern-bound pair generalised into Typeable ambiguity
-    without the monomorphism restriction, which this compiler no longer has
-    (patches/commonmark-extensions.patch)
+    deliberate exception to the no-modification rule: Commonmark.Extensions.Footnote
+    defaults its footnote data at (Int, Text), since the pattern-bound pair generalised
+    into Typeable ambiguity without the monomorphism restriction, which this compiler
+    no longer has (patches/commonmark-extensions.patch)
 - name: commonmark-pandoc
   version: 0.3.0.2
   tier: 2
@@ -2376,9 +2882,9 @@ packages:
     tag: 0.3.0.2
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: Commonmark.Pandoc.Cm
-    declares its phantom first parameter at kind Type; generalised, pandoc's
-    Typeable constraints on it became unsatisfiable (patches/commonmark-pandoc.patch)
+    deliberate exception to the no-modification rule: Commonmark.Pandoc.Cm declares
+    its phantom first parameter at kind Type; generalised, pandoc's Typeable constraints
+    on it became unsatisfiable (patches/commonmark-pandoc.patch)
 - name: concurrent-output
   version: 1.10.21
   tier: 2
@@ -2400,11 +2906,11 @@ packages:
   note: no tag for 1.3.6.1 in https://github.com/snoyberg/conduit.git
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: the test suite gives
-    the mtl-instance conduits of main their monads, ConduitT () Int (Either
-    DummyError) () and ConduitT () Void (W.Writer [Int]) (), since the
-    let-bound conduits generalised into ambiguity without the monomorphism
-    restriction, which this compiler no longer has (patches/conduit.patch)
+    deliberate exception to the no-modification rule: the test suite gives the
+    mtl-instance conduits of main their monads, ConduitT () Int (Either DummyError)
+    () and ConduitT () Void (W.Writer [Int]) (), since the let-bound conduits
+    generalised into ambiguity without the monomorphism restriction, which this
+    compiler no longer has (patches/conduit.patch)
 - name: conduit-extra
   version: 1.3.8
   tier: 2
@@ -2486,12 +2992,11 @@ packages:
   note: no tag for 0.13.3 in https://github.com/TomMD/crypto-api.git
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: Crypto.Classes gives
-    its where-bound digests, initialisation vectors and key lengths their
-    types, Crypto.Modes its CMAC subkeys and Crypto.HMAC its digest res ::
-    d, since they generalised into ambiguity without the monomorphism
-    restriction, which this compiler no longer has
-    (patches/crypto-api.patch)
+    deliberate exception to the no-modification rule: Crypto.Classes gives its
+    where-bound digests, initialisation vectors and key lengths their types, Crypto.Modes
+    its CMAC subkeys and Crypto.HMAC its digest res :: d, since they generalised
+    into ambiguity without the monomorphism restriction, which this compiler no
+    longer has (patches/crypto-api.patch)
 - name: crypto-pubkey-types
   version: 0.4.3
   tier: 2
@@ -2503,11 +3008,10 @@ packages:
     tag: crypto-pubkey-types-v0.4.3
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule:
-    Crypto.Types.PubKey.RSA.toPositive gives its where-bound byte list the
-    type [Word8], since it generalised into Bits ambiguity without the
-    monomorphism restriction, which this compiler no longer has
-    (patches/crypto-pubkey-types.patch)
+    deliberate exception to the no-modification rule: Crypto.Types.PubKey.RSA.toPositive
+    gives its where-bound byte list the type [Word8], since it generalised into
+    Bits ambiguity without the monomorphism restriction, which this compiler no
+    longer has (patches/crypto-pubkey-types.patch)
 - name: cryptohash-md5
   version: 0.11.101.0
   tier: 2
@@ -2529,21 +3033,19 @@ packages:
     tag: crypton-v2.2.6
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule:
-    Crypto.Cipher.Types.Block.IV declares its phantom cipher parameter at
-    kind Type; generalised, a local binding over IV picked up an
-    unresolvable ByteArrayAccess (IV c) constraint (patches/crypton.patch);
-    tests/PubKey/MLKEMSpec.hs and MLDSASpec.hs fix the p quantified in
-    withSet at kind Type, which PolyKinds, always on in this compiler, would
-    otherwise generalise. Later hunk: where- and let-bound byte arrays and
-    digests get their types (polyKey, ti and bytes, the CCM tag, the ChaCha
-    output, the HMAC DRG digests), since they generalised into ByteArray or
-    HashAlgorithm ambiguity without the monomorphism restriction, which this
-    compiler no longer has. Later hunk: withRandomBytes gives its
-    pattern-bound bytes the type ba deriveKeys its derived key the type
-    ScrubbedBytes, and the Salsa and ChaCha test suites annotate their
-    generated chunks as (ByteString, State), since the pair generalised into
-    ByteArray ambiguity without the monomorphism restriction, which this
+    deliberate exception to the no-modification rule: Crypto.Cipher.Types.Block.IV
+    declares its phantom cipher parameter at kind Type; generalised, a local binding
+    over IV picked up an unresolvable ByteArrayAccess (IV c) constraint (patches/crypton.patch);
+    tests/PubKey/MLKEMSpec.hs and MLDSASpec.hs fix the p quantified in withSet
+    at kind Type, which PolyKinds, always on in this compiler, would otherwise
+    generalise. Later hunk: where- and let-bound byte arrays and digests get their
+    types (polyKey, ti and bytes, the CCM tag, the ChaCha output, the HMAC DRG
+    digests), since they generalised into ByteArray or HashAlgorithm ambiguity
+    without the monomorphism restriction, which this compiler no longer has. Later
+    hunk: withRandomBytes gives its pattern-bound bytes the type ba deriveKeys
+    its derived key the type ScrubbedBytes, and the Salsa and ChaCha test suites
+    annotate their generated chunks as (ByteString, State), since the pair generalised
+    into ByteArray ambiguity without the monomorphism restriction, which this
     compiler no longer has
 - name: crypton-asn1-encoding
   version: 0.10.0
@@ -2617,12 +3119,11 @@ packages:
     no tag for 1.10.1 in https://github.com/kazu-yamamoto/crypton-certificate.git
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: drops the datatype
-    contexts of Data.X509.Signed.Signed and SignedExact, which this compiler
-    no longer accepts. Later hunk: Data.X509.PublicKey.toPositive gives its
-    where-bound byte list the type [Word8], since it generalised into Bits
-    ambiguity without the monomorphism restriction, which this compiler no
-    longer has
+    deliberate exception to the no-modification rule: drops the datatype contexts
+    of Data.X509.Signed.Signed and SignedExact, which this compiler no longer
+    accepts. Later hunk: Data.X509.PublicKey.toPositive gives its where-bound
+    byte list the type [Word8], since it generalised into Bits ambiguity without
+    the monomorphism restriction, which this compiler no longer has
 - name: crypton-x509-store
   version: 1.10.0
   tier: 2
@@ -2667,18 +3168,17 @@ packages:
     tag: cryptonite-v0.30
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule:
-    Crypto.Cipher.Types.Block fixes the phantom parameter of IV at kind
-    Type, which PolyKinds, always on in this compiler, would otherwise
-    generalise in the inferred types of doEnc and doDec. Later hunk: where-
-    and let-bound byte arrays get their types (polyKey, ti, bytes, the
-    ChaCha output) and the CBC and CFB blocks are pinned with asTypeOf input
-    as crypton does, since they generalised into ByteArray ambiguity without
-    the monomorphism restriction, which this compiler no longer has. Later
-    hunk: withRandomBytes gives its pattern-bound bytes the type ba and
-    deriveKeys its derived key the type ScrubbedBytes, since the pair
-    generalised into ByteArray ambiguity without the monomorphism
-    restriction, which this compiler no longer has
+    deliberate exception to the no-modification rule: Crypto.Cipher.Types.Block
+    fixes the phantom parameter of IV at kind Type, which PolyKinds, always on
+    in this compiler, would otherwise generalise in the inferred types of doEnc
+    and doDec. Later hunk: where- and let-bound byte arrays get their types (polyKey,
+    ti, bytes, the ChaCha output) and the CBC and CFB blocks are pinned with asTypeOf
+    input as crypton does, since they generalised into ByteArray ambiguity without
+    the monomorphism restriction, which this compiler no longer has. Later hunk:
+    withRandomBytes gives its pattern-bound bytes the type ba and deriveKeys its
+    derived key the type ScrubbedBytes, since the pair generalised into ByteArray
+    ambiguity without the monomorphism restriction, which this compiler no longer
+    has
 - name: cryptostore
   version: 0.6.0.0
   tier: 2
@@ -2774,11 +3274,10 @@ packages:
   note: no source repository listed
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule:
-    Data.Decimal.decimalConvert gives its let-bound conversions the types b
-    and Integer, since they generalised into Integral ambiguity without the
-    monomorphism restriction, which this compiler no longer has
-    (patches/Decimal.patch)
+    deliberate exception to the no-modification rule: Data.Decimal.decimalConvert
+    gives its let-bound conversions the types b and Integer, since they generalised
+    into Integral ambiguity without the monomorphism restriction, which this compiler
+    no longer has (patches/Decimal.patch)
 - name: digest
   version: 0.0.2.1
   tier: 2
@@ -2789,6 +3288,19 @@ packages:
     sdist: digest-0.0.2.1
   note: vendored on request
   tests: false
+- name: directory-ospath-streaming
+  version: '0.3'
+  tier: 2
+  role: dep
+  expected: ok
+  path: vendored/directory-ospath-streaming
+  source:
+    sdist: directory-ospath-streaming-0.3
+  note: no tag for 0.3 in https://github.com/sergv/directory-ospath-streaming.git
+  tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: openDirStream tied its knot
+    with mdo, and this compiler has no recursive do-notation; it uses mfix (patches/directory-ospath-streaming.patch)
 - name: directory-tree
   version: 0.12.1
   tier: 2
@@ -2820,10 +3332,10 @@ packages:
     tag: '0.6'
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule:
-    Text.DocLayout.setPrefix gives its let-bound prefix the type a, since it
-    generalised into HasChars ambiguity without the monomorphism
-    restriction, which this compiler no longer has (patches/doclayout.patch)
+    deliberate exception to the no-modification rule: Text.DocLayout.setPrefix
+    gives its let-bound prefix the type a, since it generalised into HasChars
+    ambiguity without the monomorphism restriction, which this compiler no longer
+    has (patches/doclayout.patch)
 - name: docopt
   version: 0.7.0.8
   tier: 2
@@ -2905,11 +3417,10 @@ packages:
   note: no tag for 0.10.3 in https://github.com/dmwit/encoding.git
   tests: true
   patched: >-
-    hides Data.Sequence.toList, which containers 0.8 (shipped with GHC 10.1)
-    newly exports and which clashed with the Data.Foldable import. Later
-    hunk: the UTF-8 decoders give their code points the type Int, since the
-    bindings generalised without the monomorphism restriction, which this
-    compiler no longer has (patches/encoding.patch)
+    hides Data.Sequence.toList, which containers 0.8 (shipped with GHC 10.1) newly
+    exports and which clashed with the Data.Foldable import. Later hunk: the UTF-8
+    decoders give their code points the type Int, since the bindings generalised
+    without the monomorphism restriction, which this compiler no longer has (patches/encoding.patch)
 - name: entropy
   version: 0.4.1.11
   tier: 2
@@ -3079,6 +3590,20 @@ packages:
     git: https://github.com/tarleb/gridtables.git
     tag: v0.1.1.1
   tests: false
+- name: hackage-security
+  version: 0.6.4.0
+  tier: 2
+  role: dep
+  expected: ok
+  path: hackage-security/hackage-security
+  source:
+    git: https://github.com/haskell/hackage-security.git
+    tag: hackage-security/v0.6.4.0
+  tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: the exception type variable
+    of unthrow is given kind Type, since PolyKinds is always on in this compiler
+    and the coercion through Wrap needs a Type (patches/hackage-security.patch)
 - name: haddock-library
   version: 1.11.0
   tier: 2
@@ -3090,10 +3615,9 @@ packages:
   note: vendored on request
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule:
-    Documentation.Haddock.Parser gives nlList the type Parser [Text], since
-    the where-bound parser generalised without the monomorphism restriction,
-    which this compiler no longer has (patches/haddock-library.patch)
+    deliberate exception to the no-modification rule: Documentation.Haddock.Parser
+    gives nlList the type Parser [Text], since the where-bound parser generalised
+    without the monomorphism restriction, which this compiler no longer has (patches/haddock-library.patch)
 - name: hakyll
   version: 4.17.0.0
   tier: 2
@@ -3115,10 +3639,10 @@ packages:
     tag: v0.3.3
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: Numeric.Half.Internal
-    gives its decoding constants the type Integer and the sign bit the type
-    Int, since they generalised into Bits ambiguity without the monomorphism
-    restriction, which this compiler no longer has (patches/half.patch)
+    deliberate exception to the no-modification rule: Numeric.Half.Internal gives
+    its decoding constants the type Integer and the sign bit the type Int, since
+    they generalised into Bits ambiguity without the monomorphism restriction,
+    which this compiler no longer has (patches/half.patch)
 - name: happstack
   version: 7.0.2
   tier: 2
@@ -3190,11 +3714,10 @@ packages:
   note: no tag for 1.4.2 in https://github.com/gregorycollins/hashtables.git
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule:
-    Data.HashTable.ST.Linear.split gives its rehashing function the type (k,
-    v) -> ST s Int, since it generalised into Hashable ambiguity without the
-    monomorphism restriction, which this compiler no longer has
-    (patches/hashtables.patch)
+    deliberate exception to the no-modification rule: Data.HashTable.ST.Linear.split
+    gives its rehashing function the type (k, v) -> ST s Int, since it generalised
+    into Hashable ambiguity without the monomorphism restriction, which this compiler
+    no longer has (patches/hashtables.patch)
 - name: haskell-src
   version: 1.0.4.2
   tier: 2
@@ -3216,14 +3739,13 @@ packages:
     tag: '1.7'
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule:
-    Hedgehog.Internal.Gen's element and element_ and the genCommands
-    generator of the Applicative test write <$> and <*> for what
-    ApplicativeDo desugared from do-notation, keeping the seeds and shrinks
-    they produced; this compiler has no ApplicativeDo. Later hunk:
-    Hedgehog.Internal.Tripping.tripping gives its let-bound mx the type f a,
-    since it generalised into Show ambiguity without the monomorphism
-    restriction, which this compiler no longer has (patches/hedgehog.patch)
+    deliberate exception to the no-modification rule: Hedgehog.Internal.Gen's
+    element and element_ and the genCommands generator of the Applicative test
+    write <$> and <*> for what ApplicativeDo desugared from do-notation, keeping
+    the seeds and shrinks they produced; this compiler has no ApplicativeDo. Later
+    hunk: Hedgehog.Internal.Tripping.tripping gives its let-bound mx the type
+    f a, since it generalised into Show ambiguity without the monomorphism restriction,
+    which this compiler no longer has (patches/hedgehog.patch)
 - name: heist
   version: 1.1.1.2
   tier: 2
@@ -3255,13 +3777,12 @@ packages:
     tag: 1.52.4
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: the setup command's
-    failure action and message, the rewrite command's diff counts and the
-    compound balance report's header row get their types (IO () and String,
-    (Int, Int), [Spr.Cell Spr.NumLines T.Text]), since the pattern-bound
-    pairs and the shared row generalised into ambiguity without the
-    monomorphism restriction, which this compiler no longer has
-    (patches/hledger.patch)
+    deliberate exception to the no-modification rule: the setup command's failure
+    action and message, the rewrite command's diff counts and the compound balance
+    report's header row get their types (IO () and String, (Int, Int), [Spr.Cell
+    Spr.NumLines T.Text]), since the pattern-bound pairs and the shared row generalised
+    into ambiguity without the monomorphism restriction, which this compiler no
+    longer has (patches/hledger.patch)
 - name: hledger-flow
   version: 0.18.0
   tier: 2
@@ -3273,12 +3794,11 @@ packages:
     tag: v0.18.0
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: the unit tests give
-    their overloaded list literals the types [T.Text], [String] and Map.Map
-    String [String], since under OverloadedLists they generalised into
-    IsString constraints and into ambiguity without the monomorphism
-    restriction, which this compiler no longer has
-    (patches/hledger-flow.patch)
+    deliberate exception to the no-modification rule: the unit tests give their
+    overloaded list literals the types [T.Text], [String] and Map.Map String [String],
+    since under OverloadedLists they generalised into IsString constraints and
+    into ambiguity without the monomorphism restriction, which this compiler no
+    longer has (patches/hledger-flow.patch)
 - name: hledger-iadd
   version: 1.3.23
   tier: 2
@@ -3290,11 +3810,10 @@ packages:
     tag: v1.3.23
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: ConfigParser.option
-    gives its pattern-bound parser the type OParser a, since the
-    class-method pair generalised into OptionArgument ambiguity without the
-    monomorphism restriction, which this compiler no longer has
-    (patches/hledger-iadd.patch)
+    deliberate exception to the no-modification rule: ConfigParser.option gives
+    its pattern-bound parser the type OParser a, since the class-method pair generalised
+    into OptionArgument ambiguity without the monomorphism restriction, which
+    this compiler no longer has (patches/hledger-iadd.patch)
 - name: hledger-interest
   version: 1.6.7
   tier: 2
@@ -3317,12 +3836,11 @@ packages:
   tests: false
   reason: test suite doctest needs doctest
   patched: >-
-    deliberate exception to the no-modification rule:
-    Hledger.Data.JournalChecks gives maxlag the type Integer and
-    Hledger.Read.JournalReader its let-bound reader the type Reader m, since
-    the top-level constant generalised into PrintfArg ambiguity without the
-    monomorphism restriction, which this compiler no longer has
-    (patches/hledger-lib.patch)
+    deliberate exception to the no-modification rule: Hledger.Data.JournalChecks
+    gives maxlag the type Integer and Hledger.Read.JournalReader its let-bound
+    reader the type Reader m, since the top-level constant generalised into PrintfArg
+    ambiguity without the monomorphism restriction, which this compiler no longer
+    has (patches/hledger-lib.patch)
 - name: hledger-stockquotes
   version: 0.1.3.2
   tier: 2
@@ -3358,14 +3876,13 @@ packages:
     tag: 1.52.4
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: the register handler
-    gives balancelabel the type String, since the overloaded string literal
-    generalised into ToMarkup ambiguity without the monomorphism
-    restriction, which this compiler no longer has
-    (patches/hledger-web.patch)
+    deliberate exception to the no-modification rule: the register handler gives
+    balancelabel the type String, since the overloaded string literal generalised
+    into ToMarkup ambiguity without the monomorphism restriction, which this compiler
+    no longer has (patches/hledger-web.patch)
 - name: hostname
   version: '1.0'
-  tier: 2
+  tier: 1
   role: dep
   expected: ok
   path: vendored/hostname
@@ -3534,6 +4051,11 @@ packages:
     git: https://github.com/haskell/HTTP.git
     tag: 4000.5.0
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: the let-bound code point
+    of twoBytes in Network.HTTP.Utils is annotated Int, since without the monomorphism
+    restriction, which this compiler no longer has, it generalises over Bits and
+    its comparison is ambiguous (patches/HTTP.patch)
 - name: http-api-data
   version: '0.7'
   tier: 2
@@ -3545,9 +4067,8 @@ packages:
     tag: v0.7
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: kind annotations written with * are spelt Type, since this compiler
-    no longer reads * as a kind
-    (patches/http-api-data.patch)
+    deliberate exception to the no-modification rule: kind annotations written
+    with * are spelt Type, since this compiler no longer reads * as a kind (patches/http-api-data.patch)
 - name: http-client
   version: 0.7.19
   tier: 2
@@ -3569,10 +4090,10 @@ packages:
   note: no source repository listed
   tests: true
   reason: >-
-    its examples fetch badssl.com hosts, which intermittently drop the TLS
-    handshake (Error_EOF, connection reset by peer); on 2026-11-24 two then
-    one example failed, different ones each time, and curl against
-    https://BADSSL.COM failed the same way while https://badssl.com answered
+    its examples fetch badssl.com hosts, which intermittently drop the TLS handshake
+    (Error_EOF, connection reset by peer); on 2026-11-24 two then one example
+    failed, different ones each time, and curl against https://BADSSL.COM failed
+    the same way while https://badssl.com answered
 - name: http-conduit
   version: 2.3.9.1
   tier: 2
@@ -3724,10 +4245,9 @@ packages:
   note: no tag for 1.5.1 in https://github.com/tarleb/jira-wiki-markup.git
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule:
-    Text.Jira.Parser.Inline gives blockEnd the type JiraParser String, since
-    the where-bound parser generalised without the monomorphism restriction,
-    which this compiler no longer has (patches/jira-wiki-markup.patch)
+    deliberate exception to the no-modification rule: Text.Jira.Parser.Inline
+    gives blockEnd the type JiraParser String, since the where-bound parser generalised
+    without the monomorphism restriction, which this compiler no longer has (patches/jira-wiki-markup.patch)
 - name: jmacro
   version: 0.6.18
   tier: 2
@@ -3759,12 +4279,11 @@ packages:
   note: no tag for 3.3.9 in https://github.com/Twinside/Juicy.Pixels.git
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: kind annotations
-    written with * are spelt Type, since this compiler no longer reads * as
-    a kind. Later hunk: Codec.Picture.Types.integralRGBToCMYK gives maxVal
-    the type a, since it generalised into Bounded ambiguity without the
-    monomorphism restriction, which this compiler no longer has
-    (patches/JuicyPixels.patch)
+    deliberate exception to the no-modification rule: kind annotations written
+    with * are spelt Type, since this compiler no longer reads * as a kind. Later
+    hunk: Codec.Picture.Types.integralRGBToCMYK gives maxVal the type a, since
+    it generalised into Bounded ambiguity without the monomorphism restriction,
+    which this compiler no longer has (patches/JuicyPixels.patch)
 - name: jwt
   version: 0.12.0
   tier: 2
@@ -3818,8 +4337,8 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: Linear.V0.V0 declares its
     phantom element parameter at kind Type, which its Ixed instance requires,
-    and Linear.V spells its kind annotations K.Type, since this compiler no
-    longer reads * as a kind (patches/linear.patch)
+    and Linear.V spells its kind annotations K.Type, since this compiler no longer
+    reads * as a kind (patches/linear.patch)
 - name: lpeg
   version: 1.1.0.1
   tier: 2
@@ -3851,12 +4370,11 @@ packages:
   note: no tag for 2.11.20260427 in https://github.com/chrisdone/lucid.git
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: the MonadFix test ties
-    its knot with mfix rather than mdo, since this compiler has no recursive
-    do-notation. Later hunk: the test suite gives its example documents the
-    type Html (), since they generalised into ambiguity without the
-    monomorphism restriction, which this compiler no longer has
-    (patches/lucid.patch)
+    deliberate exception to the no-modification rule: the MonadFix test ties its
+    knot with mfix rather than mdo, since this compiler has no recursive do-notation.
+    Later hunk: the test suite gives its example documents the type Html (), since
+    they generalised into ambiguity without the monomorphism restriction, which
+    this compiler no longer has (patches/lucid.patch)
 - name: managed
   version: 1.0.11
   tier: 2
@@ -3888,9 +4406,9 @@ packages:
     tag: 0.3.4.4
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: tests/Tests/Helpers.hs
-    fixes the phantom parameter of T at kind Type, which PolyKinds, always
-    on in this compiler, would otherwise generalise
+    deliberate exception to the no-modification rule: tests/Tests/Helpers.hs fixes
+    the phantom parameter of T at kind Type, which PolyKinds, always on in this
+    compiler, would otherwise generalise
 - name: memory
   version: 0.18.0
   tier: 2
@@ -3956,9 +4474,9 @@ packages:
     tag: microlens-0.5.0.0
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: test/T917.hs writes
-    Type for * in five kind annotations and test/templates.hs in one, since
-    StarIsType is off
+    deliberate exception to the no-modification rule: test/T917.hs writes Type
+    for * in five kind annotations and test/templates.hs in one, since StarIsType
+    is off
 - name: mime-mail
   version: 0.5.2
   tier: 2
@@ -3990,9 +4508,9 @@ packages:
     tag: v1.6.0.3
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: Data.BinPacking drops
-    the datatype context of BinPackerError and System.IO.HVFS.Combinators
-    those of HVFSReadOnly and HVFSChroot, since DatatypeContexts is removed
+    deliberate exception to the no-modification rule: Data.BinPacking drops the
+    datatype context of BinPackerError and System.IO.HVFS.Combinators those of
+    HVFSReadOnly and HVFSChroot, since DatatypeContexts is removed
 - name: mmorph
   version: 1.2.2
   tier: 2
@@ -4055,16 +4573,15 @@ packages:
   note: no tag for 1.0.21.0 in https://github.com/snoyberg/mono-traversable.git
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: the 18 instances for
-    Const m a, K1 i c a, Proxy a, U1 a and V1 a in Data.MonoTraversable state
-    the kind of a, Type, which their Element instances fix
-    (patches/mono-traversable.patch)
+    deliberate exception to the no-modification rule: the 18 instances for Const
+    m a, K1 i c a, Proxy a, U1 a and V1 a in Data.MonoTraversable state the kind
+    of a, Type, which their Element instances fix (patches/mono-traversable.patch)
   reason: >-
-    test/Main.hs binds its Containers helper test with let and no signature
-    and applies it at Map, IntMap and HashMap; this compiler infers it
-    monomorphic at Map Int Int, even under NoMonoLocalBinds and under a
-    partial signature, so some constraint on the map type is not being
-    quantified; whether upstream GHC 10.1 agrees is not yet known
+    test/Main.hs binds its Containers helper test with let and no signature and
+    applies it at Map, IntMap and HashMap; this compiler infers it monomorphic
+    at Map Int Int, even under NoMonoLocalBinds and under a partial signature,
+    so some constraint on the map type is not being quantified; whether upstream
+    GHC 10.1 agrees is not yet known
 - name: mtl-compat
   version: 0.2.2
   tier: 2
@@ -4084,6 +4601,16 @@ packages:
   source:
     git: https://github.com/silkapp/multipart.git
     tag: 0.2.1
+  tests: false
+- name: mwc-random
+  version: 0.15.3.0
+  tier: 2
+  role: dep
+  expected: ok
+  path: mwc-random
+  source:
+    git: https://github.com/haskell/mwc-random.git
+    tag: 0.15.3.0
   tests: false
 - name: network-byte-order
   version: 0.1.9
@@ -4166,11 +4693,10 @@ packages:
     tag: optics-core-0.4.2
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule:
-    Optics.TH.Internal.Utils no longer lists FlexibleInstances among the
-    extensions that LabelOptic instances and field optics require, since
-    template-haskell lost the constructor with this compiler
-    (patches/optics-th.patch)
+    deliberate exception to the no-modification rule: Optics.TH.Internal.Utils
+    no longer lists FlexibleInstances among the extensions that LabelOptic instances
+    and field optics require, since template-haskell lost the constructor with
+    this compiler (patches/optics-th.patch)
 - name: optional-args
   version: 1.0.2
   tier: 2
@@ -4208,14 +4734,13 @@ packages:
     2 of 4488 tests fail: citeproc punctuation placement (period inside versus
     outside quotes) differs with the newer citeproc that allow-newer admits
   patched: >-
-    deliberate exception to the no-modification rule: where-bound values of
-    the readers and writers get their types (the Docx style maps and
-    relation ids, DocBook's skip and admonition title, Pod's close, Creole's
-    rowEnd and cellEnd, Org's endOfCitation and include bounds, Shared's
-    borderParts, ConTeXt's section and chapter, AsciiDoc's spanFactor,
-    ANSI's render and title block), since the where-bound parsers and the
-    pattern-bound pairs generalised into ambiguity without the monomorphism
-    restriction, which this compiler no longer has (patches/pandoc.patch)
+    deliberate exception to the no-modification rule: where-bound values of the
+    readers and writers get their types (the Docx style maps and relation ids,
+    DocBook's skip and admonition title, Pod's close, Creole's rowEnd and cellEnd,
+    Org's endOfCitation and include bounds, Shared's borderParts, ConTeXt's section
+    and chapter, AsciiDoc's spanFactor, ANSI's render and title block), since
+    the where-bound parsers and the pattern-bound pairs generalised into ambiguity
+    without the monomorphism restriction, which this compiler no longer has (patches/pandoc.patch)
 - name: pandoc-cli
   version: '3.13'
   tier: 2
@@ -4290,9 +4815,9 @@ packages:
   tests: false
   flags: "+os-string"
   patched: >-
-    deliberate exception to the no-modification rule: Path, in both
-    Path.Internal and OsPath.Internal, declares its two phantom parameters at
-    kind Type, which prjSomeBase's rank-2 argument relies on (patches/path.patch)
+    deliberate exception to the no-modification rule: Path, in both Path.Internal
+    and OsPath.Internal, declares its two phantom parameters at kind Type, which
+    prjSomeBase's rank-2 argument relies on (patches/path.patch)
 - name: path-io
   version: 1.8.2
   tier: 2
@@ -4314,11 +4839,10 @@ packages:
     tag: path-pieces/0.2.1
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule:
-    Web.PathPieces.parseIntegral gives its where-bound result the type Maybe
-    a, since the recursive where group generalised into ambiguity without
-    the monomorphism restriction, which this compiler no longer has
-    (patches/path-pieces.patch)
+    deliberate exception to the no-modification rule: Web.PathPieces.parseIntegral
+    gives its where-bound result the type Maybe a, since the recursive where group
+    generalised into ambiguity without the monomorphism restriction, which this
+    compiler no longer has (patches/path-pieces.patch)
 - name: pem
   version: 0.2.4
   tier: 2
@@ -4340,19 +4864,16 @@ packages:
   note: no tag for 2.18.1.0 in https://github.com/yesodweb/persistent.git
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule:
-    Database.Persist.TH.Internal no longer lists MultiParamTypeClasses,
-    DataKinds or FlexibleInstances among the extensions it requires, and its
-    JSON instances no longer require FlexibleInstances, since
-    template-haskell lost those constructors with this compiler;
-    Database.Persist.Class.PersistStore.PersistCore and
-    Database.Persist.Compatible.Types.Compatible declare their backend
-    parameter at kind Type, which Compatible's standalone-derived instances
-    require. Later hunk: the RawSql pair instance gives its let-bound x and
-    colCountFst the types (a, b) and Int, and PersistFieldSql (Fixed a) its
-    n the type Fixed a, since they generalised into ambiguity without the
-    monomorphism restriction, which this compiler no longer has
-    (patches/persistent.patch)
+    deliberate exception to the no-modification rule: Database.Persist.TH.Internal
+    no longer lists MultiParamTypeClasses, DataKinds or FlexibleInstances among
+    the extensions it requires, and its JSON instances no longer require FlexibleInstances,
+    since template-haskell lost those constructors with this compiler; Database.Persist.Class.PersistStore.PersistCore
+    and Database.Persist.Compatible.Types.Compatible declare their backend parameter
+    at kind Type, which Compatible's standalone-derived instances require. Later
+    hunk: the RawSql pair instance gives its let-bound x and colCountFst the types
+    (a, b) and Int, and PersistFieldSql (Fixed a) its n the type Fixed a, since
+    they generalised into ambiguity without the monomorphism restriction, which
+    this compiler no longer has (patches/persistent.patch)
 - name: persistent-template
   version: 2.12.0.0
   tier: 2
@@ -4362,16 +4883,6 @@ packages:
   source:
     git: https://github.com/yesodweb/persistent.git
     tag: persistent-template-2.12.0.0
-  tests: false
-- name: pretty-show
-  version: '1.10'
-  tier: 1
-  role: dep
-  expected: ok
-  path: vendored/pretty-show
-  source:
-    sdist: pretty-show-1.10
-  note: no tag for 1.10 in https://github.com/yav/pretty-show.git
   tests: false
 - name: pretty-simple
   version: 4.1.4.0
@@ -4404,9 +4915,8 @@ packages:
     tag: v0.2.8.3
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule:
-    tests/Data/PSQ/Class.hs writes Type for * in the kinds of the PSQ class,
-    since StarIsType is off
+    deliberate exception to the no-modification rule: tests/Data/PSQ/Class.hs
+    writes Type for * in the kinds of the PSQ class, since StarIsType is off
 - name: pureMD5
   version: 2.1.4
   tier: 2
@@ -4489,7 +4999,7 @@ packages:
   tests: false
 - name: regex-posix
   version: 0.96.0.2
-  tier: 2
+  tier: 1
   role: dep
   expected: ok
   path: regex-posix
@@ -4578,10 +5088,9 @@ packages:
     tag: v0.10.4.3
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule:
-    Data.SafeCopy.Instances fixes the SafeCopy (Fixed a) instance and the
-    typeName helpers at kind Type, which PolyKinds, always on in this
-    compiler, would otherwise generalise
+    deliberate exception to the no-modification rule: Data.SafeCopy.Instances
+    fixes the SafeCopy (Fixed a) instance and the typeName helpers at kind Type,
+    which PolyKinds, always on in this compiler, would otherwise generalise
 - name: sdl2
   version: 2.5.6.1
   tier: 2
@@ -4631,8 +5140,8 @@ packages:
   tests: true
   patched: >-
     deliberate exception to the no-modification rule: the kind-indexed family
-    Arity' in Servant.API.TypeErrors gets a standalone kind signature, its
-    complete user-supplied kind no longer being detected (patches/servant.patch)
+    Arity' in Servant.API.TypeErrors gets a standalone kind signature, its complete
+    user-supplied kind no longer being detected (patches/servant.patch)
 - name: servant-server
   version: 0.20.3.0
   tier: 2
@@ -4674,11 +5183,9 @@ packages:
   note: no tag for 1.6.4.4 in https://github.com/GaloisInc/SHA.git
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule:
-    Data.Digest.Pure.SHA.generic_pad_chunks gives its bit length the type
-    Word64, since it generalised into Bits ambiguity without the
-    monomorphism restriction, which this compiler no longer has
-    (patches/SHA.patch)
+    deliberate exception to the no-modification rule: Data.Digest.Pure.SHA.generic_pad_chunks
+    gives its bit length the type Word64, since it generalised into Bits ambiguity
+    without the monomorphism restriction, which this compiler no longer has (patches/SHA.patch)
 - name: show-combinators
   version: 0.2.0.0
   tier: 2
@@ -4799,6 +5306,17 @@ packages:
     git: https://github.com/jgm/skylighting.git
     tag: 0.15.0.1
   tests: false
+- name: solver-benchmarks
+  version: '3'
+  tier: 2
+  role: root
+  expected: ok
+  path: projects/cabal/solver-benchmarks
+  project: cabal
+  source:
+    tree: libraries/Cabal/solver-benchmarks
+  tests: true
+  note: package of the in-tree Cabal repository, linked by intree.rb
 - name: some
   version: '1.1'
   tier: 2
@@ -4860,12 +5378,10 @@ packages:
     tag: v0.2.3.1
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule:
-    Data.Streaming.Process.streamingProcess gives its pattern-bound stream
-    getters the types Maybe Handle -> IO stdin and so on, since the
-    class-method pairs generalised into ambiguity without the monomorphism
-    restriction, which this compiler no longer has
-    (patches/streaming-commons.patch)
+    deliberate exception to the no-modification rule: Data.Streaming.Process.streamingProcess
+    gives its pattern-bound stream getters the types Maybe Handle -> IO stdin
+    and so on, since the class-method pairs generalised into ambiguity without
+    the monomorphism restriction, which this compiler no longer has (patches/streaming-commons.patch)
 - name: string-interpolate
   version: 1.0.0.0
   tier: 2
@@ -4937,11 +5453,25 @@ packages:
     tag: v0.14.8
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule:
-    Text.HTML.TagSoup.Implementation.output gives charsStr and charsEntsStr
-    signatures returning str, since they generalised into IsString ambiguity
-    without the monomorphism restriction, which this compiler no longer has
-    (patches/tagsoup.patch)
+    deliberate exception to the no-modification rule: Text.HTML.TagSoup.Implementation.output
+    gives charsStr and charsEntsStr signatures returning str, since they generalised
+    into IsString ambiguity without the monomorphism restriction, which this compiler
+    no longer has (patches/tagsoup.patch)
+- name: tar
+  version: 0.7.2.0
+  tier: 2
+  role: dep
+  expected: ok
+  path: vendored/tar
+  source:
+    sdist: tar-0.7.2.0
+  note: no tag for 0.7.2.0 in https://github.com/haskell/tar.git
+  tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: the three where-bound arrays
+    of the string table's finalise are annotated, since without the monomorphism
+    restriction, which this compiler no longer has, their array types generalise
+    and are ambiguous (patches/tar.patch)
 - name: tasty-hedgehog
   version: 1.4.0.2
   tier: 2
@@ -5003,11 +5533,10 @@ packages:
   note: no tag for 0.1.4 in https://github.com/Bodigrim/linear-builder.git
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: the integer literals
-    that Data.Text.Builder.Linear.Dec.Bounded, .Unbounded and the test suite
-    wrote in scientific notation are written in digits or as powers of ten,
-    since this compiler has no NumDecimals and reads such a literal as
-    fractional (patches/text-builder-linear.patch)
+    deliberate exception to the no-modification rule: the integer literals that
+    Data.Text.Builder.Linear.Dec.Bounded, .Unbounded and the test suite wrote
+    in scientific notation are written in digits or as powers of ten, since this
+    compiler has no NumDecimals and reads such a literal as fractional (patches/text-builder-linear.patch)
 - name: text-conversions
   version: 0.3.1.1
   tier: 2
@@ -5090,14 +5619,13 @@ packages:
     tag: tls-2.5.1
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: the rank-2 arguments
-    of Network.TLS.Crypto.withPubKeyEC and withPrivKeyEC quantify their
-    curve at kind Type; generalised, the callers' concrete curves no longer
-    fit. Later hunk: Network.TLS.Record.State.computeDigest gives its
-    pattern-bound MAC function and input the types ScrubbedBytes ->
-    ByteString -> ScrubbedBytes and ByteString, since the pair generalised
-    into ByteArray ambiguity without the monomorphism restriction, which
-    this compiler no longer has (patches/tls.patch)
+    deliberate exception to the no-modification rule: the rank-2 arguments of
+    Network.TLS.Crypto.withPubKeyEC and withPrivKeyEC quantify their curve at
+    kind Type; generalised, the callers' concrete curves no longer fit. Later
+    hunk: Network.TLS.Record.State.computeDigest gives its pattern-bound MAC function
+    and input the types ScrubbedBytes -> ByteString -> ScrubbedBytes and ByteString,
+    since the pair generalised into ByteArray ambiguity without the monomorphism
+    restriction, which this compiler no longer has (patches/tls.patch)
 - name: toml-parser
   version: 2.0.2.0
   tier: 2
@@ -5139,11 +5667,10 @@ packages:
     tag: 0.12.1
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: Typst.Methods
-    annotates its regex match as (Text, Text, Text, [Text]), since the
-    pattern-bound match generalised over its RegexContext constraint without
-    the monomorphism restriction, which this compiler no longer has
-    (patches/typst.patch)
+    deliberate exception to the no-modification rule: Typst.Methods annotates
+    its regex match as (Text, Text, Text, [Text]), since the pattern-bound match
+    generalised over its RegexContext constraint without the monomorphism restriction,
+    which this compiler no longer has (patches/typst.patch)
 - name: typst-symbols
   version: '0.3'
   tier: 2
@@ -5204,6 +5731,21 @@ packages:
     git: https://github.com/ndmitchell/uniplate.git
     tag: v1.6.13
   tests: false
+- name: universe-base
+  version: 1.1.4
+  tier: 2
+  role: dep
+  expected: ok
+  path: vendored/universe-base
+  source:
+    sdist: universe-base-1.1.4
+  note: no tag for 1.1.4 in https://github.com/dmwit/universe.git
+  tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: the where-bound monoUniverse
+    of four instances is annotated with the instance's key type, since without
+    the monomorphism restriction, which this compiler no longer has, it generalises
+    and is ambiguous (patches/universe-base.patch)
 - name: unix-time
   version: 0.6.0
   tier: 2
@@ -5225,8 +5767,8 @@ packages:
   note: no source repository listed
   tests: false
   reason: >-
-    the hspec-discover preprocessor is expected on PATH and not declared as
-    a build tool, so cabal does not provide it
+    the hspec-discover preprocessor is expected on PATH and not declared as a
+    build tool, so cabal does not provide it
 - name: userid
   version: 0.1.3.8
   tier: 2
@@ -5267,6 +5809,16 @@ packages:
     git: https://github.com/erikd/vector-algorithms.git
     tag: v0.9.1.0
   tests: true
+- name: vector-th-unbox
+  version: 0.2.2
+  tier: 2
+  role: dep
+  expected: ok
+  path: vector-th-unbox
+  source:
+    git: https://github.com/tsurucapital/vector-th-unbox.git
+    tag: v0.2.2
+  tests: false
 - name: void
   version: 0.7.4
   tier: 2
@@ -5439,13 +5991,12 @@ packages:
   note: no tag for 1.0.3 in https://github.com/liamoc/wizards.git
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: marks the one instance
-    of System.Console.Wizard.Internal that overlapped OVERLAPPING, since the
-    cabal file enabled OverlappingInstances, which this compiler no longer
-    has. Later hunk: System.Console.Wizard.Pure.runPure annotates its
-    initial state as PureState, since the pattern-bound result generalised
-    into a Run constraint without the monomorphism restriction, which this
-    compiler no longer has
+    deliberate exception to the no-modification rule: marks the one instance of
+    System.Console.Wizard.Internal that overlapped OVERLAPPING, since the cabal
+    file enabled OverlappingInstances, which this compiler no longer has. Later
+    hunk: System.Console.Wizard.Pure.runPure annotates its initial state as PureState,
+    since the pattern-bound result generalised into a Run constraint without the
+    monomorphism restriction, which this compiler no longer has
 - name: wl-pprint-annotated
   version: 0.1.0.2
   tier: 2
@@ -5497,12 +6048,11 @@ packages:
   note: 'not a git repository: git://github.com/vincenthz/hs-certificate'
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: Data.X509.Signed drops
-    the datatype contexts of Signed and SignedExact, since DatatypeContexts
-    is removed. Later hunk: Data.X509.PublicKey.toPositive gives its
-    where-bound byte list the type [Word8], since it generalised into Bits
-    ambiguity without the monomorphism restriction, which this compiler no
-    longer has
+    deliberate exception to the no-modification rule: Data.X509.Signed drops the
+    datatype contexts of Signed and SignedExact, since DatatypeContexts is removed.
+    Later hunk: Data.X509.PublicKey.toPositive gives its where-bound byte list
+    the type [Word8], since it generalised into Bits ambiguity without the monomorphism
+    restriction, which this compiler no longer has
 - name: x509-store
   version: 1.6.9
   tier: 2
@@ -5535,7 +6085,7 @@ packages:
   tests: false
 - name: xml
   version: 1.3.14
-  tier: 2
+  tier: 1
   role: dep
   expected: ok
   path: vendored/xml
@@ -5625,8 +6175,8 @@ packages:
   tests: false
   patched: >-
     deliberate exception to the no-modification rule: Yesod.Default.Util builds
-    a DoE without the module qualifier field that template-haskell dropped
-    with QualifiedDo (patches/yesod.patch)
+    a DoE without the module qualifier field that template-haskell dropped with
+    QualifiedDo (patches/yesod.patch)
 - name: yesod-core
   version: 1.7.0.0
   tier: 2
@@ -5640,8 +6190,7 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: Yesod.Routes.Class.RenderRoute
     declares its site parameter at kind Type, so that its associated data family
-    Route keeps the kind the ParentSite instance for Route site needs
-    (patches/yesod-core.patch)
+    Route keeps the kind the ParentSite instance for Route site needs (patches/yesod-core.patch)
 - name: yesod-form
   version: 1.7.11
   tier: 2
@@ -5672,6 +6221,20 @@ packages:
     sdist: yesod-test-1.7.0.3
   note: no tag for 1.7.0.3 in https://github.com/yesodweb/yesod.git
   tests: false
+- name: zinza
+  version: 0.2.1
+  tier: 2
+  role: dep
+  expected: ok
+  path: zinza
+  source:
+    git: https://github.com/phadej/zinza.git
+    tag: v0.2.1
+  tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: the type variable of simpleConfig
+    is given kind Type, since PolyKinds is always on in this compiler and Typeable
+    of a poly-kinded variable is rejected (patches/zinza.patch)
 - name: zip-archive
   version: '0.5'
   tier: 2
@@ -5694,10 +6257,10 @@ packages:
   tests: false
   patched: >-
     deliberate exception to the no-modification rule: in Aws.DynamoDb.Core the
-    Parser newtype, a copy of aeson's, quantifies its continuation at kinds
-    Type -> Type and Type, since a generalised kind variable would be existential
-    in a newtype constructor, and valErr's Typeable argument is quantified at
-    kind Type (patches/aws.patch)
+    Parser newtype, a copy of aeson's, quantifies its continuation at kinds Type
+    -> Type and Type, since a generalised kind variable would be existential in
+    a newtype constructor, and valErr's Typeable argument is quantified at kind
+    Type (patches/aws.patch)
 - name: bencode
   version: 0.6.1.1
   tier: 3
@@ -5762,11 +6325,10 @@ packages:
     tag: criterion-measurement-0.2.5.0
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule:
-    Criterion.IO.readJSONReports annotates its decoded reports as Either
-    String ReportFileContents, since the let-bound decode generalised into
-    FromJSON ambiguity without the monomorphism restriction, which this
-    compiler no longer has (patches/criterion.patch)
+    deliberate exception to the no-modification rule: Criterion.IO.readJSONReports
+    annotates its decoded reports as Either String ReportFileContents, since the
+    let-bound decode generalised into FromJSON ambiguity without the monomorphism
+    restriction, which this compiler no longer has (patches/criterion.patch)
 - name: crypto-token
   version: 0.2.1
   tier: 3
@@ -5798,11 +6360,10 @@ packages:
   note: no tag for 0.3.1 in https://github.com/psibi/crypton-conduit.git
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule:
-    Crypto.PubKey.ECIES.Conduit.getNonceKey gives its pattern-bound nonce
-    the type ByteString, since the pair generalised into ByteArray ambiguity
-    without the monomorphism restriction, which this compiler no longer has
-    (patches/crypton-conduit.patch)
+    deliberate exception to the no-modification rule: Crypto.PubKey.ECIES.Conduit.getNonceKey
+    gives its pattern-bound nonce the type ByteString, since the pair generalised
+    into ByteArray ambiguity without the monomorphism restriction, which this
+    compiler no longer has (patches/crypton-conduit.patch)
 - name: DAV
   version: 1.3.4
   tier: 3
@@ -5824,10 +6385,9 @@ packages:
     tag: v1.4.3
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: marks the four
-    instances of DBus.Client and DBus.Internal.Types that overlapped
-    OVERLAPPING, since those modules enabled IncoherentInstances, which this
-    compiler no longer has
+    deliberate exception to the no-modification rule: marks the four instances
+    of DBus.Client and DBus.Internal.Types that overlapped OVERLAPPING, since
+    those modules enabled IncoherentInstances, which this compiler no longer has
 - name: dense-linear-algebra
   version: 0.1.0.0
   tier: 3
@@ -5904,27 +6464,25 @@ packages:
   tests: false
   flags: "-memory"
   patched: >-
-    adds memory to the build-depends of the ram branch (Memory flag off):
-    Utility.IPAddress, Utility.AuthToken and Utility.Hash.Types import from
-    "memory" unconditionally while Utility.Hash.Crypton switches to "ram"
-    for crypton >= 1.1; magic is pinned at 1.1 to honour its magic <= 1.1
-    bound; Command.Import.optParser builds its options with <$> and <*>
-    rather than do-notation, since this compiler has no ApplicativeDo. Later
-    hunk: Utility.ShellEscape, Git.Config.Url and Git.Construct give their
-    where-bound string constants the type String, Utility.Path.Tests its
-    path p the type Maybe FilePath, Utility.Url its content length the type
-    Maybe Integer, Git.AutoCorrect and Types.GitConfig their point-free
-    config readers the result type String, Messages the prompter's run and
-    cleanup the types m a -> m a and IO (), Remote.WebDAV.DavLocation its
-    export path the type String, Annex.Ssh its parsed port the type Maybe
-    Integer, Logs.MetaData its parsed log the type S.Set (LogEntry MetaData)
-    and Logs.Transfer its logged byte count the type Integer, Annex.Sim its
-    coin flips and random words their types, the webapp its sidebar,
-    repository-list and dashboard idents and remote-setup continuation
-    theirs, and the test suite its sixteen where- and let-bound file names
-    the type FilePath, since the overloaded literals and the let-bound and
-    point-free values generalised into ambiguity without the monomorphism
-    restriction, which this compiler no longer has (patches/git-annex.patch)
+    adds memory to the build-depends of the ram branch (Memory flag off): Utility.IPAddress,
+    Utility.AuthToken and Utility.Hash.Types import from "memory" unconditionally
+    while Utility.Hash.Crypton switches to "ram" for crypton >= 1.1; magic is
+    pinned at 1.1 to honour its magic <= 1.1 bound; Command.Import.optParser builds
+    its options with <$> and <*> rather than do-notation, since this compiler
+    has no ApplicativeDo. Later hunk: Utility.ShellEscape, Git.Config.Url and
+    Git.Construct give their where-bound string constants the type String, Utility.Path.Tests
+    its path p the type Maybe FilePath, Utility.Url its content length the type
+    Maybe Integer, Git.AutoCorrect and Types.GitConfig their point-free config
+    readers the result type String, Messages the prompter's run and cleanup the
+    types m a -> m a and IO (), Remote.WebDAV.DavLocation its export path the
+    type String, Annex.Ssh its parsed port the type Maybe Integer, Logs.MetaData
+    its parsed log the type S.Set (LogEntry MetaData) and Logs.Transfer its logged
+    byte count the type Integer, Annex.Sim its coin flips and random words their
+    types, the webapp its sidebar, repository-list and dashboard idents and remote-setup
+    continuation theirs, and the test suite its sixteen where- and let-bound file
+    names the type FilePath, since the overloaded literals and the let-bound and
+    point-free values generalised into ambiguity without the monomorphism restriction,
+    which this compiler no longer has (patches/git-annex.patch)
 - name: git-lfs
   version: 1.2.5
   tier: 3
@@ -5946,8 +6504,8 @@ packages:
   note: no tag for 0.2.1 in https://github.com/erikd/hjsmin.git
   tests: false
   reason: >-
-    the test-cli runner looks for the executable under dist-newstyle in the
-    package directory, which the corpus build never creates
+    the test-cli runner looks for the executable under dist-newstyle in the package
+    directory, which the corpus build never creates
 - name: http-client-restricted
   version: 0.1.1
   tier: 3
@@ -6020,16 +6578,6 @@ packages:
     sdist: mountpoints-1.0.2
   note: no tag for 1.0.2 in https://git.joeyh.name/haskell-mountpoints.git
   tests: false
-- name: mwc-random
-  version: 0.15.3.0
-  tier: 2
-  role: dep
-  expected: ok
-  path: mwc-random
-  source:
-    git: https://github.com/haskell/mwc-random.git
-    tag: 0.15.3.0
-  tests: false
 - name: network-info
   version: 0.2.1
   tier: 3
@@ -6072,12 +6620,10 @@ packages:
   constraints: any.happy ==2.0.2
   patched: >-
     deliberate exception to the no-modification rule, for three private copies
-    whose versions differ from the corpus: aeson-2.2.5.1 takes the kinds of
-    aeson.patch, cryptonite-0.30 the IV kind of crypton.patch and
-    optparse-applicative-0.18.1.0 the combinator-form example of
-    optparse-applicative.patch (patches/purescript-aeson.patch,
-    patches/purescript-cryptonite.patch,
-    patches/purescript-optparse-applicative.patch)
+    whose versions differ from the corpus: aeson-2.2.5.1 takes the kinds of aeson.patch,
+    cryptonite-0.30 the IV kind of crypton.patch and optparse-applicative-0.18.1.0
+    the combinator-form example of optparse-applicative.patch (patches/purescript-aeson.patch,
+    patches/purescript-cryptonite.patch, patches/purescript-optparse-applicative.patch)
 - name: SafeSemaphore
   version: 0.10.1
   tier: 3
@@ -6119,9 +6665,8 @@ packages:
     tag: servant-0.20.3.0
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule:
-    Servant.Client.Core.MultiVerb.ResponseUnrender.fromSomeClientResponse maps
-    over its Alternative with <$> rather than do-notation, since this compiler
+    deliberate exception to the no-modification rule: Servant.Client.Core.MultiVerb.ResponseUnrender.fromSomeClientResponse
+    maps over its Alternative with <$> rather than do-notation, since this compiler
     has no ApplicativeDo (patches/servant-client-core.patch)
 - name: socks
   version: 0.6.1
@@ -6144,11 +6689,10 @@ packages:
     tag: 0.16.5.0
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule:
-    Statistics.Sample.KernelDensity gives its where-bound histogram and
-    transform the type v Double, since the where-bound vectors generalised
-    into ambiguity without the monomorphism restriction, which this compiler
-    no longer has (patches/statistics.patch)
+    deliberate exception to the no-modification rule: Statistics.Sample.KernelDensity
+    gives its where-bound histogram and transform the type v Double, since the
+    where-bound vectors generalised into ambiguity without the monomorphism restriction,
+    which this compiler no longer has (patches/statistics.patch)
 - name: tasty-rerun
   version: 1.1.20
   tier: 3
@@ -6218,16 +6762,6 @@ packages:
   source:
     git: https://github.com/haskell/vector-binary-instances.git
     tag: 0.2.5.2
-  tests: false
-- name: vector-th-unbox
-  version: 0.2.2
-  tier: 2
-  role: dep
-  expected: ok
-  path: vector-th-unbox
-  source:
-    git: https://github.com/tsurucapital/vector-th-unbox.git
-    tag: v0.2.2
   tests: false
 - name: warp-tls
   version: 3.4.18

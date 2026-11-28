@@ -1,4 +1,3 @@
-{-# LANGUAGE DataKinds #-}
 
 -- | Functions for interrogating the current working directory
 module Test.Cabal.Workdir where

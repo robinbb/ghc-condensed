@@ -1,0 +1,29 @@
+--- a/external-packages/vendored/directory-ospath-streaming/src/System/Directory/OsPath/Streaming/Internal.hs
++++ b/external-packages/vendored/directory-ospath-streaming/src/System/Directory/OsPath/Streaming/Internal.hs
+@@ -21,6 +21,7 @@ module System.Directory.OsPath.Streaming.Internal
+ import Control.Concurrent.Counter (Counter)
+ import qualified Control.Concurrent.Counter as Counter
+ import Control.Monad (when)
++import Control.Monad.Fix (mfix)
+ import System.Mem.Weak (Weak, mkWeak, finalize)
+ import System.OsPath (OsPath)
+ 
+@@ -39,12 +40,14 @@ data DirStream = DirStream
+   }
+ 
+ openDirStream :: OsPath -> IO DirStream
+-openDirStream root = mdo
++openDirStream root = do
+   dsHandle   <- Raw.openRawDirStream root
+   dsIsClosed <- Counter.new 0
+-  let stream = DirStream{dsHandle, dsIsClosed, dsFin}
+-  dsFin      <- mkWeak stream stream (Just (closeDirStreamInternal stream))
+-  pure stream
++  -- This compiler has no recursive do-notation: the knot between the
++  -- stream and its finalizer is tied with mfix.
++  mfix $ \stream -> do
++    dsFin <- mkWeak stream stream (Just (closeDirStreamInternal stream))
++    pure DirStream{dsHandle, dsIsClosed, dsFin}
+ 
+ -- | Deallocate directory handle. It’s safe to close 'DirStream' multiple times,
+ -- unlike the underlying OS-specific directory stream handle.

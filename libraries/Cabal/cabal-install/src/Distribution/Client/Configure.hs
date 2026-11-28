@@ -1,4 +1,3 @@
-{-# LANGUAGE DataKinds #-}
 
 -- |
 -- Module      :  Distribution.Client.Configure

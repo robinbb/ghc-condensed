@@ -1,0 +1,1 @@
+../../../../libraries/unix/test-wasm32-wasi.mjs

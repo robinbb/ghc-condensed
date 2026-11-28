@@ -3,7 +3,6 @@
 build-depends: base >= 4.3 && <5
 -}
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 import Prelude
 

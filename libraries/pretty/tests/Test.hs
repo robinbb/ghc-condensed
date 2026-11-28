@@ -11,6 +11,8 @@
 -- 3) Testing bug fixes (whitebox)
 --
 -----------------------------------------------------------------------------
+-- the Prelude exports its own (<>) since base 4.11
+import Prelude hiding ((<>))
 import PrettyTestVersion
 import TestGenerators
 import TestStructures

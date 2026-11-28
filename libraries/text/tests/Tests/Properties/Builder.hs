@@ -1,7 +1,6 @@
 -- | Test @Builder@
 
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# OPTIONS_GHC -fno-warn-missing-signatures #-}
 module Tests.Properties.Builder
     ( testBuilder

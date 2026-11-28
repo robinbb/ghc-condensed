@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 module Distribution.Solver.Modular.Builder (
     buildTree
   , splits -- for testing
