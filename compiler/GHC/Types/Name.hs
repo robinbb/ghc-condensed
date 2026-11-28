@@ -451,7 +451,7 @@ is_interactive_or_from :: Module -> Module -> Bool
 is_interactive_or_from from mod = from == mod || isInteractiveModule mod
 
 -- Return the pun for a name if available.
--- Used for pretty-printing under ListTuplePuns.
+-- Used for pretty-printing list and tuple types in their bracket syntax.
 -- Arity 1 is skipped here because unary tuples have no prefix representation,
 -- since that is occupied by the unit tuple.
 namePun_maybe :: Name -> Maybe FastString
@@ -802,8 +802,7 @@ pprName_userQual user_qual name@(Name {n_sort = sort, n_uniq = uniq, n_occ = occ
 
    normalDoc sty =
      getPprDebug $ \debug ->
-     sdocOption sdocListTuplePuns $ \listTuplePuns ->
-       handlePuns listTuplePuns (namePun_maybe name) $
+       handlePuns (namePun_maybe name) $
        case sort of
          WiredIn mod _ bi -> pprExternal debug sty uniq mod user_qual occ (text "(w)") bi
          External mod     -> pprExternal debug sty uniq mod user_qual occ (text "(x)") UserSyntax
@@ -811,9 +810,9 @@ pprName_userQual user_qual name@(Name {n_sort = sort, n_uniq = uniq, n_occ = occ
          System           -> pprSystem   debug sty uniq occ
          Internal         -> pprInternal debug sty uniq occ
 
-   handlePuns :: Bool -> Maybe FastString -> SDoc -> SDoc
-   handlePuns True (Just pun) _ = ftext pun
-   handlePuns _    _          r = r
+   handlePuns :: Maybe FastString -> SDoc -> SDoc
+   handlePuns (Just pun) _ = ftext pun
+   handlePuns Nothing    r = r
 {-# SPECIALISE pprName :: Name -> SDoc #-}
 {-# SPECIALISE pprName :: Name -> HLine #-} -- see Note [SPECIALIZE to HDoc] in GHC.Utils.Outputable
 

@@ -47,6 +47,5 @@ docs:
          EmptyDataDeriving
          ImportQualifiedPost
          FieldSelectors
-         ListTuplePuns
 extensible fields:
 

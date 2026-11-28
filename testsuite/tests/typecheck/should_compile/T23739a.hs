@@ -1,6 +1,5 @@
 {-# LANGUAGE TypeAbstractions,
              RequiredTypeArguments,
-             NoListTuplePuns,
              OverloadedStrings #-}
 
 module T23739a where
@@ -11,10 +10,10 @@ import GHC.TypeLits
 data VisProxy a where
   VP :: forall a -> VisProxy a
 
-f1 :: VisProxy (Int, Bool) -> Unit
+f1 :: VisProxy '(Int, Bool) -> Unit
 f1 (VP (b,c)) = ()
 
-f2 :: VisProxy (Int : Bool : Double : []) -> Unit
+f2 :: VisProxy (Int : Bool : Double : '[]) -> Unit
 f2 (VP [a,b,c]) = ()
 
 f3 :: VisProxy [Int, Bool, Double] -> Unit
@@ -38,7 +37,7 @@ f8 (VP _) = ()
 f9 :: VisProxy 42 -> Unit
 f9 (VP 42) = ()
 
-f10 :: VisProxy () -> Unit
+f10 :: VisProxy '() -> Unit
 f10 (VP ()) = ()
 
 f11 :: VisProxy Int -> Unit
@@ -49,5 +48,5 @@ f12 (VP (Left @Bool @(Maybe a) True)) = ()
 
 data Tup a = MkTup a a
 
-f13 :: VisProxy (Int, MkTup 'f' 'g', 42, True, [1,2,3,4,5], (), "blah", "wombat", 'd', UnconsSymbol "corner") -> Unit
+f13 :: VisProxy '(Int, MkTup 'f' 'g', 42, True, [1,2,3,4,5], '(), "blah", "wombat", 'd', UnconsSymbol "corner") -> Unit
 f13 (VP (Int, 'f' `MkTup` 'g', 42, True, 1 : 2 : 3 : [4,5], () ,"blah", x, 'd', Just ('c', "orner"))) = ()

@@ -757,11 +757,6 @@ Test23885:
 	# $(CHECK_PPR)   $(LIBDIR) Test23885.hs
 	$(CHECK_EXACT) $(LIBDIR) Test23885.hs
 
-.PHONY: AnnotationNoListTuplePuns
-AnnotationNoListTuplePuns:
-	$(CHECK_PPR)   $(LIBDIR) AnnotationNoListTuplePuns.hs
-	$(CHECK_EXACT) $(LIBDIR) AnnotationNoListTuplePuns.hs
-
 .PHONY: Test24533
 Test24533:
 	$(CHECK_PPR)   $(LIBDIR) Test24533.hs

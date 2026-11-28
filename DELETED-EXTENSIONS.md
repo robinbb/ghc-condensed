@@ -1,6 +1,6 @@
 # Deleted language extensions
 
-**53 language extensions deleted.**
+**54 language extensions deleted.**
 
 This fork deletes language extensions rather than deprecating them: the flag
 disappears from the compiler, its behaviour is hard-coded, and the tests,
@@ -317,6 +317,18 @@ The entries below are alphabetical. For each extension it gives:
 - Notes: `\case` and `\cases` expressions are always accepted; `cases` is a
   keyword only after a backslash. Stable and in GHC2024; 113 of the 542
   corpus packages enabled it.
+
+`ListTuplePuns`
+
+- Category: Syntax.
+- Hard-coded: On.
+- Editions: Haskell98, Haskell2010, GHC2021, GHC2024.
+- Lines: +398 −3413, net −3015.
+- Stability: Uncategorized; the user's guide gives no status (added in
+  9.10.1).
+- Notes: List, tuple and sum syntax in a type always denotes the type
+  constructors and a tick the data constructors; the prefix names `List`,
+  `Tuple2`, `Sum2#` of proposal 475 stay. No corpus package used the flag.
 
 `MonomorphismRestriction`
 

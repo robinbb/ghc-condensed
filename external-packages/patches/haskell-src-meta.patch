@@ -1,6 +1,6 @@
 --- a/external-packages/haskell-src-meta/haskell-src-meta/src/Language/Haskell/Meta/Extensions.hs
 +++ b/external-packages/haskell-src-meta/haskell-src-meta/src/Language/Haskell/Meta/Extensions.hs
-@@ -24,33 +24,33 @@ import qualified Language.Haskell.TH.Syntax      as TH
+@@ -24,33 +24,33 @@
  -- | Returns @Nothing@ when the extension is not supported by template-haskell.
  toExtension :: Exts.KnownExtension -> Maybe TH.Extension
  toExtension e = case e of
@@ -48,7 +48,7 @@
    Exts.Generics                   -> Nothing
    Exts.ImplicitPrelude            -> Just TH.ImplicitPrelude
    Exts.NamedFieldPuns             -> Nothing
-@@ -61,21 +61,21 @@ toExtension e = case e of
+@@ -61,21 +61,21 @@
    Exts.RestrictedTypeSynonyms     -> Nothing
    Exts.HereDocuments              -> Nothing
    Exts.MagicHash                  -> Just TH.MagicHash
@@ -73,7 +73,7 @@
    Exts.OverloadedStrings          -> Just TH.OverloadedStrings
    Exts.GADTs                      -> Just TH.GADTs
    Exts.MonoPatBinds               ->
-@@ -84,13 +84,13 @@ toExtension e = case e of
+@@ -84,13 +84,13 @@
  #else
      Nothing
  #endif
@@ -91,7 +91,7 @@
    Exts.EmptyCase                  -> Just TH.EmptyCase
    Exts.ImpredicativeTypes         -> Just TH.ImpredicativeTypes
    Exts.NewQualifiedOperators      -> Nothing
-@@ -102,23 +102,23 @@ toExtension e = case e of
+@@ -102,23 +102,23 @@
    Exts.RegularPatterns            -> Nothing
    Exts.TupleSections              -> Just TH.TupleSections
    Exts.GHCForeignImportPrim       -> Just TH.GHCForeignImportPrim
@@ -122,7 +122,7 @@
    Exts.MultiWayIf                 -> Just TH.MultiWayIf
    Exts.SafeImports                -> Nothing
    Exts.Safe                       -> Nothing
-@@ -135,7 +135,7 @@ toExtension e = case e of
+@@ -135,7 +135,7 @@
    Exts.DerivingStrategies         -> Just TH.DerivingStrategies
    Exts.UnboxedSums                -> Just TH.UnboxedSums
  #if MIN_VERSION_haskell_src_exts(1,21,0)
@@ -131,7 +131,7 @@
  #endif
    Exts.Strict                     -> Just TH.Strict
    Exts.StrictData                 -> Just TH.StrictData
-@@ -187,16 +187,12 @@ toExtension e = case e of
+@@ -187,16 +187,12 @@
  fromExtension :: TH.Extension -> Maybe Exts.KnownExtension
  fromExtension e = case e of
    TH.Cpp                               -> Just Exts.CPP
@@ -148,7 +148,7 @@
    TH.ExtendedDefaultRules              -> Just Exts.ExtendedDefaultRules
    TH.ForeignFunctionInterface          -> Just Exts.ForeignFunctionInterface
    TH.UnliftedFFITypes                  -> Just Exts.UnliftedFFITypes
-@@ -204,34 +200,22 @@ fromExtension e = case e of
+@@ -204,34 +200,22 @@
    TH.CApiFFI                           -> Just Exts.CApiFFI
    TH.GHCForeignImportPrim              -> Just Exts.GHCForeignImportPrim
    TH.JavaScriptFFI                     -> Just Exts.JavaScriptFFI
@@ -183,7 +183,7 @@
    TH.UnliftedDatatypes -> Nothing
    TH.LinearTypes -> Nothing
    TH.LexicalNegation -> Nothing
-@@ -244,17 +228,10 @@ fromExtension e = case e of
+@@ -244,17 +228,10 @@
    TH.ViewPatterns                      -> Just Exts.ViewPatterns
    TH.GADTs                             -> Just Exts.GADTs
    TH.GADTSyntax                        -> Nothing
@@ -201,7 +201,7 @@
    TH.DeriveFunctor                     -> Just Exts.DeriveFunctor
    TH.DeriveTraversable                 -> Just Exts.DeriveTraversable
    TH.DeriveFoldable                    -> Just Exts.DeriveFoldable
-@@ -263,45 +240,25 @@ fromExtension e = case e of
+@@ -263,45 +240,25 @@
    TH.DeriveAnyClass                    -> Just Exts.DeriveAnyClass
    TH.DeriveLift                        -> Nothing
    TH.DerivingStrategies                -> Just Exts.DerivingStrategies
@@ -247,7 +247,7 @@
    TH.OverloadedLabels                  -> Just Exts.OverloadedLabels
    TH.EmptyCase                         -> Just Exts.EmptyCase
    TH.PatternSynonyms                   -> Just Exts.PatternSynonyms
-@@ -317,7 +274,6 @@ fromExtension e = case e of
+@@ -317,7 +274,6 @@
  
  -- 2.13.0 ----------------------------------------
  #if MIN_VERSION_template_haskell(2,13,0)
@@ -255,7 +255,7 @@
    TH.EmptyDataDeriving                 -> Nothing
  #endif
  
-@@ -345,15 +301,11 @@ fromExtension e = case e of
+@@ -345,15 +301,11 @@
      Nothing
  #endif
  
@@ -271,7 +271,7 @@
    TH.ImportQualifiedPost               ->
  #if MIN_VERSION_haskell_src_exts(1,24,0)
      Just Exts.ImportQualifiedPost
-@@ -362,12 +314,6 @@ fromExtension e = case e of
+@@ -362,12 +314,6 @@
  #endif
  #endif
  
@@ -284,7 +284,13 @@
  -- 2.20.0 ---------------------------------------
  
  #if MIN_VERSION_template_haskell(2,20,0)
-@@ -391,16 +337,10 @@ fromExtension e = case e of
+@@ -385,22 +331,15 @@
+ 
+ #if MIN_VERSION_template_haskell(2,22,0)
+   TH.RequiredTypeArguments             -> Nothing
+-  TH.ListTuplePuns                     -> Nothing
+ #endif
+ 
  -- 2.23.0 ---------------------------------------
  
  #if MIN_VERSION_template_haskell(2,23,0)
@@ -303,7 +309,7 @@
  
 --- a/external-packages/haskell-src-meta/haskell-src-meta/src/Language/Haskell/Meta/Syntax/Translate.hs
 +++ b/external-packages/haskell-src-meta/haskell-src-meta/src/Language/Haskell/Meta/Syntax/Translate.hs
-@@ -270,7 +270,7 @@ instance ToExp (Exts.Exp l) where
+@@ -270,7 +270,7 @@
    toExp (Exts.If _ a b c)              = TH.CondE (toExp a) (toExp b) (toExp c)
    toExp (Exts.MultiIf _ ifs)           = TH.MultiIfE (map toGuard ifs)
    toExp (Exts.Case _ e alts)           = TH.CaseE (toExp e) (map toMatch alts)

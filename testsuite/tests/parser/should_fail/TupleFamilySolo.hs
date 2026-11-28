@@ -1,6 +1,6 @@
 {-# language MagicHash, UnboxedTuples #-}
 
-module ListTuplePunsFail6 where
+module TupleFamilySolo where
 
 import Data.Tuple.Experimental (Tuple#)
 

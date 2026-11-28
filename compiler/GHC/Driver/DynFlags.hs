@@ -1374,8 +1374,7 @@ languageExtensions Nothing = languageExtensions (Just defaultLanguage)
 
 languageExtensions (Just Haskell98)
     = [LangExt.ImplicitPrelude,
-       LangExt.FieldSelectors,
-       LangExt.ListTuplePuns
+       LangExt.FieldSelectors
       ]
 
 languageExtensions (Just Haskell2010)
@@ -1384,8 +1383,7 @@ languageExtensions (Just Haskell2010)
        LangExt.ForeignFunctionInterface,
        LangExt.PatternGuards,
        LangExt.DoAndIfThenElse,
-       LangExt.FieldSelectors,
-       LangExt.ListTuplePuns
+       LangExt.FieldSelectors
        ]
 
 languageExtensions (Just GHC2021)
@@ -1395,7 +1393,6 @@ languageExtensions (Just GHC2021)
        LangExt.PatternGuards,
        LangExt.DoAndIfThenElse,
        LangExt.FieldSelectors,
-       LangExt.ListTuplePuns,
        -- Now the new extensions (not in Haskell2010)
        LangExt.BangPatterns,
        LangExt.ConstraintKinds,
@@ -1530,7 +1527,6 @@ initSDocContext dflags style = SDC
   , sdocStableCoreDumpOrder         = gopt Opt_StableCoreDumpOrder dflags
   , sdocErrorSpans                  = gopt Opt_ErrorSpans dflags
   , sdocLinearTypes                 = xopt LangExt.LinearTypes dflags
-  , sdocListTuplePuns               = xopt LangExt.ListTuplePuns dflags
   , sdocPrintTypeAbbreviations      = True
   , sdocUnitIdForUser               = ftext
   }
@@ -1542,7 +1538,6 @@ initDefaultSDocContext dflags = initSDocContext dflags defaultUserStyle
 initPromotionTickContext :: DynFlags -> PromotionTickContext
 initPromotionTickContext dflags =
   PromTickCtx {
-    ptcListTuplePuns = xopt LangExt.ListTuplePuns dflags,
     ptcPrintRedundantPromTicks = gopt Opt_PrintRedundantPromotionTicks dflags
   }
 

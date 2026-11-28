@@ -32,7 +32,7 @@ module GHC.Utils.Outputable (
         isEmpty, nest,
         ptext,
         int, intWithCommas, integer, natural, word64, word, float, double, rational, doublePrec,
-        parens, cparen, brackets, braces, quotes, quote, quoteIfPunsEnabled,
+        parens, cparen, brackets, braces, quotes, quote,
         doubleQuotes, angleBrackets,
         semi, comma, colon, dcolon, space, equals, dot, vbar,
         arrow, lollipop, larrow, darrow,
@@ -234,7 +234,6 @@ type QueryPromotionTick = PromotedItem -> Bool
 -- | Flags that affect whether a promotion tick is printed.
 data PromotionTickContext =
   PromTickCtx {
-    ptcListTuplePuns :: !Bool,
     ptcPrintRedundantPromTicks :: !Bool
   }
 
@@ -432,7 +431,6 @@ data SDocContext = SDC
   , sdocStableCoreDumpOrder         :: !Bool
   , sdocErrorSpans                  :: !Bool
   , sdocLinearTypes                 :: !Bool
-  , sdocListTuplePuns               :: !Bool
   , sdocPrintTypeAbbreviations      :: !Bool
   , sdocUnitIdForUser               :: !(FastString -> SDoc)
       -- ^ Used to map UnitIds to more friendly "package-version:component"
@@ -501,7 +499,6 @@ defaultSDocContext = SDC
   , sdocStableCoreDumpOrder         = False
   , sdocErrorSpans                  = False
   , sdocLinearTypes                 = False
-  , sdocListTuplePuns               = True
   , sdocPrintTypeAbbreviations      = True
   , sdocUnitIdForUser               = ftext
   }
@@ -756,12 +753,6 @@ angleBrackets d = char '<' <> d <> char '>'
 cparen :: Bool -> SDoc -> SDoc
 {-# INLINE CONLIKE cparen #-}
 cparen b d = SDoc $ Pretty.maybeParens b . runSDoc d
-
-quoteIfPunsEnabled :: SDoc -> SDoc
-quoteIfPunsEnabled doc =
-  sdocOption sdocListTuplePuns $ \case
-    True -> quote doc
-    False -> doc
 
 -- 'quotes' encloses something in single quotes...
 -- but it omits them if the thing begins or ends in a single quote

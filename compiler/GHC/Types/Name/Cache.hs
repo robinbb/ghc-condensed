@@ -78,7 +78,7 @@ Concretely, a built-in name is a WiredIn Name that has a BuiltInSyntax flag.
 
 Historically, GHC used to avoid putting any built-in syntax in the OrigNameCache
 to avoid dealing with infinite families of names (tuples and sums). This measure
-has become inadequate with the introduction of NoListTuplePuns (GHC Proposal #475).
+has become inadequate with the prefix names for tuples and sums (GHC Proposal #475).
 Nowadays tuples and sums also use Names that are WiredIn, but are not BuiltInSyntax:
 
 * boxed tuples      (tycons):   Unit, Solo, Tuple2, Tuple3, Tuple4, ...

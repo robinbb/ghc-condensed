@@ -40,9 +40,8 @@ main = do
       th_t <- runQ [t| forall k {j}.
                        forall (a :: k) (b :: j) ->
                        () |]
-      let exts = extensionFlags dflags
-          hs_t = fromRight (error "convertToHsType") $
-                 convertToHsType exts (Generated OtherExpansion SkipPmc) noSrcSpan th_t
+      let hs_t = fromRight (error "convertToHsType") $
+                 convertToHsType (Generated OtherExpansion SkipPmc) noSrcSpan th_t
       skol_tv_ref <- liftIO (newIORef [])
       (messages, mres) <-
         tcRnType hsc_env (SkolemiseFlexi skol_tv_ref) True hs_t

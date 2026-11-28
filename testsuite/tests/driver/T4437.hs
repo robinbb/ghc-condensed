@@ -101,5 +101,6 @@ expectedCabalOnlyExtensions = ["Generics",
                                "MultilineStrings",
                                "FlexibleContexts",
                                "FlexibleInstances",
-                               "TypeSynonymInstances"
+                               "TypeSynonymInstances",
+                               "ListTuplePuns"
                               ]

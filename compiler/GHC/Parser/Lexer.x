@@ -2565,7 +2565,6 @@ data ExtBits
   | OverloadedRecordUpdateBit
   | OrPatternsBit
   | ExtendedLiteralsBit
-  | ListTuplePunsBit
   | ViewPatternsBit
   | RequiredTypeArgumentsBit
 
@@ -2631,7 +2630,6 @@ mkParserOpts extensionFlags diag_opts
       .|. OverloadedRecordUpdateBit   `xoptBit` LangExt.OverloadedRecordUpdate  -- Enable testing via 'getBit OverloadedRecordUpdateBit' in the parser (RecordDotSyntax parsing uses that information).
       .|. OrPatternsBit               `xoptBit` LangExt.OrPatterns
       .|. ExtendedLiteralsBit         `xoptBit` LangExt.ExtendedLiterals
-      .|. ListTuplePunsBit            `xoptBit` LangExt.ListTuplePuns
       .|. ViewPatternsBit             `xoptBit` LangExt.ViewPatterns
       .|. RequiredTypeArgumentsBit    `xoptBit` LangExt.RequiredTypeArguments
     optBits =

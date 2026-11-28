@@ -181,7 +181,6 @@ extensionName = \case
   LangExt.OverloadedRecordUpdate -> "OverloadedRecordUpdate"
   LangExt.TypeAbstractions -> "TypeAbstractions"
   LangExt.ExtendedLiterals -> "ExtendedLiterals"
-  LangExt.ListTuplePuns -> "ListTuplePuns"
   LangExt.LazyFieldAnnotations -> "LazyFieldAnnotations"
 
 -- | Is this extension known by any other names? For example

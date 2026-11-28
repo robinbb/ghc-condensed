@@ -395,8 +395,6 @@ data PsMessage
       Char -- ^ the character it looks like
       String -- ^ the name of the character that it looks like
 
-   | PsErrInvalidPun !PsErrPunDetails
-
    -- | Or pattern used without -XOrPatterns
    | PsErrIllegalOrPat (LPat GhcPs)
 
@@ -476,11 +474,6 @@ data PsErrInPatDetails
   = PEIP_NegApp
     -- ^ Negative application pattern?
   | PEIP_OtherPatDetails !ParseContext
-
-data PsErrPunDetails
-  = PEP_QuoteDisambiguation
-  | PEP_TupleSyntaxType
-  | PEP_SumSyntaxType
 
 data PsErrTypeSyntaxDetails
   = PETS_FunctionArrow

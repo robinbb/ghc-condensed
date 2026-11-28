@@ -49,10 +49,6 @@ import GHC.Utils.Misc
 import GHC.Data.FastString
 import GHC.Utils.Panic
 
-import GHC.Data.EnumSet (EnumSet)
-import qualified GHC.Data.EnumSet as EnumSet
-import qualified GHC.LanguageExtensions as LangExt
-
 import qualified Data.ByteString as BS
 import Control.Monad( unless )
 import Data.Bifunctor (first)
@@ -74,31 +70,30 @@ import Language.Haskell.Syntax.Text
 -------------------------------------------------------------------
 --              The external interface
 
-convertToHsDecls :: EnumSet LangExt.Extension -> Origin -> SrcSpan -> [TH.Dec] -> Either RunSpliceFailReason [LHsDecl GhcPs]
-convertToHsDecls exts origin loc ds =
-  initCvt exts origin loc $ fmap catMaybes (mapM cvt_dec ds)
+convertToHsDecls :: Origin -> SrcSpan -> [TH.Dec] -> Either RunSpliceFailReason [LHsDecl GhcPs]
+convertToHsDecls origin loc ds =
+  initCvt origin loc $ fmap catMaybes (mapM cvt_dec ds)
   where
     cvt_dec d =
       wrapMsg (ConvDec d) $ cvtDec d
 
-convertToHsExpr :: EnumSet LangExt.Extension -> Origin -> SrcSpan -> TH.Exp -> Either RunSpliceFailReason (LHsExpr GhcPs)
-convertToHsExpr exts origin loc e
-  = initCvt exts origin loc $ wrapMsg (ConvExp e) $ cvtl e
+convertToHsExpr :: Origin -> SrcSpan -> TH.Exp -> Either RunSpliceFailReason (LHsExpr GhcPs)
+convertToHsExpr origin loc e
+  = initCvt origin loc $ wrapMsg (ConvExp e) $ cvtl e
 
-convertToPat :: EnumSet LangExt.Extension -> Origin -> SrcSpan -> TH.Pat -> Either RunSpliceFailReason (LPat GhcPs)
-convertToPat exts origin loc p
-  = initCvt exts origin loc $ wrapMsg (ConvPat p) $ cvtPat p
+convertToPat :: Origin -> SrcSpan -> TH.Pat -> Either RunSpliceFailReason (LPat GhcPs)
+convertToPat origin loc p
+  = initCvt origin loc $ wrapMsg (ConvPat p) $ cvtPat p
 
-convertToHsType :: EnumSet LangExt.Extension -> Origin -> SrcSpan -> TH.Type -> Either RunSpliceFailReason (LHsType GhcPs)
-convertToHsType exts origin loc t
-  = initCvt exts origin loc $ wrapMsg (ConvType t) $ cvtType t
+convertToHsType :: Origin -> SrcSpan -> TH.Type -> Either RunSpliceFailReason (LHsType GhcPs)
+convertToHsType origin loc t
+  = initCvt origin loc $ wrapMsg (ConvType t) $ cvtType t
 
 -------------------------------------------------------------------
 
 -- Reader context for CvtM
 data CvtCtx =
-  CvtCtx { cvt_origin :: !Origin
-         , cvt_listTuplePuns :: !Bool }
+  CvtCtx { cvt_origin :: !Origin }
 
 -- State of CvtM
 type CvtSt = SrcSpan
@@ -135,11 +130,9 @@ infixl 3 `orOnFail` -- The same fixity as for <|>
 mapCvtMError :: (err1 -> err2) -> CvtM' err1 a -> CvtM' err2 a
 mapCvtMError f m = CvtM $ \origin loc -> first f $ unCvtM m origin loc
 
-initCvt :: EnumSet LangExt.Extension -> Origin -> SrcSpan -> CvtM' err a -> Either err a
-initCvt exts origin loc m = fmap fst (unCvtM m ctx loc)
-  where ctx = CvtCtx { cvt_origin = origin
-                     , cvt_listTuplePuns = listTuplePuns }
-        listTuplePuns = EnumSet.member LangExt.ListTuplePuns exts
+initCvt :: Origin -> SrcSpan -> CvtM' err a -> Either err a
+initCvt origin loc m = fmap fst (unCvtM m ctx loc)
+  where ctx = CvtCtx { cvt_origin = origin }
 
 force :: a -> CvtM ()
 force a = a `seq` return ()
@@ -149,9 +142,6 @@ failWith m = CvtM (\_ _ -> Left m)
 
 getOrigin :: CvtM Origin
 getOrigin = CvtM (\ctx s -> Right (cvt_origin ctx,s))
-
-getListTuplePuns :: CvtM Bool
-getListTuplePuns = CvtM (\ctx s -> Right (cvt_listTuplePuns ctx,s))
 
 getL :: CvtM SrcSpan
 getL = CvtM (\_ loc -> Right (loc,loc))
@@ -2192,8 +2182,7 @@ cvtName ctxt_ns (TH.Name occ flavour)
   | not (okOcc ctxt_ns occ_str) = failWith (IllegalOccName ctxt_ns occ_str)
   | otherwise
   = do { loc <- getL
-       ; listTuplePuns <- getListTuplePuns
-       ; let rdr_name = thRdrName listTuplePuns loc ctxt_ns occ_str flavour
+       ; let rdr_name = thRdrName loc ctxt_ns occ_str flavour
        ; force rdr_name
        ; return rdr_name }
   where
@@ -2213,7 +2202,7 @@ isVarName (TH.Name occ _)
       ""    -> False
       (c:_) -> startsVarId c || startsVarSym c
 
-thRdrName :: Bool -> SrcSpan -> OccName.NameSpace -> String -> TH.NameFlavour -> RdrName
+thRdrName :: SrcSpan -> OccName.NameSpace -> String -> TH.NameFlavour -> RdrName
 -- This turns a TH Name into a RdrName; used for both binders and occurrences
 -- See Note [Binders in Template Haskell]
 -- The passed-in name space tells what the context is expecting;
@@ -2229,13 +2218,13 @@ thRdrName :: Bool -> SrcSpan -> OccName.NameSpace -> String -> TH.NameFlavour ->
 --       which will give confusing error messages later
 --
 -- The strict applications ensure that any buried exceptions get forced
-thRdrName listTuplePuns loc ctxt_ns th_occ th_name
+thRdrName loc ctxt_ns th_occ th_name
   = case th_name of
      TH.NameG th_ns pkg mod -> thOrigOrExactRdrName th_occ th_ns pkg mod
      TH.NameQ mod  -> (mkRdrQual  $! mk_mod mod) $! occ
      TH.NameL uniq -> nameRdrName $! (((Name.mkInternalName $! mk_uniq (fromInteger uniq)) $! occ) loc)
      TH.NameU uniq -> nameRdrName $! (((Name.mkSystemNameAt $! mk_uniq (fromInteger uniq)) $! occ) loc)
-     TH.NameS      -> thUnqualRdrName listTuplePuns occ
+     TH.NameS      -> thUnqualRdrName occ
   where
     occ :: OccName.OccName
     occ = mk_occ ctxt_ns th_occ
@@ -2272,7 +2261,7 @@ In TH, original names arise from name quotation, e.g.
 
    'Just      ==>   ghc-internal:GHC.Internal.Maybe.Just
   ''ReaderT   ==>   transformers:Control.Monad.Trans.Reader.ReaderT
-  ''[]        ==>   ghc-prim:GHC.Types.List   (with ListTuplePuns)
+  ''[]        ==>   ghc-prim:GHC.Types.List
 
 NB. You likely want to use thOrigOrExactRdrName instead of thOrigRdrName.
 -}
@@ -2291,7 +2280,7 @@ However, this approach creates two problems (test case: th/T13776):
   1) Illegal quantification of built-in syntax, e.g. the nil data constructor []
      would be printed as GHC.Types.[], which is not valid Haskell syntax
 
-  2) Ignoring ListTuplePuns. e.g. the type constructor (,) would be
+  2) Ignoring the list and tuple puns. e.g. the type constructor (,) would be
      printed as GHC.Tuple.Tuple2, even though the user would prefer to see (,)
 
 The pretty-printer for Name has special cases to deal with this, but the one for
@@ -2317,17 +2306,17 @@ knownOrigToExactRdrName rdr = rdr
 
 -- Return an exact RdrName if we're dealing with built-in syntax.
 -- The user might have written (NameS "(,,)"), for example.
-thUnqualRdrName :: Bool -> OccName.OccName -> RdrName
-thUnqualRdrName listTuplePuns occ =
-  case isBuiltInOcc_maybe listTuplePuns occ of
+thUnqualRdrName :: OccName.OccName -> RdrName
+thUnqualRdrName occ =
+  case isBuiltInOcc_maybe occ of
     Just name -> nameRdrName $! name
     Nothing   -> mkRdrUnqual $! occ
 
-thRdrNameGuesses :: Bool -> TH.Name -> [RdrName]
-thRdrNameGuesses listTuplePuns (TH.Name occ flavour)
+thRdrNameGuesses :: TH.Name -> [RdrName]
+thRdrNameGuesses (TH.Name occ flavour)
   -- This special case for NameG ensures that we don't generate duplicates in the output list
   | TH.NameG th_ns pkg mod <- flavour = [ thOrigOrExactRdrName occ_str th_ns pkg mod ]
-  | otherwise                         = [ thRdrName listTuplePuns noSrcSpan gns occ_str flavour
+  | otherwise                         = [ thRdrName noSrcSpan gns occ_str flavour
                                         | gns <- guessed_nss]
   where
     -- guessed_ns are the name spaces guessed from looking at the TH name

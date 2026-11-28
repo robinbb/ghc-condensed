@@ -25,7 +25,7 @@ test('RecordDotSyntax2', normal, compile_and_run, [''])
 test('RecordDotSyntax3', [extra_files(['RecordDotSyntaxA.hs'])], multimod_compile_and_run, ['RecordDotSyntax3', ''])
 test('RecordDotSyntax4', [extra_files(['RecordDotSyntaxA.hs'])], multimod_compile_and_run, ['RecordDotSyntax4', ''])
 test('RecordDotSyntax5', normal, compile_and_run, [''])
-test('ListTuplePunsConstraints', extra_files(['ListTuplePunsConstraints.hs']), ghci_script, ['ListTuplePunsConstraints.script'])
+test('CTupleConstraints', extra_files(['CTupleConstraints.hs']), ghci_script, ['CTupleConstraints.script'])
 test('T25937', normal, compile_and_run, [''])
 test('T26415', normal, compile_and_run, [''])
 

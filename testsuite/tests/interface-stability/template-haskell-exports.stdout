@@ -219,7 +219,6 @@ module Language.Haskell.TH where
     | OverloadedRecordUpdate
     | TypeAbstractions
     | ExtendedLiterals
-    | ListTuplePuns
     | LazyFieldAnnotations
   type FamilyResultSig :: GHC.Internal.Types.Type
   data FamilyResultSig = NoSig | KindSig Kind | TyVarSig (TyVarBndr ())
@@ -780,7 +779,6 @@ module Language.Haskell.TH.LanguageExtensions where
     | OverloadedRecordUpdate
     | TypeAbstractions
     | ExtendedLiterals
-    | ListTuplePuns
     | LazyFieldAnnotations
 
 module Language.Haskell.TH.Lib where
@@ -1475,7 +1473,6 @@ module Language.Haskell.TH.Syntax where
     | OverloadedRecordUpdate
     | TypeAbstractions
     | ExtendedLiterals
-    | ListTuplePuns
     | LazyFieldAnnotations
   type FamilyResultSig :: GHC.Internal.Types.Type
   data FamilyResultSig = NoSig | KindSig Kind | TyVarSig (TyVarBndr ())

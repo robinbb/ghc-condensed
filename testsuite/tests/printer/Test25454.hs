@@ -2,7 +2,6 @@
 {-# LANGUAGE TypeAbstractions #-}
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE TypeFamilies #-}
-{-# LANGUAGE NoListTuplePuns #-}
 
 module T23501a where
 
@@ -58,7 +57,7 @@ data CProxy (_ :: k -> Constraint) = CPrx
 
 type Rec :: (k -> Type) -> List k -> Type
 data Rec _ _ where
-  RNil :: Rec f []
+  RNil :: Rec f '[]
   (:&) :: f x -> Rec f xs -> Rec f (x:xs)
 
 ------------------

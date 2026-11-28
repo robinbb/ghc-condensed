@@ -125,9 +125,9 @@ run it after each removal.
   `QualifiedDo`, `StandaloneKindSignatures`, `HexFloatLiterals`,
   `NumDecimals`, `NumericUnderscores`, `MultilineStrings`,
   `TraditionalRecordSyntax`, `ExplicitLevelImports`,
-  `ImplicitStagePersistence` and the two `AlternativeLayoutRule`
-  constructors from the reverse mapping, since this compiler's
-  template-haskell no longer has them.
+  `ImplicitStagePersistence`, `ListTuplePuns` and the two
+  `AlternativeLayoutRule` constructors from the reverse mapping, since this
+  compiler's template-haskell no longer has them.
   `Language.Haskell.Meta.Syntax.Translate` builds `DoE` without the module
   qualifier that template-haskell dropped with `QualifiedDo`. Blocks hsx2hs,
   jmacro, interpolatedstring-perl6 and persistent-qq.

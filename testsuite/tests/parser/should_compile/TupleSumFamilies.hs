@@ -1,6 +1,6 @@
 {-# language UnboxedTuples, UnboxedSums, MagicHash #-}
 
-module ListTuplePunsFamiliesCompat where
+module TupleSumFamilies where
 
 import Data.Tuple.Experimental
 import Data.Sum.Experimental

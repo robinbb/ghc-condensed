@@ -895,15 +895,12 @@ And here are the properties of `isBuiltInOcc_maybe`:
   we may get an OccName with the wrong namespace and need to fallback to the
   other one.
 
-* There is a `listTuplePuns :: Bool` parameter to account for the
-  ListTuplePuns extension. It has /no/ effect on whether the predicate
-  matches (i.e. if the result is Just or Nothing), but it can influence
-  which name is returned (TyCon name or DataCon name). For example,
+* For list and tuple syntax, whose type and data constructors share a
+  spelling, the namespace of the input OccName decides which name is
+  returned. For example,
 
-    isBuiltInOcc_maybe False (mkOccName dataName  "[]")  ==  Just nilDataConName
-    isBuiltInOcc_maybe False (mkOccName tcClsName "[]")  ==  Just nilDataConName
-    isBuiltInOcc_maybe True  (mkOccName dataName  "[]")  ==  Just nilDataConName
-    isBuiltInOcc_maybe True  (mkOccName tcClsName "[]")  ==  Just listTyConName
+    isBuiltInOcc_maybe (mkOccName dataName  "[]")  ==  Just nilDataConName
+    isBuiltInOcc_maybe (mkOccName tcClsName "[]")  ==  Just listTyConName
 
 * There is no `Module` parameter because we are matching unqualified
   occurrences of built-in names. It is illegal to qualify built-in syntax,
@@ -934,8 +931,8 @@ And here are the properties of `isBuiltInOcc_maybe`:
 
 -- | Match on built-in syntax as it occurs at use sites.
 -- See Note [isBuiltInOcc_maybe]
-isBuiltInOcc_maybe :: Bool -> OccName -> Maybe Name
-isBuiltInOcc_maybe listTuplePuns occ
+isBuiltInOcc_maybe :: OccName -> Maybe Name
+isBuiltInOcc_maybe occ
   | fs == "->" = Just unrestrictedFunTyConName
   | fs == "[]" = Just (pun listTyConName nilDataConName)
   | fs == ":"  = Just consDataConName
@@ -950,7 +947,7 @@ isBuiltInOcc_maybe listTuplePuns occ
 
     pun :: Name -> Name -> Name
     pun p n
-      | listTuplePuns, isTcClsNameSpace ns = p
+      | isTcClsNameSpace ns = p
       | otherwise = n
 
     tup_name :: Boxity -> Arity -> Name
@@ -971,11 +968,7 @@ isBuiltInOcc_maybe listTuplePuns occ
 --   * unboxed sum type syntax `(#|#)`, `(#||#)`, `(#|||#)`, ...
 --   * unboxed sum data syntax `(#_|#)`, `(#|_#)`, `(#_||#), ...
 isBuiltInOcc :: OccName -> Bool
-isBuiltInOcc = isJust . isBuiltInOcc_maybe listTuplePuns
-  where
-    listTuplePuns = False
-      -- True/False here is inconsequential because ListTuplePuns doesn't affect
-      -- whether isBuiltInOcc_maybe matches. See Note [isBuiltInOcc_maybe]
+isBuiltInOcc = isJust . isBuiltInOcc_maybe
 
 -- Match on original names of infinite families (tuples and sums).
 -- See Note [Infinite families of known-key names] in GHC.Builtin.KnownKeys
@@ -1179,7 +1172,7 @@ sbs_arity_boxity !sbs !i =
 --
 -- Non-examples: "()", "(##)", "(,)", "(#,#)", "(,,)", "(#,,#)", etc.
 -- As far as tuple /types/ are concerned, these are not the original names
--- but rather punned names under ListTuplePuns.
+-- but rather the punned names.
 --
 -- Also non-examples: "Tuple0", "Tuple0#", "Tuple1", and "Tuple1#".
 -- These are merely type synonyms for "Unit", "Unit#", "Solo", and "Solo#".
@@ -1249,7 +1242,7 @@ isTupleDataOrigName_maybe _ _ = Nothing
 --
 -- Non-examples: "()", "(,)", "(,,)", etc.
 -- As far as constraint tuples are concerned, these are not the original names
--- but rather punned names under ListTuplePuns.
+-- but rather the punned names.
 --
 -- Also non-examples: "CTuple0" and "CTuple1".
 -- These are merely type synonyms for "CUnit" and "CSolo".

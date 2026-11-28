@@ -460,23 +460,6 @@ instance Diagnostic PsMessage where
                 , text "'" <> text [looks_like_char] <> text "' (" <> text looks_like_char_name <> text ")" <> comma
                 , text "but it is not" ]
 
-    PsErrInvalidPun PEP_QuoteDisambiguation
-      -> mkSimpleDecorated $ vcat
-        [ text "Disambiguating data constructors of tuples and lists is disabled."
-        , text "Remove the quote to use the data constructor."
-        ]
-
-    PsErrInvalidPun PEP_TupleSyntaxType
-      -> mkSimpleDecorated $ vcat
-        [ text "Unboxed tuple data constructors are not supported in types."
-        , text "Use" <+> quotes (text "Tuple<n># a b c ...") <+> text "to refer to the type constructor."
-        ]
-
-    PsErrInvalidPun PEP_SumSyntaxType
-      -> mkSimpleDecorated $ vcat
-        [ text "Unboxed sum data constructors are not supported in types."
-        , text "Use" <+> quotes (text "Sum<n># a b c ...") <+> text "to refer to the type constructor."
-        ]
     PsErrTypeSyntaxInPat ctx
       -> mkSimpleDecorated $ vcat
         [ text "Illegal" <+> text what <+> "in pattern:" <+> quotes ctx'
@@ -600,7 +583,6 @@ instance Diagnostic PsMessage where
     PsErrInvalidCApiImport {}                     -> ErrorWithoutFlag
     PsErrMultipleConForNewtype {}                 -> ErrorWithoutFlag
     PsErrUnicodeCharLooksLike{}                   -> ErrorWithoutFlag
-    PsErrInvalidPun {}                            -> ErrorWithoutFlag
     PsErrIllegalOrPat{}                           -> ErrorWithoutFlag
     PsErrTypeSyntaxInPat{}                        -> ErrorWithoutFlag
     PsErrSpecExprMultipleTypeAscription{}         -> ErrorWithoutFlag
@@ -750,7 +732,6 @@ instance Diagnostic PsMessage where
     PsErrInvalidCApiImport {}                     -> noHints
     PsErrMultipleConForNewtype {}                 -> noHints
     PsErrUnicodeCharLooksLike{}                   -> noHints
-    PsErrInvalidPun {}                            -> [suggestExtension LangExt.ListTuplePuns]
     PsErrIllegalOrPat{}                           -> [suggestExtension LangExt.OrPatterns]
     PsErrTypeSyntaxInPat{}                        -> noHints
     PsErrSpecExprMultipleTypeAscription {}        -> [SuggestSplittingIntoSeveralSpecialisePragmas]

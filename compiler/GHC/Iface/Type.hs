@@ -1978,8 +1978,7 @@ ppr_iface_tc_app :: (PprPrec -> (a, ForAllTyFlag) -> SDoc)
                  -> PprPrec -> IfaceTyCon -> [(a, ForAllTyFlag)] -> SDoc
 
 ppr_iface_tc_app pp ctxt_prec tc tys =
-  sdocOption sdocListTuplePuns $ \listTuplePuns ->
-  if | listTuplePuns, tc `ifaceTyConHasKey` listTyConKey, [ty] <- tys
+  if | tc `ifaceTyConHasKey` listTyConKey, [ty] <- tys
      -> brackets (pp topPrec ty)
 
      | tc `ifaceTyConHasKey` liftedTypeKindTyConKey
@@ -1999,15 +1998,7 @@ ppr_iface_tc_app pp ctxt_prec tc tys =
 data TupleOrSum = IsSum | IsTuple TupleSort
   deriving (Eq)
 
--- | Pretty-print a boxed tuple datacon in regular tuple syntax.
--- Used when -XListTuplePuns is disabled.
-ppr_tuple_no_pun :: PprPrec -> [IfaceType] -> SDoc
-ppr_tuple_no_pun ctxt_prec = \case
-  [t] -> maybeParen ctxt_prec appPrec (text "MkSolo" <+> pprPrecIfaceType appPrec t)
-  tys -> tupleParens BoxedTuple (pprWithCommas pprIfaceType tys)
-
--- | Pretty-print an unboxed tuple or sum type in its parenthesized, punned, form.
--- Used when -XListTuplePuns is enabled.
+-- | Pretty-print a tuple or sum type in its parenthesized form.
 --
 -- The tycon should be saturated:
 -- as many visible arguments as the arity of the sum or tuple.
@@ -2039,21 +2030,13 @@ ppr_tuple_sum_pun ctxt_prec sort promoted tc arity tys
       IsPromoted -> spaceIfSingleQuote
       NotPromoted -> id
 
--- | Pretty-print an unboxed tuple or sum type either in the punned or unpunned form,
--- depending on whether -XListTuplePuns is enabled.
+-- | Pretty-print a tuple or sum type, dropping the RuntimeRep arguments
+-- of an unboxed one.
 ppr_tuple_sum :: PprPrec -> TupleOrSum -> PromotionFlag -> IfaceAppArgs -> SDoc
 ppr_tuple_sum ctxt_prec sort is_promoted args =
-  sdocOption sdocListTuplePuns $ \case
-    True -> ppr_tuple_sum_pun ctxt_prec sort is_promoted prefix_tc arity non_rep_tys
-    False
-      | IsPromoted <- is_promoted
-      , IsTuple BoxedTuple <- sort
-      -> ppr_tuple_no_pun ctxt_prec non_rep_tys
-      | otherwise
-      -> pprPrecIfaceType ctxt_prec prefix_tc
+  ppr_tuple_sum_pun ctxt_prec sort is_promoted prefix_tc arity non_rep_tys
   where
-    -- This tycon is used to print in prefix notation for the punned Solo
-    -- case and the unabbreviated case.
+    -- This tycon is used to print the Solo case in prefix notation.
     prefix_tc = IfaceTyConApp (IfaceTyCon (mk_name arity) info) args
 
     info = mkIfaceTyConInfo NotPromoted IfaceNormalTyCon

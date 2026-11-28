@@ -16,6 +16,5 @@ docs:
          ImplicitPrelude
          PatternGuards
          FieldSelectors
-         ListTuplePuns
 extensible fields:
 

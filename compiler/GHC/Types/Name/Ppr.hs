@@ -153,12 +153,11 @@ mkPromTick ptc env
     print_prom_tick (PromotedItemListSyntax (IsEmptyOrSingleton eos)) =
       -- Ticked: '[], '[x]
       -- Unticked: [x,y], [x,y,z], and so on
-      ptcListTuplePuns ptc && eos
-    print_prom_tick PromotedItemTupleSyntax =
-      ptcListTuplePuns ptc
+      eos
+    print_prom_tick PromotedItemTupleSyntax = True
     print_prom_tick (PromotedItemDataCon occ)
       | isPunnedDataConName occ   -- '[], '(,), ''(,,)
-      = ptcListTuplePuns ptc
+      = True
 
       | Just occ' <- promoteOccName occ
       , [] <- lookupGRE env (LookupRdrName (mkRdrUnqual occ') SameNameSpace)
