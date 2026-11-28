@@ -2019,8 +2019,7 @@ lookupQualifiedNameGHCi fos rdr_name
                              , is_pkg_qual = NoPkgQual
                              , is_qual = True
                              , is_isboot = NotBoot
-                             , is_dloc = noSrcSpan
-                             , is_level = NormalLevel }
+                             , is_dloc = noSrcSpan }
           is = ImpSpec { is_decl = spec, is_item = ImpAll }
 
 -- | Look up the 'GREInfo' associated with the given 'Name'

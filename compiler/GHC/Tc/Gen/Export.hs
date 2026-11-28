@@ -324,7 +324,7 @@ exports_from_avail Nothing rdr_env _imports _this_mod
     ; addDiagnostic
         (TcRnMissingExportList $ moduleName _this_mod)
     ; let avails =
-            map fix_faminst . gresToAvailInfo . mapMaybe pickLevelZeroGRE
+            map fix_faminst . gresToAvailInfo
               . filter isLocalGRE . globalRdrEnvElts $ rdr_env
     ; return (Nothing, emptyDefaultEnv, avails, []) }
   where
@@ -690,9 +690,7 @@ exports_from_avail (Just rdr_items) rdr_env imports this_mod
     lookup_ie_kids_all ie ns_spec (L _loc rdr) gre =
       do { let name = greName gre
                gres = findChildren kids_env name
-         -- We only choose level 0 exports when filling in part of an export list implicitly.
-         ; let kids_0 = mapMaybe pickLevelZeroGRE gres
-               selected_kids = filterByNamespaceSpecifierGREs ns_spec kids_0
+         ; let selected_kids = filterByNamespaceSpecifierGREs ns_spec gres
          ; when (null selected_kids) $
              addTcRnDiagnostic (TcRnDodgyExports (DodgyExportsEmptyParent ie ns_spec gre))
          ; addUsedKids (ieWrappedName rdr) selected_kids

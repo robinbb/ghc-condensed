@@ -17,6 +17,5 @@ docs:
          PatternGuards
          FieldSelectors
          ListTuplePuns
-         ImplicitStagePersistence
 extensible fields:
 

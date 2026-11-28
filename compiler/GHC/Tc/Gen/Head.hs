@@ -920,34 +920,6 @@ Record selectors for TyCons in this module are ordinary local bindings,
 which show up as ATcIds rather than AGlobals.  So we need to check for
 naughtiness in both branches.  c.f. GHC.Tc.TyCl.Utils.mkRecSelBinds.
 
-Note [Explicit Level Imports]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-This is the overview note which explains the whole implementation of ExplicitLevelImports
-
-GHC Proposal: https://github.com/ghc-proposals/ghc-proposals/blob/master/proposals/0682-explicit-level-imports.rst
-Paper: https://mpickering.github.io/papers/explicit-level-imports.pdf
-
-The feature is turned on by the `ExplicitLevelImports` extension.
-At the source level, the user marks imports with `quote` or `splice` to introduce
-them at level 1 or -1.
-
-The function GHC.Tc.Utils.Monad.getCurrentAndBindLevel. computes the levels
-at which a Name is available:
-  - for top-level Names, this information is stored in its GRE; it is either local
-    (level 0) or imported, in which case the levels it is imported at are stored in the
-    'ImpDeclSpec's for the GRE. The function 'greLevels' retrieves this information.
-  - for locally-bound Names, this information is stored in the ThBindEnv.
-GHC.Rename.Splice.checkCrossLevelLifting checks that levels in user-written programs
-are correct.
-
-Instances are checked by `checkWellLevelledDFun`, which computes the level of an
-instance by calling `checkWellLevelledInstanceWhat`, which sees what is available at by looking at the module graph.
-
-That's it for the main implementation of the feature; the rest is modifications
-to the driver parts of the code to use this information. For example, in downsweep,
-we only enable code generation for modules needed at the runtime stage.
-See Note [-fno-code mode].
-
 -}
 
 

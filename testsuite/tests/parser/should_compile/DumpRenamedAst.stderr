@@ -2734,7 +2734,6 @@
        (Nothing)
        (Nothing)
        (Nothing)
-       (Nothing)
        ((,,,)
         (EpTok
          (EpaSpan { <no location info> }))
@@ -2752,7 +2751,6 @@
       {HsModuleName: Prelude})
      (NoPkgQual)
      (NotBoot)
-     (NotLevelled)
      (False)
      (NotQualified)
      (Nothing)
@@ -2768,7 +2766,6 @@
       (EpAnnImportDecl
        (EpTok
         (EpaSpan { <no location info> }))
-       (Nothing)
        (Nothing)
        (Nothing)
        (Nothing)
@@ -2791,7 +2788,6 @@
       {HsModuleName: GHC.Essentials})
      (NoPkgQual)
      (NotBoot)
-     (NotLevelled)
      (False)
      (NotQualified)
      (Nothing)
@@ -2807,7 +2803,6 @@
       (EpAnnImportDecl
        (EpTok
         (EpaSpan { DumpRenamedAst.hs:5:1-6 }))
-       (Nothing)
        (Nothing)
        (Nothing)
        (Nothing)
@@ -2830,7 +2825,6 @@
       {HsModuleName: Data.Kind})
      (NoPkgQual)
      (NotBoot)
-     (NotLevelled)
      (False)
      (NotQualified)
      (Nothing)
@@ -2846,7 +2840,6 @@
       (EpAnnImportDecl
        (EpTok
         (EpaSpan { DumpRenamedAst.hs:7:1-6 }))
-       (Nothing)
        (Nothing)
        (Nothing)
        (Nothing)
@@ -2869,7 +2862,6 @@
       {HsModuleName: Data.Kind})
      (NoPkgQual)
      (NotBoot)
-     (NotLevelled)
      (False)
      (NotQualified)
      (Nothing)

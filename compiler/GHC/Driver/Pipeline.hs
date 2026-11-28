@@ -405,8 +405,8 @@ link' hsc_env batch_attempt_linking mHscMessager hpt
 
         -- the packages we depend on
         -- TODO: This should be a query on the 'ModuleGraph', since we need to
-        -- know which packages are actually needed at the runtime stage.
-        pkg_deps <- map snd . Set.toList <$> hptCollectDependencies hpt
+        -- know which packages are actually needed.
+        pkg_deps <- Set.toList <$> hptCollectDependencies hpt
 
         -- the linkables to link; under -fobject-determinism sorted, because
         -- the HPT holds modules in the order in which they finished compiling,

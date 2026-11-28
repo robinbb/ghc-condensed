@@ -58,7 +58,6 @@ import GHC.Data.Maybe      ( expectJust )
 import qualified GHC.Data.Maybe as M
 import GHC.Data.OsPath     ( OsPath, unsafeEncodeUtf )
 import GHC.Data.StringBuffer
-import GHC.Data.Graph.Directed.Reachability
 
 import GHC.Utils.Exception ( throwIO, SomeAsyncException )
 import GHC.Utils.Outputable
@@ -80,7 +79,6 @@ import GHC.Types.SrcLoc
 import GHC.Types.Unique.Set
 import GHC.Types.Unique.Map
 import GHC.Types.PkgQual
-import GHC.Types.Basic
 
 
 import GHC.Unit
@@ -91,7 +89,6 @@ import GHC.Unit.Module.ModIface
 import GHC.Unit.Module.Graph
 import GHC.Unit.Module.Deps
 import qualified GHC.Unit.Home.Graph as HUG
-import GHC.Unit.Module.Stage
 import GHC.Unit.External.Index (UnitAbiHash)
 
 import Data.Either ( partitionEithers, lefts )
@@ -108,7 +105,7 @@ import Data.Maybe
 import Data.List (sort, partition)
 import Data.Time
 import Data.List (unfoldr)
-import Data.Bifunctor (first, bimap)
+import Data.Bifunctor (first)
 import System.Directory
 import System.FilePath
 
@@ -642,24 +639,23 @@ expandModuleSummary ms = do -- Didn't work out what the imports mean yet, now do
       )
   where
     expandModImport home_uid home_unit imp = do
-      let UnresolvedImport { ui_level = lvl } = imp
       mb_s <- downsweepSummarise home_unit imp Nothing
       case mb_s of
         NotThere -> return
           ( Nothing, [] )
         External uid -> return
-          ( Just $ mkModuleEdge lvl (NodeKey_ExternalUnit uid)
+          ( Just $ NodeKey_ExternalUnit uid
           -- Specify home unit, as each unit might have a different visible package database.
           , [DSUnit{node_uid = uid, home_context_uid = home_uid}] )
         FoundInstantiation iud -> return
-          ( Just (mkModuleEdge lvl (NodeKey_Unit iud)), [] )
+          ( Just (NodeKey_Unit iud), [] )
         FoundHomeWithError (_uid, _e) -> return
           ( Nothing, [] )
           -- the error @e@ is already stored in the summarisation cache,
           -- (the IORef in DownsweepM) and will get reported at the end.
         FoundHome s -> return
           -- MP: This assumes that we can only instantiate non home units, which is probably fair enough for now.
-          ( Just $ mkModuleEdge lvl (NodeKey_Module (mnKey s))
+          ( Just $ NodeKey_Module (mnKey s)
           , [DSMod s] )
 
     calcDeps :: ModSummary -> [UnresolvedImport PkgQual]
@@ -693,7 +689,7 @@ expandFixedModuleNode key loc = do
         let node_deps = ifaceDeps (mi_deps iface)
             edges = map mkFixedEdge node_deps
             node = ModuleNode edges (ModuleNodeFixed key loc)
-        deps' <- catMaybes <$> mapM (mk_dep hsc_env) (bimap snd snd <$> node_deps)
+        deps' <- catMaybes <$> mapM (mk_dep hsc_env) node_deps
         pure $ NSuccess (node, deps')
 
       -- Skip any failure, we might try to read a .hi-boot file for
@@ -717,17 +713,17 @@ expandFixedModuleNode key loc = do
       let home_uid = mnkUnitId key
       pure (Just DSUnit{node_uid=uid_dep, home_context_uid=home_uid})
 
-    mkFixedEdge :: Either (ImportLevel, ModNodeKeyWithUid) (ImportLevel, UnitId) -> ModuleNodeEdge
-    mkFixedEdge (Left (lvl, key))  = mkModuleEdge lvl (NodeKey_Module key)
-    mkFixedEdge (Right (lvl, uid)) = mkModuleEdge lvl (NodeKey_ExternalUnit uid)
+    mkFixedEdge :: Either ModNodeKeyWithUid UnitId -> NodeKey
+    mkFixedEdge (Left key)  = NodeKey_Module key
+    mkFixedEdge (Right uid) = NodeKey_ExternalUnit uid
 
-    ifaceDeps :: Dependencies -> [Either (ImportLevel, ModNodeKeyWithUid) (ImportLevel, UnitId)]
+    ifaceDeps :: Dependencies -> [Either ModNodeKeyWithUid UnitId]
     ifaceDeps deps =
-      [ Left (tcImportLevel lvl, ModNodeKeyWithUid dep uid)
-      | (lvl, uid, dep) <- Set.toList (dep_direct_mods deps)
+      [ Left (ModNodeKeyWithUid dep uid)
+      | (uid, dep) <- Set.toList (dep_direct_mods deps)
       ] ++
-      [ Right (tcImportLevel lvl, uid)
-      | (lvl, uid) <- Set.toList (dep_direct_pkgs deps)
+      [ Right uid
+      | uid <- Set.toList (dep_direct_pkgs deps)
       ]
 
 -- | Expand a unit id under the context of a certain home unit
@@ -763,14 +759,14 @@ expandInteractiveImports imod imps = do
               -- don't have a 'UnitId'.
               toUnitId (moduleUnit n)
           }
-       in (Just $ ModuleNodeEdge NormalLevel (NodeKey_Module mod_node_key), [])
+       in (Just $ NodeKey_Module mod_node_key, [])
 
     -- A complete import statement
     mkEdge (IIDecl i) =
       let unitId = homeUnitId $ hsc_home_unit hsc_env
           imp = rnUnresolvedImportPkgQual (renameRawPkgQual (hsc_unit_env hsc_env))
                                           (mkUnresolvedImport i)
-          UnresolvedImport { ui_level = lvl, ui_boot = is_boot } = imp
+          UnresolvedImport { ui_boot = is_boot } = imp
       in do
         let home_unit = ue_unitHomeUnit unitId (hsc_unit_env hsc_env)
         let k _ loc mod =
@@ -781,13 +777,13 @@ expandInteractiveImports imod imps = do
         case found of
           -- Case 1: Home modules have to already be in the cache.
           FoundHome (ModuleNodeFixed mod _) -> do
-            let edge = ModuleNodeEdge lvl (NodeKey_Module mod)
+            let edge = NodeKey_Module mod
             -- Note: Does not perform any further downsweep as the module must already be in the cache.
             return (Just edge, [])
           -- Case 2: External units may not be in the cache, if we haven't already initialised the
           -- module graph. We can construct the module graph for those here by calling loopUnit.
           External uid -> do
-            let edge = ModuleNodeEdge lvl (NodeKey_ExternalUnit uid)
+            let edge = NodeKey_ExternalUnit uid
             return (Just edge, [DSUnit{node_uid=uid, home_context_uid=homeUnitId home_unit}])
           -- And if it's not found.. just carry on and hope.
           _ -> return (Nothing, [])
@@ -1280,26 +1276,25 @@ enableCodeGenWhen logger tmpfs staticLife dynLife unit_env mod_graph = do
 
     mg = mkModuleGraph mod_graph
 
-    (td_map, lookup_node) = mkStageDeps mod_graph
-
-    queryReachable ns = isReachableMany td_map (mapMaybe lookup_node ns)
-
+    -- A module needs code if it is a direct dependency of a module that
+    -- runs Template Haskell, or is reachable from one. The roots are the
+    -- dependencies, not the Template Haskell modules themselves, which need
+    -- no code of their own; the reachability index excludes self loops, so
+    -- the roots are checked separately.
     -- NB: Do not inline these, it is very important to share them across all calls
     -- to needs_obj_set and needs_bc_set.
-    !query_obj =
-      let !deps = queryReachable need_obj_set
-      in \k -> deps (expectJust $ lookup_node k)
+    !query_obj = mk_query need_obj_set
+    !query_bc  = mk_query need_bc_set
 
-    !query_bc  =
-      let !deps = queryReachable need_bc_set
-      in \k -> deps (expectJust $ lookup_node k)
+    mk_query roots =
+      let !root_set = Set.fromList roots
+          !reach = mgQueryMany mg roots
+      in \k -> k `Set.member` root_set || reach k
 
     -- The direct dependencies of modules which require object code
     need_obj_set =
-
-        -- Note we don't need object code for a module if it uses TemplateHaskell itself. Only
-        -- it's dependencies.
-        [ (mkNodeKey m, RunStage)
+        concat
+        [ mgNodeDependencies False m
         | m@(ModuleNode _deps (ModuleNodeCompile ms)) <- mod_graph
         , isTemplateHaskellOrQQNonBoot ms
         , not (gopt Opt_UseBytecodeRatherThanObjects (ms_hspp_opts ms))
@@ -1307,16 +1302,17 @@ enableCodeGenWhen logger tmpfs staticLife dynLife unit_env mod_graph = do
 
     -- The direct dependencies of modules which require byte code
     need_bc_set =
-        [ (mkNodeKey m, RunStage)
+        concat
+        [ mgNodeDependencies False m
         | m@(ModuleNode _deps (ModuleNodeCompile ms)) <- mod_graph
         , isTemplateHaskellOrQQNonBoot ms
         , gopt Opt_UseBytecodeRatherThanObjects (ms_hspp_opts ms)
         ]
 
     needs_obj_set, needs_bc_set :: ModNodeKeyWithUid -> Bool
-    needs_obj_set k = query_obj (NodeKey_Module k, CompileStage)
+    needs_obj_set k = query_obj (NodeKey_Module k)
 
-    needs_bc_set k = query_bc  (NodeKey_Module k, CompileStage)
+    needs_bc_set k = query_bc  (NodeKey_Module k)
 
     -- A map which tells us how to enable code generation for a NodeKey
     needs_codegen_map :: ModSummary -> Maybe CodeGenEnable
@@ -1394,16 +1390,6 @@ for Template Haskell are written to temporary files.
 
 Note that since Template Haskell can run arbitrary IO actions, -fno-code mode
 is no more secure than running without it.
-
-Explicit Level Imports
-~~~~~~~~~~~~~~~~~~~~~~
-When `-XExplicitLevelImports` is enabled, code is only generated for modules
-needed for the compile stage. The ReachabilityIndex created by `mkStageDeps` answers
-the question, if I compile a module for a specific stage, then which modules at
-other stages do I need. The roots of this query are the modules which use `TemplateHaskell`
-at the runtime stage, and modules we need code generation for are those which
-are needed at the compile time stage. All the logic about how ExplicitLevelImports
-and TemplateHaskell affect the needed stages of a module is encoded in mkStageDeps.
 
 Potential TODOS:
 ~~~~~
@@ -1881,7 +1867,7 @@ data NodeRes v
 -- Error handling and exiting early can be achieved by selecting a @Monad m@
 -- accordingly, such as @Control.Monad.Except.Except@
 --
--- Example usage: @n@ is instanced to @DownsweepNode@, @k@ is @NodeKey@, and @v@ is @ModuleNodeEdge@.
+-- Example usage: @n@ is instanced to @DownsweepNode@, @k@ is @NodeKey@, and @v@ is @NodeKey@.
 --
 -- See also Note [Downsweep Control Flow and Caching]
 dfsBuild :: (Ord k, Monad m)

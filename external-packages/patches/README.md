@@ -124,11 +124,13 @@ run it after each removal.
   `NullaryTypeClasses`, `AutoDeriveTypeable`, `ApplicativeDo`,
   `QualifiedDo`, `StandaloneKindSignatures`, `HexFloatLiterals`,
   `NumDecimals`, `NumericUnderscores`, `MultilineStrings`,
-  `TraditionalRecordSyntax` and the two `AlternativeLayoutRule` constructors
-  from the reverse mapping, since this compiler's template-haskell no longer
-  has them. `Language.Haskell.Meta.Syntax.Translate` builds `DoE` without
-  the module qualifier that template-haskell dropped with `QualifiedDo`.
-  Blocks hsx2hs, jmacro, interpolatedstring-perl6 and persistent-qq.
+  `TraditionalRecordSyntax`, `ExplicitLevelImports`,
+  `ImplicitStagePersistence` and the two `AlternativeLayoutRule`
+  constructors from the reverse mapping, since this compiler's
+  template-haskell no longer has them.
+  `Language.Haskell.Meta.Syntax.Translate` builds `DoE` without the module
+  qualifier that template-haskell dropped with `QualifiedDo`. Blocks hsx2hs,
+  jmacro, interpolatedstring-perl6 and persistent-qq.
 - `attoparsec.patch`, `colour.patch`, `happstack-server.patch`,
   `hspec-core.patch`, `old-time.patch`, `safe.patch`, `shake.patch`,
   `shelly.patch`, `syb.patch`, `zlib.patch`, and the later hunks of

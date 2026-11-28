@@ -15,8 +15,9 @@
     `NumericUnderscores`, `MultilineStrings`, `QualifiedStrings`,
     `DuplicateRecordFields`, `Arrows`, `LambdaCase`,
     `TraditionalRecordSyntax`, `MonomorphismRestriction`,
-    `FlexibleContexts`, `FlexibleInstances` and `TypeSynonymInstances`
-    constructors of `Extension`.
+    `FlexibleContexts`, `FlexibleInstances`, `TypeSynonymInstances`,
+    `ExplicitLevelImports` and `ImplicitStagePersistence` constructors of
+    `Extension`.
     GHC no longer has those extensions: there is one layout rule, every type
     has a `Typeable` instance, a data type declaration never has a context
     (a `DataD` or `NewtypeD` with one is refused), class methods may always
@@ -61,9 +62,11 @@
     without a type signature is generalised over its class constraints
     whatever its shape: there is no monomorphism restriction, a class
     constraint may have any types as arguments, `Eq [a]` as well as `Eq a`,
-    wherever constraints are written, and an instance head may be any type,
-    a synonym or a nested type as well as a constructor applied to distinct
-    variables.
+    wherever constraints are written, an instance head may be any type, a
+    synonym or a nested type as well as a constructor applied to distinct
+    variables, and an import declaration carries no `splice` or `quote`
+    modifier: every import is at level zero, and an imported or top-level
+    name may be used at any Template Haskell level, as it always could.
 
   * Remove the `MDoE` constructor of `Exp`, the `RecS` constructor of `Stmt`
     and the `mdoE` and `recS` functions of `Language.Haskell.TH.Lib`. With

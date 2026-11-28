@@ -67,7 +67,7 @@ module GHC.Types.Name.Reader (
         lookupGRE_Name,
         lookupGRE_FieldLabel,
         getGRE_NameQualifier_maybes,
-        transformGREs, pickGREs, pickGREsModExp, pickLevelZeroGRE,
+        transformGREs, pickGREs, pickGREsModExp,
         pickQualGREs, pickUnqualGREs,
 
         -- * GlobalRdrElts
@@ -89,7 +89,7 @@ module GHC.Types.Name.Reader (
         pprNameProvenance,
         mkGRE, mkExactGRE, mkLocalGRE, mkLocalVanillaGRE, mkLocalTyConGRE,
         mkLocalConLikeGRE, mkLocalFieldGREs,
-        gresToNameSet, greLevels,
+        gresToNameSet,
 
         -- ** Shadowing
         greClashesWith, shadowNames,
@@ -105,8 +105,7 @@ module GHC.Types.Name.Reader (
         Parent(..), ParentGRE(..), greParent_maybe,
         mkParent, availParent,
         ImportSpec(..), ImpDeclSpec(..), ImpItemSpec(..),
-        importSpecLoc, importSpecModule, importSpecLevel, isExplicitItem, bestImport,
-        ImportLevel(..),
+        importSpecLoc, importSpecModule, isExplicitItem, bestImport,
 
         -- * Utils
         opIsAt,
@@ -132,8 +131,6 @@ import GHC.Types.Unique
 import GHC.Types.Unique.FM
 import GHC.Types.Unique.Set
 import GHC.Builtin.Uniques ( isFldNSUnique )
-import GHC.Types.ThLevelIndex
-import qualified Data.Set as Set
 
 import GHC.Unit.Module
 
@@ -143,7 +140,7 @@ import GHC.Utils.Panic
 import GHC.Utils.Binary
 
 import Control.DeepSeq
-import Control.Monad ( guard , (>=>) )
+import Control.Monad ( guard )
 import Data.Data
 import Data.List ( sort )
 import qualified Data.List.NonEmpty as NE
@@ -683,11 +680,6 @@ greParent = gre_par
 
 greInfo :: GlobalRdrElt -> GREInfo
 greInfo = gre_info
-
-greLevels :: GlobalRdrEltX info -> Set.Set ImportLevel
-greLevels g =
-  if gre_lcl g then Set.singleton NormalLevel
-               else Set.fromList (bagToList (fmap (is_level . is_decl) (gre_imp g)))
 
 -- | See Note [Parents]
 data Parent = NoParent
@@ -1659,14 +1651,7 @@ pickGREsModExp :: ModuleName -> [GlobalRdrEltX info] -> [(GlobalRdrEltX info,Glo
 --
 -- Used only for the 'module M' item in export list;
 --   see 'GHC.Tc.Gen.Export.exports_from_avail'
--- This function also only chooses GREs which are at level zero.
-pickGREsModExp mod gres = mapMaybe (pickLevelZeroGRE >=> pickBothGRE mod) gres
-
-pickLevelZeroGRE :: GlobalRdrEltX info -> Maybe (GlobalRdrEltX info)
-pickLevelZeroGRE gre =
-  if NormalLevel `Set.member` greLevels gre
-    then Just gre
-    else Nothing
+pickGREsModExp mod gres = mapMaybe (pickBothGRE mod) gres
 
 -- | isBuiltInSyntax filter out names for built-in syntax They
 -- just clutter up the environment (esp tuples), and the
@@ -1888,7 +1873,6 @@ shadowNames drop_only_qualified env new_gres = minusOccEnv_C_Ns do_shadowing env
                                    , is_as = old_mod_name
                                    , is_pkg_qual = NoPkgQual
                                    , is_qual = True
-                                   , is_level = NormalLevel -- MP: Not 100% sure this is correct
                                    , is_isboot = NotBoot
                                    , is_dloc = greDefinitionSrcSpan old_gre }
 
@@ -2045,8 +2029,7 @@ data ImpDeclSpec
         is_pkg_qual :: !PkgQual,    -- ^ Was this a package import?
         is_qual     :: !Bool,       -- ^ Was this import qualified?
         is_dloc     :: !SrcSpan,    -- ^ The location of the entire import declaration
-        is_isboot   :: !IsBootInterface, -- ^ Was this a SOURCE import?
-        is_level    :: !ImportLevel -- ^ Was this import level modified? splice/quote +-1
+        is_isboot   :: !IsBootInterface -- ^ Was this a SOURCE import?
     } deriving (Eq, Data)
 
 
@@ -2056,13 +2039,12 @@ instance NFData ImpDeclSpec where
 
 
 instance Binary ImpDeclSpec where
-  put_ bh (ImpDeclSpec mod as pkg_qual qual _dloc isboot isstage) = do
+  put_ bh (ImpDeclSpec mod as pkg_qual qual _dloc isboot) = do
     put_ bh mod
     put_ bh as
     put_ bh pkg_qual
     put_ bh qual
     put_ bh isboot
-    put_ bh (fromEnum isstage)
 
   get bh = do
     mod <- get bh
@@ -2070,8 +2052,7 @@ instance Binary ImpDeclSpec where
     pkg_qual <- get bh
     qual <- get bh
     isboot <- get bh
-    isstage <- toEnum <$> get bh
-    return (ImpDeclSpec mod as pkg_qual qual noSrcSpan isboot isstage)
+    return (ImpDeclSpec mod as pkg_qual qual noSrcSpan isboot)
 
 -- | Import Item Specification
 --
@@ -2203,9 +2184,6 @@ importSpecLoc (ImpSpec _    item)   = is_iloc item
 importSpecModule :: ImportSpec -> ModuleName
 importSpecModule = moduleName . is_mod . is_decl
 
-importSpecLevel :: ImportSpec -> ImportLevel
-importSpecLevel = is_level . is_decl
-
 isExplicitItem :: ImpItemSpec -> Bool
 isExplicitItem ImpAll                        = False
 isExplicitItem (ImpSome {is_explicit = exp}) = exp
@@ -2242,17 +2220,11 @@ ppr_defn_site imp_spec name
 instance Outputable ImportSpec where
    ppr imp_spec
      = text "imported" <+> qual
-        <+> level_ppr
         <+> text "from" <+> quotes (ppr (importSpecModule imp_spec))
         <+> pprLoc (importSpecLoc imp_spec)
      where
        qual | is_qual (is_decl imp_spec) = text "qualified"
             | otherwise                  = empty
-
-       level = thLevelIndexFromImportLevel (is_level (is_decl imp_spec))
-       level_ppr
-        | level == topLevelIndex = empty
-        | otherwise = text "at level" <+> ppr level
 
 
 pprLoc :: SrcSpan -> SDoc

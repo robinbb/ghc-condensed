@@ -95,7 +95,6 @@ module GHC.Parser.PostProcess (
         failOpFewArgs,
         failNotEnabledImportQualifiedPost,
         failImportQualifiedTwice,
-        failSpliceOrQuoteTwice,
 
         SumOrTuple (..),
 
@@ -1242,11 +1241,8 @@ checkContextExpr orig_expr@(L (EpAnn l _ cs) _) =
 
 checkImportDecl :: Maybe (EpToken "qualified")
                 -> Maybe (EpToken "qualified")
-                -> Maybe EpAnnLevel
-                -> Maybe EpAnnLevel
-                -> P ((Maybe (EpToken "qualified"), ImportDeclQualifiedStyle)
-                     , (Maybe EpAnnLevel, ImportDeclLevelStyle))
-checkImportDecl mPre mPost preLevel postLevel = do
+                -> P (Maybe (EpToken "qualified"), ImportDeclQualifiedStyle)
+checkImportDecl mPre mPost = do
   let whenJust mg f = maybe (pure ()) f mg
       tokenSpan tok = RealSrcSpan (epaLocationRealSrcSpan $ getEpTokenLoc tok) Strict.Nothing
 
@@ -1261,14 +1257,13 @@ checkImportDecl mPre mPost preLevel postLevel = do
   -- Error if 'qualified' occurs in both pre and postpositive
   -- positions.
   qualSpec <- importDeclQualifiedStyle mPre mPost
-  levelSpec <- importDeclLevelStyle preLevel postLevel
 
   -- Warn if 'qualified' found in prepositive position and
   -- 'Opt_WarnPrepositiveQualifiedModule' is enabled.
   whenJust mPre $ \pre ->
     warnPrepositiveQualifiedModule (tokenSpan pre) importQualifiedPostEnabled
 
-  return (qualSpec, levelSpec)
+  return qualSpec
 
 -- | Given two possible located 'qualified' tokens, compute a style
 -- (in a conforming Haskell program only one of the two can be not
@@ -1283,21 +1278,6 @@ importDeclQualifiedStyle mPre mPost =
     (Nothing, Just post) -> pure (Just post, QualifiedPost)
     (Just pre, Nothing) -> pure (Just pre, QualifiedPre)
     (Nothing, Nothing) -> pure (Nothing, NotQualified)
-
-importDeclLevelStyle :: (Maybe EpAnnLevel)
-                     -> (Maybe EpAnnLevel)
-                     -> P (Maybe EpAnnLevel, ImportDeclLevelStyle)
-importDeclLevelStyle preImportLevel postImportLevel =
-  case (preImportLevel, postImportLevel) of
-    (Just {}, Just tok) -> failSpliceOrQuoteTwice tok
-                            >> return (Just tok, LevelStylePost (tokToLevel tok))
-    (Nothing, Just post) -> pure (Just post, LevelStylePost (tokToLevel post))
-    (Just pre, Nothing) -> pure (Just pre, LevelStylePre (tokToLevel pre))
-    (Nothing, Nothing) -> pure (Nothing, NotLevelled)
-  where
-    tokToLevel tok = case tok of
-      EpAnnLevelSplice {} -> ImportDeclSplice
-      EpAnnLevelQuote {} -> ImportDeclQuote
 
 
 
@@ -3235,14 +3215,6 @@ failNotEnabledImportQualifiedPost loc =
 failImportQualifiedTwice :: SrcSpan -> P ()
 failImportQualifiedTwice loc =
   addError $ mkPlainErrorMsgEnvelope loc $ PsErrImportQualifiedTwice
-
-failSpliceOrQuoteTwice :: EpAnnLevel -> P ()
-failSpliceOrQuoteTwice lvl =
-  addError $ mkPlainErrorMsgEnvelope loc $ PsErrSpliceOrQuoteTwice
-  where
-    loc = case lvl of
-      EpAnnLevelSplice tok -> getEpTokenSrcSpan tok
-      EpAnnLevelQuote tok -> getEpTokenSrcSpan tok
 
 failOpFewArgs :: MonadP m => LHsType GhcPs -> m a
 failOpFewArgs (L _ (HsTyVar _ _ (L loc op))) =

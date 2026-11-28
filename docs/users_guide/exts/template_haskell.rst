@@ -230,10 +230,6 @@ mechanisms for this:
    * Any global identifier can be used at a later level (i.e. inside a quotation).
    * An imported identifier can be used at an earlier level (i.e. in a splice)
 
-   The :extension:`ImplicitStagePersistence` extension controls whether
-   path-based persistence is enabled. It is enabled by default in all current
-   language editions.
-
 2. **Serialisation-based persistence**: This allows locally-bound variables to be
    used at higher levels through the ``Lift`` typeclass:
 
@@ -273,10 +269,6 @@ Path-based persistence explains why this code works:
 
     two = $(one)  -- one is used at level -1, defined at level 0
 
-With :extension:`ExplicitLevelImports` and :extension:`NoImplicitStagePersistence`,
-path-based persistence is disabled, requiring explicit indication of which
-identifiers can be used at which levels.
-
 Stages and Compilation
 ~~~~~~~~~~~~~~~~~~~~~~
 
@@ -293,9 +285,8 @@ linked then the C stage code will need to be dynamically linked, but the R stage
 may be statically linked.
 
 The cross-stage persistence rules admitted by a language arise from assumptions
-made about the stage structure. For GHC, with :extension:`ImplicitStagePersistence`,
-it must be assumed that a module will be available at all stages. This is a strong
-requirement.
+made about the stage structure. GHC assumes that a module will be available at
+all stages. This is a strong requirement.
 
 Declaration Groups
 ------------------
@@ -558,197 +549,6 @@ splices and quotations are supported.)
     causing the warning might originate from a third-party library and possibly
     was not written by the user. If you want to have warnings for splices
     anyway, pass :ghc-flag:`-fenable-th-splice-warnings`.
-
-Explicit Level Imports
-----------------------
-
-The :extension:`ExplicitLevelImports` extension, along with
-:extension:`ImplicitStagePersistence`, gives programmers fine-grained control
-over which modules are needed at each stage of execution.
-
-For a detailed description of the extension, see the paper
-`Explicit Level Imports <https://mpickering.github.io/papers/explicit-level-imports.pdf>`_.
-
-.. extension:: ExplicitLevelImports
-    :shortdesc: Allow explicit level imports in Template Haskell.
-
-    :implies: :extension:`NoImplicitStagePersistence`
-    :since: 9.14.1
-
-    Enable explicit level imports for Template Haskell, allowing programmers to
-    specify which modules are needed at which level.
-
-    This introduces the ``splice`` and ``quote`` import modifiers which allow
-    a user to precisely express the level of identifiers introduced by an import.
-
-.. extension:: ImplicitStagePersistence
-    :shortdesc: Allow identifiers to be used at different levels from where they are defined.
-
-    :default: on
-    :since: 9.14.1
-
-    Allow identifiers to be used at different levels than where they're defined,
-    using path-based persistence.
-
-Syntax and Usage
-~~~~~~~~~~~~~~~~
-
-:extension:`ExplicitLevelImports` adds two new import modifiers:
-
-* ``import splice M (...)`` - imports identifiers at level -1 (for use in splices)
-* ``import quote M (...)`` - imports identifiers at level 1 (for use in quotations)
-* ``import M (...)`` - imports identifiers at level 0 (normal code)
-
-The syntax supports both options for placement of the level keywords:
-
-.. code-block:: haskell
-
-    import splice M          -- before the module name
-    import M splice          -- after the module name
-    import splice qualified M as MB -- with qualified
-    import splice M qualified as MB -- with -XImportQualifiedPost
-    import M splice qualified as MB -- with -XImportQualifiedPost
-
-Basic Examples
-~~~~~~~~~~~~~~
-
-Explicit level imports allow you to be more precise about which modules are needed at which level.
-
-.. code-block:: haskell
-
-    {-# LANGUAGE TemplateHaskell #-}
-    module Main where
-
-    import Control.Lens.TH (makeLenses)
-    import OtherModule (someFunction)
-
-    data User = User { _name :: String, _age :: Int }
-
-    $(makeLenses ''User)
-
-    main = print (someFunction (User "John" 30))
-
-In this version, both ``Control.Lens.TH`` and ``OtherModule`` are imported
-normally. GHC must compile both modules before it can start type-checking Main,
-because it can't tell in advance which imports might be needed when evaluating
-the ``makeLenses`` splice. Even though only ``makeLenses`` is actually used in
-the splice, GHC must assume that any imported identifier might be needed.
-
-If you use :extension:`ExplicitLevelImports`, you can be more precise about which
-modules are needed at which level. For example:
-
-.. code-block:: haskell
-
-    {-# LANGUAGE TemplateHaskell, ExplicitLevelImports #-}
-    module Main where
-
-    import splice Control.Lens.TH (makeLenses)
-    import OtherModule (someFunction)
-
-    data User = User { _name :: String, _age :: Int }
-
-    $(makeLenses ''User)
-
-    main = print (someFunction (User "John" 30))
-
-With explicit level imports, we've marked ``Control.Lens.TH`` with the
-``splice`` keyword, which tells GHC that this module is needed at compile-time
-for evaluating splices. This provides GHC with crucial information:
-
-1. ``Control.Lens.TH`` must be compiled to object code before type-checking ``Main``
-2. ``OtherModule`` only needs to be type-checked before ``Main``, with code generation potentially happening in parallel
-3. ``Control.Lens.TH`` won't be needed at runtime (assuming there are no other references to it)
-
-This distinction brings several benefits:
-
-* GHC doesn't need to wait for ``OtherModule`` to be fully compiled before starting on ``Main``
-* ``Control.Lens.TH`` won't be linked into the final executable since it's only needed at compile-time
-* The staging structure of the program is more explicit
-
-Another example showing different import levels:
-
-.. code-block:: haskell
-
-    {-# LANGUAGE TemplateHaskell, ExplicitLevelImports #-}
-    module Advanced where
-
-    import splice A (makeFunction)   -- Used in splices (level -1)
-    import B (normalFunction)        -- Used in normal code (level 0)
-    import quote C (runtimeValue)    -- Used in quotes (level 1)
-
-    -- This generates a function at compile time
-    $(makeFunction "generatedFunction")
-
-    -- This uses a normal function at runtime
-    result = normalFunction 42
-
-    -- This creates a quotation containing code that will use runtimeValue
-    quotation = [| runtimeValue * 2 |]
-
-In this example, we're explicitly marking each import with its intended level:
-* ``A`` provides code that runs at compile time (in splices)
-* ``B`` provides code that runs at normal runtime
-* ``C`` provides values that will be referenced in quoted code
-
-Level Rules and Errors
-~~~~~~~~~~~~~~~~~~~~~~
-
-With :extension:`NoImplicitStagePersistence`:
-
-* Functions imported at level 0 can only be used at level 0
-* Functions imported with ``splice`` can only be used inside top-level splices
-* Functions imported with ``quote`` can only be used inside quotes
-
-Errors will occur if you use an identifier at the wrong level:
-
-.. code-block:: haskell
-
-    import splice A (foo)       -- foo at level -1
-    import B (bar)              -- bar at level 0
-    import quote C (baz)        -- baz at level 1
-
-    x = $(foo 42)               -- OK: foo used at level -1
-    y = $(bar 42)               -- Error: bar imported at level 0 but used at level -1
-    z = [| baz 42 |]            -- OK: baz used at level 1
-    w = [| bar 42 |]            -- Error: bar imported at level 0 but used at level 1
-
-Class Instances and Levels
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Class instances are also subject to level checking. Instances must be available at the level where they're used:
-
-* Instances from the current module are at level 0
-* Instances from normally imported modules are at level 0
-* Instances from splice-imported modules are at level -1
-* Instances from quote-imported modules are at level 1
-
-Since classes are imported transitively, the typechecker ensures that there is a
-well-levelled path to access any instance. For example, if an instance is needed
-at level -1, then the instance must come from the transitive closure of splice
-imported modules.
-
-Prelude Imports
-~~~~~~~~~~~~~~~
-
-The implicit ``Prelude`` import only brings identifiers into scope at level 0.
-If you need ``Prelude`` functions in splices or quotes, you must explicitly
-import them:
-
-.. code-block:: haskell
-
-    import splice Prelude (map, filter)  -- Use these in splices
-    import quote Prelude (show, (+))     -- Use these in quotes
-
-Notes and Limitations
-~~~~~~~~~~~~~~~~~~~~~
-
-* Local definitions (those defined in the same module) are still subject to
-  level rules - you can't use a function in a splice if it's defined in the
-  same module
-* :extension:`ExplicitLevelImports` works best when most Template Haskell
-  usage is isolated to a few modules
-* Defining ``Lift`` instances requires special handling since the datatype must
-  be available at both compile-time and runtime
 
 .. _th-usage:
 

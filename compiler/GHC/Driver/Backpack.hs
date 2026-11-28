@@ -842,7 +842,7 @@ summariseRequirement pn mod_name = do
         ms_hspp_opts = dflags,
         ms_hspp_buf = Nothing
         }
-    let nodes = [mkModuleEdge NormalLevel (NodeKey_Module (ModNodeKeyWithUid (GWIB mn NotBoot) (homeUnitId home_unit))) | mn <- extra_sig_imports ]
+    let nodes = [NodeKey_Module (ModNodeKeyWithUid (GWIB mn NotBoot) (homeUnitId home_unit)) | mn <- extra_sig_imports ]
     return (ModuleNode nodes (ModuleNodeCompile ms))
 
 summariseDecl :: PackageName
@@ -945,7 +945,7 @@ hsModuleToModSummary home_keys pn hsc_src modname
               , k `elem` home_keys ]
 
 
-    return (ModuleNode (map mkNormalEdge (mod_nodes ++ inst_nodes)) (ModuleNodeCompile ms))
+    return (ModuleNode (mod_nodes ++ inst_nodes) (ModuleNodeCompile ms))
 
 -- | Create a new, externally provided hashed unit id from
 -- a hash.

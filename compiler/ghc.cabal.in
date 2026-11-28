@@ -995,7 +995,6 @@ Library
         GHC.Unit.Module.Name
         GHC.Unit.Module.Graph
         GHC.Unit.Module.ModNodeKey
-        GHC.Unit.Module.Stage
         GHC.Unit.Module.Imported
         GHC.Unit.Module.Location
         GHC.Unit.Module.ModDetails

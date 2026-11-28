@@ -1482,8 +1482,8 @@ Example:
         liftTyped (Foo a) = unsafeCodeCoerce (ConE 'Foo `appE` (lift a))
         liftTyped ((:^:) u v) = unsafeCodeCoerce (ConE '(:^:) `appE` (lift u) `appE` (lift v))
 
-Note that we use variable quotes, in order to avoid the constructor being
-lifted by implicit cross-stage lifting when `-XNoImplicitStagePersistence` is enabled.
+Note that we use variable quotes, so that the generated code never relies on
+the constructor itself being lifted across levels.
 -}
 
 

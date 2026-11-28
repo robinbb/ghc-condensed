@@ -6,4 +6,4 @@ TYPE CONSTRUCTORS
 CLASS INSTANCES
   instance C Int -- Defined at T12763.hs:9:10
 Dependent modules: []
-Dependent packages: [(normal, base-4.23.0.0)]
+Dependent packages: [base-4.23.0.0]

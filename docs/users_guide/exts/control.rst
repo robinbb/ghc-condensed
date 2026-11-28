@@ -96,7 +96,6 @@ Similarly, language extensions can be controlled (either enabled or disabled):
      * :extension:`TupleSections`
      * :extension:`TypeApplications`
      * :extension:`TypeOperators`
-     * :extension:`ImplicitStagePersistence`
 
 .. extension:: GHC2021
     :shortdesc: Use GHC’s set of default language extensions from 2021
@@ -140,7 +139,6 @@ Similarly, language extensions can be controlled (either enabled or disabled):
      * :extension:`TupleSections`
      * :extension:`TypeApplications`
      * :extension:`TypeOperators`
-     * :extension:`ImplicitStagePersistence`
 
 
 .. extension:: Haskell2010
@@ -161,7 +159,6 @@ Similarly, language extensions can be controlled (either enabled or disabled):
      * :extension:`ForeignFunctionInterface`
      * :extension:`ImplicitPrelude`
      * :extension:`PatternGuards`
-     * :extension:`ImplicitStagePersistence`
 
 
 .. extension:: Haskell98
@@ -178,7 +175,6 @@ Similarly, language extensions can be controlled (either enabled or disabled):
 
      * :extension:`FieldSelectors`
      * :extension:`ImplicitPrelude`
-     * :extension:`ImplicitStagePersistence`
 
 
 

@@ -37,7 +37,6 @@ import GHC.Parser.Lexer
 import GHC.Hs
 import GHC.Builtin.Modules( mAIN_NAME, eSSENTIALS_NAME, pRELUDE_NAME, usesEssentialsModule )
 
-import GHC.Types.Basic ( convImportLevel )
 import GHC.Types.Error
 import GHC.Types.UnresolvedImport
 import GHC.Types.SrcLoc
@@ -123,7 +122,6 @@ mkUnresolvedImports dflags this_mod imps
 mkUnresolvedImport :: ImportDecl GhcPs -> UnresolvedImport RawPkgQual
 mkUnresolvedImport decl =
   UnresolvedImport { ui_origin   = FromDecl (ideclOrigin (ideclExt decl))
-                   , ui_level    = convImportLevel (ideclLevelSpec decl)
                    , ui_pkg_qual = ideclPkgQual decl
                    , ui_boot     = ideclSource decl
                    , ui_mod_name = reLoc (hsModuleName <$> ideclName decl) }
@@ -159,10 +157,6 @@ mkPrelImports this_mod implicit_prelude import_decls
         && case ideclPkgQual decl of
             NoRawPkgQual -> True
             RawPkgQual {} -> False
-        -- Only a "normal" level import will override the implicit prelude import.
-        && case ideclLevelSpec decl of
-              NotLevelled -> True
-              _ -> False
 
 -- | Construct the implicit 'GHC.Essentials' import declaration used to
 -- resolve known entities.
@@ -192,7 +186,6 @@ generatedImportDecl origin mod_name
                           ideclSafe      = False,  -- Not a safe import
                           ideclQualified = NotQualified,
                           ideclAs        = Nothing,
-                          ideclLevelSpec = NotLevelled,
                           ideclImportList = Nothing  }
   where
     loc = noAnnSrcSpan generatedSrcSpan

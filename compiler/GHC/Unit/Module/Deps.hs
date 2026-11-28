@@ -24,8 +24,6 @@ module GHC.Unit.Module.Deps
    , HomeModImport (..)
    , HomeModImportedAvails (..)
    , ImportAvails (..)
-   , IfaceImportLevel(..)
-   , tcImportLevel
    , LinkablePartUsage(..)
    , linkablePartUsageObjectPaths
    )
@@ -42,7 +40,6 @@ import GHC.Types.Avail
 import GHC.Types.SafeHaskell
 import GHC.Types.Name
 import GHC.Types.Name.Set
-import GHC.Types.Basic
 
 import GHC.Unit.Module.Imported
 import GHC.Unit.Module
@@ -73,11 +70,11 @@ import qualified Data.Set as Set
 --
 -- See Note [Transitive Information in Dependencies]
 data Dependencies = Deps
-   { dep_direct_mods_ :: Set (IfaceImportLevel, UnitId, ModuleNameWithIsBoot)
+   { dep_direct_mods_ :: Set (UnitId, ModuleNameWithIsBoot)
       -- ^ All home-package modules which are directly imported by this one.
       -- This may include modules from other units when using multiple home units
 
-   , dep_direct_pkgs_ :: Set (IfaceImportLevel, UnitId)
+   , dep_direct_pkgs_ :: Set UnitId
       -- ^ All packages directly imported by this module
       -- I.e. packages to which this module's direct imports belong.
       -- Does not include other home units when using multiple home units.
@@ -126,8 +123,8 @@ data Dependencies = Deps
         -- Equality used only for old/new comparison in GHC.Iface.Recomp.addFingerprints
         -- See 'GHC.Tc.Utils.ImportAvails' for details on dependencies.
 
-pattern Dependencies :: Set (IfaceImportLevel, UnitId, ModuleNameWithIsBoot)
-             -> Set (IfaceImportLevel, UnitId)
+pattern Dependencies :: Set (UnitId, ModuleNameWithIsBoot)
+             -> Set UnitId
              -> Set UnitId
              -> [ModuleName]
              -> Set UnitId
@@ -158,22 +155,6 @@ instance NFData Dependencies where
         `seq` rnf finsts
         `seq` ()
 
-newtype IfaceImportLevel = IfaceImportLevel ImportLevel
-  deriving (Eq, Ord)
-  deriving Binary via EnumBinary ImportLevel
-
-tcImportLevel :: IfaceImportLevel -> ImportLevel
-tcImportLevel (IfaceImportLevel lvl) = lvl
-
-instance NFData IfaceImportLevel where
-  rnf (IfaceImportLevel lvl) = case lvl of
-                                NormalLevel -> ()
-                                QuoteLevel  -> ()
-                                SpliceLevel -> ()
-
-instance Outputable IfaceImportLevel where
-  ppr (IfaceImportLevel lvl) = ppr lvl
-
 
 -- | Extract information from the rename and typecheck phases to produce
 -- a dependencies information for the module being compiled.
@@ -186,17 +167,17 @@ mkDependencies
 mkDependencies home_unit mod imports plugin_mods =
   let (home_plugins, external_plugins) = partition (isHomeUnit home_unit . moduleUnit) plugin_mods
       plugin_units = Set.fromList (map (toUnitId . moduleUnit) external_plugins)
-      all_direct_mods = foldr (\(s, mn) m -> extendInstalledModuleEnv m mn (s, (GWIB (moduleName mn) NotBoot)))
+      all_direct_mods = foldr (\mn m -> extendInstalledModuleEnv m mn (GWIB (moduleName mn) NotBoot))
                               (imp_direct_dep_mods imports)
-                              (map (fmap (fmap toUnitId) . (Set.singleton SpliceLevel,)) home_plugins)
+                              (map (fmap toUnitId) home_plugins)
 
       modDepsElts_source :: Ord a => InstalledModuleEnv a -> Set.Set (InstalledModule, a)
       modDepsElts_source = Set.fromList . installedModuleEnvElts
         -- It's OK to use nonDetEltsUFM here because sorting by module names
         -- restores determinism
 
-      modDepsElts :: Ord a => InstalledModuleEnv (Set.Set ImportLevel, a) -> Set.Set (IfaceImportLevel, UnitId,  a)
-      modDepsElts e = Set.fromList [ (IfaceImportLevel s, moduleUnit im, a) | (im, (ss,a)) <- installedModuleEnvElts e, s <- Set.toList ss]
+      modDepsElts :: Ord a => InstalledModuleEnv a -> Set.Set (UnitId, a)
+      modDepsElts e = Set.fromList [ (moduleUnit im, a) | (im, a) <- installedModuleEnvElts e ]
 
       direct_mods = modDepsElts (delInstalledModuleEnv all_direct_mods (toUnitId <$> mod))
             -- M.hi-boot can be in the imp_dep_mods, but we must remove
@@ -210,8 +191,7 @@ mkDependencies home_unit mod imports plugin_mods =
             -- We must also remove self-references from imp_orphs. See
             -- Note [Module self-dependency]
 
-      direct_pkgs =
-        Set.map (\(lvl, uid) -> (IfaceImportLevel lvl, uid)) (imp_dep_direct_pkgs imports)
+      direct_pkgs = imp_dep_direct_pkgs imports
 
       -- Set the packages required to be Safe according to Safe Haskell.
       -- See Note [Tracking Trust Transitively] in GHC.Rename.Names
@@ -308,8 +288,8 @@ pprDeps unit_state (Deps { dep_direct_mods_ = dmods
           text "family instance modules:" <+> fsep (map ppr finsts)
         ]
   where
-    ppr_mod (_, uid, (GWIB mod IsBoot))  = ppr uid <> colon <> ppr mod <+> text "[boot]"
-    ppr_mod (lvl, uid, (GWIB mod NotBoot)) = ppr lvl <+> ppr uid <> colon <> ppr mod
+    ppr_mod (uid, (GWIB mod IsBoot))  = ppr uid <> colon <> ppr mod <+> text "[boot]"
+    ppr_mod (uid, (GWIB mod NotBoot)) = ppr uid <> colon <> ppr mod
 
     ppr_set :: Outputable a => (a -> SDoc) -> Set a -> SDoc
     ppr_set w = fsep . fmap w . Set.toAscList
@@ -717,10 +697,10 @@ data ImportAvails
           -- different packages. (currently not the case, but might be in the
           -- future).
 
-        imp_direct_dep_mods :: InstalledModuleEnv (Set.Set ImportLevel, ModuleNameWithIsBoot),
+        imp_direct_dep_mods :: InstalledModuleEnv ModuleNameWithIsBoot,
           -- ^ Home-package modules directly imported by the module being compiled.
 
-        imp_dep_direct_pkgs :: Set (ImportLevel, UnitId),
+        imp_dep_direct_pkgs :: Set UnitId,
           -- ^ Packages directly needed by the module being compiled
 
         imp_trust_own_pkg :: Bool,

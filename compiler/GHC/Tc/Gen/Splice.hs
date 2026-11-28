@@ -240,13 +240,10 @@ Note [Template Haskell levels]
                         persistence rules are used.
 
   For (bind < use) inside brackets, there are three cases:
-    - Imported things (if ImplicitStagePersistence is enabled)   OK      f = [| map |]
-    - Top-level things (if ImplicitStagePersistence is enabled)  OK      g = [| f |]
+    - Imported things   OK      f = [| map |]
+    - Top-level things  OK      g = [| f |]
     - Non-top-level     Only if there is a liftable instance
                                 h = \(x:Int) -> [| x |]
-
-  If ExplicitLevelImports is used, then imports can bring identifiers into scope
-  at non-zero levels.
 
   To track top-level-ness we use the ThBindEnv in TcLclEnv
 

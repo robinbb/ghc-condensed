@@ -18,4 +18,4 @@ CLASS INSTANCES
   instance forall k1 k2 (a :: k1) (b :: k2). Monad (NukeMonad a b)
     -- Defined at Meltdown.hs:16:10
 Dependent modules: []
-Dependent packages: [(normal, base-4.23.0.0)]
+Dependent packages: [base-4.23.0.0]

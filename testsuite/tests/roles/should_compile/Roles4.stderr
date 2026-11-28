@@ -6,7 +6,7 @@ TYPE CONSTRUCTORS
   class C3{1} :: Type -> Constraint
   type synonym Syn1{1} :: Type -> Type
 Dependent modules: []
-Dependent packages: [(normal, base-4.23.0.0)]
+Dependent packages: [base-4.23.0.0]
 
 ==================== Typechecker ====================
 Roles4.$tcC3 [InlPrag=[~]]

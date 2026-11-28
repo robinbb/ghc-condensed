@@ -880,16 +880,16 @@ mkModDeps deps = S.foldl' add emptyInstalledModuleEnv deps
   where
     add env (uid, elt) = extendInstalledModuleEnv env (mkModule uid (gwib_mod elt)) elt
 
-plusDirectModDeps :: InstalledModuleEnv (S.Set ImportLevel, ModuleNameWithIsBoot)
-            -> InstalledModuleEnv (S.Set ImportLevel, ModuleNameWithIsBoot)
-            -> InstalledModuleEnv (S.Set ImportLevel, ModuleNameWithIsBoot)
+plusDirectModDeps :: InstalledModuleEnv ModuleNameWithIsBoot
+            -> InstalledModuleEnv ModuleNameWithIsBoot
+            -> InstalledModuleEnv ModuleNameWithIsBoot
 plusDirectModDeps = plusInstalledModuleEnv plus_mod_dep
   where
-    plus_mod_dep (st1, r1@(GWIB { gwib_mod = m1, gwib_isBoot = boot1 }))
-                 (st2, r2@(GWIB {gwib_mod = m2, gwib_isBoot = boot2}))
+    plus_mod_dep r1@(GWIB { gwib_mod = m1, gwib_isBoot = boot1 })
+                 r2@(GWIB {gwib_mod = m2, gwib_isBoot = boot2})
       | assertPpr (m1 == m2) ((ppr m1 <+> ppr m2) $$ (ppr (boot1 == IsBoot) <+> ppr (boot2 == IsBoot)))
-        boot1 == IsBoot = (st1 `S.union` st2, r2)
-      | otherwise = (st1 `S.union` st2, r1)
+        boot1 == IsBoot = r2
+      | otherwise = r1
       -- If either side can "see" a non-hi-boot interface, use that
       -- Reusing existing tuples saves 10% of allocations on test
       -- perf/compiler/MultiLayerModules

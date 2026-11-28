@@ -23,6 +23,7 @@ import GHC.Hs
 import GHC.Types.Name.Reader
 import GHC.Tc.Errors.Types
 import GHC.Tc.Utils.Monad
+import GHC.Driver.DynFlags
 import GHC.Driver.Env.Types
 
 import GHC.Rename.Env
@@ -45,7 +46,6 @@ import {-# SOURCE #-} GHC.Rename.Expr ( rnLExpr )
 
 import GHC.Tc.Utils.Env     ( tcMetaKnownOccTy )
 
-import GHC.Driver.DynFlags
 import GHC.Data.FastString
 import GHC.Utils.Logger
 import GHC.Utils.Panic
@@ -930,8 +930,7 @@ checkThLocalTyName gre
         { traceRn "checkThLocalTyName" (ppr name <+> ppr bind_lvl
                                                  <+> ppr use_lvl
                                                  <+> ppr use_lvl)
-        ; dflags <- getDynFlags
-        ; checkCrossLevelLiftingTy dflags top_lvl bind_lvl use_lvl name } } }
+        ; checkCrossLevelLiftingTy top_lvl bind_lvl use_lvl name } } }
   where name = greName gre
 
 -- | Check whether we are allowed to use a Name in this context (for TH purposes)
@@ -970,16 +969,14 @@ checkThLocalName allow_lifting loc_gre
         ; let is_local
                   | Just mod <- nameModule_maybe name = mod == cur_mod
                   | otherwise = True
-        ; dflags <- getDynFlags
-        ; checkCrossLevelLifting dflags (LevelCheckSplice $ unLoc loc_gre) top_lvl is_local allow_lifting bind_lvl use_lvl name_var } } }
+        ; checkCrossLevelLifting (LevelCheckSplice $ unLoc loc_gre) top_lvl is_local allow_lifting bind_lvl use_lvl name_var } } }
   where rdr = userRdrName $ unLoc name_var
         name_var = fmap greName <$> loc_gre
         name = unwrap name_var
         unwrap = unwrapUserRdr . unLoc
 
 --------------------------------------
-checkCrossLevelLifting :: DynFlags
-                       -> LevelCheckReason
+checkCrossLevelLifting :: LevelCheckReason
                        -> TopLevelFlag
                        -- ^ whether or not the identifier is a top level identifier
                        -> Bool
@@ -995,18 +992,16 @@ checkCrossLevelLifting :: DynFlags
                        -> LIdOccP GhcRn
                        -- ^ the identifier that is being checked
                        -> TcM (HsExpr GhcRn)
-checkCrossLevelLifting dflags reason top_lvl_flg is_local allow_lifting bind_lvl use_lvl name_var
+checkCrossLevelLifting reason top_lvl_flg is_local allow_lifting bind_lvl use_lvl name_var
   -- 1. If name is in-scope, at the correct level.
   | use_lvl_idx `Set.member` bind_lvl = return (HsVar noExtField name_var)
-  -- 2. Name is imported with -XImplicitStagePersistence
-  | not is_local
-  , xopt LangExt.ImplicitStagePersistence dflags = return (HsVar noExtField name_var)
-  -- 3. Name is top-level, with -XImplicitStagePersistence, and needs
-  -- to be persisted into the future.
+  -- 2. Name is imported: an imported name is available at every level.
+  | not is_local = return (HsVar noExtField name_var)
+  -- 3. Name is top-level and needs to be persisted into the future.
   | isTopLevel top_lvl_flg
   , is_local
   , any (use_lvl_idx >=) (Set.toList bind_lvl)
-  , xopt LangExt.ImplicitStagePersistence dflags = when (isExternalName name) (keepAlive name) >> return (HsVar noExtField name_var)
+  = when (isExternalName name) (keepAlive name) >> return (HsVar noExtField name_var)
   -- 4. Name is in a bracket, and lifting is allowed
   --    We need to increment at most once because nested brackets are not allowed
   | Brack _ pending <- use_lvl
@@ -1032,10 +1027,9 @@ checkCrossLevelLifting dflags reason top_lvl_flg is_local allow_lifting bind_lvl
     name = getName name_var
     use_lvl_idx = thLevelIndex use_lvl
 
-checkCrossLevelLiftingTy :: DynFlags -> TopLevelFlag -> Set.Set ThLevelIndex -> ThLevel -> Name -> TcM ()
-checkCrossLevelLiftingTy dflags top_lvl_flg bind_lvl use_lvl name
+checkCrossLevelLiftingTy :: TopLevelFlag -> Set.Set ThLevelIndex -> ThLevel -> Name -> TcM ()
+checkCrossLevelLiftingTy top_lvl_flg bind_lvl use_lvl name
   | isTopLevel top_lvl_flg
-  , xopt LangExt.ImplicitStagePersistence dflags
   = return ()
 
   -- There is no liftType (yet), so we could error, or more conservatively, just warn.

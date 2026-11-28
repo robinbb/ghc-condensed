@@ -45,7 +45,6 @@ import GHC.Types.SrcLoc
 import GHC.Types.Target
 import GHC.Types.UnresolvedImport
 import GHC.Types.PkgQual
-import GHC.Types.Basic
 
 import GHC.Data.Maybe
 import GHC.Data.OsPath (OsPath)
@@ -125,7 +124,7 @@ ms_srcimps = filter ((IsBoot ==) . ui_boot) . ms_textual_imps
 -- | Plugin imports (via @-fplugin@).
 ms_plugin_imps :: ModSummary -> [UnresolvedImport PkgQual]
 ms_plugin_imps ms =
-  [ (generatedImport FromPlugin (noLoc mod_name)) { ui_level = SpliceLevel }
+  [ generatedImport FromPlugin (noLoc mod_name)
   | mod_name <- pluginModNames (ms_hspp_opts ms) ]
 
 -- | All of the (possibly) home module imports from the given list that is to

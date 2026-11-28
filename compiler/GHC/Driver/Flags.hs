@@ -182,8 +182,6 @@ extensionName = \case
   LangExt.TypeAbstractions -> "TypeAbstractions"
   LangExt.ExtendedLiterals -> "ExtendedLiterals"
   LangExt.ListTuplePuns -> "ListTuplePuns"
-  LangExt.ExplicitLevelImports -> "ExplicitLevelImports"
-  LangExt.ImplicitStagePersistence -> "ImplicitStagePersistence"
   LangExt.LazyFieldAnnotations -> "LazyFieldAnnotations"
 
 -- | Is this extension known by any other names? For example
@@ -226,7 +224,6 @@ impliedXFlags
     -- See (NVP3) in Note [Non-variable pattern bindings aren't linear] in GHC.Tc.Gen.Bind
     , (LangExt.LinearTypes, On LangExt.MonoLocalBinds)
 
-    , (LangExt.ExplicitLevelImports, Off LangExt.ImplicitStagePersistence)
     , (LangExt.LinearTypes, On LangExt.Modifiers)
   ]
 

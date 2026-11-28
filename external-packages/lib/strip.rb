@@ -23,7 +23,8 @@ module Strip
     Arrows AutoDeriveTypeable BinaryLiterals ConstrainedClassMethods CUSKs
     DataKinds DatatypeContexts DeepSubsumption DeriveDataTypeable
     DisambiguateRecordFields DoRec DuplicateRecordFields ExplicitForAll
-    ExplicitNamespaces FlexibleContexts FlexibleInstances HexFloatLiterals
+    ExplicitLevelImports ExplicitNamespaces FlexibleContexts
+    FlexibleInstances HexFloatLiterals ImplicitStagePersistence
     IncoherentInstances InstanceSigs KindSignatures LambdaCase
     MonomorphismRestriction MultilineStrings MultiParamTypeClasses
     NondecreasingIndentation NPlusKPatterns NullaryTypeClasses NumDecimals

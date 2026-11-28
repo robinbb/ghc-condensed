@@ -52,7 +52,6 @@ import GHC.Utils.Constants (debugIsOn)
 
 import GHC.Types.Annotations
 import GHC.Types.Avail
-import GHC.Types.Basic ( ImportLevel(..) )
 import GHC.Types.UnresolvedImport
 import GHC.Types.Name
 import GHC.Types.Name.Env
@@ -87,7 +86,6 @@ import Data.Ord
 import Data.Containers.ListUtils
 import GHC.Iface.Errors.Ppr
 import Data.Functor
-import Data.Bifunctor (first)
 import GHC.Types.PkgQual
 import GHC.ByteCode.Serialize (ModuleByteCode, gbc_hash)
 import GHC.Unit.Home.Graph (lookupHugByModule)
@@ -178,7 +176,7 @@ instance Monoid RecompileRequired where
   mempty = UpToDate
 
 data RecompReason
-  = UnitDepRemoved (ImportLevel, UnitId)
+  = UnitDepRemoved UnitId
   | ModulePackageChanged FastString
   | SourceFileChanged
   | NoSelfRecompInfo
@@ -191,8 +189,8 @@ data RecompReason
   | HieOutdated
   | SigsMergeChanged
   | ModuleChanged ModuleName
-  | ModuleRemoved (ImportLevel, UnitId, ModuleName)
-  | ModuleAdded (ImportLevel, UnitId, ModuleName)
+  | ModuleRemoved (UnitId, ModuleName)
+  | ModuleAdded (UnitId, ModuleName)
   | ModuleChangedRaw ModuleName
   | ModuleChangedIface ModuleName
   | ModuleChangedBytecode ModuleName
@@ -215,7 +213,7 @@ data RecompReason
 
 instance Outputable RecompReason where
   ppr = \case
-    UnitDepRemoved (_lvl, uid) -> ppr uid <+> text "removed"
+    UnitDepRemoved uid -> ppr uid <+> text "removed"
     ModulePackageChanged s   -> ftext s <+> text "package changed"
     SourceFileChanged        -> text "Source file changed"
     NoSelfRecompInfo         -> text "Old interface lacks recompilation info"
@@ -231,8 +229,8 @@ instance Outputable RecompReason where
     ModuleChangedRaw m       -> ppr m <+> text "changed (raw)"
     ModuleChangedIface m     -> ppr m <+> text "changed (interface)"
     ModuleChangedBytecode m     -> ppr m <+> text "changed (bytecode)"
-    ModuleRemoved (_st, _uid, m)   -> ppr m <+> text "removed"
-    ModuleAdded (_st, _uid, m)     -> ppr m <+> text "added"
+    ModuleRemoved (_uid, m)   -> ppr m <+> text "removed"
+    ModuleAdded (_uid, m)     -> ppr m <+> text "added"
     FileChanged fp           -> text fp <+> text "changed"
     DirChanged dp            -> text "Contents of" <+> text dp <+> text "changed"
     CustomReason s           -> text s
@@ -654,25 +652,25 @@ checkDependencies hsc_env summary iface
    classify_imports :: [UnresolvedImport PkgQual]
                     -> IfG
                        [Either
-                          CompileReason (Either (ImportLevel, UnitId, ModuleName) (FastString, (ImportLevel, UnitId)))]
+                          CompileReason (Either (UnitId, ModuleName) (FastString, UnitId))]
    classify_imports imports =
     liftIO $ traverse (\e ->
            let reason = ModuleChanged (unLoc (ui_mod_name e))
-           in classify (ui_level e) reason <$> resolveImport hsc_env e)
+           in classify reason <$> resolveImport hsc_env e)
            imports
 
    logger        = hsc_logger hsc_env
    all_home_units = hsc_all_home_unit_ids hsc_env
-   prev_dep_mods = map (\(IfaceImportLevel s,u, a) -> (s, u, gwib_mod a)) $ Set.toAscList $ dep_direct_mods (mi_deps iface)
-   prev_dep_pkgs = Set.toAscList (Set.union (Set.map (first tcImportLevel) (dep_direct_pkgs (mi_deps iface)))
-                                            (Set.map ((SpliceLevel),) (dep_plugin_pkgs (mi_deps iface))))
+   prev_dep_mods = map (\(u, a) -> (u, gwib_mod a)) $ Set.toAscList $ dep_direct_mods (mi_deps iface)
+   prev_dep_pkgs = Set.toAscList (Set.union (dep_direct_pkgs (mi_deps iface))
+                                            (dep_plugin_pkgs (mi_deps iface)))
 
-   classify st _ (Found _ mod)
-    | (toUnitId $ moduleUnit mod) `elem` all_home_units = Right (Left ((st, toUnitId $ moduleUnit mod, moduleName mod)))
-    | otherwise = Right (Right (moduleNameFS (moduleName mod), (st, toUnitId $ moduleUnit mod)))
-   classify _ reason _ = Left (RecompBecause reason)
+   classify _ (Found _ mod)
+    | (toUnitId $ moduleUnit mod) `elem` all_home_units = Right (Left (toUnitId $ moduleUnit mod, moduleName mod))
+    | otherwise = Right (Right (moduleNameFS (moduleName mod), toUnitId $ moduleUnit mod))
+   classify reason _ = Left (RecompBecause reason)
 
-   check_mods :: [(ImportLevel, UnitId, ModuleName)] -> [(ImportLevel, UnitId, ModuleName)] -> IO RecompileRequired
+   check_mods :: [(UnitId, ModuleName)] -> [(UnitId, ModuleName)] -> IO RecompileRequired
    check_mods [] [] = return UpToDate
    check_mods [] (old:_) = do
      -- This case can happen when a module is change from HPT to package import
@@ -690,7 +688,7 @@ checkDependencies hsc_env summary iface
            text " not among previous dependencies"
         return $ needsRecompileBecause $ ModuleAdded new
 
-   check_packages :: [(FastString, (ImportLevel, UnitId))] -> [(ImportLevel, UnitId)] -> IO RecompileRequired
+   check_packages :: [(FastString, UnitId)] -> [UnitId] -> IO RecompileRequired
    check_packages [] [] = return UpToDate
    check_packages [] (old:_) = do
      trace_hi_diffs logger $

@@ -20,7 +20,6 @@ where
 
 import GHC.Prelude
 
-import GHC.Types.Basic ( ImportLevel(..) )
 import GHC.Types.PkgQual
 import GHC.Types.SrcLoc ( Located, unLoc )
 import GHC.Unit.Types ( ModuleLookupScope(..), ModuleName )
@@ -128,23 +127,22 @@ unresolvedImportLookupScope = \case
 data UnresolvedImport pkgQual
   = UnresolvedImport
   { ui_origin   :: !UnresolvedImportOrigin
-  , ui_level    :: !ImportLevel
   , ui_pkg_qual :: !pkgQual
   , ui_boot     :: !IsBootInterface
   , ui_mod_name :: !(Located ModuleName)
   }
 
 instance Outputable pkgQual => Outputable (UnresolvedImport pkgQual) where
-  ppr (UnresolvedImport origin lvl pkg_qual boot mod_name)
-    = hsep [ ppr lvl, ppr pkg_qual
+  ppr (UnresolvedImport origin pkg_qual boot mod_name)
+    = hsep [ ppr pkg_qual
            , case boot of { IsBoot -> text "{-# SOURCE #-}"; NotBoot -> empty }
            , ppr mod_name, parens (ppr origin) ]
 
 -- | An import GHC creates out of thin air (not from an import declaration):
--- a normal-level, unqualified, non-boot import of the given module.
+-- an unqualified, non-boot import of the given module.
 generatedImport :: UnresolvedImportOrigin -> Located ModuleName -> UnresolvedImport PkgQual
 generatedImport origin mod_name =
-  UnresolvedImport { ui_origin = origin, ui_level = NormalLevel
+  UnresolvedImport { ui_origin = origin
                    , ui_pkg_qual = NoPkgQual, ui_boot = NotBoot
                    , ui_mod_name = mod_name }
 

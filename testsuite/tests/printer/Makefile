@@ -852,11 +852,6 @@ Test27291:
 	$(CHECK_PPR)   $(LIBDIR) Test27291.hs
 	$(CHECK_EXACT) $(LIBDIR) Test27291.hs
 
-.PHONY: TestLevelImports
-TestLevelImports:
-	$(CHECK_PPR)   $(LIBDIR) TestLevelImports.hs
-	$(CHECK_EXACT) $(LIBDIR) TestLevelImports.hs
-
 
 .PHONY: TestNamedDefaults
 TestNamedDefaults:

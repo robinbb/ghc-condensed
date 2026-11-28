@@ -2,7 +2,6 @@ module GHC.Types.ThLevelIndex where
 
 import GHC.Prelude
 import GHC.Utils.Outputable
-import GHC.Types.Basic ( ImportLevel(..) )
 import Data.Data
 
 -- | The integer which represents the level
@@ -28,9 +27,3 @@ spliceLevelIndex = decThLevelIndex topLevelIndex
 
 quoteLevelIndex :: ThLevelIndex
 quoteLevelIndex = incThLevelIndex topLevelIndex
-
--- | Convert a 'GHC.Types.Basic.ImportLevel' to a 'ThLevelIndex'
-thLevelIndexFromImportLevel :: ImportLevel -> ThLevelIndex
-thLevelIndexFromImportLevel NormalLevel = topLevelIndex
-thLevelIndexFromImportLevel SpliceLevel = spliceLevelIndex
-thLevelIndexFromImportLevel QuoteLevel  = quoteLevelIndex

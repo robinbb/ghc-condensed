@@ -1375,8 +1375,7 @@ languageExtensions Nothing = languageExtensions (Just defaultLanguage)
 languageExtensions (Just Haskell98)
     = [LangExt.ImplicitPrelude,
        LangExt.FieldSelectors,
-       LangExt.ListTuplePuns,
-       LangExt.ImplicitStagePersistence
+       LangExt.ListTuplePuns
       ]
 
 languageExtensions (Just Haskell2010)
@@ -1386,8 +1385,7 @@ languageExtensions (Just Haskell2010)
        LangExt.PatternGuards,
        LangExt.DoAndIfThenElse,
        LangExt.FieldSelectors,
-       LangExt.ListTuplePuns,
-       LangExt.ImplicitStagePersistence
+       LangExt.ListTuplePuns
        ]
 
 languageExtensions (Just GHC2021)
@@ -1418,8 +1416,7 @@ languageExtensions (Just GHC2021)
        LangExt.StandaloneDeriving,
        LangExt.TupleSections,
        LangExt.TypeApplications,
-       LangExt.TypeOperators,
-       LangExt.ImplicitStagePersistence
+       LangExt.TypeOperators
        ]
 
 languageExtensions (Just GHC2024)

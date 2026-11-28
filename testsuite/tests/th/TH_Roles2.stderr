@@ -2,8 +2,7 @@ TYPE CONSTRUCTORS
   data type T{2} :: forall k. k -> GHC.Internal.Types.Type
     roles nominal representational
 Dependent modules: []
-Dependent packages: [(normal, base-4.23.0.0),
-                     (normal, template-haskell-2.25.0.0)]
+Dependent packages: [base-4.23.0.0, template-haskell-2.25.0.0]
 
 ==================== Typechecker ====================
 TH_Roles2.$tcT [InlPrag=[~]]

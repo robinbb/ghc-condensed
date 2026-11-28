@@ -2559,5 +2559,4 @@ instance Binary TypeOrConstraint where
     1 -> pure ConstraintLike
     _ -> panic "TypeOrConstraint.get: invalid value"
 
-deriving via (EnumBinary ImportLevel) instance Binary ImportLevel
 

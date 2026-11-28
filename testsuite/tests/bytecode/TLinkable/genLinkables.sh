@@ -18,7 +18,7 @@ done
 # Generate imports section
 imports=""
 for ((i=1; i<=NMOD; i++)); do
-    imports="${imports}import splice Module$(printf "%03d" $i)
+    imports="${imports}import Module$(printf "%03d" $i)
 "
 done
 
@@ -70,13 +70,11 @@ EOF
 # Generate the TH splice file
 cat > "${MODNAME}".hs << EOF
 {-# LANGUAGE TemplateHaskell #-}
-{-# LANGUAGE ExplicitLevelImports #-}
 
 module ${MODNAME} where
 
-import splice Language.Haskell.TH.Syntax (Lift(..))
+import Language.Haskell.TH.Syntax (Lift(..))
 import Control.Concurrent (threadDelay)
-import splice Prelude (Num(..), ($), Monad(..), pure)
 
 -- Import all generated modules
 ${imports}

@@ -4,7 +4,7 @@ TYPE SIGNATURES
 TYPE CONSTRUCTORS
   class C{3} :: forall {k}. Type -> k -> Constraint
 Dependent modules: []
-Dependent packages: [(normal, base-4.23.0.0)]
+Dependent packages: [base-4.23.0.0]
 
 ==================== Typechecker ====================
 Bug.$tcC [InlPrag=[~]]

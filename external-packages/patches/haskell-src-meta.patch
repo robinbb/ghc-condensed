@@ -284,7 +284,7 @@
  -- 2.20.0 ---------------------------------------
  
  #if MIN_VERSION_template_haskell(2,20,0)
-@@ -391,7 +337,6 @@ fromExtension e = case e of
+@@ -391,16 +337,10 @@ fromExtension e = case e of
  -- 2.23.0 ---------------------------------------
  
  #if MIN_VERSION_template_haskell(2,23,0)
@@ -292,6 +292,15 @@
    TH.NamedDefaults                     -> Nothing
    TH.OrPatterns                        -> Nothing
  #endif
+ 
+-#if MIN_VERSION_template_haskell(2,24,0)
+-  TH.ExplicitLevelImports              -> Nothing
+-  TH.ImplicitStagePersistence          -> Nothing
+-#endif
+-
+   -- NB: when adding a case here, you may also need to update `toExtension`
+ 
+ 
 --- a/external-packages/haskell-src-meta/haskell-src-meta/src/Language/Haskell/Meta/Syntax/Translate.hs
 +++ b/external-packages/haskell-src-meta/haskell-src-meta/src/Language/Haskell/Meta/Syntax/Translate.hs
 @@ -270,7 +270,7 @@ instance ToExp (Exts.Exp l) where

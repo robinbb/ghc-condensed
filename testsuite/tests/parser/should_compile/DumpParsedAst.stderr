@@ -56,7 +56,6 @@
        (Nothing)
        (Nothing)
        (Nothing)
-       (Nothing)
        ((,,,)
         (EpTok
          (EpaSpan { <no location info> }))
@@ -74,7 +73,6 @@
       {HsModuleName: Data.Kind})
      (NoRawPkgQual)
      (NotBoot)
-     (NotLevelled)
      (False)
      (NotQualified)
      (Nothing)

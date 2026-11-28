@@ -1,5 +1,4 @@
 {-# LANGUAGE TypeFamilies        #-}
-{-# LANGUAGE MultiWayIf          #-}
 {-# LANGUAGE ViewPatterns        #-}
 
 {-
@@ -42,7 +41,7 @@ module GHC.Rename.HsType (
 
 import GHC.Prelude
 
-import {-# SOURCE #-} GHC.Rename.Splice( rnSpliceType, checkThLocalTyName, checkThLocalNameNoLift )
+import {-# SOURCE #-} GHC.Rename.Splice( rnSpliceType, checkThLocalTyName )
 
 import GHC.Core.TyCo.FVs ( tyCoVarsOfTypeList )
 import GHC.Driver.Flags
@@ -597,17 +596,10 @@ rnHsTyKi env (HsQualTy { hst_ctxt = lctxt, hst_body = tau })
 rnHsTyKi env (HsTyVar _ ip (L loc rdr_name))
   = do { gre <- rnTyVar env rdr_name
        ; this_mod <- getModule
-       ; explicit_level_imports <- xoptM LangExt.ExplicitLevelImports
        ; let loc_gre_with_rdr = L loc $ WithUserRdr rdr_name gre
              name = greName gre
-       ; if  | explicit_level_imports
-             -- See Note [Strict level checks with ExplicitLevelImports]
-             -> checkThLocalNameNoLift loc_gre_with_rdr
-
-             | nameIsLocalOrFrom this_mod name
-             -> checkThLocalTyName gre
-
-             | otherwise -> pure ()
+       ; when (nameIsLocalOrFrom this_mod name) $
+           checkThLocalTyName gre
        ; checkPromotedDataConName Prefix ip $ greName gre
        ; return (HsTyVar noAnn ip $ fmap greName <$> loc_gre_with_rdr, unitFN name) }
 
@@ -725,38 +717,6 @@ rnHsTyKi env (HsExplicitTupleTy _ ip tys)
 rnHsTyKi env (HsWildCardTy h)
   = do { checkAnonWildCard env
        ; return (HsWildCardTy h, emptyFNs) }
-
-{-
-Note [Strict level checks with ExplicitLevelImports]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Since the proposed change specification of `ExplicitLevelImports` [1] talks about
-all identifiers as if they were created equally in the context of TemplateHaskell,
-we want to adhere to that specification and at the same time use this unique
-chance of being able to guard the "correct" behaviour behind an extension, without
-breaking too many users. That is why, if ExplicitLevelImports is on, we
-- do not allow non-well-levelled types to be imported
-- do not allow locally defined type names to be used in an ill-levelled way, more
-  most importantly, we do not allow locally defined names to be used in quotes.
-
-When doing level checks, we historically have been glancing over some
-not-well-levelled programs - e.g. the following program was historically
-accepted from the perspective of the stage restriction:
-
-type T = ExpQ
-x = $(_ :: T)
-
-However, when type-checking the splice `$(_ :: T)`, we found that `T`
-had not yet been made part of the type-checking environment - we would
-insert an ad-hoc check in `notFound` which would report the staging error.
-
-See Note [Out of scope might be a staging error]
-
-This is obviously not very rigorous - our "specification" of a program
-being well-staged becomes "if the type checker needs the thing to be in scope
-and it is not, the program is not well-staged, otherwise it is".
-
-[1]: https://github.com/ghc-proposals/ghc-proposals/blob/8e4d0e9340c04b904373f9dfe5cbcebc354cd01f/proposals/0682-explicit-level-imports.rst
--}
 
 rnHsModifiedFunArrWith :: (LHsModifierOf multPs GhcPs -> RnM (LHsModifierOf multRn GhcRn, FreeNames))
                        -> HsModifiedFunArrOf multPs GhcPs

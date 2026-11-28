@@ -77,6 +77,5 @@ docs:
          ImportQualifiedPost
          FieldSelectors
          ListTuplePuns
-         ImplicitStagePersistence
 extensible fields:
 

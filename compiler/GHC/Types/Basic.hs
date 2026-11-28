@@ -92,8 +92,6 @@ module GHC.Types.Basic (
 
         ForeignSrcLang (..),
 
-        ImportLevel(..), convImportLevel, convImportLevelSpec, allImportLevels,
-
         SeqResult(..), seqUnit
    ) where
 
@@ -109,7 +107,6 @@ import Language.Haskell.Syntax.Type (PromotionFlag(..), isPromoted)
 import Language.Haskell.Syntax.Expr (HsDoFlavour)
 
 import Language.Haskell.Syntax.Basic
-import Language.Haskell.Syntax.ImpExp (ImportDeclLevel(..), ImportDeclLevelStyle(..))
 
 import Control.DeepSeq ( NFData(..) )
 import Data.Data
@@ -1378,28 +1375,3 @@ instance Outputable NonStandardDefaultingStrategy where
   ppr TryNotToDefaultNonStandardTyVars = text "TryNotToDefaultNonStandardTyVars"
 
 
-{- *********************************************************************
-*                                                                      *
-                        ImportLevel
-*                                                                      *
-********************************************************************* -}
-
-data ImportLevel = NormalLevel | SpliceLevel | QuoteLevel
-  deriving (Eq, Ord, Data, Show, Enum, Bounded)
-
-instance Outputable ImportLevel where
-  ppr NormalLevel = text "normal"
-  ppr SpliceLevel = text "splice"
-  ppr QuoteLevel = text "quote"
-
-allImportLevels :: [ImportLevel]
-allImportLevels = [minBound..maxBound]
-
-convImportLevel :: ImportDeclLevelStyle -> ImportLevel
-convImportLevel (LevelStylePre level) = convImportLevelSpec level
-convImportLevel (LevelStylePost level) = convImportLevelSpec level
-convImportLevel NotLevelled = NormalLevel
-
-convImportLevelSpec :: ImportDeclLevel -> ImportLevel
-convImportLevelSpec ImportDeclQuote = QuoteLevel
-convImportLevelSpec ImportDeclSplice = SpliceLevel

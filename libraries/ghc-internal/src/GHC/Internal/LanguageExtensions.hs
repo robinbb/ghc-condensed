@@ -122,8 +122,6 @@ data Extension
    | TypeAbstractions
    | ExtendedLiterals
    | ListTuplePuns
-   | ExplicitLevelImports
-   | ImplicitStagePersistence
    | LazyFieldAnnotations
    deriving (Eq, Enum, Show, Generic, Bounded)
 -- 'Ord' and 'Bounded' are provided for GHC API users (see discussions

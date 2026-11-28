@@ -432,7 +432,7 @@ pprCycle summaries = pp_group (CyclicSCC summaries)
           is_boot_key (NodeKey_Module (ModNodeKeyWithUid (GWIB _ IsBoot) _)) = True
           is_boot_key _ = False
           is_boot_only n@(ModuleNode deps ms) =
-            let dep_mods = map edgeTargetKey deps
+            let dep_mods = deps
                 non_boot_deps = filter (not . is_boot_key) dep_mods
             in if not (any in_group non_boot_deps)
                 then Left (deps, ms)
@@ -446,9 +446,9 @@ pprCycle summaries = pp_group (CyclicSCC summaries)
           groups =
             GHC.topSortModuleGraph True (mkModuleGraph all_others) Nothing
 
-    pp_mod :: [ModuleNodeEdge] -> ModuleNodeInfo -> SDoc
+    pp_mod :: [NodeKey] -> ModuleNodeInfo -> SDoc
     pp_mod deps mn =
-      text mod_str <> text (take (20 - length mod_str) (repeat ' ')) <> ppr_deps (map edgeTargetKey deps)
+      text mod_str <> text (take (20 - length mod_str) (repeat ' ')) <> ppr_deps deps
       where
         mod_str = moduleNameString (moduleNodeInfoModuleName mn)
 

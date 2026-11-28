@@ -914,9 +914,6 @@ data Token
     -- represents a qualified quasi-quote of the form
     -- [Qual.quoter| quote |]
 
-  | ITsplice
-  | ITquote
-
   | ITunknown String             -- ^ Used when the lexer can't make sense of it
   | ITeof                        -- ^ end of file token
 
@@ -1041,10 +1038,7 @@ reservedWordsFM = listToUFM $
 
          ( "unit",           ITunit,          0 ),
          ( "dependency",     ITdependency,       0 ),
-         ( "signature",      ITsignature,     0 ),
-
-         ( "splice",         ITsplice,        xbit LevelImportsBit),
-         ( "quote",          ITquote,         xbit LevelImportsBit)
+         ( "signature",      ITsignature,     0 )
      ]
 
 {-----------------------------------
@@ -2574,7 +2568,6 @@ data ExtBits
   | ListTuplePunsBit
   | ViewPatternsBit
   | RequiredTypeArgumentsBit
-  | LevelImportsBit
 
   -- Flags that are updated once parsing starts
   | InNestedCommentBit -- See Note [Nested comment line pragmas]
@@ -2641,7 +2634,6 @@ mkParserOpts extensionFlags diag_opts
       .|. ListTuplePunsBit            `xoptBit` LangExt.ListTuplePuns
       .|. ViewPatternsBit             `xoptBit` LangExt.ViewPatterns
       .|. RequiredTypeArgumentsBit    `xoptBit` LangExt.RequiredTypeArguments
-      .|. LevelImportsBit             `xoptBit` LangExt.ExplicitLevelImports
     optBits =
           HaddockBit        `setBitIf` isHaddock
       .|. RawTokenStreamBit `setBitIf` rawTokStream

@@ -178,7 +178,6 @@ import GHC.Tc.Types.ErrCtxt
 import GHC.Tc.Types.LclEnv
 import GHC.Tc.Types.Origin
 import GHC.Tc.Types.TcRef
-import GHC.Tc.Types.TH
 import GHC.Tc.Utils.TcType
 import GHC.Tc.Zonk.TcType
 
@@ -2457,10 +2456,10 @@ getCurrentAndBindLevel gre
              -- TODO: What happens if someone generates [|| GHC.Magic.dataToTag# ||]
              | otherwise -> Just (TopLevel, lvls, getLclEnvThLevel env)
            Just (top_lvl, bind_lvl) -> Just (top_lvl, Set.singleton bind_lvl, getLclEnvThLevel env) }
-  where lvls = getExternalBindLvl gre
-
-getExternalBindLvl :: GlobalRdrElt -> Set.Set ThLevelIndex
-getExternalBindLvl gre = Set.map thLevelIndexFromImportLevel (greLevels gre)
+  where
+    -- A top-level name, local or imported, is bound at level zero.
+    lvls | gre_lcl gre || not (isEmptyBag (gre_imp gre)) = Set.singleton topLevelIndex
+         | otherwise = Set.empty
 
 setThLevel :: ThLevel -> TcM a -> TcRn a
 setThLevel l = updLclEnv (setLclEnvThLevel l)

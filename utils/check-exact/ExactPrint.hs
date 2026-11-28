@@ -1115,7 +1115,6 @@ lam_where k annsModule = fmap (\newAnns -> annsModule { am_where = newAnns })
 --   { importDeclAnnImport    :: EpToken "import" -- ^ The location of the @import@ keyword
 --   , importDeclAnnPragma    :: Maybe (EpaLocation, EpToken "#-}") -- ^ The locations of @{-# SOURCE@ and @#-}@ respectively
 --   , importDeclAnnSafe      :: Maybe (EpToken "safe") -- ^ The location of the @safe@ keyword
---   , importDeclAnnLevel     :: Maybe EpAnnLevel -- ^ The location of the @splice@ or @quote@ keyword
 --   , importDeclAnnQualified :: Maybe (EpToken "qualified") -- ^ The location of the @qualified@ keyword
 --   , importDeclAnnPackage   :: Maybe EpaLocation -- ^ The location of the package name (when using @-XPackageImports@)
 --   , importDeclAnnAs        :: Maybe (EpToken "as") -- ^ The location of the @as@ keyword
@@ -1132,10 +1131,6 @@ limportDeclAnnImport k annImp = fmap (\new -> annImp { importDeclAnnImport = new
 limportDeclAnnSafe :: Lens EpAnnImportDecl (Maybe (EpToken "safe"))
 limportDeclAnnSafe k annImp = fmap (\new -> annImp { importDeclAnnSafe = new })
                                      (k (importDeclAnnSafe annImp))
-
-limportDeclAnnLevel :: Lens EpAnnImportDecl (Maybe EpAnnLevel)
-limportDeclAnnLevel k annImp = fmap (\new -> annImp { importDeclAnnLevel = new })
-                                     (k (importDeclAnnLevel annImp))
 
 limportDeclAnnQualified :: Lens EpAnnImportDecl (Maybe (EpToken "qualified"))
 limportDeclAnnQualified k annImp = fmap (\new -> annImp { importDeclAnnQualified = new })
@@ -1794,7 +1789,7 @@ instance ExactPrint (ImportDecl GhcPs) where
   setAnnotationAnchor a _ _ _ = a
 
   exact (ImportDecl (XImportDeclPass ann msrc impl)
-                     modname mpkg src st safeflag qualFlag mAs hiding) = do
+                     modname mpkg src safeflag qualFlag mAs hiding) = do
 
     ann0a <- markLensFun ann limportDeclAnnImport markEpToken
     let ann0id = ann0a
@@ -1814,15 +1809,9 @@ instance ExactPrint (ImportDecl GhcPs) where
               printStringAtLsDelta (SameLine 1) "#-}"
               return Nothing
         NoSourceText -> return (importDeclAnnPragma ann0id)
-    -- pre level
-    ann0' <- case st of
-        LevelStylePre _ -> markLensFun ann0a limportDeclAnnLevel (\mt -> mapM markEpAnnLevel mt)
-        _ -> return ann0a
-
-
     ann1 <- if safeflag
-      then markLensFun ann0' limportDeclAnnSafe (\mt -> mapM markEpToken mt)
-      else return ann0'
+      then markLensFun ann0a limportDeclAnnSafe (\mt -> mapM markEpToken mt)
+      else return ann0a
     ann2 <-
       case qualFlag of
         QualifiedPre  -- 'qualified' appears in prepositive position.
@@ -1836,16 +1825,11 @@ instance ExactPrint (ImportDecl GhcPs) where
        _ -> return ann2
     modname' <- markAnnotated modname
 
-    -- post level
-    ann3' <- case st of
-        LevelStylePost _ -> markLensFun ann3 limportDeclAnnLevel (\mt -> mapM markEpAnnLevel mt)
-        _ -> return ann3
-
     ann4 <-
       case qualFlag of
         QualifiedPost  -- 'qualified' appears in postpositive position.
-          -> markLensFun ann3' limportDeclAnnQualified (\ml -> mapM markEpToken ml)
-        _ -> return ann3'
+          -> markLensFun ann3 limportDeclAnnQualified (\ml -> mapM markEpToken ml)
+        _ -> return ann3
 
     (importDeclAnnAs', mAs') <-
       case mAs of
@@ -1875,11 +1859,7 @@ instance ExactPrint (ImportDecl GhcPs) where
                   }
 
     return (ImportDecl (XImportDeclPass an2 msrc impl)
-                     modname' mpkg src st safeflag qualFlag mAs' hiding')
-
-markEpAnnLevel :: (Monad m, Monoid w) => EpAnnLevel -> EP w m EpAnnLevel
-markEpAnnLevel (EpAnnLevelSplice tok) = EpAnnLevelSplice <$> markEpToken tok
-markEpAnnLevel (EpAnnLevelQuote tok) = EpAnnLevelQuote <$> markEpToken tok
+                     modname' mpkg src safeflag qualFlag mAs' hiding')
 
 -- ---------------------------------------------------------------------
 

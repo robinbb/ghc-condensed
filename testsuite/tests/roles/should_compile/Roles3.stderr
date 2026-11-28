@@ -16,7 +16,7 @@ TYPE CONSTRUCTORS
     roles nominal
   type synonym Syn2{1} :: Type -> Type
 Dependent modules: []
-Dependent packages: [(normal, base-4.23.0.0)]
+Dependent packages: [base-4.23.0.0]
 
 ==================== Typechecker ====================
 Roles3.$tcC4 [InlPrag=[~]]

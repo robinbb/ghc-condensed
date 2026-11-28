@@ -4,7 +4,7 @@ TYPE CONSTRUCTORS
   class C2{1} :: Type -> Constraint
     roles representational
 Dependent modules: []
-Dependent packages: [(normal, base-4.23.0.0)]
+Dependent packages: [base-4.23.0.0]
 
 ==================== Typechecker ====================
 Roles12.$tcC2 [InlPrag=[~]]

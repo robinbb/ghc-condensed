@@ -1,6 +1,6 @@
 # Deleted language extensions
 
-**51 language extensions deleted.**
+**53 language extensions deleted.**
 
 This fork deletes language extensions rather than deprecating them: the flag
 disappears from the compiler, its behaviour is hard-coded, and the tests,
@@ -206,6 +206,18 @@ The entries below are alphabetical. For each extension it gives:
   extension implied it; the only cost is that `forall` cannot name a type
   variable.
 
+`ExplicitLevelImports`
+
+- Category: Other.
+- Hard-coded: Off.
+- Editions: none; it switched ImplicitStagePersistence off.
+- Lines: +268 −2622, net −2354 (shared with ImplicitStagePersistence).
+- Stability: Uncategorized; the user's guide gives no status (added in
+  9.14.1).
+- Notes: The `splice` and `quote` import modifiers are gone, with the
+  levels they gave imported names and the module stages the driver derived
+  from them (proposal 682). No corpus package used them.
+
 `ExplicitNamespaces`
 
 - Category: Syntax.
@@ -252,6 +264,18 @@ The entries below are alphabetical. For each extension it gives:
 - Notes: A floating-point literal may always be written in hexadecimal, as
   `0x1.8p3`. GHC2021 enables it; the only program it changes is one that
   meant `0x1.8` as the composition `0x1 . 8`.
+
+`ImplicitStagePersistence`
+
+- Category: Other.
+- Hard-coded: On.
+- Editions: Haskell98, Haskell2010, GHC2021, GHC2024; switched off by
+  ExplicitLevelImports.
+- Lines: +268 −2622, net −2354 (shared with ExplicitLevelImports).
+- Stability: Uncategorized; the user's guide lists it as on by default.
+- Notes: An imported or top-level name may be used at any Template Haskell
+  level, as it always could; only the off switch is gone. No corpus package
+  disabled it.
 
 `IncoherentInstances`
 

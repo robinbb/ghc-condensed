@@ -37,14 +37,6 @@ data ImportDeclQualifiedStyle
   | NotQualified  -- ^ Not qualified.
   deriving (Eq, Data)
 
-data ImportDeclLevelStyle
-  = LevelStylePre ImportDeclLevel -- ^ 'splice' or 'quote' appears in prepositive position.
-  | LevelStylePost ImportDeclLevel -- ^ 'splice' or 'quote' appears in postpositive position.
-  | NotLevelled -- ^ Not levelled.
-  deriving (Eq, Data)
-
-data ImportDeclLevel = ImportDeclQuote | ImportDeclSplice deriving (Eq, Data)
-
 -- | Import Declaration
 --
 -- A single Haskell @import@ declaration.
@@ -54,7 +46,6 @@ data ImportDecl pass
       ideclName       :: XRec pass HsModuleName, -- ^ Module name.
       ideclPkgQual    :: ImportDeclPkgQual pass,  -- ^ Package qualifier.
       ideclSource     :: IsBootInterface,      -- ^ IsBoot \<=> {-\# SOURCE \#-} import
-      ideclLevelSpec  :: ImportDeclLevelStyle,
       ideclSafe       :: Bool,          -- ^ True => safe import
       ideclQualified  :: ImportDeclQualifiedStyle, -- ^ If/how the import is qualified.
       ideclAs         :: Maybe (XRec pass HsModuleName),  -- ^ as Module

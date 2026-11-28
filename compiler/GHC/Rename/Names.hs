@@ -73,7 +73,7 @@ import GHC.Types.FieldLabel
 import GHC.Types.Hint
 import GHC.Types.SourceFile
 import GHC.Types.SrcLoc as SrcLoc
-import GHC.Types.Basic  (TyConFlavour (..), convImportLevel, VisArity)
+import GHC.Types.Basic  (TyConFlavour (..), VisArity)
 import GHC.Types.UnresolvedImport
 import GHC.Types.Id
 import GHC.Types.PkgQual
@@ -227,7 +227,7 @@ rnImports imports = do
                             (imp_boot_mods imp_avails)
                             (imp_direct_dep_mods imp_avails)
 
-        combJ (GWIB _ IsBoot) (_, x) = Just x
+        combJ (GWIB _ IsBoot) x = Just x
         combJ r _                    = Just r
     -- See Note [Combining ImportAvails]
     combine :: [(LImportDecl GhcRn,  ImportUserSpec, GlobalRdrEnv, ImportAvails)]
@@ -314,7 +314,6 @@ rnImportDecl this_mod
                                      , ideclPkgQual = raw_pkg_qual
                                      , ideclSource = want_boot
                                      , ideclSafe = mod_safe
-                                     , ideclLevelSpec = import_level
                                      , ideclQualified = qual_style
                                      , ideclExt = XImportDeclPass { ideclOrigin = origin }
                                      , ideclAs = as_mod, ideclImportList = imp_details }), import_reason)
@@ -399,8 +398,7 @@ rnImportDecl this_mod
           qual_mod_name = fmap (hsModuleName . unLoc) as_mod `orElse` imp_mod_name
           imp_spec  = ImpDeclSpec { is_mod = imp_mod, is_qual = qual_only,
                                     is_dloc = locA loc, is_as = qual_mod_name,
-                                    is_pkg_qual = pkg_qual, is_isboot = want_boot,
-                                    is_level = convImportLevel import_level }
+                                    is_pkg_qual = pkg_qual, is_isboot = want_boot }
 
       let filter_imports = do
             -- filter the imports according to the import declaration
@@ -444,7 +442,6 @@ rnImportDecl this_mod
                 , imv_is_hiding   = is_hiding
                 , imv_all_exports = potential_gres
                 , imv_qualified   = qual_only
-                , imv_is_level   = convImportLevel import_level
                 }
           imports = calculateAvails home_unit other_home_units iface mod_safe' want_boot imported_by
 
@@ -462,7 +459,6 @@ rnImportDecl this_mod
             , ideclQualified = ideclQualified decl
             , ideclAs        = ideclAs decl
             , ideclImportList = new_imp_details
-            , ideclLevelSpec  = ideclLevelSpec decl
             }
 
       return (L loc new_imp_decl, ImpUserSpec imp_spec imp_user_list, gbl_env, imports)
@@ -585,15 +581,10 @@ calculateAvails home_unit other_home_units iface mod_safe' want_boot imported_by
 
       dependent_pkgs = if toUnitId pkg `S.member` other_home_units
                         then S.empty
-                        else S.singleton (lvl, ipkg)
-
-      lvl = case imported_by of
-              ImportedByUser imv -> imv_is_level imv
-              ImportedBySystem -> NormalLevel
-
+                        else S.singleton ipkg
 
       direct_mods = if toUnitId pkg `S.member` other_home_units
-                      then mkPlusModDeps (moduleUnitId imp_mod) lvl (GWIB (moduleName imp_mod) want_boot)
+                      then mkPlusModDeps (moduleUnitId imp_mod) (GWIB (moduleName imp_mod) want_boot)
                       else emptyInstalledModuleEnv
 
       dep_boot_mods_map = mkModDeps (dep_boot_mods deps)
@@ -634,9 +625,9 @@ calculateAvails home_unit other_home_units iface mod_safe' want_boot imported_by
           imp_trust_own_pkg = pkg_trust_req
      }
 
-mkPlusModDeps :: UnitId -> ImportLevel -> ModuleNameWithIsBoot
-          -> InstalledModuleEnv (S.Set ImportLevel, ModuleNameWithIsBoot)
-mkPlusModDeps uid st elt = extendInstalledModuleEnv emptyInstalledModuleEnv (mkModule uid (gwib_mod elt)) (S.singleton st, elt)
+mkPlusModDeps :: UnitId -> ModuleNameWithIsBoot
+          -> InstalledModuleEnv ModuleNameWithIsBoot
+mkPlusModDeps uid elt = extendInstalledModuleEnv emptyInstalledModuleEnv (mkModule uid (gwib_mod elt)) elt
 
 {-
 ************************************************************************
