@@ -62,6 +62,14 @@ module Geometry
     ) where
 
 
+import Data.List (foldr)
+import Data.Bool (Bool(True), otherwise, (&&))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>)))
+import Text.Show (Show)
+import Prelude (Double, Floating(sqrt), Fractional((/)),
+                Num(abs, (*), (+), (-)), error)
+
 type Coords = (Double,Double,Double)
 
 type Ray = (Point,Vector)    -- origin of ray, and unit vector giving direction

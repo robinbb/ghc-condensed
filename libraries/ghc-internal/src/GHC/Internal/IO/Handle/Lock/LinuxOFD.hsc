@@ -2,7 +2,6 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE InterruptibleFFI #-}
 {-# LANGUAGE MultiWayIf #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | File locking via the Linux open-fd locking mechanism.
 module GHC.Internal.IO.Handle.Lock.LinuxOFD where

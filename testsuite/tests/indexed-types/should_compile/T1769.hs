@@ -2,6 +2,8 @@
 
 module T1769 where
 
+import Data.Eq (Eq)
+
 import Data.Typeable
 
 data family T a

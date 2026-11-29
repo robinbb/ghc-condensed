@@ -4,6 +4,9 @@
 -- Check interaction between Newtypes and GADTs
 module EmptyCase006 where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 import Data.Kind (Type)
 
 data GA :: Type -> Type where

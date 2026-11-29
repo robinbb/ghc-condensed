@@ -1,6 +1,8 @@
 {-# LANGUAGE GADTs, LinearTypes, EmptyCase #-}
 module LinearBottomMult where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- Check that _|_ * Many is not a subusage of One
 --
 data Void

@@ -1,5 +1,12 @@
 module Stm065 (main) where
 
+import Data.List (null)
+import Data.Function (($))
+import Control.Monad (Monad(return), MonadFail(fail))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integer)
+
 import           Control.Concurrent.STM
 import           Control.Monad          (unless)
 

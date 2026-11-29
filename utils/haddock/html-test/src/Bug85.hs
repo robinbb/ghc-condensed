@@ -2,6 +2,8 @@
 {-# LANGUAGE GADTs #-}
 module Bug85 where
 
+import Prelude
+
 import Data.Kind (Type)
 
 -- explicitly stated non-trivial kind

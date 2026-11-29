@@ -4,6 +4,9 @@
 
 module T12427a where
 
+import Data.Int (Int)
+import Prelude (undefined)
+
 data T where
   T1 :: a -> ((forall b. [b]->[b]) -> Int) -> T
   T2 :: ((forall b. [b]->[b]) -> Int) -> T

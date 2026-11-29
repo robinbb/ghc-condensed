@@ -1,5 +1,7 @@
 module A (caf, c_two) where
 
+import Data.Int (Int)
+
 import Debug.Trace (trace)
 
 data C = C Int Int

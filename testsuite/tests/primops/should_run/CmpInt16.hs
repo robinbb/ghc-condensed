@@ -3,6 +3,16 @@
 
 module Main where
 
+import Data.List (zip, (++), (!!))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=), (>), (>=)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (error)
+
 import Data.Int
 import Data.List (findIndex)
 import GHC.Exts

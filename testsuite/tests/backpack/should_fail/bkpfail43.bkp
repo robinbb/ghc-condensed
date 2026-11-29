@@ -1,7 +1,9 @@
 unit p where
     signature A where
+        import Prelude
         instance Show (a -> b)
     module B where
+        import Prelude
         import A
         f = show (\x -> x)
 unit q where
@@ -9,5 +11,6 @@ unit q where
 unit r where
     dependency p[A=q:A]
     module C where
+        import Prelude
         import B
         g = show (\x -> x)

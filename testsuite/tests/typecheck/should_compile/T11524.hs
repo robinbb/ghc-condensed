@@ -4,6 +4,10 @@
 
 module T11524 where
 
+import Data.Maybe (Maybe)
+import Data.Int (Int)
+import Prelude (type (~))
+
 import Data.Kind (Type)
 
 type AType :: k -> Type

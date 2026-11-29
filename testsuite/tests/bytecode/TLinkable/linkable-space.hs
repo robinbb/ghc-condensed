@@ -1,5 +1,24 @@
 module Main where
 
+import Data.List (lines, lookup, map, unwords, words, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return), MonadFail(fail), mapM, mapM_)
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq)
+import Data.Ord (Ord((>)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn, readFile)
+import Prelude (error)
+
 import GHC
 import GHC.Driver.Monad
 import GHC.Driver.Session

@@ -1,5 +1,13 @@
 {-# LANGUAGE BangPatterns #-}
 
+import Data.List (concat)
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Double, Num((*), (+), (-)), seq)
 import Data.Array.Base
 import GHC.Arr(unsafeIndex,index)
 import Data.Array.IArray

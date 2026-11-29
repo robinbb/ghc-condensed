@@ -2,6 +2,8 @@
 
 module T17541b where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind
 
 data T k :: k -> Type where

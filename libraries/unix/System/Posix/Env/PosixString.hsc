@@ -31,6 +31,19 @@ module System.Posix.Env.PosixString (
        , getArgs
 ) where
 
+import Data.List (map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (either)
+import Data.Bool (Bool(True), otherwise)
+import Data.Function (id, ($), (.))
+import Data.Functor ((<$>))
+import Data.Eq (Eq((/=), (==)))
+import Data.Enum (Enum(fromEnum))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Num((+), (-)), error, fromIntegral)
+
 #include "HsUnix.h"
 
 import Control.Monad

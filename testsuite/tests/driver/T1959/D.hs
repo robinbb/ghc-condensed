@@ -1,5 +1,7 @@
 module D (f) where
 
+import Data.Int (Int)
+
 import E
 
 {-# INLINE f #-}

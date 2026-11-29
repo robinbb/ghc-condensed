@@ -1,6 +1,10 @@
 {-# LANGUAGE DeriveFoldable, DeriveTraversable, EmptyDataDecls, RoleAnnotations #-}
 module T20496 where
 
+import Data.Functor (Functor)
+import Data.Foldable (Foldable)
+import Data.Traversable (Traversable)
+
 data T b = MkT b
   deriving (Functor, Foldable, Traversable)
 

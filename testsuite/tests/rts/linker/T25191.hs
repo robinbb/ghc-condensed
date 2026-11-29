@@ -1,4 +1,5 @@
 {-# LANGUAGE ForeignFunctionInterface, CPP #-}
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Foreign.C.String
 import Control.Monad
 import System.FilePath

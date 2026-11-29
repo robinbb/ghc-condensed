@@ -1,6 +1,6 @@
 dsrun007: Uncaught exception ghc-internal:GHC.Internal.Control.Exception.Base.RecConError:
 
-dsrun007.hs:5:23-25: Missing field in record construction 
+dsrun007.hs:8:23-25: Missing field in record construction 
 
 
 HasCallStack backtrace:

@@ -6,6 +6,19 @@ module Data.Time.Format.Format.Instances (
 
 ) where
 
+import Data.List (map, null, (!!))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Ord (Ord((<)))
+import Data.Enum (Enum(fromEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Integer, Integral(mod), Num((*), (+), (-)), RealFrac(floor),
+                realToFrac)
+
 import Control.Applicative ((<|>))
 import Data.Char
 import Data.Fixed

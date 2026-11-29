@@ -2,6 +2,8 @@
 
 module T12229 where
 
+import Prelude (Float)
+
 data T = MkT { x, pi :: Float }
 
 f x = MkT { .. }  -- 'pi' is not initialised, because

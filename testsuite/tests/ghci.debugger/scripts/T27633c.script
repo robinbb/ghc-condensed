@@ -1,7 +1,7 @@
 :load T27633c.hs
 -- break inside poke, while the generic stg_ctoi_t frame from main's
 -- 24-field tuple case is live on the stack
-:break 20
+:break 24
 main
 -- step out to the small case continuation in scrut
 :stepout

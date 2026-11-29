@@ -1,6 +1,8 @@
 {-# LANGUAGE PartialTypeSignatures #-}
 module SkipMany where
 
+import Prelude (undefined)
+
 data GenParser tok st a = GenParser tok st a
 
 skipMany' :: GenParser tok st a -> GenParser tok st ()

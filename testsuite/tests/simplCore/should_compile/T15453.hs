@@ -4,6 +4,8 @@
 {-# LANGUAGE UndecidableInstances #-}
 module T15453 where
 
+import Data.Int (Int)
+
 import Data.Kind
 import Data.Proxy
 import Data.Type.Equality

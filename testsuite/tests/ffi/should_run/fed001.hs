@@ -1,3 +1,6 @@
+import Data.List (head, length)
+import System.IO (IO, print)
+import Prelude (Num((-)), fromIntegral)
 import Control.Monad
 import Foreign
 import Foreign.Ptr

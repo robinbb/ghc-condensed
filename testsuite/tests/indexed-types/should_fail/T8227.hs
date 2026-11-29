@@ -4,6 +4,8 @@ module T8227
     absoluteToParam
   ) where
 
+import Prelude (undefined)
+
 import Data.Kind (Type)
 import T8227a
 

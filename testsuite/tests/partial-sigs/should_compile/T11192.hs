@@ -2,6 +2,9 @@
 
 module T11192 where
 
+import Data.Int (Int)
+import Prelude (undefined)
+
 fails :: a
 fails =
    let go :: _

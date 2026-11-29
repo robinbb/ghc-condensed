@@ -4,6 +4,8 @@
 
 module Shouldcompile where
 
+import Data.Int (Int)
+
 data T a where
   T1 :: Int -> T Int
 

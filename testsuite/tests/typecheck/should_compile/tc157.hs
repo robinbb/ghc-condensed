@@ -3,6 +3,8 @@
 
 module ShouldCompile where
 
+import Prelude (Num((+)), undefined)
+
 type C u a = u  -- Note 'a' unused
 
 foo :: (forall a. C u a -> C u a) -> u

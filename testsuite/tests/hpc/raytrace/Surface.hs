@@ -13,6 +13,13 @@ module Surface
     , surface
     ) where
 
+import Data.Function (($))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Double, Floating(pi, sqrt), Fractional((/)),
+                Num((*), (+), (-)), RealFloat(atan2))
+
 import Geometry
 import CSG
 import Misc

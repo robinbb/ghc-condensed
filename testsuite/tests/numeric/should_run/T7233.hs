@@ -1,3 +1,6 @@
+import Data.Bounded (Bounded(minBound))
+import System.IO (print)
+import Prelude (Integral(div, quot), Num((+)))
 import Data.Int
 import Data.Word
 

@@ -3,6 +3,8 @@
 
 module T22238 where
 
+import Data.Eq (Eq)
+
 import Data.Kind (Constraint)
 
 data Dict (c :: Constraint) where

@@ -1,4 +1,4 @@
-DoExpansion3.hs:14:21: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
+DoExpansion3.hs:22:21: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
     • No instance for ‘Num String’ arising from a use of ‘x’
     • In the first argument of ‘putStrLn’, namely ‘x’
       In a stmt of a 'do' block: putStrLn x
@@ -8,44 +8,44 @@ DoExpansion3.hs:14:21: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefaul
            putStrLn x
            return (x + 1)
 
-DoExpansion3.hs:18:20: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
+DoExpansion3.hs:26:20: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
     • Couldn't match expected type: t0 -> t
-                  with actual type: IO Char
+                  with actual type: IO GHC.Internal.Types.Char
     • The function ‘getChar’ is applied to one visible argument,
-        but its type ‘IO Char’ has none
+        but its type ‘IO GHC.Internal.Types.Char’ has none
       In the expression: getChar 2
       In an equation for ‘y’: y = getChar 2
-    • Relevant bindings include y :: t (bound at DoExpansion3.hs:18:16)
+    • Relevant bindings include y :: t (bound at DoExpansion3.hs:26:16)
 
-DoExpansion3.hs:18:28: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
+DoExpansion3.hs:26:28: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
     • Ambiguous type variable ‘t0’ arising from the literal ‘2’
       prevents the constraint ‘(Num t0)’ from being solved.
       Probable fix: use a type annotation to specify what ‘t0’ should be.
-      Potentially matching instances:
-        instance Num Integer -- Defined in ‘GHC.Internal.Num’
-        instance Num Double -- Defined in ‘GHC.Internal.Float’
-        ...plus three others
-        ...plus one instance involving out-of-scope types
+      Potentially matching instance:
+        instance Num Int -- Defined in ‘GHC.Internal.Num’
+        ...plus five instances involving out-of-scope types
         (use -fprint-potential-instances to see them all)
     • In the first argument of ‘getChar’, namely ‘2’
       In the expression: getChar 2
       In an equation for ‘y’: y = getChar 2
 
-DoExpansion3.hs:25:20: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
-    • Couldn't match expected type ‘Int’ with actual type ‘Char’
+DoExpansion3.hs:33:20: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
+    • Couldn't match expected type ‘Int’
+                  with actual type ‘GHC.Internal.Types.Char’
     • In the first argument of ‘(+)’, namely ‘x’
       In the first argument of ‘return’, namely ‘(x + y)’
       In a stmt of a 'do' block: return (x + y)
 
-DoExpansion3.hs:27:12: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
-    • Couldn't match expected type ‘Char’ with actual type ‘Maybe Int’
+DoExpansion3.hs:35:12: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
+    • Couldn't match expected type ‘GHC.Internal.Types.Char’
+                  with actual type ‘Maybe Int’
     • In the pattern: Just x
       In a stmt of a 'do' block: Just x <- getChar
       In the expression:
         do Just x <- getChar
            return x
 
-DoExpansion3.hs:33:3: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
+DoExpansion3.hs:41:3: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
     • Couldn't match type ‘()’ with ‘Int’
       Expected: IO Int
         Actual: IO ()
@@ -60,7 +60,7 @@ DoExpansion3.hs:33:3: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault
                  let a = 1
                  putStrLn $ a + ""
 
-DoExpansion3.hs:33:14: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
+DoExpansion3.hs:41:14: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
     • No instance for ‘Num String’ arising from a use of ‘a’
     • In the first argument of ‘(+)’, namely ‘a’
       In the second argument of ‘($)’, namely ‘a + ""’

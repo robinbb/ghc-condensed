@@ -3,6 +3,9 @@
 
 module Foo where
 
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False, True))
+
 -- Should warn because of missing signature
 pattern T = True
 

@@ -2,6 +2,9 @@
 {-# LANGUAGE TypeOperators, GADTs, EmptyCase #-}
 module T2431 where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 data a :~: b where
   Refl :: a :~: a
 

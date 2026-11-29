@@ -2,6 +2,9 @@
 -- Test for EnforceEpt mixing up tag signatures between functions and their return values
 module Main (main) where
 
+import Control.Monad (Monad((>>)))
+import System.IO (IO, putStrLn)
+
 import GHC.Exts
 import GHC.Exts.Heap (GenClosure(..), getClosureData)
 import System.Exit

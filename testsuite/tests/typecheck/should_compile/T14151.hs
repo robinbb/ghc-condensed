@@ -1,6 +1,9 @@
 {-# LANGUAGE GADTs #-}
 module T14151 where
 
+import Data.Bool (Bool)
+import Data.Eq (Eq((==)))
+
 newtype HFix h a = HFix (h (HFix h) a)
 
 class EqForall f where

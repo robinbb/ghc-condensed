@@ -1,5 +1,7 @@
 module ShouldFail where
 
+import Data.Maybe (Maybe(Just, Nothing))
+
 import ImpExp_Exp
 
 single :: [a] -> Maybe a

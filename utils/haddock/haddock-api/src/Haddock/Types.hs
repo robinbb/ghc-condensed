@@ -38,6 +38,25 @@ module Haddock.Types
   , module Documentation.Haddock.Types
   ) where
 
+import Data.List (reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad)
+import Control.Applicative (Applicative)
+import Data.Foldable (Foldable)
+import Data.Traversable (Traversable)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare), Ordering(EQ))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (Integer, seq, type (~))
+
 import Control.DeepSeq
 import Control.Exception (throw)
 import Control.Monad.Catch

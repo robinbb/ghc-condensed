@@ -3,6 +3,10 @@
 
 module T18225A where
 
+import Data.Function (id)
+import Data.Int (Int)
+import System.IO (IO)
+
 (!) :: IO a -> b -> b
 (!) _ = id
 

@@ -2,6 +2,16 @@
 
 module Distribution.Simple.GHC.Build.ExtraSources where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True), otherwise, (||))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import System.IO (IO)
+
 import Control.Monad
 import Data.Foldable
 import Distribution.Simple.Flag

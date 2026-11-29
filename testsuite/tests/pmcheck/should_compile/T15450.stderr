@@ -1,11 +1,12 @@
-
-T15450.hs:7:7: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+T15450.hs:11:7: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
     Pattern match(es) are non-exhaustive
     In a case alternative:
         Patterns of type ‘Bool’ not matched:
-            False
+            GHC.Internal.Types.False
             True
 
-T15450.hs:10:7: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+T15450.hs:14:7: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
     Pattern match(es) are non-exhaustive
-    In a case alternative: Patterns of type ‘Bool’ not matched: False
+    In a case alternative:
+        Patterns of type ‘Bool’ not matched: GHC.Internal.Types.False
+

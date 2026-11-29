@@ -2,6 +2,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T15012a where
 
+import Data.Int (Int)
+
 import GHC.Generics
 
 type FakeOut a = Int

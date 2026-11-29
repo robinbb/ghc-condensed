@@ -1,2 +1,3 @@
+import System.IO (IO, print)
 main :: IO (){-# LINE 8 "" #-}
 main = print "Hi"

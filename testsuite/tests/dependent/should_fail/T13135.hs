@@ -9,6 +9,11 @@
 module T13135 where
 
 
+import Data.Function ((.))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (error)
+
 import Data.Kind (Type)
 
 

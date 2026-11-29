@@ -3,6 +3,10 @@
 {-# OPTIONS_GHC -Wincomplete-patterns #-}
 module Bug where
 
+import Data.Bool (Bool)
+import Data.Function (id)
+import Data.Int (Int)
+
 import Data.Type.Equality
 
 data G a where

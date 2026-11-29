@@ -5,6 +5,8 @@
 
 module Foo where
 
+import Prelude (Num((+)))
+
 import Rn065A
 
 f T{..} = a + 1

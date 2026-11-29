@@ -12,6 +12,21 @@ module Illumination
     , render
     ) where
 
+import Data.List (any, concat, concatMap, length, map, take, unlines,
+                  unwords, (++))
+import Data.Bool (Bool(False, True), otherwise, (||))
+import Data.Char (Char)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Ord (Ord((<), (<=), (>)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Double, Floating(acos, tan, (**)), Fractional((/)),
+                Num(abs, (*), (+), (-)), RealFrac(floor), error,
+                fromIntegral)
+
 import Data.Array
 import Data.Char(chr)
 import Data.Maybe

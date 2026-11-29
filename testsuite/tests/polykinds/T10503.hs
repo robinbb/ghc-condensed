@@ -1,5 +1,6 @@
 {-# LANGUAGE TypeFamilies #-}
 module GHCBug where
+import Prelude (undefined, type (~))
 import Data.Kind
 
 data Proxy p = Proxy

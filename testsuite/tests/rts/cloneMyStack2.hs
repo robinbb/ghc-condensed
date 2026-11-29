@@ -2,6 +2,11 @@
 
 module Main where
 
+import Data.Functor (Functor((<$)))
+import Control.Monad (Monad(return, (>>)))
+import System.IO (print)
+import Prelude (Num((-)))
+
 import GHC.Stack.CloneStack
 
 main = foo 100

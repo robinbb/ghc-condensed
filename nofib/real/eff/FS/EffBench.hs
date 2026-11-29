@@ -6,6 +6,13 @@
 module EffBench where
 
 
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Int (Int)
+import Prelude (Num((-)))
+
 times :: Monad m => Int -> m a -> m ()
 times n ma = go n where
   go 0 = pure ()

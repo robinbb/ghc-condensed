@@ -17,6 +17,9 @@ Haskell version::
 
 module Checker (tautologyp) where
 
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Eq (Eq((==)))
+
 import Lisplikefns
 
 tautologyp :: (Lisplist, Lisplist, Lisplist) -> Bool

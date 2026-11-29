@@ -1,6 +1,18 @@
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE TypeFamilies #-}
 
+import Data.List (foldl, length, map, reverse, take, unlines, (++))
+import Data.Maybe (Maybe(Just))
+import Data.Tuple (fst, snd, uncurry)
+import Data.Function (flip, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(min))
+import Data.Enum (Enum(fromEnum, toEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Num(abs, (+), (-)))
 import Data.Bifunctor (first)
 import Data.Coerce
 import Data.Function (on)

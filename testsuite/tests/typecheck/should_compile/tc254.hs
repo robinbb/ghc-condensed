@@ -2,6 +2,8 @@
 {-# OPTIONS_GHC -fwarn-missing-methods #-}
 module AssocTyDef01 where
 
+import Data.Int (Int)
+
 class Cls a where
     type Typ a
 

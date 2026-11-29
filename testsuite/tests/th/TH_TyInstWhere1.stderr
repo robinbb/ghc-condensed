@@ -1,4 +1,4 @@
-TH_TyInstWhere1.hs:(5,2)-(7,25): Splicing declarations
+TH_TyInstWhere1.hs:(8,2)-(10,25): Splicing declarations
     [d| type family F (a :: k) (b :: k) :: Bool where
           F a a = True
           F a b = False |]

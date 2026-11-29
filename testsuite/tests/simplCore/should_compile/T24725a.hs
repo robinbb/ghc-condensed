@@ -5,6 +5,9 @@
 
 module ConcatMap where
 
+import Data.Int (Int)
+import Prelude (Num((-)))
+
 data Stream a = forall s. Stream (s -> Step s a) !s
 data Step s a = Yield a !s | Skip !s | Done
 

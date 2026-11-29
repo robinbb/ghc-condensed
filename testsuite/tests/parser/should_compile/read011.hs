@@ -1,6 +1,9 @@
 -- !!! do & where interaction
 module ShouldCompile where
 
+import Control.Monad (Monad(return))
+import System.IO (IO)
+
 f1 :: IO a -> IO [a]
 f1 x = do
   v <- x

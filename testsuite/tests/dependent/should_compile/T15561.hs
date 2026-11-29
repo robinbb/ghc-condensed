@@ -2,6 +2,8 @@
 
 module T15561 where
 
+import Data.Int (Int)
+
 class HasIndex a where
     type Index a
     emptyIndex :: IndexWrapper a

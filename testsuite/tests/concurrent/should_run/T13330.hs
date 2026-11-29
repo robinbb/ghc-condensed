@@ -1,4 +1,6 @@
 module Main where
+import Control.Monad (Monad((>>)))
+import Prelude (error)
 import Control.Concurrent
 import Control.Exception
 

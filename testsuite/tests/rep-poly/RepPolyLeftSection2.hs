@@ -2,6 +2,8 @@
 
 module RepPolyLeftSection2 where
 
+import Prelude (undefined)
+
 import GHC.Exts
 
 f :: forall r (a :: TYPE r). a -> a -> a

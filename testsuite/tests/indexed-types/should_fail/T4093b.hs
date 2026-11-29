@@ -2,6 +2,8 @@
 
 module T4093b where
 
+import Prelude (undefined, type (~))
+
 import Data.Kind (Type)
 
 data C

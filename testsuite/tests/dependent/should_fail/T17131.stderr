@@ -1,5 +1,5 @@
 
-T17131.hs:12:34: error: [GHC-83865]
+T17131.hs:14:34: error: [GHC-83865]
     • Couldn't match kind: TypeReps xs
                      with: '[LiftedRep]
       Expected kind ‘TYPE (TupleRep (TypeReps xs))’,

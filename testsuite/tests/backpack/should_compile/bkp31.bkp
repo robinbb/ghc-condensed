@@ -2,15 +2,19 @@
 
 unit ab-sigs where
     signature A where
+        import Prelude
         x :: Bool
     signature B where
+        import Prelude
         y :: Bool
 
 unit abcd-holes where
     dependency ab-sigs[A=<A>,B=<B>]
     module C where
+        import Prelude
         x = False
     module D where
+        import Prelude
         import qualified A
         import qualified C
         z = A.x && C.x

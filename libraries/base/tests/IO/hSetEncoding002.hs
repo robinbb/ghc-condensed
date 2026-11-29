@@ -1,5 +1,6 @@
 -- test for #4066
 
+import Data.Function (($))
 import System.IO
 
 import GHC.IO.FD as FD (stdout)

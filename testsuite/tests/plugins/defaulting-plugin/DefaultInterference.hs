@@ -1,5 +1,7 @@
 module DefaultInterference(plugin) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Driver.Plugins
 import GHC.Tc.Plugin
 import GHC.Tc.Types

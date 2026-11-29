@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 -- Test that we don't accidentally add the inplace directory to
 -- an executable RPATH.

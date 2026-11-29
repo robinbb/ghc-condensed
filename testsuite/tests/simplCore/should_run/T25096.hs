@@ -1,5 +1,12 @@
 module Main where
 
+import Data.List (cycle, take)
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO, putStrLn)
+import Prelude (Num((-)))
+
 import System.IO.Unsafe
 import Control.Monad
 

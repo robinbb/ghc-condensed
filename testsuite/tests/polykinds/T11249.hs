@@ -3,6 +3,8 @@
 
 module T11249 where
 
+import Prelude (undefined, type (~))
+
 import GHC.TypeLits
 
 type a / b = FDiv a b

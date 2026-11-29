@@ -3,6 +3,10 @@
 
 module T21667 where
 
+import Control.Monad (Monad)
+import Control.Applicative (Applicative)
+import Prelude (undefined)
+
 import GHC.TypeLits
 import Data.Kind
 import Data.Functor.Identity

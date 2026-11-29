@@ -1,4 +1,10 @@
 module Bit where
+import Data.List ((++))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Num(abs, fromInteger, negate, signum, (*), (+), (-)), error)
 import LogFun
 import Signal
 

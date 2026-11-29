@@ -1,5 +1,6 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 
+import System.IO (IO)
 import Foreign
 import System.IO.Unsafe
 import System.Mem

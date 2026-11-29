@@ -1,5 +1,9 @@
 {-# LANGUAGE MagicHash, UnboxedTuples #-}
 
+import Data.Functor (Functor(fmap))
+import Text.Read (read)
+import System.IO (print)
+import Prelude (Num((+), (-)))
 import GHC.Exts
 import System.Environment
 

@@ -2,6 +2,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T14441 where
 
+import Control.Monad (Monad(return))
+
 import Data.Kind
 
 type family Demote (k :: Type) :: Type

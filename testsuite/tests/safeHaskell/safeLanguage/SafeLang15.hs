@@ -4,6 +4,14 @@
 -- should disallow. SafeLang14 will do that.
 module Main where
 
+import Data.Maybe (Maybe(Just))
+import Data.Function (($))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+import Prelude (Num((+)))
+
 import SafeLang15_A
 import Data.Typeable
 

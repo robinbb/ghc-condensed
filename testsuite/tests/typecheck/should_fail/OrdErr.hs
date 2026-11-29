@@ -1,6 +1,10 @@
 {-# LANGUAGE TypeFamilies #-}
 module OrdErr where
 
+import Data.Bool (Bool(True))
+import Data.Ord (Ordering(EQ, LT))
+import Prelude (type (~))
+
 import GHC.TypeNats
 import Data.Proxy
 

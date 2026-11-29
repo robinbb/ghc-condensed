@@ -1,6 +1,11 @@
 
 module T3972A (Expr(..), Token(..), spanning, getSpan) where
 
+import Data.List (last)
+import Data.Ord (Ord(compare), Ordering(LT))
+import Data.Int (Int)
+import Prelude (error)
+
 class Span a where
    getSpan :: a -> SrcSpan
 

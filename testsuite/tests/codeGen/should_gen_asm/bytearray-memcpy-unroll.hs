@@ -5,6 +5,8 @@ module CopyArray
   ( smallCopy
   ) where
 
+import Data.Function (($))
+
 import GHC.Exts
 import GHC.IO
 

@@ -2,6 +2,8 @@
 
 module ShouldCompile where
 
+import Prelude (error)
+
 type Generic i o = forall x. i x -> o x
 type Id x = x
 

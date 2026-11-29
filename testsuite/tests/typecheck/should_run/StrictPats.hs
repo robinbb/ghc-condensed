@@ -4,6 +4,11 @@
 
 module Main where
 
+import Data.Either (Either(Left, Right))
+import Data.Function (($))
+import System.IO (IO, putStrLn)
+import Prelude (Num, undefined)
+
 import Control.Exception
 import GHC.Exts
 

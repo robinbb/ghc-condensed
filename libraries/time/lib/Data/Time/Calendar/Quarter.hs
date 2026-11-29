@@ -14,6 +14,19 @@ module Data.Time.Calendar.Quarter (
     pattern QuarterDay,
 ) where
 
+import Data.List ((++))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import Data.Ord (Ord((<=)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Enum (Enum(enumFrom, enumFromThen, enumFromThenTo, enumFromTo,
+                    fromEnum, pred, succ, toEnum))
+import Text.Show (Show(show))
+import Prelude (Integer, Integral(toInteger),
+                Num(fromInteger, (*), (+), (-)))
+
 import Control.DeepSeq
 import Data.Data
 import Data.Fixed

@@ -8,6 +8,8 @@ module T25899a
     , data v       -- exports term v
     ) where
 
+import Data.Int (Int)
+
 class C a where
   data D a
   m :: a

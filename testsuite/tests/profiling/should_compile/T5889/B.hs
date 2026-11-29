@@ -1,6 +1,10 @@
 {-# OPTIONS_GHC -fprof-auto #-}
 module B where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Eq (Eq((==)))
+import Prelude (Integer, Num((+), (-)))
+
 plus_noinline :: Integer -> Integer -> Integer
 plus_noinline x y = x + y
 {-# NOINLINE plus_noinline #-}

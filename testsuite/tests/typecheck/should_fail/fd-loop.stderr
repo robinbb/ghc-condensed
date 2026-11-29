@@ -1,5 +1,5 @@
 
-fd-loop.hs:12:10: error: [GHC-22979]
+fd-loop.hs:14:10: error: [GHC-22979]
     • The constraint ‘C a b’
         is no smaller than the instance head ‘Eq (T a)’
     • In the instance declaration for ‘Eq (T a)’

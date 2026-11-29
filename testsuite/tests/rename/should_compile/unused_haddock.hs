@@ -1,5 +1,7 @@
 module UnusedHaddock (qux) where
 
+import Data.String (String)
+
 foo :: String
 foo = "abc"
 

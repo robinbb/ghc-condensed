@@ -4,6 +4,10 @@
 {-# LANGUAGE TypeOperators #-}
 module T12594 where
 
+import Data.List ((++))
+import Data.Function ((.))
+import Data.Int (Int)
+
 import GHC.Generics
 
 data Action = Action

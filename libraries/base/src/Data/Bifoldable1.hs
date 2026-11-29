@@ -5,7 +5,6 @@
 -- @since 4.18.0.0
 
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE Safe              #-}
 
 module Data.Bifoldable1 where

@@ -4,6 +4,9 @@
 
 module T6088 where
 
+import Data.Int (Int)
+import Prelude (type (~))
+
 class C a
 
 newtype A n = A Int

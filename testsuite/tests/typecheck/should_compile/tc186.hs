@@ -6,6 +6,8 @@
 
 module ShouldCompile where
 
+import Prelude (error)
+
 class Foo a where
      foo :: a
 

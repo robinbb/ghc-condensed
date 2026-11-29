@@ -1,6 +1,7 @@
 {-# LANGUAGE TypeApplications #-}
 
 module T15592 where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Proxy
 
 data VisProxy k (a :: k) = MkVP

@@ -3,6 +3,9 @@
 module PolyKinds08 where
 
 
+import Data.Functor (Functor(fmap))
+import Text.Show (Show(show))
+
 data U a = U
 
 instance Functor U where

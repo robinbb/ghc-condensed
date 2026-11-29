@@ -5,18 +5,6 @@ T25180.hs:12:8: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
       Valid hole fits include
         tup0 :: () (bound at T25180.hs:12:1)
         () :: () (bound at <wired into compiler>)
-        mempty :: forall a. Monoid a => a
-          with mempty @()
-          (imported from ‘Prelude’
-           (and originally defined in ‘GHC.Internal.Base’))
-        maxBound :: forall a. Bounded a => a
-          with maxBound @()
-          (imported from ‘Prelude’
-           (and originally defined in ‘GHC.Internal.Enum’))
-        minBound :: forall a. Bounded a => a
-          with minBound @()
-          (imported from ‘Prelude’
-           (and originally defined in ‘GHC.Internal.Enum’))
 
 T25180.hs:19:8: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: a -> Solo a
@@ -37,14 +25,6 @@ T25180.hs:19:8: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
           with MkSolo @a
           (imported from ‘Data.Tuple’ at T25180.hs:6:1-17
            (and originally defined in ‘GHC.Internal.Tuple’))
-        pure :: forall (f :: Type -> Type) a. Applicative f => a -> f a
-          with pure @Solo
-          (imported from ‘Prelude’
-           (and originally defined in ‘GHC.Internal.Base’))
-        return :: forall (m :: Type -> Type) a. Monad m => a -> m a
-          with return @Solo
-          (imported from ‘Prelude’
-           (and originally defined in ‘GHC.Internal.Base’))
 
 T25180.hs:26:8: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: a -> b -> (a, b)

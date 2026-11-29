@@ -1,5 +1,8 @@
 module ShouldCompile where
 
+import Data.List ((++))
+import Prelude (Num((+), (-)))
+
 -- !!! Section precedences
 
 -- infixl 6  +, -

@@ -1,5 +1,6 @@
 -- !!! test that a file opened in ReadMode can't be written to
 
+import Prelude (error)
 import System.IO
 import System.IO.Error
 

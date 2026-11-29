@@ -3,6 +3,10 @@
 
 module T9750 where
 
+import Data.Function ((.))
+import Text.Show (ShowS)
+import Prelude (error)
+
 import Data.Kind (Type)
 import GHC.TypeLits ( Symbol, KnownSymbol )
 

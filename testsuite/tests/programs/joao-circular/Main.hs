@@ -1,5 +1,14 @@
 module Main (main) where
 
+import Data.List (head, tail, (++))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn, readFile)
+import Prelude (Integer)
+
 import System.Environment
 
 import LrcPrelude

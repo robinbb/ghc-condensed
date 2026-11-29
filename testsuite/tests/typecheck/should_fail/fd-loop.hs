@@ -6,6 +6,8 @@
 
 module FDLoop where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 class C a b | a -> b where f :: a -> b
 newtype T a = T a
 

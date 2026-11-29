@@ -1,6 +1,9 @@
 {-# LANGUAGE BangPatterns #-}
 module Main where
 
+import System.IO (print)
+import Prelude (even)
+
 import GHC.Base
 
 -- In #12595 a bogus desugaring led (bizarrely)

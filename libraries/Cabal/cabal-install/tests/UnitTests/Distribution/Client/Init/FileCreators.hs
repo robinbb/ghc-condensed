@@ -5,6 +5,12 @@ module UnitTests.Distribution.Client.Init.FileCreators
   ( tests
   ) where
 
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False))
+import Data.Function (flip, ($))
+import Control.Monad (Monad(return))
+import Text.Show (Show(show))
+
 import Test.Tasty
 import Test.Tasty.HUnit
 

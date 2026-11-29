@@ -1,4 +1,4 @@
-{-# LANGUAGE BangPatterns, MagicHash, NoImplicitPrelude,
+{-# LANGUAGE BangPatterns, MagicHash,
     TypeFamilies, UnboxedTuples, UnliftedFFITypes #-}
 
 module StrictPrim

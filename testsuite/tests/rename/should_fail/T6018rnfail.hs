@@ -2,6 +2,8 @@
 
 module T6018rnfail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind (Type)
 
 -- IA = injectivity annotation `| foo -> bar`

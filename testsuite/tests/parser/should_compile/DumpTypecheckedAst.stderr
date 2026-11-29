@@ -1659,7 +1659,7 @@
             "DumpTypecheckedAst")))))))))))
 ,(L
   (EpAnn
-   (EpaSpan { DumpTypecheckedAst.hs:20:1-23 })
+   (EpaSpan { DumpTypecheckedAst.hs:21:1-23 })
    []
    (EpaComments
     []))
@@ -1676,7 +1676,7 @@
     [({abstract:TcEvBinds})]
     [(L
       (EpAnn
-       (EpaSpan { DumpTypecheckedAst.hs:20:1-23 })
+       (EpaSpan { DumpTypecheckedAst.hs:21:1-23 })
        []
        (EpaComments
         []))
@@ -1686,7 +1686,7 @@
         [])
        (L
         (EpAnn
-         (EpaSpan { DumpTypecheckedAst.hs:20:1-4 })
+         (EpaSpan { DumpTypecheckedAst.hs:21:1-4 })
          (NameAnnTrailing
           [])
          (EpaComments
@@ -1703,13 +1703,13 @@
          (FromSource))
         (L
          (EpAnn
-          (EpaSpan { DumpTypecheckedAst.hs:20:1-23 })
+          (EpaSpan { DumpTypecheckedAst.hs:21:1-23 })
           []
           (EpaComments
            []))
          [(L
            (EpAnn
-            (EpaSpan { DumpTypecheckedAst.hs:20:1-23 })
+            (EpaSpan { DumpTypecheckedAst.hs:21:1-23 })
             []
             (EpaComments
              []))
@@ -1718,7 +1718,7 @@
             (FunRhs
              (L
               (EpAnn
-               (EpaSpan { DumpTypecheckedAst.hs:20:1-4 })
+               (EpaSpan { DumpTypecheckedAst.hs:21:1-4 })
                (NameAnnTrailing
                 [])
                (EpaComments
@@ -1744,7 +1744,7 @@
              (:|
               (L
                (EpAnn
-                (EpaSpan { DumpTypecheckedAst.hs:20:6-23 })
+                (EpaSpan { DumpTypecheckedAst.hs:21:6-23 })
                 (NoEpAnns)
                 (EpaComments
                  []))
@@ -1761,7 +1761,7 @@
                 []
                 (L
                  (EpAnn
-                  (EpaSpan { DumpTypecheckedAst.hs:20:8-23 })
+                  (EpaSpan { DumpTypecheckedAst.hs:21:8-23 })
                   []
                   (EpaComments
                    []))
@@ -1769,7 +1769,7 @@
                   (NoExtField)
                   (L
                    (EpAnn
-                    (EpaSpan { DumpTypecheckedAst.hs:20:8-15 })
+                    (EpaSpan { DumpTypecheckedAst.hs:21:8-15 })
                     []
                     (EpaComments
                      []))
@@ -1777,7 +1777,7 @@
                     (NoExtField)
                     (L
                      (EpAnn
-                      (EpaSpan { DumpTypecheckedAst.hs:20:8-15 })
+                      (EpaSpan { DumpTypecheckedAst.hs:21:8-15 })
                       (NameAnnTrailing
                        [])
                       (EpaComments
@@ -1785,7 +1785,7 @@
                      {Var: putStrLn})))
                   (L
                    (EpAnn
-                    (EpaSpan { DumpTypecheckedAst.hs:20:17-23 })
+                    (EpaSpan { DumpTypecheckedAst.hs:21:17-23 })
                     []
                     (EpaComments
                      []))

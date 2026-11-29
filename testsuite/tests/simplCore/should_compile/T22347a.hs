@@ -1,6 +1,12 @@
 {-# OPTIONS_GHC -Wno-x-partial #-}
 module M where
 
+import Data.List (head)
+import Data.Function (flip, ($))
+import Control.Monad (mapM_)
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+
 import Control.Monad.ST
 import Data.Array.ST
 import Data.Array.Unboxed

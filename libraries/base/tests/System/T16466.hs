@@ -1,3 +1,5 @@
+import Data.Functor (Functor((<$)))
+import System.IO (IO)
 import System.Environment
 
 -- Make sure that getExecutablePath works on Windows. See #16466.

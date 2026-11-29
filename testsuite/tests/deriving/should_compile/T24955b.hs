@@ -3,6 +3,8 @@
 
 module T24955b () where
 
+import Data.Int (Int)
+
 class C a b | b -> a
 
 instance C Int Int

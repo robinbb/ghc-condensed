@@ -1,5 +1,7 @@
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 type AnnExpr a = (a,Expr a)
 
 data Expr a = Var [Char]

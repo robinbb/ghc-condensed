@@ -1,6 +1,13 @@
 
 module Main (main) where
 
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(True))
+import Data.Char (Char)
+import Data.Function (id, ($))
+import Data.Int (Int)
+import System.IO (IO, print)
+
 main :: IO ()
 main = do print $ f True
           print $ g 3

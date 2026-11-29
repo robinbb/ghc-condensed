@@ -2,6 +2,12 @@
 --
 module Main(main) where
 
+import Data.Int (Int)
+import Text.Read (ReadS)
+import Text.Show (Show(show))
+import System.IO (print)
+import Prelude (Integer, Integral(div))
+
 import Numeric
 import Data.Char
 

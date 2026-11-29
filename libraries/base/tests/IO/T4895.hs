@@ -1,4 +1,5 @@
 module Main where
+import Data.Function (($))
 import Foreign.Marshal.Alloc
 import System.IO
 

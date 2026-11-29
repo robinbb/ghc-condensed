@@ -1,5 +1,9 @@
 module OpaqueNoRebox3 where
 
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+import Prelude (Num((+)), error, seq)
+
 f :: Int -> Int
 f x = x `seq` (x + 1)
 {-# OPAQUE f #-}

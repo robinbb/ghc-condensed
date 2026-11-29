@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module Bug where
 
+import Prelude (undefined, type (~))
+
 type family F a
 
 g :: forall a. a

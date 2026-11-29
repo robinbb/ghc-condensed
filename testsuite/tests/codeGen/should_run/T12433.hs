@@ -1,3 +1,6 @@
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import System.IO (IO, print)
 f :: Int -> IO ()
 f p = case p of
   0 -> return ()

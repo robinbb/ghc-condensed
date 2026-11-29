@@ -1,5 +1,16 @@
 module Data.Map.Internal.Debug where
 
+import Data.List (concat, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), otherwise, (&&), (||))
+import Data.Function (const, id, (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>)))
+import Data.String (String)
+import Text.Show (Show(show), ShowS, showString)
+import Prelude (Num((*), (+)))
+
 import Data.Map.Internal (Map (..), size, delta)
 import Control.Monad (guard)
 

@@ -1,5 +1,10 @@
 module Holes where
 
+import Data.List ((++))
+import Data.Char (Char)
+import Data.Function (const)
+import Data.Int (Int)
+
 f = _
 
 g :: Int -> Char

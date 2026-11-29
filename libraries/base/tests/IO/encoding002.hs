@@ -1,3 +1,9 @@
+import Data.List (head, (++))
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (fromIntegral)
 import Control.Monad
 
 import System.IO

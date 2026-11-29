@@ -1,5 +1,8 @@
 module Main where
 
+import Control.Monad (Monad(return, (>>)))
+import System.IO (print)
+
 import Language.Haskell.TH
 
 -- The recover successfully find that 'ola' is not in scope

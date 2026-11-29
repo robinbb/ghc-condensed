@@ -1,6 +1,13 @@
 {-# LANGUAGE GHC2021, UnboxedTuples #-}
 module Main (main) where
 
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import System.IO (IO, putStrLn)
+import Prelude (Num((-)), error)
+
 newtype Tricky = TrickyCon { unTrickyCon :: (# #) -> Tricky }
 
 main :: IO ()

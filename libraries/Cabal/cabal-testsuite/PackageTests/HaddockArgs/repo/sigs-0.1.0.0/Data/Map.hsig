@@ -1,4 +1,5 @@
 {-# LANGUAGE RoleAnnotations #-}
+import Prelude  -- prelude-imports: no dump; list the names by hand
 signature Data.Map where
 type role Map nominal representational
 data Map k a

@@ -1,4 +1,4 @@
-TH_genEx.hs:13:2-31: Splicing declarations
+TH_genEx.hs:15:2-31: Splicing declarations
     genAny (reify ''MyInterface)
   ======>
     data AnyMyInterface1111

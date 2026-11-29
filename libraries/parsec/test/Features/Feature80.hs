@@ -1,5 +1,15 @@
 module Features.Feature80 ( main ) where
 
+import Data.Either (Either(Left, Right))
+import Data.Char (Char)
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mconcat, mempty))
+import Prelude (error)
+
 import           Control.Applicative            (pure)
 import           Control.Monad.Identity
 import           Data.List.NonEmpty

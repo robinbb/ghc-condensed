@@ -4,6 +4,9 @@
 -- grepping for occurrences of the 'Applicative' dictionary.
 module RWST where
 
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+
 import Data.Functor.Identity
 import Control.Applicative
 import Control.Monad

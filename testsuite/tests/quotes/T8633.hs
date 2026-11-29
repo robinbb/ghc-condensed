@@ -1,4 +1,7 @@
 module Main where
+import Control.Monad (Monad(return))
+import System.IO (IO)
+import Prelude (error)
 import Language.Haskell.TH.Syntax
 
 t1 = case mkName "^.." of

@@ -4,6 +4,8 @@
 
 module T26457 where
 
+import Prelude (undefined)
+
 import Data.Kind
 import Data.Proxy
 

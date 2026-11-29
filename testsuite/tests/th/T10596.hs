@@ -1,5 +1,9 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T10596 where
+import Data.Maybe (Maybe)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
 import Language.Haskell.TH
 import Language.Haskell.TH.Syntax
 import System.IO

@@ -4,6 +4,10 @@
 
 module Main where
 
+import Data.List (take)
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+
 main = putStrLn (show output)
   where
     output = [ x 

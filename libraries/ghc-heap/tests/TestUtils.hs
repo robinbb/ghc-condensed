@@ -10,6 +10,16 @@ module TestUtils
   )
 where
 
+import Data.List (last, (++))
+import Data.Bool (otherwise)
+import Control.Monad (Monad)
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (error)
+
 import Control.Monad.IO.Class
 import Data.Array.Byte
 import Data.Foldable

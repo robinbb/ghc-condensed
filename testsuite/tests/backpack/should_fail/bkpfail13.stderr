@@ -7,7 +7,7 @@
 [3 of 3] Processing r
   [1 of 3] Compiling H[sig]           ( r/H.hsig, nothing )
   [2 of 3] Instantiating p
-bkpfail13.bkp:8:9: error: [GHC-11890]
+bkpfail13.bkp:10:9: error: [GHC-11890]
     • Identifier ‘f’ has conflicting definitions in the module
       and its hsig file.
       Main module: f :: GHC.Internal.Types.Bool

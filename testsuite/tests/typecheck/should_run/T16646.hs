@@ -3,6 +3,13 @@
 {-# LANGUAGE TypeFamilies #-}
 module Main where
 
+import Data.Bool (Bool(False, True))
+import Data.Function (const, ($))
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (IO, print)
+import Prelude (Integer, Num((+)))
+
 import Data.Kind (Type)
 import Data.Proxy (Proxy(..))
 import GHC.Exts (Any, withDict)

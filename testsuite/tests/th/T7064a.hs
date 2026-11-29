@@ -2,6 +2,13 @@
 
 module T7064a (decls, hsToTh) where
 
+import Data.Function (id, (.))
+import Control.Monad (mapM)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (fromIntegral)
+
 import Language.Haskell.TH
 
 decls = [d|

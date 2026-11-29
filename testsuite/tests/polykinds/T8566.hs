@@ -5,6 +5,8 @@
 
 module T8566 where
 
+import Prelude (undefined)
+
 import Data.Kind (Type)
 
 data U (s :: Type) = forall v. AA v [U s]

@@ -85,6 +85,31 @@ def pristine(base, files, mirror)
   end
 end
 
+# The text without its import statements (an `import` line and the indented
+# lines that continue it) and blank lines, for comparing a module with the
+# fetch's rewritten copy of it. An `#else` branch holding imports alone is
+# the import tool's too: it completes a Prelude import under a conditional.
+def without_imports(text)
+  out = []
+  skipping = false
+  # line endings are compared as the compiler reads them
+  text = text.delete("\r")
+  text.each_line do |l|
+    # a bird-track literate line counts with its track removed
+    l = l.sub(/\A>\s?/, '') if l.start_with?('>')
+    if l.match?(/\A\s*import\s/)
+      skipping = true
+    elsif skipping && l.match?(/\A\s+\S/)
+      next
+    else
+      skipping = false
+      out << l unless l.strip.empty?
+    end
+  end
+  out.each_cons(2).reject { |a, b| a.match?(/\A\s*#\s*else\s*\z/) && b.match?(/\A\s*#\s*endif\b/) }
+     .map(&:first).push(out.last).compact.join
+end
+
 def audit(patch, scratch)
   base = File.basename(patch, '.patch')
   files = File.readlines(patch).grep(%r{^\+\+\+ b/}).map { |l| l.sub('+++ b/', '').strip }.uniq
@@ -98,12 +123,23 @@ def audit(patch, scratch)
   return [base, src, stripped, 'FAILS', '-', out.lines.first.to_s.strip] unless st.success?
 
   system('git', 'apply', patch, chdir: mirror) or abort "audit-patches: cannot apply #{patch}"
-  same = files.count { |f| FileUtils.identical?(File.join(mirror, f), File.join(REPO, f)) }
+  # add.rb --fetch gives every module listed Prelude imports after the
+  # patches, so a working copy that differs from the patched pristine by
+  # import lines alone is what a fresh fetch produces (counted as +Ni).
+  same = 0
+  imports_only = 0
+  files.each do |f|
+    a = File.join(mirror, f)
+    b = File.join(REPO, f)
+    if FileUtils.identical?(a, b) then same += 1
+    elsif without_imports(File.binread(a)) == without_imports(File.binread(b)) then imports_only += 1
+    end
+  end
   back = files.select { |f| t = File.binread(File.join(mirror, f)); Strip.text(t) != t }
   note = []
   note << "puts back a stripped name: #{back.map { |f| File.basename(f) }.join(' ')}" unless back.empty?
-  note << 'differs from the working copy' if same < files.size
-  [base, src, stripped, 'applies', "#{same}/#{files.size}", note.join('; ')]
+  note << 'differs from the working copy' if same + imports_only < files.size
+  [base, src, stripped, 'applies', "#{same}/#{files.size}#{imports_only.positive? ? "+#{imports_only}i" : ''}", note.join('; ')]
 end
 
 patches = Dir.glob(File.join(ROOT, 'patches', '*.patch')).sort

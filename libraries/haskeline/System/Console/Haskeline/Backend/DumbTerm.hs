@@ -1,5 +1,17 @@
 module System.Console.Haskeline.Backend.DumbTerm where
 
+import Data.List (replicate, (++))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), otherwise, (||))
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor)
+import Control.Monad (Monad(return), mapM_)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Num((+), (-)))
+
 import System.Console.Haskeline.Backend.Posix
 import System.Console.Haskeline.Backend.WCWidth
 import System.Console.Haskeline.Term

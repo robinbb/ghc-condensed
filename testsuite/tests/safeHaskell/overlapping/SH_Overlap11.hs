@@ -7,6 +7,9 @@
 -- Testing that we are given correct reason.
 module SH_Overlap11 where
 
+import Data.Int (Int)
+import Data.String (String)
+
 import SH_Overlap11_A
 
 instance

@@ -1,5 +1,5 @@
 
-T15796.hs:6:3: error: [GHC-17440]
+T15796.hs:8:3: error: [GHC-17440]
     • A newtype constructor must not have a context in its type
       MkN :: forall a. Show a => a -> N a
     • In the definition of data constructor ‘MkN’

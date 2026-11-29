@@ -1,3 +1,7 @@
+import Data.List (length, take)
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (IO, print, putStrLn)
 import Debug.Trace
 
 main :: IO ()

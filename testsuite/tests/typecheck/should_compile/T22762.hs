@@ -3,6 +3,8 @@
 {-# LANGUAGE UndecidableInstances #-}
 module Bug where
 
+import Data.Bool (Bool)
+
 import Data.Kind
 
 type Const :: a -> b -> a

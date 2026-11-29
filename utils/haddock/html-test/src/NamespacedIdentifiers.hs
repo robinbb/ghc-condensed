@@ -1,6 +1,8 @@
 {-# LANGUAGE Haskell2010 #-}
 module NamespacedIdentifiers where
 
+import Prelude
+
 -- | A link to:
 --
 --   * the type t'Bar'

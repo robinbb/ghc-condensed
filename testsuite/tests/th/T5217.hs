@@ -1,6 +1,8 @@
 {-# LANGUAGE GADTs #-}
 
 module T5217 where
+import Data.Char (Char)
+import Data.Int (Int)
 import Language.Haskell.TH
 
 $([d| data T a b where { T1 :: Int -> T Int Char

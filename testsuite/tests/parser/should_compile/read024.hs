@@ -2,6 +2,8 @@
 {-# OPTIONS_GHC -Wno-x-partial #-}
 module ShouldCompile where
 
+import Data.List (head)
+
 as :: [as]
 as = [head as]
 

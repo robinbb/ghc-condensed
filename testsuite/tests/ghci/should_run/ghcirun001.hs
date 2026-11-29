@@ -1,5 +1,12 @@
 module Main where
 
+import Data.List ((++))
+import Data.Bool (otherwise, (&&))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import System.IO (print)
+import Prelude (error)
+
 -- This test used to fail in GHC 5.04.2.  See rev. 1.22 of
 -- libraries/base/GHC/Base.lhs for the fix.
 

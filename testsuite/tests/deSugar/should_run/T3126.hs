@@ -1,6 +1,13 @@
 {-# LANGUAGE ViewPatterns #-}
 {-# LANGUAGE OverloadedStrings #-}
 module Main where
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (print)
+import Prelude (Num(fromInteger), error)
 import Data.String
 
 -- {{{ Num literals

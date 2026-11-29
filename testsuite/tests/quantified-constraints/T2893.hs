@@ -4,6 +4,9 @@
 
 module T2893 where
 
+import Data.Bool (Bool, (&&))
+import Data.Eq (Eq((==)))
+
 f :: forall b c. (Eq b, forall a. Eq a => Eq (c a)) => c b -> Bool
 {-# NOINLINE f #-}
 f x = x==x

@@ -15,6 +15,14 @@
   #-}
 module XMLGenerator where
 
+import Data.Function (($))
+import Data.Functor (Functor)
+import Control.Monad (Monad)
+import Control.Applicative (Applicative)
+import Data.String (String)
+import System.IO (IO)
+import Prelude (type (~))
+
 newtype XMLGenT m a = XMLGenT (m a)
    deriving (Functor, Applicative, Monad)
 

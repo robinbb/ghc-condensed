@@ -2,6 +2,11 @@
 {-# LANGUAGE TypeFamilies #-}
 module T12646 where
 
+import Data.Char (Char)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+
 import Language.Haskell.TH hiding (Type)
 import System.IO
 import Data.Kind (Type)

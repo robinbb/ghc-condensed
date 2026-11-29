@@ -3,6 +3,8 @@
 
 module LinearLet where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Types
 
 -- See Note [Non-variable pattern bindings aren't linear] in GHC.Tc.Gen.Bind

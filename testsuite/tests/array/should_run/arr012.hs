@@ -3,6 +3,12 @@
 --
 module Main(main) where
 
+import Data.List (zip)
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad((>>)))
+import System.IO (print)
+import Prelude (Num((+)))
+
 import Data.Array
 import Data.Char
 

@@ -1,6 +1,8 @@
 {-# LANGUAGE BangPatterns, MagicHash #-}
 module T12076sat where
 
+import Data.Function (id)
+
 -- This test demonstrates that we need to saturate
 -- primops even when they don't occur in function position.
 

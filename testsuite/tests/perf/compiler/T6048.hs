@@ -1,5 +1,8 @@
 module T6048 where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.String (String)
+
 import Control.Applicative
 
 data X = X

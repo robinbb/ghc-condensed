@@ -1,5 +1,7 @@
 module T14333 where
 
+import Data.Int (Int)
+
 import Data.Coerce
 
 bad :: Coercible (a b) (c d) => c d -> a b

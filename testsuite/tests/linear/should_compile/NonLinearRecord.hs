@@ -1,6 +1,11 @@
 {-# LANGUAGE LinearTypes #-}
 module NonLinearRecord where
 
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Int (Int)
+import Data.String (String)
+
 import GHC.Exts (Multiplicity(..))
 
 data C (m :: Multiplicity) = C { linC %1 :: Int, urC %Many :: Char, varC %m :: String, noC :: Bool }

@@ -1,3 +1,14 @@
+import Data.List (concat, length, map, maximum, null, splitAt, tail, (++),
+                  (!!))
+import Data.Bool (otherwise, (&&), (||))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>), (>=)))
+import Data.Enum (Enum(succ))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO, print, putStrLn)
+import Prelude (Integral(div), Num((+), (-)), subtract)
 import Data.Maybe
 import Data.List (intersperse)
 

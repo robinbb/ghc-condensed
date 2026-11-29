@@ -1,5 +1,9 @@
 {-# LANGUAGE MagicHash #-}
 
+import Data.List ((++))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Text.Show (Show(show))
 import GHC.Exts
 import Debug.Trace
 import Control.Exception

@@ -2,6 +2,8 @@
 
 module T14325 where
 
+import Prelude (type (~))
+
 class (a~b) => C a b
 
 foo :: C a b => a -> b

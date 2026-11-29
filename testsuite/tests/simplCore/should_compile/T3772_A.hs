@@ -2,6 +2,10 @@
 
 module T3772_A where
 
+import Data.List (foldr, replicate)
+import Data.Int (Int)
+import Prelude (Double, fromIntegral, seq)
+
 class DeepSeq a => C a where
 -- class C a where
   gen :: Int -> a

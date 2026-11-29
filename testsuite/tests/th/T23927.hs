@@ -1,5 +1,9 @@
 {-# LANGUAGE GADTs, TemplateHaskell, TypeFamilies #-}
 
+import Data.Function ((.))
+import Control.Monad (Monad((>>=)))
+import Data.Int (Int)
+import System.IO (putStrLn)
 import Language.Haskell.TH (runQ)
 import Language.Haskell.TH.Ppr (pprint)
 

@@ -1,5 +1,9 @@
 module T5327 where
 
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 newtype Size = Size Int
 
 {-# INLINABLE val2 #-}

@@ -1,6 +1,10 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Main where
 
+import Data.Either (Either)
+import Data.Function (($))
+import System.IO (IO, print)
+
 import Language.Haskell.TH
 
 eitherName, fooName, moduleFooName :: Name

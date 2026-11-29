@@ -1,5 +1,6 @@
 {-# LANGUAGE MagicHash #-}
 module Main where
+import System.IO (putStrLn)
 import T8103_A
 import GHC.Exts (isTrue#, (==##))
 

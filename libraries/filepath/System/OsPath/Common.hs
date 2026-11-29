@@ -108,6 +108,8 @@ module System.OsPath
 where
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 #ifdef WINDOWS
 import System.OsPath.Types
 import System.OsString.Windows as PS

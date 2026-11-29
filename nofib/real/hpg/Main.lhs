@@ -14,6 +14,13 @@ This module gathers the others together to generate and print the program.
 >     main
 >     ) where
 
+> import Data.List (head, map, span, tail, unlines, (++))
+> import Data.Function (id, ($), (.))
+> import Data.Eq (Eq((/=), (==)))
+> import Data.Int (Int)
+> import Data.String (String)
+> import Text.Read (Read, ReadS, reads)
+> import Text.Show (Show(show), showString, shows)
 > import Config
 > import Types
 > import Env

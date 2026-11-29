@@ -2,6 +2,8 @@
 
 module T18036 where
 
+import Data.Monoid (Monoid)
+
 class Fold f where
     fold :: Monoid m => f m -> m
 

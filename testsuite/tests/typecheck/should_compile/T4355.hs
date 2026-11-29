@@ -5,6 +5,13 @@
 module T4355 where
 
 
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (IO)
+
 import Data.Kind (Type)
 import Control.Arrow
 import Control.Monad.Trans      -- From mtl

@@ -1,5 +1,8 @@
+import Data.Function (($))
+import Data.Ord (Ord((>)))
+import System.IO (IO, print)
+import Prelude (Integral(toInteger))
 import GHC.Float
-
 {-# OPAQUE noinline #-}
 noinline :: a -> a
 noinline x = x

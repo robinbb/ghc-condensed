@@ -5,6 +5,12 @@ module TestGenerators (
         emptyDocListGen
     ) where
 
+import Data.List (length, map, repeat, take)
+import Data.Function (const, flip, ($), (.))
+import Data.Ord (Ord((<=)))
+import Data.Enum (Enum(pred))
+import Prelude (Integral(div), Num((-)))
+
 import PrettyTestVersion
 import TestStructures
 

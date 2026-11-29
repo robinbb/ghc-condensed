@@ -5,6 +5,7 @@
 -- This should probably be changed.
 
 module NoLayout where {
+  import Prelude (Int, undefined);
   -- | the function 'g'
   ;
   g :: Int;

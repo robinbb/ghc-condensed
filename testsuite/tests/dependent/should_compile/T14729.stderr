@@ -11,6 +11,6 @@ TYPE CONSTRUCTORS
 COERCION AXIOMS
   axiom T14729.D:R:FInt :: F Int = Bool
 FAMILY INSTANCES
-  type instance F Int = Bool -- Defined at T14729.hs:10:15
+  type instance F Int = Bool -- Defined at T14729.hs:14:15
 Dependent modules: []
 Dependent packages: [base-4.23.0.0]

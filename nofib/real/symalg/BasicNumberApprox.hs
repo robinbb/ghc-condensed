@@ -1,6 +1,15 @@
 module BasicNumberApprox (equ, lt, gt, lte, gte, ne, rabs, rsignum,
                           rtoRational, basicNumber2str) where
 
+import Data.List (length, (++))
+import Data.Bool (Bool(False, True), not)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>)))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integer, Integral(toInteger),
+                Num(abs, fromInteger, signum, (*), (+), (-)), (^))
+
 import RealM
 import BasicNumber
 import Data.Ratio

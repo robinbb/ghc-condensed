@@ -2,6 +2,7 @@
 {-# OPTIONS_GHC -O #-}
 unit p where
     signature A where
+        import Prelude
         class C a where
             f :: a -> a
         class D a where
@@ -11,6 +12,7 @@ unit p where
             h :: a -> String
             default h :: Show a => a -> String
     module B where
+        import Prelude
         class X a where
             i :: String -> a
             default i :: Read a => String -> a
@@ -18,6 +20,7 @@ unit p where
         instance X Int where
 unit i where
     module A where
+        import Prelude
         class C a where
             f :: a -> a
             f x = x

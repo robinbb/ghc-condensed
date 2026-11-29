@@ -62,6 +62,11 @@ module System.Posix.IO.PosixString (
 
   ) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import System.IO (IO)
+
 import System.Posix.Types
 import System.Posix.IO.Common
 import System.Posix.IO.ByteString ( fdRead, fdWrite )

@@ -4,6 +4,17 @@
 -- |This is the module header
 module DocInHiFilesTH where
 
+import Data.List (map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Control.Monad (Monad((>>)), (=<<))
+import Control.Applicative (Applicative(pure))
+import Data.Traversable (Traversable(sequenceA))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Double)
+
 import Language.Haskell.TH
 import Language.Haskell.TH.Syntax
 import DocsInHiFileTHExternal

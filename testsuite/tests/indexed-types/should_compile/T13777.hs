@@ -1,6 +1,8 @@
 {-# LANGUAGE GADTs #-}
 module T13777 where
 
+import Data.Maybe (Maybe)
+
 import Data.Kind
 import Data.Proxy
 

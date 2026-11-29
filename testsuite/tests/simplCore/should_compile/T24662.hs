@@ -2,6 +2,9 @@
 
 module T24662 where
 
+import Data.Bool (otherwise)
+import Data.Ord (Ord((>)))
+
 import GHC.Exts
 
 f1 :: a -> Int# -> Int -> Int

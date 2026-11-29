@@ -2,7 +2,6 @@
 {-# LANGUAGE TypeFamilies        #-}
 {-# LANGUAGE GADTs               #-}
 {-# LANGUAGE StandaloneDeriving  #-}
-{-# LANGUAGE NoImplicitPrelude   #-}
 
 -----------------------------------------------------------------------------
 -- |

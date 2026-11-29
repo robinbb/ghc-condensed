@@ -1,6 +1,10 @@
 {-# LANGUAGE TypeFamilies #-}
 module T4935 where
 
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Prelude (type (~))
+
 import Control.Applicative
 
 data TFalse

@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 -- https://github.com/haskell/cabal/issues/1919
 main = setupAndCabalTest $

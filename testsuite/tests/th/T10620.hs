@@ -1,6 +1,11 @@
 {-# LANGUAGE MagicHash, TemplateHaskell #-}
 module Main where
 
+import Data.Function ((.))
+import Control.Monad (Monad((>>=)))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+
 import Language.Haskell.TH
 
 main :: IO ()

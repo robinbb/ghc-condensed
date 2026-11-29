@@ -3,6 +3,9 @@
 
 module T2714 where
 
+import Data.Functor (Functor)
+import Prelude (error)
+
 f :: ((a -> b) -> b) -> (forall c. c -> a)
 f x = ffmap x
 

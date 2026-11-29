@@ -2,6 +2,8 @@
 
 module T6161 where
 
+import Prelude (Float, Num((+)))
+
 data family Fam  a
 
 data instance Fam Float = FamFloat Float

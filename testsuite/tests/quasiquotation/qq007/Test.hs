@@ -1,6 +1,8 @@
 {-# LANGUAGE QuasiQuotes #-}
 module Test where
 
+import Prelude (Num((*)))
+
 import QQ
 
 f :: [pq| foo |]    -- Expands to Int -> Int

@@ -1,5 +1,7 @@
 -- !!! Testing RW handles
 
+import Data.Maybe (Maybe(Nothing))
+import Data.Bool (Bool(True))
 import System.IO
 import System.IO.Error
 import System.Directory (removeFile, doesFileExist)

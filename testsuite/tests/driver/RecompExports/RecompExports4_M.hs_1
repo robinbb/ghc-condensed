@@ -1,4 +1,5 @@
 module RecompExports4_M where
+import Prelude
 
 class C a where
   meth :: a -> String

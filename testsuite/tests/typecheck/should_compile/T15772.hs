@@ -1,6 +1,9 @@
 {-# LANGUAGE TypeFamilies, TypeOperators, UndecidableInstances #-}
 module T15772 where
 
+import Data.Bool (Bool(True))
+import Prelude (undefined, type (~))
+
 import Data.Kind
 
 data NP (f :: Type -> Type) (xs :: [Type])

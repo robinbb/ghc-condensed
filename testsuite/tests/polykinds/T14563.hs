@@ -1,5 +1,6 @@
 {-# OPTIONS_GHC -fprint-explicit-runtime-reps #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import GHC.Types (TYPE)
 import Data.Kind
 

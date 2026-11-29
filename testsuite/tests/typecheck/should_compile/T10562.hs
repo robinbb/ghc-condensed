@@ -1,6 +1,10 @@
 {-# LANGUAGE GADTs, TypeFamilies #-}
 module T10562 where
 
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare))
+import Prelude (error)
+
 type family Flip a
 
 data QueryRep qtyp a where

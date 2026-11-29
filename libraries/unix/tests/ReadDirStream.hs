@@ -3,6 +3,13 @@ module ReadDirStream
   , nonEmptyDirStream
   ) where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import System.IO (FilePath, IO)
+
 import System.Posix.Files
 import System.Posix.Directory
 import System.Posix.IO

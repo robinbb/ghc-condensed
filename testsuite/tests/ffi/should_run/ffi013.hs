@@ -1,3 +1,8 @@
+import Data.List (head, length)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import System.IO (IO, print)
+import Prelude (Num((-)), fromIntegral)
 import Foreign
 import Foreign.C.Types
 

@@ -87,6 +87,16 @@ Desired enhancements:
 
 module Main where
 
+import Data.List (all, break, dropWhile, length, lines, repeat, take, (++))
+import Data.Bool ((||))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>)))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO, appendFile, print, putStr, readFile, writeFile)
+import Prelude (Num((+), (-)))
+
 import Control.Exception (catch, IOException)
 import Control.Monad (replicateM_)
 import System.Environment (getArgs)

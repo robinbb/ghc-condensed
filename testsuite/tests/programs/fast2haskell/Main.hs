@@ -1,5 +1,6 @@
 module Main (main) -- TEST
 where {
+import Prelude;
 import Fast2haskell;
 import Data.Complex;--1.3
 import Data.Array;--1.3

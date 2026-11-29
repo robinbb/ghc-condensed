@@ -5,6 +5,8 @@
 
 module T19535 where
 
+import Data.Char (Char)
+
 import GHC.TypeNats (natVal)
 import GHC.TypeLits hiding (natVal)
 import Data.Type.Equality

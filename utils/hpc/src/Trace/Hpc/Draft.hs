@@ -7,6 +7,22 @@
 
 module Trace.Hpc.Draft (draftPlugin) where
 
+import Data.List (concatMap, elem, lines, map, replicate, span, unlines,
+                  zip, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Right))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True))
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return), sequence)
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn, writeFile)
+import Prelude (Num((+)), error)
+
 import qualified Data.Map as Map
 import qualified Data.Set as Set
 import Data.Tree

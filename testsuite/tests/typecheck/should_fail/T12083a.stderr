@@ -1,4 +1,4 @@
-T12083a.hs:12:26: error: [GHC-25709]
+T12083a.hs:14:26: error: [GHC-25709]
     • Data constructor ‘ExistentiallyLost’ has existential type variables, a context, or a specialised result type
         ExistentiallyLost :: forall u. TC u => u -> ExistentiallyLost
     • In the definition of data constructor ‘ExistentiallyLost’
@@ -6,7 +6,7 @@ T12083a.hs:12:26: error: [GHC-25709]
     Suggested fix:
       Enable any of the following extensions: ‘ExistentialQuantification’ or ‘GADTs’
 
-T12083a.hs:17:5: error: [GHC-27958]
+T12083a.hs:19:5: error: [GHC-27958]
     • Could not deduce ‘ATF2 (p0, p1) ~ p1’
         arising from a superclass required to satisfy ‘TC (p0, p1)’,
         arising from a type ambiguity check for
@@ -14,7 +14,7 @@ T12083a.hs:17:5: error: [GHC-27958]
       from the context: TC u
         bound by the type signature for:
                    uie_handlers :: forall u. TC u => ADT Int
-        at T12083a.hs:17:5-28
+        at T12083a.hs:19:5-28
       The type variables ‘p0’, ‘p1’ are ambiguous
     • In the ambiguity check for ‘uie_handlers’
       To defer the ambiguity check to use sites, enable AllowAmbiguousTypes

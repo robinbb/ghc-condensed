@@ -1,5 +1,12 @@
 module Main where
 
+import Data.List (cycle, map, null, splitAt, take, (++))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=)))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (error, fromIntegral)
+
 import System.Posix
 import Control.Monad
 import Foreign hiding (void)

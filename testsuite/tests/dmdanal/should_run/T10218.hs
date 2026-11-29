@@ -2,6 +2,12 @@
 
 module Main where
 
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Num((*), (+)))
+
 {-# NOINLINE foo #-}
 foo :: Bool -> Int -> Int -> Int
 foo True  _ x = 1

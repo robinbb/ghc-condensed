@@ -3,6 +3,9 @@
 {-# LANGUAGE DefaultSignatures #-}
 module T12220 where
 
+import Data.Int (Int)
+import Prelude (Num((*)))
+
 -- | Type a is only used for
 -- type application.
 class ToUse a where

@@ -8,6 +8,13 @@
 
 module Min_degree (min_degree) where
 
+import Data.List (elem, filter, foldl1, head, length, map, tail, (++))
+import Data.Bool (Bool(False, True), otherwise, (||))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Prelude (Num((-)))
+
 import Defs
 import S_Array	-- not needed w/ proper module handling
 import Norm	-- ditto

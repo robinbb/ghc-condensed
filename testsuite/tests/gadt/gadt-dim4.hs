@@ -2,6 +2,8 @@
 
 module ShouldSucceed1 where 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data T1 a where 
   C :: (T2 b) -> b -> T1 Int 
   D :: Bool -> T1 Bool 

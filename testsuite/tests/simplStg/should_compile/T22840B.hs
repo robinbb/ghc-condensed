@@ -2,6 +2,9 @@
 
 module T22840B where
 
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(True))
+
 import T22840A
 
 theT :: T

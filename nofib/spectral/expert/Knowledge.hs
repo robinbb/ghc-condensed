@@ -8,6 +8,12 @@ into a table of definitions and for accessing the table.
 ------------------------------------------------------------------------------}
 
 module Knowledge where
+import Data.List (concat, dropWhile, elem, head, tail, takeWhile, words,
+                  (++))
+import Data.Bool (otherwise, (&&))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<=)))
+import Data.String (String)
 import Result
 import Table
 import Data.List(nub)--1.3

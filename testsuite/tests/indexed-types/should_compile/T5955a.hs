@@ -3,6 +3,9 @@
 module T5955a where
 
 
+import Data.Eq (Eq)
+import Data.Int (Int)
+
 class (Eq (Multi a)) => MultiPrim a where
     data Multi a
 

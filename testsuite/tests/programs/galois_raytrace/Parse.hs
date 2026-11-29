@@ -5,6 +5,19 @@
 
 module Parse where
 
+import Data.List (lookup, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), (&&), (||))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (IO, print)
+import Prelude (error)
+
 import Data.Char
 import Text.ParserCombinators.Parsec hiding (token)
 

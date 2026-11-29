@@ -2,6 +2,9 @@
 
 module T9738 where
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+
 import System.IO
 import Language.Haskell.TH
 

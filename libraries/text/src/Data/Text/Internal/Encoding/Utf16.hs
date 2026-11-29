@@ -25,6 +25,9 @@ module Data.Text.Internal.Encoding.Utf16
     , validate2
     ) where
 
+import Data.Bool ((&&), (||))
+import Data.Ord (Ord((<), (<=), (>), (>=)))
+
 import GHC.Exts
 import GHC.Word (Word16(..))
 

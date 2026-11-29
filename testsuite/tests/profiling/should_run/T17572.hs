@@ -1,5 +1,8 @@
 {-# LANGUAGE UnboxedTuples, MagicHash, BlockArguments #-}
 
+import Data.List (length)
+import Control.Monad (mapM)
+import System.IO (print)
 import GHC.Exts
 import GHC.Types
 

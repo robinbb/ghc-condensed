@@ -7,8 +7,8 @@ While handling ghc-internal:GHC.Internal.Exception.ErrorCall:
   | outer failure
   |
   | HasCallStack backtrace:
-  |   throwIO, called at T26759.hs:6:21 in main:Main
+  |   throwIO, called at T26759.hs:7:21 in main:Main
 
 HasCallStack backtrace:
-  throwIO, called at T26759.hs:7:22 in main:Main
+  throwIO, called at T26759.hs:8:22 in main:Main
 

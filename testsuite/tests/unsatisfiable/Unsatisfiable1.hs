@@ -1,6 +1,8 @@
 
 module Unsatisfiable1 where
 
+import Data.Char (Char)
+
 import GHC.TypeError ( Unsatisfiable, unsatisfiable, ErrorMessage(Text) )
 
 type Msg = Text "Cannot call 'uncallable'."

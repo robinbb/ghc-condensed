@@ -1,5 +1,11 @@
 module Main where
 
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>)), (=<<))
+import Data.Eq (Eq((==)))
+import Prelude ((^))
+
 import Control.Concurrent
 import Control.Exception
 import System.IO

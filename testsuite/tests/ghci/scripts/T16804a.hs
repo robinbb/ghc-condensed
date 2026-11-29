@@ -1,5 +1,10 @@
 module T16804a where
 
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup)
+import Text.Show (Show)
+
 import Data.Monoid
 
 data Test = A | B

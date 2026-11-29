@@ -2,6 +2,13 @@
 
 module Main where
 
+import Data.List ((++))
+import Data.Eq (Eq)
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+import Prelude (Float, Floating(cos, sin),
+                Num(fromInteger, negate, (*), (+)))
+
 instance (Eq a, Eq b) => Eq (a->b)
  
 

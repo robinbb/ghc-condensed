@@ -1,3 +1,3 @@
-T8570.hs:7:18: error: [GHC-53822]
+T8570.hs:9:18: error: [GHC-53822]
     Constructor ‘Image’ does not have field ‘filepath’
 

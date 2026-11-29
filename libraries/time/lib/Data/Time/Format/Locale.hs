@@ -3,6 +3,15 @@
 -- Note: this file derives from old-locale:System.Locale.hs, which is copyright (c) The University of Glasgow 2001
 module Data.Time.Format.Locale where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (Num((*)))
+
 import Data.Time.LocalTime.Internal.TimeZone
 
 data TimeLocale = TimeLocale

@@ -4,6 +4,15 @@
 
 module Main where
 
+import Data.List ((++))
+import Data.Bool (Bool)
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (print)
+import Prelude (Num((*), (+), (-)))
+
 data MInt = Zero | Succ MInt | Pred MInt deriving Show
 
 tn :: Int -> MInt

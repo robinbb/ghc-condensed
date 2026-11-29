@@ -5,6 +5,12 @@
 
 module Main where
 
+import Data.Bool (Bool)
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare), Ordering)
+import System.IO (IO)
+
 import Data.Function
 import Data.Kind
 import GHC.Generics

@@ -2,6 +2,9 @@
 {-# LANGUAGE UndecidableInstances #-}
 module T23329_M where
 
+import Data.Maybe (Maybe)
+import Prelude (undefined)
+
 import Data.Kind (Type)
 import Data.Proxy (Proxy)
 

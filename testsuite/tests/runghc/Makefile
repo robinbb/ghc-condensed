@@ -9,7 +9,7 @@ T7859:
 #In the buggy version, the following command would try and use mtl as a source file to
 #compile.
 T8601:
-	-echo 'main = putStrLn "Hello World!"' | '$(RUNGHC)' -f '$(TEST_HC)' -hide-package --ghc-arg=bytestring
+	-printf 'import Prelude\nmain = putStrLn "Hello World!"\n' | '$(RUNGHC)' -f '$(TEST_HC)' -hide-package --ghc-arg=bytestring
 
 T11247:
 	# Should all work:

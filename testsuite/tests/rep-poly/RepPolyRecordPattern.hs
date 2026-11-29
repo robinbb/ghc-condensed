@@ -2,6 +2,8 @@
 
 module RepPolyRecordPattern where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Exts
 
 newtype X (a :: TYPE rep) = MkX { fld :: a }

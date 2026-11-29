@@ -1,5 +1,5 @@
 
-T21605d.hs:3:9: error: [GHC-37479]
+T21605d.hs:5:9: error: [GHC-37479]
     ‘Prelude.id’ is a term-level binding
      and can not be used at the type level.
     Suggested fix:

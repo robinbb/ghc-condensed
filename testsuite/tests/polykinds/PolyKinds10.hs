@@ -4,6 +4,14 @@
 
 module Main where
 
+import Data.Either (Either(Left, Right))
+import Data.Function ((.))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (print)
+import Prelude (type (~))
+
 import Data.Kind
 
 -- Type-level peano naturals (value-level too, but we don't use those)

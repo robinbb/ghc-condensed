@@ -5,6 +5,8 @@
 
 module ShouldCompile where
 
+    import Prelude  -- prelude-imports: no dump; list the names by hand
+
         -- The for-all hoisting should hoist the
         -- implicit parameter to give
         --      r :: (?param::a) => a

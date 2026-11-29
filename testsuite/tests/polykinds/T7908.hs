@@ -2,6 +2,10 @@
 
 module T7908 where
 
+import Data.Function (($))
+import Data.Int (Int)
+import Prelude (Num((+), (-)))
+
 import Data.Kind (Type)
 
 class Monad' (m :: (k -> Type) -> Type) where

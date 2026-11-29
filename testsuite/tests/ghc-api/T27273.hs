@@ -1,5 +1,12 @@
 module Main where
 
+import Data.List (unlines, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False))
+import Data.Function (($))
+import Data.String (String)
+import System.IO (IO)
+
 -- base
 import Control.Monad
 import Control.Monad.IO.Class (liftIO)
@@ -21,6 +28,7 @@ main :: IO ()
 main = do
     let inputSource = unlines
           [ "module NumLitDesugaring where"
+          , "import Prelude"
           , "f :: Num a => a" -- !!! Succeeds if type signature is f :: Int
           , "f = 1"
           ]

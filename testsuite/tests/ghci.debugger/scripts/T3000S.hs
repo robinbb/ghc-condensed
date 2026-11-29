@@ -1,5 +1,10 @@
 module T3000S (sshow) where
 
+import Data.List ((++))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+
 sshow :: Int -> String
 sshow n =
     let nest  :: Int -> String

@@ -1,6 +1,9 @@
 {-# LANGUAGE MagicHash #-}
 module T18291 where
 
+import Data.Function (($))
+import Data.Int (Int)
+
 import GHC.Magic
 
 hi :: Int

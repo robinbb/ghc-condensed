@@ -1,6 +1,10 @@
 {-# LANGUAGE GADTs, RequiredTypeArguments, PatternSynonyms #-}
 module T27583f where
 
+import Data.Maybe (Maybe)
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 data T a where
   MkT :: forall a -> a -> T a
 

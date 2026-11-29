@@ -5,14 +5,14 @@
 -- data X = A | B
 --     deriving (Show)
 --               ^^^^
-:type-at T16575.hs 4 15 4 19
+:type-at T16575.hs 8 15 8 19
 -- wrongly outputs:
 --  :: Show X
 
 
 -- instance Eq X where
 --          ^^^^
-:type-at T16575.hs 6 10 6 14
+:type-at T16575.hs 10 10 10 14
 -- wrongly outputs:
 -- :: Eq X
 

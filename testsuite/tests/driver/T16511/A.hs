@@ -1,5 +1,7 @@
 module A (mainA) where
 
+import System.IO (IO, putStrLn)
+
 import B
 
 mainA :: IO ()

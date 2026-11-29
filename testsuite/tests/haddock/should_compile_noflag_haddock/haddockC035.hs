@@ -2,6 +2,9 @@
 
 module Hi where
 
+import Data.Int (Int)
+import Data.String (String)
+
 data Hi where
     Hi :: () -- ^ This is a comment on the '()' field of 'Hi'
        -> Int

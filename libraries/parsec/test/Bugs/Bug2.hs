@@ -3,6 +3,11 @@ module Bugs.Bug2
        ( main
        ) where
 
+import Data.Either (Either(Left, Right))
+import Data.Function (($))
+import Data.String (String)
+import Prelude (error)
+
 import Test.Tasty
 import Test.Tasty.HUnit
 

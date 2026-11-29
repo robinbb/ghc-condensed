@@ -1,5 +1,12 @@
 module FrontendPlugin where
 
+import Data.List (map, notElem, null, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), (||))
+import Data.Function (($))
+import Data.String (String)
+import System.IO (print)
+
 import GHC.Plugins
 import qualified GHC
 import GHC              ( Ghc, LoadHowMuch(..) )

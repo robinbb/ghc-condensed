@@ -4,6 +4,10 @@
 
 module T5886a where
 
+import Data.Maybe (Maybe(Nothing))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+
 import Language.Haskell.TH hiding (Type)
 import Data.Kind (Type)
 

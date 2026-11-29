@@ -8,6 +8,9 @@
 
 module Main where
 
+import Control.Monad (Monad(return))
+import System.IO (IO, print)
+
 import GHC.Conc (STM(..), atomically, orElse)
 import GHC.Exts
 import GHC.IO (IO(..))

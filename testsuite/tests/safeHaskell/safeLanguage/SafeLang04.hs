@@ -2,6 +2,15 @@
 -- | Check rules work as normal without Safe
 module Main where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord)
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+
 data T = T1 | T2 | T3 deriving ( Eq, Ord, Show )
 
 lookupx :: Ord key => Show val => [(key,val)] -> key -> Maybe val

@@ -1,6 +1,8 @@
 {-# LANGUAGE FunctionalDependencies #-}
 module Token where
 
+import Prelude (undefined)
+
 class S s t | s -> t
 
 m :: forall s t . S s t => s

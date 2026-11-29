@@ -1,5 +1,13 @@
 -- Tests Data.Bits.FiniteBits(count{Leading,Trailing}Zeros)` -- c.f. T9340.hs
 
+import Data.List (concat, length, (++))
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>=)))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Integral, Num((+), (-)), fromIntegral)
 import Control.Monad
 import Data.Bits
 import Data.Int

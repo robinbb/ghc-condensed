@@ -1,6 +1,8 @@
 -- !!! Testing hSeek
 module Main(main) where
 
+import Prelude (Num((-)))
+
 import System.Directory
 import System.IO
 

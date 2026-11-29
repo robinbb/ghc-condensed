@@ -2,6 +2,9 @@
 
 module ShouldCompile where
 
+import Data.Bool (Bool(False, True))
+import Data.Eq (Eq((==)))
+
 f xs = [ x | x <- xs ]
 
 g xs ys zs = [ (x,y,z) | x <- xs, y <- ys, z <- zs, True ]

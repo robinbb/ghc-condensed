@@ -1,6 +1,9 @@
 {-# LANGUAGE MagicHash, PartialTypeSignatures, TypeFamilies #-}
 module DataToTagSolving where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
+
 import GHC.Exts
 import GHC.Tuple
 import Data.Void (absurd)

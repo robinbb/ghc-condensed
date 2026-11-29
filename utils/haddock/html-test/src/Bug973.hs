@@ -1,6 +1,8 @@
 {-# LANGUAGE Haskell2010 #-}
 module Bug973 where
 
+import Prelude
+
 showRead
   :: forall a b. (Show a, Read b)
   => a -- ^ this gets turned into a string...

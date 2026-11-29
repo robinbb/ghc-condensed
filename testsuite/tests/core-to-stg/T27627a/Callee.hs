@@ -3,6 +3,9 @@
 {-# OPTIONS_GHC -fno-worker-wrapper #-}
 module Callee where
 
+import Data.Eq (Eq)
+import Data.Int (Int)
+
 import Data.Kind (Constraint)
 
 -- Reduces to (TC a), so at runtime a (UC a) dictionary is a (TC a) dictionary.

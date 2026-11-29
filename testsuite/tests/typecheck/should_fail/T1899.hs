@@ -2,6 +2,11 @@
 
 module T1899 where
 
+ import Data.Function (($))
+ import Data.Ord (Ord((<)))
+ import Data.Int (Int)
+ import Prelude (undefined)
+
  data Constraint a = Formula [[Proposition a]]
  data Proposition a = Prop a
                     | Auxiliary [Proposition a]

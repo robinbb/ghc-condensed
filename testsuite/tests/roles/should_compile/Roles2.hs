@@ -1,5 +1,7 @@
 module Roles2 where
 
+import System.IO (IO)
+
 import GHC.Ptr
 
 -- these *must* have certain roles, or things break strangely

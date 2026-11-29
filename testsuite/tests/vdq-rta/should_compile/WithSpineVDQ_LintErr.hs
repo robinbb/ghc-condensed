@@ -2,6 +2,8 @@
 
 module WithSpineVDQ_LintErr (uSSZ) where
 
+import Prelude (type (~))
+
 import Data.Kind
 
 data Peano = Z | S Peano

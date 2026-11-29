@@ -2,6 +2,9 @@
 
 module Main where
 
+import Data.Function (($))
+import System.IO (IO, print)
+
 import Data.Type.Ord
 import GHC.TypeLits
 

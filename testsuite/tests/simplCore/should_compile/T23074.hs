@@ -1,5 +1,8 @@
 module T23074 where
 
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 import Data.Semigroup
 
 -- Test that stimes for SumInt is specialized

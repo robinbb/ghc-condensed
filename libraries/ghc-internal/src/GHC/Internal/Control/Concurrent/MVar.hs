@@ -1,5 +1,5 @@
 {-# LANGUAGE Trustworthy #-}
-{-# LANGUAGE NoImplicitPrelude, UnboxedTuples, MagicHash #-}
+{-# LANGUAGE UnboxedTuples, MagicHash #-}
 
 -----------------------------------------------------------------------------
 -- |

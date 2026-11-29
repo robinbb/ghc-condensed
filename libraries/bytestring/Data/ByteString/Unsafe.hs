@@ -44,6 +44,14 @@ module Data.ByteString.Unsafe (
 
   ) where
 
+import Data.Bool ((&&))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Ord (Ord((<), (<=), (>), (>=)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num((-)), fromIntegral, ($!))
+
 import Data.ByteString.Internal
 
 import Foreign.ForeignPtr       (newForeignPtr_, newForeignPtr, withForeignPtr)

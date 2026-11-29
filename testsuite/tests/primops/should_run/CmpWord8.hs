@@ -3,6 +3,17 @@
 
 module Main where
 
+import Data.List (zip, (++), (!!))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=), (>), (>=)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (error, fromIntegral)
+
 import Data.Word
 import Data.List (findIndex)
 import GHC.Exts

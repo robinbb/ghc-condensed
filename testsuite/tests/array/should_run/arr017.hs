@@ -2,6 +2,11 @@
 
 -- Spectral Norm benchmark
 
+import Data.List (drop, iterate, repeat, sum)
+import Data.Function (($))
+import System.IO (print)
+import Prelude (Floating(sqrt), Fractional((/)), Num((*), (+)),
+                fromIntegral)
 import Data.Array
 import System.Environment (getArgs)
 

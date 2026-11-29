@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module DataFamDeriv where
 
+import Data.Eq (Eq)
+
 data family Foo a
 data Bar = Bar
 data instance Foo Bar

@@ -4,6 +4,8 @@
 
 module T1735_Help.Basics where
 
+import Data.Function ((.))
+
 data Proxy a = Proxy
 
 class Data ctx a where

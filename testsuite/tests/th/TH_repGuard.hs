@@ -2,6 +2,13 @@
 module Main
 where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+
 import Language.Haskell.TH
 import System.IO
 

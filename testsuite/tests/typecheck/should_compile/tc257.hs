@@ -1,6 +1,8 @@
 {-# LANGUAGE ConstraintKinds, UndecidableInstances #-}
 module Ctx where
 
+import Data.Int (Int)
+
 import Data.Kind ( Type, Constraint )
 
 data Proxy (ctxt :: Type -> Constraint) = Proxy

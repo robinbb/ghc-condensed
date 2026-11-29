@@ -1,3 +1,8 @@
+import Data.List (length)
+import Data.Maybe (Maybe(Just))
+import Control.Monad ((=<<))
+import Text.Show (Show(show))
+import System.IO (print)
 import Data.Char
 import GHC.Compact
 import qualified Data.Map as Map

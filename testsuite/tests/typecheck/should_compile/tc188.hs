@@ -4,6 +4,12 @@
 
 module ShouldCompile where
 
+import Data.Either (Either)
+import Data.Bool (Bool)
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Prelude (error)
+
 infix 9 :-+-:
 type (f :-+-: g) t o1 o2 = Either (f t o1 o2) (g t o1 o2)
 

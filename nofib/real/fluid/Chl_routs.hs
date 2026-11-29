@@ -21,6 +21,14 @@
 
 module Chl_routs ( orded_mat ) where
 
+import Data.List (concat, filter, foldl, init, length, map, zip, (++))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), (||))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(min, (<), (<=), (>)))
+import Data.Int (Int)
+import Prelude (Num((*), (+), (-)))
+
 import Defs
 import S_Array	-- not needed w/ proper module handling
 import Norm	-- ditto

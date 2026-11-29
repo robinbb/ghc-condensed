@@ -8,6 +8,8 @@
 
 module ShouldCompile where
 
+import Prelude (error)
+
 import Tc170_Aux
 
 data Bitmap = Bitmap

@@ -1,5 +1,8 @@
 module A(main,a) where
 
+import System.IO (print)
+import Prelude (Num((+)))
+
 import B
 import C(c)
 

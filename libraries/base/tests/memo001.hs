@@ -1,5 +1,10 @@
 module Main(main) where
 
+import Data.List (length, map, (++))
+import Text.Show (Show(show))
+import System.IO (putStr)
+import Prelude (Num((-)))
+
 import Memo1
 
 testMemo = do

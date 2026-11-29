@@ -8,6 +8,16 @@
 
 module Main where
 
+import Data.List (head, last, length, map, null, (++))
+import Data.Function (($), (.))
+import Control.Monad (Monad((>>=)), mapM, (=<<))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Num((+), (-)), error, fromIntegral)
+
 import Data.Functor
 import Debug.Trace
 import GHC.Exts

@@ -1,3 +1,5 @@
+import Data.Maybe (Maybe(Just))
+import Data.Function (($))
 import GHC
 import System.Environment
 

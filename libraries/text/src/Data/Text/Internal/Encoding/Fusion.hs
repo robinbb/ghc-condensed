@@ -34,6 +34,19 @@ module Data.Text.Internal.Encoding.Fusion
     , module Data.Text.Internal.Encoding.Fusion.Common
     ) where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise, (&&))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO)
+import Prelude (Num((+)), fromIntegral, ($!))
+
 #if defined(ASSERTS)
 import Control.Exception (assert)
 #endif

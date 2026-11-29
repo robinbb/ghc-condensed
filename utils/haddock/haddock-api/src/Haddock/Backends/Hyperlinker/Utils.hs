@@ -25,6 +25,17 @@ module Haddock.Backends.Hyperlinker.Utils
   , recoverFullIfaceTypes
   ) where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath)
+
 import qualified Data.Array as A
 import GHC
 import GHC.Iface.Ext.Types (HieAST (..), HieArgs (..), HieType (..), HieTypeFlat, TypeIndex)

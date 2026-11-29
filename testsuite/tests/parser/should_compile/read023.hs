@@ -1,5 +1,7 @@
 module ShouldCompile where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- M.<keyword> isn't a qualified identifier
 f  = Just.let x=id in x
 

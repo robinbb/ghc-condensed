@@ -13,6 +13,13 @@
 
 	Function generalises command formats
 	
+> import Data.List (concat, foldr, length, take, (++))
+> import Data.Bool ((||))
+> import Data.Eq (Eq((==)))
+> import Data.Int (Int)
+> import Data.String (String)
+> import Text.Show (Show(show))
+> import Prelude (Num((+), (-)))
 > command :: String -> [Int] -> String
 > command str ns = ('\ESC':foldr f "" ns)
 > 		where f n "" = show n ++ str

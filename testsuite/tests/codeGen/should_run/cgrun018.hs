@@ -1,6 +1,8 @@
 {-# LANGUAGE MagicHash #-}
 -- !!! test of datatype with many unboxed fields
 --
+import System.IO (print)
+import Prelude (Num((+)))
 import GHC.Base( Float# )
 import GHC.Float
 

@@ -5,6 +5,9 @@
 {-# LANGUAGE UndecidableInstances #-}
 module Test where
 
+import Data.String (String)
+import Text.Show (Show)
+
 import GHC.TypeLits
 
 data Pet (a :: k) = Pet

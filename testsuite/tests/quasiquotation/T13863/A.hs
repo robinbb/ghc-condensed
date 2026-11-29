@@ -1,6 +1,8 @@
 {-# OPTIONS_GHC -Wno-missing-fields#-}
 module A where
 
+import Data.Function ((.))
+
 import Language.Haskell.TH
 import Language.Haskell.TH.Quote
 

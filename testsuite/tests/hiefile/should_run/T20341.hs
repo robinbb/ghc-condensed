@@ -3,6 +3,18 @@
 
 module Main where
 
+import Data.List (head, last, lines, map, unlines, (++))
+import Data.Maybe (Maybe(Just), maybe)
+import Data.Either (Either(Right))
+import Data.Bool (Bool(True))
+import Data.Function (flip, id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (print, putStr, putStrLn)
+import Prelude (error)
+
 import TestUtils
 import qualified Data.Map as M
 import Data.Tree
@@ -26,10 +38,10 @@ h = show (MkT True)
 --   ^ this is point'
 
 point :: (Int, Int)
-point = (21,6)
+point = (33,6)
 
 point' :: (Int, Int)
-point' = (25,6)
+point' = (37,6)
 
 selectPoint' :: HieFile -> (Int,Int) -> HieAST Int
 selectPoint' hf loc =

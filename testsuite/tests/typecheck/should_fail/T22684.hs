@@ -1,5 +1,10 @@
 module T22684 where
 
+import Data.Either (Either)
+import Data.Bool (Bool)
+import Data.Int (Int)
+import Prelude (undefined, type (~))
+
 -- Example 1 from #22684
 p :: (Int ~ Bool => r) -> r
 p _ = undefined

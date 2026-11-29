@@ -1,4 +1,4 @@
-tcfail132.hs:18:37: error: [GHC-83865]
+tcfail132.hs:20:37: error: [GHC-83865]
     • Couldn't match kind ‘Type’ with ‘k0 -> Type’
       Expected kind ‘k1 -> k2 -> k0 -> Type’,
         but ‘Object f' f t’ has kind ‘k1 -> k2 -> Type’
@@ -6,7 +6,7 @@ tcfail132.hs:18:37: error: [GHC-83865]
       In the type ‘T (Object f' f t) (DUnit t)’
       In the type synonym declaration for ‘LiftObject’
 
-tcfail132.hs:18:53: error: [GHC-83865]
+tcfail132.hs:20:53: error: [GHC-83865]
     • Couldn't match kind ‘Type’ with ‘k0 -> Type’
       Expected kind ‘k1 -> k2 -> k0 -> Type’,
         but ‘DUnit t’ has kind ‘k1 -> k2 -> Type’

@@ -1,6 +1,16 @@
 
 module Converter (rationalToGray, grayToSignIO, signToGray, Gray, startF, startC) where
 
+import Data.List (take)
+import Data.Bool (otherwise)
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Integer)
+
 import Stream
 import Data.Ratio
 import Control.Concurrent

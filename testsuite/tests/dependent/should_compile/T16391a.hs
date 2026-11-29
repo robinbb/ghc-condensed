@@ -3,6 +3,8 @@
 {-# LANGUAGE TypeAbstractions #-}
 module T16391a where
 
+import Data.Int (Int)
+
 import Data.Kind
 
 type Const (a :: Type) (b :: Type) = a

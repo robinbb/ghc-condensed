@@ -1,6 +1,9 @@
 {-# LANGUAGE ImpredicativeTypes, TemplateHaskell, TypeAbstractions, BlockArguments #-}
 module T17594a where
 
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True))
+
 import qualified Language.Haskell.TH as TH
 
 id1 :: forall a. a -> a

@@ -4,6 +4,8 @@ module SH_Overlap3_B (
     C(..)
   ) where
 
+import Data.String (String)
+
 class C a where
   f :: a -> String
 

@@ -15,6 +15,14 @@ module Distribution.Compat.Semigroup
   , gmempty
   ) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Read (Read)
+import Text.Show (Show)
+
 import Distribution.Compat.Binary (Binary)
 import Distribution.Utils.Structured (Structured)
 

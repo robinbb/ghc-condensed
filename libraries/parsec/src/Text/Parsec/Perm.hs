@@ -38,6 +38,13 @@ module Text.Parsec.Perm
     , (<|?>), (<$?>)
     ) where
 
+import Data.List (map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (flip, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.String (String)
+
 import Control.Monad.Identity ( Identity )
 import Data.Typeable ( Typeable )
 import Text.Parsec

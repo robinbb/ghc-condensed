@@ -1,5 +1,14 @@
 module Markup.Tests (markupTests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
+import Data.List (map)
+import Data.Maybe (Maybe(Just))
+import Data.Function (flip, ($), (.))
+import Control.Applicative (Applicative(pure, (<*)))
+import Data.Semigroup (Semigroup((<>)))
+import System.IO (FilePath, IO)
+
 import System.Process
 import Control.Monad (void, forM_)
 import qualified System.FilePath as FP

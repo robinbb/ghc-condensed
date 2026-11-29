@@ -3,6 +3,9 @@
 
 module Lib where
 
+import Data.List (reverse)
+import Data.Maybe (Maybe(Just, Nothing))
+
 safeLast :: [a] -> Maybe a
 safeLast xs
   | []    <- reverse xs = Nothing

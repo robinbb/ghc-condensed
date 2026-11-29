@@ -1,4 +1,4 @@
-ExplicitSpecificity2.hs:11:15: error: [GHC-95781]
+ExplicitSpecificity2.hs:13:15: error: [GHC-95781]
     • Cannot apply expression of type ‘Proxy Type -> T Type’
       to a visible type argument ‘Int’
     • In the expression: C @Type @Int Proxy

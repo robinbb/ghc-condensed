@@ -4,6 +4,8 @@
 
 module T3265 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data a :+: b = Left a | Right b
 
 class a :*: b where {}

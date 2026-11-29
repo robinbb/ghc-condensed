@@ -3236,23 +3236,56 @@ setGHCContextFromGHCiState = do
 getImplicitPreludeImports :: GhciMonad m
                           => [InteractiveImport] -> m [InteractiveImport]
 getImplicitPreludeImports iidecls = do
-  dflags <- GHC.getInteractiveDynFlags
-     -- allow :seti to override -XNoImplicitPrelude
   st <- getGHCiState
 
-  -- We add the prelude imports if there are no *-imports, and we also
-  -- allow each prelude import to be subsumed by another explicit import
-  -- of the same module.  This means that you can override the prelude import
-  -- with "import Prelude hiding (map)", for example.
+  -- We add the prelude imports, and we allow each prelude import to be
+  -- subsumed by another explicit import of the same module.  This means
+  -- that you can override the prelude import with "import Prelude hiding
+  -- (map)", for example. This compiler has no ImplicitPrelude extension, so
+  -- a module never imports the Prelude implicitly and its top-level scope
+  -- holds only the Prelude names it lists; GHCi keeps the whole Prelude at
+  -- the prompt, inside a *-module too, where the import hides what the
+  -- module's own scope provides from elsewhere (see hideStarClashes).
   let prel_iidecls =
-         if xopt LangExt.ImplicitPrelude dflags && not (any isIIModule iidecls)
-            then [ IIDecl imp
-                 | imp <- prelude_imports st
-                 , not (any (sameImpModule imp) iidecls) ]
-            else []
+         [ IIDecl imp
+         | imp <- prelude_imports st
+         , not (any (sameImpModule imp) iidecls) ]
 
   -- See Note [GHCi and local Preludes]
-  keepPackageImports prel_iidecls
+  pkg_prel_iidecls <- keepPackageImports prel_iidecls
+  mapM (hideStarClashes [ m | IIModule m <- iidecls ]) pkg_prel_iidecls
+
+-- | A *-module in context contributes its whole top-level scope to the
+-- prompt. That scope holds only the Prelude names the module imports, and
+-- GHCi's own Prelude import supplies the rest; a name the module defines or
+-- imports from elsewhere must still win at the prompt, as it did when the
+-- module's scope carried the implicit Prelude import itself, so the Prelude
+-- import hides every such name.
+hideStarClashes :: GHC.GhcMonad m => [Module] -> InteractiveImport -> m InteractiveImport
+hideStarClashes [] ii = return ii
+hideStarClashes _ ii@(IIModule _) = return ii
+hideStarClashes star_mods (IIDecl d) = do
+  hsc_env <- GHC.getSession
+  star_envs <- liftIO $ mapM (mkTopLevEnv hsc_env) star_mods
+  let star_names = [ greName gre | Right env <- star_envs
+                                 , gre <- globalRdrEnvElts env, unQualOK gre ]
+  if null star_names then return (IIDecl d) else do
+    let mod_name = hsModuleName (unLoc (ideclName d))
+    pkgqual <- GHC.renameRawPkgQualM mod_name (ideclPkgQual d)
+    prel_mod <- GHC.findQualifiedModule pkgqual mod_name
+    mb_info <- GHC.getModuleInfo prel_mod
+    dflags <- GHC.getSessionDynFlags
+    let exports = maybe [] GHC.modInfoExports mb_info
+        star_env = List.foldl' (\env n -> extendOccEnv_Acc (:) (: []) env (nameOccName n) n)
+                               emptyOccEnv star_names
+        clashes = nub [ showSDoc dflags (parenSymOcc occ (ppr occ))
+                      | n <- exports, let occ = nameOccName n
+                      , Just ns <- [lookupOccEnv star_env occ]
+                      , any (/= n) ns ]
+    if null clashes then return (IIDecl d) else do
+      parsed <- GHC.parseImportDecl ("import " ++ moduleNameString mod_name
+                                     ++ " hiding (" ++ intercalate ", " (sort clashes) ++ ")")
+      return (IIDecl d { ideclImportList = ideclImportList parsed })
 
 -- -----------------------------------------------------------------------------
 -- Utils on InteractiveImport
@@ -3265,10 +3298,6 @@ mkIIDecl = IIDecl . simpleImportDecl
 
 iiModules :: [InteractiveImport] -> [Module]
 iiModules is = [m | IIModule m <- is]
-
-isIIModule :: InteractiveImport -> Bool
-isIIModule (IIModule _) = True
-isIIModule _ = False
 
 iiModuleName :: InteractiveImport -> ModuleName
 iiModuleName (IIModule m) = moduleName m

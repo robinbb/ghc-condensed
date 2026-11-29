@@ -9,6 +9,13 @@ This was fixed in GHC via
 
 module Stm064 (main) where
 
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>)), MonadFail(fail))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integer)
+
 import           Control.Concurrent.STM
 import           Control.Monad          (unless)
 

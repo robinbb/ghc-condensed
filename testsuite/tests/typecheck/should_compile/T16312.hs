@@ -1,6 +1,11 @@
 {-# LANGUAGE GADTs #-}
 module T16312 where
 
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Prelude (type (~))
+
 newtype Curried g h a =
   Curried { runCurried :: forall r. g (a -> r) -> h r }
 

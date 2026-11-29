@@ -2,6 +2,13 @@
 {-# OPTIONS_GHC -fno-warn-incomplete-patterns #-}
 module Main where
 
+import Data.Either (Either(Left, Right))
+import Data.Function (($))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO, print)
+
 data JSONState = JSONState [()] () () deriving Show
 
 weta_s6yD :: Either a (b, c) -> (# (Either a b, JSONState) #)

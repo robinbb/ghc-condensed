@@ -1,6 +1,8 @@
 {-# LANGUAGE QuantifiedConstraints #-}
 module T22570 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind
 
 class SomeClass a

@@ -2,6 +2,9 @@
 module WildcardInstantiations where
 
 
+import Data.Enum (Enum(succ))
+import Text.Show (Show(show))
+
 foo :: (Show _a, _) => _a -> _
 foo x = show (succ x)
 

@@ -3,6 +3,9 @@
 
 module ShouldCompile where
 
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 f :: Int -> Int
 f ((+1) -> 1) = 5
 f _           = 3

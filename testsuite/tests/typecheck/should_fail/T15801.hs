@@ -7,6 +7,8 @@
 {-# Language UndecidableInstances  #-}
 
 module Bug where
+import Data.Int (Int)
+import Data.String (String)
 import Data.Coerce
 import Data.Kind
 

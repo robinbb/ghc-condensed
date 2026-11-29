@@ -13,6 +13,7 @@ unit p where
         f a b c = a == b && b == c
 unit q where
     module A(K, (==)) where
+        import Prelude
         type K = Eq
 unit r where
     dependency p[A=q:A]

@@ -1,4 +1,5 @@
 {-# LANGUAGE MagicHash, GHCForeignImportPrim, UnboxedTuples, UnliftedFFITypes #-}
+import System.IO (print)
 import GHC.Exts
 
 foreign import prim "someFuncF"

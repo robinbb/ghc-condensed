@@ -1,6 +1,10 @@
 
 module Main (main) where
 
+import Data.List (repeat)
+import Data.Int (Int)
+import System.IO (IO, print)
+
 import Control.Exception
 import Data.Array.IArray
 

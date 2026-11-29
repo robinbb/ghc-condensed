@@ -2,6 +2,16 @@
 
 module Data.Time.Calendar.JulianYearDay where
 
+import Data.List ((++))
+import Data.Maybe (Maybe)
+import Data.Bool (Bool)
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(min))
+import Data.String (String)
+import Prelude (Integral(div, mod), Num(fromInteger, (*), (+), (-)),
+                fromIntegral)
+
 import Data.Time.Calendar.Days
 import Data.Time.Calendar.Private
 import Data.Time.Calendar.Types

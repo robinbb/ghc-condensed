@@ -1,5 +1,10 @@
 module M () where
 
+import Data.Bool (Bool, otherwise)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (error)
+
 import Data.Bits ((.&.))
 
 bitsSet :: Int -> Int -> Bool

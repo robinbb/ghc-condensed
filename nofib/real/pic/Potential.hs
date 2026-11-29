@@ -5,6 +5,10 @@
 --
 module Potential (potential) where
 
+import Data.Bool (otherwise)
+import Data.Eq (Eq((==)))
+import Prelude (Integral(div), Num((*), (+), (-)))
+
 import	PicType
 import	Consts
 import	Utils

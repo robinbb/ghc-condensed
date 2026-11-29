@@ -7,8 +7,12 @@ RolesIArray.hs:10:13: error: [GHC-18872]
         Ix i =>
         (Coercible
            ((Word64 -> e' -> Word64)
-            -> Word64 -> (i, i) -> [(Int, e')] -> UArray i Word64)
-           ((N -> e' -> N) -> N -> (i, i) -> [(Int, e')] -> UArray i N),
+            -> Word64
+            -> (i, i)
+            -> [(GHC.Internal.Types.Int, e')]
+            -> UArray i Word64)
+           ((N -> e' -> N)
+            -> N -> (i, i) -> [(GHC.Internal.Types.Int, e')] -> UArray i N),
          Ix i)
         arising from the coercion of derived method ‘Data.Array.Base.unsafeAccumArray’
       • Note: The type constructor ‘UArray’ has nominal role in its third argument.
@@ -23,8 +27,11 @@ RolesIArray.hs:10:13: error: [GHC-18872]
         Ix i =>
         (Coercible
            ((Word64 -> e' -> Word64)
-            -> UArray i Word64 -> [(Int, e')] -> UArray i Word64)
-           ((N -> e' -> N) -> UArray i N -> [(Int, e')] -> UArray i N),
+            -> UArray i Word64
+            -> [(GHC.Internal.Types.Int, e')]
+            -> UArray i Word64)
+           ((N -> e' -> N)
+            -> UArray i N -> [(GHC.Internal.Types.Int, e')] -> UArray i N),
          Ix i)
         arising from the coercion of derived method ‘Data.Array.Base.unsafeAccum’
       • Note: The type constructor ‘UArray’ has nominal role in its third argument.
@@ -38,8 +45,9 @@ RolesIArray.hs:10:13: error: [GHC-18872]
         forall i.
         Ix i =>
         (Coercible
-           (UArray i Word64 -> [(Int, Word64)] -> UArray i Word64)
-           (UArray i N -> [(Int, N)] -> UArray i N),
+           (UArray i Word64
+            -> [(GHC.Internal.Types.Int, Word64)] -> UArray i Word64)
+           (UArray i N -> [(GHC.Internal.Types.Int, N)] -> UArray i N),
          Ix i)
         arising from the coercion of derived method ‘Data.Array.Base.unsafeReplace’
       • Note: The type constructor ‘UArray’ has nominal role in its third argument.
@@ -53,7 +61,8 @@ RolesIArray.hs:10:13: error: [GHC-18872]
         forall i.
         Ix i =>
         (Coercible
-           (UArray i Word64 -> Int -> Word64) (UArray i N -> Int -> N),
+           (UArray i Word64 -> GHC.Internal.Types.Int -> Word64)
+           (UArray i N -> GHC.Internal.Types.Int -> N),
          Ix i)
         arising from the coercion of derived method ‘Data.Array.Base.unsafeAt’
       • Note: The type constructor ‘UArray’ has nominal role in its third argument.
@@ -67,8 +76,8 @@ RolesIArray.hs:10:13: error: [GHC-18872]
         forall i.
         Ix i =>
         (Coercible
-           ((i, i) -> [(Int, Word64)] -> UArray i Word64)
-           ((i, i) -> [(Int, N)] -> UArray i N),
+           ((i, i) -> [(GHC.Internal.Types.Int, Word64)] -> UArray i Word64)
+           ((i, i) -> [(GHC.Internal.Types.Int, N)] -> UArray i N),
          Ix i)
         arising from the coercion of derived method ‘Data.Array.Base.unsafeArray’
       • Note: The type constructor ‘UArray’ has nominal role in its third argument.
@@ -81,7 +90,10 @@ RolesIArray.hs:10:13: error: [GHC-18872]
       When trying to solve the quantified constraint
         forall i.
         Ix i =>
-        (Coercible (UArray i Word64 -> Int) (UArray i N -> Int), Ix i)
+        (Coercible
+           (UArray i Word64 -> GHC.Internal.Types.Int)
+           (UArray i N -> GHC.Internal.Types.Int),
+         Ix i)
         arising from the coercion of derived method ‘Data.Array.Base.numElements’
       • Note: The type constructor ‘UArray’ has nominal role in its third argument.
     • When deriving the instance for (IArray UArray N)

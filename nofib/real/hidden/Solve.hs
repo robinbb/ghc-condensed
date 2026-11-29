@@ -1,4 +1,6 @@
 module Solve(solve,alt) where
+import Data.Eq (Eq((==)))
+import Prelude (Fractional((/)), Num((*), (+), (-)))
 import Numbers
 import Vectors
 import EdgePlate

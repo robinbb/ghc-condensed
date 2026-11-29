@@ -1,6 +1,8 @@
 {-# LANGUAGE Haskell2010 #-}
 module Quasiquoter ( string ) where
 
+import Prelude
+
 import Language.Haskell.TH.Quote
 import Language.Haskell.TH.Syntax
 

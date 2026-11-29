@@ -1,14 +1,17 @@
 unit p where
     signature A where
+        import Prelude
         data A
         neg :: A -> A
     module P where
+        import Prelude
         import A
         f :: A -> A
         f = neg . neg
 
 unit r where
     module A where
+        import Prelude
         type A = Bool
         neg :: A -> A
         neg = not
@@ -16,6 +19,7 @@ unit r where
 unit q where
     dependency p[A=r:A]
     module M where
+        import Prelude
         import P
         g :: Bool
         g = f True

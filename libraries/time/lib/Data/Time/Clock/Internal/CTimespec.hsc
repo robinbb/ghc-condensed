@@ -4,6 +4,13 @@
 
 module Data.Time.Clock.Internal.CTimespec where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import System.IO (IO)
+import Prelude (ioError, undefined)
+
 #include "HsTimeConfig.h"
 
 #if !defined(mingw32_HOST_OS) && HAVE_CLOCK_GETTIME && !defined(__MHS__)

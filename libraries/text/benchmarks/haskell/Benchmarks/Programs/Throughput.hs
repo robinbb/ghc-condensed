@@ -18,6 +18,10 @@ module Benchmarks.Programs.Throughput
     ( benchmark
     ) where
 
+import Data.Function (($), (.))
+import Control.Monad (Monad((>>=)))
+import System.IO (FilePath)
+
 import Test.Tasty.Bench (Benchmark, bgroup, bench, whnfIO)
 import System.IO (Handle)
 import qualified Data.ByteString as B

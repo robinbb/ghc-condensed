@@ -14,6 +14,8 @@
 
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data T a where
   T1 { x :: a, y :: b } :: T (a,b)
   T4 { x :: Int } :: T [a]

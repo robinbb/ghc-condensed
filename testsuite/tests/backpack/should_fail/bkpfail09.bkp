@@ -1,12 +1,15 @@
 unit p where
     signature H where
+        import Prelude
         data H = H
     module A where
+        import Prelude
         import H
         data A = A H
 
 unit q where
     module H where
+        import Prelude
         data S = S
 
 unit r where
@@ -15,5 +18,6 @@ unit r where
     -- first try to compile p.  Key is to make r indefinite!
     signature H2 where
     module B where
+        import Prelude
         import A
         x = A H

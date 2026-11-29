@@ -2,6 +2,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module Bug466 where
 
+import Prelude
+
 import Data.Kind (Type)
 
 class Cl a where

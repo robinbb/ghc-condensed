@@ -1,3 +1,9 @@
+import Data.List (map, product)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Integral(mod), Num(fromInteger, (*)))
 import Numeric.Natural
 
 import Control.Exception (evaluate)

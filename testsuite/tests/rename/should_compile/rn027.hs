@@ -2,6 +2,9 @@
 -- !!! a local alias without having used 'qualified'.
 module ShouldCompile where
 
+import Data.Bool (Bool)
+import Data.Ord (Ord)
+
 import Data.List  as X
 import Data.Maybe as X
 

@@ -14,6 +14,11 @@ module Queue(
 \end{code}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{code}
+import Data.List (length, (++))
+import Data.Bool (Bool)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (error)
 type Queue a = [a]
 \end{code}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

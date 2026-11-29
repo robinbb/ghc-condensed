@@ -1,5 +1,8 @@
 -- !! answer: 65532
 
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Num((*), (+), (-)))
 main = print foo
 
 foo :: Int

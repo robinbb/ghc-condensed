@@ -2,6 +2,9 @@
 
 module T26480 where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 import Data.Proxy
 import GHC.TypeLits
 import GHC.Records

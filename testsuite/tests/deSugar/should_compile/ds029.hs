@@ -3,6 +3,9 @@
 
 module ShouldCompile where
 
+import Data.Bool (Bool(True))
+import Data.Ord (Ord((<), (>)))
+
 f x = y
     where (y,z) | y < z     = (0,1)
                 | y > z     = (1,2)

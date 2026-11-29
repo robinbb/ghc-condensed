@@ -1,6 +1,11 @@
 
 module Main where
 
+import Data.Function (id)
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Num((+)))
+
 class R where
   f :: Int -> Int
   g :: a -> a

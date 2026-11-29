@@ -192,10 +192,6 @@ Library
     hs-source-dirs:
         .
 
-    -- we use an explicit Prelude
-    Default-Extensions:
-        NoImplicitPrelude
-
     Exposed-Modules:
         GHC
         GHC.Builtin

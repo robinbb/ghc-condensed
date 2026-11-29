@@ -2,6 +2,14 @@
 -- to unpack StaticPtr fields.
 {-# LANGUAGE StaticPointers #-}
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>=)))
+import Text.Show (Show(show))
+import System.IO (IO, print)
+import Prelude (error)
 import GHC.StaticPtr
 import T12622_A
 

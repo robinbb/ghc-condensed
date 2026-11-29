@@ -1,3 +1,5 @@
+import System.IO (putStrLn)
+import Prelude (Num(abs))
 import Numeric
 import GHC.Float
 

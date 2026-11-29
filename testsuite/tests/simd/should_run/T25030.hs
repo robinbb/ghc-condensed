@@ -1,5 +1,8 @@
 {-# LANGUAGE MagicHash, UnboxedTuples, LexicalNegation, ExtendedLiterals #-}
 
+import Data.Function (($))
+import Text.Show (Show(show))
+import System.IO (IO, print)
 import GHC.Prim
 import GHC.Int
 

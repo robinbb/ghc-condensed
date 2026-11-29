@@ -9,6 +9,9 @@
 module FakePrelude where
 
 
+import Text.Show (Show(show))
+import Prelude (undefined)
+
 --
 -- Type-level Booleans; nothing weird
 --

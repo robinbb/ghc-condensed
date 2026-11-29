@@ -2,6 +2,13 @@
 
 module Arbitrary where
 
+import Data.Bool (Bool(False, True), not, (&&))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show)
+
 import Data.Char
 import Data.Maybe
 import System.OsString

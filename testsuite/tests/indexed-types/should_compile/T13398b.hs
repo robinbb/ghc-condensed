@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T13398b where
 
+import Data.Bool (Bool(False, True))
+
 import GHC.TypeLits
 
 class C a where

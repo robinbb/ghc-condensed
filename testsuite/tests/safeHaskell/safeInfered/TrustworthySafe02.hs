@@ -6,6 +6,8 @@
 -- Warning enabled.
 module TrustworthySafe02 where
 
+import Data.Int (Int)
+
 g :: Int
 g = 1
 

@@ -2,6 +2,12 @@
 
 module ICFP20 where
 
+import Data.List (head, length, map, tail, (++))
+import Data.Bool (Bool(True))
+import Data.Function (id, ($))
+import Data.Int (Int)
+import Prelude (Num((+)), error)
+
 import Control.Monad.ST( ST, runST )
 
 type SId = forall a. a->a

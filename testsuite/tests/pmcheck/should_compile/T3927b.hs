@@ -8,6 +8,9 @@
 
 module T3927b where
 
+import System.IO (IO)
+import Prelude (undefined, type (~))
+
 import Data.Kind (Type, Constraint)
 import Data.Proxy
 

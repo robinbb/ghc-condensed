@@ -1,6 +1,11 @@
 module Main
 where
 
+import Data.Function (($))
+import Data.Int (Int)
+import Text.Read (read)
+import System.IO (getContents, print)
+
 import Rsa
 import Control.Monad
 import System.Environment

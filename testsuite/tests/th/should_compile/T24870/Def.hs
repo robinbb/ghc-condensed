@@ -2,6 +2,8 @@
 
 module SDef where
 
+import Data.Bool (Bool(True))
+
 {-# NOINLINE aValue #-}
 aValue = True
 

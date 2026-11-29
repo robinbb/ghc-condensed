@@ -3,6 +3,8 @@
 module ShouldSucceed3 where 
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data T a where 
   C :: T b -> b -> T Int 
   D :: T Bool 

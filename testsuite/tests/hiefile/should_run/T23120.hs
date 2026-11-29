@@ -2,6 +2,14 @@
 
 module Main where
 
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Control.Monad (mapM_)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (error)
+
 import TestUtils
 import qualified Data.Map.Strict as Map
 import Data.Either
@@ -13,7 +21,7 @@ f x = (x ==)
       -- ^ point
 
 point :: (Int,Int)
-point = (12,10)
+point = (20,10)
 
 main = do
   (df, hf) <- readTestHie "T23120.hie"

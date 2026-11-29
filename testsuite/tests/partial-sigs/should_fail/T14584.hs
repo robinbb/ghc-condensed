@@ -2,7 +2,6 @@
 {-# Language PartialTypeSignatures #-}
 {-# Language TypeFamilyDependencies #-}
 {-# Language TypeFamilies #-}
-{-# Language NoImplicitPrelude #-}
 {-# Language GADTs #-}
 {-# Language ConstraintKinds #-}
 {-# Language TypeOperators #-}

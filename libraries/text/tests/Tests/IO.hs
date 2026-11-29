@@ -6,6 +6,11 @@ module Main
       main
     ) where
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(pure))
+import System.IO (FilePath, IO)
+
 import System.Environment (getArgs)
 import System.Exit (exitFailure)
 import System.IO (hPutStrLn, stderr)

@@ -75,7 +75,6 @@ Other Prelude modules are much easier with fewer complex dependencies.
 {-# LANGUAGE EmptyDataDeriving #-}
 {-# LANGUAGE ExistentialQuantification #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE Unsafe #-}
 
@@ -372,10 +371,11 @@ Such implicit dependencies can be introduced in at least the following ways:
    * Short lists like [3,8,2] produce references to GHC.Internal.Base.build
 
   A module can transitively depend on all of these by importing any of
-  GHC.Internal.Base, GHC.Base, or Prelude.  The latter in particular
-  means that an explicit import for this reason is only necessary when
-  ImplicitPrelude is disabled, so this primarily comes up in the
-  dependencies of base and in the compiler itself.
+  GHC.Internal.Base, GHC.Base, or Prelude.  No module imports the
+  Prelude implicitly in this compiler, so a module that imports nothing
+  from the Prelude needs an explicit import for this reason; this
+  primarily comes up in the dependencies of base and in the compiler
+  itself.
 
    * Most modules in ghc-internal import GHC.Internal.Base.
    * Most modules in compiler/ import GHC.Prelude, which imports Prelude.

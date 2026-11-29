@@ -1,6 +1,8 @@
 {-# LANGUAGE AllowAmbiguousTypes, TypeFamilies, FunctionalDependencies #-}
 module T16946 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind
 
 class CatMonad (c :: k -> k -> Type) (m :: forall (x :: k) (y :: k). c x y -> Type -> Type) | c -> m where

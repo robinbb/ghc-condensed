@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Foreign.C.Types
 import Foreign.C.String
 import Foreign.Ptr

@@ -1,6 +1,6 @@
 :set -Wno-x-partial
 :l Test6.hs
-:b 5
+:b 6
 main
 :abandon
 main

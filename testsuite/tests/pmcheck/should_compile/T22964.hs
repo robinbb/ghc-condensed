@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeData #-}
 module X where
 
+import Data.Int (Int)
+
 type data T1 a where
   A1 :: T1 Int
   B1 :: T1 a

@@ -3,6 +3,12 @@
 
 module Main where
 
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (putStrLn)
+
 data Foo = Foo Int String
 data Bar = Bar Int Foo
 

@@ -1,5 +1,8 @@
 module Main (main) where
 
+import Control.Applicative (Applicative(pure))
+import System.IO (IO)
+
 import T26989a (WriterT (..), spec)
 
 main :: IO ()

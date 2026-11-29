@@ -4,6 +4,8 @@
 {-# OPTIONS_GHC -Wall #-}
 module Completesig13 where
 
+import Data.Int (Int)
+
 class LL f where
   go :: f a -> ()
 

@@ -6,6 +6,9 @@
 
 module Lib where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 import Data.Type.Equality
 
 data T a where

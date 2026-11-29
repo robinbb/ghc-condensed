@@ -1,4 +1,8 @@
 module Main where
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (seq)
 import T23783a
 import GHC.Conc
 

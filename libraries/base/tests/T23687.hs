@@ -1,5 +1,9 @@
 module Main where
 
+import Data.Function (($))
+import Data.Ord (Ord((>)))
+import System.IO (IO, putStrLn)
+
 import GHC.Clock
 import Control.Monad
 

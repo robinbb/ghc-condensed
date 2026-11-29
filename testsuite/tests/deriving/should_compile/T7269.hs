@@ -2,6 +2,8 @@
 
 module T7269 where
 
+import Data.Int (Int)
+
 class C (a :: k)
 
 instance C Int

@@ -10,6 +10,9 @@
 
 module ShouldCompile where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True))
+
 data Exists f = forall a . Exists (f a)
 
 data Ref env a where

@@ -6,6 +6,8 @@
 
 module T3776 where
 
+import Prelude (Float, error)
+
 import qualified Data.Ix( Ix(index) )
 
 instance Data.Ix.Ix Float where

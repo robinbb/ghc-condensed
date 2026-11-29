@@ -3,6 +3,12 @@
 
 module Main where
 
+import Data.List (map, (++))
+import Data.Function ((.))
+import Control.Monad (Monad((>>=)))
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+
 import Language.Haskell.TH
 import Language.Haskell.TH.Ppr
 

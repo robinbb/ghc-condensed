@@ -6,6 +6,11 @@ module Documentation.Haddock.Markup
   , plainMarkup
   ) where
 
+import Data.List (map)
+import Data.Function (const, id)
+import Data.Functor (Functor(fmap))
+import Data.Semigroup (Semigroup((<>)))
+
 import Data.Maybe (fromMaybe)
 import Data.Text (Text)
 

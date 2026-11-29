@@ -3,6 +3,12 @@
 {-# LANGUAGE MagicHash #-}
 module Main where
 
+import Data.Bool ((||))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import System.IO (IO, print)
+import Prelude (Integer, Num(fromInteger))
+
 import GHC.Exts
 
 main :: IO ()

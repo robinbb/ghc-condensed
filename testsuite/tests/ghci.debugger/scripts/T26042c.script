@@ -6,7 +6,7 @@
 -- This test observes that
 
 -- break on foo True branch
-:break 10
+:break 16
 main
 :list
 -- step out of foo True and observe that we have skipped its call in bar,

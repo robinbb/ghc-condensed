@@ -5,6 +5,9 @@
 
 module T25033 where
 
+import Data.List (reverse, (++))
+import Data.Function ((.))
+
 {-# NOINLINE woo #-}
 woo x = x
 

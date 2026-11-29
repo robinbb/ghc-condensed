@@ -1,5 +1,10 @@
 module Main where
 
+import Data.List (map, unlines, (++))
+import Data.Function (($), (.))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+
 -- base
 import Data.List
   ( intersect )

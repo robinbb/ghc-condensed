@@ -34,6 +34,15 @@ module Data.Text.Encoding.Error
     , replace
     ) where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Char (Char)
+import Data.Eq (Eq)
+import Data.Enum (Enum(fromEnum))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (seq)
+
 import Control.DeepSeq (NFData (..))
 import Control.Exception (Exception, throw)
 import Data.Word (Word8)

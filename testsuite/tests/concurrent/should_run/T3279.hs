@@ -1,5 +1,10 @@
 -- test for #3279
 
+import Data.Function (flip, ($), (.))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (Num((+)))
 import System.IO.Unsafe
 import GHC.Conc
 import Control.Exception

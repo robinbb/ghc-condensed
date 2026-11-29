@@ -3,6 +3,9 @@
 -- Actually, this exercises GHC.Core.Opt.ConstantFold, but this is the closest
 -- place I could find to put it...
 
+import Data.List ((++))
+import Data.Function ((.))
+import System.IO (putStrLn)
 import GHC.Exts
 import Numeric
 import Data.Bits

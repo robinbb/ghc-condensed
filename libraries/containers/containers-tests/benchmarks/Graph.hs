@@ -1,5 +1,14 @@
 module Main where
 
+import Data.List (map, splitAt, take, zip, (++))
+import Data.Tuple (uncurry)
+import Data.Function (flip, ($), (.))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Num((+), (-)), seq)
+
 import Control.DeepSeq (NFData, rnf)
 import Control.Exception (evaluate)
 import Data.Array (assocs, bounds)

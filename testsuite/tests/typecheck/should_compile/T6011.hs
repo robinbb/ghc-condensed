@@ -2,6 +2,8 @@
 
 module T6011 where
 
+import Prelude (Integer)
+
 import Data.Kind (Type)
 
 data family GenMod :: Modulus Type -> Type -> Type

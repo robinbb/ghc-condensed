@@ -1,5 +1,7 @@
 {-# OPTIONS_GHC -Wall-missed-specialisations -O2 #-}
 
+import System.IO (IO, print)
+import Prelude (Double)
 import T16282A
 
 import Data.Map (Map)

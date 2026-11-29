@@ -2,6 +2,8 @@
 
 module T10776 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.TypeLits (Nat, Natural, Symbol, KnownNat)
 import Data.Type.Equality ((:~:)(..))
 import Data.Proxy

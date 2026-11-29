@@ -1,6 +1,8 @@
 {-# LANGUAGE UnboxedTuples, MagicHash #-}
 module T23142 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.IO
 import GHC.Exts
 

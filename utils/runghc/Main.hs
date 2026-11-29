@@ -18,6 +18,18 @@
 
 module Main (main) where
 
+import Data.List (break, map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (uncurry)
+import Data.Bool (Bool(False, True), (&&))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq((/=)))
+import Data.String (String)
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Show (Show(show))
+
 import Control.Exception
 import Data.Semigroup as Semi
 import System.Directory

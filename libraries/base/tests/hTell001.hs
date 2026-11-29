@@ -1,6 +1,12 @@
 -- !!! Testing hGetPosn and hSetPosn
 module Main(main) where
 
+import Data.List ((++))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Text.Show (Show(show))
+import Prelude (Num(negate, (+)))
+
 import System.IO
 
 getPosnAndPrint h = do

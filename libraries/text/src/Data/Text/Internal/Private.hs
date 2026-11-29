@@ -16,6 +16,14 @@ module Data.Text.Internal.Private
     , spanAscii_
     ) where
 
+import Data.Bool (Bool, otherwise, (&&))
+import Data.Char (Char)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Prelude (Num((+), (-)), ($!))
+
 import Control.Monad.ST (ST, runST)
 import Data.Text.Internal (Text(..), text)
 import Data.Text.Unsafe (Iter(..), iter)

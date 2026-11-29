@@ -1,5 +1,8 @@
 module Foo where
 
+import Data.List (head)
+import Data.Int (Int)
+
 f :: Int -> Int
 f x = 5
 

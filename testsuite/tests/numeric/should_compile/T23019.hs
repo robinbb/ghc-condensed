@@ -3,6 +3,10 @@ module T23019
   eexponent
   ) where
 
+import Data.Function ((.))
+import Data.Int (Int)
+import Prelude (Double, RealFloat(exponent))
+
 -- spine lazy, value strict list of doubles
 data List
   = Nil

@@ -2,6 +2,9 @@
 
 module T12926 where
 
+import Text.Show (Show)
+import Prelude (Integer)
+
 import GHC.TypeLits
 
 data A (b :: [Symbol]) = A deriving Show

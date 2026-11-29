@@ -1,6 +1,15 @@
 {-# LANGUAGE ViewPatterns, BangPatterns #-}
 module Main where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, print, putStrLn)
+import Prelude (undefined)
+
 import Control.Exception
 main :: IO ()
 main = do print (f False)

@@ -1,3 +1,7 @@
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
 import System.IO
 import Foreign
 import Foreign.C

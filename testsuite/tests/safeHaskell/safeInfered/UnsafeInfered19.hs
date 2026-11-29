@@ -2,6 +2,8 @@
 {-# OPTIONS_GHC -fwarn-unsafe -Werror #-}
 module UnsafeInfered19 where
 
+import Data.String (String)
+
 class C a where
   f :: a -> String
 

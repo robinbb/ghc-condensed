@@ -1,5 +1,7 @@
 module T11173a where
 
+import Data.Int (Int)
+
 data A = A { foo :: Int -> Int, bar :: Int -> Int }
 newtype B = B { foo :: Int -> Int }
 infixr 5 `foo`

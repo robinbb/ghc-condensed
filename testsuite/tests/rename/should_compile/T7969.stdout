@@ -1,1 +1,2 @@
+import Data.Eq ( Eq )
 import T7969a ( T(..) )

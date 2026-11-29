@@ -4,6 +4,9 @@
 
 module ShouldCompile where
 
+import Data.Maybe (Maybe)
+import Data.Int (Int)
+
 type S = Maybe
 type S2 n = S (S n)
 type S4 n = S2 (S2 n)

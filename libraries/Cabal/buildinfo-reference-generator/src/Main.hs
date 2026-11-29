@@ -2,6 +2,17 @@
 {-# LANGUAGE DeriveGeneric         #-}
 module Main (main) where
 
+import Data.List (null, unwords)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool, not)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+
 import Data.Map.Strict (Map)
 
 import Data.Bifunctor                  (first)

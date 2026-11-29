@@ -19,6 +19,13 @@ module Distribution.Compat.Async
   , withAsyncNF
   ) where
 
+import Data.Either (Either(Left, Right))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq)
+import Text.Show (Show)
+import System.IO (IO)
+
 import Control.Concurrent (ThreadId, forkIO)
 import Control.Concurrent.MVar (MVar, newEmptyMVar, putMVar, readMVar)
 import Control.DeepSeq (NFData, force)

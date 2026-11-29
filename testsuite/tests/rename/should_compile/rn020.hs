@@ -2,6 +2,8 @@
 
 module OK where
 
+import Data.Int (Int)
+
 data X = A {a :: Int} | B {a :: Int}
 
 f x = x

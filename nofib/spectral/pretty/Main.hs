@@ -1,5 +1,9 @@
 module Main where
 
+import Data.List (take, (++))
+import Data.Int (Int)
+import System.IO (putStr)
+
 import Pretty
 
 main = putStr ((ppShow (80::Int) pretty_stuff) ++ "\n")

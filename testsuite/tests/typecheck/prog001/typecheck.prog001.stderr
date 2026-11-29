@@ -1,4 +1,4 @@
-B.hs:6:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
+B.hs:8:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
     • No explicit implementation for
         ‘row’
     • In the instance declaration for ‘Matrix Bool Val’

@@ -2,6 +2,8 @@
 
 module ShouldCompile where
 
+import Data.List (null)
+
 import Data.Ix
 import GHC.Exts
 

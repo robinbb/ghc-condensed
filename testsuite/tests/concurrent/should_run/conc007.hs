@@ -1,6 +1,11 @@
 
 module Main where
 
+import Data.List (sum)
+import Control.Monad (Monad(return, (>>)))
+import System.IO (IO, print)
+import Prelude (seq)
+
 import Control.Concurrent
 import Control.Exception as E
 

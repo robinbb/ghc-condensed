@@ -3,6 +3,9 @@
 {-# LANGUAGE GADTs #-}
 module T14135 where
 
+import Data.Int (Int)
+import Prelude (type (~))
+
 data Foo a where
   Foo1 :: a -> Foo a
   Foo2 :: Int -> Foo Int

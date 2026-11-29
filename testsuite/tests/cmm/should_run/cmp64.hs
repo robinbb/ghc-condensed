@@ -15,6 +15,13 @@
 
 module Main where
 
+import Data.List (map, (++))
+import Data.Function (($))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (print, putStrLn)
+import Prelude (fromIntegral)
+
 import GHC.Types
 import GHC.Exts
 import GHC.Word

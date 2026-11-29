@@ -7,6 +7,17 @@
 
 module ShouleCompile where
 
+import Data.List (drop, head, map, take, (++))
+import Data.Bool (Bool(False, True))
+import Data.Function (id, ($))
+import Control.Monad (Monad(return, (>>)))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, putStr)
+import Prelude (undefined)
+
 writeDefinitions :: Generic b
                  => b -> IO ()
 writeDefinitions out =

@@ -5,6 +5,9 @@
 
 module Temp where
 
+import Data.String (String)
+import Prelude (Num((+)))
+
 import Data.List (mapAccumL)
 
 data Data = Data {name :: String}

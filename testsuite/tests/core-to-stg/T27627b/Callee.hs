@@ -3,6 +3,10 @@
 {-# OPTIONS_GHC -fno-worker-wrapper #-}
 module Callee where
 
+import Data.Bool (Bool(True))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+
 -- Not unary, so a (TC a) dictionary terminates.
 class Eq a => TC a where
   tcDummy :: a -> Int

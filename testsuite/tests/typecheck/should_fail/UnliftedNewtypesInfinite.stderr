@@ -1,4 +1,4 @@
-UnliftedNewtypesInfinite.hs:9:20: error: [GHC-27958]
+UnliftedNewtypesInfinite.hs:11:20: error: [GHC-27958]
     • Couldn't match kind ‘t0’
                      with ‘GHC.Internal.Types.TupleRep [GHC.Internal.Types.IntRep, t0]’
       Expected kind ‘TYPE t0’,

@@ -33,6 +33,13 @@ module Data.Text.Internal.Search
       indices
     ) where
 
+import Data.Bool (otherwise)
+import Data.Function (const)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>), (>=)))
+import Data.Int (Int)
+import Prelude (Num((+), (-)), fromIntegral)
+
 import qualified Data.Text.Array as A
 import Data.Word (Word64, Word8)
 import Data.Text.Internal (Text(..))

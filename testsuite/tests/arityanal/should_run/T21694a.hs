@@ -1,5 +1,10 @@
 module Main (main) where
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import System.IO (IO)
+import Prelude (Num((+)), error, ($!))
+
 import GHC.Exts
 import Control.DeepSeq
 import System.Exit

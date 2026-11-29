@@ -15,7 +15,6 @@ docs:
          Just GHC2021
        language extensions:
          ForeignFunctionInterface
-         ImplicitPrelude
          BangPatterns
          NamedFieldPuns
          GADTSyntax

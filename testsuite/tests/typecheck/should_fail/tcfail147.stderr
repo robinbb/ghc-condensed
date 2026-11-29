@@ -1,4 +1,4 @@
-tcfail147.hs:7:19: error: [GHC-83865]
+tcfail147.hs:9:19: error: [GHC-83865]
     • Expecting one more argument to ‘XClass’
       Expected a type, but ‘XClass’ has kind ‘Type -> Constraint’
     • In the type ‘XClass’

@@ -1,5 +1,4 @@
 {-# LANGUAGE Trustworthy #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 {-
 This SOURCE-imported hs-boot module cuts a big dependency loop:

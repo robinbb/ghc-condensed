@@ -1,6 +1,10 @@
 {-# OPTIONS_GHC -fno-warn-redundant-constraints #-}
 module ShouldCompile where
 
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Prelude (Double, Float)
+
 -- tests deterministic order of fixities in the interface file
 
 infixl 1 `f`

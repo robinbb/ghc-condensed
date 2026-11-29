@@ -3,4 +3,7 @@
 
 module ShouldCompile where
 
+import Data.Bool (Bool(False, True))
+import Data.Eq (Eq((==)))
+
 foo = (1,True) == (2,False)

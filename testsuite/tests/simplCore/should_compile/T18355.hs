@@ -1,5 +1,7 @@
 module T18355 where
 
+import Prelude (Num((+), (-)))
+
 import GHC.Exts
 
 -- I expect the simplified Core to have an eta-expanded

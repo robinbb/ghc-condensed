@@ -2,6 +2,9 @@
 
 module TcPlugin_InitStop_NoCode where
 
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+
 import TcPlugin_InitStop_NoCode_aux ( h )
 
 f :: Bool -> Int

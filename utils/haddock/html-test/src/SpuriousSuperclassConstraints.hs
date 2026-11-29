@@ -19,6 +19,8 @@
 --
 module SpuriousSuperclassConstraints where
 
+import Prelude
+
 import Control.Applicative
 import Data.Kind (Type)
 

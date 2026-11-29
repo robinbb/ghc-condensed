@@ -2,6 +2,9 @@
 
 module T25266b where
 
+import Data.List (length)
+import Data.Int (Int)
+
 data T a where { T1 :: T Int; T2 :: a -> T a }
 
 h :: Int -> (Int,Int)

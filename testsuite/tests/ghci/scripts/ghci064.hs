@@ -1,5 +1,9 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# LANGUAGE TypeFamilies #-}
+import Data.List (concatMap)
+import Data.Bool (Bool)
+import Data.Int (Int)
+import Data.String (String)
 import Data.Kind (Type)
 
 class MyShow a where

@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 
 -- Test that extra-prog-path overrides the path for pkg-config

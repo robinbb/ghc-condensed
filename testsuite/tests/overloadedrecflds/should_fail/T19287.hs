@@ -1,5 +1,7 @@
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data R a b = R { x :: a , x :: b }
 
 unsafeCoerce :: a -> b

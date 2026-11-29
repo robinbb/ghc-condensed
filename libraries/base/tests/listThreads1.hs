@@ -1,5 +1,8 @@
 module Main where
 
+import Data.List (elem)
+import System.IO (IO, print)
+
 import GHC.Conc.Sync
 
 -- Regression test for the JS backend's ListThreadsOp, which used to omit the

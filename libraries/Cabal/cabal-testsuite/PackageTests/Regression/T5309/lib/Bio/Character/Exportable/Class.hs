@@ -18,6 +18,8 @@
 module Bio.Character.Exportable.Class where
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Foreign.C.Types
 
 

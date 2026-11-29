@@ -4,6 +4,12 @@ module Text.XHtml.Table (HtmlTable, HTMLTABLE(..),
                          aboves, besides,
                          simpleTable) where
 
+import Data.List (foldr1, map)
+import Data.Function (id, ($), (.))
+import Data.Int (Int)
+import Text.Show (Show(showsPrec), shows)
+import Prelude (error)
+
 import Text.XHtml.Internals
 import Text.XHtml.Strict.Elements
 import Text.XHtml.Strict.Attributes

@@ -1,5 +1,5 @@
 {-# LANGUAGE Trustworthy #-}
-{-# LANGUAGE CPP, NoImplicitPrelude, StandaloneDeriving #-}
+{-# LANGUAGE CPP, StandaloneDeriving #-}
 
 {-# OPTIONS_GHC -fdefines-known-key-names #-}
     -- Defines Read

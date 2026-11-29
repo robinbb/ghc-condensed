@@ -1,5 +1,16 @@
 module Main (main) where
 
+import Data.Maybe (Maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Function (id, ($))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read, read)
+import Text.Show (Show(showsPrec))
+import System.IO (IO, putStrLn)
+import Prelude (errorWithoutStackTrace)
+
 import Data.Functor.Classes
 import Data.Functor.Compose
 import Text.ParserCombinators.ReadP as P

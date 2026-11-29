@@ -3,6 +3,9 @@
 
 module T9778 where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 import Data.Kind
 
 data T = A | B

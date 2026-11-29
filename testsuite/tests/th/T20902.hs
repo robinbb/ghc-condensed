@@ -2,6 +2,8 @@
 
 module T20902 where
 
+import Text.Show (Show)
+
 import Language.Haskell.TH
 
 data T = FU | FUN deriving Show

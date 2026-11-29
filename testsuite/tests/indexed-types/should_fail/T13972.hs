@@ -1,6 +1,9 @@
 {-# LANGUAGE TypeFamilies #-}
 module Bug where
 
+import Data.Either (Either(Left))
+import Data.Int (Int)
+
 import Data.Kind
 
 class C (a :: k) where

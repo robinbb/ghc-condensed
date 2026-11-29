@@ -1,5 +1,7 @@
 module T11272 where
 
+import Data.Int (Int)
+
 import T11272a as A
 import Control.Monad.Trans.State
 

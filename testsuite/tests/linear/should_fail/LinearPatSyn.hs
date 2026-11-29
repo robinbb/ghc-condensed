@@ -3,6 +3,8 @@
 
 module LinearPatSyn where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- Linearity and pattern synonyms should eventually play well together, but it
 -- seems to require changes to the desugarer. So currently pattern synonyms are
 -- disallowed in linear patterns.

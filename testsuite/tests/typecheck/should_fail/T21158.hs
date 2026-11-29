@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T21158 where
 
+import Data.Int (Int)
+
 type family F a
 
 data T b = MkT { x :: [Int], y :: [F b] }

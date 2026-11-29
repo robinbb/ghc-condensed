@@ -1,5 +1,7 @@
 module T20245 where
 
+import Data.Int (Int)
+
 import GHC.Num.Integer
 
 foo :: Int

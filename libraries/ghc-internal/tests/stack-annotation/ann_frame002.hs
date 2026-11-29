@@ -1,5 +1,11 @@
 
 
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import System.IO (IO, print, putStrLn)
+import Prelude (Num((+), (-)))
 import TestUtils
 
 main :: IO ()

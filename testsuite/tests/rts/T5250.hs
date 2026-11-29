@@ -1,5 +1,10 @@
 module Main where
 
+import Data.Function (($))
+import Data.Eq (Eq((/=)))
+import System.IO (IO)
+import Prelude (Num((+)), fromIntegral, undefined)
+
 import Foreign
 import Foreign.C
 import Text.Printf

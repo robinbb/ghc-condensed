@@ -2,6 +2,8 @@
 
 module T14498 where
 
+import Prelude (type (~))
+
 import Type.Reflection
 import Data.Kind
 

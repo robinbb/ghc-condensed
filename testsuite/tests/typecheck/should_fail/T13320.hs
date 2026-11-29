@@ -3,6 +3,10 @@
 
 module T13320 where
 
+import Data.Functor (Functor, (<$>))
+import Data.Int (Int)
+import Prelude (Num((-)))
+
 import Data.Kind (Type)
 import GHC.Exts        (Constraint)
 

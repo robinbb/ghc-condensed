@@ -41,6 +41,15 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 {-# OPTIONS_GHC -w #-}
 module IdrisSetup (main) where
 
+import Data.List (lookup, takeWhile, unwords, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=)))
+import Data.String (String)
+import System.IO (IO, putStrLn)
+import Prelude (error)
+
 #if !defined(MIN_VERSION_Cabal)
 # define MIN_VERSION_Cabal(x,y,z) 0
 #endif

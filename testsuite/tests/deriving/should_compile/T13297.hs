@@ -1,6 +1,10 @@
 {-# Language TypeFamilies, StandaloneDeriving, GeneralizedNewtypeDeriving, UndecidableInstances #-}
 module T13297 where
 
+import Data.Functor (Functor)
+import Control.Applicative (Applicative)
+import Prelude (type (~))
+
 import Data.Kind (Type)
 
 newtype N p m a = N (((CT p) m) a)

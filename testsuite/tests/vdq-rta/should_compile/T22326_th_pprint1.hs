@@ -3,6 +3,10 @@
 
 module T22326_th_pprint1 where
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Prelude (Double, Integer, Num(fromInteger))
+
 import System.IO
 import Language.Haskell.TH
 

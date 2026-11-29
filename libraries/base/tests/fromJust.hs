@@ -1,5 +1,7 @@
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- #15559: Add HasCallStack to fromJust
 
 import Data.Maybe ( fromJust )

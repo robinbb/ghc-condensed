@@ -1,5 +1,7 @@
 module T1C where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import T1A
 import T1B
 

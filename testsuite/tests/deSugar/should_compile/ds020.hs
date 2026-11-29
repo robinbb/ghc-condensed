@@ -3,6 +3,11 @@
 
 module ShouldCompile where
 
+import Data.Bool (Bool(True))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>)))
+import Data.Int (Int)
+
 a ~([],[],[])    = []
 a ~(~[],~[],~[]) = []
 

@@ -1,10 +1,10 @@
-T13985.hs:9:41: error: [GHC-76037] Not in scope: type variable ‘k’
+T13985.hs:11:41: error: [GHC-76037] Not in scope: type variable ‘k’
 
-T13985.hs:12:43: error: [GHC-76037] Not in scope: type variable ‘a’
+T13985.hs:14:43: error: [GHC-76037] Not in scope: type variable ‘a’
 
-T13985.hs:19:26: error: [GHC-76037] Not in scope: type variable ‘k’
+T13985.hs:21:26: error: [GHC-76037] Not in scope: type variable ‘k’
 
-T13985.hs:20:37: error: [GHC-76037] Not in scope: type variable ‘a’
+T13985.hs:22:37: error: [GHC-76037] Not in scope: type variable ‘a’
 
-T13985.hs:24:39: error: [GHC-76037] Not in scope: type variable ‘x’
+T13985.hs:26:39: error: [GHC-76037] Not in scope: type variable ‘x’
 

@@ -2,6 +2,8 @@
 
 module T15685 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind
 
 data NS f as where

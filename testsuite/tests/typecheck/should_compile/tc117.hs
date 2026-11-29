@@ -8,6 +8,10 @@
 
 module M1 where
 
+import Data.List (head)
+import Data.Function (id, (.))
+import Data.Int (Int)
+
 class HasFoo a foo | a -> foo where
     foo :: a -> foo
 instance HasFoo Int Int where

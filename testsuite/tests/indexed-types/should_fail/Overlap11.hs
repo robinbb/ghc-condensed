@@ -2,6 +2,8 @@
 
 module Overlap11 where
 
+import Data.Int (Int)
+
 type family F a b where
   F a a = Int
   F a b = b

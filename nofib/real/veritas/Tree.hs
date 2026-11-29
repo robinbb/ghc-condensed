@@ -1,5 +1,12 @@
 module Tree where
 
+import Data.List ((++), (!!))
+import Data.Bool (Bool(False, True), not, (&&))
+import Data.Function ((.))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Num((+), (-)))
+
 import Core_datatype
 
 import Vtslib

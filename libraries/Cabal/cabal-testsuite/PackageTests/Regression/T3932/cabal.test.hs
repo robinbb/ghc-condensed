@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 main = cabalTest $
     -- This repository contains a Cabal-1.18.0.0 option, which would

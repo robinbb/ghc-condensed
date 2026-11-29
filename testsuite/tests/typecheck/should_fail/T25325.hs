@@ -1,5 +1,7 @@
 module T25325 where
 
+import Data.Int (Int)
+
 import Control.Monad.State
 
 data (f :+: g) a = Inl (f a) | Inr (g a)

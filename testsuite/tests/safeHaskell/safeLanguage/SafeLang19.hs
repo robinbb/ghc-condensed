@@ -4,5 +4,7 @@
 -- | Tests that Safe disables DerivingVia (#19786)
 module SafeLang19 where
 
+import Data.Int (Int)
+
 f :: Int
 f = 1

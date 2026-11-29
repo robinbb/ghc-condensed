@@ -2,6 +2,12 @@
 
 {-# LANGUAGE TemplateHaskell #-}
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Nothing))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import System.IO (print, putStrLn)
+import Prelude (error)
 import Language.Haskell.TH
 import Language.Haskell.TH.Syntax
 

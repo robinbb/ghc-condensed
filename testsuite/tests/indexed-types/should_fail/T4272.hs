@@ -5,6 +5,8 @@
 
 module T4272 where
 
+import Prelude (undefined)
+
 import Data.Kind (Type)
 
 class Family f where

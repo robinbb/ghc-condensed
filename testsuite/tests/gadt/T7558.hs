@@ -1,6 +1,10 @@
 {-# LANGUAGE GADTs #-}
 module T7558 where
 
+import Data.Maybe (Maybe)
+import Data.Bool (Bool(True))
+import Prelude (seq, type (~))
+
 data T a b where
   MkT :: (a~Maybe b) => a -> Maybe b -> T a b
 

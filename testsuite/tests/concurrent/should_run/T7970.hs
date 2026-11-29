@@ -1,3 +1,9 @@
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Control.Monad (Monad((>>=)))
+import Text.Show (Show(show))
+import System.IO (IO, print, putStrLn)
 import Control.Exception as E
 import Data.IORef
 import System.Mem.Weak

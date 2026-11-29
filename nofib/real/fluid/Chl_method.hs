@@ -16,6 +16,12 @@
 
 module Chl_method ( chl_method ) where
 
+import Data.List (concat, drop, dropWhile, map, zipWith, (++))
+import Data.Tuple (fst, snd)
+import Data.Ord (Ord((<), (<=), (>)))
+import Data.Int (Int)
+import Prelude (Fractional((/)), Num((*), (+), (-)))
+
 import Defs
 import S_Array	-- not needed w/ proper module handling
 import Norm	-- ditto

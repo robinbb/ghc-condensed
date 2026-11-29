@@ -3,6 +3,8 @@
 
 module ZapDeps where
 
+import Prelude (undefined, type (~))
+
 import Data.Kind ( Type )
 
 withSomeSing :: forall k. (F (F k) ~ k) => F k -> ()

@@ -2,6 +2,11 @@
 
 module T19847 where
 
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False))
+import Data.Int (Int)
+import Prelude (type (~))
+
 import Data.Kind
 import Type.Reflection
 

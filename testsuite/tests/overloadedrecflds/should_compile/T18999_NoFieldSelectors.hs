@@ -1,6 +1,8 @@
 {-# LANGUAGE NoFieldSelectors #-}
 module T18999_NoFieldSelectors where
 
+import Data.Int (Int)
+
 data Foo = Foo { bar :: Int, baz :: Int }
 baz = 42
 

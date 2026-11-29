@@ -20,6 +20,10 @@ module Text.Parsec.Expr
     , buildExpressionParser
     ) where
 
+import Data.List (foldl, foldr, (++))
+import Data.Function (id, ($))
+import Control.Monad (Monad(return), MonadFail(fail))
+
 import Data.Typeable ( Typeable )
 
 import Text.Parsec.Prim

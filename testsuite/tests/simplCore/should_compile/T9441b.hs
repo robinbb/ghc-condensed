@@ -1,5 +1,9 @@
 module T9441b where
 
+import Data.Bool (otherwise)
+import Data.Ord (Ord((<=)))
+import Prelude (Integer, Num((*), (-)))
+
 f1 :: Integer -> Integer
 f1 n
     | n <= 1 = 1

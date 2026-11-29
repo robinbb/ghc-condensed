@@ -1,6 +1,8 @@
 
 module PolyKinds03 where
 
+import Data.Int (Int)
+
 data Proxy t
 data TypeRep = TypeRep
 

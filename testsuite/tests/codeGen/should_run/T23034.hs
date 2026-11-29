@@ -1,5 +1,7 @@
 module Main where
 
+import System.IO (IO)
+
 import Foreign.C
 
 foreign import ccall unsafe "T23034.h t_printf"

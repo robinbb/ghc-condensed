@@ -1,3 +1,6 @@
+import Data.Function (($))
+import Control.Monad (Monad((>>=)))
+import System.IO (print)
 import Control.Exception
 import GHC.Conc
   

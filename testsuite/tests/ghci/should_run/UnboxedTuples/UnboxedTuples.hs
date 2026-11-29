@@ -10,6 +10,14 @@
 
 module Main where
 
+import Data.List (all, (++))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, print, putStrLn)
+import Prelude (Integer, error)
+
 import qualified Obj      as O
 import qualified ByteCode as B
 

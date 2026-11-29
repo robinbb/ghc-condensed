@@ -15,6 +15,11 @@ module Core_datatype where
 
 
 
+import Data.Bool (Bool)
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Data.String (String)
+
 type Share_map = [ Int ]
 
 data ITrm =  Sym        Int Int                     [ ITrm ] [ Attribute ]

@@ -1,5 +1,8 @@
 {-# OPTIONS_GHC -funbox-strict-fields #-}
 
+import Data.List (concatMap)
+import System.IO (IO, print)
+import Prelude (Float, RealFrac(round), seq)
 data Vec4 = Vec4 !Float !Float !Float !Float
 
 

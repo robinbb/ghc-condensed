@@ -15,6 +15,7 @@
 -- So while usually the last line is the name of the config file,
 -- the correct way is to take the line after the fixed text "You can edit...".
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Distribution.Utils.String (trim)
 import System.Directory (removeFile)
 import Test.Cabal.Prelude

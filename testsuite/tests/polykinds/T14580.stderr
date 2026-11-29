@@ -1,4 +1,4 @@
-T14580.hs:8:32: error: [GHC-25897]
+T14580.hs:9:32: error: [GHC-25897]
     • Couldn't match kind ‘b’ with ‘a -> Type’
       Expected kind ‘Cat a’, but ‘iso :: cat a b’ has kind ‘cat a b’
     • In the first argument of ‘ISO’, namely ‘(iso :: cat a b)’

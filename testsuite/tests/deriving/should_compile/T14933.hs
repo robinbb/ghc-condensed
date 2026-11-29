@@ -6,6 +6,8 @@
 
 module T14933 where
 
+import Prelude (undefined, type (~))
+
 import Data.Kind (Type)
 import Data.Type.Equality (type (~))
 

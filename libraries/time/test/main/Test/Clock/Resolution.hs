@@ -2,6 +2,19 @@ module Test.Clock.Resolution (
     testResolutions,
 ) where
 
+import Data.List (foldr, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Num((-)), Real, realToFrac)
+
 import Control.Concurrent
 import Data.Fixed
 import Data.Time.Clock

@@ -3,6 +3,10 @@
 
 module Bug where
 
+import Data.Maybe (Maybe)
+import Data.Bool (Bool)
+import Data.Eq (Eq((==)))
+
 import Data.Coerce
 import Data.Kind
 import Data.Proxy

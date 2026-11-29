@@ -2,6 +2,12 @@ module T22097a
   ( isEven, isOdd )
 where
 
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(True), otherwise)
+import Data.Ord (Ord((<), (>)))
+import Data.Int (Int)
+import Prelude (Integral, Num((-)))
+
 {-# SPECIALIZE isEven :: Int -> Bool #-}
 isEven :: Integral a => a -> Bool
 isEven = fst evenOdd

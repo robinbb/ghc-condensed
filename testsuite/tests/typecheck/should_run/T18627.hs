@@ -1,6 +1,9 @@
 {-# LANGUAGE ImplicitParams #-}
 module Main where
 
+import Data.Int (Int)
+import System.IO (IO, print)
+
 import GHC.Classes
 
 instance IP "x" Int where

@@ -1,5 +1,11 @@
 module Lib (globalInt, chooseInt) where
 
+import Data.Bool (Bool)
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 import Data.IORef
 import System.IO.Unsafe (unsafePerformIO)
 

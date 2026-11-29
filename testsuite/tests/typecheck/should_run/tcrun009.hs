@@ -4,6 +4,10 @@
 
 module Main where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function ((.))
+import System.IO (IO, print)
+
 class Foo a b | a -> b where
     foo :: a -> b
 

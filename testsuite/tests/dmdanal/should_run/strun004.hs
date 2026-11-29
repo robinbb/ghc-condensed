@@ -1,5 +1,8 @@
 module Main where
 
+import System.IO (print)
+import Prelude (Num((+), (-)))
+
 f 0 = 0
 f x = x + g (x-1)
 

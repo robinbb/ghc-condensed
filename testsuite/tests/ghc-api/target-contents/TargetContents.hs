@@ -1,6 +1,15 @@
 
 module Main where
 
+import Data.List (elem, map, unlines, words, (++))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False), not)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Data.String (String)
+import Text.Show (Show(show))
+
 import GHC.Driver.Session
 import GHC
 

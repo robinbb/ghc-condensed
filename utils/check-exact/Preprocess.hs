@@ -15,6 +15,21 @@ module Preprocess
    , defaultCppOptions
    ) where
 
+import Data.List (drop, filter, foldr, length, lines, map, unlines, unzip,
+                  zip, zipWith, (++))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative((<*>)))
+import Data.Ord (Ord(compare, (<=)), Ordering(EQ))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (FilePath, IO)
+import Prelude (Num((+)), error)
+
 import qualified GHC            as GHC hiding (parseModule)
 
 import qualified Control.Monad.IO.Class as GHC

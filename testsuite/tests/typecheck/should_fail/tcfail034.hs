@@ -13,6 +13,8 @@ in the source about this problem - I just thought I'd let you know anyway :-)
 module ShouldFail where
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 test::(Num a, Eq a) => a -> Bool
 test x = (x `mod` 3) == 0
 

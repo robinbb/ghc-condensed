@@ -5,6 +5,17 @@
 
 module T3831(setAttributes)  where
 
+import Data.List (map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Function (const, ($), (.))
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO)
+import Prelude (error)
+
 import Data.Monoid
 import Control.Applicative (Applicative(..), Alternative(empty, (<|>)))
 import Control.Monad

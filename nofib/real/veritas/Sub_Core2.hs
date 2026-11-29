@@ -14,6 +14,13 @@
 
 module Sub_Core2 where
 
+import Data.List (init, length, map, (++), (!!))
+import Data.Bool (Bool(False, True), (&&))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Prelude (Num(negate, (+), (-)))
+
 import Vtslib
 
 import Core_datatype

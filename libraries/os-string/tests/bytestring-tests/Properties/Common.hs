@@ -23,6 +23,7 @@
 
 #ifdef OSWORD
 module Properties.OsString (tests) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import System.OsString.Internal.Types (OsString(..), OsChar(..), getOsChar)
 import qualified System.OsString as B
 import qualified System.OsString as BS
@@ -33,10 +34,12 @@ import qualified System.OsString.Data.ByteString.Short.Internal as BSI (_nul, is
 #ifdef WORD16
 #ifdef WIN
 module Properties.WindowsString (tests) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified System.OsString.Windows as B
 import qualified System.OsString.Windows as BS
 #else
 module Properties.ShortByteString.Word16 (tests) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import System.OsString.Data.ByteString.Short.Internal (_nul, isSpace)
 import qualified System.OsString.Data.ByteString.Short.Word16 as B
 import qualified System.OsString.Data.ByteString.Short as BS
@@ -44,10 +47,12 @@ import qualified System.OsString.Data.ByteString.Short as BS
 #else
 #ifdef POSIX
 module Properties.PosixString (tests) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified System.OsString.Posix as B
 import qualified System.OsString.Posix as BS
 #else
 module Properties.ShortByteString (tests) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified System.OsString.Data.ByteString.Short as B
 #endif
 #endif

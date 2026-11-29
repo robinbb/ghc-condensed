@@ -3,6 +3,11 @@
 -- Essentially the same as TH_repUnboxedTuples, but for unboxed sums
 module Main where
 
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO, print)
+
 import Language.Haskell.TH
 
 main :: IO ()

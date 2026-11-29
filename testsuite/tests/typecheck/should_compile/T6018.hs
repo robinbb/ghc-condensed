@@ -4,6 +4,14 @@
 
 module T6018 where
 
+import Data.Maybe (Maybe)
+import Data.Bool (Bool(False, True))
+import Data.Char (Char)
+import Data.Function ((.))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Double)
+
 {-
 barapp2 :: Int
 barapp2 = bar 1

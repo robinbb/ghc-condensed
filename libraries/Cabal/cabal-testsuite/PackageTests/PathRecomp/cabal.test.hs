@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 import qualified Data.Map as Map
 import qualified Control.Monad.IO.Class as IO

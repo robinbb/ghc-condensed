@@ -4,6 +4,12 @@ module Utils.Containers.Internal.EqOrdUtil
   , OrdM(..)
   ) where
 
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Data.Ord (Ordering(EQ))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+
 #if !MIN_VERSION_base(4,11,0)
 import Data.Semigroup (Semigroup(..))
 #endif

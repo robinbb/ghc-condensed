@@ -14,6 +14,21 @@ This module is designed as an extension to the Haskell parser generator Happy.
 >                       , Options
 >                       ) where
 
+> import Data.List (all, break, concat, concatMap, dropWhile, elem, filter,
+>                   foldl, foldr, head, init, length, lines, lookup, map,
+>                   maximum, notElem, null, replicate, reverse, span, tail,
+>                   take, takeWhile, unlines, unwords, zip, (++), (!!))
+> import Data.Maybe (Maybe(Just, Nothing), maybe)
+> import Data.Tuple (fst, snd)
+> import Data.Bool (Bool(False, True), not, otherwise)
+> import Data.Function (id, ($), (.))
+> import Data.Functor (Functor(fmap))
+> import Control.Monad (Monad(return))
+> import Data.Eq (Eq((/=), (==)))
+> import Data.Int (Int)
+> import Data.String (String)
+> import Text.Show (Show(show), ShowS, showChar, showString, shows)
+> import Prelude (Num(negate, (+), (-)), error)
 > import Paths_happy ( version )
 > import GenUtils ( fst3, thd3, mapDollarDollar )
 > import GenUtils ( str, char, nl, brack, brack', interleave, maybestr )

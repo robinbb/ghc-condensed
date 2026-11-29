@@ -3,6 +3,8 @@
 -- Should produce a compile time "Reduction stack overflow" error
 module T15316A where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Proxy
 
 class Class a where

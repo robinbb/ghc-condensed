@@ -2,6 +2,8 @@
 
 module T23738_fail_implicit_tv where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 vfun :: forall (a :: k) -> ()
 vfun (type _) = ()
 

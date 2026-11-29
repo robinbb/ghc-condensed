@@ -1,5 +1,6 @@
 unit sig where
     signature A005 where
+        import Prelude
         data Maybe a = Nothing | Just a
 
 unit inst where

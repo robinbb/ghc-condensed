@@ -2,6 +2,7 @@
 {-# Language DerivingStrategies #-}
 {-# Language DerivingVia #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import GHC.Generics (Generic, Generically(..))
 
 data T = T [Int] [Int] [Int] [Int] [Int] [Int]

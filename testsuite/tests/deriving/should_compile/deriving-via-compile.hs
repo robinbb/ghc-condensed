@@ -11,6 +11,26 @@
 {-# LANGUAGE UndecidableInstances #-}
 module DerivingViaCompile where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either)
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Function (const, (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad((>>=)))
+import Control.Applicative (Applicative(liftA2, pure, (<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, (>), (>=)), Ordering)
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Double, Float, Floating(acos, acosh, asin, asinh, atan,
+                  atanh, cos, cosh, exp, log, pi, sin, sinh, sqrt),
+                Fractional(fromRational, recip), Integer,
+                Num(abs, fromInteger, negate, signum, (*), (+), (-)))
+
 import Data.Void
 import Data.Complex
 import Data.Functor.Const

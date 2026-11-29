@@ -2,6 +2,9 @@
 
 module DodgyA(C(..), X(..)) where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 class C a where
   data X a
 

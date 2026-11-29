@@ -1,5 +1,6 @@
 {-# LANGUAGE RoleAnnotations #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Coerce (coerce, Coercible)
 
 newtype List a = List [a]

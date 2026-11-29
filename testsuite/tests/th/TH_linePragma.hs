@@ -4,6 +4,8 @@
 
 module ShouldFail where
 
+import Control.Monad (Monad(return))
+
 import Language.Haskell.TH
 
 $( do p  <- pragLineD 42 "virtual file"

@@ -1,4 +1,4 @@
-drvfail001.hs:16:33: error: [GHC-39999]
+drvfail001.hs:18:33: error: [GHC-39999]
     • No instance for ‘Show (f (f a))’
         arising from the first field of ‘ZeroS’ (type ‘f (f a)’)
       Possible fix:

@@ -5,6 +5,9 @@
 module Records where
 
 
+import Data.Int (Int)
+import Prelude (Num((*), (+)))
+
 data Point = Point
     { x :: !Int
     , y :: !Int

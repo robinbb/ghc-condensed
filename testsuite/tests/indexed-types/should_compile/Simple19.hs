@@ -4,6 +4,8 @@
 
 module ShouldCompile where
 
+import Prelude (undefined)
+
 import Data.Kind (Type)
 
 type family Element c :: Type

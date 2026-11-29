@@ -147,7 +147,6 @@ module Language.Haskell.TH where
     | TemplateHaskellQuotes
     | QuasiQuotes
     | ImplicitParams
-    | ImplicitPrelude
     | AllowAmbiguousTypes
     | UnboxedTuples
     | UnboxedSums
@@ -707,7 +706,6 @@ module Language.Haskell.TH.LanguageExtensions where
     | TemplateHaskellQuotes
     | QuasiQuotes
     | ImplicitParams
-    | ImplicitPrelude
     | AllowAmbiguousTypes
     | UnboxedTuples
     | UnboxedSums
@@ -1401,7 +1399,6 @@ module Language.Haskell.TH.Syntax where
     | TemplateHaskellQuotes
     | QuasiQuotes
     | ImplicitParams
-    | ImplicitPrelude
     | AllowAmbiguousTypes
     | UnboxedTuples
     | UnboxedSums

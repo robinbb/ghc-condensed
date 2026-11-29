@@ -9,6 +9,11 @@
 
 module T18323 where
 
+import Data.List (head)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(True))
+import Data.Function (id)
+
 ids :: [forall a. a -> a]
 ids = [id]
 

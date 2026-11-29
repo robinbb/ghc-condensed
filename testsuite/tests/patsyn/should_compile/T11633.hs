@@ -2,6 +2,9 @@
 
 module T11633 where
 
+import Data.Int (Int)
+import Data.String (String)
+
 data ARecord = ARecord {anInt :: Int, aString :: String}
 
 -- This works...

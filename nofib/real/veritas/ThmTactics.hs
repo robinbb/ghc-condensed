@@ -1,5 +1,11 @@
 module ThmTactics where
 
+import Data.List (drop, filter, foldl, head, length, map, take, (++))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Text.Show (Show(show))
+import Prelude (Num((+), (-)))
+
 import Lookup
 
 import Tactics

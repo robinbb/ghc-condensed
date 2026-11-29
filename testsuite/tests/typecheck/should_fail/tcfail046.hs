@@ -4,6 +4,8 @@
 module ShouldFail where
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 type    Process a = Pid -> Time -> Message a -> ( MessList a,
                                                   Continuation a)
 

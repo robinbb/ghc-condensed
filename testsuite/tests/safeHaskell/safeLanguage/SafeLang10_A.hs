@@ -4,6 +4,8 @@
 -- | Trusted library that unsafe plugins can use
 module SafeLang10_A where
 
+import Data.Bool (Bool(True))
+
 class Pos a where
     res :: a -> Bool
 

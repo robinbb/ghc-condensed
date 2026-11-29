@@ -2,6 +2,11 @@
 
 module T4494 where
 
+import Data.Maybe (Maybe)
+import Data.Bool (Bool)
+import Data.Int (Int)
+import Prelude (error, undefined)
+
 type family H s
 type family F v
 

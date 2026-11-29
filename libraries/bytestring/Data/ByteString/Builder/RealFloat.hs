@@ -70,6 +70,21 @@ module Data.ByteString.Builder.RealFloat
   , generic
   ) where
 
+import Data.List (null, replicate, reverse, splitAt, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise, (&&))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, (<), (<=), (>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Text.Show (Show)
+import Prelude (Double, Float, Num((+), (-)),
+                RealFloat(isInfinite, isNaN, isNegativeZero))
+
 import Data.ByteString.Builder.Internal (Builder)
 import qualified Data.ByteString.Builder.RealFloat.Internal as R
 import qualified Data.ByteString.Builder.RealFloat.F2S as RF

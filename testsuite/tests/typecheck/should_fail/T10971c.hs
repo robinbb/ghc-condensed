@@ -1,6 +1,8 @@
 {-# LANGUAGE MonomorphismRestriction, ExtendedDefaultRules #-}
 module T10971c where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Traversable (fmapDefault)
 
 f = \x -> length x

@@ -2,6 +2,14 @@
 
 module FileExtendedStatus (main) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=)))
+import System.IO (IO)
+import Prelude (fromIntegral)
+
 import System.Posix.Files
 import System.Posix.Directory
 import System.Posix.IO

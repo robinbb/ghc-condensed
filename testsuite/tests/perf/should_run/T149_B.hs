@@ -1,5 +1,7 @@
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- See #149
 
 -- Currently (with GHC 7.0) the CSE works, just,

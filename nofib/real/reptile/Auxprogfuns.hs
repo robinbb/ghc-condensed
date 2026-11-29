@@ -5,6 +5,16 @@ module Auxprogfuns(
 nearx,neary, deline, orient, display, cs,
   wwscale, wscale, wline, showoris) where
 
+import Data.List (concat, foldl, map, reverse, zipWith, (++))
+import Data.Tuple (snd)
+import Data.Bool (Bool, (&&), (||))
+import Data.Char (Char)
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>=)))
+import Data.Int (Int)
+import Prelude (Integral(div), Num(abs, (*), (+), (-)))
+
 import Data.List ( (\\) ) -- 1.3
 
 import Mgrfuns

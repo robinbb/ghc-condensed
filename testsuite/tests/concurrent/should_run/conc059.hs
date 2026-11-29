@@ -1,6 +1,11 @@
 {-# LANGUAGE CPP, ForeignFunctionInterface #-}
 module Test where
 
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (IO, print, putStrLn)
+import Prelude (fromIntegral)
+
 import Control.Concurrent
 import Control.Monad
 import Foreign.C

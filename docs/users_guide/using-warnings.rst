@@ -993,32 +993,6 @@ of ``-W(no-)*``.
     where an implicit ``lift`` can accidentally conceal a variable
     used at a wrong stage.
 
-.. ghc-flag:: -Wimplicit-prelude
-    :shortdesc: warn when the Prelude is implicitly imported
-    :type: dynamic
-    :reverse: -Wno-implicit-prelude
-    :category:
-
-    :since: 6.8
-
-    :default: off
-
-    .. index::
-       single: implicit prelude, warning
-
-    Have the compiler warn if the Prelude is implicitly imported. This happens
-    unless either the Prelude module is explicitly imported with an ``import
-    ... Prelude ...`` line, or this implicit import is disabled (either by
-    :extension:`NoImplicitPrelude` or a ``LANGUAGE NoImplicitPrelude``
-    pragma).
-
-    Note that no warning is given for syntax that implicitly refers to the
-    Prelude, even if :extension:`NoImplicitPrelude` would change whether it
-    refers to the Prelude. For example, no warning is given when ``368`` means
-    ``Prelude.fromInteger (368::Prelude.Integer)`` (where ``Prelude`` refers
-    to the actual Prelude module, regardless of the imports of the module
-    being compiled).
-
 .. ghc-flag:: -Wincomplete-patterns
     :shortdesc: warn when a pattern match could fail
     :type: dynamic
@@ -2354,9 +2328,9 @@ of ``-W(no-)*``.
     equality constraint. The warning is triggered by any code that relies on
     this fallback. It can be addressed by bringing ``~`` into scope explicitly.
 
-    The likely culprit is that you use :extension:`NoImplicitPrelude` and a
-    custom Prelude. In this case, consider updating your custom Prelude to
-    re-export ``~`` from ``Data.Type.Equality``.
+    The likely culprit is that you use a custom Prelude. In this case,
+    consider updating your custom Prelude to re-export ``~`` from
+    ``Data.Type.Equality``.
 
 .. ghc-flag:: -Wtype-equality-requires-operators
     :shortdesc: warn when type equality ``a ~ b`` is used despite being out of scope

@@ -18,6 +18,20 @@
 
 module Main where
 
+import Data.List (concat, filter, foldl1, length, map, reverse, sum, (++),
+                  (!!))
+import Data.Bool (Bool(False), otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=)))
+import Data.Enum (Enum(enumFromTo))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read, read)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Integral(div, mod, rem), Num((*), (+), (-)), error)
+
 import System.Environment (getArgs)
 import Control.Parallel.Strategies
 import Control.Parallel

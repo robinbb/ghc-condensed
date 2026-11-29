@@ -1,5 +1,10 @@
 module T22375 where
 
+import Data.Bool (otherwise)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 data X
   = A | B | C | D | E
   | F | G | H | I | J

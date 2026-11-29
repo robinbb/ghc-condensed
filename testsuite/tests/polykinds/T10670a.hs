@@ -2,6 +2,12 @@
 
 module Bug2 where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False), (&&))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+
 import Data.Kind (Type)
 import Unsafe.Coerce
 

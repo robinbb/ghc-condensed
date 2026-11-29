@@ -3,6 +3,8 @@
 
 module A where
 
+import Control.Monad (Monad(return))
+
 import Data.Kind
 
 data family Sing (k :: Type) :: k -> Type

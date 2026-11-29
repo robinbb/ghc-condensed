@@ -2,6 +2,9 @@
 
 module Foo where
 
+import Data.List (length, reverse)
+import Prelude (Num((+)), seq)
+
 f xs = let ys = reverse xs
        in ys `seq`
           let w = length xs

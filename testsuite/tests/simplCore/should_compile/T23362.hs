@@ -1,5 +1,8 @@
 module T23362 where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 import Unsafe.Coerce
 import Data.Kind
 

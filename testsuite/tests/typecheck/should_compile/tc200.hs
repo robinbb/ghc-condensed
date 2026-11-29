@@ -5,6 +5,9 @@
 
 module ShouldCompile where
 
+import Data.Eq (Eq)
+import Data.Int (Int)
+
 class C a where
   foo :: Eq b => b -> a -> Int
   baz :: Eq a => Int -> a -> Int

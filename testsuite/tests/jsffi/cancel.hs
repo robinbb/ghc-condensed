@@ -1,5 +1,7 @@
 module Test where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Exception
 
 foreign import javascript safe "new Promise(res => setTimeout(res, $1))"

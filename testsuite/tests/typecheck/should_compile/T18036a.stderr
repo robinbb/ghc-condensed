@@ -1,4 +1,4 @@
-T18036a.hs:13:13: warning: [GHC-30606] [-Wredundant-constraints]
+T18036a.hs:15:13: warning: [GHC-30606] [-Wredundant-constraints]
     • Redundant constraint: Monoid a
       In the type signature for:
            fold :: forall a. Monoid a => Identity a -> a

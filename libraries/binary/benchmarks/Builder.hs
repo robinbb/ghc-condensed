@@ -6,6 +6,16 @@
 
 module Main (main) where
 
+import Data.List (replicate)
+import Data.Bool (Bool(False))
+import Data.Function (($), (.))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import System.IO (IO)
+import Prelude (Integral(div), Num((*), (+), (-)), fromIntegral, seq,
+                undefined, (^))
+
 #if ! MIN_VERSION_base(4,8,0)
 import Data.Monoid (Monoid(mappend, mempty))
 #endif

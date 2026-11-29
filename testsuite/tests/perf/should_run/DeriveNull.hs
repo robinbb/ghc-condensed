@@ -1,6 +1,13 @@
 {-# LANGUAGE DeriveFoldable #-}
 
 module Main where
+import Data.List (null)
+import Data.Bool (Bool)
+import Data.Function (($))
+import Data.Foldable (Foldable)
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (Num((-)), (^))
 import Data.Semigroup
 
 -- Just a list without any special fusion rules.

@@ -1,14 +1,17 @@
 {-# LANGUAGE TypeFamilies #-}
 unit p where
     signature H where
+        import Prelude
         data T
     module M where
+        import Prelude
         import H
         instance Show T where
             show = undefined
 
 unit q where
     module H where
+        import Prelude
         -- Illegal type family!
         type family F
         type instance F = Bool

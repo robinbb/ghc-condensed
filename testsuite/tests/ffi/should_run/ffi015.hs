@@ -1,5 +1,6 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 
+import System.IO (print)
 import Foreign
 import Foreign.C
 

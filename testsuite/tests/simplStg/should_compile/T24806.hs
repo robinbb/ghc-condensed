@@ -1,5 +1,7 @@
 module T24806 ( go ) where
 
+import Prelude (undefined)
+
 data List a = Nil | Cons a !(List a) -- deriving Show
 
 data Tup2 a b = Tup2 !a !b

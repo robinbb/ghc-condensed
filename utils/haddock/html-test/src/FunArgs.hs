@@ -2,6 +2,8 @@
 {-# LANGUAGE TypeFamilies, TypeOperators #-}
 module FunArgs where
 
+import Prelude
+
 f :: forall a. Ord a
   => Int          -- ^ First argument
   -> a            -- ^ Second argument

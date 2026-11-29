@@ -3,6 +3,8 @@
 
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- The constraint in the context of an instance declaration
 -- is ambiguous, but we have UndecidableInstances on, so
 -- it could conceivably be ok (we'd need overlapping instances

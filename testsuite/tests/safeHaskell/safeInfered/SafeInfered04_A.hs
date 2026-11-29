@@ -4,6 +4,8 @@
 -- test case for when rules are defined and it should be unsafe
 module SafeInfered04_A where
 
+import Data.Int (Int)
+
 f :: Int
 f = 1
 

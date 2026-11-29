@@ -20,6 +20,8 @@ z
 
 ) where
 
+import Data.Bool (Bool(False, True))
+
 x = True
 y = False
 z = True

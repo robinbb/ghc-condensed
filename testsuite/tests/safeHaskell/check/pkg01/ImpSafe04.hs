@@ -1,6 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# LANGUAGE Trustworthy #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 module ImpSafe04 ( MyWord ) where
 
 -- While Data.Word is safe it imports trustworthy

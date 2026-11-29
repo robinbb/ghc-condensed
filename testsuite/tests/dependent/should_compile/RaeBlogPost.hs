@@ -3,6 +3,11 @@
 
 module RaeBlogPost where
 
+import Data.Maybe (Maybe(Nothing))
+import Data.Bool (Bool(True))
+import Control.Monad (Monad)
+import Data.Int (Int)
+
 import Data.Kind
 
 -- a Proxy type with an explicit kind

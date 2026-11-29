@@ -37,6 +37,16 @@ module Data.Text.Internal.Fusion.Size
     , isEmpty
     ) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False), otherwise)
+import Data.Char (Char)
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, min, (<), (<=), (>), (>=)), Ordering(EQ, GT, LT))
+import Data.Int (Int)
+import Text.Show (Show)
+import Prelude (Num(fromInteger, (*), (+), (-)), error)
+
 import Data.Text.Internal.Encoding.Utf8 (utf8Length)
 import Data.Text.Internal (mul)
 #if defined(ASSERTS)

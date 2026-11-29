@@ -12,6 +12,14 @@
 
 module Jcb_method ( jcb_method ) where
 
+import Data.List (map, sum, (++))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(True), (&&), (||))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=)))
+import Data.Int (Int)
+import Prelude (Fractional((/)), Num((*), (-)))
+
 import Defs
 import S_Array	-- not needed w/ proper module handling
 import Norm	-- ditto

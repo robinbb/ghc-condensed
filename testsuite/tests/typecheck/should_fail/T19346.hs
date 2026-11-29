@@ -1,5 +1,8 @@
 module T19346 where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 data T = MkT Int
 
 f :: Bool -> T

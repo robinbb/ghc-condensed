@@ -2,6 +2,11 @@
 {-# LANGUAGE MagicHash #-}
 module T13027 (insert) where
 
+import Data.Bool (Bool, otherwise)
+import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))
+import Data.Int (Int)
+import Prelude (undefined)
+
 import GHC.Exts (isTrue#, reallyUnsafePtrEquality#)
 
 data Set a = Bin {-# UNPACK #-} !Size !a !(Set a) !(Set a)

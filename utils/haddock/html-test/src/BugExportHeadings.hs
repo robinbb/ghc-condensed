@@ -16,6 +16,8 @@ module BugExportHeadings (
 , three
 ) where
 
+import Prelude
+
 foo, bar, baz :: Int
 foo = 23
 bar = 23

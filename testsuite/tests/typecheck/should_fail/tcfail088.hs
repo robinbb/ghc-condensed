@@ -3,6 +3,8 @@
 module ShouldFail where
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data T s a = MkT s a
  
 instance Ord a => Ord (forall s. T s a) 

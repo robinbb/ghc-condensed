@@ -2,6 +2,8 @@
 {-# LANGUAGE UnicodeSyntax #-}
 module Linear9 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 fst :: (a,b) -> a
 fst (a,_) = a
 

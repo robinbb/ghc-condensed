@@ -2,6 +2,8 @@
 
 module ColInference  where
 
+import Data.Bool (Bool)
+
 type family Elem c
 
 type instance Elem [e] = e

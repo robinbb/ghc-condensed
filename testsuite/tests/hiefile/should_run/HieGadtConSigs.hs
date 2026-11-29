@@ -2,6 +2,15 @@
 
 module Main where
 
+import Data.List ((++))
+import Data.Maybe (maybe)
+import Data.Function (id, ($), (.))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (putStr, putStrLn)
+import Prelude (error)
+
 import GHC.Types.Name (nameSrcSpan)
 import TestUtils
 import qualified Data.Map as M
@@ -16,9 +25,9 @@ data G a where
   MkG2 :: forall k. forall (a :: k). (Eq k) => k -> G a
 
 points :: [(Int,Int)]
-points = [(14,col)|col<-[14,22,25,28]]        -- MkG0
-      ++ [(15,col)|col<-[19,23,28,36,42,49]]  -- MkG1
-      ++ [(16,col)|col<-[18,29,34,42,48,55]]  -- MkG2
+points = [(23,col)|col<-[14,22,25,28]]        -- MkG0
+      ++ [(24,col)|col<-[19,23,28,36,42,49]]  -- MkG1
+      ++ [(25,col)|col<-[18,29,34,42,48,55]]  -- MkG2
 
 selectPoint' :: HieFile -> (Int,Int) -> HieAST Int
 selectPoint' hf loc =

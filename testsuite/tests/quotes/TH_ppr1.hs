@@ -1,6 +1,11 @@
 
 module Main (main) where
 
+import Data.Function ((.))
+import Control.Monad (Monad((>>=)))
+import System.IO (IO, putStrLn)
+import Prelude (undefined)
+
 import Language.Haskell.TH
 
 u1 :: a

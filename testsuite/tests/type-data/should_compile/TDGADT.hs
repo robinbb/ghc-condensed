@@ -1,6 +1,9 @@
 {-# LANGUAGE TypeData #-}
 module TDGADT where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 import Data.Kind (Type)
 
 type data Nat = Zero | Succ Nat

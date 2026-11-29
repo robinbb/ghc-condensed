@@ -4,6 +4,12 @@
 {-# LANGUAGE TypeOperators #-}
 module Main where
 
+import Data.Maybe (Maybe)
+import Data.Bool (Bool(True), (&&))
+import Data.Eq (Eq((/=)))
+import System.IO (IO, print)
+import Prelude (undefined)
+
 import Data.Proxy (Proxy(..))
 import GHC.Generics
 

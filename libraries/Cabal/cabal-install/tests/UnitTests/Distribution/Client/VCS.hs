@@ -5,6 +5,8 @@
 
 module UnitTests.Distribution.Client.VCS (tests) where
 
+import Control.Monad (mapM, mapM_, sequence)
+
 import Distribution.Client.Compat.Prelude
 import Distribution.Client.RebuildMonad
   ( execRebuild

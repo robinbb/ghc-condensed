@@ -5,6 +5,9 @@
 
 module ShouldCompile where
 
+import Data.Bool (Bool)
+import Prelude (undefined)
+
 type TypeRep = ()
 
 class Typeable2 t where

@@ -1,5 +1,6 @@
 -- !!! Test seeking
 
+import Data.Bool (Bool(True))
 import System.IO
 
 main = do

@@ -1,6 +1,13 @@
 {-# LANGUAGE MagicHash #-}
 module Main where
 
+import Data.Bool (not)
+import Data.Function (($))
+import Data.Enum (Enum(fromEnum))
+import Text.Read (read)
+import System.IO (IO)
+import Prelude (Num((*)))
+
 import Control.Concurrent
 import Control.Exception
 import Control.Monad

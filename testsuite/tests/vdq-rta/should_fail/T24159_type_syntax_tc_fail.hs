@@ -2,6 +2,8 @@
 
 module T24159_type_syntax_tc_fail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Exts
 
 

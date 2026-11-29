@@ -2,6 +2,11 @@
 
 module TH_PprStar where
 
+import Data.Either (Either)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.String (String)
+
 import qualified Data.Kind as K
 import Data.Proxy
 import Language.Haskell.TH

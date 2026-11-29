@@ -2,6 +2,10 @@ module Test.Clock.Conversion (
     testClockConversion,
 ) where
 
+import Data.Function (($))
+import Data.Enum (Enum(succ))
+import Text.Show (Show(show))
+
 import Data.Time.Clock
 import Data.Time.Clock.System
 import Test.Tasty

@@ -3,6 +3,8 @@
 module T10009 where
 
 
+import Prelude (error, undefined, type (~))
+
 type family F a
 type family UnF a
 

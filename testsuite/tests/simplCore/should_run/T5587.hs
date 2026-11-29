@@ -4,6 +4,12 @@
 
 module Main(main) where
 
+import Data.List (head, map)
+import Data.Bool (Bool)
+import Data.Function (id, ($))
+import System.IO (print)
+import Prelude (error, seq)
+
 hiddenError = error "hidden error"
 
 main = print $ seq (head (map (\a -> \b -> hiddenError) (hiddenError::[] Bool))) id [1]

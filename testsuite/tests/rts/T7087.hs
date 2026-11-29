@@ -1,3 +1,9 @@
+import Data.Function (($), (.))
+import Control.Monad (Monad((>>)))
+import Data.Ord (Ord(min))
+import Data.Bounded (Bounded(maxBound))
+import Data.Int (Int)
+import Prelude (Num(fromInteger), fromIntegral)
 import Control.Concurrent
 
 main = do

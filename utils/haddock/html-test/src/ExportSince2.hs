@@ -5,4 +5,6 @@ module ExportSince2
     HelloClass,  -- ^ @since 2.0
   ) where
 
+import Prelude
+
 import ExportSince1

@@ -15,6 +15,9 @@ the casts collapse, but we end up keeping the code for the
 specialised version right through the pipeline.
 -}
 
+import Data.Function (flip, id, (.))
+import Control.Monad (Monad((>>=)))
+import System.IO (IO, print)
 import Control.Monad.State
 
 tester :: MonadState a m => m ()

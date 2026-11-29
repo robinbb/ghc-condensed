@@ -1,8 +1,9 @@
-
-overloadedlistsfail04.hs:3:15: error: [GHC-39999]
-    • No instance for ‘Enum [Char]’
+overloadedlistsfail04.hs:5:15: error: [GHC-39999]
+    • No instance for ‘GHC.Internal.Enum.Enum
+                         [GHC.Internal.Types.Char]’
         arising from the arithmetic sequence ‘"a" .. "b"’
     • In the first argument of ‘print’, namely
         ‘(["a" .. "b"] :: [String])’
       In the expression: print (["a" .. "b"] :: [String])
       In an equation for ‘main’: main = print (["a" .. "b"] :: [String])
+

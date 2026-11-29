@@ -1,9 +1,11 @@
-
-T10806.hs:11:32: error: [GHC-83865]
-    • Couldn't match expected type: Char -> Bool
-                  with actual type: IO ()
+T10806.hs:14:32: error: [GHC-83865]
+    • Couldn't match expected type: GHC.Internal.Types.Char -> Bool
+                  with actual type: GHC.Internal.Types.IO ()
     • The function ‘print’ is applied to two visible arguments,
-        but its type ‘Show a => a -> IO ()’ has only one
+        but its type ‘GHC.Internal.Show.Show a =>
+                      a -> GHC.Internal.Types.IO ()’
+        has only one
       In the expression: print 'x' 'y'
       In an equation for ‘triggersLoop’:
           triggersLoop (Q _ _) (Q _ _) = print 'x' 'y'
+

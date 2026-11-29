@@ -1,6 +1,10 @@
 {-# LANGUAGE StandaloneDeriving, DeriveFunctor, DeriveFoldable, DeriveTraversable, EmptyDataDecls #-}  
 module T4302 where  
 
+import Data.Functor (Functor)
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+
 import Data.Ix
 import Data.Typeable
 import Data.Data

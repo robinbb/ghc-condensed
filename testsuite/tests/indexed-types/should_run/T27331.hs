@@ -7,6 +7,9 @@
 
 module Main where
 
+import Data.Function (($))
+import System.IO (IO, print, putStrLn)
+
 import GHC.Exts
 import GHC.Internal.Box ( Box )
 import GHC.Internal.Prim ( box, unbox )

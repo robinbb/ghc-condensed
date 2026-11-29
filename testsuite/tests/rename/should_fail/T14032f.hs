@@ -1,6 +1,8 @@
 
 module T14032f where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 f $ a = f a
 
 type f $$ a = f a

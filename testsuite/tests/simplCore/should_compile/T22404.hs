@@ -1,5 +1,7 @@
 module T22404 where
 
+import Data.Bool (Bool(False, True))
+
 {-# NOINLINE foo #-}
 foo :: [a] -> (a,a)
 foo [x,y]  = (x,y)

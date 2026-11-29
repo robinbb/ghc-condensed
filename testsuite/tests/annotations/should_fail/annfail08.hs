@@ -1,4 +1,5 @@
 module Annfail08 where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 -- Testing instance type errors in annotations
 
 {-# ANN module (id + 1) #-}

@@ -2,6 +2,8 @@
 
 module T20083 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Types (Multiplicity)
 
 ap :: (a -> b) -> a %(m :: Multiplicity) -> b

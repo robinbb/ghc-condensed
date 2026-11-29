@@ -1,6 +1,9 @@
 
 module T12928 where
 
+import Data.Maybe (Maybe)
+import Data.Either (Either)
+
 data P (a::k) = MkP
 
 data FffSym0 (l :: P a)

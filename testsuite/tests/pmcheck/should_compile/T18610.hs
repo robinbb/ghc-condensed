@@ -5,6 +5,8 @@
 
 module T18610 where
 
+import Data.Bool (otherwise)
+
 import GHC.Exts
 import Data.Type.Equality
 

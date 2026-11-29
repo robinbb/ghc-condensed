@@ -13,6 +13,12 @@
 
 module Roman where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
+import Data.Ord (Ord((<), (<=)))
+import Data.Int (Int)
+import Prelude (Num((+), (-)), seq)
+
 foo :: Int -> Int
 foo n = n `seq` go (Just n) (Just (6::Int))
   where

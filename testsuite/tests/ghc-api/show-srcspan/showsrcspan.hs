@@ -1,5 +1,8 @@
 module Main where
 
+import Data.Function (($))
+import Text.Show (Show(show))
+
 import Data.Data
 import System.IO
 import GHC

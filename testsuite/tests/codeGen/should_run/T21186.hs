@@ -1,3 +1,5 @@
+import Data.String (String)
+import System.IO (putStrLn)
 import Data.Int
 
 f :: Int32 -> String

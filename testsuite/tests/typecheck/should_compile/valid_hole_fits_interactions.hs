@@ -3,6 +3,8 @@
 
 module ValidSubsInteractions where
 
+import Data.Bool (Bool(False, True))
+
 import Data.Kind
 
 

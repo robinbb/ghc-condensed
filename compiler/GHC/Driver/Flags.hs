@@ -109,7 +109,6 @@ extensionName = \case
   LangExt.TemplateHaskellQuotes -> "TemplateHaskellQuotes"    -- subset of TH supported by stage1, no splice
   LangExt.QuasiQuotes -> "QuasiQuotes"
   LangExt.ImplicitParams -> "ImplicitParams"
-  LangExt.ImplicitPrelude -> "ImplicitPrelude"
   LangExt.AllowAmbiguousTypes -> "AllowAmbiguousTypes"
   LangExt.UnboxedTuples -> "UnboxedTuples"
   LangExt.UnboxedSums -> "UnboxedSums"
@@ -198,8 +197,6 @@ impliedXFlags :: [(LangExt.Extension, OnOff LangExt.Extension)]
 impliedXFlags
 -- See Note [Updating flag description in the User's Guide]
   = [ (LangExt.TypeFamilyDependencies,    On LangExt.TypeFamilies)
-
-    , (LangExt.RebindableSyntax, Off LangExt.ImplicitPrelude)      -- NB: turn off!
 
     , (LangExt.DerivingVia, On LangExt.DerivingStrategies)
 
@@ -868,7 +865,6 @@ data WarningFlag =
    | Opt_WarnDuplicateConstraints
    | Opt_WarnRedundantConstraints
    | Opt_WarnHiShadows
-   | Opt_WarnImplicitPrelude
    | Opt_WarnIncompletePatterns
    | Opt_WarnIncompleteUniPatterns
    | Opt_WarnIncompletePatternsRecUpd
@@ -1006,7 +1002,6 @@ warnFlagNames wflag = case wflag of
   Opt_WarnDuplicateExports                        -> "duplicate-exports" :| []
   Opt_WarnHiShadows                               -> "hi-shadowing" :| []
   Opt_WarnInaccessibleCode                        -> "inaccessible-code" :| []
-  Opt_WarnImplicitPrelude                         -> "implicit-prelude" :| []
   Opt_WarnImplicitKindVars                        -> "implicit-kind-vars" :| []
   Opt_WarnIncompletePatterns                      -> "incomplete-patterns" :| []
   Opt_WarnIncompletePatternsRecUpd                -> "incomplete-record-updates" :| []

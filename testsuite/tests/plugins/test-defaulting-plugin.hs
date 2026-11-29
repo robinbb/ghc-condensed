@@ -3,6 +3,9 @@
 
 -- Tests defaulting plugins
 module Main where
+import Data.Function (($))
+import System.IO (IO, print)
+import Prelude (Integer, Num((+)))
 import GHC.TypeLits
 import Data.Proxy
 import DefaultLifted

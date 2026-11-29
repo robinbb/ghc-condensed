@@ -1,4 +1,10 @@
 
+import Data.Bool (not)
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Text.Read (read)
+import System.IO (print)
+import Prelude (Num((-)))
 import System.Environment
 
 

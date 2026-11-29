@@ -6,6 +6,11 @@
 
 module Data.Time.Clock.Internal.CTimeval where
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import System.IO (IO)
+import Prelude (Num((*)), undefined)
+
 #ifndef mingw32_HOST_OS
 -- All Unix-specific, this
 import Foreign

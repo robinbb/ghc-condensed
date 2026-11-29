@@ -2,6 +2,8 @@
 
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 f :: (Eq a) => (a,a) -> (a,a) -> Bool
 f x y = x == y
 

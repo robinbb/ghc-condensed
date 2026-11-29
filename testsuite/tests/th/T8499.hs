@@ -3,6 +3,9 @@
 
 module T8499 where
 
+import Data.Maybe (Maybe)
+import Control.Monad (Monad(return))
+
 import Language.Haskell.TH
 
 $( do TyConI (DataD _ _ [KindedTV tvb_a _ _] _ _ _) <- reify ''Maybe

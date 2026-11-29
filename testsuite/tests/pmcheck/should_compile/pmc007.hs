@@ -3,6 +3,8 @@
 
 module PMC007 where
 
+import Data.String (String)
+
 -- overloaded
 f "ab" = ()
 f "ac" = ()

@@ -1,5 +1,9 @@
 module TooMany where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+import Prelude (error)
+
 foo :: (Int -> Int -> Bool) -> Int
 foo = error "urk"
 

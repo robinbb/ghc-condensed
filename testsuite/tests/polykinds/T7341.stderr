@@ -1,4 +1,4 @@
-T7341.hs:13:12: error: [GHC-83865]
+T7341.hs:15:12: error: [GHC-83865]
     • Expecting one more argument to ‘[]’
       Expected a type, but ‘[]’ has kind ‘Type -> Type’
     • In the first argument of ‘C’, namely ‘[]’

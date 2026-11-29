@@ -3,6 +3,11 @@
 {-# LANGUAGE TypeOperators #-}
 module ShouldCompile where
 
+import Data.Maybe (Maybe)
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+import Prelude (undefined, type (~))
+
 import Data.Kind (Type)
 
 class Cls (a :: Type) where

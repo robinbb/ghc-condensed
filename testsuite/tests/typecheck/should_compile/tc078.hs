@@ -4,6 +4,10 @@
 --
 module ShouldFail where
 
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+
 data Bar a = MkBar Int a
 
 instance Eq a => Eq (Bar a)

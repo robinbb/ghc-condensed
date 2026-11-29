@@ -12,6 +12,17 @@ module Memo2
         )
         where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return), sequence_)
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integral(mod), error, seq, ($!))
+
 import System.Mem.StableName    ( StableName, makeStableName, hashStableName )
 import System.Mem.Weak          ( Weak, mkWeak, deRefWeak, finalize )
 import Data.Array.IO            ( IOArray, newArray, readArray, writeArray )

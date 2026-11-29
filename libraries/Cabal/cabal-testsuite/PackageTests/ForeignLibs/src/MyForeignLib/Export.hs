@@ -2,6 +2,8 @@
 module MyForeignLib.Export
   ( foo ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 foo :: Int -> Int
 foo x = x + 1
 

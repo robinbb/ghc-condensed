@@ -1,5 +1,10 @@
 -- !!! Test that 'negate' is used properly to construct negative literals
 
+import Data.Bool (Bool(False, True))
+import Data.Eq (Eq)
+import Text.Show (Show)
+import System.IO (print)
+import Prelude (Integer, Num(fromInteger, negate))
 main = print (minusTwo,trueOrFalse)
 
 minusTwo = -2::N

@@ -2,6 +2,12 @@
 -- !!! GHC 5.00.  It involves multiple blocking takes & puts on the
 -- !!! same MVar.
 
+import Data.List (last, length, map)
+import Data.Bool (Bool(False, True), otherwise)
+import Control.Monad (Monad(return), sequence)
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+import Prelude (Num((-)), odd)
 import Control.Concurrent
 import System.IO.Unsafe
 

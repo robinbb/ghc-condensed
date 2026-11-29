@@ -2,6 +2,7 @@
 -- field is rejected
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 foo = True
 
 data T = MkT { foo :: Int }

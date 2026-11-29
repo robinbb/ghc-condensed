@@ -13,6 +13,14 @@
 
 module Main ( main ) where
 
+import Data.List (dropWhile, map, (++))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Num)
+
 import Data.Bits
 import GHC.Exts
 import GHC.Word

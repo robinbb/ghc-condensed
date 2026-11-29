@@ -2,6 +2,8 @@
 
 {-# LANGUAGE NegativeLiterals #-}
 
+import System.IO (print)
+import Prelude (Double, Float, RealFloat(isNegativeZero))
 floatZero0 = 0 :: Float
 floatZero1 = 0.0 :: Float
 

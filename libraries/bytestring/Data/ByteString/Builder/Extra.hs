@@ -55,6 +55,11 @@ module Data.ByteString.Builder.Extra
     ) where
 
 
+import Data.Function ((.))
+import Control.Monad (Monad(return))
+import System.IO (IO)
+import Prelude (Double, Float)
+
 import Data.ByteString.Builder.Internal
          ( Builder, toLazyByteStringWith
          , AllocationStrategy, safeStrategy, untrimmedStrategy

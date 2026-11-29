@@ -2,4 +2,6 @@
 {-# OPTIONS_GHC -no-keep-o-files #-}
 module B where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 b = ()

@@ -2,6 +2,8 @@
 
 module Foo1 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data List elem = Cons elem List | Nil
 
 t1 :: List

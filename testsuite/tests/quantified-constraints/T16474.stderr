@@ -1,5 +1,5 @@
 
-T16474.hs:6:1: error: [GHC-02550]
+T16474.hs:7:1: error: [GHC-02550]
     • Quantified predicate must have a class or type variable head:
         forall a. A t a => A t [a]
     • In the quantified constraint ‘forall a. A t a => A t [a]’

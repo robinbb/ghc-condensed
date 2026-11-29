@@ -2,6 +2,11 @@
 
 module Main where
 
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (Num((-)))
+
 import GHC.Exts ( Int# )
 
 expensive :: Int -> Int#

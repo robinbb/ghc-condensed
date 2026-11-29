@@ -2,6 +2,8 @@
 
 module TooManyMultiplicitiesU where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 f :: a %1 ⊸ b
 f = undefined
 

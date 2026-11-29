@@ -5,6 +5,9 @@
 
 module LocalGivenEqs2 where
 
+import Data.Bool (Bool(True))
+import Prelude (type (~))
+
 type family F a
 type family G b
 

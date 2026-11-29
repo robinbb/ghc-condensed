@@ -3,6 +3,8 @@
 
 module GadtConstructorArgs (Boo(..)) where
 
+import Prelude
+
 data Boo where
   Fot :: { x :: Int  -- ^ an 'x'
          , y :: Int  -- ^ a 'y'

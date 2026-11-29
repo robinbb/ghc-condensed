@@ -3,6 +3,8 @@
 -- | Module
 module T26114 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- | C1
 class C1 t where
   type C2 t

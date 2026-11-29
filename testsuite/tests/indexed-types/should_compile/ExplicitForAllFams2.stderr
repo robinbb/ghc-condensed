@@ -1,12 +1,12 @@
-ExplicitForAllFams2.hs:33:10: warning: [GHC-40910] [-Wunused-type-patterns]
+ExplicitForAllFams2.hs:37:10: warning: [GHC-40910] [-Wunused-type-patterns]
     Defined but not used on the right hand side: type variable ‘t’
 
-ExplicitForAllFams2.hs:34:10: warning: [GHC-40910] [-Wunused-type-patterns]
+ExplicitForAllFams2.hs:38:10: warning: [GHC-40910] [-Wunused-type-patterns]
     Defined but not used on the right hand side: type variable ‘a’
 
-ExplicitForAllFams2.hs:37:6: warning: [GHC-40910] [-Wunused-type-patterns]
+ExplicitForAllFams2.hs:41:6: warning: [GHC-40910] [-Wunused-type-patterns]
     Defined but not used on the right hand side: type variable ‘t’
 
-ExplicitForAllFams2.hs:38:6: warning: [GHC-40910] [-Wunused-type-patterns]
+ExplicitForAllFams2.hs:42:6: warning: [GHC-40910] [-Wunused-type-patterns]
     Defined but not used on the right hand side: type variable ‘a’
 

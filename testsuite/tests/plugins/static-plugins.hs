@@ -1,5 +1,11 @@
 module Main where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False))
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+import System.IO (putStrLn)
+
 import GHC.Driver.Env
 import GHC.Driver.Session
   (extractDynFlags, parseDynamicFlagsCmdLine, defaultFatalMessager, defaultFlushOut)

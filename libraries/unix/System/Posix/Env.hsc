@@ -26,6 +26,17 @@ module System.Posix.Env (
     , clearEnv
 ) where
 
+import Data.List (break, map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Data.Eq (Eq((/=), (==)))
+import Data.Enum (Enum(fromEnum))
+import Data.String (String)
+import System.IO (IO)
+import Prelude (error, fromIntegral)
+
 #include "HsUnix.h"
 
 import Foreign hiding (void)

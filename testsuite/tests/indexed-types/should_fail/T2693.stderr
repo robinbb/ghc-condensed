@@ -1,4 +1,4 @@
-T2693.hs:31:20: error: [GHC-83865]
+T2693.hs:40:20: error: [GHC-83865]
     • Couldn't match type: TFn a0
                      with: PVR a1
       Expected: () -> Maybe (PVR a1)

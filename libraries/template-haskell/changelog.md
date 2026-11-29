@@ -16,8 +16,8 @@
     `DuplicateRecordFields`, `Arrows`, `LambdaCase`,
     `TraditionalRecordSyntax`, `MonomorphismRestriction`,
     `FlexibleContexts`, `FlexibleInstances`, `TypeSynonymInstances`,
-    `ExplicitLevelImports`, `ImplicitStagePersistence` and `ListTuplePuns`
-    constructors of `Extension`.
+    `ExplicitLevelImports`, `ImplicitStagePersistence`, `ListTuplePuns` and
+    `ImplicitPrelude` constructors of `Extension`.
     GHC no longer has those extensions: there is one layout rule, every type
     has a `Typeable` instance, a data type declaration never has a context
     (a `DataD` or `NewtypeD` with one is refused), class methods may always
@@ -58,8 +58,9 @@
     there is no arrow notation: `proc`, `rec`, `-<`, `>-`, `-<<`, `>>-`,
     `(|` and `|)` are not syntax, `\case` and `\cases` expressions are
     always accepted, record syntax, `C {f = x}` in declarations,
-    construction, update and patterns, is always available, a binding
-    without a type signature is generalised over its class constraints
+    construction, update and patterns, is always available, the `Prelude`
+    is never imported implicitly: a module imports what it uses from it, a
+    binding without a type signature is generalised over its class constraints
     whatever its shape: there is no monomorphism restriction, a class
     constraint may have any types as arguments, `Eq [a]` as well as `Eq a`,
     wherever constraints are written, an instance head may be any type, a

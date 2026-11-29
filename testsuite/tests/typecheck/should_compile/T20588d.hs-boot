@@ -3,6 +3,9 @@
 
 module T20588d where
 
+import Data.Function (id)
+import Data.Int (Int)
+
 import Data.Kind
 
 class C (a :: Type) where

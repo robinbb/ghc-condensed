@@ -3,6 +3,8 @@
 -- @since 3.0.0.0
 module Distribution.Types.PackageName.Magic where
 
+import System.IO (FilePath)
+
 import Distribution.Types.PackageId
 import Distribution.Types.PackageName
 import Distribution.Types.Version

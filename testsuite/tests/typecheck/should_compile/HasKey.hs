@@ -6,6 +6,10 @@
 
 module HasKey where
 
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+
 class Ord key => HasKey x key | x -> key where
    toKey :: x -> key
 

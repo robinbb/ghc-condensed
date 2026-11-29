@@ -1,6 +1,8 @@
 {-# LANGUAGE Haskell2010 #-}
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Distribution.Backpack
 import Distribution.Simple
 import Distribution.Simple.BuildPaths
@@ -35,6 +37,7 @@ generateScriptEnvModule lbi verbosity = do
       , ""
       , "{-# OPTIONS_GHC -Wno-orphans   #-}"
       , "module Test.Cabal.ScriptEnv0 where"
+      , "import Prelude"
       , ""
       , "import Distribution.Simple"
       , "import Distribution.System (Platform(..), Arch(..), OS(..))"

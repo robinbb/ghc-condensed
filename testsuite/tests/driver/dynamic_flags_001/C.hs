@@ -3,6 +3,10 @@
 
 module Main (main, c_type_default, c_unused_bind) where
 
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (Num((+)), (^))
+
 import A (a)
 import B (b)
 

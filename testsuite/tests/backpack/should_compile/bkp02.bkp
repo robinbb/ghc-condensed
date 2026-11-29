@@ -1,18 +1,22 @@
 unit p where
     signature H where
+        import Prelude
         data T
     module A where
+        import Prelude
         import H
         data A = MkA T
 
 unit q where
     module H where
+        import Prelude
         data T = T
 
 unit r where
     dependency q
     dependency p[H=q:H]
     module R where
+        import Prelude
         import A
         import H
         x = MkA T

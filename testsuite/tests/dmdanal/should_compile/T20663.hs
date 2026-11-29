@@ -3,6 +3,8 @@
 
 module T20663 where
 
+import Data.Int (Int)
+
 import GHC.Exts (UnliftedType)
 
 type Gram :: UnliftedType

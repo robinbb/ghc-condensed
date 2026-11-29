@@ -1,6 +1,8 @@
 {-# LANGUAGE MagicHash #-}
 module T13825 where
 
+import Text.Show (Show)
+
 import GHC.Exts
 import Data.Word
 import Data.Int

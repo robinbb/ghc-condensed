@@ -1,6 +1,5 @@
 {-# LANGUAGE Trustworthy #-}
-{-# LANGUAGE NoImplicitPrelude
-           , ExistentialQuantification
+{-# LANGUAGE ExistentialQuantification
            , MagicHash
            , PatternSynonyms
   #-}

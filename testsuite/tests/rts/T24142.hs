@@ -2,6 +2,15 @@
 {-# LANGUAGE BangPatterns #-}
 module Main where
 
+import Data.List (reverse, (++))
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Integer, Num((*), (+)), fromIntegral)
+
 import GHC.Conc
 import Control.Concurrent (newMVar, newEmptyMVar, takeMVar, putMVar)
 import Control.Monad

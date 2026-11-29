@@ -1,4 +1,4 @@
-T5498.hs:30:39: error: [GHC-25897]
+T5498.hs:39:39: error: [GHC-25897]
     • Couldn't match type ‘a’ with ‘Down a’
         arising from defaulting the representational equality
           between: c a
@@ -7,7 +7,7 @@ T5498.hs:30:39: error: [GHC-25897]
           the coercion of derived method ‘intIso’
       ‘a’ is a rigid type variable bound by
         the deriving clause for ‘IntIso (Down a)’
-        at T5498.hs:30:39-44
+        at T5498.hs:39:39-44
       Note: We cannot know what roles the parameters to ‘c’ have;
             we must assume that the role is nominal.
     • When deriving the instance for (IntIso (Down a))

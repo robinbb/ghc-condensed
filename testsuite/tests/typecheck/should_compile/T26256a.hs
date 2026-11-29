@@ -3,6 +3,8 @@
 
 module T26256 (go) where
 
+import Data.Function ((.))
+
 import Data.Kind
 
 class Cat k where (<<<) :: k a b -> k x a -> k x b

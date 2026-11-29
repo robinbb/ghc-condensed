@@ -2,6 +2,8 @@
 
 module Main where
 
+import System.IO (IO, putStrLn)
+
 main :: IO ()
 #if defined(__GLASGOW_HASKELL_FULL_VERSION__)
 main = putStrLn "__GLASGOW_HASKELL_FULL_VERSION__ is well-defined!"

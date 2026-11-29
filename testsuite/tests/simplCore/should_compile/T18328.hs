@@ -1,5 +1,9 @@
 module T18328 where
 
+import Data.List ((++))
+import Data.Function ((.))
+import Data.Int (Int)
+
 f :: Int -> [a] -> [a] -> [a]
 f x ys = let {-# NOINLINE j #-}
              j y = case x of

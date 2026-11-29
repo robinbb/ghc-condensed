@@ -4,6 +4,14 @@
 
 module Main (main) where
 
+import Data.List (length)
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+import Prelude (Num((+)))
+
 foo :: (?x :: [a]) => Int -> String
 foo n = show (n + length ?x)
 

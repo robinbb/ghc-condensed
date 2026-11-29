@@ -8,6 +8,10 @@ module Main
     -- (main)
 where
 
+import Data.Function (id, ($))
+import Control.Applicative (Applicative(pure))
+import Data.Enum (Enum(succ))
+
 import Control.Monad
 import Control.Concurrent
 import System.IO

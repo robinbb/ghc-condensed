@@ -3,6 +3,8 @@
 --
 module ShouldFail where
 
+import Data.Bool (Bool(True))
+
 data NUM = ONE | TWO
 class EQ a where
         (==) :: a -> a -> Bool

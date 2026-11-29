@@ -1,5 +1,17 @@
 
 module Basic where
+import Data.List (cycle, map, tail, zip, (++))
+import Data.Bool (Bool, (&&))
+import Data.Function (id, (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Float, Floating(acos, acosh, asin, asinh, atan, atanh, cos,
+                  cosh, exp, log, pi, sin, sinh),
+                Fractional(fromRational, (/)), Integer,
+                Num(abs, fromInteger, negate, signum, (*), (+), (-)),
+                asTypeOf, error)
 import TypesettingTricks
 --import Int( Num(fromInt) )
 import Physical

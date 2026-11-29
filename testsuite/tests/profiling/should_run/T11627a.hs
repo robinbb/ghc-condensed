@@ -1,5 +1,10 @@
 -- Original test case for #11627 (space_leak_001.hs)
 
+import Data.List (length)
+import Data.Function (($))
+import Text.Show (Show(show))
+import System.IO (IO, print)
+import Prelude (Integer, Num((*)))
 import Data.List (foldl')
 
 main :: IO ()

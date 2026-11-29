@@ -4,6 +4,9 @@
 
 module Main where
 
+import Data.Function (($))
+import System.IO (print, putStr)
+
 import GHC.Exts
 import GHC.IO
 

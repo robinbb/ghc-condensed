@@ -1,6 +1,12 @@
 {-# LANGUAGE TypeFamilies, GADTs, ConstraintKinds #-}
 module T5655 where
 
+import Data.Function ((.))
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (IO, print)
+import Prelude (Num((*)), type (~))
+
 import Data.Kind (Type, Constraint)
 
 class Show a => Twice a where twice :: a -> a

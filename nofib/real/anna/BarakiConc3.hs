@@ -5,6 +5,12 @@
 -- ==========================================================--
 
 module BarakiConc3 where
+import Data.List (all, foldl1, map, take)
+import Data.Bool (Bool, not, (&&), (||))
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max))
+import Data.Int (Int)
 import BaseDefs
 import Utils
 import MyUtils

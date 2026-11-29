@@ -1,5 +1,8 @@
 module T8037 where
 
+import System.IO (IO)
+import Prelude (undefined)
+
 import Unsafe.Coerce
 import Foreign.C.Types
 import System.IO.Unsafe

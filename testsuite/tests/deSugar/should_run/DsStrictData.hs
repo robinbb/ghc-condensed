@@ -3,6 +3,14 @@
 -- | Tests the StrictData LANGUAGE pragma.
 module Main where
 
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False, True), not)
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>)))
+import Data.Int (Int)
+import System.IO (IO, print, putStrLn)
+import Prelude (error)
+
 import qualified Control.Exception as E
 import System.IO.Unsafe (unsafePerformIO)
 

@@ -71,6 +71,14 @@ module Data.Binary (
 
     ) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import System.IO (FilePath, IO)
+import Prelude (error)
+
 import Data.Word
 
 import Data.Binary.Class

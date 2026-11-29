@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 
 module GHC.Wasm.Prim (
   -- * User-facing 'JSVal' and related utilities

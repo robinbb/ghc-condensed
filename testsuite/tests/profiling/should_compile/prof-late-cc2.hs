@@ -1,5 +1,9 @@
 module Main(main) where
 
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import System.IO (IO, print)
+
 {-# NOINLINE doStuff #-}
 doStuff x = do
     print x

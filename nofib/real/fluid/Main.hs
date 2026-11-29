@@ -1,5 +1,9 @@
 module Main where
 
+import Data.Function (($))
+import Text.Read (read)
+import System.IO (getContents, readFile)
+
 import Defs
 import S_Array  -- not needed w/ proper module handling
 import Norm  -- ditto

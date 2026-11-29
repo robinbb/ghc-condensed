@@ -6,6 +6,9 @@
 
 module Foo2 where
 
+import Data.Char (Char)
+import Data.Int (Int)
+
 data FooBar  = Foo | Bar
 
 data P a = P0 | P1 FooBar

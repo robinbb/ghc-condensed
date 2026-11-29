@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T4356 where
 
+import Data.Bool (Bool, not)
+
 import Data.Kind (Type)
 
 type family T t :: Type -> Type -> Type

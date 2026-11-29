@@ -1,6 +1,8 @@
 {-# LANGUAGE Haskell2010 #-}
 module Example where
 
+import Prelude
+
 -- | Example use.
 --
 -- >>> split 1

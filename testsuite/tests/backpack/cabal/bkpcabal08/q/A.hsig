@@ -1,2 +1,3 @@
 signature A (x) where
+import Prelude
 x :: Bool

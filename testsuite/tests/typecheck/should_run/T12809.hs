@@ -3,6 +3,11 @@
 
 module Main where
 
+import Data.List ((++))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, print, putStrLn)
+
 import GHC.Exts
 
 idint :: forall (a :: TYPE IntRep). a -> a

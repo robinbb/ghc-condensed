@@ -1,5 +1,9 @@
 module Main where
 
+import Data.Function (($), (.))
+import System.IO (print)
+import Prelude (undefined)
+
 import Data.Semigroup (sconcat, First(..))
 import Data.List.NonEmpty (NonEmpty(..))
 

@@ -1,3 +1,6 @@
+import Data.Ord (Ord((<)))
+import System.IO (print)
+import Prelude (Num((+), (-)))
 fib1 n = fib1' n
   where
     fib1' n = {-# SCC "nfib'" #-} nfib n -- %time: 0 (both individual and inherited)

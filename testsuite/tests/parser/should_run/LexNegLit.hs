@@ -1,5 +1,10 @@
 {-# LANGUAGE LexicalNegation #-}
 
+import Data.Ratio (Rational)
+import Text.Show (Show)
+import System.IO (print)
+import Prelude (Fractional(fromRational), Integer,
+                Num(fromInteger, negate, (-)))
 data FreeNum
   = FromInteger Integer
   | FromRational Rational

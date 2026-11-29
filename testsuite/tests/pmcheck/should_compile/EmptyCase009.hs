@@ -4,6 +4,10 @@
 -- Arrow Kind, Newtypes, GADTs, DataFamilies
 module EmptyCase009 where
 
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Int (Int)
+
 import Data.Kind (Type)
 
 data family DB a :: Type -> Type

@@ -5,6 +5,8 @@
 {-# LANGUAGE UndecidableSuperClasses #-}
 module Bug where
 
+import Data.Int (Int)
+
 import Data.Kind
 
 type family

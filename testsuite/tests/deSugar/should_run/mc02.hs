@@ -4,6 +4,11 @@
 
 module Main where
 
+import Data.List (filter, take)
+import Data.Ord (Ord((>)))
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+
 import Data.List(takeWhile)
 import GHC.Exts(sortWith)
 

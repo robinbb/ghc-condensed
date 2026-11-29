@@ -2,6 +2,11 @@
 
 module T22216d where
 
+import Data.Bool (Bool, (&&))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare), Ordering)
+import Data.Monoid (Monoid(mappend))
+
 class (forall a. Eq a => Eq (f a)) => Eq1 f where
   liftEq :: (a -> b -> Bool) -> f a -> f b -> Bool
 

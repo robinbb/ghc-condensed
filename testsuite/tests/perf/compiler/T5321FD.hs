@@ -4,6 +4,12 @@
      TypeOperators, UndecidableInstances, TypeFamilies #-} 
 module T5321FD where
 
+import Data.Function (($))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (Double, undefined)
+
 -------- USES FUNCTIONAL DEPENDENCIES -------------
 
 -- Our running example, for simplicity's sake, is a type-level map of a

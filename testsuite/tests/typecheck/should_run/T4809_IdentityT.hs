@@ -6,6 +6,16 @@ module T4809_IdentityT
     , XML(..)
     ) where
 
+import Data.List (concat, map)
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return), sequence)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (putStrLn)
+
 import Control.Applicative
 import Control.Monad        (MonadPlus)
 import Control.Monad.Trans  (MonadTrans(lift), MonadIO(liftIO))

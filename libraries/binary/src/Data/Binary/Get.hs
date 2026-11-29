@@ -218,6 +218,19 @@ module Data.Binary.Get (
     , remaining -- DEPRECATED
     , getBytes -- DEPRECATED
     ) where
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (otherwise)
+import Data.Function (const, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>=)))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Double, Float, Num((+), (-)), error, fromIntegral,
+                undefined, ($!))
 #if ! MIN_VERSION_base(4,8,0)
 import Control.Applicative
 #endif

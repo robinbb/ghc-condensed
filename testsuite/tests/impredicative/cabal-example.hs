@@ -33,6 +33,11 @@ only applies to rho).  But the price is order-dependence.
 
 module CabalEx where
 
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (error)
+
 import GHC.Stack( withFrozenCallStack )
 
 -- withFrozenCallStack :: HasCallStack

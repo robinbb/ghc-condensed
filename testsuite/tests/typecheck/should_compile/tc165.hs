@@ -6,6 +6,8 @@
 
 module Test where
 
+import Data.Eq (Eq)
+
 class C a where
     f :: (Eq a) => a
 

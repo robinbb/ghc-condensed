@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 import qualified Data.ByteString as BS
 -- import qualified Data.ByteString.Base16 as BS16

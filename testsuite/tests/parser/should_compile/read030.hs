@@ -4,6 +4,8 @@
 
 module ShouldCompile where
 
+import Prelude (undefined)
+
 infix 2 |-, |+
 
 ps  |-  q:qs   = undefined

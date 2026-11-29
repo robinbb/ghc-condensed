@@ -2,6 +2,8 @@
 module ShouldSucceed where
 
 
+import Prelude (Num((*), (-)))
+
 newtype Point2 a     = Point2 (a,a)
 
 area2 :: Num a => Point2 a -> Point2 a -> Point2 a -> a

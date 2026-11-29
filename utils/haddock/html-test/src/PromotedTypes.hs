@@ -5,6 +5,8 @@
 
 module PromotedTypes where
 
+import Prelude
+
 import Data.Kind (Type)
 
 

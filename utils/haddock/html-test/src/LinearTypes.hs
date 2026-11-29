@@ -3,6 +3,8 @@
 {-# LANGUAGE GADTs #-}
 module LinearTypes where
 
+import Prelude
+
 import GHC.Exts (Multiplicity(..))
 
 -- | Does something unrestricted.

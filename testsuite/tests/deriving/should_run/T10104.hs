@@ -1,6 +1,10 @@
 {-# LANGUAGE MagicHash #-}
 module Main where
 
+import Data.Function (($))
+import Text.Show (Show)
+import System.IO (print)
+
 import GHC.Exts
 
 data P = Positives Int# Float# Double# Char# Word# deriving Show

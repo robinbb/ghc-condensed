@@ -3,6 +3,16 @@
 -- 
 module Main where 
 
+import Data.List (reverse, span, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise, (&&))
+import Data.Ord (Ord((<), (>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (getContents, putStr)
+import Prelude (Num((+)))
+
 import Data.Char -- 1.3
 
 --1.3:data Maybe a = Nothing | Just a

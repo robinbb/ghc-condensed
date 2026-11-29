@@ -1,6 +1,14 @@
 {-# LANGUAGE TypeFamilies, StandaloneDeriving, GADTs #-}
 module Main where
 
+import Data.List (map)
+import Data.Bool (Bool(False, True))
+import Data.Eq (Eq((==)))
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (print)
+
 import Data.Ix
 
 -- Deriving Enum with phantom type parameter

@@ -5,6 +5,8 @@
 
 module T14584a where
 
+import Data.Function (id)
+
 f :: forall m. ()
 f = id @m :: _
 

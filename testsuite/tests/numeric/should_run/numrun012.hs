@@ -1,6 +1,13 @@
 
 -- Test for trac #921
 
+import Data.List (map)
+import Data.Function (($))
+import Data.Ord (Ord(max, (>)))
+import Text.Show (Show(show))
+import System.IO (IO, print, putStrLn)
+import Prelude (Num((+), (-)), RealFrac(ceiling, round), fromIntegral,
+                undefined, (^))
 import GHC.Float
 import Foreign
 import Control.Monad

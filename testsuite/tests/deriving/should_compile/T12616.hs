@@ -3,6 +3,9 @@
 
 module T12616 where
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+
 type m ~> n = forall a. m a -> n a
 
 class MonadTrans t where

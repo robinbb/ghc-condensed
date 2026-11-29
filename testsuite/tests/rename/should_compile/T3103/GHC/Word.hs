@@ -1,4 +1,4 @@
-{-# LANGUAGE NoImplicitPrelude, MagicHash #-}
+{-# LANGUAGE MagicHash #-}
 
 module GHC.Word (
     Word(..),

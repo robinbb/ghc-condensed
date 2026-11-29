@@ -1,5 +1,11 @@
 module Main where
 
+import Data.List (map, sum)
+import Data.Function (($))
+import Data.Ord (Ord((>)))
+import System.IO (print)
+import Prelude (Integral(divMod), Num((+), (-)), (^))
+
 import Data.Int
 import System.Environment
 

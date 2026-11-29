@@ -2,6 +2,8 @@
 {-# LANGUAGE TupleSections #-}
 module LinearConstructors where
 
+import Data.Int (Int)
+
 data T a b = MkT a b
 
 f1 :: a %1 -> b %1 -> T a b

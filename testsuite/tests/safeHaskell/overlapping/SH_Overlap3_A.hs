@@ -4,6 +4,8 @@ module SH_Overlap3_A (
     C(..)
   ) where
 
+import Data.Int (Int)
+
 import SH_Overlap3_B
 
 instance

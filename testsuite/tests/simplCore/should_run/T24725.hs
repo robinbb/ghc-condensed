@@ -2,6 +2,9 @@
 
 module Main where
 
+import Data.Bool (Bool(False, True))
+import System.IO (IO, print)
+
 -- These rules are clearly nonsensical, so that we can observe the result of
 -- their firing.
 {-# RULES "test/match" forall f. mark (f True) = (False, False) #-}

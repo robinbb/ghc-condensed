@@ -3,6 +3,10 @@
 
 module T26116 where
 
+import Data.Bool (Bool(True), otherwise)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+
 data T a = MkT a
 
 instance Eq (T a) where

@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 
 module T13528 (
   GHC.Exts.IsList(

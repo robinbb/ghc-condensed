@@ -2,6 +2,8 @@
 
 module ExplicitSpecificity8 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Types
 
 data T1 :: forall k -> k -> Type

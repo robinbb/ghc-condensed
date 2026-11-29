@@ -1,3 +1,3 @@
 T16980.aNumber :: forall {a_0 :: Type} . GHC.Internal.Num.Num a_0 =>
                   a_0
-ForallT [KindedTV a_6989586621679012597 InferredSpec StarT] [AppT (ConT GHC.Internal.Num.Num) (VarT a_6989586621679012597)] (VarT a_6989586621679012597)
+ForallT [KindedTV a_6989586621679012559 InferredSpec StarT] [AppT (ConT GHC.Internal.Num.Num) (VarT a_6989586621679012559)] (VarT a_6989586621679012559)

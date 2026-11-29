@@ -5,6 +5,12 @@
 
 module Main where
 
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read, reads)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+
 data A = (:<>:) { x :: Int, y :: Int } deriving (Read, Show)
 
 t :: A

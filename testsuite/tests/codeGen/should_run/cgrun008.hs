@@ -1,3 +1,7 @@
+import Data.List (length)
+import Data.Ord (Ord((<), (>=)))
+import Data.Int (Int)
+import System.IO (print)
 main = print (length comp_list)
  where
     comp_list :: [(Int,Int)]

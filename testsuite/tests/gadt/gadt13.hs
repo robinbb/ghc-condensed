@@ -8,6 +8,12 @@
 
 module ShouldFail where
 
+import Data.List ((++))
+import Data.Bool (Bool)
+import Data.Function ((.))
+import Data.Int (Int)
+import Text.Show (shows)
+
 data Term a where
    B :: Bool -> Term Bool
    I :: Int  -> Term Int

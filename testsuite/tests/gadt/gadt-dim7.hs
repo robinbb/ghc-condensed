@@ -2,6 +2,8 @@
 
 module ShouldSucceed4 where 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data Z 
 data S a 
 

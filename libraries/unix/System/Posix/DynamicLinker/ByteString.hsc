@@ -47,6 +47,12 @@ module System.Posix.DynamicLinker.ByteString (
 
 where
 
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>)))
+import Data.Eq (Eq((==)))
+import System.IO (IO)
+
 import System.Posix.DynamicLinker.Common
 import System.Posix.DynamicLinker.Prim
 

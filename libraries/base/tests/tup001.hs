@@ -3,6 +3,14 @@
 
 module Main where
 
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Text.Read (Read, read)
+import Text.Show (Show(show))
+import System.IO (print)
+import Prelude (asTypeOf)
+
 data T = A | B | C | D | E | F | G | H | I | J | K | L | M | N | O
        deriving( Eq, Ord, Show, Read, Bounded )
 

@@ -26,6 +26,14 @@ module System.Posix.Resource (
     setResourceLimit,
   ) where
 
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Integer, fromIntegral)
+
 #include "HsUnix.h"
 
 import System.Posix.Types

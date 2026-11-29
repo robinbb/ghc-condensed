@@ -9,6 +9,8 @@ module TestUtils
   , module GHC.Iface.Ext.Utils
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import System.Environment
 import Data.List (sort)
 import Data.Tree

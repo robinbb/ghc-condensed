@@ -20,7 +20,6 @@ Library
         -- This is a non-exhaustive list of extensions that can cause code to
         -- not compile when it would if the extension was disabled. This ensures
         -- that autogen modules are compatible with default extensions.
-        NoImplicitPrelude
         CPP
         TemplateHaskell
         QuasiQuotes

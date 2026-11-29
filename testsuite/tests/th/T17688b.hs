@@ -2,6 +2,10 @@
 {-# LANGUAGE TypeFamilies #-}
 module T17688b where
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Prelude (type (~))
+
 import Data.Kind
 import Language.Haskell.TH hiding (Type)
 import System.IO

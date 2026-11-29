@@ -1,5 +1,7 @@
 module HolesInfix where
 
+import Data.Int (Int)
+
 f, g, q :: Int -> Int -> Int
 f x y = _ x y
 g x y = x `_` y

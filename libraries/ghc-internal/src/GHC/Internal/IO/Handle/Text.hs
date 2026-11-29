@@ -1,6 +1,5 @@
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE CPP
-           , NoImplicitPrelude
            , RecordWildCards
            , BangPatterns
            , MagicHash

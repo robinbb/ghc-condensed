@@ -1,6 +1,10 @@
 
 module Main where
 
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (error)
+
 data T1         -- No constructors
 data T2 = T2 !T1 Int
 

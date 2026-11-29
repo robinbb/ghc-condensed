@@ -8,6 +8,9 @@
 
 module ShouldFail where
 
+import Data.Ord (Ord)
+import Data.Int (Int)
+
 f :: (Ord d) => d -> d
 f c = g c
 

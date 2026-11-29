@@ -1,6 +1,8 @@
 {-# LANGUAGE GADTs  #-}
 module T14978 where
 
+import Data.Int (Int)
+
 data Equal a b where
   Refl :: Equal a a
 

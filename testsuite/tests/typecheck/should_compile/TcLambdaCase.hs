@@ -1,6 +1,10 @@
 
 module TcLambdaCase where
 
+import Data.Function ((.))
+import Data.Int (Int)
+import Prelude (Num((*), (+)), undefined)
+
 import Data.Bits ((.|.))
 
 f1 :: (a -> a) -> (a -> a)

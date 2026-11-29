@@ -1,3 +1,4 @@
+import System.IO (IO, print)
 main :: IO ()
 main = do
   -- force an "unrecognized pragma" warning

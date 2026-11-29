@@ -1,6 +1,6 @@
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE BangPatterns, CPP, GeneralizedNewtypeDeriving, MagicHash,
-  NoImplicitPrelude, UnboxedTuples #-}
+  UnboxedTuples #-}
 
 module GHC.Internal.Event.Unique
     (

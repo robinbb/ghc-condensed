@@ -2,6 +2,8 @@
 
 module T8954 where
 
+import Control.Monad (Monad(return))
+
 import Language.Haskell.TH
 
 $( do _ <- reify '(##)

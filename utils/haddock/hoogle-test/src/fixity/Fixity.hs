@@ -2,6 +2,8 @@
 module Fixity where
 
 
+import Prelude
+
 (+++), (***), (///) :: a -> a -> a
 (+++) = undefined
 (***) = undefined

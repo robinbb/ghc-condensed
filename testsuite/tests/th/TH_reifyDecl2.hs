@@ -1,6 +1,10 @@
 
 module TH_reifyDecl2 where
 
+import Data.Maybe (Maybe)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+
 import Language.Haskell.TH
 import System.IO
 

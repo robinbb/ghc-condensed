@@ -2,6 +2,8 @@
 {-# LANGUAGE GADTs #-}
 module TDConsConstraints where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind (Type)
 
 type data Foo :: Type -> Type where

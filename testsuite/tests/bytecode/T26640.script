@@ -1,5 +1,5 @@
 :l T26640
-:break 3
+:break 4
 main
 import GHC.Conc
 import GHC.Stack.CloneStack

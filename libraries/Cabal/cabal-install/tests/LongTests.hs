@@ -1,5 +1,13 @@
 module Main (main) where
 
+import Data.List ((++))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Double, Fractional((/)), fromIntegral)
+
 import Test.Tasty
 
 import Distribution.Compat.Time

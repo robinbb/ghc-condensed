@@ -2,6 +2,8 @@
 
 module T18891 where
 
+import Data.Maybe (Maybe)
+
 import GHC.Exts( TYPE )
 
 data family T2 (a :: k)

@@ -1,5 +1,6 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE BangPatterns #-}
+import System.IO (print, putStrLn)
 import GHC.Exts
 import System.IO.Unsafe ( unsafePerformIO )
 

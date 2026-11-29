@@ -1,5 +1,7 @@
 module T10498a where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- ghc-7.10 would show the unhelpful error message:
 --
 -- T10498a.hs:10:5:

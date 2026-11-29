@@ -3,6 +3,8 @@
 
 module Main where
 
+import System.IO (IO, putStrLn)
+
 import GHC.StaticPtr ( StaticPtr )
 
 {-# NOINLINE uhoh #-}

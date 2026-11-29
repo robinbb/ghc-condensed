@@ -2,6 +2,8 @@
 
 module T23038 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Types( Any )
 import Unsafe.Coerce( unsafeCoerce )
 

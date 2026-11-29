@@ -12,6 +12,8 @@ module Utils.ArbitrarySetMap
   , mapFromKeysList
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad (liftM, liftM3, liftM4)
 import Control.Monad.Trans.State.Strict
 import Control.Monad.Trans.Class

@@ -2,6 +2,10 @@
 
 module T5452 where
 
+import Data.List (foldl)
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+
 import Language.Haskell.TH hiding (Type)
 import Data.Kind (Type)
 

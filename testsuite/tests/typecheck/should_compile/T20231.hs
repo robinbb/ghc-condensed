@@ -6,6 +6,12 @@
 
 module T20231 where
 
+import Data.Maybe (Maybe)
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+import Text.Show (Show)
+import Prelude (type (~))
+
 type family Foo x where
   Foo (Maybe a) = a
 

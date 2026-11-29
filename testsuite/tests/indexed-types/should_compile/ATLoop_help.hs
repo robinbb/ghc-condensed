@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module ATLoop_help where
 
+import Data.Int (Int)
+
 import Data.Kind (Type)
 
 class Foo a where

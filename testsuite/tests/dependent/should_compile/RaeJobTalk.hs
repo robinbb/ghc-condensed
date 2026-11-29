@@ -10,6 +10,21 @@
 
 module RaeJobTalk where
 
+import Data.List (break, elem, filter, foldl1, lines, map, unlines, words,
+                  zip, (++))
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return), mapM, mapM_)
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=), (>), (>=)))
+import Data.String (String)
+import Text.Read (Read(readsPrec), read)
+import Text.Show (Show(show))
+import System.IO (IO, getLine, putStr, putStrLn, readFile)
+import Prelude (Integral(div), Num((*), (+), (-)), error,
+                errorWithoutStackTrace)
+
 import Data.Type.Bool
 import Data.Type.Equality hiding ((:~~:)(..))
 import GHC.TypeLits hiding (SSymbol)

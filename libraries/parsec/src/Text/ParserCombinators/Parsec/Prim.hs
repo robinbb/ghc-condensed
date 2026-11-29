@@ -46,6 +46,8 @@ module Text.ParserCombinators.Parsec.Prim
       setParserState
     ) where
 
+import Data.Either (Either)
+
 import Text.Parsec.Prim hiding (runParser, try)
 import qualified Text.Parsec.Prim as N -- 'N' for 'New'
 import Text.Parsec.String

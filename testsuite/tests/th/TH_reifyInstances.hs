@@ -3,6 +3,12 @@
 {-# LANGUAGE TypeFamilies #-}
 module TH_reifyInstances where
 
+import Data.Bool (Bool(True))
+import Data.Char (Char)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+
 import System.IO
 import Language.Haskell.TH
 import Text.PrettyPrint.HughesPJ

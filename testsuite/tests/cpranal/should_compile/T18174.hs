@@ -3,6 +3,14 @@
 
 module T18174 (fac1, fac2, fac3, facIO, dataConWrapper, strictField, thunkDiverges, h1, h2) where
 
+import Data.Tuple (snd, uncurry)
+import Data.Bool (Bool(False), otherwise)
+import Control.Monad (Monad(return))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Integral(div), Num((*), (+), (-)), odd, seq)
+
 ----------------------------------------------------------------------
 -- First some basic examples that we want to CPR nestedly for the Int.
 

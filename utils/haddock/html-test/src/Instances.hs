@@ -7,6 +7,8 @@
 module Instances where
 
 
+import Prelude
+
 newtype (<~~) a b = Xyzzy (b -> (a, a))
 
 

@@ -3,6 +3,10 @@
 {-# OPTIONS_GHC -fno-cse #-}
 module DoubleMatch where
 
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import System.IO (IO)
+
 data Handler = Default
              | Handler1
 

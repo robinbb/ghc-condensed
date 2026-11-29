@@ -2,6 +2,9 @@
 
 module Roles3 where
 
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>)))
+
 import Language.Haskell.TH
 import System.IO
 

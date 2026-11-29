@@ -5,6 +5,8 @@
 
 module ShouldCompile where
 
+import Data.Function (($))
+
 newtype T a = T { unT :: a }
 
 f = unT

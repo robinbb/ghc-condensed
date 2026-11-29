@@ -2,6 +2,8 @@
 
 module IfaceSharingName where
 
+import Data.List (map)
+
 import Lib
 import GHC.Data.FastString
 import GHC.Builtin.Uniques

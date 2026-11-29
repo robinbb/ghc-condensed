@@ -1,6 +1,8 @@
 {-# LANGUAGE Haskell2010 #-}
 module Nesting where
 
+import Prelude
+
 {-|
 * We can
 

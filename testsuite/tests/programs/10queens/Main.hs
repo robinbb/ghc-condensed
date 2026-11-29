@@ -1,5 +1,6 @@
 module Main (main) -- q
 where {
+    import Prelude;
 --import Fast2haskell;
 
     f_queens a_n=f_queens' (enumFromTo (1 :: Int) a_n) a_n;

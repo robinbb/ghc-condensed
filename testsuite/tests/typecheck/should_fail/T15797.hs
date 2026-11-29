@@ -4,6 +4,7 @@
 {-# Language    GADTs               #-}
 
 module T15797 where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Kind
 
 class Ríki (obj :: Type) where

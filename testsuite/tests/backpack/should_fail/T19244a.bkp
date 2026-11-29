@@ -2,6 +2,7 @@
 {-# LANGUAGE RoleAnnotations #-}
 unit user where
     signature Map where
+        import Prelude
         type role Map nominal representational
         data Map k a
         class Key k
@@ -15,6 +16,7 @@ unit user where
         x = lookup "foo" (insert "foo" True empty)
 unit ordmap where
     module Map(module Data.Map, Key) where
+        import Prelude
         import Data.Map
         type Key = Ord
 unit eqmap where

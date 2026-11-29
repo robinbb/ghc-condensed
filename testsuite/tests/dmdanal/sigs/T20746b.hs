@@ -1,5 +1,11 @@
 module T20746b where
 
+import Data.Bool (Bool(False, True))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (($!))
+
 mightThrow :: Int -> IO Int
 {-# NOINLINE mightThrow #-}
 mightThrow n = return n

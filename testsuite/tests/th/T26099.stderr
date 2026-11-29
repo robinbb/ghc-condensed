@@ -1,4 +1,4 @@
-T26099.hs:6:12: error: [GHC-28914]
+T26099.hs:8:12: error: [GHC-28914]
     • Level error: ‘T’ is used at level -1 but it is bound at level 0
     • In an expression type signature: T
       In the expression: 3 :: T

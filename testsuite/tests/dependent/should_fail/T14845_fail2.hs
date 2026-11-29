@@ -1,6 +1,8 @@
 {-# LANGUAGE GADTs #-}
 module T14845_fail2 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Coerce
 import Data.Kind
 

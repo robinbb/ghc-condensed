@@ -3,6 +3,11 @@
 
 module TH_tf1 where
 
+import Data.List (head)
+import Data.Maybe (Maybe)
+import Data.Bool (Bool, (&&))
+import Data.Int (Int)
+
 import Data.Kind (Type)
 
 $( [d| data family T a |] )

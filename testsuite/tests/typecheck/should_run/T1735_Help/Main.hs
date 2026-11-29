@@ -6,6 +6,8 @@
 
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import SYBWC.Basics
 import Xml
 

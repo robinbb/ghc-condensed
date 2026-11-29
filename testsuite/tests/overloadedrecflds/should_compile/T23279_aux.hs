@@ -2,6 +2,11 @@
 
 module T23279_aux where
 
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Int (Int)
+import Prelude (Double, Float)
+
 data Bar = Bar
   { x :: Int
   , y :: Char

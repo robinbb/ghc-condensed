@@ -1,6 +1,10 @@
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnliftedDatatypes #-}
+import Data.List ((++))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, print, putStrLn)
 import GHC.Exts
 
 type D1 :: TYPE (BoxedRep Unlifted)

@@ -1,5 +1,8 @@
 module T16859 where
 
+import Data.Int (Int)
+import Prelude (Num((+)), seq)
+
 import GHC.Types.Name (OccName)
 import GHC.Types.SrcLoc
 import GHC.Types.Unique

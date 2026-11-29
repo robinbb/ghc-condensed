@@ -1,5 +1,7 @@
 {-# LANGUAGE UndecidableInstances #-}
 module T1 where
+import Data.Eq (Eq((==)))
+import Prelude (undefined)
 import GHC.TypeLits
 
 

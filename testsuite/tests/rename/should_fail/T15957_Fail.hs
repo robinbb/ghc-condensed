@@ -2,6 +2,12 @@
 {-# LANGUAGE NamedFieldPuns #-}
 module T15957_Fail where
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num((+)))
+
 data P = P { x :: Int, y :: Int }
 
 f1 P{..} = 1 + 3 -- nothing bound is used

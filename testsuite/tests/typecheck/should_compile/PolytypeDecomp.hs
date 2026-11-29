@@ -2,6 +2,10 @@
 module PolyTypeDecomp where
 
 
+import Data.Maybe (Maybe)
+import Data.Int (Int)
+import Prelude (undefined)
+
 {- The purpose of this test is to check if decomposition of wanted
    equalities in the /constraint solver/ (vs. the unifier) works properly.
    Unfortunately most equalities between polymorphic types are converted to

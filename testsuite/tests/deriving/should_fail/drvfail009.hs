@@ -5,6 +5,8 @@
 module ShouldFail where
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 class C a b
 
 newtype T1 = T1 Int deriving( C )

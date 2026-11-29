@@ -1,5 +1,15 @@
 module Main (main) where
 
+import Data.List (head, length, lines, replicate, unlines)
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Control.Monad (mapM_)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (read)
+import System.IO (IO, print)
+import Prelude (Num((+)))
+
 import System.Environment (getArgs)
 
 mkText :: Int -> Int -> Char -> String

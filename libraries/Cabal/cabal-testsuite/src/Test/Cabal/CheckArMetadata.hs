@@ -13,6 +13,14 @@
 
 module Test.Cabal.CheckArMetadata (checkMetadata) where
 
+import Data.List (all, (++))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))
+import Text.Read (reads)
+import Text.Show (Show(show))
+import Prelude (Integer, Integral(toInteger), Num((+)), odd, undefined)
+
 import Test.Cabal.Prelude
 
 import qualified Data.ByteString as BS

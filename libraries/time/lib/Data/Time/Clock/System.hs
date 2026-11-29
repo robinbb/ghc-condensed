@@ -11,6 +11,11 @@ module Data.Time.Clock.System (
     systemToTAITime,
 ) where
 
+import Data.Function (($))
+import Data.Ord (Ord((>=)))
+import Data.Enum (Enum(succ))
+import Prelude (Integral(div, divMod), Num((*), (+), (-)), fromIntegral)
+
 import Data.Int (Int64)
 import Data.Time.Calendar.Days
 import Data.Time.Clock.Internal.AbsoluteTime

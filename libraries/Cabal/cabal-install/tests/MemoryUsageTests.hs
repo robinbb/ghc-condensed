@@ -1,5 +1,7 @@
 module Main where
 
+import System.IO (IO)
+
 import Test.Tasty
 
 import qualified UnitTests.Distribution.Solver.Modular.MemoryUsage

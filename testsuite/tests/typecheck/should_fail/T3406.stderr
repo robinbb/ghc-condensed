@@ -1,4 +1,4 @@
-T3406.hs:10:28: error: [GHC-83865]
+T3406.hs:12:28: error: [GHC-83865]
     • Couldn't match type ‘Int’ with ‘a -> Int’
       Expected: a -> ItemColID a b
         Actual: ItemColID a1 b1
@@ -6,5 +6,5 @@ T3406.hs:10:28: error: [GHC-83865]
       In an equation for ‘get’:
           get (x :: ItemColID a b) = x :: ItemColID a b
     • Relevant bindings include
-        get :: ItemColID a b -> a -> ItemColID a b (bound at T3406.hs:10:1)
+        get :: ItemColID a b -> a -> ItemColID a b (bound at T3406.hs:12:1)
 

@@ -2,6 +2,9 @@
 
 module Main where
 
+import Data.List ((++))
+import System.IO (IO, putStrLn)
+
 import           Test.Framework                 (defaultMain, testGroup)
 import           Test.Framework.Providers.HUnit
 

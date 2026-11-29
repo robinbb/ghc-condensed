@@ -4,6 +4,8 @@
 
 module Main where
 
+import System.IO (IO, putStrLn)
+
 #if defined(mingw32_HOST_OS) || defined(__MINGW32__)
 
 import Test.Tasty

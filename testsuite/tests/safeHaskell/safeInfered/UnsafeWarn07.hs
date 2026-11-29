@@ -7,6 +7,9 @@
 -- | Unsafe as uses RULES
 module UnsafeWarn07 where
 
+import Data.Int (Int)
+import Prelude (undefined)
+
 {-# RULES "f" f = undefined #-}
 {-# NOINLINE [1] f #-}
 f :: Int

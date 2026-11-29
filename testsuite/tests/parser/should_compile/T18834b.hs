@@ -2,6 +2,8 @@
 
 module T18834b where
 
+import Prelude (Num((+)))
+
 f a b = a+ b
 g a b = a +b
 h a b = a+b

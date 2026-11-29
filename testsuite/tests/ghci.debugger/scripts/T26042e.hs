@@ -1,5 +1,8 @@
 module T7 where
 
+import Data.List (length)
+import System.IO (print)
+
 -- f acc [] = acc
 -- f acc (x:xs) =
 --   let !y = x+1

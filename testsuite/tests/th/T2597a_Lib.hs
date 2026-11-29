@@ -2,6 +2,8 @@
 -- Library module for T2597a
 
 module T2597a_Lib where
+import Data.Function (($))
+import Control.Monad (Monad(return))
 import Language.Haskell.TH
 
 

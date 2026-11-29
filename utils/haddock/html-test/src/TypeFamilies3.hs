@@ -3,6 +3,8 @@
 
 module TypeFamilies3 where
 
+import Prelude
+
 -- | A closed type family
 type family Foo a where
   Foo () = Int

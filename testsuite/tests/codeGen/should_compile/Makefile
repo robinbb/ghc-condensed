@@ -24,8 +24,8 @@ debug:
 	# must be a block containing exactly these two annotations
 	# directly next to each other.
 	echo == CBE ==
-	cat debug.cmm | grep -A1 -B1 src\<debug.hs:3:.*\> \
-                  | grep src\<debug.hs:4:.*\> \
+	cat debug.cmm | grep -A1 -B1 src\<debug.hs:7:.*\> \
+                  | grep src\<debug.hs:8:.*\> \
                   | grep -o src\<.*\> | sort -u
 
 	./debug

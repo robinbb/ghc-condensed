@@ -1,6 +1,8 @@
 {-# LANGUAGE Haskell2010 #-}
 module NamedWildcardsNotEnabled where
 
+import Data.Bool (not)
+
 foo :: _a -> _b
 foo x = not x
 

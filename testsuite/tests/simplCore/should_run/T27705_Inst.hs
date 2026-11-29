@@ -1,6 +1,8 @@
 {-# LANGUAGE UndecidableInstances, UndecidableSuperClasses #-}
 module T27705_Inst where
 
+import Data.Int (Int)
+
 -- The two dictionaries are mutually recursive, and we have to ensure the specialiser
 -- doesn't loop when it's peaking through their unfoldings.
 class D2 a => D1 a

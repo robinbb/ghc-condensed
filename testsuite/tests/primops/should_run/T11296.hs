@@ -1,6 +1,10 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
 
+import Data.Function (($))
+import Control.Monad (Monad(return), mapM)
+import Data.Eq (Eq((==)))
+import System.IO (print)
 import Control.Monad (unless)
 import GHC.Exts
 import GHC.Types

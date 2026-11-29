@@ -2,6 +2,10 @@
 {-# OPTIONS_GHC -fno-warn-redundant-constraints #-}
 module T5821 where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+import Prelude (Num, undefined)
+
 type family T a
 type instance T Int = Bool
 

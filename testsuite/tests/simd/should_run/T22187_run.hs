@@ -2,6 +2,13 @@
 
 module Main ( main ) where
 
+import Data.List (map, sum, (++))
+import Data.Function (($))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Integer, fromIntegral)
+
 import GHC.Exts
 import GHC.Int
 import GHC.Word

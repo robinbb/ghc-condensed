@@ -5,6 +5,9 @@
 -- marked `Unsafe`. Compilation should succeed (symmetry with inferring safety).
 module SH_Overlap3 where
 
+import Data.Int (Int)
+import Data.String (String)
+
 import SH_Overlap3_A
 
 instance

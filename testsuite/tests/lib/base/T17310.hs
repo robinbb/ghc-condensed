@@ -2,6 +2,9 @@
 
 module Lib where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+
 import Data.Type.Equality
 import GHC.TypeLits
 import GHC.TypeNats

@@ -5,6 +5,9 @@
 -- See Note [Worker argument budget]
 module T21737 where
 
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 data T = MkT (# Int, Int, Int, Int #)
 
 -- NB: -fmax-worker-args=4 at the top of this file!

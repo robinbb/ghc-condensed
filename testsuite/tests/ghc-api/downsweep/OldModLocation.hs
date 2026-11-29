@@ -1,6 +1,12 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# LANGUAGE ViewPatterns #-}
 
+import Data.List (head, map, takeWhile, unlines, (++))
+import Data.Bool (Bool(False))
+import Data.Function (($), (.))
+import Control.Monad (mapM_)
+import Data.Eq (Eq((/=)))
+import Data.String (String)
 import GHC
 import GHC.Driver.Make
 import GHC.Driver.Session

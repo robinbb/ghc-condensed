@@ -10,6 +10,11 @@ module Benchmarks.Replace
     , initEnv
     ) where
 
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import System.IO (FilePath, IO)
+
 import Test.Tasty.Bench (Benchmark, bgroup, bench, nf)
 import qualified Data.Text as T
 import qualified Data.Text.Lazy as TL

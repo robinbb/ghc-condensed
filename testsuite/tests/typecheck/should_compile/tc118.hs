@@ -8,6 +8,8 @@
 
 module ShouldCompile where
 
+import Text.Show (Show(show))
+
 class HasConverter a b | a -> b where
    convert :: a -> b
  

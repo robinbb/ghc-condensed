@@ -5,6 +5,12 @@
 -- Newtypes, kind polymorphism, promoted data types, GADTs, DataFamilies
 module EmptyCase010 where
 
+import Data.Maybe (Maybe)
+import Data.Either (Either)
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Int (Int)
+
 import Data.Kind (Type)
 
 newtype Baz (f :: k -> Type) (a :: k) = Baz (f a)

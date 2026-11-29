@@ -1,4 +1,6 @@
 module UnicodeSmartQuotes where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 badChar = 'x’
 

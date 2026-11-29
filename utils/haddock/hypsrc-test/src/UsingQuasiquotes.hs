@@ -2,6 +2,8 @@
 {-# LANGUAGE QuasiQuotes #-}
 module UsingQuasiquotes where
 
+import Prelude
+
 import Quasiquoter
 
 baz  = [string| foo bar |] ++ [string| some

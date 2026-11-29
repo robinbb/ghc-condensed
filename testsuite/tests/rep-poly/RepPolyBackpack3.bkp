@@ -4,11 +4,13 @@
 
 unit sig where
   signature Sig where
+    import Prelude
     import GHC.Exts
     data Rep :: RuntimeRep
 
 unit impl where
   module Impl where
+    import Prelude
     import Data.Kind
     import GHC.Exts
     type family T :: RuntimeRep

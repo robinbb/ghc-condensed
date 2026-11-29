@@ -1,7 +1,6 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnliftedFFITypes #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 #if defined(PURE_HASKELL)
 {-# LANGUAGE BangPatterns #-}
 #endif

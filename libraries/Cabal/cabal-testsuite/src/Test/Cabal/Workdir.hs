@@ -2,6 +2,11 @@
 -- | Functions for interrogating the current working directory
 module Test.Cabal.Workdir where
 
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return), (=<<))
+import System.IO (IO)
+
 import Distribution.Simple.Setup
 import Distribution.Simple.Configure
 import Distribution.Utils.Path

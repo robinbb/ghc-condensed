@@ -3,6 +3,8 @@
 {-# LIE 42 "Foo.vhs" #-}
 module T21589 where
 
+import Data.Int (Int)
+
 x :: Int
 x = 42
 {-# INLNE x #-}

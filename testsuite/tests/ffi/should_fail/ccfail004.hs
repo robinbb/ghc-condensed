@@ -1,6 +1,8 @@
 
 module Ccfail004 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Ccfail004A
 
 newtype NT = NT [NT]

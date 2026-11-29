@@ -3,6 +3,9 @@
 
 module Class ( cleverNamedResolve ) where
 
+import Data.Function (id, (.))
+import Prelude (undefined, type (~))
+
 data FL p = FL p
 
 class PatchInspect p where

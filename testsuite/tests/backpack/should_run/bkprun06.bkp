@@ -2,6 +2,7 @@
 {-# LANGUAGE RoleAnnotations #-}
 unit sigs where
     signature Map where
+        import Prelude
         import Data.Kind (Type)
         import Data.Typeable
         import Data.Data
@@ -132,6 +133,7 @@ unit sigs where
         valid :: Ord k => Map k a -> Bool
 
     signature MapAsSet where
+        import Prelude
         import Data.Kind (Type)
         import Data.Set
 
@@ -145,6 +147,7 @@ unit sigs where
 unit app where
     dependency sigs[Map=<Map>, MapAsSet=<Map>]
     module App where
+        import Prelude
         import Map
 
         app = do
@@ -161,5 +164,6 @@ unit app where
 unit main where
     dependency app[Map=containers:Data.Map.Lazy]
     module Main where
+        import Prelude
         import App
         main = app

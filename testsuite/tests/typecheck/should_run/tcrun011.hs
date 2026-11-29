@@ -6,6 +6,10 @@
 module Main (main) where
 
 
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+import System.IO (print)
+
 class MyClass a b where
         foo :: a -> b -> Int
 

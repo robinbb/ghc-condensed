@@ -1,5 +1,11 @@
 module T21948 where
 
+import Data.Bool (otherwise)
+import Control.Monad (Monad(return))
+import Data.Ord (Ord((<=)))
+import System.IO (IO)
+import Prelude (Num((-)), seq)
+
 import GHC.Int( Int64 )
 
 nf' :: (b -> ()) -> (a -> b) -> a -> (Int64 -> IO ())

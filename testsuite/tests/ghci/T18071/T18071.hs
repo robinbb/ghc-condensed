@@ -3,6 +3,8 @@
 {-# LANGUAGE UndecidableInstances #-}
 module Bug where
 
+import Data.String (String)
+
 import Data.Kind
 import Data.Proxy
 

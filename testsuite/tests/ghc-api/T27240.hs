@@ -10,6 +10,13 @@
 -- See https://gitlab.haskell.org/ghc/ghc/-/issues/27240 for the full discussion.
 --
 
+import Data.List (map, unlines, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False), not)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import System.IO (IO)
 import           Control.Monad
 import           Data.List (find)
 import           Data.Time (getCurrentTime)

@@ -1,6 +1,9 @@
 -- Test the flage `force-no-intermediates` (issue #4114)
 module Main (main) where
 
+import Control.Monad (mapM_)
+import System.IO (FilePath, IO)
+
 import T4114cSub
 
 keep, nokeep :: [FilePath]

@@ -1,6 +1,10 @@
 {-# LANGUAGE TupleSections, UnboxedTuples #-}
 module Main where
 
+import Data.Bool (Bool(False, True), (||))
+import Data.Int (Int)
+import System.IO (print)
+
 a :: Int -> (Int, Bool)
 a = ( , True)
 

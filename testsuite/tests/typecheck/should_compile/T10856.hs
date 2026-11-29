@@ -1,6 +1,8 @@
 {-# LANGUAGE ExistentialQuantification #-}
 module T10856 where
 
+import Text.Show (Show)
+
 data Rec a b = Show a => Mk { a :: a, b :: b }
 
 update :: Show c => c -> Rec a b -> Rec c b

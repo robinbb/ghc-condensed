@@ -1,5 +1,7 @@
 module T5550 where
 
+import Data.Int (Int)
+
 import GHC.Exts ( SpecConstrAnnotation(..) )
 
 data SPEC = SPEC | SPEC2

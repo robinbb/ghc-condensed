@@ -1,3 +1,6 @@
+import Data.Function (($))
+import System.IO (IO, print)
+import Prelude (Num((+)))
 import Data.Word
 
 main :: IO ()

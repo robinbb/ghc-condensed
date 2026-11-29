@@ -4,6 +4,10 @@
 
 module Data.Text.Internal.ArrayUtils (memchr) where
 
+import Data.Function (($))
+import Data.Int (Int)
+import Prelude (fromIntegral)
+
 #if defined(PURE_HASKELL)
 import qualified Data.Text.Array as A
 import Data.List (elemIndex)

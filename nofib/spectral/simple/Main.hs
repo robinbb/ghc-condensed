@@ -44,6 +44,19 @@
 
 
 module Main where
+import Data.List (foldl, foldr, head, map, (++))
+import Data.Tuple (fst, snd)
+import Data.Bool (not, (&&), (||))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, min, (<), (<=), (>), (>=)))
+import Data.Int (Int)
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Double, Floating(cos, pi, sin, sqrt, (**)), Fractional((/)),
+                Num(abs, (*), (+), (-)), fromIntegral, seq, (^))
 import Data.Array
 import Data.Ix
 import System.Environment (getArgs)

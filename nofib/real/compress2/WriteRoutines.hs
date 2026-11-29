@@ -3,6 +3,16 @@
 module WriteRoutines (outputCodes)
 where
 
+import Data.List (map, take, (++))
+import Data.Tuple (fst, snd)
+import Data.Bool (otherwise)
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>=)))
+import Data.Enum (Enum(toEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Integral(mod), Num((*), (+), (-)))
+
 --import GlaExts
 import GHC.Base        ( Int(..), word2Int#, int2Word#, and#, or#, shiftL#, shiftRL# )
 import Encode (CodeEvent(..))

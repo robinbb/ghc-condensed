@@ -2,6 +2,8 @@
 
 module Call ( callCustomPp ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- base
 import System.Exit
   ( ExitCode(..) )

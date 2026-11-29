@@ -5,6 +5,10 @@
 -- the IO manager pipe, which isn't set to non-blocking mode, and the
 -- interactive prompt ends up blocking on a read from this descriptor.
 
+import Data.List (length)
+import Data.Maybe (Maybe(Nothing))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Prelude (seq)
 import System.IO
 import Control.Concurrent
 import System.Process

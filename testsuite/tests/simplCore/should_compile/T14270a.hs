@@ -3,6 +3,8 @@
 
 module T14270a where
 
+import Data.Bool (Bool(True))
+
 import Data.Kind
 import Data.Proxy
 

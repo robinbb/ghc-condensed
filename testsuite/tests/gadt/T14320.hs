@@ -2,6 +2,8 @@
 module T14320
 where
 
+import Data.Int (Int)
+
 import Data.Kind (Type)
 
 data Exp :: Type where

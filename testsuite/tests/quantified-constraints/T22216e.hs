@@ -2,6 +2,10 @@
 
 module T22216e where
 
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Prelude (Num)
+
 import Data.Kind
 
 type C :: Type -> Type -> Constraint

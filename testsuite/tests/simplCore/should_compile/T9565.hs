@@ -6,6 +6,11 @@
 
 module T9565 where
 
+import Data.Either (Either(Left, Right))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (print)
+
 newtype Mu f = Mu (f (Mu f))
 
 type family Id m

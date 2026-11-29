@@ -1,5 +1,5 @@
 
-tcfail170.hs:7:10: error: [GHC-21572]
+tcfail170.hs:9:10: error: [GHC-21572]
     • Illegal instance declaration for ‘C [p] [q]’:
         The coverage condition fails in class ‘C’
           for functional dependency: ‘a -> b’

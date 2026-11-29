@@ -1,5 +1,12 @@
 module Main where
 
+import Data.List ((++))
+import Data.Function (($))
+import Data.Eq (Eq((/=)))
+import Data.String (String)
+import System.IO (IO, putStrLn)
+import Prelude (error)
+
 import GHC.Utils.Encoding (zEncodeString,zDecodeString)
 import Control.Monad
 

@@ -1,7 +1,7 @@
 
-T11339a.hs:5:8: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+T11339a.hs:7:8: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
     • Found type wildcard ‘_’ standing for ‘a -> a’
       Where: ‘a’ is a rigid type variable bound by
                the inferred type of bar :: a -> a
-               at T11339a.hs:6:1-10
+               at T11339a.hs:8:1-10
     • In the type signature: bar :: _

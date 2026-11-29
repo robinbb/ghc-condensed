@@ -1,5 +1,11 @@
 -- test for bug #1067
 
+import Data.List (replicate)
+import Data.Either (Either(Left, Right))
+import Data.Function (($))
+import Control.Monad (Monad(return), sequence)
+import Data.Int (Int)
+import Prelude (Num((*), (-)))
 import Control.Concurrent
 import Control.Exception
 

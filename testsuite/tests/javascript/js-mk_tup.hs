@@ -1,5 +1,7 @@
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified GHC.Exts as Exts
 import           Unsafe.Coerce
 

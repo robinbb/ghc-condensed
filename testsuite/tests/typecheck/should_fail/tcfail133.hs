@@ -5,6 +5,8 @@
 
 module Foo where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data Zero   = Zero deriving Show
 data One    = One deriving Show
 infixl 9 :@

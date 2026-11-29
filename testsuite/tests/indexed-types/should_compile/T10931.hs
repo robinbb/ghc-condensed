@@ -4,6 +4,8 @@
 
 module T10931 ( BugC(..) ) where
 
+import Prelude (type (~))
+
 import Data.Kind (Type)
 
 data IdT f a = IdC (f a)

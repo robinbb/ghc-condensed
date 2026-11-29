@@ -3,6 +3,11 @@
 
 module T7148a where
 
+import Data.List (tail)
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+import System.IO (IO)
+
 import Control.Monad.ST
 data Proxy a = Proxy
 type family Result a b

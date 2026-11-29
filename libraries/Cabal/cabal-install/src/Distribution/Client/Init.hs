@@ -15,6 +15,10 @@
 -- file for a project.
 module Distribution.Client.Init (initCmd) where
 
+import Data.Bool (Bool(False), otherwise)
+import Control.Monad ((=<<))
+import System.IO (IO)
+
 import Distribution.Client.IndexUtils
 import Distribution.Client.Init.FileCreators
 import qualified Distribution.Client.Init.Interactive.Command as Interactive

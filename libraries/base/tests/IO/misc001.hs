@@ -1,3 +1,4 @@
+import Control.Monad (Monad(return))
 import System.IO
 
 import Data.Char          (toUpper)

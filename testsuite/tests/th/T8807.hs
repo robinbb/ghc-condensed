@@ -3,6 +3,8 @@
 
 module T8807 where
 
+import Prelude (undefined)
+
 import Data.Proxy
 
 foo :: $( [t| forall a b. a b => Proxy a -> b -> b |] )

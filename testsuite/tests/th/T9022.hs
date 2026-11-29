@@ -1,5 +1,10 @@
 module Main where
 
+import Data.List (map, (++))
+import Data.Function (($))
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+
 import Language.Haskell.TH
 
 main = putStrLn $ pprint foo

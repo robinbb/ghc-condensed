@@ -1,5 +1,10 @@
 module T14965_Sep where
 
+import Data.List (elem, (++))
+import Data.Bool (Bool)
+import Data.Function (($))
+import Data.String (String)
+
 data Sep = Sep
   { bugVanishesWithoutThis :: [()]
   , middle :: [String]

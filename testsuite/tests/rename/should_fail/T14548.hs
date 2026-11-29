@@ -2,6 +2,8 @@
 
 module T14548 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data Prox (a :: k) = MkProx
 
 -- fail

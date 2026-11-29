@@ -3,6 +3,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T14040a where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind
 
 data family Sing (a :: k)

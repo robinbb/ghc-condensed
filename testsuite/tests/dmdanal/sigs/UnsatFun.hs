@@ -1,5 +1,10 @@
 module UnsatFun where
 
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (error, seq)
+
 -- Here we test how a partially applied function (f x)
 -- with a bottom result affects the strictness signature
 -- when used strictly (g) and lazily (g')

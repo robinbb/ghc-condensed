@@ -5,6 +5,9 @@
 
 module Main where
 
+import System.IO (print)
+import Prelude (Integer)
+
 import GHC.Base
 import GHC.Types
 import GHC.Int

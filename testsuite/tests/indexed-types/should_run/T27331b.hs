@@ -7,6 +7,9 @@
 
 module Main where
 
+import Data.Int (Int)
+import System.IO (IO, print)
+
 -- Replaced by the plugin with the result of boxing and unboxing (# 0#, ..., 99# #).
 roundtrip :: [Int]
 roundtrip = []

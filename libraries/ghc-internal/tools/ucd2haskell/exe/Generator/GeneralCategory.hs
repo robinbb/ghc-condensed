@@ -109,7 +109,7 @@ generateGeneralCategoryCode ::
   BB.Builder
 generateGeneralCategoryCode mkModuleHeader moduleName char_length cats =
   unlinesBB
-    [ "{-# LANGUAGE NoImplicitPrelude #-}"
+    [ ""
     , "{-# LANGUAGE MagicHash #-}"
     , "{-# LANGUAGE TypeApplications #-}"
     , "{-# OPTIONS_HADDOCK hide #-}"

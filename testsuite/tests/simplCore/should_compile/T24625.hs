@@ -1,5 +1,8 @@
 module T24625 where
 
+import Data.String (String)
+import Prelude (Num((+)))
+
 import GHC.IO.Exception
 import GHC.Exts
 

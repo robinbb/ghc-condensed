@@ -1,6 +1,8 @@
 {-# LANGUAGE FunctionalDependencies #-}
 module Bug where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 class FunDep lista a | lista -> a
 instance FunDep [a] a
 

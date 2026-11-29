@@ -1,5 +1,7 @@
 module T18264 where
 
+import Data.Bool ((||))
+
 import Data.Char (isDigit)
 import Data.Maybe (isJust)
 import Data.Char (isPrint)

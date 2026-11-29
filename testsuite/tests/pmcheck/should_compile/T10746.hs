@@ -4,6 +4,9 @@
 
 module Test where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 -- Non-exhaustive (missing True & False)
 test :: Bool -> Int
 test a = case a of

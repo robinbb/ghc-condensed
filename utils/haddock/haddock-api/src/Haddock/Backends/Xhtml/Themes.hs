@@ -18,6 +18,18 @@ module Haddock.Backends.Xhtml.Themes
   )
 where
 
+import Data.List (concat, concatMap, filter, map, repeat, take, zipWith,
+                  (++))
+import Data.Maybe (Maybe, maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False), (&&))
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>=)), mapM)
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import System.IO (IO)
+
 import Control.Monad (liftM)
 import Data.Char (toLower)
 import Data.Either (lefts, rights)

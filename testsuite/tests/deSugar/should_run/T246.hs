@@ -2,6 +2,10 @@
 
 module Main where
 
+import Data.Bool (Bool(False, True))
+import System.IO (print)
+import Prelude (undefined)
+
 import Control.Exception
 
 data T = T { x :: Bool, y :: Bool }

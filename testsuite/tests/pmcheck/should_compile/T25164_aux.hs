@@ -2,6 +2,9 @@
 
 module T25164_aux where
 
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+
 -- base
 import Data.Functor.Identity
 

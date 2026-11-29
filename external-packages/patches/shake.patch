@@ -81,3 +81,15 @@
  
  instance BinaryEx Bool where
      putEx False = Builder 1 $ \ptr i -> pokeByteOff ptr i (0 :: Word8)
+--- a/external-packages/shake/src/Test/Command.hs
++++ b/external-packages/shake/src/Test/Command.hs
+@@ -38,7 +38,8 @@
+                           name ~> do need ["helper/shake_helper" <.> exe]; test
+ 
+     let helper_source = unlines
+-            ["import System.Process"
++            ["import Prelude"
++            ,"import System.Process"
+             ,"import Control.Monad"
+             ,"import Control.Concurrent"
+             ,"import System.Directory"

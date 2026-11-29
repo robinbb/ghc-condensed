@@ -48,6 +48,20 @@ module Data.Text.Internal
     , pack
     ) where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>), (>=)))
+import Data.Int (Int)
+import Data.Word (Word)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Num((*), (+)), error, fromIntegral)
+
 #if defined(ASSERTS)
 import Control.Exception (assert)
 import GHC.Stack (HasCallStack)

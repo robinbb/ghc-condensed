@@ -1,5 +1,7 @@
 module T15730b where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 (.!) :: (a, a) -> Bool -> a
 a .! True = fst a
 a .! False = snd a

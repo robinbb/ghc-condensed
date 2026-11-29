@@ -3,6 +3,10 @@
 
 module Main where
 
+import Control.Monad (Monad(return))
+import System.IO (IO)
+import Prelude (undefined)
+
 foo :: IO a
 foo = undefined
 

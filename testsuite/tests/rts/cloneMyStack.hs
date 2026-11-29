@@ -2,6 +2,8 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnliftedFFITypes #-}
 
+import Data.List (length)
+import System.IO (IO)
 import GHC.Exts (StackSnapshot#)
 import GHC.Stack.CloneStack
 import Foreign

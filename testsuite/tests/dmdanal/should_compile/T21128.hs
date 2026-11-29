@@ -1,5 +1,8 @@
 module T21128 where
 
+import Data.Int (Int)
+import Prelude (Num((-)))
+
 import T21128a
 
 theresCrud :: Int -> Int -> Int

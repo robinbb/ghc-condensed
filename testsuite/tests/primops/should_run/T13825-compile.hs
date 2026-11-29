@@ -1,6 +1,11 @@
 {-# LANGUAGE MagicHash #-}
 module Main where
 
+import Data.List (take)
+import Text.Show (Show)
+import System.IO (IO, print)
+import Prelude (Num((+)), fromIntegral)
+
 import GHC.Exts
 import Data.Word
 import Data.Int

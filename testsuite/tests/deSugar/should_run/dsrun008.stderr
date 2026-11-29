@@ -1,6 +1,6 @@
 dsrun008: Uncaught exception ghc-internal:GHC.Internal.Control.Exception.Base.PatternMatchFail:
 
-dsrun008.hs:2:32-36: Non-exhaustive patterns in (2, x)
+dsrun008.hs:3:32-36: Non-exhaustive patterns in (2, x)
 
 
 HasCallStack backtrace:

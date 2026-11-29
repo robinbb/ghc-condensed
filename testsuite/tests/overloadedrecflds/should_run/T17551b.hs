@@ -2,6 +2,12 @@
 
 module Main where
 
+import Data.Bool (Bool(False))
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (Num((+)))
+
 data Foo = Foo { foo :: Int, biz :: Bool }
 data Bar = Bar { foo :: Int }
 

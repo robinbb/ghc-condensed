@@ -1,5 +1,7 @@
 module Main where
 
+import System.IO (putStr)
+
 import Control.Concurrent
 
 -- two processes, one MVar communication.

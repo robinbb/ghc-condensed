@@ -2,6 +2,8 @@
 
 module Simple10 where
 
+import Prelude (undefined)
+
 type family T a
 
 foo, bar :: T a -> a

@@ -3,6 +3,11 @@
 
 module T23739_sig where
 
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False, True))
+import Data.String (String)
+import Prelude (Integer)
+
 import Data.Kind
 import Data.Type.Bool
 import Data.Proxy

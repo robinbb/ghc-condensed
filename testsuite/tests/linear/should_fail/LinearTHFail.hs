@@ -2,6 +2,8 @@
 
 module LinearTHFail where -- #18465
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Language.Haskell.TH
 
 f :: Q Exp %1 -> Q Exp

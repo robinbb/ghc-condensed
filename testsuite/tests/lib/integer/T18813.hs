@@ -2,6 +2,9 @@
 {-# LANGUAGE MagicHash    #-}
 {-# OPTIONS_GHC -O0 #-}
 
+import Data.Ord (Ord(compare))
+import System.IO (IO, print)
+import Prelude (Integer, Integral(toInteger), Num(fromInteger), gcd)
 import GHC.Exts
 import GHC.Num.BigNat  (bigNatCompareWord#, bigNatFromWord#)
 import GHC.Num.Integer (integerGcd)

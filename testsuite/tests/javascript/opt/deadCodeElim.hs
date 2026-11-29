@@ -1,4 +1,5 @@
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import GHC.JS.Optimizer
 import GHC.JS.Syntax
 import GHC.JS.Ident

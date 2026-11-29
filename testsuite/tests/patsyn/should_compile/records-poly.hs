@@ -1,6 +1,9 @@
 {-# LANGUAGE PatternSynonyms #-}
 module PolyPat where
 
+import Data.Int (Int)
+import Data.String (String)
+
 -- Testing whether type changing updates work correctly.
 
 pattern MyTuple :: a -> b -> (a, b)

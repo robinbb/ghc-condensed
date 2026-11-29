@@ -1,5 +1,9 @@
 module Main where
 
+import Data.Function (($))
+import System.IO (print)
+import Prelude (Double, Fractional((/)), Num((*), (-)))
+
 main = do
 
   let

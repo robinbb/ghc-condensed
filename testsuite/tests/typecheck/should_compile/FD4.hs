@@ -7,6 +7,8 @@
 
 module ShouldCompile where
 
+import Prelude (undefined)
+
 data True
 
 data False

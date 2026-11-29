@@ -3,6 +3,9 @@ module T26426 (
   someTypes
 ) where
 
+import Data.Int (Int)
+import Prelude (type (~))
+
 import Data.Kind (Type)
 import GHC.TypeLits (Symbol)
 

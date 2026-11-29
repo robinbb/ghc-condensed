@@ -3,6 +3,10 @@
 
 module ShouldCompile where
 
+import Control.Monad (Monad(return))
+import Text.Show (Show)
+import Prelude (undefined)
+
 import Tc239_Help
 
 f1 :: Show a => WrapIO e a

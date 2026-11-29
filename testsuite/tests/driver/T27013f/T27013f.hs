@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- Counterpart to T27013a/T27013d (see #27013, !15899).
 --

@@ -3,6 +3,8 @@
 
 module T22652 where
 
+import Prelude (type (~))
+
 data T = Z | S
 
 data ST n where

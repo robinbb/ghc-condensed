@@ -5,6 +5,11 @@
 -- one-argument newtype defined in the same module
 module ShouldSucceed where
 
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad((>>=)))
+import Data.Int (Int)
+
 import Control.Applicative (Applicative(..))
 import Control.Monad (liftM, ap)
 

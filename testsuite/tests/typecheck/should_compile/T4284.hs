@@ -1,5 +1,8 @@
 module Test where
 
+import Data.Function (id)
+import Prelude (undefined)
+
 foo :: () -> forall b. b
 foo x = undefined
 

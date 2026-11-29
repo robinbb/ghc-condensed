@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T15985 where
 
+import Data.String (String)
+
 import Language.Haskell.TH
 
 foo :: String

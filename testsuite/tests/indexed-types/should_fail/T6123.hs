@@ -2,6 +2,8 @@
 
 module T6123 where
 
+import Prelude (undefined, type (~))
+
 type family Id a
 
 cid :: a ~ Id a => a -> a

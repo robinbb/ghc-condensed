@@ -5,6 +5,10 @@
 -- Check some type families and type synonyms
 module EmptyCase003 where
 
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Int (Int)
+
 import Data.Kind (Type)
 
 type family A (a :: Type) :: Type

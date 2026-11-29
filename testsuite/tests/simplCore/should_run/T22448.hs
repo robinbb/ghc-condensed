@@ -1,5 +1,9 @@
 {-# LANGUAGE MonoLocalBinds #-}
 {-# OPTIONS_GHC -fno-specialise-incoherents #-}
+import Data.Function (($))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import System.IO (IO, putStrLn)
 class C a where
   op :: a -> String
 

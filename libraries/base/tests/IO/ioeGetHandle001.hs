@@ -1,5 +1,8 @@
 -- !!! test ioeGetHandle
 
+import Data.Bool ((&&))
+import Control.Monad (Monad(return, (>>)))
+import Data.Eq (Eq((==)))
 import System.IO
 import System.IO.Error
 import Data.Maybe

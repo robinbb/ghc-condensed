@@ -1,4 +1,4 @@
-RepPolyRule3.hs:17:11: warning: [GHC-69441]
+RepPolyRule3.hs:19:11: warning: [GHC-69441]
     RULE left-hand side too complicated to desugar
       Optimised lhs: ((g @WordRep @a)
                       `cast` (GRefl representational a
@@ -18,7 +18,7 @@ RepPolyRule3.hs:17:11: warning: [GHC-69441]
                                       (TYPE Univ(nominal (zapped)[] :: F WordRep~# IntRep))_N)
                            :: Coercible a a))
 
-RepPolyRule3.hs:23:11: warning: [GHC-69441]
+RepPolyRule3.hs:25:11: warning: [GHC-69441]
     RULE left-hand side too complicated to desugar
       Optimised lhs: ((h @WordRep @a)
                       `cast` (GRefl representational a

@@ -1,5 +1,5 @@
 
-T14217.hs:32:11: error: [GHC-88464]
+T14217.hs:34:11: error: [GHC-88464]
     • Found extra-constraints wildcard standing for
         ‘(Eq a1, Eq a2, Eq a3, Eq a4, Eq a5, Eq a6, Eq a7, Eq a8, Eq a9,
           Eq a10, Eq a11, Eq a12, Eq a13, Eq a14, Eq a15, Eq a16, Eq a17,
@@ -91,7 +91,7 @@ T14217.hs:32:11: error: [GHC-88464]
                             a62
                             a63
                           -> Bool
-               at T14217.hs:(32,1)-(40,13)
+               at T14217.hs:(34,1)-(42,13)
       To use the inferred type, enable PartialTypeSignatures
     • In the type signature:
         eqFoo :: _ =>

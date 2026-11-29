@@ -2,6 +2,10 @@ module Test.Clock.TAI (
     testTAI,
 ) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Data.Ord (Ord((<)))
+
 import Data.Time
 import Data.Time.Clock.TAI
 import Test.Tasty

@@ -1,11 +1,11 @@
-MonadFailErrors.hs:14:5: error: [GHC-39999]
+MonadFailErrors.hs:21:5: error: [GHC-39999]
     • Could not deduce ‘MonadFail m’
         arising from a do statement
         with the failable pattern ‘Just x’
       from the context: Monad m
         bound by the type signature for:
                    general :: forall (m :: Type -> Type) a. Monad m => m a
-        at MonadFailErrors.hs:12:1-25
+        at MonadFailErrors.hs:19:1-25
       Possible fix:
         add (MonadFail m) to the context of
           the type signature for:
@@ -15,7 +15,7 @@ MonadFailErrors.hs:14:5: error: [GHC-39999]
         do Just x <- undefined
            undefined
 
-MonadFailErrors.hs:28:5: error: [GHC-39999]
+MonadFailErrors.hs:35:5: error: [GHC-39999]
     • No instance for ‘MonadFail Identity’
         arising from a do statement
         with the failable pattern ‘Just x’
@@ -24,7 +24,7 @@ MonadFailErrors.hs:28:5: error: [GHC-39999]
         do Just x <- undefined
            undefined
 
-MonadFailErrors.hs:42:5: error: [GHC-39999]
+MonadFailErrors.hs:49:5: error: [GHC-39999]
     • No instance for ‘MonadFail ((->) r)’
         arising from a do statement
         with the failable pattern ‘Just x’

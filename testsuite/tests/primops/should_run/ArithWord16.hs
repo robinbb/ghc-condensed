@@ -4,6 +4,17 @@
 
 module Main where
 
+import Data.List (zip, (++), (!!))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool ((&&))
+import Data.Function (($))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Integral(quot, quotRem, rem), Num((*), (+), (-)), error,
+                fromIntegral)
+
 import Data.Word
 import Data.Bits
 import Data.List (findIndex)

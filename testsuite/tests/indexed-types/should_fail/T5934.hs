@@ -3,6 +3,7 @@
 -- The type of 'run' is actually ambiguous
 
 module T5934 where
+import Data.Int (Int)
 import Data.Kind (Type)
 import Control.Monad.ST
 

@@ -63,6 +63,14 @@ module System.Posix.IO (
 
   ) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import System.IO (FilePath, IO)
+import Prelude (fromIntegral, ioError)
+
 import Foreign ( allocaBytes, castPtr )
 import Foreign.C ( peekCStringLen, withCStringLen )
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Generate modules that each import and use a distinct instance-heavy module,
 # so a parallel :load races many interface loads against each other.
-gen() { f=$1; shift; printf '%s\n' "module ${f%.hs} where" "$@" > "$f"; }
+gen() { f=$1; shift; printf '%s\n' "module ${f%.hs} where" "import Prelude" "$@" > "$f"; }
 gen M01.hs "import Data.Ratio" "v :: Rational" "v = 1 % 2" "s = show v"
 gen M02.hs "import Data.Complex" "v :: Complex Double" "v = 1" "s = show v"
 gen M03.hs "import Data.Fixed" "v :: Fixed E2" "v = 1" "s = show v"

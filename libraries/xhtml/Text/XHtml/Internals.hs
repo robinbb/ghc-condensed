@@ -20,6 +20,21 @@ module Text.XHtml.Internals
     , Builder
     ) where
 
+import Data.List (concatMap, filter, foldr, map, null, unlines, (++))
+import Data.Maybe (Maybe, maybe)
+import Data.Bool (Bool(False, True), otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (const, id, ($), (.))
+import Data.Foldable (Foldable(foldMap))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<=), (>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Show (Show(showList, showsPrec), showString, shows)
+import Prelude (Integral(div, mod), Num((+)))
+
 import qualified Data.Text.Lazy as LText
 import qualified Data.Text.Encoding as Text
 import qualified Data.Text.Lazy.Encoding as LText

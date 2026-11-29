@@ -8,6 +8,10 @@
 
 module T13758 where
 
+import Data.String (String)
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Show (Show)
+
 import Data.Coerce
 import GHC.Generics
 import Data.Semigroup

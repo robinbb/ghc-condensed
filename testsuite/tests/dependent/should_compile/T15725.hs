@@ -6,6 +6,8 @@
 {-# LANGUAGE UndecidableInstances #-}
 module T15725 where
 
+import Prelude (type (~))
+
 import Data.Functor.Identity (Identity(..))
 import Data.Kind (Type)
 import GHC.Exts (Any)

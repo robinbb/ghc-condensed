@@ -1,3 +1,8 @@
+import Data.Function (($))
+import Data.Eq (Eq((/=)))
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (IO)
 import Control.Monad
 import GHC.Platform.ArchOS
 import GHC.Platform.Host

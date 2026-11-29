@@ -1,4 +1,8 @@
 -- test for #1131
+import Data.List (length, replicate)
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (IO, print)
 import Control.Monad.ST
 import Data.Array.ST
 import Data.Array

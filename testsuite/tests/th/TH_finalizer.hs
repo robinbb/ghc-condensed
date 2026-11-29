@@ -2,6 +2,11 @@
 
 module ShouldCompile where
 
+import Data.Maybe (Maybe)
+import Data.Bool (Bool(True))
+import Control.Monad (Monad(return, (>>)))
+import Text.Show (Show(show))
+
 import Language.Haskell.TH
 import Language.Haskell.TH.Syntax
 

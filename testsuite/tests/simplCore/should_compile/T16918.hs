@@ -1,5 +1,7 @@
 module Bug where
 
+import Data.String (String)
+
 pokeArray :: () -> ()
 pokeArray = pokeArray
 

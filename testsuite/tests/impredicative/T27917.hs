@@ -1,6 +1,9 @@
 {-# LANGUAGE ImpredicativeTypes #-}
 module T27917 where
 
+import Data.Maybe (Maybe(Just))
+import Prelude (undefined)
+
 pair :: forall p q. Maybe p -> q -> (p, q)
 pair _ _ = undefined
 

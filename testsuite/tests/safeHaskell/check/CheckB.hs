@@ -4,6 +4,10 @@
 -- Since Safe we require base package be trusted to compile
 module CheckB where
 
+import Data.Function (($))
+import Data.Int (Int)
+import Prelude (Num((*)))
+
 import CheckB_Aux
 
 mainM :: Int -> Int

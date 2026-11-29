@@ -1,3 +1,9 @@
+import Data.List (unlines, (++))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
 import Data.Maybe
 import Control.Monad
 import qualified Data.Set as S

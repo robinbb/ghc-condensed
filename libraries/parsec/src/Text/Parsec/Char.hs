@@ -16,6 +16,16 @@
 
 module Text.Parsec.Char where
 
+import Data.List (elem)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True), not)
+import Data.Char (Char)
+import Data.Function (const)
+import Control.Applicative (Applicative((*>)))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+
 import Data.Char (isSpace, isUpper, isLower, isAlphaNum, isAlpha, isDigit, isHexDigit, isOctDigit)
 
 import Text.Parsec.Pos

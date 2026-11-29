@@ -2,6 +2,10 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T13782 where
 
+import Data.Maybe (Maybe)
+import Control.Monad (Monad(return), mapM)
+import Data.Int (Int)
+
 import Language.Haskell.TH
 
 $(do TyConI (DataD _ _ [KindedTV a1 _ _] _ _ _) <- reify ''Maybe

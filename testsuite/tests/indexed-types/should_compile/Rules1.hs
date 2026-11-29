@@ -3,6 +3,8 @@
 
 module Rules1 where
 
+import Prelude (undefined)
+
 class C a where
   data T a
 

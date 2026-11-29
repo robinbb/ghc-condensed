@@ -2,6 +2,9 @@
 
 module ShouldFail where
 
+import Data.Bool (Bool)
+import Data.Ord (Ord((<)))
+
 newtype Ego a = Ego a deriving (Ord)
 
 f :: Ord a => Ego a -> Ego a -> Bool

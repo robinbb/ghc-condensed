@@ -5,6 +5,10 @@
 {- # OPTIONS_GHC -fno-defer-type-errors #-}
 module T13446 where
 
+import Data.Function (($))
+import Data.Ord (Ord((>)))
+import Text.Show (Show(showsPrec), showParen, showString)
+
 import Data.Coerce (Coercible)
 import Data.Kind (Type, Constraint)
 import GHC.TypeLits (Symbol)

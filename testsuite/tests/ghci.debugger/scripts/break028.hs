@@ -1,5 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 
+import Data.Bool (Bool)
+import Data.Function (id)
+import Data.Int (Int)
 type family Id x
 type instance Id Int = Int
 type instance Id Bool = Bool

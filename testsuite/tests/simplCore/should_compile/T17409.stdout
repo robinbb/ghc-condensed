@@ -1,2 +1,2 @@
-      f = \ (x :: Bool) -> not (id @Bool x); } in
-f = \ (x :: Bool) -> not (id @Bool x)
+            not (id @GHC.Internal.Types.Bool x); } in
+      not (id @GHC.Internal.Types.Bool x)

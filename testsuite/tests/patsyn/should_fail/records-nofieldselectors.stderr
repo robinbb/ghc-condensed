@@ -1,4 +1,4 @@
-records-nofieldselectors.hs:9:12: error: [GHC-88464]
+records-nofieldselectors.hs:11:12: error: [GHC-88464]
     Variable not in scope: x :: [Integer] -> Int
     Suggested fix:
       Notice that ‘x’ is a field selector

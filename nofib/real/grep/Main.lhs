@@ -1,5 +1,15 @@
 > module Main where
 
+> import Data.List (concat, elem, filter, foldl, foldr, head, lines, map,
+>                   null, unlines, (++))
+> import Data.Tuple (fst)
+> import Data.Bool (Bool(False, True), not, (||))
+> import Data.Char (Char)
+> import Data.Function (const, id, ($), (.))
+> import Data.Eq (Eq((==)))
+> import Data.String (String)
+> import Text.Read (read)
+> import Prelude (error)
 > import Parsers
 > import Control.Monad
 > import System.Environment

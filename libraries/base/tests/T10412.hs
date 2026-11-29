@@ -1,3 +1,5 @@
+import Data.Function (($))
+import System.IO (IO, print)
 import Data.Char
 
 main :: IO ()

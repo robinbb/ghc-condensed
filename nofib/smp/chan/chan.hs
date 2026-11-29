@@ -7,6 +7,8 @@
 -- becauuse not doing the context switch allows a lot of data to build
 -- up in the Chan, making GC expensive.
 
+import Data.Function (($))
+import Text.Read (read)
 import Control.Concurrent
 import Control.Concurrent.Chan
 import System.Environment

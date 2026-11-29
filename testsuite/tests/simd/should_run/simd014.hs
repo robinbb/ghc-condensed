@@ -5,6 +5,9 @@
 
 module Main where
 
+import Text.Show (Show(show))
+import System.IO (IO, print)
+
 -- base
 import GHC.Exts
   ( Double(..), DoubleX2#

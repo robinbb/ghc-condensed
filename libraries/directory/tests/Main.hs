@@ -1,4 +1,6 @@
 module Main (main) where
+import Data.Function (($))
+import System.IO (IO)
 import qualified Util as T
 import qualified CanonicalizePath
 import qualified CopyFile001

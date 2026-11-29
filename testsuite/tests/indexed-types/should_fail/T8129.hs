@@ -2,6 +2,8 @@
 
 module T8129 where
 
+import Prelude (type (~))
+
 import Data.Kind (Type)
 
 type family F (x :: Type) :: Type

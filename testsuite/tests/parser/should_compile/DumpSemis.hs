@@ -1,5 +1,11 @@
 module DumpSemis where
 
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (undefined)
+
 -- Make sure we get all the semicolons in statements
 ;;;;  ;;
 import Data.List ()

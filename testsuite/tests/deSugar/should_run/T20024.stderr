@@ -1,6 +1,6 @@
 T20024: Uncaught exception ghc-internal:GHC.Internal.Control.Exception.Base.PatternMatchFail:
 
-T20024.hs:2:12-32: Non-exhaustive guards in pattern binding
+T20024.hs:4:12-32: Non-exhaustive guards in pattern binding
 
 
 HasCallStack backtrace:

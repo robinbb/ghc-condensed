@@ -1,4 +1,5 @@
 {-# LANGUAGE OverloadedStrings #-}
+import System.IO (print)
 import GHC.SysTools.Ar
 
 -- obtained from echo -n \0 > x.o && ar -q b.a x.o && cat b.a

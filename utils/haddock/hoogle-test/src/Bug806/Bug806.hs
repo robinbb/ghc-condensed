@@ -3,6 +3,8 @@
 {-# LANGUAGE UndecidableInstances #-}
 module Bug806 where
 
+import Prelude
+
 import Data.Kind (Type)
 import Data.Proxy
 

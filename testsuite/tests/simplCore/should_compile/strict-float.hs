@@ -5,6 +5,10 @@
 
 module B (bernoulli) where
 
+import Data.List (head, iterate, map, zip)
+import Data.Bool (Bool(True))
+import Data.Function (id)
+
 powers = [2..] : powers 
 
 neg_powers = map (zip (iterate id True)) powers

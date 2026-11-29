@@ -1,3 +1,5 @@
+import Data.Function (($))
+import System.IO (getLine, putStrLn)
 import Control.Concurrent
 
 main = do

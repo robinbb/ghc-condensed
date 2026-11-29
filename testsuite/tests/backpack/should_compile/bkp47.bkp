@@ -1,12 +1,14 @@
 {-# LANGUAGE DefaultSignatures #-}
 unit p where
     signature A where
+        import Prelude
         class C a where
             f :: a -> a
             g :: a -> a
             {-# MINIMAL f #-}
 unit q where
     signature A where
+        import Prelude
         class C a where
             f :: a -> a
             g :: a -> a
@@ -15,6 +17,7 @@ unit r where
     dependency p[A=<A>]
     dependency q[A=<A>]
     module B where
+        import Prelude
         import A
         instance C Int where
             -- Warns!

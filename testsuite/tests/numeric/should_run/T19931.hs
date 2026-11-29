@@ -3,6 +3,10 @@
 
 module Main where
 
+import Data.Function (($))
+import Data.Eq (Eq((/=), (==)))
+import System.IO (print)
+
 import GHC.Exts
 import GHC.Types
 import GHC.Num

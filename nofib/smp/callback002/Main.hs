@@ -3,6 +3,9 @@
 
 module Main where
 
+import Text.Read (read)
+import Prelude (fromIntegral)
+
 import Control.Concurrent
 import Control.Monad
 import Foreign

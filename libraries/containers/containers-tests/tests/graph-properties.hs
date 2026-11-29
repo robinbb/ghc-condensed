@@ -1,3 +1,17 @@
+import Data.List (all, and, concat, concatMap, elem, length, map, notElem,
+                  null, zip3, (++))
+import Data.Maybe (Maybe(Just))
+import Data.Tuple (uncurry)
+import Data.Bool (Bool(False), not, (&&))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=)))
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Num((+), (-)))
 import Data.Array (bounds, listArray)
 import Data.Maybe (fromJust)
 import Test.Tasty

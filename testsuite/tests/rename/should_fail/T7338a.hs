@@ -1,5 +1,7 @@
 module T7338a where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 a, b :: Int
 a = undefined
 b = undefined

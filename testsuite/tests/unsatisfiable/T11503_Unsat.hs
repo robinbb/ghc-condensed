@@ -7,6 +7,9 @@
 
 module T11503_Unsat where
 
+import Data.Bool (Bool(True))
+import Data.Int (Int)
+
 import GHC.TypeError
   ( Unsatisfiable, ErrorMessage(..) )
 import GHC.TypeNats

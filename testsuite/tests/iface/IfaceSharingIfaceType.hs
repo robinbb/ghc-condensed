@@ -2,6 +2,8 @@
 
 module IfaceSharingIfaceType (types) where
 
+import Data.List (map)
+
 import GHC.Data.FastString
 import GHC.Builtin.Uniques
 import GHC.Builtin.Modules

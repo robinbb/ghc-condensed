@@ -5,6 +5,13 @@
 
 module Main where
 
+import Data.List ((++))
+import Data.Bool (Bool(True))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (print)
+import Prelude (Integer)
+
 data Foo a b where
   MkFoo :: forall b a. a -> (a -> b -> String) -> Foo a b
 

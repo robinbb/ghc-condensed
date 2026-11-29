@@ -2,6 +2,8 @@
 
 module ShouldSucceed where
 
+import Data.Ord (Ord)
+
 data Empty q                    =  Empty (forall a. Ord a => q a)
 q                               :: (Ord a) => [a]
 q                               =  []

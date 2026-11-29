@@ -1,5 +1,10 @@
 module Digraph where
 
+import Data.List (elem, map, (++))
+import Data.Tuple (snd)
+import Data.Bool (Bool(True))
+import Data.Eq (Eq((==)))
+
 {-
 elem :: Int -> [Int] -> Bool
 elem x [] = False

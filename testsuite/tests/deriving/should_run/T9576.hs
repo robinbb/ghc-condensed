@@ -2,6 +2,10 @@
 
 module Main where
 
+import Data.Bool (Bool(True))
+import Text.Show (Show)
+import System.IO (print)
+
 data Foo = MkFoo
 data Bar = MkBar Foo deriving Show
 

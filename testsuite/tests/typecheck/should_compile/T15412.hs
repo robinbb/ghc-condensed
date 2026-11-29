@@ -2,6 +2,9 @@
 
 module T15412 where
 
+import Data.Functor (Functor(fmap))
+import Prelude (undefined)
+
 import Data.Kind
 
 newtype I a = I a

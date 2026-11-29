@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeApplications, RecordWildCards #-}
 module HoleFitPlugin where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Plugins hiding ((<>))
 
 import Data.List (stripPrefix, sortOn)

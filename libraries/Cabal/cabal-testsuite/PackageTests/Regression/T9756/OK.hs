@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module OK where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.List
 import System.Process
 import Language.Haskell.TH

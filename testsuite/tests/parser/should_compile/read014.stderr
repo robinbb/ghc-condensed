@@ -1,15 +1,16 @@
-
-read014.hs:4:1: warning: [GHC-38417] [-Wmissing-signatures (in -Wall)]
+read014.hs:6:1: warning: [GHC-38417] [-Wmissing-signatures (in -Wall)]
     Top-level binding with no type signature:
       ng1 :: Num a => p -> a -> a
 
-read014.hs:4:5: warning: [GHC-40910] [-Wunused-matches (in -Wextra)]
+read014.hs:6:5: warning: [GHC-40910] [-Wunused-matches (in -Wextra)]
     Defined but not used: ‘x’
 
-read014.hs:6:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
+read014.hs:8:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
     • No explicit implementation for
-        ‘+’, ‘*’, ‘abs’, ‘signum’, and ‘fromInteger’
+        ‘GHC.Internal.Num.+’, ‘GHC.Internal.Num.*’, ‘GHC.Internal.Num.abs’,
+        ‘GHC.Internal.Num.signum’, and ‘GHC.Internal.Num.fromInteger’
     • In the instance declaration for ‘Num (a, b)’
 
-read014.hs:8:53: warning: [GHC-40910] [-Wunused-matches (in -Wextra)]
+read014.hs:10:53: warning: [GHC-40910] [-Wunused-matches (in -Wextra)]
     Defined but not used: ‘x’
+

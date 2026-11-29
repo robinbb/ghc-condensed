@@ -1,5 +1,4 @@
 {-# LANGUAGE Unsafe #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | GHC's primitive types and operations.
 -- Use GHC.Exts from the base package instead of importing this

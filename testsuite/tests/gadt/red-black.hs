@@ -2,6 +2,9 @@
 
 module ShouldCompile where
 
+import Data.Ord (Ord((<=), (>)))
+import Data.Int (Int)
+
 -- data RBTree = forall n. Root (SubTree Black n)
 
 -- Kind Colour

@@ -1,3 +1,5 @@
+import Data.Function (($))
+import System.IO (print)
 import GHC.Foreign
 import GHC.IO.Encoding
 import qualified Foreign.C.String as F

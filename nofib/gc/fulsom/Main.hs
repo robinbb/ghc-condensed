@@ -19,6 +19,12 @@
 
 module Main(main) where
 
+import Data.Bool (Bool(True))
+import Data.Char (Char)
+import Data.Function ((.))
+import Data.Int (Int)
+import Text.Read (read)
+
 import Shapes
 import Raster
 import Quad

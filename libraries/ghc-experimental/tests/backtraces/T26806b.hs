@@ -1,5 +1,13 @@
 module Main where
 
+import Data.List ((++))
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO, print)
+import Prelude (Num((*)))
+
 import GHC.Stack.Annotation.Experimental
 import Control.Exception
 import Control.Exception.Backtrace

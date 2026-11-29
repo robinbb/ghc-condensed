@@ -2,6 +2,10 @@ module Test.Calendar.MonthOfYear (
     testMonthOfYear,
 ) where
 
+import Data.Function (($))
+import Data.Int (Int)
+import Text.Show (Show(show))
+
 import Data.Foldable
 import Data.Time.Calendar
 import Test.Tasty

@@ -1,5 +1,10 @@
 module Main where
 
+import Data.List (foldl)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import System.IO (IO)
+
 import BDD
 import ATTParser
 import Flags

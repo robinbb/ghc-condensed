@@ -2,6 +2,8 @@
 
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 a :: Num a => (Bool -> [a]) -> [a]
 a x = x True ++ [1]
 

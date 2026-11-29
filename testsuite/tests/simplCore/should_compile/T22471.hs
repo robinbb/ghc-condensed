@@ -4,6 +4,9 @@
 
 module T22471 where
 
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 foo :: (forall a. [a] -> Int) -> Int
 foo len = len [1,2,3] + len "abc"
 

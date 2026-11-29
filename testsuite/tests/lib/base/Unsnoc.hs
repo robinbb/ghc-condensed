@@ -2,6 +2,14 @@
 
 module Main (main) where
 
+import Data.List (head)
+import Data.Tuple (fst)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (undefined)
+
 import Data.List (unsnoc)
 
 main :: IO ()

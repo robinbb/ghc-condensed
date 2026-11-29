@@ -55,6 +55,9 @@ don't want to specialise wrappers!  -}
 
 module DCo_Record where
 
+import Data.Int (Int)
+import System.IO (IO, print)
+
 import SuperRecord
 
 type BigFieldList =

@@ -1,4 +1,9 @@
 {-# LANGUAGE MagicHash, UnboxedTuples, ExtendedLiterals #-}
+import Data.List (map, replicate, (++), (!!))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
 import GHC.Int
 import GHC.Prim
 

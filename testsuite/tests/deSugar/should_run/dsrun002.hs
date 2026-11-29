@@ -2,6 +2,8 @@
 
 module Main( main ) where
 
+import System.IO (putStr, putStrLn)
+
 foo = do
         putStr "a"
         let x = "b" in putStr x

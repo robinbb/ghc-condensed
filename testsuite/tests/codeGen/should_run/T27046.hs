@@ -3,6 +3,13 @@
 
 module Main where
 
+import Data.List (unlines, (++))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (error)
+
 import Control.Monad
   ( unless )
 import Data.Bits

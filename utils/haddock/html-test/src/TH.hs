@@ -3,6 +3,8 @@
 
 module TH where
 
+import Prelude
+
 import Language.Haskell.TH
 
 decl :: Q [Dec]

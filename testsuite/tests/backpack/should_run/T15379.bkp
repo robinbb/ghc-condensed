@@ -4,6 +4,7 @@
 unit indef where
 
    signature Abstract where
+     import Prelude
      import GHC.TypeLits
      import Data.Typeable
      data NatType :: Nat
@@ -16,6 +17,7 @@ unit indef where
      instance Typeable TypeableType
 
    module Util where
+     import Prelude
      import Abstract
      import Data.Proxy
      import Data.Typeable
@@ -32,6 +34,7 @@ unit indef where
 unit concrete where
 
     module Concrete where
+     import Prelude
 
      type TypeableType = Int
      type NatType = 42
@@ -42,6 +45,7 @@ unit main where
    dependency indef[Abstract=concrete:Concrete] (Util as MyUtil)
 
    module Main where
+     import Prelude
      import Data.Proxy
      import MyUtil
 

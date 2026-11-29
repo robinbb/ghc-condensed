@@ -53,6 +53,10 @@ module Control.Monad.Trans.Writer.CPS (
     liftCatch,
   ) where
 
+import Data.Function (const, id, ($), (.))
+import Data.Monoid (Monoid(mappend, mempty))
+import Prelude (seq)
+
 import Control.Applicative
 import Control.Monad
 import Control.Monad.Fix

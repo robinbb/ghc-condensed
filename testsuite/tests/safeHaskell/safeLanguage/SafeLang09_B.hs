@@ -3,6 +3,10 @@
 -- trusted code
 module SafeLang09_B where
 
+import Data.Bool (Bool(False))
+import Data.Int (Int)
+import Prelude (error)
+
 import SafeLang09_A
 
 instance Pos a where

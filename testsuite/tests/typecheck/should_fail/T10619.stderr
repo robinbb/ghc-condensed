@@ -1,4 +1,4 @@
-T10619.hs:9:14: error: [GHC-91028]
+T10619.hs:11:14: error: [GHC-91028]
     • Couldn't match type ‘p1’ with ‘forall a. a -> a’
       Expected: (forall a. a -> a) -> forall b. b -> b
         Actual: p1 -> p1
@@ -17,7 +17,7 @@ T10619.hs:9:14: error: [GHC-91028]
               else
                   \ y -> y
 
-T10619.hs:13:15: error: [GHC-91028]
+T10619.hs:15:15: error: [GHC-91028]
     • Couldn't match type ‘p3’ with ‘forall a. a -> a’
       Expected: p3 -> p3
         Actual: (forall a. a -> a) -> forall b. b -> b
@@ -25,7 +25,7 @@ T10619.hs:13:15: error: [GHC-91028]
       with a type involving polytypes: forall a. a -> a
       ‘p3’ is a rigid type variable bound by
         the inferred type of bar :: p2 -> p3 -> p3
-        at T10619.hs:(11,1)-(13,66)
+        at T10619.hs:(13,1)-(15,66)
     • In the expression:
           (\ x -> x) :: (forall a. a -> a) -> forall b. b -> b
       In the expression:
@@ -40,9 +40,9 @@ T10619.hs:13:15: error: [GHC-91028]
               else
                   ((\ x -> x) :: (forall a. a -> a) -> forall b. b -> b)
     • Relevant bindings include
-        bar :: p2 -> p3 -> p3 (bound at T10619.hs:11:1)
+        bar :: p2 -> p3 -> p3 (bound at T10619.hs:13:1)
 
-T10619.hs:16:13: error: [GHC-91028]
+T10619.hs:18:13: error: [GHC-91028]
     • Couldn't match type ‘p0’ with ‘forall a. a -> a’
       Expected: (forall a. a -> a) -> forall b. b -> b
         Actual: p0 -> p0
@@ -51,7 +51,7 @@ T10619.hs:16:13: error: [GHC-91028]
     • In the expression: \ y -> y
       In an equation for ‘baz’: baz False = \ y -> y
 
-T10619.hs:19:14: error: [GHC-91028]
+T10619.hs:21:14: error: [GHC-91028]
     • Couldn't match type ‘p’ with ‘forall a. a -> a’
       Expected: p -> p
         Actual: (forall a. a -> a) -> forall b. b -> b
@@ -59,11 +59,11 @@ T10619.hs:19:14: error: [GHC-91028]
       with a type involving polytypes: forall a. a -> a
       ‘p’ is a rigid type variable bound by
         the inferred type of quux :: Bool -> p -> p
-        at T10619.hs:(18,1)-(19,64)
+        at T10619.hs:(20,1)-(21,64)
     • In the expression:
           (\ x -> x) :: (forall a. a -> a) -> forall b. b -> b
       In an equation for ‘quux’:
           quux True = (\ x -> x) :: (forall a. a -> a) -> forall b. b -> b
     • Relevant bindings include
-        quux :: Bool -> p -> p (bound at T10619.hs:18:1)
+        quux :: Bool -> p -> p (bound at T10619.hs:20:1)
 

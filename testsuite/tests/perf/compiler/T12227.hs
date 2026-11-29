@@ -8,6 +8,10 @@
 
 module Crash where
 
+import Data.Tuple (fst)
+import Data.Function (($))
+import Prelude (Num((+)))
+
 import Data.Proxy (Proxy(..))
 import Data.Type.Equality (type (==))
 import Data.Kind

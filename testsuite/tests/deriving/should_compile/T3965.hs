@@ -1,6 +1,9 @@
 {-# LANGUAGE StandaloneDeriving, TypeOperators, UndecidableInstances #-}
 module T3965 where
 
+import Data.Eq (Eq)
+import Data.String (String)
+
 import Data.Data
 
 data T f e = Inl (f e) deriving (Data, Typeable, Eq)

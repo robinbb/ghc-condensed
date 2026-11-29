@@ -11,7 +11,6 @@ copyright:          (c) The GHC Developers
 executable ghc-toolchain-bin
     main-is:          Main.hs
     ghc-options:      -Wall
-    default-extensions: NoImplicitPrelude
     build-depends:    base,
                       directory,
                       filepath,

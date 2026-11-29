@@ -12,5 +12,9 @@ panic! (the `impossible' happened):
 
 module TcFail where
 
+import Data.List (null)
+import Data.Bool (Bool(False, True), (&&))
+import Data.Int (Int)
+
 type State = ([Int] Bool)
 

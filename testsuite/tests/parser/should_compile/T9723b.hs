@@ -6,6 +6,8 @@
 
 module ShouldCompile where
 
+import Data.Bool (Bool(True))
+
 -- tab in middle of line
 tab1	= 'a'
 -- tab at end of line

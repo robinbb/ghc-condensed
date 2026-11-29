@@ -4,6 +4,9 @@
 
 module T15398 where
 
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+
 newtype Radius a = Radius a deriving (Eq, Ord)
 
 data CourseLine

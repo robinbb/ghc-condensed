@@ -3,6 +3,9 @@
 
 module SkolemOccursLoop where
 
+import Data.Bool (Bool(True))
+import Prelude (undefined, type (~))
+
 -- SkelemOccurs tests by Tom and Martin
 
 data T x

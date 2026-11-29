@@ -4,6 +4,13 @@
 module ShouldCompile where
 
 
+import Data.Bool (Bool(True))
+import Data.Function (const)
+import Control.Monad (Monad)
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+import Prelude (Num, error)
+
 import Control.Monad.Reader
 
 instance Eq (a -> b) where

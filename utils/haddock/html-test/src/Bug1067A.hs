@@ -2,6 +2,8 @@
 {-# language PatternSynonyms #-}
 module Bug1067A ( Foo(P) ) where
 
+import Prelude
+
 -- | A foo
 data Foo = Foo
 

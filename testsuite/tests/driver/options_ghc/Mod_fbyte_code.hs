@@ -2,5 +2,7 @@
 
 module Mod_fbyte_code where
 
+import Data.Int (Int)
+
 c :: Int
 c = 6

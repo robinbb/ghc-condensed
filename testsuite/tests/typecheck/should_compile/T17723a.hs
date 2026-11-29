@@ -4,6 +4,8 @@
 
 module T17723a (C(..)) where
 
+import Data.Function (const)
+
 import GHC.Exts
 
 -- Essentially a stripped-down version of the `Lift` type class from

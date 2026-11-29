@@ -31,6 +31,9 @@ However ghc without make has no problems.
 module View(
    ) where
 
+import Control.Monad (Monad(return))
+import System.IO (IO)
+
 import ViewType
 import VersionGraphClient
 

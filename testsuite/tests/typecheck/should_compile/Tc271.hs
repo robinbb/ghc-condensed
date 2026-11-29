@@ -1,6 +1,8 @@
 {-# LANGUAGE Haskell2010 #-}
 module Tc271 where
 
+import Data.Function ((.))
+
 import Tc271a
 
 class K a where

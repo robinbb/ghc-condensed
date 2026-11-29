@@ -1,5 +1,10 @@
 module Main where
 
+import Data.Bool (Bool(False, True))
+import Data.Word (Word)
+import System.IO (print, putStrLn)
+import Prelude (Num((+)))
+
 f :: Word -> Bool
 f n = case n+1 of
        0 -> True

@@ -2,6 +2,9 @@
 
 module T25825 where
 
+import Data.Bool (Bool(False))
+import Data.Int (Int)
+
 import Data.Coerce ( coerce )
 
 type family F a = r | r -> a

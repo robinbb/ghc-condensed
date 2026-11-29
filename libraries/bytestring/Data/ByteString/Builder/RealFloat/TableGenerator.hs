@@ -29,6 +29,17 @@ module Data.ByteString.Builder.RealFloat.TableGenerator
   , case128
   ) where
 
+import Data.List (concat, (++))
+import Data.Ord (Ord((<)))
+import Data.Bounded (Bounded(maxBound))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Double, Float, Integer, Integral(div, quot, toInteger),
+                Num(fromInteger, (*), (+), (-)),
+                RealFloat(floatDigits, floatRange), RealFrac(floor),
+                undefined, (^))
+
 import GHC.Float (int2Double)
 
 import Data.Bits

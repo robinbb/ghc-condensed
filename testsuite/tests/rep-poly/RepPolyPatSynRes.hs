@@ -6,6 +6,8 @@
 
 module RepPolyPatSynRes where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Exts
 
 pattern Pat :: forall rep (a :: TYPE rep). ( () ~ () ) => a

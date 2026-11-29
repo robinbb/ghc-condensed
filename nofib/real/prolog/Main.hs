@@ -6,6 +6,14 @@
 --
 module Main(main) where
 
+import Data.List (concat, foldl, foldr1, head, lines, map, null, (++))
+import Data.Tuple (fst)
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, getContents, print, putStr, readFile)
+
 import PrologData
 import Parse
 import Interact

@@ -4,6 +4,8 @@
 {-# LANGUAGE UndecidableInstances #-}
 module T16188 where
 
+import Data.Bool (Bool(False, True))
+
 import Data.Kind (Type)
 import Data.Type.Bool (type (&&))
 

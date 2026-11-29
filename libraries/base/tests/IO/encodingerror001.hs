@@ -1,3 +1,7 @@
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Function (($))
+import Text.Show (Show(show))
 import System.IO
 import System.IO.Error
 import Text.Printf

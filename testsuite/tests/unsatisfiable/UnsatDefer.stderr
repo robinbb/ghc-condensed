@@ -1,6 +1,6 @@
 UnsatDefer: Uncaught exception ghc-internal:GHC.Internal.Control.Exception.Base.TypeError:
 
-UnsatDefer.hs:19:7: error: [GHC-22250]
+UnsatDefer.hs:23:7: error: [GHC-22250]
     • Equality is not reflexive on Double
     • In the expression: reflexiveEq 0 (0 :: Double)
       In an equation for ‘foo’: foo = reflexiveEq 0 (0 :: Double)

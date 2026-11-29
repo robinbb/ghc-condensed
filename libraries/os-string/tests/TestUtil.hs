@@ -9,6 +9,16 @@ module TestUtil(
     module Data.Maybe
     ) where
 
+import Data.Bool (Bool(False), not, otherwise, (||))
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+import Data.Ord (Ord((<), (>)))
+import Data.String (String)
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Integer, Num(negate))
+
 import Test.QuickCheck hiding ((==>))
 import Data.List
 import Data.Maybe

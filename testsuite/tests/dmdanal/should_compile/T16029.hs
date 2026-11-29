@@ -1,5 +1,8 @@
 module T16029 where
 
+import Data.Int (Int)
+import Prelude (Num((-)))
+
 data S = MkS Int Int
 
 g1 :: S -> Int -> Int

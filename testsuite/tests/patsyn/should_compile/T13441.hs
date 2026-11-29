@@ -3,6 +3,8 @@
 
 module T13441 where
 
+import Prelude (type (~))
+
 import Data.Functor.Identity
 
 data FList f xs where

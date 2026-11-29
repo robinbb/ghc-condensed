@@ -1,6 +1,17 @@
 {-# LANGUAGE CPP #-}
 module Main where
 
+import Data.List (cycle, take)
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq)
+import Data.Bounded (Bounded(maxBound, minBound))
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Num((*)))
+
 #if ! MIN_VERSION_base(4,8,0)
 import           Control.Applicative
 #endif

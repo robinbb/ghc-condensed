@@ -2,6 +2,18 @@
 
 module Main(main) where
 
+import Data.List (map, take, (++))
+import Data.Bool (Bool(False, True))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ordering(EQ, GT, LT))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Enum (Enum(fromEnum, pred, succ, toEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, print, putStr, putStrLn)
+import Prelude (Integer, Num((+), (-)))
+
 import Control.Exception
 import Data.Char
 import Data.Ratio

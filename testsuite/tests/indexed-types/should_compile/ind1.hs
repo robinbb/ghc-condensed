@@ -4,6 +4,9 @@
 
 module ShouldCompile where
 
+import Data.Bool (Bool, not)
+import Data.Function (($))
+
 import Data.Kind (Type)
 
 data family T a :: Type

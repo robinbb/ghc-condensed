@@ -2,6 +2,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T21077 where
 
+import Data.Function (($))
+
 import Language.Haskell.TH.Syntax
 import System.IO
 import T21077_Lib

@@ -2,6 +2,8 @@
 
 module T23012 where
 
+import Data.Maybe (Maybe(Just, Nothing))
+
 import Data.Kind (Type)
 
 class Vector v a where

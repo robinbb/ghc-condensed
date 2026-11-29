@@ -1,6 +1,10 @@
 {-# LANGUAGE MagicHash #-}
 module Main where
 
+import Data.Function (($), (.))
+import Text.Show (Show(show))
+import System.IO (IO, print)
+
 import GHC.Exts
 import GHC.Word
 import GHC.Int

@@ -1,5 +1,7 @@
 module T7989 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data A = A {a0, a1 :: Int}
 data B = B {b0, b1 :: Int}
 

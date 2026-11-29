@@ -2,6 +2,8 @@
 
 module RepPolyRule3 where
 
+import Prelude (undefined)
+
 import GHC.Exts
 
 type F :: RuntimeRep -> RuntimeRep

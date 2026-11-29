@@ -2,6 +2,9 @@
 
 module T11274 where
 
+import Data.Bool (Bool)
+import Data.Eq (Eq((==)))
+
 data Asd = Asd
 
 someHole = _asd

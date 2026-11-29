@@ -2,6 +2,17 @@
 
 module Data.Time.Calendar.Days where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst)
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Data.Enum (Enum(enumFrom, enumFromThen, enumFromThenTo, enumFromTo,
+                    fromEnum, pred, succ, toEnum))
+import Data.Int (Int)
+import Prelude (Integer, Integral(toInteger), Num(fromInteger, (+), (-)))
+
 import Control.DeepSeq
 import Data.Data
 import Data.Ix

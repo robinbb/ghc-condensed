@@ -1,6 +1,8 @@
 {-# LANGUAGE CPP #-}
 module Main where
 
+import System.IO (print)
+
 import Control.Exception
 import Control.Concurrent
 import System.Mem

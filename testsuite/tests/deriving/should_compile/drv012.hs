@@ -4,6 +4,9 @@
 -- bug reported as https://gitlab.haskell.org/ghc/ghc/issues/902
 module ShouldSucceed where
 
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+
 data Maybe1 a where {
       Nothing1 :: Maybe1 a ;
       Just1    :: a -> Maybe1 a

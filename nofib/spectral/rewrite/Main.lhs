@@ -49,6 +49,21 @@ implementation of rewriting.
 
 - ----8<--------8<--------8<--------8<--------8<--------8<--------8<----
 
+> import Data.List (all, any, concat, dropWhile, elem, filter, foldl, foldr,
+>                   map, or, repeat, sum, tail, take, takeWhile, zip, (++),
+>                   (!!))
+> import Data.Maybe (Maybe(Just, Nothing))
+> import Data.Tuple (fst, snd)
+> import Data.Bool (Bool(False, True), not, (&&), (||))
+> import Data.Char (Char)
+> import Data.Function (const, id, (.))
+> import Data.Eq (Eq((/=), (==)))
+> import Data.Ord (Ord((<), (<=), (>), (>=)))
+> import Data.Int (Int)
+> import Data.String (String)
+> import Text.Read (read)
+> import System.IO (print)
+> import Prelude (Num((+), (-)), error)
 > import System.Environment (getArgs)
 
 > infixr 1             ??

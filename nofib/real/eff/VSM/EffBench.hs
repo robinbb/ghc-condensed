@@ -6,6 +6,13 @@
 
 module EffBench where
 
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Int (Int)
+import Prelude (Num((+), (-)))
+
 import qualified Control.Monad.State.Strict as S
 
 

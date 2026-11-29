@@ -1,6 +1,9 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T5700a where
 
+import Data.Maybe (Maybe(Nothing))
+import Control.Monad (Monad(return))
+
 import Language.Haskell.TH
 
 class C a where

@@ -1,5 +1,10 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 
+import Data.List (replicate)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import System.IO (IO, putStrLn)
+import Prelude (Num((*), (+)))
 import Control.Concurrent
 import Control.Concurrent.MVar
 import Control.Monad

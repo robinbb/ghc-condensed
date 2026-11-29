@@ -8,6 +8,17 @@ module Haddock.Backends.Hyperlinker
   , module Haddock.Backends.Hyperlinker.Utils
   ) where
 
+import Data.List (unwords)
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+import System.IO (IO)
+
 import Control.Monad (unless)
 import Data.Map as M
 import Data.Maybe

@@ -1,3 +1,5 @@
+import Data.Eq (Eq((==)))
+import System.IO (print)
 import Numeric
 import GHC.Num.Natural
 

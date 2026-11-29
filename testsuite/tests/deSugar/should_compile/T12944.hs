@@ -3,6 +3,8 @@
 
 module T12944 () where
 
+import Prelude (Num(negate, (*), (+)), type (~))
+
 import Data.Kind (Type)
 
 class AdditiveGroup v where

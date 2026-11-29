@@ -1,6 +1,10 @@
 {-# LANGUAGE GADTs #-}
 module T15558 where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+import Prelude (type (~))
+
 data T a where
   MkT :: T Int
 

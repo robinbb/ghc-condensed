@@ -1,5 +1,8 @@
 module T9030 where
 
+import Data.Bool (Bool)
+import Prelude (Integral, (^))
+
 bad :: Bool
 bad = ()
 

@@ -5,6 +5,9 @@
 -- class can easily lead to a cycle in the substitution.
 module CyclicSubst where
 
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 -- | The match is translated to @b | a <- b@, the initial unification variable
 -- is @a@ (for some reason). VarVar will assign @b :-> a@ in the match of @a@
 -- against @b@ (vars occurring in a pattern are flexible). The @PmGrd a b@ is

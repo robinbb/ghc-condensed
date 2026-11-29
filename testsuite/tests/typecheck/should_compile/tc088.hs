@@ -4,6 +4,10 @@
 
 module ShouldSucceed where
 
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+import Prelude (Num(abs, fromInteger, negate, signum, (*), (+), (-)), error)
+
 instance Show (a->b) where
         show _ = error "attempt to show function"
 

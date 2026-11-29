@@ -5,6 +5,14 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T10598_TH where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Control.Monad (sequence)
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Text.Read (Read)
+import Text.Show (Show)
+
 import Language.Haskell.TH
 
 class C a

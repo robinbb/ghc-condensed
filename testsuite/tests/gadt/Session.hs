@@ -4,6 +4,12 @@
 
 module Main where
 
+import Data.List ((++))
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Text.Show (Show(show))
+import System.IO (print)
+
 import Data.Kind (Type)
 
 data Zero = Zero

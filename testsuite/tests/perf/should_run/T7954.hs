@@ -1,5 +1,12 @@
 module Main where
 
+import Data.List (map, sum)
+import Data.Function ((.))
+import Data.Ord (Ord((>)))
+import Data.Enum (Enum(enumFromTo))
+import System.IO (IO, print)
+import Prelude (Double, Floating(sqrt), Num((*)))
+
 norm ::  [Double] -> Double
 norm = sqrt . sum . map (\x -> x*x)
    

@@ -1,6 +1,10 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Main where
 
+import Data.Function ((.))
+import Control.Monad (Monad(return, (>>=)))
+import System.IO (IO, putStrLn)
+
 import Data.Kind (Type)
 import Language.Haskell.TH hiding (Type)
 

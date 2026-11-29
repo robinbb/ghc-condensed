@@ -4,6 +4,9 @@
 {-# OPTIONS_GHC -Wincomplete-patterns #-}
 module T14059a where
 
+import Data.Bool (Bool(False, True))
+import Prelude (type (~))
+
 data SBool (z :: Bool) where
   SFalse :: SBool False
   STrue  :: SBool True

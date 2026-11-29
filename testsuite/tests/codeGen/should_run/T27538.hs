@@ -1,5 +1,8 @@
 {-# LANGUAGE MagicHash #-}
 
+import Data.List ((++))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
 import GHC.Exts
 
 {-# NOINLINE ix #-}

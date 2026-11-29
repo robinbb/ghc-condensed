@@ -2,6 +2,9 @@
 {-# OPTIONS_GHC -fno-worker-wrapper #-}
 module Callee where
 
+import Data.Eq (Eq)
+import Data.Int (Int)
+
 -- Not unary, so ($p1TC d) is not trivial and CorePrep binds it separately.
 class Eq a => TC a where
   tcDummy :: a -> Int

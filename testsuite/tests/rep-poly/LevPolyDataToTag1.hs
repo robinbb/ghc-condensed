@@ -2,6 +2,10 @@
 
 module LevPolyDataToTag where
 
+import Data.Maybe (Maybe(Just))
+import Data.Bool (otherwise)
+import Prelude (error)
+
 import GHC.Exts
 import Type.Reflection
 

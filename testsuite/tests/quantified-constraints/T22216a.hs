@@ -1,5 +1,4 @@
 {-# LANGUAGE QuantifiedConstraints, UndecidableInstances #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 module T22216a where
 

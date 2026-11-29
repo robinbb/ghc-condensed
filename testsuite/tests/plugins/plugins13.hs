@@ -1,5 +1,8 @@
 module A where
 
+import Data.List (map)
+import Text.Show (Show(show))
+
 import PluginFilteredExport
 
 x = map show [1,2,3]

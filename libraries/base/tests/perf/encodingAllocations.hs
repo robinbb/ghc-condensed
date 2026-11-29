@@ -4,6 +4,9 @@
 
 module Main (main) where
 
+import Control.Applicative (Applicative(pure))
+import Prelude (Num((+), (-)), ($!))
+
 import System.IO
 import Data.Bits
 import GHC.Int

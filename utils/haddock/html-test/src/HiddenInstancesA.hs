@@ -2,6 +2,8 @@
 {-# OPTIONS_HADDOCK hide #-}
 module HiddenInstancesA where
 
+import Prelude
+
 -- | Should be visible
 class Foo a
 

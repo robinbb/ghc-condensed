@@ -3,6 +3,8 @@
 
 module Types where
 
+import Prelude (Float)
+
 #ifdef STR
 #define S {-# STRICT #-}
 #else

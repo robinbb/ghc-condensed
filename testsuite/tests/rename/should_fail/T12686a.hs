@@ -1,5 +1,7 @@
 module T12686a where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 x = True
 
 data Bad = MkBad 'x

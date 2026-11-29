@@ -1,3 +1,6 @@
+import Data.Eq (Eq((==)))
+import System.IO (print)
+import Prelude (Fractional((/)))
 x = 1 / 2 / 2
 a = {-# SCC ann #-} 1 / 2 / 2
 b = 1 / 2 / {-# SCC ann #-} 2

@@ -3,6 +3,8 @@
 
 module T7788 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data Proxy a = Proxy
 
 foo :: Proxy (F (Fix Id)) -> ()

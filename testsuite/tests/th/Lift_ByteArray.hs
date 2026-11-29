@@ -2,6 +2,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Main where
 
+import System.IO (print)
+
 import Data.Array.Byte
 import Language.Haskell.TH.Syntax
 

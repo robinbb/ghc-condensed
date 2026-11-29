@@ -1,5 +1,6 @@
 -- !!! test ioeGetFileName
 
+import Control.Monad (Monad(return, (>>)))
 import System.IO
 import System.IO.Error
 

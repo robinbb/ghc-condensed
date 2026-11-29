@@ -10,6 +10,8 @@ module SafeLang07_A (
         printIntMinList
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data MinList a = MinList a [a]
 
 newMinList :: Ord a => a -> MinList a

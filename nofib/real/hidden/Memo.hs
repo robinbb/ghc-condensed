@@ -1,4 +1,12 @@
 module Memo(Triangle,mkmemo,lazyAbove) where
+import Data.List (length, take)
+import Data.Bool (Bool(False), otherwise, (&&))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>), (>=)))
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Text.Show (Show)
+import Prelude (Integral(div), Num((*), (+), (-)))
 import Numbers
 import Vectors
 import EdgePlate

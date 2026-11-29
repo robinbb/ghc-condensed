@@ -1,5 +1,5 @@
 :l Test3
-:b 2
+:b 3
 main
 f
 :q

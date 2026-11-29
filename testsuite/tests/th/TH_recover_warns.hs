@@ -2,6 +2,8 @@
 {-# OPTIONS_GHC -Wall #-}
 module Bug where
 
+import System.IO (IO, putStrLn)
+
 import Language.Haskell.TH
 
 -- Warnings should be preserved through recover

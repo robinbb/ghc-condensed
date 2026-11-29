@@ -21,6 +21,13 @@ module T15304 where
 
 
 
+import Data.Function (($))
+import Data.Ord (Ord((<)))
+import Prelude (Double, Floating(acos, asin, atan, cos, cosh, exp, log, pi,
+                  sin, sinh, sqrt, tan, tanh), Fractional(recip, (/)),
+                Num(abs, fromInteger, negate, signum, (*), (+), (-)),
+                RealFloat(atan2), ($!), (^))
+
 data Cl3 where
   R   :: !Double -> Cl3 -- Real Scalar Sub-algebra (G0)
   V3  :: !Double -> !Double -> !Double -> Cl3 -- Vectors (G1)

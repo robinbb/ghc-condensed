@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module ControlMonadPrimitive (PrimMonad(..)) where
 
+import Control.Monad (Monad)
+
 import Control.Monad.Trans.State (StateT)
 
 class Monad m => PrimMonad m where

@@ -2,6 +2,8 @@
 
 module Termination where
 
+import Data.Either (Either(Left))
+
 {- Message from Jim Apple to Haskell-Cafe, 7/1/07
 
 To show how expressive GADTs are, the datatype Terminating can hold

@@ -2,6 +2,8 @@
 {-# LANGUAGE UnicodeSyntax #-}
 module Linear2 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 dup :: a -> (a,a)
 dup x = (x,x)
 

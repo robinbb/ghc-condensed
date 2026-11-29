@@ -2,6 +2,8 @@
 
 module T18072 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Foreign.C
 
 foo :: IO CInt

@@ -19,6 +19,8 @@
 
 module Matrix where
 
+import Prelude (Fractional, Num((*), (+)), realToFrac)
+
 import Types
 import Interval -- not used.
 

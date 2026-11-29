@@ -1,5 +1,10 @@
 module DerivedRules where
 
+import Data.List (concat, foldl, map, (++))
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 import Type_defs
 
 import Kernel

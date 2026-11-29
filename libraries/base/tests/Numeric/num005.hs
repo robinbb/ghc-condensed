@@ -2,6 +2,14 @@
 --
 module Main(main) where
 
+import Data.List (map, (++))
+import Control.Monad (sequence)
+import Data.Int (Int)
+import Text.Read (ReadS)
+import Text.Show (Show(show))
+import System.IO (putStr, putStrLn)
+import Prelude (Integer)
+
 import Numeric
 
 main =

@@ -1,3 +1,3 @@
 
-patFail001.hs:3:4: error: [GHC-00482]
+patFail001.hs:5:4: error: [GHC-00482]
     Illegal lambda-syntax in pattern

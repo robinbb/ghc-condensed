@@ -2,6 +2,8 @@
 
 module Foo where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 class C a
 instance C Int
 

@@ -1,5 +1,10 @@
 
 {-# LANGUAGE MagicHash, UnboxedTuples #-}
+import Data.List ((++))
+import Data.Function (($))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Integer, Num((+)), fromIntegral)
 import GHC.Exts
 import GHC.Int
 import GHC.Word

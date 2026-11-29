@@ -4,6 +4,8 @@
 
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 class S a
 class S a => C a where { opc :: a -> a }
 class S b => D b where { opd :: b -> b }

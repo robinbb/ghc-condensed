@@ -3,6 +3,8 @@
 
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- Top level test
 f :: Int -> Int
 {-# INLINE f #-}

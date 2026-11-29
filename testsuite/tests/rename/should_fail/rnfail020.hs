@@ -4,6 +4,8 @@
 
 module Foo where
 
+import Data.Eq (Eq)
+
 data Set a = Set a
 
 unionSetB :: Eq a => Set a -> Set a -> Set a

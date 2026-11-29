@@ -3,6 +3,18 @@
 -- | Test equality predicates of Type.Reflection.
 module Main where
 
+import Data.List ((++))
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Char (Char)
+import Data.Function (($))
+import Control.Monad (sequence_)
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+
 import Type.Reflection
 import Data.Kind
 import Data.Maybe

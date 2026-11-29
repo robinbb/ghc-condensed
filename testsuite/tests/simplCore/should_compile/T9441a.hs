@@ -1,5 +1,7 @@
 module T9441a where
 
+import Prelude (Integer, Num((*), (-)))
+
 f1 :: Integer -> Integer
 f1 1 = 1
 f1 n = n * f1 (n - 1)

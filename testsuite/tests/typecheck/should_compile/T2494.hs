@@ -3,6 +3,8 @@
 
 module Foo where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 foo :: (forall m. Monad m => Maybe (m a) -> Maybe (m a)) -> Maybe a -> Maybe a
 foo _ x = x
 

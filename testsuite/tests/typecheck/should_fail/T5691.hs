@@ -1,6 +1,10 @@
 
 module GHCBug where
 
+import Data.Function (const, ($))
+import Data.Int (Int)
+import Data.String (String)
+
 import Control.Applicative as Ap
 import Control.Monad (MonadPlus, mplus, mzero)
 import Data.Functor.Identity (Identity, runIdentity)

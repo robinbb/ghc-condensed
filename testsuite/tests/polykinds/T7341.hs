@@ -2,6 +2,8 @@
 
 module T7341 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind (Type)
 
 data Proxy a = Proxy

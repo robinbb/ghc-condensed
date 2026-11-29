@@ -1,6 +1,9 @@
 {-# LANGUAGE ImpredicativeTypes #-}
 
 module SystemF where
+import Data.Bool (Bool(True))
+import Data.Function (id)
+import Data.Int (Int)
 -- System-F examples
 
 

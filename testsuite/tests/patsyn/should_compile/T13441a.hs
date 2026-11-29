@@ -1,6 +1,8 @@
 {-# LANGUAGE PatternSynonyms, GADTs #-}
 module T13441a where
 
+import Data.Eq (Eq)
+
 data S where
   MkS :: Eq a => [a] -> S
 

@@ -2,6 +2,11 @@
 
 module Main where
 
+import Data.Eq (Eq)
+import Text.Show (Show)
+import System.IO (print)
+import Prelude (Integer, Num(fromInteger))
+
 class Container a b | a -> b where
     make :: b -> a
 

@@ -3,6 +3,12 @@
 {-# LANGUAGE TypeOperators, UndecidableInstances #-}
 module T7230 where
 
+import Data.Bool (Bool(False, True))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Text.Show (Show)
+import Prelude (type (~))
+
 data Nat = Zero | Succ Nat deriving (Show, Eq, Ord)
 
 data family Sing (x :: k)

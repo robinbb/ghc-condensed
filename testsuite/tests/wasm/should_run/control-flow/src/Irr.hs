@@ -4,6 +4,8 @@
 module Irr
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Exts hiding (List)
 
 data List a = Nil | Cons !a !(List a)

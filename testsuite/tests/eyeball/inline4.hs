@@ -1,5 +1,7 @@
 module CmmTx where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data TxRes a = TxRes Bool a
 
 instance Monad TxRes where

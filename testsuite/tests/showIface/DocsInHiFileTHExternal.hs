@@ -1,6 +1,9 @@
 {-# LANGUAGE GHC2021 #-}
 module DocsInHiFileTHExternal where
 
+import Data.Function (const)
+import Data.Int (Int)
+
 -- |This is an external function
 externalFunc :: Int -- ^Some integer
              -> Int -- ^Another integer

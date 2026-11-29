@@ -3,6 +3,10 @@
 
 module PMC001 where
 
+import Data.Bool (Bool(True))
+import Data.Char (Char)
+import Data.Int (Int)
+
 data family T a
 
 data instance T [a] where

@@ -1,5 +1,6 @@
 -- Just new test.  This would work without the bug being fixed.
 
+import System.IO (print, putStrLn)
 a = '\x10ffff'
 b = "Hello\x000000002c\32World\o00000000000000000000000000000000041"
 c = "♯\00\&00\0"

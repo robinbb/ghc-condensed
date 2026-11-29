@@ -5,6 +5,9 @@
 
 module T24326 where
 
+import Data.Bool (Bool(True))
+import Data.Int (Int)
+
 data family Foo
 data instance Foo = A | B
 {-# COMPLETE A :: Foo #-}

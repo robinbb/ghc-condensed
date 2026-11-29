@@ -8,6 +8,8 @@
 
 module Problem where
 
+import Prelude (undefined)
+
 data Z
 data S a
 

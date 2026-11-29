@@ -5,6 +5,20 @@
 
 module Main where
 
+import Data.List (any, concat, elem, filter, last, length, lines, map,
+                  maximum, null, or, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool, not, otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)), MonadFail(fail), mapM)
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<)))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (FilePath, IO, putStrLn)
+
 -- base
 import           Control.Exception
   ( IOException, handle )

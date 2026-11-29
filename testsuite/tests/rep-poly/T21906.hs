@@ -1,6 +1,6 @@
 
 
-{-# LANGUAGE MagicHash, NoImplicitPrelude, UnboxedTuples #-}
+{-# LANGUAGE MagicHash, UnboxedTuples #-}
 
 module T21906 where
 

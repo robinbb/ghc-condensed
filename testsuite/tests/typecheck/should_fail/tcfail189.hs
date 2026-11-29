@@ -5,6 +5,8 @@
 
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 foo = [ length x
       | x <- [1..10]
       , then group by x using take 2

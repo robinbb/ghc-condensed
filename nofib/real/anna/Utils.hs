@@ -3,6 +3,16 @@
 -- ==========================================================--
 
 module Utils where
+import Data.List (foldl, foldr, length, map, take, zipWith, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (id, (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, (<), (<=), (>), (>=)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Integral(div), Num((*), (+), (-)))
 import MyUtils
 import BaseDefs
 

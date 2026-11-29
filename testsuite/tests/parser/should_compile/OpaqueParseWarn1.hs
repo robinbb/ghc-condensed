@@ -1,5 +1,8 @@
 module OpaqueParseWarn1 where
 
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 f :: Num a => a -> a
 f = (+1)
 {-# OPAQUE f #-}

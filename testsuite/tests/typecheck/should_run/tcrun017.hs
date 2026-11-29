@@ -5,6 +5,10 @@
 
 module Main where
 
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (Num((+)))
+
 foo :: ((?x :: Int) => IO a) -> Int -> IO a
         -- Note the rank2 type
 foo s z = do  let ?x = z   in s         -- Should pick up ?x = z

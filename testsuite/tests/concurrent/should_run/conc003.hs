@@ -1,5 +1,9 @@
 module Main where
 
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import System.IO (putChar)
+
 import Control.Concurrent
 
 -- simple handshaking using two MVars,

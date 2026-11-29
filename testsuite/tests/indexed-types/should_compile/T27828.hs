@@ -3,6 +3,8 @@
 {-# LANGUAGE UndecidableInstances #-}
 module Bug where
 
+import Prelude (undefined)
+
 import Data.Functor.Identity (Identity(..))
 import Data.Kind (Type)
 import Data.Proxy (Proxy(..))

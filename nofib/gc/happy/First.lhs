@@ -6,6 +6,13 @@ Implementation of FIRST
 
 > module First ( mkFirst ) where
 
+> import Data.List (any, foldr, lookup)
+> import Data.Maybe (Maybe(Just, Nothing))
+> import Data.Bool (Bool, not, (||))
+> import Data.Function ((.))
+> import Data.Eq (Eq((==)))
+> import Data.Ord (Ord((>=)))
+> import Prelude (error)
 > import GenUtils
 > import Set ( Set )
 > import qualified Set hiding ( Set )

@@ -1,11 +1,13 @@
 unit p where
   module P where
+    import Prelude
     p :: Int
     p = 42
 
 unit q where
   dependency p
   module Q where
+    import Prelude
     import P
     q :: Int
     q = p + 1

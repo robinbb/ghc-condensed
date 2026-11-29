@@ -6,6 +6,9 @@
 
 module Main where
 
+import Data.Function (($))
+import System.IO (IO, putStr)
+
 import Control.Monad
 import GHC.Exts
 import Control.Concurrent

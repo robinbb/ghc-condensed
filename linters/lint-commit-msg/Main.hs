@@ -5,6 +5,17 @@
 
 module Main where
 
+import Data.List (filter, map, maximum, null, zip)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (not, otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>=)), MonadFail(fail))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>)))
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+
 -- base
 import           Control.Monad
   ( forM, forM_, unless, when )

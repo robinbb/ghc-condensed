@@ -1,6 +1,8 @@
 {-# LANGUAGE Haskell2010 #-}
 module DeprecatedFunction where
 
+import Prelude
+
 -- | some documentation for foo
 foo :: Int
 foo = 23

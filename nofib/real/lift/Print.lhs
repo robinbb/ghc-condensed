@@ -1,6 +1,13 @@
 > module Print where
 
 
+> import Data.List (foldr, map)
+> import Data.Bool (Bool(False, True), not)
+> import Data.Char (Char)
+> import Data.Function ((.))
+> import Data.Int (Int)
+> import Text.Show (Show(show))
+> import Prelude (Integer, Num((+), (-)))
 > import LambdaLift
 > import Utilities
 

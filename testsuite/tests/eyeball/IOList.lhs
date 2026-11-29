@@ -20,6 +20,7 @@ point that takes the reboxed IORef as an argument.
 #define UNPACK(p) p
 #endif
 
+> import Prelude  -- prelude-imports: no dump; list the names by hand
 > import Data.IORef
 
 > data List a = Node { val :: a, next :: UNPACK(IORef (List a))}   

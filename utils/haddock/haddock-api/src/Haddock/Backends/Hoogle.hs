@@ -23,6 +23,24 @@ module Haddock.Backends.Hoogle
   , ppExportD
   ) where
 
+import Data.List (concat, concatMap, drop, dropWhile, foldl1, foldr, foldr1,
+                  length, lines, lookup, map, minimum, notElem, null,
+                  repeat, reverse, span, unlines, unwords, words, zipWith,
+                  (++))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((>)))
+import Data.Bounded (Bounded(maxBound))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Num((-)))
+
 import Data.Char
 import Data.Foldable (toList)
 import Data.List (intercalate, isPrefixOf)

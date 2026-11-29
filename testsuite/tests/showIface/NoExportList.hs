@@ -2,6 +2,11 @@
 -- | Module header
 module NoExportList where
 
+import Data.Bool (Bool(True))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 import qualified Data.List
 
 -- * Types

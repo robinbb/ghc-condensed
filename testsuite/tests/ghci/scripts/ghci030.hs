@@ -5,5 +5,8 @@
 
 module Foo where
 
+import Data.Char (Char)
+import Data.Int (Int)
+
 data D = forall a . C (Int -> a) Char
 

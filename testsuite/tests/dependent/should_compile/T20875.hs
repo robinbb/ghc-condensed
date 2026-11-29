@@ -2,6 +2,9 @@
 
 module T20875 where
 
+import Data.Maybe (Maybe)
+import Data.Bool (Bool(True))
+
 import Data.Kind (Type)
 
 type family ToKind (b :: Bool) :: Type

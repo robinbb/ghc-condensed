@@ -1,5 +1,11 @@
 -- Test infix operators of 'Functor'
 
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either(Right))
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (Num((+)))
 import Data.Functor
 
 main :: IO ()

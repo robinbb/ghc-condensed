@@ -2,6 +2,12 @@
 
 module Cpr001_imp where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad((>>=)))
+import Data.Int (Int)
+import Data.String (String)
+
 import Control.Applicative (Applicative(..))
 import Control.Monad (liftM, ap)
 

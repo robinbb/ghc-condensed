@@ -4,6 +4,8 @@
 
 module T22623 where
 
+import Data.Function (const)
+
 import T22623a
 
 type BindNonEmptyList :: NonEmpty -> NonEmpty -> [Q]

@@ -1,6 +1,7 @@
 parsePlugin()
-interfacePlugin: Prelude
 interfacePlugin: GHC.Essentials
+interfacePlugin: Data.Function
+interfacePlugin: Control.Monad
 interfacePlugin: Language.Haskell.TH
 interfacePlugin: Language.Haskell.TH.Quote
 interfacePlugin: Data.Version

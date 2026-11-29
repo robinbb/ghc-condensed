@@ -1,3 +1,11 @@
+import Data.List ((++))
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Data.Eq (Eq((/=)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (error)
 import Control.Concurrent
 import Control.Exception
 import Control.Monad

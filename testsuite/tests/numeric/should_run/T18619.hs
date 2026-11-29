@@ -1,5 +1,10 @@
 module Main where
 
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (Integer)
+
 import Data.Bits
 
 main :: IO ()

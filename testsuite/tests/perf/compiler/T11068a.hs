@@ -1,6 +1,8 @@
 {-# LANGUAGE DeriveGeneric #-}
 module T11068a where
 
+import Prelude (Integer)
+
 import GHC.Generics
 
 data X1

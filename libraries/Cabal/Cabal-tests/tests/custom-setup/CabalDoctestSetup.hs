@@ -78,6 +78,21 @@ module CabalDoctestSetup (
     generateBuildModule,
     ) where
 
+import Data.List (all, concat, concatMap, elem, filter, lookup, map,
+                  unlines, words, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Char (Char)
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (mapM)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>=)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO, appendFile, writeFile)
+import Prelude (error)
+
 -- Hacky way to suppress few deprecation warnings.
 #if MIN_VERSION_Cabal(1,24,0)
 #define InstalledPackageId UnitId

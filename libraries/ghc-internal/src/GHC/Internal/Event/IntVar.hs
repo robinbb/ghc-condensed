@@ -1,6 +1,6 @@
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE CPP, MagicHash, NoImplicitPrelude, UnboxedTuples #-}
+{-# LANGUAGE CPP, MagicHash, UnboxedTuples #-}
 
 module GHC.Internal.Event.IntVar
     ( IntVar

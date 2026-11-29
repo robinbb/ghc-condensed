@@ -1,7 +1,6 @@
 {-# LANGUAGE BangPatterns               #-}
 {-# LANGUAGE CApiFFI                    #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE NoImplicitPrelude          #-}
 {-# LANGUAGE Trustworthy                #-}
 
 {-# OPTIONS_GHC -Wno-unrecognised-pragmas #-}

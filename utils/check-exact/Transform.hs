@@ -79,6 +79,21 @@ module Transform
         , decl2Sig, decl2Bind
         ) where
 
+import Data.List (break, filter, map, reverse, span, (++))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Data.Functor (Functor)
+import Control.Monad (Monad(return), MonadFail(fail))
+import Control.Applicative (Applicative)
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show)
+import Prelude (Num(abs, (+), (-)), error)
+
 import Types
 import Utils
 

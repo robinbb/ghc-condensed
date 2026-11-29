@@ -1,5 +1,7 @@
 module T9569a where
 
+import Data.Int (Int)
+
 g :: (Int -> Int) -> Int
 g f = f 4
 

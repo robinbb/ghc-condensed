@@ -6,6 +6,8 @@
 
 module T14607 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind
 
 data LamCons :: Type -> Type -> () -> Type where

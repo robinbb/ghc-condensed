@@ -4,6 +4,9 @@
 module InstEqContext  where
 
 
+import Data.Int (Int)
+import Prelude (undefined, type (~))
+
 {- encoding of
  -      class C a | -> a
  - with extra indirection

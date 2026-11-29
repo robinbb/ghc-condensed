@@ -23,6 +23,9 @@
 
 module Kolor where
 
+import Data.Int (Int)
+import Prelude (Fractional((/)), Num((*)), RealFrac(round))
+
 import Types
 import Interval
 

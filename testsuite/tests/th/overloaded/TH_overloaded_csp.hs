@@ -1,6 +1,8 @@
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 {-# LANGUAGE TemplateHaskell #-}
 module Main where
+import Data.Function (($))
+import System.IO (print)
 -- A test to check that CSP works with overloaded quotes
 
 import Language.Haskell.TH

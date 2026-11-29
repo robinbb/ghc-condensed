@@ -3,6 +3,11 @@
 
 module T2902_A_PairingSum (Sum(..), PSum) where
 
+import Data.Function (($))
+import Data.Eq (Eq)
+import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))
+import Prelude (Num((+)), undefined)
+
 import T2902_Sum
 
 data PSum a b = Empty | Tree a b [(PSum a b)]

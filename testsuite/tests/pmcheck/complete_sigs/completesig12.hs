@@ -1,6 +1,9 @@
 {-# LANGUAGE GADTs, PatternSynonyms #-}
 {-# OPTIONS_GHC -Wall #-}
 module Completesig11 where
+import Data.Bool (Bool)
+import Data.Int (Int)
+import Prelude (type (~))
 data G a where
   G1' :: G Int
   G2' :: G Bool

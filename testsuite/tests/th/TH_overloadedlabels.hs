@@ -2,6 +2,8 @@
 {-# LANGUAGE OverloadedLabels #-}
 module TH_overloadedlabels where
 
+import Data.Int (Int)
+
 import Language.Haskell.TH
 import GHC.OverloadedLabels
 

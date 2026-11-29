@@ -3,6 +3,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T10361a where
 
+import Data.Char (Char)
+
 class C1 a where
   type T1 a
   type instance T1 a = Char

@@ -4,6 +4,10 @@
 {-# LANGUAGE UnliftedFFITypes #-}
 module Main where
 
+import Data.Function (($), (.))
+import Text.Show (Show(show))
+import System.IO (IO, print)
+
 import GHC.Exts
 import Data.Bits (shiftR, (.&.))
 

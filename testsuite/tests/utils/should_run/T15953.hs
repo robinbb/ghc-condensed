@@ -4,6 +4,9 @@
 
 module T15953 where
 
+import Data.Int (Int)
+import Prelude (Num((-)))
+
 foo :: Int -> Int
 foo 0 = 0
 foo n = foo (n - 1)

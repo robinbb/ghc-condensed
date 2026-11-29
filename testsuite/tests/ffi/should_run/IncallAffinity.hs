@@ -1,5 +1,16 @@
 module Lib (capTest) where
 
+import Data.List ((++))
+import Data.Tuple (fst)
+import Data.Bool (not)
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return), MonadFail(fail), (=<<))
+import Data.Eq (Eq((/=)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+
 import Control.Concurrent
 import Control.Exception
 import Control.Concurrent.MVar

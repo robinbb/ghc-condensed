@@ -1,6 +1,10 @@
 
 module Thread (threadTesting1) where
 
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import System.IO (IO)
+
 import Control.Concurrent
 import Control.Concurrent.MVar
 import Stream

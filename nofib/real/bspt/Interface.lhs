@@ -6,6 +6,10 @@
 
 > where
 
+> import Data.List (length, map, (++))
+> import Data.Ord (Ord((<)))
+> import Data.String (String)
+> import Text.Show (Show(show))
 > import Init (indicate,labelClassify,labelDefinePoly,unlabelButtons,clearRender,
 >		clearText,toNoTextRegion,toTextRegion,reset,clearTree)
 > import Params (Command(..))

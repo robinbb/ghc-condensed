@@ -7,6 +7,12 @@ module ClockUtil
   , formatDiffTime
   ) where
 
+import Data.Functor ((<$>))
+import Data.Ord (Ord((>=)))
+import Data.String (String)
+import System.IO (IO)
+import Prelude (Num((*)))
+
 import Data.Time.Clock (DiffTime, secondsToDiffTime)
 import Data.Time.Clock.System (getSystemTime, systemToTAITime)
 import Data.Time.Clock.TAI (AbsoluteTime, diffAbsoluteTime)

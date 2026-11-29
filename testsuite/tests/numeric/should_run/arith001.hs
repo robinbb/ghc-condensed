@@ -1,5 +1,10 @@
 -- !!! conversions: Double <=> Rational/Integer things
 --
+import Data.List ((++))
+import Text.Show (Show(show))
+import System.IO (putStr)
+import Prelude (Double, Fractional((/)), Integer, Num(fromInteger),
+                Real(toRational), RealFloat(decodeFloat))
 import Data.Ratio
 
 main = putStr (show r42  ++ "\n" ++

@@ -3,6 +3,9 @@
 
 module Main where
 
+import Control.Monad (mapM_)
+import System.IO (print)
+
 import Data.Kind
 import GHC.Exts
 import GHC.Generics hiding (C, D)

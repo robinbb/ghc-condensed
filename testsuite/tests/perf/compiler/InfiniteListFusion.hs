@@ -1,5 +1,14 @@
 module Main where
 
+import Data.List (sum, take)
+import Data.Bool (Bool)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Enum (Enum(succ))
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (Integral(mod), (^))
+
 import qualified GHC.Data.List.Infinite as Inf
 
 main :: IO ()

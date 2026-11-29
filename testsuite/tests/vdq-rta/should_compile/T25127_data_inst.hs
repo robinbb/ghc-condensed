@@ -2,6 +2,12 @@
 {-# LANGUAGE TypeFamilies #-}
 module T25127_data_inst where
 
+import Data.Bool (Bool, not)
+import Data.Function ((.))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Num((*)), even)
+
 import Data.Kind
 import GHC.TypeLits
 

@@ -4,7 +4,7 @@ WarningCategoryInvalid.hs:1:46: error: [GHC-53573]
     (user-defined category names must begin with ‘x-’
     and contain only letters, numbers, apostrophes and dashes)
 
-WarningCategoryInvalid.hs:3:16: error: [GHC-53573]
+WarningCategoryInvalid.hs:5:16: error: [GHC-53573]
     Warning category ‘x-IN VALID-category2’ is not valid
     (user-defined category names must begin with ‘x-’
     and contain only letters, numbers, apostrophes and dashes)

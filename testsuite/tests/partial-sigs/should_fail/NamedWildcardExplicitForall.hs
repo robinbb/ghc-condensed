@@ -4,6 +4,8 @@
 
 module NamedWildcardExplicitForall where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 foo :: forall _a . _a -> _a                -- _a is a type variable
 foo = not
 

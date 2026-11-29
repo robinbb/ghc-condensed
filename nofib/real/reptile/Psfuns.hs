@@ -3,6 +3,12 @@
 
 module Psfuns(pos8head, introline, lf, tile4, concrep) where
 
+import Data.List (concat, map, repeat, take, (++))
+import Data.Char (Char)
+import Data.Function ((.))
+import Data.Int (Int)
+import Text.Show (Show(show))
+
 import Geomfuns
 import Auxprogfuns
 

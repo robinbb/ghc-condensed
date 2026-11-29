@@ -1,5 +1,7 @@
 -- !!! test for a bug in integer->{Int,Word}64 conversion in GHC 5.04.x
 
+import System.IO (print)
+import Prelude (Integer, Num((+), (-)), fromIntegral, (^))
 import Data.Int
 import Data.Word
 

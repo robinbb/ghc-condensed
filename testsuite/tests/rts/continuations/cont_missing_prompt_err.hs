@@ -1,3 +1,6 @@
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+import System.IO (IO)
 import ContIO
 
 main :: IO ()

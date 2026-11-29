@@ -1,5 +1,6 @@
 --      Tests enumerations
 
+import System.IO (print)
 main = do
         print [1..10]
         print [10..1]           -- []

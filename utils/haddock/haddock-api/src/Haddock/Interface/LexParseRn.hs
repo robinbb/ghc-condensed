@@ -22,6 +22,15 @@ module Haddock.Interface.LexParseRn
   , processModuleHeader
   ) where
 
+import Data.List (concatMap, length, map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (($), (.))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((==)))
+import Data.Semigroup (Semigroup((<>)))
+
 import Control.Arrow
 import Control.Monad
 import Control.Monad.State.Strict

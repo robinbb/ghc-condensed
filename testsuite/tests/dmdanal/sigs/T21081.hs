@@ -2,6 +2,13 @@
 
 module T21081 where
 
+import Data.List (sum)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True))
+import Data.Eq (Eq((/=)))
+import Data.Int (Int)
+import Prelude (Integer, Num((+)), odd, seq)
+
 -- | Should put demand `MP(SL,SL)` or `MP(1L,1L)` on `pr`, telling us that `f`
 -- will evaluate both components of `pr` whenever it evaluates `pr` lazily.
 f :: (Bool, Bool) -> (Bool, Bool)

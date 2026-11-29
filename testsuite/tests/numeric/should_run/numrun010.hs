@@ -3,6 +3,8 @@
 -- If local fixity decls don't work you get "14"
 -- The right answer is "11"
 
+import System.IO (print)
+import Prelude (Num((*), (+)))
 val = 3 +! 4 *! 2
     where (+!) = (+)
           (*!) = (*)

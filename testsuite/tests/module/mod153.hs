@@ -1,2 +1,4 @@
 -- !!! ambiguous re-exportation.
-module M (id) where id x = x;
+module M (id) where
+import Prelude
+id x = x;

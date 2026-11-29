@@ -1,5 +1,9 @@
 module Env (Env, initEnv, lookupEnv, enterEnv) where
 
+import Data.List (filter)
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+
 import Ast
 import BasicNumber
 

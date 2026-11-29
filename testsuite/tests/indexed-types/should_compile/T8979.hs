@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T8979 where
 
+import Data.Char (Char)
+
 type family F a
 type family G a
 

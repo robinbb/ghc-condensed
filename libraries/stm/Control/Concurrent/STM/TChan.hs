@@ -44,6 +44,13 @@ module Control.Concurrent.STM.TChan (
 #endif
   ) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import System.IO (IO)
+import Prelude (error)
+
 #ifdef __GLASGOW_HASKELL__
 import GHC.Conc
 

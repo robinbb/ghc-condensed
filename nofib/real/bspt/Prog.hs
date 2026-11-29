@@ -1,6 +1,10 @@
 module Prog(prog) where
 
 
+import Data.List (lines, (++))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+
 -- Program module - defines the program expression
 
 import Interface (modeller)

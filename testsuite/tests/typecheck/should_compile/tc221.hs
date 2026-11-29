@@ -4,6 +4,8 @@
 
 module Foo where
 
+import Data.Bool (Bool(False, True))
+
 data PatchSeq p a b where
     Nil   :: PatchSeq p a b
     U  :: p a b -> PatchSeq p a b

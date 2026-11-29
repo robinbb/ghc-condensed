@@ -1,5 +1,8 @@
 {-# LANGUAGE Haskell2010, DeriveAnyClass, QuantifiedConstraints, TemplateHaskell #-}
 
+import Data.Function ((.))
+import Control.Monad (Monad((>>=)))
+import System.IO (putStrLn)
 import Control.Monad.Reader (MonadReader)
 import Language.Haskell.TH (runQ)
 import Language.Haskell.TH.Ppr (pprint)

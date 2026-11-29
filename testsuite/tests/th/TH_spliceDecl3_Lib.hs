@@ -1,6 +1,9 @@
 module TH_spliceDecl3_Lib
 where
 
+import Data.List (map, (++))
+import Control.Monad (Monad(return))
+
 import Language.Haskell.TH
 
 rename' :: Dec -> Q [Dec]

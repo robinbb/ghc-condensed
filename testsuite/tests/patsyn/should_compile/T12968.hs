@@ -3,6 +3,8 @@
 
 module T12968 where
 
+import Prelude (undefined, type (~))
+
 data TypeRep (a :: k)
 
 data TRAppG (fun :: k2) where

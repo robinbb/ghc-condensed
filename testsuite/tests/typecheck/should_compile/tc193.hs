@@ -4,6 +4,8 @@
 module ShouldCompile where
 
 
+import Data.Bool (Bool)
+
 newtype Signal a = Signal Symbol
 
 newtype Symbol = Symbol (S Symbol)

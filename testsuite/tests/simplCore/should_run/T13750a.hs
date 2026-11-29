@@ -5,6 +5,12 @@
 {-# LANGUAGE ViewPatterns #-}
 module T13750a where
 
+import Data.List (head, null, tail)
+import Data.Bool (otherwise)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (Num((-)), type (~))
+
 import Data.Kind (Type)
 import Unsafe.Coerce
 

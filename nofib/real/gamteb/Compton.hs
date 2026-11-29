@@ -5,6 +5,11 @@
 --
 module Compton (compton) where
 
+import Data.Bool (Bool(False, True))
+import Data.Ord (Ord((<), (<=), (>)))
+import Prelude (Floating(exp, log, sqrt), Fractional((/)),
+                Num((*), (+), (-)))
+
 import GamtebType
 import Consts
 import Utils

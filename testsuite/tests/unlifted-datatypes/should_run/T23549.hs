@@ -1,6 +1,10 @@
 {-# LANGUAGE GADTs, TypeData, TypeFamilies #-}
 module Main where
 
+import Data.Function (id, ($))
+import Data.Int (Int)
+import System.IO (IO, putStrLn)
+
 import GHC.Types (Type)
 
 import T23549a

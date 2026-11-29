@@ -2,6 +2,8 @@
 
 module T13490 where
 
+import Prelude (undefined, type (~))
+
 import Data.Typeable
 
 type family Foo a

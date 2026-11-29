@@ -2,6 +2,10 @@
 
 module Main where
 
+import Control.Monad (Monad(return))
+import System.IO (IO)
+import Prelude (fromIntegral)
+
 import Data.Bits (setBit)
 import Data.Word (Word32)
 import Data.Int (Int64)

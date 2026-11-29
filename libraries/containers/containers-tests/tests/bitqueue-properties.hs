@@ -1,5 +1,14 @@
 {-# LANGUAGE BangPatterns #-}
 
+import Data.List (map, (++))
+import Data.Bool (Bool)
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Num((-)))
 import qualified Data.List as List
 import Test.Tasty
 import Test.Tasty.QuickCheck

@@ -3,6 +3,8 @@
 
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 class Show a => Thing a b
 instance Show a => Thing a b
 

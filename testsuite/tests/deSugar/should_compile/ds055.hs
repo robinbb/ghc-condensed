@@ -6,6 +6,10 @@
 
 module Foo where
 
+   import Data.Bool (Bool)
+   import Data.Int (Int)
+   import Prelude (error)
+
    import Data.Data
 
    data Item = forall a. (Data a) => Leaf Bool a

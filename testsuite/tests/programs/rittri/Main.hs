@@ -1,3 +1,11 @@
+import Data.List (foldr, length, map)
+import Data.Bool (otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>)))
+import Data.Enum (Enum(fromEnum, toEnum))
+import System.IO (interact)
+import Prelude (Num((+), (-)))
 infixr  ->!,=\
 
 -- auxiliary functions -----------------------------------------------------

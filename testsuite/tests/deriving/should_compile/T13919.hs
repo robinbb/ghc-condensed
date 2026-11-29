@@ -2,6 +2,11 @@
 {-# OPTIONS_GHC -Wunused-binds #-}
 module T13919 () where
 
+import Data.Eq (Eq)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show)
+
 import GHC.Generics
 
 data Foo1 = Foo1 {bar1 :: String} deriving Show

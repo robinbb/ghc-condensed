@@ -6,6 +6,9 @@
 
 module Foo where
 
+import Data.Int (Int)
+import Prelude (RealFrac(ceiling))
+
 foo :: Int
 foo = ceiling 6.3
 

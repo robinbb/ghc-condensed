@@ -2,6 +2,8 @@
 
 module T1897b where
 
+import Data.Function (($))
+
 import Control.Monad
 import Data.Maybe
 

@@ -3,6 +3,8 @@
 {-# LANGUAGE UnboxedTuples             #-}
 module Main (main) where
 
+import System.IO (print)
+
 import GHC.Base
 
 data MyArray t = MyArray (# t | ByteArray# #)

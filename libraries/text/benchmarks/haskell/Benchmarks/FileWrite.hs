@@ -12,6 +12,20 @@ module Benchmarks.FileWrite
     ( mkFileWriteBenchmarks
     ) where
 
+import Data.List (foldr)
+import Data.Maybe (Maybe(Nothing))
+import Data.Tuple (snd)
+import Data.Function (flip, id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>)), sequence)
+import Control.Applicative (Applicative(pure))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat))
+import Text.Show (Show(show))
+import System.IO (IO)
+
 import Control.DeepSeq (NFData, deepseq)
 import Data.Bifunctor (first)
 import Data.List (intercalate, intersperse)

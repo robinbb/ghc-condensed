@@ -5,6 +5,11 @@
 
 module T4439 where
 
+import Data.Char (Char)
+import Data.Function (id)
+import Data.Int (Int)
+import Prelude (undefined)
+
 data Moo = Moo (Char -> Int)
 spqr (Moo _) = undefined      
 foo (id -> Moo _) = undefined 

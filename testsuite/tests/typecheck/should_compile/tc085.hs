@@ -3,6 +3,8 @@
 -- !!! To do with re-exporting importees from PreludeGla* modules.
 module ShouldSucceed ( module GHC.Prim ) where
 
+import Data.Int (Int)
+
 import GHC.Prim
 
 type FooType = Int

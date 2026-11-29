@@ -2,6 +2,8 @@
 {-# LANGUAGE TypeApplications #-}
 module T15331 where
 
+import Data.Int (Int)
+
 import Data.Proxy
 
 $([d| f :: Proxy (Int -> Int)

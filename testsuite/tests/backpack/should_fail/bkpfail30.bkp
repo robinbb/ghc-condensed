@@ -1,9 +1,11 @@
 unit p where
     signature A(x) where
+        import Prelude
         data T
         x :: T
 unit q where
     module A where
+        import Prelude
         x = True
 unit r where
     dependency p[A=q:A]

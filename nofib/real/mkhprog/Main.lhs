@@ -259,6 +259,21 @@ The program starts with a module header which just exports \prog{main}.
 
 > module Main (main) where
 
+> import Data.List (and, concat, elem, foldr, length, lines, map, repeat,
+>                   span, tail, unlines, words, zipWith3, (++))
+> import Data.Tuple (snd)
+> import Data.Bool (Bool(False, True), not, otherwise, (&&))
+> import Data.Char (Char)
+> import Data.Function (($), (.))
+> import Data.Functor ((<$>))
+> import Control.Monad (Monad(return, (>>)))
+> import Data.Eq (Eq((/=), (==)))
+> import Data.Int (Int)
+> import Data.String (String)
+> import Text.Read (read)
+> import Text.Show (Show(show))
+> import System.IO (IO, appendFile, getContents, putStr)
+> import Prelude (Num((+), (-)))
 > import Control.Exception (evaluate)
 > import Control.Monad (replicateM_, void)
 > import System.Environment (getArgs)

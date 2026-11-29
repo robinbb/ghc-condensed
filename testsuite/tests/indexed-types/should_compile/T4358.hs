@@ -2,6 +2,8 @@
 
 module T4358 where
 
+import Prelude (undefined, type (~))
+
 type family T a
 
 t2 :: forall a. ((T a ~ a) => a) -> a

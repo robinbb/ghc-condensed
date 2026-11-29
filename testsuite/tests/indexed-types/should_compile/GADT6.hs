@@ -2,6 +2,8 @@
 
 module GADT6 where
 
+import Prelude (undefined, type (~))
+
 data Pair p  where
   Pair :: p~(a,b) => a -> b -> Pair p
   -- this works:

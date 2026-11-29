@@ -2,6 +2,9 @@
 
 module T14658 where
 
+import Data.Bool (Bool)
+import Data.Eq (Eq((==)))
+
 import GHC.Stack
 
 -- Test ensures that the final 'f' has a CallStack constraint

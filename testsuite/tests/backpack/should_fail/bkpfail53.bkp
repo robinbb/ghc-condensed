@@ -1,19 +1,24 @@
 
 unit p where
     signature H where
+        import Prelude
         data T = T Int
     module I(module H) where
+        import Prelude
         import H
         x :: Int -> T
         x = T
 unit q where
     dependency p[H=<A>]
     module B where
+        import Prelude
         data T = T Bool
     signature A where
+        import Prelude
         import qualified B
         type T = B.T
     module C where
+        import Prelude
         import qualified B
         import qualified I
         x :: Int -> B.T

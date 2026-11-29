@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T26176 where
 
+import Prelude (undefined)
+
 -- In a previous version of GHC this test led to
 -- a very misleading error message
 

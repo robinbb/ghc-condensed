@@ -1,6 +1,12 @@
 {-# LANGUAGE ExistentialQuantification #-}
 module Main (main) where
 
+import Data.Bool (Bool(True))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (error, seq)
+
 main :: IO ()
 main = r `seq` return ()
 

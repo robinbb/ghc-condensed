@@ -1,6 +1,8 @@
 {-# LANGUAGE NamedFieldPuns, PatternSynonyms, RecordWildCards #-}
 module T11987a where
 
+import Data.Int (Int)
+
 pattern Point :: Int -> Int -> (Int, Int)
 pattern Point{x, y} = (x, y)
 

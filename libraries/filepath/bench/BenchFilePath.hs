@@ -4,6 +4,12 @@
 
 module Main where
 
+import Data.List (map)
+import Data.Maybe (Maybe)
+import Data.Tuple (uncurry)
+import Data.Function (($), (.))
+import System.IO (FilePath, IO)
+
 import System.OsPath.Types
 import System.OsPath.Encoding ( ucs2le )
 import qualified System.OsString.Internal.Types as OST

@@ -1,8 +1,12 @@
 module Main where
 
+import Data.List (unlines)
+import Data.Maybe (Maybe(Just))
+import Data.Function (($))
+import System.IO (IO, print)
+
 import GHC.Driver.Session
 import GHC
-import qualified GHC.LanguageExtensions as LangExt
 
 import Control.Monad (forM_)
 import Control.Monad.IO.Class (liftIO)
@@ -15,7 +19,6 @@ main = do
     dflags <- getSessionDynFlags
     setSessionDynFlags $ dflags
       `gopt_unset` Opt_ImplicitImportQualified
-      `xopt_unset` LangExt.ImplicitPrelude
 
     forM_ exprs $ \expr ->
       handleSourceError printException $ do

@@ -3,5 +3,9 @@
 
 module LinearHole where  -- #18491
 
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Int (Int)
+
 f :: Int %1 -> Bool %1 -> Char
 f x y = _1

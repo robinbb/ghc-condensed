@@ -5,6 +5,10 @@
 --
 module RoulSplit (roulet, split) where
 
+import Data.Bool (Bool(False, True))
+import Data.Ord (Ord((<)))
+import Prelude (Num((*)))
+
 import GamtebType
 import Consts
 import Utils

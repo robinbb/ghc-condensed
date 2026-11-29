@@ -2,6 +2,8 @@
 {-# LANGUAGE QuantifiedConstraints #-}
 module QuantifiedConstraints where
 
+import Prelude
+
 class Foo a where
   fooed :: a
 

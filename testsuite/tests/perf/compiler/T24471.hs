@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T24471 where
 
+import Data.Int (Int)
+
 import T24471a
 
 {-# OPAQUE foo #-}

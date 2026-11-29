@@ -20,6 +20,13 @@ the following GHC extensions:
 {-# LANGUAGE StandaloneDeriving #-}
 module Main where
 
+import Data.Function (flip, id, ($), (.))
+import Data.Ord (Ord(max))
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (print)
+import Prelude (Num((+)))
+
 import Data.Kind (Type)
 
 {- The basic fold and unfold combinators can be written as follows:

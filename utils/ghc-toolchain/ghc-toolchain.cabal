@@ -33,7 +33,6 @@ library
                       GHC.Toolchain.Tools.MergeObjs,
                       GHC.Toolchain.Utils
     ghc-options:      -Wall
-    default-extensions: NoImplicitPrelude
     build-depends:    base,
                       directory,
                       filepath,

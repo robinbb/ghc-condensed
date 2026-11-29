@@ -7,6 +7,8 @@ module Utils.QuickCheck
   , SortedOnFst(..)
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.List as List
 import qualified Data.List.NonEmpty as NonEmpty
 import Data.Ord (comparing)

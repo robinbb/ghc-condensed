@@ -7,6 +7,8 @@
 
 module T14369 where
 
+import Data.Maybe (Maybe(Just, Nothing))
+
 data family Sing (a :: k)
 
 data instance Sing (z :: Maybe a) where

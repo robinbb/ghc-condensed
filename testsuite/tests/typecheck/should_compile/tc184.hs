@@ -5,6 +5,10 @@
 module ShouldCompile where
 
 
+import Data.Bool (Bool)
+import Data.String (String)
+import Text.Show (Show(show))
+
 -- A record with an 'existential' context that binds no
 -- type vars, so record selectors should be OK
 data Test1 = (?val::Bool) => Test1 { name :: String }

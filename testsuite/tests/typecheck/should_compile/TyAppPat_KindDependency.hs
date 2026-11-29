@@ -5,6 +5,8 @@
 
 module Main where
 
+import Control.Monad (Monad(return))
+
 data Proxy (a :: k) = Proxy
 
 data Con k (a :: k) = Con (Proxy a)

@@ -2,6 +2,9 @@
 
 module T3423 where
 
+import Data.Maybe (Maybe)
+import Data.Eq (Eq)
+
 newtype Trie m k a = Trie (Maybe a, m (SubKey k) (Trie m k a))
 
 type family SubKey k

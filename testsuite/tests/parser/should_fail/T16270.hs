@@ -4,6 +4,8 @@
 
 module T16270 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 c = do
 	if c then
 		False

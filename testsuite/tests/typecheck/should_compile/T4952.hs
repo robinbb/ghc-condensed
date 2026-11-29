@@ -4,6 +4,11 @@
 
 module Storage.Hashed.Monad () where
 
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad((>>=)))
+import Data.Int (Int)
+import Prelude (undefined)
+
 import Control.Applicative (Applicative(..))
 import Data.Kind (Type)
 

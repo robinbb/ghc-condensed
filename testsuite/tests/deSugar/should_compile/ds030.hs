@@ -2,4 +2,6 @@
 --
 module ShouldCompile where
 
+import Data.Int (Int)
+
 f x = case x of [] -> (3::Int) ; _ -> (4::Int)

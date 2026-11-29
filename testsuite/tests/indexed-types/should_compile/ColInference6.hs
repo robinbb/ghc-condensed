@@ -2,6 +2,9 @@
 
 module ColInference6  where 
 
+import Data.List (sum)
+import Data.Function (($), (.))
+
 type family Elem c
 
 type instance Elem [e] = e

@@ -1,3 +1,5 @@
+import Control.Monad (Monad((>>=)))
+import System.IO (IO, print)
 import Data.Int
 import Foreign.Ptr
 import Foreign.Storable

@@ -28,6 +28,17 @@ need to read any of them.
 >     sep_list
 >     ) where
 
+> import Data.List (foldr1, map, zip, (++))
+> import Data.Bool (Bool, not)
+> import Data.Char (Char)
+> import Data.Function ((.))
+> import Data.Eq (Eq)
+> import Data.Ord (Ord((>), (>=)))
+> import Data.Int (Int)
+> import Data.String (String)
+> import Text.Show (Show(show, showsPrec), ShowS, showParen, showString,
+>                   shows)
+> import Prelude (Double, Float, Num((+)), error, fromIntegral)
 > import Data.Char (isAlpha) -- 1.3
 > import Config
 

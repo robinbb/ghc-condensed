@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified Data.ByteString.Char8 as B
 import GHC.Compact
 import qualified Data.Map as Map

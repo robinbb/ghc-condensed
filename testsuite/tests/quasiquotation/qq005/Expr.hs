@@ -1,5 +1,15 @@
 module Expr where
 
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Char (Char)
+import Data.Function (const, ($))
+import Control.Monad (Monad(return), MonadFail(fail))
+import Data.String (String)
+import Text.Read (read)
+import Text.Show (Show(show))
+import Prelude (Integer, Integral(div), Num((*), (+), (-)), undefined)
+
 import Data.Data
 import Data.Typeable
 import Language.Haskell.TH as TH

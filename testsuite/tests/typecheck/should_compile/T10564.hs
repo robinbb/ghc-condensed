@@ -4,6 +4,8 @@
 
 module T10564 where
 
+import Data.Maybe (Maybe)
+
 import Data.Kind (Type)
 
 class HasFieldM (l :: k) r (v :: Maybe Type)

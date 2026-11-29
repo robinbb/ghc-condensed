@@ -1,6 +1,7 @@
 -- In case of types with nested type synonyms, all synonyms should be expanded
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Monad.ST
 
 type Foo = Int

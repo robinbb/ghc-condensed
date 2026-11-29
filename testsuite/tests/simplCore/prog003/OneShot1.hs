@@ -1,5 +1,7 @@
 module OneShot1 where
 
+import Prelude (Num((+)))
+
 import GHC.Base
 
 -- This oneShot is a lie, and together with unsafePerformIO (in the form of

@@ -8,6 +8,8 @@
 
 module ShouldCompile where
 
+import Data.Int (Int)
+
 type Thing m = m ()
 
 type Const a b = a

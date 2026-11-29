@@ -1,5 +1,7 @@
 {-# language TemplateHaskellQuotes #-}
 module T20969A where
+import Data.Function (id, (.))
+import Data.Functor (Functor(fmap))
 import Data.Sequence.Internal
 import qualified Language.Haskell.TH.Syntax as TH
 

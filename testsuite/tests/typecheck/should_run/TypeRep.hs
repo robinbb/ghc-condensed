@@ -7,6 +7,10 @@
 {-# LANGUAGE UnicodeSyntax #-}
 
 
+import Data.Function (($))
+import Data.Eq (Eq)
+import Data.String (String)
+import System.IO (IO, print)
 import Data.Typeable
 import Data.Kind
 import GHC.Exts

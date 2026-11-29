@@ -1,4 +1,12 @@
 
+import Data.List (filter, head, iterate, map, (!!))
+import Data.Bool (Bool)
+import Data.Function (const, ($))
+import Data.Eq (Eq((/=)))
+import Data.Int (Int)
+import Text.Read (read)
+import System.IO (print)
+import Prelude (Integral(mod), Num((*)))
 import Control.Monad (forM_)
 import System.Environment
 

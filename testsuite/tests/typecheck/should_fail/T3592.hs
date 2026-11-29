@@ -1,6 +1,9 @@
 
 module T3592 where
 
+import Data.String (String)
+import Text.Show (Show(show))
+
 type T a = Show a => a
 
 f :: T a -> String

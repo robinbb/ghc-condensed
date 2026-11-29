@@ -5,6 +5,9 @@
 
 module T26465c where
 
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+
 -- Rep-poly variant of T26465b
 
 import Data.Kind

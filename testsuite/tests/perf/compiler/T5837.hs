@@ -2,6 +2,9 @@
 
 module T5837 where
 
+import Data.Int (Int)
+import Prelude (undefined, type (~))
+
 import Data.Kind
 
 type family TF a :: Type

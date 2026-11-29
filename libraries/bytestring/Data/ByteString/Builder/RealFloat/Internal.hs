@@ -67,6 +67,20 @@ module Data.ByteString.Builder.RealFloat.Internal
     , module Data.ByteString.Builder.RealFloat.TableGenerator
     ) where
 
+import Data.List ((++))
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (const, flip, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>), (>=)))
+import Data.Enum (Enum(fromEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Integral(rem), Num(abs, (*), (+), (-)), fromIntegral)
+
 import Control.Monad (foldM)
 import Data.Bits (Bits(..), FiniteBits(..))
 import Data.ByteString.Internal (c2w)

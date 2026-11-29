@@ -4,6 +4,8 @@
 
 module T17139 where
 
+import Control.Applicative (Applicative((<*>)))
+
 import T17139a
 
 type family TypeFam f fun where

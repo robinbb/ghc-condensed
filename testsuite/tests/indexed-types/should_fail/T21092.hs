@@ -1,6 +1,9 @@
 {-# LANGUAGE TypeFamilies #-}
 module T21092 where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 import Data.Kind
 
 type family F a

@@ -1,5 +1,9 @@
 module T22167 where
 
+import Data.Functor (Functor)
+import Data.Foldable (Foldable)
+import Data.Traversable (Traversable)
+
 import GHC.Generics (Generic1)
 
 data T1 f a = MkT1 (f a)

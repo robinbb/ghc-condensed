@@ -3,6 +3,8 @@
 -- from other modules works.
 module Bug308CrossModule where
 
+import Prelude
+
 import Bug308
 
 {-|

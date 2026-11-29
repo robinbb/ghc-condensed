@@ -1,5 +1,9 @@
 -- Test behaviour of fromInteger when the target type is out of range.
 
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (Integer, Num(fromInteger, (*), (+)), fromIntegral)
 main :: IO ()
 main = 
   print [

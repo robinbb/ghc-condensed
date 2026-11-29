@@ -2,6 +2,17 @@
 
 module Main where
 
+import Data.List (length, map, replicate, unwords, (++))
+import Data.Function (($))
+import Data.Eq (Eq((/=), (==)))
+import Data.Bounded (Bounded(maxBound))
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Integer, Integral, Num, Real, (^))
+
 import Control.Exception
 import Control.Monad
 import Data.Array.Byte

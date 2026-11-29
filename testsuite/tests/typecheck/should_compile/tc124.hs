@@ -6,6 +6,9 @@
 
 module Foo  where
 
+import Data.Char (Char)
+import Data.Int (Int)
+
 data T = T { t1 :: forall a. a -> a
            , t2 :: forall b c. b->c->c }
 

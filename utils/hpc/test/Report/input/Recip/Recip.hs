@@ -1,5 +1,7 @@
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 reciprocal :: Int -> (String, Int)
 reciprocal n | n > 1 = ('0' : '.' : digits, recur)
              | otherwise = error

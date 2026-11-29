@@ -1,5 +1,10 @@
 {-# OPTIONS_GHC -O -fno-full-laziness #-}
 
+import Data.List ((++))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Text.Show (Show(show))
+import System.IO (print)
 import Control.Concurrent (threadDelay, myThreadId, forkIO, killThread)
 import System.IO.Unsafe (unsafePerformIO)
 import Control.Exception

@@ -1,6 +1,11 @@
 {-# LANGUAGE ImplicitParams #-}
 module WarnDefaultedCallStack where
 
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (Num((+), (-)), error)
+
 import GHC.Stack
 
 intCs :: HasCallStack => Int

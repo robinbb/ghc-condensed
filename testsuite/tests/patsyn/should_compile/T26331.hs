@@ -7,6 +7,8 @@
 
 module T26331 where
 
+import Prelude (error)
+
 import Data.Kind (Constraint, Type)
 
 type Apply :: (k1 ~> k2) -> k1 -> k2

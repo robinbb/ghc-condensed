@@ -7,7 +7,7 @@
 :l Test3.hs
 :list mymap
 :list main
-:list 4
+:list 5
 -- wrong syntax:
 :list a b c
-:list 10 20
+:list 11 20

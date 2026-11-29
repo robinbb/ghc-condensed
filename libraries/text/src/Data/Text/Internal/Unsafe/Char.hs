@@ -25,6 +25,11 @@ module Data.Text.Internal.Unsafe.Char
     , unsafeWrite
     ) where
 
+import Data.Char (Char)
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import Prelude (Num((+)), fromIntegral)
+
 import Control.Monad.ST (ST)
 import Data.Text.Internal.Encoding.Utf8
 import GHC.Exts (Char(..), Int(..), chr#, ord#, word2Int#)

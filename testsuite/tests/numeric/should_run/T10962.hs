@@ -3,6 +3,10 @@
 
 module Main (main) where
 
+import Data.Bounded (Bounded(maxBound))
+import System.IO (print)
+import Prelude (Num((-)))
+
 import GHC.Base
 
 unW# :: Word -> Word#

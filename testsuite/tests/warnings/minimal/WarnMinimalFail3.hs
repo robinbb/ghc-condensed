@@ -1,6 +1,8 @@
 {-# LANGUAGE DefaultSignatures #-}
 module WarnMinimalFail3 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 class Parent a where
   parent :: a
   default parent :: Child a => a

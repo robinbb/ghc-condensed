@@ -4,6 +4,9 @@
 
 module ShouldCompile where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 class C a where
   f :: a -> Bool
 

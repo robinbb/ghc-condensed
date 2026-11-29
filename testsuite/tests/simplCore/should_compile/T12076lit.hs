@@ -1,6 +1,8 @@
 {-# LANGUAGE ForeignFunctionInterface, MagicHash #-}
 module T12076lit where
 
+import System.IO (IO, putStrLn)
+
 -- This test-case demonstrates that cpeApp's collect_args can
 -- be invoked on a literal
 

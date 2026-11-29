@@ -1,4 +1,4 @@
-T9160.hs:20:3: error: [GHC-95424]
+T9160.hs:21:3: error: [GHC-95424]
     • Type indexes must match class instance head
       Expected: F @K.Type
         Actual: F @(K.Type -> K.Type)

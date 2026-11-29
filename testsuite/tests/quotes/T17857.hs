@@ -1,5 +1,7 @@
 module T17857 where
 
+import Data.Function ((.))
+
 import Data.Data
 import Language.Haskell.TH.Syntax
 

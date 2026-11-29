@@ -2,6 +2,15 @@
 
 module EmitWantedPlugin where
 
+import Data.List (unzip)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+
 -- base
 import Data.Maybe
   ( catMaybes )

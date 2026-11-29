@@ -1,5 +1,7 @@
 module C where
 
+import Data.Int (Int)
+
 import A
 import B
 

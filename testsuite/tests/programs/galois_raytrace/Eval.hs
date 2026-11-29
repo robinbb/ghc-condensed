@@ -5,6 +5,20 @@
 
 module Eval where
 
+import Data.List (length, reverse, take, unwords, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord((<=)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Floating(pi), Fractional((/)), Num((*), (-)), error, seq)
+
 import Control.Monad
 import Data.Array
 

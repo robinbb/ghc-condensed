@@ -1,4 +1,6 @@
 module Main where
+import Data.List ((++))
+import System.IO (putStrLn)
 import Physical
 import Basic
 import TypesettingTricks

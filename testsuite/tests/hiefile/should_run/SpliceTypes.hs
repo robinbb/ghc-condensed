@@ -2,6 +2,14 @@
 
 module Main where
 
+import Data.List ((++))
+import Data.Maybe (maybe)
+import Data.Function (id, ($))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (putStr, putStrLn)
+import Prelude (error)
+
 import TestUtils
 import qualified Data.Map as M
 import Data.Foldable
@@ -22,11 +30,11 @@ top_level = $$([|| () ||])
 --               1  2
 
 p1,p2, p3, p4:: (Int,Int)
-p1 = (14,18)
-p2 = (14,21)
-p3 = (14,24)
-p4 = (14,29)
-p5 = (14,41)
+p1 = (22,18)
+p2 = (22,21)
+p3 = (22,24)
+p4 = (22,29)
+p5 = (22,41)
 
 q1 = (20, 19)
 q2 = (20, 21)

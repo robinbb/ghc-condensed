@@ -6,6 +6,9 @@ module Haddock.Doc
   , combineDocumentation
   ) where
 
+import Data.List (elem)
+import Data.String (String)
+
 import Data.Maybe
 import qualified Data.Text as T
 

@@ -1,5 +1,7 @@
 module B where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 fibonacci :: Int -> Int
 fibonacci n =
   if n <= 1

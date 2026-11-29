@@ -1,6 +1,9 @@
 {-# LANGUAGE GHC2021, AllowAmbiguousTypes, MagicHash, TypeFamilies #-}
 module T23903 where
 
+import Data.Int (Int)
+import Prelude (Float)
+
 import Data.Kind(Type)
 import GHC.Exts(Float#, Int#, RuntimeRep(FloatRep, IntRep), TYPE)
 

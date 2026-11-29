@@ -1,5 +1,11 @@
 module Main(main,f) where
 
+import Data.Bool (Bool(True))
+import Control.Monad (Monad(return, (>>)), (=<<))
+import Text.Show (Show)
+import System.IO (IO, print)
+import Prelude (error)
+
 import Data.List (isPrefixOf)
 import Data.Dynamic
 import Control.Exception as E

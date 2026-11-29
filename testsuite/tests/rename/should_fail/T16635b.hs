@@ -2,6 +2,8 @@
 
 module T16635b where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data Unit = U
 data P a = MkP
 

@@ -1,5 +1,13 @@
 module Main (main) where
 
+import Data.List (foldr)
+import Data.Function (const, flip, ($), (.))
+import Control.Monad (Monad(return, (>>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, (<=)))
+import System.IO (IO, print)
+import Prelude (Num((*), (+), (-)), seq, undefined, ($!))
+
 import qualified Data.ByteString as S
 import qualified Data.ByteString.Lazy as L
 import qualified Data.ByteString.Internal as S

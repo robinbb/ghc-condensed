@@ -10,6 +10,9 @@
 
 module ShouldCompile where
 
+import Data.Bool (Bool(True))
+import Text.Show (Show(show))
+
 instance Show (a->b)
 
 foo x = show (\ _ -> True)

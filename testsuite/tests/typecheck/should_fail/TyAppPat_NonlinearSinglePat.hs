@@ -4,6 +4,8 @@
 
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data Foo a where
   MkFoo :: a -> (a -> String) -> Foo a
 

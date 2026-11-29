@@ -5,6 +5,8 @@ accepted. See #15589. -}
 {-# LANGUAGE TypeOperators       #-}
 module T15588 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Proxy
 import Data.Type.Equality
 import Data.Type.Bool

@@ -17,6 +17,9 @@
 -- Also worth looking at ticket # 3676 about issues with 'realToFrac'.
 module Main (main) where
 
+import System.IO (IO)
+import Prelude (Double, Float)
+
 -- Required for WORDS_BIGENDIAN
 #include <ghcautoconf.h>
 

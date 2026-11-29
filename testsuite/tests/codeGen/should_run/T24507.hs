@@ -5,6 +5,10 @@
 
 module Main where
 
+import Data.Function (($), (.))
+import Text.Show (Show(show))
+import System.IO (IO, print)
+
 import GHC.Exts
 
 foreign import prim "foo" foo :: Int# -> Int#

@@ -4,4 +4,5 @@
 
 #let name = "αβγ"
 
+import System.IO (print)
 main = let (#name) = 3 in print (#name)

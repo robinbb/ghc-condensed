@@ -1,5 +1,4 @@
 {-# LANGUAGE
-  NoImplicitPrelude,
   TypeFamilies,
   UndecidableInstances
 #-}

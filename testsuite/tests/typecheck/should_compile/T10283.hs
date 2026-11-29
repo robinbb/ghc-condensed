@@ -2,6 +2,8 @@
 {-# LANGUAGE ImpredicativeTypes #-}
 
 module T9834 where
+import Data.Function ((.))
+import Data.Functor (Functor)
 import Control.Applicative
 import Data.Functor.Identity
 

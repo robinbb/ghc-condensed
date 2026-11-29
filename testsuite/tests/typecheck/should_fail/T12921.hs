@@ -1,6 +1,8 @@
 {-# LANGUAGE OverloadedStrings #-}
 module T12921 (stat) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 {-# ANN module "HLint: ignore Reduce duplication" #-}
 
 stat :: Int -> Int

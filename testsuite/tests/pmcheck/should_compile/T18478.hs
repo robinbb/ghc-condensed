@@ -94,6 +94,15 @@ module T18478
   , SingI (..)
   ) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq)
+import Text.Show (Show)
+import qualified Prelude (id)
+
 import Data.Type.Bool (type (||))
 import Data.Type.Coercion
 import GHC.TypeLits (ErrorMessage(..), TypeError)

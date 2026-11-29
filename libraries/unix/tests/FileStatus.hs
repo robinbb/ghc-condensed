@@ -5,6 +5,13 @@
 
 module FileStatus (main) where
 
+import Data.List ((++))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), not, (&&))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import System.IO (IO)
+
 import System.Posix.Files
 import System.Posix.Directory
 import System.Posix.IO

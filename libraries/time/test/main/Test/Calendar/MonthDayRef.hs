@@ -1,5 +1,8 @@
 module Test.Calendar.MonthDayRef where
 
+import Data.List (unlines)
+import Data.String (String)
+
 testMonthDayRef :: String
 testMonthDayRef =
     unlines

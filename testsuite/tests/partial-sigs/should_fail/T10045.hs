@@ -1,5 +1,7 @@
 module T10045 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 newtype Meta = Meta ()
 
 foo (Meta ws1) =

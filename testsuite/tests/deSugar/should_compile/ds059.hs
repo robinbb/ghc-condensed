@@ -5,6 +5,9 @@
 
 module ShouldCompile where
 
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 -- These ones gave bogus warnings in 6.2
 
 data D = D1 { f1 :: Int } | D2

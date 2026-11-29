@@ -1,5 +1,7 @@
 module TidyClash where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- Type variables originating from wildcards are normally given the name w_,
 -- but in this case there is already a type variable called w_. Tidying the
 -- types should result in w_1 and w_2 for the two new type variables

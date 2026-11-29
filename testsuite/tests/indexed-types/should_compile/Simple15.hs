@@ -2,6 +2,8 @@
 
 module Simple15 where
 
+import Prelude (undefined)
+
 (<$) :: p -> (p -> q) -> q
 x <$ f = f x
 

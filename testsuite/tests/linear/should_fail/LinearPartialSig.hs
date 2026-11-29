@@ -1,6 +1,8 @@
 {-# LANGUAGE LinearTypes #-}
 module LinearPartialSig where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Types (Multiplicity)
 
 -- We should suggest that _ :: Multiplicity

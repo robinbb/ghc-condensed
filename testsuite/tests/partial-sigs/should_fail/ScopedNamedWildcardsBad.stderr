@@ -1,6 +1,6 @@
-
-ScopedNamedWildcardsBad.hs:11:15: error: [GHC-83865]
-    • Couldn't match expected type ‘Bool’ with actual type ‘Char’
+ScopedNamedWildcardsBad.hs:13:15: error: [GHC-83865]
+    • Couldn't match expected type ‘GHC.Internal.Types.Bool’
+                  with actual type ‘GHC.Internal.Types.Char’
     • In the first argument of ‘g’, namely ‘'x'’
       In the expression: g 'x'
       In the expression:
@@ -9,3 +9,4 @@ ScopedNamedWildcardsBad.hs:11:15: error: [GHC-83865]
           g :: _a -> _a
           g x = x
         in (g 'x')
+

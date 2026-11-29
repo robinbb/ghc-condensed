@@ -8,6 +8,16 @@
 -- - It expects each output chunk be no more than 4096 bytes.
 module Pty (runCommandInPty) where
 
+import Data.Maybe (Maybe)
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>)), mapM)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>=)))
+import Data.String (String)
+import System.IO (IO)
+import Prelude (fromIntegral)
+
 import System.Posix.Types
 import System.Posix.Terminal
 import System.Posix.Process

@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 module B (T(..), g) where
 
 import A

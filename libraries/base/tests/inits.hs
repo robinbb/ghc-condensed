@@ -1,5 +1,14 @@
 module Main (main) where
 
+import Data.List (map, take, (++))
+import Data.Bool (Bool, not, otherwise)
+import Data.Function (flip, ($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num((+)), error, undefined)
+
 import Data.List (reverse, scanl, inits)
 
 -- A simple implementation of inits that should be obviously correct.

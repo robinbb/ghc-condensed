@@ -3,6 +3,8 @@
 -- | This documentation refers to '~', ':-:', ':+:', '<=>', and '|||'.
 module TypeOperators where
 
+import Prelude
+
 data a :-: b
 
 data (a :+: b) c

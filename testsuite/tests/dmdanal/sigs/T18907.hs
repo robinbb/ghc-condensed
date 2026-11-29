@@ -1,5 +1,11 @@
 module T18907 (m, f, g, h) where
 
+import Data.List (sum)
+import Data.Bool (otherwise)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (Num((+)), seq)
+
 import Control.Monad (forever)
 import Control.Monad.Trans.State.Strict
 

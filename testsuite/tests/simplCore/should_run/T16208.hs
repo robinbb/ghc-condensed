@@ -1,6 +1,9 @@
 {-# LANGUAGE GADTs #-}
 module Main (main) where
 
+import Data.String (String)
+import System.IO (putStrLn)
+
 import GHC.Exts
 
 newtype Age a b where

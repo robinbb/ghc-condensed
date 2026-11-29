@@ -67,6 +67,10 @@ module System.Posix.Terminal.PosixString (
   getSlaveTerminalName
   ) where
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import System.IO (IO)
+
 #include "HsUnix.h"
 
 import Foreign

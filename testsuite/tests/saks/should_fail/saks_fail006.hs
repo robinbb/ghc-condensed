@@ -2,6 +2,8 @@
 
 module SAKS_Fail006 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind (Type)
 
 -- Type family equations do not run under bindTyClTyVars,

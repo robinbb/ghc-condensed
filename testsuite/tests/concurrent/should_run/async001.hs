@@ -1,3 +1,9 @@
+import Data.List ((++))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (print, putStrLn)
 import Control.Exception as E
 import Control.Concurrent
 import System.IO.Unsafe

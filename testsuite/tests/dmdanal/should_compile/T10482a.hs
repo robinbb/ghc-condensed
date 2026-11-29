@@ -7,6 +7,11 @@
 module Foo where
 
 
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Prelude (Num((-)))
+
 h :: Int -> Int -> Bool
 h 0 y = y>0
 h n y = h (n-1) y

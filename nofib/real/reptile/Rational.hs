@@ -3,6 +3,12 @@
 
 module Rational(
 radd, rsub, rmul, rdiv, rmin, rabs, intval, show_rat, torat) where
+import Data.List ((++))
+import Data.Char (Char)
+import Data.Ord (Ord((<), (>)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Integral(div, mod), Num(abs, (*), (+), (-)))
 --CR removed norm from export list, renamed rmin2 as rmin
 
 norm :: (Int, Int) -> (Int, Int)

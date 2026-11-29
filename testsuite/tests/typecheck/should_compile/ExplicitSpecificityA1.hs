@@ -7,6 +7,12 @@
 
 module ExplicitSpecificityA1 where
 
+import Data.List (map)
+import Data.Either (Either)
+import Data.Bool (Bool(True))
+import Data.Function (id)
+import Data.Int (Int)
+
 import Data.Proxy
 import Data.Kind
 

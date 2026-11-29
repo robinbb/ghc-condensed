@@ -1,5 +1,7 @@
 module T7702Plugin ( plugin )  where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Plugins
 
 -- A plugin that does nothing but tickle CoreM's writer.

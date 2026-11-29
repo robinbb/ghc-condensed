@@ -1,5 +1,12 @@
 module Main where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either(Left))
+import Data.Function (($))
+import System.IO (IO)
+import Prelude (Num((+)))
+
 import GHC.Driver.Session
 import GHC
 import qualified GHC.LanguageExtensions as LangExt

@@ -4,6 +4,12 @@
 
 module Core_database where
 
+import Data.List (concat, foldr, length, map, (++), (!!))
+import Data.Eq (Eq)
+import Data.Enum (Enum(toEnum))
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 import Dcore
 
 import Sub_Core1

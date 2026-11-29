@@ -1,6 +1,10 @@
 
 module Main where
 
+import Data.Function (($))
+import Text.Show (Show(show))
+import System.IO (putStr)
+
 import Control.Concurrent
 import Control.Exception
 

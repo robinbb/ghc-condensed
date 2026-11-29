@@ -6,6 +6,8 @@
 
 module RnFail048 where
 
+import Data.List (take)
+
 functions :: [[a] -> [a]]
 functions = [take 4, take 5]
 

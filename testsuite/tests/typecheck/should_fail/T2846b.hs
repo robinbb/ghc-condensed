@@ -1,6 +1,10 @@
 {-# LANGUAGE ImpredicativeTypes #-}
 module T2846 where
 
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Num)
+
 f :: String
 f = show ([1,2,3] :: [Num a => a])
 -- Rejected with Quick Look

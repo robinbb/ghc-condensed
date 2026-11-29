@@ -5,6 +5,9 @@ module Help(
        helptget, helpt4, helpquit, helpbt, helppic, helpdesign,
        helpdsave, helpdclear, helpdget, inithelp, errmes) where
 
+import Data.List ((++))
+import Data.Char (Char)
+
 import Layout
 import Mgrfuns
 

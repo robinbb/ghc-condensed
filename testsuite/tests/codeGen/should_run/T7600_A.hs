@@ -2,6 +2,13 @@
 -- See file T7600 for main description.
 module T7600_A (test_run) where
 
+import Data.List (map, (++))
+import Data.Function (($))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO, print)
+import Prelude (realToFrac)
+
 import Control.Monad.ST
 import Data.Array.Unsafe( castSTUArray )
 import Data.Array.ST hiding( castSTUArray )

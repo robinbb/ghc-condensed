@@ -2,6 +2,8 @@
 -- !!! fields is legal Haskell, and requires extra care in the desugarer.
 module ShouldCompile where
 
+import Data.Int (Int)
+
 data X = X Int [Int]
 
 f :: X -> Int

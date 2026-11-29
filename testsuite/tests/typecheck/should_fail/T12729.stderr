@@ -1,10 +1,10 @@
-T12729.hs:7:1: error: [GHC-55233]
+T12729.hs:9:1: error: [GHC-55233]
     • Newtype has non-Type return kind ‘TYPE IntRep’
     • In the newtype declaration for ‘A’
     Suggested fix:
       Perhaps you intended to use the ‘UnliftedNewtypes’ extension
 
-T12729.hs:10:1: error: [GHC-55233]
+T12729.hs:12:1: error: [GHC-55233]
     • Newtype has non-Type return kind ‘TYPE IntRep’
     • In the newtype declaration for ‘B’
     Suggested fix:

@@ -3,6 +3,8 @@
 
 module Main where
 
+import System.IO (IO)
+
 main :: IO ()
 main = foo
 

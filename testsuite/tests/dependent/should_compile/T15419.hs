@@ -2,6 +2,8 @@
 {-# LANGUAGE UndecidableInstances #-}
 module T15419 where
 
+import Prelude (undefined, type (~))
+
 import Data.Kind
 
 data Prod a b

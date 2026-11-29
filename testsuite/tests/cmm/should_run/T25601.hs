@@ -4,6 +4,10 @@
 {-# LANGUAGE GHCForeignImportPrim #-}
 {-# LANGUAGE UnliftedFFITypes #-}
 
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (fromIntegral)
 import Numeric
 import GHC.Prim
 import GHC.Word

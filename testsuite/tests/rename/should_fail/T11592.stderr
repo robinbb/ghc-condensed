@@ -1,8 +1,8 @@
-T11592.hs:4:14: error: [GHC-76037] Not in scope: type variable ‘a’
+T11592.hs:6:14: error: [GHC-76037] Not in scope: type variable ‘a’
 
-T11592.hs:6:16: error: [GHC-76037] Not in scope: type variable ‘a’
+T11592.hs:8:16: error: [GHC-76037] Not in scope: type variable ‘a’
 
-T11592.hs:7:18: error: [GHC-76037] Not in scope: type variable ‘a’
+T11592.hs:9:18: error: [GHC-76037] Not in scope: type variable ‘a’
 
-T11592.hs:9:20: error: [GHC-76037] Not in scope: type variable ‘a’
+T11592.hs:11:20: error: [GHC-76037] Not in scope: type variable ‘a’
 

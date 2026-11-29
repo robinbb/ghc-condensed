@@ -1,6 +1,9 @@
 {-# LANGUAGE TypeFamilies #-}
 module T21185 where
 
+import Data.Function (($))
+import Data.Int (Int)
+
 import Data.Kind (Type)
 import GHC.Generics (Generic1(..))
 

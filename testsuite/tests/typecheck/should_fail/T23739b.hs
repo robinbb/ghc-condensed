@@ -1,6 +1,8 @@
 
 module T23739b where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Tuple.Experimental
 import GHC.TypeLits
 

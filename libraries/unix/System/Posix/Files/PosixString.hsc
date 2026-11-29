@@ -154,6 +154,14 @@ module System.Posix.Files.PosixString (
     PathVar(..), getPathVar, getFdPathVar,
   ) where
 
+import Data.Maybe (Maybe)
+import Data.Bool (Bool(False, True), (||))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import System.IO (IO)
+import Prelude (fromIntegral)
+
 import System.Posix.Types
 import System.Posix.Internals hiding (withFilePath, peekFilePathLen)
 import qualified System.Posix.Files.Common as Common

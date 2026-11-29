@@ -8,6 +8,8 @@
 --
 module T16270h (type G) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import "pkg?" M
 import "pkg!" M
 

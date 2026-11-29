@@ -1,5 +1,6 @@
 {-# LANGUAGE CPP #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 #ifdef TEST1
 main = putStrLn "hi1"
 #endif

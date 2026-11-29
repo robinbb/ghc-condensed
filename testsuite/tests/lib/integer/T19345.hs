@@ -1,6 +1,10 @@
 {-# OPTIONS_GHC -O #-}
 module Main where
 
+import Data.Word (Word)
+import System.IO (IO, print)
+import Prelude (Integer, Integral(div), fromIntegral)
+
 import Numeric.Natural
   ( Natural )
 

@@ -1,6 +1,6 @@
 # Deleted language extensions
 
-**54 language extensions deleted.**
+**55 language extensions deleted.**
 
 This fork deletes language extensions rather than deprecating them: the flag
 disappears from the compiler, its behaviour is hard-coded, and the tests,
@@ -264,6 +264,19 @@ The entries below are alphabetical. For each extension it gives:
 - Notes: A floating-point literal may always be written in hexadecimal, as
   `0x1.8p3`. GHC2021 enables it; the only program it changes is one that
   meant `0x1.8` as the composition `0x1 . 8`.
+
+`ImplicitPrelude`
+
+- Category: Other.
+- Hard-coded: Off.
+- Editions: Haskell98, Haskell2010, GHC2021, GHC2024; switched off by
+  RebindableSyntax.
+- Lines: +59058 −16098, net 42960 (every module now lists its Prelude
+  imports).
+- Stability: Stable.
+- Notes: No module imports the Prelude implicitly; each lists what it uses,
+  written by `prelude-imports/imports.rb` from the compiler's import dumps,
+  by `add.rb --fetch` for the corpus. GHCi still imports the Prelude.
 
 `ImplicitStagePersistence`
 

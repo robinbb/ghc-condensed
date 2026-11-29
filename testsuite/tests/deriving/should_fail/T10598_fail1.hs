@@ -3,6 +3,8 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 module T10598_fail1 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 class Z f where
   z :: f a b
 

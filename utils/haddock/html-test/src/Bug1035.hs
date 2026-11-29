@@ -1,6 +1,8 @@
 {-# LANGUAGE Haskell2010 #-}
 module Bug1035 where
 
+import Prelude
+
 data Foo = Bar
 
 data Bar = Foo

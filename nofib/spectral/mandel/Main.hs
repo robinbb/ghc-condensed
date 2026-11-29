@@ -1,5 +1,13 @@
 module Main where
 
+import Data.List (foldr, map)
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Data.Int (Int)
+import Text.Read (read)
+import Prelude (Integer, seq)
+
 import Mandel
 import PortablePixmap
 import Control.Monad

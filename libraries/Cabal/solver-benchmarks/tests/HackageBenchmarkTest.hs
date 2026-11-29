@@ -1,3 +1,6 @@
+import Data.Bool (not)
+import Data.Function (($))
+import System.IO (IO)
 import HackageBenchmark
 import Statistics.Types (mkPValue)
 import Test.Tasty (TestTree, defaultMain, testGroup)

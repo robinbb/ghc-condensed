@@ -3,6 +3,8 @@
 --  * Get to see command line options
 module Main where
 
+import System.IO (putStrLn)
+
 import Simple.DataStructures
 
 {-# ANN theMessage (ReplaceWith "Right") #-}

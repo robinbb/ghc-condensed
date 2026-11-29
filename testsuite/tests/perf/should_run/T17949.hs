@@ -1,5 +1,8 @@
 module Main where
 
+import Text.Show (Show(show))
+import System.IO (IO)
+
 import Debug.Trace
 
 main :: IO ()

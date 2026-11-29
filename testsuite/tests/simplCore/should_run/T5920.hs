@@ -1,5 +1,10 @@
 module Main where
 
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Integer, Num((+)))
+
 -- Stack overflow if the tail recursion does not work
 
 goInt :: Integer -> Integer -> Int

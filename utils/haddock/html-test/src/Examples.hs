@@ -1,6 +1,8 @@
 {-# LANGUAGE Haskell2010 #-}
 module Examples where
 
+import Prelude
+
 -- | Fibonacci number of given 'Integer'.
 --
 -- Examples:

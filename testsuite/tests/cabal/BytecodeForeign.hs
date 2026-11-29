@@ -3,6 +3,8 @@
 
 module BytecodeForeign where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Foreign.C
 import Language.Haskell.TH.Syntax
 

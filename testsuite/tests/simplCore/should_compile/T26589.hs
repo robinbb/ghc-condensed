@@ -1,5 +1,12 @@
 module T26589 ( executeTest ) where
 
+import Data.Function (flip, ($))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(pure, (*>)))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import System.IO (IO)
+
 -- base
 import Data.Coerce ( coerce )
 import Data.Foldable ( foldMap )

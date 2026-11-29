@@ -5,6 +5,8 @@
 
 module Foo where
 
+import Data.Char (Char)
+
 import Data.Kind (Type)
 
 class Sat a

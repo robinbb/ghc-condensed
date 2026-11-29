@@ -10,6 +10,7 @@
 -- but this test has been named after issue #16650 since it
 -- is closely related to the unexpected behavior there.
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import GHC.Exts
 import GHC.Word
 import GHC.IO

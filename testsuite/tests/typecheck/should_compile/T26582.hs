@@ -2,6 +2,10 @@
 
 module T26582 where
 
+import Data.Bool (Bool(True))
+import Data.Eq (Eq)
+import Data.Int (Int)
+
 sametype :: a -> a -> Int
 sametype = sametype
 

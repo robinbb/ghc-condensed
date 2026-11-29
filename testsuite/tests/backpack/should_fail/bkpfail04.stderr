@@ -4,13 +4,13 @@
   [1 of 1] Compiling A[sig]           ( q/A.hsig, nothing )
 [3 of 3] Processing r
   [1 of 4] Compiling A[sig]           ( r/A.hsig, nothing )
-bkpfail04.bkp:7:9: error: [GHC-15843]
+bkpfail04.bkp:9:9: error: [GHC-15843]
     • Type constructor ‘A’ has conflicting definitions in the module
       and its hsig file.
       Main module: type A :: Type
-                   data A = A {foo :: Int}
+                   data A = A {foo :: GHC.Internal.Types.Int}
         Hsig file: type A :: Type
-                   data A = A {bar :: Bool}
+                   data A = A {bar :: GHC.Internal.Types.Bool}
       The constructors do not match:
         • The record label lists for ‘A’ differ.
         • The types for ‘A’ differ.

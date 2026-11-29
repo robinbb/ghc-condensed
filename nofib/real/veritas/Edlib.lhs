@@ -1,5 +1,10 @@
 > module Edlib where
 
+> import Data.List ((++))
+> import Data.Eq (Eq((/=), (==)))
+> import Data.Int (Int)
+> import Data.String (String)
+> import Text.Show (Show(show))
 > import Type_defs
 
 > import Core_datatype

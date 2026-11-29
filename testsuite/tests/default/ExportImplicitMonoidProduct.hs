@@ -2,6 +2,8 @@
 
 module ExportImplicitMonoidProduct where
 
+import Prelude (Integer)
+
 import Data.Monoid (Monoid, Product)
 import ExportShowSum ()
 

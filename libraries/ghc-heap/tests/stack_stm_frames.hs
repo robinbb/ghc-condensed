@@ -2,6 +2,12 @@
 
 module Main where
 
+import Data.List (filter, length)
+import Data.Bool (Bool(False))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import System.IO (IO)
+
 import Control.Concurrent.STM
 import Control.Exception
 import GHC.Conc

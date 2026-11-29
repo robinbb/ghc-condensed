@@ -1,3 +1,7 @@
+import Data.List (map)
+import Data.Function (($))
+import System.IO (IO, print)
+import Prelude (Num)
 import Data.Bits
 import Data.Int
 import Data.Word

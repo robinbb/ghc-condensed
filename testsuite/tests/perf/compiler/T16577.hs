@@ -11,6 +11,17 @@ module Test (
     licenseIdMigrationMessage,
     ) where
 
+import Data.List (elem, (++))
+import Data.Bool (Bool(False, True))
+import Data.Function (flip)
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Bounded (Bounded)
+import Data.Enum (Enum)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show)
+
 import Data.Data
 import GHC.Generics
 

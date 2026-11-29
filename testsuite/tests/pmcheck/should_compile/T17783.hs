@@ -1,5 +1,8 @@
 module Bug where
 
+import Data.Bool (Bool(False))
+import Data.Int (Int)
+
 data PartialRec = No
                 | Yes { a :: Int, b :: Bool }
 

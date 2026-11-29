@@ -1,5 +1,8 @@
 module UnitTests.Distribution.Utils.Structured (tests) where
 
+import Data.Function (($))
+import Prelude (Integer)
+
 import Data.Proxy                    (Proxy (..))
 import Distribution.Utils.MD5        (md5FromInteger)
 import Distribution.Utils.Structured (structureHash, Structured)

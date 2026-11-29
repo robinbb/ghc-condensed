@@ -1,6 +1,8 @@
 
 module T10340 where
 
+import Data.Function (($))
+
 import GHC.Exts (Any)
 
 class MonadState s m where

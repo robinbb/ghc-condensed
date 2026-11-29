@@ -2,6 +2,9 @@
 
 module T19977a where
 
+import Data.String (String)
+import Text.Show (Show(show))
+
 -- See Note [Inferring principal types] in Ghc.Tc.Solver
 
 f x = show [x]

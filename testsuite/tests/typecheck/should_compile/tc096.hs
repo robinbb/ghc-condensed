@@ -1,5 +1,9 @@
 module ShouldSucceed where
 
+import Data.Function (($))
+import System.IO (print)
+import Prelude (Fractional((/)))
+
 -- !!! monomorphism restriction and defaulting
 
 x = 3

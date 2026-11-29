@@ -4,6 +4,10 @@
 -- with out-of-range index is undefined.
 --
 --
+import Data.List (zip)
+import Control.Monad (Monad((>>)))
+import Data.Int (Int)
+import System.IO (print)
 import Data.Array
 
 main = 

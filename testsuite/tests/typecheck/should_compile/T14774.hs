@@ -2,6 +2,10 @@
 
 module T14774 where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+import Prelude (Num((-)))
+
 class C a => D a where
   cop :: a -> Bool
 

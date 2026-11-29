@@ -4,6 +4,11 @@
 
 module Main where
 
+import Data.List (product)
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+
 import Data.List(groupBy)
 import GHC.Exts(the)
 

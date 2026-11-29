@@ -3,6 +3,10 @@
 
 module Main (main) where
 
+import Data.Bounded (Bounded(minBound))
+import System.IO (print)
+import Prelude (gcd)
+
 import GHC.Base
 import GHC.Num.Integer
 

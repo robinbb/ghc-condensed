@@ -2,6 +2,18 @@
 
 module SetOperations (benchmark) where
 
+import Data.List (map, reverse, (++))
+import Data.Bool (Bool, otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Floating(sqrt), Integral(div, mod), Num((*), (+)),
+                RealFrac(round), fromIntegral, seq)
+
 import Test.Tasty.Bench (bench, defaultMain, whnf)
 import Data.List (partition, sortBy)
 import Data.Ord (comparing)

@@ -8,6 +8,11 @@
 
 module T26072b where
 
+import Data.Bool (otherwise)
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import Prelude (Num((*), (+)), error, fromIntegral)
+
 -- base
 import Data.Kind
 import GHC.TypeNats

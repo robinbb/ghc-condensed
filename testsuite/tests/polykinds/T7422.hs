@@ -2,6 +2,9 @@
 
 module T7422 where
 
+import Data.Int (Int)
+import Data.String (String)
+
 import GHC.Generics
 
 type CellId = Int

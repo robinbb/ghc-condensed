@@ -2,6 +2,8 @@
 module T20946 where
 
 
+import Data.Int (Int)
+
 class C123 a where c123 :: a
 
 instance                  C123 [[Int]]  where c123 = [[1]]

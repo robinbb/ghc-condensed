@@ -1,6 +1,12 @@
 
 module Main ( main, useAbstractMonad ) where
 
+import Data.Function (const, ($), (.))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Num((+)), seq)
+
 import Control.Monad
 import Control.Monad.ST
 import Control.Applicative

@@ -8,6 +8,9 @@
 
 module Roman where
 
+import Data.Int (Int)
+import Prelude (error)
+
 data T a = T (T a)
 
 type family F a

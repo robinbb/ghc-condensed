@@ -9,6 +9,13 @@
 
 > where
 
+> import Data.List (map, (++))
+> import Data.Function ((.))
+> import Data.Ord (Ord((<=), (>)))
+> import Data.Int (Int)
+> import Data.String (String)
+> import Text.Show (Show(show))
+> import Prelude (Num((+), (-)), fromIntegral)
 > import BSPT (BSPT(..),Status(..),countLeaves,scanLine,foldBSPT)
 > import EuclidGMS (Point(..),Line,Face(..),Region,getRegion,
 >		    Faces,mkFace,section,drawSegment,Segment,Partition)

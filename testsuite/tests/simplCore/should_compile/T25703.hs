@@ -1,5 +1,9 @@
 module T25703 where
 
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Text.Show (Show)
+
 f :: (Eq a, Show b) => a -> b -> Int
 f x y = f x y
 

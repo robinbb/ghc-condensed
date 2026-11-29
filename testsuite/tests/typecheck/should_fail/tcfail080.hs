@@ -16,6 +16,8 @@
 
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 class Collection c a where
     empty :: c a
     add :: a -> c a -> c a

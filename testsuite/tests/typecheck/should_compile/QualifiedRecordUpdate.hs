@@ -1,6 +1,8 @@
 
 module QualifiedRecordUpdate where
 
+import Data.Bool (Bool(False))
+
 import           QualifiedRecordUpdate_aux      ( R(fld1, fld2), S(fld1, fld2) )
 import qualified QualifiedRecordUpdate_aux as B ( R(fld1, fld2), S(fld1) )
 

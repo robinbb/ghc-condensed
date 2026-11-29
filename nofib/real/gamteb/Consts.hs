@@ -9,6 +9,9 @@ module Consts (cylLen,cylLen2,cylRad,cylRad2,wgtCut,wgtCut2,ergCut,
 	       ne,nt,ns,nek,nwk,nr,nsp,nc,nnc,nrk,wrl,wrg) where
 
 
+import Data.Int (Int)
+import Prelude (Double, Num((*), (+)))
+
 cylLen,cylLen2,cylRad,cylRad2,wgtCut,wgtCut2,ergCut,big,small,nothing :: Double
 cylLen		= 20.0			-- cylinder length
 cylLen2		= cylLen + 10.0		-- cylinder length squared

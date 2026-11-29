@@ -1,3 +1,5 @@
+import System.IO (print)
+import Prelude ((^))
 import Data.Ratio
 
 -- !!! Test that (%) has the right fixity

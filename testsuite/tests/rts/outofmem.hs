@@ -1,4 +1,9 @@
 module Main where
+import Data.List (length, repeat)
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude ((^))
 import Data.Array.IO
 import Control.Monad
 main = do

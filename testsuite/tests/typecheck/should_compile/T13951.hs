@@ -1,6 +1,8 @@
 {-# LANGUAGE GADTs, Trustworthy #-}
 module Control.Monad.Skeleton.Internal where
 
+import Prelude (type (~))
+
 data Cat k a b where
   Empty :: Cat k a a
   Leaf :: k a b -> Cat k a b

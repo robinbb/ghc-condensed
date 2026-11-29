@@ -1,6 +1,9 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T3600a where
 
+import Data.Functor (Functor(fmap))
+import Data.String (String)
+
 import Language.Haskell.TH
 
 test :: Q [Dec]

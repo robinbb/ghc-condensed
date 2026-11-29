@@ -1,6 +1,8 @@
 {-# LANGUAGE GADTs #-}
 module T9725 where
 
+import Data.Bool (Bool)
+
 import Data.Kind (Type)
 
 data En = M Bool

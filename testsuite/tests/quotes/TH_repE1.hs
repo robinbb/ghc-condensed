@@ -3,6 +3,9 @@
 module TH_repE1
 where
 
+import Data.Int (Int)
+import Prelude (Double, Float, Integer)
+
 import Language.Haskell.TH
 
 integralExpr :: ExpQ

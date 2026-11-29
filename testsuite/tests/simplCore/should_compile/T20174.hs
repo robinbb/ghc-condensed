@@ -3,6 +3,8 @@
 
 module Test (foobar, foobar2, foobar3) where
 
+import Data.String (String)
+
 import GHC.Exts
 
 bar :: String

@@ -1,5 +1,9 @@
 module Main (main) where
 
+import Data.Char (Char)
+import Data.Function (const)
+import System.IO (IO, print)
+
 import Language.Haskell.TH
 
 main :: IO ()

@@ -1,5 +1,8 @@
 module T7937 where
 
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+
 -- Without this operator definition, a precedence parsing error is reported.
 -- Perhaps the default precedence is being assumed for the unknown operator?
 -- That seems wrong, since there's no way to know what the precedence will be when

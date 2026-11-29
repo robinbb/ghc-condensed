@@ -1,5 +1,10 @@
 {-# LANGUAGE NamedDefaults #-}
 
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (print)
+import Prelude (Double, Num)
 default Show (Double, Int, String, ())
 default Num (Double)
 

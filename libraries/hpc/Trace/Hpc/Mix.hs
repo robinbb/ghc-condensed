@@ -16,6 +16,22 @@ module Trace.Hpc.Mix
         )
   where
 
+import Data.List (all, and, any, foldr, length, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return), sequence)
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show(show))
+import System.IO (IO, writeFile)
+import Prelude (Num((+)), error)
+
 import Data.List (intercalate)
 import Data.Maybe (catMaybes, fromMaybe)
 import Data.Time (UTCTime)

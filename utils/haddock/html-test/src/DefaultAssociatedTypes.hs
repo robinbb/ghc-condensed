@@ -3,6 +3,8 @@
 
 module DefaultAssociatedTypes where
 
+import Prelude
+
 import Data.Kind (Type)
 
 -- | Documentation for Foo.

@@ -1,6 +1,8 @@
 {-# LANGUAGE MagicHash #-}
 module T21763 where
 
+import Prelude (Num((+)))
+
 import GHC.Exts
 
 -- We should get ONE SpecConstr-generated rule, for f2,

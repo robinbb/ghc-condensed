@@ -8,6 +8,9 @@
 
 module ShouldFail where
 
+import Text.Show (Show(show))
+import Prelude (Integer)
+
 data T = T Integer
 
 class X a b | a -> b where

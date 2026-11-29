@@ -6,6 +6,8 @@
 --
 module LinkingIdentifiers where
 
+import Prelude
+
 ident :: Int -> Int -> Int
 x `ident` 2 = (x `ident` 2) + (x `LinkingIdentifiers.ident` 2)
 ident x 2 = ident x 2 + LinkingIdentifiers.ident x 2

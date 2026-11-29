@@ -1,5 +1,30 @@
 {-# OPTIONS_GHC -Wno-orphans #-}
 
+import Data.List (all, and, concat, concatMap, elem, filter, foldl, foldl',
+                  foldl1, foldr, foldr1, iterate, length, map, maximum,
+                  notElem, null, replicate, splitAt, sum, take, takeWhile,
+                  zip, zip3, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst, uncurry)
+import Data.Bool (Bool(False, True), not, (&&))
+import Data.Char (Char)
+import Data.Function (flip, id, ($), (.))
+import Data.Functor (Functor(fmap, (<$)), (<$>))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative(pure, (<*), (<*>)))
+import Data.Foldable (Foldable(foldMap))
+import Data.Traversable (Traversable(sequenceA, traverse))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, (<), (<=), (>)))
+import Data.Bounded (Bounded(maxBound))
+import Data.Enum (Enum(toEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Floating(sqrt), Integral(div, mod),
+                Num(negate, (*), (+), (-)), RealFrac(floor), error, even,
+                fromIntegral, seq, (^))
 import Data.Coerce (coerce)
 import qualified Data.Foldable as F
 

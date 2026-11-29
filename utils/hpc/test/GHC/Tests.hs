@@ -1,4 +1,13 @@
 module GHC.Tests (ghcTests) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.Maybe (Maybe(Just))
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Traversable (Traversable(traverse))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import System.IO (FilePath, IO)
 import System.Process
 import System.Environment (getEnv)
 import System.Directory (doesFileExist)

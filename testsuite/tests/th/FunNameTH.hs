@@ -2,6 +2,9 @@
 
 module FunNameTH where
 
+import Data.List (null)
+import Data.Bool (Bool)
+
 import Language.Haskell.TH
 
 f1 :: forall a. $(conT (mkName "->")) [a] Bool

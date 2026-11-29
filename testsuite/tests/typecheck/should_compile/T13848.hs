@@ -3,6 +3,10 @@
 {-# LANGUAGE TypeApplications #-}
 module T13848 where
 
+import Data.Char (Char)
+import Data.Int (Int)
+import Prelude (type (~))
+
 data N = Z | S N
 
 data Vec1 (n :: N) a where

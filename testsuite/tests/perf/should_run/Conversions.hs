@@ -4,6 +4,11 @@
 -- Word, Double, etc) doesn't allocate.
 module Main (main) where
 
+import Data.Bool (otherwise)
+import Data.Ord (Ord((<)))
+import System.IO (IO, print)
+import Prelude (Double, Float, Floating, Num((+)), fromIntegral)
+
 import Data.Word
 
 -- Repeatedly convert Words to Doubles

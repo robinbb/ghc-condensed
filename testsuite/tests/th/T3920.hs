@@ -1,6 +1,11 @@
 {-# LANGUAGE EmptyDataDecls, TypeFamilies, TemplateHaskell #-}
 module Main where
 
+import Data.List ((++))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import System.IO (putStrLn)
+
 import Language.Haskell.TH hiding (Type)
 import Data.Kind (Type)
 

@@ -1,6 +1,8 @@
 {-# LANGUAGE UndecidableInstances #-}
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 class Class1 a
 class Class1 a => Class2 a
 class Class2 a => Class3 a

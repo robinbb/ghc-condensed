@@ -1,5 +1,15 @@
 module Main where
 
+import Data.List (foldr, length, null, take, zip, (++))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, (&&))
+import Data.Function (flip, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Data.Monoid (Monoid(mconcat))
+import Text.Show (Show(show))
+import Prelude (Num((+)))
+
 -- Register Allocator Unit Tests
 -- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 --

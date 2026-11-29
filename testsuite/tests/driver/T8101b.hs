@@ -1,6 +1,8 @@
 
 module A where
 
+import Data.Int (Int)
+
 data ABC = A | B | C
 
 abc :: ABC -> Int

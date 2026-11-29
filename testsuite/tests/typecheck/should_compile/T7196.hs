@@ -4,6 +4,10 @@
 
 module Patch (qc_prim) where
 
+import Data.List (concat)
+import Data.String (String)
+import Prelude (undefined, type (~))
+
 import Data.Kind (Type)
 
 class PrimPatch (prim :: Type -> Type -> Type)

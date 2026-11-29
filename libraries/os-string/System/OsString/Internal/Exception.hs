@@ -1,5 +1,11 @@
 module System.OsString.Internal.Exception where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), otherwise)
+import Control.Monad (Monad(return))
+import System.IO (IO)
+
 import Control.Exception ( catch, fromException, toException, throwIO, Exception, SomeAsyncException(..) )
 
 -- | Like 'try', but rethrows async exceptions.

@@ -1,6 +1,9 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# LANGUAGE UndecidableInstances #-}
 module Bug where
+import Data.Bool (Bool)
+import Data.Int (Int)
+import Text.Read (Read)
 class A a oops
 data D d = D d
 

@@ -2,6 +2,9 @@
 
 module T21115b where
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+
 import GHC.Exts (Double#, Int#)
 import Language.Haskell.TH.Syntax
 

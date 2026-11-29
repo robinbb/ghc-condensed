@@ -5,6 +5,8 @@
 
 module UnliftedNewtypesGnd where
 
+import Data.Bool (Bool)
+
 import GHC.Exts (Int#,TYPE,RuntimeRep(IntRep),isTrue#,(==#))
 
 class LevityEq (a :: TYPE 'IntRep) where

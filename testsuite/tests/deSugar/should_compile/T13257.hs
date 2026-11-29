@@ -1,5 +1,7 @@
 module T13257 where
 
+  import Data.Word (Word)
+
   import Data.Int
 
   int8 = -128 :: Int8

@@ -2,6 +2,8 @@
 {-# LANGUAGE LinearTypes, GADTs, TypeFamilies #-}
 module LinearPolyType where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Types
 data SBool :: Bool -> Type where
   STrue :: SBool True

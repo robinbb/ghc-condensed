@@ -1,6 +1,8 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 module T11732c where
 
+import Data.Function (id, (.))
+
 import Data.Kind
 
 class Cat k (cat :: k -> k -> Type) where

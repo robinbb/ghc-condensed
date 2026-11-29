@@ -5,6 +5,10 @@
 module T15646a where
 
 
+import Data.Eq (Eq)
+import Data.Ratio (Rational)
+import Prelude (Fractional(fromRational), Num)
+
 foo_small :: ()
 foo_small = case 2e2 :: Rational of
   2e1 -> () -- redundant

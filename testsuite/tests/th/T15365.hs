@@ -5,6 +5,10 @@
 {-# LANGUAGE TypeOperators #-}
 module T15365 where
 
+import Data.Either (Either)
+import Data.Bool (Bool(True), (&&))
+import Data.Int (Int)
+
 $([d| type (|||) = Either
 
       (&&&) :: Bool -> Bool -> Bool

@@ -4,6 +4,10 @@
 
 module Main where
 
+import Data.Bool (Bool(False, True))
+import Data.Eq (Eq((==)))
+import System.IO (print)
+
 data D r = ZeroD | SuccD (r (D r));
 
 instance (Eq (r (D r))) => Eq (D r) where

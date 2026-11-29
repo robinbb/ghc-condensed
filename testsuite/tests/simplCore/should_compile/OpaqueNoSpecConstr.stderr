@@ -14,7 +14,7 @@ Result size of Tidy Core
 -- RHS size: {terms: 1, types: 0, coercions: 0, joins: 0/0}
 lvl :: GHC.Prim.Addr#
 [GblId, Unf=OtherCon []]
-lvl = "OpaqueNoSpecConstr.hs:(10,1)-(11,39)|function loop"#
+lvl = "OpaqueNoSpecConstr.hs:(12,1)-(13,39)|function loop"#
 
 -- RHS size: {terms: 2, types: 2, coercions: 0, joins: 0/0}
 lvl1 :: ()

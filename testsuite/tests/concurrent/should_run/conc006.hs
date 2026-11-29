@@ -1,5 +1,10 @@
 module Main where
 
+import Data.List (sum)
+import Data.Ord (Ord((>)))
+import System.IO (print)
+import Prelude (error)
+
 import Control.Concurrent
 
 -- This test hopefully exercises the black hole code.  The main thread

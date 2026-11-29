@@ -1,5 +1,7 @@
 -- Test for bug #1047
 
+import Control.Monad (Monad((>>)))
+import System.IO (print)
 import Control.Concurrent
 import Control.Exception
 

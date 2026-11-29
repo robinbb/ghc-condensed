@@ -1,5 +1,10 @@
 {-# OPTIONS_GHC -fdefer-type-errors -fno-warn-deferred-type-errors #-}
 
+import Data.List ((++))
+import Data.Function (($))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
 import Control.Exception
 import Data.Functor
 

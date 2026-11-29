@@ -9,6 +9,16 @@
 module LrcPrelude  where
 
 
+import Data.List (replicate, (!!))
+import Data.Bool (Bool(False, True))
+import Data.Char (Char)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Float, Integer, fromIntegral)
+
 type INT  = Integer
 type BOOL = Bool
 type STR  = String

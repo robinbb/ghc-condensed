@@ -3,6 +3,8 @@
 
 module DefaultSignatures where
 
+import Prelude
+
 -- | Documentation for Foo.
 class Foo a where
   -- | Documentation for bar and baz.

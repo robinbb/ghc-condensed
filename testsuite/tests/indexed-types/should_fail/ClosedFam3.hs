@@ -2,6 +2,8 @@
 
 module ClosedFam3 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import ClosedFam3a
 
 type family Foo a where

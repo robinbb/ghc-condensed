@@ -4,6 +4,15 @@
 
 module Main where
 
+import Data.List (length, map, null, unlines, (++))
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (($))
+import Data.Ord (Ord((>)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (error)
+
 -- base
 import Control.Monad
   ( when )

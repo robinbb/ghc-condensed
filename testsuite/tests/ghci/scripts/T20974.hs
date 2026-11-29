@@ -2,6 +2,9 @@
 
 module T20974 where
 
+import Control.Monad (Monad)
+import Control.Applicative (Applicative(pure))
+
 import Data.Kind
 
 class A (m :: Type -> Type)

@@ -6,6 +6,14 @@
 -}
 {-# LANGUAGE BangPatterns, OverloadedStrings #-}
 
+import Data.List (head, scanl1)
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Ord (Ord(min, (>), (>=)))
+import Data.Int (Int)
+import System.IO (readIO)
+import Prelude (Float, Integral(rem), Num((*), (+), (-)), RealFrac(floor),
+                fromIntegral)
 import Control.Monad
 import Data.ByteString.Unsafe
 import Foreign.Ptr

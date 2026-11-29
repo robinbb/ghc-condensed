@@ -6,6 +6,8 @@ module T25240a
   ) where
 
 
+import Data.Int (Int)
+
 foo :: [a]
 foo = []
 

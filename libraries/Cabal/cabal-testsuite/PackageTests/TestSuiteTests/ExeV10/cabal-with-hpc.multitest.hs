@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified Control.Exception as E (IOException, catch)
 import Control.Monad (unless)
 import Control.Monad.IO.Class (liftIO)

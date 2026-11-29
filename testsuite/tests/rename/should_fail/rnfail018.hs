@@ -1,6 +1,8 @@
 
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- !!! For-all with parens
 
 -- This one crashed ghc-4.04proto; the parens after the for-all fooled it

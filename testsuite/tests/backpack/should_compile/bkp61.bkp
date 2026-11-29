@@ -4,18 +4,21 @@
 
 unit p where
   signature H where
+    import Prelude
     import Data.Kind
     type T :: Bool -> Type
     data T b
     turnOff :: T True  -> T False
     turnOn  :: T False -> T True
   module A where
+    import Prelude
     import H
     foo :: T True -> T True
     foo = turnOn . turnOff
 
 unit q where
   module H where
+    import Prelude
     import Data.Kind
     type D :: Bool -> Type
     data family D a
@@ -31,5 +34,6 @@ unit r where
   dependency q
   dependency p[H=q:H]
   module N where
+    import Prelude
     import A
     bar = foo . foo

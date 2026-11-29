@@ -2,6 +2,9 @@
 {-# LANGUAGE TypeOperators #-}
 module T18185 where
 
+import Data.Ord (Ordering)
+import Prelude (type (~))
+
 import GHC.TypeLits
 import Type.Reflection
 

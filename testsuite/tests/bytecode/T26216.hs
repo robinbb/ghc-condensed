@@ -2,6 +2,9 @@
 
 module T26216 (main) where
 
+import Data.Function (($), (.))
+import System.IO (IO, print)
+
 import Data.Kind (Type, Constraint)
 import GHC.TypeNats
 import GHC.Exts (proxy#)

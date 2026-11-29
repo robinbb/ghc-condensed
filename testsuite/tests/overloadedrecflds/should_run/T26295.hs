@@ -2,6 +2,10 @@
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE OverloadedRecordDot #-}
 {-# LANGUAGE UndecidableInstances #-}
+import Data.Char (Char)
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (type (~))
 import GHC.Records
 
 -- large-records mangles record definitions to look like below to 

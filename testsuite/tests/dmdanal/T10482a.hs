@@ -5,6 +5,8 @@
 module Foo where
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 h :: Int -> Int -> Bool
 h 0 y = y>0
 h n y = h (n-1) y

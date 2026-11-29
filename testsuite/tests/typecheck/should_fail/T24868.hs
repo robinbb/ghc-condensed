@@ -1,5 +1,7 @@
 module BadErr where
 
+import Prelude (undefined)
+
 data T f a = T (f a)
 
 class C f where

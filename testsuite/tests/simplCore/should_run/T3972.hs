@@ -1,6 +1,12 @@
 
 module Main (main) where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Data.Ord (Ord((>)))
+import Text.Show (Show(show))
+
 import T3972A (Expr(E10), Token, spanning, getSpan)
 
 import Control.Monad

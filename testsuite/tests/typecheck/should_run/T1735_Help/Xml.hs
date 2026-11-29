@@ -5,6 +5,14 @@
 
 module T1735_Help.Xml (Element(..), Xml, fromXml) where
 
+import Data.List (concat, concatMap, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Control.Monad (Monad(return), MonadFail(fail))
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (error)
+
 import T1735_Help.Basics
 import T1735_Help.Instances ()
 import T1735_Help.State

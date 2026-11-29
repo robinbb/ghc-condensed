@@ -50,7 +50,7 @@ lvl_sHe :: Addr#
  Unf=Unf{Src=<vanilla>, TopLvl=True,
          Value=True, ConLike=True, WorkFree=True, Expandable=True,
          Guidance=IF_ARGS [] 100 0}]
-lvl_sHe = "T14003.hs:(14,1)-(16,39)|function hi"#
+lvl_sHe = "T14003.hs:(17,1)-(19,39)|function hi"#
 
 -- RHS size: {terms: 2, types: 2, coercions: 0, joins: 0/0}
 lvl_sGA :: ()

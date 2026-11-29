@@ -1,5 +1,9 @@
 module B where
 
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num((+)))
+
 import Foreign.StablePtr
 
 id2 :: Int

@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies, RecordWildCards #-}
 module AssocWildCards where
 
+import Data.Int (Int)
+
 class FooClass a where
    data FooType a
 

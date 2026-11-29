@@ -2,6 +2,10 @@
 
 module T5362() where
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Prelude (undefined)
+
 import System.IO
 import Language.Haskell.TH
 

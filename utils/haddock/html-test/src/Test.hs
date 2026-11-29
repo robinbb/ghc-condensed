@@ -102,6 +102,8 @@ module Test (
   withType, withoutType
    ) where
 
+import Prelude
+
 import Hidden
 import Visible
 import Data.Maybe

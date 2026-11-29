@@ -8,6 +8,8 @@ module Utils.Strictness
   , applyFunc3
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.ChasingBottoms.IsBottom (isBottom)
 import Test.QuickCheck
 

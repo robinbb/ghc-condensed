@@ -5,6 +5,10 @@
 -- trusted code
 module SafeLang17_B where
 
+import Data.Bool (Bool(False))
+import Data.Int (Int)
+import Prelude (error)
+
 import SafeLang17_A
 
 instance Pos a where

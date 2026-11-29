@@ -2,6 +2,9 @@
 
 module LinearDataConSections where
 
+import Data.Bool (Bool(True))
+import Data.Char (Char)
+
 import GHC.Types ( Multiplicity(..) )
 
 -- Check that we correctly eta-expand left and right sections

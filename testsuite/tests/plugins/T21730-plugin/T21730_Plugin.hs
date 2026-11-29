@@ -1,5 +1,7 @@
 module T21730_Plugin (plugin) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Hs
 import GHC.Plugins
 import GHC.Types.Fixity

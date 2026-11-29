@@ -1,5 +1,6 @@
 -- test tryPutMVar
 
+import System.IO (print)
 import Control.Concurrent
 
 main = do

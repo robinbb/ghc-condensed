@@ -1,6 +1,10 @@
 
 module Main where
 
+import Control.Monad (Monad(return), mapM)
+import System.IO (IO, print)
+import Prelude (Integer, Num((+)))
+
 import Foreign
 
 -- simple test for building/dereferencing stable ptrs

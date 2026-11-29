@@ -36,6 +36,21 @@
 
 module Data.Array.Base where
 
+import Data.List (and, foldr, map, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (not, otherwise, (&&))
+import Data.Function (flip, ($), (.))
+import Control.Monad (Monad(return, (>>), (>>=)), mapM, sequence, sequence_)
+import Control.Applicative (Applicative(pure, (*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, min, (<), (<=), (>), (>=)))
+import Data.Bounded (Bounded(maxBound))
+import Text.Read (Read)
+import Text.Show (Show(show, showsPrec), ShowS, showChar, showParen,
+                  showString, shows)
+import System.IO (IO)
+import Prelude (Num((*), (+), (-)), error, fromIntegral, ($!))
+
 import Control.Monad.ST.Lazy ( strictToLazyST )
 import qualified Control.Monad.ST.Lazy as Lazy (ST)
 import Data.Ix ( Ix, range, index, inRange, rangeSize )

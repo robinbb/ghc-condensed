@@ -1,6 +1,13 @@
 {-# LANGUAGE DeriveFunctor, StandaloneDeriving, TypeFamilies, GeneralizedNewtypeDeriving #-}
 module T4185 where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Functor (Functor)
+import Data.Int (Int)
+import Prelude (Float)
+
 import Data.Kind (Type)
 
 data family Foo k :: Type -> Type

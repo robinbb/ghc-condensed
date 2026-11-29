@@ -1,3 +1,8 @@
+import Data.List (repeat, take)
+import Data.Maybe (Maybe(Nothing))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>), (>>=)), sequence_)
+import System.IO (IO)
 import Foreign
 import System.Mem.Weak
 

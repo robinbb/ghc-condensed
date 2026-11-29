@@ -10,6 +10,13 @@
 
 module BinConv (codes_to_ascii, ascii_to_codes, dec_to_binx) where
 
+import Data.List (length, reverse, take, (++))
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Integral(div, rem), Num((*), (+), (-)))
+
 zeroes = '0' : zeroes
 
 -- dec_to_binx converts a decimal to a fixed number of binary digits

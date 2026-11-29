@@ -2,6 +2,12 @@
 
 module Foo where
 
+import Data.Maybe (Maybe)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+
 import Language.Haskell.TH
 import Language.Haskell.TH.Quote
 import Language.Haskell.TH.Syntax

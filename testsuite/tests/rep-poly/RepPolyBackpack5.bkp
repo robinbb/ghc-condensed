@@ -4,6 +4,7 @@
 
 unit number-unknown where
   signature NumberUnknown where
+    import Prelude
     import GHC.Types
     import GHC.Exts
     data Rep (l :: Levity) :: RuntimeRep
@@ -12,6 +13,7 @@ unit number-unknown where
     internal_toInt :: Number Lifted -> Int
     -- representation-polymorphism in return position: no problem
   module SomeNumber where
+    import Prelude
     import GHC.Types
     import NumberUnknown
     someNumber :: proxy l -> Number l
@@ -21,6 +23,7 @@ unit number-unknown where
 
 unit number-int where
   module NumberUnknown where
+    import Prelude
     import GHC.Types
     type Rep = 'BoxedRep
 
@@ -35,6 +38,7 @@ unit number-int where
 unit main where
   dependency number-unknown[NumberUnknown=number-int:NumberUnknown]
   module Main where
+    import Prelude
     import SomeNumber
     import Data.Proxy
     import GHC.Exts

@@ -1,6 +1,8 @@
 {-# LANGUAGE FunctionalDependencies #-}
 module T9971 where
 
+import Prelude (Double, error)
+
 type Vertex v = v Double
 
 class C a b | b->a  where

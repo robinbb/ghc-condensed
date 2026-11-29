@@ -2,6 +2,8 @@
 
 module T14307 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data A = A { field :: Int }
 data B = B { field :: Int }
 

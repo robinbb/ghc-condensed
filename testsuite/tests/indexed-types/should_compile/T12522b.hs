@@ -4,6 +4,10 @@
 
 module T12522b where
 
+import Data.Bool ((&&))
+import Data.Function (($))
+import Prelude (undefined)
+
 import Data.Kind (Type)
 
 newtype I a = I a

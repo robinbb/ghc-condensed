@@ -22,8 +22,8 @@
      []
      (Just
       ((,)
-       { T20452.hs:9:1 }
-       { T20452.hs:8:85 })))
+       { T20452.hs:12:1 }
+       { T20452.hs:11:85 })))
     (EpaCommentsBalanced
      []
      []))
@@ -40,10 +40,139 @@
       []))
     {HsModuleName: T20452}))
   (Nothing)
-  []
   [(L
     (EpAnn
-     (EpaSpan { T20452.hs:4:1-31 })
+     (EpaSpan { T20452.hs:4:1-21 })
+     []
+     (EpaComments
+      []))
+    (ImportDecl
+     (XImportDeclPass
+      (EpAnnImportDecl
+       (EpTok
+        (EpaSpan { T20452.hs:4:1-6 }))
+       (Nothing)
+       (Nothing)
+       (Nothing)
+       (Nothing)
+       (Nothing)
+       ((,,,)
+        (EpTok
+         (EpaSpan { <no location info> }))
+        (EpTok (EpaSpan { T20452.hs:4:17 }))
+        (EpTok (EpaSpan { T20452.hs:4:21 }))
+        []))
+      (NoSourceText)
+      (UserWrittenImport))
+     (L
+      (EpAnn
+       (EpaSpan { T20452.hs:4:8-15 })
+       []
+       (EpaComments
+        []))
+      {HsModuleName: Data.Int})
+     (NoRawPkgQual)
+     (NotBoot)
+     (False)
+     (NotQualified)
+     (Nothing)
+     (Just
+      ((,)
+       (Exactly)
+       [(L
+         (EpAnn
+          (EpaSpan { T20452.hs:4:18-20 })
+          []
+          (EpaComments
+           []))
+         (IEThingAbs
+          (Nothing)
+          (L
+           (EpAnn
+            (EpaSpan { T20452.hs:4:18-20 })
+            []
+            (EpaComments
+             []))
+           (IEName
+            (NoExtField)
+            (L
+             (EpAnn
+              (EpaSpan { T20452.hs:4:18-20 })
+              (NameAnnTrailing
+               [])
+              (EpaComments
+               []))
+             (Unqual
+              {OccName: Int}))))
+          (Nothing)))]))))
+  ,(L
+    (EpAnn
+     (EpaSpan { T20452.hs:5:1-27 })
+     []
+     (EpaComments
+      []))
+    (ImportDecl
+     (XImportDeclPass
+      (EpAnnImportDecl
+       (EpTok
+        (EpaSpan { T20452.hs:5:1-6 }))
+       (Nothing)
+       (Nothing)
+       (Nothing)
+       (Nothing)
+       (Nothing)
+       ((,,,)
+        (EpTok
+         (EpaSpan { <no location info> }))
+        (EpTok (EpaSpan { T20452.hs:5:20 }))
+        (EpTok (EpaSpan { T20452.hs:5:27 }))
+        []))
+      (NoSourceText)
+      (UserWrittenImport))
+     (L
+      (EpAnn
+       (EpaSpan { T20452.hs:5:8-18 })
+       []
+       (EpaComments
+        []))
+      {HsModuleName: Data.String})
+     (NoRawPkgQual)
+     (NotBoot)
+     (False)
+     (NotQualified)
+     (Nothing)
+     (Just
+      ((,)
+       (Exactly)
+       [(L
+         (EpAnn
+          (EpaSpan { T20452.hs:5:21-26 })
+          []
+          (EpaComments
+           []))
+         (IEThingAbs
+          (Nothing)
+          (L
+           (EpAnn
+            (EpaSpan { T20452.hs:5:21-26 })
+            []
+            (EpaComments
+             []))
+           (IEName
+            (NoExtField)
+            (L
+             (EpAnn
+              (EpaSpan { T20452.hs:5:21-26 })
+              (NameAnnTrailing
+               [])
+              (EpaComments
+               []))
+             (Unqual
+              {OccName: String}))))
+          (Nothing)))]))))]
+  [(L
+    (EpAnn
+     (EpaSpan { T20452.hs:7:1-31 })
      []
      (EpaComments
       []))
@@ -54,7 +183,7 @@
       []
       (L
        (EpAnn
-        (EpaSpan { T20452.hs:4:6-11 })
+        (EpaSpan { T20452.hs:7:6-11 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -65,18 +194,18 @@
        (NoExtField)
        [(L
          (EpAnn
-          (EpaSpan { T20452.hs:4:14-21 })
+          (EpaSpan { T20452.hs:7:14-21 })
           []
           (EpaComments
            []))
          (HsTvb
           (AnnTyVarBndr
-           [(EpaSpan { T20452.hs:4:14 })]
-           [(EpaSpan { T20452.hs:4:21 })]
+           [(EpaSpan { T20452.hs:7:14 })]
+           [(EpaSpan { T20452.hs:7:21 })]
            (EpTok
             (EpaSpan { <no location info> }))
            (EpUniTok
-            (EpaSpan { T20452.hs:4:17-18 })
+            (EpaSpan { T20452.hs:7:17-18 })
             (NormalSyntax)))
           (HsBndrRequired
            (NoExtField))
@@ -84,7 +213,7 @@
            (NoExtField)
            (L
             (EpAnn
-             (EpaSpan { T20452.hs:4:15 })
+             (EpaSpan { T20452.hs:7:15 })
              (NameAnnTrailing
               [])
              (EpaComments
@@ -95,7 +224,7 @@
            (NoExtField)
            (L
             (EpAnn
-             (EpaSpan { T20452.hs:4:20 })
+             (EpaSpan { T20452.hs:7:20 })
              []
              (EpaComments
               []))
@@ -105,7 +234,7 @@
              (NotPromoted)
              (L
               (EpAnn
-               (EpaSpan { T20452.hs:4:20 })
+               (EpaSpan { T20452.hs:7:20 })
                (NameAnnTrailing
                 [])
                (EpaComments
@@ -122,7 +251,7 @@
         (EpTok
          (EpaSpan { <no location info> }))
         (EpTok
-         (EpaSpan { T20452.hs:4:1-4 }))
+         (EpaSpan { T20452.hs:7:1-4 }))
         (EpTok (EpaSpan { <no location info> }))
         (EpUniTok
          (EpaSpan { <no location info> })
@@ -132,14 +261,14 @@
         (EpTok (EpaSpan { <no location info> }))
         (EpTok (EpaSpan { <no location info> }))
         (EpTok
-         (EpaSpan { T20452.hs:4:24 })))
+         (EpaSpan { T20452.hs:7:24 })))
        (Nothing)
        (Nothing)
        (DataTypeCons
         (False)
         [(L
           (EpAnn
-           (EpaSpan { T20452.hs:4:26-31 })
+           (EpaSpan { T20452.hs:7:26-31 })
            []
            (EpaComments
             []))
@@ -154,7 +283,7 @@
            []
            (L
             (EpAnn
-             (EpaSpan { T20452.hs:4:26-31 })
+             (EpaSpan { T20452.hs:7:26-31 })
              (NameAnnTrailing
               [])
              (EpaComments
@@ -171,7 +300,7 @@
        []))))
   ,(L
     (EpAnn
-     (EpaSpan { T20452.hs:5:1-31 })
+     (EpaSpan { T20452.hs:8:1-31 })
      []
      (EpaComments
       []))
@@ -182,7 +311,7 @@
       []
       (L
        (EpAnn
-        (EpaSpan { T20452.hs:5:6-11 })
+        (EpaSpan { T20452.hs:8:6-11 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -193,20 +322,20 @@
        (NoExtField)
        [(L
          (EpAnn
-          (EpaSpan { T20452.hs:5:13-22 })
+          (EpaSpan { T20452.hs:8:13-22 })
           []
           (EpaComments
            []))
          (HsTvb
           (AnnTyVarBndr
-           [(EpaSpan { T20452.hs:5:13 })
-           ,(EpaSpan { T20452.hs:5:14 })]
-           [(EpaSpan { T20452.hs:5:21 })
-           ,(EpaSpan { T20452.hs:5:22 })]
+           [(EpaSpan { T20452.hs:8:13 })
+           ,(EpaSpan { T20452.hs:8:14 })]
+           [(EpaSpan { T20452.hs:8:21 })
+           ,(EpaSpan { T20452.hs:8:22 })]
            (EpTok
             (EpaSpan { <no location info> }))
            (EpUniTok
-            (EpaSpan { T20452.hs:5:17-18 })
+            (EpaSpan { T20452.hs:8:17-18 })
             (NormalSyntax)))
           (HsBndrRequired
            (NoExtField))
@@ -214,7 +343,7 @@
            (NoExtField)
            (L
             (EpAnn
-             (EpaSpan { T20452.hs:5:15 })
+             (EpaSpan { T20452.hs:8:15 })
              (NameAnnTrailing
               [])
              (EpaComments
@@ -225,7 +354,7 @@
            (NoExtField)
            (L
             (EpAnn
-             (EpaSpan { T20452.hs:5:20 })
+             (EpaSpan { T20452.hs:8:20 })
              []
              (EpaComments
               []))
@@ -235,7 +364,7 @@
              (NotPromoted)
              (L
               (EpAnn
-               (EpaSpan { T20452.hs:5:20 })
+               (EpaSpan { T20452.hs:8:20 })
                (NameAnnTrailing
                 [])
                (EpaComments
@@ -252,7 +381,7 @@
         (EpTok
          (EpaSpan { <no location info> }))
         (EpTok
-         (EpaSpan { T20452.hs:5:1-4 }))
+         (EpaSpan { T20452.hs:8:1-4 }))
         (EpTok (EpaSpan { <no location info> }))
         (EpUniTok
          (EpaSpan { <no location info> })
@@ -262,14 +391,14 @@
         (EpTok (EpaSpan { <no location info> }))
         (EpTok (EpaSpan { <no location info> }))
         (EpTok
-         (EpaSpan { T20452.hs:5:24 })))
+         (EpaSpan { T20452.hs:8:24 })))
        (Nothing)
        (Nothing)
        (DataTypeCons
         (False)
         [(L
           (EpAnn
-           (EpaSpan { T20452.hs:5:26-31 })
+           (EpaSpan { T20452.hs:8:26-31 })
            []
            (EpaComments
             []))
@@ -284,7 +413,7 @@
            []
            (L
             (EpAnn
-             (EpaSpan { T20452.hs:5:26-31 })
+             (EpaSpan { T20452.hs:8:26-31 })
              (NameAnnTrailing
               [])
              (EpaComments
@@ -301,7 +430,7 @@
        []))))
   ,(L
     (EpAnn
-     (EpaSpan { T20452.hs:7:1-85 })
+     (EpaSpan { T20452.hs:10:1-85 })
      []
      (EpaComments
       []))
@@ -311,24 +440,24 @@
       ((,)
        (AnnClassDecl
         (EpTok
-         (EpaSpan { T20452.hs:7:1-5 }))
+         (EpaSpan { T20452.hs:10:1-5 }))
         []
         []
         (EpTok
          (EpaSpan { <no location info> }))
         (EpTok
-         (EpaSpan { T20452.hs:7:78-82 }))
-        (EpTok (EpaSpan { T20452.hs:7:84 }))
-        (EpTok (EpaSpan { T20452.hs:7:85 }))
+         (EpaSpan { T20452.hs:10:78-82 }))
+        (EpTok (EpaSpan { T20452.hs:10:84 }))
+        (EpTok (EpaSpan { T20452.hs:10:85 }))
         [])
        (EpExplicitBraces
-        (EpTok (EpaSpan { T20452.hs:7:84 }))
-        (EpTok (EpaSpan { T20452.hs:7:85 }))))
+        (EpTok (EpaSpan { T20452.hs:10:84 }))
+        (EpTok (EpaSpan { T20452.hs:10:85 }))))
       []
       (Nothing)
       (L
        (EpAnn
-        (EpaSpan { T20452.hs:7:7-12 })
+        (EpaSpan { T20452.hs:10:7-12 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -339,18 +468,18 @@
        (NoExtField)
        [(L
          (EpAnn
-          (EpaSpan { T20452.hs:7:15-26 })
+          (EpaSpan { T20452.hs:10:15-26 })
           []
           (EpaComments
            []))
          (HsTvb
           (AnnTyVarBndr
-           [(EpaSpan { T20452.hs:7:15 })]
-           [(EpaSpan { T20452.hs:7:26 })]
+           [(EpaSpan { T20452.hs:10:15 })]
+           [(EpaSpan { T20452.hs:10:26 })]
            (EpTok
             (EpaSpan { <no location info> }))
            (EpUniTok
-            (EpaSpan { T20452.hs:7:20-21 })
+            (EpaSpan { T20452.hs:10:20-21 })
             (NormalSyntax)))
           (HsBndrRequired
            (NoExtField))
@@ -358,7 +487,7 @@
            (NoExtField)
            (L
             (EpAnn
-             (EpaSpan { T20452.hs:7:16-18 })
+             (EpaSpan { T20452.hs:10:16-18 })
              (NameAnnTrailing
               [])
              (EpaComments
@@ -369,7 +498,7 @@
            (NoExtField)
            (L
             (EpAnn
-             (EpaSpan { T20452.hs:7:23-25 })
+             (EpaSpan { T20452.hs:10:23-25 })
              []
              (EpaComments
               []))
@@ -379,7 +508,7 @@
              (NotPromoted)
              (L
               (EpAnn
-               (EpaSpan { T20452.hs:7:23-25 })
+               (EpaSpan { T20452.hs:10:23-25 })
                (NameAnnTrailing
                 [])
                (EpaComments
@@ -388,18 +517,18 @@
                {OccName: Int})))))))
        ,(L
          (EpAnn
-          (EpaSpan { T20452.hs:7:30-45 })
+          (EpaSpan { T20452.hs:10:30-45 })
           []
           (EpaComments
            []))
          (HsTvb
           (AnnTyVarBndr
-           [(EpaSpan { T20452.hs:7:30 })]
-           [(EpaSpan { T20452.hs:7:45 })]
+           [(EpaSpan { T20452.hs:10:30 })]
+           [(EpaSpan { T20452.hs:10:45 })]
            (EpTok
             (EpaSpan { <no location info> }))
            (EpUniTok
-            (EpaSpan { T20452.hs:7:36-37 })
+            (EpaSpan { T20452.hs:10:36-37 })
             (NormalSyntax)))
           (HsBndrRequired
            (NoExtField))
@@ -407,7 +536,7 @@
            (NoExtField)
            (L
             (EpAnn
-             (EpaSpan { T20452.hs:7:31-34 })
+             (EpaSpan { T20452.hs:10:31-34 })
              (NameAnnTrailing
               [])
              (EpaComments
@@ -418,7 +547,7 @@
            (NoExtField)
            (L
             (EpAnn
-             (EpaSpan { T20452.hs:7:39-44 })
+             (EpaSpan { T20452.hs:10:39-44 })
              []
              (EpaComments
               []))
@@ -428,7 +557,7 @@
              (NotPromoted)
              (L
               (EpAnn
-               (EpaSpan { T20452.hs:7:39-44 })
+               (EpaSpan { T20452.hs:10:39-44 })
                (NameAnnTrailing
                 [])
                (EpaComments
@@ -437,18 +566,18 @@
                {OccName: String})))))))
        ,(L
          (EpAnn
-          (EpaSpan { T20452.hs:7:49-75 })
+          (EpaSpan { T20452.hs:10:49-75 })
           []
           (EpaComments
            []))
          (HsTvb
           (AnnTyVarBndr
-           [(EpaSpan { T20452.hs:7:49 })]
-           [(EpaSpan { T20452.hs:7:75 })]
+           [(EpaSpan { T20452.hs:10:49 })]
+           [(EpaSpan { T20452.hs:10:75 })]
            (EpTok
             (EpaSpan { <no location info> }))
            (EpUniTok
-            (EpaSpan { T20452.hs:7:54-55 })
+            (EpaSpan { T20452.hs:10:54-55 })
             (NormalSyntax)))
           (HsBndrRequired
            (NoExtField))
@@ -456,7 +585,7 @@
            (NoExtField)
            (L
             (EpAnn
-             (EpaSpan { T20452.hs:7:50-52 })
+             (EpaSpan { T20452.hs:10:50-52 })
              (NameAnnTrailing
               [])
              (EpaComments
@@ -467,33 +596,33 @@
            (NoExtField)
            (L
             (EpAnn
-             (EpaSpan { T20452.hs:7:57-74 })
+             (EpaSpan { T20452.hs:10:57-74 })
              []
              (EpaComments
               []))
             (HsListTy
              ((,)
               (EpTok
-               (EpaSpan { T20452.hs:7:57 }))
+               (EpaSpan { T20452.hs:10:57 }))
               (EpTok
-               (EpaSpan { T20452.hs:7:74 })))
+               (EpaSpan { T20452.hs:10:74 })))
              (L
               (EpAnn
-               (EpaSpan { T20452.hs:7:58-73 })
+               (EpaSpan { T20452.hs:10:58-73 })
                []
                (EpaComments
                 []))
               (HsTupleTy
                (AnnParens
-                (EpTok (EpaSpan { T20452.hs:7:58 }))
-                (EpTok (EpaSpan { T20452.hs:7:73 })))
+                (EpTok (EpaSpan { T20452.hs:10:58 }))
+                (EpTok (EpaSpan { T20452.hs:10:73 })))
                (HsBoxedOrConstraintTuple)
                [(L
                  (EpAnn
-                  (EpaSpan { T20452.hs:7:59-64 })
+                  (EpaSpan { T20452.hs:10:59-64 })
                   [(AddCommaAnn
                     (EpTok
-                     (EpaSpan { T20452.hs:7:65 })))]
+                     (EpaSpan { T20452.hs:10:65 })))]
                   (EpaComments
                    []))
                  (HsTyVar
@@ -502,7 +631,7 @@
                   (NotPromoted)
                   (L
                    (EpAnn
-                    (EpaSpan { T20452.hs:7:59-64 })
+                    (EpaSpan { T20452.hs:10:59-64 })
                     (NameAnnTrailing
                      [])
                     (EpaComments
@@ -511,7 +640,7 @@
                     {OccName: String}))))
                ,(L
                  (EpAnn
-                  (EpaSpan { T20452.hs:7:67-72 })
+                  (EpaSpan { T20452.hs:10:67-72 })
                   []
                   (EpaComments
                    []))
@@ -521,7 +650,7 @@
                   (NotPromoted)
                   (L
                    (EpAnn
-                    (EpaSpan { T20452.hs:7:67-72 })
+                    (EpaSpan { T20452.hs:10:67-72 })
                     (NameAnnTrailing
                      [])
                     (EpaComments
@@ -533,7 +662,7 @@
       [])))
   ,(L
     (EpAnn
-     (EpaSpan { T20452.hs:8:1-85 })
+     (EpaSpan { T20452.hs:11:1-85 })
      []
      (EpaComments
       []))
@@ -543,24 +672,24 @@
       ((,)
        (AnnClassDecl
         (EpTok
-         (EpaSpan { T20452.hs:8:1-5 }))
+         (EpaSpan { T20452.hs:11:1-5 }))
         []
         []
         (EpTok
          (EpaSpan { <no location info> }))
         (EpTok
-         (EpaSpan { T20452.hs:8:78-82 }))
-        (EpTok (EpaSpan { T20452.hs:8:84 }))
-        (EpTok (EpaSpan { T20452.hs:8:85 }))
+         (EpaSpan { T20452.hs:11:78-82 }))
+        (EpTok (EpaSpan { T20452.hs:11:84 }))
+        (EpTok (EpaSpan { T20452.hs:11:85 }))
         [])
        (EpExplicitBraces
-        (EpTok (EpaSpan { T20452.hs:8:84 }))
-        (EpTok (EpaSpan { T20452.hs:8:85 }))))
+        (EpTok (EpaSpan { T20452.hs:11:84 }))
+        (EpTok (EpaSpan { T20452.hs:11:85 }))))
       []
       (Nothing)
       (L
        (EpAnn
-        (EpaSpan { T20452.hs:8:7-12 })
+        (EpaSpan { T20452.hs:11:7-12 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -571,20 +700,20 @@
        (NoExtField)
        [(L
          (EpAnn
-          (EpaSpan { T20452.hs:8:14-27 })
+          (EpaSpan { T20452.hs:11:14-27 })
           []
           (EpaComments
            []))
          (HsTvb
           (AnnTyVarBndr
-           [(EpaSpan { T20452.hs:8:14 })
-           ,(EpaSpan { T20452.hs:8:15 })]
-           [(EpaSpan { T20452.hs:8:26 })
-           ,(EpaSpan { T20452.hs:8:27 })]
+           [(EpaSpan { T20452.hs:11:14 })
+           ,(EpaSpan { T20452.hs:11:15 })]
+           [(EpaSpan { T20452.hs:11:26 })
+           ,(EpaSpan { T20452.hs:11:27 })]
            (EpTok
             (EpaSpan { <no location info> }))
            (EpUniTok
-            (EpaSpan { T20452.hs:8:20-21 })
+            (EpaSpan { T20452.hs:11:20-21 })
             (NormalSyntax)))
           (HsBndrRequired
            (NoExtField))
@@ -592,7 +721,7 @@
            (NoExtField)
            (L
             (EpAnn
-             (EpaSpan { T20452.hs:8:16-18 })
+             (EpaSpan { T20452.hs:11:16-18 })
              (NameAnnTrailing
               [])
              (EpaComments
@@ -603,7 +732,7 @@
            (NoExtField)
            (L
             (EpAnn
-             (EpaSpan { T20452.hs:8:23-25 })
+             (EpaSpan { T20452.hs:11:23-25 })
              []
              (EpaComments
               []))
@@ -613,7 +742,7 @@
              (NotPromoted)
              (L
               (EpAnn
-               (EpaSpan { T20452.hs:8:23-25 })
+               (EpaSpan { T20452.hs:11:23-25 })
                (NameAnnTrailing
                 [])
                (EpaComments
@@ -622,20 +751,20 @@
                {OccName: Int})))))))
        ,(L
          (EpAnn
-          (EpaSpan { T20452.hs:8:29-46 })
+          (EpaSpan { T20452.hs:11:29-46 })
           []
           (EpaComments
            []))
          (HsTvb
           (AnnTyVarBndr
-           [(EpaSpan { T20452.hs:8:29 })
-           ,(EpaSpan { T20452.hs:8:30 })]
-           [(EpaSpan { T20452.hs:8:45 })
-           ,(EpaSpan { T20452.hs:8:46 })]
+           [(EpaSpan { T20452.hs:11:29 })
+           ,(EpaSpan { T20452.hs:11:30 })]
+           [(EpaSpan { T20452.hs:11:45 })
+           ,(EpaSpan { T20452.hs:11:46 })]
            (EpTok
             (EpaSpan { <no location info> }))
            (EpUniTok
-            (EpaSpan { T20452.hs:8:36-37 })
+            (EpaSpan { T20452.hs:11:36-37 })
             (NormalSyntax)))
           (HsBndrRequired
            (NoExtField))
@@ -643,7 +772,7 @@
            (NoExtField)
            (L
             (EpAnn
-             (EpaSpan { T20452.hs:8:31-34 })
+             (EpaSpan { T20452.hs:11:31-34 })
              (NameAnnTrailing
               [])
              (EpaComments
@@ -654,7 +783,7 @@
            (NoExtField)
            (L
             (EpAnn
-             (EpaSpan { T20452.hs:8:39-44 })
+             (EpaSpan { T20452.hs:11:39-44 })
              []
              (EpaComments
               []))
@@ -664,7 +793,7 @@
              (NotPromoted)
              (L
               (EpAnn
-               (EpaSpan { T20452.hs:8:39-44 })
+               (EpaSpan { T20452.hs:11:39-44 })
                (NameAnnTrailing
                 [])
                (EpaComments
@@ -673,20 +802,20 @@
                {OccName: String})))))))
        ,(L
          (EpAnn
-          (EpaSpan { T20452.hs:8:48-76 })
+          (EpaSpan { T20452.hs:11:48-76 })
           []
           (EpaComments
            []))
          (HsTvb
           (AnnTyVarBndr
-           [(EpaSpan { T20452.hs:8:48 })
-           ,(EpaSpan { T20452.hs:8:49 })]
-           [(EpaSpan { T20452.hs:8:75 })
-           ,(EpaSpan { T20452.hs:8:76 })]
+           [(EpaSpan { T20452.hs:11:48 })
+           ,(EpaSpan { T20452.hs:11:49 })]
+           [(EpaSpan { T20452.hs:11:75 })
+           ,(EpaSpan { T20452.hs:11:76 })]
            (EpTok
             (EpaSpan { <no location info> }))
            (EpUniTok
-            (EpaSpan { T20452.hs:8:54-55 })
+            (EpaSpan { T20452.hs:11:54-55 })
             (NormalSyntax)))
           (HsBndrRequired
            (NoExtField))
@@ -694,7 +823,7 @@
            (NoExtField)
            (L
             (EpAnn
-             (EpaSpan { T20452.hs:8:50-52 })
+             (EpaSpan { T20452.hs:11:50-52 })
              (NameAnnTrailing
               [])
              (EpaComments
@@ -705,33 +834,33 @@
            (NoExtField)
            (L
             (EpAnn
-             (EpaSpan { T20452.hs:8:57-74 })
+             (EpaSpan { T20452.hs:11:57-74 })
              []
              (EpaComments
               []))
             (HsListTy
              ((,)
               (EpTok
-               (EpaSpan { T20452.hs:8:57 }))
+               (EpaSpan { T20452.hs:11:57 }))
               (EpTok
-               (EpaSpan { T20452.hs:8:74 })))
+               (EpaSpan { T20452.hs:11:74 })))
              (L
               (EpAnn
-               (EpaSpan { T20452.hs:8:58-73 })
+               (EpaSpan { T20452.hs:11:58-73 })
                []
                (EpaComments
                 []))
               (HsTupleTy
                (AnnParens
-                (EpTok (EpaSpan { T20452.hs:8:58 }))
-                (EpTok (EpaSpan { T20452.hs:8:73 })))
+                (EpTok (EpaSpan { T20452.hs:11:58 }))
+                (EpTok (EpaSpan { T20452.hs:11:73 })))
                (HsBoxedOrConstraintTuple)
                [(L
                  (EpAnn
-                  (EpaSpan { T20452.hs:8:59-64 })
+                  (EpaSpan { T20452.hs:11:59-64 })
                   [(AddCommaAnn
                     (EpTok
-                     (EpaSpan { T20452.hs:8:65 })))]
+                     (EpaSpan { T20452.hs:11:65 })))]
                   (EpaComments
                    []))
                  (HsTyVar
@@ -740,7 +869,7 @@
                   (NotPromoted)
                   (L
                    (EpAnn
-                    (EpaSpan { T20452.hs:8:59-64 })
+                    (EpaSpan { T20452.hs:11:59-64 })
                     (NameAnnTrailing
                      [])
                     (EpaComments
@@ -749,7 +878,7 @@
                     {OccName: String}))))
                ,(L
                  (EpAnn
-                  (EpaSpan { T20452.hs:8:67-72 })
+                  (EpaSpan { T20452.hs:11:67-72 })
                   []
                   (EpaComments
                    []))
@@ -759,7 +888,7 @@
                   (NotPromoted)
                   (L
                    (EpAnn
-                    (EpaSpan { T20452.hs:8:67-72 })
+                    (EpaSpan { T20452.hs:11:67-72 })
                     (NameAnnTrailing
                      [])
                     (EpaComments

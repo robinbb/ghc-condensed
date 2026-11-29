@@ -1,5 +1,7 @@
 {-# LANGUAGE BangPatterns #-}
 
+import System.IO (print)
+import Prelude (undefined)
 h :: ()
 h | !_ <- undefined = ()
 {-# NOINLINE h #-}

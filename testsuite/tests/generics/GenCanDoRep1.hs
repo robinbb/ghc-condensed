@@ -3,6 +3,10 @@
 
 module CanDoRep1 where
 
+import Data.Either (Either)
+import Data.Int (Int)
+import Text.Show (Show)
+
 import GHC.Generics (Generic, Generic1)
 
 

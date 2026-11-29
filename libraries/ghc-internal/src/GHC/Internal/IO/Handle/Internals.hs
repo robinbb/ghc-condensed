@@ -1,6 +1,5 @@
 {-# LANGUAGE Trustworthy #-}
-{-# LANGUAGE NoImplicitPrelude
-           , RecordWildCards
+{-# LANGUAGE RecordWildCards
            , BangPatterns
   #-}
 {-# OPTIONS_GHC -Wno-unused-matches #-}

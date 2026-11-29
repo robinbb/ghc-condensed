@@ -6,6 +6,9 @@
 
 module Overlap15 where
 
+import Data.Bool (Bool(False))
+import Data.Int (Int)
+
 import Data.Proxy
 
 type family F a b c where

@@ -3,6 +3,9 @@
 
 module T6015 where
 
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(True))
+
 data Proxy a = Proxy
 
 class Value a t | a -> t where value :: Proxy a -> t

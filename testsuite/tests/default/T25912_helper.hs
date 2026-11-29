@@ -2,6 +2,9 @@
 
 module T25912_helper ( default C, C(c), default B, b ) where
 
+import Data.Int (Int)
+import Data.String (String)
+
 class C a where
   c :: a
 instance C Int where

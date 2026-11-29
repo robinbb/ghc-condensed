@@ -1,6 +1,10 @@
 {-# LANGUAGE MonoLocalBinds #-}
 module Main where
 
+import Data.Function (const, (.))
+import Data.Int (Int)
+import System.IO (IO, print)
+
 import T17151a
 
 main :: IO ()

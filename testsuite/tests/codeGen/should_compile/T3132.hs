@@ -1,5 +1,8 @@
 module Spring where
 
+import Data.Int (Int)
+import Prelude (Double, Num((+)))
+
 import Data.Array.Unboxed
 
 step :: UArray Int Double -> [Double]

@@ -1,4 +1,7 @@
 
+import Data.List (elem)
+import Data.Bool (not)
+import Control.Monad (Monad(return))
 import Control.Exception
 import Data.List (isPrefixOf, isSuffixOf)
 import System.FilePath

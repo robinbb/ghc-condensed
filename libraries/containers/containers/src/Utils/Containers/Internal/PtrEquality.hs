@@ -8,6 +8,8 @@
 -- | Really unsafe pointer equality
 module Utils.Containers.Internal.PtrEquality (ptrEq) where
 
+import Data.Bool (Bool)
+
 #ifdef __GLASGOW_HASKELL__
 import GHC.Exts ( isTrue#, reallyUnsafePtrEquality# )
 #endif

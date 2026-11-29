@@ -1,5 +1,15 @@
 module Solution (solve) where
 
+import Data.List (foldr, length, null, repeat, take, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool ((&&))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, (>)), Ordering(EQ, GT, LT))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Num((*), (+), (-)))
+
 import Board
 import Move
 import Data.List (sortBy)

@@ -1,13 +1,16 @@
 {-# LANGUAGE Haskell2010 #-}
 unit p where
     signature H where
+        import Prelude
         data T a
     module M where
+        import Prelude
         import H
         instance Functor T
 
 unit q where
     module H where
+        import Prelude
         -- No good!
         type T a = a
 

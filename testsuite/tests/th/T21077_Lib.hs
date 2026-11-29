@@ -1,6 +1,9 @@
 {-# LANGUAGE TemplateHaskellQuotes #-}
 module T21077_Lib where
 
+import Data.Function (const, ($))
+import Prelude (undefined)
+
 import Language.Haskell.TH.Quote
 import Language.Haskell.TH.Syntax
 import System.IO

@@ -1,6 +1,10 @@
 {-# LANGUAGE GADTs #-}
 module Mid where
 
+import Data.List (length)
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 import {-# SOURCE #-} Callee
 
 data Dict c where

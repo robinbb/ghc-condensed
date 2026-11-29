@@ -3,6 +3,9 @@
 
 module T14339_Unsat where
 
+import Data.Int (Int)
+import Prelude (undefined)
+
 import GHC.TypeError
 
 newtype Foo = Foo Int

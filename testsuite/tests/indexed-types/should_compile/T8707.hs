@@ -2,6 +2,8 @@
 
 module T8707 where
 
+import Data.Bool (Bool(False))
+
 import Data.Kind
 
 data family SingDF (a :: (k, k2 -> Type))

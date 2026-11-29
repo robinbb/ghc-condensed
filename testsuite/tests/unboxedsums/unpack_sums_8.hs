@@ -3,6 +3,12 @@
 
 module Main where
 
+import Data.Char (Char)
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (print)
+import Prelude (undefined)
+
 data Void
 data WithVoid = LV Void | RV
 data EnumT = L | R

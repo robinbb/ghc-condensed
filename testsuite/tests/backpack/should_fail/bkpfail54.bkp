@@ -6,6 +6,7 @@
 
 unit p where
   module M where
+    import Prelude
     import Data.Kind ( Type, Constraint )
 
     type C :: Type -> Constraint
@@ -15,10 +16,12 @@ unit p where
 unit q where
   dependency p
   signature H where
+    import Prelude
     data T1
     data T2
     data T3
   module N where
+    import Prelude
     import M ( C(F) )
     import H ( T1, T2, T3 )
 
@@ -32,6 +35,7 @@ unit q where
 unit r where
   dependency p
   module H where
+    import Prelude
 
     class C2 a where {}
     data S = MkS

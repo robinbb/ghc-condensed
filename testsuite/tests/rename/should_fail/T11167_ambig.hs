@@ -1,5 +1,7 @@
 module T11167_ambig where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data SomeException
 
 newtype ContT r m a = ContT {runContT :: (a -> m r) -> m r}

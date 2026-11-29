@@ -1,6 +1,9 @@
 {-# LANGUAGE TypeFamilies #-}
 module T11401 where
 
+import System.IO (IO)
+import Prelude (undefined, type (~))
+
 import Data.Kind (Type)
 
 newtype Value a = Value a

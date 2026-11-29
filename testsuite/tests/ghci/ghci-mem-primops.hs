@@ -4,6 +4,9 @@
 
 module Main where
 
+import Data.Function (flip, ($), (.))
+import System.IO (putStrLn)
+
 -- Test memory primops interpreted in interpreter, extend if you add more.
 import GHC.Word
 import GHC.PrimOps

@@ -1,6 +1,13 @@
 {-# OPTIONS_GHC -O2 -fforce-recomp #-}
 module T18086 where
 
+import Data.List (null, (++))
+import Data.Function (($))
+import Control.Monad ((=<<))
+import Data.String (String)
+import System.IO (IO, putStrLn)
+import Prelude (error)
+
 import GHC.Stack
 import GHC.Utils.Panic.Plain
 import Control.Exception

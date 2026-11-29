@@ -26,6 +26,13 @@ module System.Posix.Error (
         throwErrnoPathIfMinus1Retry_
   ) where
 
+import Data.Bool (Bool)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import System.IO (FilePath, IO)
+import Prelude (Num)
+
 import Foreign hiding (void)
 import Foreign.C
 import Control.Monad

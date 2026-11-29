@@ -1,6 +1,8 @@
 unit p where
     signature B where
+        import Prelude
         data T
     signature A(module A, T) where
+        import Prelude
         import B(T)
 

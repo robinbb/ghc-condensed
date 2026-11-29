@@ -1,5 +1,7 @@
 module B (f, g, h) where
 
+import Prelude (Integral(div), Num((+)))
+
 import A
  
 g x = f x + 1

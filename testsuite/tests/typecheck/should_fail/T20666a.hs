@@ -3,6 +3,8 @@
 
 module T20666a where
 
+import Data.Eq (Eq)
+
 type family F a
 
 class Eq (F a) => D a

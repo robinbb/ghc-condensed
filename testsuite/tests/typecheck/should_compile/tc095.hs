@@ -26,6 +26,13 @@ then makes ghc produce a similar message:
 
 module ShouldSucceed where
 
+import Data.List (drop, map)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (print)
+import Prelude (error)
+
 data HappyAbsSyn t1 t2 t3
         = HappyTerminal Token
         | HappyErrorToken Int

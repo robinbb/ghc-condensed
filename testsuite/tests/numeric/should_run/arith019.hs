@@ -2,6 +2,8 @@
 -- (trac #867).
 -- It thought it could represent 3049800625 * 3049800625 in an I#.
 
+import System.IO (IO, print)
+import Prelude (Integer, Num((*)))
 i :: Integer
 i = 3049800625
 

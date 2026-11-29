@@ -2,6 +2,10 @@
 {-# LANGUAGE UndecidableInstances #-}
 module T14172a where
 
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Prelude (type (~))
+
 import Data.Kind
 import Data.Coerce
 import Data.Functor.Compose

@@ -1,10 +1,10 @@
 "Stopped in <exception thrown>, <unknown>
 _exception :: e = GHC.Internal.Exception.Type.SomeException
                     (GHC.Internal.Exception.ErrorCall _)
-Logged breakpoint at QSort.hs:6:32-34
+Logged breakpoint at QSort.hs:8:32-34
 _result :: Char -> Bool
 a :: Char
-Logged breakpoint at QSort.hs:6:24-38
+Logged breakpoint at QSort.hs:8:24-38
 _result :: [Char]
 a :: Char
 as :: [Char]

@@ -1,4 +1,5 @@
 {-# LANGUAGE TemplateHaskell #-}
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Exception
 import Language.Haskell.TH
 

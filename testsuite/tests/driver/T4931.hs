@@ -1,5 +1,6 @@
 {-# LANGUAGE CPP #-}
 {-# OPTIONS_GHC -DFOO="bar baz" #-}
+import System.IO (print)
 main = print FOO
 
 -- Test that GHC can compile option pragmas containing spaces.

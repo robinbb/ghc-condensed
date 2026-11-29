@@ -16,22 +16,24 @@ module Strip
   # The extensions this compiler has removed. Their behaviour is fixed
   # (always on, or always off for CUSKs, StarIsType, DeepSubsumption,
   # NPlusKPatterns, NondecreasingIndentation, RecursiveDo, ApplicativeDo,
-  # QualifiedDo, NumDecimals, QualifiedStrings and Arrows), so dropping the
-  # name changes nothing the compiler could still do for the package.
+  # QualifiedDo, NumDecimals, QualifiedStrings, Arrows and ImplicitPrelude),
+  # so dropping the name changes nothing the compiler could still do for the
+  # package.
   REMOVED = %w[
     AlternativeLayoutRule AlternativeLayoutRuleTransitional ApplicativeDo
     Arrows AutoDeriveTypeable BinaryLiterals ConstrainedClassMethods CUSKs
     DataKinds DatatypeContexts DeepSubsumption DeriveDataTypeable
     DisambiguateRecordFields DoRec DuplicateRecordFields ExplicitForAll
     ExplicitLevelImports ExplicitNamespaces FlexibleContexts
-    FlexibleInstances HexFloatLiterals ImplicitStagePersistence
-    IncoherentInstances InstanceSigs KindSignatures LambdaCase ListTuplePuns
-    MonomorphismRestriction MultilineStrings MultiParamTypeClasses
-    NondecreasingIndentation NPlusKPatterns NullaryTypeClasses NumDecimals
-    NumericUnderscores OverlappingInstances ParallelArrays ParallelListComp
-    PatternSignatures PolyKinds QualifiedDo QualifiedStrings RankNTypes
-    RecursiveDo RelaxedPolyRec ScopedTypeVariables StandaloneKindSignatures
-    StarIsType TraditionalRecordSyntax TypeInType TypeSynonymInstances
+    FlexibleInstances HexFloatLiterals ImplicitPrelude
+    ImplicitStagePersistence IncoherentInstances InstanceSigs KindSignatures
+    LambdaCase ListTuplePuns MonomorphismRestriction MultilineStrings
+    MultiParamTypeClasses NondecreasingIndentation NPlusKPatterns
+    NullaryTypeClasses NumDecimals NumericUnderscores OverlappingInstances
+    ParallelArrays ParallelListComp PatternSignatures PolyKinds QualifiedDo
+    QualifiedStrings RankNTypes RecursiveDo RelaxedPolyRec
+    ScopedTypeVariables StandaloneKindSignatures StarIsType
+    TraditionalRecordSyntax TypeInType TypeSynonymInstances
   ].freeze
 
   # Deprecated aliases this compiler has removed, with the name it still

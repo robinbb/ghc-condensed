@@ -6,6 +6,11 @@
 
 module Main where
 
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Ord (Ord((<=), (>), (>=)))
+import System.IO (print)
+
 import Control.Monad
 import Data.Kind
 import GHC.Exts

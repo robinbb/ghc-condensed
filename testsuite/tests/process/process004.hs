@@ -1,5 +1,10 @@
 module Main where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Text.Show (Show(show))
+import System.IO (IO, print, putStrLn)
+
 import System.IO.Error
 import System.Process
 

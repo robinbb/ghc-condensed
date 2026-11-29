@@ -3,6 +3,10 @@
 -- !!! tests fixity reading and printing
 module ShouldCompile where
 
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Prelude (Double, Float)
+
 infixl 1 `f`
 infixr 2 \\\
 infix  3 :==>

@@ -2,6 +2,8 @@
 
 module Main where
 
+import System.IO (print)
+
 import GHC.Generics
 
 data    X = X   deriving Generic

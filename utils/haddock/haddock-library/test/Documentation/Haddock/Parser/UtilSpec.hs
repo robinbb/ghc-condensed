@@ -2,6 +2,12 @@
 
 module Documentation.Haddock.Parser.UtilSpec (main, spec) where
 
+import Data.Either (Either(Right))
+import Data.Tuple (snd)
+import Data.Function (($))
+import Data.Functor ((<$>))
+import System.IO (IO)
+
 import Data.Either (isLeft)
 import Test.Hspec
 

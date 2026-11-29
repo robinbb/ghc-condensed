@@ -4,6 +4,8 @@
 
 module ShouldFail where
 
+import System.IO (putStrLn)
+
 import GHC.Base
 import GHC.Exts
 

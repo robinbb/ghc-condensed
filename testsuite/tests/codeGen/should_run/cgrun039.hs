@@ -4,6 +4,8 @@
 
 module Main where
 
+import System.IO (print)
+
 class Poly a where
    poly :: a -> b -> b
 

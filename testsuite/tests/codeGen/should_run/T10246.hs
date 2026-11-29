@@ -1,3 +1,8 @@
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (read)
+import System.IO (print)
 f1 :: Int -> String
 f1 n = case n of
   0 -> "bar"

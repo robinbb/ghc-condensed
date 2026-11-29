@@ -2,6 +2,14 @@ module Vtslib( Option(..) , Sum(..) , vforall , exists , assoc ,
 		haskey , uncurry , curry , for , map' , module Core_datatype )
 	      where
 
+import Data.List (and, map, or)
+import Data.Tuple (curry, uncurry)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (Num((+), (-)))
+
 import Core_datatype
 
 data Option a = NONE | SOME a

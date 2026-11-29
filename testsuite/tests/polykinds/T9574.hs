@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies, GADTs #-}
 module T9574 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind (Type)
 
 data KProxy (t :: Type) = KProxy

@@ -1,5 +1,8 @@
 {-# LANGUAGE TypeOperators, TypeFamilies #-}
 module Main(main) where
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+import System.IO (IO, print)
 import GHC.TypeLits
 import Data.Proxy
 

@@ -1,5 +1,9 @@
 module Main where
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+
 import Control.Concurrent
 
 -- example from

@@ -2,6 +2,8 @@
 
 module Foo ( A(foo) ) where
 
+import Data.Int (Int)
+
 data A a = A a
 
 pattern P :: Int -> A Int

@@ -4,6 +4,8 @@
 
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data S = S { x::Int, y:: !Int }
 data T = T Int !Int
 data U = U Int  Int

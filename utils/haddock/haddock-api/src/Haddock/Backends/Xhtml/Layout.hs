@@ -52,6 +52,14 @@ module Haddock.Backends.Xhtml.Layout
   , declElem
   ) where
 
+import Data.List (concatMap, map)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool, otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+
 import qualified Data.Map as Map
 import Data.Maybe (fromMaybe)
 import GHC

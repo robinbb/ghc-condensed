@@ -6,6 +6,13 @@
 
 module Main (main) where
 
+import Data.List (map, null, (++))
+import Data.Function (($))
+import Data.Enum (Enum(toEnum))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+
 import Control.Monad
 import Data.List ( (\\) )
 import GHC.Driver.Session
@@ -102,5 +109,6 @@ expectedCabalOnlyExtensions = ["Generics",
                                "FlexibleContexts",
                                "FlexibleInstances",
                                "TypeSynonymInstances",
-                               "ListTuplePuns"
+                               "ListTuplePuns",
+                               "ImplicitPrelude"
                               ]

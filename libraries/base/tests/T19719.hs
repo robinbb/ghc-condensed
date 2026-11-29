@@ -1,5 +1,12 @@
 module Main (main) where
 
+import Data.List ((++))
+import Data.Function (($))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show, showsPrec))
+import System.IO (IO, print, putStrLn)
+
 import Data.Complex (Complex(..))
 import Data.Functor.Classes (readPrec1, showsPrec1)
 import Text.ParserCombinators.ReadPrec (readPrec_to_S)

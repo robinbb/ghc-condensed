@@ -2,6 +2,10 @@
 
 module Main where
 
+import Data.Maybe (Maybe(Just))
+import Control.Monad (mapM_)
+import System.IO (putStrLn)
+
 import GHC.Exts
 import GHC.Generics hiding (C, D)
 import GShow

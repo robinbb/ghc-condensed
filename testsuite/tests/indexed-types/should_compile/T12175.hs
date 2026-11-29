@@ -3,6 +3,8 @@
 
 module T12175 where
 
+import Prelude (undefined)
+
 import GHC.Exts
 
 class Foo a

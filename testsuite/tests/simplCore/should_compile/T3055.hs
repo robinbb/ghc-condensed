@@ -1,6 +1,9 @@
 
 module Foo where
 
+import Data.Int (Int)
+import Prelude (Integral(quot, rem), Num(negate, (*), (+), (-)))
+
 import Data.Bits
 
 -- This should be simplified away to -28

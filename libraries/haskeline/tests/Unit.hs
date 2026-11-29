@@ -9,6 +9,17 @@
 --   terminal.
 module Main where
 
+import Data.List (head, lines, replicate, (++))
+import Data.Bool (Bool(False, True), (||))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (IO, writeFile)
+import Prelude (Integral(div), Num((-)))
+
 import Control.Monad (when)
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Char8 as BC

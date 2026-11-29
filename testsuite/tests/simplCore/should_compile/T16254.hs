@@ -2,6 +2,10 @@
 {-# LANGUAGE GADTs #-}
 module T16254 where
 
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 newtype Size a b where
   Size :: forall b a. Int -> Size a b
 

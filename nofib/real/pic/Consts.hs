@@ -6,6 +6,8 @@
 --
 module Consts (charge, mass, nCell, nStep, maxDepth) where
 
+import Prelude (Num((-)))
+
 import PicType
 import Utils
 

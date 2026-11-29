@@ -3,6 +3,8 @@
 module TH_spliceDecl2
 where
 
+import Data.String (String)
+
 import Language.Haskell.TH
 
 -- splice a simple quoted declaration (x 2)

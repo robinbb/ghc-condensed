@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 
 {-# OPTIONS_GHC -dno-typeable-binds #-}
   -- See (KKN4) in Note [Overview of known entities]

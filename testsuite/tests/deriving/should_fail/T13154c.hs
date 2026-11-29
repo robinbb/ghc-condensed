@@ -4,6 +4,8 @@
 {-# LANGUAGE UnboxedTuples #-}
 module T13154c where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Exts
 
 -- Test some nonsense configurations

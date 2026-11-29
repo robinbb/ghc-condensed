@@ -2,6 +2,10 @@
 
 module T9692 where
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+
 import Data.Kind (Type)
 import Language.Haskell.TH hiding (Type)
 import Language.Haskell.TH.Syntax hiding (Type)

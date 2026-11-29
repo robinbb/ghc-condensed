@@ -1,5 +1,9 @@
 module Simple.SourcePlugin where
 
+import Data.List ((++))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+
 import Control.Monad.IO.Class
 import Data.List (intercalate)
 import Data.Maybe (isJust)

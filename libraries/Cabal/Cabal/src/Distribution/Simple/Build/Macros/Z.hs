@@ -1,6 +1,10 @@
 {- FOURMOLU_DISABLE -}
 {-# LANGUAGE DeriveGeneric #-}
 module Distribution.Simple.Build.Macros.Z (render, Z(..), ZPackage (..), ZTool (..)) where
+import Data.Bool (Bool)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.String (String)
 import Distribution.ZinzaPrelude
 data Z
     = Z {zPackages :: [ZPackage],

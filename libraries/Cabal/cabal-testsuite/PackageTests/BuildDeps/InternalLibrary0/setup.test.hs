@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 -- Test attempt to have executable depend on internal
 -- library, but setup-version is too old.

@@ -3,6 +3,11 @@
 
 module Main where
 
+import Data.List (replicate)
+import Data.Bool (Bool(True), not)
+import Data.Int (Int)
+import System.IO (print)
+
 class Foo a where
   bar :: a -> [a]
 

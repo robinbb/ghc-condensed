@@ -6,6 +6,9 @@
 module T18388 where
 
 
+import Data.Function (id)
+import Data.Eq (Eq)
+
 import Data.Kind (Type)
 class C x y where
   m :: x -> y -> y

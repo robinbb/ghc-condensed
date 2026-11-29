@@ -1,6 +1,9 @@
 
 module T19360 where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+
 import GHC.Exts (oneShot)
 import Data.Typeable (Typeable, cast)
 

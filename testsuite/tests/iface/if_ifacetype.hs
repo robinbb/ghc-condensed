@@ -1,3 +1,6 @@
+import Data.List (concat, replicate)
+import Text.Show (Show(show))
+import System.IO (IO, writeFile)
 import Lib
 import IfaceSharingIfaceType
 import GHC.Iface.Binary

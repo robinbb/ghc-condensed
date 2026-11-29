@@ -1,5 +1,4 @@
 {-# LANGUAGE LinearTypes #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 module Op where
 {-
 See Control.Arrow and Data.Functor.Contravariant

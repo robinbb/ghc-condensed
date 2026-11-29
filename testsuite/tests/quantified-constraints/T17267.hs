@@ -4,6 +4,8 @@
 
 module T17267 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 class a ~ b => Thing a b
 instance a ~ b => Thing a b
 

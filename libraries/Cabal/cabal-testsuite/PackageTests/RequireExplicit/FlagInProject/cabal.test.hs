@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 -- See #4332, dep solving output is not deterministic
 main = cabalTest . recordMode DoNotRecord $ withRepo "repo" $ do

@@ -6,6 +6,9 @@
 
 module Main where
 
+import Data.String (String)
+import System.IO (IO, print)
+
 import GHC.Exts
 import Data.Type.Equality
 

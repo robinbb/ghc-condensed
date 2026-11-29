@@ -2,6 +2,8 @@
 {-# LANGUAGE UnboxedTuples #-}
 module T18397 where
 
+import Data.Function (($))
+
 import GHC.Exts
 import GHC.ST
 

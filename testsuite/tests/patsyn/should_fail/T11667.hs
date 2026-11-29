@@ -1,6 +1,12 @@
 {-# LANGUAGE PatternSynonyms, GADTs #-}
 module T11667 where
 
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool)
+import Data.Eq (Eq)
+import Text.Show (Show)
+import Prelude (Num, type (~))
+
 {-
 The following four pattern synonym declarations should give valid
 error messages

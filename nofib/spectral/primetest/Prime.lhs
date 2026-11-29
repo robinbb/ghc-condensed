@@ -18,6 +18,14 @@
 %
 
 > module Prime (multiTest) where
+> import Data.List (iterate, length, map, splitAt, take)
+> import Data.Bool (Bool(False, True), (||))
+> import Data.Function ((.))
+> import Data.Eq (Eq((==)))
+> import Data.Ord (Ord((<=)))
+> import Data.Int (Int)
+> import Prelude (Integer, Integral(divMod, mod, toInteger),
+>                 Num(fromInteger, (*), (+), (-)), even)
 > import IntLib
 > import MyRandom
 

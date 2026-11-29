@@ -4,6 +4,8 @@
 {-# Language UndecidableInstances  #-}
 module T15918 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind
 
 class Rev f where

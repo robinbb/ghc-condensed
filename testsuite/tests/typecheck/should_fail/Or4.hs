@@ -2,6 +2,8 @@
 
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data G a where
   G1 :: Num a => G a
   G2 :: Num a => G a

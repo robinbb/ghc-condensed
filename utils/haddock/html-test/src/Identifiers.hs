@@ -2,6 +2,8 @@
 {-# LANGUAGE TypeOperators #-}
 module Identifiers where
 
+import Prelude
+
 import Data.List (elem, (++))
 
 data Id = Id

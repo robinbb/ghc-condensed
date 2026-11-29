@@ -9,6 +9,8 @@
 
 module Main (main) where
 
+import System.IO (IO, print)
+
 data MyType
 data MyType2
 

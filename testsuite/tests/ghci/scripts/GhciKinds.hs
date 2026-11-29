@@ -1,6 +1,11 @@
 {-# LANGUAGE TypeFamilies #-}
 module GhciKinds where
 
+import Data.Maybe (Maybe)
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Int (Int)
+
 import Data.Kind (Type)
 
 type family F a :: Type

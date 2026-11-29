@@ -1,5 +1,6 @@
 unit p where
   signature H where
+    import Prelude
     import Data.Kind
     data T1
     data T2
@@ -7,6 +8,7 @@ unit p where
 
 unit q where
   module H where
+    import Prelude
     import Data.Kind
     class C a where {}
     data S

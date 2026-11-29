@@ -2,6 +2,8 @@
 
 module T19400 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Types (Multiplicity)
 
 data Stream = forall s. Stream (Either s s)

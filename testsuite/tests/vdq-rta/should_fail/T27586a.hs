@@ -2,6 +2,8 @@
 
 module T27586a where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data T a where
   MkT :: forall a -> T a
 

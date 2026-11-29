@@ -4,6 +4,9 @@
 
 module Temp (foo, bar, quux) where
 
+import Data.Bool (Bool(True))
+import Data.Int (Int)
+
 top :: Int
 top = 1
 

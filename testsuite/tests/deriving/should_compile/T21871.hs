@@ -2,6 +2,9 @@
 
 module T21871 where
 
+import Data.Functor (Functor)
+import Data.Int (Int)
+
 import Control.Monad.Trans.Reader
   ( ReaderT(ReaderT) )
 import Data.Kind

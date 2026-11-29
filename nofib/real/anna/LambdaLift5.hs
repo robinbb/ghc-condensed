@@ -5,6 +5,13 @@
 -- ==========================================================--
 
 module LambdaLift5 where
+import Data.List (concat, dropWhile, filter, foldl, head, map, notElem,
+                  null, tail, takeWhile, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function ((.))
+import Data.Eq (Eq((/=), (==)))
+import Text.Show (Show(show))
 import BaseDefs
 import Utils
 import MyUtils

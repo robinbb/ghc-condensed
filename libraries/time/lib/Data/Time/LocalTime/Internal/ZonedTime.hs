@@ -4,6 +4,12 @@
 
 module Data.Time.LocalTime.Internal.ZonedTime where
 
+import Data.List ((++))
+import Control.Monad (Monad(return))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (seq)
+
 import Control.DeepSeq
 import Data.Data
 import Data.Time.Clock.Internal.UTCTime

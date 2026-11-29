@@ -1,6 +1,8 @@
 {-# LANGUAGE MagicHash #-}
 module T25718a where
 
+import Data.Bool (not)
+
 import GHC.Exts
 
 -- Test a limitation of range analysis: if we improve the analysis, it could

@@ -1,5 +1,8 @@
 module Main where
 
+import Data.Int (Int)
+import System.IO (IO, print)
+
 f :: Int -> Int
 f x = g x
 {-# INLINE [1] f #-}

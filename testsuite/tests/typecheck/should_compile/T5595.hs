@@ -1,6 +1,8 @@
 {-# LANGUAGE UnicodeSyntax, TypeFamilies #-}
 module T5595 where
 
+import Control.Monad (Monad)
+
 import Data.Kind (Type)
 
 class MonadTransControl t where

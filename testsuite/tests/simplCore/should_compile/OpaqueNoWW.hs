@@ -1,5 +1,9 @@
 module OpaqueNoWW where
 
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 -- Would normally result in a worker of type Int# -> Int#
 f :: Int -> Int
 f 0 = 0

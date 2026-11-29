@@ -1,6 +1,8 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 module T15290d where
 
+import Data.Int (Int)
+
 class C a where
   c :: Int -> forall b. b -> a
 

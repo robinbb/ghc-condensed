@@ -4,6 +4,12 @@
 
 module Main where
 
+import Data.Char (Char)
+import Data.Function ((.))
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Num((+)))
+
 import Data.Kind (Type)
 
 --------------------------------------------------------------------------------

@@ -1,5 +1,7 @@
 module T16804c where
 
+import Data.Bool (Bool)
+
 import T16804a
 
 a :: Test

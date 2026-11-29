@@ -1,6 +1,14 @@
 module DoExpansion3 where
 
 
+import Data.Maybe (Maybe(Just))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO, getChar, putStrLn)
+import Prelude (Num((+)))
+
 -- make sure all the (>>=) expansion works okay
 
 getVal :: Int -> IO String

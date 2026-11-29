@@ -2,6 +2,13 @@
 
 module Main where
 
+import Data.Bool (Bool, not)
+import Data.Function ((.))
+import Control.Monad (Monad((>>=)))
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (undefined)
+
 import Data.IORef
 
 data T a where

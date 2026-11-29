@@ -1,3 +1,9 @@
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Control.Monad (Monad((>>=)))
+import Text.Show (Show(show))
 import System.Process
 import System.IO
 import Control.Exception

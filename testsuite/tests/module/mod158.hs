@@ -1,6 +1,8 @@
 -- !!! cumulative re-exportation of data constructors, pt 2.
 module M where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Mod157_D
 
 -- Mod157_D re-exports the type T using (..). T is defined

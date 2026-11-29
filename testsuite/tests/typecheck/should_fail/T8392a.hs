@@ -1,6 +1,10 @@
 {-# LANGUAGE GADTs, AllowAmbiguousTypes #-}
 module T8392a where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+import Prelude (type (~))
+
 -- Should complain even with AllowAmbiguousTypes
 --
 -- But (#12466) we now don't complain about

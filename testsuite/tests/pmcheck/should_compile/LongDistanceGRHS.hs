@@ -1,5 +1,7 @@
 module LongDistanceGRHS where
 
+import Data.Bool (Bool(False, True), otherwise)
+
 data D = T1 | T2
 
 foo1 y

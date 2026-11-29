@@ -1,2 +1,2 @@
-{-# LANGUAGE NoImplicitPrelude #-}
+import Prelude  -- prelude-imports: no dump; list the names by hand
 main = _

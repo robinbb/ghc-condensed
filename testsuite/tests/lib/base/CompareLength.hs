@@ -1,5 +1,9 @@
 module Main (main) where
 
+import Data.Function (($))
+import System.IO (IO, print)
+import Prelude (undefined)
+
 import qualified Data.List as L
 import Data.List.NonEmpty (NonEmpty(..))
 import qualified Data.List.NonEmpty as NE

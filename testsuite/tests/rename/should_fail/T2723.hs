@@ -1,6 +1,9 @@
 {-# OPTIONS_GHC -fwarn-name-shadowing -XNamedFieldPuns -XRecordWildCards #-}
 module WildCard where
 
+import Data.Int (Int)
+import Prelude (Double)
+
 data Record = Record {field1 :: Int, field2 :: Double}
 
 field3 :: Int

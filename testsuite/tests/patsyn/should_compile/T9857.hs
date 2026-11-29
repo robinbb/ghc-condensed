@@ -32,6 +32,23 @@ module T9857
   , data HALF_MAX_10_EXP
   ) where
 
+import Data.Bool (Bool, (&&))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, (>=)))
+import Text.Show (Show(showsPrec))
+import Prelude (Float, Floating(acos, acosh, asin, asinh, atan, atanh, cos,
+                  cosh, exp, log, logBase, pi, sin, sinh, sqrt, tan, tanh,
+                  (**)), Fractional(fromRational, recip, (/)),
+                Num(abs, fromInteger, negate, signum, (*), (+), (-)),
+                Real(toRational), RealFloat(atan2, decodeFloat, encodeFloat,
+                  exponent, floatDigits, floatRadix, floatRange,
+                  isDenormalized, isIEEE, isInfinite, isNaN, isNegativeZero,
+                  scaleFloat, significand),
+                RealFrac(ceiling, floor, properFraction, round, truncate),
+                realToFrac, undefined)
+
 import Data.Bits
 import Data.Function (on)
 import Data.Typeable

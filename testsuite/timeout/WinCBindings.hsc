@@ -1,6 +1,8 @@
 {-# LANGUAGE CPP, ForeignFunctionInterface #-}
 module WinCBindings where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 #if defined(mingw32_HOST_OS)
 
 import Foreign

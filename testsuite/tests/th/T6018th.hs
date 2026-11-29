@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilyDependencies, UndecidableInstances #-}
 module T6018th where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Language.Haskell.TH
 
 -- Test that injectivity works correct with TH. This test is not as exhaustive

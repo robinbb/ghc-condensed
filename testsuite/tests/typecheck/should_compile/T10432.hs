@@ -2,6 +2,8 @@
              GADTs, TypeOperators #-}
 module T10432 where
 
+import Prelude (undefined)
+
 import Data.Kind (Type)
 import Data.Type.Equality
 

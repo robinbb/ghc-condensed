@@ -12,6 +12,9 @@ We test all valid combinations of:
 
 module T11213 where
 
+import Data.Bool (Bool(True))
+import Text.Show (Show)
+
 data Ex         where MkEx       :: a -> Ex
 data ExProv     where MkExProv   :: (Show a) => a -> ExProv
 data UnivProv a where MkUnivProv :: (Show a) => a -> UnivProv a

@@ -1,6 +1,14 @@
 
 module Main (main) where
 
+import Data.List (concat, replicate, (++))
+import Data.Tuple (fst)
+import Data.Char (Char)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import System.IO (IO)
+import Prelude (seq)
+
 import T2762A
 
 main :: IO ()

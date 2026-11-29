@@ -1,5 +1,13 @@
 module Main where
 
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show)
+import System.IO (IO, print)
+
 data T = T1 Int | T2 String
   deriving (Show, Eq, Ord, Read)
 

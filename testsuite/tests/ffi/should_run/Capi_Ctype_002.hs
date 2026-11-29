@@ -3,6 +3,9 @@
 
 module Main (main) where
 
+import Data.Function (($))
+import System.IO (IO, print)
+
 import Capi_Ctype_A_002
 
 import Foreign

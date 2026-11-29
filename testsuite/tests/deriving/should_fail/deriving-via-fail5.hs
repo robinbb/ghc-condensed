@@ -2,6 +2,8 @@
 {-# LANGUAGE StandaloneDeriving #-}
 module DerivingViaFail5 where
 
+import Text.Show (Show)
+
 import Data.Functor.Identity
 
 newtype Foo4 a = Foo4 a

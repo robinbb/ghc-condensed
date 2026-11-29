@@ -5,6 +5,14 @@
 
 module TH_Lift where
 
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either(Right))
+import Data.Bool (Bool(False, True))
+import Data.Char (Char)
+import Control.Monad (Monad((>>=)))
+import Prelude (Double, Float, Floating(pi), Integer, Num((+)),
+                fromIntegral)
+
 import Language.Haskell.TH.Syntax
 import Data.Ratio
 import Data.Word

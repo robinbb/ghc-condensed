@@ -1,5 +1,9 @@
 module T10694 where
 
+import Data.List ((!!))
+import Data.Int (Int)
+import Prelude (Num((+), (-)))
+
 -- The point here is that 'm' should NOT have the CPR property
 -- Checked by grepping in the -ddump-simpl
 

@@ -6,6 +6,9 @@
 
 module ShouldFail where
 
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 data T a where
   T1 :: Int -> T Int
 

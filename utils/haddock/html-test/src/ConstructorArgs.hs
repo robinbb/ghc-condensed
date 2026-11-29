@@ -3,6 +3,8 @@
 
 module ConstructorArgs (Foo(..), Boo(Foo, Foa, Fo, Fo'), pattern Bo, pattern Bo') where
 
+import Prelude
+
 data Foo
   = Rec             -- ^ doc on a record
      { x :: String  -- ^ doc on the `String` field of `Rec`

@@ -1,4 +1,4 @@
-T15116a.hs:5:21: error: [GHC-56753]
+T15116a.hs:7:21: error: [GHC-56753]
     • Data constructor ‘MkB’ cannot be used here
         (it is defined and used in the same recursive group)
     • In the first argument of ‘Proxy’, namely ‘'MkB’

@@ -6,6 +6,10 @@
 
 module Roman where
 
+import Data.Char (Char)
+import Data.Int (Int)
+import Prelude (undefined)
+
 import Control.Monad.ST
 import Data.Kind (Type)
 

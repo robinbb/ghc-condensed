@@ -1,5 +1,7 @@
 module T5996 where
 
+import Prelude (undefined)
+
 data C a b = C a b
 a = undefined
 {-# NOINLINE a #-}

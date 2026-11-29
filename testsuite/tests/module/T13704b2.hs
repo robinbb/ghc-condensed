@@ -1,4 +1,5 @@
 module T13704b2 where
+import System.IO (IO)
 import Main (main)
 
 program :: IO ()

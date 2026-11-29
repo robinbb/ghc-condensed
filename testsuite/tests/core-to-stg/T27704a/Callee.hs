@@ -1,5 +1,9 @@
 module Callee where
 
+import Data.Function (id)
+import Data.Int (Int)
+import Prelude (error)
+
 import Mid ()
 
 -- Really unary: the dictionary /is/ ucm, so it can be bottom.

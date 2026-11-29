@@ -2,6 +2,10 @@
 
 module Main where
 
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (print)
+
 import GHC.Generics
 import GUniplate
 

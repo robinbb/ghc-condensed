@@ -1,5 +1,11 @@
 module Main where
 
+import Data.List ((++))
+import Data.Function (($))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+
 import SafeLang09_A -- trusted lib
 import SafeLang09_B -- untrusted plugin
 

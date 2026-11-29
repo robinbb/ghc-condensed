@@ -1,5 +1,10 @@
 -- This file is generated from CmmSwitchTestGen! @generated
 {-# LANGUAGE MagicHash, NegativeLiterals #-}
+import Data.List ((++))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
 import Control.Monad (unless, forM_)
 import GHC.Exts
 {-# NOINLINE aa #-}

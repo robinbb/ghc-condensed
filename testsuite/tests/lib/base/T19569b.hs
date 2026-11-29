@@ -6,6 +6,14 @@
 
 module Main where
 
+import Data.Function (($))
+import Data.Eq (Eq((/=)))
+import Data.Int (Int)
+import Data.Word (Word)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integer, Integral, Num(fromInteger, (*)), (^))
+
 import Control.Monad
 import Data.Typeable
 import Numeric.Natural

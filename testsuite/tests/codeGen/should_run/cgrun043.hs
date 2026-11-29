@@ -4,6 +4,11 @@
 
 module Main where
 
+import Control.Monad (Monad(return, (>>=)))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO)
+
 getData :: String -> IO ()
 getData filename = case leng filename of {0 -> return ()}
 leng :: String -> Int

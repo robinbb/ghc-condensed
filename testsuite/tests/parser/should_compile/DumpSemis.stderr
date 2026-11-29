@@ -18,34 +18,17 @@
       (EpTok (EpaSpan { <no location info> }))
       (EpTok (EpaSpan { <no location info> }))
       [])
-     [(AddSemiAnn
-       (EpTok
-        (EpaSpan { DumpSemis.hs:4:1 })))
-     ,(AddSemiAnn
-       (EpTok
-        (EpaSpan { DumpSemis.hs:4:2 })))
-     ,(AddSemiAnn
-       (EpTok
-        (EpaSpan { DumpSemis.hs:4:3 })))
-     ,(AddSemiAnn
-       (EpTok
-        (EpaSpan { DumpSemis.hs:4:4 })))
-     ,(AddSemiAnn
-       (EpTok
-        (EpaSpan { DumpSemis.hs:4:7 })))
-     ,(AddSemiAnn
-       (EpTok
-        (EpaSpan { DumpSemis.hs:4:8 })))]
+     []
      []
      (Just
       ((,)
-       { DumpSemis.hs:46:1 }
-       { DumpSemis.hs:45:1 })))
+       { DumpSemis.hs:52:1 }
+       { DumpSemis.hs:51:1 })))
     (EpaCommentsBalanced
      []
      []))
    (EpVirtualBraces
-    (EpaSpan { DumpSemis.hs:4:1 }))
+    (EpaSpan { DumpSemis.hs:3:1 }))
    (Nothing)
    (Nothing))
   (Just
@@ -59,16 +42,138 @@
   (Nothing)
   [(L
     (EpAnn
-     (EpaSpan { DumpSemis.hs:5:1-19 })
-     [(AddSemiAnn
+     (EpaSpan { DumpSemis.hs:3:1-19 })
+     []
+     (EpaComments
+      []))
+    (ImportDecl
+     (XImportDeclPass
+      (EpAnnImportDecl
        (EpTok
-        (EpaSpan { DumpSemis.hs:6:1 })))
-     ,(AddSemiAnn
+        (EpaSpan { DumpSemis.hs:3:1-6 }))
+       (Nothing)
+       (Nothing)
+       (Nothing)
+       (Nothing)
+       (Nothing)
+       ((,,,)
+        (EpTok
+         (EpaSpan { <no location info> }))
+        (EpTok (EpaSpan { DumpSemis.hs:3:16 }))
+        (EpTok (EpaSpan { DumpSemis.hs:3:19 }))
+        []))
+      (NoSourceText)
+      (UserWrittenImport))
+     (L
+      (EpAnn
+       (EpaSpan { DumpSemis.hs:3:8-14 })
+       []
+       (EpaComments
+        []))
+      {HsModuleName: Data.Eq})
+     (NoRawPkgQual)
+     (NotBoot)
+     (False)
+     (NotQualified)
+     (Nothing)
+     (Just
+      ((,)
+       (Exactly)
+       [(L
+         (EpAnn
+          (EpaSpan { DumpSemis.hs:3:17-18 })
+          []
+          (EpaComments
+           []))
+         (IEThingAbs
+          (Nothing)
+          (L
+           (EpAnn
+            (EpaSpan { DumpSemis.hs:3:17-18 })
+            []
+            (EpaComments
+             []))
+           (IEName
+            (NoExtField)
+            (L
+             (EpAnn
+              (EpaSpan { DumpSemis.hs:3:17-18 })
+              (NameAnnTrailing
+               [])
+              (EpaComments
+               []))
+             (Unqual
+              {OccName: Eq}))))
+          (Nothing)))]))))
+  ,(L
+    (EpAnn
+     (EpaSpan { DumpSemis.hs:4:1-21 })
+     []
+     (EpaComments
+      []))
+    (ImportDecl
+     (XImportDeclPass
+      (EpAnnImportDecl
        (EpTok
-        (EpaSpan { DumpSemis.hs:6:3 })))
-     ,(AddSemiAnn
-       (EpTok
-        (EpaSpan { DumpSemis.hs:6:5 })))]
+        (EpaSpan { DumpSemis.hs:4:1-6 }))
+       (Nothing)
+       (Nothing)
+       (Nothing)
+       (Nothing)
+       (Nothing)
+       ((,,,)
+        (EpTok
+         (EpaSpan { <no location info> }))
+        (EpTok (EpaSpan { DumpSemis.hs:4:17 }))
+        (EpTok (EpaSpan { DumpSemis.hs:4:21 }))
+        []))
+      (NoSourceText)
+      (UserWrittenImport))
+     (L
+      (EpAnn
+       (EpaSpan { DumpSemis.hs:4:8-15 })
+       []
+       (EpaComments
+        []))
+      {HsModuleName: Data.Ord})
+     (NoRawPkgQual)
+     (NotBoot)
+     (False)
+     (NotQualified)
+     (Nothing)
+     (Just
+      ((,)
+       (Exactly)
+       [(L
+         (EpAnn
+          (EpaSpan { DumpSemis.hs:4:18-20 })
+          []
+          (EpaComments
+           []))
+         (IEThingAbs
+          (Nothing)
+          (L
+           (EpAnn
+            (EpaSpan { DumpSemis.hs:4:18-20 })
+            []
+            (EpaComments
+             []))
+           (IEName
+            (NoExtField)
+            (L
+             (EpAnn
+              (EpaSpan { DumpSemis.hs:4:18-20 })
+              (NameAnnTrailing
+               [])
+              (EpaComments
+               []))
+             (Unqual
+              {OccName: Ord}))))
+          (Nothing)))]))))
+  ,(L
+    (EpAnn
+     (EpaSpan { DumpSemis.hs:5:1-21 })
+     []
      (EpaComments
       []))
     (ImportDecl
@@ -84,18 +189,18 @@
        ((,,,)
         (EpTok
          (EpaSpan { <no location info> }))
-        (EpTok (EpaSpan { DumpSemis.hs:5:18 }))
-        (EpTok (EpaSpan { DumpSemis.hs:5:19 }))
+        (EpTok (EpaSpan { DumpSemis.hs:5:17 }))
+        (EpTok (EpaSpan { DumpSemis.hs:5:21 }))
         []))
       (NoSourceText)
       (UserWrittenImport))
      (L
       (EpAnn
-       (EpaSpan { DumpSemis.hs:5:8-16 })
+       (EpaSpan { DumpSemis.hs:5:8-15 })
        []
        (EpaComments
         []))
-      {HsModuleName: Data.List})
+      {HsModuleName: Data.Int})
      (NoRawPkgQual)
      (NotBoot)
      (False)
@@ -104,19 +209,118 @@
      (Just
       ((,)
        (Exactly)
-       []))))
+       [(L
+         (EpAnn
+          (EpaSpan { DumpSemis.hs:5:18-20 })
+          []
+          (EpaComments
+           []))
+         (IEThingAbs
+          (Nothing)
+          (L
+           (EpAnn
+            (EpaSpan { DumpSemis.hs:5:18-20 })
+            []
+            (EpaComments
+             []))
+           (IEName
+            (NoExtField)
+            (L
+             (EpAnn
+              (EpaSpan { DumpSemis.hs:5:18-20 })
+              (NameAnnTrailing
+               [])
+              (EpaComments
+               []))
+             (Unqual
+              {OccName: Int}))))
+          (Nothing)))]))))
   ,(L
     (EpAnn
-     (EpaSpan { DumpSemis.hs:7:1-16 })
+     (EpaSpan { DumpSemis.hs:6:1-21 })
+     []
+     (EpaComments
+      []))
+    (ImportDecl
+     (XImportDeclPass
+      (EpAnnImportDecl
+       (EpTok
+        (EpaSpan { DumpSemis.hs:6:1-6 }))
+       (Nothing)
+       (Nothing)
+       (Nothing)
+       (Nothing)
+       (Nothing)
+       ((,,,)
+        (EpTok
+         (EpaSpan { <no location info> }))
+        (EpTok (EpaSpan { DumpSemis.hs:6:18 }))
+        (EpTok (EpaSpan { DumpSemis.hs:6:21 }))
+        []))
+      (NoSourceText)
+      (UserWrittenImport))
+     (L
+      (EpAnn
+       (EpaSpan { DumpSemis.hs:6:8-16 })
+       []
+       (EpaComments
+        []))
+      {HsModuleName: System.IO})
+     (NoRawPkgQual)
+     (NotBoot)
+     (False)
+     (NotQualified)
+     (Nothing)
+     (Just
+      ((,)
+       (Exactly)
+       [(L
+         (EpAnn
+          (EpaSpan { DumpSemis.hs:6:19-20 })
+          []
+          (EpaComments
+           []))
+         (IEThingAbs
+          (Nothing)
+          (L
+           (EpAnn
+            (EpaSpan { DumpSemis.hs:6:19-20 })
+            []
+            (EpaComments
+             []))
+           (IEName
+            (NoExtField)
+            (L
+             (EpAnn
+              (EpaSpan { DumpSemis.hs:6:19-20 })
+              (NameAnnTrailing
+               [])
+              (EpaComments
+               []))
+             (Unqual
+              {OccName: IO}))))
+          (Nothing)))]))))
+  ,(L
+    (EpAnn
+     (EpaSpan { DumpSemis.hs:7:1-26 })
      [(AddSemiAnn
        (EpTok
-        (EpaSpan { DumpSemis.hs:8:4 })))
+        (EpaSpan { DumpSemis.hs:10:1 })))
      ,(AddSemiAnn
        (EpTok
-        (EpaSpan { DumpSemis.hs:8:6 })))
+        (EpaSpan { DumpSemis.hs:10:2 })))
      ,(AddSemiAnn
        (EpTok
-        (EpaSpan { DumpSemis.hs:8:7 })))]
+        (EpaSpan { DumpSemis.hs:10:3 })))
+     ,(AddSemiAnn
+       (EpTok
+        (EpaSpan { DumpSemis.hs:10:4 })))
+     ,(AddSemiAnn
+       (EpTok
+        (EpaSpan { DumpSemis.hs:10:7 })))
+     ,(AddSemiAnn
+       (EpTok
+        (EpaSpan { DumpSemis.hs:10:8 })))]
      (EpaComments
       []))
     (ImportDecl
@@ -132,6 +336,127 @@
        ((,,,)
         (EpTok
          (EpaSpan { <no location info> }))
+        (EpTok (EpaSpan { DumpSemis.hs:7:16 }))
+        (EpTok (EpaSpan { DumpSemis.hs:7:26 }))
+        []))
+      (NoSourceText)
+      (UserWrittenImport))
+     (L
+      (EpAnn
+       (EpaSpan { DumpSemis.hs:7:8-14 })
+       []
+       (EpaComments
+        []))
+      {HsModuleName: Prelude})
+     (NoRawPkgQual)
+     (NotBoot)
+     (False)
+     (NotQualified)
+     (Nothing)
+     (Just
+      ((,)
+       (Exactly)
+       [(L
+         (EpAnn
+          (EpaSpan { DumpSemis.hs:7:17-25 })
+          []
+          (EpaComments
+           []))
+         (IEVar
+          (Nothing)
+          (L
+           (EpAnn
+            (EpaSpan { DumpSemis.hs:7:17-25 })
+            []
+            (EpaComments
+             []))
+           (IEName
+            (NoExtField)
+            (L
+             (EpAnn
+              (EpaSpan { DumpSemis.hs:7:17-25 })
+              (NameAnnTrailing
+               [])
+              (EpaComments
+               []))
+             (Unqual
+              {OccName: undefined}))))
+          (Nothing)))]))))
+  ,(L
+    (EpAnn
+     (EpaSpan { DumpSemis.hs:11:1-19 })
+     [(AddSemiAnn
+       (EpTok
+        (EpaSpan { DumpSemis.hs:12:1 })))
+     ,(AddSemiAnn
+       (EpTok
+        (EpaSpan { DumpSemis.hs:12:3 })))
+     ,(AddSemiAnn
+       (EpTok
+        (EpaSpan { DumpSemis.hs:12:5 })))]
+     (EpaComments
+      []))
+    (ImportDecl
+     (XImportDeclPass
+      (EpAnnImportDecl
+       (EpTok
+        (EpaSpan { DumpSemis.hs:11:1-6 }))
+       (Nothing)
+       (Nothing)
+       (Nothing)
+       (Nothing)
+       (Nothing)
+       ((,,,)
+        (EpTok
+         (EpaSpan { <no location info> }))
+        (EpTok (EpaSpan { DumpSemis.hs:11:18 }))
+        (EpTok (EpaSpan { DumpSemis.hs:11:19 }))
+        []))
+      (NoSourceText)
+      (UserWrittenImport))
+     (L
+      (EpAnn
+       (EpaSpan { DumpSemis.hs:11:8-16 })
+       []
+       (EpaComments
+        []))
+      {HsModuleName: Data.List})
+     (NoRawPkgQual)
+     (NotBoot)
+     (False)
+     (NotQualified)
+     (Nothing)
+     (Just
+      ((,)
+       (Exactly)
+       []))))
+  ,(L
+    (EpAnn
+     (EpaSpan { DumpSemis.hs:13:1-16 })
+     [(AddSemiAnn
+       (EpTok
+        (EpaSpan { DumpSemis.hs:14:4 })))
+     ,(AddSemiAnn
+       (EpTok
+        (EpaSpan { DumpSemis.hs:14:6 })))
+     ,(AddSemiAnn
+       (EpTok
+        (EpaSpan { DumpSemis.hs:14:7 })))]
+     (EpaComments
+      []))
+    (ImportDecl
+     (XImportDeclPass
+      (EpAnnImportDecl
+       (EpTok
+        (EpaSpan { DumpSemis.hs:13:1-6 }))
+       (Nothing)
+       (Nothing)
+       (Nothing)
+       (Nothing)
+       (Nothing)
+       ((,,,)
+        (EpTok
+         (EpaSpan { <no location info> }))
         (EpTok (EpaSpan { <no location info> }))
         (EpTok (EpaSpan { <no location info> }))
         []))
@@ -139,7 +464,7 @@
       (UserWrittenImport))
      (L
       (EpAnn
-       (EpaSpan { DumpSemis.hs:7:8-16 })
+       (EpaSpan { DumpSemis.hs:13:8-16 })
        []
        (EpaComments
         []))
@@ -152,7 +477,7 @@
      (Nothing)))]
   [(L
     (EpAnn
-     (EpaSpan { DumpSemis.hs:9:1-12 })
+     (EpaSpan { DumpSemis.hs:15:1-12 })
      []
      (EpaComments
       []))
@@ -161,14 +486,14 @@
      (TypeSig
       (AnnSig
        (EpUniTok
-        (EpaSpan { DumpSemis.hs:9:5-6 })
+        (EpaSpan { DumpSemis.hs:15:5-6 })
         (NormalSyntax))
        (Nothing)
        (Nothing))
       []
       [(L
         (EpAnn
-         (EpaSpan { DumpSemis.hs:9:1-3 })
+         (EpaSpan { DumpSemis.hs:15:1-3 })
          (NameAnnTrailing
           [])
          (EpaComments
@@ -179,7 +504,7 @@
        (NoExtField)
        (L
         (EpAnn
-         (EpaSpan { DumpSemis.hs:9:8-12 })
+         (EpaSpan { DumpSemis.hs:15:8-12 })
          []
          (EpaComments
           []))
@@ -189,7 +514,7 @@
           (NoExtField))
          (L
           (EpAnn
-           (EpaSpan { DumpSemis.hs:9:8-12 })
+           (EpaSpan { DumpSemis.hs:15:8-12 })
            []
            (EpaComments
             []))
@@ -197,7 +522,7 @@
            (NoExtField)
            (L
             (EpAnn
-             (EpaSpan { DumpSemis.hs:9:8-9 })
+             (EpaSpan { DumpSemis.hs:15:8-9 })
              []
              (EpaComments
               []))
@@ -207,7 +532,7 @@
              (NotPromoted)
              (L
               (EpAnn
-               (EpaSpan { DumpSemis.hs:9:8-9 })
+               (EpaSpan { DumpSemis.hs:15:8-9 })
                (NameAnnTrailing
                 [])
                (EpaComments
@@ -216,28 +541,28 @@
                {OccName: IO}))))
            (L
             (EpAnn
-             (EpaSpan { DumpSemis.hs:9:11-12 })
+             (EpaSpan { DumpSemis.hs:15:11-12 })
              []
              (EpaComments
               []))
             (HsTupleTy
              (AnnParens
-              (EpTok (EpaSpan { DumpSemis.hs:9:11 }))
-              (EpTok (EpaSpan { DumpSemis.hs:9:12 })))
+              (EpTok (EpaSpan { DumpSemis.hs:15:11 }))
+              (EpTok (EpaSpan { DumpSemis.hs:15:12 })))
              (HsBoxedOrConstraintTuple)
              []))))))))))
   ,(L
     (EpAnn
-     (EpaSpan { DumpSemis.hs:(10,1)-(12,3) })
+     (EpaSpan { DumpSemis.hs:(16,1)-(18,3) })
      [(AddSemiAnn
        (EpTok
-        (EpaSpan { DumpSemis.hs:13:1 })))
+        (EpaSpan { DumpSemis.hs:19:1 })))
      ,(AddSemiAnn
        (EpTok
-        (EpaSpan { DumpSemis.hs:13:3 })))
+        (EpaSpan { DumpSemis.hs:19:3 })))
      ,(AddSemiAnn
        (EpTok
-        (EpaSpan { DumpSemis.hs:13:4 })))]
+        (EpaSpan { DumpSemis.hs:19:4 })))]
      (EpaComments
       []))
     (ValD
@@ -246,7 +571,7 @@
       (NoExtField)
       (L
        (EpAnn
-        (EpaSpan { DumpSemis.hs:10:1-3 })
+        (EpaSpan { DumpSemis.hs:16:1-3 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -262,13 +587,13 @@
          []))
        (L
         (EpAnn
-         (EpaSpan { DumpSemis.hs:(10,1)-(12,3) })
+         (EpaSpan { DumpSemis.hs:(16,1)-(18,3) })
          []
          (EpaComments
           []))
         [(L
           (EpAnn
-           (EpaSpan { DumpSemis.hs:(10,1)-(12,3) })
+           (EpaSpan { DumpSemis.hs:(16,1)-(18,3) })
            []
            (EpaComments
             []))
@@ -277,7 +602,7 @@
            (FunRhs
             (L
              (EpAnn
-              (EpaSpan { DumpSemis.hs:10:1-3 })
+              (EpaSpan { DumpSemis.hs:16:1-3 })
               (NameAnnTrailing
                [])
               (EpaComments
@@ -304,24 +629,24 @@
             (:|
              (L
               (EpAnn
-               (EpaSpan { DumpSemis.hs:(10,5)-(12,3) })
+               (EpaSpan { DumpSemis.hs:(16,5)-(18,3) })
                (NoEpAnns)
                (EpaComments
                 []))
               (GRHS
                (EpAnn
-                (EpaSpan { DumpSemis.hs:(10,5)-(12,3) })
+                (EpaSpan { DumpSemis.hs:(16,5)-(18,3) })
                 (GrhsAnn
                  (Nothing)
                  (Left
                   (EpTok
-                   (EpaSpan { DumpSemis.hs:10:5 }))))
+                   (EpaSpan { DumpSemis.hs:16:5 }))))
                 (EpaComments
                  []))
                []
                (L
                 (EpAnn
-                 (EpaSpan { DumpSemis.hs:(10,7)-(12,3) })
+                 (EpaSpan { DumpSemis.hs:(16,7)-(18,3) })
                  []
                  (EpaComments
                   []))
@@ -330,20 +655,20 @@
                   (Right
                    (AnnList
                     (AnnListLayout
-                     (EpaSpan { DumpSemis.hs:(11,3)-(12,3) }))
+                     (EpaSpan { DumpSemis.hs:(17,3)-(18,3) }))
                     (ListNone)
                     []))
-                  (EpaSpan { DumpSemis.hs:10:7-8 }))
+                  (EpaSpan { DumpSemis.hs:16:7-8 }))
                  (DoExpr)
                  (L
                   (EpAnn
-                   (EpaSpan { DumpSemis.hs:(11,3)-(12,3) })
+                   (EpaSpan { DumpSemis.hs:(17,3)-(18,3) })
                    []
                    (EpaComments
                     []))
                   [(L
                     (EpAnn
-                     (EpaSpan { DumpSemis.hs:11:3-15 })
+                     (EpaSpan { DumpSemis.hs:17:3-15 })
                      []
                      (EpaComments
                       []))
@@ -351,7 +676,7 @@
                      (NoExtField)
                      (L
                       (EpAnn
-                       (EpaSpan { DumpSemis.hs:11:3-15 })
+                       (EpaSpan { DumpSemis.hs:17:3-15 })
                        []
                        (EpaComments
                         []))
@@ -361,27 +686,27 @@
                          (AnnList
                           (AnnListBraces)
                           (ListBraces
-                           (EpTok (EpaSpan { DumpSemis.hs:11:6 }))
-                           (EpTok (EpaSpan { DumpSemis.hs:11:15 })))
+                           (EpTok (EpaSpan { DumpSemis.hs:17:6 }))
+                           (EpTok (EpaSpan { DumpSemis.hs:17:15 })))
                           [(EpTok
-                            (EpaSpan { DumpSemis.hs:11:8 }))
+                            (EpaSpan { DumpSemis.hs:17:8 }))
                           ,(EpTok
-                            (EpaSpan { DumpSemis.hs:11:9 }))
+                            (EpaSpan { DumpSemis.hs:17:9 }))
                           ,(EpTok
-                            (EpaSpan { DumpSemis.hs:11:10 }))
+                            (EpaSpan { DumpSemis.hs:17:10 }))
                           ,(EpTok
-                            (EpaSpan { DumpSemis.hs:11:11 }))]))
-                        (EpaSpan { DumpSemis.hs:11:3-4 }))
+                            (EpaSpan { DumpSemis.hs:17:11 }))]))
+                        (EpaSpan { DumpSemis.hs:17:3-4 }))
                        (DoExpr)
                        (L
                         (EpAnn
-                         (EpaSpan { DumpSemis.hs:11:8-13 })
+                         (EpaSpan { DumpSemis.hs:17:8-13 })
                          []
                          (EpaComments
                           []))
                         [(L
                           (EpAnn
-                           (EpaSpan { DumpSemis.hs:11:13 })
+                           (EpaSpan { DumpSemis.hs:17:13 })
                            []
                            (EpaComments
                             []))
@@ -389,7 +714,7 @@
                            (NoExtField)
                            (L
                             (EpAnn
-                             (EpaSpan { DumpSemis.hs:11:13 })
+                             (EpaSpan { DumpSemis.hs:17:13 })
                              []
                              (EpaComments
                               []))
@@ -397,7 +722,7 @@
                              (NoExtField)
                              (L
                               (EpAnn
-                               (EpaSpan { DumpSemis.hs:11:13 })
+                               (EpaSpan { DumpSemis.hs:17:13 })
                                (NameAnnTrailing
                                 [])
                                (EpaComments
@@ -410,7 +735,7 @@
                      (NoExtField)))
                   ,(L
                     (EpAnn
-                     (EpaSpan { DumpSemis.hs:12:3 })
+                     (EpaSpan { DumpSemis.hs:18:3 })
                      []
                      (EpaComments
                       []))
@@ -418,7 +743,7 @@
                      (NoExtField)
                      (L
                       (EpAnn
-                       (EpaSpan { DumpSemis.hs:12:3 })
+                       (EpaSpan { DumpSemis.hs:18:3 })
                        []
                        (EpaComments
                         []))
@@ -426,7 +751,7 @@
                        (NoExtField)
                        (L
                         (EpAnn
-                         (EpaSpan { DumpSemis.hs:12:3 })
+                         (EpaSpan { DumpSemis.hs:18:3 })
                          (NameAnnTrailing
                           [])
                          (EpaComments
@@ -440,7 +765,7 @@
              (NoExtField)))))])))))
   ,(L
     (EpAnn
-     (EpaSpan { DumpSemis.hs:14:1-12 })
+     (EpaSpan { DumpSemis.hs:20:1-12 })
      []
      (EpaComments
       []))
@@ -449,14 +774,14 @@
      (TypeSig
       (AnnSig
        (EpUniTok
-        (EpaSpan { DumpSemis.hs:14:5-6 })
+        (EpaSpan { DumpSemis.hs:20:5-6 })
         (NormalSyntax))
        (Nothing)
        (Nothing))
       []
       [(L
         (EpAnn
-         (EpaSpan { DumpSemis.hs:14:1-3 })
+         (EpaSpan { DumpSemis.hs:20:1-3 })
          (NameAnnTrailing
           [])
          (EpaComments
@@ -467,7 +792,7 @@
        (NoExtField)
        (L
         (EpAnn
-         (EpaSpan { DumpSemis.hs:14:8-12 })
+         (EpaSpan { DumpSemis.hs:20:8-12 })
          []
          (EpaComments
           []))
@@ -477,7 +802,7 @@
           (NoExtField))
          (L
           (EpAnn
-           (EpaSpan { DumpSemis.hs:14:8-12 })
+           (EpaSpan { DumpSemis.hs:20:8-12 })
            []
            (EpaComments
             []))
@@ -485,7 +810,7 @@
            (NoExtField)
            (L
             (EpAnn
-             (EpaSpan { DumpSemis.hs:14:8-9 })
+             (EpaSpan { DumpSemis.hs:20:8-9 })
              []
              (EpaComments
               []))
@@ -495,7 +820,7 @@
              (NotPromoted)
              (L
               (EpAnn
-               (EpaSpan { DumpSemis.hs:14:8-9 })
+               (EpaSpan { DumpSemis.hs:20:8-9 })
                (NameAnnTrailing
                 [])
                (EpaComments
@@ -504,31 +829,31 @@
                {OccName: IO}))))
            (L
             (EpAnn
-             (EpaSpan { DumpSemis.hs:14:11-12 })
+             (EpaSpan { DumpSemis.hs:20:11-12 })
              []
              (EpaComments
               []))
             (HsTupleTy
              (AnnParens
-              (EpTok (EpaSpan { DumpSemis.hs:14:11 }))
-              (EpTok (EpaSpan { DumpSemis.hs:14:12 })))
+              (EpTok (EpaSpan { DumpSemis.hs:20:11 }))
+              (EpTok (EpaSpan { DumpSemis.hs:20:12 })))
              (HsBoxedOrConstraintTuple)
              []))))))))))
   ,(L
     (EpAnn
-     (EpaSpan { DumpSemis.hs:(15,1)-(19,3) })
+     (EpaSpan { DumpSemis.hs:(21,1)-(25,3) })
      [(AddSemiAnn
        (EpTok
-        (EpaSpan { DumpSemis.hs:20:2 })))
+        (EpaSpan { DumpSemis.hs:26:2 })))
      ,(AddSemiAnn
        (EpTok
-        (EpaSpan { DumpSemis.hs:20:4 })))
+        (EpaSpan { DumpSemis.hs:26:4 })))
      ,(AddSemiAnn
        (EpTok
-        (EpaSpan { DumpSemis.hs:20:5 })))
+        (EpaSpan { DumpSemis.hs:26:5 })))
      ,(AddSemiAnn
        (EpTok
-        (EpaSpan { DumpSemis.hs:20:8 })))]
+        (EpaSpan { DumpSemis.hs:26:8 })))]
      (EpaComments
       []))
     (ValD
@@ -537,7 +862,7 @@
       (NoExtField)
       (L
        (EpAnn
-        (EpaSpan { DumpSemis.hs:15:1-3 })
+        (EpaSpan { DumpSemis.hs:21:1-3 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -553,13 +878,13 @@
          []))
        (L
         (EpAnn
-         (EpaSpan { DumpSemis.hs:(15,1)-(19,3) })
+         (EpaSpan { DumpSemis.hs:(21,1)-(25,3) })
          []
          (EpaComments
           []))
         [(L
           (EpAnn
-           (EpaSpan { DumpSemis.hs:(15,1)-(19,3) })
+           (EpaSpan { DumpSemis.hs:(21,1)-(25,3) })
            []
            (EpaComments
             []))
@@ -568,7 +893,7 @@
            (FunRhs
             (L
              (EpAnn
-              (EpaSpan { DumpSemis.hs:15:1-3 })
+              (EpaSpan { DumpSemis.hs:21:1-3 })
               (NameAnnTrailing
                [])
               (EpaComments
@@ -595,24 +920,24 @@
             (:|
              (L
               (EpAnn
-               (EpaSpan { DumpSemis.hs:(15,5)-(19,3) })
+               (EpaSpan { DumpSemis.hs:(21,5)-(25,3) })
                (NoEpAnns)
                (EpaComments
                 []))
               (GRHS
                (EpAnn
-                (EpaSpan { DumpSemis.hs:(15,5)-(19,3) })
+                (EpaSpan { DumpSemis.hs:(21,5)-(25,3) })
                 (GrhsAnn
                  (Nothing)
                  (Left
                   (EpTok
-                   (EpaSpan { DumpSemis.hs:15:5 }))))
+                   (EpaSpan { DumpSemis.hs:21:5 }))))
                 (EpaComments
                  []))
                []
                (L
                 (EpAnn
-                 (EpaSpan { DumpSemis.hs:(15,7)-(19,3) })
+                 (EpaSpan { DumpSemis.hs:(21,7)-(25,3) })
                  []
                  (EpaComments
                   []))
@@ -622,36 +947,36 @@
                    (AnnList
                     (AnnListBraces)
                     (ListBraces
-                     (EpTok (EpaSpan { DumpSemis.hs:16:3 }))
-                     (EpTok (EpaSpan { DumpSemis.hs:19:3 })))
+                     (EpTok (EpaSpan { DumpSemis.hs:22:3 }))
+                     (EpTok (EpaSpan { DumpSemis.hs:25:3 })))
                     [(EpTok
-                      (EpaSpan { DumpSemis.hs:16:5 }))
+                      (EpaSpan { DumpSemis.hs:22:5 }))
                     ,(EpTok
-                      (EpaSpan { DumpSemis.hs:16:8 }))]))
-                  (EpaSpan { DumpSemis.hs:15:7-8 }))
+                      (EpaSpan { DumpSemis.hs:22:8 }))]))
+                  (EpaSpan { DumpSemis.hs:21:7-8 }))
                  (DoExpr)
                  (L
                   (EpAnn
-                   (EpaSpan { DumpSemis.hs:(16,5)-(18,5) })
+                   (EpaSpan { DumpSemis.hs:(22,5)-(24,5) })
                    []
                    (EpaComments
                     []))
                   [(L
                     (EpAnn
-                     (EpaSpan { DumpSemis.hs:17:5 })
+                     (EpaSpan { DumpSemis.hs:23:5 })
                      [(AddSemiAnn
                        (EpTok
-                        (EpaSpan { DumpSemis.hs:17:7 })))
+                        (EpaSpan { DumpSemis.hs:23:7 })))
                      ,(AddSemiAnn
                        (EpTok
-                        (EpaSpan { DumpSemis.hs:17:8 })))]
+                        (EpaSpan { DumpSemis.hs:23:8 })))]
                      (EpaComments
                       []))
                     (BodyStmt
                      (NoExtField)
                      (L
                       (EpAnn
-                       (EpaSpan { DumpSemis.hs:17:5 })
+                       (EpaSpan { DumpSemis.hs:23:5 })
                        []
                        (EpaComments
                         []))
@@ -659,7 +984,7 @@
                        (NoExtField)
                        (L
                         (EpAnn
-                         (EpaSpan { DumpSemis.hs:17:5 })
+                         (EpaSpan { DumpSemis.hs:23:5 })
                          (NameAnnTrailing
                           [])
                          (EpaComments
@@ -670,7 +995,7 @@
                      (NoExtField)))
                   ,(L
                     (EpAnn
-                     (EpaSpan { DumpSemis.hs:18:5 })
+                     (EpaSpan { DumpSemis.hs:24:5 })
                      []
                      (EpaComments
                       []))
@@ -678,7 +1003,7 @@
                      (NoExtField)
                      (L
                       (EpAnn
-                       (EpaSpan { DumpSemis.hs:18:5 })
+                       (EpaSpan { DumpSemis.hs:24:5 })
                        []
                        (EpaComments
                         []))
@@ -686,7 +1011,7 @@
                        (NoExtField)
                        (L
                         (EpAnn
-                         (EpaSpan { DumpSemis.hs:18:5 })
+                         (EpaSpan { DumpSemis.hs:24:5 })
                          (NameAnnTrailing
                           [])
                          (EpaComments
@@ -700,7 +1025,7 @@
              (NoExtField)))))])))))
   ,(L
     (EpAnn
-     (EpaSpan { DumpSemis.hs:21:1-12 })
+     (EpaSpan { DumpSemis.hs:27:1-12 })
      []
      (EpaComments
       []))
@@ -709,14 +1034,14 @@
      (TypeSig
       (AnnSig
        (EpUniTok
-        (EpaSpan { DumpSemis.hs:21:5-6 })
+        (EpaSpan { DumpSemis.hs:27:5-6 })
         (NormalSyntax))
        (Nothing)
        (Nothing))
       []
       [(L
         (EpAnn
-         (EpaSpan { DumpSemis.hs:21:1-3 })
+         (EpaSpan { DumpSemis.hs:27:1-3 })
          (NameAnnTrailing
           [])
          (EpaComments
@@ -727,7 +1052,7 @@
        (NoExtField)
        (L
         (EpAnn
-         (EpaSpan { DumpSemis.hs:21:8-12 })
+         (EpaSpan { DumpSemis.hs:27:8-12 })
          []
          (EpaComments
           []))
@@ -737,7 +1062,7 @@
           (NoExtField))
          (L
           (EpAnn
-           (EpaSpan { DumpSemis.hs:21:8-12 })
+           (EpaSpan { DumpSemis.hs:27:8-12 })
            []
            (EpaComments
             []))
@@ -745,7 +1070,7 @@
            (NoExtField)
            (L
             (EpAnn
-             (EpaSpan { DumpSemis.hs:21:8-9 })
+             (EpaSpan { DumpSemis.hs:27:8-9 })
              []
              (EpaComments
               []))
@@ -755,7 +1080,7 @@
              (NotPromoted)
              (L
               (EpAnn
-               (EpaSpan { DumpSemis.hs:21:8-9 })
+               (EpaSpan { DumpSemis.hs:27:8-9 })
                (NameAnnTrailing
                 [])
                (EpaComments
@@ -764,22 +1089,22 @@
                {OccName: IO}))))
            (L
             (EpAnn
-             (EpaSpan { DumpSemis.hs:21:11-12 })
+             (EpaSpan { DumpSemis.hs:27:11-12 })
              []
              (EpaComments
               []))
             (HsTupleTy
              (AnnParens
-              (EpTok (EpaSpan { DumpSemis.hs:21:11 }))
-              (EpTok (EpaSpan { DumpSemis.hs:21:12 })))
+              (EpTok (EpaSpan { DumpSemis.hs:27:11 }))
+              (EpTok (EpaSpan { DumpSemis.hs:27:12 })))
              (HsBoxedOrConstraintTuple)
              []))))))))))
   ,(L
     (EpAnn
-     (EpaSpan { DumpSemis.hs:22:1-30 })
+     (EpaSpan { DumpSemis.hs:28:1-30 })
      [(AddSemiAnn
        (EpTok
-        (EpaSpan { DumpSemis.hs:23:1 })))]
+        (EpaSpan { DumpSemis.hs:29:1 })))]
      (EpaComments
       []))
     (ValD
@@ -788,7 +1113,7 @@
       (NoExtField)
       (L
        (EpAnn
-        (EpaSpan { DumpSemis.hs:22:1-3 })
+        (EpaSpan { DumpSemis.hs:28:1-3 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -804,13 +1129,13 @@
          []))
        (L
         (EpAnn
-         (EpaSpan { DumpSemis.hs:22:1-30 })
+         (EpaSpan { DumpSemis.hs:28:1-30 })
          []
          (EpaComments
           []))
         [(L
           (EpAnn
-           (EpaSpan { DumpSemis.hs:22:1-30 })
+           (EpaSpan { DumpSemis.hs:28:1-30 })
            []
            (EpaComments
             []))
@@ -819,7 +1144,7 @@
            (FunRhs
             (L
              (EpAnn
-              (EpaSpan { DumpSemis.hs:22:1-3 })
+              (EpaSpan { DumpSemis.hs:28:1-3 })
               (NameAnnTrailing
                [])
               (EpaComments
@@ -846,24 +1171,24 @@
             (:|
              (L
               (EpAnn
-               (EpaSpan { DumpSemis.hs:22:5-30 })
+               (EpaSpan { DumpSemis.hs:28:5-30 })
                (NoEpAnns)
                (EpaComments
                 []))
               (GRHS
                (EpAnn
-                (EpaSpan { DumpSemis.hs:22:5-30 })
+                (EpaSpan { DumpSemis.hs:28:5-30 })
                 (GrhsAnn
                  (Nothing)
                  (Left
                   (EpTok
-                   (EpaSpan { DumpSemis.hs:22:5 }))))
+                   (EpaSpan { DumpSemis.hs:28:5 }))))
                 (EpaComments
                  []))
                []
                (L
                 (EpAnn
-                 (EpaSpan { DumpSemis.hs:22:7-30 })
+                 (EpaSpan { DumpSemis.hs:28:7-30 })
                  []
                  (EpaComments
                   []))
@@ -873,33 +1198,33 @@
                    (AnnList
                     (AnnListBraces)
                     (ListBraces
-                     (EpTok (EpaSpan { DumpSemis.hs:22:10 }))
-                     (EpTok (EpaSpan { DumpSemis.hs:22:30 })))
+                     (EpTok (EpaSpan { DumpSemis.hs:28:10 }))
+                     (EpTok (EpaSpan { DumpSemis.hs:28:30 })))
                     [(EpTok
-                      (EpaSpan { DumpSemis.hs:22:12 }))
+                      (EpaSpan { DumpSemis.hs:28:12 }))
                     ,(EpTok
-                      (EpaSpan { DumpSemis.hs:22:13 }))]))
-                  (EpaSpan { DumpSemis.hs:22:7-8 }))
+                      (EpaSpan { DumpSemis.hs:28:13 }))]))
+                  (EpaSpan { DumpSemis.hs:28:7-8 }))
                  (DoExpr)
                  (L
                   (EpAnn
-                   (EpaSpan { DumpSemis.hs:22:12-28 })
+                   (EpaSpan { DumpSemis.hs:28:12-28 })
                    []
                    (EpaComments
                     []))
                   [(L
                     (EpAnn
-                     (EpaSpan { DumpSemis.hs:22:15 })
+                     (EpaSpan { DumpSemis.hs:28:15 })
                      [(AddSemiAnn
                        (EpTok
-                        (EpaSpan { DumpSemis.hs:22:17 })))]
+                        (EpaSpan { DumpSemis.hs:28:17 })))]
                      (EpaComments
                       []))
                     (BodyStmt
                      (NoExtField)
                      (L
                       (EpAnn
-                       (EpaSpan { DumpSemis.hs:22:15 })
+                       (EpaSpan { DumpSemis.hs:28:15 })
                        []
                        (EpaComments
                         []))
@@ -907,7 +1232,7 @@
                        (NoExtField)
                        (L
                         (EpAnn
-                         (EpaSpan { DumpSemis.hs:22:15 })
+                         (EpaSpan { DumpSemis.hs:28:15 })
                          (NameAnnTrailing
                           [])
                          (EpaComments
@@ -918,20 +1243,20 @@
                      (NoExtField)))
                   ,(L
                     (EpAnn
-                     (EpaSpan { DumpSemis.hs:22:19 })
+                     (EpaSpan { DumpSemis.hs:28:19 })
                      [(AddSemiAnn
                        (EpTok
-                        (EpaSpan { DumpSemis.hs:22:21 })))
+                        (EpaSpan { DumpSemis.hs:28:21 })))
                      ,(AddSemiAnn
                        (EpTok
-                        (EpaSpan { DumpSemis.hs:22:23 })))]
+                        (EpaSpan { DumpSemis.hs:28:23 })))]
                      (EpaComments
                       []))
                     (BodyStmt
                      (NoExtField)
                      (L
                       (EpAnn
-                       (EpaSpan { DumpSemis.hs:22:19 })
+                       (EpaSpan { DumpSemis.hs:28:19 })
                        []
                        (EpaComments
                         []))
@@ -939,7 +1264,7 @@
                        (NoExtField)
                        (L
                         (EpAnn
-                         (EpaSpan { DumpSemis.hs:22:19 })
+                         (EpaSpan { DumpSemis.hs:28:19 })
                          (NameAnnTrailing
                           [])
                          (EpaComments
@@ -950,20 +1275,20 @@
                      (NoExtField)))
                   ,(L
                     (EpAnn
-                     (EpaSpan { DumpSemis.hs:22:25 })
+                     (EpaSpan { DumpSemis.hs:28:25 })
                      [(AddSemiAnn
                        (EpTok
-                        (EpaSpan { DumpSemis.hs:22:27 })))
+                        (EpaSpan { DumpSemis.hs:28:27 })))
                      ,(AddSemiAnn
                        (EpTok
-                        (EpaSpan { DumpSemis.hs:22:28 })))]
+                        (EpaSpan { DumpSemis.hs:28:28 })))]
                      (EpaComments
                       []))
                     (BodyStmt
                      (NoExtField)
                      (L
                       (EpAnn
-                       (EpaSpan { DumpSemis.hs:22:25 })
+                       (EpaSpan { DumpSemis.hs:28:25 })
                        []
                        (EpaComments
                         []))
@@ -971,7 +1296,7 @@
                        (NoExtField)
                        (L
                         (EpAnn
-                         (EpaSpan { DumpSemis.hs:22:25 })
+                         (EpaSpan { DumpSemis.hs:28:25 })
                          (NameAnnTrailing
                           [])
                          (EpaComments
@@ -985,7 +1310,7 @@
              (NoExtField)))))])))))
   ,(L
     (EpAnn
-     (EpaSpan { DumpSemis.hs:24:1-13 })
+     (EpaSpan { DumpSemis.hs:30:1-13 })
      []
      (EpaComments
       []))
@@ -995,7 +1320,7 @@
       (NoExtField)
       (L
        (EpAnn
-        (EpaSpan { DumpSemis.hs:24:1 })
+        (EpaSpan { DumpSemis.hs:30:1 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -1011,13 +1336,13 @@
          []))
        (L
         (EpAnn
-         (EpaSpan { DumpSemis.hs:24:1-13 })
+         (EpaSpan { DumpSemis.hs:30:1-13 })
          []
          (EpaComments
           []))
         [(L
           (EpAnn
-           (EpaSpan { DumpSemis.hs:24:1-13 })
+           (EpaSpan { DumpSemis.hs:30:1-13 })
            []
            (EpaComments
             []))
@@ -1026,7 +1351,7 @@
            (FunRhs
             (L
              (EpAnn
-              (EpaSpan { DumpSemis.hs:24:1 })
+              (EpaSpan { DumpSemis.hs:30:1 })
               (NameAnnTrailing
                [])
               (EpaComments
@@ -1053,24 +1378,24 @@
             (:|
              (L
               (EpAnn
-               (EpaSpan { DumpSemis.hs:24:3-13 })
+               (EpaSpan { DumpSemis.hs:30:3-13 })
                (NoEpAnns)
                (EpaComments
                 []))
               (GRHS
                (EpAnn
-                (EpaSpan { DumpSemis.hs:24:3-13 })
+                (EpaSpan { DumpSemis.hs:30:3-13 })
                 (GrhsAnn
                  (Nothing)
                  (Left
                   (EpTok
-                   (EpaSpan { DumpSemis.hs:24:3 }))))
+                   (EpaSpan { DumpSemis.hs:30:3 }))))
                 (EpaComments
                  []))
                []
                (L
                 (EpAnn
-                 (EpaSpan { DumpSemis.hs:24:5-13 })
+                 (EpaSpan { DumpSemis.hs:30:5-13 })
                  []
                  (EpaComments
                   []))
@@ -1078,7 +1403,7 @@
                  (NoExtField)
                  (L
                   (EpAnn
-                   (EpaSpan { DumpSemis.hs:24:5-13 })
+                   (EpaSpan { DumpSemis.hs:30:5-13 })
                    (NameAnnTrailing
                     [])
                    (EpaComments
@@ -1090,7 +1415,7 @@
              (NoExtField)))))])))))
   ,(L
     (EpAnn
-     (EpaSpan { DumpSemis.hs:25:1-13 })
+     (EpaSpan { DumpSemis.hs:31:1-13 })
      []
      (EpaComments
       []))
@@ -1100,7 +1425,7 @@
       (NoExtField)
       (L
        (EpAnn
-        (EpaSpan { DumpSemis.hs:25:1 })
+        (EpaSpan { DumpSemis.hs:31:1 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -1116,13 +1441,13 @@
          []))
        (L
         (EpAnn
-         (EpaSpan { DumpSemis.hs:25:1-13 })
+         (EpaSpan { DumpSemis.hs:31:1-13 })
          []
          (EpaComments
           []))
         [(L
           (EpAnn
-           (EpaSpan { DumpSemis.hs:25:1-13 })
+           (EpaSpan { DumpSemis.hs:31:1-13 })
            []
            (EpaComments
             []))
@@ -1131,7 +1456,7 @@
            (FunRhs
             (L
              (EpAnn
-              (EpaSpan { DumpSemis.hs:25:1 })
+              (EpaSpan { DumpSemis.hs:31:1 })
               (NameAnnTrailing
                [])
               (EpaComments
@@ -1158,24 +1483,24 @@
             (:|
              (L
               (EpAnn
-               (EpaSpan { DumpSemis.hs:25:3-13 })
+               (EpaSpan { DumpSemis.hs:31:3-13 })
                (NoEpAnns)
                (EpaComments
                 []))
               (GRHS
                (EpAnn
-                (EpaSpan { DumpSemis.hs:25:3-13 })
+                (EpaSpan { DumpSemis.hs:31:3-13 })
                 (GrhsAnn
                  (Nothing)
                  (Left
                   (EpTok
-                   (EpaSpan { DumpSemis.hs:25:3 }))))
+                   (EpaSpan { DumpSemis.hs:31:3 }))))
                 (EpaComments
                  []))
                []
                (L
                 (EpAnn
-                 (EpaSpan { DumpSemis.hs:25:5-13 })
+                 (EpaSpan { DumpSemis.hs:31:5-13 })
                  []
                  (EpaComments
                   []))
@@ -1183,7 +1508,7 @@
                  (NoExtField)
                  (L
                   (EpAnn
-                   (EpaSpan { DumpSemis.hs:25:5-13 })
+                   (EpaSpan { DumpSemis.hs:31:5-13 })
                    (NameAnnTrailing
                     [])
                    (EpaComments
@@ -1195,10 +1520,10 @@
              (NoExtField)))))])))))
   ,(L
     (EpAnn
-     (EpaSpan { DumpSemis.hs:26:1-13 })
+     (EpaSpan { DumpSemis.hs:32:1-13 })
      [(AddSemiAnn
        (EpTok
-        (EpaSpan { DumpSemis.hs:27:1 })))]
+        (EpaSpan { DumpSemis.hs:33:1 })))]
      (EpaComments
       []))
     (ValD
@@ -1207,7 +1532,7 @@
       (NoExtField)
       (L
        (EpAnn
-        (EpaSpan { DumpSemis.hs:26:1 })
+        (EpaSpan { DumpSemis.hs:32:1 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -1223,13 +1548,13 @@
          []))
        (L
         (EpAnn
-         (EpaSpan { DumpSemis.hs:26:1-13 })
+         (EpaSpan { DumpSemis.hs:32:1-13 })
          []
          (EpaComments
           []))
         [(L
           (EpAnn
-           (EpaSpan { DumpSemis.hs:26:1-13 })
+           (EpaSpan { DumpSemis.hs:32:1-13 })
            []
            (EpaComments
             []))
@@ -1238,7 +1563,7 @@
            (FunRhs
             (L
              (EpAnn
-              (EpaSpan { DumpSemis.hs:26:1 })
+              (EpaSpan { DumpSemis.hs:32:1 })
               (NameAnnTrailing
                [])
               (EpaComments
@@ -1265,24 +1590,24 @@
             (:|
              (L
               (EpAnn
-               (EpaSpan { DumpSemis.hs:26:3-13 })
+               (EpaSpan { DumpSemis.hs:32:3-13 })
                (NoEpAnns)
                (EpaComments
                 []))
               (GRHS
                (EpAnn
-                (EpaSpan { DumpSemis.hs:26:3-13 })
+                (EpaSpan { DumpSemis.hs:32:3-13 })
                 (GrhsAnn
                  (Nothing)
                  (Left
                   (EpTok
-                   (EpaSpan { DumpSemis.hs:26:3 }))))
+                   (EpaSpan { DumpSemis.hs:32:3 }))))
                 (EpaComments
                  []))
                []
                (L
                 (EpAnn
-                 (EpaSpan { DumpSemis.hs:26:5-13 })
+                 (EpaSpan { DumpSemis.hs:32:5-13 })
                  []
                  (EpaComments
                   []))
@@ -1290,7 +1615,7 @@
                  (NoExtField)
                  (L
                   (EpAnn
-                   (EpaSpan { DumpSemis.hs:26:5-13 })
+                   (EpaSpan { DumpSemis.hs:32:5-13 })
                    (NameAnnTrailing
                     [])
                    (EpaComments
@@ -1302,10 +1627,10 @@
              (NoExtField)))))])))))
   ,(L
     (EpAnn
-     (EpaSpan { DumpSemis.hs:(28,1)-(29,23) })
+     (EpaSpan { DumpSemis.hs:(34,1)-(35,23) })
      [(AddSemiAnn
        (EpTok
-        (EpaSpan { DumpSemis.hs:30:1 })))]
+        (EpaSpan { DumpSemis.hs:36:1 })))]
      (EpaComments
       []))
     (TyClD
@@ -1314,23 +1639,23 @@
       ((,)
        (AnnClassDecl
         (EpTok
-         (EpaSpan { DumpSemis.hs:28:1-5 }))
+         (EpaSpan { DumpSemis.hs:34:1-5 }))
         []
         []
         (EpTok
          (EpaSpan { <no location info> }))
         (EpTok
-         (EpaSpan { DumpSemis.hs:28:40-44 }))
+         (EpaSpan { DumpSemis.hs:34:40-44 }))
         (EpTok (EpaSpan { <no location info> }))
         (EpTok (EpaSpan { <no location info> }))
         [])
        (EpVirtualBraces
-        (EpaSpan { DumpSemis.hs:29:3 })))
+        (EpaSpan { DumpSemis.hs:35:3 })))
       []
       (Nothing)
       (L
        (EpAnn
-        (EpaSpan { DumpSemis.hs:28:7-19 })
+        (EpaSpan { DumpSemis.hs:34:7-19 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -1341,20 +1666,20 @@
        (NoExtField)
        [(L
          (EpAnn
-          (EpaSpan { DumpSemis.hs:28:22-38 })
+          (EpaSpan { DumpSemis.hs:34:22-38 })
           []
           (EpaComments
            []))
          (HsTvb
           (AnnTyVarBndr
-           [(EpaSpan { DumpSemis.hs:28:22 })
-           ,(EpaSpan { DumpSemis.hs:28:23 })]
-           [(EpaSpan { DumpSemis.hs:28:37 })
-           ,(EpaSpan { DumpSemis.hs:28:38 })]
+           [(EpaSpan { DumpSemis.hs:34:22 })
+           ,(EpaSpan { DumpSemis.hs:34:23 })]
+           [(EpaSpan { DumpSemis.hs:34:37 })
+           ,(EpaSpan { DumpSemis.hs:34:38 })]
            (EpTok
             (EpaSpan { <no location info> }))
            (EpUniTok
-            (EpaSpan { DumpSemis.hs:28:30-31 })
+            (EpaSpan { DumpSemis.hs:34:30-31 })
             (NormalSyntax)))
           (HsBndrRequired
            (NoExtField))
@@ -1362,7 +1687,7 @@
            (NoExtField)
            (L
             (EpAnn
-             (EpaSpan { DumpSemis.hs:28:24-28 })
+             (EpaSpan { DumpSemis.hs:34:24-28 })
              (NameAnnTrailing
               [])
              (EpaComments
@@ -1373,7 +1698,7 @@
            (NoExtField)
            (L
             (EpAnn
-             (EpaSpan { DumpSemis.hs:28:33-36 })
+             (EpaSpan { DumpSemis.hs:34:33-36 })
              []
              (EpaComments
               []))
@@ -1383,7 +1708,7 @@
              (NotPromoted)
              (L
               (EpAnn
-               (EpaSpan { DumpSemis.hs:28:33-36 })
+               (EpaSpan { DumpSemis.hs:34:33-36 })
                (NameAnnTrailing
                 [])
                (EpaComments
@@ -1394,7 +1719,7 @@
       []
       [(L
         (EpAnn
-         (EpaSpan { DumpSemis.hs:29:3-23 })
+         (EpaSpan { DumpSemis.hs:35:3-23 })
          []
          (EpaComments
           []))
@@ -1403,14 +1728,14 @@
          (ClassOpSig
           (AnnSig
            (EpUniTok
-            (EpaSpan { DumpSemis.hs:29:9-10 })
+            (EpaSpan { DumpSemis.hs:35:9-10 })
             (NormalSyntax))
            (Nothing)
            (Nothing))
           (False)
           [(L
             (EpAnn
-             (EpaSpan { DumpSemis.hs:29:3-7 })
+             (EpaSpan { DumpSemis.hs:35:3-7 })
              (NameAnnTrailing
               [])
              (EpaComments
@@ -1419,7 +1744,7 @@
              {OccName: proof}))]
           (L
            (EpAnn
-            (EpaSpan { DumpSemis.hs:29:12-23 })
+            (EpaSpan { DumpSemis.hs:35:12-23 })
             []
             (EpaComments
              []))
@@ -1429,7 +1754,7 @@
              (NoExtField))
             (L
              (EpAnn
-              (EpaSpan { DumpSemis.hs:29:12-23 })
+              (EpaSpan { DumpSemis.hs:35:12-23 })
               []
               (EpaComments
                []))
@@ -1441,11 +1766,11 @@
                (HsStandardArr
                 (EpArrow
                  (EpUniTok
-                  (EpaSpan { DumpSemis.hs:29:18-19 })
+                  (EpaSpan { DumpSemis.hs:35:18-19 })
                   (NormalSyntax)))))
               (L
                (EpAnn
-                (EpaSpan { DumpSemis.hs:29:12-16 })
+                (EpaSpan { DumpSemis.hs:35:12-16 })
                 []
                 (EpaComments
                  []))
@@ -1455,7 +1780,7 @@
                 (NotPromoted)
                 (L
                  (EpAnn
-                  (EpaSpan { DumpSemis.hs:29:12-16 })
+                  (EpaSpan { DumpSemis.hs:35:12-16 })
                   (NameAnnTrailing
                    [])
                   (EpaComments
@@ -1464,7 +1789,7 @@
                   {OccName: trans}))))
               (L
                (EpAnn
-                (EpaSpan { DumpSemis.hs:29:21-23 })
+                (EpaSpan { DumpSemis.hs:35:21-23 })
                 []
                 (EpaComments
                  []))
@@ -1474,7 +1799,7 @@
                 (NotPromoted)
                 (L
                  (EpAnn
-                  (EpaSpan { DumpSemis.hs:29:21-23 })
+                  (EpaSpan { DumpSemis.hs:35:21-23 })
                   (NameAnnTrailing
                    [])
                   (EpaComments
@@ -1483,7 +1808,7 @@
                   {OccName: Int})))))))))))])))
   ,(L
     (EpAnn
-     (EpaSpan { DumpSemis.hs:31:1-30 })
+     (EpaSpan { DumpSemis.hs:37:1-30 })
      []
      (EpaComments
       []))
@@ -1492,14 +1817,14 @@
      (TypeSig
       (AnnSig
        (EpUniTok
-        (EpaSpan { DumpSemis.hs:31:3-4 })
+        (EpaSpan { DumpSemis.hs:37:3-4 })
         (NormalSyntax))
        (Nothing)
        (Nothing))
       []
       [(L
         (EpAnn
-         (EpaSpan { DumpSemis.hs:31:1 })
+         (EpaSpan { DumpSemis.hs:37:1 })
          (NameAnnTrailing
           [])
          (EpaComments
@@ -1510,7 +1835,7 @@
        (NoExtField)
        (L
         (EpAnn
-         (EpaSpan { DumpSemis.hs:31:6-30 })
+         (EpaSpan { DumpSemis.hs:37:6-30 })
          []
          (EpaComments
           []))
@@ -1520,7 +1845,7 @@
           (NoExtField))
          (L
           (EpAnn
-           (EpaSpan { DumpSemis.hs:31:6-30 })
+           (EpaSpan { DumpSemis.hs:37:6-30 })
            []
            (EpaComments
             []))
@@ -1528,32 +1853,32 @@
            (NoExtField)
            (L
             (EpAnn
-             (EpaSpan { DumpSemis.hs:31:6-20 })
+             (EpaSpan { DumpSemis.hs:37:6-20 })
              [(AddDarrowAnn
                (EpUniTok
-                (EpaSpan { DumpSemis.hs:31:22-23 })
+                (EpaSpan { DumpSemis.hs:37:22-23 })
                 (NormalSyntax)))]
              (EpaComments
               []))
             (HsContext
              ((,)
-              [(EpTok (EpaSpan { DumpSemis.hs:31:6 }))
-              ,(EpTok (EpaSpan { DumpSemis.hs:31:7 }))]
-              [(EpTok (EpaSpan { DumpSemis.hs:31:19 }))
-              ,(EpTok (EpaSpan { DumpSemis.hs:31:20 }))])
+              [(EpTok (EpaSpan { DumpSemis.hs:37:6 }))
+              ,(EpTok (EpaSpan { DumpSemis.hs:37:7 }))]
+              [(EpTok (EpaSpan { DumpSemis.hs:37:19 }))
+              ,(EpTok (EpaSpan { DumpSemis.hs:37:20 }))])
              [(L
                (EpAnn
-                (EpaSpan { DumpSemis.hs:31:8-11 })
+                (EpaSpan { DumpSemis.hs:37:8-11 })
                 [(AddCommaAnn
                   (EpTok
-                   (EpaSpan { DumpSemis.hs:31:12 })))]
+                   (EpaSpan { DumpSemis.hs:37:12 })))]
                 (EpaComments
                  []))
                (HsAppTy
                 (NoExtField)
                 (L
                  (EpAnn
-                  (EpaSpan { DumpSemis.hs:31:8-9 })
+                  (EpaSpan { DumpSemis.hs:37:8-9 })
                   []
                   (EpaComments
                    []))
@@ -1563,7 +1888,7 @@
                   (NotPromoted)
                   (L
                    (EpAnn
-                    (EpaSpan { DumpSemis.hs:31:8-9 })
+                    (EpaSpan { DumpSemis.hs:37:8-9 })
                     (NameAnnTrailing
                      [])
                     (EpaComments
@@ -1572,7 +1897,7 @@
                     {OccName: Eq}))))
                 (L
                  (EpAnn
-                  (EpaSpan { DumpSemis.hs:31:11 })
+                  (EpaSpan { DumpSemis.hs:37:11 })
                   []
                   (EpaComments
                    []))
@@ -1582,7 +1907,7 @@
                   (NotPromoted)
                   (L
                    (EpAnn
-                    (EpaSpan { DumpSemis.hs:31:11 })
+                    (EpaSpan { DumpSemis.hs:37:11 })
                     (NameAnnTrailing
                      [])
                     (EpaComments
@@ -1591,7 +1916,7 @@
                     {OccName: a}))))))
              ,(L
                (EpAnn
-                (EpaSpan { DumpSemis.hs:31:14-18 })
+                (EpaSpan { DumpSemis.hs:37:14-18 })
                 []
                 (EpaComments
                  []))
@@ -1599,7 +1924,7 @@
                 (NoExtField)
                 (L
                  (EpAnn
-                  (EpaSpan { DumpSemis.hs:31:14-16 })
+                  (EpaSpan { DumpSemis.hs:37:14-16 })
                   []
                   (EpaComments
                    []))
@@ -1609,7 +1934,7 @@
                   (NotPromoted)
                   (L
                    (EpAnn
-                    (EpaSpan { DumpSemis.hs:31:14-16 })
+                    (EpaSpan { DumpSemis.hs:37:14-16 })
                     (NameAnnTrailing
                      [])
                     (EpaComments
@@ -1618,7 +1943,7 @@
                     {OccName: Ord}))))
                 (L
                  (EpAnn
-                  (EpaSpan { DumpSemis.hs:31:18 })
+                  (EpaSpan { DumpSemis.hs:37:18 })
                   []
                   (EpaComments
                    []))
@@ -1628,7 +1953,7 @@
                   (NotPromoted)
                   (L
                    (EpAnn
-                    (EpaSpan { DumpSemis.hs:31:18 })
+                    (EpaSpan { DumpSemis.hs:37:18 })
                     (NameAnnTrailing
                      [])
                     (EpaComments
@@ -1637,7 +1962,7 @@
                     {OccName: a}))))))]))
            (L
             (EpAnn
-             (EpaSpan { DumpSemis.hs:31:25-30 })
+             (EpaSpan { DumpSemis.hs:37:25-30 })
              []
              (EpaComments
               []))
@@ -1649,11 +1974,11 @@
               (HsStandardArr
                (EpArrow
                 (EpUniTok
-                 (EpaSpan { DumpSemis.hs:31:27-28 })
+                 (EpaSpan { DumpSemis.hs:37:27-28 })
                  (NormalSyntax)))))
              (L
               (EpAnn
-               (EpaSpan { DumpSemis.hs:31:25 })
+               (EpaSpan { DumpSemis.hs:37:25 })
                []
                (EpaComments
                 []))
@@ -1663,7 +1988,7 @@
                (NotPromoted)
                (L
                 (EpAnn
-                 (EpaSpan { DumpSemis.hs:31:25 })
+                 (EpaSpan { DumpSemis.hs:37:25 })
                  (NameAnnTrailing
                   [])
                  (EpaComments
@@ -1672,7 +1997,7 @@
                  {OccName: a}))))
              (L
               (EpAnn
-               (EpaSpan { DumpSemis.hs:31:30 })
+               (EpaSpan { DumpSemis.hs:37:30 })
                []
                (EpaComments
                 []))
@@ -1682,7 +2007,7 @@
                (NotPromoted)
                (L
                 (EpAnn
-                 (EpaSpan { DumpSemis.hs:31:30 })
+                 (EpaSpan { DumpSemis.hs:37:30 })
                  (NameAnnTrailing
                   [])
                  (EpaComments
@@ -1691,16 +2016,16 @@
                  {OccName: a}))))))))))))))
   ,(L
     (EpAnn
-     (EpaSpan { DumpSemis.hs:32:1-7 })
+     (EpaSpan { DumpSemis.hs:38:1-7 })
      [(AddSemiAnn
        (EpTok
-        (EpaSpan { DumpSemis.hs:33:1 })))
+        (EpaSpan { DumpSemis.hs:39:1 })))
      ,(AddSemiAnn
        (EpTok
-        (EpaSpan { DumpSemis.hs:34:6 })))
+        (EpaSpan { DumpSemis.hs:40:6 })))
      ,(AddSemiAnn
        (EpTok
-        (EpaSpan { DumpSemis.hs:34:7 })))]
+        (EpaSpan { DumpSemis.hs:40:7 })))]
      (EpaComments
       []))
     (ValD
@@ -1709,7 +2034,7 @@
       (NoExtField)
       (L
        (EpAnn
-        (EpaSpan { DumpSemis.hs:32:1 })
+        (EpaSpan { DumpSemis.hs:38:1 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -1725,13 +2050,13 @@
          []))
        (L
         (EpAnn
-         (EpaSpan { DumpSemis.hs:32:1-7 })
+         (EpaSpan { DumpSemis.hs:38:1-7 })
          []
          (EpaComments
           []))
         [(L
           (EpAnn
-           (EpaSpan { DumpSemis.hs:32:1-7 })
+           (EpaSpan { DumpSemis.hs:38:1-7 })
            []
            (EpaComments
             []))
@@ -1740,7 +2065,7 @@
            (FunRhs
             (L
              (EpAnn
-              (EpaSpan { DumpSemis.hs:32:1 })
+              (EpaSpan { DumpSemis.hs:38:1 })
               (NameAnnTrailing
                [])
               (EpaComments
@@ -1756,13 +2081,13 @@
              []))
            (L
             (EpAnn
-             (EpaSpan { DumpSemis.hs:32:3 })
+             (EpaSpan { DumpSemis.hs:38:3 })
              []
              (EpaComments
               []))
             [(L
               (EpAnn
-               (EpaSpan { DumpSemis.hs:32:3 })
+               (EpaSpan { DumpSemis.hs:38:3 })
                []
                (EpaComments
                 []))
@@ -1770,7 +2095,7 @@
                (NoExtField)
                (L
                 (EpAnn
-                 (EpaSpan { DumpSemis.hs:32:3 })
+                 (EpaSpan { DumpSemis.hs:38:3 })
                  (NameAnnTrailing
                   [])
                  (EpaComments
@@ -1783,24 +2108,24 @@
             (:|
              (L
               (EpAnn
-               (EpaSpan { DumpSemis.hs:32:5-7 })
+               (EpaSpan { DumpSemis.hs:38:5-7 })
                (NoEpAnns)
                (EpaComments
                 []))
               (GRHS
                (EpAnn
-                (EpaSpan { DumpSemis.hs:32:5-7 })
+                (EpaSpan { DumpSemis.hs:38:5-7 })
                 (GrhsAnn
                  (Nothing)
                  (Left
                   (EpTok
-                   (EpaSpan { DumpSemis.hs:32:5 }))))
+                   (EpaSpan { DumpSemis.hs:38:5 }))))
                 (EpaComments
                  []))
                []
                (L
                 (EpAnn
-                 (EpaSpan { DumpSemis.hs:32:7 })
+                 (EpaSpan { DumpSemis.hs:38:7 })
                  []
                  (EpaComments
                   []))
@@ -1808,7 +2133,7 @@
                  (NoExtField)
                  (L
                   (EpAnn
-                   (EpaSpan { DumpSemis.hs:32:7 })
+                   (EpaSpan { DumpSemis.hs:38:7 })
                    (NameAnnTrailing
                     [])
                    (EpaComments
@@ -1820,13 +2145,13 @@
              (NoExtField)))))])))))
   ,(L
     (EpAnn
-     (EpaSpan { DumpSemis.hs:34:8-35 })
+     (EpaSpan { DumpSemis.hs:40:8-35 })
      [(AddSemiAnn
        (EpTok
-        (EpaSpan { DumpSemis.hs:34:36 })))
+        (EpaSpan { DumpSemis.hs:40:36 })))
      ,(AddSemiAnn
        (EpTok
-        (EpaSpan { DumpSemis.hs:35:1 })))]
+        (EpaSpan { DumpSemis.hs:41:1 })))]
      (EpaComments
       []))
     (ValD
@@ -1835,7 +2160,7 @@
       (NoExtField)
       (L
        (EpAnn
-        (EpaSpan { DumpSemis.hs:34:8 })
+        (EpaSpan { DumpSemis.hs:40:8 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -1851,13 +2176,13 @@
          []))
        (L
         (EpAnn
-         (EpaSpan { DumpSemis.hs:34:8-35 })
+         (EpaSpan { DumpSemis.hs:40:8-35 })
          []
          (EpaComments
           []))
         [(L
           (EpAnn
-           (EpaSpan { DumpSemis.hs:34:8-35 })
+           (EpaSpan { DumpSemis.hs:40:8-35 })
            []
            (EpaComments
             []))
@@ -1866,7 +2191,7 @@
            (FunRhs
             (L
              (EpAnn
-              (EpaSpan { DumpSemis.hs:34:8 })
+              (EpaSpan { DumpSemis.hs:40:8 })
               (NameAnnTrailing
                [])
               (EpaComments
@@ -1893,52 +2218,52 @@
             (:|
              (L
               (EpAnn
-               (EpaSpan { DumpSemis.hs:34:9-35 })
+               (EpaSpan { DumpSemis.hs:40:9-35 })
                (NoEpAnns)
                (EpaComments
                 []))
               (GRHS
                (EpAnn
-                (EpaSpan { DumpSemis.hs:34:9-35 })
+                (EpaSpan { DumpSemis.hs:40:9-35 })
                 (GrhsAnn
                  (Nothing)
                  (Left
                   (EpTok
-                   (EpaSpan { DumpSemis.hs:34:9 }))))
+                   (EpaSpan { DumpSemis.hs:40:9 }))))
                 (EpaComments
                  []))
                []
                (L
                 (EpAnn
-                 (EpaSpan { DumpSemis.hs:34:10-35 })
+                 (EpaSpan { DumpSemis.hs:40:10-35 })
                  []
                  (EpaComments
                   []))
                 (HsLet
                  ((,)
                   (EpTok
-                   (EpaSpan { DumpSemis.hs:34:10-12 }))
+                   (EpaSpan { DumpSemis.hs:40:10-12 }))
                   (EpTok
-                   (EpaSpan { DumpSemis.hs:34:32-33 })))
+                   (EpaSpan { DumpSemis.hs:40:32-33 })))
                  (HsValBinds
                   ((,)
                    (EpAnn
-                    (EpaSpan { DumpSemis.hs:34:13-31 })
+                    (EpaSpan { DumpSemis.hs:40:13-31 })
                     (AnnList
                      (AnnListBraces)
                      (ListBraces
-                      (EpTok (EpaSpan { DumpSemis.hs:34:13 }))
-                      (EpTok (EpaSpan { DumpSemis.hs:34:31 })))
+                      (EpTok (EpaSpan { DumpSemis.hs:40:13 }))
+                      (EpTok (EpaSpan { DumpSemis.hs:40:31 })))
                      [(EpTok
-                       (EpaSpan { DumpSemis.hs:34:14 }))
+                       (EpaSpan { DumpSemis.hs:40:14 }))
                      ,(EpTok
-                       (EpaSpan { DumpSemis.hs:34:15 }))
+                       (EpaSpan { DumpSemis.hs:40:15 }))
                      ,(EpTok
-                       (EpaSpan { DumpSemis.hs:34:16 }))
+                       (EpaSpan { DumpSemis.hs:40:16 }))
                      ,(EpTok
-                       (EpaSpan { DumpSemis.hs:34:17 }))
+                       (EpaSpan { DumpSemis.hs:40:17 }))
                      ,(EpTok
-                       (EpaSpan { DumpSemis.hs:34:18 }))])
+                       (EpaSpan { DumpSemis.hs:40:18 }))])
                     (EpaComments
                      []))
                    (EpTok
@@ -1948,20 +2273,20 @@
                    [(VbBind
                      (L
                       (EpAnn
-                       (EpaSpan { DumpSemis.hs:34:19-21 })
+                       (EpaSpan { DumpSemis.hs:40:19-21 })
                        [(AddSemiAnn
                          (EpTok
-                          (EpaSpan { DumpSemis.hs:34:22 })))
+                          (EpaSpan { DumpSemis.hs:40:22 })))
                        ,(AddSemiAnn
                          (EpTok
-                          (EpaSpan { DumpSemis.hs:34:23 })))]
+                          (EpaSpan { DumpSemis.hs:40:23 })))]
                        (EpaComments
                         []))
                       (FunBind
                        (NoExtField)
                        (L
                         (EpAnn
-                         (EpaSpan { DumpSemis.hs:34:19 })
+                         (EpaSpan { DumpSemis.hs:40:19 })
                          (NameAnnTrailing
                           [])
                          (EpaComments
@@ -1977,13 +2302,13 @@
                           []))
                         (L
                          (EpAnn
-                          (EpaSpan { DumpSemis.hs:34:19-21 })
+                          (EpaSpan { DumpSemis.hs:40:19-21 })
                           []
                           (EpaComments
                            []))
                          [(L
                            (EpAnn
-                            (EpaSpan { DumpSemis.hs:34:19-21 })
+                            (EpaSpan { DumpSemis.hs:40:19-21 })
                             []
                             (EpaComments
                              []))
@@ -1992,7 +2317,7 @@
                             (FunRhs
                              (L
                               (EpAnn
-                               (EpaSpan { DumpSemis.hs:34:19 })
+                               (EpaSpan { DumpSemis.hs:40:19 })
                                (NameAnnTrailing
                                 [])
                                (EpaComments
@@ -2019,24 +2344,24 @@
                              (:|
                               (L
                                (EpAnn
-                                (EpaSpan { DumpSemis.hs:34:20-21 })
+                                (EpaSpan { DumpSemis.hs:40:20-21 })
                                 (NoEpAnns)
                                 (EpaComments
                                  []))
                                (GRHS
                                 (EpAnn
-                                 (EpaSpan { DumpSemis.hs:34:20-21 })
+                                 (EpaSpan { DumpSemis.hs:40:20-21 })
                                  (GrhsAnn
                                   (Nothing)
                                   (Left
                                    (EpTok
-                                    (EpaSpan { DumpSemis.hs:34:20 }))))
+                                    (EpaSpan { DumpSemis.hs:40:20 }))))
                                  (EpaComments
                                   []))
                                 []
                                 (L
                                  (EpAnn
-                                  (EpaSpan { DumpSemis.hs:34:21 })
+                                  (EpaSpan { DumpSemis.hs:40:21 })
                                   []
                                   (EpaComments
                                    []))
@@ -2055,26 +2380,26 @@
                    ,(VbBind
                      (L
                       (EpAnn
-                       (EpaSpan { DumpSemis.hs:34:24-26 })
+                       (EpaSpan { DumpSemis.hs:40:24-26 })
                        [(AddSemiAnn
                          (EpTok
-                          (EpaSpan { DumpSemis.hs:34:27 })))
+                          (EpaSpan { DumpSemis.hs:40:27 })))
                        ,(AddSemiAnn
                          (EpTok
-                          (EpaSpan { DumpSemis.hs:34:28 })))
+                          (EpaSpan { DumpSemis.hs:40:28 })))
                        ,(AddSemiAnn
                          (EpTok
-                          (EpaSpan { DumpSemis.hs:34:29 })))
+                          (EpaSpan { DumpSemis.hs:40:29 })))
                        ,(AddSemiAnn
                          (EpTok
-                          (EpaSpan { DumpSemis.hs:34:30 })))]
+                          (EpaSpan { DumpSemis.hs:40:30 })))]
                        (EpaComments
                         []))
                       (FunBind
                        (NoExtField)
                        (L
                         (EpAnn
-                         (EpaSpan { DumpSemis.hs:34:24 })
+                         (EpaSpan { DumpSemis.hs:40:24 })
                          (NameAnnTrailing
                           [])
                          (EpaComments
@@ -2090,13 +2415,13 @@
                           []))
                         (L
                          (EpAnn
-                          (EpaSpan { DumpSemis.hs:34:24-26 })
+                          (EpaSpan { DumpSemis.hs:40:24-26 })
                           []
                           (EpaComments
                            []))
                          [(L
                            (EpAnn
-                            (EpaSpan { DumpSemis.hs:34:24-26 })
+                            (EpaSpan { DumpSemis.hs:40:24-26 })
                             []
                             (EpaComments
                              []))
@@ -2105,7 +2430,7 @@
                             (FunRhs
                              (L
                               (EpAnn
-                               (EpaSpan { DumpSemis.hs:34:24 })
+                               (EpaSpan { DumpSemis.hs:40:24 })
                                (NameAnnTrailing
                                 [])
                                (EpaComments
@@ -2132,24 +2457,24 @@
                              (:|
                               (L
                                (EpAnn
-                                (EpaSpan { DumpSemis.hs:34:25-26 })
+                                (EpaSpan { DumpSemis.hs:40:25-26 })
                                 (NoEpAnns)
                                 (EpaComments
                                  []))
                                (GRHS
                                 (EpAnn
-                                 (EpaSpan { DumpSemis.hs:34:25-26 })
+                                 (EpaSpan { DumpSemis.hs:40:25-26 })
                                  (GrhsAnn
                                   (Nothing)
                                   (Left
                                    (EpTok
-                                    (EpaSpan { DumpSemis.hs:34:25 }))))
+                                    (EpaSpan { DumpSemis.hs:40:25 }))))
                                  (EpaComments
                                   []))
                                 []
                                 (L
                                  (EpAnn
-                                  (EpaSpan { DumpSemis.hs:34:26 })
+                                  (EpaSpan { DumpSemis.hs:40:26 })
                                   []
                                   (EpaComments
                                    []))
@@ -2167,7 +2492,7 @@
                               (NoExtField)))))])))))]))
                  (L
                   (EpAnn
-                   (EpaSpan { DumpSemis.hs:34:35 })
+                   (EpaSpan { DumpSemis.hs:40:35 })
                    []
                    (EpaComments
                     []))
@@ -2175,7 +2500,7 @@
                    (NoExtField)
                    (L
                     (EpAnn
-                     (EpaSpan { DumpSemis.hs:34:35 })
+                     (EpaSpan { DumpSemis.hs:40:35 })
                      (NameAnnTrailing
                       [])
                      (EpaComments
@@ -2187,10 +2512,10 @@
              (NoExtField)))))])))))
   ,(L
     (EpAnn
-     (EpaSpan { DumpSemis.hs:(36,1)-(44,4) })
+     (EpaSpan { DumpSemis.hs:(42,1)-(50,4) })
      [(AddSemiAnn
        (EpTok
-        (EpaSpan { DumpSemis.hs:45:1 })))]
+        (EpaSpan { DumpSemis.hs:51:1 })))]
      (EpaComments
       []))
     (ValD
@@ -2199,7 +2524,7 @@
       (NoExtField)
       (L
        (EpAnn
-        (EpaSpan { DumpSemis.hs:36:1-3 })
+        (EpaSpan { DumpSemis.hs:42:1-3 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -2215,13 +2540,13 @@
          []))
        (L
         (EpAnn
-         (EpaSpan { DumpSemis.hs:(36,1)-(44,4) })
+         (EpaSpan { DumpSemis.hs:(42,1)-(50,4) })
          []
          (EpaComments
           []))
         [(L
           (EpAnn
-           (EpaSpan { DumpSemis.hs:(36,1)-(44,4) })
+           (EpaSpan { DumpSemis.hs:(42,1)-(50,4) })
            []
            (EpaComments
             []))
@@ -2230,7 +2555,7 @@
            (FunRhs
             (L
              (EpAnn
-              (EpaSpan { DumpSemis.hs:36:1-3 })
+              (EpaSpan { DumpSemis.hs:42:1-3 })
               (NameAnnTrailing
                [])
               (EpaComments
@@ -2246,13 +2571,13 @@
              []))
            (L
             (EpAnn
-             (EpaSpan { DumpSemis.hs:36:5 })
+             (EpaSpan { DumpSemis.hs:42:5 })
              []
              (EpaComments
               []))
             [(L
               (EpAnn
-               (EpaSpan { DumpSemis.hs:36:5 })
+               (EpaSpan { DumpSemis.hs:42:5 })
                []
                (EpaComments
                 []))
@@ -2260,7 +2585,7 @@
                (NoExtField)
                (L
                 (EpAnn
-                 (EpaSpan { DumpSemis.hs:36:5 })
+                 (EpaSpan { DumpSemis.hs:42:5 })
                  (NameAnnTrailing
                   [])
                  (EpaComments
@@ -2273,36 +2598,36 @@
             (:|
              (L
               (EpAnn
-               (EpaSpan { DumpSemis.hs:(36,7)-(44,4) })
+               (EpaSpan { DumpSemis.hs:(42,7)-(50,4) })
                (NoEpAnns)
                (EpaComments
                 []))
               (GRHS
                (EpAnn
-                (EpaSpan { DumpSemis.hs:(36,7)-(44,4) })
+                (EpaSpan { DumpSemis.hs:(42,7)-(50,4) })
                 (GrhsAnn
                  (Nothing)
                  (Left
                   (EpTok
-                   (EpaSpan { DumpSemis.hs:36:7 }))))
+                   (EpaSpan { DumpSemis.hs:42:7 }))))
                 (EpaComments
                  []))
                []
                (L
                 (EpAnn
-                 (EpaSpan { DumpSemis.hs:(37,3)-(44,4) })
+                 (EpaSpan { DumpSemis.hs:(43,3)-(50,4) })
                  []
                  (EpaComments
                   []))
                 (HsCase
                  (EpAnnHsCase
                   (EpTok
-                   (EpaSpan { DumpSemis.hs:37:3-6 }))
+                   (EpaSpan { DumpSemis.hs:43:3-6 }))
                   (EpTok
-                   (EpaSpan { DumpSemis.hs:37:10-11 })))
+                   (EpaSpan { DumpSemis.hs:43:10-11 })))
                  (L
                   (EpAnn
-                   (EpaSpan { DumpSemis.hs:37:8 })
+                   (EpaSpan { DumpSemis.hs:43:8 })
                    []
                    (EpaComments
                     []))
@@ -2310,7 +2635,7 @@
                    (NoExtField)
                    (L
                     (EpAnn
-                     (EpaSpan { DumpSemis.hs:37:8 })
+                     (EpaSpan { DumpSemis.hs:43:8 })
                      (NameAnnTrailing
                       [])
                      (EpaComments
@@ -2323,26 +2648,26 @@
                    (AnnList
                     (AnnListBraces)
                     (ListBraces
-                     (EpTok (EpaSpan { DumpSemis.hs:38:4 }))
-                     (EpTok (EpaSpan { DumpSemis.hs:44:4 })))
+                     (EpTok (EpaSpan { DumpSemis.hs:44:4 }))
+                     (EpTok (EpaSpan { DumpSemis.hs:50:4 })))
                     [(EpTok
-                      (EpaSpan { DumpSemis.hs:38:6 }))
+                      (EpaSpan { DumpSemis.hs:44:6 }))
                     ,(EpTok
-                      (EpaSpan { DumpSemis.hs:38:7 }))
+                      (EpaSpan { DumpSemis.hs:44:7 }))
                     ,(EpTok
-                      (EpaSpan { DumpSemis.hs:38:8 }))]))
+                      (EpaSpan { DumpSemis.hs:44:8 }))]))
                   (L
                    (EpAnn
-                    (EpaSpan { DumpSemis.hs:(38,4)-(44,4) })
+                    (EpaSpan { DumpSemis.hs:(44,4)-(50,4) })
                     []
                     (EpaComments
                      []))
                    [(L
                      (EpAnn
-                      (EpaSpan { DumpSemis.hs:39:6-13 })
+                      (EpaSpan { DumpSemis.hs:45:6-13 })
                       [(AddSemiAnn
                         (EpTok
-                         (EpaSpan { DumpSemis.hs:39:14 })))]
+                         (EpaSpan { DumpSemis.hs:45:14 })))]
                       (EpaComments
                        []))
                      (Match
@@ -2350,13 +2675,13 @@
                       (CaseAlt)
                       (L
                        (EpAnn
-                        (EpaSpan { DumpSemis.hs:39:6 })
+                        (EpaSpan { DumpSemis.hs:45:6 })
                         []
                         (EpaComments
                          []))
                        [(L
                          (EpAnn
-                          (EpaSpan { DumpSemis.hs:39:6 })
+                          (EpaSpan { DumpSemis.hs:45:6 })
                           []
                           (EpaComments
                            []))
@@ -2365,7 +2690,7 @@
                            (EpaSpan { <no location info> }))
                           (L
                            (EpAnn
-                            (EpaSpan { DumpSemis.hs:39:6 })
+                            (EpaSpan { DumpSemis.hs:45:6 })
                             (NoEpAnns)
                             (EpaComments
                              []))
@@ -2384,25 +2709,25 @@
                        (:|
                         (L
                          (EpAnn
-                          (EpaSpan { DumpSemis.hs:39:8-13 })
+                          (EpaSpan { DumpSemis.hs:45:8-13 })
                           (NoEpAnns)
                           (EpaComments
                            []))
                          (GRHS
                           (EpAnn
-                           (EpaSpan { DumpSemis.hs:39:8-13 })
+                           (EpaSpan { DumpSemis.hs:45:8-13 })
                            (GrhsAnn
                             (Nothing)
                             (Right
                              (EpUniTok
-                              (EpaSpan { DumpSemis.hs:39:8-9 })
+                              (EpaSpan { DumpSemis.hs:45:8-9 })
                               (NormalSyntax))))
                            (EpaComments
                             []))
                           []
                           (L
                            (EpAnn
-                            (EpaSpan { DumpSemis.hs:39:11-13 })
+                            (EpaSpan { DumpSemis.hs:45:11-13 })
                             []
                             (EpaComments
                              []))
@@ -2416,10 +2741,10 @@
                         (NoExtField)))))
                    ,(L
                      (EpAnn
-                      (EpaSpan { DumpSemis.hs:40:6-13 })
+                      (EpaSpan { DumpSemis.hs:46:6-13 })
                       [(AddSemiAnn
                         (EpTok
-                         (EpaSpan { DumpSemis.hs:41:4 })))]
+                         (EpaSpan { DumpSemis.hs:47:4 })))]
                       (EpaComments
                        []))
                      (Match
@@ -2427,13 +2752,13 @@
                       (CaseAlt)
                       (L
                        (EpAnn
-                        (EpaSpan { DumpSemis.hs:40:6 })
+                        (EpaSpan { DumpSemis.hs:46:6 })
                         []
                         (EpaComments
                          []))
                        [(L
                          (EpAnn
-                          (EpaSpan { DumpSemis.hs:40:6 })
+                          (EpaSpan { DumpSemis.hs:46:6 })
                           []
                           (EpaComments
                            []))
@@ -2442,7 +2767,7 @@
                            (EpaSpan { <no location info> }))
                           (L
                            (EpAnn
-                            (EpaSpan { DumpSemis.hs:40:6 })
+                            (EpaSpan { DumpSemis.hs:46:6 })
                             (NoEpAnns)
                             (EpaComments
                              []))
@@ -2461,25 +2786,25 @@
                        (:|
                         (L
                          (EpAnn
-                          (EpaSpan { DumpSemis.hs:40:8-13 })
+                          (EpaSpan { DumpSemis.hs:46:8-13 })
                           (NoEpAnns)
                           (EpaComments
                            []))
                          (GRHS
                           (EpAnn
-                           (EpaSpan { DumpSemis.hs:40:8-13 })
+                           (EpaSpan { DumpSemis.hs:46:8-13 })
                            (GrhsAnn
                             (Nothing)
                             (Right
                              (EpUniTok
-                              (EpaSpan { DumpSemis.hs:40:8-9 })
+                              (EpaSpan { DumpSemis.hs:46:8-9 })
                               (NormalSyntax))))
                            (EpaComments
                             []))
                           []
                           (L
                            (EpAnn
-                            (EpaSpan { DumpSemis.hs:40:11-13 })
+                            (EpaSpan { DumpSemis.hs:46:11-13 })
                             []
                             (EpaComments
                              []))
@@ -2493,13 +2818,13 @@
                         (NoExtField)))))
                    ,(L
                      (EpAnn
-                      (EpaSpan { DumpSemis.hs:41:6-13 })
+                      (EpaSpan { DumpSemis.hs:47:6-13 })
                       [(AddSemiAnn
                         (EpTok
-                         (EpaSpan { DumpSemis.hs:41:15 })))
+                         (EpaSpan { DumpSemis.hs:47:15 })))
                       ,(AddSemiAnn
                         (EpTok
-                         (EpaSpan { DumpSemis.hs:42:4 })))]
+                         (EpaSpan { DumpSemis.hs:48:4 })))]
                       (EpaComments
                        []))
                      (Match
@@ -2507,13 +2832,13 @@
                       (CaseAlt)
                       (L
                        (EpAnn
-                        (EpaSpan { DumpSemis.hs:41:6 })
+                        (EpaSpan { DumpSemis.hs:47:6 })
                         []
                         (EpaComments
                          []))
                        [(L
                          (EpAnn
-                          (EpaSpan { DumpSemis.hs:41:6 })
+                          (EpaSpan { DumpSemis.hs:47:6 })
                           []
                           (EpaComments
                            []))
@@ -2522,7 +2847,7 @@
                            (EpaSpan { <no location info> }))
                           (L
                            (EpAnn
-                            (EpaSpan { DumpSemis.hs:41:6 })
+                            (EpaSpan { DumpSemis.hs:47:6 })
                             (NoEpAnns)
                             (EpaComments
                              []))
@@ -2541,25 +2866,25 @@
                        (:|
                         (L
                          (EpAnn
-                          (EpaSpan { DumpSemis.hs:41:8-13 })
+                          (EpaSpan { DumpSemis.hs:47:8-13 })
                           (NoEpAnns)
                           (EpaComments
                            []))
                          (GRHS
                           (EpAnn
-                           (EpaSpan { DumpSemis.hs:41:8-13 })
+                           (EpaSpan { DumpSemis.hs:47:8-13 })
                            (GrhsAnn
                             (Nothing)
                             (Right
                              (EpUniTok
-                              (EpaSpan { DumpSemis.hs:41:8-9 })
+                              (EpaSpan { DumpSemis.hs:47:8-9 })
                               (NormalSyntax))))
                            (EpaComments
                             []))
                           []
                           (L
                            (EpAnn
-                            (EpaSpan { DumpSemis.hs:41:11-13 })
+                            (EpaSpan { DumpSemis.hs:47:11-13 })
                             []
                             (EpaComments
                              []))
@@ -2573,16 +2898,16 @@
                         (NoExtField)))))
                    ,(L
                      (EpAnn
-                      (EpaSpan { DumpSemis.hs:42:6-13 })
+                      (EpaSpan { DumpSemis.hs:48:6-13 })
                       [(AddSemiAnn
                         (EpTok
-                         (EpaSpan { DumpSemis.hs:43:11 })))
+                         (EpaSpan { DumpSemis.hs:49:11 })))
                       ,(AddSemiAnn
                         (EpTok
-                         (EpaSpan { DumpSemis.hs:43:12 })))
+                         (EpaSpan { DumpSemis.hs:49:12 })))
                       ,(AddSemiAnn
                         (EpTok
-                         (EpaSpan { DumpSemis.hs:43:13 })))]
+                         (EpaSpan { DumpSemis.hs:49:13 })))]
                       (EpaComments
                        []))
                      (Match
@@ -2590,13 +2915,13 @@
                       (CaseAlt)
                       (L
                        (EpAnn
-                        (EpaSpan { DumpSemis.hs:42:6 })
+                        (EpaSpan { DumpSemis.hs:48:6 })
                         []
                         (EpaComments
                          []))
                        [(L
                          (EpAnn
-                          (EpaSpan { DumpSemis.hs:42:6 })
+                          (EpaSpan { DumpSemis.hs:48:6 })
                           []
                           (EpaComments
                            []))
@@ -2605,7 +2930,7 @@
                            (EpaSpan { <no location info> }))
                           (L
                            (EpAnn
-                            (EpaSpan { DumpSemis.hs:42:6 })
+                            (EpaSpan { DumpSemis.hs:48:6 })
                             (NoEpAnns)
                             (EpaComments
                              []))
@@ -2624,25 +2949,25 @@
                        (:|
                         (L
                          (EpAnn
-                          (EpaSpan { DumpSemis.hs:42:8-13 })
+                          (EpaSpan { DumpSemis.hs:48:8-13 })
                           (NoEpAnns)
                           (EpaComments
                            []))
                          (GRHS
                           (EpAnn
-                           (EpaSpan { DumpSemis.hs:42:8-13 })
+                           (EpaSpan { DumpSemis.hs:48:8-13 })
                            (GrhsAnn
                             (Nothing)
                             (Right
                              (EpUniTok
-                              (EpaSpan { DumpSemis.hs:42:8-9 })
+                              (EpaSpan { DumpSemis.hs:48:8-9 })
                               (NormalSyntax))))
                            (EpaComments
                             []))
                           []
                           (L
                            (EpAnn
-                            (EpaSpan { DumpSemis.hs:42:11-13 })
+                            (EpaSpan { DumpSemis.hs:48:11-13 })
                             []
                             (EpaComments
                              []))

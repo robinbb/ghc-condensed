@@ -1,5 +1,7 @@
 module ShouldCompile where
 
+import System.IO (IO)
+
 import Foreign
 
 -- !!! test that a recursive newtype can be used as an argument or result

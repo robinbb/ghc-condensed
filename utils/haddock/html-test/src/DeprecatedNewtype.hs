@@ -1,6 +1,8 @@
 {-# LANGUAGE Haskell2010 #-}
 module DeprecatedNewtype where
 
+import Prelude
+
 -- | some documentation
 newtype SomeNewType = SomeNewTypeConst String {- ^ constructor docu -}
 {-# DEPRECATED SomeNewType "SomeNewType" #-}

@@ -19,6 +19,17 @@ module Data.Time.Calendar.WeekDate (
     showWeekDate,
 ) where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>=)))
+import Data.Enum (Enum(fromEnum, pred, succ, toEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integral(div, toInteger), Num(fromInteger, (*), (+)))
+
 import Data.Time.Calendar.Days
 import Data.Time.Calendar.OrdinalDate
 import Data.Time.Calendar.Private

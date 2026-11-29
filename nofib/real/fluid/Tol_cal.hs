@@ -7,6 +7,11 @@
 
 module Tol_cal (tol_cal) where
 
+import Data.List (map, maximum, sum)
+import Data.Bool (Bool(True), (||))
+import Data.Ord (Ord((<), (>=)))
+import Prelude (Floating(sqrt), Fractional((/)), Num(abs, (*)), error)
+
 import Defs
 import S_Array	-- not needed w/ proper module handling
 import Norm	-- ditto

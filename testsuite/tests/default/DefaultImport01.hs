@@ -1,5 +1,7 @@
 -- | Import a @default Monoid (Sum Integer)@ declaration
 
+import Data.Monoid (Monoid(mempty))
+import System.IO (print)
 import ExportMonoidSum ()
 
 main = do print mempty

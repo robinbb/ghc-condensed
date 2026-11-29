@@ -1,17 +1,17 @@
-Breakpoint 0 activated at a/A.hs:(5,8)-(11,12)
-Stopped in A.main, a/A.hs:(5,8)-(11,12)
+Breakpoint 0 activated at a/A.hs:(7,8)-(13,12)
+Stopped in A.main, a/A.hs:(7,8)-(13,12)
 _result :: IO () = _
-4  
+6  
         vv
-5  main = do
-6    printFib 0
-7    printFib 1
-8    printFib 2
-9    printFib 3
-10    printFib 4
-11    printFib 5
+7  main = do
+8    printFib 0
+9    printFib 1
+10    printFib 2
+11    printFib 3
+12    printFib 4
+13    printFib 5
                 ^^
-12  
+14  
 1
 1
 2

@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 class C a where { op :: D a => a -> a }
 class D a
 

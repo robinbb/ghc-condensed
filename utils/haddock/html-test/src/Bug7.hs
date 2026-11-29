@@ -3,6 +3,8 @@
 -- type.
 module Bug7  where
 
+import Prelude
+
 -- | The Foo datatype
 data Foo = Foo
 

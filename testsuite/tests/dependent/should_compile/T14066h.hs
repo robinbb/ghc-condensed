@@ -2,6 +2,10 @@
 
 module T14066h where
 
+import Data.Maybe (Maybe)
+import Data.Tuple (fst)
+import Data.Int (Int)
+
 import Data.Proxy
 
 f :: forall b. b -> (Proxy Int, Proxy Maybe)

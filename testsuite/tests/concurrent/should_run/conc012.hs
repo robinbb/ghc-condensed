@@ -1,5 +1,13 @@
 module Main where
 
+import Data.List ((++))
+import Data.Function (($))
+import Control.Monad (Monad((>>)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (putStr)
+import Prelude (Num((+)))
+
 import Control.Concurrent
 import Control.Exception
 --import GlaExts

@@ -11,6 +11,18 @@ module System.Process.CommunicationHandle.Internal
   )
  where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return), (=<<))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Text.Read (Read(readsPrec))
+import Text.Show (Show(show, showsPrec))
+import System.IO (IO)
+
 import Control.Arrow ( first )
 import GHC.IO.Handle (Handle, hClose)
 #if defined(mingw32_HOST_OS)

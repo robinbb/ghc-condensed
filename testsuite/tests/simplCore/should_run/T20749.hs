@@ -1,4 +1,7 @@
 {-# LANGUAGE UnliftedDatatypes #-}
+import Data.Ord (Ord((<)))
+import System.IO (IO, print)
+import Prelude (Num((+)), undefined)
 import Data.Kind
 import GHC.Exts
 

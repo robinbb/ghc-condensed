@@ -2,6 +2,8 @@
 
 module T14520 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind
 
 type a ~>> b = (a, b) -> Type

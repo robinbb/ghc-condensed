@@ -1,5 +1,6 @@
 {-# OPTIONS_GHC -Werror #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import OverloadedRecFldsFail12_A
 
 data S = MkS { foo :: Bool }

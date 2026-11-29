@@ -1,6 +1,7 @@
 {-# LANGUAGE TemplateHaskell, TypeFamilies #-}
 
 module T9160 where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified Data.Kind as K
 import Language.Haskell.TH
 

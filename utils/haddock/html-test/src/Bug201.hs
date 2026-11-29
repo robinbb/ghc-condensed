@@ -3,6 +3,8 @@
 -- from codeblocks
 module Bug201 where
 
+import Prelude
+
 -- |
 -- @
 -- This leading whitespace

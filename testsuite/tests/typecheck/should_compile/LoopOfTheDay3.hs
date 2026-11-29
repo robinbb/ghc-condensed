@@ -8,6 +8,9 @@
 
 module ShouldCompile where
 
+import Data.Int (Int)
+import Prelude (undefined)
+
 data T1 = T1a Int | T1b T1
 
 class C0 x where foo :: x -> (); foo = undefined

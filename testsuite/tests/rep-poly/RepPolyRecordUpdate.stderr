@@ -1,4 +1,4 @@
-RepPolyRecordUpdate.hs:7:35: error: [GHC-55287]
+RepPolyRecordUpdate.hs:9:35: error: [GHC-55287]
     • The newtype constructor pattern
       does not have a fixed runtime representation.
       Its type is:
@@ -8,7 +8,7 @@ RepPolyRecordUpdate.hs:7:35: error: [GHC-55287]
       Its type is:
         X a :: TYPE rep
 
-RepPolyRecordUpdate.hs:13:9: error: [GHC-55287]
+RepPolyRecordUpdate.hs:15:9: error: [GHC-55287]
     • The field ‘fld’ does not have a fixed runtime representation.
       Its type is:
         a0 :: TYPE rep0

@@ -1,7 +1,6 @@
 {-# LANGUAGE GHCForeignImportPrim #-}
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnliftedFFITypes #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 module TestPrim
   (

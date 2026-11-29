@@ -1,4 +1,7 @@
 module T18227A (kilter) where
+import Data.Function (const, ($))
+import Control.Applicative (Applicative(pure))
+import System.IO (IO)
 import Data.ByteString.Internal
 
 kilter :: ByteString -> IO ByteString

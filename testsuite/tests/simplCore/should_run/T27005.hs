@@ -1,4 +1,7 @@
 module Main (main) where
+import Control.Monad (Monad((>>)))
+import Control.Applicative (Applicative(pure))
+import System.IO (IO, putStrLn)
 import GHC.Exts.Heap (GenClosure(..), getClosureData)
 import T27005_aux (T(..), S(..), f)
 import System.Exit

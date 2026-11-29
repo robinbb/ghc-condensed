@@ -1,6 +1,10 @@
 
 module TH_spliceE5_Lib where
 
+import Data.List (concat, map)
+import Control.Monad (Monad(return))
+import Data.String (String)
+
 import Language.Haskell.TH
 
 expandVars :: [String] -> Q Exp

@@ -1,6 +1,8 @@
 {-# OPTIONS_GHC -fglasgow-exts -O -ddump-simpl #-}
 module Roman where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 foo :: Int -> Maybe Int -> Int
 foo 0 (Just n) = n
 foo 0 Nothing  = 1

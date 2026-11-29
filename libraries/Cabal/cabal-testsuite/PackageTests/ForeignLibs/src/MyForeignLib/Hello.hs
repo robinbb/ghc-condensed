@@ -1,6 +1,8 @@
 -- | Module with single foreign export
 module MyForeignLib.Hello (sayHi) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import MyForeignLib.SomeBindings
 import MyForeignLib.AnotherVal
 

@@ -17,6 +17,8 @@
 -- free in at least one of the arguments. And yet it loops.
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 class Foo m a where
     foo :: m b -> a -> Bool
 

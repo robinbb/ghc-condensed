@@ -1,6 +1,8 @@
 
 module T12668 where
 
+import Prelude (error)
+
 import GHC.Exts
 
 data Some r = Some (TYPE r -> TYPE r)

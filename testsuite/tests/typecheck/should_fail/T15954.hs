@@ -1,5 +1,7 @@
 module T15954 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind
 
 type A a = Int

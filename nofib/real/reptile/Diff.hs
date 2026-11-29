@@ -3,6 +3,10 @@
 
 module Diff(diff, bcroot, square) where
 
+import Data.Ord (Ord((<), (>), (>=)))
+import Data.Int (Int)
+import Prelude (Integral(div), Num((*), (+), (-)))
+
 square :: Int -> Int
 square n = n*n
 

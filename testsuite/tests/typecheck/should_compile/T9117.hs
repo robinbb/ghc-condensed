@@ -4,6 +4,10 @@
 
 module T9117 where
 
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Int (Int)
+
 import Data.Coerce
 
 newtype Phant a = MkPhant Char

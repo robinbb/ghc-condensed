@@ -2,6 +2,9 @@
 
 module Main where
 
+import Data.Int (Int)
+import System.IO (IO, print)
+
 import Data.Kind ( Constraint )
 
 type IPInt =

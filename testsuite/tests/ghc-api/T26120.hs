@@ -5,6 +5,10 @@ module Main
   )
 where
 
+import Data.Function (($))
+import Control.Monad ((=<<))
+import System.IO (IO, print)
+
 import Data.Foldable
 import GHC.SysTools.Ar
 

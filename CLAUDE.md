@@ -196,6 +196,12 @@ regenerate the parser and lexer for the same check.
   `grep` or a Ruby `Dir.glob` keyed on the manifest paths. Some clone
   directories are unbuilt copies (`pandoc/`, `cborg/serialise`,
   `foundation/foundation`): hits there mean nothing.
+- `add.rb --fetch` ends by rewriting the Prelude imports of what it fetched
+  (`prelude-imports/imports.rb insert`, a `check.rb --all --no-tests
+  --ghc-options=-ddump-minimal-imports` build, `collect`), so it needs
+  `--build-root` and a compiler; `--no-rewrite` skips it. The modules a
+  package compiled with NoImplicitPrelude are recorded before the strip
+  removes the pragma, since the tool could not tell them apart afterwards.
 - Strip only the manifest package paths plus `projects/*/vendored/*`, as
   `add.rb` does. `Strip.tree` over the whole directory rewrites unbuilt
   sibling packages and parser fixtures. After a strip, grep the bare name

@@ -1,6 +1,12 @@
 {-# LANGUAGE GHC2021 #-}
 module CaretDiagnostics1 where
 
+import Data.Function (id)
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num((+)))
+
 main :: IO ()
 main = do
   10000000000000000000000000000000000000 +

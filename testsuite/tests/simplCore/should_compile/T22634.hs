@@ -1,5 +1,8 @@
 module T226334 where
 
+import Data.Maybe (Maybe)
+import Data.Bool (Bool)
+
 import Data.Kind
 import Type.Reflection
 

@@ -2,6 +2,8 @@
 
 module T26737 where
 
+import Data.Int (Int)
+
 import Data.Coerce
 
 newtype Foo = MkFoo Int

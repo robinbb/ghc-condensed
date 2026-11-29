@@ -3,6 +3,8 @@
 
 module TH2 where
 
+import Prelude
+
 import TH
 
 $( decl )

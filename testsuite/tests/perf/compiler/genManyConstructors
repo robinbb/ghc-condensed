@@ -18,6 +18,7 @@ MODULE=ManyConstructors
 # in the wild.
 
 echo "module $MODULE where" > $MODULE.hs
+echo "import Prelude" >> $MODULE.hs
 echo >> $MODULE.hs
 echo "data A$SIZE = A0" >> $MODULE.hs
 for i in $(seq -w 1 $SIZE); do

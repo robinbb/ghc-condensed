@@ -3,6 +3,10 @@
 
 module Lib where
 
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Prelude (error)
+
 data Boolean = F | T
   deriving Eq
 

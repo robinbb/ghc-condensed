@@ -4,6 +4,8 @@
 
 module T3330b where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind (Type)
 
 class RFunctor c a b where

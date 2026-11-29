@@ -4,6 +4,9 @@
 {-# LANGUAGE PatternSynonyms #-}
 module ShouldCompile where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True))
+
 pattern P <- Just True
 
 test1 P = 2

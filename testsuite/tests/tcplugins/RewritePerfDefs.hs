@@ -10,6 +10,8 @@
 
 module RewritePerfDefs where
 
+import Data.Bool (Bool(False, True))
+
 data Color = R | G | B | W
 
 data Cube = Cube Color Color Color Color Color Color

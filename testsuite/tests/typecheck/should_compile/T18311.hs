@@ -2,6 +2,9 @@
 
 module T18311 where
 
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+
 type family F a
 
 type instance F Int = Int

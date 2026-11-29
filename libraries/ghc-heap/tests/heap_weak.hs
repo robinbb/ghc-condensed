@@ -2,6 +2,11 @@
 {-# OPTIONS_GHC -O0 #-}
 {-# LANGUAGE MagicHash, UnboxedTuples #-}
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Control.Monad (Monad((>>=)))
+import Control.Applicative (Applicative(pure))
+import System.IO (IO, putStrLn)
+import Prelude (error)
 import GHC.Exts.Heap
 import GHC.IORef
 import GHC.Weak

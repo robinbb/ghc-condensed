@@ -1,6 +1,8 @@
 
 module Bug26246 ( Effect, Env, Eff, State(..) ) where
 
+import Prelude
+
 import Data.Kind
 
 -- | @Effect@

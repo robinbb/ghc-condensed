@@ -3,6 +3,9 @@
 
 module TcPlugin_InitStop_Ghci where
 
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+
 f :: Bool -> Int
 f True = 1
 

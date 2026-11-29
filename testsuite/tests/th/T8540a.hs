@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T8540a (foo) where
 
+import Data.Int (Int)
+
 import Language.Haskell.TH
 
 foo :: Q Exp

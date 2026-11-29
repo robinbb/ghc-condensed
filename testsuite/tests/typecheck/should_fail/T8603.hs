@@ -1,5 +1,15 @@
 module T8603 where
 
+import Data.List (length, map)
+import Data.Bool (Bool(False))
+import Data.Function (($), (.))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq)
+import Data.Ord (Ord((>)))
+import Data.Ratio (Rational)
+import Text.Show (Show)
+import Prelude (Fractional((/)), Num((*)), fromIntegral)
+
 import Control.Monad
 import Data.Functor
 import Control.Monad.Trans.Class( lift )

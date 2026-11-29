@@ -1,6 +1,12 @@
 {-# OPTIONS_GHC -dcore-lint -fdefer-typed-holes #-}
 module T12947 where
 
+import Data.Function (($))
+import Data.Functor (Functor)
+import Control.Monad (Monad, MonadFail(fail))
+import Control.Applicative (Applicative)
+import System.IO (IO)
+
 import qualified Control.Monad.Fail as Fail
 
 newtype P m a = P { unP :: (a -> IO (m ())) -> IO (m ()) }

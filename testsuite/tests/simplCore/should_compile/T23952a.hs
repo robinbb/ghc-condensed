@@ -1,6 +1,13 @@
 {-# LANGUAGE DerivingVia #-}
 module T23952a where
 
+import Data.Function (($))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Prelude (Integral, Num((+)), Real, fromIntegral)
+
 class AsRep rep a where
   fromRep :: rep -> a
 

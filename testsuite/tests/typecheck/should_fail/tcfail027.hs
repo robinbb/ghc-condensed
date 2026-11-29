@@ -1,6 +1,10 @@
 -- !!! tests for CycleErr in classes
 module TcFail where
 
+import Data.List (null)
+import Data.Bool (Bool(False, True), (&&))
+import Data.Int (Int)
+
 class (B a) => A a where
  op1 :: a -> a
 

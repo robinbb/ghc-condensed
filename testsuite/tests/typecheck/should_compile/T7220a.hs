@@ -3,6 +3,8 @@
 
 module T7220a where
 
+import Prelude (undefined, type (~))
+
 class C a b | b -> a
 
 data X = X

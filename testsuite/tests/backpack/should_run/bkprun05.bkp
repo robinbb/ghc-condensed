@@ -2,6 +2,7 @@
 {-# LANGUAGE RoleAnnotations #-}
 unit app where
     signature Map where
+        import Prelude
         import Data.Kind (Type)
         import Data.Typeable
         import Data.Data
@@ -131,6 +132,7 @@ unit app where
         maxViewWithKey :: Map k a -> Maybe ((k, a), Map k a)
         valid :: Ord k => Map k a -> Bool
     module App where
+        import Prelude
         import Map
         app = do
             let x = insert 0 "foo"
@@ -146,6 +148,7 @@ unit main where
     dependency app[Map=containers:Data.Map.Strict] (App as Strict)
     dependency app[Map=containers:Data.Map.Lazy] (App as Lazy)
     module Main where
+        import Prelude
         import qualified Strict
         import qualified Lazy
         main = Lazy.app >> Strict.app

@@ -2,6 +2,11 @@
 
 module TH_unresolvedInfix_Lib where
 
+import Data.List ((++))
+import Data.Function (const)
+import Text.Show (Show(show))
+import Prelude (undefined)
+
 import Language.Haskell.TH
 import Language.Haskell.TH.Lib
 import Language.Haskell.TH.Quote

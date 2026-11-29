@@ -1,10 +1,13 @@
 unit p where
     signature H where
+        import Prelude
         data T = T Int
 unit h where
     module T where
+        import Prelude
         data T = T Bool
     module H(T(..)) where
+        import Prelude
         import T
     signature A where -- indefinite version
 unit q where

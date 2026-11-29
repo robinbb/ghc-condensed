@@ -1,9 +1,9 @@
-Breakpoint 0 activated at Test2.hs:3:7-9
-Breakpoint 1 activated at Test2.hs:5:7
-Stopped in Test2.f, Test2.hs:3:7-9
+Breakpoint 0 activated at Test2.hs:5:7-9
+Breakpoint 1 activated at Test2.hs:7:7
+Stopped in Test2.f, Test2.hs:5:7-9
 _result :: Int = _
 x :: Int = 1
-Stopped in Test2.g, Test2.hs:5:7
+Stopped in Test2.g, Test2.hs:7:7
 _result :: Int = _
 y :: Int = 1
 y :: Int = 1

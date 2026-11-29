@@ -2,6 +2,8 @@
 
 module T6018fail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind (Type)
 
 import T6018Afail -- defines G, identical to F

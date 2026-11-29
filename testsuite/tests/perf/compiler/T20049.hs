@@ -1,6 +1,9 @@
 {-# OPTIONS_GHC -O1 #-}
 module Repro where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+
 data A = A
   { a1 :: (Maybe ())
   , a2 :: (Maybe ())

@@ -1,6 +1,8 @@
 {-# LANGUAGE PatternSynonyms, MagicHash #-}
 module Main where
 
+import System.IO (print)
+
 import GHC.Base
 
 pattern P1 <- 0

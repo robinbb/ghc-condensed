@@ -169,6 +169,11 @@ can use to test with:
 
 module Main where
 
+import Data.List (length)
+import Data.Function (($))
+import System.IO (print)
+import Prelude (undefined)
+
 -- Test upper-case recognition:
 data T
   = À          -- latin

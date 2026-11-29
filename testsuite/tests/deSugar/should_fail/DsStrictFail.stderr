@@ -1,6 +1,6 @@
 DsStrictFail: Uncaught exception ghc-internal:GHC.Internal.Control.Exception.Base.PatternMatchFail:
 
-DsStrictFail.hs:4:12-23: Non-exhaustive patterns in False
+DsStrictFail.hs:7:12-23: Non-exhaustive patterns in False
 
 
 HasCallStack backtrace:

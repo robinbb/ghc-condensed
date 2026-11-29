@@ -3,6 +3,10 @@
 {-# LANGUAGE PatternSynonyms #-}
 module DsIncompleteRecSel2 where
 
+import Data.Bool (Bool(False, True))
+import Data.Char (Char)
+import Data.Int (Int)
+
 data T a where
     T1 :: { x :: Bool } -> T a
     T2 :: T Bool

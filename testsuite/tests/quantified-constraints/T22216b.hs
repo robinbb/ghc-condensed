@@ -3,6 +3,9 @@
 
 module T22216b where
 
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+
 import Data.Functor.Classes
 
 newtype T f a = MkT (f a)

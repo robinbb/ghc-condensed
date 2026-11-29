@@ -1,6 +1,8 @@
 {-# LANGUAGE PatternSynonyms #-}
 module RecompCompletePragmaA where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- Define a pattern synonym
 pattern P :: Int
 pattern P = 42

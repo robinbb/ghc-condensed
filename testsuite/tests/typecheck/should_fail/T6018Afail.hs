@@ -2,6 +2,10 @@
 
 module T6018Afail where
 
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Int (Int)
+
 import Data.Kind (Type)
 
 type family G a b c = (result :: Type) | result -> a b c

@@ -3,5 +3,7 @@
 -- message and ghc do not panic (see issue #11580).
 module SafeFlags30 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 f :: Int
 f = 1

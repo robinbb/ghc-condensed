@@ -4,6 +4,8 @@
 
 module T17301 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.TypeLits
   ( TypeError, ErrorMessage(..) )
 

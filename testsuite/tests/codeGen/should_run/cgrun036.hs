@@ -4,6 +4,11 @@
 --
 module Main ( main, g ) where
 
+import Data.Int (Int)
+import Text.Show (shows)
+import System.IO (putStr)
+import Prelude (Num((*), (+), (-)))
+
 main = putStr (shows (g 42 45 45) "\n")
 
 g :: Int -> Int -> Int -> [Int]

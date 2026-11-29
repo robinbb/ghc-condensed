@@ -5,6 +5,13 @@
 --
 module TransPort (transPort) where
 
+import Data.List ((++))
+import Data.Bool (Bool)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Prelude (Floating(log), Fractional((/)), Num((*), (+), (-)))
+
 import GamtebType
 import Consts
 import Utils

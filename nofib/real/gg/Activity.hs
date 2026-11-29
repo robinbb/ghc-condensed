@@ -1,5 +1,13 @@
 module Activity (activityGraph,Activity(..))  where
 
+import Data.List (concat, length, map, reverse, sum, (++))
+import Data.Bool (otherwise)
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Fractional((/)), Num((*), (+), (-)), error)
+
 import GRIP
 import StdLib
 import PSlib

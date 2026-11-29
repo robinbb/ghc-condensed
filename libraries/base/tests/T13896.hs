@@ -1,3 +1,12 @@
+import Data.List (filter, null, (++))
+import Data.Bool (not)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return), mapM_)
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (error)
 import GHC.ResponseFile
 
 assertEqual :: (Eq a, Show a) => a -> a -> IO ()

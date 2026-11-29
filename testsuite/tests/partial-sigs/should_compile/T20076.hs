@@ -2,6 +2,8 @@
 
 module Bug where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 f :: Eq [a] => a -> _
 f x = [x] == [x]
 

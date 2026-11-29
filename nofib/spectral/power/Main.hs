@@ -6,6 +6,19 @@
 
 module Main where
 
+import Data.List (foldr, take)
+import Data.Bool (Bool(True), (&&))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(min))
+import Data.Int (Int)
+import Text.Read (read)
+import Text.Show (Show(showsPrec))
+import Prelude (Double, Floating(sqrt), Fractional(recip, (/)), Integer,
+                Num(fromInteger, negate, (*), (+), (-)), error,
+                fromIntegral, seq, (^))
+
 import System.IO
 import Data.Ratio
 import Control.Monad (replicateM_)

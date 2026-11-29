@@ -1,6 +1,15 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Main (main) where
 
+import Data.List (length, map, zip, (++))
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO)
+import Prelude (error, fromIntegral)
+
 import Control.Monad (unless)
 import qualified Data.ByteString.Char8 as BSC
 import qualified Data.ByteString.Short as SBS

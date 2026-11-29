@@ -2,6 +2,8 @@
 {-# LANGUAGE ViewPatterns #-}
 module T18005 where
 
+import Data.Int (Int)
+
 type S1 = Int -> (forall a. a -> a) -> Int
 
 data T1a = MkT1a {unT1a :: S1}

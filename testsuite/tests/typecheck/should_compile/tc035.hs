@@ -1,5 +1,8 @@
 module ShouldSucceed where
 
+import Data.List ((++))
+import Data.Char (Char)
+
 type AnnExpr a = (a,Expr a)
 
 data Expr a = Var [Char]

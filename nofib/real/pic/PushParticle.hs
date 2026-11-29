@@ -5,6 +5,10 @@
 --
 module PushParticle (pushParticle) where
 
+import Data.Ord (Ord(max, (<), (>=)))
+import Prelude (Fractional((/)), Integral(rem), Num(abs, (*), (+), (-)),
+                RealFrac(truncate), fromIntegral)
+
 import	PicType
 import	Consts
 import Data.Array--1.3

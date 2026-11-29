@@ -1,18 +1,18 @@
-Breakpoint 0 activated at T26042e.hs:11:3-14
-Stopped in T7.a, T26042e.hs:11:3-14
+Breakpoint 0 activated at T26042e.hs:14:3-14
+Stopped in T7.a, T26042e.hs:14:3-14
 _result :: (Int, Int) = _
 x :: [Char] = "abc"
 y :: Foldable t => t a1 -> Int = _
-10    let !x = ['a', 'b', 'c']
-11    let !z = y x
+13    let !x = ['a', 'b', 'c']
+14    let !z = y x
       ^^^^^^^^^^^^
-12    let !t = y ['b']
-Stopped in T7.main, T26042e.hs:18:3-17
+15    let !t = y ['b']
+Stopped in T7.main, T26042e.hs:21:3-17
 _result :: IO () = _
-17  main = do
-18    let !(x, y) = a
+20  main = do
+21    let !(x, y) = a
       ^^^^^^^^^^^^^^^
-19    print '1'
+22    print '1'
 '1'
 '2'
 '3'

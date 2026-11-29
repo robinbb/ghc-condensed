@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 
 -- The given cabal.project has has "packages: p/ q/" and "cabal sdist" writes

@@ -1,6 +1,13 @@
 
 module Distribution.Simple.BuildWay where
 
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Enum (Enum)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show)
+
 data BuildWay = StaticWay | DynWay | ProfWay | ProfDynWay
   deriving (Eq, Ord, Show, Read, Enum)
 

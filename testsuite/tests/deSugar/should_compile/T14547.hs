@@ -3,6 +3,8 @@
 
 module T14547 where
 
+import Text.Show (Show)
+
 class Foo f where
         type It f
         foo :: [It f] -> f

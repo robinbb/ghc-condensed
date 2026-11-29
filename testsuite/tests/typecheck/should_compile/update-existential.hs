@@ -1,6 +1,4 @@
-{-# LANGUAGE
-            NoImplicitPrelude
-           , ExistentialQuantification
+{-# LANGUAGE ExistentialQuantification
   #-}
 
 module Test where

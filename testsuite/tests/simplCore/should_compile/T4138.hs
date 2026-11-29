@@ -1,6 +1,8 @@
 
 module T4138 where
 
+import Prelude (Float)
+
 import T4138_A
 
 -- We NOINLINE f because we want to count the number of F#s in the

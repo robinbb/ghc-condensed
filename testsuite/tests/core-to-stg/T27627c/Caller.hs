@@ -1,5 +1,8 @@
 module Caller where
 
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 import Callee
 
 {-# NOINLINE a #-}

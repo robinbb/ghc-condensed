@@ -1,4 +1,4 @@
-hide_all = '-hide-all-packages -XNoImplicitPrelude '
+hide_all = '-hide-all-packages '
 incr_containers = '-package "containers (Data.Map as Map, Data.Set)" '
 inc_containers = '-package containers '
 incr_ghc = '-package "ghc (GHC.Hs.Type as GHC.Hs.MyTypes, GHC.Hs.Utils)" '
@@ -13,7 +13,7 @@ test('package04',  normal, compile,      [incr_containers])
 test('package05',  normal, compile,      [incr_ghc + inc_ghc])
 test('package06',  normal, compile,      [incr_ghc])
 test('package06e', normalise_version('ghc'), compile_fail, [incr_ghc])
-test('ImportReexport', normalise_version('ghc'), compile_fail, ['-hide-all-packages -XNoImplicitPrelude -frebindable-known-names'])
+test('ImportReexport', normalise_version('ghc'), compile_fail, ['-hide-all-packages -frebindable-known-names'])
 test('package07e', normalise_version('ghc'), compile_fail, [incr_ghc + inc_ghc + hide_ghc])
 test('package08e', normalise_version('ghc'), compile_fail, [incr_ghc + hide_ghc])
 test('package09e', normal, compile_fail, ['-package "containers (Data.Map as M, Data.Set as M)"'])

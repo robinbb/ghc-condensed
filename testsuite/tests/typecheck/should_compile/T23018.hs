@@ -1,5 +1,7 @@
 module T23018 where
 
+import Data.Maybe (Maybe)
+
 import qualified Control.DeepSeq as DeepSeq
 
 class XX f where

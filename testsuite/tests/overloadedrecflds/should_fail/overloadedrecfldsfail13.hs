@@ -2,6 +2,7 @@
 -- yields a sensible error message
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 data S = MkS { x :: Int }
 data T = MkT { x :: Bool }
 data U = MkU

@@ -2,6 +2,10 @@
 
 module ShouldCompile where
 
+import Data.Bool (Bool, (&&))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+
 data T where
   T1 :: Int -> T
   T2 :: Bool -> Bool -> T

@@ -3,6 +3,11 @@ module T22611a
   ( alterF
   ) where
 
+import Data.Maybe (Maybe)
+import Data.Function (($), (.))
+import Data.Functor (Functor)
+import Data.Ord (Ord)
+
 import Data.Coerce (coerce)
 import Data.Functor.Const (Const(..))
 import Data.Functor.Identity (Identity(..))

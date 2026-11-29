@@ -1,9 +1,9 @@
-RnStaticPointersFail03.hs:8:7: error: [GHC-88431]
+RnStaticPointersFail03.hs:10:7: error: [GHC-88431]
     • ‘x’ is used in a static form but it is not defined at top level
     • In the expression: static (x . id)
       In an equation for ‘f’: f x = static (x . id)
 
-RnStaticPointersFail03.hs:10:8: error: [GHC-88431]
+RnStaticPointersFail03.hs:12:8: error: [GHC-88431]
     • ‘k’ is used in a static form but it is not defined at top level
     • In the expression: static (k . id)
       In an equation for ‘f0’:
@@ -12,7 +12,7 @@ RnStaticPointersFail03.hs:10:8: error: [GHC-88431]
             where
                 k = const (const () x)
 
-RnStaticPointersFail03.hs:14:8: error: [GHC-88431]
+RnStaticPointersFail03.hs:16:8: error: [GHC-88431]
     • ‘k’ is used in a static form but it is not defined at top level
     • In the expression: static (k . id)
       In an equation for ‘f1’:
@@ -21,7 +21,7 @@ RnStaticPointersFail03.hs:14:8: error: [GHC-88431]
             where
                 k = id
 
-RnStaticPointersFail03.hs:19:15: error: [GHC-88431]
+RnStaticPointersFail03.hs:21:15: error: [GHC-88431]
     • ‘g’ is used in a static form but it is not defined at top level
     • In the first argument of ‘const’, namely ‘(static (g undefined))’
       In the expression: const (static (g undefined)) (h x)
@@ -32,7 +32,7 @@ RnStaticPointersFail03.hs:19:15: error: [GHC-88431]
                 g = h
                 h = typeOf
 
-RnStaticPointersFail03.hs:19:23: error: [GHC-39999]
+RnStaticPointersFail03.hs:21:23: error: [GHC-39999]
     • No instance for ‘Typeable a0’ arising from a use of ‘g’
     • In the body of a static form: (g undefined)
       In the first argument of ‘const’, namely ‘(static (g undefined))’

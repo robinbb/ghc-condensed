@@ -2,6 +2,8 @@
 
 module Foo where
 
+import Data.List (take)
+
 import Data.List (inits)
 import GHC.Exts
 

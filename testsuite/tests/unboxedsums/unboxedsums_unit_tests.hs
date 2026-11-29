@@ -1,5 +1,13 @@
 module Main where
 
+import Data.List (map, replicate)
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Prelude (Num((+)))
+
 import GHC.Types.Basic
 import GHC
 import GHC.Driver.Monad

@@ -4,6 +4,8 @@
 
 module Main where
 
+import Data.Bounded (Bounded(maxBound))
+
 import GHC.Exts
 import GHC.Base
 

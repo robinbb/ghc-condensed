@@ -5,6 +5,8 @@
 
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 foo = [ x + 1
       | x <- ["Hello", "World"]
       , then group using take 5

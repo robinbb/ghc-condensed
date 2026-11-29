@@ -3,6 +3,7 @@ import (generated) Prelude -- implicit
 "Reload all modules"
 :module +*A -- added automatically
 :module +*B -- added automatically
+import (generated) Prelude -- implicit
 [5]
 Just 5
 [5]
@@ -10,5 +11,6 @@ Just 5
 import (generated) Prelude -- implicit
 "Reload up to A"
 :module +*A -- added automatically
+import (generated) Prelude -- implicit
 [5]
 Just 5

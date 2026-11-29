@@ -1,3 +1,7 @@
+import Data.Bool (otherwise)
+import Data.Char (Char)
+import Data.Ord (Ord((<=)))
+import System.IO (print)
 import Data.Word
 
 foo :: Word8 -> Char

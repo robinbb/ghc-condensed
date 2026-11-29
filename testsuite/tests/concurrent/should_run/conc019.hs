@@ -1,3 +1,7 @@
+import Data.List ((++))
+import Data.Function (($))
+import Text.Show (Show(show))
+import System.IO (putStrLn)
 import Control.Concurrent
 import Control.Exception
 import System.Mem

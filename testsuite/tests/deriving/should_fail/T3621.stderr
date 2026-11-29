@@ -1,4 +1,4 @@
-T3621.hs:24:43: error: [GHC-39999]
+T3621.hs:26:43: error: [GHC-39999]
     • No instance for ‘MonadState state (State s)’
         arising from the 'deriving' clause of a data type declaration
       Possible fix:

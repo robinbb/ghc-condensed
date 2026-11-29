@@ -2,6 +2,10 @@ module Test.Clock.Pattern (
     testClockPatterns,
 ) where
 
+import Data.Function (($))
+import Data.Eq (Eq)
+import Text.Show (Show)
+
 import Data.Time.Clock
 import Test.Tasty
 import Test.Tasty.HUnit

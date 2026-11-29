@@ -5,6 +5,15 @@
 
 module Main where
 
+import Data.List (take)
+import Data.Bool (Bool(True), (&&))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Read (read)
+import Text.Show (Show(show, showsPrec))
+import Prelude (Double, Floating(sqrt), Fractional(recip, (/)), Integer,
+                Num(fromInteger, negate, (*), (+), (-)), error, (^))
+
 import System.IO
 import Data.Ratio
 import System.Environment (getArgs)

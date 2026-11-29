@@ -1,5 +1,5 @@
 {-# Language ViewPatterns, RebindableSyntax,
-             MagicHash, NoImplicitPrelude #-}
+             MagicHash #-}
 
 module T12709 where
 

@@ -2,6 +2,12 @@
 
 module Main where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Integral(mod), error)
+
 findDivBy :: Int -> [Int] -> Maybe Int
 findDivBy p ns
     -- go should be a join point and should get worker/wrappered; the worker

@@ -1,6 +1,11 @@
 {-# OPTIONS_GHC -fno-warn-redundant-constraints #-}
 module T5342 (increaseAreas) where
 
+import Data.Function (($))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Prelude (Num, undefined)
+
 import Control.Monad
 import Data.List (sort)
 

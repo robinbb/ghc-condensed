@@ -4,6 +4,11 @@
 
 module Simd009b where
 
+import Data.List ((!!))
+import Data.Bool ((&&))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+
 import Control.Monad ( unless )
 import Data.Foldable ( for_ )
 import GHC.Exts

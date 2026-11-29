@@ -65,6 +65,14 @@ module System.Posix.Process.ByteString (
 
  ) where
 
+import Data.List (map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import System.IO (IO)
+import Prelude (undefined)
+
 #include "HsUnix.h"
 
 import Foreign

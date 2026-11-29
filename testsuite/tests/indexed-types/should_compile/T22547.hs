@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module M where
 
+import Data.Int (Int)
+
 import Data.Kind (Type)
 
 data MP1 a = MP1 a

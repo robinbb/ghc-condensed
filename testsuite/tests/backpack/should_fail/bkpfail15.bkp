@@ -1,10 +1,12 @@
 unit p where
     signature A where
     signature Q where
+        import Prelude
         f :: Int
     module P where
 unit q where
     module Q where
+        import Prelude
         f = True
 -- This should error, but there's no instantiation check
 -- without a dependency on P

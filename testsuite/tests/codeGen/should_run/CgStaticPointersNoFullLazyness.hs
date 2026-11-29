@@ -3,6 +3,17 @@
 -- | A test to use symbols produced by the static form.
 module Main(main) where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Char (Char)
+import Data.Function (const, id, ($), (.))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, print)
+import Prelude (error)
+
 import Data.Typeable
 import GHC.StaticPtr
 

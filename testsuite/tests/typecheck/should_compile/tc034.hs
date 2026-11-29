@@ -1,5 +1,8 @@
 module ShouldSucceed where
 
+import Data.Bool (Bool(True))
+import Data.Int (Int)
+
 data AList a = ANull | ANode a (AList a)
 
 type IntList = AList Int

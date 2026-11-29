@@ -1,3 +1,6 @@
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Prelude (Num((*)))
 import Control.Concurrent
 import System.IO
 import System.Timeout

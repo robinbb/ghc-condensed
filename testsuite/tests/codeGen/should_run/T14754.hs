@@ -1,5 +1,11 @@
 module Main where
 
+import Data.Bool (Bool(False), otherwise)
+import Data.Ord (Ord((<), (>)))
+import Data.Word (Word)
+import System.IO (IO, print)
+import Prelude (Num((-)), undefined)
+
 import Debug.Trace
 
 main :: IO ()

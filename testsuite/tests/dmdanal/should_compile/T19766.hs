@@ -2,6 +2,12 @@
 
 module T19766 where
 
+import Data.List (reverse)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 data T a b = T !a !b
 
 data HasT = A (T Int Int) | B (T Int Int)

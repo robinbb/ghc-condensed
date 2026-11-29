@@ -2,6 +2,9 @@
 
 module Dep2 where
 
+import Data.Maybe (Maybe)
+import Data.Int (Int)
+
 import Data.Kind (Type)
 
 type G :: k -> Type

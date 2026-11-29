@@ -3,6 +3,12 @@
 -- | This test checks if 'downsweep can return partial results when various
 -- kinds of parse errors occur in modules.
 
+import Data.List (map, takeWhile, unlines, (++))
+import Data.Bool (Bool(False, True))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
 import GHC
 import GHC.Driver.Make
 import GHC.Driver.Session

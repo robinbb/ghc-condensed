@@ -1,5 +1,12 @@
 module Main where
 
+import Data.List ((++))
+import Data.Function (flip, (.))
+import Control.Monad (mapM_)
+import Text.Read (read)
+import System.IO (IO, print, putStrLn)
+import Prelude (Integer, Num((+), (-)))
+
 import Memo2              ( memo )
 import Data.List          ( genericLength, genericReplicate )
 import System.Environment ( getArgs )

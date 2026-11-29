@@ -3,6 +3,8 @@
 
 module T15859 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind
 
 -- A :: forall (k :: Type) -> k -> Type

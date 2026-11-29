@@ -1,3 +1,9 @@
+import Data.List (sum, (++))
+import Data.Function (($))
+import Control.Monad ((=<<))
+import Text.Show (Show(show))
+import System.IO (print, putStrLn)
+import Prelude (seq)
 import Control.Concurrent
 import Control.Exception
 

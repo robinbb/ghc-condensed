@@ -9,6 +9,8 @@
 {-# OPTIONS_GHC -Wno-partial-type-signatures #-}
 module T13154b where
 
+import Data.Function (id)
+
 import Data.Kind
 import Data.Typeable
 import GHC.Exts

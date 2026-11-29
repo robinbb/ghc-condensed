@@ -1,5 +1,8 @@
 -- Test for bug #1047
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import System.IO (print)
 import Control.Concurrent
 import Control.Exception
 

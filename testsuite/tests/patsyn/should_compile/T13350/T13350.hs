@@ -1,6 +1,8 @@
 {-# OPTIONS_GHC -Wincomplete-patterns #-}
 module T13350 where
 
+import Data.Int (Int)
+
 import Boolean
 
 booleanToInt :: Boolean -> Int

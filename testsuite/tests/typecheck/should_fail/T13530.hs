@@ -2,6 +2,8 @@
 
 module T13530 where
 
+import Prelude (undefined)
+
 import GHC.Exts
 
 g :: Int -> (# Int#, a #)

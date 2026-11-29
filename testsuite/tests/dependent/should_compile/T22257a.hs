@@ -3,6 +3,8 @@
 
 module T22257a where
 
+import Control.Monad (Monad(return))
+
 import Data.Kind (Type)
 
 type family F (x :: Type) :: Type

@@ -1,6 +1,9 @@
 {-# OPTIONS_GHC -O2 -ddump-simpl -dno-typeable-binds -dsuppress-all -dsuppress-uniques #-}
 module T22152 (toHours) where
 
+import Data.Int (Int)
+import Prelude (Integral(quotRem))
+
 {-# INLINE toHoursMinutesSeconds #-}
 toHoursMinutesSeconds :: Int -> (Int, Int, Int)
 toHoursMinutesSeconds t = (h, m', s)

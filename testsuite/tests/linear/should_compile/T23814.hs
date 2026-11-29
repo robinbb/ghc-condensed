@@ -3,6 +3,9 @@
 
 module T23814 where
 
+import Data.Bool (Bool, otherwise)
+import Data.Int (Int)
+
 f :: Bool -> Int %1 -> Int
 f b x =
   if

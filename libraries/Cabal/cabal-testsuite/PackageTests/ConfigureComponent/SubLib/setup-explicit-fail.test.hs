@@ -1,4 +1,5 @@
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 -- NB: The --dependency flag is not supported by cabal-install
 main = setupTest $ do

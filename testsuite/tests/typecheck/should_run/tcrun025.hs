@@ -3,6 +3,9 @@
 -- Like tcrun024, but cross module
 
 module Main where
+        import Data.Maybe (Maybe(Just))
+        import Text.Show (Show(show))
+        import System.IO (putStrLn)
         import TcRun025_B
 
         just = [Just "fred",Just "bill"]

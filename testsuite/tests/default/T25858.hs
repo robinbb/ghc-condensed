@@ -5,6 +5,16 @@ module Main (
     main
   ) where
 
+import Data.List ((++))
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (IO, print)
+
 class Stringify a where
   stringify :: a -> String
 

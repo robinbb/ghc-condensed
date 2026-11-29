@@ -4,6 +4,12 @@
      TypeOperators, UndecidableInstances, TypeFamilies #-} 
 module T5321Fun where
 
+import Data.Function (($))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (Double, undefined)
+
 -- As the below code demonstrates, the same issues demonstrated with
 -- Functional Dependencies also appear with Type Families, although less
 --horribly, as their code-path seems more optimized in the current

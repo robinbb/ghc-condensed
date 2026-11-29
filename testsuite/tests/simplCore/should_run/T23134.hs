@@ -1,6 +1,9 @@
 {-# LANGUAGE GHC2021, TypeFamilies #-}
 module Main where
 
+import Data.String (String)
+import System.IO (IO, putStrLn)
+
 import Data.Maybe
 import Data.Kind
 

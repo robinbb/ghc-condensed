@@ -4,6 +4,8 @@
 -- The "bad case" in #11391
 module CustomTypeErrors04 where
 
+import Data.Int (Int)
+
 import Data.Kind
 import GHC.TypeLits (TypeError, ErrorMessage(..))
 

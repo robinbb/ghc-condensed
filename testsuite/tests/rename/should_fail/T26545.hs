@@ -3,6 +3,8 @@
 
 module Foo where
 
+import Data.Eq (Eq)
+
 import GHC.Exts
 
 f :: Int# -> Int#

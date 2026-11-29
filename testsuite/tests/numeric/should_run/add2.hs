@@ -1,6 +1,11 @@
 
 {-# LANGUAGE MagicHash, UnboxedTuples #-}
 
+import Data.List ((++))
+import Data.Bounded (Bounded(maxBound))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Integer, Num((+)), fromIntegral)
 import GHC.Exts
 import GHC.Word
 import Data.Bits

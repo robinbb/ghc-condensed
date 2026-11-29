@@ -1,6 +1,8 @@
 {-# OPTIONS_GHC -fglasgow-exts -O -ddump-simpl -fno-method-sharing #-}
 module Roman where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad.ST
 
 newtype T s a = T { unT :: Int -> ST s a }

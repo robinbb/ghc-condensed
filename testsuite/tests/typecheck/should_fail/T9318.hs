@@ -2,6 +2,9 @@
 
 module T9318 where
 
+import Data.Bool (Bool(True))
+import Data.Int (Int)
+
 type family F x
 type instance F Int = Bool
 

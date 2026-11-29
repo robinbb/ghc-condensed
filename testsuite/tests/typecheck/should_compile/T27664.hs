@@ -1,6 +1,8 @@
 {-# LANGUAGE StaticPointers #-}
 module Repro where
 
+import Data.Function (id)
+
 import Data.Typeable
 import GHC.StaticPtr
 

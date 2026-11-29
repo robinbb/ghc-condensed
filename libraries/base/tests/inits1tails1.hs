@@ -1,5 +1,17 @@
 module Main (main) where
 
+import Data.List (init, map, tail, take, (++))
+import Data.Bool (Bool, not, otherwise)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (error, undefined)
+
 import Data.List qualified as List
 import Data.List.NonEmpty (NonEmpty(..))
 import Data.List.NonEmpty qualified as NEL

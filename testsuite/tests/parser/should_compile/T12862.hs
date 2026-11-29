@@ -3,6 +3,8 @@
 
 module T12862 where
 
+import Data.Bool (Bool(False, True))
+
 import Data.Kind (Type)
 
 class Key key where

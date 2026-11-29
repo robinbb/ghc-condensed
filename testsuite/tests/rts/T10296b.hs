@@ -4,6 +4,8 @@
 --   - the stable pointers are explicitly freed at the end
 
 
+import Data.Function (($))
+import System.IO (IO)
 import Control.Concurrent
 import Control.Monad
 import Foreign.StablePtr

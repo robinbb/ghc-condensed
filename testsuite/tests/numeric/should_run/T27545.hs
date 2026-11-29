@@ -1,5 +1,8 @@
 {-# LANGUAGE MagicHash, NegativeLiterals #-}
 
+import Data.List ((++))
+import Data.Function (($))
+import System.IO (IO, putStrLn)
 import GHC.Exts
 import GHC.Word
 import Numeric

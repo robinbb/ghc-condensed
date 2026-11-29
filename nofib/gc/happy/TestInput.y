@@ -14,6 +14,15 @@ module Parser ( parseModule, parseStmt, parseIdentifier, parseType,
 		parseHeader ) where
 
 
+import Data.List (reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Control.Monad (Monad(return, (>>=)), MonadFail(fail))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Num((-)), error, seq)
+
 #include "HsVersions.h"
 
 import GHC.Hs

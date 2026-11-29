@@ -2,6 +2,16 @@
 
 module Main where
 
+import Data.List (length, lookup, null)
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either(Left))
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>)))
+import System.IO (print)
+import Prelude (undefined)
+
 import Data.List (isSuffixOf)
 import Control.Exception
 

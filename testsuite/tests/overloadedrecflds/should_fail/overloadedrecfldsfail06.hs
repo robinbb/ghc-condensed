@@ -3,6 +3,8 @@
 
 {-# OPTIONS_GHC -Werror -fwarn-unused-imports #-}
 
+import Data.Bool (Bool(True))
+import System.IO (print)
 import OverloadedRecFldsFail06_A (U(x, y), V(MkV, MkV2, x, y), Unused(unused), u, getY)
 import qualified OverloadedRecFldsFail06_A as M (U(x))
 import qualified OverloadedRecFldsFail06_A as N (V(x, y))

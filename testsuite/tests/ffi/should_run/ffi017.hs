@@ -3,6 +3,9 @@
 
 module Main where
 
+import Control.Monad (Monad(return))
+import System.IO (IO)
+
 import System.Posix.Types
 import Foreign.C
 

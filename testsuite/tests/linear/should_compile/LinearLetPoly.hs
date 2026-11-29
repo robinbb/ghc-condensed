@@ -3,6 +3,10 @@
 
 module LinearLet where
 
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+
 -- Tests behaviour of linear lets in presence of -XNoMonoLocalBinds. These are a
 -- little bit of a corner case, as it's recommended to use -XMonoLocalBinds with
 -- -XLinearTypes (indeed LinearTypes implies MonoLocalBinds).

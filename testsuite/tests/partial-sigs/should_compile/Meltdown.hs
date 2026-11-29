@@ -2,6 +2,11 @@
 {-# LANGUAGE PartialTypeSignatures, NamedWildCards #-}
 module Meltdown where
 
+import Data.Bool (Bool)
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)))
+import Prelude (undefined)
+
 import Control.Applicative
 
 data NukeMonad a b c

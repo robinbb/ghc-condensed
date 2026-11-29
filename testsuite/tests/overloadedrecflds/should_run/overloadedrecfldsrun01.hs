@@ -2,6 +2,11 @@
 -- datatypes share field names
 
 
+import Data.Bool (Bool(False, True), not)
+import Data.Function (id)
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (print)
 data S = MkS { x :: Int }
   deriving Show
 

@@ -2,6 +2,10 @@
 
 module ShouldFail where
 
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Int (Int)
+
 import Data.Kind (Type)
 
 data family C9 a b :: Type

@@ -5,6 +5,9 @@
 {-# LANGUAGE UndecidableInstances #-}
 module T16502b where
 
+import Text.Show (Show)
+import Prelude (type (~))
+
 import Data.Kind
 
 type family Sing :: k -> Type

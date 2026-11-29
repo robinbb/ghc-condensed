@@ -2,6 +2,8 @@
 
 module T9200 where
 
+import Data.Bool (Bool(False, True))
+
 import Data.Kind (Type, Constraint)
 import Data.Proxy
 

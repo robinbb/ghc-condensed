@@ -1,4 +1,4 @@
-tcfail177.hs:38:12: error: [GHC-83865]
+tcfail177.hs:40:12: error: [GHC-83865]
     • Couldn't match expected type ‘Bool’ with actual type ‘Int’
     • In the expression:
         foo
@@ -10,7 +10,7 @@ tcfail177.hs:38:12: error: [GHC-83865]
                 ["One........" ~?= "1", "Two" ~?= "2", "Thre........." ~?= "3",
                  "Four" ~?= "4", ...]
 
-tcfail177.hs:47:12: error: [GHC-83865]
+tcfail177.hs:49:12: error: [GHC-83865]
     • Couldn't match expected type ‘Bool’ with actual type ‘Int’
     • In the expression:
         foo

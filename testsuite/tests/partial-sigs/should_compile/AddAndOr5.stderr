@@ -1,4 +1,6 @@
 TYPE SIGNATURES
-  addAndOr5 :: (Int, Bool) -> (Bool, Int) -> (Int, Bool)
+  addAndOr5 ::
+    (Int, GHC.Internal.Types.Bool)
+    -> (GHC.Internal.Types.Bool, Int) -> (Int, GHC.Internal.Types.Bool)
 Dependent modules: []
 Dependent packages: [base-4.23.0.0]

@@ -1,96 +1,96 @@
-ExplicitForAllFams4b.hs:7:27: error: [GHC-30337]
+ExplicitForAllFams4b.hs:9:27: error: [GHC-30337]
     • The type variable ‘b’ is bound by a forall,
       but it isn't used in the family instance.
     • In the type family instance declaration for ‘J’
 
-ExplicitForAllFams4b.hs:7:27: error: [GHC-34447]
+ExplicitForAllFams4b.hs:9:27: error: [GHC-34447]
     Conflicting family instance declarations:
       forall {k} {a} {b :: k}.
-        J [a] = Float -- Defined at ExplicitForAllFams4b.hs:7:27
-      J _ = Maybe b -- Defined at ExplicitForAllFams4b.hs:8:27
+        J [a] = Float -- Defined at ExplicitForAllFams4b.hs:9:27
+      J _ = Maybe b -- Defined at ExplicitForAllFams4b.hs:10:27
 
-ExplicitForAllFams4b.hs:8:22: error: [GHC-30337]
+ExplicitForAllFams4b.hs:10:22: error: [GHC-30337]
     • The type variable ‘b’ is bound by a forall,
       but does not appear in any of the LHS patterns of the family instance.
     • In the type family instance declaration for ‘J’
 
-ExplicitForAllFams4b.hs:11:1: error: [GHC-30337]
+ExplicitForAllFams4b.hs:13:1: error: [GHC-30337]
     • The type variable ‘b’ is bound by a forall,
       but does not appear in any of the LHS patterns of the family instance.
     • In the data family instance declaration for ‘K’
 
-ExplicitForAllFams4b.hs:11:27: error: [GHC-34447]
+ExplicitForAllFams4b.hs:13:27: error: [GHC-34447]
     Conflicting family instance declarations:
       forall {k} {a} {b :: k}.
-        K (a, Bool) -- Defined at ExplicitForAllFams4b.hs:11:27
-      K _ -- Defined at ExplicitForAllFams4b.hs:12:27
+        K (a, Bool) -- Defined at ExplicitForAllFams4b.hs:13:27
+      K _ -- Defined at ExplicitForAllFams4b.hs:14:27
 
-ExplicitForAllFams4b.hs:12:22: error: [GHC-30337]
+ExplicitForAllFams4b.hs:14:22: error: [GHC-30337]
     • The type variable ‘b’ is bound by a forall,
       but does not appear in any of the LHS patterns of the family instance.
     • In the data family instance declaration for ‘K’
 
-ExplicitForAllFams4b.hs:15:1: error: [GHC-30337]
+ExplicitForAllFams4b.hs:17:1: error: [GHC-30337]
     • The type variable ‘b’ is bound by a forall,
       but does not appear in any of the LHS patterns of the family instance.
     • In the newtype family instance declaration for ‘L’
 
-ExplicitForAllFams4b.hs:15:30: error: [GHC-34447]
+ExplicitForAllFams4b.hs:17:30: error: [GHC-34447]
     Conflicting family instance declarations:
       forall {k} {a} {b :: k}.
-        L (a, Bool) -- Defined at ExplicitForAllFams4b.hs:15:30
-      L _ -- Defined at ExplicitForAllFams4b.hs:16:30
+        L (a, Bool) -- Defined at ExplicitForAllFams4b.hs:17:30
+      L _ -- Defined at ExplicitForAllFams4b.hs:18:30
 
-ExplicitForAllFams4b.hs:16:25: error: [GHC-30337]
+ExplicitForAllFams4b.hs:18:25: error: [GHC-30337]
     • The type variable ‘b’ is bound by a forall,
       but does not appear in any of the LHS patterns of the family instance.
     • In the newtype family instance declaration for ‘L’
 
-ExplicitForAllFams4b.hs:23:3: error: [GHC-95424]
+ExplicitForAllFams4b.hs:25:3: error: [GHC-95424]
     • Type indexes must match class instance head
       Expected: CT Int _
         Actual: CT [a] (a, a)
     • In the associated type family instance declaration for ‘CT’
       In the instance declaration for ‘C Int’
 
-ExplicitForAllFams4b.hs:23:20: error: [GHC-30337]
+ExplicitForAllFams4b.hs:25:20: error: [GHC-30337]
     • The type variable ‘b’ is bound by a forall,
       but it isn't used in the family instance.
     • In the associated type family instance declaration for ‘CT’
       In the instance declaration for ‘C Int’
 
-ExplicitForAllFams4b.hs:24:3: error: [GHC-30337]
+ExplicitForAllFams4b.hs:26:3: error: [GHC-30337]
     • The type variable ‘b’ is bound by a forall,
       but does not appear in any of the LHS patterns of the family instance.
     • In the associated data family instance declaration for ‘CD’
       In the instance declaration for ‘C Int’
 
-ExplicitForAllFams4b.hs:24:3: error: [GHC-95424]
+ExplicitForAllFams4b.hs:26:3: error: [GHC-95424]
     • Type indexes must match class instance head
       Expected: CD Int _
         Actual: CD [a] (a, a)
     • In the associated data family instance declaration for ‘CD’
       In the instance declaration for ‘C Int’
 
-ExplicitForAllFams4b.hs:27:15: error: [GHC-30337]
+ExplicitForAllFams4b.hs:29:15: error: [GHC-30337]
     • The type variable ‘b’ is bound by a forall,
       but does not appear in any of the LHS patterns of the family instance.
     • In the associated type family instance declaration for ‘CT’
       In the instance declaration for ‘C Bool’
 
-ExplicitForAllFams4b.hs:28:15: error: [GHC-30337]
+ExplicitForAllFams4b.hs:30:15: error: [GHC-30337]
     • The type variable ‘b’ is bound by a forall,
       but does not appear in any of the LHS patterns of the family instance.
     • In the associated data family instance declaration for ‘CD’
       In the instance declaration for ‘C Bool’
 
-ExplicitForAllFams4b.hs:31:18: error: [GHC-30337]
+ExplicitForAllFams4b.hs:33:18: error: [GHC-30337]
     • The type variable ‘b’ is bound by a forall,
       but it isn't used in the family instance.
     • In the associated type family instance declaration for ‘CT’
       In the instance declaration for ‘C Double’
 
-ExplicitForAllFams4b.hs:32:3: error: [GHC-30337]
+ExplicitForAllFams4b.hs:34:3: error: [GHC-30337]
     • The type variable ‘b’ is bound by a forall,
       but does not appear in any of the LHS patterns of the family instance.
     • In the associated data family instance declaration for ‘CD’

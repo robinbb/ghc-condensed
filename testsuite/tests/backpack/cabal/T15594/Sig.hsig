@@ -1,3 +1,4 @@
 signature Sig where
+import Prelude
 
 foo :: String

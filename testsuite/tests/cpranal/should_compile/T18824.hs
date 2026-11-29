@@ -3,6 +3,10 @@
 
 module T18824 where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Functor (Functor)
+import Data.String (String)
+
 import Control.Applicative
 
 data Box a = Box a

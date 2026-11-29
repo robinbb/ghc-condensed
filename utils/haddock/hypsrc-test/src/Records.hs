@@ -6,6 +6,8 @@
 module Records where
 
 
+import Prelude
+
 data Point = Point
     { x :: !Int
     , y :: !Int

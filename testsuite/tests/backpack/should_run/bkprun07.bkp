@@ -1,5 +1,6 @@
 unit a where
     module A where
+        import Prelude
         data T = T
             deriving (Show)
         x = True
@@ -11,6 +12,7 @@ unit a where
             foo = not
 unit bsig where
     signature B where
+        import Prelude
         data T
         x :: Bool
         mkT :: T
@@ -19,6 +21,7 @@ unit bsig where
         instance Foo Bool
         instance Show T
     module App where
+        import Prelude
         import B
         y = foo x
         app = do
@@ -28,5 +31,6 @@ unit bsig where
 unit main where
     dependency bsig[B=a:A]
     module Main where
+        import Prelude
         import App
         main = app

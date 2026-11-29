@@ -3,6 +3,10 @@
 
 module Main where
 
+import Data.List (last, repeat, take)
+import Data.Bool (Bool(True))
+import System.IO (putStr)
+
 main = f (putStr "a")
          (take 1000000 (repeat True))
          (putStr "b")

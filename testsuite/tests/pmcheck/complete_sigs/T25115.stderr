@@ -1,24 +1,21 @@
 [1 of 2] Compiling T25115a          ( T25115a.hs, T25115a.o )
 [2 of 2] Compiling T25115           ( T25115.hs, T25115.o )
-T25115.hs:13:7: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+T25115.hs:17:7: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
     Pattern match(es) are non-exhaustive
     In a \case alternative:
-        Patterns of type ‘Bool’ not matched:
-            False
-            True
-
-T25115.hs:16:7: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
-    Pattern match(es) are non-exhaustive
-    In a \case alternative: Patterns of type ‘Bool’ not matched: False
+        Patterns of type ‘Bool’ not matched: T25115a.Foo
 
 T25115.hs:20:7: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
     Pattern match(es) are non-exhaustive
     In a \case alternative:
-        Patterns of type ‘Ordering’ not matched:
-            LT
-            GT
+        Patterns of type ‘Bool’ not matched: GHC.Internal.Types.False
 
-T25115.hs:27:8: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+T25115.hs:24:7: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+    Pattern match(es) are non-exhaustive
+    In a \case alternative:
+        Patterns of type ‘Ordering’ not matched: T25115a.Foo
+
+T25115.hs:31:8: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
     Pattern match(es) are non-exhaustive
     In a \case alternative:
         Patterns of type ‘ABC’ not matched: T25115a.Foo

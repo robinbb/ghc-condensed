@@ -4,6 +4,13 @@
 
 module FileStatusByteString (main) where
 
+import Data.List ((++))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), not, (&&))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import System.IO (IO)
+
 -- GHC trac #2969
 
 import System.Posix.ByteString

@@ -7,6 +7,13 @@
 
 module Main (main) where
 
+import Data.Bool (Bool, otherwise)
+import Data.Function (($))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Num((+)), even)
+
 data Stream a where Stream :: (s -> Step a s) -> s -> Stream a
 data Step a s = Done | Yield a s
 

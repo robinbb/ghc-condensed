@@ -6,6 +6,10 @@
 
 module Main where
 
+import Data.Bool (otherwise)
+import Data.Ord (Ord((>=)))
+import System.IO (print)
+
 import GHC.Exts
 import GHC.IO
 

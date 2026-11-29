@@ -4,6 +4,8 @@
 
 module T15547 where
 
+import Prelude (fromIntegral)
+
 import GHC.TypeNats
 import Data.Proxy
 import GHC.Word

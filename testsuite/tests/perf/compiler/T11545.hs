@@ -1,5 +1,11 @@
 module T11545 where
 
+import Data.List (foldr)
+import Data.Bool (otherwise)
+import Data.Eq (Eq)
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+
 data A = A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A A deriving (Eq)
 
 data QuadTree a = QuadTree !Int [a] (QuadTree a) (QuadTree a) (QuadTree a) (QuadTree a)

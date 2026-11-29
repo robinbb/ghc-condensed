@@ -1,4 +1,7 @@
 {-# LANGUAGE Haskell2010 #-}
+import Data.Function (($))
+import System.IO (print)
+import Prelude (Num((+)))
 import Control.Monad.ST
 import Data.STRef
 

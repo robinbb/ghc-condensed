@@ -4,6 +4,9 @@ module UnitTests.Distribution.Utils.Json
     ( tests
     ) where
 
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+
 import Distribution.Utils.Json
 
 import Test.Tasty

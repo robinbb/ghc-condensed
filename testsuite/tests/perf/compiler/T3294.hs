@@ -1,5 +1,10 @@
 module Main where
 
+import Data.Function (($))
+import Text.Show (Show)
+import System.IO (print)
+import Prelude (Double)
+
 data X = X
   {-# UNPACK #-} !Double
   {-# UNPACK #-} !Double

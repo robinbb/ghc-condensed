@@ -3,6 +3,8 @@
 
 module VisFlag2 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind (Type)
 
 -- the (Type ->) parameter is to prevent instantiation of invisible variables

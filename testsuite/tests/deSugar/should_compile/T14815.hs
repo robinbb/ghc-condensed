@@ -26,6 +26,8 @@
 
 module K where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Control.Monad.State.Strict as S
 import Control.Monad.Trans
 import GHC.Exts

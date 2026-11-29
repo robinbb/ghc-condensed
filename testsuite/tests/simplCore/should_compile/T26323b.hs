@@ -1,5 +1,8 @@
 module T26323b where
 
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 f :: Int -> Int
 f _ = 0
 {-# NOINLINE f #-}

@@ -1,6 +1,12 @@
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE MagicHash #-}
 
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Ord (Ord((>)))
+import System.IO (print)
+import Prelude (undefined, userError)
 import Control.Exception
 import GHC.Exts
 import GHC.IO

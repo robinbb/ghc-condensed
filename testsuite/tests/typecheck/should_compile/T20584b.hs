@@ -2,6 +2,11 @@
 
 module T20584b where
 
+import Data.Bool (otherwise)
+import Data.Ord (Ord((<), (>=)))
+import Data.String (String)
+import Prelude (Double, Num((*)))
+
 import Text.Printf ( printf )
 
 secs :: Double -> String

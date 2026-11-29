@@ -1,6 +1,7 @@
 {-# LANGUAGE PatternSynonyms, StandaloneDeriving, GeneralizedNewtypeDeriving #-}
 {-# OPTIONS -Wno-orphans #-}
 module DefaultLifted(DefaultType,plugin) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import GHC.Plugins
 import GHC.Tc.Types.Constraint
 import GHC.Tc.Plugin

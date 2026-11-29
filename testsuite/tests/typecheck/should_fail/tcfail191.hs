@@ -4,6 +4,8 @@
 
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data Unorderable = Gnorf | Pinky | Brain
 
 foo = [ ()

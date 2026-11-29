@@ -14,6 +14,13 @@ module Matrix(Mat, makemat, boundmat, matsub, incrmat, updmat,
               mmatvec, mmatmat, row, col, intchrow, intchcol, interchmat,
               displaymat) where
 
+import Data.List (concat, map, sum, (++), (!!))
+import Data.Char (Char)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Show (Show)
+import Prelude (Num((*), (+), (-)), error)
+
 import Data.Ix
 import Basics
 

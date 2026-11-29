@@ -3,6 +3,13 @@
 
 module MonadFailWarnings where
 
+import Data.Maybe (Maybe(Just))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad((>>=)))
+import Control.Applicative (Applicative(pure, (<*>)))
+import System.IO (IO)
+import Prelude (undefined)
+
 import Control.Monad.Fail
 import Control.Monad.ST
 import Data.Functor.Identity

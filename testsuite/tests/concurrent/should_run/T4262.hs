@@ -1,6 +1,8 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- Tests that superfluous worker threads are discarded rather than
 -- being kept around by the RTS.
 

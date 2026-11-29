@@ -2,6 +2,11 @@
 
 module T1496 where
 
+import Data.Function (id)
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Double)
+
 import Data.Kind (Type)
 
 data family Z :: Type -> Type

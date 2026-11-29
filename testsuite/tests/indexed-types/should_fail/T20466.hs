@@ -3,6 +3,10 @@
 
 module T20466 where
 
+import Data.Either (Either)
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 import Data.Kind (Type)
 
 type family F (a :: Type) :: Type

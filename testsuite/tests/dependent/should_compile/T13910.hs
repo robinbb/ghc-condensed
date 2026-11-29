@@ -8,6 +8,9 @@
 {-# LANGUAGE TypeOperators #-}
 module T13910 where
 
+import Data.Function (id, ($))
+import Control.Monad (Monad(return))
+
 import Data.Kind
 import Data.Type.Equality
 

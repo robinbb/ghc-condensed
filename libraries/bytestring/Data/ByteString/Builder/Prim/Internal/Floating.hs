@@ -21,6 +21,8 @@ module Data.ByteString.Builder.Prim.Internal.Floating
   , encodeDoubleViaWord64F
   ) where
 
+import Prelude (Double, Float)
+
 import Data.ByteString.Builder.Prim.Internal
 import Data.Word
 

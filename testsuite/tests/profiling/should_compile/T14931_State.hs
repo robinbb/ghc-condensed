@@ -2,6 +2,8 @@
 {-# LANGUAGE UndecidableInstances #-}
 module T14931_State (MonadState(..), Lazy.evalState) where
 
+import Control.Monad (Monad)
+
 import qualified Control.Monad.Trans.State.Lazy as Lazy (StateT, get, put, evalState)
 
 class Monad m => MonadState s m | m -> s where

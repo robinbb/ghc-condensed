@@ -3,6 +3,17 @@
 
 module Main (main) where
 
+import Data.List (concat, foldr, map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
+import Data.Char (Char)
+import Data.Function (($))
+import Data.Ord (Ord(max, (<)))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO, putStrLn)
+import Prelude (Num((+)))
+
 import Data.IORef (newIORef, readIORef)
 
 data Step s = Done

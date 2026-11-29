@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 
 -- cabal.sub-rs.project has "packages: r/ s/" and "cabal v2-sdist" writes

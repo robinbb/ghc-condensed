@@ -1,6 +1,8 @@
 module Length
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data List a = Nil | Cons a (List a)
 
 length' :: List a -> Int

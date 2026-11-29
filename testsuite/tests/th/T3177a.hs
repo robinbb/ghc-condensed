@@ -5,6 +5,8 @@
 
 module T3177a where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 f :: $(id [t| Int Int |])
 f = 3
 

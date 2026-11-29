@@ -3,6 +3,8 @@
 module T5591a where
 
 
+import Data.Function (id)
+
 import Data.Kind (Type)
 data (a :: Type) :=: (b :: Type) where 
     Refl :: a :=: a

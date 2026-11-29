@@ -1,4 +1,4 @@
-TH_foreignInterruptible.hs:8:2-101: Splicing declarations
+TH_foreignInterruptible.hs:10:2-101: Splicing declarations
     return
       [ForeignD
          (ImportF

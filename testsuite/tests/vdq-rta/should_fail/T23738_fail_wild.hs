@@ -3,6 +3,8 @@
 
 module T23738_fail_wild where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 idv :: forall a -> a -> a
 idv (type t) (x :: t) = x
 

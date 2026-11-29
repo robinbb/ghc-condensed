@@ -2,6 +2,8 @@
 {-# LANGUAGE UnboxedSums #-}
 module T12478_3 where
 
+import Data.Int (Int)
+
 import Language.Haskell.TH
 
 $(do let ubxSum = unboxedSumT 2 `appT` conT ''Int `appT` conT ''Int

@@ -2,6 +2,8 @@
 {-# LANGUAGE GADTs #-}
 module Bug923 where
 
+import Prelude
+
 import Data.Kind (Type)
 
 -- | A promoted tuple type

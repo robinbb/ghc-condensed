@@ -1,5 +1,8 @@
 module TH_lookupName_Lib where
 
+import Data.Maybe (Maybe(Just))
+import Data.String (String)
+
 import Language.Haskell.TH
 
 f :: String

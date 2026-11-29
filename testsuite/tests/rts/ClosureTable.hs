@@ -3,6 +3,24 @@
 
 module Main where
 
+import Data.List (all, and, drop, length, map, reverse, unlines, zip,
+                  zipWith, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Data.Functor (Functor((<$)), (<$>))
+import Control.Monad (Monad(return), mapM_, sequence, sequence_)
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>=)))
+import Data.Enum (Enum(fromEnum))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (IO, print, putStrLn)
+import Prelude (Num((+), (-)), error, fromIntegral, ($!))
+
 import Data.Int
 import Data.Map.Strict (Map)
 import qualified Data.Map.Strict as Map

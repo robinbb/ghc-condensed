@@ -6,6 +6,11 @@
 
 module Folders where
 
+import Data.Maybe (Maybe)
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (error)
+
 data Folder = Folder
 
 newtype SB x = SB x

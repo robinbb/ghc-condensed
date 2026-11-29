@@ -1,6 +1,9 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Main where
 
+import Data.Eq (Eq((==)))
+import System.IO (IO, print)
+
 import Language.Haskell.TH.Syntax (lift)
 import T1830_3a
 

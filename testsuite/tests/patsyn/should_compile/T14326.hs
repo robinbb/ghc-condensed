@@ -2,6 +2,8 @@
 {-# OPTIONS_GHC -fwarn-incomplete-patterns #-}
 module T14326 where
 
+import Data.Int (Int)
+
 data E a b = L' a | R b
 pattern L :: forall b a. a -> E a b
 pattern L a = L' a

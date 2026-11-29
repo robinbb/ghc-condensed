@@ -4,6 +4,8 @@
 
 module Text.XHtml.Transitional.Attributes where
 
+import Data.Int (Int)
+
 import Text.XHtml.Internals
 
 -- * Extra attributes in XHTML Transitional

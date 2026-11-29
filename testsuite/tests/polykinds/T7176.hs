@@ -2,6 +2,8 @@
 
 module T7176 where
 
+import Data.Maybe (Maybe(Just, Nothing))
+
 type family Sing (a :: b)
 
 data SMaybe (a :: Maybe c) where

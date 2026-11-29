@@ -1,5 +1,9 @@
 module Main where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+
 import Control.Concurrent
 
 main = do

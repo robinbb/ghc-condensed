@@ -1,4 +1,4 @@
-tcfail135.hs:6:23: error: [GHC-83865]
+tcfail135.hs:8:23: error: [GHC-83865]
     • Expecting one more argument to ‘f’
       Expected a type, but ‘f’ has kind ‘k0 -> Type’
     • In the type signature: baa :: f a -> f

@@ -7,6 +7,15 @@
 
 module T16341 where
 
+import Data.Bool (Bool)
+import Data.Functor (Functor)
+import Data.Foldable (Foldable)
+import Data.Traversable (Traversable)
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Text.Show (Show)
+
 import Language.Haskell.TH.Syntax (Lift)
 
 data Foo a where

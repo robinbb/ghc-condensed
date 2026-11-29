@@ -2,6 +2,13 @@
 
 module Main where
 
+import Data.Maybe (Maybe(Just))
+import Data.Char (Char)
+import Data.Function (const)
+import Text.Show (Show)
+import System.IO (print)
+import Prelude (Float, Fractional, Num((+)), undefined)
+
 import GHC.Generics hiding (C, D)
 import GFunctor
 

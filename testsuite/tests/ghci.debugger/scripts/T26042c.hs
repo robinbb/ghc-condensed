@@ -1,5 +1,11 @@
 module Main where
 
+import Data.Bool (Bool(False, True))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (Num((*), (+)), undefined)
+
 main :: IO ()
 main = do
   a <- foo False undefined

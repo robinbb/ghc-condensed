@@ -152,9 +152,8 @@ data GHCiState = GHCiState
             -- this functionality via GHCi commands.
 
         prelude_imports :: [ImportDecl GhcPs],
-            -- ^ These imports are added to the context when
-            -- -XImplicitPrelude is on and we don't have a *-module
-            -- in the context.  They can also be overridden by another
+            -- ^ These imports are added to the context when we don't
+            -- have a *-module in the context.  They can also be overridden by another
             -- import for the same module, e.g.
             -- "import Prelude hiding (map)"
 

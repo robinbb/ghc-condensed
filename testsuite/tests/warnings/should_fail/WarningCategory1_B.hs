@@ -1,5 +1,7 @@
 module WarningCategory1_B where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 {-# WARNING in "x-dangerous" foo "foo is dangerous" ;
             in "x-mostly-harmless" bar "bar is mostly harmless" #-}
 foo :: ()

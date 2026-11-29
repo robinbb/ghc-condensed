@@ -4,6 +4,9 @@
 
 module Foo ( B(P) ) where
 
+import Data.Int (Int)
+import Prelude (type (~))
+
 class (f ~ A) => C f a where
   build :: a -> f a
   destruct :: f a -> a

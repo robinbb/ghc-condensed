@@ -2,6 +2,8 @@
 
 module T17544 where
 
+import Data.Int (Int)
+
 class C1 a where
   f1 :: a -> Int
     -- ^ comment on Int

@@ -1,5 +1,11 @@
 module T17500 where
 
+import Data.Bool (Bool)
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+import Data.String (String)
+import System.IO (IO, readFile)
+
 import Data.List ( isInfixOf )
 
 isBCOsFile :: String -> IO Bool

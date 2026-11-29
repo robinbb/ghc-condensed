@@ -1,6 +1,8 @@
 {-# LANGUAGE Haskell2010 #-}
 module BugDeprecated where
 
+import Prelude
+
 foo :: Int
 foo = 23
 

@@ -1,6 +1,8 @@
 -- !!! strongly-connected components of a graph
 -- (courtesy mainly of John Launchbury)
 
+import Data.Int (Int)
+import System.IO (print)
 import Digraph
 
 main = print (stronglyConnComp edges vertices)

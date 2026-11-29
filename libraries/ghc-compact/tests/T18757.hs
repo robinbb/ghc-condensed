@@ -1,6 +1,13 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
 
+import Data.List (map)
+import Data.Tuple (snd)
+import Data.Bool (Bool(False))
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+import System.IO (print)
+import Prelude (Integral, Num((*)))
 import Control.Monad
 import GHC.Compact
 import GHC.Compact.Serialized

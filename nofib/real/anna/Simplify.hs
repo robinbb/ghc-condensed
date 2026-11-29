@@ -5,6 +5,8 @@
 -- ==========================================================--
 
 module Simplify where
+import Data.List (foldl, foldr1, map, null, (++))
+import Data.Eq (Eq((==)))
 import BaseDefs
 import Utils
 import MyUtils

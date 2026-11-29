@@ -2,6 +2,8 @@
 
 module T5236 where
 
+import Data.Bool (Bool(True))
+
 data A
 data B
 

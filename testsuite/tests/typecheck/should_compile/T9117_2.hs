@@ -1,6 +1,8 @@
 module T9117_2 where
 
 
+import Data.Int (Int)
+
 import Data.Coerce
 
 newtype Foo a = Foo (Foo a)

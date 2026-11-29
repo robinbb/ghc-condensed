@@ -1,6 +1,19 @@
 
  module DataTypes where
 
+ import Data.List (all, concat, elem, map, null, repeat, reverse, span, take,
+                   unlines, unwords, zipWith, (++))
+ import Data.Bool (Bool(False, True), not, otherwise, (&&))
+ import Data.Function ((.))
+ import Data.Eq (Eq((/=), (==)))
+ import Data.Ord (Ord((<=), (>=)))
+ import Data.Enum (Enum(fromEnum, toEnum))
+ import Data.Int (Int)
+ import Data.String (String)
+ import Text.Read (read)
+ import Text.Show (Show(show))
+ import Prelude (Integral(div, rem), Num((*), (+), (-)), even)
+
  import GenUtils
  import Data.Array -- 1.3
  import Data.Ix

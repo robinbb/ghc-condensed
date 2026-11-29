@@ -1,6 +1,9 @@
 {-# LANGUAGE TypeFamilies #-}
 module T4093a where
 
+import Data.Maybe (Maybe(Just))
+import Prelude (type (~))
+
 type family Foo x
 type instance Foo () = Maybe ()
 

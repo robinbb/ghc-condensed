@@ -4,6 +4,8 @@
 {-# LANGUAGE GADTs, PatternSynonyms #-}
 module ShouldCompile where
 
+import Data.Bool (Bool)
+
 data T where
     MkT :: b -> (b -> Bool) -> T
 

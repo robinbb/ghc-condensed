@@ -1,5 +1,6 @@
 {-# LANGUAGE CPP #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 main :: IO ()
 main = do
 #if defined(__GLASGOW_HASKELL_LLVM__)

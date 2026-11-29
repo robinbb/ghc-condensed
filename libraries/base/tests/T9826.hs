@@ -1,6 +1,9 @@
 {-# LANGUAGE BangPatterns #-}
 
 module Main where
+import Data.Bool ((&&))
+import Data.Eq (Eq((==)))
+import System.IO (IO, putStrLn)
 --import qualified Data.Vector.Storable as V
 import Foreign
 import Data.Ratio

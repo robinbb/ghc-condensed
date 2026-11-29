@@ -2,6 +2,8 @@
 
 module ModifiersUnknownKind where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Types (Multiplicity(..))
 
 f1 :: a %m -> b

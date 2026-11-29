@@ -3,6 +3,12 @@
 {-# OPTIONS_GHC -O -fworker-wrapper-cbv #-}
 module Main where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+
 class MyClass a where
   myVal :: Int
 

@@ -1,5 +1,7 @@
 module Main where
 
+import System.IO (IO)
+
 import Test.Calendar.AddDays
 import Test.Calendar.CalendarProps
 import Test.Calendar.Calendars

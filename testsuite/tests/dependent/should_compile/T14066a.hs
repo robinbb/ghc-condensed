@@ -3,6 +3,11 @@
 
 module T14066a where
 
+import Data.Maybe (Maybe)
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+
 import Data.Proxy
 import Data.Kind
 import Data.Type.Bool

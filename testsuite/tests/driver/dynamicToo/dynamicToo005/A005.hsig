@@ -1,5 +1,7 @@
 
 module A005 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data Maybe a = Nothing | Just a
 

@@ -4,6 +4,8 @@
 
 module T26862 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 type TCharPrim    = 'x'#
 type TStringPrim  = "hello"#
 type TIntPrim     = 1#

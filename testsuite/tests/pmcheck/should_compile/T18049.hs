@@ -2,6 +2,9 @@
 {-# OPTIONS_GHC -Wincomplete-patterns -fforce-recomp #-}
 module Bug where
 
+import Data.Bool (Bool(False, True))
+import Prelude (type (~))
+
 import Data.Kind
 
 data SBool :: Bool -> Type where

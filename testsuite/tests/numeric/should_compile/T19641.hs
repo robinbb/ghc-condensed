@@ -1,5 +1,9 @@
 module Test where
 
+import Data.Maybe (Maybe)
+import Data.Int (Int)
+import Data.Word (Word)
+
 import Data.Bits
 import GHC.Num.Integer
 import GHC.Num.Natural

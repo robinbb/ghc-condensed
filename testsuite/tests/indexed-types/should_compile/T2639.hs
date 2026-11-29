@@ -2,6 +2,8 @@
 
 module T2639 where
 
+import Prelude (type (~))
+
 data Eps
 
 data family Work a v

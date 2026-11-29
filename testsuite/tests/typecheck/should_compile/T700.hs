@@ -1,6 +1,8 @@
 
 module T700 where
 
+import Data.Maybe (Maybe(Just))
+
 -- These two should behave the same way
 
 f,g :: (forall a. Maybe a) -> (forall a. a)

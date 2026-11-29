@@ -1,4 +1,4 @@
-T14588.hs:4:19: error: [GHC-79767]
+T14588.hs:6:19: error: [GHC-79767]
     Illegal bang-pattern or strict binding
     !x
     Suggested fix:

@@ -2,6 +2,10 @@
 
 module Main where
 
+import Data.Function (($))
+import System.IO (IO, putStrLn)
+import Prelude (error)
+
 import Control.Monad
 import System.Posix.Signals
 import System.Posix.Unistd

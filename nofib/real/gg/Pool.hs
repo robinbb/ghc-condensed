@@ -1,5 +1,13 @@
 module Pool(poolGraph)  where
 
+import Data.List ((++))
+import Data.Bool (otherwise)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max))
+import Data.Int (Int)
+import Text.Show (Show)
+import Prelude (Fractional((/)), Num((*), (+), (-)))
+
 import StdLib
 import GRIP
 import PSlib

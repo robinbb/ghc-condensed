@@ -2,6 +2,8 @@
 
 module ExplicitForAllFams3 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 type family H a b where
   forall a.   H [a] (Maybe b) = Double
 

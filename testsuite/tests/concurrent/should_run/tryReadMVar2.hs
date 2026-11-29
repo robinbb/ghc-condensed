@@ -1,5 +1,7 @@
 module Main where
 
+import Data.Function (($))
+
 import Control.Concurrent
 import Control.Monad
 

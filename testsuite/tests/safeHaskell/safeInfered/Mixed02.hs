@@ -3,6 +3,8 @@
 -- | Should fail compilation because we import Data.Word as safe and unsafe
 module Mixed02 where
 
+import Data.Int (Int)
+
 import safe qualified Data.Word as DW
 import Data.Word
 

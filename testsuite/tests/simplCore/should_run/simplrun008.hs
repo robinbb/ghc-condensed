@@ -1,5 +1,9 @@
 
 module Main where
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (print)
+import Prelude (Num(negate))
 import Data.Char
 
 {-# NOINLINE f #-}

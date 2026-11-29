@@ -4,6 +4,9 @@
 {-# LANGUAGE ViewPatterns #-}
 module T13768 where
 
+import Data.Int (Int)
+import Prelude (error, undefined, type (~))
+
 import Data.Kind (Type)
 
 data NS (f :: k -> Type) (xs :: [k]) = NS Int

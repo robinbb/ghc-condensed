@@ -2,6 +2,8 @@
 
 module Arith where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data E a b = E (a -> b) (b -> a)
 
 eqRefl :: E a a

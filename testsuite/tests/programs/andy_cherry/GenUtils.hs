@@ -38,6 +38,18 @@ module GenUtils (
       combinePairs,
       formatText ) where
 
+import Data.List (elem, foldr, head, iterate, length, map, maximum, minimum,
+                  null, reverse, take, unwords, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), otherwise, (&&), (||))
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, (<=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (Integral(div), Num((+), (-)), error)
+
 import Data.Array -- 1.3
 import Data.Ix    -- 1.3
 

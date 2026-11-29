@@ -15,6 +15,20 @@ module System.Console.Haskeline.Backend.Posix (
                         fileRunTerm
                  ) where
 
+import Data.List (concatMap, filter, foldl', map, null, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Char (Char)
+import Data.Function (flip, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>), (>=)))
+import Data.Enum (Enum(fromEnum))
+import Data.String (String)
+import Text.Read (read)
+import Text.Show (Show(show))
+import Prelude (error)
+
 import Foreign
 import Foreign.C.Types
 import qualified Data.Map as Map

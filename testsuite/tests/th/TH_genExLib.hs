@@ -1,6 +1,12 @@
 
 module TH_genExLib where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Nothing))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Prelude (error)
+
 import Language.Haskell.TH
 
 genAny :: Q Info -> Q [Dec]

@@ -4,6 +4,8 @@
 
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.List(take)
 
 z = [x | x <- [1..10], then take 5 by x ]

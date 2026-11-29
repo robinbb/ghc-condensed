@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T8651 where
 
+import Data.String (String)
+
 import Data.Monoid
 
 type family Id a

@@ -4,6 +4,15 @@
 
 module Main(main) where
 
+import Data.List ((++))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, print, putStrLn)
+import Prelude (Double, Float, Floating(cos, pi, sin, sqrt, tan),
+                Fractional((/)), RealFloat(decodeFloat), realToFrac)
+
 import Control.Monad
 import Foreign.C
 

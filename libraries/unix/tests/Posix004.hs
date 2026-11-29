@@ -1,5 +1,13 @@
 module Main where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import System.IO (IO)
+import Prelude (error)
+
 import System.Exit
 import System.Posix.Process
 import System.Posix.Signals

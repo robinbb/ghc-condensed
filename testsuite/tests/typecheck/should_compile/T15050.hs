@@ -1,5 +1,7 @@
 {-# LANGUAGE GADTs #-}
 module T15050 where
+import Data.Int (Int)
+import Prelude (type (~))
 data P a = P
 data T1 a where
   MkT1a :: forall a.              P a               -> T1 a

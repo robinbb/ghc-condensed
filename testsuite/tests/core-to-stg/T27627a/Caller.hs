@@ -1,5 +1,8 @@
 module Caller where
 
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 import Callee
 
 -- b ignores its dictionary, so a's is absent.  Worker/wrapper must not make a

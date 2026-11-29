@@ -7,6 +7,13 @@
 -- TemplateHaskellQuotes.
 module Main (main) where
 
+import Data.List (unlines, (++))
+import Data.Function (($))
+import Control.Monad (MonadFail(fail))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+import System.IO (IO)
+
 import Control.Monad (unless)
 import GHC.Tuple (Tuple2)
 import GHC.Types (Sum2#, Tuple2#)

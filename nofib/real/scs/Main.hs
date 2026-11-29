@@ -1,5 +1,14 @@
 module Main(main) where
 
+import Data.List (head, length, map, tail, take, unlines, (++))
+import Data.Bool (otherwise, (||))
+import Data.Function (($), (.))
+import Data.Ord (Ord((<), (<=), (>)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, print, putStr, readFile)
+import Prelude (error, seq)
+
 import Data.Array
 import System.Environment
 

@@ -5,6 +5,12 @@
 
 module T2856 where
 
+import Data.Bool (Bool)
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Text.Show (Show)
+import Prelude (Integral, Num)
+
 import Data.Ratio
 
 ----------------------

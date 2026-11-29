@@ -102,6 +102,7 @@ module Legacy.System.FilePath(
     isRelative, isAbsolute,
     isValid, makeValid
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Legacy.System.FilePath.Windows
 #else
 module Legacy.System.FilePath(
@@ -143,5 +144,6 @@ module Legacy.System.FilePath(
     isRelative, isAbsolute,
     isValid, makeValid
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Legacy.System.FilePath.Posix
 #endif

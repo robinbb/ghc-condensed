@@ -2,6 +2,9 @@
 
 module Main where
 
+import Data.String (String)
+import System.IO (IO, print)
+
 import T25912_helper
 
 -- now we declare the default instances

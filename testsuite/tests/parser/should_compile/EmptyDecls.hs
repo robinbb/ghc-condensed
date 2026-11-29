@@ -1,4 +1,5 @@
 module Main where {
+import Prelude (Bool(False, True), print);
 
 f x = x;
 ;

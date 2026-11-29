@@ -5,6 +5,11 @@
 --
 module Utils (xsectInterp, genRand) where
 
+import Data.Bool ((&&))
+import Data.Ord (Ord((<), (>)))
+import Prelude (Floating(exp, log), Fractional((/)), Integral(div),
+                Num((*), (+), (-)), RealFrac(truncate), fromIntegral)
+
 import GamtebType
 import Consts
 import InitTable

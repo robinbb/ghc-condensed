@@ -5,6 +5,25 @@
 -- License            : BSD-3-Clause
 module Trace.Hpc.Markup (markupPlugin) where
 
+import Data.List (concat, concatMap, elem, foldl, foldr, length, lines,
+                  replicate, reverse, span, take, unlines, zip, zipWith,
+                  (++))
+import Data.Either (Either(Right))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Char (Char)
+import Data.Function (const, flip, id, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, (<), (<=), (>)))
+import Data.Enum (Enum(succ))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Integer, Integral(quotRem), Num((+), (-)), error, seq)
+
 import qualified Lucid as L
 import qualified Data.Text.Lazy as T
 import Control.Monad

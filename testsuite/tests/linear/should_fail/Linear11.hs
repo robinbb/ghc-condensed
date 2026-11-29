@@ -3,6 +3,8 @@
 {-# LANGUAGE UnicodeSyntax #-}
 module Linear11 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data Unrestricted a where Unrestricted :: a -> Unrestricted a
 
 incorrectUnrestricted :: a ⊸ Unrestricted a

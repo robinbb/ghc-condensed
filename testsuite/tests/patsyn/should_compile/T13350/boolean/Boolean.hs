@@ -1,6 +1,8 @@
 {-# LANGUAGE PatternSynonyms #-}
 module Boolean (Boolean, data F, data T) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 newtype Boolean = Boolean Int
 
 pattern F, T :: Boolean

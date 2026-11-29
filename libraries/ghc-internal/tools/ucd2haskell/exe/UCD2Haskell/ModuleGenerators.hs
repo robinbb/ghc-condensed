@@ -136,7 +136,7 @@ genUnicodeVersion outdir = do
           (moduleName, \_ -> Fold (\_ x -> x) mempty id)
     body :: String -> BB.Builder
     body version = unlinesBB
-      [ "{-# LANGUAGE NoImplicitPrelude #-}"
+      [ ""
       , "{-# LANGUAGE Trustworthy #-} -- known-key names, e.g. fromInteger"
       , "{-# OPTIONS_HADDOCK hide #-}"
       , ""
@@ -227,7 +227,7 @@ genSimpleCaseMappingModule moduleName funcName field =
     where
 
     genHeader =
-        [ "{-# LANGUAGE NoImplicitPrelude, LambdaCase #-}"
+        [ "{-# LANGUAGE LambdaCase #-}"
         , "{-# OPTIONS_HADDOCK hide #-}"
         , ""
         , mkModuleHeader moduleName
@@ -305,7 +305,7 @@ genCorePropertiesModule moduleName isProp = Fold step initial done
         bitmaps' = genBitmap' lastProp bits : bitmaps
 
     header exports =
-        [ "{-# LANGUAGE NoImplicitPrelude #-}"
+        [ ""
         , "{-# LANGUAGE MagicHash #-}"
         , "{-# OPTIONS_HADDOCK hide #-}"
         , ""

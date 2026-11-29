@@ -2,6 +2,8 @@
 
 module T21909b where
 
+import Data.Int (Int)
+
 class C [a] => C a where
   foo :: a -> Int
 

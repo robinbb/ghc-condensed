@@ -5,6 +5,10 @@
 
 module UniTest where
 
+import Data.Function (($))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+
 -- Non working Japanese Unicode test.
 
 てすと3 ∷ IO ()

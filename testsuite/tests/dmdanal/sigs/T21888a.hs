@@ -1,5 +1,12 @@
 module T21888a where
 
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Num((+), (-)), error)
+
 -- This tests case (B) of
 -- Note [No lazy, Unboxed demands in demand signature]
 -- in GHC.Core.Opt.DmdAnal

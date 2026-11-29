@@ -3,6 +3,12 @@
 
 module Main (main) where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Text.Show (Show(show))
+import System.IO (FilePath, IO, putStrLn)
+
 import Control.Exception
 import Control.Monad
 import Data.ByteString.Short (ShortByteString)

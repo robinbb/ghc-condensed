@@ -2,6 +2,9 @@
 
 module Main where
 
+    import Data.Eq (Eq((==)))
+    import System.IO (print)
+
     data S e = A | B | C | D | E | F | G | H | I deriving (Eq)
     newtype R = T (S R) deriving (Eq)
 

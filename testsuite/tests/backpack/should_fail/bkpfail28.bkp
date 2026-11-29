@@ -2,16 +2,19 @@
 -- This doesn't work: GHC MUST pick the wrong one!
 unit p where
     signature A where
+        import Prelude
         data K a
         instance Show a => Show (K a)
 unit q where
     signature A where
+        import Prelude
         data K a
         instance Read a => Show (K a)
 unit r where
     dependency p[A=<A>]
     dependency q[A=<A>]
     module R where
+        import Prelude
         import A
         f :: Show a => K a -> String
         f = show

@@ -11,6 +11,8 @@ module ShouldCompile where
 
 
 
+import Text.Show (Show)
+
 -- This is the offending definition.  It falls under
 -- the monomorphism restriction, so tcSimplifyRestricted applies
 bug = ins b (ins b Nil)

@@ -3,6 +3,10 @@ module RtsClearMemory
   )
 where
 
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (IO)
+
 import Control.DeepSeq
 import Control.Exception
 import Data.Functor

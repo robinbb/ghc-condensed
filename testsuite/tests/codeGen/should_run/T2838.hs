@@ -1,6 +1,8 @@
 {-# LANGUAGE MagicHash, UnboxedTuples #-}
 module Main(main,complement) where
 
+import System.IO (print)
+
 import GHC.Base
 import GHC.Num
 

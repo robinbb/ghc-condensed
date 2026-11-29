@@ -1,5 +1,5 @@
 
-mod40.hs:3:1: error: [GHC-29210]
+mod40.hs:4:1: error: [GHC-29210]
     • Superclass cycle for ‘C1’
         one of whose superclasses is ‘C2’
         one of whose superclasses is ‘C1’
@@ -7,7 +7,7 @@ mod40.hs:3:1: error: [GHC-29210]
     Suggested fix:
       Perhaps you intended to use the ‘UndecidableSuperClasses’ extension
 
-mod40.hs:4:1: error: [GHC-29210]
+mod40.hs:5:1: error: [GHC-29210]
     • Superclass cycle for ‘C2’
         one of whose superclasses is ‘C1’
         one of whose superclasses is ‘C2’

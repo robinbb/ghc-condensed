@@ -2,6 +2,8 @@
 module Constructors where
 
 
+import Prelude
+
 data Foo
     = Bar
     | Baz

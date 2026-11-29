@@ -7,12 +7,14 @@ seq 1 $NUMDEP | xargs -I{} touch foo{}
 
 cat > T22744.hs << EOF
 module Main where
+import Prelude
 EOF
 
 for i in $(seq $NUMMOD); do
   cat > M$i.hs << EOF
 {-# LANGUAGE TemplateHaskell #-}
 module M$i where
+import Prelude
 import Language.Haskell.TH.Syntax
 import Control.Monad
 

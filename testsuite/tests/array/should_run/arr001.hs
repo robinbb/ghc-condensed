@@ -1,5 +1,7 @@
 -- !!! Simple array creation
 
+import Data.List (zip)
+import System.IO (print)
 import Data.Array
 
 main =

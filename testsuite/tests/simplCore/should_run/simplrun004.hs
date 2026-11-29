@@ -1,5 +1,13 @@
 module Main where
 
+import Data.List (map, sum)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>=)))
+import System.IO (print)
+import Prelude (Num((*), (+), (-)), even, odd)
+
 -- A test for loss of sharing.  GHC 6.4.1 did a bogus preInlineUnconditionally
 
 import Control.Monad ( guard )

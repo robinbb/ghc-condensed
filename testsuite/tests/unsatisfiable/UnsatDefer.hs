@@ -3,6 +3,10 @@
 
 module Main where
 
+import Data.Bool (Bool)
+import System.IO (IO, print)
+import Prelude (Double)
+
 import GHC.TypeError
 
 -- This test makes sure we don't end up with duplication of error messages

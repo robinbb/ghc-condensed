@@ -3,6 +3,10 @@
 -- testing the well-behavedness of 
 -- derived ops for empty and non-empty arrays
 --
+import Data.List (zip)
+import Control.Monad (Monad((>>)))
+import Data.Int (Int)
+import System.IO (print)
 import Data.Array
 
 main = 

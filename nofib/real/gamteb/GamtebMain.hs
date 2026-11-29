@@ -15,6 +15,12 @@
 
 module GamtebMain (gamteb) where
 
+import Data.List ((++))
+import Data.Char (Char)
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import Prelude (Integral(div), Num((*), (-)))
+
 import GamtebType
 import Consts
 import Utils

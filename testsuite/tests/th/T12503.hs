@@ -2,6 +2,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T12503 where
 
+import Control.Monad (Monad(return))
+
 import Language.Haskell.TH
 
 data T1 k

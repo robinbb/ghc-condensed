@@ -5,6 +5,8 @@
 
 module ShouldCompile where
 
+  import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -------------
   x :: a
   x = z `asTypeOf` y

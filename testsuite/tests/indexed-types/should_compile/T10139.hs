@@ -4,6 +4,11 @@
 
 module T10139 where
 
+import Data.List (foldr)
+import Data.Function (flip)
+import Data.Int (Int)
+import Prelude (undefined)
+
 import Data.Monoid
 import Data.Kind
 import Data.Coerce

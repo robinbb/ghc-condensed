@@ -10,6 +10,9 @@
 
 module Test where
 
+import Data.Int (Int)
+import Prelude (undefined)
+
 data T = forall a. T a (a->Int)
 
 f :: T -> T

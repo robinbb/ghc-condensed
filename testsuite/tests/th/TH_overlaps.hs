@@ -1,6 +1,9 @@
 {-# LANGUAGE TemplateHaskell #-}
 module TH_overlaps where
 
+import Data.Char (Char)
+import Data.Int (Int)
+
 import Language.Haskell.TH
 
 class C1 a where c1 :: a

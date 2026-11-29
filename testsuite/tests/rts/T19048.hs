@@ -1,6 +1,12 @@
 {-# LANGUAGE MagicHash, UnboxedTuples, BlockArguments #-}
 module Main where
 
+import Data.List ((++))
+import Data.Function (($))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Integer, Num((-)), fromIntegral)
+
 import GHC.Exts
 import GHC.ST   (ST(..), runST)
 import System.Mem (performMajorGC)

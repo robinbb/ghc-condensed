@@ -2,6 +2,8 @@
 module Foo where
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 pattern A { a } = Just a
 pattern B { b } = Just b
 

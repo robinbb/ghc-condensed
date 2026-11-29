@@ -1,6 +1,9 @@
 
 module TH_Depends_External where
 
+import Data.Function (($))
+import System.IO (readFile)
+
 import Language.Haskell.TH.Syntax
 import Language.Haskell.TH.Lib
 

@@ -2,6 +2,8 @@
 
 module Main where
 
+import System.IO (IO, putStrLn)
+
 import GHC.Exts (Int#, Double#)
 
 main :: IO ()

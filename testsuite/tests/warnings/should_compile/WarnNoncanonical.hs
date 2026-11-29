@@ -1,5 +1,13 @@
 module WarnNoncanonical where
 
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Control.Applicative (Applicative(liftA2, pure, (*>)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Prelude (Num((+)), undefined)
+
 import qualified Data.Semigroup as Semi
 
 -- -fwarn-noncanonical-monoid-instances

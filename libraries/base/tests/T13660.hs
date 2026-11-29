@@ -2,6 +2,8 @@
 -- the file path contains a NUL octet.
 module Main where
 
+import System.IO (IO, print, writeFile)
+
 import System.IO.Error
 
 main :: IO ()

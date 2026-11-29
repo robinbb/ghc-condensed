@@ -1,6 +1,8 @@
 
 module T7696 where
 
+import Prelude (undefined)
+
 import Data.Kind (Type)
 
 f1 :: (m a, t m)

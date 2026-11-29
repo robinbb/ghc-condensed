@@ -2,6 +2,12 @@
 
 module Main where
 
+import Data.List (null)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (flip, ($))
+import Text.Show (Show)
+import System.IO (print)
+
 type family Elem c
 
 class Col c where

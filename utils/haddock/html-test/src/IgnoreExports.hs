@@ -2,6 +2,8 @@
 {-# OPTIONS_HADDOCK ignore-exports #-}
 module IgnoreExports (Foo, foo) where
 
+import Prelude
+
 -- | documentation for Foo
 data Foo = Bar -- ^ Documentation for Bar
 

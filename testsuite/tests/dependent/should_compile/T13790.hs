@@ -3,6 +3,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T13790 where
 
+import Prelude (error, type (~))
+
 import Data.Kind
 
 data family Sing (a :: k)

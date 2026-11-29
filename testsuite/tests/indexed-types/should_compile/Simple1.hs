@@ -2,6 +2,9 @@
 
 module ShouldCompile where
 
+import Data.Char (Char)
+import Data.Int (Int)
+
 import Data.Kind (Type)
 
 class C a where

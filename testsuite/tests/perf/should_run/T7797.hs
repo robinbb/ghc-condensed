@@ -1,6 +1,11 @@
 {-# LANGUAGE ExistentialQuantification #-}
 module Main where
 
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Num((-)))
+
 import T7797a 
 
 data Box = forall a. (Size a) => Box a a 

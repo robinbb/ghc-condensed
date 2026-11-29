@@ -2,6 +2,9 @@
 {-# LANGUAGE StandaloneDeriving #-}
 module T12583 where
 
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+
 import Data.Ix
 
 data Foo a where

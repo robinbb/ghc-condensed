@@ -11,6 +11,8 @@
 --     * Foreign import declarations
 module Example where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Numeric.Natural (Natural)
 import Foreign.Ptr (Ptr)
 import Foreign.C.Types (CChar, CSize (CSize))

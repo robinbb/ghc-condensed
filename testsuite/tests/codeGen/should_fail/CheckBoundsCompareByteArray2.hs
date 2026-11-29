@@ -3,6 +3,8 @@
 
 module Main where
 
+import Data.Function (($))
+
 import GHC.Exts
 import GHC.IO
 

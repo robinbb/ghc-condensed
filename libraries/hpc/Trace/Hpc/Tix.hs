@@ -9,6 +9,18 @@ module Trace.Hpc.Tix(Tix(..), TixModule(..),
                      tixModuleName, tixModuleHash, tixModuleTixs,
                      readTix, writeTix, getTixFileName) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read, read)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+import Prelude (Integer)
+
 import Control.DeepSeq (NFData)
 import GHC.Generics (Generic)
 import System.FilePath (replaceExtension)

@@ -1,5 +1,9 @@
 module Bug where
 
+import Data.List ((++))
+import Data.Int (Int)
+import Prelude (error, seq)
+
 f1 :: forall a. [a] -> [a]
 f1 (x:xs) = xs ++ [ x :: a ]   -- OK
 

@@ -8,6 +8,10 @@
 
 module Main where
 
+import Control.Monad (Monad(return))
+import System.IO (IO, print)
+import Prelude (Num((+)))
+
 import GHC.Exts
 import GHC.IO (IO(..))
 import T27633c_obj

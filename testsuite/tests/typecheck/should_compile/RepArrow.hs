@@ -1,6 +1,8 @@
 
 module RepArrow where
 
+import Data.Int (Int)
+
 import Data.Ord ( Down )  -- convenient "Id" newtype, without its constructor
 import Data.Coerce
 

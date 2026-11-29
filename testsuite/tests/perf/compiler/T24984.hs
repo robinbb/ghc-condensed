@@ -6,6 +6,13 @@
 {-# LANGUAGE ImpredicativeTypes #-}  -- ImpredicativeTypes is vital to trigger the perf problem
 module Standalone where
 
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Data.Eq (Eq)
+import Data.String (String)
+import Text.Show (Show, ShowS, showString)
+import Prelude (type (~))
+
 import Data.Proxy
 import Data.String ( IsString, fromString )
 import Data.Kind  ( Type )

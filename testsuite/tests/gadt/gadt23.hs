@@ -2,6 +2,10 @@
 
 module Main where
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+
 import Gadt23_AST
 
 data Foo = Foo { bar :: Int }

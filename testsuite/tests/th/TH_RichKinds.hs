@@ -3,6 +3,9 @@
 
 module TH_RichKinds where
 
+import Data.Bool (Bool)
+import Control.Monad (Monad(return), sequence)
+
 import Data.Kind (Type, Constraint)
 import Language.Haskell.TH hiding (Type)
 

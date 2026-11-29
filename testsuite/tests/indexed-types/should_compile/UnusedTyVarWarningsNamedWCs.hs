@@ -4,6 +4,9 @@
 
 module UnusedTyVarWarningsNamedWCs where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 type family C a b where
   C a b = a                 -- should warn
 

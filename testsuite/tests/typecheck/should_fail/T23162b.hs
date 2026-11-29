@@ -6,6 +6,9 @@
 
 module T23162b where
 
+import Data.Bool (Bool(True))
+import Data.Int (Int)
+
 import Data.Kind  ( Type )
 import Data.Proxy
 

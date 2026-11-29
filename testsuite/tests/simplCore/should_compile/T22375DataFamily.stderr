@@ -4,7 +4,8 @@ Result size of Tidy Core
   = {terms: 96, types: 55, coercions: 5, joins: 0/0}
 
 -- RHS size: {terms: 14, types: 11, coercions: 2, joins: 0/0}
-T22375DataFamily.$fEqX_$c== :: X () -> X () -> Bool
+T22375DataFamily.$fEqX_$c==
+  :: X () -> X () -> GHC.Internal.Types.Bool
 [GblId[InstMethId(T22375DataFamily.$fEqX)],
  Arity=2,
  Str=<SL><SL>,
@@ -29,13 +30,14 @@ T22375DataFamily.$fEqX_$c==
                       :: X () ~R# T22375DataFamily.R:XUnit))
       of b#
       { __DEFAULT ->
-      GHC.Internal.Prim.tagToEnum# @Bool (GHC.Internal.Prim.==# a# b#)
+      GHC.Internal.Prim.tagToEnum#
+        @GHC.Internal.Types.Bool (GHC.Internal.Prim.==# a# b#)
       }
       }
 
 -- RHS size: {terms: 18, types: 11, coercions: 2, joins: 0/0}
 T22375DataFamily.$fEqX_$c/= [InlPrag=INLINE (sat-args=2)]
-  :: X () -> X () -> Bool
+  :: X () -> X () -> GHC.Internal.Types.Bool
 [GblId[InstMethId(T22375DataFamily.$fEqX)],
  Arity=2,
  Str=<SL><SL>,

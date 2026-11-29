@@ -1,4 +1,4 @@
-tcfail225.hs:8:19: error: [GHC-25897]
+tcfail225.hs:10:19: error: [GHC-25897]
     • Couldn't match kind ‘k’ with ‘Type’
       Expected kind ‘k -> Type’, but ‘Maybe’ has kind ‘Type -> Type’
     • In the first argument of ‘T’, namely ‘Maybe’

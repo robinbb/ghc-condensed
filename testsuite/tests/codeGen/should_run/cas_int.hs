@@ -9,6 +9,9 @@
 
 module Main ( main ) where
 
+import Data.Function (($))
+import System.IO (print, putStrLn)
+
 import Data.Bits
 import GHC.Int
 import GHC.Exts

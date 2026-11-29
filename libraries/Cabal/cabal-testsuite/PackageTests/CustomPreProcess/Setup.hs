@@ -10,6 +10,7 @@
 #define MIN_VERSION_Cabal(x,y,z) 1
 #endif
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Distribution.PackageDescription
 import Distribution.Simple
 import Distribution.Simple.LocalBuildInfo

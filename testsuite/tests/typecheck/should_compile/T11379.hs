@@ -4,6 +4,11 @@
 
 module XMonad.Layout.MultiToggle where
 
+import Data.Function (id, ($))
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (undefined)
+
 import Data.Typeable
 
 -- This appears to be the culprit

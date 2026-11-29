@@ -4,6 +4,10 @@
 
 module TcRun025_B where
 
+        import Data.Maybe (Maybe(Nothing))
+        import Data.Ord (Ord)
+        import Data.String (String)
+
         import Data.List( sort )
 
         -- This class has no tyvars in its class op context

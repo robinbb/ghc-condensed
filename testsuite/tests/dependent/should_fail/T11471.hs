@@ -2,6 +2,8 @@
 
 module T11471 where
 
+import Prelude (undefined)
+
 import GHC.Exts
 import Data.Proxy
 import Data.Kind

@@ -7,6 +7,8 @@
 
 module ShouldCompile where
 
+import Prelude (Integral, error)
+
 newtype M s a = M a
 
 class Modular s a | s -> a

@@ -3,6 +3,10 @@
 
 module T22065 where
 
+import Data.List (length)
+import Data.Int (Int)
+import Data.Monoid (Monoid(mempty))
+
 data Foo where
   Apply :: (x -> Int) -> x -> Foo
 

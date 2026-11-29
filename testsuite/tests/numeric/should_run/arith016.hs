@@ -2,6 +2,14 @@
 
 module Main where
 
+import Data.List (repeat, take, unlines, (++))
+import Data.Bool (Bool)
+import Data.String (String)
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+import Prelude (Float)
+
 import GHC.Exts ( Float(F#),
                    eqFloat#, neFloat#, ltFloat#,
                    leFloat#, gtFloat#, geFloat#,

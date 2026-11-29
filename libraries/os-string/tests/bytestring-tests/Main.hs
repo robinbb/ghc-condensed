@@ -2,6 +2,8 @@
 
 module Main (main) where
 
+import System.IO (IO)
+
 import qualified Properties.OsString as PropOs
 import qualified Properties.PosixString as PropPos
 import qualified Properties.WindowsString as PropWin

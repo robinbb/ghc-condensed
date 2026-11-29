@@ -1,6 +1,11 @@
 -- Form.hs
 module T10421a_Form where
 
+import Data.List ((++))
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Data.String (String)
+
 import Control.Applicative
 
 data FormResult a = FormMissing

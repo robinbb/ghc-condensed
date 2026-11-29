@@ -2,6 +2,10 @@
 
 module T27261 (foo) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Int (Int)
+import Data.String (String)
+
 import T27261_aux (myError)
 
 foo :: [String] -> (() -> Int) -> Int

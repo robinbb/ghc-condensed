@@ -14,6 +14,7 @@
 -- This is a golden value test that reports the produced error message.
 -- Needs to be checked manually whether it meets expectations.
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 
 main = cabalTest $ do

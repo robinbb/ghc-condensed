@@ -8,6 +8,9 @@
 
 module ShouldCompile( h ) where
 
+import Data.List ((++))
+import Data.Bool (Bool(False, True))
+
 data T a = forall b. T b [a] | T2
 
 f :: a -> T a -> [a]

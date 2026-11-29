@@ -2,6 +2,18 @@
 {-# LANGUAGE RecordWildCards #-}
 module Test.Cabal.DecodeShowBuildInfo where
 
+import Data.List (and, drop, filter, null, zipWith, (++))
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool, not)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (readFile)
+import Prelude (error)
+
 import           Test.Cabal.Prelude
 import           Test.Cabal.Plan
 import           Distribution.Compat.Stack

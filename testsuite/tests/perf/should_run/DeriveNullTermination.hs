@@ -2,6 +2,12 @@
 
 module Main where
 
+import Data.List (null)
+import Data.Function (($))
+import Data.Foldable (Foldable)
+import Data.Int (Int)
+import System.IO (IO, print)
+
 -- Trying to check if this is null from left to right or right to left
 -- will produce an infinite loop.
 data Ouch a = Ouch (Ouch a) a (Ouch a) deriving Foldable

@@ -3,6 +3,26 @@
 
 module Main where
 
+import Data.List (elem, head, iterate, length, map, repeat, scanl, span,
+                  splitAt, sum, tail, take, (++))
+import Data.Bool (otherwise, (&&))
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, max, min, (<), (<=), (>), (>=)))
+import Data.Enum (Enum(fromEnum, toEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read(readsPrec), ReadS, read)
+import Text.Show (Show(show, showsPrec), showParen, showString)
+import System.IO (print)
+import Prelude (Floating(acos, acosh, asin, asinh, atan, atanh, cos, cosh,
+                  exp, log, logBase, pi, sin, sinh, sqrt, tanh),
+                Fractional(fromRational, recip, (/)), Integer,
+                Integral(div, mod, toInteger),
+                Num(abs, fromInteger, negate, signum, (*), (+), (-)),
+                Real(toRational), RealFrac(ceiling, floor, properFraction),
+                error, even, fromIntegral, until, (^^), (^))
+
 import Data.Ratio
 import Data.Char
 import System.Environment

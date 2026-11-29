@@ -2,6 +2,9 @@
 
 module ContextStack2 where
 
+import Data.Int (Int)
+import Prelude (undefined, type (~))
+
 import Data.Kind (Type)
 
 type family TF a :: Type

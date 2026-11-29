@@ -1,6 +1,8 @@
 {-# LANGUAGE NamedWildCards #-}
 module TidyClash2 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 {-
 The bug that TidyClash2 tries to tickle is the following: when GHC generalises
 over wild cards it uses t, t1, t2, ... as type variables. When the user already

@@ -3,6 +3,13 @@
 
 module T21909 where
 
+import Data.Functor ((<$>))
+import Control.Monad (Monad)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Num((+)))
+
 import Data.Kind
 
 class (Monad m, MyMonad (Inner m)) => MyMonad m where

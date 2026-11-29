@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Foreign.C.String
 
 foreign import ccall "_strdup" strdup :: CString -> IO CString

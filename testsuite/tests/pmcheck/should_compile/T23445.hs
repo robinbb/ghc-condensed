@@ -2,6 +2,8 @@
 
 module T23445 where
 
+import Data.Int (Int)
+
 data GADT a where
   IsUnit :: GADT ()
 

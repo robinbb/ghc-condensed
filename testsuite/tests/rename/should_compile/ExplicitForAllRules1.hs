@@ -3,6 +3,11 @@
 
 module ExplicitForAllRules1 where
 
+import Data.List (map)
+import Data.Bool (Bool)
+import Data.Int (Int)
+import Prelude (undefined)
+
 import Data.Proxy
 import Data.Kind
 

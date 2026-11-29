@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 module D where
 
 import A

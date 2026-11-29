@@ -2,6 +2,9 @@
 {-# OPTIONS_GHC -fno-opt-coercion #-}
 module T27936 where
 
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 data G a where
   MkG :: G Int
 

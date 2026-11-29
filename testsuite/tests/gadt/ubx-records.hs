@@ -5,6 +5,11 @@
 
 module Main where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Num((+)), undefined)
+
 data T a where
   T1 :: { w :: !(Int, Int), x :: a, y :: b } -> T (a,b)
   T2 :: { w :: !(Int, Int), x :: a } -> T (a,b)

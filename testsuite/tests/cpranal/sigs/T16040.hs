@@ -2,6 +2,10 @@
 
 module T16040 where
 
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Prelude (Num((-)), ($!))
+
 -- A type to take the place of state
 data X a = X { runX :: !a }
 

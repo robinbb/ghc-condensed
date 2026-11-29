@@ -1,4 +1,4 @@
-T15316A.hs:15:23: error: [GHC-40404]
+T15316A.hs:17:23: error: [GHC-40404]
     • Reduction stack overflow; size = 201
       When simplifying the following constraint: Class a
     • In the third argument of ‘subsume’, namely ‘method’

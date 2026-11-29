@@ -2,6 +2,8 @@
 
 module T23467 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data ConData = ConData { _pars :: Int }
 data Decl = ConDecl ConData
 

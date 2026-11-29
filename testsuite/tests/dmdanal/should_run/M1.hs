@@ -1,5 +1,10 @@
 -- Short module name is essential, or else f doesn't inline
 module M1 where
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Enum (Enum(succ))
+import Data.Int (Int)
+import Prelude (Float, Num((*), (+)), seq)
 {-# INLINABLE [2] f #-}
 f :: Int -> Int -> Float
 f !dummy x = if   times dummy 0 x == 1

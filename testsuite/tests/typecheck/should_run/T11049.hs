@@ -1,4 +1,10 @@
 {-# LANGUAGE ImplicitParams #-}
+import Data.List (map)
+import Data.Tuple (snd)
+import Data.Function ((.))
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (error)
 import GHC.Stack
 
 foo :: (?callStack :: CallStack) => [Int]

@@ -4,6 +4,10 @@
 
 module Foo where
 
+import Data.List (length)
+import Data.Int (Int)
+import Prelude (error)
+
 type family F a
 
 class C b where {}

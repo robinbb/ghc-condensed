@@ -3,6 +3,8 @@
 
 module RAE_T32b where
 
+import Control.Monad (Monad(return))
+
 import Data.Kind
 
 data family Sing (k :: Type) :: k -> Type

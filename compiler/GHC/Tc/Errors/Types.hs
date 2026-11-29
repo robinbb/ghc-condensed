@@ -3897,19 +3897,6 @@ data TcRnMessage where
   TcRnNonCanonicalDefinition :: !NonCanonicalDefinition -- ^ Specifics
                              -> !(LHsSigType GhcRn) -- ^ The instance type
                              -> TcRnMessage
-  {-| TcRnImplicitImportOfPrelude is a warning, controlled by @Wimplicit-prelude@,
-      that is triggered upon an implicit import of the @Prelude@ module.
-
-      Example:
-
-        {-# OPTIONS_GHC -fwarn-implicit-prelude #-}
-        module M where {}
-
-      Test case: rn055
-
-  -}
-  TcRnImplicitImportOfPrelude :: TcRnMessage
-
   {-| TcRnMissingMain is an error that occurs when a Main module does
       not define a main function (named @main@ by default, but overridable
       with the @main-is@ command line flag).

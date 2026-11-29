@@ -2356,7 +2356,6 @@ wWarningFlagsDeps = [minBound..maxBound] >>= \x -> case x of
   Opt_WarnHiShadows
     -> depWarnSpec x "it is not used, and was never implemented"
   Opt_WarnInaccessibleCode -> warnSpec x
-  Opt_WarnImplicitPrelude -> warnSpec x
   Opt_WarnImplicitKindVars -> depWarnSpec x "it is now an error"
   Opt_WarnIncompletePatterns -> warnSpec x
   Opt_WarnIncompletePatternsRecUpd -> warnSpec x
@@ -2732,8 +2731,6 @@ fLangFlagsDeps = [
     (deprecatedForExtension "ForeignFunctionInterface"),
   depFlagSpec' "ffi"                            LangExt.ForeignFunctionInterface
     (deprecatedForExtension "ForeignFunctionInterface"),
-  depFlagSpec' "implicit-prelude"               LangExt.ImplicitPrelude
-    (deprecatedForExtension "ImplicitPrelude"),
   depFlagSpec' "bang-patterns"                  LangExt.BangPatterns
     (deprecatedForExtension "BangPatterns"),
   depFlagSpec' "extended-default-rules"         LangExt.ExtendedDefaultRules

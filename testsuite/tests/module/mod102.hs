@@ -1,6 +1,8 @@
 -- !!! Fixed bug: Re-exporting a subset of a class' methods
 module Mod102 where
 
+import Data.Bool (Bool(False))
+
 import Mod102_AuxB
 
 -- methB is not imported by Mod102_AuxB, hence not exported either.

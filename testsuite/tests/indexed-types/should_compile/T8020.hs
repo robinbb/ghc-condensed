@@ -2,6 +2,10 @@
 
 module T8020 where
 
+import Data.Maybe (Maybe)
+import Data.Bool (Bool, not)
+import Data.Int (Int)
+
 type family F a b where
   F (Maybe a) [a] = Int
   F b c           = Bool

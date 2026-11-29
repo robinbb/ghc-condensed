@@ -6,6 +6,13 @@ module Step
   , parseStep
   ) where
 
+import Data.Maybe (Maybe)
+import Data.Eq (Eq)
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Enum (Enum)
+import Data.String (String)
+import Text.Show (Show)
+
 import Data.Map.Strict (Map)
 import qualified Data.Map.Strict as Map
 

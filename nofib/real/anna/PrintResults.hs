@@ -5,6 +5,15 @@
 -- ==========================================================--
 
 module PrintResults where
+import Data.List (concat, elem, head, length, map, maximum, minimum,
+                  reverse, sum, zip, (++))
+import Data.Bool (Bool, otherwise, (||))
+import Data.Char (Char)
+import Data.Function ((.))
+import Data.Enum (Enum(toEnum))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Num((+), (-)))
 import BaseDefs
 import Utils
 import MyUtils

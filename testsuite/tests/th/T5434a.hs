@@ -2,6 +2,9 @@
 
 module T5434a where
 
+import Data.Char (Char)
+import Data.Enum (Enum(succ))
+
 import Language.Haskell.TH
 
 genShadow1 :: Q [Dec]

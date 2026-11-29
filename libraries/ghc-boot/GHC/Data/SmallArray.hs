@@ -1,7 +1,6 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE BlockArguments #-}
-{-# LANGUAGE ImplicitPrelude #-}
 {-# OPTIONS_GHC -Wno-name-shadowing #-}
 
 -- | Small-array
@@ -33,6 +32,7 @@ module GHC.Data.SmallArray
   )
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import GHC.Exts
 import GHC.IO
 import GHC.ST

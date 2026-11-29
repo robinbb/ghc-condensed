@@ -3,6 +3,10 @@
 
 module T10627 where
 
+import Data.Function ((.))
+import Data.Int (Int)
+import Prelude (error, fromIntegral)
+
 import Data.Word
 
 class C a where

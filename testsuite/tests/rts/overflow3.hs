@@ -1,6 +1,12 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 module Main where
 
+import Data.Function (($))
+import Data.Bounded (Bounded(maxBound))
+import System.IO (IO)
+import Prelude (Integral(div), Num(fromInteger, (+)), fromIntegral,
+                undefined)
+
 import Foreign
 
 -- Test allocate(), the easy way.

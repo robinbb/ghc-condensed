@@ -3,6 +3,8 @@
 -- See also: saks007.hs
 module SAKS_007_fail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.TypeLits (Nat)
 import Data.Kind (Type, Constraint)
 

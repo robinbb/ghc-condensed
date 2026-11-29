@@ -13,6 +13,14 @@
 {-# LANGUAGE BangPatterns #-}
 {-# OPTIONS_GHC -fexcess-precision #-}
 
+import Data.List (foldr, head, iterate, take)
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import System.IO (IO, readIO)
+import Prelude (Double, Floating(pi, sqrt, (**)), Fractional((/)),
+                Num((*), (+), (-)))
 import Foreign (Ptr, Storable(..), plusPtr, mallocBytes)
 import Foreign.Storable
 import Foreign.Marshal.Alloc

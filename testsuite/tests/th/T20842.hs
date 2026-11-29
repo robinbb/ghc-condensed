@@ -1,6 +1,10 @@
 {-# LANGUAGE TemplateHaskell, GADTs #-}
 module Main where
 
+import Data.Bool (Bool)
+import Data.Function (($))
+import System.IO (IO, putStrLn)
+
 import Language.Haskell.TH
 
 main :: IO ()

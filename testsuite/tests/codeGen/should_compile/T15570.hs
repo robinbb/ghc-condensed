@@ -1,4 +1,6 @@
 {-# LANGUAGE MagicHash #-}
+import Data.Function (($))
+import System.IO (IO, print)
 import GHC.Exts
 
 main :: IO ()

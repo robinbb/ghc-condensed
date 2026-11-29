@@ -1,5 +1,12 @@
 module Tree where
 
+import Data.List (map)
+import Data.Bool (otherwise)
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Text.Show (Show)
+import Prelude (Num((-)), error)
+
 data Tree a = Branch a [Tree a] deriving Show{-was:Text-}
 
 repTree :: (a->[a]) -> (a->[a])-> a -> (Tree a)

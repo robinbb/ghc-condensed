@@ -3,6 +3,9 @@
 {-# LANGUAGE TypeFamilies #-}
 module T5939 where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 import GHC.Generics
 
 data T a = T a

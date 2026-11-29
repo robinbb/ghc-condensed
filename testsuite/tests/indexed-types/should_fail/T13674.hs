@@ -6,6 +6,9 @@
 
 module T13674 where
 
+import Data.Function (($))
+import Prelude (Integer, Integral(mod), Num((*), (-)), lcm, type (~))
+
 import Data.Proxy
 import Data.Kind (Constraint, Type)
 import GHC.TypeLits

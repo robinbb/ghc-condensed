@@ -1,3 +1,9 @@
+import Data.List (length)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import System.IO (IO, putStrLn)
+import Prelude (seq)
 import Control.Exception
 force :: [a] -> [a]
 force [] = []

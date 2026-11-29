@@ -16,7 +16,7 @@
         :set -XExistentialQuantification
         :set -XGADTs
 
-ghci057.hs:4:3: error: [GHC-25709]
+ghci057.hs:5:3: error: [GHC-25709]
     • Data constructor ‘C’ has existential type variables, a context, or a specialised result type
         C :: T Int
     • In the definition of data constructor ‘C’
@@ -27,7 +27,7 @@ ghci057.hs:4:3: error: [GHC-25709]
         :set -XExistentialQuantification
         :set -XGADTs
 
-ghci057.hs:4:3: error: [GHC-25709]
+ghci057.hs:5:3: error: [GHC-25709]
     • Data constructor ‘C’ has existential type variables, a context, or a specialised result type
         C :: T Int
     • In the definition of data constructor ‘C’

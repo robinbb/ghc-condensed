@@ -5,6 +5,10 @@
 
 module Main where
 
+import Control.Monad (Monad(return))
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+
 main = putStrLn (show theList)
 theList = do x <- [1..3]
              y <- [1..3]

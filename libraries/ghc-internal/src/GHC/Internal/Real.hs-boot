@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 
 {-# OPTIONS_GHC -fdefines-known-key-names #-}
    -- Defines Real etc

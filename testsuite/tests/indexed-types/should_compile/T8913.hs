@@ -3,6 +3,8 @@
 
 module T8913 where
 
+import Data.Int (Int)
+
 import Data.Kind (Type)
 
 class GCat f where

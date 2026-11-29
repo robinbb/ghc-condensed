@@ -1,6 +1,5 @@
 {-# LANGUAGE TypeFamilies #-}
 
-{-# LANGUAGE NoImplicitPrelude #-}
 
 module T24084_A (Foo (..)) where
 

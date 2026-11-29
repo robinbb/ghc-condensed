@@ -1,4 +1,4 @@
-CustomTypeErrors02.hs:17:1: error: [GHC-47403]
+CustomTypeErrors02.hs:19:1: error: [GHC-47403]
     • The type 'a -> a' cannot be represented as an integer.
     • When checking the inferred type
         err :: forall {a}. Num (TypeError ...) => (TypeError ...)

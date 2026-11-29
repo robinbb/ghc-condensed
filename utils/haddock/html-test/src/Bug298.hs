@@ -6,6 +6,8 @@
 module Bug298 where
 
 
+import Prelude
+
 (<^>) :: (a -> a) -> a -> a
 x <^> y = x y
 

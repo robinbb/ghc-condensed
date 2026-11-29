@@ -1,3 +1,7 @@
+import Data.List (sum)
+import Data.Function (($))
+import System.IO (putStrLn)
+import Prelude (seq)
 import Control.Concurrent
 import Control.Exception
 import GHC.Conc

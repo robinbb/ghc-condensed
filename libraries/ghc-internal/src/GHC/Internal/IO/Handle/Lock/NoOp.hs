@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 
 module GHC.Internal.IO.Handle.Lock.NoOp where
 

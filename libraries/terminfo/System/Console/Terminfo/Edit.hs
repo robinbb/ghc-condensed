@@ -8,6 +8,9 @@
 -- Portability : portable (FFI)
 module System.Console.Terminfo.Edit where
 
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+
 import System.Console.Terminfo.Base
 
 -- | Clear the screen, and move the cursor to the upper left.

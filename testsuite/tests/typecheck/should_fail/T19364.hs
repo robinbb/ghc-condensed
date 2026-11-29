@@ -1,5 +1,8 @@
 module T19364 where
 
+import Data.Bool (Bool)
+import Data.String (String)
+
 type Foo = Bool
 type Bar = String
 

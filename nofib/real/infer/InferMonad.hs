@@ -2,6 +2,14 @@ module InferMonad     (Infer, returnI, eachI, thenI, guardI, useI, getSubI,
                        substituteI, unifyI, freshI, freshesI)
                       where
 
+import Data.List ((++))
+import Data.Maybe (Maybe)
+import Data.Bool (Bool)
+import Data.Function ((.))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Num((+), (-)))
+
 import MaybeM         (Maybe, returnM, eachM, thenM, failM, guardM, theM, existsM, useM)
 import StateX         (StateX, returnSX, eachSX, thenSX, toSX, putSX, getSX, useSX)
 import Type           (TVarId, TConId, MonoType (TVar, TCon), freeTVarMono)

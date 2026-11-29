@@ -25,6 +25,7 @@ MODULE=G
 
 cat > $MODULE.hs <<END
 module $MODULE where
+import Prelude
 
 data T = A | B
 

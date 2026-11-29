@@ -13,10 +13,12 @@ import Prelude ()
 import (generated) Prelude -- implicit
 x :: (a -> b) -> [a] -> [b]
 :module +*Foo -- added automatically
+import (generated) Prelude -- implicit
 :m -Foo
 import (generated) Prelude -- implicit
 :m +*Foo
 :module +*Foo
+import (generated) Prelude -- implicit
 x :: (a -> b) -> [a] -> [b]
 :module +*Foo
 import Prelude

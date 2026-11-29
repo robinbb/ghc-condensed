@@ -1,5 +1,7 @@
 module T21763a where
 
+import Data.Bool (Bool(True), not)
+
 {-# NOINLINE g_imp #-}
 g_imp !x = not x
 

@@ -69,8 +69,6 @@ Flag need-atomic
 
 Library
     default-language: Haskell2010
-    default-extensions:
-        NoImplicitPrelude
     other-extensions:
         BangPatterns
         CApiFFI

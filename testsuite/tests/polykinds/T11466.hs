@@ -2,6 +2,8 @@
 
 module T11466 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- This should be ok
 type Bla = ?x::Int
 

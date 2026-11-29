@@ -22,8 +22,8 @@
      []
      (Just
       ((,)
-       { T20846.hs:5:1 }
-       { T20846.hs:4:10-18 })))
+       { T20846.hs:7:1 }
+       { T20846.hs:6:10-18 })))
     (EpaCommentsBalanced
      []
      []))
@@ -40,10 +40,74 @@
       []))
     {HsModuleName: T20846}))
   (Nothing)
-  []
   [(L
     (EpAnn
-     (EpaSpan { T20846.hs:3:1-11 })
+     (EpaSpan { T20846.hs:3:1-26 })
+     []
+     (EpaComments
+      []))
+    (ImportDecl
+     (XImportDeclPass
+      (EpAnnImportDecl
+       (EpTok
+        (EpaSpan { T20846.hs:3:1-6 }))
+       (Nothing)
+       (Nothing)
+       (Nothing)
+       (Nothing)
+       (Nothing)
+       ((,,,)
+        (EpTok
+         (EpaSpan { <no location info> }))
+        (EpTok (EpaSpan { T20846.hs:3:16 }))
+        (EpTok (EpaSpan { T20846.hs:3:26 }))
+        []))
+      (NoSourceText)
+      (UserWrittenImport))
+     (L
+      (EpAnn
+       (EpaSpan { T20846.hs:3:8-14 })
+       []
+       (EpaComments
+        []))
+      {HsModuleName: Prelude})
+     (NoRawPkgQual)
+     (NotBoot)
+     (False)
+     (NotQualified)
+     (Nothing)
+     (Just
+      ((,)
+       (Exactly)
+       [(L
+         (EpAnn
+          (EpaSpan { T20846.hs:3:17-25 })
+          []
+          (EpaComments
+           []))
+         (IEVar
+          (Nothing)
+          (L
+           (EpAnn
+            (EpaSpan { T20846.hs:3:17-25 })
+            []
+            (EpaComments
+             []))
+           (IEName
+            (NoExtField)
+            (L
+             (EpAnn
+              (EpaSpan { T20846.hs:3:17-25 })
+              (NameAnnTrailing
+               [])
+              (EpaComments
+               []))
+             (Unqual
+              {OccName: undefined}))))
+          (Nothing)))]))))]
+  [(L
+    (EpAnn
+     (EpaSpan { T20846.hs:5:1-11 })
      []
      (EpaComments
       []))
@@ -52,7 +116,7 @@
      (FixSig
       ((,)
        ((,)
-        (EpaSpan { T20846.hs:3:1-6 })
+        (EpaSpan { T20846.hs:5:1-6 })
         (Nothing))
        (NoSourceText))
       (FixitySig
@@ -61,7 +125,7 @@
         (NoExtField))
        [(L
          (EpAnn
-          (EpaSpan { T20846.hs:3:8-11 })
+          (EpaSpan { T20846.hs:5:8-11 })
           (NameAnnTrailing
            [])
           (EpaComments
@@ -73,7 +137,7 @@
         (InfixR))))))
   ,(L
     (EpAnn
-     (EpaSpan { T20846.hs:4:1-18 })
+     (EpaSpan { T20846.hs:6:1-18 })
      []
      (EpaComments
       []))
@@ -83,7 +147,7 @@
       (NoExtField)
       (L
        (EpAnn
-        (EpaSpan { T20846.hs:4:1-6 })
+        (EpaSpan { T20846.hs:6:1-6 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -99,13 +163,13 @@
          []))
        (L
         (EpAnn
-         (EpaSpan { T20846.hs:4:1-18 })
+         (EpaSpan { T20846.hs:6:1-18 })
          []
          (EpaComments
           []))
         [(L
           (EpAnn
-           (EpaSpan { T20846.hs:4:1-18 })
+           (EpaSpan { T20846.hs:6:1-18 })
            []
            (EpaComments
             []))
@@ -114,12 +178,12 @@
            (FunRhs
             (L
              (EpAnn
-              (EpaSpan { T20846.hs:4:1-6 })
+              (EpaSpan { T20846.hs:6:1-6 })
               (NameAnn
                (NameParens
-                (EpTok (EpaSpan { T20846.hs:4:1 }))
-                (EpTok (EpaSpan { T20846.hs:4:6 })))
-               (EpaSpan { T20846.hs:4:2-5 })
+                (EpTok (EpaSpan { T20846.hs:6:1 }))
+                (EpTok (EpaSpan { T20846.hs:6:6 })))
+               (EpaSpan { T20846.hs:6:2-5 })
                [])
               (EpaComments
                []))
@@ -145,24 +209,24 @@
             (:|
              (L
               (EpAnn
-               (EpaSpan { T20846.hs:4:8-18 })
+               (EpaSpan { T20846.hs:6:8-18 })
                (NoEpAnns)
                (EpaComments
                 []))
               (GRHS
                (EpAnn
-                (EpaSpan { T20846.hs:4:8-18 })
+                (EpaSpan { T20846.hs:6:8-18 })
                 (GrhsAnn
                  (Nothing)
                  (Left
                   (EpTok
-                   (EpaSpan { T20846.hs:4:8 }))))
+                   (EpaSpan { T20846.hs:6:8 }))))
                 (EpaComments
                  []))
                []
                (L
                 (EpAnn
-                 (EpaSpan { T20846.hs:4:10-18 })
+                 (EpaSpan { T20846.hs:6:10-18 })
                  []
                  (EpaComments
                   []))
@@ -170,7 +234,7 @@
                  (NoExtField)
                  (L
                   (EpAnn
-                   (EpaSpan { T20846.hs:4:10-18 })
+                   (EpaSpan { T20846.hs:6:10-18 })
                    (NameAnnTrailing
                     [])
                    (EpaComments

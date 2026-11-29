@@ -2,6 +2,8 @@
 
 module T12176 where
 
+import Data.Bool (Bool)
+
 import Data.Kind
 
 data Proxy :: forall k. k -> Type where

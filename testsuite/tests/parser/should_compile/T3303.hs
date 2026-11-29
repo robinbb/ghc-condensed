@@ -1,6 +1,8 @@
 
 module T3303 where
 
+import Data.Int (Int)
+
 import T3303A
 
 bar :: Int

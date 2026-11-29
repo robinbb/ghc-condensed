@@ -61,6 +61,18 @@
 -- e.g.
 -- blackscholes 100000 100 4
 
+import Data.List ((++))
+import Data.Bool (Bool(False, True), not)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Ord (Ord((<), (>)))
+import Data.Int (Int)
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+import Prelude (Float, Floating(exp, log, sqrt), Fractional((/)),
+                Integral(mod), Num((*), (+), (-)), error)
+import qualified Prelude (map)
 import Control.Monad hiding (join)
 --import Data.Array
 

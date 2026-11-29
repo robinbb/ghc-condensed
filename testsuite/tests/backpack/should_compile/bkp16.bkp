@@ -2,6 +2,7 @@
 unit p where
     dependency base
     signature Int where
+        import Prelude
         import GHC.Exts
         data Int = I# Int#
 unit q where

@@ -1,6 +1,8 @@
 {-# LANGUAGE Haskell2010 #-}
 module Bug865 where
 
+import Prelude
+
 -- | An emphasized link [yes /this/ is emphasized while this is
 -- @monospaced@](https://www.haskell.org/). And here is an image:
 --

@@ -1,6 +1,9 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T10796a where
 
+import Data.Char (Char)
+import Data.Int (Int)
+
 import Data.Ratio
 import Data.Set (Set, fromList)
 import Language.Haskell.TH.Syntax (liftData)

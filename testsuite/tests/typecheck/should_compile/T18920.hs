@@ -2,6 +2,9 @@
 {-# LANGUAGE GADTs #-}
 module T18920 where
 
+import Control.Monad (Monad)
+import Data.Int (Int)
+
 import Data.Kind
 
 class Monad solver => Solver solver where

@@ -3,6 +3,8 @@
 
 module T18170a where
 
+import Data.Function (id)
+
 import Language.Haskell.TH.Lib
 
 import T18170c

@@ -2,7 +2,6 @@
 {-# LANGUAGE UnliftedFFITypes #-}
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE EmptyCase #-}
 
 -- | Primitive panics.

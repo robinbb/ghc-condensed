@@ -4,6 +4,9 @@
 
 module T5246 where
 
+import Data.Int (Int)
+import Prelude (undefined)
+
 foo :: (?x :: Int) => a
 foo = undefined
 

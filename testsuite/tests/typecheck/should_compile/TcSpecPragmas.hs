@@ -3,6 +3,11 @@
 
 module SpecPragmas where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Int (Int)
+import Prelude (Double, Float, Fractional, Integer, Integral, Num((+)),
+                Real, fromIntegral, realToFrac)
+
 import Data.Proxy
   ( Proxy(..) )
 import Data.Type.Equality

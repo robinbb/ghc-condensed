@@ -5,6 +5,11 @@ module Text.HTML.TagSoup.Specification
     (dat, Out(..) )
 where
 
+import Data.List (elem)
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Eq (Eq)
+
 -- Code taken from the tagsoup library, which is BSD-3-licensed.
 
 import Data.Char (isAlpha, isAlphaNum, isDigit, toLower)

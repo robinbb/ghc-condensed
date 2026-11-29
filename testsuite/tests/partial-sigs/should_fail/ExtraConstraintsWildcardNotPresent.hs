@@ -2,6 +2,8 @@
 module ExtraConstraintsWildcardNotPresent where
 
 
+import Text.Show (Show(show))
+
 show' :: a -> _
 show' x = show x
 

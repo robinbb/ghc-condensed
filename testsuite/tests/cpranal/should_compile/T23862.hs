@@ -3,6 +3,8 @@
 
 module T23862 where
 
+import Data.Bool (Bool(False, True))
+
 data family Result (check :: Bool) a
 data instance Result True a = CheckedResult a
 newtype instance Result False a = UncheckedResult a

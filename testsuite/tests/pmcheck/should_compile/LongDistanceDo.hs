@@ -1,5 +1,8 @@
 module LongDistanceDo where
 
+import Control.Monad (Monad(return))
+import System.IO (IO)
+
 data D = T1 | T2
 
 foo1 :: IO D -> IO ()

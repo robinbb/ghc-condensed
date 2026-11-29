@@ -6,6 +6,11 @@
 
 module Main where
 
+import Data.Bool (Bool(False, True), not)
+import Data.Function (const)
+import System.IO (print)
+import Prelude (seq)
+
 {-# NOINLINE f #-}
 f x = not x
 

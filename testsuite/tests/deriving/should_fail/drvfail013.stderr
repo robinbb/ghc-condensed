@@ -1,4 +1,4 @@
-drvfail013.hs:4:70: error: [GHC-39999]
+drvfail013.hs:5:70: error: [GHC-39999]
     • No instance for ‘Eq (m (Maybe a))’
         arising from the 'deriving' clause of a data type declaration
       Possible fix:
@@ -6,7 +6,7 @@ drvfail013.hs:4:70: error: [GHC-39999]
           so you can specify the instance context yourself
     • When deriving the instance for (Eq (MaybeT m a))
 
-drvfail013.hs:6:70: error: [GHC-39999]
+drvfail013.hs:7:70: error: [GHC-39999]
     • No instance for ‘Eq (m (Maybe a))’
         arising from the first field of ‘MaybeT'’ (type ‘m (Maybe a)’)
       Possible fix:

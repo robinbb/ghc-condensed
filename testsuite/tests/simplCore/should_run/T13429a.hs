@@ -2,6 +2,14 @@
 {-# LANGUAGE UndecidableInstances #-}
 module T13429a where -- Originally FingerTree.hs from the ticket
 
+import Data.List ((++))
+import Data.Function (($))
+import Data.Foldable (Foldable(foldMap))
+import Data.String (String)
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Show (Show)
+import Prelude (error, seq)
+
 import Data.Semigroup (Semigroup(..))
 
 class (Monoid v) => Measured v a | a -> v where

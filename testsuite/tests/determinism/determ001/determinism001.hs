@@ -1,5 +1,10 @@
 module Main where
 
+import Data.List (map)
+import Data.Function ((.))
+import Control.Monad (mapM_)
+import System.IO (print)
+
 import GHC.Data.Graph.Directed
 
 main = mapM_ print

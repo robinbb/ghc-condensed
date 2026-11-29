@@ -3,6 +3,14 @@
 
 module T8953 where
 
+import Data.Maybe (Maybe)
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return), mapM)
+import Data.Int (Int)
+import Prelude (Double, undefined)
+
 import Data.Proxy
 import Language.Haskell.TH hiding (Type)
 import Data.Kind (Type)

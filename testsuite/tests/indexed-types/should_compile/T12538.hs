@@ -6,6 +6,12 @@
 
 module T12538 where
 
+import Data.Function (id, (.))
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (type (~))
+
 data Tagged t a = Tagged a
 
 type family Tag a where

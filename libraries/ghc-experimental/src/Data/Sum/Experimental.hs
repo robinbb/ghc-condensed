@@ -1,5 +1,5 @@
 {-# LANGUAGE Safe #-}
-{-# LANGUAGE NoImplicitPrelude, MagicHash, UnboxedSums #-}
+{-# LANGUAGE MagicHash, UnboxedSums #-}
 {-# LANGUAGE TypeFamilyDependencies #-}
 
 {-

@@ -5,6 +5,14 @@
 
 module Main (main) where
 
+import Data.List (sum)
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Num((+), (-)))
+
 -- Calculate n `div` d `div` d by looping.
 
 {-# NOINLINE slowDivDiv #-}

@@ -1,6 +1,8 @@
 
 module SpecPragmasFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 foo :: Num a => a -> a
 foo x = x + 1
 

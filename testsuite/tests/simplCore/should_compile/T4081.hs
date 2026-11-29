@@ -3,6 +3,9 @@
 
 module T4081 (foo) where
 
+import Data.Int (Int)
+import Prelude (Num((+), (-)))
+
 data T a = T !a
 
 foo :: T Int -> Int -> Int

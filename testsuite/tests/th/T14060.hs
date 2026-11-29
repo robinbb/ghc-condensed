@@ -3,6 +3,13 @@
 {-# LANGUAGE TypeFamilyDependencies #-}
 module Main where
 
+import Data.Maybe (Maybe(Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Function ((.))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Int (Int)
+import System.IO (IO, putStrLn)
+
 import Data.Kind
 import Data.Proxy
 import Language.Haskell.TH hiding (Type)

@@ -9,6 +9,13 @@
 -- ==========================================================--
 
 module FrontierDATAFN2 where
+import Data.List (filter, head, length, map, tail, (++))
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False, True), not)
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (Num((-)))
 import BaseDefs
 import Utils
 import MyUtils

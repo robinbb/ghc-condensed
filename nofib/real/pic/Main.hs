@@ -3,6 +3,10 @@
 --      Los Alamos National Laboratory
 --      1990 August
 --
+import Data.List (takeWhile, (++))
+import Data.Function (($))
+import Data.Eq (Eq((/=)))
+import Text.Read (read)
 import	Pic
 import  PicType	-- added by partain
 import Control.Exception(evaluate)

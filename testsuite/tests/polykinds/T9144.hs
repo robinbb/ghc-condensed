@@ -2,6 +2,8 @@
 
 module T9144 where
 
+import Prelude (Integer, undefined, type (~))
+
 import Data.Kind (Type)
 import Data.Proxy
 import GHC.TypeLits

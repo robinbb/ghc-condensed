@@ -6,6 +6,11 @@
 
 module Main where
 
+import Data.Function (($))
+import Control.Monad (Monad((>>=)))
+import Data.Bounded (Bounded(maxBound))
+import System.IO (print)
+
 import GHC.Exts
 import GHC.Float
 import GHC.Int

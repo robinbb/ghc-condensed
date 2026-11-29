@@ -1,6 +1,11 @@
 
 module Main where
 
+import Data.Maybe (Maybe(Just))
+import Data.Function (($))
+import Control.Monad (Monad((>>=)))
+import System.IO (IO, print)
+
 import GHC
 import GHC.Utils.Monad
 

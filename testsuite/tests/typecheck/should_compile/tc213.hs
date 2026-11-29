@@ -4,6 +4,13 @@
 -- type signature in t1 and t2
 
 module Foo7 where
+import Data.List (filter, map)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True))
+import Data.Function (flip, (.))
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Prelude (Integral(div), Num((*), (+)), even)
 import Control.Monad
 import Control.Monad.ST
 import Data.Array.MArray

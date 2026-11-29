@@ -13,6 +13,17 @@
 
 module BenchCSV (benchCSV) where
 
+import Data.List (concat, concatMap, cycle, map, take, (++))
+import Data.Char (Char)
+import Data.Function (const, id, ($), (.))
+import Control.Monad (Monad(return))
+import Data.Foldable (Foldable(foldMap))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+
 --  **************************************************************************
 -- CamHac 2011: An introduction to Data.ByteString.Builder
 --  **************************************************************************

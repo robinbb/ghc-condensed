@@ -2,6 +2,11 @@
 {-# OPTIONS_GHC -Wno-orphans #-}
 module Data.TreeDiff.Instances.Cabal () where
 
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Text.Show (Show)
+
 import Data.TreeDiff
 
 import Data.TreeDiff.Instances.CabalLanguage ()

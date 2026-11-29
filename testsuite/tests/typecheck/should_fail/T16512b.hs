@@ -2,6 +2,8 @@
 
 module T16512b where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 type family G a = r | r -> a where
   G [a] = [G a]
 

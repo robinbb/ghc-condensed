@@ -21,6 +21,19 @@
 -- Portability :  portable
 module Haddock.Interface.AttachInstances (attachInstances, instHead) where
 
+import Data.List (any, concatMap, length, lookup, map, null, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Bool (Bool(True), not, (&&), (||))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return), mapM, mapM_, (=<<))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.Monoid (Monoid(mappend, mempty))
+import Prelude (Num((+)), error)
+
 import Control.Applicative ((<|>))
 import Control.Arrow hiding ((<+>))
 import Control.DeepSeq (force)

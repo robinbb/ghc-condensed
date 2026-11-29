@@ -1,5 +1,14 @@
 module GRIP where
 
+import Data.List (dropWhile, elem, span, tail)
+import Data.Bool (Bool(True), otherwise)
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(max, (<=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (Integral(div), Num((*), (+)))
+
 import PSlib
 import StdLib
 import Parse

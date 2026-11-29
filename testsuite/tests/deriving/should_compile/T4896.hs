@@ -2,6 +2,12 @@
 
 module T4896 where
 
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Text.Read (Read)
+import Text.Show (Show)
+
 import Data.Data
 import Data.Typeable
 

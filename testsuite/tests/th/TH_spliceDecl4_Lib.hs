@@ -6,6 +6,8 @@ module TH_spliceDecl4_Lib(
   IncrSelf(..)
 )
 where
+import Data.Bool (Bool(True))
+import Data.Int (Int)
 import Control.Monad
 import Data.Maybe
 import Language.Haskell.TH

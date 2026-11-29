@@ -1,5 +1,11 @@
 {-# LANGUAGE MagicHash, UnboxedTuples #-}
 
+import Data.List ((++))
+import Data.Bool (otherwise)
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Integer, Num((*), (+)), fromIntegral)
 import GHC.Exts
 import Data.Bits
 

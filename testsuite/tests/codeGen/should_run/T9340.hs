@@ -1,5 +1,13 @@
 {-# LANGUAGE MagicHash #-}
 
+import Data.List (concat, length, (++))
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>=)))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Num((+), (-)), fromIntegral)
 import Control.Monad
 import Data.Bits
 import GHC.Exts

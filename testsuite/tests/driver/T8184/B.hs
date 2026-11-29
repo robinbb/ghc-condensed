@@ -1,5 +1,7 @@
 module B where
 
+import Data.Int (Int)
+
 import A
 
 data Y = Y Int Int

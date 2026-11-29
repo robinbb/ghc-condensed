@@ -1,6 +1,8 @@
 
 module T25901_imp_hu where
 
+import Data.Int (Int)
+
 import Data.Proxy as T hiding (data ..)
 import Data.Proxy as D hiding (type ..)
 

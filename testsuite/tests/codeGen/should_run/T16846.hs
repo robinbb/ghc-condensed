@@ -2,6 +2,13 @@
 {-# LANGUAGE ExistentialQuantification  #-}
 module Main (main) where
 
+import Data.List (replicate)
+import Data.Function (($))
+import Control.Monad (Monad((>>=)), mapM)
+import Control.Applicative (Applicative(pure))
+import System.IO (IO)
+import Prelude (undefined)
+
 import Control.Concurrent.STM
 
 data Free f a = Pure a | Free (f (Free f a))

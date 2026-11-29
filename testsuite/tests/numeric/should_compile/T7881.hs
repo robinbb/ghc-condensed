@@ -1,6 +1,8 @@
 
 module T7881 where
 
+import Prelude (Num((+)))
+
 import Data.Int
 
 x1 :: [Int8]

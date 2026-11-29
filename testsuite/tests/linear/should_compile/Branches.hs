@@ -1,6 +1,8 @@
 {-# LANGUAGE LinearTypes #-}
 module GuardTup where
 
+import Data.Bool (otherwise)
+
 data Q = Q ()
 
 mkQ :: () -> Q

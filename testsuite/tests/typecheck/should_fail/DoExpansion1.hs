@@ -1,6 +1,9 @@
 module DoExpansion1 where
 
 
+import Control.Monad (Monad((>>)))
+import System.IO (IO, putStrLn)
+
 -- Ensure that >> expansions work okay
 
 qqqqq1 :: IO ()

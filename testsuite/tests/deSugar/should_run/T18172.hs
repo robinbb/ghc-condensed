@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T18172 where
 
+import Text.Show (Show)
+
 import Data.Word
 import GHC.Exts
 

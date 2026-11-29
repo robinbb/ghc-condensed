@@ -1,5 +1,5 @@
-T15539.hs:5:13: error: [GHC-88464]
+T15539.hs:10:13: error: [GHC-88464]
     Variable not in scope: baz
     Suggested fix:
-      Perhaps use one of these: ‘bam’ (line 16), ‘bar’ (line 14)
+      Perhaps use one of these: ‘bam’ (line 21), ‘bar’ (line 19)
 

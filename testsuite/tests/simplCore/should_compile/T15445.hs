@@ -1,5 +1,8 @@
 module T15445 where
 
+import Data.Int (Int)
+import System.IO (IO, print)
+
 import T15445a
 
 

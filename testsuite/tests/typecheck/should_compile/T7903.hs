@@ -2,6 +2,9 @@
 
 module T7903 where
 
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+
 import Data.Kind (Type)
 
 instance Eq (((->) a :: Type -> Type) b)

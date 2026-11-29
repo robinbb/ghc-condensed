@@ -1,6 +1,14 @@
 
 module T10176(buggy) where
 
+import Data.Bool (Bool(True))
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad((>>=)))
+import Control.Applicative (Applicative(pure, (*>), (<*>)))
+import System.IO (IO, print)
+import Prelude (error, undefined)
+
 {-# NOINLINE error2Args #-}
 error2Args :: () -> () -> a
 error2Args _ _ = error "here"

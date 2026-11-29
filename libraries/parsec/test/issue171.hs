@@ -1,6 +1,15 @@
 -- this should be fast
 module Main (main) where
 
+import Data.List (concat, replicate)
+import Data.Either (either)
+import Data.Function (const, ($))
+import Data.Ord (Ord((<)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Integral(div), Num((-)), seq)
+
 import Control.DeepSeq (NFData (..))
 import System.CPUTime (getCPUTime)
 import Text.Printf (printf)

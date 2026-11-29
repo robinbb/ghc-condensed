@@ -1,6 +1,10 @@
 {-# LANGUAGE QuasiQuotes #-}
 module Test where
 
+import Data.Function ((.))
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 import QQ
 
 f' = f . (+ 1)

@@ -2,6 +2,10 @@
 
 module T21286a( f ) where
 
+import Data.Bool (otherwise)
+import Data.Eq (Eq((==)))
+import Prelude (Num((+), (-)))
+
 f :: (Eq a, Num a) => a -> a
 f x = g 20 x + 1
 

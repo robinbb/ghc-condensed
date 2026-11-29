@@ -2,6 +2,12 @@
 
 module ManyQueue where
 
+import Data.List (cycle, (++))
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (Num((+), (-)))
+
 import Control.Concurrent
 import Control.Monad
 

@@ -22,6 +22,12 @@ module Language.Haskell.TH.Quote
   , dataToQa, dataToExpQ, dataToPatQ
   ) where
 
+import Data.List ((++))
+import Data.Function (($))
+import Control.Monad (MonadFail(fail))
+import Data.String (String)
+import System.IO (readFile)
+
 import GHC.Boot.TH.Monad
 import Language.Haskell.TH.Syntax (dataToQa, dataToExpQ, dataToPatQ)
 

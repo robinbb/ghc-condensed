@@ -1,5 +1,8 @@
 -- !!! testing hGetLine
 
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(True))
+import Control.Monad (Monad(return))
 import System.IO
 
 -- one version of 'cat'

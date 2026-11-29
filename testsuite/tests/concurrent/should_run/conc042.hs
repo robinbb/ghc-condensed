@@ -1,5 +1,9 @@
 module Main where
 
+import Data.List ((++))
+import Text.Show (Show(show))
+import System.IO (putStr)
+
 import GHC.Conc
 
 -- Create a new TVar and check that it contains the expected value

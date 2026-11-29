@@ -2,6 +2,8 @@
 
 module Proposal229e ((!), f) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+
 (!) :: Maybe a -> a -> (a, a)
 f :: a -> a
 

@@ -5,6 +5,8 @@
 
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data T a = MkT a a
 
 foo1 (MkT x @a y) = (x :: a)

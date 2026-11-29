@@ -1,6 +1,10 @@
 {-# LANGUAGE CPP #-}
 module T23378A where
 
+import Data.Bool (Bool)
+import Data.Eq (Eq((==)))
+import System.IO (IO)
+
 import Foreign.C.Types
 import System.IO.Unsafe
 

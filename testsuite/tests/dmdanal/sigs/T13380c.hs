@@ -1,5 +1,12 @@
 module Lib (f) where
 
+import Data.Bool (otherwise)
+import Control.Monad (Monad(return, (>>)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (seq)
+
 import Control.Exception
 
 -- | Just an arbitrary IO action without throwIO that isn't inlined.

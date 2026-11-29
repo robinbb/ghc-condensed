@@ -1,9 +1,12 @@
-
-T14546d.hs:3:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
+T14546d.hs:6:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
     • No explicit implementation for
-        ‘+’, ‘*’, ‘abs’, ‘signum’, and (either ‘negate’ or ‘-’)
+        ‘GHC.Internal.Num.+’, ‘GHC.Internal.Num.*’, ‘GHC.Internal.Num.abs’,
+        ‘GHC.Internal.Num.signum’, and (either ‘GHC.Internal.Num.negate’
+                                               or
+                                               ‘GHC.Internal.Num.-’)
     • In the instance declaration for ‘Num D’
 
-T14546d.hs:7:5: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+T14546d.hs:10:5: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
     Pattern match(es) are non-exhaustive
     In a case alternative: Patterns of type ‘D’ not matched: 3
+

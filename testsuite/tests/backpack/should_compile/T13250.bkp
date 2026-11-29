@@ -1,8 +1,10 @@
 unit p where
     signature A where
+        import Prelude
         newtype F a = F { mkF :: a }
 unit q where
     module A where
+        import Prelude
         newtype F a = F { mkF :: a }
 unit r where
     dependency p[A=q:A]

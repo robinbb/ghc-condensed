@@ -3,6 +3,10 @@
 
 module T9662 where
 
+import Data.Function (id)
+import Data.Int (Int)
+import Prelude (undefined, type (~))
+
 import Data.Kind (Type)
 
 data Exp a = Exp

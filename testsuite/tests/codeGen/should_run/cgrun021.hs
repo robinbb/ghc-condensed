@@ -30,6 +30,12 @@
 
 module Main where
 
+import Data.Bool (Bool(False, True))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import System.IO (IO, putStr)
+import Prelude (Num((-)), error)
+
 main = munch 100000 (inf 3)
 
 data Stream a

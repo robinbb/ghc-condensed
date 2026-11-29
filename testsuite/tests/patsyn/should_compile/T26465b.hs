@@ -2,6 +2,10 @@
 
 module T26465b where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Eq (Eq)
+import Data.Int (Int)
+
 -- Variant of T26465 which should be accepted
 
 f :: Eq a => a -> Maybe a

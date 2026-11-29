@@ -10,6 +10,9 @@
 
 module ShouldCompile where
 
+import Data.Eq (Eq)
+import Data.Int (Int)
+
 class Foo a where
   op :: Eq c => c -> (forall b. Eq b => b->b) -> a -> a
 

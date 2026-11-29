@@ -1,5 +1,7 @@
 -- !!! Test exceptions in a foreign import "wrapper"
 
+import System.IO (IO)
+import Prelude (error)
 import Foreign
 import Foreign.C
 

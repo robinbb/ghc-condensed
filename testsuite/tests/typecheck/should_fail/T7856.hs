@@ -1,5 +1,9 @@
 module T7856 where
 
+import Control.Monad (sequence_)
+import Data.String (String)
+import System.IO (IO, putStrLn)
+
 tmp :: String -> IO ()
 tmp = sequence_ lst
   where lst = [putStrLn "hi"]

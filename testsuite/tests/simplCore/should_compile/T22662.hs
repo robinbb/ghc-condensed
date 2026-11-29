@@ -1,5 +1,7 @@
 module T22662 where
 
+import Control.Monad (Monad(return), sequence_)
+
 import Data.Set
 
 foo x = sequence_ [ f y | y <- x ]

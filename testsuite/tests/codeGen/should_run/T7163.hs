@@ -1,6 +1,12 @@
 
 module Main where
 
+import Data.Function (($))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Float, Num((*)), RealFrac(round))
+
 main :: IO ()
 main = putStrLn $ printFloat 100
 

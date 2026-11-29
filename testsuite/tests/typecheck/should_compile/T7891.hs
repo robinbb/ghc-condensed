@@ -4,6 +4,9 @@
 
 module T7891 where
 
+import Data.Char (Char)
+import Data.Function (id)
+
 import Data.Kind (Type)
 
 newtype T = T (forall t. t -> t)

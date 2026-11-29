@@ -26,6 +26,11 @@ refresh that patch, or `add.rb --fetch` skips it with a one-line message.
 `audit-patches.rb`, beside `check.rb`, simulates that fetch for every patch;
 run it after each removal.
 
+- `shake.patch`, its `src/Test/Command.hs` hunk: the test harness writes a
+  helper program at test time, and that source imports the Prelude.
+- `vault.patch`: `src/Data/Unique/Really/Core.h`, the `#include`d template that
+  is the module (its includers hold defines only), gets the bare Prelude
+  import, since the import tool visits Haskell sources only.
 - `alex.patch`: drops the datatype context of `Data.Ranged.RangedSet.RSet`
   (`newtype DiscreteOrdered v => RSet v`), which this compiler rejects. A
   datatype context only adds a requirement at construction sites, so nothing

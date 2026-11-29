@@ -2,6 +2,9 @@
 
 module T4398 where
 
+import Data.Bool (Bool(True))
+import Data.Ord (Ord((<)))
+
 {-# RULES "suspicious" forall (x :: a) y. f (x :: Ord a => a) y = g x y  #-}
 
 {-# NOINLINE f #-}

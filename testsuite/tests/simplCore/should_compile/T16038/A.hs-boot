@@ -2,6 +2,8 @@
 module A where
 
 
+import Data.Eq (Eq)
+
 import Data.Kind (Type)
 data HsExpr (i :: Type)
 

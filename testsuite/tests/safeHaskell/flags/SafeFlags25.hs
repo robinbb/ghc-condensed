@@ -5,6 +5,8 @@
 -- In this test the warning _should_ fire
 module SafeFlags25 where
 
+import Data.Int (Int)
+
 f :: Int
 f = 1
 

@@ -2,6 +2,9 @@
 
 module Simple9 where
 
+import Data.Maybe (Maybe)
+import Data.Int (Int)
+
 import Data.Kind (Type)
 
 -- The test succeeds with

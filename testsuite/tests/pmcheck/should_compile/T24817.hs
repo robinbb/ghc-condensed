@@ -2,6 +2,9 @@
 
 module T24817 where
 
+import Data.Bool (Bool(False, True))
+import Prelude (error)
+
 data SBool b where
   STrue :: SBool True
   SFalse :: SBool False

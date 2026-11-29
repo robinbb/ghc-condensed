@@ -1,4 +1,4 @@
-T2414.hs:9:13: error: [GHC-27958]
+T2414.hs:11:13: error: [GHC-27958]
     • Couldn't match type ‘a0’ with ‘(Bool, a0)’
       Expected: Maybe (Bool, a0)
         Actual: Maybe a0

@@ -4,6 +4,7 @@
 
 #define A 'a'
 
+import System.IO (IO, putStrLn)
 main :: IO ()
 main = putStrLn [A,
 -- CPP treats this as the beginning of a multiline C-style comment: /usr/local/*

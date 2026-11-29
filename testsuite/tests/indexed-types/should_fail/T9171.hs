@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 
 module T9171 where
+import Data.Int (Int)
+import Prelude (undefined)
 data Base
 
 type family GetParam (p::k1) (t::k2) :: k3

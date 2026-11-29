@@ -80,6 +80,13 @@
 module Vector(Vec, makevec, boundvec, vecsub, incrvec, updvec, maxupdvec,
               vecprod, displayvec) where
 
+import Data.List (concat, sum, (++))
+import Data.Char (Char)
+import Data.Ord (Ord(max))
+import Data.Int (Int)
+import Text.Show (Show)
+import Prelude (Num((*), (+)))
+
 import Data.Array
 import Basics
 

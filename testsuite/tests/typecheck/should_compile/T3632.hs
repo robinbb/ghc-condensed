@@ -1,6 +1,9 @@
 {-# LANGUAGE GADTs #-}
 module T3632 where
 
+import Data.Int (Int)
+import Data.String (String)
+
 import Data.Char ( ord )
 
 data T where

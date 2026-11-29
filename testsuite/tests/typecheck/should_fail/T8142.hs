@@ -2,6 +2,9 @@
 
 module T8142 where
 
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
+
 import Data.Kind (Type)
 
 tracer :: (Functor f, Coinductive f) => (c -> f c) -> (c -> f c)

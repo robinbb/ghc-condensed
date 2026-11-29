@@ -1,5 +1,7 @@
 module T10999 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.Set as Set
 
 f :: _ => () -> _

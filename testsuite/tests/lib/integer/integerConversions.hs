@@ -1,6 +1,16 @@
 
 module Main (main) where
 
+import Data.List (map)
+import Data.Bool (otherwise)
+import Control.Monad (Monad(return), mapM_)
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO, print, putStrLn)
+import Prelude (Integer, Integral(toInteger), Num(fromInteger, (+), (-)),
+                (^))
+
 import Data.Int
 import Data.Word
 

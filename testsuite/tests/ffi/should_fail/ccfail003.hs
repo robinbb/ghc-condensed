@@ -2,6 +2,8 @@
 -- !!! illegal types in foreign export declarations
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Exts
 
 foreign export ccall foo :: Int# -> IO ()

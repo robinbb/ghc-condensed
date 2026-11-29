@@ -202,6 +202,17 @@ module Language.Haskell.TH.Syntax (
 )
 where
 
+import Data.List (foldl, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), (||))
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return), MonadFail, sequence)
+import Data.String (String)
+import System.IO (IO, writeFile)
+import Prelude (error)
+
 import GHC.Boot.TH.Lift
 import GHC.Boot.TH.Syntax
 import GHC.Boot.TH.Monad hiding (report)

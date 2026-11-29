@@ -1,5 +1,7 @@
 module ShouldCompile where
 
+import Data.Bool (Bool(True))
+
 import Mod173_Aux
 
 t1 = partition  -- From the import

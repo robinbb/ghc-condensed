@@ -34,6 +34,18 @@ module Input
               mksparse,a_easy,a_hard,x1) where
 
 
+import Data.List (concat, drop, foldl, head, init, last, length, lines, map,
+                  take, (++), (!!))
+import Data.Bool ((&&), (||))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=), (>)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (read)
+import Text.Show (Show(show))
+import Prelude (Float, Fractional((/)), Integral(div, mod),
+                Num((*), (+), (-)), error)
+
 import Data.List (transpose)
 import Matrix
 import AbsDensematrix

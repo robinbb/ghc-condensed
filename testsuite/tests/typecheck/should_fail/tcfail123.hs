@@ -2,6 +2,8 @@
 
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- The danger here is getting a type like
 --      f :: forall (a::??). a -> Bool
 -- and hence allowing the bogus calls that follow

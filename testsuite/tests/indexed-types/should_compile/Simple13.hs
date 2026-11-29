@@ -5,6 +5,8 @@
 
 module Simple13 where
 
+import Prelude (undefined, type (~))
+
 type family F a
 
 same :: a -> a -> a

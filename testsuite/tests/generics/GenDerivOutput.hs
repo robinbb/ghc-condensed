@@ -3,6 +3,8 @@
 
 module GenDerivOutput where
 
+import Data.Functor (Functor)
+
 import GHC.Generics (Generic, Generic1)
 
 data List a = Nil | Cons { element :: a, rest :: List a }

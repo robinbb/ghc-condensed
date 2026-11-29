@@ -1,4 +1,4 @@
-T7148a.hs:19:50: error: [GHC-25897]
+T7148a.hs:24:50: error: [GHC-25897]
     • Couldn't match representation of type ‘b’
                                with that of ‘Result a b’
         arising (via a quantified constraint) from
@@ -10,6 +10,6 @@ T7148a.hs:19:50: error: [GHC-25897]
         arising from the coercion of derived method ‘coerce’
       ‘b’ is a rigid type variable bound by
         a quantified constraint
-        at T7148a.hs:19:50-56
+        at T7148a.hs:24:50-56
     • When deriving the instance for (Convert (IS_NO_LONGER a))
 

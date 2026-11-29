@@ -4,6 +4,8 @@
 
 module Test2 where
 
+import Prelude (undefined, type (~))
+
 class C a b | b -> a
 
 data A = A

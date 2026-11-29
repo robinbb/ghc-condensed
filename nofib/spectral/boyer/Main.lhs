@@ -33,6 +33,15 @@ application of that function may be rewritten.
 
 module Main (main) where
 
+import Data.List (all, elem, map, repeat, take)
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (const, ($))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Read (read)
+import System.IO (print)
+import Prelude (error)
+
 import System.Environment
 import Control.Monad (forM_)
 

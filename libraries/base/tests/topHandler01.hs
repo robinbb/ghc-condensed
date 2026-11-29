@@ -1,3 +1,5 @@
+import Data.Function (($))
+import System.IO (putStrLn)
 import System.Posix.Process
 import System.Posix.Signals
 import Control.Exception

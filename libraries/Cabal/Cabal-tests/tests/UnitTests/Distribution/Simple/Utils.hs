@@ -3,6 +3,16 @@ module UnitTests.Distribution.Simple.Utils
     ( tests
     ) where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (not, otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq((/=), (==)))
+import Text.Show (Show(show))
+import System.IO (FilePath, print)
+
 import Distribution.Simple.BuildPaths ( exeExtension )
 import Distribution.Simple.Utils
 import Distribution.System ( buildPlatform )

@@ -5,6 +5,9 @@ module HaddockIssue849
   , module Data.Tuple
   ) where
 
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Tuple (curry, fst, snd, uncurry)
+
 import qualified Data.Functor.Identity
 import qualified Data.Maybe
 import Data.Tuple (swap)

@@ -1,4 +1,6 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
+import Data.List (sum)
+import System.IO (IO, print, putStrLn)
 import System.Mem
 import Foreign
 import Control.Exception

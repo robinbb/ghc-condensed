@@ -2,6 +2,9 @@
 
 module T9730 where
 
+import Data.Function ((.))
+import Prelude (undefined)
+
 class A a where
 
 class B b where

@@ -2,6 +2,8 @@
 
 module SAKS_Fail016 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind (Constraint)
 
 data T (a :: k)

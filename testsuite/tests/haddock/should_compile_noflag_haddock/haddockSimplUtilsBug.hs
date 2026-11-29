@@ -1,5 +1,9 @@
 module ShouldCompile where
 
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False, True))
+import Data.Function (id)
+
 postInlineUnconditionally
   = case Just "Hey" of
         -- The point of examining occ_info here is that for *non-values*

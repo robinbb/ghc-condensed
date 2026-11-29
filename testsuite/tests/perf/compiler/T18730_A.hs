@@ -1,5 +1,12 @@
 module T18730_A where
 
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Control.Applicative (Applicative(pure, (*>), (<*>)))
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 import Control.Monad (ap)
 import Data.Word
 import Data.Bits

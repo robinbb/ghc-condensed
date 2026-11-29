@@ -2,6 +2,8 @@
 
 module T12634 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 twacePowDec :: t m' r -> t m r
 twacePowDec = undefined
 

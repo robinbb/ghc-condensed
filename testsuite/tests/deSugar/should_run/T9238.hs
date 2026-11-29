@@ -1,3 +1,8 @@
+import Data.Bool (Bool(False, True))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))
+import System.IO (print)
+import Prelude (Double, RealFloat(isNaN, isNegativeZero))
 compareDouble :: Double -> Double -> Ordering
 compareDouble x y =
        case (isNaN x, isNaN y) of

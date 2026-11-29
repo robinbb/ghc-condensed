@@ -1,5 +1,8 @@
 module RecompCompletePragmaB where
 
+import Data.Bool (Bool(True))
+import Data.Int (Int)
+
 import RecompCompletePragmaA
 
 -- Use the pattern from A

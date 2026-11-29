@@ -1,6 +1,17 @@
 {-# LANGUAGE DeriveFoldable, GADTs, StandaloneDeriving #-}
 module Main where
 
+import Data.List (foldr)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function ((.))
+import Control.Monad (mapM_)
+import Data.Foldable (Foldable)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.Monoid (Monoid(mappend))
+import System.IO (IO, print)
+import Prelude (Num((+)), type (~))
+
 class (a ~ Int) => Foo a
 instance Foo Int
 

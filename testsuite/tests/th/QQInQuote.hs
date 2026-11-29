@@ -3,6 +3,9 @@
 
 module QQInQuote where
 
+import System.IO (putStrLn)
+import Prelude (error)
+
 import Language.Haskell.TH
 import Language.Haskell.TH.Quote
 

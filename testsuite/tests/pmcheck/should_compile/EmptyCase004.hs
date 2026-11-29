@@ -4,6 +4,10 @@
 -- Check some GADTs
 module EmptyCase004 where
 
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Int (Int)
+
 import Data.Kind (Type)
 
 data A :: Type -> Type where

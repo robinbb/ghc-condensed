@@ -1,5 +1,8 @@
 module T16804b where
 
+import Data.Bool (Bool(False, True))
+import System.IO (IO, print)
+
 import T16804a
 
 printStuff :: IO ()

@@ -7,6 +7,9 @@
 
 module ShouldCompile where
 
+import Data.Int (Int)
+import System.IO (IO)
+
 import Control.Concurrent 
 import Simpl006Help
 

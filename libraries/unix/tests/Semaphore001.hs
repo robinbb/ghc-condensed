@@ -1,5 +1,8 @@
 module Main (main) where
 
+import Data.Bool (Bool(False, True))
+import System.IO (IO)
+
 import System.Posix
 
 main :: IO ()

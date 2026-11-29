@@ -1,5 +1,7 @@
 unit p where
     signature A where
+        import Prelude
         data T
     signature B where
+        import Prelude
         data T

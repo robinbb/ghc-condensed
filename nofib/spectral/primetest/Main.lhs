@@ -44,6 +44,11 @@ Manchester M13 9PL, UK.}
 \section{Command Interpreter}
 
 > module Main where
+> import Data.List (lines)
+> import Control.Monad (Monad((>>=)), mapM_)
+> import Data.Int (Int)
+> import Data.String (String)
+> import System.IO (IO, getContents, putStr)
 > import IntLib
 > import MyRandom
 > import Prime

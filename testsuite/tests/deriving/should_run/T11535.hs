@@ -1,5 +1,14 @@
 module Main where
 
+import Data.List (and, elem)
+import Data.Bool (Bool)
+import Data.Function (($))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Text.Read (Read(readsPrec))
+import Text.Show (Show(showsPrec))
+import System.IO (print)
+
 {-
 
 This code tests the treatment of Unicode value constructors, against Section 11.4 of Haskell 2010 Language Specification, that states:

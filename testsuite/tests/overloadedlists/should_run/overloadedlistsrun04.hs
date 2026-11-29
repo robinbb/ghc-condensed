@@ -1,5 +1,7 @@
 {-# LANGUAGE OverloadedLists, TypeFamilies #-}
 
+import Data.String (String)
+import System.IO (putStrLn)
 import qualified Data.Set as S
 import GHC.Exts
 

@@ -1,5 +1,7 @@
 module T20609d where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Word (Word8)
 
 -- Declarations in this module used to be accepted by GHC

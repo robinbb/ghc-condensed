@@ -1,5 +1,8 @@
 module T13699 where
 
+import Data.Maybe (Maybe)
+import Data.Int (Int)
+
 data Foo = Foo
   { foo1 :: Int
   , foo2 :: !Int

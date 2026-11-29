@@ -1,13 +1,16 @@
 -- Q by a different name, differently
 unit p where
     signature Q where
+        import Prelude
         f :: Int
     signature Q2 where
     module P where
 unit q where
     module QMe where
+        import Prelude
         f = True
     module Q where
+        import Prelude
         g = 23
     module Q2 where
 unit r where
@@ -15,4 +18,5 @@ unit r where
     dependency q
     signature H where
     module R where
+        import Prelude
         import P

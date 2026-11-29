@@ -3,6 +3,9 @@
 
 module Main where
 
+import System.IO (print)
+import Prelude (Num((*), (+), (-)), type (~))
+
 -- See http://article.gmane.org/gmane.comp.lang.haskell.general/16796
 -- and #2985
 

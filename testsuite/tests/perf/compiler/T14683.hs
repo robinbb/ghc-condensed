@@ -2,6 +2,16 @@
 {-# OPTIONS_GHC -w #-}
 {-# OPTIONS -XMagicHash -XBangPatterns #-}
 module Grammar where
+import Data.List (concatMap, map, zip, (!!))
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (Integral(mod), Num((*), (+), (-)), error, seq)
 import qualified Data.Array as Happy_Data_Array
 import qualified Data.Bits as Bits
 import qualified GHC.Exts as Happy_GHC_Exts

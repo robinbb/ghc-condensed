@@ -1,6 +1,10 @@
 {-# LANGUAGE TemplateHaskell #-}
 module LargeBCO_A (processSHA256Block, SHA256State(..)) where
 
+import Control.Monad (Monad(return))
+import Text.Show (Show)
+import Prelude (Num((+)), ($!))
+
 import Data.Binary.Get (runGet, Get, getWord32be)
 import qualified Data.ByteString.Lazy as B
 import Data.Binary.Get (Get, getWord32be)

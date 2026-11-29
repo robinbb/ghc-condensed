@@ -7,6 +7,8 @@
 -- with Safe appearing after TH.
 module SafeLang16 where
 
+import Data.Int (Int)
+
 f :: Int
 f = 1
 

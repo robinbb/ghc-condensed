@@ -1,5 +1,13 @@
 module Main where
 
+import Data.List (length)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import System.IO (IO)
+import Prelude (error)
+
 import Control.Concurrent.STM
 import Control.Concurrent.STM.TVar
 

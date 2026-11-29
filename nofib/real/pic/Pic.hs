@@ -15,6 +15,13 @@
 
 module Pic (pic) where
 
+import Data.Bool (otherwise)
+import Data.Char (Char)
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+import Prelude (Floating(sqrt), Fractional((/)), Integral(rem),
+                Num((*), (+), (-)), fromIntegral)
+
 import	PicType
 import	Consts
 import	Utils

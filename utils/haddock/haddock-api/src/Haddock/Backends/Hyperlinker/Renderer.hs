@@ -5,6 +5,22 @@
 
 module Haddock.Backends.Hyperlinker.Renderer (render) where
 
+import Data.List (any, concatMap, length, null, span, unlines, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Function (id, ($), (.))
+import Data.Functor ((<$>))
+import Data.Foldable (Foldable(foldMap))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<=), (>)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import System.IO (FilePath)
+import Prelude (Num((+)))
+
 import qualified Data.ByteString as BS
 
 import qualified Data.List as List

@@ -3,6 +3,8 @@
 
 module OverloadedRecFieldsFail1a where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data R = MkR { w :: Bool, x :: Int, y :: Bool }
 data S = MkS { w :: Bool, x :: Int, y :: Bool }
 data T = MkT { x :: Int, z :: Bool }

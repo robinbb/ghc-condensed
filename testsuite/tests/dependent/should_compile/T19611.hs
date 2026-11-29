@@ -2,6 +2,8 @@
 
 module T19611 where
 
+import Data.Int (Int)
+
 import Data.Kind
 
 type family Result k :: Type

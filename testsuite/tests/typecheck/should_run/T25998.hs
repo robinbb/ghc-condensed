@@ -3,6 +3,15 @@
 
 module Main where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool)
+import Data.Function (($))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+
 import Data.Kind
 import Type.Reflection
 

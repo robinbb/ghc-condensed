@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import GHC.JS.Prim
 import GHC.JS.Foreign.Callback
 

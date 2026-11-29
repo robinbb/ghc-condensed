@@ -1,5 +1,8 @@
 module T25749 where
 
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 data D = K0 | K1 { fld :: Int }
 
 foo :: D -> Int

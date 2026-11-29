@@ -3,6 +3,9 @@
 
 module ShouldCompile where
 
+import Data.List (length)
+import Data.Int (Int)
+
 data S
 data T a
 

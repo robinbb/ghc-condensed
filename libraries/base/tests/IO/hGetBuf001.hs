@@ -1,5 +1,11 @@
 -- !!! Testing hGetBuf(NonBlocking), hPutBuf(NonBlocking)
 
+import Data.List (length, (++))
+import Data.Maybe (Maybe(Just))
+import Data.Function (($))
+import Data.Eq (Eq((/=)))
+import Text.Show (Show(show))
+import Prelude (Num((-)))
 import System.Posix
 import System.IO
 import Control.Concurrent

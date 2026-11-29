@@ -5,6 +5,7 @@
 {-# LANGUAGE UndecidableInstances   #-}
 
 module T25597 where
+import Prelude (undefined, type (~))
 import           Data.Kind (Type)
 
 data Env (f :: k -> Type) (as :: [k]) where

@@ -3,6 +3,10 @@
 
 module T13747 where
 
+import Data.Char (Char)
+import Data.Int (Int)
+import Prelude (Double)
+
 import Data.Kind (Type)
 
 class C a where

@@ -3,6 +3,7 @@
 {-# LANGUAGE UndecidableSuperClasses #-}
 
 module T20043 where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Kind
 data T1
 data T2

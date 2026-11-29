@@ -1,5 +1,5 @@
 
-T12386.hs:9:15: error:
+T12386.hs:11:15: error:
     • Expecting one more argument to ‘F a’
       Expected a type, but ‘F a’ has kind ‘Type -> Type’
     • In the type ‘F a’

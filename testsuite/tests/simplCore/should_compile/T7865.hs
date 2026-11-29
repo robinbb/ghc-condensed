@@ -1,5 +1,9 @@
 module T7865 where
 
+import Data.Tuple (fst, snd)
+import Data.Int (Int)
+import Prelude (Num((*), (+)))
+
 -- Our very expensive operation that we don't want to perform more than once
 -- Don't inline it so we can see exactly where it's called in the core
 {-# NOINLINE expensive #-}

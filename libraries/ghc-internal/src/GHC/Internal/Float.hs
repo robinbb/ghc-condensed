@@ -1,7 +1,6 @@
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE BangPatterns
            , CPP
-           , NoImplicitPrelude
            , MagicHash
            , UnboxedTuples
            , UnliftedFFITypes

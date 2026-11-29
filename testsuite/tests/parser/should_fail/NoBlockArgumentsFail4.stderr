@@ -1,4 +1,4 @@
-NoBlockArgumentsFail4.hs:7:18: error: [GHC-25037]
+NoBlockArgumentsFail4.hs:9:18: error: [GHC-25037]
     Unexpected case expression in function application:
         case x of
           False -> 0
@@ -7,21 +7,21 @@ NoBlockArgumentsFail4.hs:7:18: error: [GHC-25037]
       • Use parentheses.
       • Perhaps you intended to use the ‘BlockArguments’ extension
 
-NoBlockArgumentsFail4.hs:11:22: error: [GHC-01239]
+NoBlockArgumentsFail4.hs:13:22: error: [GHC-01239]
     Unexpected if expression in function application:
         if x then 1 else 0
     Suggested fixes:
       • Use parentheses.
       • Perhaps you intended to use the ‘BlockArguments’ extension
 
-NoBlockArgumentsFail4.hs:13:17: error: [GHC-90355]
+NoBlockArgumentsFail4.hs:15:17: error: [GHC-90355]
     Unexpected let expression in function application:
         let y = x + 1 in (x, y)
     Suggested fixes:
       • Use parentheses.
       • Perhaps you intended to use the ‘BlockArguments’ extension
 
-NoBlockArgumentsFail4.hs:15:12: error: [GHC-52095]
+NoBlockArgumentsFail4.hs:17:12: error: [GHC-52095]
     Unexpected do block in function application:
         do x
     Suggested fixes:

@@ -3,6 +3,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Printf where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- Skeletal printf from the paper:
 -- http://research.microsoft.com/pubs/67015/meta-haskell.pdf
 -- It needs to be in a separate module to the one where

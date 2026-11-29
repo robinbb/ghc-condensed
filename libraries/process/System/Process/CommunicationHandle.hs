@@ -17,6 +17,12 @@ module System.Process.CommunicationHandle
   )
  where
 
+import Data.Bool (Bool(False, True))
+import Data.Function (id, ($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import System.IO (IO)
+
 import GHC.IO.Handle (Handle)
 
 import System.Process.CommunicationHandle.Internal

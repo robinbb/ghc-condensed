@@ -2,6 +2,9 @@
 
 module ShouldCompile where
 
+import Data.Bool (Bool)
+import Data.Char (Char)
+
 import Data.Kind (Type)
 
 class C7 a b where

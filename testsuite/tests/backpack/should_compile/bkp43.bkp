@@ -1,18 +1,22 @@
 unit sig where
     signature A where
+        import Prelude
         x :: Int
         y :: Int
 
 unit blub where
     dependency signature sig[A=<A>]
     signature A (x) where
+        import Prelude
         x :: Int
     module M (y) where
+        import Prelude
         import A
         y = x
 
 unit impl where
     module A where
+        import Prelude
         x :: Int
         x = 2
 

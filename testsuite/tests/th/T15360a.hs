@@ -1,6 +1,13 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T15360a where
 
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import Prelude (Double)
+
 import Language.Haskell.TH
 
 data T a b c = Mk a b c

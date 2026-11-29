@@ -1,3 +1,9 @@
+import Data.List (map, scanl, sum, zipWith)
+import Data.Function ((.))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Num((+)), undefined)
 import Data.Bits (bit)
 
 main :: IO ()

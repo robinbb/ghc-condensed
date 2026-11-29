@@ -4,6 +4,10 @@
 
 module ShouldCompile where
 
+import Data.Bool (Bool(True))
+import Data.Eq (Eq)
+import Data.Int (Int)
+
 foo :: Eq a => a -> b -> b
 foo x y = y
 

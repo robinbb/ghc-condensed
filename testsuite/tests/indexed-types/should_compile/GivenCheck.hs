@@ -2,6 +2,10 @@
 
 module GivenCheck where
 
+import Data.Bool (Bool(False), otherwise)
+import Data.Char (Char)
+import Prelude (undefined, type (~))
+
 type family S x
 
 f :: a -> S a

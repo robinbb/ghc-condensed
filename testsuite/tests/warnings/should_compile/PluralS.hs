@@ -10,6 +10,10 @@ module PluralS () where
 
 
 
+import Data.Eq (Eq)
+import Text.Show (Show(show))
+import Prelude (Num, seq)
+
 -- Defaulting type classes
 
 defaultingNum = 123 `seq` ()

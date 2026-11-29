@@ -3,6 +3,13 @@ module  Shows
        showsStarSep, showsSurround, showsListOf, showsParen, showsParenIf)
       where
 
+import Data.List (foldr, map, (++))
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Function (id, (.))
+import Data.String (String)
+import Text.Show (ShowS, showString)
+
 type  Shows x  =  x -> ShowS
 showsEmpty                    :: ShowS
 showsEmpty r                  =  r

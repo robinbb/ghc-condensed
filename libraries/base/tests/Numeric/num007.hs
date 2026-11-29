@@ -2,6 +2,11 @@
 --
 module Main(main) where
 
+import Text.Read (ReadS)
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+import Prelude (Integer)
+
 import Numeric
 
 main =

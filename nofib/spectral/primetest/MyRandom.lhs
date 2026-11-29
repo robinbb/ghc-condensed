@@ -19,6 +19,10 @@ pseudo-random sequence of @Int@'s.
 Use seeds s1 in 1..2147483562 and s2 in 1..2147483398 to generate an
 infinite list of random Ints. (Algorithm due to Lennart Augustsson)
 
+> import Data.Bool ((&&))
+> import Data.Ord (Ord((<), (<=)))
+> import Data.Int (Int)
+> import Prelude (Integral(div), Num((*), (+), (-)), error)
 > randomInts :: Int -> Int -> [Int]
 > randomInts s1 s2 = if 1 <= s1 && s1 <= 2147483562 then
 >                    if 1 <= s2 && s2 <= 2147483398 then rands s1 s2

@@ -3,6 +3,22 @@
 
 module Data.Time.Clock.Internal.NominalDiffTime where
 
+import Data.List ((++))
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Enum (Enum(enumFrom, enumFromThen, enumFromThenTo, enumFromTo,
+                    fromEnum, pred, succ, toEnum))
+import Text.Show (Show(show))
+import Prelude (Fractional(fromRational, recip, (/)),
+                Num(abs, fromInteger, negate, signum, (*), (+), (-)),
+                Real(toRational),
+                RealFrac(ceiling, floor, properFraction, round, truncate),
+                realToFrac)
+
 import Control.DeepSeq
 import Data.Data
 import Data.Fixed

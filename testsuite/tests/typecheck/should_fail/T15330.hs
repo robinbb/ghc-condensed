@@ -1,5 +1,7 @@
 module T15330 where
 
+import Data.Bool (Bool(True))
+
 import Data.Kind
 import Data.Proxy
 

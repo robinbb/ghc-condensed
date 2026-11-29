@@ -63,6 +63,13 @@ module System.Posix.IO.ByteString (
 
   ) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import System.IO (IO)
+import Prelude (fromIntegral, ioError)
+
 import Data.ByteString ( ByteString, empty )
 import qualified Data.ByteString.Internal as BI
 import qualified Data.ByteString.Unsafe as BU

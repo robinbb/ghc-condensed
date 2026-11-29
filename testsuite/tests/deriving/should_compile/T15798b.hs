@@ -4,6 +4,8 @@
 
 module T15798b () where
 
+import Data.Eq (Eq)
+
 data Foo a = Foo a
 
 deriving instance Eq a => Eq (Foo a)

@@ -6,6 +6,8 @@
 
 module T26681 where
 
+import Data.Maybe (Maybe(Just))
+
 import Data.Kind (Type)
 import Data.Type.Equality
 import GHC.TypeLits

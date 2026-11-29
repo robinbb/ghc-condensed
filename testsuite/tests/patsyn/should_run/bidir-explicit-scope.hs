@@ -1,6 +1,12 @@
 {-# LANGUAGE PatternSynonyms #-}
 module Main where
 
+import Data.List (length, replicate)
+import Data.Function (($))
+import Control.Monad (mapM_)
+import System.IO (print)
+import Prelude (Num((+)))
+
 pattern First x <- x:_ where
   First x = foo [x, x, x]
 

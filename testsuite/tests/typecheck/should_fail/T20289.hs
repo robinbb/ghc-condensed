@@ -1,5 +1,7 @@
 module T20289 where
 
+import Data.Int (Int)
+
 import T20289_A ( A, mkA )
 import Data.Coerce ( coerce )
 

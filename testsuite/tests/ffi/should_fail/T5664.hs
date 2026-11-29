@@ -1,5 +1,7 @@
 module T5664 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Foreign
 import Foreign.C
 

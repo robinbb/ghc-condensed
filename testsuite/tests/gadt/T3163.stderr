@@ -1,4 +1,4 @@
-T3163.hs:9:5: error: [GHC-91510]
+T3163.hs:11:5: error: [GHC-91510]
     • Illegal polymorphic type: forall (s :: k). s
     • In the definition of data constructor ‘Unreached’
       In the data type declaration for ‘Taker’

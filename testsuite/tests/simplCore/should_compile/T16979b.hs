@@ -8,6 +8,14 @@
 {-# LANGUAGE UndecidableInstances   #-}
 module T16979 (strs) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (flip, id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (type (~))
+
 import Control.Applicative
 import Data.Coerce
 import Data.Kind

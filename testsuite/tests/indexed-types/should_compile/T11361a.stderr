@@ -1,4 +1,4 @@
-T11361a.hs:9:3: error: [GHC-41522]
+T11361a.hs:11:3: error: [GHC-41522]
     • Illegal argument ‘Type’ in:
         ‘type F @Type x = ...’
         The arguments to ‘F’ must all be distinct type variables.

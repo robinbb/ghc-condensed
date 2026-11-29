@@ -1,4 +1,4 @@
-SelfDep.hs:6:11: error: [GHC-85413]
+SelfDep.hs:8:11: error: [GHC-85413]
     • Type constructor ‘T’ cannot be used here
         (it is defined and used in the same recursive group)
     • In the kind ‘T -> Type’

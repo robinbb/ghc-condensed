@@ -2,6 +2,8 @@
 
 module T7282 where
 
+import Data.Int (Int)
+
 import Data.Kind (Type)
 
 class Foo (xs :: [k]) where

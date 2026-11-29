@@ -3,6 +3,10 @@
 
 module Cc015 where
 
+import Data.Bool (Bool)
+import Data.Char (Char)
+import System.IO (IO)
+
 import Foreign
 import Foreign.C.Types
 

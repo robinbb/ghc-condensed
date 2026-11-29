@@ -1,6 +1,10 @@
 {-# LANGUAGE TemplateHaskell #-}
 module TH where
 
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+
 import Data.Maybe
 import Language.Haskell.TH
 

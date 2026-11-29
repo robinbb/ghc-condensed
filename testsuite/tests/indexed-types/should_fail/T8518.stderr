@@ -1,4 +1,4 @@
-T8518.hs:14:18: error: [GHC-83865]
+T8518.hs:18:18: error: [GHC-83865]
     • Couldn't match expected type: Z c -> B c -> t0
                   with actual type: F c
     • The function ‘rpt’ is applied to four visible arguments,
@@ -11,12 +11,12 @@ T8518.hs:14:18: error: [GHC-83865]
                 rpt 0 c' z' b' = fromJust (fst <$> (continue c' z' b'))
                 rpt i c' z' b' = let c'' = ... in rpt (i - 1) c''
     • Relevant bindings include
-        b :: B c (bound at T8518.hs:14:14)
-        z :: Z c (bound at T8518.hs:14:12)
-        c :: c (bound at T8518.hs:14:10)
-        callCont :: c -> Z c -> B c -> Maybe (F c) (bound at T8518.hs:14:1)
+        b :: B c (bound at T8518.hs:18:14)
+        z :: Z c (bound at T8518.hs:18:12)
+        c :: c (bound at T8518.hs:18:10)
+        callCont :: c -> Z c -> B c -> Maybe (F c) (bound at T8518.hs:18:1)
 
-T8518.hs:17:9: error: [GHC-83865]
+T8518.hs:21:9: error: [GHC-83865]
     • Couldn't match type: F t2
                      with: Z t2 -> B t2 -> F t2
       Expected: t1 -> t2 -> F t2
@@ -28,5 +28,5 @@ T8518.hs:17:9: error: [GHC-83865]
                 rpt 0 c' z' b' = fromJust (fst <$> (continue c' z' b'))
                 rpt i c' z' b' = let c'' = ... in rpt (i - 1) c''
     • Relevant bindings include
-        rpt :: t1 -> t2 -> F t2 (bound at T8518.hs:17:9)
+        rpt :: t1 -> t2 -> F t2 (bound at T8518.hs:21:9)
 

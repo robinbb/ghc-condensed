@@ -4,6 +4,10 @@
 
 module Bug where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+import Prelude (undefined)
+
 class C a b | a -> b, b -> a where
     f :: a -> b
 

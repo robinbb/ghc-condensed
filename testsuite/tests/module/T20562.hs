@@ -1,6 +1,8 @@
 {-# LANGUAGE PatternSynonyms #-}
 module Main (main) where
 
+import System.IO (IO, print)
+
 import GHC.Tuple (Solo (MkSolo), getSolo)
 
 type OneTuple = Solo

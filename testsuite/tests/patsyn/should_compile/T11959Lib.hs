@@ -2,6 +2,9 @@
 {-# OPTIONS_GHC -Wno-x-partial #-}
 module T11959Lib (Vec2(Nil,(:>)), data (:>)) where
 
+import Data.List (head, tail)
+import Data.Function (($), (.))
+
 newtype Vec2 a = Vec2 {unvec2 :: [a]}
 
 pattern Nil :: Vec2 a

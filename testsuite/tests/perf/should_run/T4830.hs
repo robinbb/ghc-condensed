@@ -3,6 +3,13 @@
 
 module Main where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Double, Num((+), (-)), seq)
+
 foo :: Int -> Maybe (Double,Double) -> Double
 foo _ Nothing      = 0
 foo 0 (Just (x,y)) = x+y

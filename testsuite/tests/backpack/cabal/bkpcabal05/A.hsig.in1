@@ -1,3 +1,4 @@
 signature A where
+import Prelude
 data T
 instance Show T

@@ -83,6 +83,12 @@ module Control.Monad.Select
   )
 where
 
+import Data.Function (($), (.))
+import Data.Functor (Functor)
+import Control.Monad (Monad)
+import Control.Applicative (Applicative)
+import Data.Monoid (Monoid)
+
 import Control.Monad.Trans.Accum (AccumT)
 import Control.Monad.Trans.Class (MonadTrans (lift))
 import Control.Monad.Trans.Cont (ContT)

@@ -1,5 +1,9 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T5037 where
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>)))
+import Data.Int (Int)
 import Language.Haskell.TH
 import System.IO
 

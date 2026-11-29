@@ -2,6 +2,9 @@
 {-# LANGUAGE TypeFamilies #-}
 module Bug where
 
+import Data.String (String)
+import Prelude (undefined)
+
 import Control.Monad.Reader
 import Data.Kind
 

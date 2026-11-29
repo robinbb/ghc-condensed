@@ -1,6 +1,10 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Main where
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import System.IO (print)
+
 import Language.Haskell.TH
 
 $( [d| g = 0

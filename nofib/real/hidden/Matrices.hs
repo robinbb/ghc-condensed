@@ -1,4 +1,5 @@
 module Matrices (Matrix,mat,rows,mulm) where
+import Data.List (map)
 import Numbers
 import Vectors
 -- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++

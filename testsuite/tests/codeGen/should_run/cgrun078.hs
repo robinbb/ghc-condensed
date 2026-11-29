@@ -9,6 +9,12 @@
 --   for float/double
 module Main ( main ) where
 
+import Data.Bool (Bool)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import System.IO (IO, print)
+import Prelude (Double, Float)
+
 import GHC.Float (Floating(..))
 
 main :: IO ()

@@ -1,5 +1,8 @@
 module T11167 where
 
+import System.IO (IO)
+import Prelude (undefined)
+
 data SomeException
 
 newtype ContT r m a = ContT {runContT :: (a -> m r) -> m r}

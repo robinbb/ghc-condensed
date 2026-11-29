@@ -1,5 +1,9 @@
 module Main where
 
+import Data.Function (($), (.))
+import Control.Monad (Monad((>>=)))
+import System.IO (IO, print)
+
 import Criterion.Main
 import Data.Time
 import Data.Time.Clock.POSIX

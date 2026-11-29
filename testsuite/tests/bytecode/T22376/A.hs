@@ -1,4 +1,5 @@
 module A where
+import Data.String (String)
 import B
 
 foo :: String

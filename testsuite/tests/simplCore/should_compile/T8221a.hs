@@ -1,5 +1,7 @@
 module T8221a where
 
+import Data.Eq (Eq((==)))
+
 import Data.IORef
 
 data Link a = Link !(IORef (Link a)) | X 

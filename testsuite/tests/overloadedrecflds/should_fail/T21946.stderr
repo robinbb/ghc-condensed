@@ -1,4 +1,4 @@
-T21946.hs:11:7: error: [GHC-33238]
+T21946.hs:13:7: error: [GHC-33238]
     • No data constructor of type constructor ‘Int’
       has all of the fields:
         ‘fld’

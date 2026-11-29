@@ -2,6 +2,8 @@
 
 module Proposal229f_instances where
 
+import Prelude (undefined)
+
 import GHC.Exts
 import Data.String
 import Language.Haskell.TH

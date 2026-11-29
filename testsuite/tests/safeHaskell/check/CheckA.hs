@@ -3,6 +3,11 @@ module CheckA (
         trace
     ) where
 
+import Data.List ((++))
+import Data.Function (($))
+import Data.String (String)
+import Text.Show (Show(show))
+
 import qualified Debug.Trace as D
 import qualified Data.ByteString.Lazy.Char8 as BS
 

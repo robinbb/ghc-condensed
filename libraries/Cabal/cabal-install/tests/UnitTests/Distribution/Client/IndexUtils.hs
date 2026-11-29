@@ -1,5 +1,9 @@
 module UnitTests.Distribution.Client.IndexUtils where
 
+import Data.Either (Either(Left, Right))
+import Data.Function (($))
+import Data.Monoid (Monoid(mconcat))
+
 import Distribution.Client.IndexUtils
 import qualified Distribution.Compat.NonEmptySet as NES
 import Distribution.Simple.Utils (toUTF8LBS)

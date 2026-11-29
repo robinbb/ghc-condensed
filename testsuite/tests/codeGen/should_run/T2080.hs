@@ -1,5 +1,6 @@
 {-# OPTIONS_GHC -XMagicHash #-}
 module Main where
+import System.IO (print)
 import GHC.Base
 
 import Foreign

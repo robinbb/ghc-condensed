@@ -3,6 +3,14 @@
 
 module T23738_th where
 
+import Data.Maybe (Maybe)
+import Data.Either (Either)
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (type (~))
+
 type (:+:) = Either
 
 checkEq :: forall a b -> (a ~ b) => ()

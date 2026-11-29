@@ -4,6 +4,11 @@
 
 module Main where
 
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Num((+), (-)))
+
 -- Implicit parameters bug
 -- mbs@cse.ogi.edu 24-Oct-2001 22:21:27
 

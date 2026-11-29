@@ -1,5 +1,5 @@
 {-# LANGUAGE Trustworthy #-}
-{-# LANGUAGE CPP, NoImplicitPrelude, BangPatterns, StandaloneDeriving,
+{-# LANGUAGE CPP, BangPatterns, StandaloneDeriving,
              MagicHash, UnboxedTuples #-}
 
 {-# OPTIONS_GHC -fdefines-known-key-names #-}

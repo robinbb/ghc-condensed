@@ -1,6 +1,8 @@
 {-# OPTIONS_GHC -O2 -ddump-simpl  #-}
 module Roman where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 {- From: Roman Leshchinskiy [mailto:rl@cse.unsw.edu.au]
    Sent: 07 February 2008 03:34
    Subject: Quadratic SpecConstr

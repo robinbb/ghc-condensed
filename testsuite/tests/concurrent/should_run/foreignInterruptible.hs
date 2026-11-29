@@ -1,6 +1,9 @@
 {-# LANGUAGE CPP,ForeignFunctionInterface,InterruptibleFFI #-}
 module Main where
 
+import Data.Function (($))
+import Control.Monad (Monad((>>)))
+
 import Control.Concurrent
 import Control.Exception
 import Foreign

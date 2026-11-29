@@ -3,6 +3,9 @@
 
 module ShouldCompile where
 
+import Data.Int (Int)
+import Prelude (undefined)
+
 newtype PP = PP (Int -> PP)
 
 foo = PP undefined

@@ -1,6 +1,9 @@
 {-# LANGUAGE PartialTypeSignatures #-}
 module NamedWildcardsEnabled where
 
+import Data.Function (id)
+import Data.Eq (Eq)
+
 foo :: Eq a => a -> (a, _)
 foo x = (x, x)
 

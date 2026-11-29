@@ -1,5 +1,7 @@
 module Mod159_A (C(..)) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 class C a where
   m1 :: a -> Int
   m2 :: a -> Int

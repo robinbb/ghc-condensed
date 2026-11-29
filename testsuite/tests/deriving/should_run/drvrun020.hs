@@ -4,6 +4,11 @@
 module Main where
 
 
+import Data.Int (Int)
+import Text.Read (Read, read)
+import Text.Show (Show)
+import System.IO (print)
+
 infix 4 :%%
 data T = Int :%% T
          | T1 { f1 :: Int }

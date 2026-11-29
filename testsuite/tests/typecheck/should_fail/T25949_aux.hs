@@ -9,6 +9,8 @@ module T25949_aux
   )
   where
 
+import Data.Int (Int)
+
 import Data.Kind
 
 newtype OpaqueNT = MkOpaqueNT Int

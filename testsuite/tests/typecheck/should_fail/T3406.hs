@@ -4,6 +4,8 @@
 
 module T3406 where
 
+import Data.Int (Int)
+
 type ItemColID a b = Int  -- Discards a,b
 
 get :: ItemColID a b -> a -> ItemColID a b

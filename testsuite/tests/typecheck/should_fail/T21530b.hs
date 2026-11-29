@@ -1,6 +1,11 @@
 
 module T21530b where
 
+import Data.Bool (Bool(True))
+import Data.Eq (Eq)
+import Data.String (String)
+import Text.Show (Show)
+
 f :: (forall a. (Show a, Eq a) => a -> String) -> String
 f h = h True
 

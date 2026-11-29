@@ -2,6 +2,9 @@
 
 module T10997a where
 
+import Data.Bool (Bool(True))
+import Prelude (type (~))
+
 data Exp ty where
   LitB :: Bool -> Exp Bool
 

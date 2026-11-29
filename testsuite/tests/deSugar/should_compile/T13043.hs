@@ -1,6 +1,12 @@
 {-# LANGUAGE BangPatterns #-}
 module T13043 (foo, bar) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (undefined)
+
 import Data.IORef (IORef, newIORef, readIORef, writeIORef)
 import System.IO.Unsafe (unsafePerformIO)
 

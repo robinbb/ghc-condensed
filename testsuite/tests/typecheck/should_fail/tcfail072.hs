@@ -16,6 +16,8 @@
 
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data AB p q = A
             | B p q
 

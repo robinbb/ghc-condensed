@@ -1,4 +1,7 @@
 module Main where
+import Data.Either (Either(Left, Right))
+import Data.Function (($))
+import System.IO (IO, print)
 import Control.Exception
 import Control.Monad
 import Foreign.C.Types

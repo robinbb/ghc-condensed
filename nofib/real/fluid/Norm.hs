@@ -12,6 +12,10 @@
 
 module Norm where
 
+import Data.Bool (Bool(True))
+import Data.Int (Int)
+import Prelude (Double, Float, error)
+
 {-
 		class Normal
 -}

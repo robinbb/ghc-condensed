@@ -19,6 +19,9 @@ type unification.
 
 module LopezJuan where
 
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+
 import Data.Type.Equality ( (:~~:)(..) )
 import Data.Kind ( Type )
 import Data.Proxy ( Proxy )

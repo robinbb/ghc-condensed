@@ -1,3 +1,6 @@
+import Data.Function (($))
+import System.IO (print)
+import Prelude (Num((*), (+)))
 import Data.Word
 
 -- #497: using -O should not make these == 1

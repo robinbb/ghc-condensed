@@ -2,6 +2,8 @@
 
 module SplicesUsed where
 
+import Data.List (filter)
+
 import Splices
 
 maybeBool :: $(metaType1)

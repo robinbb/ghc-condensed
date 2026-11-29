@@ -2,6 +2,8 @@ module A
   ( MyType(..)
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data MyType
     = A
     | B

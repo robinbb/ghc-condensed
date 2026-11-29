@@ -1,4 +1,3 @@
-{-# Language NoImplicitPrelude #-}
 module LookupSub where
 import qualified LookupSubA
 import qualified LookupSubB

@@ -1,6 +1,8 @@
 {-# Language TypeApplications         #-}
 module T17963 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Types (Constraint, Type, TYPE, RuntimeRep(..))
 
 type Cat :: forall (rep :: RuntimeRep). TYPE rep -> Type

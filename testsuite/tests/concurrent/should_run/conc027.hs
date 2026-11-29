@@ -1,4 +1,5 @@
 
+import Control.Monad (Monad((>>)), sequence_)
 import Control.Concurrent
 
 main = do

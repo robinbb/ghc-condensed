@@ -1,5 +1,6 @@
 {-# LANGUAGE OverloadedLists, TypeFamilies #-}
 
+import System.IO (print)
 import GHC.Exts
 
 -- This nonsensical instance is used to test if fromListN is used properly in

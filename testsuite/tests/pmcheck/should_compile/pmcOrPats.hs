@@ -3,6 +3,10 @@
 
 module PmcOrPats where
 
+import Data.Bool (Bool(False, True))
+import Data.Ord (Ordering(EQ, GT, LT))
+import Data.Int (Int)
+
 data T = A | B
 data U = V | W
 

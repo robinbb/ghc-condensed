@@ -1,3 +1,6 @@
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Text.Read (read)
 import GHC.Conc.Sync
 import System.Environment
 

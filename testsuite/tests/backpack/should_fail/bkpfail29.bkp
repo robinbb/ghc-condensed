@@ -1,15 +1,18 @@
 unit p where
     signature A where
+        import Prelude
         data S
         type T = S
 unit q where
     signature A where
+        import Prelude
         data T
         type S = T
 unit r where
     dependency p[A=<A>]
     dependency q[A=<A>]
     module M where
+        import Prelude
         import A
         x :: S
         x = undefined

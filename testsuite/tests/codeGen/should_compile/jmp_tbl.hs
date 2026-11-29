@@ -48,6 +48,17 @@ into this funk is /very/ difficult.
 
 module DriverPipeline (compileFile) where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False, True), otherwise, (||))
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (undefined)
+
 import Control.Exception
 
 import Control.Applicative (Applicative(..))

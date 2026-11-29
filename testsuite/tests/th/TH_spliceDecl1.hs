@@ -3,6 +3,9 @@
 module TH_spliceDecl1
 where
 
+import Data.Maybe (Maybe(Nothing))
+import Control.Monad (Monad(return))
+
 import Language.Haskell.TH
 
 

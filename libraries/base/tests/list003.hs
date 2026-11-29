@@ -2,6 +2,11 @@
 
 module Main (main) where
 
+import Data.List (filter, length)
+import Data.Function (($))
+import System.IO (IO, print)
+import Prelude (odd)
+
 main :: IO ()
 main = print $ length $ filter odd [0 .. 9999999]
 

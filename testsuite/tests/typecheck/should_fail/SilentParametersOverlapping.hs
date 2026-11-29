@@ -2,6 +2,8 @@
 
 module SilentParametersOverlapping where 
 
+import Prelude (undefined)
+
 class C a where 
   c :: a -> () 
 

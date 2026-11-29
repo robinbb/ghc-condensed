@@ -3,6 +3,10 @@
 -- without standalone kind signatures: warnings
 module T22826 where
 
+import Data.Bool (Bool)
+import Data.Functor (Functor)
+import Data.Int (Int)
+
 import Data.Kind (Type)
 
 -- type family

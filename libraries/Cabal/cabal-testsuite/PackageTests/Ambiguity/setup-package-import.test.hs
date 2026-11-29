@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 -- Test that module name ambiguity can be resolved using package
 -- qualified imports.  (Paper Backpack doesn't natively support

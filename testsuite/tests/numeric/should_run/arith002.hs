@@ -1,5 +1,9 @@
 -- !!! basic Rational operations
 --
+import Data.List (map, (++))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (putStr)
 import Data.Ratio
 
 main

@@ -1,3 +1,4 @@
+import Data.Bool (Bool(False))
 import System.Directory
 import System.IO
 import System.IO.Error

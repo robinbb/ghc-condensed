@@ -3,6 +3,7 @@
 module ShouldCompile where
 
 \begin{code}
+  import System.IO (putStrLn)
   main = foo
 \end{code}
 

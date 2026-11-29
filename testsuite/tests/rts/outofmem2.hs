@@ -1,4 +1,8 @@
 -- Test for bug #1791
+import Data.Maybe (Maybe)
+import Control.Monad (Monad(return, (>>)))
+import Data.Int (Int)
+import System.IO (print)
 import Control.Monad.ST 
 import Data.Array.ST
 import Data.Array.MArray

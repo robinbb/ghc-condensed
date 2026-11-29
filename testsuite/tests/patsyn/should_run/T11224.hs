@@ -2,6 +2,13 @@
 
 module Main where
 
+import Data.List (sum)
+import Data.Maybe (Maybe(Just))
+import Data.Function (($))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO, print)
+
 import Text.Read
 
 pattern PRead :: Read a => () => a -> String

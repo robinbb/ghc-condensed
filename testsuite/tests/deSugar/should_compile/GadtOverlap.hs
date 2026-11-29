@@ -2,6 +2,9 @@
 
 module Gadt where
 
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+
 data T a where
    T1 :: T Int
    T2 :: T a

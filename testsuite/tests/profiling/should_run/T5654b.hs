@@ -7,6 +7,14 @@
 -- The stack we should see is main->f->g->h, but if we get this wrong
 -- (GHC 7.10) then the stack is main->f->h.
 
+import Data.List (concat, elem, foldr, map, repeat, take, (++))
+import Data.Bool (Bool(False, True), (||))
+import Data.Char (Char)
+import Data.Function ((.))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord((<), (>)))
+import Text.Read (read)
+import System.IO (putStr)
 {-# NOINLINE f #-}
 f :: Int -> Int
 f = g 3

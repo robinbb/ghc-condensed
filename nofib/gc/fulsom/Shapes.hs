@@ -19,6 +19,8 @@
 
 module Shapes where
 
+import Data.List (foldr1)
+
 import Interval
 import Kolor
 import Types

@@ -4,6 +4,9 @@
 -- Haskell-land
 module Main where
 
+import Control.Monad (Monad((>>=)))
+import System.IO (IO, putStrLn)
+
 import Foreign
 
 foreign import ccall "wrapper" wrap_f :: IO () -> IO (FunPtr (IO ()))

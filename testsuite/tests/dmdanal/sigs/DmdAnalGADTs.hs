@@ -1,6 +1,9 @@
 {-# LANGUAGE GADTs #-}
 module DmdAnalGADTs where
 
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 -- This tests the effect of different types in branches of a case
 
 data D a where

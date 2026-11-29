@@ -6,6 +6,9 @@
 {-# LANGUAGE TypeFamilies #-}
 module T27844 where
 
+import Data.Function (const)
+import Text.Show (Show(show))
+
 type family F a
 
 f :: (forall b. b -> (b, F c)) -> c -> ()

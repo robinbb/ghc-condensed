@@ -2,6 +2,9 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnliftedFFITypes #-}
 
+import Data.List ((++))
+import Data.Function (($))
+import Text.Show (Show(show))
 import Data.Foldable
 import GHC.Exts
 import GHC.Int

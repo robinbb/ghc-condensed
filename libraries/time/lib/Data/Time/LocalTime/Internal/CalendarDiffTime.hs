@@ -2,6 +2,12 @@
 
 module Data.Time.LocalTime.Internal.CalendarDiffTime where
 
+import Data.Function (($))
+import Data.Eq (Eq)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Prelude (Integer, Num(fromInteger, (*), (+), (-)), realToFrac, seq)
+
 import Control.DeepSeq
 import Data.Data
 import Data.Time.Calendar.CalendarDiffDays

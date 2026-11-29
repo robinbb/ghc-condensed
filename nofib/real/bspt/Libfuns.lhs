@@ -6,6 +6,7 @@
 > where
 
 
+> import Prelude (seq)
 > par x y =  y
 
 > plist l = par (pl l) l

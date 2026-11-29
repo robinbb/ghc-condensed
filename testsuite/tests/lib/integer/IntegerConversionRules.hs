@@ -2,6 +2,8 @@
 module IntegerConversionRules where
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 f1 :: Int -> Double
 f1 = fi
 

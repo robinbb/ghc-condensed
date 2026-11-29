@@ -1,5 +1,8 @@
 module T24221 where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 data Foo0
   -- | Docs for Foo1
   = Foo1 Int

@@ -20,6 +20,11 @@ module Benchmarks.DecodeUtf8
     , benchmarkASCII
     ) where
 
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import System.IO (FilePath, IO)
+
 import Data.ByteString.Lazy.Internal (ByteString(..))
 import Test.Tasty.Bench
 import qualified Data.ByteString as B

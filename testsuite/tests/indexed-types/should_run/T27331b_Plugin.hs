@@ -1,5 +1,12 @@
 module T27331b_Plugin ( plugin ) where
 
+import Data.List (length, map)
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return), mapM)
+import Data.Eq (Eq((==)))
+
 import GHC.Plugins
 import GHC.Core.Make.Box ( mkBox, mkUnbox )
 import GHC.Types.InlinePragma ( neverInlinePragma )

@@ -2,6 +2,8 @@
 
 module T12742 where
 
+import Data.Bool (Bool)
+
 import Data.Kind
 
 type family F :: forall k2. (k1, k2)

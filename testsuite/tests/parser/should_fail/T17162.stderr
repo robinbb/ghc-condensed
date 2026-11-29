@@ -1,4 +1,4 @@
-T17162.hs:7:21: error: [GHC-79767]
+T17162.hs:9:21: error: [GHC-79767]
     Illegal bang-pattern or strict binding
     !enc
     Suggested fix:

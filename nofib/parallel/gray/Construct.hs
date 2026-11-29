@@ -19,6 +19,12 @@ module Construct
     , rotateEyeX, rotateEyeY, rotateEyeZ
     ) where
 
+import Data.List (foldr1, map)
+import Data.Function (($))
+import Data.Ord (Ord(max, min))
+import Text.Show (Show)
+import Prelude (Double, Floating(cos, sin), Fractional((/)), Num((+), (-)))
+
 import Geometry
 
 -- In each case, we model the surface by a point and a pair of tangent vectors.

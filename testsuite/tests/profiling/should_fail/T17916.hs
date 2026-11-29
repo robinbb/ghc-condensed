@@ -3,4 +3,6 @@
 -- update the section scc-pragma in User's Guide.
 module T17916 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 f = {-# SCC CapitalCase #-} ()

@@ -1,6 +1,8 @@
 {-# LANGUAGE  MagicHash, BangPatterns #-}
 module ShouldCompile where
 
+import System.IO (putStr)
+
 import GHC.Exts
 
 data CList = CNil | CCons Int# CList

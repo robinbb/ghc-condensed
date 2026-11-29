@@ -5,6 +5,16 @@ module Distribution.Utils.String
   , trim
   ) where
 
+import Data.List (dropWhile)
+import Data.Bool (otherwise, (||))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Num((-)), fromIntegral)
+
 import Data.Bits
 import Data.Char (chr, ord)
 import Data.List (dropWhileEnd)

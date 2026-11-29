@@ -1,17 +1,21 @@
 unit r where
     signature H where
+        import Prelude
         data Foo = Foo
     -- NB: Foo here gets compiled into Foo{v} on the RHS, referring
     -- to the DataCon wrapper!
     -- (There should be a test for type class too)
     module M where
+        import Prelude
         import H
         d = Foo
 
 unit h-impl where
     module A where
+        import Prelude
         data Foo = Foo
     module H(Foo(..)) where
+        import Prelude
         import A
 
 unit s where

@@ -1,5 +1,8 @@
 {-# Language TemplateHaskell #-}
 module T11046_helper where
+import Data.Maybe (Maybe(Just, Nothing))
+import Control.Monad (Monad(return), MonadFail(fail))
+import Data.String (String)
 import Language.Haskell.TH
 
 check :: String -> Q [Dec]

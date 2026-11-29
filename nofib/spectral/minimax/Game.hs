@@ -1,5 +1,13 @@
 module Game where
 
+import Data.List (foldr, map, (++))
+import Data.Bool (otherwise)
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>)))
+import Data.String (String)
+import Text.Show (Show(show))
+
 import Board
 import Wins
 import Tree

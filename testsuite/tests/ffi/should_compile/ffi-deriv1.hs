@@ -6,6 +6,11 @@
 
 module ShouldCompile where
 
+import Data.Functor (Functor)
+import Control.Monad (Monad((>>=)))
+import Data.Int (Int)
+import System.IO (IO)
+
 import Control.Applicative (Applicative)
 
 import Foreign.Ptr

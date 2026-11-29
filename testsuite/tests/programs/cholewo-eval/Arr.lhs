@@ -28,6 +28,19 @@ module Arr (
 -- showsVecList, showsMatList
 --  spy,
 ) where
+import Data.List (concat, foldl1, length, maximum, replicate, sum, (++),
+                  (!!))
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False), otherwise, (&&))
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read(readsPrec), readParen, reads)
+import Text.Show (Show(showsPrec), showChar, showString, shows)
+import Prelude (Num(abs, negate, signum, (*), (+), (-)), RealFloat, error)
 import Data.Array
 import Numeric
 --import Trace

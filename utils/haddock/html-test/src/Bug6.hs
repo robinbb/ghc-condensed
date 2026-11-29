@@ -2,6 +2,8 @@
 -- | Exporting records.
 module Bug6( A(A), B(B), b, C(C,c1,c2), D(D,d1), E(E) ) where
 
+import Prelude
+
 -- |
 -- This record is exported without its field
 data A = A { a :: Int }

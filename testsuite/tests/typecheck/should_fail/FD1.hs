@@ -8,6 +8,8 @@
 
 module ShouldCompile where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 class E a b | a -> b, b -> a
 instance E a a
 

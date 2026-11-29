@@ -3,6 +3,9 @@
 
 module T10819 where
 
+import Data.Maybe (Maybe(Nothing))
+import Data.Int (Int)
+
 import T10819_Lib
 
 import Language.Haskell.TH.Syntax

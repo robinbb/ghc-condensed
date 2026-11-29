@@ -2,6 +2,12 @@
 
 module ClosedFam1 where
 
+import Data.Maybe (Maybe)
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+
 import Language.Haskell.TH
 
 $(do { decl <- [d| type family Foo a (b :: k) where

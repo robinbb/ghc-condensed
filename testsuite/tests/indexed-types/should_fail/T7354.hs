@@ -2,6 +2,14 @@
 
 module T7354 where
 
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Num((*), (-)))
+
 import Data.Kind (Type)
 
 type family Base t :: Type -> Type

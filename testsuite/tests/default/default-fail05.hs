@@ -2,6 +2,12 @@
 
 {-# LANGUAGE Haskell2010, NamedDefaults #-}
 
+import Data.Maybe (Maybe)
+import Data.Function (($))
+import Data.Functor (Functor)
+import Control.Applicative (Applicative(pure))
+import Data.Traversable (Traversable(traverse))
+import System.IO (print)
 import Data.Foldable (Foldable, toList)
 
 default Foldable (Maybe, [])

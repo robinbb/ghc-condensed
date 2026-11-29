@@ -3,6 +3,12 @@
 
 module T16976 where
 
+import Data.Maybe (Maybe(Nothing))
+import Data.Bool (not)
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor)
+import Control.Monad (Monad(return))
+
 import Language.Haskell.TH (reifyType, runIO)
 import Language.Haskell.TH.Ppr (ppr_sig)
 import Data.Foldable (for_)

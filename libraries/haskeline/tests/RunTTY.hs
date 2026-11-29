@@ -11,6 +11,18 @@ module RunTTY (Invocation(..),
             setUTF8
             ) where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst)
+import Data.Bool (Bool, otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return), mapM)
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Text.Show (Show)
+import qualified Prelude (filter)
+
 import Control.Concurrent
 import Data.ByteString as B
 import System.IO

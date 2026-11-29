@@ -8,6 +8,9 @@
 
 module ShouldCompile where
 
+import Data.Function (id)
+import Data.Int (Int)
+
 -- module Foo where
 
 class Bug f a r | f a -> r where

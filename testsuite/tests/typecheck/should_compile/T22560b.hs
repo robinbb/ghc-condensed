@@ -2,6 +2,8 @@
 
 module T22560b where
 
+import Data.Maybe (Maybe(Just, Nothing))
+
 import Data.Kind
 
 data P a b = MkP

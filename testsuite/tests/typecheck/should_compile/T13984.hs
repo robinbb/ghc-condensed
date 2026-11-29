@@ -1,6 +1,10 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Panic where
 
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+import System.IO (IO)
+
 import Language.Haskell.TH
 
 expr :: IO Exp

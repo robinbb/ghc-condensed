@@ -2,6 +2,9 @@
 
 module T19847b where
 
+import Data.Bool (Bool)
+import Prelude (type (~))
+
 import Data.Kind
 
 data T (a :: Type) b where

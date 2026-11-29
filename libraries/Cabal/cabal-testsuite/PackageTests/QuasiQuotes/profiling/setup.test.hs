@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 -- Test building a profiled library/executable which uses QuasiQuotes
 -- (setup has to build the non-profiled version first)

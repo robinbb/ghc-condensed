@@ -3,6 +3,10 @@
              MonoLocalBinds #-}
 module T23024a where
 
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Prelude (Double, undefined)
+
 import System.IO.Unsafe
 import Control.Monad.ST ( ST, runST )
 import Foreign.ForeignPtr

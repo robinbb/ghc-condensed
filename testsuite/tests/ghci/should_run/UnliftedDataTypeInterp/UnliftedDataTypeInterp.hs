@@ -2,6 +2,13 @@
 
 module Main where
 
+import Data.List (map, (++))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO, print, putStrLn)
+
 {-
   Test pattern matching on unlifted data types in ghci
  -}

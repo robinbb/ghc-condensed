@@ -2,6 +2,8 @@
 
 module Roles8 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data T1 a = K1 a
 
 type role T1 nominal

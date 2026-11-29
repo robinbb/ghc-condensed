@@ -1,6 +1,11 @@
 {- FOURMOLU_DISABLE -}
 {-# LANGUAGE DeriveGeneric #-}
 module Distribution.Simple.Build.PathsModule.Z (render, Z(..)) where
+import Data.Bool (Bool)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import System.IO (FilePath)
 import Distribution.ZinzaPrelude
 data Z
     = Z {zPackageName :: PackageName,

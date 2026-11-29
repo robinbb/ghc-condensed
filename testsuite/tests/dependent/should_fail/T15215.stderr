@@ -1,4 +1,4 @@
-T15215.hs:14:14: error: [GHC-28374]
+T15215.hs:16:14: error: [GHC-28374]
     • Data constructor ‘MkA’ cannot be used here
         (it has an unpromotable context ‘Show (Maybe a)’)
     • In the first argument of ‘SA’, namely ‘MkA’

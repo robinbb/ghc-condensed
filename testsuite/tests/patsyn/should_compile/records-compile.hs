@@ -1,6 +1,9 @@
 {-# LANGUAGE PatternSynonyms #-}
 module ShouldCompile where
 
+import Data.Int (Int)
+import Data.String (String)
+
 pattern Single{x} = [x]
 
 -- Selector

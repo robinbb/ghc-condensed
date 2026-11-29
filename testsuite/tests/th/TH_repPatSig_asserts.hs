@@ -1,5 +1,15 @@
 module TH_repPatSig_asserts where
 
+import Data.List ((++))
+import Data.Either (Either)
+import Data.Bool ((&&))
+import Data.Char (Char)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+
 import Language.Haskell.TH
 
 assertFoo :: Q [Dec] -> Q [Dec]

@@ -2,6 +2,9 @@
 
 module Refl2 where
 
+import Data.Function (id)
+import Prelude (undefined)
+
 import Data.Kind (Type)
 
 type family T (a :: Type -> Type) :: Type -> Type

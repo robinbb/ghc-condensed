@@ -6,6 +6,8 @@
 
 module ShouldCompile where
 
+import Data.Int (Int)
+
 data R = R {field :: Int}
 
 test:: (?param :: R) => a -> Int

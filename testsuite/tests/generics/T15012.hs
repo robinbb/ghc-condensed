@@ -1,5 +1,8 @@
 module T15012 where
 
+import Data.Function (($))
+import System.IO (IO, print)
+
 import GHC.Generics
 import T15012a
 

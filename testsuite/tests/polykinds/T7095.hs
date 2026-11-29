@@ -2,6 +2,10 @@
 
 module T7095 where
 
+import Data.Function (const, ($))
+import Data.Int (Int)
+import Prelude (Num((+)), undefined)
+
 data Wrapped t = Wrapped 
 
 class Len l where

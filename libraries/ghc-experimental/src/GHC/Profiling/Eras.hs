@@ -1,5 +1,4 @@
 {-# LANGUAGE Safe #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 module GHC.Profiling.Eras ( setUserEra
                      , getUserEra

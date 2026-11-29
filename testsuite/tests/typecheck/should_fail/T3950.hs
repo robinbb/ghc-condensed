@@ -3,6 +3,10 @@
 
 module T3950 where
 
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool)
+import Prelude (undefined)
+
 -- Id :: (* -> * -> *) -> * -> * -> *
 data Id p x y = Id (p x y)
 

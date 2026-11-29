@@ -3,6 +3,12 @@
 
 module T19398 where
 
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (even)
+
 data T a = MkT !a !a
 
 f :: T a -> T a

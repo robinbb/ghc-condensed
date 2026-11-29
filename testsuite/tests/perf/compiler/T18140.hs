@@ -4,6 +4,9 @@
 module T18140 where
 
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool)
+
 data D = D
   !(Maybe Bool)
   !(Maybe Bool)

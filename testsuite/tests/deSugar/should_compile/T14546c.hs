@@ -1,5 +1,6 @@
 {-# LANGUAGE OverloadedStrings #-}
 
+import System.IO (IO, putStrLn)
 import qualified Data.ByteString as B
 
 main :: IO ()

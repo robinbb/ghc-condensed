@@ -14,6 +14,12 @@
 
 module Sub_Core4 where
 
+import Data.List (elem, foldr, foldr1, length, map, reverse, (++), (!!))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(min))
+import Data.Int (Int)
+import Prelude (Num((+), (-)), error)
+
 import Vtslib
 
 import Core_datatype

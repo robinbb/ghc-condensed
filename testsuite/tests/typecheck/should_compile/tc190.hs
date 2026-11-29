@@ -4,6 +4,8 @@
 
 module Foo where
 
+import Data.Int (Int)
+
 import Data.Kind (Type)
 
 data HT (ref :: Type -> Type)

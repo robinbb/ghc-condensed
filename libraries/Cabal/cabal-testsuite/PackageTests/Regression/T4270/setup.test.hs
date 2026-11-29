@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 -- Test if detailed-0.9 builds correctly and runs
 -- when linked dynamically

@@ -1,5 +1,7 @@
 module T22428 where
 
+import Prelude (Integer, Num((-)))
+
 f :: Integer -> Integer -> Integer
 f x y = go y
   where

@@ -2,6 +2,8 @@
 
 module T7453 where
 
+import Data.Function (const)
+
 newtype Id a = Id { runId :: a }
 
 -- cast1 :: a -> b

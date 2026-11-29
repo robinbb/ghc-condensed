@@ -2,6 +2,8 @@
 
 module NoBlockArgumentsFail4 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Tuple (swap)
 
 fCaseOf x = (*2) case x of

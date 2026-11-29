@@ -2,6 +2,9 @@
 
 module T13776 where
 
+import Data.List (sum)
+import Data.Int (Int)
+
 import Language.Haskell.TH
 
 spliceTy1 :: $(conT ''(,) `appT` conT ''Int `appT` conT ''Int)

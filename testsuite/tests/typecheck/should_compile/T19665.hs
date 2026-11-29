@@ -5,6 +5,8 @@
 
 module T19665 where
 
+import Prelude (type (~))
+
 import Data.Coerce
 
 data T a

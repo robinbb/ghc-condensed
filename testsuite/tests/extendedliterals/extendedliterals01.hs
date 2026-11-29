@@ -6,6 +6,8 @@
 
 module Ex where
 
+import Text.Show (Show)
+
 import GHC.Exts
 import GHC.Word
 import GHC.Int

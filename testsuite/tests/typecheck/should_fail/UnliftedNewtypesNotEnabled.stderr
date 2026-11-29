@@ -1,4 +1,4 @@
-UnliftedNewtypesNotEnabled.hs:9:1: error: [GHC-55233]
+UnliftedNewtypesNotEnabled.hs:11:1: error: [GHC-55233]
     • Newtype has non-Type return kind ‘TYPE GHC.Internal.Types.IntRep’
     • In the newtype declaration for ‘Baz’
     Suggested fix:

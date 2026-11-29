@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T17007 where
 
+import Data.Int (Int)
+
 type ItemColID a b = Int  -- Discards a,b
 
 get :: ItemColID a b -> ItemColID a b

@@ -1,5 +1,13 @@
 -- test conversion of funny numbers through Rational (#3676)
 
+import Data.List (concat, map)
+import Data.Function (($), (.))
+import Control.Monad (mapM_)
+import Data.Ratio (Rational)
+import Text.Read (Read, read)
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+import Prelude (Double, Float, Fractional((/)), realToFrac)
 main = mapM_ putStrLn $ concat $
   [map (show.d2d) doubles1,
    map (show.d2f) doubles1,

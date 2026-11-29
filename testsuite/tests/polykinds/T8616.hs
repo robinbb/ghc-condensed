@@ -1,5 +1,7 @@
 module T8616 where
 
+import Prelude (undefined)
+
 import Data.Proxy
 import GHC.Exts
 

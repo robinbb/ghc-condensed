@@ -1,4 +1,7 @@
 module Bug where
+import Data.Word (Word)
+import Data.String (String)
+import Prelude (Num((+)))
 -- This ugly cascading case reduces to:
 --    case x of
 --       0 -> "0"

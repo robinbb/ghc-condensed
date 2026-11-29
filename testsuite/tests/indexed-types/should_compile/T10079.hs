@@ -2,6 +2,8 @@
 {-# LANGUAGE FunctionalDependencies #-}
 module T10079 where
 
+import Data.Function (const, (.))
+
 import Control.Applicative
 import Data.Coerce
 

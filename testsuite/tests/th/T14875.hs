@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T14875 where
 
+import Data.Bool (Bool(False, True))
+
 $([d| f :: Bool -> Bool
       f x = case x of
               (True :: Bool) -> True

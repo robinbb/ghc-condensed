@@ -1,4 +1,8 @@
 module Physical where
+import Data.Eq (Eq)
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Float, Floating(pi), Num((+), (-)))
 import TypesettingTricks
 class (Eq a, Show a) => Physical a where
   fromPhysical:: a -> Float

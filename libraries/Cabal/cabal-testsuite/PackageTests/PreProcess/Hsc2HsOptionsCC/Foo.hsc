@@ -1,5 +1,7 @@
 module Foo where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- https://isocpp.org/wiki/faq/mixing-c-and-cpp
 compiler :: String
 #ifdef __cplusplus

@@ -17,6 +17,12 @@ module System.Posix.SharedMem
     (ShmOpenFlags(..), shmOpen, shmUnlink)
     where
 
+import Data.Bool (Bool)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import System.IO (IO)
+
 #include "HsUnix.h"
 
 #include <sys/types.h>

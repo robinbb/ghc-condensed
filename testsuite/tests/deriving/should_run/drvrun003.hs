@@ -1,6 +1,10 @@
 -- !!! Deriving Show/Read for nullary constructors.
 module Main(main) where
 
+import Text.Read (Read, read)
+import Text.Show (Show(show))
+import System.IO (print)
+
 data A = B | C deriving ( Show, Read )
 
 data Opt = N | Y A deriving (Show, Read)

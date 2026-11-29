@@ -3,6 +3,8 @@
 
 module T12387a where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Generics
 import Language.Haskell.TH.Lib
 

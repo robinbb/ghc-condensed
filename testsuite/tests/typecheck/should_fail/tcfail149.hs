@@ -1,5 +1,11 @@
 module Main where
 
+import Data.List ((++))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (print)
+
 class C a where
   op :: (Show a, Show b) => a -> b -> String
         -- This class op adds a constraint on 'a'

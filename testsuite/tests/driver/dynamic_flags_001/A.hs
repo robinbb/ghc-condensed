@@ -3,6 +3,9 @@
 
 module A (a, a_type_default, a_missing_sig) where
 
+import Data.Int (Int)
+import Prelude ((^))
+
 a :: Int
 a = 4
 

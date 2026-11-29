@@ -8,6 +8,9 @@
 
 module ShouldCompile where
 
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 data R = R {f :: Int}
 
 foo :: (?x :: Int) => R -> R

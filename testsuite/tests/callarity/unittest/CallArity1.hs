@@ -1,4 +1,10 @@
 {-# LANGUAGE TupleSections #-}
+import Data.List (map, words, zipWith3)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (flip, ($), (.))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Integer)
 import GHC.Core
 import GHC.Core.Utils
 import GHC.Types.Id

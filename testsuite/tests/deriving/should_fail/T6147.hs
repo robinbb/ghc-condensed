@@ -1,6 +1,8 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving, TypeFamilies #-}
 module T6147 where
 
+import Data.Int (Int)
+
 data family T a
 data instance T Int = T_Int Int
 

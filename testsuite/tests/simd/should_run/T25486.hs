@@ -2,6 +2,10 @@
 
 module Main where
 
+import Data.Function (($))
+import System.IO (print)
+import Prelude (Num((-)))
+
 import GHC.Exts
 import GHC.IO
 import Data.Array.Base

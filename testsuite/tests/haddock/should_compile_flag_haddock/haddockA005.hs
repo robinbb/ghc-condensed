@@ -1,3 +1,4 @@
+import Prelude (undefined)
 hej = undefined
 
 -- | 1l3i1j3 as

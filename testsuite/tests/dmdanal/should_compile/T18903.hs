@@ -4,6 +4,10 @@
 -- is called, the second component of the pair is evaluated strictly".
 module T18903 where
 
+import Data.Tuple (snd, uncurry)
+import Data.Int (Int)
+import Prelude (Integral(div), Num((*), (+)))
+
 h :: Int -> Int
 h m =
   let g :: Int -> (Int,Int)

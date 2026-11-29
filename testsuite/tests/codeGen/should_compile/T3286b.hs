@@ -3,6 +3,13 @@
 
 module T3286b (LogFloat) where
 
+import Data.Bool (otherwise, (&&))
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Text.Show (Show)
+import Prelude (Double, Fractional(fromRational, (/)), Num((-)), error)
+
 newtype LogFloat = LogFloat Double
     deriving (Eq, Ord, Num, Show)
 

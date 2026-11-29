@@ -9,6 +9,10 @@
 
 module Main where
 
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (print)
+
 import FakePrelude
 import TypeEq
 import TypeCast

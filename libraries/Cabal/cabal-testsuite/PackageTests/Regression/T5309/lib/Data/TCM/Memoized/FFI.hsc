@@ -26,6 +26,8 @@ module Data.TCM.Memoized.FFI
   , constructEmptyElement
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Bio.Character.Exportable.Class
 import Data.Bits
 import Foreign         hiding (alignPtr)

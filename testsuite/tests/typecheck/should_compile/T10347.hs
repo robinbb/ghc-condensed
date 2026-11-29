@@ -1,6 +1,8 @@
 {-# OPTIONS_GHC -Wunused-imports -Wunused-top-binds #-}
 module T10347 (N, mkN, mkSum) where
 
+import Data.Int (Int)
+
 import Data.Coerce
 import Data.Monoid (Sum(Sum))
 

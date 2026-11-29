@@ -2,6 +2,8 @@
 
 module T9069 where
 
+import Data.Functor (Functor)
+
 import Data.Foldable
 import Data.Traversable
 

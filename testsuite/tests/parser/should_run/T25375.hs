@@ -1,5 +1,7 @@
 
 
+import Data.List (unlines)
+import System.IO (print)
 str1 = unlines
   [ "aaa"
   , "bbb"

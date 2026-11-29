@@ -4,6 +4,11 @@
 
 module ShouldCompile where
 
+import Data.List (lookup)
+import Data.Tuple (fst)
+import Data.Int (Int)
+import Data.String (String)
+
 import Data.Maybe
 
 type Env = ([(String,Int)],Int)

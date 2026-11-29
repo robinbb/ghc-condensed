@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 
 -- We are testing if the build-tools program is found in path before programs e.g. in extra-prog-path or the system path

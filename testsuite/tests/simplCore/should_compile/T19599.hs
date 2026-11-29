@@ -1,5 +1,11 @@
 module SPEC where
 
+import Data.Function (($), (.))
+import Data.Enum (Enum(succ))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+
 class (Show a, Enum a) => MyShow a where
     myShow :: a -> String
 

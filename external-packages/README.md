@@ -153,7 +153,10 @@ haddock-library 1.11.0 for pandoc while the tree ships 1.12.0).
   (haskell-src-exts's `tests/examples`, listed in `lib/strip.rb`), since
   those are read as data and compared against golden files. A module-wide instance default
   (OverlappingInstances, IncoherentInstances) is dropped like a removed
-  extension; the per-instance pragmas a package then needs, found by
+  extension, and so is NoImplicitPrelude, after the fetch has noted which
+  modules had it: those keep their own imports, the others get listed
+  Prelude imports (see "Fetching the corpus"); the per-instance pragmas a
+  package then needs, found by
   building it and reading the overlap errors, are a patch. Packages
   that do not build or
   whose tests fail are kept, with `expected: build-failure`, `test-failure`,
@@ -187,7 +190,9 @@ haddock-library 1.11.0 for pandoc while the tree ships 1.12.0).
   `cabal` are committed.
 - `patches/`: the deliberate exceptions, as diffs (see its README).
 - `audit-patches.rb`: checks every patch against a freshly fetched and
-  stripped copy of its package, as `add.rb --fetch` would apply it. Run
+  stripped copy of its package, as `add.rb --fetch` would apply it; a
+  working copy that differs from the patched copy by Prelude import lines
+  alone, which the fetch writes afterwards, counts as reproduced. Run
   it after every removal.
 
 ## What is committed
@@ -205,8 +210,15 @@ fresh clone, inside `nix develop` with network access:
 
 clones every repository at its recorded tag or commit, vendors every
 sdist and every standalone project's private copies, strips the removed
-extensions and applies the patches. It skips whatever is already
-present, so it is safe to rerun.
+extensions, applies the patches, and then gives every module it fetched
+its Prelude imports: this compiler never imports the Prelude implicitly,
+so the modules that relied on the implicit import get a listed import of
+the Prelude names they use, found by building the corpus once with
+`-ddump-minimal-imports` (`prelude-imports/README.md`; the build needs
+`--build-root`, and `--no-rewrite` skips the step). A module whose dump
+the build did not produce keeps a bare `import Prelude` with a marker
+comment. `--fetch` skips whatever is already present, so it is safe to
+rerun.
 
 ## Adding or bumping a package
 

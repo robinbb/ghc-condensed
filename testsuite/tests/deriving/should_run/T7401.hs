@@ -1,6 +1,12 @@
 {-# LANGUAGE EmptyDataDeriving #-}
 module Main where
 
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare))
+import Text.Read (Read)
+import Text.Show (Show)
+import System.IO (IO, print)
+
 import Data.Function
 
 data Foo

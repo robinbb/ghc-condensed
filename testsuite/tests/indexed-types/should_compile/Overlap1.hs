@@ -2,6 +2,10 @@
 
 module Overlap1 where
 
+import Data.Bool (Bool(False))
+import Data.Char (Char)
+import Data.Int (Int)
+
 type family F a where
   F Int = Int
   F a = Bool

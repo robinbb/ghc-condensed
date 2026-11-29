@@ -1,4 +1,4 @@
-T7368.hs:3:10: error: [GHC-18872]
+T7368.hs:6:10: error: [GHC-18872]
     • Couldn't match kind ‘Type -> Type’ with ‘Type’
       When matching types
         b0 :: Type

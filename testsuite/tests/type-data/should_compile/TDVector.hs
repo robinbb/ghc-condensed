@@ -2,6 +2,8 @@
 {-# LANGUAGE MonoLocalBinds #-}
 module TDVector where
 
+import Data.Functor (Functor(fmap))
+
 import Data.Kind (Type)
 
 type data Nat = Zero | Succ Nat

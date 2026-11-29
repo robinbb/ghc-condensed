@@ -4,6 +4,10 @@
 --
 module ShouldSucceed where
 
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Prelude (Double)
+
 data T a b
   = C1 (Foo a) (Bar b) 
   | C2 Int (T b a) 

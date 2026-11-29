@@ -1,6 +1,11 @@
 {-# LANGUAGE NamedDefaults #-}
 module Main where
 
+import Data.List ((++))
+import Data.Function (($))
+import System.IO (IO, putStrLn)
+import Prelude (undefined)
+
 import A
 
 -- This function contains an ambiguous type

@@ -1,5 +1,12 @@
 module Main where
 
+import Data.List (head)
+import Data.Tuple (fst)
+import Data.Eq (Eq)
+import Text.Read (Read, read, reads)
+import Text.Show (Show)
+import System.IO (print)
+
 {-
   If a fixity declaration hasn't been supplied for
   an operator, it is defaulted to being "infixl 9".

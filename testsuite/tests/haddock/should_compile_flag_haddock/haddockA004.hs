@@ -1,6 +1,8 @@
 
 module ShouldCompile where
 
+import Prelude (undefined)
+
 -- | blabla öqewjlaskjfdasklöjfaslökj
 -- aslfdjaskldaskldasjda
 -- xxxxxx

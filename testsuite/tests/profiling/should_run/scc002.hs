@@ -1,5 +1,9 @@
 module Main (main) where
 
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (Num((+)))
+
 import Data.Array.Unboxed
 import System.Environment
 

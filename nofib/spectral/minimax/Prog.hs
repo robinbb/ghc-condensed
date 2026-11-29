@@ -1,5 +1,8 @@
 module Prog(prog) where
 
+import Data.List (concat, map, (++))
+import Data.String (String)
+
 import Board
 import Wins
 import Game

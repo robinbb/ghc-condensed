@@ -1,5 +1,12 @@
 module ParseLib where
 
+import Data.List (filter, head, length, map, null, span, splitAt, tail)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool, not, otherwise)
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+
 import Data.Char
 
 type Parser a = String -> [(a, String)]

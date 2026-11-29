@@ -1,6 +1,6 @@
 :l Test3.hs
 -- set a break on the [] case in map
-:b 1
+:b 2
 -- trace an execution
 :tr mymap (+1) [1,2]
 :hist

@@ -1,4 +1,6 @@
 
+import Data.Bool (Bool(False))
+import System.IO (IO)
 import Control.Exception
 
 -- We want to get the assertion failure, not the overflow exception.

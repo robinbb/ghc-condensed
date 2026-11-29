@@ -1,5 +1,12 @@
 module T14628 where
 
+import Data.List (concatMap, length, (++))
+import Data.Function ((.))
+import Control.Monad (Monad((>>)), mapM_)
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Num((+)))
+
 import System.IO
 import Control.Monad.IO.Class
 import Control.Monad.Trans.State

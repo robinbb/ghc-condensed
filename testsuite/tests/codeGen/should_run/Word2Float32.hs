@@ -1,6 +1,10 @@
 {-# LANGUAGE MagicHash #-}
 module Main (main) where
 
+import Data.Function (($), (.))
+import Text.Show (Show(show))
+import System.IO (IO, print)
+
 import GHC.Exts (Double(D#), Float(F#), Word(W#), word2Double#, word2Float#)
 
 main :: IO ()

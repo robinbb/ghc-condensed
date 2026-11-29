@@ -2,6 +2,9 @@
              GADTs, ConstraintKinds, TypeFamilies #-}
 module T8705 where
 
+import Data.Maybe (Maybe(Just))
+import Prelude (undefined, type (~))
+
 data family Sing (a :: k)
 data Proxy a = Proxy
 

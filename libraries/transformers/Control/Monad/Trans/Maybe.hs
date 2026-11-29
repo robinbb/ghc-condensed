@@ -41,6 +41,19 @@ module Control.Monad.Trans.Maybe (
     liftPass,
   ) where
 
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)), MonadFail(fail))
+import Data.Foldable (Foldable(foldMap))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare))
+import Text.Read (Read(readsPrec))
+import Text.Show (Show(showsPrec))
+import Prelude (error, ($!))
+
 import Control.Monad.IO.Class
 import Control.Monad.Signatures
 import Control.Monad.Trans.Class

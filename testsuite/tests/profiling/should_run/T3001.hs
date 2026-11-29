@@ -4,5 +4,9 @@
 
 module Main (main) where
 
+import Data.List (replicate)
+import Data.Function (($))
+import System.IO (IO, print)
+
 main :: IO ()
 main = print $ replicate 40000 'x'

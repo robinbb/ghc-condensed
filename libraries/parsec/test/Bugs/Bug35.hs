@@ -1,6 +1,12 @@
 
 module Bugs.Bug35 (main) where
 
+import Data.Either (Either(Right))
+import Control.Monad (mapM_)
+import Data.String (String)
+import Text.Read (read)
+import Prelude (Double)
+
 import Text.Parsec
 import Text.Parsec.Language
 import Text.Parsec.String

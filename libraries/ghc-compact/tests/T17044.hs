@@ -2,6 +2,9 @@
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UnboxedTuples #-}
 
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
 import Data.Traversable (for)
 import GHC.Compact
 import GHC.Exts

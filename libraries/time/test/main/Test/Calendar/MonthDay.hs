@@ -2,6 +2,13 @@ module Test.Calendar.MonthDay (
     testMonthDay,
 ) where
 
+import Data.List (concat, map, unlines, (++))
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+
 import Data.Time.Calendar
 import Data.Time.Calendar.Month
 import Data.Time.Calendar.MonthDay

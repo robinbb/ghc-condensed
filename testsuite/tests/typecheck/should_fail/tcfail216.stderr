@@ -1,5 +1,5 @@
 
-tcfail216.hs:4:1: error: [GHC-29210]
+tcfail216.hs:8:1: error: [GHC-29210]
     • Potential superclass cycle for ‘A’
         one of whose superclass constraints is headed by a type variable:
           ‘cls (A cls)’

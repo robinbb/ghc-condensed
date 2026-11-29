@@ -5,6 +5,8 @@
 --  and unboxed components).
 -- See #1509; also Note [Primop wrappers] in GHC.Types.Id
 
+import Data.Function (($))
+import System.IO (print)
 import GHC.Exts
 
 main = do

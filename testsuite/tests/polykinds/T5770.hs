@@ -2,6 +2,9 @@
 
 module T5770 where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 convert :: a -> b
 convert = convert
 

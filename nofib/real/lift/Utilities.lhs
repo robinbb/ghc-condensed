@@ -17,6 +17,14 @@ Utilities module for the fully lazy lambda lifter
 Association lists are represented using a transparent type, because
 it is so convenient to be able to use the usual list functions on them.
 
+> import Data.List (foldr, head, (++))
+> import Data.Eq (Eq((==)))
+> import Data.Ord (Ord((<), (>)))
+> import Data.Int (Int)
+> import Data.String (String)
+> import Text.Show (Show(show))
+> import Prelude (Num((+)))
+>
 > type Assn key value = [(key, value)]
 >
 > assLookup :: Eq key => Assn key value -> key -> value

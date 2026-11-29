@@ -1,8 +1,10 @@
 unit p where
     signature H where
+        import Prelude
         data T
         x :: Bool
     module A where
+        import Prelude
         import H
         data A = MkA T
         y = x
@@ -12,6 +14,7 @@ unit q where
 
 unit h where
     module H where
+        import Prelude
         data T = T
         x = True
 

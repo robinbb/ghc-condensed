@@ -5,6 +5,8 @@
 
 module Roles3 where
 
+import Prelude (type (~))
+
 class C1 a where
   meth1 :: a -> a
 

@@ -3,6 +3,11 @@
 {-# LANGUAGE RecordWildCards #-}
 -- tests for spilling of vector registers
 
+import Data.Bool ((&&))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+import System.IO (IO, print)
 import GHC.Exts
 
 data FloatX4  = FX4# FloatX4#

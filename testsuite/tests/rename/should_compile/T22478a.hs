@@ -7,6 +7,14 @@
 
 module T22478a where
 
+import Data.Maybe (Maybe(Nothing))
+import Data.Either (Either)
+import Data.Bool (Bool)
+import Data.Functor (Functor)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Prelude (Num)
+
 import Data.Kind (Type, Constraint)
 import GHC.Exts (Multiplicity(Many))
 import qualified Language.Haskell.TH as TH

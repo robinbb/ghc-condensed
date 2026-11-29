@@ -1,3 +1,14 @@
+import Data.List (concat, drop, foldr, lines, map, take, unlines)
+import Data.Char (Char)
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Enum (Enum(fromEnum, toEnum))
+import Data.Int (Int)
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (interact)
+import Prelude (Integer, Integral(div, mod), Num((*), (+), (-)), even,
+                fromIntegral)
 d=25637784375346753+0158409406114519728029864689069987389733-25637784375346753
 
 cox(n)=foldr   (\x(y)->128*      y+x)0(n)

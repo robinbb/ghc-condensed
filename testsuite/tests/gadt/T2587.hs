@@ -8,6 +8,8 @@
 
 module GadtBug(bug) where
 
+import Prelude (Double, undefined)
+
 data Existential = forall a . Existential (Gadt a)
 
 data Gadt a where Value :: Gadt Double

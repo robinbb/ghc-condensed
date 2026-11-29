@@ -1,5 +1,6 @@
 {-# LANGUAGE PatternSynonyms #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 data MyRec = MyRec { foo :: Int, qux :: String }
 
 pattern HisRec{f1, f2} = MyRec{foo = f1, qux=f2}

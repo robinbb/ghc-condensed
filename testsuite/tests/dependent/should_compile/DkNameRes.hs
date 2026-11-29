@@ -2,6 +2,8 @@
 
 module DkNameRes where
 
+import Data.Bool (Bool(True))
+
 import Data.Proxy
 import Data.Kind
 

@@ -2,17 +2,21 @@
 {-# LANGUAGE RoleAnnotations #-}
 unit p where
     signature A where
+        import Prelude
         import Data.Kind (Type)
         data T (a :: Type)
 unit q1 where
     module A where
+        import Prelude
         data T a = T a
 unit q2 where
     module A where
+        import Prelude
         type role T nominal
         data T a = T a
 unit q3 where
     module A where
+        import Prelude
         import Data.Kind (Type)
         data T (a :: Type) = T
 unit r where
@@ -23,10 +27,12 @@ unit r where
 
 unit p2 where
     signature A where
+        import Prelude
         import Data.Kind (Type)
         type role T representational
         data T (a :: Type)
     module M where
+        import Prelude
         import Data.Coerce
         import A
         newtype K = K Int
@@ -37,6 +43,7 @@ unit p3 where
     dependency p[A=<A>]
     dependency p2[A=<A>]
     module M2 where
+        import Prelude
         import Data.Coerce
         import A
         newtype K = K Int

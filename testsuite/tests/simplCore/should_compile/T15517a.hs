@@ -5,6 +5,9 @@
 {-# LANGUAGE TypeOperators           #-}
 module T15517a () where
 
+import Data.Function (($))
+import Data.Int (Int)
+
 import Data.Kind (Type)
 import Data.Proxy
 

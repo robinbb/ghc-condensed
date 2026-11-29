@@ -2,6 +2,14 @@
 
 module Main(main) where
 
+import Data.List (map, repeat, replicate, zipWith, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Control.Monad (Monad(return, (>>)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integral(div), Num((-)))
+
 import System.IO
 import Control.Monad ( sequence )
 

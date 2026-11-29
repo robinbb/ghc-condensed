@@ -1,4 +1,4 @@
-mod56.hs:4:39: error: [GHC-58291]
+mod56.hs:5:39: error: [GHC-58291]
     • Can't make a derived instance of ‘Ix T’:
         ‘T’ must be an enumeration type
         (an enumeration consists of one or more nullary, non-GADT constructors)

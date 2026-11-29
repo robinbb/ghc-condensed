@@ -3,6 +3,10 @@
 {-# LANGUAGE TypeFamilies #-}
 module KindSigs where
 
+import Data.Maybe (Maybe)
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+
 import Data.Kind
 
 -- Kind annotation on type family instance equation

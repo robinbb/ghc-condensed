@@ -6,6 +6,10 @@
 
 module T7594 where
 
+import Text.Show (Show)
+import System.IO (print)
+import Prelude (Double, Real, error)
+
 import Data.Kind (Constraint, Type)
 
 class    (c1 t, c2 t) => (:&:) (c1 :: Type -> Constraint)

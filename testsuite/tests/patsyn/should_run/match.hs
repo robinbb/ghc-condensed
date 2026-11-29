@@ -3,6 +3,12 @@
 {-# LANGUAGE PatternSynonyms #-}
 module Main where
 
+import Data.List (repeat)
+import Data.Bool (Bool(False, True))
+import Data.Function ((.))
+import Control.Monad (mapM_)
+import System.IO (print)
+
 pattern Single x y = [(x,y)]
 
 foo []                   = 0

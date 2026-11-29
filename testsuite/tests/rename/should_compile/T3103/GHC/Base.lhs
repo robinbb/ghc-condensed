@@ -1,5 +1,4 @@
 \begin{code}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 module GHC.Base
         (

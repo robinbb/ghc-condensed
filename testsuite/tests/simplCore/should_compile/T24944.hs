@@ -1,5 +1,10 @@
 module T24944 where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True))
+import Data.Functor ((<$>))
+import Data.Int (Int)
+
 import T24944a
 
 data DataCon = DC TyCon

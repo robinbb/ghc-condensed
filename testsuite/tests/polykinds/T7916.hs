@@ -1,5 +1,8 @@
 module T7916 where
 
+import Data.Function (id)
+import Data.Int (Int)
+
 import Data.Kind (Type)
 
 f :: forall k (m :: k -> Type) (a :: k). m a -> m a

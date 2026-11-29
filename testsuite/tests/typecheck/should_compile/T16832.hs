@@ -5,6 +5,8 @@
 {-# LANGUAGE DeriveGeneric #-}
 
 module WorkingGenerics where
+import Data.Function (($))
+import Prelude (undefined, type (~))
 import GHC.Generics
 import Data.Kind
 

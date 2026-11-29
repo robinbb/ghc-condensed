@@ -3,6 +3,9 @@
 
 module TH_sections where
 
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 two :: Int
 two = $( [| (1 +) 1 |] )
 

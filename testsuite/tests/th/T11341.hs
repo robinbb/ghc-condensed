@@ -1,6 +1,11 @@
 {-# LANGUAGE GADTs, TemplateHaskell #-}
 module T11341 where
 
+import Data.Char (Char)
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>)))
+import Data.Int (Int)
+
 import Language.Haskell.TH
 import System.IO
 

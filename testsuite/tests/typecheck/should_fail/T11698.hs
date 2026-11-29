@@ -1,6 +1,9 @@
 {-# LANGUAGE MonoLocalBinds #-}
 module T11698 where
 
+import Data.Bool (Bool(True))
+import Data.Function (const)
+
 f x = (k 'v', k True)
   where
     h = const True x

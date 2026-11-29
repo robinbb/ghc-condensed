@@ -5,6 +5,8 @@
 
 module ShouldFail where 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 class Foo a
 instance Foo (a -> b)
 

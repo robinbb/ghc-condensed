@@ -11,6 +11,9 @@
 
 module T23922a where
 
+import Data.Bool (Bool)
+import Data.Eq (Eq((==)))
+
 f :: forall a. Eq a => [a] -> Bool
 f x = let {-# NOINLINE j #-}
           j :: Eq [a] => Bool

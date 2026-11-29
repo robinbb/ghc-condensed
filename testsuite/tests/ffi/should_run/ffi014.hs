@@ -2,6 +2,10 @@
 
 module Main where
 
+import Data.Function (($))
+import System.IO (IO, putStrLn)
+import Prelude (Num((+)))
+
 import Control.Concurrent
 import Control.Monad
 import Foreign.Ptr

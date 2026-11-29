@@ -1,8 +1,10 @@
 unit p where
     signature H where
+        import Prelude
         data T
         f :: T -> T
     module A where
+        import Prelude
         import H
         data A = MkA T
         ff :: A -> A
@@ -10,6 +12,7 @@ unit p where
 
 unit q where
     module H where
+        import Prelude
         data T = T Int
         f (T i) = T (i+1)
 
@@ -17,6 +20,7 @@ unit main where
     dependency q
     dependency p[H=q:H]
     module Main where
+        import Prelude
         import A
         import H
         main = case ff (MkA (T 0)) of

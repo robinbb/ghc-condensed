@@ -1,5 +1,12 @@
 {-# LANGUAGE MagicHash #-}
 
+import Data.List ((++))
+import Data.Function (($))
+import Control.Monad (MonadFail(fail))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (fromIntegral)
 import GHC.Exts
 import GHC.Exts.Heap
 

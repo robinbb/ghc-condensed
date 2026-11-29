@@ -4,6 +4,9 @@
 {-# LANGUAGE TypeFamilies #-}
 module T1830_3a where
 
+import Data.Eq (Eq)
+import Data.String (String)
+
 import GHC.Exts
 import Language.Haskell.TH.Syntax (Lift(..))
 

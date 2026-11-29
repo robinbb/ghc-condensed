@@ -2,6 +2,8 @@
 module Literals where
 
 
+import Prelude
+
 str :: String
 str = "str literal"
 

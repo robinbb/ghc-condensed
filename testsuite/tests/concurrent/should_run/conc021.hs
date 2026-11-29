@@ -1,6 +1,10 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 module Main where
 
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (error)
+
 -- !!! test for uncaught exception
 
 foreign export ccall foo :: Int -> IO Int

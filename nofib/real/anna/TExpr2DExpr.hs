@@ -5,6 +5,10 @@
 -- ==========================================================--
 
 module TExpr2DExpr where
+import Data.List (concat, drop, length, map, take, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
 import BaseDefs
 import Utils
 import MyUtils

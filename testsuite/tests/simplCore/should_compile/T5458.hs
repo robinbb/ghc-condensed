@@ -1,5 +1,9 @@
 module Foo where
 
+import Data.Bool (Bool(False, True))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+
 type T a = Int
 
 f :: T a -> Bool -> [Int]

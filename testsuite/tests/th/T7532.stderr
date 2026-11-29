@@ -3,13 +3,15 @@
 instance C Bool where
   data D Bool = T7532.MkD
 
-T7532.hs:11:2-8: Splicing declarations
+
+T7532.hs:13:2-8: Splicing declarations
     bang'
   ======>
-    instance C Int where
-      data D Int = T
+    instance C GHC.Internal.Types.Int where
+      data D GHC.Internal.Types.Int = T
 
 ==================== Renamer ====================
-instance C Int where
-  data D Int = T7532.T
+instance C GHC.Internal.Types.Int where
+  data D GHC.Internal.Types.Int = T7532.T
+
 

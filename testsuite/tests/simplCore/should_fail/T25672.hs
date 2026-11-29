@@ -2,6 +2,10 @@
 
 module T25672 where
 
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+import Data.Word (Word)
+
 data IntOrWord (isInt :: Bool) where
     Int :: !Int -> IntOrWord True
     Word :: !Word -> IntOrWord False

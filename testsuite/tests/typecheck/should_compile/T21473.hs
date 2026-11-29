@@ -2,6 +2,9 @@
 {-# LANGUAGE TypeFamilies #-}
 module Reproducer where
 
+import Data.Int (Int)
+import Prelude (type (~))
+
 import Data.Kind (Type, Constraint)
 
 data Dict (c :: Constraint) where

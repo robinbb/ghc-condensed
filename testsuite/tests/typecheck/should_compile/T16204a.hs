@@ -3,6 +3,9 @@
 {-# LANGUAGE TypeFamilies #-}
 module T16204 where
 
+import Data.Function (($), (.))
+import Prelude (type (~))
+
 import Data.Kind
 
 -----

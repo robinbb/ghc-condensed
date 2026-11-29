@@ -1,5 +1,8 @@
 module Main where
 
+import Control.Monad (Monad(return, (>>=)))
+import System.IO (print)
+
 import Control.Concurrent
 
 main = do

@@ -2,6 +2,9 @@ module T25790
     ( nest
     ) where
 
+import Data.Int (Int)
+import System.IO (IO)
+
 import Control.Monad.Reader
 
 data RunS = RunS { depth :: Int }

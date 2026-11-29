@@ -3,6 +3,11 @@
              TypeFamilies, UndecidableInstances #-}
 module T7786 where
 
+import Data.Maybe (Maybe)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Prelude (undefined, type (~))
+
 import Data.Kind (Type)
 import GHC.TypeLits(Symbol,Nat)
 

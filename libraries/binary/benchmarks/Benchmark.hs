@@ -1,6 +1,18 @@
 {-# LANGUAGE BangPatterns #-}
 module Main (main) where
 
+import Data.Bool (Bool(False), otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return), sequence_)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn, readIO)
+import Prelude (Double, Fractional((/)), Integral(div), Num((*), (+), (-)),
+                fromIntegral, seq, undefined, ($!), (^))
+
 import qualified Data.ByteString.Lazy as L
 import Data.Binary
 import Data.Binary.Put

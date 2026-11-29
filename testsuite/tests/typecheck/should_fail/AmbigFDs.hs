@@ -8,6 +8,9 @@
 
 module AmbigFDs where
 
+import Data.Int (Int)
+import Prelude (undefined)
+
 class C a b | a -> b
 
 foo :: (C a b1, C a b2) => a -> Int

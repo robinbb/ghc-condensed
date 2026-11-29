@@ -3,6 +3,11 @@
 
 module T9036 where
 
+import Data.Maybe (Maybe)
+import Control.Monad (Monad(return))
+import Data.String (String)
+import Prelude (undefined)
+
 import Data.Kind
 
 class UncurryM t where

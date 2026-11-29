@@ -2,6 +2,12 @@
 
 module Main where
 
+import Data.Bool (Bool(True))
+import Data.Char (Char)
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (print)
+
 infix 5 :*: 
 data T a where
   (:*:) :: Int -> a -> T a

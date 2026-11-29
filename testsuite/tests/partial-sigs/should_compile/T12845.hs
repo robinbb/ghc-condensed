@@ -4,6 +4,9 @@
 
 module T12845 where
 
+import Data.Bool (Bool(True))
+import Prelude (undefined, type (~))
+
 import Data.Proxy
 
 data Foo (m :: Bool)

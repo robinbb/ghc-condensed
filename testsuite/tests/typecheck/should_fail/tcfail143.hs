@@ -4,6 +4,8 @@
 
 module Foo  where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data Z          = Z
 data S a        = S a
 

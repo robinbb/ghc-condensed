@@ -8,6 +8,6 @@
       It is compiled in a Safe module and as such can only
       overlap instances from the same module, however it
       overlaps the following instances from different modules:
-        instance [safe] Pos [a] -- Defined at P13_A.hs:5:10
+        instance [safe] Pos [a] -- Defined at P13_A.hs:8:10
     • In the expression: res [1 :: Int, 2 :: Int]
       In an equation for ‘it’: it = res [1 :: Int, 2 :: Int]

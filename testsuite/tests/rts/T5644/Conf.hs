@@ -1,5 +1,8 @@
 module Conf where
 
+import Data.Int (Int)
+import Prelude (Num((*)))
+
 iTERATIONS :: Int
 iTERATIONS = 1000 * 1000 * 100
 

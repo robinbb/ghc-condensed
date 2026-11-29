@@ -2,6 +2,9 @@
 
 module Main where
 
+import Data.Tuple (fst)
+import System.IO (print)
+
 -- Infix type operator
 f1 :: forall m a b. (a `m` b) -> ((a `m` b) -> a) -> a
 f1 x g = g x

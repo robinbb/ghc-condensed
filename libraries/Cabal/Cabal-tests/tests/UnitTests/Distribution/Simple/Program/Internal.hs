@@ -2,6 +2,9 @@ module UnitTests.Distribution.Simple.Program.Internal
     ( tests
     ) where
 
+import Data.Function (($))
+import Data.String (String)
+
 import Distribution.Simple.Program.Internal ( stripExtractVersion )
 
 import Test.Tasty

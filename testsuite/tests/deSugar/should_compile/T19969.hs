@@ -2,6 +2,9 @@
 
 module T19969 where
 
+import Data.List (reverse)
+import Data.Int (Int)
+
 -- Three mutually recursive functions
 -- We want to inline g, h, keeping f as the loop breaker
 

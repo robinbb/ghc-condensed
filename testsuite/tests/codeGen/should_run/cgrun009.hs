@@ -1,3 +1,7 @@
+import Data.List (length, takeWhile)
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import System.IO (print)
 main = print (length take_list)
  where
     take_list :: [Int]

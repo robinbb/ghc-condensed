@@ -2,6 +2,8 @@
 
 module T20443b where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind
 
 data Proxy t where

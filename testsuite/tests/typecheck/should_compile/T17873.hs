@@ -2,6 +2,8 @@
 
 module T17873 where
 
+import Data.Bool (Bool(False), not)
+
 -- With GHC 8.8 this failed with a nonsense message
 --    Couldn't match type ‘?x::Bool -> Bool’ with ‘Bool’
 --      Expected type: Bool -> Bool -> Bool

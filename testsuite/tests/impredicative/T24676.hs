@@ -2,6 +2,10 @@
 
 module T24676 where
 
+import Data.List (repeat, take, (++))
+import Data.Maybe (Maybe(Just))
+import Data.Function (id)
+
 ids :: [forall a. a -> a]
 ids = take 5 (repeat id)
 -- take :: Int -> [a] -> [a]

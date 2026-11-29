@@ -1,6 +1,9 @@
 {-# LANGUAGE DeriveFunctor, GADTs, StandaloneDeriving #-}
 module T8678 where
 
+import Data.Functor (Functor)
+import Text.Show (Show)
+
 import Data.Kind (Type)
 
 data {- kind -} Nat = Z | S Nat

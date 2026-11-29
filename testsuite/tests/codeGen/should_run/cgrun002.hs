@@ -1,3 +1,6 @@
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Num((+)))
 main = print ((f id2) (10 + thirty_two))
   where
     f x = g x

@@ -3,6 +3,11 @@
 
 module Main where
 
+import Data.Int (Int)
+import Text.Read (Read, read)
+import Text.Show (Show)
+import System.IO (print)
+
 data Foo = Int `MkFoo` Int deriving( Read, Show )
 
 main = do { print (MkFoo 4 5)

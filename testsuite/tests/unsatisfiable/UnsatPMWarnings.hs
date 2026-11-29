@@ -2,6 +2,9 @@
 
 module UnsatPMWarnings where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 import Data.Kind
 import Data.Void
 import GHC.TypeError

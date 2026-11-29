@@ -1,5 +1,6 @@
 {-# LANGUAGE TemplateHaskell, QuasiQuotes, NamedFieldPuns #-}
 module Pnm where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified Data.Char as Char
 -- import Language.Pads.Padsc 
 import Control.Monad

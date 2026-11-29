@@ -3,6 +3,8 @@
 
 module TcPlugin_EmitWanted where
 
+import Data.Bool (Bool)
+
 import Definitions
   ( MyClass(methC) )
 

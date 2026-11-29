@@ -1,5 +1,7 @@
 module T14363 where
 
+import Data.Functor (Functor(fmap))
+
 import Data.Coerce
 
 foo x = [fmap, coerce]

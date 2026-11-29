@@ -7,6 +7,8 @@
 
 module T20690 (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Exts (TYPE)
 import GHC.Generics (Rec1)
 import Data.Kind (Type)

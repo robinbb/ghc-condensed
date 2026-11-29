@@ -15,8 +15,8 @@ for ((i=1; i<=NMOD; i++)); do
     cat "${TEMPLATE}" >> "$file_path"
 done
 
-# Generate imports section
-imports=""
+# Generate imports section (the Prelude first: this compiler never imports it implicitly)
+imports=$'import Prelude\n'
 for ((i=1; i<=NMOD; i++)); do
     imports="${imports}import Module$(printf "%03d" $i)
 "

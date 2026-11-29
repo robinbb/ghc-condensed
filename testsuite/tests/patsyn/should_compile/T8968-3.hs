@@ -1,6 +1,9 @@
 {-# LANGUAGE GADTs, PatternSynonyms #-}
 module ShouldCompile where
 
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(True))
+
 data T a b where
   MkT :: a -> T a Bool
 

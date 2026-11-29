@@ -1,6 +1,14 @@
 {-# LANGUAGE RecordWildCards #-}
 module Main where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Right))
+import Data.Bool (Bool(True), not)
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>)))
+import Data.Monoid (Monoid(mempty))
+import System.IO (FilePath, IO, print, putStrLn)
+
 import GHC
 import GHC.Driver.Session
 import GHC.Driver.Monad

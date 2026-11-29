@@ -1,5 +1,7 @@
 module ShouldSucceed where
 
+import Prelude (RealFrac(truncate))
+
 -- From a bug report by Sven Panne.
 
 foo = bar

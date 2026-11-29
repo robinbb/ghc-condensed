@@ -1,6 +1,8 @@
 {-# LANGUAGE MagicHash #-}
 module T10744 where
 
+import Data.Function (($))
+
 import GHC.Exts
 import GHC.Magic
 

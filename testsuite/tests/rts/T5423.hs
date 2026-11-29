@@ -3,6 +3,9 @@
 
 {-# LANGUAGE MagicHash, GHCForeignImportPrim, UnliftedFFITypes #-}
 
+import Control.Monad (Monad(return))
+import System.IO (IO, print)
+import Prelude (($!))
 import GHC.Exts
 
 foreign import prim "test" test :: Int# -> Int# -> Int# -> Int# -> Int#

@@ -2,6 +2,8 @@
 module T15499 ()
 where
 
+import Prelude (Integer, undefined)
+
 data ADT (p :: Integer) where
   ADT ::
     { a :: a

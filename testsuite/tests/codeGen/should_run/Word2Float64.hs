@@ -1,6 +1,10 @@
 {-# LANGUAGE MagicHash #-}
 module Main (main) where
 
+import Data.Bounded (Bounded(maxBound))
+import Data.Word (Word)
+import System.IO (IO, print)
+
 import GHC.Exts (Double(D#), Float(F#), Word(W#), word2Double#, word2Float#)
 
 main :: IO ()

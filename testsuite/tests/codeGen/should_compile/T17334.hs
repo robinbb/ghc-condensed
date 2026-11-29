@@ -10,6 +10,14 @@
 
 module Bug (reverseInPlace) where
 
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Control.Monad (Monad)
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>=)))
+import Prelude (Num((+), (-)), error)
+
 import Control.Monad.ST
 import Data.Bits
 import GHC.Exts

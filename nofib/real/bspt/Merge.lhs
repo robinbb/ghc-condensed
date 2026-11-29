@@ -6,6 +6,7 @@
 
 > where
 
+> import Data.Eq (Eq((==)))
 > import BSPT (BSPT(..),Status(..),bsp',bsp'',mkCell,partFaces,foldBSPT)
 > import EuclidGMS (Point,Line,Face(..),Region,Location(..),Partition,Faces,
 >		    newRegion,getPart,bisect,location,section,flip_YORK, Segment)

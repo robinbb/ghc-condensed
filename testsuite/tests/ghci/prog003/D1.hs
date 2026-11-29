@@ -1,5 +1,11 @@
 module D where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Prelude (Double, Float, Fractional((/)))
+
 -- data types and an instance
 data D a = A Int | B Float deriving Eq
 newtype N a = N Double

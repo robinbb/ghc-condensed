@@ -3,6 +3,8 @@
 
 module Foo where 
 
+import Data.List ((++))
+
 x = ['x'] ++ "haskell"
 
 

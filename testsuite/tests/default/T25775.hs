@@ -2,6 +2,11 @@
 
 module T25775 where
 
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Num((+)))
+
 import Data.Kind
 
 default (Int)

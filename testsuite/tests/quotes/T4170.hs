@@ -1,5 +1,7 @@
 module T4170 where
 
+import Data.Int (Int)
+
 import Language.Haskell.TH
 
 class LOL a

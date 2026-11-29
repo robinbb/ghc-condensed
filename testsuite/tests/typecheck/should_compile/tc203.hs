@@ -4,6 +4,10 @@
 
 module Foo4 where
 
+import Data.Either (Either)
+import Control.Monad (Monad)
+import Prelude (undefined)
+
 type AnyE a = forall err. Either err a
 
 foo :: Monad m => AnyE (m t)

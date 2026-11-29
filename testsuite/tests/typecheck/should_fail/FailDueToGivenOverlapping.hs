@@ -1,6 +1,9 @@
 
 module FailDueToGivenOverlapping where
 
+import Data.Int (Int)
+import Prelude (undefined)
+
 class C a where
 
 class D a where

@@ -3,4 +3,4 @@
 Ok, two modules loaded.
 [2 of 2] Compiling T8042A           ( T8042A.hs, interpreted )[interactive-session]
 Ok, two modules loaded.
-Breakpoint 0 activated at T8042A.hs:1:44-56
+Breakpoint 0 activated at T8042A.hs:1:60-72

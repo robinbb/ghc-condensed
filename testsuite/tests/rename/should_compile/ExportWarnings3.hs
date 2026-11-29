@@ -1,6 +1,9 @@
 -- Case for explicit usage of imports + usage when not all import paths are deprecated
 module ExportWarnings3 () where
 
+import Data.Function (id)
+import Data.Int (Int)
+
 import ExportWarnings_base
 import ExportWarnings_aux
 foo = x

@@ -1,7 +1,7 @@
 -- another simple test showing you can step out as you expect e.g. from a strict binding in a pure function
 :load T26042e.hs
 
-:break 11
+:break 14
 main
 :list
 :stepout

@@ -1,4 +1,9 @@
 {-# LANGUAGE MagicHash, UnboxedTuples #-}
+import Data.List (concat, concatMap, foldr, map, splitAt)
+import Data.Function (($), (.))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
 import GHC.Exts
 newtype Eval a = Eval {runEval :: State# RealWorld -> (# State# RealWorld, a #)}
 

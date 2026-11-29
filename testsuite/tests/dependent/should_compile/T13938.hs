@@ -6,6 +6,8 @@
 {-# LANGUAGE UndecidableInstances #-}
 module T13938 where
 
+import Prelude (undefined)
+
 import T13938a
 import Data.Kind
 import Data.Type.Equality

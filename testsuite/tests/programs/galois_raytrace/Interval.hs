@@ -14,6 +14,12 @@ module Interval
     , complementIntervals
     ) where
 
+import Data.List (last, map)
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<)), Ordering(EQ, GT, LT))
+import Prelude (Double)
+
 import Geometry
 
 -- The result of a ray trace is represented as a list of surface

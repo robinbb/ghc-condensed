@@ -3,6 +3,11 @@
 -- !!! Check that unboxed tuples can be function arguments
 module Main where
 
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (error)
+
 data Ex = Ex (# Int,Int #)
 
 {-# NOINLINE f #-} -- Make it harder to get right

@@ -3,6 +3,9 @@
 
 module WWRec where
 
+import Data.Functor ((<$>))
+import Control.Monad (Monad)
+
 class Rule f a where
   get :: Decorator f => f a
 class Monad f => Decorator f where

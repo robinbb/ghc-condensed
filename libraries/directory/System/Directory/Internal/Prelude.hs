@@ -31,6 +31,8 @@ module System.Directory.Internal.Prelude
   , module System.Timeout
   , Void
   ) where
+-- The implicit Prelude import this re-export relied on, written out.
+import Prelude
 import Data.Void (Void)
 import Control.Arrow (second)
 import Control.Concurrent

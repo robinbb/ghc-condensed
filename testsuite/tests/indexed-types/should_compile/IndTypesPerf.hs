@@ -7,6 +7,9 @@
 
 module IndTypesPerf where
 
+import Data.Function (($))
+import Data.Int (Int)
+
 import IndTypesPerfMerge
 
 data Rec1 = Rec1 !Int

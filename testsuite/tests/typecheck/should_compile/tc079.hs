@@ -6,6 +6,10 @@
 --
 module ShouldSucceed where
 
+import Data.Bool (Bool(True), (&&))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+
 class Foo a where
     op1 :: a -> Bool
     op2 :: Ord b => a -> b -> b -> b

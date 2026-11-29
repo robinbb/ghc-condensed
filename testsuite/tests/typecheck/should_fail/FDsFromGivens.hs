@@ -2,6 +2,9 @@
 
 module FDsFromGivens where
 
+import Data.Bool (Bool)
+import Data.Char (Char)
+
 class C a b | a -> b where
    cop :: a -> b -> ()
 

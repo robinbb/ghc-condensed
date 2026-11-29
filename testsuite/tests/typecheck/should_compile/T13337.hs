@@ -5,6 +5,9 @@
 
 module T13337 where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Int (Int)
+
 import Data.Typeable
 import Data.Kind
 

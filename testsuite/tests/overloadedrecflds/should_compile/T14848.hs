@@ -1,6 +1,8 @@
 {-# language TemplateHaskell #-}
 
 module T14848 where
+import Data.Int (Int)
+import Data.String (String)
 import Language.Haskell.TH
 import Language.Haskell.TH.Syntax
 

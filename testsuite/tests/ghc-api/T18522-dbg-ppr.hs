@@ -2,6 +2,12 @@
 
 module Main where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import System.IO (IO, putStrLn)
+import Prelude (error)
+
 import Language.Haskell.TH (runQ)
 import GHC.Types.Basic
 import GHC.Types.Error

@@ -4,6 +4,12 @@
 
 module T21577 (bar) where
 
+import Data.Either (Either(Left, Right), either)
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad)
+import Control.Applicative (Applicative(pure))
+
 import GHC.Generics
 import GHC.Exts (Constraint)
 import Data.Coerce (coerce)

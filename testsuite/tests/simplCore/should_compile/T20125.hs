@@ -4,6 +4,9 @@
 
 module T20125 where
 
+import Data.Int (Int)
+import Prelude (seq)
+
 data T = MkT Int Int
 
 f x = let y = MkT x x

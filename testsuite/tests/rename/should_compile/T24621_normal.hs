@@ -1,6 +1,10 @@
 {-# OPTIONS_GHC -Wno-inline-rule-shadowing #-}
 module T24621_normal where
 
+import Data.Ord (Ord(compare))
+import Data.Int (Int)
+import Prelude (Num((*), (+)))
+
 import Data.Function
 
 foo :: a -> a

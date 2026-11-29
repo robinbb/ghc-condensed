@@ -2,6 +2,9 @@
 
 module T4165 where
 
+import Data.Int (Int)
+import Prelude (undefined)
+
 import Language.Haskell.TH
 class Numeric a where
     fromIntegerNum :: a

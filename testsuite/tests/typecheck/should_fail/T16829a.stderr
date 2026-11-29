@@ -1,4 +1,4 @@
-T16829a.hs:8:1: error: [GHC-55233]
+T16829a.hs:10:1: error: [GHC-55233]
     • Newtype has non-Type return kind ‘TYPE IntRep’
     • In the newtype declaration for ‘T’
     Suggested fix:

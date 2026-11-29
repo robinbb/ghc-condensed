@@ -17,6 +17,16 @@
 -- EINTR. Both paths exercise the fixed stack-frame layout.
 {-# OPTIONS_GHC -O -fno-full-laziness #-}
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either(Left, Right))
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return), mapM, mapM_)
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Num((-)), userError)
 import Control.Concurrent
 import Control.Exception
 import Foreign

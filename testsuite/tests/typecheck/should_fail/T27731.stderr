@@ -1,4 +1,4 @@
-T27731.hs:18:28: error: [GHC-05617]
+T27731.hs:20:28: error: [GHC-05617]
     • Could not deduce ‘St (Ev g0) ~ St g0’
         arising from a superclass required to satisfy ‘Ren
                                                          (St (Ev g0)) (Ev g0) g0’,
@@ -8,7 +8,7 @@ T27731.hs:18:28: error: [GHC-05617]
                    f1 :: forall s (h :: Type -> Type) (g :: Type -> Type) settings v.
                          (s ~ St h, Ren s h g, ?settings::settings) =>
                          (g v -> g ()) -> g v -> g ()
-        at T27731.hs:(15,1)-(17,33)
+        at T27731.hs:(17,1)-(19,33)
       Note: ‘St’ is a non-injective type family.
       The type variable ‘g0’ is ambiguous
     • In the first argument of ‘C1’, namely ‘(f2)’

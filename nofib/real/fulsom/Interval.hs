@@ -23,6 +23,16 @@ module Interval(Interval, (#), pt, sqr,
                 up,down,unpt)
                 where
 
+import Data.Bool (Bool(True), otherwise, (&&), (||))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(max, min, (<), (<=), (>), (>=)))
+import Text.Show (Show)
+import Prelude (Floating(acos, acosh, asin, asinh, atan, atanh, cos, cosh,
+                  exp, log, pi, sin, sinh, sqrt, tan, tanh, (**)),
+                Fractional(fromRational, (/)),
+                Num(abs, fromInteger, negate, signum, (*), (+), (-)),
+                RealFloat, error)
+
 infix 4 #,:#:
 
 data Interval a = Pt a | a :#: a deriving (Show{-was:Text-})

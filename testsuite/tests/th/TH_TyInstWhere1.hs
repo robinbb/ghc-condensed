@@ -2,6 +2,9 @@
 
 module TH_TyInstWhere1 where
 
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+
 $([d| type family F (a :: k) (b :: k) :: Bool where
         F a a = True
         F a b = False |])

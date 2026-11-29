@@ -1,5 +1,12 @@
 module Main where
 
+import Data.List (foldr, repeat, sum, (++))
+import Data.Function (($))
+import Data.Word (Word)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Num((*), (+)))
+
 import qualified Data.List as L
 
 expensive :: [Word]

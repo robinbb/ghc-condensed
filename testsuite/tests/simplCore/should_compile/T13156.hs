@@ -1,5 +1,10 @@
 module T13156 where
 
+import Data.List (reverse)
+import Data.Bool (Bool(False, True))
+import Data.Function ((.))
+import Prelude (seq)
+
 f g x = let r :: [a] -> [a]
             r = case g x of True -> reverse . reverse
                             False -> reverse

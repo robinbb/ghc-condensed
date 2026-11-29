@@ -15,6 +15,17 @@ module Documentation.Haddock.Parser.Identifier
   , parseValid
   ) where
 
+import Data.List (elem)
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Char (Char)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (Num((+), (-)))
+
 import Control.Monad (guard)
 import Data.Char (isAlpha, isAlphaNum)
 import Data.Functor (($>))

@@ -1,6 +1,8 @@
 
 module T3449 (Foo, f1) where
 
+import Data.Char (Char)
+
 import T3449A
 
 class Foo a where

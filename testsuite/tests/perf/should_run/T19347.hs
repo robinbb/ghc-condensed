@@ -2,6 +2,10 @@
 
 module Main where
 
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Num((+), (-)), seq)
+
 data T = MkT !Int Int
 
 -- An expensive recursive function

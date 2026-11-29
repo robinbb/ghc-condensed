@@ -1,5 +1,10 @@
 module Main where
 
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import System.IO (IO, putStr)
+import Prelude (Num((-)))
+
 -- Test thread creation.
 -- (from: Einar Wolfgang Karlsen <ewk@Informatik.Uni-Bremen.DE>)
 

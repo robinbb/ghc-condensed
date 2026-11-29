@@ -77,6 +77,14 @@ module Text.XHtml.BlockTable (
       showTable,
       ) where
 
+import Data.List ((++))
+import Data.Function (flip, (.))
+import Data.Ord (Ord(compare, max), Ordering(EQ, GT, LT))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(showsPrec), ShowS, shows)
+import Prelude (Num((+), (-)))
+
 infixr 4 `beside`
 infixr 3 `above`
 

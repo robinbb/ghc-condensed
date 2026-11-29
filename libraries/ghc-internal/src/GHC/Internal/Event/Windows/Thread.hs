@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 
 module GHC.Internal.Event.Windows.Thread (
     ensureIOManagerIsRunning,

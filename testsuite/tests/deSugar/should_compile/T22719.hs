@@ -3,6 +3,8 @@
 
 module T22719 where
 
+import Prelude (Num((-)))
+
 import GHC.Exts
 
 type T :: UnliftedType

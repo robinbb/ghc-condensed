@@ -9,6 +9,8 @@ module T25901_sub_f
     , type K (type ..) -- exports type K and its constructor K1
     ) where
 
+import Data.Int (Int)
+
 class C a where
   data D a
   m :: a

@@ -64,7 +64,7 @@ valid_hole_fits.hs:24:9: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
           (bound at valid_hole_fits.hs:24:1)
         ValidHoleFits.Moo :: Integer -> ValidHoleFits.Moo
           (imported qualified from ‘ValidHoleFits’ at valid_hole_fits.hs:6:1-30
-           (and originally defined at ValidHoleFits.hs:4:12-22))
+           (and originally defined at ValidHoleFits.hs:6:12-22))
 
 valid_hole_fits.hs:27:5: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: Integer -> Maybe Integer

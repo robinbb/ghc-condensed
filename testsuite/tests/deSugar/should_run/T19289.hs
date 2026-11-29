@@ -3,6 +3,10 @@
 
 module Main where
 
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (IO, putStrLn)
+
 import           GHC.Stack
 
 -- | Some useless pattern synonym that groups a value with the call stack using

@@ -1,5 +1,7 @@
 module A (caf, mainx, square) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import B (idd)
 
 caf :: Int

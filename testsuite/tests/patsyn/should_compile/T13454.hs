@@ -1,6 +1,10 @@
 {-# LANGUAGE PatternSynonyms, ViewPatterns #-}
 module T13454 where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Int (Int)
+import Text.Show (Show)
+
 pattern MkOp :: Op -> Exp -> Exp -> Exp
 pattern MkOp {(·), a, b} <- (splitOp -> Just ((·), a, b))
   where MkOp (·) a b      = a · b

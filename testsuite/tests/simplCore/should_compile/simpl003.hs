@@ -7,6 +7,10 @@ To: partain@dcs.gla.ac.uk
 -}
 module ShouldCompile where
 
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Num((+)))
+
 type IMonad a
    = IMonadState -> IMonadReturn a
 

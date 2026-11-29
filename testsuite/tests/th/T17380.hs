@@ -1,6 +1,9 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T17380 where
 
+import Data.Maybe (Maybe(Just))
+import Data.String (String)
+
 import Data.Proxy
 import Language.Haskell.TH
 

@@ -3,6 +3,9 @@
 
 module TcPlugin_CtId where
 
+import Data.Int (Int)
+import Prelude (Num)
+
 import Definitions
   ( CtId )
 

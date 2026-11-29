@@ -1,3 +1,13 @@
+import Data.Tuple (fst)
+import Data.Function (flip, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad((>>)))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Integral(mod), Num((+), (-)))
 import System.Exit
 import Control.Monad.Trans.State.Strict
 

@@ -1,6 +1,11 @@
 {-# LANGUAGE MagicHash #-}
 module Main where
 
+import Data.List (length)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import System.IO (IO, print, putStrLn)
+
 import Language.Haskell.TH
 import GHC.Exts(Addr#)
 import GHC.Ptr

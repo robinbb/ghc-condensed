@@ -1,5 +1,6 @@
 unit p where
     signature A where
+        import Prelude
         class C a where
             f :: a -> a
             f x = x

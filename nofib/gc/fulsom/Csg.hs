@@ -19,6 +19,10 @@
 
 module Csg(calc) where
 
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Ord (Ord(max, min, (<), (>)))
+import Prelude (Floating(cos, sin), Num((+), (-)), error, realToFrac)
+
 import Matrix
 import Types
 import Interval

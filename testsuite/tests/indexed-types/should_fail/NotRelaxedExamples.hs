@@ -2,6 +2,8 @@
 
 module NotRelaxedExamples where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 type family F1 a
 type family F2 a
 type family F3 a

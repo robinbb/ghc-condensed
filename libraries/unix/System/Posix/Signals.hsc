@@ -95,6 +95,17 @@ module System.Posix.Signals (
   -- siginterrupt
   ) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool, not, otherwise)
+import Data.Function (const, ($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Enum (Enum(fromEnum))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO)
+import Prelude (fromIntegral)
+
 import Data.Word
 import Foreign.C
 import Foreign.ForeignPtr

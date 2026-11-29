@@ -5,6 +5,10 @@
 --
 module PhotoElec (photoElec) where
 
+import Data.Bool (Bool(False, True))
+import Data.Ord (Ord((<), (>)))
+import Prelude (Fractional((/)), Num((*), (-)), fromIntegral)
+
 import GamtebType
 import Consts
 import Utils

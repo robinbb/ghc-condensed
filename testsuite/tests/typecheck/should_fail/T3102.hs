@@ -1,6 +1,9 @@
 {-# OPTIONS -XImplicitParams #-}
 module Bug where
 
+import Data.Int (Int)
+import Data.String (String)
+
 t :: forall a. ((?p :: Int) => a) -> String
 t _ = "Hello"
 

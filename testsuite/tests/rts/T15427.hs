@@ -1,3 +1,7 @@
+import Data.List (reverse)
+import Data.Function (($))
+import System.IO (IO)
+import Prelude (fromIntegral)
 import Control.Concurrent.MVar
 import Control.Monad
 import Foreign.C.Types (CInt(..))

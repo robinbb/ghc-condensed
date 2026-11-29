@@ -1,6 +1,8 @@
 {-# LANGUAGE CPP #-}
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Foreign.C.String (peekCWString)
 import Foreign.C.Types (CWchar)
 import Foreign.Marshal.Alloc (allocaBytes)

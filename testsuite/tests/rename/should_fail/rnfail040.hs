@@ -6,6 +6,8 @@
 
 module M1 (module M) where
 
+ import Prelude  -- prelude-imports: no dump; list the names by hand
+
  import qualified Rnfail040_A as M  -- M.nub
  import Data.List as M              -- M.nub nub
  import Rnfail040_A as T            -- T.nub nub

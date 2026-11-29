@@ -2,6 +2,8 @@
 --
 module ShouldCompile where
 
+import Data.Int (Int)
+
 class Foo a where
     op1 :: a -> a 
     op2 :: a -> a 

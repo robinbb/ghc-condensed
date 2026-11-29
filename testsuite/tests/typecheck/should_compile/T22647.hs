@@ -2,6 +2,8 @@
 
 module T22647 where
 
+import Prelude (error)
+
 import Data.Kind
 
 data D = D

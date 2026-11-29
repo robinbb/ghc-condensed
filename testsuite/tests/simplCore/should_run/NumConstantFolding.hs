@@ -1,5 +1,8 @@
 {-# LANGUAGE MagicHash #-}
 
+import Data.Functor (Functor(fmap))
+import System.IO (IO, print)
+import Prelude (fromIntegral)
 import GHC.Exts
 import Data.Word
 import Data.Int

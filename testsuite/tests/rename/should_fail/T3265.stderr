@@ -1,9 +1,9 @@
-T3265.hs:7:8: error: [GHC-50649]
+T3265.hs:9:8: error: [GHC-50649]
     Illegal declaration of a type or class operator ‘:+:’
     Suggested fix:
       Perhaps you intended to use the ‘TypeOperators’ extension
 
-T3265.hs:9:9: error: [GHC-50649]
+T3265.hs:11:9: error: [GHC-50649]
     Illegal declaration of a type or class operator ‘:*:’
     Suggested fix:
       Perhaps you intended to use the ‘TypeOperators’ extension

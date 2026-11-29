@@ -1,79 +1,102 @@
 [1 of 2] Compiling Splices          ( Splices.hs, Splices.o )
 [2 of 2] Compiling SplicesUsed      ( SplicesUsed.hs, SplicesUsed.o )
-SplicesUsed.hs:7:15: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
-    • Found type wildcard ‘_’ standing for ‘Maybe Bool’
+SplicesUsed.hs:9:15: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+    • Found type wildcard ‘_’
+        standing for ‘GHC.Internal.Maybe.Maybe GHC.Internal.Types.Bool’
     • In the type signature: maybeBool :: _
 
-SplicesUsed.hs:8:14: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+SplicesUsed.hs:10:14: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
     • Found type wildcard ‘_a’ standing for ‘w’
       Where: ‘w’ is a rigid type variable bound by
                the inferred type of <expression> :: w -> w
-               at SplicesUsed.hs:8:14-23
+               at SplicesUsed.hs:10:14-23
     • In an expression type signature: _a -> _a
-      In the expression: (id :: _a -> _a) (Just True :: Maybe _)
+      In the expression:
+        (GHC.Internal.Base.id :: _a -> _a)
+          (GHC.Internal.Maybe.Just GHC.Internal.Types.True ::
+             GHC.Internal.Maybe.Maybe _)
       In an equation for ‘maybeBool’:
-          maybeBool = (id :: _a -> _a) (Just True :: Maybe _)
+          maybeBool
+            = (GHC.Internal.Base.id :: _a -> _a)
+                (GHC.Internal.Maybe.Just GHC.Internal.Types.True ::
+                   GHC.Internal.Maybe.Maybe _)
     • Relevant bindings include
-        maybeBool :: Maybe Bool (bound at SplicesUsed.hs:8:1)
+        maybeBool :: GHC.Internal.Maybe.Maybe GHC.Internal.Types.Bool
+          (bound at SplicesUsed.hs:10:1)
 
-SplicesUsed.hs:8:26: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
-    • Found type wildcard ‘_’ standing for ‘Bool’
-    • In the first argument of ‘Maybe’, namely ‘_’
-      In an expression type signature: Maybe _
-      In the expression: Just True :: Maybe _
+SplicesUsed.hs:10:26: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+    • Found type wildcard ‘_’ standing for ‘GHC.Internal.Types.Bool’
+    • In the first argument of ‘GHC.Internal.Maybe.Maybe’, namely ‘_’
+      In an expression type signature: GHC.Internal.Maybe.Maybe _
+      In the expression:
+          GHC.Internal.Maybe.Just GHC.Internal.Types.True ::
+            GHC.Internal.Maybe.Maybe _
     • Relevant bindings include
-        maybeBool :: Maybe Bool (bound at SplicesUsed.hs:8:1)
+        maybeBool :: GHC.Internal.Maybe.Maybe GHC.Internal.Types.Bool
+          (bound at SplicesUsed.hs:10:1)
 
-SplicesUsed.hs:10:16: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
-    • Found type wildcard ‘_’ standing for ‘(Char, a)’
+SplicesUsed.hs:12:16: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+    • Found type wildcard ‘_’
+        standing for ‘(GHC.Internal.Types.Char, a)’
       Where: ‘a’ is a rigid type variable bound by
-               the inferred type of charA :: a -> (Char, a)
-               at SplicesUsed.hs:10:1-26
+               the inferred type of charA :: a -> (GHC.Internal.Types.Char, a)
+               at SplicesUsed.hs:12:1-26
     • In the type signature: charA :: a -> _
 
-SplicesUsed.hs:13:13: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
-    • Found type wildcard ‘_’ standing for ‘a -> Bool’
+SplicesUsed.hs:15:13: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+    • Found type wildcard ‘_’
+        standing for ‘a -> GHC.Internal.Types.Bool’
       Where: ‘a’ is a rigid type variable bound by
-               the inferred type of filter' :: (a -> Bool) -> [a] -> [a]
-               at SplicesUsed.hs:14:1-16
+               the inferred type of
+                 filter' :: (a -> GHC.Internal.Types.Bool) -> [a] -> [a]
+               at SplicesUsed.hs:16:1-16
     • In the type signature: filter' :: (_ -> _ -> _)
 
-SplicesUsed.hs:13:13: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+SplicesUsed.hs:15:13: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
     • Found type wildcard ‘_’ standing for ‘[a]’
       Where: ‘a’ is a rigid type variable bound by
-               the inferred type of filter' :: (a -> Bool) -> [a] -> [a]
-               at SplicesUsed.hs:14:1-16
+               the inferred type of
+                 filter' :: (a -> GHC.Internal.Types.Bool) -> [a] -> [a]
+               at SplicesUsed.hs:16:1-16
     • In the type signature: filter' :: (_ -> _ -> _)
 
-SplicesUsed.hs:13:13: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+SplicesUsed.hs:15:13: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
     • Found type wildcard ‘_’ standing for ‘[a]’
       Where: ‘a’ is a rigid type variable bound by
-               the inferred type of filter' :: (a -> Bool) -> [a] -> [a]
-               at SplicesUsed.hs:14:1-16
+               the inferred type of
+                 filter' :: (a -> GHC.Internal.Types.Bool) -> [a] -> [a]
+               at SplicesUsed.hs:16:1-16
     • In the type signature: filter' :: (_ -> _ -> _)
 
-SplicesUsed.hs:16:2: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
-    • Found extra-constraints wildcard standing for ‘Eq a’
+SplicesUsed.hs:18:2: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+    • Found extra-constraints wildcard standing for
+        ‘GHC.Internal.Classes.Eq a’
       Where: ‘a’ is a rigid type variable bound by
-               the inferred type of foo :: Eq a => a -> a -> Bool
-               at SplicesUsed.hs:16:2-11
-    • In the type signature: foo :: _ => _
-
-SplicesUsed.hs:16:2: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
-    • Found type wildcard ‘_’ standing for ‘a -> a -> Bool’
-      Where: ‘a’ is a rigid type variable bound by
-               the inferred type of foo :: Eq a => a -> a -> Bool
-               at SplicesUsed.hs:16:2-11
+               the inferred type of
+                 foo :: GHC.Internal.Classes.Eq a =>
+                        a -> a -> GHC.Internal.Types.Bool
+               at SplicesUsed.hs:18:2-11
     • In the type signature: foo :: _ => _
 
 SplicesUsed.hs:18:2: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
-    • Found type wildcard ‘_a’ standing for ‘Bool’
+    • Found type wildcard ‘_’
+        standing for ‘a -> a -> GHC.Internal.Types.Bool’
+      Where: ‘a’ is a rigid type variable bound by
+               the inferred type of
+                 foo :: GHC.Internal.Classes.Eq a =>
+                        a -> a -> GHC.Internal.Types.Bool
+               at SplicesUsed.hs:18:2-11
+    • In the type signature: foo :: _ => _
+
+SplicesUsed.hs:20:2: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+    • Found type wildcard ‘_a’ standing for ‘GHC.Internal.Types.Bool’
     • In the type signature: bar :: _a -> _b -> (_a, _b)
 
-SplicesUsed.hs:18:2: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+SplicesUsed.hs:20:2: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
     • Found type wildcard ‘_b’ standing for ‘w’
       Where: ‘w’ is a rigid type variable bound by
-               the inferred type of bar :: Bool -> w -> (Bool, w)
-               at SplicesUsed.hs:18:2-11
+               the inferred type of
+                 bar :: GHC.Internal.Types.Bool -> w -> (GHC.Internal.Types.Bool, w)
+               at SplicesUsed.hs:20:2-11
     • In the type signature: bar :: _a -> _b -> (_a, _b)
 

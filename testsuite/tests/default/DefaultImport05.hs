@@ -2,6 +2,7 @@
 
 {-# LANGUAGE Haskell2010 #-}
 
+import System.IO (print)
 import ExportBitsInt
 import Data.Bits (zeroBits)
 

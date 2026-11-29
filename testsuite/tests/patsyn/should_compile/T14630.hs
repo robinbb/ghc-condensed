@@ -4,6 +4,9 @@
 
 module T14630 where
 
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 pattern Tuple :: a -> b -> (a, b)
 pattern Tuple{x, y} = (x, y)
 

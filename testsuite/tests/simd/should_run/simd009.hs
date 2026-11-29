@@ -4,6 +4,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 -- test shuffle instructions
 
+import System.IO (IO)
 import Control.Monad ( unless )
 import Data.Foldable ( for_ )
 import GHC.Exts

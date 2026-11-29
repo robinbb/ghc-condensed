@@ -51,6 +51,17 @@ module Control.Monad.Trans.Except (
     liftPass,
   ) where
 
+import Data.Either (Either(Left, Right), either)
+import Data.Function (const, flip, id, ($), (.))
+import Data.Foldable (Foldable(foldMap))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare))
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Read (Read(readsPrec))
+import Text.Show (Show(showsPrec))
+import Prelude (error, ($!))
+
 import Control.Monad.IO.Class
 import Control.Monad.Signatures
 import Control.Monad.Trans.Class

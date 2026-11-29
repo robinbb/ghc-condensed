@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 -- Test that we don't pick up include-dirs from libraries
 -- we didn't actually depend on.

@@ -4,6 +4,16 @@
 
 module Main (main) where
 
+import Data.List (head, map, reverse, take)
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(showsPrec))
+import System.IO (print)
+import Prelude (fromIntegral)
+
 import Data.Word
 import Foreign.Storable
 import GHC.Exts

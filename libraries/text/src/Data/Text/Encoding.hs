@@ -82,6 +82,21 @@ module Data.Text.Encoding
     , validateUtf8More
     ) where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either)
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, min, (<), (<=), (>), (>=)))
+import Data.String (String)
+import Text.Show (Show(show, showsPrec), showChar, showParen, showString)
+import System.IO (IO)
+import Prelude (Integral(quot), Num((*), (+), (-)), error, fromIntegral)
+
 import Control.Exception (evaluate, try)
 import Data.Word (Word8)
 import GHC.Exts (byteArrayContents#, unsafeCoerce#)

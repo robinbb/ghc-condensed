@@ -15,6 +15,8 @@ module Data.ByteString.Lazy.ReadNat
     , readNatural
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.ByteString.Internal as BI
 #ifdef BYTESTRING_STRICT
 import Data.ByteString

@@ -1,5 +1,8 @@
 module RecompCompleteFixityB where
 
+import Data.Int (Int)
+import System.IO (IO, print, putStrLn)
+
 import RecompCompleteFixityA
 
 main :: IO ()

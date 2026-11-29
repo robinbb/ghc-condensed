@@ -4,5 +4,7 @@
 
 module A ( splitAt ) where
 
+  import Prelude  -- prelude-imports: no dump; list the names by hand
+
   import qualified Data.List
   splitAt = undefined

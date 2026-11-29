@@ -1,5 +1,6 @@
 
 module Memo where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Bits
 
 type Memo a = forall r. (a -> r) -> (a -> r)

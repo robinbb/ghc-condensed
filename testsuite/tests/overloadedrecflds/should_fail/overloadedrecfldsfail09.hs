@@ -1,5 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 
+import Control.Monad (Monad(return))
+import Data.Int (Int)
 data S = MkS { x :: Int }
 data T = MkT { x :: Int }
 

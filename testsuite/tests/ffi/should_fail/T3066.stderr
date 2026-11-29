@@ -1,4 +1,4 @@
-T3066.hs:7:1: error: [GHC-31136]
+T3066.hs:9:1: error: [GHC-31136]
     • Unacceptable argument type in foreign declaration:
         ‘forall (u :: k). Ptr ()’ is not a data type
     • When checking declaration:

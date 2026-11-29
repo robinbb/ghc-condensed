@@ -3,6 +3,8 @@
 
 module ShouldCompile where
 
+import Data.Function (($))
+
 newtype StreamArrow a b c = Str (a [b] [c])
 
 foo = Str $ (\x -> x)

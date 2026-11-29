@@ -6,6 +6,19 @@
 
 module Main where
 
+import Data.List (replicate)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True))
+import Data.Function (flip, ($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=)))
+import Data.String (String)
+import Data.Monoid (Monoid(mconcat))
+import Text.Show (Show(show))
+
 import GHC.IO.Encoding
 import Control.Exception
 import qualified System.FilePath as FP

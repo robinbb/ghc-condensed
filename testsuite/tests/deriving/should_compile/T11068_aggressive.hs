@@ -2,6 +2,8 @@
 {-# OPTIONS_GHC -finline-generics-aggressively #-}
 module T11068_aggressive where
 
+import Data.Int (Int)
+
 import GHC.Generics
 
 -- For 2 data constructors -finline-generics annotates class methods of the

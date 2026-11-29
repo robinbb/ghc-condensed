@@ -1,4 +1,4 @@
-tc161.hs:16:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
+tc161.hs:19:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
     • No explicit implementation for
         ‘op’
     • In the instance declaration for ‘Foo Int’

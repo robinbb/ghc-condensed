@@ -1,4 +1,4 @@
-RenamingStar.hs:4:13: error: [GHC-24180]
+RenamingStar.hs:6:13: error: [GHC-24180]
     Operator applied to too few arguments: *
     Suggested fix:
       Use ‘Type’ from ‘Data.Kind’ instead.

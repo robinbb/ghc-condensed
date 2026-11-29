@@ -10,6 +10,8 @@ module System.Console.Haskeline.ReaderT
       mapInputTEnv,
     ) where
 
+import Data.Function (flip, ($), (.))
+
 import Control.Monad.Trans.Reader (ReaderT (ReaderT, runReaderT))
 import Data.IORef (IORef)
 import System.Console.Haskeline.Command.KillRing (KillRing)

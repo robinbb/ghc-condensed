@@ -1,3 +1,4 @@
 :module +*B -- added automatically
+import (generated) Prelude -- implicit
 "By default, only one modules is imported"
 50

@@ -5,6 +5,8 @@
 -- In this test the warning _should_ fire
 module SafeFlags22 where
 
+import Data.Int (Int)
+
 import System.IO.Unsafe
 
 f :: Int

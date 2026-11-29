@@ -1,5 +1,10 @@
 module Main where
 
+import Data.List (foldl, replicate)
+import Data.Maybe (Maybe(Just))
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>=)))
+
 import Control.Concurrent
 import System.IO
 import System.Process

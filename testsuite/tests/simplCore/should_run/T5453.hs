@@ -1,6 +1,13 @@
 {-# LANGUAGE MagicHash #-}
 module Main where
 
+import Data.List ((++))
+import Data.Tuple (snd)
+import Data.Function (($))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+
 import GHC.Exts
 
 data Var = TyVar !Int Bool Bool

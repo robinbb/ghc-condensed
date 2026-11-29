@@ -1,6 +1,7 @@
 -- Minimal reproducer for https://gitlab.haskell.org/ghc/ghc/-/issues/20645
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE ExtendedLiterals #-}
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import GHC.Exts
 import GHC.Word
 import Numeric (showHex)

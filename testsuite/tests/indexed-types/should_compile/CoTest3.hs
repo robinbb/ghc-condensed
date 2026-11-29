@@ -6,6 +6,9 @@
 
 module CoTest3 where
 
+import Data.Int (Int)
+import Prelude (type (~))
+
 data T a = K (a ~ Int => a -> Int)
 
 

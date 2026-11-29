@@ -1,5 +1,13 @@
 module UnitTests.Distribution.Client.Store (tests) where
 
+import Data.List ((++))
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
+import System.IO (IO, readFile, writeFile)
+
 -- import Control.Monad
 -- import Control.Concurrent (forkIO, threadDelay)
 -- import Control.Concurrent.MVar

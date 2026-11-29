@@ -30,6 +30,15 @@ module System.OsString.Internal.Types
 where
 
 
+import Data.Either (Either(Left, Right))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Show (Show(show))
+
 import Control.DeepSeq
 import Data.Coerce (coerce)
 import Data.Data

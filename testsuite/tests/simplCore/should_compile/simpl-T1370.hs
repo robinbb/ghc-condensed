@@ -4,4 +4,7 @@
 
 module ShouldCompile where
 
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+
 newtype T = V T deriving(Eq,Ord)

@@ -2,6 +2,9 @@
 
 module Foo where
 
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 g :: (Int, Int) -> Int
 {-# NOINLINE g #-}
 g (p,q) = p+q

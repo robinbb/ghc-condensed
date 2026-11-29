@@ -3,6 +3,8 @@
 
 module T8970 where
 
+import Data.Bool (Bool(True))
+
 import Data.Kind (Type)
 
 data K = Foo

@@ -5,6 +5,16 @@ module Test.Cabal.Run (
     Result(..)
 ) where
 
+import Data.List (length, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise, (&&))
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>)))
+import Data.Eq (Eq((/=)))
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (error)
+
 import Distribution.Simple.Program.Run
 import Distribution.Verbosity
 

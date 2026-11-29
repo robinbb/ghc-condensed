@@ -2,6 +2,10 @@
 
 module Foo where
 
+import Data.Bool (Bool(True))
+import Data.Int (Int)
+import Prelude (type (~))
+
 import GHC.TypeLits
 
 data List l t where

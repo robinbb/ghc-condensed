@@ -1,5 +1,9 @@
 module Main where
 
+import Data.Function (($))
+import System.IO (IO, print)
+import Prelude (Integer)
+
 main :: IO ()
 main = do
     let x = -1 :: Integer

@@ -9,6 +9,19 @@
 
 module Main (main) where
 
+import Data.List (concat, drop, length, reverse, zip, (++), (!!))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Text.Read (read)
+import Text.Show (Show(show))
+import Prelude (Integral(mod), Num((+), (-)), errorWithoutStackTrace)
+
 import Control.Concurrent
 import Control.Exception
 import Control.Monad

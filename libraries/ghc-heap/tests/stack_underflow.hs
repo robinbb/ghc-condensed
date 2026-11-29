@@ -2,6 +2,15 @@
 
 module Main where
 
+import Data.List (any, filter, length, map, null, (++))
+import Data.Bool (Bool(False), not)
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>=)))
+import Text.Show (Show(show))
+import System.IO (IO, print)
+import Prelude (Num((-)))
+
 import Control.Monad
 import Data.Bool (Bool (True))
 import GHC.Exts.Heap

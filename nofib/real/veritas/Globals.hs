@@ -1,5 +1,7 @@
 module Globals where
 
+import Data.Int (Int)
+
 import Tags
 
 import Core_datatype

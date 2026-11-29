@@ -2,6 +2,9 @@
 
 module T15704 where
 
+import Data.Char (Char)
+import Data.Int (Int)
+
 import Data.Kind
 
 data family D :: k

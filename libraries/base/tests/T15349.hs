@@ -1,3 +1,9 @@
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (Num((+)), ($!))
 import Control.Monad.ST.Strict
 import Control.Monad.Fix
 import Data.STRef

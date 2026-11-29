@@ -2,6 +2,8 @@
 
 module T20916 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind
 
 type T3 :: k -> k -> Type

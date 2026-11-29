@@ -8,6 +8,15 @@
 -- API of MinList.
 module T5498 where
 
+import Data.List (foldl, (++))
+import Data.Bool (otherwise)
+import Data.Function (id, ($))
+import Data.Eq (Eq)
+import Data.Ord (Ord(compare, (>)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+
 data MinList a = MinList a [a]
 
 newMinList :: Ord a => a -> MinList a

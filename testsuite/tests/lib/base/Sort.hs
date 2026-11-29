@@ -1,5 +1,11 @@
 module Main where
 
+import Data.Function ((.))
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (IO, print)
+
 import Data.List (sort)
 import Data.Semigroup (Arg(..))
 

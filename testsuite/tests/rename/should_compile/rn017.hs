@@ -1,6 +1,8 @@
 -- !! Rexporting
 module Test ( module Test , module RnAux017 ) where
 
+import Data.Int (Int)
+
 import {-# SOURCE #-} RnAux017
 
 f x = x

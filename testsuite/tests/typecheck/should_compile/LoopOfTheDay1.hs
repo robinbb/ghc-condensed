@@ -7,6 +7,8 @@
 
 module ShouldCompile where
 
+import Prelude (undefined)
+
 -- Notice: T1 is a recursive type.
 -- Notice: the classes are recursive, too.
 -- Why does this work when almost the same thing doesn't?

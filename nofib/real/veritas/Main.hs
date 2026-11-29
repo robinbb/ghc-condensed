@@ -1,5 +1,11 @@
 module Main where
 
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Text.Read (read)
+import Prelude (error)
+
 import Auto
 
 import Tactics

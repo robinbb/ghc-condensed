@@ -130,6 +130,21 @@ module Data.ByteString.Builder.Internal (
 
 ) where
 
+import Data.List (foldr, unlines, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), (=<<))
+import Control.Applicative (Applicative(pure, (*>), (<*), (<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, (<), (<=), (>=)))
+import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integral, Num((*), (+), (-)), error, errorWithoutStackTrace,
+                undefined, ($!))
+
 import           Control.Arrow (second)
 import           Control.DeepSeq (NFData(..))
 import           GHC.Exts (IsList(..))

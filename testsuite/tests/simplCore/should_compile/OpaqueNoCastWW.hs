@@ -1,6 +1,8 @@
 {-# OPTIONS_GHC -O0 #-}
 module OpaqueNoCastWW where
 
+import Prelude (Integer, Num((*)))
+
 import GHC.TypeNats
 
 newtype Signed (n :: Nat) = S { unsafeToInteger :: Integer}

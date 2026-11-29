@@ -8,6 +8,11 @@
 
 module Main where
 
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import System.IO (putStrLn)
+import Prelude (Num((-)))
+
 import Foreign
 
 foreign export ccall "gccd" mygcd :: Int -> Int -> Int

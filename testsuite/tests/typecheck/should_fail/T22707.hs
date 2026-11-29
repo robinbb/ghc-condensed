@@ -1,5 +1,11 @@
 module T22707 where
 
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor)
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative)
+import System.IO (IO, putStrLn)
+
 newtype Cont o i a = Cont {runCont ::(a -> i) -> o }
 
 t1:: Cont (i2 -> o) i1 a -> Cont o i2 (a -> i1)

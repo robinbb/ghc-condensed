@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 -- Test that setup can choose flags to disable building a component when that
 -- component's dependencies are unavailable. The build should succeed without

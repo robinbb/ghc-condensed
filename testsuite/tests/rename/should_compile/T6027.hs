@@ -2,6 +2,10 @@
 
 module T6027 where
 
+import Data.Bool (Bool(True))
+import Data.Int (Int)
+import Data.String (String)
+
 data (?) a b = Q a b
 
 infixr 2 ?

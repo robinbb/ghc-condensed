@@ -1,5 +1,13 @@
 module Main where
 
+import Data.List (filter)
+import Data.Bool (Bool(False, True), not)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Text.Show (Show)
+import System.IO (IO, print)
+
 import qualified Data.List as L
 
 -- USE_REPORT_PRELUDE versions of nub and nubBy, copied from

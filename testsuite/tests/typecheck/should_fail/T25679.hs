@@ -1,6 +1,10 @@
 
 module T25679 where
 
+import Data.Function (($))
+import Data.String (String)
+import System.IO (IO, putStrLn)
+
 import Data.Coerce
 import GHC.Records
 

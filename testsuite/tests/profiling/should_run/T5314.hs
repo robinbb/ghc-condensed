@@ -1,3 +1,7 @@
+import Data.List (sum)
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>)))
+import System.IO (print)
 import Control.Concurrent
 import Control.Monad (forever)
 

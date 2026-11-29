@@ -1,5 +1,9 @@
 module Main where
 
+import Data.Function (($))
+import Data.Ratio (Rational)
+import System.IO (IO, print)
+
 main :: IO ()
 main = do
     let x = -1e3 :: Rational

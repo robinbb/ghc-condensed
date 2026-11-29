@@ -5,6 +5,8 @@
 -- In this test the warning _shouldn't_ fire
 module SafeFlags21 where
 
+import Data.Int (Int)
+
 f :: Int
 f = 1
 

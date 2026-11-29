@@ -3,6 +3,8 @@
 
 module ShouldCompile where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 type A i = i
 data T k = MkT (k Int)
 

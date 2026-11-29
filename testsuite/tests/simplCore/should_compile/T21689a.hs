@@ -16,6 +16,12 @@ module T21689a
   , gunfold'
   ) where
 
+import Data.Tuple (fst)
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return), (=<<))
+import Data.Int (Int)
+import Prelude (Num((+)), type (~))
+
 import Control.Monad.ST (ST, runST)
 import Data.Coerce (coerce)
 import Data.Data (Data)

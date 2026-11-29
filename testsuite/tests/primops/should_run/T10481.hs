@@ -1,5 +1,6 @@
 {-# LANGUAGE MagicHash #-}
 
+import System.IO (print)
 import GHC.Exts
 import Control.Exception
 

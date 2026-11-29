@@ -1,5 +1,7 @@
 module T4903 where
 
+import Data.Bool (Bool)
+
 import T4903a
 
 {-# SPECIALIZE eq :: TreeF Tree -> Tree -> Bool #-}

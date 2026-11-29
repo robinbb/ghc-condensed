@@ -2,6 +2,11 @@
 
 module T18401 where
 
+import Data.List (foldr)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True))
+
 -- | A safe version of `init`.
 -- @safeInit [] = Nothing@
 -- @safeInit xs = Just $ init xs@

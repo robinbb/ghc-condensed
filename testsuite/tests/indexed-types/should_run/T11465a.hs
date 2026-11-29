@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE MagicHash #-}
 
+import Data.Function (($))
+import System.IO (print)
 import GHC.Exts
 import GHC.Types
 

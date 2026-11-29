@@ -2,6 +2,12 @@
 
 module Main where
 
+import Data.Bool (Bool(True))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (print)
+import Prelude (undefined)
+
 import Data.Typeable
 
 data Expr a where

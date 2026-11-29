@@ -2,6 +2,8 @@
 
 module T11480 where
 
+import Prelude (undefined)
+
 class C [a] => D a
 class D a => C a
 

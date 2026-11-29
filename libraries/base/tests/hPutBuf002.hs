@@ -1,3 +1,5 @@
+import Data.Function (($))
+import Control.Monad (Monad((>>=)))
 import System.IO
 import Foreign
 import Foreign.C

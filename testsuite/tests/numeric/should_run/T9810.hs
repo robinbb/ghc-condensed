@@ -1,3 +1,8 @@
+import Data.Tuple (uncurry)
+import Data.Function (($), (.))
+import System.IO (print, putStrLn)
+import Prelude (Double, Float, Fractional(fromRational, (/)), Num(abs),
+                Real(toRational), RealFloat(decodeFloat, encodeFloat))
 main = do
     -- NOTE: the `abs` is to compensate for WAY=optllvm
     --       having a positive sign for 0/0

@@ -4,6 +4,9 @@
 
 module T11715b where
 
+import Data.Bool (Bool)
+import Data.Eq (Eq)
+
 import Data.Kind ( Constraint )
 
 type Id :: ( k -> Constraint ) -> l -> Constraint

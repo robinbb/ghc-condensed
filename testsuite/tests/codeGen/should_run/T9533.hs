@@ -1,3 +1,7 @@
+import Data.Function (($))
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+import Prelude (Num((-)))
 import Data.Word
 
 x :: Word

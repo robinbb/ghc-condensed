@@ -3,6 +3,9 @@
 {-# OPTIONS_GHC -O1 #-}
 module T14680 where
 
+import Data.Eq (Eq((==)))
+import Prelude (Num((+)), error)
+
 import GHC.Base (getTag)
 import GHC.Exts (Int(..), tagToEnum#)
 

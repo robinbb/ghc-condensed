@@ -4,6 +4,12 @@
 
 module T23739a where
 
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either(Left))
+import Data.Bool (Bool(True))
+import Data.Int (Int)
+import Prelude (Double)
+
 import Data.Tuple.Experimental
 import GHC.TypeLits
 

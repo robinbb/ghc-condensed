@@ -2,6 +2,8 @@
 
 module T16104_Plugin (plugin) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Plugins
 import Data.Bits
 import System.IO

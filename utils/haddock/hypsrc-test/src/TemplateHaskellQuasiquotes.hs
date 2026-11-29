@@ -3,6 +3,8 @@
 
 module TemplateHaskellQuasiquotes where
 
+import Prelude
+
 import Language.Haskell.TH
 
 aDecl :: DecsQ

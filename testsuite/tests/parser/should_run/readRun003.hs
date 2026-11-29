@@ -1,6 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 -- !!! Negative unboxed literals, part 2
 
+import System.IO (print)
 import GHC.Exts
 
 main = do

@@ -1,5 +1,7 @@
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 eval :: forall a b. (a -> b -> b) -> b -> [a] -> b
 eval f b xs = load xs []
   where

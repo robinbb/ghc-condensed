@@ -26,6 +26,9 @@ module Text.XHtml.Transitional (
      module Text.XHtml.Extras
   ) where
 
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+
 import Text.XHtml.Internals
 
 import Text.XHtml.Strict.Elements

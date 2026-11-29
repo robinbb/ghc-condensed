@@ -11,6 +11,19 @@ Generation of LALR parsing tables.
 >	 Lr0Item, Lr1Item)
 >	where
 
+> import Data.List (concat, drop, elem, filter, foldr, head, last, length,
+>                   lookup, map, null, repeat, reverse, unzip, zip, zipWith,
+>                   (++), (!!))
+> import Data.Maybe (Maybe(Just, Nothing))
+> import Data.Tuple (fst, snd)
+> import Data.Bool (Bool, not, otherwise, (&&), (||))
+> import Data.Function (($), (.))
+> import Control.Monad (Monad(return))
+> import Data.Eq (Eq((/=), (==)))
+> import Data.Ord (Ord(compare, (<), (>), (>=)), Ordering(EQ, GT, LT))
+> import Data.Int (Int)
+> import Data.String (String)
+> import Prelude (Num((+), (-)), error)
 > import GenUtils
 > import Set ( Set )
 > import qualified Set hiding ( Set )

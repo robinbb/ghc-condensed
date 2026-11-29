@@ -1,5 +1,5 @@
 {-# LANGUAGE Trustworthy #-}
-{-# LANGUAGE BangPatterns, CPP, NoImplicitPrelude #-}
+{-# LANGUAGE BangPatterns, CPP #-}
 
 module GHC.Internal.Event.Array
     (

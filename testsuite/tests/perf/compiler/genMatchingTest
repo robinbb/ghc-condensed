@@ -4,6 +4,7 @@ DEFS=10000
 MATCHES=500
 MODE=$1
 echo "module Defs where" > Defs.hs;
+echo "import Prelude" >> Defs.hs;
 for i in $(seq -w 1 $DEFS); do
   echo "data T$i a = T$i a deriving Show" >> Defs.hs;
 done
@@ -12,6 +13,7 @@ echo "{-# LANGUAGE TypeFamilies #-}" > Match.hs
 echo "{-# LANGUAGE StandaloneDeriving #-}" >> Match.hs
 echo "{-# LANGUAGE EmptyDataDecls #-}" >> Match.hs
 echo "module Match where" >> Match.hs
+echo "import Prelude" >> Match.hs
 echo "import Defs" >> Match.hs
 
 if [ $MODE -eq 0 ]; then

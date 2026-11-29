@@ -2,6 +2,11 @@
 
 module Main where
 
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (IO, print)
+import Prelude (Num((+)))
+
 {- ghc-7.8.4 and ghc-7.10.2 showed a confusing warning:
 
 T10767.hs:43:1: Warning:

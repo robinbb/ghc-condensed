@@ -6,6 +6,10 @@
 {-# LANGUAGE TypeFamilies, GADTs #-}
 module NoMatch where
 
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (type (~))
+
 data Tag
 data TagExtra
 

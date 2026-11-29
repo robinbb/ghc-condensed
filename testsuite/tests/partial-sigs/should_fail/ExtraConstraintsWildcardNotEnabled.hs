@@ -1,6 +1,8 @@
 module ExtraConstraintsWildcardNotEnabled where
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 show' :: _ => a -> String
 show' x = show x
 

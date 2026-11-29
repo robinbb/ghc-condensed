@@ -1,6 +1,10 @@
 
 module Tcfail218 where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+import Prelude (undefined)
+
 class C a b where foo :: (a,b)
 
 instance                    C [Int] Bool where foo = undefined

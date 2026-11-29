@@ -4,6 +4,11 @@
 {-# LANGUAGE TypeFamilies #-}
 module TH_reifyExplicitForAllFams where
 
+import Data.Maybe (Maybe)
+import Data.Either (Either)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+
 import System.IO
 import Language.Haskell.TH
 import Text.PrettyPrint.HughesPJ

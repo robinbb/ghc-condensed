@@ -2,6 +2,8 @@
 {-# OPTIONS_GHC -fwrite-ide-info #-}
 module M where
 
+import Data.Int (Int)
+
 import Language.Haskell.TH.Syntax
 
 newtype T = T { getT :: Int }

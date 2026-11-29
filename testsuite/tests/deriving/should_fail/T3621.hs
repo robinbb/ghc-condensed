@@ -1,6 +1,8 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving, FunctionalDependencies, UndecidableInstances, StandaloneDeriving #-}
 module T3621 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- This one is ok, even though the deriving clause mentions 'a'
 -- which is not a parameter of 'T'
 class C a b

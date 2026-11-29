@@ -4,6 +4,12 @@
 
 module Main where
 
+import Data.List (sum)
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (Num((+)), seq)
+
 import System.Mem (performMajorGC)
 import Control.Monad (forM_)
 import Data.IORef

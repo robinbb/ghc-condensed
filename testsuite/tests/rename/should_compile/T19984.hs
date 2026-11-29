@@ -2,6 +2,9 @@
 
 module T19984 where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 data D a = (:-) a a
 
 -- promoted datacons missing promotion tick

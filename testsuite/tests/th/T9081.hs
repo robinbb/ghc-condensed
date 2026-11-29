@@ -2,6 +2,9 @@
 
 module T9081 where
 
+import Data.Bool (Bool)
+import Prelude (type (~))
+
 import Data.Proxy
 
 $( [d|

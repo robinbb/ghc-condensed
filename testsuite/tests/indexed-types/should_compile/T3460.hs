@@ -1,6 +1,9 @@
 {-# LANGUAGE TypeFamilies #-}
 module T3460 where
 
+import Data.Int (Int)
+import Prelude (type (~))
+
 class Nat n where
     toInt :: n -> Int
 

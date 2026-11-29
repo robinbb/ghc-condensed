@@ -1,6 +1,11 @@
 -- !!! test simple Integer things
 --
 
+import Data.List (map)
+import Data.Int (Int)
+import Text.Show (shows)
+import System.IO (putStr)
+import Prelude (Integer, Num(fromInteger, (*)))
 f x y z = x y z
 
 main = do

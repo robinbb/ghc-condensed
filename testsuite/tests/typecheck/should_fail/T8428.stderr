@@ -1,4 +1,4 @@
-T8428.hs:10:19: error: [GHC-83865]
+T8428.hs:12:19: error: [GHC-83865]
     • Couldn't match type: (forall s. ST s) a
                      with: forall s. ST s a
       Expected: IdentityT (forall s. ST s) a -> forall s. ST s a
@@ -8,5 +8,5 @@ T8428.hs:10:19: error: [GHC-83865]
       In an equation for ‘runIdST’: runIdST = runST . runIdentityT
     • Relevant bindings include
         runIdST :: IdentityT (forall s. ST s) a -> a
-          (bound at T8428.hs:10:1)
+          (bound at T8428.hs:12:1)
 

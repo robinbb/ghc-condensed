@@ -1,5 +1,16 @@
 module Main where
 
+import Data.List (head, tail)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (print, putStrLn)
+import Prelude (Num((+)), even, (^))
+
 import Data.List (transpose, foldl')
 import GHC.Stats
 import System.Exit

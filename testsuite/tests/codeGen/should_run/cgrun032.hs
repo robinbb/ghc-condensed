@@ -2,6 +2,8 @@
 -- !! pattern-matching failure on functions that return Int#
 
 --import PrelBase --ghc1.3
+import Text.Show (shows)
+import System.IO (putStr)
 import GHC.Base
 
 main = putStr (shows (I# (foo bar1 bar2)) "\n")

@@ -9,6 +9,13 @@
 
 module EvalTest where
 
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Ord (Ord((<=)))
+import Prelude (Integer, Integral(quot), Num((+), (-)))
+
 import GHC.Conc
 
 import Control.Applicative (Applicative(..))

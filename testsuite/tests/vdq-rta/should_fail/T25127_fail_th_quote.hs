@@ -2,6 +2,8 @@
 
 module T25127_fail_th_quote where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import System.IO
 import Language.Haskell.TH
 

@@ -1,6 +1,11 @@
 {-# LANGUAGE OverloadedLabels      #-}
 {-# LANGUAGE MagicHash             #-}
 
+import Data.List ((++))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
 import Data.Foldable (traverse_)
 import Data.Proxy (Proxy(..))
 import GHC.OverloadedLabels (IsLabel(..))

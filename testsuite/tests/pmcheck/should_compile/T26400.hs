@@ -4,6 +4,8 @@
 
 module T26400 where
 
+import Data.Int (Int)
+
 import GHC.Exts ( UnliftedType )
 import GHC.TypeLits ( TypeError, ErrorMessage(..) )
 

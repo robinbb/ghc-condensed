@@ -26,6 +26,25 @@ needing to run the program, by inspecting the object file using 'nm'.
 
 ------------------------------------------------------------------------ -}
 
+import Data.List (concat, concatMap, elem, filter, head, lines, map,
+                  reverse, tail, take, unlines, words, zip, (++), (!!))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst, snd, uncurry)
+import Data.Bool (Bool(False, True), otherwise, (||))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return), mapM)
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>)))
+import Data.Enum (Enum(fromEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mconcat))
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO, putStrLn, readFile, writeFile)
+import Prelude (Integer, Integral(mod), Num((*), (+), (-)), error, (^))
 import Control.Monad (when, unless)
 import Data.Bits (shiftL)
 import Data.List (elemIndex, stripPrefix, intercalate)

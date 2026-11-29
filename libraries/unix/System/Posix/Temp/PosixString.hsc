@@ -19,6 +19,10 @@ module System.Posix.Temp.PosixString (
         mkstemp, mkstemps, mkdtemp
     ) where
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Prelude (fromIntegral)
+
 #include "HsUnix.h"
 
 #if MIN_VERSION_filepath(1, 5, 0)

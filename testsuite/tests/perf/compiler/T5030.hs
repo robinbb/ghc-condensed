@@ -3,6 +3,13 @@
 
 module SlowComp where
 
+import Data.Either (Either(Left))
+import Data.Tuple (fst)
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Integer, Num((*), (+)), undefined)
+
 import Control.Monad
 import Data.Kind
 

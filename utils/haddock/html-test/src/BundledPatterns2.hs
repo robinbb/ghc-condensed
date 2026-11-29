@@ -2,6 +2,8 @@
 {-# LANGUAGE GADTs, PatternSynonyms #-}
 module BundledPatterns2 (Vec((:>), Empty), RTree(..)) where
 
+import Prelude
+
 import GHC.TypeLits
 
 import BundledPatterns

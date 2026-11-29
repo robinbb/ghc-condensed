@@ -6,6 +6,9 @@
 
 module ShouldCompile where
 
+import Data.Int (Int)
+import Prelude (error)
+
 type M3 a = forall r. (forall b. M3' b -> (b -> M3' a) -> r) -> r
 
 newtype M3' a = M3' { mkM3' :: M3 a }

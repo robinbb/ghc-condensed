@@ -1,5 +1,7 @@
 module T25949 where
 
+import Data.Int (Int)
+
 import Data.Coerce
 
 import T25949_aux

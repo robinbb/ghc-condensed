@@ -46,6 +46,11 @@ which has no finite values.
 >     gen_types
 >     ) where
 
+> import Data.List (length, zip, (++), (!!))
+> import Data.Function (id)
+> import Data.Ord (Ord((<=)))
+> import Data.Int (Int)
+> import Prelude (Num((+), (-)))
 > import Utils
 > import Config
 > import Types

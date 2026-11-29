@@ -7,6 +7,8 @@
 --     Identifier ‘f’ has conflicting definitions ...
 module T13180 (T, f) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified T13180A
 
 type T = Int

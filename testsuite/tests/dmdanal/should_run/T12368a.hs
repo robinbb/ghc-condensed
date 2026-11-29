@@ -1,4 +1,8 @@
 -- Needs to be a product type
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num((+), (-)), error, seq)
 data Stream = S Int Stream
 
 -- a is wrongly recorded abstent if the non-lazy-fv from foo are thrown away.

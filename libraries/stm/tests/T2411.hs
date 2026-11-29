@@ -1,5 +1,14 @@
 {-# LANGUAGE UndecidableInstances #-}
 module Main where
+import Data.List (map, (++))
+import Data.Function (($))
+import Control.Monad (Monad(return), mapM_)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+import Prelude (Integral(mod))
 import Control.Concurrent.STM
 import GHC.Conc
 import Control.Exception

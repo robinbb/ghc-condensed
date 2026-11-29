@@ -2,6 +2,8 @@
 
 module ShouldCompile where
 
+import Prelude (undefined, type (~))
+
 type family F a 
 type instance F [a] = [F a]
 

@@ -1,5 +1,8 @@
 {-# LANGUAGE OverloadedRecordDot #-}
 
+import Data.Function (($))
+import System.IO (print)
+import Prelude (Double, Num((+)))
 import GHC.Records
 
 data Pair t = P { a, b :: t }

@@ -2,6 +2,14 @@
 
 module Main where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just), maybe)
+import Data.Function (id, ($), (.))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (putStr, putStrLn)
+import Prelude (error)
+
 import GHC.Types.Name (nameSrcSpan)
 import TestUtils
 import qualified Data.Map as M
@@ -13,9 +21,9 @@ f (type t) (x :: t) = Just (x :: t)
 --      ^p1      ^p2             ^p3
 
 p1,p2 :: (Int,Int)
-p1 = (12,9)
-p2 = (12,18)
-p3 = (12,34)
+p1 = (20,9)
+p2 = (20,18)
+p3 = (20,34)
 
 selectPoint' :: HieFile -> (Int,Int) -> HieAST Int
 selectPoint' hf loc =

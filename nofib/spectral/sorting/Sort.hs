@@ -1,4 +1,11 @@
 module Sort where
+import Data.List (foldr, reverse, (++))
+import Data.Bool (Bool(True), (&&))
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>), (>=)))
+import Data.Int (Int)
+import Prelude (Integral(div), Num((+)), odd)
 import Data.List (partition)
 -- trying various sorts
 

@@ -5,6 +5,12 @@
 
 module Main where
 
+import Data.List ((++))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (print)
+
 data Fix f = In (f (Fix f))
 
 instance Show (f (Fix f)) => Show (Fix f) where

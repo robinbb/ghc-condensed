@@ -7,6 +7,15 @@
 
 module TrickyJoinPoints where
 
+import Data.List (map)
+import Data.Bool (Bool(False, True))
+import Data.Function ((.))
+import Control.Monad (Monad(return))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import System.IO (IO, putStrLn)
+import Prelude (Num((*), (+), (-)), (^))
+
 import Data.Coerce
   ( coerce )
 import Data.Kind

@@ -4,6 +4,9 @@
 {-# OPTIONS_GHC -Wincomplete-patterns #-}
 module T15385 where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 import Data.Type.Equality
 
 data T a where

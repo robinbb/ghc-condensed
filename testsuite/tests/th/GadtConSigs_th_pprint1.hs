@@ -2,6 +2,9 @@
 
 module GadtConSigs_th_pprint1 where
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+
 import System.IO
 import Language.Haskell.TH
 

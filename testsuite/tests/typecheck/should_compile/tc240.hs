@@ -4,6 +4,8 @@
 
 module ShouldCompile where
 
+import Data.Int (Int)
+
 import Data.List(inits)
 
 foo :: [[[Int]]]

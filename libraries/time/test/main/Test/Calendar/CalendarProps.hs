@@ -2,6 +2,9 @@ module Test.Calendar.CalendarProps (
     testCalendarProps,
 ) where
 
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+
 import Data.Time.Calendar.Month
 import Data.Time.Calendar.Quarter
 import Test.Arbitrary ()

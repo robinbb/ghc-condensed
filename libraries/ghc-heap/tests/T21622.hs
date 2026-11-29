@@ -1,6 +1,10 @@
 {-# OPTIONS_GHC -O0 #-}
 {-# LANGUAGE MagicHash #-}
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
+import System.IO (IO, print)
+import Prelude (Integer)
 import Control.Monad
 import GHC.Exts.Heap
 import System.Mem

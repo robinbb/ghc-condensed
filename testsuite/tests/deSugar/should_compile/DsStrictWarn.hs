@@ -2,6 +2,8 @@
 {-# LANGUAGE Strict #-}
 module DsStrictWarn where
 
+import Data.String (String)
+
 -- should warn about non-exhaustive pattern match
 w :: String -> String
 w x = let (_:_) = x in "1"

@@ -3,6 +3,13 @@
 
 module Main where
 
+import Data.List (map)
+import Data.Function (($))
+import Control.Monad (Monad((>>=)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+
 import Test.Tasty
 import Test.Tasty.HUnit
 import System.OsPath ((</>), osp)

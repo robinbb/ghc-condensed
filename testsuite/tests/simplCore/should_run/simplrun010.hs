@@ -6,6 +6,24 @@
 
 module Main(main) where
 
+import Data.List (map, (++))
+import Data.Bool (Bool(False, True))
+import Data.Char (Char)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=), (>), (>=)))
+import Data.Enum (Enum(toEnum))
+import Data.Int (Int)
+import Text.Read (Read(readsPrec))
+import Text.Show (Show(show, showsPrec))
+import Prelude (Double, Floating(acos, asin, atan, cos, exp, log, sin, sqrt,
+                  tan, (**)), Fractional((/)), Integer,
+                Integral(div, mod, quot, quotRem, rem, toInteger),
+                Num(abs, fromInteger, negate, signum, (*), (+), (-)),
+                RealFloat(decodeFloat, encodeFloat), error, fromIntegral,
+                seq, undefined)
+
 import System.IO.Unsafe
 import System.IO
 import System.Environment

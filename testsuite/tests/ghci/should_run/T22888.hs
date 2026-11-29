@@ -9,6 +9,8 @@
 
 module Main (main, processSHA256Block) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Binary.Get (Get, getWord32be)
 import Data.Bits (Bits(..))
 import Data.Word (Word32)

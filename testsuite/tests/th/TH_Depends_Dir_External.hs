@@ -1,6 +1,10 @@
 
 module TH_Depends_Dir_External where
 
+import Data.List ((++))
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+
 import Language.Haskell.TH.Syntax
 import Language.Haskell.TH.Lib
 import System.Directory (listDirectory, doesDirectoryExist)

@@ -2,6 +2,8 @@
 
 module Refl where
 
+import Prelude (undefined)
+
 import Data.Kind (Type)
 
 type family T a :: Type -> Type

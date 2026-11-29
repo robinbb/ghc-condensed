@@ -2,6 +2,8 @@
 
 module T17372 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- This typechecks
 x1 = () :: ((Show a => Num a => Int) ~ ((Show a, Num a) => Int)) => ()
 

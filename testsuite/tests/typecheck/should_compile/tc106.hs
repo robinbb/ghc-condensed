@@ -4,6 +4,8 @@
 
 module ShouldCompile where
 
+import Data.Int (Int)
+
 -- This pair will tickle the bug
 class Lookup c k a where
     lookupAll :: Sequence seq a => c -> k -> seq a

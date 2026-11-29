@@ -2,6 +2,8 @@ module Distribution.Types.MissingDependencyReason
   ( MissingDependencyReason (..)
   ) where
 
+import Text.Show (Show)
+
 import Data.List.NonEmpty (NonEmpty)
 import Distribution.Types.LibraryName (LibraryName)
 import Distribution.Types.PackageName (PackageName)

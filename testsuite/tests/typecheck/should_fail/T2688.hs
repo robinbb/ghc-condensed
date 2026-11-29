@@ -2,6 +2,8 @@
 
 module T2688 where
 
+import Prelude (Fractional((/)))
+
 class VectorSpace v s | v -> s where
     (*^)    :: s -> v -> v
     (^/)    :: v -> s -> v

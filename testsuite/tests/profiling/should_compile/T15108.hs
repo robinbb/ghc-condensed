@@ -1,5 +1,10 @@
 module Main where
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import System.IO (IO)
+
 main :: IO ()
 main = do
   _ <- return $ getInt Circle

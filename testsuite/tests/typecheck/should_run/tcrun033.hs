@@ -6,6 +6,11 @@
 
 module Main where
 
+import Data.Function (const, id)
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (print)
+
 class (Sat (a -> b -> String), ClassB b) => ClassA a b
 
 class ClassB a where

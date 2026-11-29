@@ -5,6 +5,10 @@
 
 module TestIP where
 
+import Data.Char (Char)
+import Data.Function (($))
+import Data.Int (Int)
+
 import Control.Monad.ST
 import Data.STRef
 

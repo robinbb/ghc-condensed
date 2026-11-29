@@ -1,5 +1,9 @@
 module T18078 where
 
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (Num((+), (-)))
+
 newtype N = N { unN :: Int -> Int }
 
 -- This an example of a worker/wrapper thing

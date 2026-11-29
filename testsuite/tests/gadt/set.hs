@@ -5,6 +5,8 @@
 
 module ShouldCompile where
 
+import Data.Ord (Ord)
+
 import Data.Set as Set
 
 data Teq a b where Teq :: Teq a a

@@ -2,6 +2,8 @@
 
 module T12593 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind
 
 newtype Free k p a b where

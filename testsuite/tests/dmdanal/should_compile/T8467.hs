@@ -1,5 +1,8 @@
 module T8467 where
 
+import Data.Int (Int)
+import Prelude (undefined)
+
 newtype Void = Void Void
 
 data Decision a = Disproved (a -> Void)

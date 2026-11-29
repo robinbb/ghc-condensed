@@ -2,6 +2,10 @@
 
 module TF_GADT where
 
+import Data.Maybe (Maybe)
+import Data.Tuple (snd)
+import Data.Int (Int)
+
 -- Check that type families can be declared in GADT syntax
 -- and indeed *be* GADTs
 

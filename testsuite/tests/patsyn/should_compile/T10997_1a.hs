@@ -1,6 +1,11 @@
 {-# LANGUAGE PatternSynonyms, ViewPatterns, ConstraintKinds, TypeFamilies #-}
 module T10997_1a where
 
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False, True))
+import Text.Show (Show)
+import Prelude (undefined)
+
 import Data.Kind
 
 type Showable :: k -> Constraint

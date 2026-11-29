@@ -1,7 +1,9 @@
-
-T7862.hs:23:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
+T7862.hs:25:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
     • No explicit implementation for
-        ‘+’, ‘*’, ‘abs’, ‘signum’, ‘fromInteger’, and (either ‘negate’
-                                                              or
-                                                              ‘-’)
+        ‘GHC.Internal.Num.+’, ‘GHC.Internal.Num.*’, ‘GHC.Internal.Num.abs’,
+        ‘GHC.Internal.Num.signum’,
+        ‘GHC.Internal.Num.fromInteger’, and (either ‘GHC.Internal.Num.negate’
+                                                    or
+                                                    ‘GHC.Internal.Num.-’)
     • In the instance declaration for ‘Num (Tower s a)’
+

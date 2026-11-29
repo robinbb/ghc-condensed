@@ -1,6 +1,12 @@
 {-# LANGUAGE QuasiQuotes #-}
 module Main where
 
+import Data.List ((++))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Text.Show (Show(show))
+import System.IO (IO, print, putStrLn)
+
 import Expr
 
 main :: IO ()

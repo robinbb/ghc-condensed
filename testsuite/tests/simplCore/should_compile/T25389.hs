@@ -4,6 +4,10 @@
 
 module T25389 where
 
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+import Prelude (Num((*)))
+
 data Example (b :: Bool) where
   Ex1 :: Int -> Example True
   Ex2 :: Example False

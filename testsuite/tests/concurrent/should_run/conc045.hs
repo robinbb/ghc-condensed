@@ -1,5 +1,11 @@
 module Main where
 
+import Data.List ((++))
+import Control.Monad (Monad(return))
+import Text.Show (Show(show))
+import System.IO (putStr)
+import Prelude (Num((+), (-)))
+
 import GHC.Conc
 import Control.Concurrent
 

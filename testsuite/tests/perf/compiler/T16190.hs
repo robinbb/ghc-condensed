@@ -2,6 +2,11 @@
 
 module Main where
 
+import Data.List (replicate)
+import Data.Eq (Eq((==)))
+import System.IO (IO, print)
+import Prelude (Num((*)))
+
 import T16190_Embed
 import Foreign.Ptr
 import Foreign.Storable

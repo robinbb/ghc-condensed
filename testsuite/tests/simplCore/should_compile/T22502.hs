@@ -1,6 +1,8 @@
 {-# LANGUAGE MagicHash #-}
 module M where
 
+import Data.Function (($))
+
 import GHC.Exts
 import GHC.IO
 

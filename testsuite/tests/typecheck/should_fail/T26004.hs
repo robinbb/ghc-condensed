@@ -3,6 +3,8 @@
 
 module T26004 where
 
+import Data.Bool (Bool(False, True), not)
+
 data T a where
   T1 :: T Bool
   T2 :: T a

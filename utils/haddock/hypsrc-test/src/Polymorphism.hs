@@ -4,6 +4,8 @@
 module Polymorphism where
 
 
+import Prelude
+
 foo :: a -> a -> a
 foo = undefined
 

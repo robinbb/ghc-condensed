@@ -1,5 +1,10 @@
 module Main where
 
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Num((-)))
+
 -- Test generation of large TypeReps
 -- (can be used as a benchmark)
 

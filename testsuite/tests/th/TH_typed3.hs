@@ -2,6 +2,9 @@
 
 module Main where
 
+import Data.Function (id, ($))
+import System.IO (print)
+
 import Language.Haskell.TH
 
 -- test parenthesis around splice

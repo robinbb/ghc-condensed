@@ -1,5 +1,8 @@
 module Foo where
 
+import Data.Function (id)
+import Data.Int (Int)
+
 data Foo = forall a . Foo { foo :: a -> a, bar :: Int }
 
 x :: Foo

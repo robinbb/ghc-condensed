@@ -2,6 +2,23 @@
 
 module Main where
 
+import Data.List (concat, iterate, map, take, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True))
+import Data.Function (flip, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Foldable (Foldable(foldMap))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, (<)))
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Integral(div, mod), Num(negate, (*), (+), (-)), error,
+                fromIntegral, seq, (^))
+import qualified Prelude (map)
+
 import Control.DeepSeq (rnf)
 import Control.Exception (evaluate)
 import Test.Tasty.Bench (bench, bgroup, defaultMain, whnf)

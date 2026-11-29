@@ -6,6 +6,9 @@
 
 module Test where
 
+import Control.Monad (Monad(return))
+import Prelude (error, undefined)
+
 import Data.Kind
 import GHC.Exts
 

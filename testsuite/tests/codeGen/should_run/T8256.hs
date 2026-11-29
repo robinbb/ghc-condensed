@@ -3,6 +3,10 @@
 module Main where
 
 
+import Data.Maybe (Maybe(Just))
+import System.IO (putStrLn)
+import Prelude (error)
+
 import GHC.Exts
 import GHC.Types
 import Foreign

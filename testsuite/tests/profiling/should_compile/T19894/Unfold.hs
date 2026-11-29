@@ -10,6 +10,10 @@ module Unfold
 
 where
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import qualified Prelude ((.))
+
 import Step (Step(..))
 #if defined(FUSION_PLUGIN)
 import Fusion.Plugin.Types (Fuse(..))

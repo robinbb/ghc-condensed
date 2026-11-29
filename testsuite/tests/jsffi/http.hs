@@ -3,6 +3,7 @@
 
 {-# LANGUAGE JavaScriptFFI #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import GHC.Wasm.Prim
 
 newtype JSModule = JSModule JSVal

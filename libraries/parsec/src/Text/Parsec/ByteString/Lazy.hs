@@ -18,6 +18,10 @@ module Text.Parsec.ByteString.Lazy
     ( Parser, GenParser, parseFromFile
     ) where
 
+import Data.Either (Either)
+import Control.Monad (Monad(return))
+import System.IO (FilePath, IO)
+
 import qualified Data.ByteString.Lazy.Char8 as C
 
 import Text.Parsec.Error

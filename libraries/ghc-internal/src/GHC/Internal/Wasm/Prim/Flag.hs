@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 
 module GHC.Internal.Wasm.Prim.Flag
   ( isJSFFIUsed,

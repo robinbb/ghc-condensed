@@ -2,6 +2,9 @@
 
 module Main (main) where
 
+import System.IO (print)
+import Prelude (Integer, Num((+)), (^))
+
 import Data.List (group)
 import Data.Bits
 import Data.Word

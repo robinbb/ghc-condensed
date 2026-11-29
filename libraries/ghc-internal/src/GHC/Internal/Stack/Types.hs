@@ -1,6 +1,5 @@
 {-# LANGUAGE ConstraintKinds   #-}
 {-# LANGUAGE ImplicitParams    #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE Trustworthy       #-}
 
 {-# OPTIONS_HADDOCK not-home #-}

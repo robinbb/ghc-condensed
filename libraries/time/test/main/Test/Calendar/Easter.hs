@@ -2,6 +2,11 @@ module Test.Calendar.Easter (
     testEaster,
 ) where
 
+import Data.List (concatMap, map, unlines, unwords, (++))
+import Data.Function (($))
+import Data.String (String)
+import Text.Show (Show(show))
+
 import Data.Time.Calendar
 import Data.Time.Calendar.Easter
 import Data.Time.Format

@@ -2,6 +2,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T18648 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 class Foo1 a where
    type Bar1 a
    type Bar1 (f a) = Bar1 a

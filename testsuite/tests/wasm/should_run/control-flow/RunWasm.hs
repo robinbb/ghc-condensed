@@ -8,6 +8,16 @@ module RunWasm
   )
 where
 
+import Data.List (length, (!!))
+import Data.Bool ((&&))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>)), MonadFail(fail))
+import Data.Ord (Ord((<), (>=)))
+import Data.Enum (Enum(pred))
+import Text.Show (Show(show))
+import Prelude (Num(fromInteger, (+)), error)
+
 -- Using a `ControlTestMonad` to provide observations,
 -- simulate the execution of WebAssembly control flow.
 

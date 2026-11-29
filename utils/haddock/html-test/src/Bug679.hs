@@ -3,6 +3,8 @@
 
 module Bug679 where
 
+import Prelude
+
 import Language.Haskell.TH
 
 data Bar a = Bar

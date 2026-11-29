@@ -2,6 +2,10 @@
 
 module T13804 where
 
+import Data.List (reverse)
+import Data.Bool (Bool(True))
+import Data.Function (id)
+
 f periph = let sr :: forall a. [a] -> [a]
                sr = if periph then reverse else id
 

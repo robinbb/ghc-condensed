@@ -3,6 +3,18 @@
 {-# LANGUAGE PatternSynonyms            #-}
 module Telomare.Possible where
 
+import Data.Maybe (Maybe)
+import Data.Either (Either(Left, Right))
+import Data.Function (($))
+import Data.Functor (Functor, (<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Foldable (Foldable)
+import Data.Traversable (Traversable)
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Text.Show (Show)
+import Prelude (undefined)
+
 import Data.Kind (Type)
 
 data PartExprF f

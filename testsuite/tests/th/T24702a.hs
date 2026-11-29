@@ -2,6 +2,14 @@
 {-# LANGUAGE UnboxedTuples #-}
 module T24702a where
 
+import Data.List (foldl, map, replicate)
+import Data.Function (($))
+import Control.Monad (sequence)
+import Data.Foldable (Foldable(foldMap))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+
 import Language.Haskell.TH.Lib
 import Language.Haskell.TH.Syntax
 

@@ -1,5 +1,7 @@
 module T24124 where
 
+import System.IO (IO)
+
 import Control.Exception
 
 data StrictPair a b = MkStrictPair !a !b

@@ -1,6 +1,10 @@
 {-# LANGUAGE GADTs, PatternSynonyms #-}
 module ShouldCompile where
 
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(True))
+import Text.Show (Show)
+
 import Data.Kind (Type)
 
 data X :: (Type -> Type) -> Type -> Type where

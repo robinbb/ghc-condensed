@@ -9,6 +9,14 @@
 
 module Bug795(foo) where
 
+import Data.Bool (Bool)
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integer, error)
+
 data Arg = E Integer | T Bool deriving (Eq, Show)
 
 foo :: Integer -> [Arg] -> IO String

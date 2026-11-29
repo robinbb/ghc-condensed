@@ -16,6 +16,13 @@ module Benchmarks.Programs.Cut
     ( benchmark
     ) where
 
+import Data.List (map)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Int (Int)
+import System.IO (FilePath, IO)
+import Prelude (Num((-)), fromIntegral)
+
 import Test.Tasty.Bench (Benchmark, bgroup, bench, whnfIO)
 import System.IO (Handle)
 import qualified Data.ByteString as B

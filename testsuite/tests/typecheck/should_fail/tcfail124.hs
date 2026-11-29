@@ -1,6 +1,9 @@
 
 module ShouldFail where
 
+import Data.Bool (Bool)
+import Data.Eq (Eq)
+
 -- With the new typechecker (GHC 7.1), these now all pass
 
 f1 :: (forall a. Eq a => [a]) -> Bool

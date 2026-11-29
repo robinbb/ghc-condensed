@@ -3,6 +3,9 @@
 
 module T5862 where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+
 import Data.Kind (Type)
 
 data Nat = Zero | Succ Nat

@@ -1,5 +1,8 @@
 {-# OPTIONS_GHC -Werror=typed-holes #-}
 
+import Data.Bool (Bool(False, True))
+import System.IO (IO)
+import Prelude (undefined)
 main :: IO ()
 main = undefined
 

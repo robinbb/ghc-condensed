@@ -1,5 +1,8 @@
 module NameCache where
 
+import Data.List (foldl)
+import Data.Int (Int)
+
 data Name = Name
 data NameCache = NameCache !Int !Name
 

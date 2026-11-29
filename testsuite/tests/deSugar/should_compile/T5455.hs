@@ -1,6 +1,8 @@
 {-# OPTIONS_GHC -fwarn-incomplete-uni-patterns #-}
 module T5455 where
 
+import Data.String (String)
+
 -- No error message for this one:
 -- the pattern will never be demanded
 

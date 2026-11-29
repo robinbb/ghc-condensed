@@ -2,6 +2,13 @@
 {-# LANGUAGE TypeOperators #-}
 module Data.MemoTrie (HasTrie(..)) where
 
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (uncurry)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (const, id, (.))
+import Data.Functor (Functor(fmap))
+import Prelude (Integer, Num(negate))
+
 import Control.Arrow (Arrow(first))
 import Data.Bits (Bits((.|.), shiftL))
 import Data.Kind (Type)

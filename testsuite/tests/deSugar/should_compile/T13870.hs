@@ -2,6 +2,9 @@
 
 module ShouldCompile where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Int (Int)
+
 import Data.Functor.Identity
 
 test1 :: Maybe Int

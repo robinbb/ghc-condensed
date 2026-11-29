@@ -4,6 +4,8 @@
 
 module ShouldCompile where
 
+import Data.Function (id)
+
 class Foo a where
     foo :: a -> a
     foo = id

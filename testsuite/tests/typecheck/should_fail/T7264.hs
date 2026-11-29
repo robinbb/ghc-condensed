@@ -1,5 +1,8 @@
 module T7264 where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.String (String)
+
 data Foo = Foo (forall r . r -> String)
 
 mmap :: (a->b) -> Maybe a -> Maybe b

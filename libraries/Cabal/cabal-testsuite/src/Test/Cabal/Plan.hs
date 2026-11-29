@@ -8,6 +8,16 @@ module Test.Cabal.Plan (
     buildInfoFile,
 ) where
 
+import Data.List (concatMap, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (FilePath)
+import Prelude (error)
+
 import Distribution.Parsec (simpleParsec)
 import Distribution.Pretty (prettyShow)
 import Distribution.Types.ComponentName

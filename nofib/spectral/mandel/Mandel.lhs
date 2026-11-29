@@ -8,6 +8,12 @@
 \begin{onlystandalone}
 \begin{code}
 module Mandel where
+import Data.List (map, take)
+import Data.Bool (Bool, otherwise)
+import Data.Ord (Ord(max, (>)))
+import Data.Int (Int)
+import Prelude (Double, Fractional((/)), Integer, Integral(toInteger),
+                Num(fromInteger, (*), (+), (-)), RealFloat(encodeFloat))
 import Data.Complex -- 1.3
 import PortablePixmap
 default ()

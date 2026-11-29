@@ -5,6 +5,13 @@
 
 module Main where
 
+import Data.List ((++))
+import Data.Function ((.))
+import Control.Monad (Monad((>>=)))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (putStrLn)
+
 import Language.Haskell.TH
 
 main =  runQ [d| data Operator = (:*) Int | (:**) { (^**) :: Int }

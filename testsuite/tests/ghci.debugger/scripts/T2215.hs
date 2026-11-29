@@ -1,3 +1,9 @@
+import Data.List (filter, map, (++))
+import Data.Function (($))
+import Data.Ord (Ord((<=), (>)))
+import Data.Int (Int)
+import Text.Read (read)
+import System.IO (IO, print)
 import System.Environment
 
 qsort :: [Int] -> [Int]

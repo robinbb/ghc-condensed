@@ -5,6 +5,11 @@
 -- #23021 was opened because we had fusion rules in place that did not maintain
 -- this property.
 
+import Data.List (drop, dropWhile, last)
+import Data.Function (($), (.))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import System.IO (IO, print)
 dropWhile2 :: Int -> [Int] -> [Int]
 dropWhile2 n = dropWhile (< n) . dropWhile (< n)
 {-# NOINLINE dropWhile2 #-}

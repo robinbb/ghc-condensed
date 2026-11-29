@@ -3,6 +3,13 @@
 
 module Main where
 
+import Data.List (map, unlines)
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+
 import GHC.Stack (HasCallStack, CallStack, SrcLoc(srcLocStartLine, srcLocStartCol), callStack, getCallStack)
 
 main :: IO ()

@@ -5,6 +5,15 @@
 -- too; a ! field is still strict.
 module Main where
 
+import Data.Either (Either, either)
+import Data.Bool (Bool(False, True))
+import Data.Function (const)
+import Control.Monad ((=<<))
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (undefined)
+
 import Control.Exception (try, evaluate, SomeException)
 
 data T = Plain  Int   -- unannotated: lazy

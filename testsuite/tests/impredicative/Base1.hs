@@ -4,6 +4,8 @@
 --          of impredicative types
 
 module Base1 where
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (id)
 -- basic examples of impredicative instantiation of variables
 
 data MEither a b = MLeft a

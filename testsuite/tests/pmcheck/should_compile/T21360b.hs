@@ -1,5 +1,9 @@
 module T21360b where
 
+import Data.Maybe (Maybe(Just))
+import Data.Bool (otherwise)
+import Data.Char (Char)
+
 foo :: Maybe Char -> Char
 foo x
   | y@(Just _) <- x

@@ -159,6 +159,16 @@ module System.Posix.Files (
   ) where
 
 
+import Data.Maybe (Maybe)
+import Data.Bool (Bool(False, True), (||))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import System.IO (FilePath, IO)
+import Prelude (Num, fromIntegral)
+
 import Foreign
 import Foreign.C
 

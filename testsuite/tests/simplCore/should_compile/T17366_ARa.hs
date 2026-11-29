@@ -1,5 +1,11 @@
 module T17366_ARa where
 
+import Data.Function (($), (.))
+import Data.Functor (Functor)
+import Control.Monad (Monad((>>=)))
+import Control.Applicative (Applicative(pure, (<*>)))
+import System.IO (IO, putStrLn)
+
 import Control.Monad.IO.Class
 import Data.Kind
 

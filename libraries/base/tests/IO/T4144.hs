@@ -1,6 +1,13 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Main (main) where
 
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(False, True), otherwise, (||))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>)))
+import Prelude (Integer, Num((+), (-)), error, fromIntegral)
+
 import Control.Applicative
 import Control.Concurrent.MVar
 import Control.Monad

@@ -2,6 +2,10 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
 
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import System.IO (IO, print, putStr)
+import Prelude (Num((+)))
 import GHC.Exts
 import GHC.Word (Word8(..))
 

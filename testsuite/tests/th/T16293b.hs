@@ -2,6 +2,11 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T16293b where
 
+import Data.List ((++))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+
 import Control.Monad
 import GHC.Exts
 import Language.Haskell.TH

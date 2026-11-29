@@ -1,5 +1,11 @@
 module Main where
 
+import Data.List (any, filter, (++))
+import Data.Bool (Bool(False, True))
+import Data.Function (flip, ($))
+import Data.String (String)
+import System.IO (IO, print)
+
 import GHC.Driver.Session
 
 import Control.Monad

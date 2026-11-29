@@ -2,6 +2,17 @@
 -- An async exception delivered while a catchSTM handler runs must abort the
 -- transaction, not be swallowed by a restart of the invalidated one.
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either(Left, Right))
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Control.Monad (Monad((>>)))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO, putStrLn)
 import Control.Concurrent.MVar
 import Control.Exception
 import GHC.Conc

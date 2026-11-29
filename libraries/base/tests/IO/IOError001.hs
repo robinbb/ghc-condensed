@@ -1,4 +1,6 @@
 
+import Control.Monad (Monad(return, (>>)))
+import System.IO (getChar, getContents, print)
 import System.IO.Error
 
 -- test for a bug in GHC <= 4.08.2: handles were being left locked after

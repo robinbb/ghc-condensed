@@ -2,6 +2,8 @@
 
 module T19521 where
 
+import Data.Int (Int)
+
 data Foo =
   Foo {
     val :: Int,

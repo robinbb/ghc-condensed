@@ -2,6 +2,14 @@
 -- argument.
 module Main where
 
+import Data.List (foldl, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import Text.Show (Show(show))
+
 import Language.Haskell.Syntax.Text
 import GHC.Data.FastString
 import GHC.Types.Basic

@@ -1,4 +1,9 @@
 
+import Data.List (length)
+import Data.Function (($))
+import Text.Show (Show(show))
+import System.IO (IO, print)
+import Prelude (Integer, Num((*)))
 import Data.List (foldl')
 
 main :: IO ()

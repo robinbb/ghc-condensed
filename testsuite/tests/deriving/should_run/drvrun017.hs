@@ -3,6 +3,8 @@
 -- Test Show on unboxed types
 
 module Main where
+import Text.Show (Show)
+import System.IO (print)
 import GHC.Base
 
 data Foo = MkFoo Int# Float# Int deriving( Show )

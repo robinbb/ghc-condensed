@@ -2,6 +2,17 @@
 --
 module Main where
 
+import Data.List (concatMap, filter, map, unlines, (++))
+import Data.Either (Either(Left, Right))
+import Data.Function (flip, ($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+import Prelude (Double, Fractional((/)), Num(abs), fromIntegral)
+
 import Language.Haskell.Extension
 import Distribution.Text
 import Distribution.Simple.Utils

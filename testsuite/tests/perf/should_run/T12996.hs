@@ -2,6 +2,14 @@
 
 module Main where
 
+import Data.List (elem, filter)
+import Data.Bool (Bool, otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (Num((-)))
+
 import Control.Monad (unless)
 import Data.Time.Clock
 import System.IO

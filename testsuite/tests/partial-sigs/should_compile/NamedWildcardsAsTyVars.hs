@@ -8,6 +8,11 @@
 
 module NamedWildcardsAsTyVars where
 
+import Data.Bool (Bool(False))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Num((*)))
+
 type Synonym _a = _a -> _a
 
 data A a _b = ACon a a Int

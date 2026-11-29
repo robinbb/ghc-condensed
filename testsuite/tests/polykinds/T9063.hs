@@ -3,6 +3,9 @@
 
 module T9063 where
 
+import Data.Bool (Bool(True))
+import Data.Function (id)
+
 import Data.Type.Equality
 import Data.Proxy
 

@@ -2,6 +2,10 @@
 
 module T24264 where
 
+import Control.Applicative (Applicative(pure))
+import System.IO (IO)
+import Prelude (($!))
+
 import Control.Exception (evaluate)
 import GHC.Exts (seq#, noinline)
 import GHC.IO (IO(..))

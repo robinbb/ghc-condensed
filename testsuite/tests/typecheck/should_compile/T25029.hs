@@ -4,6 +4,8 @@
 
 module T25029 where
 
+import Prelude (Double, Floating(sin), type (~))
+
 import           Data.Kind    (Type)
 import           GHC.TypeLits (Nat)
 

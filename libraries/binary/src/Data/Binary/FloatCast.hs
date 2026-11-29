@@ -16,6 +16,8 @@ module Data.Binary.FloatCast
 
   ) where
 
+import Prelude (Double, Float)
+
 #if MIN_VERSION_base(4,11,0)
 
 import Data.Word (Word32, Word64)

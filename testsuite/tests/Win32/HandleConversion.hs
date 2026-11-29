@@ -1,5 +1,7 @@
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Graphics.Win32.Misc
 import System.IO
 import System.Win32.Types

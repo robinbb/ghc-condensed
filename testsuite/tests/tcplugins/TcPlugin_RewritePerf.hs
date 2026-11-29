@@ -9,6 +9,8 @@
 
 module Main where
 
+import System.IO (print)
+
 import RewritePerfDefs
 
 data Proxy (a :: k) = Proxy

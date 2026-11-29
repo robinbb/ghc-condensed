@@ -3,6 +3,7 @@
 
 unit number-unknown where
   signature NumberUnknown where
+    import Prelude
     import GHC.Types
     import GHC.Exts
     data Rep (l :: Levity) :: RuntimeRep
@@ -10,6 +11,7 @@ unit number-unknown where
     plus :: Number l -> Number l -> Number l
     multiply :: Number l -> Number l -> Number l
   module NumberStuff where
+    import Prelude
     import NumberUnknown
     funcA :: Number l -> Number l -> Number l
     funcA x y = plus x (multiply x y)

@@ -2,6 +2,8 @@
 
 module T4179 where
 
+import Data.Functor (Functor(fmap))
+
 class DoC a where
      type A2 a
      type A3 a

@@ -5,6 +5,8 @@
 
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Exts (groupWith)
 
 data Unorderable = Gnorf | Pinky | Brain

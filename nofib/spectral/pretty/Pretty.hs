@@ -12,6 +12,14 @@ module Pretty (
       PrettyRep
 ) where
 
+import Data.List (foldr1, length)
+import Data.Bool (Bool(False, True))
+import Data.Char (Char)
+import Data.Ord (Ord((<=), (>=)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Double, Integer, Num((+), (-)))
+
 import CharSeq
 
 ppNil         :: Pretty

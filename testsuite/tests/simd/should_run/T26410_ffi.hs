@@ -1,6 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UnliftedFFITypes #-}
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import GHC.Exts
 import GHC.Int
 

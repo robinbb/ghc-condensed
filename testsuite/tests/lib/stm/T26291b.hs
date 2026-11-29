@@ -16,6 +16,12 @@
 --       (running_alt_code=1) → crash without the fix.
 module Main where
 
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>)))
+import Data.Int (Int)
+import System.IO (IO, putStrLn)
+import Prelude (Num((+), (-)))
+
 import Control.Concurrent
 import Control.Concurrent.STM
 

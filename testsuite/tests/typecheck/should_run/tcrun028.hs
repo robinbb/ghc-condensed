@@ -9,6 +9,12 @@
 module Main where
 
 
+import Data.List ((++))
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (print)
+import Prelude (error)
+
 class ComposePS a b c | a b -> c where
     (.>) :: PSOp a -> PSOp b -> PSOp c
     (V a) .> (V b) = V (a ++ b)

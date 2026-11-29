@@ -1,5 +1,8 @@
 module Bug where
 
+import Data.List (foldr)
+import Data.Function (id, (.))
+
 compose :: [a -> a] -> a -> a
 compose =  foldr (.) id
 

@@ -4,15 +4,18 @@ Result size of Specialise
   = {terms: 39, types: 38, coercions: 0, joins: 0/0}
 
 -- RHS size: {terms: 14, types: 11, coercions: 0, joins: 0/0}
-$sfoo [InlPrag=NOINLINE[0]] :: () -> Int -> [Char]
+$sfoo [InlPrag=NOINLINE[0]]
+  :: () -> Int -> [GHC.Internal.Types.Char]
 [LclId, Arity=2]
 $sfoo
   = \ (ds :: ()) (y :: Int) ->
       GHC.Internal.Base.build
-        @Char
-        (\ (@b) (c [OS=OneShot] :: Char -> b -> b) (n [OS=OneShot] :: b) ->
+        @GHC.Internal.Types.Char
+        (\ (@b)
+           (c [OS=OneShot] :: GHC.Internal.Types.Char -> b -> b)
+           (n [OS=OneShot] :: b) ->
            GHC.Internal.Base.foldr
-             @Char
+             @GHC.Internal.Types.Char
              @b
              c
              (GHC.Internal.Types.unpackFoldrCString# @b "!"# c n)
@@ -32,10 +35,12 @@ foo [InlPrag=NOINLINE[0]] :: forall a. () -> Show a => a -> String
 foo
   = \ (@a) (ds [Occ=Dead] :: ()) ($dShow :: Show a) (y :: a) ->
       GHC.Internal.Base.build
-        @Char
-        (\ (@b) (c [OS=OneShot] :: Char -> b -> b) (n [OS=OneShot] :: b) ->
+        @GHC.Internal.Types.Char
+        (\ (@b)
+           (c [OS=OneShot] :: GHC.Internal.Types.Char -> b -> b)
+           (n [OS=OneShot] :: b) ->
            GHC.Internal.Base.foldr
-             @Char
+             @GHC.Internal.Types.Char
              @b
              c
              (GHC.Internal.Types.unpackFoldrCString# @b "!"# c n)

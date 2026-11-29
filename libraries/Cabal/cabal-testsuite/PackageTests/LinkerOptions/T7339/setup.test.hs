@@ -12,6 +12,7 @@
 -- Finally, we enter GHCi, load the Haskell library, and try to use it to call
 -- into libhello.
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import System.Directory
 import Distribution.System
 import Test.Cabal.Prelude

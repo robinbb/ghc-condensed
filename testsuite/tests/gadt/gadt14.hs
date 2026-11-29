@@ -4,5 +4,7 @@
 
 module ShouldCompile where
 
+import Data.Int (Int)
+
 data T where
    MkT :: Int -> (Int -> T)

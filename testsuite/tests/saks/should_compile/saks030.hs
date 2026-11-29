@@ -3,6 +3,8 @@
 
 module SAKS_030 where
 
+import Data.Bool (Bool(False, True))
+
 import Data.Kind
 import Data.Type.Equality
 

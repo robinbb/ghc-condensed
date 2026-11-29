@@ -1,5 +1,7 @@
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- See #1176
 -- This is really a pretty-printer test, not a typechecker test
 --

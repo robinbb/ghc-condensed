@@ -1,5 +1,7 @@
 module Main where
 
+import System.IO (IO, print)
+
 import Data.Int
 import Data.Word
 

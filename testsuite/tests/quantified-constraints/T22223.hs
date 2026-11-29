@@ -2,6 +2,9 @@
 
 module T22223 where
 
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+
 import Data.Kind
 
 type C :: Type -> Type -> Constraint

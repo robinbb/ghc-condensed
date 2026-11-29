@@ -1,5 +1,9 @@
 module Main where
 
+import Control.Monad (Monad(return))
+import Data.Ord (Ord(compare))
+import System.IO (print)
+
 -- !!! test Eq and Ord instances over thread Ids.
 
 import Control.Concurrent

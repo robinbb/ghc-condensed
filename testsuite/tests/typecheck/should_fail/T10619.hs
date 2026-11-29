@@ -1,6 +1,8 @@
 
 module T10619 where
 
+import Data.Bool (Bool(False, True))
+
 -- tests that type checking doesn't care about order. all of these
 -- should fail and be reported.
 

@@ -3,6 +3,12 @@
 {-# LANGUAGE TypeFamilies #-}
 module T17296 where
 
+import Data.Maybe (Maybe)
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+
 import Data.Foldable
 import Data.Kind
 import Language.Haskell.TH hiding (Type)

@@ -1,3 +1,4 @@
+import System.IO (IO)
 import P'
 
 main :: IO ()

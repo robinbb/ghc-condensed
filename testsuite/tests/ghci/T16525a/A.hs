@@ -1,5 +1,9 @@
 module A where
 
+import Data.List (sum)
+import Data.Int (Int)
+import Data.String (String)
+
 import B
 
 myIntVal :: Int

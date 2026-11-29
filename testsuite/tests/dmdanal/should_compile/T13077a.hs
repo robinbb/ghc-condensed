@@ -1,6 +1,8 @@
 {-# LANGUAGE MagicHash  #-}
 module T13077a where
 
+import Prelude (Num((-)))
+
 import GHC.Exts
 
 data X = A | B | C

@@ -1,5 +1,12 @@
 module Main where
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Ord (Ord((>)))
+import Text.Read (read)
+import System.IO (IO)
+import Prelude (Num((+), (-)))
+
 import Data.Int
 import Data.Array.Base
 import Data.Array.ST

@@ -2,6 +2,8 @@
 
 module VtaFail1 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind (Type)
 
 pairup_nosig x y = (x, y)

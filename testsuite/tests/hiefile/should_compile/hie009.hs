@@ -4,6 +4,8 @@
 module Types where
 
 
+import Data.Int (Int)
+
 data Quux = Bar | Baz
 
 newtype Foo = Foo ()

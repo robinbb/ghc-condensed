@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T14204 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.StaticPtr
 import Language.Haskell.TH
 

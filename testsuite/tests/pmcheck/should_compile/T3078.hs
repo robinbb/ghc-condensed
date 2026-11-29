@@ -3,6 +3,8 @@
 
 module T3078 where
 
+import Data.Int (Int)
+
 data T = A Int | B Int
 
 funny :: T -> Int

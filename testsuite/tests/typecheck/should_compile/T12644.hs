@@ -2,6 +2,10 @@
 
 module T12644 where
 
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+
 data T a = T1 Int
 
 instance Show (T a) where

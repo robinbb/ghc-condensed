@@ -3,6 +3,14 @@
 {-# LANGUAGE AllowAmbiguousTypes #-}
 module Main where
 
+import Data.Function (($))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+
 import TestUtils
 import qualified Data.Map.Strict as M
 import qualified Data.Set as S
@@ -32,7 +40,7 @@ useQC :: forall c a. (c a, forall x. c x => Show x) => a -> String
 useQC x = show x
 
 points :: [(Int,Int)]
-points = [(22,26),(29, 5), (32, 13)]
+points = [(30,26),(37, 5), (40, 13)]
 
 main = do
   (df, hf) <- readTestHie "T25709.hie"

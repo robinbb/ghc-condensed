@@ -2,6 +2,14 @@
 {-# LANGUAGE ConstraintKinds, GADTs, TypeFamilies, TypeOperators #-}
 
 module T9747 where
+import Data.List ((++))
+import Data.Function ((.))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Float)
 import Data.List (intercalate)
 import Data.Proxy
 import Data.Kind (Type, Constraint)

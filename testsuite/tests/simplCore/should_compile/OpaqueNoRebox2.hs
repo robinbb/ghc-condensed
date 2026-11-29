@@ -1,5 +1,9 @@
 module OpaqueNoRebox2 where
 
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 {-# OPAQUE f #-}
 f :: Int -> Int -> (Int, Int)
 f x y = (x,y)

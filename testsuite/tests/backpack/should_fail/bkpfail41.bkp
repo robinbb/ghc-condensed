@@ -1,12 +1,14 @@
 {-# LANGUAGE DefaultSignatures #-}
 unit p where
     signature A where
+        import Prelude
         class C a where
             f :: a -> a
             default f :: a -> a
     signature B where
 unit i where
     module A where
+        import Prelude
         class C a where
             f :: a -> a
 unit r where

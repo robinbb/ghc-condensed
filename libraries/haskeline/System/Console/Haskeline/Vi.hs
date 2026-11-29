@@ -3,6 +3,19 @@
 #endif
 module System.Console.Haskeline.Vi (emptyViState, viKeyCommands) where
 
+import Data.List (lookup, map, null, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False), not, otherwise, (||))
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Data.Eq (Eq((==)))
+import Data.Enum (Enum(fromEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Num((+), (-)))
+
 import System.Console.Haskeline.Command
 import System.Console.Haskeline.Monads
 import System.Console.Haskeline.Key

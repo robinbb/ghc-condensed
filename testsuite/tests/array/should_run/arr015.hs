@@ -3,6 +3,14 @@
 
 module Main where
 
+import Data.List (map, (++))
+import Data.Function (id, (.))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (putStr)
+import Prelude (Double)
+
 import Data.Array
 
 -- All in main is only to show the strange behaviour.

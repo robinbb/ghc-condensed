@@ -6,6 +6,17 @@
 
 module T20261 where
 
+import Data.List ((++))
+import Data.Function ((.))
+import Control.Monad (Monad((>>), (>>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, print)
+import Prelude (Integral(mod), Num((*), (+), (-)), error, seq)
+import qualified Prelude (Bool(..), Int, Monad(return, (>>=)), String,
+                          concatMap, map, otherwise, zip, (!!))
+
 import Control.Monad.State.Strict
 import qualified Data.Array as Happy_Data_Array
 import qualified Data.Bits as Bits

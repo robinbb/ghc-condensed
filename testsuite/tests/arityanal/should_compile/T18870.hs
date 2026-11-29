@@ -2,6 +2,8 @@
 
 module T18870 where
 
+import Data.Function (id)
+
 import GHC.Exts
 
 -- This function should not lead to an "Exciting arity" DEBUG message.

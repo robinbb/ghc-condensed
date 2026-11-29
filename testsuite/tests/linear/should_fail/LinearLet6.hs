@@ -1,6 +1,8 @@
 {-# LANGUAGE LinearTypes #-}
 module LinearLet6 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- Should fail because the pattern is lazy and there is no clear interpretation
 -- of linear lazy patterns.
 f :: Maybe a %1 -> a

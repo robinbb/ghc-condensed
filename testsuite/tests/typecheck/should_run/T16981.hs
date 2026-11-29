@@ -2,6 +2,12 @@
 -- Main.hs
 module Main where
 
+import Data.Function (($))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, print)
+
 import GHC.StaticPtr
 
 class UniqueHash a where

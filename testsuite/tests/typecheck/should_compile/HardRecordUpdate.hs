@@ -2,6 +2,11 @@
 
 module HardRecordUpdate where
 
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Int (Int)
+import Prelude (Float)
+
 import Data.Kind
 
 type F :: Type -> Type

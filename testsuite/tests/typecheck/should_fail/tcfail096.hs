@@ -1,6 +1,8 @@
 {-# LANGUAGE FunctionalDependencies #-}
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 class Foo f a r | f a -> r where
       foo::f->a->r
 

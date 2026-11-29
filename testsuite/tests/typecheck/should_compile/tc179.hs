@@ -4,6 +4,8 @@
 
 module TestWrappedNode where
 
+import Data.Int (Int)
+
 class Foo a where { op :: a -> Int }
 
 instance {-# OVERLAPPABLE #-} Foo a => Foo [a] where    -- NB overlap

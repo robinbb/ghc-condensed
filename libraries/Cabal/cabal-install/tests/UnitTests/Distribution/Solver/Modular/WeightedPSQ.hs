@@ -3,6 +3,15 @@ module UnitTests.Distribution.Solver.Modular.WeightedPSQ
   ( tests
   ) where
 
+import Data.List (reverse, (++))
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False, True), (&&))
+import Data.Char (Char)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+
 import qualified Distribution.Solver.Modular.WeightedPSQ as W
 
 import Data.List (sort)

@@ -2,6 +2,10 @@
 
 module Main where
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Prelude (Num((-)), seq)
+
 import GHC.Types.Unique.Supply
 import GHC.Types.Unique
 import Data.Word

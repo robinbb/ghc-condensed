@@ -1,3 +1,6 @@
+import Data.Maybe (Maybe(Just, Nothing))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq((==)))
 import System.IO
 import GHC.IO.Handle
 import GHC.IO.Encoding

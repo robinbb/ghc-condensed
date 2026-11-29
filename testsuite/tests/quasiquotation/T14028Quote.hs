@@ -1,4 +1,6 @@
 module T14028Quote where
+import Data.Function ((.))
+import Prelude (undefined)
 import Language.Haskell.TH
 import Language.Haskell.TH.Quote
 

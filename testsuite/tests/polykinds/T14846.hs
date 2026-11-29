@@ -4,6 +4,8 @@
 {-# LANGUAGE GADTs #-}
 module T14846 where
 
+import Prelude (type (~))
+
 import Data.Kind
 import Data.Proxy
 

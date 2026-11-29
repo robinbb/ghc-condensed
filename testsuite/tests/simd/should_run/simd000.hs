@@ -2,6 +2,7 @@
 {-# LANGUAGE UnboxedTuples #-}
 -- !!! test broadcasting, packing and unpacking for vector types
 
+import System.IO (IO, print)
 import GHC.Exts
 
 main :: IO ()

@@ -2,6 +2,9 @@
 
 module Lib where
 
+import Data.Bool (Bool(True))
+import Data.Int (Int)
+
 x :: ()
 x | let y = True, y = ()
 

@@ -2,6 +2,8 @@
 --
 module Foo ( Baz(..) ) where 
 
+import Data.Int (Int)
+
 class Baz a where
     opx :: Int -> Bar -> a -> a
 

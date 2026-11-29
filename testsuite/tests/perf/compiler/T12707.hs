@@ -1,6 +1,17 @@
 {-# LANGUAGE DeriveGeneric, DefaultSignatures, TypeOperators #-}
 module SpeedTest (Bar (..), Foo0 (..), Foo1 (..), Foo2 (..), Foo3 (..)) where
 
+import Data.List (foldr, map)
+import Data.Maybe (Maybe, maybe)
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Function (id, (.))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+
 import GHC.Generics
 import Data.Typeable (Typeable)
 

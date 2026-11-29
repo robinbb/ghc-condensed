@@ -1,5 +1,10 @@
 -- Exposed a bug in 6.4.1, fixed in rev. 1.16 of ghc/rts/Exception.cmm
 
+import Data.List (repeat)
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (IO, putStrLn)
+import Prelude (Integral(quot), Num((+)))
 import Control.Concurrent
 import Control.Concurrent.STM
 import Control.Monad

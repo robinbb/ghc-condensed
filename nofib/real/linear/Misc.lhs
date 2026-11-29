@@ -10,6 +10,13 @@
 
 module Misc where
 
+import Data.List (map, (++))
+import Data.Bool (Bool(True), otherwise, (&&))
+import Data.Char (Char)
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import Prelude (Float)
+
 takeuntil :: (a ->Bool) -> [a] -> [a]
 
     {- A variant of takewhile and dropwhile. -}

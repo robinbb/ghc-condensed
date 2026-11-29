@@ -1,5 +1,5 @@
 
-T15523.hs:5:20: error: [GHC-23517]
+T15523.hs:7:20: error: [GHC-23517]
     • A newtype constructor must have exactly one field
         but ‘Foo’ has none
       Foo :: Duration

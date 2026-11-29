@@ -1,6 +1,10 @@
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 {-# LANGUAGE TemplateHaskell #-}
 module Main where
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Num((+)))
 -- A simple test to check that defining a custom instance is easily
 -- possible and extraction works as expected.
 

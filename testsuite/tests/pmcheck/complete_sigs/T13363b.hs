@@ -3,6 +3,9 @@
 
 module Lib where
 
+import Data.Eq (Eq)
+import Prelude (error)
+
 data T = A | B | C
   deriving Eq
 

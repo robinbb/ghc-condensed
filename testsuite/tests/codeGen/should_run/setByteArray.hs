@@ -3,6 +3,9 @@
 
 module Main ( main ) where
 
+import Control.Monad (mapM_)
+import System.IO (putStrLn)
+
 import GHC.Base
 
 data BA = BA ByteArray#

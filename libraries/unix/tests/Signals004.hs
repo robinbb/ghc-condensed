@@ -2,6 +2,9 @@
 
 module Main where
 
+import Data.Maybe (Maybe(Nothing))
+import Data.Function (($))
+
 import Control.Concurrent
 import System.Posix
 import Control.Monad

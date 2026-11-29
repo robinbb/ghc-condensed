@@ -1,4 +1,4 @@
-annfail04.hs:14:12: error: [GHC-28914]
+annfail04.hs:16:12: error: [GHC-28914]
     • Level error:
       instance for ‘Thing Int’ is used at level -1
       but it is bound at level 0

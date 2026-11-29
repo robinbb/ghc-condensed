@@ -6,6 +6,8 @@
 -- | Trivial Unsafe Module
 module UnsafeWarn03 where
 
+import System.IO (IO)
+
 import System.IO.Unsafe
 
 f :: IO a -> a

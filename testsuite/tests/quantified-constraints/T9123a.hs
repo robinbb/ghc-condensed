@@ -5,6 +5,9 @@
 
 module T9123a where
 
+import Data.Int (Int)
+import Prelude (error)
+
 import Data.Coerce
 
 class MyMonad m where

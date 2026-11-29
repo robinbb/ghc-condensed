@@ -3,6 +3,10 @@
 {-# LANGUAGE TypeData           #-}
 module T26805( interpret )  where
 
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Num((+)))
+
 import Data.Kind (Type)
 
 data Phantom (sh :: Type) = Phantom  -- newtype fails to specialise as well

@@ -35,6 +35,20 @@ module Data.Text.Internal.Encoding
   , getPartialUtf8
   ) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise, (&&))
+import Data.Function (($), (.))
+import Control.Monad (Monad((>>)))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show)
+import Prelude (Num((*), (+), (-)), fromIntegral)
+
 #if defined(ASSERTS)
 import Control.Exception (assert)
 #endif

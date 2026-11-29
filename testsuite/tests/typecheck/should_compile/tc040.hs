@@ -1,5 +1,7 @@
 module ShouldSucceed where
 
+import Data.Eq (Eq((==)))
+
 -- !!! tests the deduction of contexts.
 
 f :: (Eq a) => a -> [a]

@@ -1,10 +1,10 @@
-
-drv003.hs:14:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
+drv003.hs:18:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
     • No explicit implementation for
-        either ‘==’ or ‘/=’
+        either ‘GHC.Internal.Classes.==’ or ‘GHC.Internal.Classes./=’
     • In the instance declaration for ‘Eq (Foo a)’
 
-drv003.hs:17:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
+drv003.hs:21:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
     • No explicit implementation for
-        either ‘==’ or ‘/=’
+        either ‘GHC.Internal.Classes.==’ or ‘GHC.Internal.Classes./=’
     • In the instance declaration for ‘Eq (Bar b)’
+

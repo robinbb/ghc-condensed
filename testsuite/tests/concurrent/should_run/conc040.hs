@@ -1,5 +1,8 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 
+import Data.Function (($))
+import System.IO (IO)
+import Prelude (error)
 import Foreign
 import Data.IORef
 import Control.Concurrent

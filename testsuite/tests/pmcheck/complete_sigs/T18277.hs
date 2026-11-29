@@ -3,6 +3,8 @@
 
 module Lib where
 
+import Data.String (String)
+
 type List = []
 
 pattern DefinitelyAString :: String -> String

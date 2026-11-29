@@ -4,6 +4,8 @@
 
 module ShouldCompile where
 
+import Data.Int (Int)
+
 class Foo a where
   foo :: a -> Int
 

@@ -3,6 +3,7 @@
 -- #2358
 
 module ShouldFail where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Language.Haskell.TH
 
 x = $(sigE [|1|] (tupleT 1 `appT` conT ''Int))

@@ -1,4 +1,5 @@
 module RecompExports1_M where
+import Prelude
 
 foo :: Int
 foo = 3

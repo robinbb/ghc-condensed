@@ -23,6 +23,9 @@ It was really a bug that it didn't work, now fixed.
 
 module T18263 where
 
+import Data.Function (($), (.))
+import Control.Monad (Monad((>>=)))
+
 import Language.Haskell.TH
 import Language.Haskell.TH.Syntax
 import System.IO

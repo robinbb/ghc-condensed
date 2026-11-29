@@ -1,6 +1,13 @@
 -- test reification of local definitions
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE TemplateHaskell #-}
+import Data.List ((++))
+import Data.Bool (Bool(True))
+import Data.Char (Char)
+import Data.Function (($))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
 import Language.Haskell.TH.Syntax
 import System.IO
 

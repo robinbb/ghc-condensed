@@ -1,3 +1,5 @@
+import Data.Function (($))
+import System.IO (getLine, putStrLn)
 import Control.Monad (zipWithM_)
 import Data.Functor (void)
 import Data.Char (ord)

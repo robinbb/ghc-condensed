@@ -1,6 +1,14 @@
 \begin{code}
 module Main where
 
+import Data.List (map)
+import Data.Bool (Bool(True))
+import Control.Monad (Monad((>>)))
+import Data.String (String)
+import Text.Read (Read, read, reads)
+import Text.Show (Show(show))
+import Prelude (Num)
+
 import Mandel
 import PortablePixmap
 import System.IO

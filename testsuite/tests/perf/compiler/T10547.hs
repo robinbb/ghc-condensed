@@ -3,6 +3,8 @@
 
 module Test where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 type T12 = T11
 type T11 = T10
 type T10 = T9

@@ -4,6 +4,14 @@
 -- handler. This is not the approach taken by real effect systems for various
 -- reasons, but it's a decent, minimal exercise of the continuations API.
 
+import Data.List ((++))
+import Data.Bool (Bool(False, True))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad((>>=)), (=<<))
+import System.IO (IO, print)
+import Prelude (Integer)
 import Control.Applicative
 import ContIO
 

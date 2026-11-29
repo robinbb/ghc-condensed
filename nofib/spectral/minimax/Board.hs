@@ -1,5 +1,13 @@
 module Board where
 
+import Data.List (and, concat, map, sum, (++))
+import Data.Bool (Bool(False, True), not)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (Num((+)))
+
 import Wins
 
 type Board = [Row]

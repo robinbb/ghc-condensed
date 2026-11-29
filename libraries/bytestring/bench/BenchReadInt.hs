@@ -11,6 +11,13 @@
 
 module BenchReadInt (benchReadInt) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Data.Bounded (Bounded(maxBound))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat))
+import Prelude (Integer, Integral, Num((+), (-)), (^))
+
 import qualified Data.ByteString.Builder               as B
 import qualified Data.ByteString.Char8                 as S
 import qualified Data.ByteString.Lazy.Char8            as L

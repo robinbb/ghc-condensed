@@ -1,6 +1,9 @@
 {-# LANGUAGE AllowAmbiguousTypes, TypeApplications, TypeFamilies, TypeOperators, UndecidableInstances #-}
 module Overlap where
 
+import Data.Int (Int)
+import Prelude (Num((+)), type (~))
+
 import Data.Kind (Type)
 
 class Sub (xs :: [Type]) (ys :: [Type]) where

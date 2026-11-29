@@ -13,6 +13,9 @@ module T27744
   ( Nattish (Zeroy, Succy)
   )
   where
+import Data.Function (($))
+import Data.Word (Word)
+import Prelude (Num((+), (-)), type (~))
 import Unsafe.Coerce (unsafeCoerce)
 import Data.Kind (Type)
 

@@ -5,6 +5,10 @@
 
 module Main( main ) where
 
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (seq)
+
 data T a where MkT :: T Int
 
 class C a where ic :: T a

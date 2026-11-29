@@ -2,6 +2,9 @@
 
 module Main where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import System.IO (print)
+
 class Foo a b | a -> b where
     foo :: a -> Maybe b
     foo x = Nothing

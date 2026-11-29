@@ -4,6 +4,10 @@
 module Main where
 
 
+import Data.Eq (Eq((==)))
+import System.IO (print)
+import Prelude (Num((+), (-)))
+
 a1 :: (Num a, Eq a) => a -> a
 
 a1 x | x==0 = x

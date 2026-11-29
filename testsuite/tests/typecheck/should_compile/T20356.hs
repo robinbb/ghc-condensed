@@ -2,6 +2,8 @@
 
 module T20356 where
 
+import Data.Eq (Eq)
+
 import GHC.Types
 
 type family Id (a :: k -> Constraint) :: l -> Constraint

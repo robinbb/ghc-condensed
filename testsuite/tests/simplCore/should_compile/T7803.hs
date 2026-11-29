@@ -7,6 +7,9 @@
 -- exp5Tail at all.
 module T7803 (foo1) where
 
+import Data.Function ((.))
+import Prelude (Double, Floating, subtract)
+
 import T7803a
 
 bar :: Floating a => a -> a -> a

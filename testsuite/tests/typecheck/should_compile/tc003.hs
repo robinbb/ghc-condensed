@@ -1,5 +1,7 @@
 module ShouldSucceed where
 
+import Data.Bool (Bool(True))
+
 -- This is a somewhat surprising program.
 -- It shows up the monomorphism restriction, *and* ambiguity resolution!
 -- The binding is a pattern binding without a signature, so it is monomorphic.

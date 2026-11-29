@@ -1,4 +1,4 @@
-T17608.hs:(4,2)-(20,7): Splicing declarations
+T17608.hs:(6,2)-(22,7): Splicing declarations
     [d| infixl 4 `n`
         infixl 4 `f`
         

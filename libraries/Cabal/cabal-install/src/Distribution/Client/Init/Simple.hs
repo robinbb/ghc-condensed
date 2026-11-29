@@ -11,6 +11,15 @@ module Distribution.Client.Init.Simple
   , genSimpleTestTarget
   ) where
 
+import Data.List (any, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False), not, otherwise)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return), (=<<))
+import Data.Eq (Eq((==)))
+import Data.Monoid (Monoid(mempty))
+
 import qualified Data.List.NonEmpty as NEL
 import qualified Data.Set as Set
 import Distribution.Client.Init.Defaults

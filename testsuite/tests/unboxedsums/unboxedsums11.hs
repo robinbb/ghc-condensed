@@ -2,6 +2,10 @@
 
 module Main where
 
+import Data.String (String)
+import System.IO (IO, print)
+import Prelude (undefined)
+
 type Ty = (# () | () #)
 
 {-# NOINLINE showTy #-}

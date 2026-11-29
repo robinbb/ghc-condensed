@@ -5,6 +5,15 @@
 
 module Main (main) where
 
+import Data.List (head, zip)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (error)
+
 -- June 2021: no longer compiles.
 -- See T3731_simple for a simpler test case which explains the situation.
 

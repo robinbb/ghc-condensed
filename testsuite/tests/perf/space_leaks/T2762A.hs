@@ -1,6 +1,9 @@
 
 module T2762A (input) where
 
+import Data.Char (Char)
+import Data.String (String)
+
 class InputOutput a where
     input :: String -> (a, String)
 

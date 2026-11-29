@@ -7,6 +7,9 @@
 module Main where
 
 
+import Data.Int (Int)
+import System.IO (print)
+
 data Expr e = One e | Many [e]
 newtype PExpr a = InPE (Expr (PExpr a), Int)
 

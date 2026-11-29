@@ -1,4 +1,5 @@
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import T19397S
 
 main :: IO ()

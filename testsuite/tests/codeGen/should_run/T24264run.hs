@@ -1,5 +1,16 @@
 module Main where
 
+import Data.List (iterate, map, take)
+import Data.Either (Either(Left))
+import Data.Function (flip, ($), (.))
+import Control.Monad (mapM_)
+import Control.Applicative (Applicative(pure))
+import Data.Ord (Ordering(EQ, GT, LT))
+import Data.Enum (Enum(toEnum))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Integral(mod), Num((*), (+)), ($!))
+
 import Control.Exception (evaluate)
 import GHC.Exts (lazy, noinline)
 

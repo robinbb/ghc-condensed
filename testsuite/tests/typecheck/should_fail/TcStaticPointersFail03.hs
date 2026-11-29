@@ -2,6 +2,8 @@
 
 module StaticPointersFail03 where
 
+import Control.Monad (Monad(return))
+
 import GHC.StaticPtr
 import Data.Typeable
 

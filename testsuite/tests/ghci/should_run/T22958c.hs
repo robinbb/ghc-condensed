@@ -2,6 +2,8 @@
 {-# LANGUAGE UnliftedDatatypes #-}
 module Main (main) where
 
+import System.IO (IO, putStrLn)
+
 import GHC.Exts (UnliftedType)
 
 type Buffer :: UnliftedType

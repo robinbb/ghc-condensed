@@ -2,6 +2,8 @@
 {-# LANGUAGE ViewPatterns #-}
 module Bug (data P) where
 
+import Data.Bool (Bool(True))
+
 pattern P :: C a => a
 pattern P <- (m -> True)
 

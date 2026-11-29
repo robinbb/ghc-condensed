@@ -1,5 +1,8 @@
 module PmExprVars where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 data D a = A | B
 
 class C a where

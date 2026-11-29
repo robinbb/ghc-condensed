@@ -12,6 +12,8 @@
 
 module ShouldCompile where
 
+import Data.Int (Int)
+
 x () = (?wibble :: Int)
 
 y () = x ()

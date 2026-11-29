@@ -84,7 +84,6 @@ Similarly, language extensions can be controlled (either enabled or disabled):
      * :extension:`GADTs`
      * :extension:`GADTSyntax`
      * :extension:`GeneralisedNewtypeDeriving`
-     * :extension:`ImplicitPrelude`
      * :extension:`ImportQualifiedPost`
      * :extension:`MonoLocalBinds`
      * :extension:`NamedFieldPuns`
@@ -129,7 +128,6 @@ Similarly, language extensions can be controlled (either enabled or disabled):
      * :extension:`ForeignFunctionInterface`
      * :extension:`GADTSyntax`
      * :extension:`GeneralisedNewtypeDeriving`
-     * :extension:`ImplicitPrelude`
      * :extension:`ImportQualifiedPost`
      * :extension:`NamedFieldPuns`
      * :extension:`NamedWildCards`
@@ -157,7 +155,6 @@ Similarly, language extensions can be controlled (either enabled or disabled):
      * :extension:`EmptyDataDecls`
      * :extension:`FieldSelectors`
      * :extension:`ForeignFunctionInterface`
-     * :extension:`ImplicitPrelude`
      * :extension:`PatternGuards`
 
 
@@ -174,7 +171,6 @@ Similarly, language extensions can be controlled (either enabled or disabled):
     .. hlist::
 
      * :extension:`FieldSelectors`
-     * :extension:`ImplicitPrelude`
 
 
 

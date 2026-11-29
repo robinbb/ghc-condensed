@@ -1,6 +1,8 @@
 
 module T25901_imp_unused_4 where
 
+import Data.String (String)
+
 import GHC.TypeLits (symbolVal)
 import Data.Proxy (type .., data Proxy, asProxyTypeOf)
     -- the wildcard and `asProxyTypeOf` are unused

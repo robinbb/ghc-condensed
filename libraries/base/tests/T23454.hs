@@ -2,6 +2,9 @@
 
 module T23454 where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Prelude (error)
+
 import Data.Coerce (coerce)
 import Data.Kind (Type)
 import Data.Type.Equality

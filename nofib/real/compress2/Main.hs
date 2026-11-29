@@ -5,6 +5,13 @@
 module Main (main)
 where
 
+import Data.List (length, take, (++))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+import Data.Enum (Enum(toEnum))
+import Prelude (Integral(mod), Num((+), (-)))
+
 import Encode
 import WriteRoutines
 import Control.Monad

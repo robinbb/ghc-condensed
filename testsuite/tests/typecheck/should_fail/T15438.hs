@@ -1,6 +1,9 @@
 
 module T15438 where
 
+import Data.Int (Int)
+import Prelude (error)
+
 class C a b
 
 -- With simple subsumption (#17775) we

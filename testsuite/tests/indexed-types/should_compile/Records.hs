@@ -4,6 +4,9 @@
 
 module ShouldCompile where
 
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 data FooC = FooC
 
 data family T c

@@ -1,4 +1,5 @@
 -- Test that we can recover unicode DataCons in :print
+import Text.Show (Show)
 data T
   = À          -- latin
   | Α          -- greek

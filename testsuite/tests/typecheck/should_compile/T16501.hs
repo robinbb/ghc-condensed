@@ -1,6 +1,9 @@
 {-# Language GADTs #-} -- Only uses Existentials
 module T16501 where
 
+import Data.Bool (Bool(True))
+import Text.Show (Show)
+
 data T where
   Str :: Show s => { field :: s } -> T
 

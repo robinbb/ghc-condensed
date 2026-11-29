@@ -1,6 +1,9 @@
 -- !!! cc005 -- foreign export declarations
 module ShouldCompile (d8) where
 
+import Data.Int (Int)
+import System.IO (IO)
+
 import Foreign.Ptr   --import Foreign
                  --import GlaExts
                  --import Int

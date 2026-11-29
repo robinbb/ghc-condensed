@@ -1,6 +1,10 @@
 {-# LANGUAGE TypeFamilies #-}
 module T8978 where
 
+import Data.Bool (Bool)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+
 import Data.Kind (Type)
 
 type Syn a = Associated a

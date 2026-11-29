@@ -90,6 +90,20 @@ inputs.
 
 module Main where
 
+import Data.List (concat, drop, head, length, map, null, or, reverse, sum,
+                  tail, take, (++))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(True), otherwise)
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (putStr)
+import Prelude (Integral(div, mod), Num((*), (+), (-)), error)
+
 import System.Environment
 
 main = do

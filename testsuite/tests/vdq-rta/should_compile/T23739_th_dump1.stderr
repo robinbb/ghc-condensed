@@ -1,10 +1,10 @@
-T23739_th_dump1.hs:(6,2)-(8,7): Splicing declarations
+T23739_th_dump1.hs:(8,2)-(10,7): Splicing declarations
     [d| f :: Integer -> forall a -> Num a => a
         f n t = fromInteger n :: t |]
   ======>
     f :: Integer -> forall a -> Num a => a
     f n t = fromInteger n :: t
-T23739_th_dump1.hs:(10,2)-(12,7): Splicing declarations
+T23739_th_dump1.hs:(12,2)-(14,7): Splicing declarations
     [d| x = 42 `f` Double
         n = f 42 Integer |]
   ======>

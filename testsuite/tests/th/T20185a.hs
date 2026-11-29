@@ -1,5 +1,7 @@
 module T20185a where
 
+import Data.Int (Int)
+
 data X = X { foo :: Y   }
 data Y = Y { bar :: Int }
 

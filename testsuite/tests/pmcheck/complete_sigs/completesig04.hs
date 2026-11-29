@@ -3,6 +3,8 @@
 -- declaration, but that it's not suggested in any warning.
 module TyMismatch where
 
+import Data.Maybe (Maybe(Just))
+
 data T = A | B | C
 
 {-# COMPLETE Just, A #-}

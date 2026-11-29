@@ -1,5 +1,12 @@
 module Main (main) where
 
+import Data.List (length)
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either(Left))
+import Control.Monad (Monad(return, (>>)))
+import System.IO (print)
+import Prelude (Num((*)))
+
 import GHC.Conc
 import Control.Concurrent
 import Control.Exception

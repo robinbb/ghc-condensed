@@ -3,6 +3,12 @@
 
 module Main where
 
+import Data.List ((++))
+import Data.Function (($))
+import Data.Ord (Ord(compare))
+import Text.Show (Show(show))
+import System.IO (IO, putStr, putStrLn)
+
 import Language.Haskell.TH.Lib
 import GHC.Ptr
 import Foreign.ForeignPtr

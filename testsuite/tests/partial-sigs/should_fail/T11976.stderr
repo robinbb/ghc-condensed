@@ -1,4 +1,4 @@
-T11976.hs:7:20: error: [GHC-83865]
+T11976.hs:9:20: error: [GHC-83865]
     • Expected kind ‘k0 -> Type’, but ‘Lens _ _’ has kind ‘Type’
     • In an expression type signature: Lens _ _ _
       In the expression: undefined :: Lens _ _ _

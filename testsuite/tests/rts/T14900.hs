@@ -1,5 +1,9 @@
 {-# LANGUAGE MagicHash, UnboxedTuples #-}
 
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad((>>=)))
+import System.IO (print, putStrLn)
 import GHC.Compact
 import GHC.Int
 import GHC.Exts

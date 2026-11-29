@@ -14,6 +14,17 @@ module Data.ByteString.Builder.RealFloat.D2S
     , d2Intermediate
     ) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), otherwise, (&&), (||))
+import Data.Function (const, ($))
+import Data.Functor ((<$>))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=), (>), (>=)))
+import Data.Enum (Enum(fromEnum))
+import Data.Int (Int)
+import Text.Show (Show)
+import Prelude (Double, Num((*), (+), (-)))
+
 import Control.Arrow (first)
 import Data.Bits ((.|.), (.&.), unsafeShiftL, unsafeShiftR)
 import Data.ByteString.Builder.Internal (Builder)

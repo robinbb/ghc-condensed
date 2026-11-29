@@ -5,6 +5,10 @@
 -- Check some DataFamilies, warning appearance and other stuff
 module EmptyCase005 where
 
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Int (Int)
+
 data Void
 
 newtype Void2 = Void2 Void

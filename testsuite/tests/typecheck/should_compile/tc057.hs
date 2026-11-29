@@ -1,5 +1,8 @@
 module ShouldSucceed where
 
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+
 -- See also tcfail060.hs
 
 class Eq' a where

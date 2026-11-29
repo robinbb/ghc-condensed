@@ -2,7 +2,7 @@ pattern Q1 x1_0 x2_1 x3_2 <- ((x1_0, x2_1), [x3_2], _, _)
 pattern x1_0 `Q2` x2_1 = GHC.Internal.Tuple.MkSolo (x1_0, x2_1)
 pattern Q3 {qx3, qy3, qz3} <- ((qx3, qy3), [qz3]) where
                                   Q3 qx3 qy3 qz3 = ((qx3, qy3), [qz3])
-T8761.hs:(16,1)-(39,13): Splicing declarations
+T8761.hs:(23,1)-(46,13): Splicing declarations
     do [qx1, qy1, qz1] <- mapM
                             (\ i -> newName $ "x" ++ show i) [1, 2, 3]
        let nm1 = mkName "Q1"
@@ -31,7 +31,7 @@ T8761.hs:(16,1)-(39,13): Splicing declarations
     pattern x1 `Q2` x2 = MkSolo (x1, x2)
     pattern Q3{qx3, qy3, qz3} <- ((qx3, qy3), [qz3]) where
                                 Q3 qx3 qy3 qz3 = ((qx3, qy3), [qz3])
-T8761.hs:(42,1)-(46,29): Splicing declarations
+T8761.hs:(49,1)-(53,29): Splicing declarations
     [d| pattern P1 x y z <- ((x, y), [z], _, _)
         pattern P2 x y z = ((x, y), [z])
         pattern P3 x y z <- ((x, y), [z]) where
@@ -41,7 +41,7 @@ T8761.hs:(42,1)-(46,29): Splicing declarations
     pattern P2 x y z = ((x, y), [z])
     pattern P3 x y z <- ((x, y), [z]) where
                        P3 x y z = ((x, y), [z])
-T8761.hs:(49,1)-(53,21): Splicing declarations
+T8761.hs:(56,1)-(60,21): Splicing declarations
     [d| pattern x :*: y <- ((x, _), [y])
         pattern x :+: y = (x, y)
         pattern x :~: y <- (x, y) where
@@ -51,7 +51,7 @@ T8761.hs:(49,1)-(53,21): Splicing declarations
     pattern x :+: y = (x, y)
     pattern x :~: y <- (x, y) where
                       (:~:) x y = (x, y)
-T8761.hs:(56,1)-(62,23): Splicing declarations
+T8761.hs:(63,1)-(69,23): Splicing declarations
     [d| pattern R1{x1, y1} <- ((x1, _), [y1])
         getX1 = x1 ((1, 2), [3])
         getY1 = y1 ((1, 2), [3])
@@ -65,7 +65,7 @@ T8761.hs:(56,1)-(62,23): Splicing declarations
     pattern R2{x2, y2} = (x2, [y2])
     pattern R3{x3, y3} <- (x3, [y3]) where
                          R3 x y = (x, [y])
-T8761.hs:(71,1)-(105,39): Splicing declarations
+T8761.hs:(78,1)-(112,39): Splicing declarations
     [d| pattern P :: Bool
         pattern P <- True
         pattern Pe :: () => forall a. a -> Ex
@@ -146,7 +146,7 @@ pattern T8761.Pup :: forall (a0_0 :: Type) . () => GHC.Internal.Show.Show a0_0 =
                                                    a0_0 -> T8761.UnivProv a0_0
 pattern T8761.Puep :: forall (a0_0 :: Type) . () => forall (b_1 :: Type) . GHC.Internal.Show.Show b_1 =>
                                                     a0_0 -> b_1 -> (T8761.ExProv, a0_0)
-T8761.hs:(108,1)-(117,25): Splicing declarations
+T8761.hs:(115,1)-(124,25): Splicing declarations
     do infos <- mapM
                   reify
                   ['P, 'Pe, 'Pu, 'Pue, 'Pur, 'Purp, 'Pure, 'Purep, 'Pep, 'Pup, 'Puep]

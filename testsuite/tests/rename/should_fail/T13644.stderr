@@ -1,3 +1,3 @@
-T13644.hs:7:24: error: [GHC-53822]
+T13644.hs:9:24: error: [GHC-53822]
     Constructor ‘FuncId’ does not have field ‘name’
 

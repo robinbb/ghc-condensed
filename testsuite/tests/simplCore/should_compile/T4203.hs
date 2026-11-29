@@ -4,6 +4,14 @@
 
 module T4203 where
 
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Text.Show (Show)
+import Prelude (Num((*), (-)), error)
+
 import Control.Applicative (Applicative(..))
 import Control.Monad (liftM, ap)
 

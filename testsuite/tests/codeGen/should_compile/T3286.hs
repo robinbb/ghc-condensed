@@ -3,6 +3,13 @@
 
 module T3286 (train) where
 
+import Data.List (head, map)
+import Data.Tuple (fst, snd)
+import Data.Function (flip, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Prelude (Fractional((/)), Num((+)), undefined)
+
 import qualified Data.Map as M
 import Data.List (groupBy, foldl')
 import Data.Maybe (fromMaybe, fromJust)

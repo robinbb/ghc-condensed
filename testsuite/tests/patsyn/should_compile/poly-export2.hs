@@ -2,6 +2,9 @@
 {-# LANGUAGE TypeFamilies #-}
 module Foo (A(P,Q)) where
 
+import Text.Show (Show)
+import Prelude (type (~))
+
 data A a = A a
 
 pattern P :: Show a => a -> A a

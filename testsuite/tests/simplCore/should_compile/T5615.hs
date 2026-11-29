@@ -1,3 +1,7 @@
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (IO, print, readLn)
+import Prelude (Integral(div, mod))
 main :: IO ()
 main = do
   printInt $ 9999 `div` 5

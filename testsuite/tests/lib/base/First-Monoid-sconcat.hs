@@ -1,5 +1,10 @@
 module Main where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($), (.))
+import System.IO (print)
+import Prelude (undefined)
+
 import Data.Monoid (First(..))
 import Data.Semigroup (sconcat)
 import Data.List.NonEmpty (NonEmpty(..))

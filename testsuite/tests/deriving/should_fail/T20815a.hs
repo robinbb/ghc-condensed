@@ -1,5 +1,11 @@
 module T20815a where
 
+import Data.List ((++))
+import Data.Function (const)
+import Data.Functor (Functor, (<$>))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Int (Int)
+
 class Functor f => Alt f where
   (<!>) :: f a -> f a -> f a
 

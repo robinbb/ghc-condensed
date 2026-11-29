@@ -1,5 +1,8 @@
 module T10709 where
 
+import Data.Function (($), (.))
+import Prelude (undefined)
+
 import GHC.IO
 import Control.Monad
 

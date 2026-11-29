@@ -1,6 +1,11 @@
 -- !!! the ultra-notorious "nfib 30" does w/ Floats
 --
 module Main (main) where
+import Data.Function (($))
+import Data.Ord (Ord((<=)))
+import Text.Read (read)
+import System.IO (print)
+import Prelude (Double, Num((+), (-)))
 import System.Environment
 
 main = do

@@ -1,4 +1,8 @@
 {-# LANGUAGE MagicHash #-}
+import Data.Either (Either(Left, Right))
+import Data.Function (($))
+import System.IO (IO, putStrLn)
+import Prelude (($!))
 import GHC.Exts
 import Unsafe.Coerce
 

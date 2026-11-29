@@ -1,5 +1,9 @@
 module Test where
 
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (Double)
+
 foo :: Double -> Int
 foo x | x == 1 = 1
 foo x | x == 2 = 2

@@ -1,6 +1,8 @@
 {-# LANGUAGE Haskell2010 #-}
 module OrphanInstances where
 
+import Prelude
+
 import OrphanInstancesType
 import OrphanInstancesClass
 

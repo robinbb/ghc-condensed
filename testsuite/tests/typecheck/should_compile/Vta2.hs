@@ -3,6 +3,9 @@
 
 module Vta2 where
 
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+
 checkIf :: Bool -> (forall a. a -> a) -> (Bool, Int)
 checkIf _ = if True
             then \f -> (f True, f 5)

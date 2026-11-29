@@ -1,6 +1,8 @@
 {-# LANGUAGE ImpredicativeTypes, NoTypeAbstractions #-}
 module T17594b where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 id1 :: forall a. a -> a
 id1 @t x = x
 

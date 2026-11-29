@@ -2,6 +2,8 @@
 {-# LANGUAGE DeriveAnyClass #-}
 module T12144_2 where
 
+import Data.String (String)
+
 class C1 a
 
 instance C1 a => C1 (Foo a)

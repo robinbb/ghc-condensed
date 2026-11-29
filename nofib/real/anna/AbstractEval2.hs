@@ -5,6 +5,7 @@
 -- ==========================================================--
 
 module AbstractEval2 where
+import Data.List (foldr1, map)
 import BaseDefs
 import Utils
 import MyUtils

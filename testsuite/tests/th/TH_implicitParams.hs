@@ -1,4 +1,9 @@
 {-# LANGUAGE ImplicitParams #-}
+import Data.Function ((.))
+import Control.Monad ((=<<))
+import Data.Int (Int)
+import System.IO (print, putStrLn)
+import Prelude (Num((+)))
 import Language.Haskell.TH
 import Language.Haskell.TH.Syntax
 

@@ -2,6 +2,12 @@
 
 module Stm052 (main) where
 
+import Data.Function (($))
+import Control.Monad (Monad(return), MonadFail(fail), mapM, sequence)
+import Data.Eq (Eq((/=), (==)))
+import Text.Show (Show(show))
+import Prelude (Num((+), (-)))
+
 import           Control.Concurrent
 import           Control.Exception
 import           Control.Monad      (mapM_, when)

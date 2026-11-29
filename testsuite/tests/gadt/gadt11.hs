@@ -2,6 +2,8 @@
 
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- Wrong return type
 data T1 a where
   K1 :: T1 Int

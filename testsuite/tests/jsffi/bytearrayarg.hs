@@ -4,6 +4,8 @@
 
 module Test where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Exts
 import GHC.IO
 import GHC.Word (Word8(W8#))

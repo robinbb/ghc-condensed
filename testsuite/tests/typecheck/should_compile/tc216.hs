@@ -28,6 +28,8 @@ Then after canonicalising we get
 
 module ShouldCompile where
 
+import Data.Int (Int)
+
 class Foo x y | x -> y where
  foo :: x -> y
 

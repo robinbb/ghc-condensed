@@ -2,6 +2,8 @@
 {-# LANGUAGE UnboxedSums, UnboxedTuples #-}
 module UnboxedStuff where
 
+import Prelude
+
 data X
 data Y
 data Z

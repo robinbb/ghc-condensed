@@ -5,9 +5,29 @@
 
 #ifdef USE_GLASGOW_HACKS
 module Main(mainPrimIO) where
+import Data.List (length, map, maximum, (++))
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import Text.Read (read)
+import Prelude (Floating(cos, sin, sqrt), Num((*), (+), (-)),
+                RealFloat(atan2), error, seq)
 import PreludeGlaST
 #else
 module Main(main) where
+import Data.List (length, map, maximum, (++))
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import Text.Read (read)
+import Prelude (Floating(cos, sin, sqrt), Num((*), (+), (-)),
+                RealFloat(atan2), error, seq)
 #endif
 
 import System.Environment (getArgs)

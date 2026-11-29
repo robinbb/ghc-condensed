@@ -6,6 +6,10 @@
 {-# LANGUAGE EmptyCase #-}
 module Lib where
 
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+import Prelude (undefined)
+
 import Data.Type.Equality
 import Data.Functor.Identity
 import Data.Void

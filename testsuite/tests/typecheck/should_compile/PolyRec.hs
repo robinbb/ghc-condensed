@@ -3,6 +3,11 @@
 
 module Foo where
 
+import Data.List (length)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Int (Int)
+
 import Data.Maybe
 
 -- The fixed point datatype

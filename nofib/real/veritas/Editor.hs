@@ -1,5 +1,10 @@
 module Editor where
 
+import Data.List ((++))
+import Data.Bool (otherwise)
+import Data.Eq (Eq((==)))
+import Data.String (String)
+
 import Core_datatype
 import Kernel
 import Lookup

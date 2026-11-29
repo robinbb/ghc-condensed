@@ -15,6 +15,21 @@ module Utils
   -- ) where
   where
 
+import Data.List (break, concatMap, length, map, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), (&&))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, (<), (<=), (>), (>=)), Ordering)
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import Prelude (Num(abs, (+), (-)), error)
+
 import Control.Monad (when)
 import GHC.Utils.Monad.StrictState
 import Data.Function

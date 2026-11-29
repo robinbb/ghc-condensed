@@ -1,5 +1,4 @@
 {-# LANGUAGE Trustworthy #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | @since base-4.7.0.0
 module GHC.Internal.Profiling ( -- * Cost Centre Profiling

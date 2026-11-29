@@ -5,6 +5,12 @@
 -- ==========================================================--
 
 module Apply where
+import Data.List (drop, length, map, null, take)
+import Data.Bool (not, otherwise, (&&))
+import Data.Function (flip)
+import Data.Ord (Ord((<=), (>)))
+import Data.Int (Int)
+import Prelude (Num((-)))
 import BaseDefs
 import Utils
 import MyUtils

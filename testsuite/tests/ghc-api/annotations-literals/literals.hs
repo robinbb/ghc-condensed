@@ -2,6 +2,13 @@
 -- argument.
 module Main where
 
+import Data.List (map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Text.Show (Show(show))
+
 -- import Data.Generics
 import Data.Data
 import Data.List (intercalate)

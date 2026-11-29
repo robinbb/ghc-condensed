@@ -3,6 +3,13 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Main (main) where
 
+import Data.Maybe (Maybe(Nothing))
+import Data.Function ((.))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO, print, putStrLn)
+
 import Language.Haskell.TH
 
 infixr 7 :***:

@@ -5,6 +5,11 @@
 
 module T11711 where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
+import Data.String (String)
+import Prelude (undefined, type (~))
+
 import Data.Kind (Type, Constraint)
 
 type (:~~:) :: k1 -> k2 -> Type

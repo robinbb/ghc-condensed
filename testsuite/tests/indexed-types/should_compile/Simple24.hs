@@ -3,6 +3,8 @@
 
 module Simple24 where
 
+import Prelude (error)
+
 import Data.Kind (Type)
 
 linear :: HasTrie (Basis v) => (Basis v, v)

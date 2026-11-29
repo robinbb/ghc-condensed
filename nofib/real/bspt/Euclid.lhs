@@ -11,6 +11,13 @@
 > 		mkPoint,mkPolygon,drawSegment)
 
 > where
+> import Data.List (and, map, (++))
+> import Data.Bool (not, otherwise)
+> import Data.Eq (Eq)
+> import Data.String (String)
+> import Text.Show (Show)
+> import Prelude (Fractional((/)), Num(abs, negate, (*), (+), (-)),
+>                 fromIntegral)
 > import Stdlib (map2,splitAt_YORK,pair,between,numval)
 > import GeomNum
 > import MGRlib (line)

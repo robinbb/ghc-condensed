@@ -1,10 +1,12 @@
 unit p where
     signature A where
+        import Prelude
         data K a
         instance Show (K Int)
         instance Show (K Bool)
 unit q where
     signature A where
+        import Prelude
         data K a
         instance Show (K Bool)
         instance Show (K Int)
@@ -12,6 +14,7 @@ unit r where
     dependency p[A=<A>]
     dependency q[A=<A>]
     module R where
+        import Prelude
         import A
         f :: K Int -> String
         f = show

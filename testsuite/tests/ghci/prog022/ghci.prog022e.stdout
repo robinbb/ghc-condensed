@@ -1,11 +1,13 @@
 "All modules are star imported"
 :module +*A -- added automatically
 :module +*B -- added automatically
+import (generated) Prelude -- implicit
 "We can remove the imports"
 import (generated) Prelude -- implicit
 "Selectively star import B and then import A"
 "'g' is not in scope"
 :module +*B
 import A
+import (generated) Prelude -- implicit
 [5]
 [5]

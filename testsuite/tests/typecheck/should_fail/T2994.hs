@@ -4,6 +4,8 @@
 
 module T2994 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 class MonadReader a b 
 
 newtype Reader' r a = Reader' (r -> a)

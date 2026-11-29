@@ -2,6 +2,8 @@
 
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Foreign.C (CInt (..))
 
 foreign import ccall "clib.h meaning_of_life_c"

@@ -11,6 +11,14 @@ module Layout( setup,dpxyorig, dpxygap, dpxynum,invisibletext,
 	       indget, intsave, intclear, intget, intile4,
 	       inhelp, inquit, intodraw, intotile, intoalter) where
 
+import Data.List ((++))
+import Data.Bool (Bool, (&&))
+import Data.Char (Char)
+import Data.Function ((.))
+import Data.Ord (Ord((<=), (>)))
+import Data.Int (Int)
+import Prelude (Num((*), (+), (-)))
+
 import Mgrfuns
 import Drawfuns
 import Diff

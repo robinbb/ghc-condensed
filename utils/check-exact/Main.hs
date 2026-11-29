@@ -6,6 +6,17 @@
 {-# OPTIONS_GHC -Wno-orphans #-}
 {-# OPTIONS_GHC -Wno-x-partial #-}
 
+import Data.List (elem, init, last, lookup, map, unlines, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Bool (Bool, not, (&&))
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return, (>>)))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (error)
 import Data.Data
 import Data.List (intercalate)
 -- import Language.Haskell.Syntax.Binds

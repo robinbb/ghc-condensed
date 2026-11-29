@@ -1,6 +1,8 @@
 
 module T25901_imp_su where
 
+import Data.Int (Int)
+
 import Data.Proxy as T (type ..)
 import Data.Proxy as D (data ..)
 

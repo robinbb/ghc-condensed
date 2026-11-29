@@ -1,5 +1,10 @@
 module System.Console.Haskeline.Command.Undo where
 
+import Data.Either (Either(Right))
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+
 import System.Console.Haskeline.Command
 import System.Console.Haskeline.LineState
 import System.Console.Haskeline.Monads

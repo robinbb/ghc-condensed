@@ -3,6 +3,9 @@
 {-# OPTIONS_GHC -fno-worker-wrapper #-}
 module Callee where
 
+import Data.Eq (Eq)
+import Data.Int (Int)
+
 import Data.Kind (Constraint)
 
 class Eq a => TC a where

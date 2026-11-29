@@ -2,6 +2,8 @@
 
 module T21946 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 pattern R1 :: Int -> Int
 pattern R1 { fld } = fld
 

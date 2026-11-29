@@ -1,3 +1,11 @@
+import Data.List ((++))
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure, (*>)))
+import Data.Int (Int)
+import Text.Read (read)
+import Text.Show (Show(show))
 import Control.Monad
 import Control.Concurrent
 import Control.Concurrent.STM

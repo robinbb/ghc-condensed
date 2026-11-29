@@ -2,6 +2,8 @@
 
 module ShouldCompile where
 
+import Data.Eq (Eq)
+
 test :: (Eq a) => [a] -- ^ doc1
                -> forall b . [b] {-^ doc2 -}
                -> [a] -- ^ doc3

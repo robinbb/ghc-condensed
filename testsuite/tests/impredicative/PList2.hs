@@ -2,6 +2,7 @@
 {-# OPTIONS_GHC -Wno-x-partial #-}
 
 module PList2 where
+import Data.List (head, reverse, tail, (++))
 -- Polymorphic lists 2: require smart-app-arg & smart-app-res: Should fail w/o smart-app-arg
 
 type Sid = forall a. a -> a

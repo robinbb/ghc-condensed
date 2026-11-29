@@ -2,6 +2,13 @@
 
 module T17744A where
 
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad((>>=)))
+import Data.Int (Int)
+import Data.Monoid (Monoid(mappend, mempty))
+import Prelude (undefined)
+
 import Control.Applicative
 import Data.ByteString (ByteString)
 import qualified Data.ByteString as ByteString

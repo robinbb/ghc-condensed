@@ -1,4 +1,10 @@
 module T3983_Bar where
+import Data.Bool (Bool(False, True))
+import Data.Function ((.))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO)
 import Data.Dynamic
 import Control.Exception
 import Control.Monad (unless)

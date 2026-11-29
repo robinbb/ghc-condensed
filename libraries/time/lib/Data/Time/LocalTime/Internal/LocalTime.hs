@@ -4,6 +4,15 @@
 
 module Data.Time.LocalTime.Internal.LocalTime where
 
+import Data.List ((++))
+import Data.Function (($), (.))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Ratio (Rational)
+import Text.Show (Show(show))
+import Prelude (Fractional((/)), Integer, Num((+), (-)), RealFrac(floor),
+                fromIntegral, seq)
+
 import Control.DeepSeq
 import Data.Data
 import Data.Time.Calendar.Days

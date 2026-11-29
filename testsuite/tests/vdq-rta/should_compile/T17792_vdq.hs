@@ -3,6 +3,9 @@
 
 module T17792_vdq where
 
+import Data.Bool (Bool)
+import Data.Word (Word)
+
 class C a where
   m :: a
 

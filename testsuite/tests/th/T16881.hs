@@ -1,6 +1,11 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Main where
 
+import Data.Function (($))
+import Data.String (String)
+import System.IO (IO, putStrLn)
+import Prelude (seq, undefined)
+
 import Language.Haskell.TH
 
 foo :: String -> $(tupleT 1 `appT` conT ''String)

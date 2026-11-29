@@ -4,6 +4,14 @@
 -- ==========================================================--
 
 module ReadTable where
+import Data.List (dropWhile, takeWhile, (++))
+import Data.Bool (Bool(True), otherwise)
+import Data.Function (const)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Num((+)))
 import BaseDefs
 import Utils
 import MyUtils

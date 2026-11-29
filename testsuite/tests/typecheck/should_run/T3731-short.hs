@@ -5,6 +5,8 @@
 
 module Main (main) where
 
+import System.IO (IO, putStrLn)
+
 class Sat a where
     dict :: a -- Holds a default value
 

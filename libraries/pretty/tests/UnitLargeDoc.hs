@@ -1,5 +1,11 @@
 module UnitLargeDoc where
 
+import Data.List (replicate)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import System.IO (IO, putStrLn)
+
 import Text.PrettyPrint.HughesPJ
 
 import Control.DeepSeq

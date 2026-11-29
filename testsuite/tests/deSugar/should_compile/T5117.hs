@@ -1,6 +1,9 @@
 {-# LANGUAGE OverloadedStrings #-}
 module BadWarning where
 
+import Data.String (String)
+import Prelude (undefined)
+
 data MyString = MyString String
 
 f1 (MyString "a") = undefined

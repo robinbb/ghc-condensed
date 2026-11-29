@@ -2,6 +2,17 @@ module Test.Calendar.Valid (
     testValid,
 ) where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((/=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integer)
+
 import Data.Time
 import Data.Time.Calendar.Julian
 import Data.Time.Calendar.OrdinalDate

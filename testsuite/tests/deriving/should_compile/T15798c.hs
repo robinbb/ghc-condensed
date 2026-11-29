@@ -3,5 +3,7 @@
 
 module T15798c () where
 
+import Data.Eq (Eq)
+
 data Foo a = Foo a
   deriving (Eq)

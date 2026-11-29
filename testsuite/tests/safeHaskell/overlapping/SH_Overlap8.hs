@@ -8,6 +8,9 @@
 -- Question: Safe or Unsafe? Safe
 module SH_Overlap8 where
 
+import Data.Int (Int)
+import Data.String (String)
+
 import safe SH_Overlap8_A
 
 instance C [a] where

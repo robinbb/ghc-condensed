@@ -11,6 +11,13 @@
 
 module T13142 () where
 
+import Data.List (foldl', length, (++))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Num((*), (+)), error, undefined)
+
 import Data.Foldable (foldl')
 import Data.Proxy
 import Data.Word

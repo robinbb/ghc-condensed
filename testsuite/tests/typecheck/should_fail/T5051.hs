@@ -3,6 +3,10 @@
 
 module T5051 where
 
+import Data.Bool (Bool)
+import Data.Eq (Eq)
+import Data.Ord (Ord((>=)))
+
 data T = T deriving( Eq, Ord )
 instance {-# OVERLAPPING #-} Eq [T] 
 

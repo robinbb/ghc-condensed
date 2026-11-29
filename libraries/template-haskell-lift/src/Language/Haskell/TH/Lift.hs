@@ -17,6 +17,11 @@ module Language.Haskell.TH.Lift
   , liftIntCompat
   ) where
 
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+import Data.Word (Word)
+import Prelude (Integer)
+
 import GHC.Exts (Int(..))
 import Data.Word (Word8)
 #if  __GLASGOW_HASKELL__ < 810

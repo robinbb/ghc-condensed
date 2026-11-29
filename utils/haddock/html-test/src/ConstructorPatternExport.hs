@@ -11,6 +11,8 @@ module ConstructorPatternExport (
   , pattern MyGADTCons
   ) where
 
+import Prelude
+
 import Data.Kind (Type)
 
 data Foo a = FooCons String a

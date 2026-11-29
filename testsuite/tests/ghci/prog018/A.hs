@@ -1,6 +1,8 @@
 {-# OPTIONS_GHC -Wincomplete-patterns -Wunused-matches #-}
 module A where
 
+import Data.Int (Int)
+
 incompletePattern :: Int -> Int
 incompletePattern 0 = 0
 

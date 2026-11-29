@@ -2,6 +2,8 @@
 
 module Overlap3 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 type family F a b where
   F a a = Int
   F a b = Bool

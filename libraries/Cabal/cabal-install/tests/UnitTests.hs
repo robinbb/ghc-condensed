@@ -1,5 +1,8 @@
 module Main (main) where
 
+import Data.Function (($))
+import System.IO (IO)
+
 import Test.Tasty
 
 import qualified UnitTests.Distribution.Client.BuildReport

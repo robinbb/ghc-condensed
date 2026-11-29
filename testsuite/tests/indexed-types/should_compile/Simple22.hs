@@ -2,6 +2,8 @@
 
 module ShouldCompile where
 
+import Data.Bool (Bool)
+
 data X1 = X1
 
 class C t where

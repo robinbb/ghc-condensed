@@ -3,6 +3,9 @@
 
 module PatternPanic where
 
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+
 pattern TestPat :: (Int, Int)
 pattern TestPat <- (isSameRef -> True, 0)
 

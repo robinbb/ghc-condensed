@@ -15,7 +15,7 @@
 -- @since base-4.5.0.0
 -----------------------------------------------------------------------------
 
-{-# LANGUAGE UnboxedTuples, MagicHash, NoImplicitPrelude #-}
+{-# LANGUAGE UnboxedTuples, MagicHash #-}
 module GHC.Internal.Stack.CCS (
     -- * Call stacks
     currentCallStack,

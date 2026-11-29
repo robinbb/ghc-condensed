@@ -1,4 +1,4 @@
-tcfail161.hs:5:7: error: [GHC-83865]
+tcfail161.hs:7:7: error: [GHC-83865]
     • Expecting one more argument to ‘Maybe’
       Expected a type, but ‘Maybe’ has kind ‘Type -> Type’
     • In the type signature: f :: [Maybe]

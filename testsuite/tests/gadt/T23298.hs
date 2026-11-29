@@ -1,6 +1,9 @@
 {-# LANGUAGE GADTs #-}
 module T23298 where
 
+import Data.Maybe (Maybe)
+import Data.Bool (Bool(True))
+
 import Data.Kind (Type)
 
 type HList :: Type -> Type

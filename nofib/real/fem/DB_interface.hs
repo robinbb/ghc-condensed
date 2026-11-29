@@ -10,6 +10,9 @@
 module DB_interface(nnode, nmats, getnxy, getnbc, getmpro,
                     nelem, nplds, getenlr, getemat, getpld) where
 
+import Data.Int (Int)
+import Prelude (Float, Num((*), (+), (-)))
+
 import Data.Array
 import Database
 

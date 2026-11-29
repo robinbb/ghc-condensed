@@ -1,6 +1,5 @@
 {-# LANGUAGE Unsafe #-}
-{-# LANGUAGE NoImplicitPrelude
-           , MagicHash
+{-# LANGUAGE MagicHash
            , UnboxedTuples
   #-}
 {-# OPTIONS_HADDOCK not-home #-}

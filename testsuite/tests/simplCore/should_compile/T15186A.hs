@@ -5,6 +5,9 @@
 {-# LANGUAGE ViewPatterns #-}
 module T15186A (Ctx, Assignment, data EmptyAssn, data (:>)) where
 
+import Data.Int (Int)
+import Prelude (undefined, type (~))
+
 import Data.Kind (Type)
 
 data Ctx k

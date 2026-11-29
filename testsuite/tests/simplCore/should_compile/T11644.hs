@@ -2,6 +2,12 @@
 
 module T11644 where
 
+import Data.Either (Either(Right), either)
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Float, Num((*), (+)), type (~))
+
 import Data.Kind (Type)
 
 class Foo m where

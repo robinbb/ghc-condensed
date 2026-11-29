@@ -1,5 +1,6 @@
 -- test for blocking putMVar
 
+import Control.Monad (Monad((>>)))
 import Control.Concurrent
 
 main = do

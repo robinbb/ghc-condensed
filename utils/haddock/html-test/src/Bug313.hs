@@ -5,6 +5,8 @@
 -- See https://github.com/haskell/haddock/issues/313
 module Bug313 where
 
+import Prelude
+
 {- |
 Some text.
 

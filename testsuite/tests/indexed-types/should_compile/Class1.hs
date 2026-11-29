@@ -4,6 +4,8 @@
 
 module Class1 where
 
+import Data.Maybe (Maybe(Nothing))
+
 import Data.Kind (Type)
 
 class C a where

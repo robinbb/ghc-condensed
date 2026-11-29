@@ -2,6 +2,10 @@
 
 module ShouldCompile where
 
+import Data.Char (Char)
+import Data.Int (Int)
+import System.IO (IO)
+
 import Data.IORef
 import Data.Kind (Type)
 

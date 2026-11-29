@@ -1,3 +1,8 @@
+import Data.List (length, map, sum)
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Num((+)), ($!))
 import Data.Array.Unboxed
 
 main = do

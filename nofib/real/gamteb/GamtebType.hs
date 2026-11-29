@@ -8,6 +8,9 @@ module GamtebType (Angle, Coord, Energy, Indx, PartType, Prob,
 		 Random, StatType, Weight, Value, Result, Stat,
 		 Point, Particle(..), Probability) where
 
+import Data.Int (Int)
+import Prelude (Double)
+
 type	Angle		= Double
 type	Coord		= Double
 type	Energy		= Double

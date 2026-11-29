@@ -5,6 +5,9 @@
 -- explicitly marked. Compilation should still fail.
 module SH_Overlap6 where
 
+import Data.Int (Int)
+import Data.String (String)
+
 import safe SH_Overlap6_A
 
 instance C [a] where

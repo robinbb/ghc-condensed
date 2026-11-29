@@ -2,6 +2,9 @@
 {-# OPTIONS_GHC -fdefer-type-errors #-}
 module Main where
 
+import System.IO (print)
+import Prelude (error, seq, undefined)
+
 doA :: (forall b. a) -> [a]
 doA = undefined
 

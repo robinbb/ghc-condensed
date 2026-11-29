@@ -2,6 +2,8 @@
 --
 module ShouldCompile where
 
+import Prelude (Num((*), (+), (-)))
+
 f x = 1 + 2 - 3 + 4 * 5
 
 g x = x + (f x)

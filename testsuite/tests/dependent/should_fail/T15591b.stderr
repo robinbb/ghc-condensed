@@ -1,4 +1,4 @@
-T15591b.hs:9:3: error: [GHC-87279]
+T15591b.hs:11:3: error: [GHC-87279]
     • The kind of ‘T4’ is ill-scoped
         Inferred kind: T4 :: forall {b :: Proxy a}.
                              forall a -> Proxy b -> Type

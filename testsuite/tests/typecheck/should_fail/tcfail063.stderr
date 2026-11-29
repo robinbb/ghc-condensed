@@ -1,4 +1,4 @@
-tcfail063.hs:6:9: error: [GHC-83865]
+tcfail063.hs:8:9: error: [GHC-83865]
     • Expecting one more argument to ‘Num’
       Expected a constraint, but ‘Num’ has kind ‘Type -> Constraint’
     • In the type signature: moby :: Num => Int -> a -> Int

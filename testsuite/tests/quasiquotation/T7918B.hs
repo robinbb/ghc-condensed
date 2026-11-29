@@ -1,6 +1,8 @@
 {-# LANGUAGE QuasiQuotes #-}
 module T7918B where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import T7918A
 
 ex1 = [qq|e1|]

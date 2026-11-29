@@ -3,6 +3,8 @@
 
 module ShouldCompile where
 
+import Data.List ((++))
+
 a = 'a'
 b = "b"
 c = a:b

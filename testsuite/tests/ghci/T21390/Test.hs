@@ -1,5 +1,9 @@
 module Test (mkTy) where
 
+import Data.Maybe (Maybe(Just))
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 import Lib
 
 -- The bytecode interpreter will fail to tag the Just correctly here.

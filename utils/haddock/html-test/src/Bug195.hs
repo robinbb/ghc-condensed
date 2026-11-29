@@ -1,6 +1,8 @@
 {-# LANGUAGE Haskell2010 #-}
 module Bug195 where
 
+import Prelude
+
 data T = A { someField :: () -- ^ Doc for someField of A
            , someOtherField :: () -- ^ Doc for someOtherField of A
            }

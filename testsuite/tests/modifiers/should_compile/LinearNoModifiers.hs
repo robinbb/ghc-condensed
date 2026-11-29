@@ -2,6 +2,8 @@
 
 module LinearNoModifiers where
 
+import Prelude (undefined)
+
 import GHC.Types (Multiplicity)
 
 f :: a %m -> b

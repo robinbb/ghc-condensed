@@ -2,6 +2,8 @@
 module Foo where
 
 
+import Prelude
+
 foo :: Int -> Int
 foo = (* 2)
 

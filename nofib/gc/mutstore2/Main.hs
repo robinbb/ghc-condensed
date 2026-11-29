@@ -1,6 +1,8 @@
 -- test performance of a mutable store represented as an IOArray of lists.
 
 module Main where
+import Text.Read (read)
+import System.IO (IO)
 --import Store1
 import Store2
 import Control.Monad

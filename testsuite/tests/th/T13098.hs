@@ -4,6 +4,10 @@
 
 module T13098 where
 
+import Data.Maybe (Maybe(Nothing))
+import Control.Monad (sequence)
+import Data.Int (Int)
+
 import Language.Haskell.TH
 
 $( sequence [ dataD (cxt []) (mkName "T") [PlainTV (mkName "a") BndrReq]

@@ -1,15 +1,19 @@
-
-T21583.hs:56:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
+T21583.hs:68:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
     • No explicit implementation for
-        ‘fmap’
+        ‘GHC.Internal.Base.fmap’
     • In the instance declaration for ‘Functor (SplitFunctor g f)’
 
-T21583.hs:58:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
+T21583.hs:70:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
     • No explicit implementation for
-        either ‘foldMap’ or ‘foldr’
+        either ‘GHC.Internal.Data.Foldable.foldMap’
+               or
+               ‘GHC.Internal.Data.Foldable.foldr’
     • In the instance declaration for ‘Foldable (SplitFunctor g f)’
 
-T21583.hs:60:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
+T21583.hs:72:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
     • No explicit implementation for
-        either ‘traverse’ or ‘sequenceA’
+        either ‘GHC.Internal.Data.Traversable.traverse’
+               or
+               ‘GHC.Internal.Data.Traversable.sequenceA’
     • In the instance declaration for ‘Traversable (SplitFunctor g f)’
+

@@ -1,4 +1,4 @@
-T21479.hs:13:1: error: [GHC-16220]
+T21479.hs:15:1: error: [GHC-16220]
     • Uninferrable type variable a0 in
       the provided context: (a0 :: Type) ~ (Int :: Type)
     • In the declaration for pattern synonym ‘T1’

@@ -788,8 +788,12 @@ if possible. For example, if you say ``:load foo.hs bar.hs`` and
 ``bar.hs`` contains module ``Bar``, then the scope will be set to
 ``*Bar`` if ``Bar`` is interpreted, or if ``Bar`` is compiled it will be
 set to ``Prelude`` and ``Bar`` (GHCi automatically adds ``Prelude`` if it isn't
-present and there aren't any ``*``-form modules). These
-automatically-added imports can be seen with :ghci-cmd:`:show imports`:
+present). A module's own scope holds only the Prelude names the module
+imports, since no module imports the Prelude implicitly; inside a
+``*``-form module the added ``Prelude`` import fills in the rest and hides
+the names the module defines or imports from elsewhere, so that those keep
+meaning what they mean in the module. These automatically-added imports
+can be seen with :ghci-cmd:`:show imports`:
 
 .. code-block:: none
 
@@ -798,6 +802,7 @@ automatically-added imports can be seen with :ghci-cmd:`:show imports`:
     Ok, modules loaded: Main.
     *ghci> :show imports
     :module +*Main -- added automatically
+    import Prelude -- implicit
     *ghci>
 
 and the automatically-added import is replaced the next time you use
@@ -2466,8 +2471,7 @@ commonly used commands.
     It's not possible to redefine the commands ``:{``, ``:}`` and ``:!``.
 
     For historical reasons, ``:m`` in ghci is shorthand for ``:module``.
-    If we want to override that to mean ``:main``, in a way that also
-    works when the implicit Prelude is deactivated, we can do it like
+    If we want to override that to mean ``:main``, we can do it like
     this using ``:def!``:
 
     .. code-block:: none

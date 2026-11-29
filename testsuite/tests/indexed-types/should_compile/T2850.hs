@@ -2,6 +2,10 @@
 
 module T2850 where
 
+import Data.Bool (Bool)
+import Data.Function (id)
+import Data.Int (Int)
+
 import Data.Kind (Type)
 
 class K a where

@@ -5,6 +5,9 @@
 module Simple14 where
 
 
+import Data.Maybe (Maybe)
+import Prelude (error, type (~))
+
 import Data.Kind (Type)
 data EQ_ (x :: Type) (y :: Type) = EQ_
 

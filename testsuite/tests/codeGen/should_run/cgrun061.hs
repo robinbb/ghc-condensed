@@ -1,6 +1,9 @@
 
 module Main where
 
+import Data.String (String)
+import System.IO (print)
+
 newtype Test = Test { var :: String }
 
 {-

@@ -1,5 +1,7 @@
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Exception (assert)
 import Foreign
 import System.Win32.Time

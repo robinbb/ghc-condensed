@@ -1,5 +1,13 @@
 module T12790 (list) where
 
+import Data.List (foldr, map)
+import Data.Bool (Bool(False))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import Prelude (undefined)
+
 import Data.Foldable (asum)
 import Text.ParserCombinators.Parsec (Parser, sepBy, try)
 

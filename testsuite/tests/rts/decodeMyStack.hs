@@ -1,5 +1,13 @@
 module Main where
 
+import Data.Tuple (snd)
+import Data.Function (($), (.))
+import Control.Monad (mapM_)
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Num((-)))
+
 import GHC.Stack.CloneStack
 import System.IO.Unsafe
 

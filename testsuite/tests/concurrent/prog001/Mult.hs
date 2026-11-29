@@ -1,6 +1,11 @@
 
 module Main where
 
+import Data.List (drop, head, tail, take, (!!))
+import Control.Monad (Monad(return))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+
 import Arithmetic
 import Trit
 import Converter

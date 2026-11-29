@@ -1,6 +1,12 @@
 {-# LANGUAGE Strict #-}
 module Main where
 
+import Data.Bool (Bool(False))
+import Data.Function (id)
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+
 import Debug.Trace
 
 main = let False = trace "no binders" False -- evaluated

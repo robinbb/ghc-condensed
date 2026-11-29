@@ -4,6 +4,9 @@
 
 module TH_mkName where
 
+import Data.Maybe (Maybe(Just))
+import Control.Monad (Monad(return))
+
 import Language.Haskell.TH
 
 x1 = $( return (ConE '()))

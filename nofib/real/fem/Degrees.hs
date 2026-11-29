@@ -12,6 +12,13 @@
 
 module Degrees( ndgrs, getndgr, degreesrlt ) where
 
+import Data.List (concat, foldl, map, sum, take, (++), (!!))
+import Data.Tuple (fst, snd)
+import Data.Char (Char)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (Float, Integral(div, mod), Num((*), (+), (-)))
+
 import Data.Array
 import Basics
 import Vector

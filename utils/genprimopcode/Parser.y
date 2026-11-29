@@ -1,6 +1,15 @@
 {
 module Parser (parse) where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either)
+import Data.Function (($))
+import Data.Enum (Enum(toEnum))
+import Data.Int (Int)
+import Data.Word (Word)
+import Data.String (String)
+
 import Lexer (lex_tok)
 import ParserM (Token(..), ParserM, run_parser, get_pos, show_pos,
                 happyError)

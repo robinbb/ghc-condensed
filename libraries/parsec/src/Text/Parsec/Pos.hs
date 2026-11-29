@@ -24,6 +24,16 @@ module Text.Parsec.Pos
     , updatePosChar, updatePosString
     ) where
 
+import Data.List (foldl, null, (++))
+import Data.Bool (otherwise)
+import Data.Char (Char)
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integral(mod), Num((+), (-)))
+
 import Data.Data (Data)
 import Data.Typeable (Typeable)
 

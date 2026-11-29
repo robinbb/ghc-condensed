@@ -2,6 +2,9 @@
 
 module T2204 where
 
+import Data.Int (Int)
+import Data.String (String)
+
 f :: String -> Int
 f "01" = 0
 

@@ -2,6 +2,9 @@
 
 module T6005a where
 
+import Data.String (String)
+import Text.Show (Show(show))
+
 -- The point here is that we don't need to generate the
 -- derived code inside the bracket; doing so is troublesome
 -- and it should never be type incorrect, so it's also a

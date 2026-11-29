@@ -1,6 +1,16 @@
 {-# LANGUAGE BangPatterns #-}
 module Main where
 
+import Data.List ((++))
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Num((-)), seq, undefined)
+
 import Debug.Trace
 
 data Machine = Machine (Int -> Machine) Int

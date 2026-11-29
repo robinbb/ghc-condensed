@@ -8,6 +8,11 @@
 
 module Twins where
 
+import Data.Maybe (Maybe(Nothing))
+import Control.Monad (Monad)
+import Data.Eq (Eq((==)))
+import Prelude (error)
+
 import Data.Data
 
 type GenericQ r = forall a. Data a => a -> r

@@ -2,6 +2,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T16030 where
 
+import Data.Int (Int)
+
 import Data.Proxy
 
 data Foo1 (a :: k) where

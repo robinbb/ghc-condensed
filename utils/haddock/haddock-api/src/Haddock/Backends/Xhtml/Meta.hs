@@ -2,6 +2,12 @@
 
 module Haddock.Backends.Xhtml.Meta where
 
+import Data.List (concat)
+import Data.Bool (Bool)
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (FilePath, IO)
+
 import Data.ByteString.Builder (hPutBuilder)
 import qualified Data.Text as T
 import System.FilePath ((</>))

@@ -2,6 +2,8 @@
 
 module T15591c where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Proxy
 import Data.Kind
 

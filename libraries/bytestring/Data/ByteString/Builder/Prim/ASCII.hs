@@ -75,6 +75,10 @@ module Data.ByteString.Builder.Prim.ASCII
 
     ) where
 
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Prelude (Double, Float, Integral, Num((*)), fromIntegral, undefined)
+
 import Data.ByteString.Internal.Type
 import Data.ByteString.Builder.Prim.Binary
 import Data.ByteString.Builder.Prim.Internal

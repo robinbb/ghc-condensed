@@ -1,5 +1,7 @@
 module Ast where
 
+import Data.String (String)
+
 import BasicNumber
 
 type VarName = String

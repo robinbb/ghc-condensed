@@ -1,5 +1,8 @@
 module T20598b where
 
+import Data.List (map)
+import Data.Function (id, (.))
+
 import T20598a
 
 class ToValue a where

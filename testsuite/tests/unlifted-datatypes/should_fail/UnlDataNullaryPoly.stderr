@@ -1,4 +1,4 @@
-UnlDataNullaryPoly.hs:9:10: error: [GHC-31147]
+UnlDataNullaryPoly.hs:11:10: error: [GHC-31147]
     • Quantified type's kind mentions quantified type variable
         type: ‘forall (l :: Levity). T’
       where the body of the forall has this kind: ‘TYPE (BoxedRep l)’

@@ -5,6 +5,10 @@
 
 module T20855b where
 
+import Data.List (head)
+import Data.Function (($))
+import Data.Int (Int)
+
 import Data.Kind ( Constraint, Type )
 import GHC.Exts ( TYPE, RuntimeRep(..), LiftedRep )
 

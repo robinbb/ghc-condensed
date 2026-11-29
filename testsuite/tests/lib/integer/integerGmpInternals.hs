@@ -2,6 +2,8 @@
 
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.List.NonEmpty as NE
 import Data.Bits
 import Data.Word

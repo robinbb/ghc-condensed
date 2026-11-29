@@ -1,5 +1,10 @@
 module T20283 where
 
+import Data.List (foldl)
+import Data.Ord (Ord((<=), (>)))
+import Data.Int (Int)
+import Prelude (Double, Num((*), (+), (-)), (^))
+
 import Data.Array
 
 polynomial ::  (Array (Int, Int) (Array (Int, Int) Double)) -> Int -> (Array Int Double) -> (Array Int Double) -> Double -> Double -> Double

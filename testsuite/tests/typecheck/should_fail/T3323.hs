@@ -1,6 +1,8 @@
 -- #3323
 module T3323 where
 
+import Prelude (undefined)
+
 import GHC.IO.Handle.Types
 import GHC.IO.Handle.Internals
 

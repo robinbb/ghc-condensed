@@ -38,6 +38,12 @@ module Data.Map.Merge.Set.Internal
   , runWhenMissingSet
   ) where
 
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool)
+import Data.Functor (Functor, (<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Ord (Ord)
+
 import Control.Applicative (liftA3)
 import Data.Functor.Identity (Identity(..))
 import Data.Set (Set)

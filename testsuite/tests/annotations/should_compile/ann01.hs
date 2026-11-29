@@ -2,6 +2,10 @@
 
 module Ann01 where
 
+import Data.Maybe (Maybe(Just))
+import Data.Int (Int)
+import Prelude (Double, Integer)
+
 {-# ANN module (1 :: Int) #-}
 {-# ANN module (1 :: Integer) #-}
 {-# ANN module (1 :: Double) #-}

@@ -2,6 +2,8 @@
 
 module Main where
 
+import System.IO (IO, print)
+
 import T25858v2_helper
 
 main :: IO ()

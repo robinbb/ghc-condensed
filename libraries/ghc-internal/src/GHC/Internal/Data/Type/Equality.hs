@@ -1,5 +1,4 @@
 {-# LANGUAGE GADTs                    #-}
-{-# LANGUAGE NoImplicitPrelude        #-}
 {-# LANGUAGE StandaloneDeriving       #-}
 {-# LANGUAGE Trustworthy              #-}
 {-# LANGUAGE TypeFamilies             #-}

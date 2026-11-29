@@ -9,6 +9,11 @@
 
 module Foo  where
 
+import Control.Monad (Monad)
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (error)
+
 import Control.Monad.Trans
 
 data Bar m

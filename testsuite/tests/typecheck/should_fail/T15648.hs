@@ -4,6 +4,8 @@
 {-# LANGUAGE TypeOperators #-}
 module T15648 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind (Type)
 import Data.Type.Equality (type (~~))
 import T15648a (ueqT)

@@ -1,5 +1,8 @@
 module T25109 where
 
+import Data.Int (Int)
+import System.IO (IO, print)
+
 data R = R { fld :: Int }
 
 foo :: R -> IO ()

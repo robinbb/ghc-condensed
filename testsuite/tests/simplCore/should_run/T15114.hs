@@ -3,6 +3,12 @@
 
 module Main where
 
+import Data.Bool (Bool(True))
+import Data.Char (Char)
+import Control.Monad (Monad(return))
+import System.IO (IO, putStrLn)
+import Prelude (error)
+
 import qualified Control.Exception as Exception
 
 main :: IO ()

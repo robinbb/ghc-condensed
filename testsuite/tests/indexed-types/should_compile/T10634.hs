@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T10634 where
 
+import Prelude (fromIntegral, type (~))
+
 import Data.Int (Int8, Int16, Int32)
 
 type family Up a

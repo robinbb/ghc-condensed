@@ -4,6 +4,9 @@
 {-# LANGUAGE StandaloneDeriving #-}
 module T13813 where
 
+import Data.Functor (Functor)
+import Text.Show (Show)
+
 import GHC.Exts (Constraint)
 
 type C (a :: Constraint) b = a

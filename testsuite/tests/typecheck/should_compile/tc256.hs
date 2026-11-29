@@ -1,6 +1,9 @@
 {-# LANGUAGE TypeFamilies, ConstraintKinds, UndecidableInstances, UndecidableSuperClasses #-}
 module Ctx where
 
+import Data.String (String)
+import Text.Show (Show(show))
+
 import Data.Kind ( Type, Constraint )
 
 type family Indirect :: Type -> Constraint

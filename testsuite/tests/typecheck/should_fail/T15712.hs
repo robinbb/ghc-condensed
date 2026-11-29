@@ -3,6 +3,7 @@
 {-# Language DeriveFunctor #-}
 
 -- import Control.Monad.Codensity
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Kind
 
 newtype Codensity f a = Codensity (forall xx. (a -> f xx) -> f xx)

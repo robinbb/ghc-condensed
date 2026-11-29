@@ -213,6 +213,8 @@ $s$wsFoldr1_szbtK =
 
 module List (sFoldr1) where
 
+import Prelude (undefined, type (~))
+
 import Data.Kind (Type)
 
 data Proxy t

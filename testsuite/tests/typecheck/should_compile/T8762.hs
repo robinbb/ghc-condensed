@@ -1,6 +1,9 @@
 {-# LANGUAGE UnboxedTuples #-}
 module T8762 where
 
+import Data.Int (Int)
+import Prelude (undefined)
+
 type Ty a = Int
 
 bug :: Ty a -> (# Ty a, () #)

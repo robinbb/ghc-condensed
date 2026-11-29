@@ -3,6 +3,11 @@
 module ShouldCompile where
 
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Float)
+
 flatten :: Int          -- Indentation
         -> Bool         -- True => just had a newline
         -> Float        -- Current seq to flatten

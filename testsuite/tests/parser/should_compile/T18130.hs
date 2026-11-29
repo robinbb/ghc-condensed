@@ -2,6 +2,8 @@
 
 module T18130 where
 
+import Data.Eq (Eq)
+
 import Data.Functor.Classes
 import Data.Kind
 

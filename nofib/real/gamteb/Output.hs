@@ -5,6 +5,12 @@
 --
 module Output (outGamteb) where
 
+import Data.List ((++))
+import Data.Char (Char)
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Num((+)))
+
 import	GamtebType
 import	Consts
 import	Utils

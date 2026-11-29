@@ -1,6 +1,8 @@
 -- | a header
 module HeaderTest where
 
+import System.IO (print)
+
 -- * A section
 x = 0
 

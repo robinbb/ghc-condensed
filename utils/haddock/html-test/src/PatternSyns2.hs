@@ -9,6 +9,8 @@ module PatternSyns2
   )
   where
 
+import Prelude
+
 import Data.Kind
 import Data.Proxy
 import GHC.Exts

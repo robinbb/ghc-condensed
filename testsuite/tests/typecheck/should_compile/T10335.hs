@@ -2,6 +2,9 @@
 
 module Foo where
 
+import Data.Eq (Eq)
+import Text.Show (Show)
+
 type X a = (Eq a, Show a)
 
 class Eq a => C a b

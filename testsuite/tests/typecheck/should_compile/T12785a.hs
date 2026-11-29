@@ -1,6 +1,9 @@
 {-# LANGUAGE TypeFamilies #-}
 module T12785a where
 
+import Data.Maybe (Maybe(Nothing))
+import Prelude (type (~))
+
 import Data.Kind (Type)
 
 foo :: forall (dk :: Type) (c :: Type -> Type) (t :: dk -> Type) (a :: Type).

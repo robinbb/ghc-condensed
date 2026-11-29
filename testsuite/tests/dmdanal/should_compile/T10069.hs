@@ -1,5 +1,8 @@
 module T10069 where
 
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 data C = C !Int !Int
 
 {-# NOINLINE c1 #-}

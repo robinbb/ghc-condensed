@@ -1,6 +1,15 @@
 {-# LANGUAGE GHC2021, UnboxedTuples #-}
 module Main (main) where
 
+import Data.Either (Either(Left, Right))
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import System.IO (IO, putStrLn)
+import Prelude (Num((-)), error)
+
 import Control.Exception
 
 newtype Tricky = TrickyCon { unTrickyCon :: (# #) -> Tricky }

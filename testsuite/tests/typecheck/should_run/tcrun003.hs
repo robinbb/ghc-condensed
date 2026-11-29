@@ -1,6 +1,11 @@
 -- !!! One method class from Sergey Mechveliani 
 --     showed up problematic newtype dict rep.
 module Main where
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Int (Int)
+import Text.Show (shows)
+import System.IO (putStr)
+import Prelude (Integral, Num((+)), error)
 import Data.Ratio
 
 class MBConvertible a b  where  cm :: a -> b -> Maybe b

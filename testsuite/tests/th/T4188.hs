@@ -2,6 +2,8 @@
 
 module T4188 where
 
+import Control.Monad (Monad(return))
+
 import Language.Haskell.TH
 import System.IO
 

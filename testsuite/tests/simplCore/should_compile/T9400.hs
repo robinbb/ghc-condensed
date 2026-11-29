@@ -1,4 +1,5 @@
 module T9400 (main) where
+import System.IO (putStrLn)
 import GHC.Base
 
 str = "defg"

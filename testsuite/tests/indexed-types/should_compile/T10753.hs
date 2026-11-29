@@ -2,6 +2,10 @@
 {-# OPTIONS_GHC -fno-warn-redundant-constraints -fno-warn-missing-methods #-}
 module T10753 where
 
+import Data.Functor (Functor)
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative)
+
 import Data.Kind (Type)
 
 class MonadState s m | m -> s where

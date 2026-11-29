@@ -1,32 +1,28 @@
-holes2.hs:3:5: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
+holes2.hs:5:5: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
     • Ambiguous type variable ‘a0’ arising from a use of ‘show’
       prevents the constraint ‘(Show a0)’ from being solved.
       Probable fix: use a type annotation to specify what ‘a0’ should be.
       Potentially matching instances:
-        instance (Show a, Show b) => Show (Either a b)
-          -- Defined in ‘GHC.Internal.Data.Either’
-        instance Show Integer -- Defined in ‘GHC.Internal.Show’
-        ...plus 26 others
-        ...plus 36 instances involving out-of-scope types
+        instance Show a => Show (Solo a) -- Defined in ‘GHC.Internal.Show’
+        instance (Show a, Show b, Show c, Show d, Show e, Show f, Show g,
+                  Show h, Show i, Show j) =>
+                 Show (a, b, c, d, e, f, g, h, i, j)
+          -- Defined in ‘GHC.Internal.Show’
+        ...plus 16 others
+        ...plus 22 instances involving out-of-scope types
         (use -fprint-potential-instances to see them all)
     • In the expression: show _
       In an equation for ‘f’: f = show _
 
-holes2.hs:3:10: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+holes2.hs:5:10: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: a0
       Where: ‘a0’ is an ambiguous type variable
     • In the first argument of ‘show’, namely ‘_’
       In the expression: show _
       In an equation for ‘f’: f = show _
-    • Relevant bindings include f :: String (bound at holes2.hs:3:1)
+    • Relevant bindings include
+        f :: GHC.Internal.Base.String (bound at holes2.hs:5:1)
       Valid hole fits include
-        f :: String
-        otherwise :: Bool
+        f :: GHC.Internal.Base.String
         () :: ()
-        EQ :: Ordering
-        False :: Bool
-        GT :: Ordering
-        LT :: Ordering
-        True :: Bool
-        pi :: forall a. Floating a => a
 

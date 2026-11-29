@@ -2,6 +2,11 @@
 
 module Col  where
 
+import Data.List (filter, length)
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+
 type family Elem c
 
 type instance Elem [e] = e

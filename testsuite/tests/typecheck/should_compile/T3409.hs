@@ -12,6 +12,11 @@
 module T3409 where
 
 
+import Data.Bool (Bool)
+import Data.Function (($))
+import Data.Int (Int)
+import Prelude (error)
+
 --------------------------
 -- Simpler version not involving type families
 

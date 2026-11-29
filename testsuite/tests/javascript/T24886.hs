@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T24886 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Exts.Heap
 import Control.Monad.IO.Class
 

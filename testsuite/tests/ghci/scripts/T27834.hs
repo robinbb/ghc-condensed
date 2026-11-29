@@ -2,6 +2,8 @@
 {-# LANGUAGE Safe #-}
 module Main where
 
+import System.IO (IO, print)
+
 -- Importing a wired-in in module should honour trustworthiness
 import GHC.Internal.Char (chr)
 

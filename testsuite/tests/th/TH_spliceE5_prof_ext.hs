@@ -1,5 +1,7 @@
 module Main where
 
+import System.IO (putStrLn)
+
 import TH_spliceE5_prof_ext_Lib
 
 v1 = "foo"

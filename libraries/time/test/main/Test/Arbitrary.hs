@@ -2,6 +2,18 @@
 
 module Test.Arbitrary (supportedDayRange) where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Data.Ord (Ord((<), (>)))
+import Data.Enum (Enum(fromEnum, pred, succ, toEnum))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show)
+import Prelude (Fractional(fromRational), Integer,
+                Num(fromInteger, negate, (*), (+), (-)), RealFrac(floor),
+                (^^), (^))
+
 import Control.Monad
 import Data.Fixed
 import Data.Ratio

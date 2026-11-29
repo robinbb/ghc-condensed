@@ -3,6 +3,9 @@
 
 module Tc173a where
 
+import Data.Maybe (Maybe)
+import Data.String (String)
+
 class FormValue value where
    isFormValue :: value -> ()
    isFormValue _ = () 

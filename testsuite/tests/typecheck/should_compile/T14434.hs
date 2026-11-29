@@ -3,6 +3,8 @@
 
 module T14434 where
 
+import Data.String (String)
+
 class ToString a where
   toString :: a -> String
 

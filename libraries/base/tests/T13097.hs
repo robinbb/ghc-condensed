@@ -1,4 +1,5 @@
 {-# LANGUAGE TypeApplications #-}
+import System.IO (IO, print)
 import Data.Ord
 
 main :: IO ()

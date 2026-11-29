@@ -1,6 +1,14 @@
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 module Main (main) where
 
+import Data.List (all, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (const, ($))
+import Data.Eq (Eq((==)))
+import System.IO (IO, print)
+import Prelude (Integer)
+
 import T13429a
 
 import Data.Foldable (Foldable(..))

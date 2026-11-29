@@ -18,6 +18,10 @@ module Text.Parsec.Text.Lazy
     ( Parser, GenParser, parseFromFile
     ) where
 
+import Data.Either (Either)
+import Control.Monad (Monad(return))
+import System.IO (FilePath, IO)
+
 import qualified Data.Text.Lazy as Text
 import qualified Data.Text.Lazy.IO as TL
 

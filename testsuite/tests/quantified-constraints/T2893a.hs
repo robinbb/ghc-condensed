@@ -4,6 +4,10 @@
 
 module T2893a where
 
+import Data.List (length)
+import Data.Ord (Ord)
+import Data.Int (Int)
+
 import Control.Monad.ST
 import Data.Array.ST
 

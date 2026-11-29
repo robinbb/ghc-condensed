@@ -4,6 +4,10 @@
 {-# LANGUAGE TypeOperators #-}
 module T16836a where
 
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Int (Int)
+
 -- plain multi-constructor data
 -- warns for both constructors
 data T a = MkT a Bool

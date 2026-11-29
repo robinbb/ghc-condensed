@@ -2,6 +2,8 @@
 
 module T7280 where
 
+import Control.Monad (Monad)
+
 import Data.Kind (Type)
 
 type family Mutable (v :: Type -> Type) :: Type -> Type -> Type

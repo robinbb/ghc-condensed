@@ -1,6 +1,10 @@
 {-# LANGUAGE MonoLocalBinds #-}
 module T13555 where
 
+import Data.Maybe (Maybe)
+import Data.Int (Int)
+import Prelude (undefined)
+
 import Data.Functor.Identity (Identity(..))
 
 data T a

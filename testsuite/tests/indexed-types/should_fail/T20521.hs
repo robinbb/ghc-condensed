@@ -3,6 +3,8 @@
 
 module T20521 where
 
+import Prelude (Float)
+
 import Data.Kind
 
 type XFam :: forall k l -> k -> l

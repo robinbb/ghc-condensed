@@ -4,6 +4,12 @@
 
 module Main where
 
+import Data.List ((++))
+import Data.Function (($))
+import Text.Show (Show(show))
+import System.IO (IO, print)
+import Prelude (Floating(cos, (**)))
+
 import GHC.Exts
 
 type RR :: RuntimeRep

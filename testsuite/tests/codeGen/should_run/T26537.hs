@@ -1,5 +1,10 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
+import Data.List (concat, zipWith, (++))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import System.IO (IO, print)
+import Prelude (Num((*), (+), (-)))
 import GHC.Exts
 
 type D8 = (# Double#, Double#, Double#, Double#, Double#, Double#, Double#, Double# #)

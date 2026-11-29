@@ -2,6 +2,8 @@
     GADTs #-}
 module T5591b where
 
+import Control.Monad (Monad)
+
 import Data.Kind (Type)
 
 class Monad m => Effect p e r m | p e m -> r where

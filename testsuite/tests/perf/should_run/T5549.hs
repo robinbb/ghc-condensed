@@ -1,4 +1,13 @@
 module Main where
+import Data.List (length)
+import Data.Tuple (fst)
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+import Prelude (Integer, Num((+), (-)))
 -- See #5549
 -- The issue here is allocating integer constants inside a loop
 

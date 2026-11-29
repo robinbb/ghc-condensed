@@ -6,6 +6,9 @@ module GHC.TypeLits.Experimental (
     sNatToSChar,
 ) where
 
+import Data.List ((++))
+import Prelude (fromIntegral)
+
 import GHC.Internal.TypeLits
 import Data.Char (ord, chr)
 

@@ -4,6 +4,8 @@
 module Irr4  -- like Irr3, but with lifted types
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Exts hiding (List)
 
 type List :: TYPE UnliftedRep

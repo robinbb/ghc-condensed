@@ -4,6 +4,11 @@
 
 module Orphans where
 
+import Data.Bool (Bool)
+import Data.Function (id)
+import Data.Int (Int)
+import Prelude (Double, undefined)
+
 import GHC.Exts (IsList(..))
 
 -- Some orphan things

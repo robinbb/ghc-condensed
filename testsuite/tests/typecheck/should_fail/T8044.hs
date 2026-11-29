@@ -2,6 +2,10 @@
 
 module T8044 where
 
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Int (Int)
+
 data X a where
   XInt :: X Int
   XBool :: X Bool

@@ -1,25 +1,27 @@
 [1 of 3] Compiling Lib.A
 [2 of 3] Compiling Lib.B
 [3 of 3] Compiling Lib
-src/Lib/A.hs:3:1: warning: [GHC-38417] [-Wmissing-signatures (in -Wall)]
-    Top-level binding with no type signature: blast :: Num a => a
+src/Lib/A.hs:5:1: warning: [GHC-38417] [-Wmissing-signatures (in -Wall)]
+    Top-level binding with no type signature:
+      blast :: GHC.Internal.Num.Num a => a
 
-src/Lib/B.hs:3:1: warning: [GHC-38417] [-Wmissing-signatures (in -Wall)]
-    Top-level binding with no type signature: warnmeup :: Num a => a
+src/Lib/B.hs:5:1: warning: [GHC-38417] [-Wmissing-signatures (in -Wall)]
+    Top-level binding with no type signature:
+      warnmeup :: GHC.Internal.Num.Num a => a
 
-src/Lib.hs:5:1: warning: [GHC-66111] [-Wunused-imports (in -Wextra)]
+src/Lib.hs:7:1: warning: [GHC-66111] [-Wunused-imports (in -Wextra)]
     The import of ‘Lib.A’ is redundant
       except perhaps to import instances from ‘Lib.A’
     To import instances alone, use: import Lib.A()
 
-src/Lib.hs:6:1: warning: [GHC-66111] [-Wunused-imports (in -Wextra)]
+src/Lib.hs:8:1: warning: [GHC-66111] [-Wunused-imports (in -Wextra)]
     The import of ‘Lib.B’ is redundant
       except perhaps to import instances from ‘Lib.B’
     To import instances alone, use: import Lib.B()
 
-src/Lib.hs:8:1: warning: [GHC-38417] [-Wmissing-signatures (in -Wall)]
+src/Lib.hs:10:1: warning: [GHC-38417] [-Wmissing-signatures (in -Wall)]
     Top-level binding with no type signature: blah :: Num a => a
 
-src/Lib.hs:8:1: warning: [GHC-40910] [-Wunused-top-binds (in -Wextra, -Wunused-binds)]
+src/Lib.hs:10:1: warning: [GHC-40910] [-Wunused-top-binds (in -Wextra, -Wunused-binds)]
     Defined but not used: ‘blah’
 

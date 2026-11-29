@@ -2,6 +2,11 @@
 
 module ShouldCompile where
 
+import Data.Bool (Bool(False))
+import Data.Char (Char)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+
 data family T a
 
 data instance T Int = A | B

@@ -1,4 +1,4 @@
-T17687.hs:4:6: error: [GHC-51580]
+T17687.hs:6:6: error: [GHC-51580]
     • Illegal visible, dependent quantification in the type of a term:
         forall a -> a -> a
     • In the type signature: x :: forall a -> a -> a

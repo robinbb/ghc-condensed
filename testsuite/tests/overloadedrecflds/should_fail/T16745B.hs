@@ -5,6 +5,8 @@ module T16745B
   , module T16745C
   ) where
 
+import Data.Int (Int)
+
 import T16745C
 
 data R = R { field :: Int}

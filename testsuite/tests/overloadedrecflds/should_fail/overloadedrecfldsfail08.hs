@@ -1,5 +1,6 @@
 {-# LANGUAGE TypeFamilies #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 data family F a
 data instance F Int  = MkFInt  { x :: Int }
 data instance F Bool = MkFBool { y :: Bool }

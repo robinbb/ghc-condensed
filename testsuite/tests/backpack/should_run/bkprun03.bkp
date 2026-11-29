@@ -1,9 +1,12 @@
 unit p where
     signature H where
+        import Prelude
         x :: Bool
     module PP where
+        import Prelude
         y = False
     module P where
+        import Prelude
         import PP
         import H
         z :: Bool
@@ -11,15 +14,18 @@ unit p where
 
 unit impls where
     module H where
+        import Prelude
         x = False
         -- y = True
     module H2 where
+        import Prelude
         x = True
 
 unit main where
     dependency impls
     dependency p[H=impls:H] (P as P2, PP)
     module Main where
+        import Prelude
         import PP
         import qualified P2
         main = print P2.z

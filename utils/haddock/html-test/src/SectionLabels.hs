@@ -5,5 +5,7 @@ module SectionLabels
     n
   ) where
 
+import Prelude
+
 n :: Int
 n = 3

@@ -4,6 +4,11 @@
 
 module T11342f where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Char (Char)
+import Data.String (String)
+import Prelude (type (~))
+
 import Data.Proxy
 import GHC.TypeLits
 

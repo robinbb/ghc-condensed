@@ -5,6 +5,9 @@
 --
 module ElecField (elecField) where
 
+import Data.List ((++))
+import Prelude (Num((+), (-)))
+
 import	PicType
 import	Consts
 import Data.Array

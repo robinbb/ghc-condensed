@@ -3,6 +3,13 @@
 
 module T13035 where
 
+import Data.Maybe (Maybe)
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO)
+import Prelude (type (~))
+
 import Data.Kind
 
 newtype MyAttr a b = MyAttr { _unMyAttr :: MyFun (a b) }

@@ -3,6 +3,8 @@
 {-# LANGUAGE GADTs #-}
 module T14763 where
 
+import Prelude (undefined)
+
 import Data.Kind (Type)
 
 data Value a = Value a

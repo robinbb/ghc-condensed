@@ -1,3 +1,11 @@
+import Data.List (null, (++))
+import Data.Bool (Bool(True), not)
+import Data.Function (($))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Text.Read (Read, read)
+import Text.Show (Show(show))
+import System.IO (putStrLn)
 import System.Process
 import System.Posix.Signals
 import Control.Monad(when)

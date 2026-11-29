@@ -1,5 +1,12 @@
 module T21391a (readYamlFile) where
 
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad((>>=)))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.String (String)
+import System.IO (IO)
+import Prelude (type (~))
+
 import Control.Monad (liftM)
 import Control.Monad.Trans.Writer.Strict (tell, WriterT(..))
 

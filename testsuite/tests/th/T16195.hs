@@ -1,6 +1,9 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T16195 where
 
+import Control.Monad (Monad(return))
+import System.IO (IO, putStrLn)
+
 import T16195A
 
 main2 :: IO ()

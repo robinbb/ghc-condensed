@@ -2,6 +2,10 @@
 
 module Tc170_Aux where
 
+import Control.Monad (Monad(return))
+import System.IO (IO)
+import Prelude (undefined)
+
 class ReadMode mode
 
 data Attr m w a = Attr (w -> IO a) (w -> a -> IO ())  

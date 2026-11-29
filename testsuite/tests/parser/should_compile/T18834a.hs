@@ -1,5 +1,8 @@
 module T18834a where
 
+import Data.Function (($))
+import Prelude (even)
+
 (%) = ($)
 ($$) = ($)
 

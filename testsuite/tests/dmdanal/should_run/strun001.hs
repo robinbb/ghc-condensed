@@ -3,6 +3,9 @@
 
 module Main where
 
+import Data.Bool (Bool(False, True))
+import System.IO (print)
+
 -- Strictness: SS(AL) -> T
 f True p@(x,y) = (p,y)
 f False p@(x,y) = f y p

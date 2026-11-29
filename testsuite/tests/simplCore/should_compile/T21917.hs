@@ -7,6 +7,12 @@
 
 module T21917 where
 
+import Control.Monad (Monad)
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Integral, Num((+)))
+
 {-# INLINABLE foo #-}
 foo :: (Monad m, Integral a) => a -> a -> a -> IO (a,a,a,a,a, m a)
 foo x y z = do

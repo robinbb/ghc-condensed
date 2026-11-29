@@ -4,6 +4,8 @@
 
 module T7090 where
 
+import Prelude (undefined)
+
 import GHC.Exts
 
 data Dict c where

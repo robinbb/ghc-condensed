@@ -1,2 +1,3 @@
 signature P where
+import Prelude
 p :: Int

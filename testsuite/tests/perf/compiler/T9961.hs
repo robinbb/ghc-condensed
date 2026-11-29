@@ -1,6 +1,8 @@
 
 module Lexer (alex_table) where
 
+import Data.Int (Int)
+
 import Data.Array
 
 alex_table :: Array Int Int

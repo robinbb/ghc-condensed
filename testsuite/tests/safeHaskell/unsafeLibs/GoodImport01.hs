@@ -3,6 +3,12 @@
 -- | Import SYB stuff that should be safe
 module Main where
 
+import Data.List ((++))
+import Data.Function (($))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+
 import Data.Typeable
 import Data.Dynamic
 import Data.Data

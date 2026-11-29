@@ -9,6 +9,11 @@ module Documentation.Haddock.Doc
   , metaConcat
   ) where
 
+import Data.List (foldr, (++))
+import Data.Maybe (Maybe(Nothing))
+import Data.Bool ((&&), (||))
+import Data.Eq (Eq((==)))
+
 import Control.Applicative ((<|>))
 import Data.Char (isSpace)
 import qualified Data.Text as T

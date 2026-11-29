@@ -1,6 +1,13 @@
 {-# LANGUAGE GADTs, TypeFamilies #-}
 module T5303( showContextSeries ) where
 
+import Data.Tuple (snd)
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import System.IO (IO)
+import Prelude (undefined, type (~))
+
 import Control.Monad.State.Strict( StateT )  
 import Control.Monad.Trans ( lift )
 import Data.Kind (Type)

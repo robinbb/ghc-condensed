@@ -1,5 +1,10 @@
 -- !!! simple overloading example
 
+import Data.Bool (Bool(False, True))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import System.IO (print)
 class Foo a where
     foo :: a -> a -> Bool
 

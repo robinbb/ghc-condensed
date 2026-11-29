@@ -3,6 +3,11 @@
 
 module T13233_orig where
 
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad((>>=)))
+import Control.Applicative (Applicative(pure, (<*>)))
+
 import Control.Monad ( ap, liftM )
 
 newtype FCode a = FCode (StgToCmmConfig -> CgState -> (# a, CgState #))

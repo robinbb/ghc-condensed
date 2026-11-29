@@ -1,6 +1,9 @@
 {-# LANGUAGE FunctionalDependencies #-}
 module Foo where
 
+import Data.Char (Char)
+import Data.Int (Int)
+
 class C a b c | b -> c where
   op :: a -> b -> c
 

@@ -3,6 +3,9 @@
 
 module HasFieldFail02 where
 
+import Data.Bool (Bool(True))
+import Data.Function (id)
+
 import GHC.Records (HasField(..))
 
 data T = MkT { foo :: forall a . a -> a }

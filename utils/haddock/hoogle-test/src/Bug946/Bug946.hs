@@ -5,6 +5,8 @@ module Bug946 (
   pattern TwoPointFive,
 ) where
 
+import Prelude
+
 -- | A wrapper around 'Int'
 data AnInt = AnInt Int -- ^ some 'Int'
 

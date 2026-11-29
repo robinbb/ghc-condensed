@@ -1,14 +1,18 @@
 unit p where
     signature H where
+        import Prelude
         data T = T Int
     module A where
+        import Prelude
         import H
         f :: T -> Int
         f (T x) = x
 unit qimpl where
     module T where
+        import Prelude
         data T = T Bool
     module H(T(..)) where
+        import Prelude
         import T
 unit q where
     dependency p[H=qimpl:H]

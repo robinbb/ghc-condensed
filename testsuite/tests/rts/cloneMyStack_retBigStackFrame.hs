@@ -5,6 +5,13 @@
 
 module Main where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (Num((+)))
+
 import Control.Concurrent
 import Data.IORef
 import GHC.IO.Unsafe

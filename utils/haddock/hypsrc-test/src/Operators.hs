@@ -1,6 +1,8 @@
 {-# LANGUAGE Haskell2010 #-}
 module Operators where
 
+import Prelude
+
 (+++) :: [a] -> [a] -> [a]
 a +++ b = a ++ b ++ a
 

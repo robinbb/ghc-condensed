@@ -9,6 +9,13 @@
 >		foldBSPT)
 
 > where
+> import Data.List (map, sum, (++))
+> import Data.Bool (otherwise, (&&))
+> import Data.Function ((.))
+> import Data.Eq (Eq((/=), (==)))
+> import Data.Int (Int)
+> import Text.Show (Show)
+> import Prelude (Num((+)))
 > import EuclidGMS (	Location(..),Partition,Region,
 >			 mkPart,getPart,newRegion,location,renderBorder,
 >			 bisect,toBack,findVertices,flip_YORK,

@@ -1,5 +1,13 @@
 module Main where
 
+import Data.List ((++))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import Text.Read (read)
+import Text.Show (Show(show))
+import Prelude (Double, Float, realToFrac)
+
 import Numeric
 import System.IO
 

@@ -1,6 +1,9 @@
 
 -- Test for trac #1042
 
+import Data.Bounded (Bounded(minBound))
+import System.IO (IO, print)
+import Prelude (Integral(div))
 import Control.Exception
 import Data.Int
 

@@ -1,4 +1,5 @@
 signature B where
+import Prelude
 import A
 y :: T
 z :: Bool

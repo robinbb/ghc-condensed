@@ -4,6 +4,8 @@
 -- example taken from the GHC documentation
 module QuasiQuote where
 
+import Prelude (Integer)
+
 import QuasiExpr
 
 val :: Integer

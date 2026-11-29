@@ -7,6 +7,24 @@
 
 module Main where
 
+import Data.List (all, and, concat, concatMap, drop, elem, filter, foldr,
+                  head, init, length, map, notElem, replicate, tail, take,
+                  takeWhile, unlines, unwords, zip, zipWith, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False), not, otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Data.Functor (Functor((<$)), (<$>))
+import Control.Monad (Monad((>>=)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import Data.Word (Word)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, getContents, putStr)
+import Prelude (Num((-)), error, seq)
+
 import Parser
 import Syntax
 
@@ -308,9 +326,9 @@ gen_wrappers :: Info -> String
 gen_wrappers (Info _ entries)
    =    "-- | Users should not import this module.  It is GHC internal only.\n"
      ++ "-- Use \"GHC.Exts\" instead.\n"
-     ++ "{-# LANGUAGE MagicHash, NoImplicitPrelude, UnboxedTuples #-}\n"
-        -- Dependencies on Prelude must be explicit in libraries/base, but we
-        -- don't need the Prelude here so we add NoImplicitPrelude.
+     ++ "{-# LANGUAGE MagicHash, UnboxedTuples #-}\n"
+        -- The Prelude is never imported implicitly, and this module needs
+        -- nothing from it.
      ++ "{-# OPTIONS_GHC -Wno-deprecations -O0 -fno-do-eta-reduction #-}\n"
         -- Very important OPTIONS_GHC!  See Note [OPTIONS_GHC in GHC.PrimopWrappers]
      ++ "module GHC.Internal.PrimopWrappers where\n"

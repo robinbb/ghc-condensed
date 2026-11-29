@@ -3,6 +3,13 @@
 -- The second version (count2) took ages with GHC 6.12
 -- because the typeOf function was not properly memoised
 
+import Data.List (map)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import System.IO (print, putStr, putStrLn)
+import Prelude (Fractional((/)), Num((+), (-)), RealFrac(round),
+                fromIntegral, undefined)
 import Data.Typeable
 import System.CPUTime
 

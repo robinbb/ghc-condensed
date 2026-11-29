@@ -1,2 +1,2 @@
-$sfoo :: (?b::Bool) => String -> [Char]
+$sfoo :: (?b::Bool) => String -> [GHC.Internal.Types.Char]
 $sfoo

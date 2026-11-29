@@ -1,6 +1,8 @@
 {-# LANGUAGE CPP #-}
 module Bar (foo, bar) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Foo (foo)
 
 #if MIN_VERSION_pkg_a(0,1,0)

@@ -9,6 +9,11 @@
 
 module T3100 where
 
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+
 import Language.Haskell.TH
 
 flop :: Ord Int => Int -> Int

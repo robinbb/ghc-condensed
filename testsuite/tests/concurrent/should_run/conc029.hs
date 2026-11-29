@@ -1,6 +1,9 @@
 {-# LANGUAGE CPP #-}
 module Main where
 
+import Data.List (sum)
+import System.IO (print)
+
 import Control.Exception
 import Control.Concurrent
 

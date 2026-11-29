@@ -4,6 +4,9 @@
 {-# LANGUAGE TypeOperators #-}
 module T15305 where
 
+import Data.Int (Int)
+import Prelude (type (~))
+
 import Data.Void
 
 -- Example 1

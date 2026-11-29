@@ -1,5 +1,8 @@
 > module Type_defs where
 
+> import Data.Eq (Eq)
+> import Data.String (String)
+> import Text.Show (Show)
 > import Core_datatype
 
 > import Kernel

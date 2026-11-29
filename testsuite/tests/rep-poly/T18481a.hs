@@ -2,6 +2,9 @@
 
 module T18481a where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 import Data.Kind
 import GHC.Types( Levity(..), RuntimeRep(..), TYPE )
 

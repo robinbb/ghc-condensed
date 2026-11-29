@@ -2,6 +2,8 @@
 
 module T19094 where
 
+import Data.Bool (Bool(False, True))
+
 import Data.Type.Equality
 import Data.Kind
 

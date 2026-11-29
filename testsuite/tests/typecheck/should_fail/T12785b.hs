@@ -4,6 +4,9 @@
 
 module T12785b where
 
+import Data.Function (($), (.))
+import Prelude (type (~))
+
 import Data.Kind
 
 data Peano = Z | S Peano

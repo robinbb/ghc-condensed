@@ -3,6 +3,8 @@
 
 module DRFUnused (S(MkS), x, y) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Records
 
 data S = MkS { foo :: Int }

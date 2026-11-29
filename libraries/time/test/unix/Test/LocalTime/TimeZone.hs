@@ -2,6 +2,9 @@ module Test.LocalTime.TimeZone (
     testTimeZone,
 ) where
 
+import Data.Function (($))
+import Data.Eq (Eq((/=)))
+
 import Data.Time
 import System.Environment (setEnv)
 import Test.Tasty

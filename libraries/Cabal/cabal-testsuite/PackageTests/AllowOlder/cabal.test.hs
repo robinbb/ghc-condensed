@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude hiding (cabal)
 import qualified Test.Cabal.Prelude as P
 -- See #4332, dep solving output is not deterministic

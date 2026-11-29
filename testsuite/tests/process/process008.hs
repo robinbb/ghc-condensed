@@ -1,4 +1,5 @@
 {-# OPTIONS -cpp #-}
+import Control.Monad (Monad(return, (>>)))
 import System.IO
 import System.Cmd
 import System.Environment

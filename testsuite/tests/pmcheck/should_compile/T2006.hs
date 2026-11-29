@@ -3,6 +3,8 @@
 
 module T2006 where
 
+import Data.String (String)
+
 data Expr a vs where
     EPrim   :: String -> a -> Expr a vs
     EVar    :: Expr a (a,vs)

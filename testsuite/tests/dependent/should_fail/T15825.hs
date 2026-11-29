@@ -3,6 +3,8 @@
 
 module T15825 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind (Type)
 
 type C k = (forall (x::k). Type)

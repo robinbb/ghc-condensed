@@ -3,6 +3,11 @@
 
 module T12382 where
 
+import Data.Bool (Bool)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.Monoid (Monoid(mempty))
+
 import Data.Kind (Type)
 
 minimal1_noksig :: forall m. ( _ ) => Int -> Bool

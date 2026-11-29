@@ -1,6 +1,21 @@
 {-# LANGUAGE OverloadedStrings, GADTs, TypeAbstractions #-}
 module Main (main) where
 
+import Data.List (unlines, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad((>>)), mapM_)
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO, putStrLn)
+import Prelude (Num((*)), error)
+
 import qualified Data.Binary as Bin
 import qualified Data.ByteString as BS
 import qualified Data.ByteString.Lazy as BL

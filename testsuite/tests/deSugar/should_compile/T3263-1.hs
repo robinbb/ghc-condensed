@@ -2,6 +2,10 @@
 
 module T3263 where
 
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import System.IO (IO)
+
 nullM :: IO ()
 nullM = return ()
 

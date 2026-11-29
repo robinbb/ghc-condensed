@@ -1,4 +1,4 @@
-SimpleFail4.hs:11:3: error: [GHC-41522]
+SimpleFail4.hs:15:3: error: [GHC-41522]
     • Illegal argument ‘Type’ in:
         ‘type S2 @{Type} Int = ...’
         The arguments to ‘S2’ must all be distinct type variables.

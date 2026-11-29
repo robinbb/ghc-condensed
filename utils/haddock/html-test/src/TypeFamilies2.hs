@@ -9,6 +9,8 @@
 -- show up at all
 module TypeFamilies2 (W, Foo, Bar) where
 
+import Prelude
+
 -- | Exported type
 data W
 

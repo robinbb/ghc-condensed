@@ -1,5 +1,10 @@
 {-# LANGUAGE TypeFamilies, ConstraintKinds #-}
 
+import Data.List (concatMap, (++))
+import Data.Function (flip, ($))
+import Data.Ord (Ord)
+import System.IO (print)
+import Prelude (Num((+)))
 import qualified Data.Set as S
 import GHC.Exts ( Constraint )
 

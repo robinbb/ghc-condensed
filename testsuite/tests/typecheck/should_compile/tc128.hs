@@ -4,6 +4,8 @@
 
 module ShouldCompile where
 
+  import Prelude (Float)
+
   type PhraseFun = PMap -> Float
   type PMap      = () -> Player
   data Player    = MkT PhraseFun

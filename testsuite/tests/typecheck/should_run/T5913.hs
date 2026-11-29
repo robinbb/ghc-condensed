@@ -1,6 +1,10 @@
 {-# LANGUAGE UndecidableInstances #-}
 module Main where
 
+import Data.Function (id)
+import Text.Show (Show)
+import System.IO (print)
+
 class         L0 a where l0 :: a -> a
 class L0 a => L1 a where l1 :: a -> a
 class L1 a => L2 a where l2 :: a -> a

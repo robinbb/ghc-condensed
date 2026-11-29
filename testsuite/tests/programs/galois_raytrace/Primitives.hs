@@ -5,6 +5,10 @@
 
 module Primitives where
 
+import Data.Int (Int)
+import Prelude (Double, Floating(acos, asin, pi), Fractional((/)),
+                Num((*), (+)))
+
 rad2deg :: Double -> Double
 rad2deg r = r * 180 / pi
 

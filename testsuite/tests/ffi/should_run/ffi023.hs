@@ -2,6 +2,12 @@
 
 module Main where
 
+import Data.Function (($))
+import Data.Int (Int)
+import Text.Read (read)
+import System.IO (IO)
+import Prelude (Num((+)))
+
 import System.Environment
 import Control.Concurrent
 import Control.Monad

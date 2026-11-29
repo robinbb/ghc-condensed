@@ -2,6 +2,8 @@
 
 module T9554 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Proxy
 
 type family F a where

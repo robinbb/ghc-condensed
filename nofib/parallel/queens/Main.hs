@@ -1,3 +1,12 @@
+import Data.List (concat, iterate, length, map, (!!))
+import Data.Bool (Bool(True), otherwise, (&&))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import Text.Read (read)
+import System.IO (print)
+import Prelude (Num((+), (-)))
 import Control.Parallel
 import Control.Parallel.Strategies
 import System.Environment

@@ -7,6 +7,9 @@
 
 module ShouldCompile where
 
+import Data.Function (id)
+import Prelude (undefined)
+
 x () = ?wibble
 
 y () = x ()

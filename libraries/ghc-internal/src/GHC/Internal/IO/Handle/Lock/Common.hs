@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | Things common to all file locking implementations.
 module GHC.Internal.IO.Handle.Lock.Common

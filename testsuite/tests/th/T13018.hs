@@ -3,6 +3,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T13018 where
 
+import Data.Eq (Eq)
+
 data T a where
   MkT :: Eq b => b -> T a
 

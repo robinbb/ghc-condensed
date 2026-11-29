@@ -2,6 +2,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T11416 where
 
+import Data.Functor (Functor)
+
 import Data.Kind
 
 type ConstantT a b = a

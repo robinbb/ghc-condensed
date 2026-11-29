@@ -2,6 +2,9 @@
 
 module T7010 where
 
+import System.IO (IO)
+import Prelude (Float, undefined)
+
 import Data.Kind (Type)
 
 type Vector = Serial Float

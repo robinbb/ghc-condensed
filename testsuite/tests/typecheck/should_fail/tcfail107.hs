@@ -6,6 +6,8 @@
 -- c.f should_compile/tc155.hs
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 type Thing m = m ()
 
 type Const a b = a

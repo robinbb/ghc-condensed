@@ -2,6 +2,9 @@
 
 module SAKS_028 where
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+
 import System.IO
 import Data.Kind
 import Language.Haskell.TH hiding (Type)

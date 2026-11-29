@@ -4,6 +4,8 @@
 
 module ShouldCompile where
 
+import Prelude (undefined)
+
 type All u = forall x. x->u
 type All' u = u -> All u
 

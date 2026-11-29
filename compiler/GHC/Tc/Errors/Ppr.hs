@@ -1854,9 +1854,6 @@ instance Diagnostic TcRnMessage where
         suggestion
           = text "Add a" <+> quotes (text "HasCallStack") <+>
             text "constraint to the enclosing definition to extend the call stack."
-    TcRnImplicitImportOfPrelude
-      -> mkSimpleDecorated $
-         text "Module" <+> quotes (text "Prelude") <+> text "implicitly imported."
     TcRnMissingMain explicit_export_list main_mod main_occ
       -> mkSimpleDecorated $
          text "The" <+> ppMainFn main_occ
@@ -2532,8 +2529,6 @@ instance Diagnostic TcRnMessage where
       -> WarningWithFlag Opt_WarnDefaultedExceptionContext
     TcRnDefaultedCallStack{}
       -> WarningWithFlag Opt_WarnDefaultedCallStack
-    TcRnImplicitImportOfPrelude {}
-      -> WarningWithFlag Opt_WarnImplicitPrelude
     TcRnMissingMain {}
       -> ErrorWithoutFlag
     TcRnGhciUnliftedBind {}
@@ -3199,8 +3194,6 @@ instance Diagnostic TcRnMessage where
     TcRnDefaultedExceptionContext _
       -> noHints
     TcRnDefaultedCallStack{}
-      -> noHints
-    TcRnImplicitImportOfPrelude {}
       -> noHints
     TcRnMissingMain {}
       -> noHints

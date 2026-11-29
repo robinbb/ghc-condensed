@@ -12,6 +12,8 @@ module Distribution.Compat.Newtype
   , unpack'
   ) where
 
+import Data.Function (id, (.))
+
 import Data.Coerce (Coercible, coerce)
 import Data.Functor.Identity (Identity (..))
 import Data.Monoid (Endo (..), Product (..), Sum (..))

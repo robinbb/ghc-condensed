@@ -1,3 +1,8 @@
+import Data.List (concatMap, foldr1, head, (!!))
+import Data.Function (($))
+import Control.Monad (Monad((>>)))
+import System.IO (print)
+import Prelude (undefined)
 foo :: (() -> () -> [()] -> [()]) -> () -> [()] -> [()]
 foo k =
   \_ xs -> concatMap ($ [head xs]) [bar]

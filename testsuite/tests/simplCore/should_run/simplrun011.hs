@@ -1,5 +1,8 @@
 module Main where
 
+import Control.Monad (Monad((>>)))
+import System.IO (IO, putStr, putStrLn)
+
 import GHC.Exts
 
 -- This checks that rules look through unfoldings when matching

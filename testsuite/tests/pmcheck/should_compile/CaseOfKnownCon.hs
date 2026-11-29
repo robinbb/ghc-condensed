@@ -2,6 +2,8 @@
 -- with a redundant match on the second clause.
 module Lib where
 
+import Data.Bool (Bool(False, True))
+
 f :: ()
 f = case (True, False) of
   (True, False) -> ()

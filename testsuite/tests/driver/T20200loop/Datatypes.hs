@@ -1,5 +1,8 @@
 module Datatypes where
 
+import Control.Monad (Monad(return))
+import System.IO (IO)
+
 import Base
 import Pretty
 

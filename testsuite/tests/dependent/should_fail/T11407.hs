@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T11407 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind
 
 type Const a b = a

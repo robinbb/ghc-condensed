@@ -4,6 +4,8 @@
 
 module T7875 where
 
+import Prelude (undefined)
+
 import Data.Kind (Type)
 
 class Het a b | a -> b where

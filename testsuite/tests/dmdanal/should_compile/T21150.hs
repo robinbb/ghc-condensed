@@ -6,6 +6,13 @@
 -- to preserve lambda groups.
 module T21150 where
 
+import Data.List (sum)
+import Data.Maybe (Maybe(Just))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative((<*>)))
+import Prelude (Num((+)))
+
 import GHC.Exts
 
 f :: Int -> Int -> Int -> Maybe Int

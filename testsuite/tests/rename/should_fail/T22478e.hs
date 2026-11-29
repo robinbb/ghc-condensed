@@ -1,6 +1,8 @@
 {-# LANGUAGE NoTypeApplications #-}
 module T where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data Proxy a = P
 
 f (P @[a,b])    = ()

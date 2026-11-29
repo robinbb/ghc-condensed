@@ -1,5 +1,7 @@
 module OpaqueNoSpecConstr where
 
+import Data.Int (Int)
+
 import GHC.Exts ( SpecConstrAnnotation(..) )
 
 data SPEC = SPEC | SPEC2

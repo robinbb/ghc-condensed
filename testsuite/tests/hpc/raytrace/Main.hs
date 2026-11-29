@@ -7,6 +7,8 @@
 
 module Main where
 
+import System.IO (readFile)
+
 import Parse
 import Eval
 

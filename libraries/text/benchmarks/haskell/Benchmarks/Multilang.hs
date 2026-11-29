@@ -2,6 +2,11 @@
 
 module Benchmarks.Multilang (benchmark) where
 
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((==)))
+import System.IO (IO)
+
 import qualified Data.ByteString as B
 import qualified Data.Text as Text
 import Data.Text.Encoding (decodeUtf8)

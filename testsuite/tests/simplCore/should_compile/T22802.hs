@@ -1,6 +1,8 @@
 {-# OPTIONS_GHC -O1 #-}
 module T22802 where
 
+import Data.Function (const, (.))
+
 class C a where
   f :: a -> a -> a
   g :: a -> a -> a

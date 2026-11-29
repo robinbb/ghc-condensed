@@ -2,6 +2,7 @@
 {-# LANGUAGE UnboxedTuples #-}
 -- tests for vector FMA instructions
 
+import System.IO (IO, print)
 import GHC.Exts
 import GHC.Prim
 

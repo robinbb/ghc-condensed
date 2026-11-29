@@ -3,6 +3,9 @@
 
 module T13587A where
 
+import Data.String (String)
+import Prelude (Double)
+
 import Language.Haskell.TH
 import Language.Haskell.TH.Syntax
 

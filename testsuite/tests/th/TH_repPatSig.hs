@@ -2,6 +2,13 @@
 module Main
 where
 
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either)
+import Data.Char (Char)
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import System.IO (IO)
+
 import TH_repPatSig_asserts
 
 assertFoo [d| foo :: Int -> Int

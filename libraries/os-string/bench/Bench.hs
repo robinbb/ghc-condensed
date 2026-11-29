@@ -1,5 +1,7 @@
 module Main (main) where
 
+import System.IO (IO)
+
 import           Test.Tasty.Bench
 import qualified BenchOsString
 import qualified BenchPosixString

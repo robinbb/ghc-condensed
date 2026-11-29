@@ -6,6 +6,14 @@
 
 module Q where
 
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.String (String)
+import System.IO (IO)
+import Prelude (undefined)
+
 import Data.Kind (Type)
 import Control.Monad (foldM, liftM, ap)
 

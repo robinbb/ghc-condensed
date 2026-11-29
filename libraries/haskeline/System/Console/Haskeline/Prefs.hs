@@ -9,6 +9,21 @@ module System.Console.Haskeline.Prefs(
                         lookupKeyBinding
                         ) where
 
+import Data.List (break, drop, dropWhile, lines, lookup, map, reverse,
+                  words)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(True))
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return), mapM)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read, reads)
+import Text.Show (Show)
+import System.IO (FilePath, IO, readFile)
+import Prelude (($!))
+
 import Control.Monad.Catch (handle)
 import Control.Exception (IOException)
 import Data.Char(isSpace,toLower)

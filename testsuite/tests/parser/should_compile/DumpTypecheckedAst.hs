@@ -2,6 +2,7 @@
              , TypeApplications #-}
 
 module DumpTypecheckedAst where
+import System.IO (putStrLn)
 import Data.Kind
 
 data Peano = Zero | Succ Peano

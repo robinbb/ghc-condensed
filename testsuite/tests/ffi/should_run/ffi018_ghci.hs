@@ -1,4 +1,6 @@
 
+import Data.Eq (Eq((==)))
+import System.IO (IO, print)
 import Data.Int
 
 main :: IO ()

@@ -1,8 +1,7 @@
-
-TcMultiWayIfFail.hs:6:24: error: [GHC-83865]
-    • Couldn't match type ‘[Char]’ with ‘Int’
+TcMultiWayIfFail.hs:9:24: error: [GHC-83865]
+    • Couldn't match type ‘[GHC.Internal.Types.Char]’ with ‘Int’
       Expected: Int
-        Actual: String
+        Actual: GHC.Internal.Base.String
     • In the expression: "2"
       In the expression:
         if | True -> 1 :: Int
@@ -14,7 +13,7 @@ TcMultiWayIfFail.hs:6:24: error: [GHC-83865]
                  | False -> "2"
                  | otherwise -> [3 :: Int]
 
-TcMultiWayIfFail.hs:7:24: error: [GHC-83865]
+TcMultiWayIfFail.hs:10:24: error: [GHC-83865]
     • Couldn't match expected type ‘Int’ with actual type ‘[Int]’
     • In the expression: [3 :: Int]
       In the expression:
@@ -26,3 +25,4 @@ TcMultiWayIfFail.hs:7:24: error: [GHC-83865]
             = if | True -> 1 :: Int
                  | False -> "2"
                  | otherwise -> [3 :: Int]
+

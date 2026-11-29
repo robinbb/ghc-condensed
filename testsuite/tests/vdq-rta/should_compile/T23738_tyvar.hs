@@ -2,6 +2,8 @@
 
 module T23738_tyvar where
 
+import Prelude (type (~))
+
 import Data.Kind (Type)
 
 checkEq :: forall a b -> (a ~ b) => ()

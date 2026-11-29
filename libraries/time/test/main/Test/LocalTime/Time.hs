@@ -2,6 +2,15 @@ module Test.LocalTime.Time (
     testTime,
 ) where
 
+import Data.List (concat, concatMap, unlines, (++))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Bounded (Bounded(minBound))
+import Data.String (String)
+import Data.Ratio (Rational)
+import Text.Show (Show(show))
+import Prelude (Integer)
+
 import Data.Time
 import Data.Time.Calendar.OrdinalDate
 import Data.Time.Calendar.WeekDate

@@ -1,6 +1,8 @@
 {-# LANGUAGE PatternSynonyms #-}
 module RecompCompletePragmaC where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- Define a data type
 data MyType = IntValue Int | BoolValue Bool | StringValue String
 

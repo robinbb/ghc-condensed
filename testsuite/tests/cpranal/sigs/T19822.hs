@@ -3,6 +3,8 @@
 
 module T19822 where
 
+import Prelude (Num((+)))
+
 import GHC.Exts
 import Data.Char
 

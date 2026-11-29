@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module Small where
 
+import Data.Function (id)
+
 import Data.Kind (Type)
 
 class CoCCC k where

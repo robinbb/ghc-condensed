@@ -2,6 +2,8 @@
 {-# LANGUAGE TypeFamilies, TypeOperators #-}
 module T2 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.TypeLits
 
 type family IntRep a where

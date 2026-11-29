@@ -3,6 +3,12 @@
 
 module Main where
 
+import Data.List (map)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import System.IO (IO, print, putStrLn)
+import Prelude (Fractional(recip), Num(negate))
+
 import GHC.Exts
 
 data DoubleX32 = DoubleX32

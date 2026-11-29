@@ -38,6 +38,15 @@ module Data.Time.Calendar.Julian (
     diffJulianDurationRollOver,
 ) where
 
+import Data.List ((++))
+import Data.Maybe (Maybe)
+import Data.Function (($))
+import Data.Ord (Ord((<=), (>=)))
+import Data.Enum (Enum(pred, succ))
+import Data.String (String)
+import Prelude (Integer, Integral(div, mod, toInteger), Num((*), (+), (-)),
+                fromIntegral)
+
 import Data.Time.Calendar.CalendarDiffDays
 import Data.Time.Calendar.Days
 import Data.Time.Calendar.JulianYearDay

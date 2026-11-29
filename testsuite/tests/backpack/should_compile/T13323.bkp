@@ -1,14 +1,18 @@
 unit p where
     signature A where
+        import Prelude
         data A = A { foo :: Int }
         data B = B { foo :: Bool }
     module P where
+        import Prelude
         import A
 unit q where
     module A where
+        import Prelude
         data A = A { foo :: Int }
         data B = B { foo :: Bool }
 unit r where
     dependency p[A=q:A]
     module R where
+        import Prelude
         import P

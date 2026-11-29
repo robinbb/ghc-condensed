@@ -2,6 +2,14 @@
 
 module Main where
 
+import Data.List (length, lines, map, sum)
+import Data.Function (flip, ($), (.))
+import Data.Functor ((<$>))
+import Data.Int (Int)
+import Text.Read (read)
+import System.IO (IO, print, readFile)
+import Prelude (Num((+)))
+
 import System.Environment
 import Data.Bifunctor
 

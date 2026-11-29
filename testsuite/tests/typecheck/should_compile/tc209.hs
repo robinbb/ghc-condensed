@@ -4,6 +4,8 @@
 
 module ShouldFail where
 
+import Data.Int (Int)
+
 type T a = Int -> (# Int, Int #)
 
 -- Should be ok

@@ -1,4 +1,4 @@
-BadTelescope.hs:8:1: error: [GHC-87279]
+BadTelescope.hs:10:1: error: [GHC-87279]
     • The kind of ‘X’ is ill-scoped
         Inferred kind: X :: forall (a :: k) k (b :: k) ->
                             SameKind a b -> Type

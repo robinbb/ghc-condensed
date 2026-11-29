@@ -4,6 +4,14 @@
 
 module Main where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
+import Data.Ord (Ord((<)))
+import Text.Show (Show(show))
+import System.IO (IO, print, putStrLn)
+import Prelude (Num((+)), error)
+
 import Data.Function
 import GHC.Exts
 

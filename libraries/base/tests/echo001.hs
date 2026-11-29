@@ -1,5 +1,9 @@
 module Main(main) where
 
+import Data.List (map)
+import Data.Bool (Bool(False), not)
+import Control.Monad (Monad(return))
+
 import System.IO
 import Data.Char
 

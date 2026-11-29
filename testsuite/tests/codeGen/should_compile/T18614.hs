@@ -3,6 +3,8 @@
 
 module Main where
 
+import Control.Applicative (Applicative(pure))
+
 import GHC.Exts
 
 main = pure ()

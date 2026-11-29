@@ -7,6 +7,8 @@
 
 module T21323 where
 
+import Prelude (undefined)
+
 import Data.Kind
 import Data.Coerce
 import Data.Type.Coercion

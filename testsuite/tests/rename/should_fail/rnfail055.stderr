@@ -1,4 +1,4 @@
-RnFail055.hs-boot:7:1: error: [GHC-15843]
+RnFail055.hs-boot:12:1: error: [GHC-15843]
     • Type constructor ‘S1’ has conflicting definitions in the module
       and its hs-boot file.
       Main module: type S1 :: Type -> Type -> Type
@@ -8,7 +8,7 @@ RnFail055.hs-boot:7:1: error: [GHC-15843]
       The types have different kinds.
     • In the type synonym declaration for ‘S1’
 
-RnFail055.hs-boot:9:1: error: [GHC-15843]
+RnFail055.hs-boot:14:1: error: [GHC-15843]
     • Type constructor ‘S2’ has conflicting definitions in the module
       and its hs-boot file.
       Main module: type S2 :: forall {k}. k -> Type -> Type
@@ -18,7 +18,7 @@ RnFail055.hs-boot:9:1: error: [GHC-15843]
       The types have different kinds.
     • In the type synonym declaration for ‘S2’
 
-RnFail055.hs-boot:13:1: error: [GHC-15843]
+RnFail055.hs-boot:18:1: error: [GHC-15843]
     • Type constructor ‘T1’ has conflicting definitions in the module
       and its hs-boot file.
       Main module: type T1 :: Type -> Type -> Type
@@ -28,7 +28,7 @@ RnFail055.hs-boot:13:1: error: [GHC-15843]
       The constructors do not match: The types for ‘T1’ differ.
     • In the data type declaration for ‘T1’
 
-RnFail055.hs-boot:17:1: error: [GHC-15843]
+RnFail055.hs-boot:22:1: error: [GHC-15843]
     • Type constructor ‘T3’ has conflicting definitions in the module
       and its hs-boot file.
       Main module: type T3 :: Type
@@ -38,7 +38,7 @@ RnFail055.hs-boot:17:1: error: [GHC-15843]
       The constructors do not match: The names ‘T3’ and ‘T3'’ differ.
     • In the data type declaration for ‘T3’
 
-RnFail055.hs-boot:18:1: error: [GHC-15843]
+RnFail055.hs-boot:23:1: error: [GHC-15843]
     • Type constructor ‘T3'’ has conflicting definitions in the module
       and its hs-boot file.
       Main module: type T3' :: Type
@@ -48,7 +48,7 @@ RnFail055.hs-boot:18:1: error: [GHC-15843]
       The constructors do not match: The names ‘T3'’ and ‘T3’ differ.
     • In the data type declaration for ‘T3'’
 
-RnFail055.hs-boot:22:1: error: [GHC-15843]
+RnFail055.hs-boot:27:1: error: [GHC-15843]
     • Type constructor ‘T5’ has conflicting definitions in the module
       and its hs-boot file.
       Main module: type T5 :: Type -> Type
@@ -59,7 +59,7 @@ RnFail055.hs-boot:22:1: error: [GHC-15843]
         The record label lists for ‘T5’ differ.
     • In the data type declaration for ‘T5’
 
-RnFail055.hs-boot:24:1: error: [GHC-15843]
+RnFail055.hs-boot:29:1: error: [GHC-15843]
     • Type constructor ‘T6’ has conflicting definitions in the module
       and its hs-boot file.
       Main module: type T6 :: Type
@@ -70,7 +70,7 @@ RnFail055.hs-boot:24:1: error: [GHC-15843]
         The strictness annotations for ‘T6’ differ.
     • In the data type declaration for ‘T6’
 
-RnFail055.hs-boot:26:1: error: [GHC-15843]
+RnFail055.hs-boot:31:1: error: [GHC-15843]
     • Type constructor ‘T7’ has conflicting definitions in the module
       and its hs-boot file.
       Main module: type role T7 phantom
@@ -81,7 +81,7 @@ RnFail055.hs-boot:26:1: error: [GHC-15843]
       The types have different kinds.
     • In the data type declaration for ‘T7’
 
-RnFail055.hs-boot:28:1: error: [GHC-15843]
+RnFail055.hs-boot:33:1: error: [GHC-15843]
     • Class ‘C1’ has conflicting definitions in the module
       and its hs-boot file.
       Main module: type C1 :: forall {k} {k1}. k -> k1 -> Constraint
@@ -93,7 +93,7 @@ RnFail055.hs-boot:28:1: error: [GHC-15843]
       The types have different kinds.
     • In the class declaration for ‘C1’
 
-RnFail055.hs-boot:29:1: error: [GHC-15843]
+RnFail055.hs-boot:34:1: error: [GHC-15843]
     • Class ‘C2’ has conflicting definitions in the module
       and its hs-boot file.
       Main module: type C2 :: Type -> Type -> Constraint
@@ -110,7 +110,7 @@ RnFail055.hs-boot:29:1: error: [GHC-15843]
       The MINIMAL pragmas are not compatible.
     • In the class declaration for ‘C2’
 
-RnFail055.hs-boot:30:1: error: [GHC-15843]
+RnFail055.hs-boot:35:1: error: [GHC-15843]
     • Class ‘C3’ has conflicting definitions in the module
       and its hs-boot file.
       Main module: type C3 :: Type -> Constraint

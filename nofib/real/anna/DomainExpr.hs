@@ -5,6 +5,10 @@
 -- ==========================================================--
 
 module DomainExpr where
+import Data.List (map, (++))
+import Data.Bool (Bool(False, True), (||))
+import Data.Enum (Enum(fromEnum, toEnum))
+import Prelude (Num((+)))
 import BaseDefs
 import Utils
 import MyUtils

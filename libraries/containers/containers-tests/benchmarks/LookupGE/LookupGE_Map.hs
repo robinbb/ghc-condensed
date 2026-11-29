@@ -1,6 +1,10 @@
 {-# LANGUAGE BangPatterns, CPP #-}
 module LookupGE_Map where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))
+import Prelude (seq)
+
 import Data.Map.Internal
 
 lookupGE1 :: Ord k => k -> Map k a -> Maybe (k,a)

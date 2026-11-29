@@ -4,6 +4,8 @@
 
 module T22122 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import T22122_aux ( data_decls, record_upds )
 
 -- This test checks that we can handle record declarations and updates

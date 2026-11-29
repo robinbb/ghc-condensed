@@ -3,6 +3,9 @@
 {-# LANGUAGE StandaloneDeriving #-}
 module DerivingViaFail where
 
+import Data.Eq (Eq)
+import Text.Show (Show)
+
 import Control.Category
 import Data.Functor.Identity
 

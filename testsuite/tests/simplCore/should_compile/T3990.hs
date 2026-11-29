@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T3990 where
 
+import Prelude (Double)
+
 data family Complex a
 data instance Complex Double = CD {-# UNPACK #-} !Double
                                   {-# UNPACK #-} !Double

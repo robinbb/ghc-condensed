@@ -1,5 +1,7 @@
 module System.Console.Haskeline.Backend where
 
+import System.IO (IO)
+
 import System.Console.Haskeline.Term
 import System.Console.Haskeline.Monads
 import Control.Monad

@@ -2,6 +2,11 @@
 
 module Main where
 
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Num((+)))
+
 type T a = Int -> (# Int, Int #)
 
 {-# NOINLINE g #-}

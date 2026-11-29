@@ -16,6 +16,17 @@ Haskell version:
 
 module Main(main) where
 
+import Data.List ((++))
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (putStr)
+import Prelude (error)
+
 import Lisplikefns
 import Rewritefns
 import Rulebasetext

@@ -9,6 +9,12 @@
 
 module VBlldecomp(vblldecomp, vbllsolution, vbllsolution') where
 
+import Data.List (map, sum)
+import Data.Tuple (fst)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>=)))
+import Prelude (Float, Floating(sqrt), Fractional((/)), Num((*), (+), (-)))
+
 import Basics
 
 import Vector

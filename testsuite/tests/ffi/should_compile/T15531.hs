@@ -2,6 +2,8 @@
 
 module Foo where
 
+import System.IO (IO)
+
 import Foreign.Ptr
 import Foreign.C
 

@@ -1,5 +1,7 @@
 module Par01 where
 
+import Data.Int (Int)
+
 import GHC.Conc
 
 -- The smoking gun in -ddump-prep is:

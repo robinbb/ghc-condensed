@@ -5,6 +5,8 @@
 module Types where
 
 
+import Prelude
+
 data Quux = Bar | Baz
 
 newtype Foo = Foo ()

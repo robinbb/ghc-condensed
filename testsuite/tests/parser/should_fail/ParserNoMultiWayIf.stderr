@@ -1,5 +1,5 @@
 
-ParserNoMultiWayIf.hs:4:5: error: [GHC-28985]
+ParserNoMultiWayIf.hs:6:5: error: [GHC-28985]
     Illegal multi-way if-expression
     Suggested fix:
       Perhaps you intended to use the ‘MultiWayIf’ extension

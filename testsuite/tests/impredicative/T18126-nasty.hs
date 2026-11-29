@@ -4,6 +4,11 @@
 module Bug where
 
 
+import Data.Maybe (Maybe)
+import Data.Function (($))
+import Data.Int (Int)
+import Prelude (error, type (~))
+
 -- This nasty example fails with quick-look
 -- (which here is switched on by ($))
 -- because of a very subtle issue where we instantiate an

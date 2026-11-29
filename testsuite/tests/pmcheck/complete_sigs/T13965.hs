@@ -4,6 +4,10 @@
 {-# LANGUAGE ViewPatterns #-}
 module Bug (Boolean(F, TooGoodToBeTrue), catchAll) where
 
+import Data.Bool (Bool(True))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+
 data Boolean = F | T
   deriving Eq
 

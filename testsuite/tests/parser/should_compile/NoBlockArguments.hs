@@ -1,5 +1,8 @@
 module NoBlockArguments where
 
+import Data.Function (id)
+import Data.Int (Int)
+
 -- Make sure things parse normally
 f  :: a -> a
 f = id

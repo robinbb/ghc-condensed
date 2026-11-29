@@ -2,6 +2,9 @@
 
 module T8950 where
 
+import Data.Bool (Bool(True))
+import Data.Eq (Eq)
+
 import Data.Typeable
 
 data Foo = Bar

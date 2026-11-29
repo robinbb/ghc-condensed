@@ -1,5 +1,8 @@
 module Test.Calendar.EasterRef where
 
+import Data.List (unlines)
+import Data.String (String)
+
 testEasterRef :: String
 testEasterRef =
     unlines

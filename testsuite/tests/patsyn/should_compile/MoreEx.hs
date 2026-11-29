@@ -6,6 +6,8 @@
 
 module MoreEx where
 
+import Data.Int (Int)
+
 pattern ExCons :: a -> [a] -> [b]
 pattern ExCons x xs <- x : xs
 

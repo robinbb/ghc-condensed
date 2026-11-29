@@ -2,6 +2,8 @@
 
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- Erroneously allowed by GHC 6.2.x
 f x = case x of
          False -> do

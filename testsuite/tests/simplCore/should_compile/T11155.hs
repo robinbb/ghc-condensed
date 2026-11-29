@@ -1,6 +1,10 @@
 {-# OPTIONS_GHC -O -fno-full-laziness #-}
 module T11155 where
 
+import Data.Bool (Bool(False, True))
+import Data.Char (Char)
+import Prelude (error)
+
 foo :: Bool
 {-# NOINLINE foo #-}
 foo = error "rk"

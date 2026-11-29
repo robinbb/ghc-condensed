@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 
 -- cabal.dot-uv.project has "packages: .". That package is uv.cabal but "cabal

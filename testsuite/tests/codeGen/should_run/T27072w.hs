@@ -1,6 +1,8 @@
 {-# LANGUAGE StaticPointers #-}
 module T27072w where
 
+import Data.Int (Int)
+
 import GHC.StaticPtr
 
 f :: StaticPtr Int

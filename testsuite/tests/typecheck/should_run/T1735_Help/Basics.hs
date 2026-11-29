@@ -19,6 +19,18 @@ module T1735_Help.Basics (
 
 ) where
 
+import Data.List (concat, filter, head, length, zip, (!!))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Function (const, id, ($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read, reads)
+import Text.Show (Show(show))
+import Prelude (Double, Integer, Num((-)), error, undefined)
+
 import Data.Typeable
 import T1735_Help.Context
 

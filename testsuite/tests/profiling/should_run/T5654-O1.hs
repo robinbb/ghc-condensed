@@ -2,6 +2,9 @@
 -- runtime, where we lose the current cost-centre stack when
 -- evaluating a function.
 
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import Prelude (Num((+)), ($!))
 {-# NOINLINE f #-}
 f :: Int -> Int
 f = g   -- here we should remember the stack under which g was evaluated

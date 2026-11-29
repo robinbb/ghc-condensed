@@ -1,5 +1,13 @@
 module Eval (eval,getPrec) where
 
+import Data.List (map)
+import Data.Bool (Bool(False, True))
+import Data.String (String)
+import Text.Read (read)
+import Text.Show (Show(show))
+import Prelude (Floating(sqrt), Fractional((/)), Integer,
+                Num((*), (+), (-)))
+
 import BasicNumber
 import BasicNumberApprox
 import Ast

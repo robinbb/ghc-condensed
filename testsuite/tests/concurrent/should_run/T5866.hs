@@ -1,3 +1,5 @@
+import Data.Function (($))
+import System.IO (IO)
 import GHC.Conc
 import Control.Exception
 import System.IO.Unsafe

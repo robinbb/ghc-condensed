@@ -4,6 +4,11 @@
 
 module Main where
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import System.IO (IO, print, putStrLn)
+import Prelude (Num((*)))
+
 import Foreign
 
 -- Strangely enough, this works if newtype is used...

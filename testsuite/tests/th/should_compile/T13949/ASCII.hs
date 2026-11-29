@@ -2,6 +2,8 @@
 
 module ASCII () where
 
+import Data.Bool (Bool)
+
 import Tree
 import PatternGenerator
 

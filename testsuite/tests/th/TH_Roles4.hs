@@ -3,6 +3,10 @@
 
 module Roles4 where
 
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>)))
+import Text.Show (Show(show))
+
 import Language.Haskell.TH
 import System.IO
 

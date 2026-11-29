@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE Trustworthy #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -----------------------------------------------------------------------------
 -- |
@@ -12,9 +11,9 @@
 -- Stability   :  stable
 -- Portability :  portable
 --
--- The Prelude: a standard module. The Prelude is imported by default
--- into all Haskell modules unless either there is an explicit import
--- statement for it, or the NoImplicitPrelude extension is enabled.
+-- The Prelude: a standard module. This compiler never imports it
+-- implicitly: a module names what it uses from it in an import of its
+-- own.
 --
 -----------------------------------------------------------------------------
 

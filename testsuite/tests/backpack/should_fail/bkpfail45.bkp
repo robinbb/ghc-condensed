@@ -2,19 +2,23 @@
 {-# LANGUAGE RoleAnnotations #-}
 unit p where
     signature A where
+        import Prelude
         type role T nominal
         data T a = T
     module B where
+        import Prelude
         import Data.Coerce
         import A
         f :: Coercible (T a) (T b) => a -> b
         f x = x
 unit a where
     module A where
+        import Prelude
         data T a = T
 unit q where
     dependency p[A=a:A]
     module C where
+        import Prelude
         import B
         g :: a -> b
         g = f

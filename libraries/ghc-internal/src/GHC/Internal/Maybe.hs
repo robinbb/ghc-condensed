@@ -1,4 +1,4 @@
-{-# LANGUAGE NoImplicitPrelude, StandaloneDeriving, MagicHash #-}
+{-# LANGUAGE StandaloneDeriving, MagicHash #-}
 {-# OPTIONS_HADDOCK not-home #-}
 
 -- | Maybe type

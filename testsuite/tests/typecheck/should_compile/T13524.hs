@@ -3,6 +3,11 @@
 
 {-# OPTIONS_GHC -fno-warn-partial-type-signatures #-}
 
+import Data.Function (($))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO, putStrLn)
+import Prelude (undefined)
 type Empty a = ()
 
 foo :: expr a -> expr a -> expr (Empty a)

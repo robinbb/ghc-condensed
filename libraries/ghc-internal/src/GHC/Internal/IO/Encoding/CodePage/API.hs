@@ -1,5 +1,5 @@
 {-# LANGUAGE Trustworthy #-}
-{-# LANGUAGE CPP, NoImplicitPrelude,
+{-# LANGUAGE CPP,
              RecordWildCards,
              UnboxedTuples #-}
 {-# LANGUAGE MagicHash #-}

@@ -4,6 +4,10 @@
 
 module T13822 where
 
+import Data.Maybe (Maybe(Nothing))
+import Data.Bool (Bool(False))
+import Data.Int (Int)
+
 import Data.Kind
 
 data KIND = STAR | KIND :> KIND

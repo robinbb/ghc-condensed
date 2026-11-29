@@ -1,6 +1,10 @@
 {-# OPTIONS_GHC -fno-warn-missing-methods -fno-warn-deprecations #-}
 module C where
 
+ import Data.Eq (Eq)
+ import Text.Show (Show)
+ import Prelude (Double, Float, Num((+)), RealFloat)
+
  data Complex a = !a :+ !a
      deriving (Eq, Show)
 

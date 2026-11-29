@@ -2,6 +2,13 @@
 -- !!! Testing Typeable instances
 module Main(main) where
 
+import Data.Maybe (Maybe)
+import Data.Either (Either)
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Ord (Ordering)
+import Prelude (Double, Float, Integer, undefined)
+
 import Data.Dynamic
 import Data.Typeable (TyCon, TypeRep, typeOf)
 import Data.Array

@@ -16,6 +16,11 @@
 --------------------------------------------------
 module Parsers where
 
+import Data.List (concat, map, (++))
+import Data.Bool (Bool, otherwise)
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+
 infixl 6 `using`, `using2`
 infixr 7 `alt`
 infixr 8 `thn`, `xthn`, `thnx`

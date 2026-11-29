@@ -2,6 +2,12 @@
 
 module T18894 (f) where
 
+import Data.Tuple (fst)
+import Data.Bool (otherwise)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (Num((*), (+)), odd)
+
 expensive :: Int -> (Int, Int)
 expensive n = (n+1, n+2)
 {-# NOINLINE expensive #-}

@@ -3,6 +3,8 @@
 
 module T2448 where
 
+import Prelude (type (~))
+
 import Data.Kind (Type)
 
 -- Demonstrates a bug in propagating type equality constraints

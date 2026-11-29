@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 main = setupTest $ do
   -- No cabal test because per-component is broken with it

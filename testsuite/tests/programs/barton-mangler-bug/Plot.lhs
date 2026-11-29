@@ -12,6 +12,12 @@ anticipate using any modules (although this may change).
 Now we give the type of the function.  This consists of a file name, a
 list of values, and a function that goes from the appropriate types.
 
+> import Data.List ((++))
+> import Data.Bool (Bool, otherwise, (&&))
+> import Data.Ord (Ord((<), (>)))
+> import Data.String (String)
+> import Text.Show (Show(show))
+> import Prelude (Float, Fractional((/)), Num(abs, (+), (-)))
 > plot2d:: (Fractional a, Fractional b, Ord a, Ord b, Show a, Show b)
 >       => String -> [(a, b)] -> [a] -> (a -> b) -> String
 > plot2d fl expected inp f = plot2d' expected inp f  

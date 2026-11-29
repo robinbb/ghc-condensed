@@ -5,6 +5,8 @@
 {-# LANGUAGE UnboxedSums #-}
 module Bug where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind
 import Type.Reflection
 

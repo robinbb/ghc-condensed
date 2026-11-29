@@ -2,6 +2,8 @@
 
 module T12919 where
 
+import Prelude (type (~))
+
 import Data.Kind
 
 data N = Z

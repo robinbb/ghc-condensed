@@ -4,6 +4,8 @@
 
 module Foo where
 
+import Data.Eq (Eq((==)))
+
 data TValue t where
   TList :: [a] -> TValue [a]
 

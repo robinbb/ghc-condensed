@@ -2,6 +2,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T14125 where
 
+import System.IO (IO)
+
 import Foreign.C.String
 import Foreign.C.Types
 

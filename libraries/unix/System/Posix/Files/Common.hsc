@@ -151,6 +151,23 @@ module System.Posix.Files.Common (
 #endif
   ) where
 
+import Data.Maybe (Maybe(Just), maybe)
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<)))
+import Data.Enum (Enum)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Read (Read)
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Fractional(fromRational), Integral(toInteger),
+                Num((*), (+), (-)), Real(toRational),
+                RealFrac(properFraction, truncate), error, fromIntegral,
+                undefined, (^))
+
 import System.Posix.Types
 import System.IO.Unsafe
 import Data.Bits

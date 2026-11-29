@@ -1,4 +1,5 @@
 {-# LANGUAGE MagicHash #-}
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Char (toUpper)
 import GHC.Exts
 import GHC.Word

@@ -2,6 +2,11 @@
 
 module Main where
 
+import Data.Function ((.))
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Num((+)))
+
 class Flob k where
   twice :: k a a  -> k a a
 

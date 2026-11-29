@@ -3,6 +3,10 @@
 
 module T24064 where
 
+import Control.Applicative (Applicative(pure))
+import System.IO (IO)
+import Prelude (undefined, type (~))
+
 import Data.Kind (Type)
 
 class C1 b where

@@ -4,7 +4,7 @@ T12488g.hs:3:5: error: [GHC-11592]
     • In the export: C(data (+++), type (++-))
     Suggested fixes:
       • Remove the ‘type’ keyword
-      • Perhaps use ‘+++’ (Defined at T12488g.hs:8:3)
+      • Perhaps use ‘+++’ (Defined at T12488g.hs:10:3)
 
 T12488g.hs:3:5: error: [GHC-11592]
     • The class ‘C’ defines a child named ‘+++’,
@@ -12,5 +12,5 @@ T12488g.hs:3:5: error: [GHC-11592]
     • In the export: C(data (+++), type (++-))
     Suggested fixes:
       • Remove the ‘data’ keyword
-      • Perhaps use ‘++-’ (Defined at T12488g.hs:9:3)
+      • Perhaps use ‘++-’ (Defined at T12488g.hs:11:3)
 

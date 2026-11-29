@@ -3,6 +3,10 @@
     -- tests in this module, and we don't want them to interact.
     -- See #23925
 
+import Data.List (drop, dropWhile, sum)
+import Data.Function (($))
+import Data.Ord (Ord((<)))
+import System.IO (IO, print)
 import GHC.Exts
 import Data.Int
 

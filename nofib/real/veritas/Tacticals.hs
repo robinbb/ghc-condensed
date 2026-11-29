@@ -1,5 +1,10 @@
 module Tacticals where
 
+import Data.List (length)
+import Data.Bool (otherwise)
+import Data.Ord (Ord((>=)))
+import Prelude (Num((+), (-)))
+
 import Core_datatype
 import Kernel
 import Lookup

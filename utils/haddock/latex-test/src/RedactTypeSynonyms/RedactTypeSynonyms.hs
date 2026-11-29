@@ -8,6 +8,8 @@ module RedactTypeSynonyms (
   exportedFn,
 ) where
 
+import Prelude
+
 import Data.Kind (Type)
 
 -- We don't want to see a warning about this being undocumented, because it is

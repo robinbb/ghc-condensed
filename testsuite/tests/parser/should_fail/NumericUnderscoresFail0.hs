@@ -3,6 +3,7 @@
 -- See #14473
 -- This is a testcase for underscores in invalid positions.
 
+import System.IO (IO, print)
 main :: IO ()
 main = do
     print [

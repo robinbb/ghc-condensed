@@ -1,9 +1,9 @@
-Stopped in QSort.qsort, QSort.hs:5:16-51
+Stopped in QSort.qsort, QSort.hs:7:16-51
 _result :: [Int] = _
 a :: Int = 1
 left :: [Int] = _
 right :: [Int] = _
-Stopped in QSort.qsort, QSort.hs:5:17-26
+Stopped in QSort.qsort, QSort.hs:7:17-26
 _result :: [a] = _
 left :: [a] = _
 ()

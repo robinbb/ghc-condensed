@@ -4,6 +4,11 @@
 
 module Main where
 
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read, read)
+import System.IO (print)
+
 pattern Bi{a, b} = (a, b)
 
 foo = ("a","b")

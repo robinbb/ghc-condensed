@@ -9,6 +9,11 @@
 
 module Displacement ( uvw, getnuvw ) where
 
+import Data.List (concat, map)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (Float, Num((*), (+), (-)))
+
 import Basics
 import Vector
 import Matrix

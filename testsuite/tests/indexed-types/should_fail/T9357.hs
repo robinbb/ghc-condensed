@@ -1,6 +1,7 @@
 {-# LANGUAGE MagicHash, TypeFamilies #-}
 
 module T9357 where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import GHC.Exts
 
 type family F (a :: k1) :: k2

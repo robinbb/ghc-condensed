@@ -5,6 +5,13 @@
 
 module ShouldCompile where
 
+import Data.Function (id)
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad((>>=)))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Int (Int)
+import Prelude (undefined)
+
 import Control.Monad.State
 
 newtype L m r = L (StateT Int m r)

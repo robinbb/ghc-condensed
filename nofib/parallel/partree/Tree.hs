@@ -11,6 +11,15 @@ module Tree(Tree,
 	    depth, create_forest,
             force_tree, par_tree_map) where
 
+import Data.List (length, splitAt, (++))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max))
+import Data.Int (Int)
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Integral(div), Num((+)), error, gcd, seq)
+
 import Control.Parallel
 import Control.Parallel.Strategies
 

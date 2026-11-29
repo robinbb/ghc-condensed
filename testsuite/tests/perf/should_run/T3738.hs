@@ -1,6 +1,11 @@
 
 module Main where
 
+import Data.List (map, (!!))
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Num((+)))
+
 import T3738a
 
 {-# INLINE bar #-}

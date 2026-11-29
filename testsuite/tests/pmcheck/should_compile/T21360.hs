@@ -2,6 +2,12 @@
 
 module T21360 where
 
+import Data.Maybe (Maybe(Just))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import Text.Show (Show)
+
 data Foo = A {a :: Int} | B deriving Show
 
 sworble :: Foo -> Maybe Foo

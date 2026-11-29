@@ -8,6 +8,9 @@
 
 module Main where
 
+import Control.Monad (Monad(return))
+import System.IO (IO, print)
+
 import Control.Exception
 import GHC.Exts
 import GHC.IO (IO(..))

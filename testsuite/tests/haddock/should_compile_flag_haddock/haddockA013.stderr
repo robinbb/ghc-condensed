@@ -1,6 +1,7 @@
 
 ==================== Parser ====================
 module ShouldCompile where
+import Prelude ( undefined )
 <document comment>
 main = undefined
 <document comment>

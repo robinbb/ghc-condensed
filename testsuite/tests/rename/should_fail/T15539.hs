@@ -1,5 +1,10 @@
 module T15539 where
 
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+
 foo :: String
 foo = show a
   where a = baz

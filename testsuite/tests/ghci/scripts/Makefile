@@ -9,7 +9,7 @@ ghci024:
 	@echo "~~~~~~~~~~ Testing :set -a"
 	printf ":set -a\n" \
 	    | '$(TEST_HC)' $(TEST_HC_OPTS_INTERACTIVE) -XGHC2021\
-	    | grep -E "^([^ ]|  -fno-print-explicit-foralls|  -Wno-implicit-prelude)"
+	    | grep -E "^([^ ]|  -fno-print-explicit-foralls)"
 	@echo "~~~~~~~~~~ Testing :show languages"
 	printf ":show languages\n" \
 	    | '$(TEST_HC)' $(TEST_HC_OPTS_INTERACTIVE) -XGHC2021

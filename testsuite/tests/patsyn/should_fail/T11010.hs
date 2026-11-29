@@ -2,6 +2,10 @@
 
 module T11010 where
 
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Num((+)), type (~))
+
 data Expr a where
   Fun :: String -> (a -> b) -> (Expr a -> Expr b)
 

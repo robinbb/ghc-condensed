@@ -2,6 +2,9 @@
 
 module T9178 where
 
+import Text.Show (Show(show))
+import Prelude (undefined)
+
 import T9178DataType
 
 

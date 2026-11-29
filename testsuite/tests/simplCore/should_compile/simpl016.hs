@@ -4,6 +4,10 @@
 
 module ShouldCompile where
 
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (Num)
+
 {-# SPECIALIZE delta' :: Num b => Int -> Int -> b -> b -> b #-}
 delta' :: Eq a => a -> a -> b -> b -> b
 delta' x y e f = if (x==y) then f else e

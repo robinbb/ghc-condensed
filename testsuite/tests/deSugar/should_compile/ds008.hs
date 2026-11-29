@@ -4,6 +4,8 @@
 
 module ShouldCompile where
 
+import Data.Int (Int)
+
 f x = []
 
 g x = (f [],[],[],[])

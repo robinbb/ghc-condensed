@@ -5,6 +5,10 @@
 -- Check some newtypes, in combination with GADTs and TypeFamilies
 module EmptyCase002 where
 
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Int (Int)
+
 import Data.Kind (Type)
 
 newtype T = MkT H

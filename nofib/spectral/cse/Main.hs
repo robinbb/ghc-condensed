@@ -15,6 +15,20 @@
 
 module Main (main) where
 
+import Data.List (concat, dropWhile, elem, foldr, foldr1, head, map, null,
+                  repeat, scanl, scanr, take, unlines, zipWith, (++))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Char (Char)
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (read)
+import Text.Show (Show(show, showsPrec), showChar, shows)
+import Prelude (Integral(mod), Num((+)), seq)
+
 import StateMonad
 import Control.Monad (forM_)
 import System.Environment (getArgs)

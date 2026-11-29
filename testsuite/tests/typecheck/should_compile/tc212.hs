@@ -3,6 +3,9 @@
 
 module ShouldCompile where
 
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 -- A specialise pragma with no type signature
 -- fac :: Num a => a -> a
 fac n = fac (n + 1)

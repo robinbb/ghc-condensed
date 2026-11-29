@@ -2,6 +2,15 @@
 
 module Main ( main ) where
 
+import Data.List (dropWhile, length, map, reverse, takeWhile, (++))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(min))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (putStr)
+import Prelude (Num((*), (-)), fromIntegral, (^))
+
 import Data.Bits
 import GHC.Exts
 import GHC.Word

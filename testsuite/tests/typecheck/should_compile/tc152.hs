@@ -7,6 +7,8 @@
 
 module ShouldCompile where
 
+  import Prelude  -- prelude-imports: no dump; list the names by hand
+
 --  Context reduction can introduce opportunities for context improvement,
 --  so add an additional `improve' step afterwards.  The bug is demonstrated by
 --  the following code:

@@ -4,6 +4,15 @@
 
 > where
 
+> import Data.Bool (otherwise)
+> import Data.Eq (Eq((==)))
+> import Data.Ord (Ord((<=)))
+> import Data.Enum (Enum(enumFrom, enumFromThen, enumFromThenTo, enumFromTo))
+> import Data.Int (Int)
+> import Text.Show (Show)
+> import Prelude (Fractional(fromRational, (/)), Integral(div, toInteger),
+>                 Num(abs, fromInteger, negate, signum, (*), (+)),
+>                 Real(toRational), error, gcd)
 > import Data.Ratio
 > infix 7 :%%
 

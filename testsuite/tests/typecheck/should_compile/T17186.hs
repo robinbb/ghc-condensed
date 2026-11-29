@@ -3,6 +3,8 @@
 
 module T17186 where
 
+import Prelude (undefined)
+
 -- This test is significantly abbreviated from what was posted; see
 -- #16512 for more context.
 

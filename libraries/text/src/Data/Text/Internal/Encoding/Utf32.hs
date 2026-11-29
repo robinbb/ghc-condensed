@@ -19,6 +19,9 @@ module Data.Text.Internal.Encoding.Utf32
       validate
     ) where
 
+import Data.Bool (Bool, (&&), (||))
+import Data.Ord (Ord((<), (<=), (>)))
+
 import Data.Word (Word32)
 
 validate    :: Word32 -> Bool

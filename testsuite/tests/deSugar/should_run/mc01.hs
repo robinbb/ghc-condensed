@@ -4,6 +4,12 @@
 
 module Main where
 
+import Data.List (map, replicate, sum, take, (++))
+import Data.Function (const)
+import Control.Monad (Monad((>>)))
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+
 import GHC.Exts(sortWith, the, groupWith)
 
 employees = [ ("Simon", "MS", 80)

@@ -1,3 +1,16 @@
+import Data.Either (Either(Left))
+import Data.Bool (Bool, otherwise, (||))
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor, (<$>))
+import Control.Monad (mapM_)
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq((==)))
+import Data.Enum (Enum(succ))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO, print)
+import Prelude (Num((+), (-)))
 import Data.List
 import Data.Maybe
 import Trace.Hpc.Mix

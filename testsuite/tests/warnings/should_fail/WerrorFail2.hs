@@ -4,6 +4,10 @@
 
 module Werror03 where
 
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (print)
+
 data Rec = Rec
   { f1 :: Int
   , f2 :: Int

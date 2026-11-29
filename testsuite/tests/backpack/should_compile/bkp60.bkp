@@ -4,6 +4,7 @@
 {-# LANGUAGE TypeApplications #-}
 unit common where
   module Class where
+    import Prelude
     class Show (T x) => C x where
       type T x
       type T x = ()
@@ -11,16 +12,19 @@ unit common where
 unit consumer-impl where
   dependency common
   module {-# SOURCE #-} Impl where
+    import Prelude
     import Class
     data I = I Int
     instance C I where
       --type T I = ()
   module Downstream where
+    import Prelude
     import Class
     import {-# SOURCE #-} Impl
     asdf :: C I => String
     asdf = show $ def @I
   module Impl where
+    import Prelude
     import Class
     data I = I Int
     instance C I where
@@ -29,6 +33,7 @@ unit consumer-impl where
 unit tie where
   dependency consumer-impl
   module Tie where
+    import Prelude
     import Downstream
     import Impl
     main = print asdf

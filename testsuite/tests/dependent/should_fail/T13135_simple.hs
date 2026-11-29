@@ -5,6 +5,10 @@
 
 module T13135_simple where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+import Prelude (error)
+
 import Data.Kind (Type)
 import GHC.Exts ( RuntimeRep(BoxedRep), Levity(Lifted) )
 

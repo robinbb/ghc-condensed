@@ -1,3 +1,4 @@
+import System.IO (putStrLn)
 import System.Directory
 
 main = do

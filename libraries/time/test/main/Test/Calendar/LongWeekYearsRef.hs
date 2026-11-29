@@ -1,5 +1,8 @@
 module Test.Calendar.LongWeekYearsRef where
 
+import Data.List (unlines)
+import Data.String (String)
+
 longWeekYearsRef :: String
 longWeekYearsRef =
     unlines

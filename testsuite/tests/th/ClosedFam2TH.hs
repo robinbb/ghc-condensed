@@ -2,6 +2,11 @@
 
 module ClosedFam2 where
 
+import Data.Maybe (Maybe(Nothing))
+import Data.Bool (Bool(False))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+
 import Language.Haskell.TH
 
 $( return [ KiSigD (mkName "Equals")

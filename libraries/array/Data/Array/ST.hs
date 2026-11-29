@@ -26,6 +26,8 @@ module Data.Array.ST (
    module Data.Array.MArray,
  ) where
 
+import Control.Monad (Monad((>>=)))
+
 import Data.Array.Base  ( STUArray, UArray, unsafeFreezeSTUArray )
 import Data.Array.MArray
 import Control.Monad.ST ( ST, runST )

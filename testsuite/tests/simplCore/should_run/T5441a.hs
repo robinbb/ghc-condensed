@@ -1,5 +1,8 @@
 module T5441a where
 
+import Data.Char (Char)
+import Data.String (String)
+
 import Unsafe.Coerce (unsafeCoerce)
 import GHC.Base (Any)
 

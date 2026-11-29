@@ -2,6 +2,9 @@
 
 module T24359a where
 
+import Data.String (String)
+import Text.Show (Show(show))
+
 data UA i = UA !i
 
 class IArray a where

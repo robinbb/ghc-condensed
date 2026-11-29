@@ -2,6 +2,8 @@
 
 module ThrowTest where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Foreign.C.Types
 import Data.Int()
 

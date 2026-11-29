@@ -2,11 +2,13 @@
 {-# LANGUAGE TypeFamilies #-}
 unit p where
     signature A where
+        import Prelude
         import Data.Kind (Type)
         type family K (a :: Type) :: Type where ..
 
 unit q where
     signature A where
+        import Prelude
         import Data.Kind (Type)
         type family K (a :: Type) :: Type where
             K a = Int
@@ -17,6 +19,7 @@ unit r where
 
 unit i where
     module A where
+        import Prelude
         import Data.Kind (Type)
         type family K (a :: Type) :: Type where
             K a = Int

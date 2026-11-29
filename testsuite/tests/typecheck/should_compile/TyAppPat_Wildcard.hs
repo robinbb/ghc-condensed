@@ -6,6 +6,10 @@
 
 module Main where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Int (Int)
+import System.IO (print)
+
 f :: Maybe Int -> Int
 f (Just @_ x) = x
 f Nothing = 0

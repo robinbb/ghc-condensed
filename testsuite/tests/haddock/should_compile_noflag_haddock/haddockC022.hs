@@ -1,4 +1,6 @@
 
+import Data.Int (Int)
+import System.IO (print)
 main = print (test::Int) 
   where
     -- | kjfhaskd 

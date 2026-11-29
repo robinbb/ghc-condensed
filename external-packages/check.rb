@@ -15,13 +15,13 @@
 # on their own, under dist/<digest>/projects/NAME/.
 
 require 'optparse'
-require 'digest'
 require 'fileutils'
 require 'etc'
 require 'json'
 require 'open3'
 require 'set'
 require 'shellwords'
+require_relative 'lib/dist'
 require_relative 'lib/hackage'
 require_relative 'lib/manifest'
 
@@ -142,10 +142,7 @@ pkg_cache = File.join(build_root, 'stage1', 'lib', 'package.conf.d', 'package.ca
   abort "check.rb: #{f} not found; run hadrian/build first" unless File.exist?(f)
 end
 
-digest = Digest::SHA256.new
-digest << File.binread(ghc)
-digest << File.binread(pkg_cache)
-key = digest.hexdigest[0, 12]
+key = Dist.key(build_root)
 dist = File.join(ROOT, 'dist')
 builddir = File.join(dist, key)
 logdir = File.join(builddir, 'logs')

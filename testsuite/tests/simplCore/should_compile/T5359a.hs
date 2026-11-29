@@ -2,6 +2,8 @@
 
 module T5359a (linesT) where
 
+import Prelude (Num((+), (-)))
+
 import GHC.Base hiding (empty)
 import GHC.Word
 import GHC.ST (ST(..), runST)

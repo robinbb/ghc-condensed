@@ -1,5 +1,11 @@
 module Main where
 
+import Data.Function (id)
+import Control.Monad ((=<<))
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (print)
+
 import GHC.InfoProv
 
 data D = D Int deriving Show

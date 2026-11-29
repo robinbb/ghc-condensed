@@ -6,6 +6,15 @@
 -- reason, this gives a speedup.
 {-# LANGUAGE BangPatterns #-}
 
+import Data.List (concat, head, replicate, splitAt, take, (++))
+import Data.Bool (Bool(True), (||))
+import Data.Function ((.))
+import Control.Monad ((=<<))
+import Data.Ord (Ord(min, (>), (>=)))
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (putStr)
+import Prelude (Integral(divMod, mod), Num((*), (+), (-)))
 import System.Environment
 
 pidgits n = 0 % (0 # (1,0,1)) where

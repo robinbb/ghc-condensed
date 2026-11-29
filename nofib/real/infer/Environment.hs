@@ -3,6 +3,11 @@ module Environment
         makeEnv, unmakeEnv, lookupEnv, domEnv, freeTVarEnv)
        where
 
+import Data.List (concat, map)
+import Data.Function ((.))
+import Text.Read (Read(readsPrec), reads)
+import Text.Show (Show(showsPrec), shows)
+
 import Shows
 import Parse
 import Term           (VarId, readsId)

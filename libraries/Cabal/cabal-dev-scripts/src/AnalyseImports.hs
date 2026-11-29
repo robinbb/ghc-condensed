@@ -1,5 +1,7 @@
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Applicative    (liftA2, many, (<|>))
 import Control.Monad          (void)
 import Data.Foldable          (for_)

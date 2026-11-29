@@ -1,6 +1,8 @@
 
 module T22793 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind
 
 type Foo :: forall k. k -> k -> Constraint

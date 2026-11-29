@@ -11,6 +11,8 @@ because it is monomorphic, but the error message isn't very illuminating.
 
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 f x = (x :: (Eq a) => a -> Int)
 
 

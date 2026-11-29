@@ -5,6 +5,17 @@
 -- issue.
 module T25944 (foo, bar, popMinOneT, popMinOne) where
 
+import Data.List (foldl)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (flip, id, (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad((>>), (>>=)), (=<<))
+import Control.Applicative (Applicative(liftA2, pure, (<*>)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Prelude (undefined)
+
 import Data.Functor.Identity ( Identity(..) )
 import Data.Coerce
 

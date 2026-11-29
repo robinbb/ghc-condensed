@@ -1,6 +1,14 @@
 module Stream (Stream, carry, addStream, rationalToStream,
                 streamToFloat, addFiniteStream, negate', average) where
 
+import Data.List (foldr, length, map, take, (++))
+import Data.Bool (Bool, not, otherwise, (&&), (||))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>)))
+import Prelude (Float, Fractional((/)), Integer,
+                Integral(div, mod, toInteger), Num((*), (+), (-)),
+                fromIntegral, (^))
+
 import Data.Ratio
 
 

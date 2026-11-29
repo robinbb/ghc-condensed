@@ -1,4 +1,6 @@
 module T9441 where
+import Data.List (foldl, (++))
+import Data.Function (($))
 -- Core output should show only one recursive Bind Rec { .. }
 import GHC.Exts (build)
 

@@ -3,6 +3,9 @@
 
 module Foo where
 
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Eq (Eq((==)))
+
 type family F a
 
 data T a = T1

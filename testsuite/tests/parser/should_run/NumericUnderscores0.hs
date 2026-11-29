@@ -4,6 +4,8 @@
 -- See #14473
 -- This is a testcase for boxed literals.
 
+import Data.Eq (Eq((==)))
+import System.IO (IO, print)
 main :: IO ()
 main = do
     -- Each case corresponds to the definition of Lexer.x

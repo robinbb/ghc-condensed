@@ -1,3 +1,6 @@
+import Data.Bool (Bool(False, True), not)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
 import System.IO
 import Foreign
 import Foreign.C

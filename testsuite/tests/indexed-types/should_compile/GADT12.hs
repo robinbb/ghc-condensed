@@ -6,6 +6,10 @@
 
 module ShouldCompile where
 
+import Data.Bool (Bool(False))
+import Data.Int (Int)
+import Data.String (String)
+
 import qualified Data.Kind as K (Type)
 
 data Typed

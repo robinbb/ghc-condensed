@@ -19,6 +19,8 @@
 
 module Patchlevel(version,major,minor,patch) where
 
+import Data.Int (Int)
+
 version = "Fulsom version 3.4"
 
 -- hbc requires that I type these, else I get: "Bad overloading in exports"

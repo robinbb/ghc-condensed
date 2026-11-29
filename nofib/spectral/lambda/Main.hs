@@ -1,6 +1,22 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 module Main( main ) where
 
+import Data.List (concatMap, head, lookup, null, (++))
+import Data.Maybe (maybe)
+import Data.Bool (otherwise)
+import Data.Function (id, ($))
+import Data.Functor (Functor)
+import Control.Monad (Monad(return, (>>)))
+import Control.Applicative (Applicative)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read, read)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Num((+)), error)
+
 -- From Mark: marku@cs.waikato.ac.nz [Nov 2001]
 -- This program contrasts the cost of direct and
 -- state-monadic style of computation.

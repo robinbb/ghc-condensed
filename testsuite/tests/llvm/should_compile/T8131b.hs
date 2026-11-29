@@ -1,5 +1,6 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# LANGUAGE MagicHash, UnboxedTuples #-}
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import GHC.Exts
 import GHC.IO
 

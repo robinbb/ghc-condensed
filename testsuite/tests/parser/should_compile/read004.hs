@@ -1,5 +1,9 @@
 module ShouldCompile where
 
+import Data.Bool (Bool(True))
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 {-
 From: Kevin Hammond <kh>
 To: partain

@@ -2,6 +2,8 @@
 
 module Bug (Data.List.intercalate, x) where
 
+import Data.Bool (Bool(True))
+
 import qualified Data.List
 
 intercalate = True

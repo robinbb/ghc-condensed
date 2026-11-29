@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 
 -- When no project is given, "cabal v2-sdist" finds a default cabal.project that

@@ -3,6 +3,15 @@
 {-# OPTIONS_GHC -Wno-x-partial #-}
 module ShouldSucceed where
 
+import Data.List (all, dropWhile, length, map, null, tail, (++))
+import Data.Bool (Bool(True))
+import Data.Function ((.))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Num((*), (+), (-)), (^))
+
 import Data.Char
 
 class Parse a where

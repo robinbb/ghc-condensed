@@ -2,6 +2,8 @@
 
 module T10267 where
 
+import Control.Monad (Monad(return))
+
 import Language.Haskell.TH
 import T10267a
 

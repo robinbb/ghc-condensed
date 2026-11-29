@@ -1,5 +1,9 @@
 module T14152 where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Eq (Eq((==)))
+import Prelude (Num((*), (+), (-)), error)
+
 {-
 This test case tests exitification. With exitification, the "case thunk" should
 be lifted out of "innerGo", then "thunk" gets inlined, we have case-of-case and

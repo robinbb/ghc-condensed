@@ -2,6 +2,8 @@
 module Bar where
 
 
+import Prelude
+
 import Foo
 
 

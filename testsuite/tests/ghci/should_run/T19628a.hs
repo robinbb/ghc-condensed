@@ -5,6 +5,8 @@
 
 module T19628a where
 
+import Prelude (Num((+)))
+
 import GHC.Exts
 import GHC.Arr
 

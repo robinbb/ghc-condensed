@@ -1,5 +1,10 @@
 module Foo where
 
+import Control.Monad (Monad(return))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import System.IO (IO, print)
+
 f x = (g, g)
   where
     g :: Int -> IO Int

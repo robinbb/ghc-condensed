@@ -1,6 +1,9 @@
 {-# OPTIONS_GHC -Wno-x-partial #-}
 module T13600b where
 
+import Data.List (head, (!!))
+import Data.Maybe (Maybe(Just))
+
 f ! (Just x) = f !! x
 f ! y = head f
 

@@ -2,6 +2,8 @@
 
 module T11450 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 class C x where
   type T x
 

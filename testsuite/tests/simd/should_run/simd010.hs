@@ -2,6 +2,13 @@
 {-# LANGUAGE UnboxedTuples #-}
 -- tests for SSE based vector load/stores operations
 
+import Data.Bool ((&&))
+import Data.Function (($))
+import Control.Monad (mapM_, (=<<))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+import System.IO (print)
+import Prelude (Fractional((/)), Num((+)), realToFrac)
 import GHC.Exts
 import GHC.IO
 

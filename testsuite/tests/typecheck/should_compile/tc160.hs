@@ -3,6 +3,9 @@
 
 module ShouldCompile where
 
+import Data.Bool (Bool(True))
+import Prelude (undefined)
+
 type Foo x = forall a. a -> x
 
 foo :: Foo (Foo ())

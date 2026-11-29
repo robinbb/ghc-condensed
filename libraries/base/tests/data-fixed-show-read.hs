@@ -1,6 +1,12 @@
 
 module Main (main) where
 
+import Data.Maybe (Maybe(Just))
+import Data.Function (($))
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (IO, print, putStrLn)
+
 import Data.Fixed
 
 data B7

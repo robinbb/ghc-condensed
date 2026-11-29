@@ -6,6 +6,8 @@ We want the RTS to catch it instead.
 
 module Main where
 
+import System.IO (IO, print)
+
 import Foreign
 
 main :: IO ()

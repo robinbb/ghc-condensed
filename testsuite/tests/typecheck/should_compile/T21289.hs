@@ -1,6 +1,9 @@
 {-# LANGUAGE TypeFamilies #-}
 module T21289 where
 
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+
 type family F (a :: Bool)
 type instance F True = Int
 type instance F False = Int

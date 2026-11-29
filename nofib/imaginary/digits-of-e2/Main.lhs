@@ -2,6 +2,16 @@ Compute digits of e
 Due to John Hughes, Aug 2001
 
 > module Main where
+> import Data.List (concat, head, iterate, map, tail, take, (++))
+> import Data.Bool (otherwise)
+> import Data.Function (($), (.))
+> import Data.Eq (Eq((==)))
+> import Data.Int (Int)
+> import Data.String (String)
+> import Text.Read (read)
+> import Text.Show (Show(show))
+> import System.IO (print)
+> import Prelude (Integral(div, mod), Num((*), (+)))
 > import System.Environment
 > import Control.Monad
 > import NofibUtils

@@ -1,4 +1,4 @@
-T15859.hs:8:19: error: [GHC-51580]
+T15859.hs:10:19: error: [GHC-51580]
     • Illegal visible, dependent quantification in the type of a term:
         forall k -> k -> Type
     • In an expression type signature: forall k -> k -> Type

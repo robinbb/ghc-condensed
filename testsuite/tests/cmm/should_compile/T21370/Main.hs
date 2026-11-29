@@ -3,6 +3,8 @@
 {-# LANGUAGE UnliftedFFITypes #-}
 module Main where
 
+import System.IO (print)
+
 import GHC.Int
 import GHC.Prim
 

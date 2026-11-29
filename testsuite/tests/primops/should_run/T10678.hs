@@ -1,5 +1,8 @@
 {-# LANGUAGE MagicHash #-}
 
+import Control.Monad (Monad(return))
+import System.IO (IO)
+import Prelude (Integer, Num((+)), (^))
 import GHC.Exts
 
 main :: IO ()

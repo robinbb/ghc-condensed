@@ -2,6 +2,11 @@
 
 temorary unparser - Flagged_Itrms to strings
 
+> import Data.List (concat, map, reverse, (++))
+> import Data.Ord (Ord((>)))
+> import Data.String (String)
+> import Text.Show (Show(show))
+> import Prelude (Num((-)))
 > import Kernel
 
 > import Type_defs

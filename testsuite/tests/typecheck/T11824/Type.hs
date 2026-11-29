@@ -1,5 +1,7 @@
 module Type where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Unbound.Generics.LocallyNameless (Alpha (..),Name)
 import TyCon
 

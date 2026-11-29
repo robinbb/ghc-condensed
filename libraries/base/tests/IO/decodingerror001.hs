@@ -1,3 +1,6 @@
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either)
+import Data.Function (($))
 import Control.Monad
 import System.IO
 import System.IO.Error

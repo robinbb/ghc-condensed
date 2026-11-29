@@ -3,5 +3,5 @@ cgrun045: Uncaught exception ghc-internal:GHC.Internal.Exception.ErrorCall:
 hello world!
 
 HasCallStack backtrace:
-  error, called at cgrun045.hs:6:13 in main:Main
+  error, called at cgrun045.hs:11:13 in main:Main
 

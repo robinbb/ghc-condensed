@@ -4,6 +4,12 @@
 
 module Main (main) where
 
+import Data.List ((++))
+import Data.Function (($))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Num((+)))
+
 import System.IO
 import Control.Concurrent
 import System.Mem

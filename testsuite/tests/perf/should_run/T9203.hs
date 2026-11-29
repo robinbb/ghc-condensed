@@ -1,5 +1,10 @@
 module Main where
 
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Num((-)))
+
 import Data.Typeable
 
 f :: Typeable a => Int -> a -> TypeRep

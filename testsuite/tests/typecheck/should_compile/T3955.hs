@@ -4,6 +4,10 @@
 
 module T3955 where
 
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad((>>=)))
+import Prelude (error)
+
 import Control.Applicative (Applicative(..))
 import Control.Monad (liftM, ap)
 

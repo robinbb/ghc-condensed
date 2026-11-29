@@ -2,6 +2,11 @@
 {-# OPTIONS_GHC -fmax-worker-args=0 #-}
 {-# LANGUAGE StrictData #-}
 
+import Data.Maybe (Maybe(Just))
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Integer, Num((+)), seq)
 import Control.Monad
 import Control.Exception
 import GHC.Conc

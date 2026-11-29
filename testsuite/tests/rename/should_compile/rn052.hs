@@ -1,6 +1,8 @@
 
 module Rn052 where
 
+import Data.Bool (Bool(True))
+
 import qualified Rn052Aux
 
 data D = D

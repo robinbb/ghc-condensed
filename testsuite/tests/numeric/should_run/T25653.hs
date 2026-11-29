@@ -1,5 +1,9 @@
 module Main (main) where
 
+import Data.Function (($))
+import System.IO (IO, print)
+import Prelude (Integral(mod))
+
 import Data.Word (Word8)
 
 myMod :: Word8 -> Word8

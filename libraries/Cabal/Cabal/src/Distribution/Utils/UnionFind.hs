@@ -13,6 +13,13 @@ module Distribution.Utils.UnionFind
   , equivalent
   ) where
 
+import Data.Bool (Bool)
+import Data.Function (($))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import Prelude (Num((+)), error)
+
 import Control.Monad
 import Control.Monad.ST
 import Data.STRef

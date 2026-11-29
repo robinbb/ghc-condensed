@@ -1,5 +1,10 @@
 module CtxRed(ctxRedCQType', CtxRed(..)) where
 
+import Data.Maybe (Maybe)
+import Data.Bool (Bool)
+import Control.Monad (Monad(return))
+import Prelude (Integer)
+
 import Control.Monad.State
 import Control.Monad.Except
 

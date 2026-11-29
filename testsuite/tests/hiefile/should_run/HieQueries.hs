@@ -1,5 +1,12 @@
 module Main where
 
+import Data.Char (Char)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+
 import TestUtils
 import Data.Tree
 
@@ -16,13 +23,13 @@ foo :: C a => a -> Char
 foo x = f [x]
 --      ^ this is the point
 point :: (Int,Int)
-point = (16,9)
+point = (23,9)
 
 bar :: Show x => x -> String
 bar x = show [(1,x,A)]
 --      ^ this is the point'
 point' :: (Int,Int)
-point' = (22,9)
+point' = (29,9)
 
 data A = A deriving Show
 

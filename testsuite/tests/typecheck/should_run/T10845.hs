@@ -1,6 +1,8 @@
 {-# LANGUAGE ImplicitParams #-}
 {-# OPTIONS_GHC -dcore-lint #-}
 
+import Data.Function (($))
+import System.IO (IO, putStrLn)
 import GHC.Stack
 
 f1 :: (?loc :: CallStack) => CallStack

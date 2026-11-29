@@ -3,6 +3,8 @@
 {-# LANGUAGE StandaloneDeriving #-}
 module T13324_fail2 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 newtype Foo f a = Foo (f (f a))
 deriving instance _ => Eq (Foo f a)
 

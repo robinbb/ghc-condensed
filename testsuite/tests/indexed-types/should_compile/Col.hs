@@ -2,6 +2,8 @@
 
 module Col  where 
 
+import Data.Function (flip)
+
 type family Elem c
 
 type instance Elem [e] = e

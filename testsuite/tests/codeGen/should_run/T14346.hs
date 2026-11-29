@@ -1,5 +1,9 @@
 module Main where
 
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import System.IO (IO, putStrLn)
+
 import Control.Concurrent
 import Control.Monad
 import Data.Word

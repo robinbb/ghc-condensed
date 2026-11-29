@@ -8,6 +8,17 @@
 
 
 module SmallerLattice where
+import Data.List (concat, drop, filter, foldl, foldl1, foldr, head, init,
+                  last, length, map, maximum, minimum, null, reverse,
+                  splitAt, tail, take, takeWhile, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool, not, otherwise, (&&))
+import Data.Function ((.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(min, (<), (>), (>=)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Integral(div), Num(abs, (*), (+), (-)))
 import BaseDefs
 import MyUtils
 import Utils

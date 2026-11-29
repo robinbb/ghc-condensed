@@ -4,6 +4,8 @@
 {-# LANGUAGE TypeOperators #-}
 module T14058a (Sing(.., SCons)) where
 
+import Prelude (type (~))
+
 data family Sing (a :: k)
 
 data instance Sing (z :: [a]) where

@@ -1,3 +1,10 @@
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=)))
+import Text.Show (Show(show))
+import Prelude (error)
 import GHC.IO
 import GHC.IO.Handle
 import GHC.IO.Handle.Types

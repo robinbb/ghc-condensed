@@ -1,6 +1,9 @@
 {-# LANGUAGE TemplateHaskell #-}
 module TH_NestedSplices_Lib where
 
+import Control.Monad (Monad(return))
+import Data.String (String)
+
 import Language.Haskell.TH
 
 spliceExpr :: String -> Q Exp -> Q Exp

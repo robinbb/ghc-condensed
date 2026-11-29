@@ -7,6 +7,9 @@ module GFunctor (
   ) where
 
 
+import Data.Maybe (Maybe)
+import Data.Function ((.))
+
 import GHC.Generics
 
 --------------------------------------------------------------------------------

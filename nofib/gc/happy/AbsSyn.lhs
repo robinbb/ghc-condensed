@@ -16,6 +16,12 @@ Here is the abstract syntax of the language we parse.
 >       getAttributes, getAttributetype
 >  ) where
 
+> import Data.List (concat)
+> import Data.Maybe (Maybe(Just, Nothing))
+> import Data.Bool (Bool(False, True))
+> import Data.Int (Int)
+> import Data.String (String)
+> import Prelude (error)
 > data AbsSyn
 >     = AbsSyn
 >         (Maybe String)					-- header

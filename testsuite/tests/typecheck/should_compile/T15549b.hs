@@ -3,6 +3,8 @@
 
 module T15549b where
 
+import Prelude (seq)
+
 import Data.Kind (Type)
 
 newtype Identity a = Identity a

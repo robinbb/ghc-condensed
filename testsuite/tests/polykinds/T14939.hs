@@ -2,6 +2,8 @@
 
 module T14939 where
 
+import Prelude (undefined)
+
 import Data.Kind
 
 type Cat ob = ob -> ob -> Type

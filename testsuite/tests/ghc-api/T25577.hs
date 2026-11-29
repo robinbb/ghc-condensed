@@ -2,6 +2,14 @@
 
 module Main where
 
+import Data.Maybe (Maybe(Just))
+import Data.Function (($), (.))
+import Control.Monad (MonadFail(fail))
+import Data.Eq (Eq((==)))
+import Data.Ratio (Rational)
+import System.IO (IO)
+import Prelude (Double, realToFrac)
+
 import GHC
 import Unsafe.Coerce
 import Control.Monad.IO.Class

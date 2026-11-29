@@ -1,6 +1,12 @@
 {-# OPTIONS_GHC -Wno-x-partial #-}
 module ShouldSucceed where
 
+import Data.List (elem, head, map, (++))
+import Data.Tuple (snd)
+import Data.Bool (Bool(True), otherwise)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+
 -- import TheUtils
 import qualified Data.Set as Set
 import Data.Set (Set)

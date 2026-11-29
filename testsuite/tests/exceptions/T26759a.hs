@@ -1,3 +1,4 @@
+import System.IO (IO, putStrLn)
 import Control.Exception
 
 run :: IO ()

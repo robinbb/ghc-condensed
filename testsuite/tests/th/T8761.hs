@@ -2,6 +2,13 @@
 
 module T8761 where
 
+import Data.List (map, (++))
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+import Data.Eq (Eq)
+import Text.Show (Show(show))
+import Prelude (Num)
+
 {- Testsuite for pattern synonyms as implemented by ticket #8761 -}
 
 import Control.Monad

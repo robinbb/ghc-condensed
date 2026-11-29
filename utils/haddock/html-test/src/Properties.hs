@@ -1,6 +1,8 @@
 {-# LANGUAGE Haskell2010 #-}
 module Properties where
 
+import Prelude
+
 -- | Fibonacci number of given 'Integer'.
 --
 -- prop> fib n <= fib (n + 1)

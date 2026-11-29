@@ -4,6 +4,9 @@
 
 module Tc245 where
 
+import Data.Int (Int)
+import Data.String (String)
+
 import Tc245_A
 
 instance Foo Int where

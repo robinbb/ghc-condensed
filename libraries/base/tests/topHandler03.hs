@@ -1,3 +1,4 @@
+import Prelude (fromIntegral)
 import System.Posix.Signals
 import System.Exit
 import Data.Bits

@@ -1,4 +1,5 @@
 module Annfail10 where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 -- Testing ambiguity in annotations
 
 {-# ANN module 1 #-}

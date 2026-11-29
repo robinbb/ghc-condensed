@@ -2,6 +2,10 @@
 
 module T5771 where
 
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>=)))
+import System.IO (IO)
+
 class IndexedMonad m where
   unit :: a -> m i i a
   bind :: m i j a -> (a -> m j k b) -> m i k b

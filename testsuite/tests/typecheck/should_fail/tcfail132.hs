@@ -10,6 +10,8 @@
 
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 newtype Object f' f t o1 o2  = Object (f' t o1 -> f t o2)
 type DUnit t o1 o2       = ()
 

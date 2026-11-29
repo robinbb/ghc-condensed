@@ -6,6 +6,9 @@
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UndecidableInstances #-}
 
+import Data.Function (($))
+import System.IO (putStrLn)
+import Prelude (undefined, type (~))
 import Data.Kind (Type)
 infixr 7 :*, .*
 infix  8 :*:, .*.

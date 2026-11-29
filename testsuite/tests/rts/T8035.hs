@@ -1,4 +1,6 @@
 
+import Data.Function (($))
+import System.IO (putStrLn)
 import Control.Exception
 import Control.Monad
 import GHC.Conc

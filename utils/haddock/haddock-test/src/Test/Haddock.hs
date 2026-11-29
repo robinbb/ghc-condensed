@@ -7,6 +7,8 @@ module Test.Haddock
   , checkFiles
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad
 import qualified Data.Map.Strict as Map
 import Data.Foldable (for_)

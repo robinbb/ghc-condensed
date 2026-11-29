@@ -10,6 +10,8 @@
 
 module Foo where
 
+import Text.Show (Show)
+
 type SqMat a = SM Nil a
 
 data SM f a = ZeroS (f (f a)) | SuccS (SM (Cons f) a)

@@ -4,6 +4,17 @@
 -- License            : BSD-3-Clause
 module Trace.Hpc.ShowTix (showtixPlugin) where
 
+import Data.List (filter, length, replicate, zip3, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Right))
+import Data.Function (($), (.))
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Integer, Num((-)))
+
 import Control.Monad (forM, forM_)
 import qualified Data.Set as Set
 import Trace.Hpc.Flags

@@ -4,6 +4,8 @@
 
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- These two are ok
 f1 = (\ (x :: forall a. a->a) -> x)
 f2 = (\ (x :: forall a. a->a) -> x) id 'c'

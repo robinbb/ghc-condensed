@@ -2,6 +2,8 @@
 
 module T10670 where
 
+import Data.Maybe (Maybe(Just, Nothing))
+
 import Unsafe.Coerce
 import Data.Kind (Type)
 

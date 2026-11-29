@@ -1,6 +1,8 @@
 {-# LANGUAGE ImplicitParams #-}
 module T8912 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 class C a where
   toInt :: a -> Int
 

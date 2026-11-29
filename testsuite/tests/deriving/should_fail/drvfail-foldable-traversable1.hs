@@ -1,6 +1,8 @@
 {-# LANGUAGE DeriveFunctor, DeriveFoldable, DeriveTraversable #-}
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Foldable
 import Data.Traversable
 

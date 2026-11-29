@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 module Rec where
 
 -- This one created a black hole in Tidy,

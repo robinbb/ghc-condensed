@@ -49,7 +49,6 @@ base = do
                               , "--timeout", "2"
                               , "--ghci-rtsopts=-K500K"
                               , "--extra-package=mtl", "--extra-package=deepseq", "--extra-package=bytestring"
-                              , "-XNoImplicitPrelude"
                               , "-I", topIncludes
                               , "-I", buildIncludesPath
                               , "-I", stage1Lib

@@ -4,6 +4,16 @@
 {-# LANGUAGE BangPatterns, CPP #-}
 module Main (main) where
 
+import Data.List (foldr, map, replicate, (++))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO)
+import Prelude (Integral(div, mod, toInteger), Num((*), (+), (-)),
+                fromIntegral)
+
 import Data.Binary
 import Data.Binary.Get
 import Data.Binary.Put

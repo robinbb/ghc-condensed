@@ -3,6 +3,8 @@
 
 module T4239A where
 
+import Prelude (undefined)
+
 data (:+++) = (:+++)
             | (:---)
             | X

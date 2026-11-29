@@ -3,6 +3,8 @@
 
 module T15380 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind
 
 class Generic a where

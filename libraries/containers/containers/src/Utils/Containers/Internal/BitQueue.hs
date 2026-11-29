@@ -41,6 +41,15 @@ module Utils.Containers.Internal.BitQueue
     , toListQ
     ) where
 
+import Data.List (map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Eq (Eq((/=)))
+import Data.Enum (Enum(fromEnum))
+import Data.Word (Word)
+import Text.Show (Show(show))
+import Prelude (Num((-)), fromIntegral)
+
 import Utils.Containers.Internal.BitUtil (shiftLL, shiftRL, wordSize)
 import Data.Bits ((.|.), (.&.), testBit)
 import Data.Bits (countTrailingZeros)

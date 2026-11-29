@@ -4,6 +4,8 @@
 -- | These are all flags that should be allowed
 module Flags02 where
 
+import Data.Int (Int)
+
 f :: Int
 f = 1
 

@@ -5,6 +5,8 @@
 
 module ShouldFail where
 
+import Text.Show (Show)
+
 data Empty a = E
 newtype Id a = I a
 newtype Pair v w a = P ((v a), (w a))

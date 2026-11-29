@@ -30,8 +30,6 @@ library
 
   ghc-options:      -Wall
 
-  default-extensions: NoImplicitPrelude
-
   exposed-modules:  GHC.Exts.Heap
                     GHC.Exts.Heap.Closures
                     GHC.Exts.Heap.ClosureTypes

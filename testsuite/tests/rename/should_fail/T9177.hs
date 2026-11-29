@@ -1,5 +1,7 @@
 module T9177 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- the main use case
 type Foo = (int)
 

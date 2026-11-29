@@ -1,6 +1,10 @@
 {-# LANGUAGE TemplateHaskell, StandaloneDeriving #-}
 module T18123 where
 
+import Data.Foldable (Foldable(foldMap))
+import Data.Eq (Eq)
+import Prelude (Double)
+
 import Language.Haskell.TH
 
 data Point = MkPoint { _x, _y :: Double }

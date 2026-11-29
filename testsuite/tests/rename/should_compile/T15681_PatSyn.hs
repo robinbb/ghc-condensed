@@ -3,6 +3,9 @@
 
 module T15681_PatSyn where
 
+import Data.Char (Char)
+import Control.Monad (Monad(return))
+
 import Data.Functor.Identity
 
 pattern U :: ()

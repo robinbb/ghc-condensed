@@ -1,5 +1,18 @@
 module BasicNumber (BasicNumber (..), makeReal, makeRational, RealT{-partain-}) where
 
+import Data.List (drop, iterate, length, map, span, take, (++))
+import Data.Bool (Bool(False, True), (&&))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=), (>=)))
+import Data.Enum (Enum(enumFrom, enumFromThen))
+import Text.Read (Read(readsPrec))
+import Text.Show (Show(show, showsPrec), shows)
+import Prelude (Floating(acos, acosh, asin, asinh, atan, atanh, cos, cosh,
+                  exp, log, pi, sin, sinh, sqrt),
+                Fractional(fromRational, (/)), Integer,
+                Num(abs, fromInteger, negate, signum, (*), (+), (-)),
+                Real(toRational), error)
+
 import RealM
 import Data.Ratio
 

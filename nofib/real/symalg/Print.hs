@@ -1,5 +1,13 @@
 module Print (printAst, printBasicExp, printEnv) where
 
+import Data.List ((++))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Fractional((/)), Integer, Num((+)))
+
 import BasicNumber
 import BasicNumberApprox
 import Ast

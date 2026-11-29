@@ -1,5 +1,7 @@
 module T16326_Fail1 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 id1 :: forall a -> a -> a
 id1 _ x = x
 

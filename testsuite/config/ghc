@@ -240,8 +240,12 @@ def get_compiler_info():
         res = False
 
         if test_src is None:
+            # This compiler never imports the Prelude implicitly, so the probe
+            # names what it uses.
             test_src = '''
                 module A where
+                import Prelude (IO, putStrLn)
+                main :: IO ()
                 main = putStrLn "Hello World!"
             '''
 

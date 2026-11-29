@@ -6,6 +6,8 @@
 -- instead of @Proxy a@ for the match in 'PProxy'.
 module Bug where
 
+import Data.Function (id)
+
 import Data.Proxy
 
 class Prj s where

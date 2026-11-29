@@ -13,6 +13,8 @@ module T12488b
       ),
   ) where
 
+import Data.Int (Int)
+
 data T = A { fld :: Int }
        | (:!!) { (///) :: Int -> Int  }
 

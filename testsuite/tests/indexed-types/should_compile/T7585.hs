@@ -3,6 +3,8 @@
 
 module Bug where
 
+import Data.Bool (Bool(False, True))
+
 import Data.Kind
 
 data SBool :: Bool -> Type where

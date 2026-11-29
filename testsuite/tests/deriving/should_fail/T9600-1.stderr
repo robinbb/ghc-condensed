@@ -1,5 +1,5 @@
 
-T9600-1.hs:5:39: error: [GHC-26557]
+T9600-1.hs:6:39: error: [GHC-26557]
     • Can't make a derived instance of ‘Applicative Foo’
         (even with cunning GeneralizedNewtypeDeriving):
         cannot eta-reduce the representation type enough

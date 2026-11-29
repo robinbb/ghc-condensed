@@ -1,5 +1,7 @@
 module T16351 where
 
+import Data.Int (Int)
+
 import Data.Bits
 
 x1,x2,x3,x4,x5,x6,x7,x8 :: Int -> Int -> Int

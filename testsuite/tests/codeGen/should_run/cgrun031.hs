@@ -4,6 +4,10 @@
 --
 module Main ( main ) where
 
+import Data.List (reverse, sum)
+import Text.Show (shows)
+import System.IO (putStr)
+
 --import PrelBase
 import GHC.Base
 

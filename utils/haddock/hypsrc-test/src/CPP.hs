@@ -2,6 +2,8 @@
 {-# LANGUAGE CPP #-}
 module CPP where
 
+import Prelude
+
 #define SOMETHING1
 
 foo :: String

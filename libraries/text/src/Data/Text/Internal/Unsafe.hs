@@ -22,6 +22,9 @@ module Data.Text.Internal.Unsafe
     , unsafeWithForeignPtr
     ) where
 
+import Data.Function (($))
+import System.IO (IO)
+
 import Foreign.Ptr (Ptr)
 import Foreign.ForeignPtr (ForeignPtr)
 #if MIN_VERSION_base(4,15,0)

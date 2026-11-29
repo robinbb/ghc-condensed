@@ -10,6 +10,9 @@
 
 module ShouldCompile where
 
+import Data.Int (Int)
+import Prelude (Num((*)))
+
 t :: [Int]
 t = [ q | y <- [1..10] 
         | z <- [30..40], let q = z*z]

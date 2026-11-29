@@ -5,6 +5,8 @@
 
 module CannotDoRep0_0 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Generics hiding (P, D)
 
 -- We do not support existential quantification

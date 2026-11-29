@@ -2,6 +2,9 @@
 
 module T12507 where
 
+import Data.Int (Int)
+import Data.String (String)
+
 data Rec fields where
   Rec :: fields => Rec fields
 

@@ -3,6 +3,10 @@
 {-# LANGUAGE UndecidableInstances #-}
 module T8165 where
 
+import Data.Either (Either)
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 import Data.Kind (Type)
 
 -----------------------------------------------------------

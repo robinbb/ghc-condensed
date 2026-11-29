@@ -2,6 +2,9 @@
 
 module ExtraTcsUntch where
 
+import Data.Int (Int)
+import Prelude (undefined)
+
 import Data.Kind (Type)
 
 

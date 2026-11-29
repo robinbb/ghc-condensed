@@ -2,6 +2,15 @@
 
 module Main where
 
+import Data.List ((++))
+import Data.Maybe (maybe)
+import Data.Bool (Bool)
+import Data.Function (id, ($))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (putStr, putStrLn)
+import Prelude (error)
+
 import TestUtils
 import qualified Data.Map as M
 import Data.Foldable
@@ -24,11 +33,11 @@ g x = x.a
 --    345
 
 p1, p2, p3, p4, p5 :: (Int,Int)
-p1 = (12,20)
-p2 = (17,7)
-p3 = (22,7)
-p4 = (22,8)
-p5 = (22,9)
+p1 = (21,20)
+p2 = (26,7)
+p3 = (31,7)
+p4 = (31,8)
+p5 = (31,9)
 
 selectPoint' :: HieFile -> (Int,Int) -> HieAST Int
 selectPoint' hf loc =

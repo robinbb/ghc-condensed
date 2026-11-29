@@ -4,6 +4,18 @@
 
 module T17722B (setHelper) where
 
+import Data.List (head, length, unwords)
+import Data.Maybe (Maybe)
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Control.Applicative (Applicative(pure))
+import Data.Foldable (Foldable)
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+
 import Data.List.NonEmpty (NonEmpty (..))
 import Data.Sequence (Seq)
 import Data.Text (Text)

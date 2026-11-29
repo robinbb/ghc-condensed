@@ -2,6 +2,8 @@
 {-# LANGUAGE Safe #-}
 module SafeLang12_A ( A ) where
 
+import Text.Show (Show(show))
+
 data A = A1 | A2
 
 instance Show A where

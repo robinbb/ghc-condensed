@@ -1,5 +1,8 @@
 module Main (main) where
 
+import Data.Function (($))
+import System.IO (IO)
+
 import Data.Time.Clock
 import Language.Haskell.TH.Syntax qualified as TH
 import Test.Tasty

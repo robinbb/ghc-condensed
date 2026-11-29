@@ -2,6 +2,9 @@
 
 module T12088c where
 
+import Data.Bool (Bool)
+import Data.String (String)
+
 import Data.Kind
 
 type family K a

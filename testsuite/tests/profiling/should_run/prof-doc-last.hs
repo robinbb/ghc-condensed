@@ -1,3 +1,6 @@
+import Data.List (init, last)
+import Data.Function (($))
+import System.IO (IO, print)
 main :: IO ()
 main = do let xs = [1..1000000]
           let ys = [1..2000000]

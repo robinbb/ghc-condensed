@@ -4,6 +4,12 @@
 
 module Main where
 
+import Data.Maybe (Maybe(Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Function (($))
+import Control.Monad (Monad((>>)), MonadFail(fail))
+import Control.Applicative (Applicative(pure))
+
 import Control.Exception
 import System.OsPath ((</>), osp)
 import qualified System.OsPath as OSP

@@ -2,6 +2,8 @@
 {-# LANGUAGE DerivingVia #-}
 module DerivingViaFail4 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 class C a b where
   c :: a -> b -> Bool
 

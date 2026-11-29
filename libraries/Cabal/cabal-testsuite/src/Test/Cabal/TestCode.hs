@@ -14,6 +14,17 @@ module Test.Cabal.TestCode (
     isTestCodeUnexpectedSuccess,
 ) where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Read (Read)
+import Text.Show (Show(show))
+import Prelude (Num)
+
 import Control.Exception (Exception (..))
 
 -------------------------------------------------------------------------------

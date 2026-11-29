@@ -1,6 +1,8 @@
 {-# LANGUAGE DeriveGeneric       #-}
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Exception  (SomeException (..), catch, displayException)
 import GHC.Generics       (Generic)
 import System.Environment (getArgs)

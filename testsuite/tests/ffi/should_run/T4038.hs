@@ -1,4 +1,7 @@
 {-# LANGUAGE ForeignFunctionInterface, CPP #-}
+import Control.Monad (Monad(return, (>>=)))
+import System.IO (IO, print)
+import Prelude (Num((-)))
 import Foreign
 import Foreign.C
 

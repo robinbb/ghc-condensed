@@ -9,6 +9,15 @@
 \begin{code}
 {-# LANGUAGE BangPatterns,CPP #-}
 module Mandel where
+import Data.List (concat, map, take, (++))
+import Data.Bool (Bool, otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Ord (Ord(max, (<=), (>)))
+import Data.Int (Int)
+import Prelude (Double, Fractional((/)), Integer, Integral(quot, toInteger),
+                Num(fromInteger, (*), (+), (-)), RealFloat(encodeFloat),
+                ($!))
 import Data.Complex -- 1.3
 import PortablePixmap
 import Control.Parallel

@@ -4,6 +4,10 @@
 
 module T21662 where
 
+import Data.Bool (Bool(False, True))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+
 import GHC.TypeNats (Nat, KnownNat)
 
 view_fn :: forall (n :: Nat). KnownNat n => Int -> Bool

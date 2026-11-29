@@ -3,6 +3,11 @@
 {-# LANGUAGE TypeFamilies #-}
 module T14869 where
 
+import Data.Function ((.))
+import Control.Monad (Monad((>>=)))
+import Control.Applicative (Applicative(pure))
+import Data.String (String)
+
 import Data.Kind
 import GHC.Exts
 import Language.Haskell.TH (pprint, reify, stringE)

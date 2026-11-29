@@ -7,6 +7,9 @@
 
 module T14141 where
 
+import Data.Char (Char)
+import Data.Int (Int)
+
 import GHC.TypeLits
   ( TypeError, ErrorMessage(..) )
 import Data.Kind

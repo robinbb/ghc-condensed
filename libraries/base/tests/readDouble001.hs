@@ -1,4 +1,8 @@
 
+import Data.String (String)
+import Text.Read (reads)
+import System.IO (IO, print)
+import Prelude (Double)
 main :: IO ()
 main = do f "Infinity"
           f "-Infinity"

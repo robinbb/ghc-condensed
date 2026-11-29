@@ -2,6 +2,8 @@
 
 module ModifiersUnexpectedInQuote where
 
+import Prelude (undefined)
+
 import Language.Haskell.TH
 
 x :: Q Exp

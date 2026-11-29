@@ -1,5 +1,11 @@
 module Main where
 
+import Data.Eq (Eq((/=)))
+import Data.Int (Int)
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (print)
+
 import System.Posix.Internals
 
 main = do

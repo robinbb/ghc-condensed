@@ -1,6 +1,8 @@
 {-# LANGUAGE GADTs #-}
 module T15795 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind
 
 type KindOf (a :: k) = k

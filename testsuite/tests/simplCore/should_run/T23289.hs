@@ -1,6 +1,10 @@
 {-# LANGUAGE ImplicitParams, GADTs #-}
 module Main where
 
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (IO, print)
+
 data T where
   MkT :: (?f :: Int) => T
 

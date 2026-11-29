@@ -1,6 +1,9 @@
 {-# LANGUAGE TypeFamilies #-}
 module T21130 where
 
+import Data.Enum (Enum)
+import Data.Int (Int)
+
 type family Item l
 type instance Item [a] = a
 

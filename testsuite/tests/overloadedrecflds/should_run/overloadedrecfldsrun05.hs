@@ -3,6 +3,9 @@
 
 {-# LANGUAGE NamedFieldPuns, RecordWildCards #-}
 
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (print)
 data S = MkS { foo :: Int }
   deriving Show
 data T = MkT { foo :: Int }

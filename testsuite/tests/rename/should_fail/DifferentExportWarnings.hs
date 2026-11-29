@@ -10,6 +10,8 @@ module DifferentExportWarnings (
     {-# WARNING "test3-b" #-} x
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import DifferentExportWarningsA (x, y)
 
 data Foo = Foo1 | Foo2

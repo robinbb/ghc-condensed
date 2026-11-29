@@ -14,6 +14,8 @@
 
 module CoOpt_Singletons where
 
+import Prelude (type (~))
+
 -- base
 import Data.Kind
   ( Type, Constraint )

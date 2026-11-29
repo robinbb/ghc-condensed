@@ -3,6 +3,12 @@
 --
 module Main(main) where
 
+import Data.List (concat, repeat, take)
+import Data.Function (($))
+import Control.Monad (Monad((>>)))
+import System.IO (print)
+import Prelude (Num((+)), odd)
+
 import Data.Array
 import Data.Ix
 

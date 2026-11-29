@@ -2,6 +2,11 @@
 
 module T8028 where
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Text.Show (Show(show))
+import Prelude (error)
+
 import T8028a
 
 import Language.Haskell.TH

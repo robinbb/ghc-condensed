@@ -3,6 +3,8 @@
 
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- Cabal
 import Distribution.Simple
   ( defaultMainWithHooks
@@ -75,6 +77,7 @@ testProcessHooks =
           createDirectoryIfMissing True (takeDirectory pathsFile)
           writeFile pathsFile $ unlines
             [ "module Test.Paths where"
+            , "import Prelude"
             , "processInternalExes :: [(String, FilePath)]"
             , "processInternalExes = " ++ show (processInternalExes pd lbi)
             ]

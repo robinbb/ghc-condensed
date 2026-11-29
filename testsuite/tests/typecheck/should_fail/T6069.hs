@@ -1,6 +1,10 @@
 
 module T6069 where
 
+import Data.Function (($), (.))
+import Data.Int (Int)
+import System.IO (print)
+
 import Control.Monad.ST
 import Data.STRef
 

@@ -1,6 +1,8 @@
 
 > module Attributes where
 
+> import Data.Bool (otherwise)
+> import Data.Eq (Eq((==)))
 > import Core_datatype
 
 attributes

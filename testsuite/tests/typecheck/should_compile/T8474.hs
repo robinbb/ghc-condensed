@@ -1,6 +1,12 @@
 {-# LANGUAGE ImplicitParams #-}
 module T8474 where
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (IO, print)
+
 data D = D Int deriving Show
 
 -- In 7.7 this took exponential time!

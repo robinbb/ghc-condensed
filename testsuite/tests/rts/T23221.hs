@@ -2,6 +2,14 @@
 
 module Main where
 
+import Data.List (length, reverse, take, (++))
+import Data.Function (($))
+import Data.Ord (Ord((<), (>=)))
+import Text.Read (read)
+import Text.Show (Show(show))
+import Prelude (Integral(div), Num((*), (+)), RealFrac(truncate), error,
+                fromIntegral, (^))
+
 import GHC.Exts
 import GHC.IO
 import System.Mem

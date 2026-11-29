@@ -2,6 +2,11 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 module T3807Export where
 
+import Control.Monad (Monad(return))
+import Text.Read (read)
+import System.IO (IO)
+import Prelude (Num((+)))
+
 import Foreign.C
 
 foo :: IO CInt

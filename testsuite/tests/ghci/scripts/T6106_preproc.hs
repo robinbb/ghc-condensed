@@ -1,4 +1,5 @@
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Concurrent
 import Data.ByteString as BS
 import System.Environment

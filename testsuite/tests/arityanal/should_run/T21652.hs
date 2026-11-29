@@ -1,3 +1,4 @@
+import System.IO (putStrLn)
 import GHC.Exts
 
 f, g :: a -> a

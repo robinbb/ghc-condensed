@@ -1,4 +1,5 @@
 --Testing flexible and Overlapping instances
+import Prelude  -- prelude-imports: no dump; list the names by hand
 class C a where { f :: a -> String; f _ = 3 }
 instance C Int where { f = id }
 instance C [Int] where f _ = "First"

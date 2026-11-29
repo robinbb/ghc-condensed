@@ -7,6 +7,14 @@
 
 
 module Main where
+import Data.Function (const, ($))
+import Data.Functor (Functor)
+import Data.Foldable (Foldable(foldMap))
+import Data.Traversable (Traversable(traverse))
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (print)
+import Prelude (Num((-)))
 import Control.Applicative (Applicative (..))
 import Data.Monoid (Sum (..))
 import qualified Data.Array as A

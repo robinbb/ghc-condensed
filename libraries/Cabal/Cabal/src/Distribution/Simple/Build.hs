@@ -1197,7 +1197,7 @@ emptySignatureModules clbi =
     emptyHsigFile modName =
       toUTF8LBS $
         "{-# OPTIONS_GHC -w #-}\n"
-          ++ "{-# LANGUAGE NoImplicitPrelude #-}\n"
+          ++ "\n"
           ++ "signature "
           ++ prettyShow modName
           ++ " where"

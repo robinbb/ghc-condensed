@@ -1,6 +1,15 @@
 module Main (main) where
 
 
+import Data.List (filter, length)
+import Data.Function (($))
+import Data.Eq (Eq((/=)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Int (Int)
+import Data.Word (Word)
+import System.IO (IO, print)
+import Prelude (Integer, Num(negate, (+), (-)), fromIntegral)
+
 main :: IO ()
 main = do
     print $ length vals

@@ -10,6 +10,10 @@
 
 module Foo where
 
+import Data.Bool (Bool)
+import Data.String (String)
+import Prelude (type (~))
+
 data A
 data B
 

@@ -1,6 +1,9 @@
 {-# LANGUAGE TypeFamilies #-}
 module T9582 where
 
+import Data.Int (Int)
+import Data.String (String)
+
 class C a where
   type T a
   m :: a -> T a

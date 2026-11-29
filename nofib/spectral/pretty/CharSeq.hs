@@ -4,6 +4,14 @@ module CharSeq (
       cShow
 )  where
 
+import Data.List ((++))
+import Data.Bool (Bool(False, True))
+import Data.Char (Char)
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Num((+), (-)))
+
 cShow   :: CSeq -> [Char]
 cNil    :: CSeq
 cAppend :: CSeq -> CSeq -> CSeq

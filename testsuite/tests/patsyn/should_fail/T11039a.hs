@@ -1,6 +1,8 @@
 {-# LANGUAGE PatternSynonyms, TypeFamilies #-}
 module T11039a where
 
+import Prelude (type (~))
+
 data A a = A a
 
 -- This should succeed

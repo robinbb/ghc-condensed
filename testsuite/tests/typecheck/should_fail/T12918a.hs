@@ -1,6 +1,8 @@
 {-# LANGUAGE DefaultSignatures #-}
 module T12918a where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad.Trans.Class
 
 class Monad m => MonadSupply m where

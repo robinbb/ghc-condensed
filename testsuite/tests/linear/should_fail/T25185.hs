@@ -3,6 +3,8 @@
 
 module T25185 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 f :: Int -> Int
 f x = x
 

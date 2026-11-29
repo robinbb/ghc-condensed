@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T23036 where
 
+import Prelude (undefined)
+
 import Language.Haskell.TH
 
 a, b, c :: ()

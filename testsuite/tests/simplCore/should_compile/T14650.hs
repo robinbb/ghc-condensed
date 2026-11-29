@@ -2,6 +2,13 @@ module MergeSort (
   msortBy
  ) where
 
+import Data.List (take)
+import Data.Bool (Bool(False, True), (||))
+import Data.Function (($))
+import Data.Ord (Ord((>), (>=)), Ordering(GT))
+import Data.Int (Int)
+import Prelude (Num((+), (-)), seq, undefined)
+
 infixl 7 :%
 infixr 6 :&
 

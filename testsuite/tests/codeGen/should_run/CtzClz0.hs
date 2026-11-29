@@ -3,6 +3,9 @@
 
 module Main where
 
+import Data.Eq (Eq((==)))
+import System.IO (IO)
+
 import GHC.Exts
 import Control.Monad
 

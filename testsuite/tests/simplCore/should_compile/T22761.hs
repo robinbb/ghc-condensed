@@ -1,5 +1,8 @@
 module T22761 where
 
+import Data.Bool (Bool(False, True))
+import Prelude (Integer, Num((*)))
+
 import T22761a
 
 newtype Mod m = Mod m deriving Num

@@ -3,6 +3,8 @@
 {-# OPTIONS_GHC -Wunused-type-patterns #-}
 module T16356_Compile2 where
 
+import Data.Int (Int)
+
 class C (a :: j) where
   type T1 (a :: j) (b :: k)
   type T1 @j @_ a _ = Int

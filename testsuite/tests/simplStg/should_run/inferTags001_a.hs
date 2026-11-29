@@ -2,6 +2,9 @@
 
 module A where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 data T = T !Int !Bool
 
 {-# NOINLINE g #-}

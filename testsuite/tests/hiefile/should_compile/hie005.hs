@@ -1,6 +1,9 @@
 module Literals where
 
 
+import Data.String (String)
+import Prelude (Fractional, Num((*), (+)))
+
 str :: String
 str = "str literal"
 

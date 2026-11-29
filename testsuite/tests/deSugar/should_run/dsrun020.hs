@@ -4,6 +4,11 @@
 
 module Main where
 
+import Data.Ord (Ord((<)))
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+import Prelude (Num((*), (+)))
+
 import Data.List(takeWhile)
 
 main = putStrLn (show output)

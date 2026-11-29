@@ -4,12 +4,14 @@
 -- stuff as we can.
 unit p where
     signature H where
+        import Prelude
         data T a = MkT (S a)
         data S a = MkS a
 
 -- keep this synced up!
 unit q where
     signature H where
+        import Prelude
         data T a = MkT (S a)
         data S a = MkS a
 
@@ -17,11 +19,13 @@ unit r where
     dependency p[H=<H>]
     dependency q[H=<H>]
     module M where
+        import Prelude
         import H
         x = MkT (MkS True)
 
 unit h-impl where
     module H where
+        import Prelude
         data T a = MkT (S a)
         data S a = MkS a
 

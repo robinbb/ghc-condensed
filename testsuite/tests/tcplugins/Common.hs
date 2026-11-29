@@ -8,6 +8,8 @@ module Common
   )
   where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- ghc
 import GHC.Core.Class
   ( Class )

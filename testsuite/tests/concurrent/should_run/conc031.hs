@@ -1,3 +1,7 @@
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Control.Monad (Monad((>>=)))
+import System.IO (print, putStrLn)
 import Control.Concurrent
 import Control.Exception
 import System.Mem ( performGC )

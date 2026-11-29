@@ -12,6 +12,11 @@ module T7803a
     , Piecewise (..)
     ) where
 
+import Data.List (map)
+import Data.Function (($))
+import Prelude (Double, Floating(log), Fractional((/)), Num((*), (+)),
+                error)
+
 import Data.Kind (Constraint, Type)
 
 class Evaluate poly where

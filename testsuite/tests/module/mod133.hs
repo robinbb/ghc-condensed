@@ -5,6 +5,9 @@
 
 module ShouldCompile where
 
+import Control.Applicative (Applicative(pure, (<*>)))
+import Prelude (undefined)
+
 import Control.Monad
 
 data Foo a = Foo a

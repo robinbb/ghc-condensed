@@ -1,5 +1,10 @@
 module T17810a where
 
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure, (<*), (<*>)))
+import Prelude (undefined)
+
 import Control.Monad
 import Control.Monad.IO.Class
 import Control.Monad.Except

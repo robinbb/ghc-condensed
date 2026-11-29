@@ -2,6 +2,10 @@
 {-# LANGUAGE TypeFamilies #-}
 module T10482 where
 
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (Num((+), (-)), even)
+
 data family Foo a
 data instance Foo (a, b) = FooPair !(Foo a) !(Foo b)
 newtype instance Foo Int = Foo Int

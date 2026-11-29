@@ -1,3 +1,5 @@
+import Data.List (sum)
+import System.IO (print)
 import Foreign.StablePtr
 
 -- compile without optimisation.

@@ -2,6 +2,9 @@
 
 module ShouldCompile where
 
+import Data.Ord (Ord)
+import Prelude (Num)
+
 -- I bet this test is a mistake!  From the layout it 
 -- looks as if 'test' takes three args, the latter two 
 -- of higher rank.  But the parens around these args are

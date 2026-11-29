@@ -1,5 +1,8 @@
 module T11232 where
 
+import Data.Maybe (maybe)
+import Data.Function (const, id)
+
 import Control.Monad
 import Data.Data
 

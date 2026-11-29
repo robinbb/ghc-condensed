@@ -3,6 +3,16 @@
 {-# LANGUAGE GADTs #-}
 module BDD where
 
+import Data.List (reverse)
+import Data.Tuple (fst)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq)
+import Text.Show (Show)
+import System.IO (IO)
+
 import Control.Monad (ap)
 import Test.Tasty
 import Test.Tasty.HUnit

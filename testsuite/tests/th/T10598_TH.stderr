@@ -1,4 +1,4 @@
-T10598_TH.hs:(27,2)-(42,51): Splicing declarations
+T10598_TH.hs:(35,2)-(50,51): Splicing declarations
     do fooDataName <- newName "Foo"
        mkFooConName <- newName "MkFoo"
        let fooType = conT fooDataName

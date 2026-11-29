@@ -10,6 +10,10 @@
 
 module T14761a where
 
+import Data.Maybe (Maybe)
+import Data.Char (Char)
+import Data.Int (Int)
+
 data A = A { a :: {-# UNPACK #-} Maybe Int }
 
 data x && y = Pair x y

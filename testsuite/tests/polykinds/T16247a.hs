@@ -4,6 +4,8 @@
 {-# LANGUAGE TypeOperators #-}
 module Bug where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind (Constraint, Type)
 import GHC.Generics (Rep1, U1(..))
 

@@ -2,6 +2,8 @@
 
 module T11016 where
 
+import Data.Int (Int)
+
 f1 :: (?x :: Int, _) => Int
 f1 = ?x
 

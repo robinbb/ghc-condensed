@@ -5,6 +5,14 @@
 
 module Obj where
 
+import Data.List ((++))
+import Data.Either (Either(Left, Right))
+import Data.Bool (otherwise)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Integer, even)
+
 import GHC.Exts
 import GHC.Word
 

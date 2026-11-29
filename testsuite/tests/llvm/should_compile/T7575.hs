@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE MagicHash, UnliftedFFITypes #-}
 module T7575 where
 

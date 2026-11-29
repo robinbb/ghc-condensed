@@ -2,6 +2,20 @@
 module Rsa (encrypt, decrypt, makeKeys)
 where
 
+import Data.List (and, concat, drop, filter, foldl, head, length, lines,
+                  map, reverse, take, unlines)
+import Data.Bool (Bool(True))
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Data.Enum (Enum(fromEnum, toEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (read)
+import Text.Show (Show(show))
+import Prelude (Integer, Integral(div, mod), Num((*), (+), (-)), even,
+                fromIntegral)
+
 import Control.Parallel
 import Control.Parallel.Strategies
 

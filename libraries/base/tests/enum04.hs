@@ -1,3 +1,7 @@
+import Control.Monad (Monad(return, (>>)))
+import Data.Int (Int)
+import System.IO (putStrLn)
+import Prelude (Double, Float, Integer, error)
 import Control.Exception
 
 -- enumFrom on basic numeric types should be strict

@@ -4,6 +4,10 @@
 
 module T18227B where
 
+import Data.Char (Char)
+import Data.Int (Int)
+import System.IO (IO, print)
+
 import Unsafe.Coerce
 
 test1 :: UnsafeEquality Int Char -> IO ()

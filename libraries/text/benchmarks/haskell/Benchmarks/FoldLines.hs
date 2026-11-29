@@ -10,6 +10,12 @@ module Benchmarks.FoldLines
     ( benchmark
     ) where
 
+import Data.Maybe (Maybe(Just))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 import Test.Tasty.Bench (Benchmark, bgroup, bench, whnfIO)
 import System.IO
 import qualified Data.Text as T

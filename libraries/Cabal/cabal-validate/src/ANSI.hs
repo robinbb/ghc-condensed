@@ -9,6 +9,13 @@ module ANSI
   , setSGR
   ) where
 
+import Data.List (concat, map)
+import Data.Function ((.))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+
 -- | Render a single numeric SGR sequence.
 rawSGR :: Int -> String
 rawSGR code = "\x1b[" <> show code <> "m"

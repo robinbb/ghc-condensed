@@ -1,6 +1,14 @@
 module Identifiers where
 
 
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Num((*), (+), (-)))
+
 foo, bar, baz :: Int -> Int -> Int
 foo x y = x + x * bar y x * y + y
 bar x y = y + x - baz x y - x + y

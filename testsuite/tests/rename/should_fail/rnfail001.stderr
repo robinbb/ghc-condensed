@@ -1,6 +1,6 @@
 
-rnfail001.hs:3:3: [GHC-10498]
+rnfail001.hs:5:3: [GHC-10498]
     Conflicting definitions for ‘x’
-    Bound at: rnfail001.hs:3:3
-              rnfail001.hs:3:5
+    Bound at: rnfail001.hs:5:3
+              rnfail001.hs:5:5
     In an equation for ‘f’

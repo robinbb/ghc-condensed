@@ -4,6 +4,8 @@
 
 module T15943 where
 
+import Data.Bool (Bool(False, True))
+
 import Data.Type.Equality
 import Data.Coerce
 import Data.Type.Coercion

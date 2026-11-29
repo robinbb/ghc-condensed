@@ -3,6 +3,8 @@
 
 module T18533 where
 
+import Data.Bool (Bool(False, True))
+
 data SBool (b :: Bool) where
   STrue  :: SBool 'True
   SFalse :: SBool 'False

@@ -3,6 +3,10 @@
 
 module T25115 where
 
+import Data.Bool (Bool(True))
+import Data.Ord (Ordering(EQ))
+import Data.Int (Int)
+
 import T25115a ( ABC )
 
 -- Check that we don't suggest to use the 'Foo' pattern synonym from

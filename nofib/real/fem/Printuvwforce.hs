@@ -9,6 +9,11 @@
 
 module Printuvwforce( uvwresult, forceresult) where
 
+import Data.List (concat, map, (++))
+import Data.Char (Char)
+import Data.Int (Int)
+import Prelude (Float)
+
 import Basics
 import Vector
 import DB_interface

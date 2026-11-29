@@ -12,6 +12,10 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Main where
 
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+
 import LargeBCO_A
 
 import Data.Binary.Get (runGet, Get, getWord32be)

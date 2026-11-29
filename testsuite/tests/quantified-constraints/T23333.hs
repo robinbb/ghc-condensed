@@ -2,6 +2,11 @@
 {-# LANGUAGE GADTs #-}
 module T23333 where
 
+import Data.Bool (Bool, not)
+import Data.Char (Char)
+import Data.Int (Int)
+import Prelude (type (~))
+
 import Data.Kind
 import Data.Coerce
 

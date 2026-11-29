@@ -6,6 +6,11 @@
 --
 module Subst(Subst, nullSubst, (->>), (@@), apply, unify) where
 
+import Data.List (elem, map)
+import Data.Bool (not, otherwise)
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+
 import PrologData
 
 infixr 3 @@

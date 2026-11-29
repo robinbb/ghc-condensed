@@ -1,5 +1,6 @@
 {-# LANGUAGE  TypeFamilies #-}
 module T23512a where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import GHC.Types
 
 type family F1 a :: k

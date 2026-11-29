@@ -17,6 +17,20 @@ module System.Console.Haskeline.Completion(
                         ) where
 
 
+import Data.List (break, elem, filter, map, notElem, null, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO)
+
 import System.FilePath
 import Data.List(isPrefixOf, sort)
 import Control.Monad(forM)

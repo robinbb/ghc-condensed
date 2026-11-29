@@ -1,3 +1,6 @@
+import Data.Function (($))
+import Control.Monad (MonadFail(fail))
+import System.IO (IO, putStrLn)
 import Control.Exception
 import GHC.IO.Exception
 import System.Environment

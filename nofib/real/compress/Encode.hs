@@ -6,6 +6,15 @@
 
 module Encode (encode) where
 
+import Data.List (foldr, (++))
+import Data.Bool (otherwise)
+import Data.Char (Char)
+import Data.Ord (Ord((<), (>), (>=)))
+import Data.Enum (Enum(toEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Num((+)))
+
 import Defaults
 import PTTrees
 

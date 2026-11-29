@@ -1,7 +1,7 @@
 tcfail199.hs:5:1: error: [GHC-83865]
-    • Couldn't match type: [Char]
-                     with: IO t0
-      Expected: IO t0
-        Actual: String
+    • Couldn't match type: [GHC.Internal.Types.Char]
+                     with: GHC.Internal.Types.IO t0
+      Expected: GHC.Internal.Types.IO t0
+        Actual: GHC.Internal.Base.String
     • When checking the type of the IO action ‘main’
 

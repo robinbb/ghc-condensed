@@ -3,6 +3,9 @@
 {-# LANGUAGE TypeFamilies          #-}
 module Bug where
 
+import Data.Maybe (Maybe)
+import Data.Bool (Bool)
+
 import Data.Kind
 
 -----

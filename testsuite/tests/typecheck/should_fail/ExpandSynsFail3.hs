@@ -6,6 +6,8 @@
 
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 type T5 = T4
 type T4 = T3
 type T3 = T2

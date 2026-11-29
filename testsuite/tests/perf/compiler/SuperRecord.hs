@@ -12,6 +12,18 @@
 {-# LANGUAGE MagicHash #-}
 module SuperRecord where
 
+import Data.List (reverse, (++))
+import Data.Maybe (Maybe(Just))
+import Data.Bool ((&&))
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, (>)))
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show(show, showsPrec), showParen, showString)
+import Prelude (error, fromIntegral, ($!))
+
 import Data.Proxy
 import Data.Typeable
 import Data.Kind

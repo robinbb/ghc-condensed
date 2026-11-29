@@ -2,6 +2,9 @@
 --
 module ShouldSucceed where
 
+import Data.Bool (Bool(True))
+import Data.Function (id)
+
 class Normal a
         where
         normal :: a -> Bool

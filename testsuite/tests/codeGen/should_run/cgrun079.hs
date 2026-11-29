@@ -3,6 +3,16 @@
 -- Tests for the timesInt2# primop
 module Main ( main ) where
 
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Monoid (Monoid(mconcat))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Integer, Num((*), (+), (-)), fromIntegral)
+
 import Data.Bits
 import GHC.Int
 import GHC.Exts

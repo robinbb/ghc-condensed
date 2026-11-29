@@ -1,5 +1,9 @@
 {-# LANGUAGE OverloadedRecordDot #-}
 
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (undefined)
 data Foo = Foo { foo :: Int } deriving Show
 
 main = do

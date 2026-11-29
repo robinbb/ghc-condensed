@@ -1,5 +1,9 @@
 {-# LANGUAGE TypeApplications #-}
 
+import Data.Function (const, ($), (.))
+import Control.Monad (Monad(return, (>>=)))
+import Text.Show (Show(show))
+import System.IO (IO, print)
 import Control.Monad (mapM_)
 import Control.Exception (SomeException, try)
 import System.IO (stdin, stdout, stderr)

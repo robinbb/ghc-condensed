@@ -1,4 +1,10 @@
 {-# OPTIONS_GHC -Wno-x-partial #-}
+import Data.List (concat, concatMap, head, lines, map, words, (++))
+import Data.Function (flip, ($), (.))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (read)
+import Prelude (Integral(mod), Num((+)), error)
 import qualified Data.IntSet as IntSet
 import Data.Array
 

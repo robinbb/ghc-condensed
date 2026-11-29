@@ -1,6 +1,8 @@
 {-# LANGUAGE UnliftedDatatypes #-}
 {-# LANGUAGE GADTs #-}
 
+import System.IO (print, putStrLn)
+import Prelude (error)
 import GHC.Exts
 import GHC.Types
 

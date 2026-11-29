@@ -1,5 +1,10 @@
 module Main (main) where
 
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (putStrLn)
+import Prelude (Num((+)))
+
 import EffBench
 import Control.Exception.Base
 import qualified Control.Monad.State.Strict as S

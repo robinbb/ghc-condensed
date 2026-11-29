@@ -19,6 +19,7 @@
 -- which is fine in this case, because the problem manifests either
 -- as failed compilation or wrong exe output, which I do check.
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 main =
   cabalTest $ withShorterPathForNewBuildStore .

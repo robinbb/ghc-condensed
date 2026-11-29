@@ -1,6 +1,9 @@
 
 module MiniLens ((^.), Getting, Lens', lens, view) where
 
+import Data.Function ((.))
+import Data.Functor (Functor, (<$>))
+
 import Data.Functor.Const (Const(..))
 
 type Lens s t a b = forall f. Functor f => (a -> f b) -> s -> f t

@@ -4,6 +4,9 @@
 
 module Bug where
 
+import Data.Bool (Bool(True))
+import Prelude (undefined)
+
 import Type.Reflection
 
 pattern X arg <- (checkFun -> arg)

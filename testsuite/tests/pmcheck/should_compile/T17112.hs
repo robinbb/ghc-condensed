@@ -4,6 +4,8 @@
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE FunctionalDependencies #-}
 
+import Data.Bool (Bool(True))
+import System.IO (IO, print)
 import Data.Functor.Identity
 
 data HideArg f where

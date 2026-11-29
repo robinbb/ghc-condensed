@@ -1,5 +1,9 @@
 module Main (main, f, g, h, i) where
 
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Num((+)))
+
 main = print (f 42)
 
 f, g, h, i :: Int -> Int

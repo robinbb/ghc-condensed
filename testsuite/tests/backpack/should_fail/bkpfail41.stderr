@@ -7,7 +7,7 @@
 [3 of 3] Processing r
   [1 of 2] Compiling B[sig]           ( r/B.hsig, nothing )
   [2 of 2] Instantiating p
-bkpfail41.bkp:10:9: error: [GHC-15843]
+bkpfail41.bkp:12:9: error: [GHC-15843]
     • Class ‘C’ has conflicting definitions in the module
       and its hsig file.
       Main module: type C :: Type -> Constraint

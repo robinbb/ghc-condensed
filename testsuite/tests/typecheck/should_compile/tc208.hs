@@ -8,6 +8,10 @@
 
 module ShouldCompile where
 
+import Data.Char (Char)
+import Data.Enum (Enum(succ))
+import Data.Int (Int)
+
 type PPDoc = (?env :: Int) => Char
 
 f :: Char -> PPDoc

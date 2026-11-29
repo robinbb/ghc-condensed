@@ -5,6 +5,9 @@
 
 module T1735_Help.Instances () where
 
+import Data.Char (Char)
+import Prelude (error)
+
 import T1735_Help.Basics
 import Data.Typeable
 

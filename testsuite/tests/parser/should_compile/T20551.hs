@@ -3,6 +3,8 @@
 
 module T20551 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 {-# COMPLETE T, Prelude.False #-}
 pattern T :: Bool
 pattern T <- True where

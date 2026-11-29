@@ -6,6 +6,17 @@
 
 module T17724 where
 
+import Data.List (replicate)
+import Data.Bool (otherwise)
+import Data.Function (const)
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>)))
+import Control.Applicative (Applicative((<*>)))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num((-)))
+
 import Control.Exception (evaluate)
 
 data Benchmarkable = forall a .

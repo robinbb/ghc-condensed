@@ -3,5 +3,7 @@
 
 module T14237 where
 
+import Prelude (Integer, Num((+)), type (~))
+
 f :: (Integer ~ a) => a -> Integer
 f = (+ 1)

@@ -5,6 +5,8 @@
 
 module Lift (testSuite) where
 
+import Data.Function (($))
+
 import           Test.Tasty (TestTree, testGroup)
 import           Test.Tasty.QuickCheck (testProperty, (===))
 import qualified Data.ByteString as BS

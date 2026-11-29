@@ -5,6 +5,12 @@
 
 module Main where
 
+import Data.List (replicate)
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(True))
+import Control.Monad (Monad(return))
+import System.IO (print)
+
 import System.IO.Unsafe
 
 main = print (sim (replicate 100000 ()))

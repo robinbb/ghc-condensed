@@ -5,6 +5,10 @@
 -- trusted code
 module SafeLang10_B where
 
+import Data.Bool (Bool(False))
+import Data.Int (Int)
+import Prelude (error)
+
 import SafeLang10_A
 
 instance {-# OVERLAPPABLE #-} Pos a where

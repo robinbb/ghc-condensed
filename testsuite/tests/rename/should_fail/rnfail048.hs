@@ -3,6 +3,8 @@
 
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 {-# NOINLINE[1] foo #-}
 {-# NOINLINE[~2] foo #-}
 {-# NOINLINE foo #-}

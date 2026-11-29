@@ -1,6 +1,13 @@
 
 module Main where
 
+import Data.List (iterate, (!!))
+import Data.Function (($))
+import Data.Int (Int)
+import Data.Word (Word)
+import System.IO (IO, print)
+import Prelude (Integral(rem), Num((*)), fromIntegral)
+
 import Data.Proxy
 import GHC.TypeNats
 import Numeric.Natural

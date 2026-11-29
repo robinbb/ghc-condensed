@@ -10,6 +10,9 @@ module System.Process.Environment.OsString (
     getEnvironment,
     ) where
 
+import Data.Maybe (Maybe)
+import System.IO (IO)
+
 import Data.Coerce (coerce)
 #if MIN_VERSION_filepath(1, 5, 0)
 import "os-string" System.OsString.Internal.Types (OsString(OsString))

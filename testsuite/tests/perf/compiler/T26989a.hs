@@ -2,6 +2,13 @@
 
 module T26989a where
 
+import Data.List ((++))
+import Data.Function (($))
+import Data.Functor (Functor)
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative(pure, (<*>)))
+import System.IO (IO)
+
 import Control.Monad (ap)
 
 newtype WriterT a = WriterT (IO (a, [()]))

@@ -1,5 +1,9 @@
 module Main where
 
+import Data.Either (Either(Left, Right))
+import Data.Function (($))
+import System.IO (IO, putStrLn)
+
 import Control.Concurrent.STM
 import Control.Exception
 

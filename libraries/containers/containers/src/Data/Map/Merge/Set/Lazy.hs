@@ -68,6 +68,10 @@ module Data.Map.Merge.Set.Lazy
   , Internal.runWhenMissingSet
   ) where
 
+import Data.Maybe (Maybe(Just))
+import Data.Functor (Functor, (<$>))
+import Control.Applicative (Applicative(pure))
+
 import qualified Data.Map.Internal as M
 import qualified Data.Map.Merge.Set.Internal as Internal
 import Data.Map.Merge.Set.Internal (WhenMatched(..), WhenMissingSet(..))

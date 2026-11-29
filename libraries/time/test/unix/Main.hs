@@ -1,5 +1,7 @@
 module Main where
 
+import System.IO (IO)
+
 import Test.Format.Format
 import Test.LocalTime.TimeZone
 import Test.Tasty

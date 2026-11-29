@@ -2,6 +2,8 @@
 
 module TupleFamilySolo where
 
+import Data.Int (Int)
+
 import Data.Tuple.Experimental (Tuple#)
 
 unboxedSoloFam :: Int

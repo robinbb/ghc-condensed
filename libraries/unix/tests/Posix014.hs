@@ -2,6 +2,12 @@
 -- !! Basic pipe usage
 module Main (main) where
 
+import Data.List (length)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import System.IO (IO)
+import Prelude (error, fromIntegral)
+
 import Control.Monad
 import System.Posix
 

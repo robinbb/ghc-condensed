@@ -2,6 +2,9 @@
 
 module Main where
 
+import Data.Function (($))
+import System.IO (print)
+
 import qualified RecordDotSyntaxA as A
 
 main = do

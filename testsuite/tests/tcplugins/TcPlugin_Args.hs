@@ -5,6 +5,9 @@
 
 module Main where
 
+import System.IO (IO, print, putStr)
+import Prelude (Integer)
+
 import Definitions
   ( MyClass(methC) )
 

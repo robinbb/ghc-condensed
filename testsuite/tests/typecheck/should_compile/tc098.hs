@@ -2,6 +2,9 @@
 
 module ShouldSucceed where
 
+import Data.Eq (Eq((==)))
+import Data.Ord (Ordering)
+
 type Cp a =  a -> a -> Ordering
 
 m :: Eq a => Cp a -> [a] -> a

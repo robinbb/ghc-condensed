@@ -3,6 +3,9 @@
 
 module Simpl009Help where
 
+import Data.String (String)
+import Prelude (error)
+
 import Control.Applicative (Applicative(..), Alternative(empty, (<|>)))
 import Control.Monad
 

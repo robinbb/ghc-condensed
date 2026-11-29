@@ -4,6 +4,8 @@
 
 module Test where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data family F r
 
 newtype instance F ()  = F () () deriving Eq

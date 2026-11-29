@@ -4,6 +4,13 @@ module LintCodes.Args
   )
   where
 
+import Data.List (any, unlines, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function (($))
+import Data.String (String)
+import Prelude (error)
+
 -- lint-codes
 import LintCodes.Static
   ( LibDir(..) )

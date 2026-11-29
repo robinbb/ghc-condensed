@@ -6,6 +6,8 @@ We want the RTS to catch it instead.
 
 module Main where
 
+import System.IO (print)
+
 import GHC.Base
 
 main :: IO ()

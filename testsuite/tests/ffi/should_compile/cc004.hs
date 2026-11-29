@@ -2,6 +2,8 @@
 -- !!! cc004 -- foreign declarations
 module ShouldCompile where
 
+import System.IO (IO)
+
 import Foreign
 import GHC.Exts
 import Data.Int

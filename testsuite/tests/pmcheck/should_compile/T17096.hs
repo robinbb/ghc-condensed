@@ -2,6 +2,16 @@
 -- Taken from the Dhall library
 module T17096 where
 
+import Data.List (all, map, null)
+import Data.Maybe (Maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, (&&))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Double, Integer, undefined)
+
 data Expr s a
     = Const String
     | Var Int

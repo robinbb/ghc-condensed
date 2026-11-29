@@ -1,5 +1,11 @@
 module Main where
 
+import Data.List ((++))
+import Data.Function (($))
+import Text.Show (Show(show))
+import System.IO (IO, print)
+import Prelude (Num((+)), error)
+
 import Control.Monad.ST.Lazy
 import Data.STRef.Lazy
 import Data.Array.ST

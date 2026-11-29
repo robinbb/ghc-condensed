@@ -7,6 +7,10 @@
 
 module Foo where
 
+ import Data.Eq (Eq)
+ import Data.Ord (Ord)
+ import Prelude (Num)
+
  import Data.Kind (Type)
  import Data.Data
 

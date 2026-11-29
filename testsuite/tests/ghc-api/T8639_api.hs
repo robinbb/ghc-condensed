@@ -1,5 +1,10 @@
 module Main where
 
+import Data.List (map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Control.Monad (mapM)
+
 import GHC
 import GHC.Driver.Monad
 import GHC.Driver.Ppr

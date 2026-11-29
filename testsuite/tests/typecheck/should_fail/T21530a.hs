@@ -2,6 +2,9 @@
 
 module T21530a where
 
+import Data.Eq (Eq)
+import Data.Int (Int)
+
 import Data.Kind
 import Data.Proxy
 

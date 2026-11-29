@@ -7,6 +7,8 @@
 
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data Bar = Bar Foo deriving Eq
 data Foo = Foo deriving Eq
 

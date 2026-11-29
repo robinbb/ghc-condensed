@@ -1,5 +1,5 @@
 
-Test.hs:3:1: error: [GHC-87110]
+Test.hs:5:1: error: [GHC-87110]
     Could not load module ‘Foo’.
     It is a member of the package ‘c-0.1’
     which is unusable due to missing dependencies:
@@ -12,5 +12,5 @@ Test.hs:3:1: error: [GHC-87110]
       c-0.1
     Use -v to see a list of the files searched for.
   |
-3 | import Foo
+5 | import Foo
   | ^^^^^^^^^^

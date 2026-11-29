@@ -1,2 +1,3 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 signature A(A(..)) where
 import Rec

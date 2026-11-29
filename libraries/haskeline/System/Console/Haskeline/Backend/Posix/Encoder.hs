@@ -13,6 +13,11 @@ module System.Console.Haskeline.Backend.Posix.Encoder (
         openInCodingMode,
         ) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True))
+import Data.Function (const, ($), (.))
+import Control.Monad (Monad(return))
+
 import Control.Monad.Catch (MonadMask, bracket)
 import System.IO
 import System.Console.Haskeline.Monads

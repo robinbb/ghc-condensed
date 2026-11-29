@@ -14,6 +14,11 @@ module Asb_routs
 	( get_asb_table, get_val, list_inner_prod, list_match_prod, add_mat, add_u, mult )
 	where
 
+import Data.List (concat, map, sum, zipWith, (++))
+import Data.Tuple (fst, snd)
+import Data.Int (Int)
+import Prelude (Num((*), (+)))
+
 import Defs
 import S_Array	-- not needed w/ proper module handling
 import Norm	-- ditto

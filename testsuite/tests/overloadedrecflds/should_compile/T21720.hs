@@ -3,6 +3,12 @@
 
 module T21720 where
 
+import Data.Maybe (Maybe(Nothing))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure, (<*>)))
+import System.IO (IO)
+import Prelude (Integer)
+
 import Language.Haskell.TH
 
 main :: IO ()

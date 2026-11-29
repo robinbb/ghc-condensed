@@ -1,4 +1,4 @@
-MultiLayerModules.hs:334:8: error: [GHC-87897]
+MultiLayerModules.hs:335:8: error: [GHC-87897]
     • Exception when trying to run compile-time code:
         deliberate error
       Code: (error "deliberate error")

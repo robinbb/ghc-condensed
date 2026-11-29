@@ -1,4 +1,4 @@
-TH_NestedSplicesFail4.hs:4:11: error: [GHC-83865]
+TH_NestedSplicesFail4.hs:6:11: error: [GHC-83865]
     • Couldn't match type: GHC.Internal.TH.Monad.Code m0 Char
                      with: GHC.Internal.TH.Monad.Q GHC.Internal.TH.Syntax.Exp
       Expected: GHC.Internal.TH.Lib.ExpQ

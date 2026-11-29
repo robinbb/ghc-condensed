@@ -2,6 +2,8 @@
 
 module VtaCoerce where
 
+import Data.Int (Int)
+
 import Data.Coerce (coerce)
 
 newtype Age = Age Int

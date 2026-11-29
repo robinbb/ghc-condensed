@@ -4,6 +4,8 @@
 
 module T8002a where
 
+import Data.Maybe (Maybe)
+
 import Data.Kind (Type)
 
 import T8002b

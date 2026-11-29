@@ -1,17 +1,22 @@
 unit bar where
     signature H1(bar) where
+        import Prelude
         data A = MkA { foo :: Int, bar :: Bool }
 
 unit foo where
     signature H2(foo) where
+        import Prelude
         data A = MkA { foo :: Int, bar :: Bool }
 
 unit impl where
     module M1 where
+        import Prelude
         data A = MkA { foo :: Int, bar :: Bool }
     module M2 where
+        import Prelude
         data A = MkA { foo :: Int, bar :: Bool }
     module M(foo, bar) where
+        import Prelude
         import M1(foo)
         import M2(bar)
 

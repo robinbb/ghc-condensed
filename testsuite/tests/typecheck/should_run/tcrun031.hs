@@ -4,6 +4,10 @@
 
 module Main where
 
+import Data.Char (Char)
+import Text.Show (Show)
+import System.IO (print)
+
 class C a b where
   op :: a -> b -> b
 instance C [a] Char where

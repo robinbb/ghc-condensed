@@ -2,6 +2,12 @@
 {-# LANGUAGE Trustworthy #-}
 module Main where
 
+import Data.List ((++))
+import Data.Function (($))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+
 import safe SafeLang10_A -- trusted lib
 import safe SafeLang10_B -- untrusted plugin
 

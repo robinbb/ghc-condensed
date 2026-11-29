@@ -5,6 +5,8 @@
 
 module Roman where
 
+import Data.Function (id)
+
 foo :: (forall m. m a -> m b) -> m a -> m b
 {-# NOINLINE foo #-}
 foo f = f

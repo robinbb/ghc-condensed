@@ -1,6 +1,12 @@
 {-# LANGUAGE MagicHash #-}
 module Main where
 
+import Data.Function (($))
+import Data.Int (Int)
+import Text.Read (Read, read)
+import Text.Show (Show(show))
+import System.IO (IO, print)
+
 data T  a = MkT  { runT  :: a, (##)  :: a } deriving (Read, Show)
 data T# a = MkT# { runT# :: a, (###) :: a } deriving (Read, Show)
 

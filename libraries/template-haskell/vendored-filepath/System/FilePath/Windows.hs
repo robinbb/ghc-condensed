@@ -103,6 +103,20 @@ module System.FilePath.Windows
     )
     where
 
+import Data.List (all, any, break, drop, dropWhile, elem, filter, foldr,
+                  init, last, map, null, reverse, span, take, takeWhile,
+                  (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<=), (>=)))
+import Data.String (String)
+import System.IO (FilePath, IO)
+
 import Data.Char(toLower, toUpper, isAsciiLower, isAsciiUpper)
 import Data.Maybe(isJust)
 import Data.List(stripPrefix, isSuffixOf)

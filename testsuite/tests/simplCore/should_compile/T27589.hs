@@ -1,5 +1,8 @@
 module T28589 where
 
+import Data.List (map)
+import Prelude (Num((*), (+)))
+
 wombat :: Num a => a -> a
 {-# INLINE wombat #-}
 wombat x = x+x*x

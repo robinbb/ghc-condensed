@@ -1,18 +1,23 @@
 unit impl where
     module A where
+        import Prelude
         data T = T
     module B(module A, module B) where
+        import Prelude
         import A
         instance Show T where
             show T = "T"
     module C(module B) where
+        import Prelude
         import B
 
 unit sig where
     signature B where
+        import Prelude
         data T
         instance Show T
     module App where
+        import Prelude
         import B
         app :: T -> IO ()
         app t = print t

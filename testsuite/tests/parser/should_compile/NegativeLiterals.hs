@@ -2,6 +2,9 @@
 
 module NegativeLiterals where
 
+import Data.Bool ((||))
+import Prelude (Integer, Num((-)), RealFrac(floor), even)
+
 import GHC.Exts
 
 ------------------------------------

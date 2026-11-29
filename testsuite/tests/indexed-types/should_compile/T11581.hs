@@ -2,6 +2,9 @@
 
 module T11581 where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 import Data.Kind (Type)
 
 type family F a :: Type -> Type

@@ -1,5 +1,13 @@
 module Main where
 
+import Data.List (map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import System.IO (IO, putStrLn)
+
 -- base
 import Control.Applicative
 import Control.Monad.IO.Class

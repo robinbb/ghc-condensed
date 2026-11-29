@@ -13,6 +13,14 @@ or whether the search should be continued for alternative solutions.
 ------------------------------------------------------------------------------}
 
 module Main where
+import Data.List (elem, foldr1, head, length, lines, map, tail, take, words,
+                  zip, (++))
+import Data.Bool (Bool(False), (||))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Text.Read (read)
+import Text.Show (Show(show))
+import Prelude (Num((+)))
 import Result
 import Table
 import Knowledge

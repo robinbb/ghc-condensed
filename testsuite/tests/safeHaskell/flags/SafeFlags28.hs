@@ -4,6 +4,8 @@
 -- We don't actually check that here though, see test '' for that.
 module SafeFlags28 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 f :: Int
 f = 1
 

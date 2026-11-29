@@ -3,6 +3,8 @@
 
 module Arbitrary where
 
+import Data.Functor (Functor(fmap))
+
 import Test.QuickCheck
 
 import qualified Data.ByteString as B

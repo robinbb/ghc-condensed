@@ -4,6 +4,11 @@
 
 module T3108 where
 
+import Data.Bool (Bool)
+import Data.Function (const)
+import Data.Int (Int)
+import Prelude (undefined)
+
 -- Direct recursion terminates (typechecking-wise)
 
 class C0 x

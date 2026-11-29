@@ -1,4 +1,12 @@
 module Vectors(Vector,vec,x,y,z,inpr,mulv,len,norm) where
+import Data.List (length, map, sum, zipWith, (!!))
+import Data.Function ((.))
+import Data.Eq (Eq)
+import Data.Ord (Ord((>), (>=)))
+import Text.Read (Read(readList, readsPrec), lex, readParen)
+import Text.Show (Show(showList, showsPrec), showParen, showString)
+import Prelude (Floating(sqrt), Fractional((/)),
+                Num(abs, fromInteger, negate, signum, (*), (+), (-)))
 import Numbers
 {- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 -- section 2: Vectors

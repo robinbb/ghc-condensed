@@ -42,6 +42,13 @@ trail alone, but adding the information prevents
 unnecessary traversal of the trail.
 
 \begin{code}
+import Data.List (init, last, length, notElem, take, (++), (!!))
+import Data.Bool (Bool(True), otherwise, (&&))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<=), (>)))
+import Data.Int (Int)
+import Text.Show (Show(show, showsPrec), showString)
+import Prelude (Integral(div, mod), Num((*), (+), (-)), error)
 import Sort(quickSort)
 
 type Tile     = (Int,Int)

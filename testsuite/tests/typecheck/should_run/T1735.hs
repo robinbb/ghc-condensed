@@ -5,6 +5,13 @@
 
 module Main (main) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
+import Data.Eq (Eq((==)))
+import Text.Show (Show)
+import System.IO (IO, print)
+import Prelude (error)
+
 import T1735_Help.Basics
 import T1735_Help.Xml
 

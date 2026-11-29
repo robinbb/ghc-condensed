@@ -2,6 +2,11 @@
 {-# LANGUAGE ExistentialQuantification #-}
 module RnFail055 where
 
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Prelude (Float)
+
 f1 :: Float -> Int
 
 type S1 a b c = (a,b)

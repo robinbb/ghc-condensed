@@ -2,6 +2,11 @@
 
 module T9064 where
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import Text.Show (Show(show))
+
 import Language.Haskell.TH
 import System.IO
 

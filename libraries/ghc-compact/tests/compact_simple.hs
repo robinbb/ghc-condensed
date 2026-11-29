@@ -1,5 +1,16 @@
 module Main where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just))
+import Data.Function (($))
+import Control.Monad (Monad(return), (=<<))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, print)
+import Prelude (Integer)
+
 import Control.Exception
 import System.Mem
 

@@ -16,6 +16,9 @@ module Compat.TempFile (
     openTempFile
   ) where
 
+import Data.String (String)
+import System.IO (FilePath, IO)
+
 #if !MIN_VERSION_base(4,14,0) && defined(mingw32_HOST_OS) \
     && !defined(__IO_MANAGER_WINIO__)
 #define NEEDS_TEMP_WORKAROUND 1

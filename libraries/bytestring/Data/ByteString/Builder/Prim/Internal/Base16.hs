@@ -22,6 +22,10 @@ module Data.ByteString.Builder.Prim.Internal.Base16 (
   , encode8_as_16h
   ) where
 
+import Data.Function ((.))
+import System.IO (IO)
+import Prelude (fromIntegral)
+
 import Foreign
 import GHC.Exts (Addr#, Ptr(..))
 #if PURE_HASKELL

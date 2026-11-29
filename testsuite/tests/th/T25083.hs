@@ -9,6 +9,7 @@
  -}
 {-# LANGUAGE TemplateHaskell, QuasiQuotes #-}
 
+import System.IO (IO, print)
 import Language.Haskell.TH
 import Control.Concurrent
 

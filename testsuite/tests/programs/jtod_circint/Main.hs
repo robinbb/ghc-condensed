@@ -1,4 +1,7 @@
 module Main where
+import Data.List (take)
+import Text.Show (shows)
+import System.IO (putStr)
 import Signal
 import Bit
 

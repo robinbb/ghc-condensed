@@ -1,4 +1,5 @@
 {-# LANGUAGE TemplateHaskell #-}
+import System.IO (IO, putStrLn)
 import Language.Haskell.TH.Syntax (lift)
 import A
 

@@ -1,5 +1,7 @@
 module Lib where
 
+import Data.Int (Int)
+
 data T = A | B | C
 
 f :: T -> Int

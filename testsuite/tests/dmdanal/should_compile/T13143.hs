@@ -1,5 +1,9 @@
 module T13143 where
 
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 {-# NOINLINE f #-}
 f :: Int -> a
 f x = f x

@@ -2,6 +2,7 @@
 {-# OPTIONS_GHC -fno-warn-redundant-constraints #-}
 
 module T11187 where
+import Prelude (type (~))
 import Data.Type.Coercion
 
 type family X

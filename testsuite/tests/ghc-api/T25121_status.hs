@@ -5,6 +5,13 @@
 
 module Main where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+
 import Type.Reflection
 import GHC.Hs
 

@@ -1,6 +1,11 @@
 {-# LANGUAGE TypeData, TypeFamilies #-}
 module Main where
 
+import Data.Maybe (Maybe(Just))
+import Data.Function (id)
+import Data.Int (Int)
+import System.IO (IO, print)
+
 import Type.Reflection
 import Data.Type.Equality
 

@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 -- Test building an executable whose main-is is a C source found in the hs-source-dirs.
 -- It is a bit counter intuitive that we look for non-haskell sources in

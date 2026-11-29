@@ -4,6 +4,8 @@
 
 module T20423b where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Exts
 
 type LPGADT :: forall (l :: Levity) -> TYPE (BoxedRep l)

@@ -3,6 +3,9 @@
 
 module T15625a where
 
+import Control.Monad (Monad)
+import Prelude (undefined, type (~))
+
 import Data.Kind
 
 type Cat ob = ob -> ob -> Type

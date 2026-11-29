@@ -8,6 +8,9 @@
 -- shouldn't say `Unboxed` for `t`!
 module T19407 where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 data Huge = Huge Bool () () () () () () () () () () () () () () () () () () () () ()
 data T = T { h :: Huge, n :: Int }
 

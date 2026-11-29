@@ -28,6 +28,8 @@
 
 module ShouldFail where
 
+import Data.Maybe (Maybe)
+
 class G a
 class L a b | a -> b
 class (G a, L a b) => C a b

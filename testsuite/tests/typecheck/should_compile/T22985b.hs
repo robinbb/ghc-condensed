@@ -1,5 +1,7 @@
 module T22985b where
 
+import Prelude (Num, asTypeOf)
+
 type Phase n = n
 
 addExpr :: Num a => Phase a -> a

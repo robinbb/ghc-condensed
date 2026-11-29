@@ -2,6 +2,8 @@
 {-# LANGUAGE GADTs #-}
 module GADTRecords (H1(..)) where
 
+import Prelude
+
 -- | h1
 data H1 a b where
   C1 :: H1 a b

@@ -1,4 +1,4 @@
-T20260.hs:10:3: error: [GHC-88221]
+T20260.hs:12:3: error: [GHC-88221]
     • Mismatched type name in type family instance.
         Expected: Foo
           Actual: Bar

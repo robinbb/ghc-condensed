@@ -1,4 +1,4 @@
-T25004k.hs:9:16: error: [GHC-48010]
+T25004k.hs:11:16: error: [GHC-48010]
     • Empty list of alternatives in \case expression
       checked against a forall-type: forall (xs :: k) -> ...
     • In the first argument of ‘cont’, namely ‘(\case)’

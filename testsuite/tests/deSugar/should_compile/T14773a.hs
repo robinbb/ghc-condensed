@@ -2,6 +2,9 @@
 
 module T14773a where
 
+import Data.Bool (Bool, otherwise)
+import Data.Int (Int)
+
 foo :: Bool -> Int
 foo b = if | b -> 1
 

@@ -3,6 +3,10 @@
 
 module C where
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import System.IO (putStrLn)
+
 import T22840A
 import T22840B
 import Control.Monad.IO.Class

@@ -5,6 +5,13 @@
 -- ==========================================================--
 
 module MyUtils where
+import Data.List (concat, map, (++))
+import Data.Bool (Bool(False, True))
+import Data.Function (flip)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Prelude (Num((+), (-)), error)
 import BaseDefs
 
 infixl 9 ##

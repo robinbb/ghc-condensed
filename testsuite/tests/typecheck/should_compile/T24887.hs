@@ -3,6 +3,9 @@
 
 module Data.Array.Nested.Internal where
 
+import Data.Bool (Bool(False))
+import Prelude (undefined)
+
 import Data.Coerce (coerce)
 
 

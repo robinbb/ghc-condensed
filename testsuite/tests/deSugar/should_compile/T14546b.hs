@@ -1,3 +1,4 @@
+import System.IO (IO, putStrLn)
 main :: IO ()
 main = do
    case "foo" of

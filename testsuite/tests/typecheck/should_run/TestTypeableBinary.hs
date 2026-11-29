@@ -1,5 +1,12 @@
 {-# LANGUAGE MagicHash #-}
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just))
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Eq (Eq((/=)))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
 import qualified Data.ByteString as BS
 import Type.Reflection
 import Data.Binary

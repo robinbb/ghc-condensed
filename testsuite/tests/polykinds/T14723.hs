@@ -4,6 +4,10 @@
 
 module T14723 () where
 
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (undefined, type (~))
+
 import Data.Coerce( coerce )
 import Data.Kind (Type)
 import Data.Proxy (Proxy(..))

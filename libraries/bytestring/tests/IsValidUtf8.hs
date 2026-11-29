@@ -1,5 +1,21 @@
 module IsValidUtf8 (testSuite) where
 
+import Data.List (cycle, filter, foldr, init, map, replicate, take, (++))
+import Data.Bool (Bool, not, otherwise)
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Foldable (Foldable(foldMap))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, (<), (<=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+import Prelude (Integral(div), Num((*), (+), (-)), fromIntegral)
+
 import Data.Bits (shiftR, (.&.), shiftL)
 import Data.ByteString (ByteString)
 import qualified Data.ByteString.Short as SBS

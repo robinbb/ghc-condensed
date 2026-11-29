@@ -2,6 +2,8 @@
 
 module T7022a where
 
+import Control.Monad (Monad(return))
+
 import Language.Haskell.TH
 
 makeSList :: Q [Dec]

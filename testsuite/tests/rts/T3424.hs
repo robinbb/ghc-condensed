@@ -1,6 +1,14 @@
 
 module Main (main) where
 
+import Data.List (head)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (Num((*), (+)))
+
 import Control.Monad (guard)
 
 main :: IO ()

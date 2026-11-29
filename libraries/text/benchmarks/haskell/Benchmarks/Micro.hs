@@ -2,6 +2,13 @@
 
 module Benchmarks.Micro (benchmark) where
 
+import Data.List (map, replicate, (++))
+import Data.Function (($), (.))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Double, Num((*), (+), (-)), fromIntegral)
+
 import qualified Data.List.NonEmpty as NE
 import qualified Data.Text.Lazy as TL
 import qualified Data.Text as T

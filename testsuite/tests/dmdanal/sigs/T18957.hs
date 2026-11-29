@@ -5,6 +5,10 @@
 -- that affects call demands.
 module T18957 where
 
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Prelude (Num((+)), seq)
+
 -- | Should put its first argument under head demand
 -- Note that seq' is like seq, but NOINLINE, so the calling code will not have
 -- access to the case binder. That is the difference between 'h1' and 'h2'.

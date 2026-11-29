@@ -1,6 +1,8 @@
 -- Type signature and definition with name typo
 module M where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- Both in global scope
 simpleFuntcion :: Int -> Bool
 simpleFunction i = i > 5

@@ -4,6 +4,8 @@
 
 module T17267b where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- Now rejected
 uc :: a -> b
 uc = oops where

@@ -3,6 +3,8 @@
 
 module Text.XHtml.Frameset.Attributes where
 
+import Data.Int (Int)
+
 import Text.XHtml.Internals
 
 -- * Extra attributes in XHTML Frameset

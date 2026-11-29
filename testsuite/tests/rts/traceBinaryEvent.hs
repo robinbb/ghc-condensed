@@ -1,6 +1,8 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE OverloadedStrings #-}
+import Data.Bounded (Bounded(maxBound))
+import Prelude (Num((+)), fromIntegral)
 import Data.Word
 import GHC.Base
 import GHC.Ptr

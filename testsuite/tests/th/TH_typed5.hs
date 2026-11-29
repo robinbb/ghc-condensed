@@ -2,6 +2,11 @@
 
 module Main where
 
+import Data.Function (id, ($))
+import Data.Functor (Functor(fmap))
+import Control.Monad ((=<<))
+import System.IO (putStrLn)
+
 import Language.Haskell.TH
 import Language.Haskell.TH.Ppr
 

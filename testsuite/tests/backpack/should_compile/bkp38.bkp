@@ -2,6 +2,7 @@
 {-# LANGUAGE RoleAnnotations #-}
 unit p where
     signature A where
+        import Prelude
         import Data.Kind (Type)
         type role K nominal
         data K (a :: Type)
@@ -9,6 +10,7 @@ unit p where
         instance Show (K Bool)
 unit q where
     module A where
+        import Prelude
         import Data.Kind (Type)
         type role T representational nominal
         data T a (b :: Type) = MkT

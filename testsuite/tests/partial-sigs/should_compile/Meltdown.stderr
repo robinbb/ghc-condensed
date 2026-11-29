@@ -11,11 +11,11 @@ TYPE CONSTRUCTORS
     roles nominal nominal nominal phantom phantom phantom
 CLASS INSTANCES
   instance forall k1 k2 (a :: k1) (b :: k2). Functor (NukeMonad a b)
-    -- Defined at Meltdown.hs:9:10
+    -- Defined at Meltdown.hs:14:10
   instance forall k1 k2 (a :: k1) (b :: k2).
            Applicative (NukeMonad a b)
-    -- Defined at Meltdown.hs:12:10
+    -- Defined at Meltdown.hs:17:10
   instance forall k1 k2 (a :: k1) (b :: k2). Monad (NukeMonad a b)
-    -- Defined at Meltdown.hs:16:10
+    -- Defined at Meltdown.hs:21:10
 Dependent modules: []
 Dependent packages: [base-4.23.0.0]

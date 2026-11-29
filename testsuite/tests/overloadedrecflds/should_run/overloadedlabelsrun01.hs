@@ -3,6 +3,8 @@
 {-# LANGUAGE OverloadedLabels
   #-}
 
+import Data.Bool (Bool(False, True))
+import System.IO (print)
 import GHC.OverloadedLabels
 
 instance IsLabel "true" Bool where

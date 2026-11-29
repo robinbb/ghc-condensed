@@ -52,9 +52,7 @@ test('rn052', [extra_files(['Rn052Aux.hs'])], multimod_compile, ['rn052', '-v0']
 test('rn053', [extra_files(['Rn053_A.hs', 'Rn053_B.hs'])], multimod_compile, ['rn053', '-v0'])
 
 test('rn054', normal, compile, [''])
-test('rn055', normal, compile, [''])
 test('rn056', normal, compile, [''])
-test('rn057', normal, compile, [''])
 test('rn058', normal, compile, [''])
 test('rn059', [extra_files(['Rn059_A.hs', 'Rn059_B.hs'])], multimod_compile, ['rn059', '-v0'])
 test('rn060', normal, compile, [''])

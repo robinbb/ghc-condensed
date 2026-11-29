@@ -1,5 +1,9 @@
 module Data_Lazy where
 
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Text.Show (Show)
+
 import LrcPrelude
 
 --

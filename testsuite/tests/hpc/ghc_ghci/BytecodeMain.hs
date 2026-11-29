@@ -1,5 +1,9 @@
 module Main where
 
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (Num((*), (+)))
+
 inc :: Int -> Int
 inc x = x + 1
 

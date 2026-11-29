@@ -1,5 +1,7 @@
 -- !!! Test passing doubles to a ccall
 
+import Control.Monad (Monad((>>=)))
+import System.IO (IO, print)
 import Foreign.C
 
 foreign import ccall unsafe "math.h sin"

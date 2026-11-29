@@ -2,6 +2,9 @@
 {-# LANGUAGE PatternSynonyms #-}
 module T17340 where
 
+import Data.Bool (Bool(False, True), not)
+import Data.Int (Int)
+
 data A = A { a :: () }
 data B = B
 newtype C = C Int

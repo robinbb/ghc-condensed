@@ -24,7 +24,6 @@ GHCi-specific dynamic flag settings:
   -fno-print-explicit-foralls
 other dynamic, non-language, flag settings:
 warning settings:
-  -Wno-implicit-prelude
 ~~~~~~~~~~ Testing :show languages
 base language is: GHC2021
 with the following modifiers:

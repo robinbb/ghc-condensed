@@ -8,6 +8,14 @@
 -- time.
 module Main where
 
+import Data.List ((++))
+import Data.Bool (otherwise, (||))
+import Data.Function (($), (.))
+import Data.Ord (Ord((<), (>=)))
+import Text.Show (Show(show))
+import System.IO (IO, print)
+import Prelude (Num((+)), error)
+
 import GHC.Exts
 import GHC.ST
 

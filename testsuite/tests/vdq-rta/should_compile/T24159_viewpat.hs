@@ -3,6 +3,9 @@
 -- Test the -Wview-pattern-signatures warning
 module T24159_viewpat where
 
+import Data.Bool (Bool(True))
+import Data.Function (id)
+
 import Data.Maybe
 
 f1 (isJust -> True :: Bool) = ()

@@ -1,4 +1,11 @@
  module Parse(Parse(..),whiteSpace,seperatedBy) where
+ import Data.List (all, dropWhile, map, tail, (++))
+ import Data.Bool (Bool(True))
+ import Data.Function ((.))
+ import Data.Eq (Eq((/=)))
+ import Data.Ord (Ord((>=)))
+ import Data.Int (Int)
+ import Data.String (String)
  import Data.Char -- 1.3
  import StdLib
  class Parse a where

@@ -1,3 +1,9 @@
+import Data.List (elem, (++))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import Text.Read (read)
+import Text.Show (Show(show))
+import Prelude (Num((+)))
 import System.IO
 
 main = do

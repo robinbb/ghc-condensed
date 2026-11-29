@@ -2,6 +2,8 @@
 -- 
 -- empty arrays are legal, but indexing them is undefined!
 --
+import Data.Int (Int)
+import System.IO (print)
 import Data.Array
 
 main =

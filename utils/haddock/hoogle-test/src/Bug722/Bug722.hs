@@ -2,6 +2,8 @@
 {-# LANGUAGE TypeOperators, TypeFamilies #-}
 module Bug722 where
 
+import Prelude
+
 import Data.Kind (Type)
 
 class Foo a where

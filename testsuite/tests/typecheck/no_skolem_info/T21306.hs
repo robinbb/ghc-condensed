@@ -2,6 +2,8 @@
 
 module Bug where
 
+import Prelude (undefined, type (~))
+
 data Foo a b where
   Foo :: Bar a b c -> Foo as c -> Foo (a,as) b
 

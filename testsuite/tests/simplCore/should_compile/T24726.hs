@@ -3,6 +3,9 @@
 
 module T24726 where
 
+import Data.Int (Int)
+import Prelude (undefined)
+
 data Stream a = forall s. Stream (s -> ()) s
 
 concatMapS :: (a -> Stream b) -> Stream a -> Stream b

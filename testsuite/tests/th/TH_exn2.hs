@@ -6,6 +6,8 @@
 
 module TH where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 $( do { ds <- [d| |] 
       ; return (tail ds) }
  )

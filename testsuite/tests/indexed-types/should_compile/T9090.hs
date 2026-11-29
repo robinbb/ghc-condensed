@@ -3,6 +3,11 @@
 
 module T9090 where
 
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool)
+import Data.Eq (Eq((/=)))
+import Prelude (error)
+
 import GHC.Exts (Constraint)
 
 type family F (c :: Constraint) :: Constraint

@@ -1,6 +1,10 @@
 {-# LANGUAGE MagicHash, UnboxedTuples, BangPatterns #-}
 module Main where
 
+import Data.Function (($))
+import System.IO (print)
+import Prelude (Num((+), (-)))
+
 import GHC.Exts
 
 {-# NOINLINE foo1 #-} -- Make it harder to get right

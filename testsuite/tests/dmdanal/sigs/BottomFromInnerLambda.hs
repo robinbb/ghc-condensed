@@ -1,5 +1,9 @@
 module BottomFromInnerLambda where
 
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (error, seq)
+
 expensive :: Int -> Int
 expensive 0 = 0
 expensive n = expensive n

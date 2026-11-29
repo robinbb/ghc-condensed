@@ -1,3 +1,6 @@
+import Data.Maybe (Maybe(Nothing))
+import Data.Function (flip, ($))
+import System.IO (IO, putStrLn)
 import Control.Concurrent
 import System.Posix.Signals
 

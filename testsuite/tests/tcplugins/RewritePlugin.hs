@@ -2,6 +2,11 @@
 {-# LANGUAGE ViewPatterns #-}
 
 module RewritePlugin where
+import Data.Maybe (Maybe(Just))
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.String (String)
 -- Rewriting type family applications.
 
 -- base

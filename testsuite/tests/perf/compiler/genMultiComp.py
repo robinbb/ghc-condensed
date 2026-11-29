@@ -41,7 +41,7 @@ def mk_top_mod(p):
     pdir = unit_dir(p)
     topfname = os.path.join(pdir, top_fname(p) + '.hs')
     header = 'module %s where' % top_fname(p)
-    imports = ['import %s' % mod_name(p, m) for m in range(modules_per)]
+    imports = ['import Prelude'] + ['import %s' % mod_name(p, m) for m in range(modules_per)]
     with open(topfname, 'w') as fout:
         fout.write(header + '\n')
         fout.write('\n'.join(imports))
@@ -50,7 +50,7 @@ def mk_mod(p, k):
     pdir = unit_dir(p)
     fname = os.path.join(pdir, mod_name(p, k) + '.hs')
     header = 'module %s where' % mod_name(p,k)
-    imports1 = ['import ' + top_fname(pn) for pn in range(p)]
+    imports1 = ['import Prelude'] + ['import ' + top_fname(pn) for pn in range(p)]
     imports2 = ['import ' + mod_name(p, kn) for kn in range(k)]
     with open(fname, 'w') as fout:
         fout.write(header + '\n')

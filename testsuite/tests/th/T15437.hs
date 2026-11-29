@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T15437 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import T15437A
 
 f :: Int

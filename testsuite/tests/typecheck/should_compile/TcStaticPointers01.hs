@@ -2,6 +2,10 @@
 
 module StaticPointers01 where
 
+import Data.Bool (Bool, (&&))
+import Data.Function (id, (.))
+import Data.Int (Int)
+
 import GHC.StaticPtr
 
 f0 :: StaticPtr (Int -> Int)

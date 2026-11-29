@@ -3,6 +3,8 @@
 -- Based on singleton-gadts
 module T12088sg1 where
 
+import Control.Monad (Monad(return))
+
 import Data.Kind (Type)
 
 type Promote :: Type -> Type

@@ -2,6 +2,12 @@ module UnitTests.Distribution.Utils.ShortText
     ( tests
     ) where
 
+import Data.Bool (Bool)
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare))
+import Data.String (String)
+
 import Data.Monoid as Mon
 import Test.Tasty
 import Test.Tasty.QuickCheck

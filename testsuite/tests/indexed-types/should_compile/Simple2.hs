@@ -2,6 +2,11 @@
 
 module ShouldCompile where
 
+import Data.Bool (Bool(False, True))
+import Data.Char (Char)
+import Data.Int (Int)
+import Prelude (Float, undefined)
+
 class C3 a where
   data S3  a            -- kind is optional
   data S3n a            -- kind is optional

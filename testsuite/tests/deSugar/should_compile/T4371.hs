@@ -1,6 +1,8 @@
 {-# LANGUAGE ViewPatterns #-}
 module T4371 where
 
+import Data.Maybe (Maybe(Just))
+
 import Data.Typeable
 
 data E1 = E1 deriving Typeable

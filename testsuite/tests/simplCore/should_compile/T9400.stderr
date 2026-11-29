@@ -1,8 +1,8 @@
-T9400.hs:13:9: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+T9400.hs:14:9: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
     Pattern match is redundant
     In a case alternative: [] -> ...
 
-T9400.hs:18:9: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+T9400.hs:19:9: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
     Pattern match is redundant
     In a case alternative: "" -> ...
 
@@ -45,7 +45,7 @@ main
                   @()
                   @()
                   (case GHC.Internal.Control.Exception.Base.patError
-                          @LiftedRep @() "T9400.hs:(17,5)-(18,29)|case"#
+                          @LiftedRep @() "T9400.hs:(18,5)-(19,29)|case"#
                    of {})
                   (>>
                      @IO

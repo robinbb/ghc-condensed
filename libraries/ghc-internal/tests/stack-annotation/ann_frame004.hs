@@ -1,4 +1,12 @@
 
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (Num((+), (-)))
 import Control.Monad
 import Control.Exception
 import TestUtils

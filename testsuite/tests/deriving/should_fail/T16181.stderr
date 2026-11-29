@@ -1,8 +1,8 @@
-T16181.hs:25:25: error: [GHC-25897]
+T16181.hs:27:25: error: [GHC-25897]
     • Expected a type, but ‘a’ has kind ‘k’
       ‘k’ is a rigid type variable bound by
         a `deriving' clause
-        at T16181.hs:(24,1)-(25,25)
+        at T16181.hs:(26,1)-(27,25)
     • In the first argument of ‘Either’, namely ‘a’
       In the data type declaration for ‘T’
 

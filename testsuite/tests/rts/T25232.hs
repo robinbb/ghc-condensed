@@ -1,5 +1,9 @@
 module Main where
 
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+import System.IO (IO)
+
 import Control.Monad
 import Control.Monad.Trans.State.Strict
 import Data.IORef

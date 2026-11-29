@@ -1,5 +1,8 @@
 module ShouldCompile where
 
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 import Read006
 
 myLength :: MyList a -> Int

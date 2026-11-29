@@ -2,6 +2,13 @@
 {-# LANGUAGE GADTs #-}
 module Main where
 
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Text.Show (Show)
+import System.IO (IO, putStrLn)
+import Prelude (Double, error, even)
+
 import Data.Kind (Type)
 import Foreign
 import Unsafe.Coerce

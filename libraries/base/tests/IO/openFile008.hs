@@ -1,3 +1,5 @@
+import Data.Function (($))
+import Data.Int (Int)
 import System.IO
 import System.FilePath
 import Text.Printf

@@ -5,6 +5,8 @@
 
 module T12442 where
 
+import Prelude (undefined)
+
 import Data.Kind
 
 data family Sing (a :: k)

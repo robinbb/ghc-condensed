@@ -4,6 +4,15 @@
 
 module LocalGivenEqs where
 
+import Data.List (map, (++))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool)
+import Data.Function (($))
+import Data.Functor (Functor)
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative)
+import Prelude (undefined, type (~))
+
 -- See Note [Tracking Given equalities] in GHC.Tc.Solver.InertSet;
 -- this tests custom treatment for LocalGivenEqs
 

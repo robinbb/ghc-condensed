@@ -2,6 +2,11 @@
 
 module Roles10 where
 
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+
 type family F a
 type instance F Int = Bool
 type instance F Age = Char

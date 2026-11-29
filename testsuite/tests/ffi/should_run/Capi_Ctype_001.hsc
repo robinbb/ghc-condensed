@@ -3,6 +3,10 @@
 
 module Main (main) where
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import System.IO (IO, print)
+
 #include "capi_ctype_001.h"
 
 import Capi_Ctype_A_001

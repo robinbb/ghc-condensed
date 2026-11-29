@@ -2,6 +2,13 @@
 
 module T13380f where
 
+import Data.Bool (otherwise)
+import Control.Monad (Monad(return, (>>)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (seq)
+
 -- This one concerns FFI calls, and tests precise exception detection
 -- like T13380{d,e}. Unsafe FFI calls should be considered not to throw a
 -- precise exception, all other FFI calls may well throw precise exceptions.

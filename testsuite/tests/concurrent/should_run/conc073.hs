@@ -1,3 +1,6 @@
+import Data.Function (($))
+import Control.Monad (Monad(return), (=<<))
+import System.IO (print)
 import Control.Exception
 import Control.Concurrent
 

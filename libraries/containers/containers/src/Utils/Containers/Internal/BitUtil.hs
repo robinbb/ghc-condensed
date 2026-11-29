@@ -32,6 +32,9 @@ module Utils.Containers.Internal.BitUtil
     , iShiftRL
     ) where
 
+import Data.Int (Int)
+import Data.Word (Word)
+
 import Data.Bits (unsafeShiftL, unsafeShiftR, finiteBitSize)
 #ifdef __GLASGOW_HASKELL__
 import GHC.Exts (Int(..), uncheckedIShiftRL#)

@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T16204c where
 
+import Data.Function (id)
+
 import Data.Kind
 
 data family Sing :: forall k. k -> Type

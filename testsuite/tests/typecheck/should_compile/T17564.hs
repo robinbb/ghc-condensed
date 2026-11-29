@@ -3,6 +3,8 @@
 
 module T17564 where
 
+import Prelude (undefined, type (~))
+
 import Data.Kind
 
 class (forall (a :: Type -> Type). a b ~ a c) => C b c

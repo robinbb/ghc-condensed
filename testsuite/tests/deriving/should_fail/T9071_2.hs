@@ -1,6 +1,8 @@
 {-# LANGUAGE DeriveFunctor #-}
 module T9071_2 where
 
+import Data.Functor (Functor)
+
 newtype Mu f = Mu (f (Mu f))
 
 newtype K1 a b = K1 a

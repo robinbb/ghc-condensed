@@ -2,6 +2,8 @@
 
 module Main where
 
+import System.IO (IO, putStrLn)
+
 import Foreign
 import GHC.ForeignPtr
 

@@ -2,6 +2,8 @@
 -- !!! be empty.
 module ShouldCompile where
 
+import Data.Int (Int)
+
 import Data.Tuple  ()
 import Data.Tuple  hiding ()
 

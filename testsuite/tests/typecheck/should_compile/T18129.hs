@@ -8,6 +8,8 @@
 
 module T18129 where
 
+import Data.Function (const)
+
 import Data.Kind (Type)
 import Data.Kind (Constraint)
 import Data.Proxy (Proxy)

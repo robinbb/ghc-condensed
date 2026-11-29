@@ -2,6 +2,8 @@
 
 module T20884 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Language.Haskell.TH
 
 list1 = $( conE '(:) `appE` litE (IntegerL 5) `appE` conE '[] )

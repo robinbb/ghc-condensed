@@ -4,4 +4,6 @@
 
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 main = 1 + "hello HF! from GHC"

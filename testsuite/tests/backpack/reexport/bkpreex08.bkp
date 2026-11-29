@@ -1,9 +1,11 @@
 unit q where
     module B where
+        import Prelude
         f = 2 :: Int
 unit p2 where
     dependency q
     signature A(f) where
+        import Prelude
         import B
 unit p where
     dependency q
@@ -12,6 +14,7 @@ unit p where
         import Prelude
         f :: Int
     module M where
+        import Prelude
         import B
         import A
         g = f

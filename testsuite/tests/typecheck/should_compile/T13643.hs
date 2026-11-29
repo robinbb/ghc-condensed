@@ -1,6 +1,7 @@
 {-# Language TypeFamilyDependencies #-}
 {-# Language GADTs                  #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Kind (Type)
 
 data Code = I

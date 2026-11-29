@@ -1,4 +1,5 @@
 {-# LANGUAGE MagicHash, ExtendedLiterals #-}
+import System.IO (print)
 import GHC.Word
 import GHC.Int
 import GHC.Exts

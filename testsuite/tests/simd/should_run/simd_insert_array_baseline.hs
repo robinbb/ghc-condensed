@@ -1,4 +1,7 @@
 {-# LANGUAGE MagicHash, UnboxedTuples #-}
+import Data.Function (($))
+import System.IO (IO, print)
+import Prelude (Num((-)))
 import Control.Monad
 import Data.Array.Base
 import GHC.Exts

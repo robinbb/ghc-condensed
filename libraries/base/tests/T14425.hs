@@ -1,3 +1,6 @@
+import Data.Int (Int)
+import Data.Word (Word)
+import System.IO (print)
 import Data.Ratio
 
 main = do

@@ -2,6 +2,9 @@
 {-# LANGUAGE TypeApplications #-}
 module T16402 where
 
+import Data.Function (($))
+import Prelude (fromIntegral)
+
 import Data.Word
 import Data.Int
 import Data.Bits

@@ -1,5 +1,9 @@
 module T13379 where
 
+import Control.Monad (Monad((>>)))
+import Data.String (String)
+import System.IO (IO, putStrLn)
+
 g bs =
 {-  Just add more lines to make this program take longer to compile
     With GHC 8 it was very non-linear

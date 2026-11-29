@@ -1,5 +1,9 @@
 module Main (main) where
 
+import Data.Ord (Ord((>)))
+import System.IO (IO, print)
+import Prelude (Integer, Num((*), (-)))
+
 import System.Timeout
 
 fuc :: Integer -> Integer

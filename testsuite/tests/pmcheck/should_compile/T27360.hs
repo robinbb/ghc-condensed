@@ -1,5 +1,7 @@
 module T27360 where
 
+import Data.Bool (otherwise)
+
 import GHC.Exts
 
 f :: ()

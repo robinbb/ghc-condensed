@@ -2,6 +2,13 @@ module Test.Calendar.AddDays (
     addDaysTest,
 ) where
 
+import Data.List (unlines, (++))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integer)
+
 import Data.Time.Calendar
 import Test.Calendar.AddDaysRef
 import Test.Tasty

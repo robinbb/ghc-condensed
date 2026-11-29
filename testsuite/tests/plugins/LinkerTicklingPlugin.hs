@@ -1,5 +1,7 @@
 module LinkerTicklingPlugin where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Plugins
 import GHC.Driver.Session
 import GHC.Utils.GlobalVars

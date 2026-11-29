@@ -5,6 +5,8 @@
 
 module Main where
 
+import System.IO (IO, print)
+
 import GHC.Exts
 import GHC.Prim
 

@@ -1,5 +1,7 @@
 module T7312 where
 
+import Prelude (Double, Num((*), (+)))
+
 -- this works
 mac :: Double -> (Double->Double) -> (Double-> Double)
 mac ac m = \ x -> ac + x * m x

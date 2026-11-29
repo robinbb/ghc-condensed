@@ -2,6 +2,8 @@
 
 module T8428 where
 
+import Data.Function ((.))
+
 import Control.Monad.ST
 
 data IdentityT m a = IdentityT { runIdentityT :: m a }

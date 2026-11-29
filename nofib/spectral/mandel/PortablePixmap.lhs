@@ -97,6 +97,12 @@ Sun Release 4.1  Last change: 15 September 1990                 2
 \begin{code}
 module PortablePixmap where
 
+import Data.Function (id, (.))
+import Data.Enum (Enum(toEnum))
+import Data.Int (Int)
+import Text.Show (Show(showsPrec), ShowS, showChar, showString, shows)
+import Prelude (Integer)
+
 data PixMap = Pixmap Integer Integer Int [(Int,Int,Int)]
 
 createPixmap::Integer -> Integer -> Int -> [(Int,Int,Int)] -> PixMap

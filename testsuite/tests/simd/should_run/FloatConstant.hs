@@ -1,5 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
+import Data.Function (($))
+import System.IO (IO, print, putStrLn)
 import GHC.Exts
 import Control.Monad
 

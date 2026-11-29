@@ -3,6 +3,8 @@
 {-# LANGUAGE UnboxedTuples #-}
 module T15843a where
 
+import Data.Bool (Bool(False))
+
 import Language.Haskell.TH
 
 first_of_2 = [| (909,) |]

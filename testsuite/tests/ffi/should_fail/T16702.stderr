@@ -1,4 +1,4 @@
-T16702.hs:11:1: error: [GHC-92994]
+T16702.hs:13:1: error: [GHC-92994]
     • Unacceptable result type in foreign declaration:
         Unexpected nested forall
     • When checking declaration:
@@ -6,21 +6,21 @@ T16702.hs:11:1: error: [GHC-92994]
           :: CDouble
              -> forall (a :: Type). CDouble -> forall (b :: Type). CDouble
 
-T16702.hs:16:1: error: [GHC-92994]
+T16702.hs:18:1: error: [GHC-92994]
     • Unacceptable result type in foreign declaration:
         Unexpected nested forall
     • When checking declaration:
         foreign import ccall safe "malloc" malloc1
           :: CSize -> forall a. IO (Ptr a)
 
-T16702.hs:19:1: error: [GHC-89401]
+T16702.hs:21:1: error: [GHC-89401]
     • Unacceptable argument type in foreign declaration:
         ‘Show a’ cannot be marshalled in a foreign call
     • When checking declaration:
         foreign import ccall safe "malloc" malloc2
           :: Show a => CSize -> IO (Ptr a)
 
-T16702.hs:22:1: error: [GHC-89401]
+T16702.hs:24:1: error: [GHC-89401]
     • Unacceptable argument type in foreign declaration:
         ‘Show a’ cannot be marshalled in a foreign call
     • When checking declaration:

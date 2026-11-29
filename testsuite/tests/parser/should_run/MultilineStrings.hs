@@ -1,5 +1,10 @@
 {-# OPTIONS_GHC -Wno-tabs #-}
 
+import Data.List (map, unlines, unwords)
+import Data.Tuple (snd)
+import Data.Function (($))
+import Data.String (String)
+import System.IO (IO, print, putStrLn)
 import Text.Printf (printf)
 
 {-

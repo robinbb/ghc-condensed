@@ -3,6 +3,8 @@
 {-# Language AllowAmbiguousTypes #-}
 module T15942 where
 
+import Data.Bool (Bool)
+
 import Data.Kind
 import Data.Proxy
 

@@ -1,5 +1,7 @@
 module T26746 where
 
+import Data.Int (Int)
+
 import Data.Coerce
 
 newtype Foo a = Foo (Foo a)

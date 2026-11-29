@@ -6,6 +6,8 @@ module ArrayBoundedU
    , at
    ) where
 
+import Data.Bounded (Bounded(maxBound, minBound))
+
 import Data.Ix
 import qualified Data.Array.Unboxed as Array
 import Data.Array.Base (unsafeAt)

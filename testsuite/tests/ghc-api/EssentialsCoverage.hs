@@ -3,6 +3,11 @@
 -- occ-names.
 module Main (main) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import System.IO (IO)
+
 -- base
 import Control.Monad.IO.Class
   ( liftIO )

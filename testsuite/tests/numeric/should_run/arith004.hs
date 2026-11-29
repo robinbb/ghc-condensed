@@ -1,5 +1,12 @@
 -- !!! test quot/rem/div/mod functions on Ints and Integers
 --
+import Data.List ((++))
+import Data.Bool (Bool)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (putStr)
+import Prelude (Integer, Integral(div, mod, quot, rem), Num((*), (+)))
 main
   = putStr
        (-- w/ Ints and Integers

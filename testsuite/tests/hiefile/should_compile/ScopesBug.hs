@@ -5,6 +5,8 @@
 
 module ScopesBug where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data Proxy (a :: k) = Proxy
 data Con k (a :: k) = Con (Proxy a)
 

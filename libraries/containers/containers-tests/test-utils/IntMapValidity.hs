@@ -4,6 +4,8 @@ module IntMapValidity
   , hasPrefixSimple
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Bits (finiteBitSize, testBit, xor, (.&.))
 import Data.List (intercalate, elemIndex)
 import Data.IntSet.Internal.IntTreeCommons (Prefix(..), nomatch)

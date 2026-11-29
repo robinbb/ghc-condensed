@@ -3,6 +3,8 @@
 
 module RecordDotSyntaxA where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 class HasField x r a | x r -> a where
   hasField :: r -> (a -> r, a)
 

@@ -1,6 +1,9 @@
 {-# LANGUAGE TypeFamilies #-}
 module T11408 where
 
+import Data.Int (Int)
+import Prelude (undefined)
+
 type family UL a
 type family UR a
 type family MT a b

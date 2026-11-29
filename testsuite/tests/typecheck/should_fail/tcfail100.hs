@@ -3,5 +3,7 @@
 
 module ShouldCompile where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 type A i = i
 type B = A

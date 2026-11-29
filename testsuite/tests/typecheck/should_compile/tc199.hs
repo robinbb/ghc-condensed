@@ -28,6 +28,8 @@
 
 module Foo1 where
 
+import Data.Int (Int)
+
 class Baz v x where
    foo :: x -> x
    foo y = y

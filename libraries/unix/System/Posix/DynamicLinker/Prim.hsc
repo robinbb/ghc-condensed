@@ -35,6 +35,12 @@ module System.Posix.DynamicLinker.Prim (
 
 where
 
+import Data.List (foldl)
+import Data.Bool (Bool(True))
+import Text.Read (Read)
+import Text.Show (Show)
+import System.IO (IO)
+
 #include "HsUnix.h"
 
 import Data.Bits        ( (.|.) )

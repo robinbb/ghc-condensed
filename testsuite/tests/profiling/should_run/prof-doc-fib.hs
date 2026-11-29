@@ -1,6 +1,9 @@
 -- This example is from the User's Guide, so we better make sure it
 -- produces the correct output.
 
+import Data.Ord (Ord((<)))
+import System.IO (print)
+import Prelude (Integral(div), Num((+), (-)))
 main = print (f 30 + g 30)
   where
     f n  = fib n

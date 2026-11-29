@@ -3,6 +3,9 @@
 {-# OPTIONS_GHC -fbyte-code #-}
 module T16876B where
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+
 import T16876A
 import GHC.Exts
 import GHC.IO

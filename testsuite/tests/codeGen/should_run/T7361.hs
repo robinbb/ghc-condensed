@@ -1,4 +1,8 @@
 {-# LANGUAGE MagicHash #-}
+import Data.List (map)
+import Data.Function (($))
+import Data.Bounded (Bounded(maxBound, minBound))
+import System.IO (print)
 import GHC.Exts
 
 main = print $ map f [1,256,65536,minBound,maxBound]

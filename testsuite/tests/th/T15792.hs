@@ -1,6 +1,10 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T15792 where
 
+import Data.Bool (Bool)
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+
 import Data.Kind
 import Language.Haskell.TH hiding (Type)
 import System.IO

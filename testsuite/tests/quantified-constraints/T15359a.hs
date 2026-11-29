@@ -6,6 +6,8 @@
 module T15359a where
 
 
+import Prelude (type (~))
+
 import Data.Kind (Type)
 class C (a :: Type) (b :: Type)
 class a ~ b => D a b

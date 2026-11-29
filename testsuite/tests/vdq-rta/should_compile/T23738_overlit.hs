@@ -8,6 +8,8 @@
 
 module T23738_overlit where
 
+import Prelude (type (~))
+
 checkEq :: forall a b -> (a ~ b) => ()
 checkEq (type _) (type _) = ()
 

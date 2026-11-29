@@ -2,6 +2,8 @@
 
 module STree where
 
+import Prelude (undefined)
+
 data STree a where
     STreeIM :: {
         l :: v a ,

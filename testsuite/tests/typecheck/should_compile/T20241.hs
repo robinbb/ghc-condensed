@@ -2,6 +2,9 @@
 
 module ShouldCompile where
 
+import Data.Bool (Bool(True))
+import Data.Int (Int)
+
 import Data.Kind
   ( Type, Constraint )
 import Data.Proxy

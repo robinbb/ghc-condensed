@@ -1,5 +1,7 @@
 module T14590 where
 
+import Data.Int (Int)
+
 f1, f2, f3, f4 :: Int -> Int -> Int
 f1 x y = (x `_`)  y
 f2 x y = (x `_a`) y

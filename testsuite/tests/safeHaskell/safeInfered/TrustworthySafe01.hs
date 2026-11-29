@@ -4,6 +4,8 @@
 -- But no warning enabled.
 module TrustworthySafe01 where
 
+import Data.Int (Int)
+
 g :: Int
 g = 1
 

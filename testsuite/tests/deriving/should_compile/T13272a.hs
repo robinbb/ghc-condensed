@@ -4,6 +4,10 @@
 {-# LANGUAGE TypeFamilies #-}
 module T13272a where
 
+import Data.Function (($))
+import Data.String (String)
+import Prelude (undefined, type (~))
+
 import GHC.Generics
 
 class TypeName a where

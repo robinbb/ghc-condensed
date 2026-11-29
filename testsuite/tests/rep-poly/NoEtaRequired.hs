@@ -5,6 +5,8 @@
 
 module NoEtaRequired where
 
+import Prelude (undefined)
+
 import Data.Proxy
 import Data.Type.Equality ( (:~~:)(..) )
 import GHC.Exts ( TYPE, RuntimeRep(..) )

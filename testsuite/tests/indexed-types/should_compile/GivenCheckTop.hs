@@ -2,6 +2,9 @@
 
 module GivenCheckTop where 
 
+import Data.Char (Char)
+import Prelude (undefined, type (~))
+
 type family S x
 
 type instance S [e] = e 

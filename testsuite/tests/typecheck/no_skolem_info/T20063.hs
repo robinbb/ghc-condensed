@@ -5,6 +5,8 @@
 
 module Bug where
 
+import Prelude (undefined, type (~))
+
 data Context where
   Extend :: forall k. Context -> Context
 

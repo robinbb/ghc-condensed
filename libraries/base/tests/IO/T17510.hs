@@ -1,6 +1,7 @@
 -- | Test that a handle from 'hDuplicate' really shares the file position with
 -- its parent.
 
+import Control.Monad (Monad((>>=)))
 import System.IO
 import GHC.IO.Handle
 

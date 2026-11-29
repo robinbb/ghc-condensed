@@ -4,6 +4,18 @@
 
 module Main where
 
+import Data.List (zip, (++), (!!))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (not, (&&))
+import Data.Function (($))
+import Data.Eq (Eq((/=), (==)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Integral(quot, quotRem, rem), Num(negate, (*), (+), (-)),
+                error, fromIntegral)
+
 import Data.Int
 import Data.List (findIndex)
 import GHC.Exts

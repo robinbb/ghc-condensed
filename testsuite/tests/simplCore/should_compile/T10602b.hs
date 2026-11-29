@@ -1,5 +1,4 @@
 {-# OPTIONS_GHC -O2 #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 module T10602b (splitAt, map, foldr) where
 
 import GHC.Classes

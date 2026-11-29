@@ -2,6 +2,11 @@
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UndecidableSuperClasses #-}
 
+import Data.Function (id, ($))
+import Data.Functor (Functor)
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative)
+import System.IO (IO)
 import Data.Kind (Type)
 
 class (Monad m, MonadFoo (FooM m)) => MonadFoo m where

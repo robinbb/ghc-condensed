@@ -18,6 +18,8 @@
 
 module ShouldCompile where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.ST
 
 data Q s a chain = Node s a chain

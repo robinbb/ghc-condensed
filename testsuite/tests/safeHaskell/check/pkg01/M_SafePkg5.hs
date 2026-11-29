@@ -4,6 +4,8 @@
 -- also picks up corrected pkg trust requirements.
 module M_SafePkg5 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified M_SafePkg3 as M3
 import Data.Word
 

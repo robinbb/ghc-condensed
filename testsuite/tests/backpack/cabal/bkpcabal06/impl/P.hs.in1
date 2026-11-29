@@ -1,3 +1,4 @@
 module P where
+import Prelude
 p :: Int
 p = 3

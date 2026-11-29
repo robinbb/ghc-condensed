@@ -5,6 +5,10 @@
 --
 module InitTable (ergs, xComp, xPair, xPhot) where
 
+import Data.List (map, zipWith)
+import Data.Ord (Ord((<)))
+import Prelude (Floating(log), Num((*)))
+
 import GamtebType
 import Consts
 import Data.Array

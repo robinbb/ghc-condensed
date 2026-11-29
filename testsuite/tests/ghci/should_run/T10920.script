@@ -2,8 +2,6 @@
 -- Tests that we can don't crash with a local Prelude module present (bug #10920).
 --
 
--- this is default, but the test makes zero sense with NoImplicitPrelude, it should *not* be set here
-:seti -XImplicitPrelude
 -- this is default too, (ab)used in the following macro
 :seti -fimplicit-import-qualified
 -- for a bit neater output

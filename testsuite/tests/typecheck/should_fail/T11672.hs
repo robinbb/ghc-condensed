@@ -1,5 +1,8 @@
 module BadError where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 import GHC.TypeLits
 import Data.Proxy
 

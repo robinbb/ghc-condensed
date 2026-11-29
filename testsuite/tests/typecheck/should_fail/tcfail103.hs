@@ -1,6 +1,7 @@
 
 
 module ShouldCompile where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import GHC.ST
 import GHC.STRef
 import GHC.Arr

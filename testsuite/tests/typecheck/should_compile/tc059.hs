@@ -1,5 +1,8 @@
 module ShouldSucceed where
 
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+
 class Eq2 a where
  deq :: a -> a -> Bool
  foo :: a -> a

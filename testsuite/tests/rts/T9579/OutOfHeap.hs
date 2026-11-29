@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified Data.Array.Unboxed as UA
 import Data.Word
 

@@ -1,6 +1,8 @@
 {-# LANGUAGE MagicHash,GHCForeignImportPrim,UnliftedFFITypes #-}
 module Main where
 
+import System.IO (print)
+
 import GHC.Exts
 
 foreign import prim "f5149" f :: Int# -> Int# -> Double# -> Int#

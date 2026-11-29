@@ -2,6 +2,11 @@
 
 module Main where
 
+import Data.Function (id, (.))
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (error)
+
 import Data.Maybe
 import Data.Proxy
 import Type.Reflection

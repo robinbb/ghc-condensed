@@ -5,6 +5,8 @@
 {-# LANGUAGE UnliftedFFITypes #-}
 module Demo (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 #include "MachDeps.h"
 
 import Data.Bits

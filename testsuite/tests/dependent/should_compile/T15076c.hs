@@ -4,6 +4,9 @@
 
 module Super where
 
+import Data.Function (const)
+import Prelude (undefined)
+
 import Data.Kind
 import Data.Proxy
 import GHC.Exts

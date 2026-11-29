@@ -1,6 +1,8 @@
 {-# LANGUAGE DefaultSignatures #-}
 module T12918b where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 class Foo1 a where
   -- These ones should be rejected
   bar1         :: a -> b

@@ -2,6 +2,8 @@
 
 module T14749 where
 
+import Data.Maybe (Maybe(Nothing))
+
 import Data.Kind
 
 data KIND = STAR | KIND :> KIND

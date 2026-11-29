@@ -13,6 +13,8 @@
 
 module ShouldSucceed where
 
+import Data.Ord (Ord)
+
 a :: (Ord f) => f
 a = b
 

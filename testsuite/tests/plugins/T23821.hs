@@ -2,6 +2,11 @@
 {-# LANGUAGE ExtendedDefaultRules #-}
 module Main where
 
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+import System.IO (IO)
+
 class IsColor a where
     op :: a -> ()
 

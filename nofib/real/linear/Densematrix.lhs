@@ -46,6 +46,18 @@ module Densematrix(Matrix,Vector,
         minverse,
         veclist, matlist ) where
 
+import Data.List (concat, drop, foldl1, head, length, map, sum, tail, take,
+                  (++), (!!))
+import Data.Tuple (fst, snd)
+import Data.Bool (not)
+import Data.Char (Char)
+import Data.Function (id, (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, (<), (>)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Float, Fractional((/)), Num(negate, (*), (+), (-)), error)
+
 import Data.List (transpose)
 import Utils
 

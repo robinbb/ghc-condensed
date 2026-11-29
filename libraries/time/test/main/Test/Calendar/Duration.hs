@@ -2,6 +2,18 @@ module Test.Calendar.Duration (
     testDuration,
 ) where
 
+import Data.List ((++))
+import Data.Bool ((&&))
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integer)
+
 import Data.Time.Calendar
 import Data.Time.Calendar.Julian
 import Test.Arbitrary ()

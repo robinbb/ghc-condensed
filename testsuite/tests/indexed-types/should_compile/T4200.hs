@@ -3,6 +3,9 @@
 
 module T4200 where
 
+import Data.Int (Int)
+import Prelude (type (~))
+
 import Data.Kind (Type)
 
 class C a where

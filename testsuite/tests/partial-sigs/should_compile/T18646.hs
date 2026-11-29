@@ -2,6 +2,8 @@
 
 module Foo where
 
+import Control.Applicative (Applicative(pure))
+
 class Foo x where
   foo :: x
 

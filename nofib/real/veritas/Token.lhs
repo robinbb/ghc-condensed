@@ -1,5 +1,13 @@
 > module Token(tokenise) where
 
+> import Data.List (elem, reverse, (++))
+> import Data.Bool (otherwise, (&&), (||))
+> import Data.Char (Char)
+> import Data.Eq (Eq((==)))
+> import Data.Ord (Ord((<=), (>), (>=)))
+> import Data.String (String)
+> import Text.Show (Show(show))
+> import Prelude (error)
 > import Core_datatype
 
 > import Kernel

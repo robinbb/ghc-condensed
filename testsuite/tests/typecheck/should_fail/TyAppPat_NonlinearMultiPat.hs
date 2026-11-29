@@ -5,6 +5,8 @@
 
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- Shouldn't work because we don't accept multiple occurrences of a binding variable.
 foo :: Maybe String -> Maybe String -> String
 foo (Nothing @a) (Nothing @a) = ("" :: a)

@@ -2,6 +2,10 @@
 
 module Annrun01_Help where
 
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(True))
+import Data.Int (Int)
+
 {-# ANN module "Module" #-}
 {-# ANN module "Annotations" #-}
 {-# ANN module (10 :: Int) #-}

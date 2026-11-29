@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import System.Win32
 import Control.Exception
 import Control.Monad

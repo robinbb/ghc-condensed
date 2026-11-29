@@ -1,6 +1,10 @@
 {-# LANGUAGE GADTs, TypeApplications, AllowAmbiguousTypes #-}
 module Main where
 
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (undefined)
+
 class D a where
   m :: a -> Int
   m _ = 0

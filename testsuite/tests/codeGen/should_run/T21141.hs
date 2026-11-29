@@ -2,6 +2,9 @@
 
 module Main where
 
+import Control.Applicative (Applicative(pure))
+import System.IO (IO, putStrLn)
+
 import GHC.Prim.Exception
 import GHC.Exception.Type
 import Control.Exception

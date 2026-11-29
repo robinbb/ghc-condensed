@@ -3,6 +3,9 @@
 module TH_pragma where
 
 
+import Data.Int (Int)
+import Prelude (Double, Float, Num((*), (+)))
+
 $( [d| foo :: Int -> Int
        {-# NOINLINE foo #-}
        foo x = x + 1    |] )

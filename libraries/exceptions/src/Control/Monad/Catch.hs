@@ -92,6 +92,7 @@ import GHC.Stack (HasCallStack, withFrozenCallStack)
 import Prelude hiding(foldr)
 import Data.Foldable
 #else
+import Prelude
 import Language.Haskell.TH.Syntax (Q)
 #endif
 

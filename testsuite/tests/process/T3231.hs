@@ -1,5 +1,8 @@
 module Main (main) where
 
+import Data.Function (($))
+import Prelude (Num((*)))
+
 import Control.Concurrent
 import System.IO
 import System.Cmd

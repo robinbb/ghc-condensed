@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T19615 where
 
+import Data.Function (id)
+
 import GHC.Exts
 
 class Call (r :: RuntimeRep) where

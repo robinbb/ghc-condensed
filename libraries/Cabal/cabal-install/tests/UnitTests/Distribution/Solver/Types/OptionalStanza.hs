@@ -2,6 +2,12 @@ module UnitTests.Distribution.Solver.Types.OptionalStanza
   ( tests
   ) where
 
+import Data.Bool (Bool(True), (&&))
+import Data.Function (id, ($))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.Monoid (Monoid(mappend, mempty))
+
 import Distribution.Solver.Types.OptionalStanza
 import UnitTests.Distribution.Client.ArbitraryInstances ()
 

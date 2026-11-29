@@ -3,6 +3,11 @@
 
 module TH_PromotedTuple where
 
+import Data.Bool (Bool(False))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import Text.Show (Show(show))
+
 import Language.Haskell.TH
 
 data Equal a b where

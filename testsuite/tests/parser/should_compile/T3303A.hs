@@ -1,6 +1,8 @@
 
 module T3303A where
 
+import Data.Int (Int)
+
 {-# DEPRECATED foo
          ["This is a multi-line",
           "deprecation message",

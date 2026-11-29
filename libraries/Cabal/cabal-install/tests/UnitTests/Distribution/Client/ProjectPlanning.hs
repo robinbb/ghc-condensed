@@ -2,6 +2,10 @@
 
 module UnitTests.Distribution.Client.ProjectPlanning (tests) where
 
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+
 import Data.List.NonEmpty
 import Distribution.Client.ProjectPlanning (ComponentTarget (..), SubComponentTarget (..), nubComponentTargets)
 import Distribution.Types.ComponentName

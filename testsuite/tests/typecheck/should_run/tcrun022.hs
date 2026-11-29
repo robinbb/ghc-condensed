@@ -6,6 +6,11 @@
 module Main (main)
 where
 
+import Data.Function (($))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (putStrLn)
+
 data T a = C
 
 foo :: T a -> String

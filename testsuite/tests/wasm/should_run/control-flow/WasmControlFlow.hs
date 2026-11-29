@@ -1,5 +1,20 @@
 module Main where
 
+import Data.List (and, concat, filter, foldl, length, map, zip, zipWith,
+                  (++))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True))
+import Data.Function (const, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=), (==)))
+import Data.Enum (Enum(succ))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO, putStr, putStrLn)
+import Prelude (Num((+)), error)
+
 import Control.Monad
 import Control.Monad.IO.Class
 import Data.Maybe

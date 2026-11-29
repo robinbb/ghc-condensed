@@ -1,6 +1,10 @@
 module A (
   ) where
 
+import Data.Maybe (Maybe)
+import Data.Int (Int)
+import Prelude (undefined)
+
 -- This reproduces the issue where type variables would be lifted out in
 -- different orders. Compare:
 --

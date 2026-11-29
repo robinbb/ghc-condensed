@@ -3,6 +3,10 @@
 
 module T4174 where
 
+import Control.Monad (Monad)
+import Data.String (String)
+import Prelude (undefined, type (~))
+
 import Data.Kind (Type)
 
 data True

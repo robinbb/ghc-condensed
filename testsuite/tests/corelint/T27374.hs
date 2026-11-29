@@ -9,6 +9,14 @@
 
 module Main (main) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO)
+import Prelude (fromIntegral)
+
 -- base 
 import Control.Monad.IO.Class
   ( liftIO )

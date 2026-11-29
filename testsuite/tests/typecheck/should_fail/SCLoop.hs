@@ -5,6 +5,9 @@
 
 module SCLoop where
 
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(True))
+
 class SC a where
   f :: a -> ()
 

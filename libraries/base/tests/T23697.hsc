@@ -3,6 +3,13 @@
 
 module Main (main) where
 
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad ((=<<))
+import Data.Eq (Eq)
+import System.IO (IO, putStrLn, readFile)
+import Prelude (Num, error)
+
 import Foreign.C.Types
 import Foreign.C.String
 import Foreign.Ptr

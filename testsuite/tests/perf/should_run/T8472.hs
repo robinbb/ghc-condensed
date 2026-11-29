@@ -2,6 +2,12 @@
 
 module Main (f, main) where
 
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (Integral(mod), Num((+), (-)))
+
 import GHC.Exts(Ptr(..))
 import Foreign.Ptr
 

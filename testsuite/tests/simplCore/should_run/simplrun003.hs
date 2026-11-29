@@ -4,6 +4,11 @@
 
 module Main where
 
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Num((-)))
+
 f :: Int -> (# Int, Int #)
 f 0 = (# 1,2 #)
 f n = f (n-1)

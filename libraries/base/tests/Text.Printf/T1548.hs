@@ -1,3 +1,5 @@
+import Data.Int (Int)
+import Prelude (Double, Fractional((/)))
 import Text.Printf
 
 main = do

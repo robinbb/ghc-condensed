@@ -6,6 +6,10 @@
 
 module MHashTable (STHashTable, new, update) where
 
+import Data.Bool (Bool(False))
+import Control.Monad (Monad(return))
+import Prelude (undefined)
+
 import Data.Kind            (Type)
 import Data.Int             (Int32)
 import Control.Monad.ST     (ST)

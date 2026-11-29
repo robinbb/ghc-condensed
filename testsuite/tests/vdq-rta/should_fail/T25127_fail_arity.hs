@@ -2,6 +2,8 @@
 
 module T25127_fail_arity where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data KindVal a where
   K :: forall k.
        forall (a::k) ->

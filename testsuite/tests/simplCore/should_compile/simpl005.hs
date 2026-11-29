@@ -4,6 +4,8 @@
 
 module ShouldCompile where
 
+import Data.Functor (Functor(fmap))
+
 data StateM m s a = STM (s -> m (a,s))
 
 instance Functor m => Functor (StateM m s) where

@@ -1,4 +1,4 @@
-T3323.hs:18:7: error: [GHC-39999]
+T3323.hs:20:7: error: [GHC-39999]
     • Could not deduce ‘GHC.Internal.IO.Device.RawIO dev0’
         arising from a record update
       from the context: (GHC.Internal.IO.Device.RawIO dev,
@@ -24,15 +24,18 @@ T3323.hs:18:7: error: [GHC-39999]
                                        GHC.Internal.IO.Buffer.CharBufElem)
                                -> GHC.Internal.IORef.IORef
                                     (BufferList GHC.Internal.IO.Buffer.CharBufElem)
-                               -> Maybe (GHC.Internal.IO.Encoding.Types.TextEncoder enc_state)
-                               -> Maybe (GHC.Internal.IO.Encoding.Types.TextDecoder dec_state)
-                               -> Maybe GHC.Internal.IO.Encoding.Types.TextEncoding
+                               -> GHC.Internal.Maybe.Maybe
+                                    (GHC.Internal.IO.Encoding.Types.TextEncoder enc_state)
+                               -> GHC.Internal.Maybe.Maybe
+                                    (GHC.Internal.IO.Encoding.Types.TextDecoder dec_state)
+                               -> GHC.Internal.Maybe.Maybe
+                                    GHC.Internal.IO.Encoding.Types.TextEncoding
                                -> Newline
                                -> Newline
-                               -> Maybe (GHC.Internal.MVar.MVar Handle__)
+                               -> GHC.Internal.Maybe.Maybe (GHC.Internal.MVar.MVar Handle__)
                                -> Handle__,
                  in a record update
-        at T3323.hs:18:7-28
+        at T3323.hs:20:7-28
       The type variable ‘dev0’ is ambiguous
     • In a record update at field ‘haDevice’,
       with type constructor ‘Handle__’,

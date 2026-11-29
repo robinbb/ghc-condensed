@@ -1,6 +1,8 @@
  {-# OPTIONS  -XFunctionalDependencies #-}
 module HaskellBug where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data Relation c -- The basic Relation
       = Rel { relnm :: String -- The name of the relation
             , relsrc :: c -- Source concept

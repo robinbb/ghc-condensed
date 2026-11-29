@@ -1,3 +1,6 @@
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Prelude (Integral(mod), Num((*), (-)))
 import Control.Concurrent
 import Control.Exception
 import Control.Monad

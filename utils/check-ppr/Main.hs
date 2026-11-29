@@ -1,6 +1,16 @@
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE GADTs #-}
 
+import Data.List (filter, map, unlines, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Function (($), (.))
+import Control.Monad (Monad((>>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare))
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
+import Prelude (error)
 import Data.List (sortBy, intercalate, isPrefixOf)
 import Data.Data
 import Control.Monad.IO.Class

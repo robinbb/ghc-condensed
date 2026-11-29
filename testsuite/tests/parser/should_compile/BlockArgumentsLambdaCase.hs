@@ -2,6 +2,9 @@
 
 module BlockArgumentsLambdaCase where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import System.IO (IO, print)
+
 import Control.Monad
 
 foo' :: IO ()

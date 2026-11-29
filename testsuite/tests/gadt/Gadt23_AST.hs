@@ -2,6 +2,8 @@
 
 module Gadt23_AST where
 
+import Data.String (String)
+
 import Data.Kind (Type)
 
 data Exp_;

@@ -9,6 +9,10 @@ module Complex
   , closeComplex
   ) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Functor (Functor(fmap))
+import Prelude (undefined)
+
 import Data.ByteString as B
 import Data.ByteString.Short as BS
 import Data.Typeable

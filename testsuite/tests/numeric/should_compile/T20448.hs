@@ -1,5 +1,7 @@
 module Test where
 
+import Data.Bounded (Bounded(maxBound))
+
 import Data.Word
 import Data.Int
 import Data.Bits

@@ -1,5 +1,14 @@
 module System.Console.Haskeline.Command.KillRing where
 
+import Data.List (length, reverse, take, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Data.Ord (Ord((>=)))
+import Text.Show (Show)
+import Prelude (Num(negate, (-)))
+
 import System.Console.Haskeline.LineState
 import System.Console.Haskeline.Command
 import System.Console.Haskeline.Monads

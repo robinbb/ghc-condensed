@@ -1,9 +1,11 @@
 unit p where
     signature A where
+        import Prelude
         infixr 6 `op`
         op :: Int -> Int -> Int
 unit q where
     signature A where
+        import Prelude
         infixr 4 `op`
         op :: Int -> Int -> Int
 unit r where

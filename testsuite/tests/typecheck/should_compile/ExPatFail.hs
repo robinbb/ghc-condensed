@@ -2,6 +2,9 @@
 
 module ExPatFail where
 
+import Data.Int (Int)
+import Prelude (Integral)
+
 data T where
   MkT :: Integral a => a -> Int -> T
 

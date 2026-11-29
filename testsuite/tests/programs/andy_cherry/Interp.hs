@@ -2,6 +2,16 @@
 
  module Interp (runInterp) where
 
+ import Data.List (all, elem, head, length, map, reverse, take, unwords,
+                   (++))
+ import Data.Bool (otherwise, (&&))
+ import Data.Function (flip)
+ import Data.Eq (Eq((==)))
+ import Data.Ord (Ord((>)))
+ import Data.Int (Int)
+ import Data.String (String)
+ import Prelude (Num((+), (-)), error)
+
  import GenUtils
  import DataTypes
  import InterpUtils

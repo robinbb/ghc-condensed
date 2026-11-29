@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies, TypeOperators, GADTs #-}
 module T7967 where
 
+import Prelude (undefined)
+
 import Data.Kind (Type)
 
 data Nat = Zero | Succ Nat

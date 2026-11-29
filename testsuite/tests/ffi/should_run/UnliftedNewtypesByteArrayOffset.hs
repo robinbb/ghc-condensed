@@ -7,6 +7,7 @@
 
 {-# OPTIONS_GHC -O2 #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Kind (Type)
 import Data.Word
 import GHC.Exts

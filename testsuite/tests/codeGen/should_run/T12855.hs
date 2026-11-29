@@ -1,6 +1,12 @@
 {- # OPTIONS_GHC -Wall -Werror #-}
 module Main (main) where
 
+import Data.List (map)
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import System.IO (IO)
+import Prelude (seq)
+
 import qualified Data.ByteString as S
 import qualified Data.ByteString.Char8 as S8
 

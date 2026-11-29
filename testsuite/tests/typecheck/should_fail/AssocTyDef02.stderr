@@ -1,4 +1,4 @@
-AssocTyDef02.hs:7:5: error: [GHC-41522]
+AssocTyDef02.hs:9:5: error: [GHC-41522]
     • Illegal argument ‘Type’ in:
         ‘type Typ @{Type} [b] = ...’
         The arguments to ‘Typ’ must all be distinct type variables.

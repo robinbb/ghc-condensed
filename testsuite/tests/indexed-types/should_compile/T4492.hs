@@ -2,6 +2,8 @@
 
 module T4492 where
 
+import Data.Maybe (Maybe)
+
 type family F a b
 type instance F (Maybe a) b = b -> F a b
 

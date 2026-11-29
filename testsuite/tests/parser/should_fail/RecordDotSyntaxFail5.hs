@@ -1,6 +1,7 @@
 {-# LANGUAGE OverloadedRecordDot, OverloadedRecordUpdate #-}
 {-# LANGUAGE NoRebindableSyntax #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 data Foo = Foo { foo :: Bar } deriving (Show, Eq)
 data Bar = Bar { bar :: Baz } deriving (Show, Eq)
 data Baz = Baz { baz :: Quux } deriving (Show, Eq)

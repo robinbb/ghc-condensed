@@ -3,6 +3,9 @@
 
 module Main where
 
+import Data.List ((++))
+import System.IO (print)
+
 import Control.Exception
 import Control.Concurrent.Chan
 

@@ -2,6 +2,7 @@
 {-# OPTIONS_GHC -Wno-x-partial #-}
 
 module PList1 where
+import Data.List (head, reverse, tail, (++))
 -- Polymorphic lists 1: requires smart-app-res
 
 type Sid = forall a . a -> a

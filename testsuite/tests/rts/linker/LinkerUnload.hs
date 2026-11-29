@@ -1,5 +1,7 @@
 module LinkerUnload (init) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC
 import GHC.Unit.State
 import GHC.Driver.Env

@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T14843 where
 
+import Control.Monad (Monad(return))
+
 import Language.Haskell.TH.Syntax
 
 type T1 = $(return (PromotedTupleT 2))

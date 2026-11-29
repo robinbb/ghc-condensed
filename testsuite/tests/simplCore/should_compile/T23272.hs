@@ -1,5 +1,7 @@
 module T23272 where
 
+import Prelude (seq, undefined)
+
 class C a where
 instance C () where
 

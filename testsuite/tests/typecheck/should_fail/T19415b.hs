@@ -3,6 +3,8 @@
 
 module Loopy where
 
+import Data.Int (Int)
+
 data T a = MkT -- this needs to be poly-kinded
 
 class Ping s t b | s -> t b where

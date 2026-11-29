@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 -- Basic test for internal libraries (in p); package q is to make
 -- sure that the internal library correctly is used, not the

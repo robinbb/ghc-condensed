@@ -3,6 +3,10 @@
 
 module T11990b where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+import Data.String (String)
+
 import GHC.TypeLits
 import Data.Proxy
 

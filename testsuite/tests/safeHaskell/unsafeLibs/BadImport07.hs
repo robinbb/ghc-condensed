@@ -3,6 +3,12 @@
 -- | Import unsafe module Unsafe.Coerce to make sure it fails
 module Main where
 
+import Data.List ((++))
+import Data.Function (($))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+
 import Unsafe.Coerce
 
 f :: Int

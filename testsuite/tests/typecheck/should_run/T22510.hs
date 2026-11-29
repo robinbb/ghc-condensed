@@ -1,6 +1,12 @@
 {-# LANGUAGE MagicHash, UnboxedTuples, UnboxedSums, TypeApplications, AllowAmbiguousTypes #-}
 module Main where
 
+import Data.List ((++))
+import Data.Function (($))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+
 import Type.Reflection
 import Data.Proxy
 import GHC.Types

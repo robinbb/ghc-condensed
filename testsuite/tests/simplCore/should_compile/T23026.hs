@@ -1,6 +1,8 @@
 
 module T23026 where
 
+import Data.Int (Int)
+
 import Data.Kind (Type)
 
 data Sing (a :: k)

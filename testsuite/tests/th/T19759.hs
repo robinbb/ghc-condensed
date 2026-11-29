@@ -2,6 +2,9 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T19759 where
 
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+
 import Language.Haskell.TH
 
 data T a where

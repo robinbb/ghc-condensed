@@ -1,5 +1,9 @@
 module T15226b where
 
+import Data.Maybe (Maybe)
+import Control.Applicative (Applicative(pure))
+import System.IO (IO)
+
 import Control.Exception
 
 data Str a = Str !a

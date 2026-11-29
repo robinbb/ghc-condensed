@@ -2,6 +2,11 @@
 
 module Main where
 
+import Data.List ((++))
+import Text.Show (Show(show))
+import System.IO (print, readLn)
+import Prelude (RealFrac(ceiling), fromIntegral)
+
 import GHC.Exts
 import GHC.Types
 

@@ -9,6 +9,16 @@ module Data.Time.Format.Parse.Class (
     durationParseTimeSpecifier,
 ) where
 
+import Data.List (dropWhile, map, span, (++))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+
 import Control.Monad
 import Data.Char
 import Data.Foldable

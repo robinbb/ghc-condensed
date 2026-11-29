@@ -1,5 +1,7 @@
 module Main where
 
+import System.IO (putStr)
+
 import GHC.Conc
 
 -- Create a new TVar and never use it

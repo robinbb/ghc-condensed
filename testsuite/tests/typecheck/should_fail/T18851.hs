@@ -4,6 +4,12 @@
 
 module T18851 where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Num, undefined, type (~))
+
 default (Int)
 
 type family C_FD a

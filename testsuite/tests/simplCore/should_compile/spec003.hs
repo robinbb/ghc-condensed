@@ -5,6 +5,9 @@
 
 module ShouldCompile where
 
+import Data.Eq (Eq)
+import Data.Int (Int)
+
 newtype Gen a = MkGen{ unGen :: Int -> a }
 
 choose :: Eq a => a -> Gen a

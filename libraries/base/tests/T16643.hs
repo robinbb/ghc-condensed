@@ -1,5 +1,10 @@
 module Main (main) where
 
+import Data.Bool ((&&))
+import Data.Eq (Eq((==)))
+import System.IO (IO, putStrLn)
+import Prelude ((^))
+
 import Data.Ix
 
 main :: IO ()

@@ -1,5 +1,8 @@
 module T20510 where
 
+import Data.Int (Int)
+import Prelude (Num((*), (+), (-)))
+
 small :: Int -> Int
 small x = go 0 x
   where

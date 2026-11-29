@@ -1,5 +1,9 @@
 module T12788_Lib where
 
+import Data.Bool (Bool)
+import Control.Monad (Monad(return))
+import Data.String (String)
+
 import Language.Haskell.TH
 
 data Options = Options

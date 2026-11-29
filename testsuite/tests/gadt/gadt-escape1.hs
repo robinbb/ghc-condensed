@@ -2,6 +2,8 @@
 
 module Escape where
 
+import Data.Int (Int)
+
 data ExpGADT t where
   ExpInt :: Int -> ExpGADT Int
 

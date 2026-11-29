@@ -24,6 +24,12 @@ of all the other programs I thought I'd contribute at least one :-)
 -}
 
 module Main ( main ) where
+import Data.List (sum)
+import Data.Int (Int)
+import Text.Read (read)
+import System.IO (print)
+import Prelude (Double, Floating(pi), Fractional((/)), Num((*)),
+                RealFrac(round), fromIntegral, (^))
 import Data.Complex
 import System.Environment
 

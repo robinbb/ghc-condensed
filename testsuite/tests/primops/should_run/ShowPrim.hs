@@ -2,6 +2,9 @@
 
 module Main where
 
+import Text.Show (Show)
+import System.IO (IO, print)
+
 import GHC.Exts
 
 data Test1 = Test1 Int8# Word8#

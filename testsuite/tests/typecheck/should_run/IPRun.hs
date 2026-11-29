@@ -2,6 +2,9 @@
 
 module Main where
 
+import Data.Int (Int)
+import System.IO (print)
+
 f0 :: (?x :: Int) => () -> Int
 f0 () = let ?x = 5 in ?x
    -- Should always return 5

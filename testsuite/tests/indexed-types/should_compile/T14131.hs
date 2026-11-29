@@ -2,6 +2,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T14131 where
 
+import Data.Maybe (Maybe(Nothing))
+
 import Data.Kind
 import Data.Proxy
 

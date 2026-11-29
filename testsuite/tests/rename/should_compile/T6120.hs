@@ -1,5 +1,8 @@
 module T6120 where
 
+import Data.Function (id)
+import Data.String (String)
+
 infix 3 +++ 
 
 class C a where

@@ -5,6 +5,11 @@
 
 module T23501a where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True))
+import Data.Function (id)
+import Data.Int (Int)
+
 import Prelude.Experimental (List, Unit)
 import Data.Kind (Type, Constraint)
 

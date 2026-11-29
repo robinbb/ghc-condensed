@@ -4,6 +4,18 @@
 
 module Main where
 
+import Data.List (filter, head, length, null, zip)
+import Data.Tuple (uncurry)
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Control.Monad (mapM_)
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.Word (Word)
+import System.IO (IO, print)
+import Prelude (Num((+)), error)
+
 import Control.Concurrent
 import Data.IORef
 import Data.Maybe

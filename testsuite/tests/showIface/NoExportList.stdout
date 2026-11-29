@@ -12,11 +12,11 @@ docs:
           fα -> [text:
                    -- ^ Documentation for 'R'\'s 'fα' field.
                  identifiers:
-                   {EpAnn EpaSpan NoExportList.hs:14:38 NameAnnTrailing [] EpaComments []}
+                   {EpAnn EpaSpan NoExportList.hs:19:38 NameAnnTrailing [] EpaComments []}
                    R
-                   {EpAnn EpaSpan NoExportList.hs:14:38 NameAnnTrailing [] EpaComments []}
+                   {EpAnn EpaSpan NoExportList.hs:19:38 NameAnnTrailing [] EpaComments []}
                    R
-                   {EpAnn EpaSpan NoExportList.hs:14:45-46 NameAnnTrailing [] EpaComments []}
+                   {EpAnn EpaSpan NoExportList.hs:19:45-46 NameAnnTrailing [] EpaComments []}
                    fα]]
        arg docs:
          []
@@ -51,7 +51,6 @@ docs:
          Just GHC2021
        language extensions:
          ForeignFunctionInterface
-         ImplicitPrelude
          BangPatterns
          NamedFieldPuns
          GADTSyntax

@@ -1,6 +1,10 @@
 {-# LANGUAGE PartialTypeSignatures #-}
 module AnnotatedConstraintNotForgotten where
 
+import Data.Eq (Eq)
+import Data.String (String)
+import Text.Show (Show(show))
+
 foo :: (Eq a, _) => a -> String
 foo x = show x
 

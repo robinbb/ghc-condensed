@@ -6,6 +6,11 @@
 {-# LANGUAGE TypeApplications #-}
 module T14270 (data App) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Prelude (undefined, type (~))
+
 import Data.Kind (Type)
 import GHC.Fingerprint (Fingerprint, fingerprintFingerprints)
 import GHC.Types (RuntimeRep, TYPE, TyCon)

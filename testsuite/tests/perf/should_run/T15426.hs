@@ -3,6 +3,10 @@
     -- tests in this module, and we don't want them to interact.
     -- See #23925
 
+import Data.List (head)
+import Data.Function (($), (.))
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
 import Control.Exception (evaluate)
 import qualified Data.List as L
 

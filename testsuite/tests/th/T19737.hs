@@ -3,6 +3,13 @@
 {-# OPTIONS_GHC -ddump-splices #-}
 module T19737 where
 
+import Data.Maybe (Maybe(Nothing))
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+import Prelude (Double)
+
 import Language.Haskell.TH
 
 type family T a

@@ -2,6 +2,8 @@
 {-# LANGUAGE TypeApplications #-}
 module TcIncompleteRecSel where
 
+import Data.Bool (Bool)
+
 import GHC.Records
 
 data T where

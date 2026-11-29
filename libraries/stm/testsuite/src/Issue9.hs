@@ -8,6 +8,10 @@
 
 module Issue9 (main) where
 
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (IO)
+
 import           Control.Concurrent.STM
 import           Data.Foldable
 

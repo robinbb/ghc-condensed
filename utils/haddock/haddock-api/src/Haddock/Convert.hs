@@ -26,6 +26,22 @@ module Haddock.Convert
   , PrintRuntimeReps (..)
   ) where
 
+import Data.List (any, filter, foldl, length, map, null, repeat, reverse,
+                  unlines, unzip, zipWith, zipWith3, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show)
+import Prelude (error, ($!))
+
 import Control.DeepSeq (force)
 import Data.Either (lefts, partitionEithers, rights)
 import Data.Maybe (catMaybes, mapMaybe)

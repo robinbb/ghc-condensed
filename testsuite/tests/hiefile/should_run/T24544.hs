@@ -2,6 +2,15 @@
 {-# LANGUAGE TypeFamilies #-}
 module Main where
 
+import Data.List (concatMap, filter, map)
+import Data.Bool (Bool(True), not)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (mapM_)
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (error)
+
 import TestUtils
 import qualified Data.Map.Strict as M
 import qualified Data.Set as S
@@ -37,7 +46,7 @@ type TypeSynonymFoo = Int
 data RecordFoo = RecordFoo { recordFoo :: Int }
 
 points :: [(Int,Int)]
-points = [(16,1), (18,9), (20,1), (22,6), (24,6), (26,7), (28,2), (30,9), (32,13), (33,13), (35,6), (37,30)]
+points = [(25,1), (27,9), (29,1), (31,6), (33,6), (35,7), (37,2), (39,9), (41,13), (42,13), (44,6), (46,30)]
 
 getIdentifierEntityInfo :: HieFile -> Identifier -> S.Set EntityInfo
 getIdentifierEntityInfo hf (Right ident) = M.findWithDefault S.empty ident (hie_entity_infos hf)

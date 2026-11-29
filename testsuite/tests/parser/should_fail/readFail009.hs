@@ -1,5 +1,7 @@
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- !!! Test for parse error in do/let expression
 
 foo = do let foo = True

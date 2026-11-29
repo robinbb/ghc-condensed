@@ -1,4 +1,4 @@
-T15798b.hs:9:1: warning: [GHC-55631] [-Wmissing-deriving-strategies]
+T15798b.hs:11:1: warning: [GHC-55631] [-Wmissing-deriving-strategies]
     • No deriving strategy specified. Did you want stock, newtype, or anyclass?
     • In the stand-alone deriving instance for ‘Eq a => Eq (Foo a)’
     Suggested fixes:

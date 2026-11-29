@@ -1,6 +1,8 @@
 {-# LANGUAGE CPP #-}
 module CPP where
 
+import Data.String (String)
+
 #define SOMETHING1
 
 foo :: String

@@ -8,6 +8,10 @@
 
 module ShouldCompile where
 
+ import Data.Int (Int)
+ import Data.String (String)
+ import System.IO (IO)
+
  data IHandler st where
      IHandler :: forall st ev res.
                  Serialize (TxContext ev) => String -> IO ev

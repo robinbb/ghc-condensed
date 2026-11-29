@@ -1,5 +1,7 @@
 module ShouldCompile where
 
+import System.IO (IO)
+
 import Foreign
 import Foreign.C
 

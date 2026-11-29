@@ -5,6 +5,14 @@
 -- Compile with -threaded -with-rtsopts=-N2
 
 {-# LANGUAGE BangPatterns #-}
+import Data.List (map, tail)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Data.Eq (Eq((==)))
+import Data.Enum (Enum(pred))
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Num((+), (-)))
 import Control.Concurrent
 import Control.Monad
 import Control.Monad.ST.Lazy

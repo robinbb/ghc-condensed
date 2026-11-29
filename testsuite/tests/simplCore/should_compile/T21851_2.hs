@@ -2,6 +2,12 @@
 
 module T21851_2 where
 
+import Data.Bool (Bool(True), otherwise)
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Num((-)))
+
 import T21851_2a
 
 g :: forall a. (Ord a, Num a) => a -> (a,String)

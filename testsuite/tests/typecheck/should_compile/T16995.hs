@@ -1,6 +1,10 @@
 {-# LANGUAGE TypeFamilies #-}
 module T16995 where
 
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Int (Int)
+
 import Data.Kind
 
 type family Param1 :: Type -> Type

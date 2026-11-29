@@ -2,6 +2,11 @@
 module Test where
 
 
+import Data.Bool (Bool(False))
+import Data.Char (Char)
+import Data.Int (Int)
+import Prelude (undefined, type (~))
+
 data T a where
   MkT :: a -> T a
   MkT3 :: forall a. (a ~ Bool) => T a

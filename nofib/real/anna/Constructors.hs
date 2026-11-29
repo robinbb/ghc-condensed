@@ -5,6 +5,10 @@
 -- ==========================================================--
 
 module Constructors where
+import Data.List (foldr, head, length, map, (++))
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Eq (Eq((==)))
+import Prelude (Num((-)))
 import BaseDefs
 import Utils
 import MyUtils

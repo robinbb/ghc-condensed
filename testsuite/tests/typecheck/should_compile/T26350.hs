@@ -5,6 +5,8 @@
 
 module T26350 where
 
+import Prelude (type (~))
+
 import Control.Arrow (first)
 
 infix 6 .-.

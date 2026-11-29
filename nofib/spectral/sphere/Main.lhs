@@ -37,6 +37,16 @@ suite URL: http://www.csg.lcs.mit.edu/impala/
 
 > module Main where
 
+> import Data.List (foldr, head, map, null, tail, (++))
+> import Data.Tuple (fst, snd)
+> import Data.Bool (Bool(False, True), not, otherwise, (&&))
+> import Data.Function (($), (.))
+> import Data.Ord (Ord((<), (<=)))
+> import Data.Int (Int)
+> import Text.Read (read)
+> import System.IO (IO, print)
+> import Prelude (Double, Floating(pi, sqrt, tan, (**)), Fractional((/)),
+>                 Num((*), (+), (-)), RealFrac(round), fromIntegral, (^))
 > import Control.Monad
 > import System.Environment
 

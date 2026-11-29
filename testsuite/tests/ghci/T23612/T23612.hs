@@ -1,5 +1,8 @@
 module T23612 where
 
+import Data.Int (Int)
+import Prelude (Num((*), (+)))
+
 -- | This will be inlined into @f2@.
 -- Then @a@, @x@, and @y@ will be floated out as constants using @3@ for @a@.
 -- @x@ and @y@ get a breakpoint around the RHS, which is then inlined and

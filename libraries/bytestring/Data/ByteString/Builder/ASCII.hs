@@ -73,6 +73,14 @@ module Data.ByteString.Builder.ASCII
 
     ) where
 
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>)))
+import Data.Monoid (Monoid(mappend))
+import Prelude (Double, Float, Integer, Integral(quotRem, toInteger),
+                Num(fromInteger, (*)), fromIntegral, (^))
+
 import           Data.ByteString                                as S
 import           Data.ByteString.Lazy                           as L
 import           Data.ByteString.Builder.Internal (Builder)

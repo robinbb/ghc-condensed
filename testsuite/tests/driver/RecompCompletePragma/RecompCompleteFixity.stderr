@@ -1,11 +1,18 @@
-RecompCompleteFixityB.hs:7:29: error: [GHC-39999]
-    • No instance for ‘Num [Int]’ arising from the literal ‘2’
+RecompCompleteFixityA.hs:5:1: warning: [GHC-66111] [-Wunused-imports (in -Wextra)]
+    The import of ‘Prelude’ is redundant
+      except perhaps to import instances from ‘Prelude’
+    To import instances alone, use: import Prelude()
+
+RecompCompleteFixityB.hs:10:29: error: [GHC-39999]
+    • No instance for ‘GHC.Internal.Num.Num [Int]’
+        arising from the literal ‘2’
     • In the second argument of ‘(:!)’, namely ‘2’
       In the first argument of ‘(:!)’, namely ‘(1 :: Int) :! 2’
       In the first argument of ‘(:!)’, namely ‘(1 :: Int) :! 2 :! 3’
 
-RecompCompleteFixityB.hs:7:34: error: [GHC-39999]
-    • No instance for ‘Num [[Int]]’ arising from the literal ‘3’
+RecompCompleteFixityB.hs:10:34: error: [GHC-39999]
+    • No instance for ‘GHC.Internal.Num.Num [[Int]]’
+        arising from the literal ‘3’
     • In the second argument of ‘(:!)’, namely ‘3’
       In the first argument of ‘(:!)’, namely ‘(1 :: Int) :! 2 :! 3’
       In the expression: (1 :: Int) :! 2 :! 3 :! []

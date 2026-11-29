@@ -2,6 +2,9 @@
 
 module T24891 where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 import GHC.Records
 
 data T a where

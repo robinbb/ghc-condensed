@@ -3,6 +3,12 @@ Main program for lambda lifter
 > module Main where
 
 
+> import Data.List ((++))
+> import Data.Bool (otherwise)
+> import Data.Function (($))
+> import Data.Eq (Eq((==)))
+> import Text.Read (read)
+> import System.IO (print)
 > import LambdaLift
 > import Utilities
 > import Print

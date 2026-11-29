@@ -6,6 +6,25 @@ module Data.Time.Format.Parse.Instances (
 
 ) where
 
+import Data.List (foldl, length, map, null, replicate, reverse, sum, take,
+                  (++))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False))
+import Data.Function (($))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>=)))
+import Data.Enum (Enum(fromEnum, toEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mconcat))
+import Text.Read (Read)
+import Prelude (Fractional(fromRational), Integer, Integral(div, mod),
+                Num(fromInteger, (*), (+), (-)), Real(toRational),
+                RealFrac(properFraction), fromIntegral, realToFrac)
+
 import Control.Applicative ((<|>))
 import Data.Char
 import Data.Fixed

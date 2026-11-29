@@ -2,6 +2,8 @@
 
 module Class3 where
 
+import Prelude (type (~))
+
 class C a where
   foo :: a -> a
 instance C ()

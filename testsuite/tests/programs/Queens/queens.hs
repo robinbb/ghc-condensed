@@ -1,6 +1,14 @@
 -- The classic 8-queens problem made famous by Wirth.
 -- This version Colin Runciman, March 2000.
 
+import Data.List (concat, filter, head, map, null, unlines, zipWith, (++))
+import Data.Bool (Bool(True), (&&))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (putStr, putStrLn)
+import Prelude (Integral(rem), Num((+), (-)))
 main =
     if null solutions then putStrLn "no solution!"
     else putStr (board (head solutions))

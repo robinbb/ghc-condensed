@@ -2,6 +2,12 @@
 --
 module Main(main) where
 
+import Data.List (map, unlines, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Text.Read (read)
+import System.IO (print, putStrLn)
+import Prelude (Double, Float)
+
 import Numeric
 
 main = do

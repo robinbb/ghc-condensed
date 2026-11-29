@@ -1,4 +1,9 @@
 {-# LANGUAGE MagicHash, UnboxedTuples, LexicalNegation, ExtendedLiterals #-}
+import Data.Function (($))
+import Control.Monad ((=<<))
+import Data.Eq (Eq((==)))
+import System.IO (print)
+import Prelude (Num((-)))
 import Data.Array.Base
 import Data.Array.IO.Internals
 import GHC.Exts

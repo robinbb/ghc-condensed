@@ -2,6 +2,10 @@
 
 module T15431 where
 
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+
 import Data.Coerce
 
 data T t where

@@ -5,7 +5,7 @@
       Relevant bindings include it :: a1 (bound at <interactive>:10:1)
       Potentially matching instances:
         instance Show TyCon -- Defined in ‘GHC.Internal.Show’
-        instance Show a => Show (List1 a) -- Defined at Test.hs:11:12
+        instance Show a => Show (List1 a) -- Defined at Test.hs:12:12
         ...plus 32 others
         ...plus 14 instances involving out-of-scope types
         (use -fprint-potential-instances to see them all)

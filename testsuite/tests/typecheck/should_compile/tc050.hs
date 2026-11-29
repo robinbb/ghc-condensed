@@ -1,5 +1,8 @@
 module ShouldSucceed where
 
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+
 class Foo a where
  o_and :: a -> a -> a
 

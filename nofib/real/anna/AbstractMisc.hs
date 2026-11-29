@@ -5,6 +5,11 @@
 -- ==========================================================--
 
 module AbstractMisc where
+import Data.List (concat, iterate, map, null, takeWhile, (++))
+import Data.Bool (Bool(False, True), not, (||))
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
 import BaseDefs
 import Utils
 import MyUtils

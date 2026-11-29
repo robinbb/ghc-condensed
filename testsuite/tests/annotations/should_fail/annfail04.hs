@@ -1,5 +1,7 @@
 module Annfail04 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Annfail04_Help
 -- Testing that we detect the use of instances defined in the same module
 

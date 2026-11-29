@@ -2,6 +2,10 @@
 
 module Data.Time.Clock.Internal.UTCTime where
 
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Prelude (seq)
+
 import Control.DeepSeq
 import Data.Data
 import Data.Time.Calendar.Days

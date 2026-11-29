@@ -1,5 +1,7 @@
 module Mod139_A where
 
+import Data.Int (Int)
+
 data Foo = Bar
 
 class C a where

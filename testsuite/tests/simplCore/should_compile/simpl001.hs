@@ -5,6 +5,8 @@
 -- type Foo a b = a -> (b -> a) -> b
 module ShouldCompile where
 
+import Data.List (map)
+
 (++++) :: (a -> (b -> a) -> b) -> (a -> (b -> a) -> b) -> a -> (b -> a) -> b
 x ++++ y = y
 

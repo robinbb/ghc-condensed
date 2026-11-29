@@ -2,5 +2,8 @@
 
 module T15242 where
 
+import Data.Function (const, id)
+import Prelude (seq)
+
 f = (((const) 3)) ((((seq) 'a')) 'b')
 g = ((((((((((id id)) id) id) id))) id))) id

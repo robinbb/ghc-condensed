@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import System.Process
 import Distribution.System (OS(Windows,Linux,OSX), buildOS)
 import Test.Cabal.Prelude

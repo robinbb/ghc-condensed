@@ -1,4 +1,5 @@
 module UnpackSumsFive where
+import Text.Show (Show)
 -- Check that failure to unpack is warned about.
 
 data SMaybeT = NoT | JustT {-# UNPACK #-} !T

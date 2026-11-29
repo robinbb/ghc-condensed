@@ -3,6 +3,8 @@
 
 module T22560c where
 
+import Data.Bool (Bool(False, True))
+
 import Data.Kind
 import Data.Proxy
 

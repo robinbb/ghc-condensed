@@ -3,6 +3,11 @@
 
 module Class4 where
 
+import Data.Bool (Bool)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 class  (Eq (Depend s)) => Bug s where
   type Depend s 
   trans :: Depend s -> Depend s

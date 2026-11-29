@@ -7,6 +7,9 @@
            , TypeOperators
   #-}
 
+import Text.Show (Show)
+import System.IO (print)
+import Prelude (type (~))
 import GHC.OverloadedLabels
 import Data.Proxy ( Proxy(..) )
 import GHC.TypeLits ( Symbol )

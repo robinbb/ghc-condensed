@@ -4,6 +4,10 @@
 {-# LANGUAGE StandaloneDeriving #-}
 module T11768 where
 
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Text.Read (Read)
+
 class C a b
 
 class D a

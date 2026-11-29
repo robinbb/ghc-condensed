@@ -6,4 +6,7 @@ module T25900 ( pattern Just
               , pattern (:|)
               ) where
 
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either(Left))
+
 import Data.List.NonEmpty (pattern (:|))

@@ -5,6 +5,20 @@
 -- License            : BSD-3-Clause
 module Trace.Hpc.Flags where
 
+import Data.List (filter, foldr1, map, null, span, (++))
+import Data.Either (Either)
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (id, ($), (.))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord(max, min, (>)))
+import Data.Enum (Enum)
+import Data.String (String)
+import Text.Read (Read, reads)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integer, Num((+), (-)), error)
+
 import Data.Char
 import qualified Data.Set as Set
 import System.Console.GetOpt

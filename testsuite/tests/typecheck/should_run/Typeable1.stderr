@@ -1,4 +1,4 @@
-Typeable1.hs:22:5: error: [GHC-40564] [-Winaccessible-code (in -Wdefault), Werror=inaccessible-code]
+Typeable1.hs:28:5: error: [GHC-40564] [-Winaccessible-code (in -Wdefault), Werror=inaccessible-code]
     • Inaccessible code in
         a pattern with pattern synonym:
           App :: forall k2 (t :: k2).
@@ -21,6 +21,6 @@ Typeable1.hs:22:5: error: [GHC-40564] [-Winaccessible-code (in -Wdefault), Werro
            print (x, y)
            ...
     • Relevant bindings include
-        y :: TypeRep b2 (bound at Typeable1.hs:19:11)
-        x :: TypeRep a2 (bound at Typeable1.hs:19:9)
+        y :: TypeRep b2 (bound at Typeable1.hs:25:11)
+        x :: TypeRep a2 (bound at Typeable1.hs:25:9)
 

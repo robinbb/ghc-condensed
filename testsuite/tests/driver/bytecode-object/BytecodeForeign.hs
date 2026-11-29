@@ -3,6 +3,11 @@
 
 module BytecodeForeign where
 
+import Control.Monad (Monad(return, (>>)))
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (Num((+)), fromIntegral)
+
 import Foreign.C
 import Language.Haskell.TH.Syntax
 

@@ -18,6 +18,8 @@ module Control.Sequential.STM (
 
 #if __GLASGOW_HASKELL__ < 705
 import Prelude hiding (catch)
+#else
+import Prelude
 #endif
 #if __GLASGOW_HASKELL__ < 709
 import Control.Applicative (Applicative(pure, (<*>)))

@@ -1,5 +1,12 @@
 module UnitTests.Distribution.Compat.Time (tests) where
 
+import Data.List ((++))
+import Data.Function (($))
+import Data.Ord (Ord((<), (>)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (writeFile)
+
 import Control.Concurrent (threadDelay)
 import System.FilePath
 

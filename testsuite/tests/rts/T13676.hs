@@ -3,6 +3,12 @@
 
 module T13676_Driver (GhcPath(GhcPath), test_t13676) where
 
+import Data.List (lines, (++))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import System.IO (IO, readFile)
+
 import Control.Monad
 import Data.Maybe
 

@@ -2,6 +2,8 @@
 {-# LANGUAGE UnboxedTuples #-}
 module T12513 where
 
+import Data.Int (Int)
+
 import Language.Haskell.TH.Lib
 import Language.Haskell.TH.Syntax
 

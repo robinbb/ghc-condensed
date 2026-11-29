@@ -1,6 +1,8 @@
 {-# LANGUAGE NamedFieldPuns #-}
 module T11662 where
 
+import Prelude (Integer)
+
 import T11662_A (Rec (Rec))
 import qualified T11662_A
 

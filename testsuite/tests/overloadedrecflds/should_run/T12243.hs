@@ -1,9 +1,9 @@
 {-# LANGUAGE AllowAmbiguousTypes
            , OverloadedLabels
            , RebindableSyntax
-           , ImplicitPrelude
   #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import GHC.TypeLits (Symbol, KnownSymbol, symbolVal)
 import Data.Proxy
 

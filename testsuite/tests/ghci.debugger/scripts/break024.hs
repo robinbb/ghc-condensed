@@ -1,3 +1,6 @@
+import Data.Either (Either)
+import System.IO (IO)
+import Prelude (userError)
 import Control.Exception as CE
 
 exception_uncaught = ioError (userError "error")

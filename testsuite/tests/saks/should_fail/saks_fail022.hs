@@ -2,6 +2,8 @@
 
 module SAKS_Fail022 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind
 import Data.Proxy
 

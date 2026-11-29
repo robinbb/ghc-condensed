@@ -2,6 +2,8 @@
 {-# LANGUAGE UnboxedTuples #-}
 -- !!! test arithmetic vector operations
 
+import Text.Show (Show(show))
+import System.IO (IO, print)
 import GHC.Exts
 
 data FloatX4 = FX4# FloatX4#

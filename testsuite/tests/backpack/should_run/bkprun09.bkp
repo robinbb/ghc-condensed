@@ -1,15 +1,18 @@
 unit a where
     module A where
+        import Prelude
         type T = Int
         y :: Int
         y = 4
 
 unit p where
     signature A where
+        import Prelude
         data T
         instance Show T
         y :: T
     module P where
+        import Prelude
         import A
         data S = S {-# UNPACK #-} !T
             deriving (Show)
@@ -18,5 +21,6 @@ unit p where
 unit main where
     dependency p[A=a:A]
     module Main where
+        import Prelude
         import P
         main = print x

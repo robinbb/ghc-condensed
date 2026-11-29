@@ -2,6 +2,10 @@
 
 module T502 where
 
+import Data.Tuple (snd)
+import Data.Int (Int)
+import Prelude (undefined)
+
 -- As per #502, the following type error message should correctly
 -- display the unboxed tuple type.
 bar :: Int

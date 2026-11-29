@@ -4,6 +4,10 @@
 -- ==========================================================--
 
 module MakeDomains where
+import Data.List (concat, elem, map, zip, (++))
+import Data.Bool (Bool(True), otherwise)
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
 import BaseDefs
 import Utils
 import Dependancy

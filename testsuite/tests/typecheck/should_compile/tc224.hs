@@ -1,6 +1,11 @@
 {-# OPTIONS_GHC -XOverloadedStrings #-}
 module T where
 
+import Data.Function (($))
+import Data.Eq (Eq)
+import Text.Show (Show)
+import System.IO (print)
+
 import Data.String
 
 newtype MyString = MyString String deriving (Eq, Show)

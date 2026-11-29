@@ -1,5 +1,5 @@
-At (21,6), got type: MyRecord
-At (21,20), got type: Integer
-At (21,25), got type: MyRecord
-At (21,28), got type: String
-At (21,29), got type: String
+At (31,6), got type: MyRecord
+At (31,20), got type: Integer
+At (31,25), got type: MyRecord
+At (31,28), got type: String
+At (31,29), got type: String

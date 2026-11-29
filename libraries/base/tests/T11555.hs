@@ -1,3 +1,5 @@
+import System.IO (IO, putStrLn)
+import Prelude (error)
 import Control.Exception
 
 -- Ensure that catch catches exceptions thrown during the evaluation of the

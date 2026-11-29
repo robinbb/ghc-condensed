@@ -4,6 +4,8 @@
 {-# LANGUAGE UnliftedNewtypes #-}
 {-# LANGUAGE UnliftedDatatypes #-}
 
+import System.IO (print)
+import Prelude (type (~))
 import GHC.Exts (Int#, Int(I#), RuntimeRep(..), UnliftedType, TYPE, (+#))
 import GHC.Records (HasField(..))
 

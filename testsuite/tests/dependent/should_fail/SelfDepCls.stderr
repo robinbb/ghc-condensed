@@ -1,4 +1,4 @@
-SelfDepCls.hs:3:15: error: [GHC-86934]
+SelfDepCls.hs:5:15: error: [GHC-86934]
     • Class ‘C’ cannot be used here
         (it is defined and used in the same recursive group)
     • In the kind ‘C’

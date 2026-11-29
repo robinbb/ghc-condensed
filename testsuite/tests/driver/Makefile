@@ -304,31 +304,31 @@ test061b:
 # Test that -main-is works with --make
 test062a:
 	$(RM) Hello062a.hs Hello062a.hi Hello062a$(OBJSUFFIX) Hello062a.hc hello062a
-	echo "module Hello062a where { hello062a = putStrLn \"ok\" }" >Hello062a.hs
+	echo "module Hello062a where { import Prelude; hello062a = putStrLn \"ok\" }" >Hello062a.hs
 	"$(TEST_HC)" $(TEST_HC_OPTS) -v0 --make -main-is Hello062a.hello062a Hello062a -o hello062a
 	./hello062a
 test062b:
 	$(RM) Hello062b.hs Hello062b.hi Hello062b$(OBJSUFFIX) Hello062b.hc hello062b
-	echo "module Hello062b where { main = putStrLn \"ok\" }" >Hello062b.hs
+	echo "module Hello062b where { import Prelude; main = putStrLn \"ok\" }" >Hello062b.hs
 	"$(TEST_HC)" $(TEST_HC_OPTS) -v0 --make -main-is Hello062b Hello062b -o hello062b
 	./hello062b
 test062c:
 	$(RM) Hello062c.hs Hello062c.hi Hello062c$(OBJSUFFIX) Hello062c.hc hello062c
-	echo "module Main (hello062c) where { hello062c = putStrLn \"ok\" }" >Hello062c.hs
+	echo "module Main (hello062c) where { import Prelude; hello062c = putStrLn \"ok\" }" >Hello062c.hs
 	"$(TEST_HC)" $(TEST_HC_OPTS) -v0 --make -main-is hello062c Hello062c.hs -o hello062c
 	./hello062c
 test062d:
 	$(RM) -rf B062d
 	$(RM) hello062d
 	mkdir B062d
-	echo "module B062d.Hello062d (hello062d) where { hello062d = putStrLn \"ok\" }" >B062d/Hello062d.hs
+	echo "module B062d.Hello062d (hello062d) where { import Prelude; hello062d = putStrLn \"ok\" }" >B062d/Hello062d.hs
 	"$(TEST_HC)" $(TEST_HC_OPTS) -v0 --make -main-is B062d.Hello062d.hello062d B062d/Hello062d.hs -o hello062d
 	./hello062d
 test062e:
 	$(RM) -rf B062e
 	$(RM) Hello062e.hc hello062e
 	mkdir B062e
-	echo "module B062e.Hello062e (main) where { main = putStrLn \"ok\" }" >B062e/Hello062e.hs
+	echo "module B062e.Hello062e (main) where { import Prelude; main = putStrLn \"ok\" }" >B062e/Hello062e.hs
 	"$(TEST_HC)" $(TEST_HC_OPTS) -v0 --make -main-is B062e.Hello062e B062e/Hello062e.hs -o hello062e
 	./hello062e
 
@@ -380,7 +380,7 @@ test071:
 
 define test081
 $(RM) $(1).hs $(1).hi $(1)$(OBJSUFFIX) $(1).hc $(1)$(exeext)
-echo "module Main where { main = putStrLn \"ok\" }" >$(1).hs
+echo "module Main where { import Prelude; main = putStrLn \"ok\" }" >$(1).hs
 "$(TEST_HC)" $(TEST_HC_OPTS) --make -v0 $(1).hs
 test -f $(1)$(exeext)
 endef
@@ -691,8 +691,8 @@ OneShotTH:
 	"$(TEST_HC)" $(TEST_HC_OPTS) -c OneShotTH.hs
 
 T17481:
-	echo 'main = putStrLn "Hello from A"' > A.hs
-	echo 'main = putStrLn "Hello from B"' > B.hs
+	printf 'import Prelude\nmain = putStrLn "Hello from A"\n' > A.hs
+	printf 'import Prelude\nmain = putStrLn "Hello from B"\n' > B.hs
 
 	ln -f A.hs Main.hs
 	echo "Main.hs is now:"
@@ -739,7 +739,7 @@ T20084:
 
 .PHONY: T20316
 T20316:
-	echo 'main = print "Hello World"' > T20316.hs
+	printf 'import Prelude\nmain = print "Hello World"\n' > T20316.hs
 	"$(TEST_HC)" $(TEST_HC_OPTS) -fno-code T20316.hs -ddump-to-file -ddump-timings;
 	echo "*** non-module.dump-timings ***"
 	cat non-module.dump-timings | grep alloc | sed 's/alloc.*//'

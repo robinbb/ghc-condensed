@@ -2,6 +2,8 @@
 
 module Overlap6 where
 
+import Data.Bool (Bool(False, True))
+
 type family And (a :: Bool) (b :: Bool) :: Bool where
   And False x = False
   And True x = False -- this is wrong!

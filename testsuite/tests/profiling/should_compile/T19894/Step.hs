@@ -14,6 +14,8 @@ module Step
     )
 where
 
+import Data.Functor (Functor(fmap))
+
 #if defined(FUSION_PLUGIN)
 import Fusion.Plugin.Types (Fuse(..))
 #endif

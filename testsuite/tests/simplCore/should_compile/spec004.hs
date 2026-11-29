@@ -4,6 +4,11 @@
 
 module ShouldCompile where
 
+import Data.List ((++))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+
 foo :: () -> Show a => a -> String
 foo _x y = show y ++ "!"
 {-# NOINLINE[0] foo #-}

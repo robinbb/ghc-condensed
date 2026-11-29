@@ -1,6 +1,11 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T24471a where
 
+import Data.Bool (otherwise)
+import Data.Functor (Functor)
+import Data.Eq (Eq((==)))
+import Prelude (Num((+)))
+
 data List_ a f = Nil_ | Cons_ a f deriving Functor
 
 between alg a b

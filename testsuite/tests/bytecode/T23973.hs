@@ -3,6 +3,9 @@
 
 module Main (main) where
 
+import Data.Function (($))
+import System.IO (IO, print)
+
 data Ur a where
   Ur :: a -> Ur a
 

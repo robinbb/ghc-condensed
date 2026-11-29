@@ -2,6 +2,8 @@
 
 module Ambiguity where
 
+import Prelude (error)
+
 class C1 a b | b -> a
 class (C1 a b) => C2 a b where
   foo :: b -> b

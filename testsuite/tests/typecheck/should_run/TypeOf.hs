@@ -1,6 +1,10 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# LANGUAGE UnicodeSyntax #-}
 
+import Data.Function (id, ($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import System.IO (print)
 import Data.Typeable
 import GHC.Types
 

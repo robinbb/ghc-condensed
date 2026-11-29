@@ -2,6 +2,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T17804 where
 
+import Data.Int (Int)
+
 import Language.Haskell.TH.Syntax
 
 warning1 :: Lift t => t -> Q Exp

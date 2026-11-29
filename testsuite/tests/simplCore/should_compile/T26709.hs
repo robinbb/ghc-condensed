@@ -1,5 +1,7 @@
 module T26709 where
 
+import Data.Bool (Bool(False, True), not, (&&))
+
 data T = A | B | C
 
 f x = case x of

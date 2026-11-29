@@ -1,5 +1,14 @@
 module AccessOps (byteArrayAccessOps, addrAccessOps) where
 
+import Data.List (filter, map, notElem, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show), shows)
+import Prelude (Integral(quot))
+
 import Syntax
 
 data ElementType = MkElementType

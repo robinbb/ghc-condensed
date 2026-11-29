@@ -10,6 +10,8 @@
 
 module T15753d where
 
+import Data.Bool (Bool(False, True))
+
 import Data.Kind
 import Data.Type.Bool
 import Data.Type.Equality ((:~:)(..))

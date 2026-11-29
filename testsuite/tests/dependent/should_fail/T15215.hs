@@ -2,6 +2,8 @@
 {-# LANGUAGE GADTs #-}
 module T15215 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind
 
 data A :: Type -> Type where

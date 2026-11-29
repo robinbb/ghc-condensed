@@ -5,6 +5,8 @@
 {-# language TypeOperators #-}
 {-# language UndecidableInstances #-}
 module T20996 (Generic1 (..), Rep1) where
+import Data.Function ((.))
+import Prelude (type (~))
 import GHC.Generics hiding (Generic1 (..))
 import Data.Kind
 import Data.Coerce

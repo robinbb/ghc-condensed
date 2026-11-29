@@ -1,5 +1,9 @@
 module StateMonad where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 -- General purpose state monad -----------------------------------------------
 
 type SM s a       = s -> (s, a)

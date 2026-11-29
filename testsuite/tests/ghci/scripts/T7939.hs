@@ -1,5 +1,9 @@
 {-# LANGUAGE TypeFamilies, TypeOperators #-}
 module T7939 where
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+import System.IO (IO)
 import Data.Kind (Type)
 
 class Foo a where

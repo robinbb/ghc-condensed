@@ -1,7 +1,7 @@
-
-T9318.hs:12:5: error: [GHC-83865]
-    • Couldn't match type ‘Bool’ with ‘Char’
+T9318.hs:15:5: error: [GHC-83865]
+    • Couldn't match type ‘Bool’ with ‘GHC.Internal.Types.Char’
       Expected: F Int
-        Actual: Char
+        Actual: GHC.Internal.Types.Char
     • In the pattern: 'x'
       In an equation for ‘bar’: bar 'x' = ()
+

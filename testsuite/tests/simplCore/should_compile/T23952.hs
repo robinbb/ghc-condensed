@@ -7,6 +7,11 @@
 
 module T23952 where
 
+import Data.Bool (Bool(False, True), not)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 import T23952a
 import Data.Proxy
 import Data.Kind

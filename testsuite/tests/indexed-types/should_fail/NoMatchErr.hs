@@ -10,6 +10,8 @@
 
 module Foo where
 
+import Data.Function ((.))
+
 import Data.Kind (Type)
 
 class Fun d where

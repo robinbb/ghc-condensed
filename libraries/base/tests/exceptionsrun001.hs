@@ -1,5 +1,14 @@
 module Main where
 
+import Data.List (all)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Text.Show (Show)
+import System.IO (IO, putStr, putStrLn)
+import Prelude (Num((+)), error)
+
 import Control.Exception
 import System.IO.Error
 

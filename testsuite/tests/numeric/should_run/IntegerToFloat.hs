@@ -1,3 +1,9 @@
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Bounded (Bounded(maxBound))
+import System.IO (IO, print, putStrLn)
+import Prelude (Double, Float, Integer, Integral(toInteger),
+                Num(fromInteger, (*), (-)), (^))
 import Control.Monad
 import Data.Word
 import GHC.Float (word2Double, word2Float)

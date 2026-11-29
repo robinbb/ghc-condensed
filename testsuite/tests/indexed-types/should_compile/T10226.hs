@@ -5,6 +5,11 @@
 
 module T10226 where
 
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (undefined, type (~))
+
 type family F    a
 type family FInv a
 

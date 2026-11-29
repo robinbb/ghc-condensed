@@ -7,6 +7,9 @@
 
 module PsigBug where
 
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 import Data.Kind
   ( Constraint )
 import GHC.TypeLits

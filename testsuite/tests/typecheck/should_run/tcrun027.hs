@@ -4,6 +4,10 @@
 
 module Main where
 
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Double)
+
 type CTPar = ([Double],Int)
 
 us :: (?ctPar :: CTPar) => [Double]

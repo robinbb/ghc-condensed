@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T20969 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Sequence.Internal
 import qualified Language.Haskell.TH.Syntax as TH
 

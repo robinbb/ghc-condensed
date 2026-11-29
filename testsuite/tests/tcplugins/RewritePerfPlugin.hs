@@ -1,6 +1,13 @@
 {-# LANGUAGE TupleSections #-}
 
 module RewritePerfPlugin where
+import Data.List (map)
+import Data.Maybe (Maybe(Just))
+import Data.Function (($))
+import Control.Monad (Monad((>>=)))
+import Control.Applicative (Applicative(pure))
+import Data.Traversable (Traversable(traverse))
+import Prelude (error)
 -- Testing performance of rewriting type-family applications.
 
 -- ghc

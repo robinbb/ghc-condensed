@@ -1,6 +1,8 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC
 import GHC.Data.FastString (mkFastStringByteString)
 import qualified GHC.Data.ShortText as ST

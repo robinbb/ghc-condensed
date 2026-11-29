@@ -1,5 +1,12 @@
 module Main where
 
+import Data.List (foldr, (++), (!!))
+import Data.Function (($))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (print)
+import Prelude (undefined)
+
 wrap x = [x]!!0
 
 f :: [Int] -> a

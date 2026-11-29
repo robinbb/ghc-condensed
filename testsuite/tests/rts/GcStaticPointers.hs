@@ -2,6 +2,11 @@
 {-# LANGUAGE StaticPointers #-}
 module Main where
 
+import Data.List ((!!))
+import Data.Maybe (Maybe(Just))
+import System.IO (print, putStrLn)
+import Prelude (Integer)
+
 import GHC.StaticPtr
 
 import Control.Concurrent

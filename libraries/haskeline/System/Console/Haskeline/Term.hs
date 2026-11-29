@@ -1,5 +1,19 @@
 module System.Console.Haskeline.Term where
 
+import Data.List (null, (++))
+import Data.Maybe (Maybe(Just), maybe)
+import Data.Either (Either(Left))
+import Data.Bool (Bool(False, True), not)
+import Data.Char (Char)
+import Data.Function (const, flip, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>)), mapM_)
+import Data.Eq (Eq((==)))
+import Data.Enum (Enum(fromEnum, toEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+
 import System.Console.Haskeline.Monads
 import System.Console.Haskeline.LineState
 import System.Console.Haskeline.Key

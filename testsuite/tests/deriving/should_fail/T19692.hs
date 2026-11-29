@@ -2,6 +2,8 @@
 
 module T19692 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- Should not suggest enabling DeriveAnyClass
 class C1 a where
   x1 :: a -> Int

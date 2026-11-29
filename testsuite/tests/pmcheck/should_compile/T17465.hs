@@ -1,5 +1,7 @@
 module Lib where
 
+import Data.Bool (Bool(False), otherwise)
+
 f :: () -> ()
 f _
   | False = ()

@@ -1,6 +1,5 @@
 {-# LANGUAGE Unsafe #-}
 {-# LANGUAGE CPP
-           , NoImplicitPrelude
            , BangPatterns
   #-}
 

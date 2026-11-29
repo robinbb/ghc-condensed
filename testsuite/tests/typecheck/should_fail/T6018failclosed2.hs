@@ -2,6 +2,10 @@
 
 module T6018failclosed2 where
 
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Int (Int)
+
 -- this one is a strange beast. Last equation is unreachable and thus it is
 -- removed. It is then impossible to typecheck barapp and thus we generate an
 -- error

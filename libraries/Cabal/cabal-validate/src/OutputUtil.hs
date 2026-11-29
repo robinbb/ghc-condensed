@@ -4,6 +4,18 @@ module OutputUtil
   , withTiming
   ) where
 
+import Data.List (length, replicate)
+import Data.Maybe (maybe)
+import Data.Either (Either(Left, Right))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import System.IO (IO, putStrLn)
+import Prelude (Num((-)))
+
 import Control.Exception (catch)
 import qualified System.Console.Terminal.Size as Terminal
 import System.Process.Typed (ExitCodeException)

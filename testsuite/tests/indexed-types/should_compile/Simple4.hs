@@ -2,6 +2,8 @@
 
 module ShouldCompile where
 
+import Data.Int (Int)
+
 import Data.Kind (Type)
 
 class C8 a where

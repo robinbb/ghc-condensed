@@ -1,5 +1,8 @@
 {-# LANGUAGE OverloadedStrings #-}
 
+import Data.List (concat, replicate)
+import Text.Show (Show(show))
+import System.IO (IO, writeFile)
 import Lib
 import GHC.Data.FastString
 import GHC.Iface.Binary

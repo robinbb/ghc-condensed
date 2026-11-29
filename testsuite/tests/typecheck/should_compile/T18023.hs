@@ -2,6 +2,10 @@
 {-# LANGUAGE TypeApplications #-}
 module T18023 where
 
+import Data.Either (Either)
+import Data.Bool (Bool(True))
+import Data.Int (Int)
+
 import Data.Kind
 import Data.Proxy
 

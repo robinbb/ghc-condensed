@@ -16,6 +16,12 @@
 
 module Main where
 
+import Data.List ((++))
+import Data.Function (const, flip)
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (print)
+
 e :: a -> (forall b. b -> b -> b) -> (a, String, forall c. c -> c -> c)
 e = (,"Hello" ++ "World",)
 

@@ -8,6 +8,10 @@
 
 module Main where
 
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True))
+import Control.Monad (Monad(return, (>>)))
+
 import System.IO
 import System.IO.Unsafe ( unsafePerformIO )
 

@@ -13,5 +13,7 @@ module DeprecatedReExport (
 ,
 ) where
 
+import Prelude
+
 import DeprecatedFunction
 import Control.Concurrent.Chan

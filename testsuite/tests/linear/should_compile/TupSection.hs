@@ -1,6 +1,7 @@
 {-# LANGUAGE LinearTypes #-}
 {-# LANGUAGE TupleSections #-}
 module TupSection where
+import Data.Function (($))
 {-
 inplace/bin/ghc-stage1 -O2 -dcore-lint
 -}

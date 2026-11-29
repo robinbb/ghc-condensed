@@ -1,19 +1,19 @@
-drvfail-functor2.hs:8:14: error: [GHC-16437]
+drvfail-functor2.hs:10:14: error: [GHC-16437]
     • Can't make a derived instance of ‘Functor InFunctionArgument’:
         Constructor ‘InFunctionArgument’ must not use the type variable in a function argument
     • In the newtype declaration for ‘InFunctionArgument’
 
-drvfail-functor2.hs:11:14: error: [GHC-16437]
+drvfail-functor2.hs:13:14: error: [GHC-16437]
     • Can't make a derived instance of ‘Functor OnSecondArg’:
         Constructor ‘OnSecondArg’ must use the type variable only as the last argument of a data type
     • In the newtype declaration for ‘OnSecondArg’
 
-drvfail-functor2.hs:16:14: error: [GHC-62016]
+drvfail-functor2.hs:18:14: error: [GHC-62016]
     • Cannot derive well-kinded instance of form ‘Functor (NoArguments ...)’
         Class ‘Functor’ expects an argument of kind ‘Type -> Type’
     • In the newtype declaration for ‘NoArguments’
 
-drvfail-functor2.hs:27:14: error: [GHC-39999]
+drvfail-functor2.hs:29:14: error: [GHC-39999]
     • No instance for ‘Functor NoFunctor’
         arising from the first field of ‘UseNoFunctor’ (type ‘NoFunctor a’)
       Possible fix:

@@ -1,5 +1,9 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 
+import Data.List (replicate)
+import Data.Function (($))
+import System.IO (IO)
+import Prelude (Num((+)))
 import Control.Concurrent
 import Control.Concurrent.MVar
 import Control.Monad

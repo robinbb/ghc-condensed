@@ -1,5 +1,11 @@
 module Main where
 
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num((-)))
+
 import Control.Monad
 import Control.Monad.Trans.State
 

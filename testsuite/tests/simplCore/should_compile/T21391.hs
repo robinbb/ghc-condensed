@@ -4,6 +4,8 @@
 
 module Web.Routing.SafeRouting where
 
+import Prelude (seq)
+
 import Control.DeepSeq (NFData (..))
 import Data.Kind (Constraint, Type)
 import Data.Typeable (Typeable)

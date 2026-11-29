@@ -3,6 +3,8 @@
 
 module RAE_T32a where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind
 
 data family Sing (k :: Type) :: k -> Type

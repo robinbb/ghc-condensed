@@ -1,8 +1,8 @@
-
-T15487.hs:7:9: error: [GHC-87543]
+T15487.hs:9:9: error: [GHC-87543]
     Ambiguous occurrence ‘null’.
     It could refer to
        either ‘Prelude.null’,
-              imported from ‘Prelude’
+              imported from ‘Prelude’ at T15487.hs:3:1-14
               (and originally defined in ‘GHC.Internal.Data.Foldable’),
-           or ‘T15487.null’, defined at T15487.hs:5:1.
+           or ‘T15487.null’, defined at T15487.hs:7:1.
+

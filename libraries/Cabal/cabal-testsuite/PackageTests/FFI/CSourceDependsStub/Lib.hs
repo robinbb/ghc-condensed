@@ -2,6 +2,8 @@
 
 module Lib where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Foreign.C (CInt (..))
 
 hello :: IO CInt

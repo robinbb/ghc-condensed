@@ -1,6 +1,12 @@
 {-# LANGUAGE ExistentialQuantification #-}
 module Bug where
 
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+
 import Control.Monad.ST (runST, ST)
 import Data.Kind (Type)
 import Data.Functor.Identity (Identity(..))

@@ -6,6 +6,9 @@
 
 module T23938A where
 
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Control.Applicative (Applicative(pure))
+
 import GHC.Exts
 import GHC.ST
 import Data.Kind

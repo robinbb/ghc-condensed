@@ -3,6 +3,9 @@
 {-# LANGUAGE TypeFamilies #-}
 module T25148b where
 
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+
 import Data.Functor.Const
 import Data.Proxy
 

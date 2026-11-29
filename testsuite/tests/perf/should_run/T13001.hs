@@ -1,3 +1,7 @@
+import Data.List (length)
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (IO, print)
 import Data.IORef
 
 main :: IO ()

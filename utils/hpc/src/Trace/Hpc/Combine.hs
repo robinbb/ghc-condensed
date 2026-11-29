@@ -5,6 +5,11 @@
 -- License            : BSD-3-Clause
 module Trace.Hpc.Combine (combinePlugin) where
 
+import Data.Maybe (Maybe(Just))
+import Data.Function ((.))
+import Data.String (String)
+import System.IO (IO, print)
+
 import Trace.Hpc.Flags
 import Trace.Hpc.Plugin
 import Trace.Hpc.Tix

@@ -2,6 +2,9 @@
 {-# LANGUAGE TypeOperators #-}
 module T10604_Authenticated where
 
+import Data.Function ((.))
+import Prelude (undefined)
+
 import GHC.Generics
 
 data AuthParam = Prover | Verifier

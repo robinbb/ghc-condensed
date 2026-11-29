@@ -3,6 +3,11 @@
 
 module Main where
 
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (print)
+import Prelude (Num((+)))
+
 data Foo1 = Crunch1 !Int !Int Int deriving( Show )
 
 data Foo2 = Crunch2 !Int Int Int   deriving( Show )

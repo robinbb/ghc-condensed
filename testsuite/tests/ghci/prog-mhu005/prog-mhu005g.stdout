@@ -3,6 +3,7 @@ import (generated) Prelude -- implicit
 "After reloading, all modules are added to the context"
 :module +*B -- added automatically
 :module +*A -- added automatically
+import (generated) Prelude -- implicit
 68
 18
 50
@@ -10,4 +11,5 @@ import (generated) Prelude -- implicit
 import (generated) Prelude -- implicit
 "Load up one module, only B is in scope"
 :module +*B -- added automatically
+import (generated) Prelude -- implicit
 50

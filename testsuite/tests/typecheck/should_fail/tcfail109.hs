@@ -7,6 +7,8 @@
 
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 class Eq ce => Collects e ce | ce -> e where
     empty :: ce
     empty = error("empty")

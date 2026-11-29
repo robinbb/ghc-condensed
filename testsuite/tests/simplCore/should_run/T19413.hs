@@ -1,5 +1,11 @@
 {-# OPTIONS_GHC -O1 #-}
 
+import Data.Function (($))
+import Control.Monad ((=<<))
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (Num((+)))
 import System.IO.Unsafe
 import Data.IORef
 

@@ -1,6 +1,8 @@
 
 module T7848 where
 
+import Data.Int (Int)
+
 data A = (:&&) Int Int | A Int Int
 
 x (+) ((&)@z) ((:&&) a b) (c :&& d) (e `A` f) (A g h) = y

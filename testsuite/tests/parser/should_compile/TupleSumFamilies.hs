@@ -2,6 +2,14 @@
 
 module TupleSumFamilies where
 
+import Data.Bool (Bool)
+import Control.Monad (Monad)
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Double)
+
 import Data.Tuple.Experimental
 import Data.Sum.Experimental
 

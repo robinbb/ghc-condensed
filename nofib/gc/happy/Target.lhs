@@ -6,6 +6,7 @@ The target data type.
 
 > module Target (Target(..)) where
 
+> import Data.Eq (Eq)
 > data Target
 > 	= TargetHaskell			-- functions and things
 > 	| TargetArrayBased		-- arrays

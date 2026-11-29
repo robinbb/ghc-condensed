@@ -1,6 +1,10 @@
 
 module Main (main) where
 
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (Integer)
+
 import Data.List (genericLength)
 
 main :: IO ()

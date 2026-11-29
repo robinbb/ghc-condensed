@@ -1,5 +1,17 @@
 module Main where
 
+import Data.List (elem, map, notElem, (!!))
+import Data.Tuple (fst, snd)
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))
+import Data.Int (Int)
+import Text.Read (Read)
+import Text.Show (Show)
+import System.IO (print)
+import Prelude (Num((+), (-)))
+
 import qualified Data.Set as Set
 import Control.Monad
 import Data.List (sort, partition)

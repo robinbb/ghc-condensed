@@ -1,6 +1,10 @@
 {-# LANGUAGE PartialTypeSignatures #-}
 module AddAndOr1 where
 
+import Data.Bool ((||))
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 addAndOr1 :: _
 addAndOr1 (a, b) (c, d) = (a `plus` d, b || c)
   where plus :: Int -> Int -> Int

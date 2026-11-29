@@ -1,3 +1,6 @@
+import Data.List ((++))
+import Data.Function (($))
+import System.IO (IO, putStrLn)
 import GHC.Builtin.PrimOps
 import GHC.Utils.Outputable
 

@@ -1,6 +1,10 @@
 
 module UnpackedSums8 where
 
+import Data.Function (($))
+import Data.Int (Int)
+import Data.Word (Word)
+
 -- Unpack a sum of 100 ints in each constructor
 data Unpackee
    = U !Int Int Int Int Int Int Int Int Int Int

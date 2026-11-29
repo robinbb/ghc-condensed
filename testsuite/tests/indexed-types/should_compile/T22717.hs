@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T22717 where
 
+import Data.Int (Int)
+
 import T22717b
 
 f :: Int

@@ -6,6 +6,9 @@
 module Main where
 
 
+import Data.Eq (Eq((==)))
+import System.IO (print)
+
 newtype A = A [A] deriving (Eq)
 
 -- The derived instance would be:

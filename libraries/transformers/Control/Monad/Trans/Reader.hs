@@ -43,6 +43,8 @@ module Control.Monad.Trans.Reader (
     liftCatch,
     ) where
 
+import Data.Function (const, ($), (.))
+
 import Control.Monad.IO.Class
 import Control.Monad.Signatures
 import Control.Monad.Trans.Class

@@ -3,6 +3,10 @@
 
 module Main(main) where
 
+import Data.List (lines, (++))
+import Data.Function (($))
+import System.IO (getContents, print)
+
 import Mgrfuns
 import Progfuns
 import Auxprogfuns

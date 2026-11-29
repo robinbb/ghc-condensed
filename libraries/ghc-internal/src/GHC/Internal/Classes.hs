@@ -1,5 +1,5 @@
 {-# LANGUAGE Trustworthy #-}
-{-# LANGUAGE NoImplicitPrelude, MagicHash, StandaloneDeriving, BangPatterns,
+{-# LANGUAGE MagicHash, StandaloneDeriving, BangPatterns,
              ConstraintKinds,
              FunctionalDependencies,
              UnboxedTuples #-}

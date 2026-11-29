@@ -4,6 +4,9 @@
 
 module Main ( main ) where
 
+import Data.Int (Int)
+import System.IO (print)
+
 main = print (g (f t))
 
 t = MkT 1 2 (3,4) (MkS 5 6)

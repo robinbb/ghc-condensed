@@ -1,6 +1,8 @@
 
 module T26246a ( Effect, Env, Eff, State(..) ) where
 
+import System.IO (IO)
+
 import Data.Kind
 
 -- | @Effect@

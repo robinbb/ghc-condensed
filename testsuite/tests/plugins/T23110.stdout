@@ -1,4 +1,5 @@
 parsePlugin()
+interfacePlugin: Control.Monad
 typeCheckPlugin (rn)
 interfacePlugin: GHC.Internal.Tuple
 interfacePlugin: GHC.Internal.Stack.Types

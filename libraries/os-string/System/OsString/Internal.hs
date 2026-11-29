@@ -6,6 +6,21 @@
 
 module System.OsString.Internal where
 
+import Data.Maybe (Maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (MonadFail(fail))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (fromIntegral)
+
 import System.OsString.Internal.Types
 
 import Control.Monad.Catch

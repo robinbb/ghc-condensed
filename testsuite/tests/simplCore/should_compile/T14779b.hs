@@ -10,6 +10,16 @@
 
 module T14779b where
 
+import Data.List (head, zip, (++))
+import Data.Char (Char)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.String (String)
+import Data.Ratio (Rational)
+import Prelude (Integer, errorWithoutStackTrace)
+
 data DataType = DataType
                         { tycon   :: String
                         , datarep :: DataRep

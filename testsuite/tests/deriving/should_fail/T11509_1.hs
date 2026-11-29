@@ -7,6 +7,8 @@
 {-# LANGUAGE UndecidableSuperClasses    #-}
 module T11509 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind
 import Data.Typeable
 import GHC.StaticPtr

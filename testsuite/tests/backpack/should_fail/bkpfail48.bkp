@@ -1,7 +1,9 @@
 unit q where
     signature A (module Data.Bool) where
+        import Prelude
         import Data.Bool
 unit p where
     dependency signature q[A=<A>]
     signature A (module Data.Bool) where
+        import Prelude
         -- This should not work: module is mandatory

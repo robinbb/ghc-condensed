@@ -5,6 +5,8 @@
 
 module T11067 where
 
+import Prelude (type (~))
+
 import Data.Monoid
 import GHC.Exts (Constraint)
 

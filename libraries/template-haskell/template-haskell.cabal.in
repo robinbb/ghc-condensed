@@ -60,7 +60,4 @@ Library
       System.FilePath.Posix
       System.FilePath.Windows
     hs-source-dirs: ./vendored-filepath .
-    default-extensions:
-      ImplicitPrelude
-
     ghc-options: -Wall

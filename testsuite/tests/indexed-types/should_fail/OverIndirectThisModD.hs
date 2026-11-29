@@ -4,6 +4,7 @@
 -- and the transitive imports.
 module OverIndirectThisModD
 where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import OverIndirectThisModC
   -- imports OverIndirectThisModB with conflicting instances
 import OverIndirectThisModA (C, D)

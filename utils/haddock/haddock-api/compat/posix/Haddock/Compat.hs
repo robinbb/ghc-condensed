@@ -3,6 +3,12 @@ module Haddock.Compat
   , setEncoding
   ) where
 
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (fromIntegral)
+
 import System.Posix.Types (ProcessID)
 import qualified System.Posix.Process as Posix
 

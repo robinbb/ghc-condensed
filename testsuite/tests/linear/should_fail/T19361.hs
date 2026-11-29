@@ -2,6 +2,8 @@
 
 module T19361 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Types
 
 f :: a %(m :: Multiplicity) -> a

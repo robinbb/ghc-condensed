@@ -7,6 +7,12 @@
 
 module Main (main) where
 
+import Data.List (replicate)
+import Data.Function (($))
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import System.IO (IO, print)
+
 import qualified Data.Set as Set
 import Data.Set (Set)
 

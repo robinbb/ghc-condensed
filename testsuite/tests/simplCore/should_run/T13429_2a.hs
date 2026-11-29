@@ -1,5 +1,10 @@
 module T13429_2a where
 
+import Data.List ((++))
+import Data.Function ((.))
+import Data.Int (Int)
+import Text.Show (Show(show))
+
 data D
 
 data Array r ix e = Array { _size :: ix

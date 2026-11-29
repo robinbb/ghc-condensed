@@ -1,5 +1,11 @@
 module T15729 (main) where
 
+import Data.List (foldr1)
+import Data.Function (($))
+import Control.Monad (mapM)
+import System.IO (IO, print)
+import Prelude (Num((-)))
+
 import Foreign
 import Foreign.C
 

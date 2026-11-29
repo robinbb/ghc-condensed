@@ -47,6 +47,11 @@ module Control.Monad.Trans.Cont (
     liftLocal,
   ) where
 
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)), MonadFail(fail))
+import Control.Applicative (Applicative(pure, (*>), (<*>)))
+
 import Control.Monad.IO.Class
 import Control.Monad.Trans.Class
 import Data.Functor.Identity

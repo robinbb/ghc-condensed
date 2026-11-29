@@ -2,6 +2,8 @@
 
 module T3638 where
 
+import Data.Int (Int)
+
 data T a where TInt :: T Int
 
 foo :: T Int -> Int

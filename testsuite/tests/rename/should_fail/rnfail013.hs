@@ -2,6 +2,8 @@
 
 module Foo where
 
+import Data.Eq (Eq)
+
 data T1 = MkT Int
 
 data T2 = MkT Bool

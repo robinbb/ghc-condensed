@@ -1,5 +1,6 @@
 -- Test for ticket #830, simplifier taking too long on large do expression
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 main = do
   return ()
   return ()

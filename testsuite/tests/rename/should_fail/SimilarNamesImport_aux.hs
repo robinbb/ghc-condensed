@@ -1,5 +1,10 @@
 module SimilarNamesImport_aux where
 
+import Data.Bool (Bool)
+import Data.Function (($))
+import Data.Int (Int)
+import Prelude (Double, Floating(exp, pi, sqrt), Num((*)))
+
 xyzzy :: Double
 xyzzy = exp $ pi * sqrt 163
 

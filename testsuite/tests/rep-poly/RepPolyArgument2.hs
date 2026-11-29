@@ -2,6 +2,8 @@
 
 module RepPolyArgument2 where
 
+import Prelude (undefined)
+
 import GHC.Exts
 
 type R :: RuntimeRep

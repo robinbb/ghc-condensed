@@ -1,5 +1,8 @@
 module Main where
 
+import Data.Eq (Eq((==)))
+import System.IO (print)
+
 import Data.Typeable
 
 unitToUnit_a = typeOf (\() -> ())

@@ -5,6 +5,10 @@
 
 module Main where
 
+import Data.Bool (Bool(True))
+import System.IO (print)
+import Prelude (type (~))
+
 -- Test a few things at once:
 -- 1. Multiple foralls (syntactically)
 -- 2. Variables with "inferred" specificity

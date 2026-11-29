@@ -1,3 +1,7 @@
+import Data.List (cycle, length, take)
+import Control.Monad ((=<<))
+import Text.Show (Show(show))
+import System.IO (print)
 import Control.Exception
 import GHC.Compact
 import qualified Data.Map as Map

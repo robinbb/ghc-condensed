@@ -2,6 +2,8 @@
 
 module Export (A(..,MyB), B(MyA), C(MyC)) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data A = A
 
 data B = B

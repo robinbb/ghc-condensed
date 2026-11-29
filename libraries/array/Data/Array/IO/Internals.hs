@@ -36,6 +36,14 @@ module Data.Array.IO.Internals (
     unsafeFreezeIOUArray
   ) where
 
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import System.IO (IO)
+import Prelude (Double, Float)
+
 import Data.Int
 import Data.Word
 

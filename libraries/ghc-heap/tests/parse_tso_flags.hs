@@ -1,3 +1,4 @@
+import System.IO (IO)
 import GHC.Exts.Heap.Closures
 import GHC.Exts.Heap.FFIClosures
 import TestUtils

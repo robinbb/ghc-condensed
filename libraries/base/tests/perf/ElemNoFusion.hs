@@ -3,6 +3,11 @@
 -- change: #27096
 module ElemNoFusion where
 
+import Data.List (elem)
+import Data.Bool (Bool)
+import Data.Function ((.))
+import Data.Int (Int)
+
 import Data.List (sort)
 import Data.List.NonEmpty (NonEmpty)
 import qualified Data.List.NonEmpty as NonEmpty

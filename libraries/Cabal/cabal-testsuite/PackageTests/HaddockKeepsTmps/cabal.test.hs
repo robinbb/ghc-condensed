@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.List (isPrefixOf, sort)
 import Distribution.Simple.Glob
 import Distribution.Simple.Glob.Internal

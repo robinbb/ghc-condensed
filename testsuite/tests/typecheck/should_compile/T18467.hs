@@ -3,6 +3,11 @@
 
 module T18467 where
 
+import Data.Tuple (fst)
+import Data.Bool (Bool(True))
+import Data.Int (Int)
+import Prelude (Float)
+
 ----------------------
 x = 3   -- Monomorphism restriction; we get x::alpha
 

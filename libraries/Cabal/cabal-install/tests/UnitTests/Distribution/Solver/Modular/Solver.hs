@@ -6,6 +6,15 @@
 module UnitTests.Distribution.Solver.Modular.Solver (tests)
 where
 
+import Data.List (all, any, elem, filter, length, map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+
 -- base
 import Data.List (isInfixOf)
 

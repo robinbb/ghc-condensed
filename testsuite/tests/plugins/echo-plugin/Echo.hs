@@ -1,5 +1,7 @@
 module Echo (plugin) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Plugins
 import GHC.Tc.Plugin
 import GHC.Tc.Utils.Monad

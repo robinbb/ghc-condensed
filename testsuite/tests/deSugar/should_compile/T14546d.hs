@@ -1,3 +1,6 @@
+import Data.Eq (Eq)
+import System.IO (putStrLn)
+import Prelude (Num(fromInteger))
 data D = D deriving Eq
 
 instance Num D where

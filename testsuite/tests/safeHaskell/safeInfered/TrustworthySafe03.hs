@@ -7,6 +7,8 @@
 -- Warning enabled through `-W`.
 module TrustworthySafe03 where
 
+import Data.Int (Int)
+
 g :: Int
 g = 1
 

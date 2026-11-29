@@ -48,6 +48,10 @@ module Control.Monad.Reader.Class (
     asks,
     ) where
 
+import Data.Function (const, id, ($), (.))
+import Control.Monad (Monad(return))
+import Data.Monoid (Monoid)
+
 import qualified Control.Monad.Trans.Cont as Cont
 import Control.Monad.Trans.Cont (ContT)
 import Control.Monad.Trans.Except (ExceptT, mapExceptT)

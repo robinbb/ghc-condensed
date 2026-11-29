@@ -6,6 +6,9 @@
 --      kind signatures
 module ShouldCompile where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 import Data.Kind (Type)
 
 data Expr :: Type -> Type where {

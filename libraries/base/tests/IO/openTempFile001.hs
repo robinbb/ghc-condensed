@@ -1,5 +1,11 @@
 module Main where
 
+import Data.List ((++))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=)))
+import Prelude (error)
+
 import System.IO
 import Control.Exception
 import System.Directory

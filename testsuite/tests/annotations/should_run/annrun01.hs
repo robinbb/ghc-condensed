@@ -1,6 +1,14 @@
 
 module Main where
 
+import Data.Bool (Bool(True))
+import Data.Functor ((<$>))
+import Control.Monad (mapM_)
+import Data.Ord (Ord(compare))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO, print, putStrLn)
+
 import GHC
 import GHC.Utils.Monad  ( liftIO )
 import Data.Maybe

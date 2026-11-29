@@ -1,6 +1,8 @@
 {-# LANGUAGE ConstraintKinds, GeneralizedNewtypeDeriving #-}
 module T8984 where
 
+import Data.Int (Int)
+
 class C a where
     app :: a (a Int)
 

@@ -1,5 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# LANGUAGE Trustworthy, NoImplicitPrelude #-}
+{-# LANGUAGE Trustworthy #-}
 {-# OPTIONS_GHC -fpackage-trust #-}
 
 -- make sure importing a safe-inferred module brings in the

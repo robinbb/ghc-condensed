@@ -2,6 +2,8 @@
 
 module T18130Fail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Functor.Classes
 import Data.Kind
 

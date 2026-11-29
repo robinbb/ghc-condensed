@@ -2,6 +2,8 @@
 
 module T18809 where
 
+import Data.Int (Int)
+
 -- Ordinary
 data F2 s where
   MkF2 :: {  foo2 :: Int } -> F2 s

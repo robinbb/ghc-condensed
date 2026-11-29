@@ -3,6 +3,15 @@
 
 module Progfuns (tileprompt, tilequit, tiletrans, potatotile, State) where
 
+import Data.List (concat, map, words, zip, (++))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True))
+import Data.Char (Char)
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Read (read)
+
 import Mgrfuns
 import Drawfuns
 import Geomfuns

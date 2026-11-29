@@ -4,6 +4,6 @@ TYPE SIGNATURES
 TYPE CONSTRUCTORS
   class C{1} :: Type -> Constraint
 CLASS INSTANCES
-  instance C Int -- Defined at T12763.hs:9:10
+  instance C Int -- Defined at T12763.hs:12:10
 Dependent modules: []
 Dependent packages: [base-4.23.0.0]

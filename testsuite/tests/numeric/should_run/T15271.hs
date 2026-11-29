@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 main = do
   print 1e646457008
   print 1e646457009 -- T15271: This incorrectly printed 0.0

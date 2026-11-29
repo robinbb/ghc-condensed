@@ -1,4 +1,4 @@
-T9204.hs:7:1: error: [GHC-15843]
+T9204.hs:9:1: error: [GHC-15843]
     • Type constructor ‘D’ has conflicting definitions in the module
       and its hs-boot file.
       Main module: type role D phantom

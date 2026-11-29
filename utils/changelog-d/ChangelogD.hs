@@ -9,6 +9,29 @@
 -- release notes for GHC's Sphinx documentation.
 module Main (main) where
 
+import Data.List (any, break, concat, dropWhile, filter, length, lines, map,
+                  maximum, null, replicate, reverse, take, unlines, unwords,
+                  words, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (flip, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Foldable (Foldable(foldMap))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, (<=), (>=)))
+import Data.Enum (Enum(fromEnum, toEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (reads)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO, putStr, putStrLn, readFile)
+import Prelude (Num((+), (-)))
+
 import Control.Exception       (Exception (..))
 import Control.Monad           (unless, void, when)
 import Data.Char               (isSpace)

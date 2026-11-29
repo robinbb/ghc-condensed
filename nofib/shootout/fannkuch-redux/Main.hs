@@ -9,6 +9,15 @@
 -}
 {-# LANGUAGE BangPatterns #-}
 
+import Data.List (head, product, scanl, (++), (!!))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, min, (<), (<=), (>=)))
+import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Integral(quot, quotRem), Num((*), (+), (-)), fromIntegral)
 import Control.Concurrent
 import Control.Monad
 import System.Environment

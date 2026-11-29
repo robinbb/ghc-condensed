@@ -1,5 +1,11 @@
 module Main where
 
+import Data.List (map, unlines)
+import Data.Function (($), (.))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO, print, putStr)
+
 import System.Process
 
 main :: IO ()

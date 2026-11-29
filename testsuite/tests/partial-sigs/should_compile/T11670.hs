@@ -2,6 +2,9 @@
 
 module T11670 where
 
+import System.IO (IO)
+import Prelude (undefined)
+
 import Foreign.C.Types
 import Foreign.Storable
 import Foreign.Ptr

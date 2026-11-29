@@ -2,6 +2,11 @@
 
 module Main where
 
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Eq (Eq((/=)))
+import System.IO (IO, print)
+import Prelude (error, even)
+
 -- This is how we had to use multi-way if previously. Not indenting lines after
 -- `|` was causing a parse error.
 f1 x = if | even x

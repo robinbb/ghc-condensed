@@ -1,6 +1,10 @@
 {-# OPTIONS_GHC -Wno-redundant-constraints -Wno-simplifiable-class-constraints #-}
 {-# LANGUAGE TypeFamilies, UndecidableInstances #-}
 
+import Data.Function (const, id, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (seq, undefined)
 class A a
 class B a where b :: a -> ()
 instance A a => B a where b = undefined

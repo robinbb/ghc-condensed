@@ -5,6 +5,9 @@
 -- A reduced test case for #11627
 
 
+import Data.Function (($))
+import System.IO (IO)
+import Prelude (Num((*), (-)))
 import GHC.Exts
 import GHC.Types (Int(..),IO(..))
 import System.Mem

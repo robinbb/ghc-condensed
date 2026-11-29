@@ -1,11 +1,11 @@
-TcCoercibleFail.hs:11:8: error: [GHC-18872]
+TcCoercibleFail.hs:12:8: error: [GHC-18872]
     • Couldn't match representation of type ‘Int’ with that of ‘()’
         arising from a use of ‘coerce’
     • In the first argument of ‘($)’, namely ‘coerce’
       In the expression: coerce $ one :: ()
       In an equation for ‘foo1’: foo1 = coerce $ one :: ()
 
-TcCoercibleFail.hs:14:8: error: [GHC-18872]
+TcCoercibleFail.hs:15:8: error: [GHC-18872]
     • Couldn't match type ‘Int’ with ‘Age’
         arising from defaulting the representational equality
           between: m Int
@@ -17,7 +17,7 @@ TcCoercibleFail.hs:14:8: error: [GHC-18872]
       In the expression: coerce $ (return one :: m Int)
       In an equation for ‘foo2’: foo2 = coerce $ (return one :: m Int)
 
-TcCoercibleFail.hs:16:8: error: [GHC-18872]
+TcCoercibleFail.hs:17:8: error: [GHC-18872]
     • Couldn't match type ‘Int’ with ‘Age’
         arising from a use of ‘coerce’
       • Note: The type constructor ‘Map’ has nominal role in its first argument.
@@ -25,7 +25,7 @@ TcCoercibleFail.hs:16:8: error: [GHC-18872]
       In the expression: coerce $ Map one () :: Map Age ()
       In an equation for ‘foo3’: foo3 = coerce $ Map one () :: Map Age ()
 
-TcCoercibleFail.hs:18:8: error: [GHC-18872]
+TcCoercibleFail.hs:19:8: error: [GHC-18872]
     • Couldn't match representation of type ‘Int’
                                with that of ‘Down Int’
         arising from a use of ‘coerce’
@@ -36,9 +36,9 @@ TcCoercibleFail.hs:18:8: error: [GHC-18872]
       In an equation for ‘foo4’: foo4 = coerce $ one :: Down Int
     Suggested fix:
       Add ‘Down’ to the import list in the import of ‘Data.Ord’
-      (at TcCoercibleFail.hs:4:1-22).
+      (at TcCoercibleFail.hs:5:1-22).
 
-TcCoercibleFail.hs:21:8: error: [GHC-40404]
+TcCoercibleFail.hs:22:8: error: [GHC-40404]
     • Reduction stack overflow; size = 201
       When simplifying the following constraint: Coercible () Void
     • In the expression: coerce :: Void -> ()
@@ -49,7 +49,7 @@ TcCoercibleFail.hs:21:8: error: [GHC-40404]
        minor updates to GHC, so disabling the check is recommended if
        you're sure that type checking should terminate)
 
-TcCoercibleFail.hs:26:8: error: [GHC-40404]
+TcCoercibleFail.hs:27:8: error: [GHC-40404]
     • Reduction stack overflow; size = 201
       When simplifying the following constraint:
         Coercible (Fix (Either Age)) (Either Int (Fix (Either Int)))
@@ -62,7 +62,7 @@ TcCoercibleFail.hs:26:8: error: [GHC-40404]
        minor updates to GHC, so disabling the check is recommended if
        you're sure that type checking should terminate)
 
-TcCoercibleFail.hs:27:8: error: [GHC-18872]
+TcCoercibleFail.hs:28:8: error: [GHC-18872]
     • Couldn't match representation of type ‘()’
                                with that of ‘Either Int (Fix (Either Int))’
         arising from a use of ‘coerce’

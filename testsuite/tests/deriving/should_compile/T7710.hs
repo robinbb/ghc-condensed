@@ -2,6 +2,9 @@
 
 module T7710 where
 
+import Data.Int (Int)
+import Prelude (Float)
+
 import Data.Typeable
 
 

@@ -1,5 +1,9 @@
 {-# LANGUAGE UnicodeSyntax #-}
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Text.Show (Show(show))
+import System.IO (putStrLn)
 import Control.Exception
 import GHC.Conc
 

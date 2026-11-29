@@ -2,6 +2,10 @@
 
 module ShouldFail where
 
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Int (Int)
+
 type family Const a
 type instance Const a = ()
 

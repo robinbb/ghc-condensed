@@ -3,6 +3,9 @@
 module Test where
 
 
+import Data.Int (Int)
+import Prelude (Integral, Num, undefined)
+
 data Vector a = Vector a
 data Matrix a = Matrix a
 

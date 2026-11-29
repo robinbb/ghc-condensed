@@ -6,6 +6,8 @@
 
 module T20033 where
 
+import Data.Maybe (Maybe)
+
 import Data.Typeable
 
 data Some c where

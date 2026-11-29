@@ -2,6 +2,11 @@
 
 module Main where
 
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (Num((+)))
+
 f :: (?x :: Int) => ((?x :: Int) => Int) -> Bool -> Int  
 f g False = g  
 f g True = let ?x = ?x + 1

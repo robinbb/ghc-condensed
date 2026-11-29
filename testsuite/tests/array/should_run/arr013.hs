@@ -1,3 +1,10 @@
+import Data.Function (id)
+import Data.Functor (Functor(fmap))
+import Data.Int (Int)
+import Text.Show (shows)
+import System.IO (putStr)
+import Prelude (Double, Floating(pi), Fractional(fromRational, (/)),
+                Integer, Integral(toInteger), Num(fromInteger, (*), (-)))
 import Data.Ratio -- 1.3
 import Data.Array -- 1.3
 infix 1 =:

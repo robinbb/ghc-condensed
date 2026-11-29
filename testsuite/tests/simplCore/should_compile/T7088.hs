@@ -2,6 +2,12 @@
 
 module Float where
 
+import Data.List (length, reverse)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
+import Data.Ord (Ord((>)))
+import Prelude (Num((+)))
+
 import GHC.Exts
 
 foo vs  

@@ -1,6 +1,5 @@
 {-# LANGUAGE Trustworthy          #-}
 {-# LANGUAGE CPP                  #-}
-{-# LANGUAGE NoImplicitPrelude    #-}
 {-# LANGUAGE BangPatterns         #-}
 {-# LANGUAGE GADTs                #-}
 -- Whether there are identities depends on the platform

@@ -1,6 +1,6 @@
 :l Test2
-:b 3
 :b 5
+:b 7
 f (1 :: Int)
 :st
 -- Test that the binding for x is now gone

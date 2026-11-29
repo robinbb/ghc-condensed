@@ -52,6 +52,17 @@ first understand binomial queues.  See, for example, David King's
 > -- partain
 >{-# LANGUAGE NoMonoLocalBinds #-}
 >module Main (main) where
+>import Data.List (foldl, foldr, iterate, map, take, zipWith, (++))
+>import Data.Bool (Bool(False, True))
+>import Data.Function (flip, (.))
+>import Control.Monad (Monad(return, (>>), (>>=)), sequence)
+>import Data.Eq (Eq((==)))
+>import Data.Ord (Ord((<=), (>=)))
+>import Data.Int (Int)
+>import Text.Read (read)
+>import Text.Show (Show(show))
+>import System.IO (putStr)
+>import Prelude (Integral(div, rem), Num((*), (+), (-)), error)
 >import Data.Array
 >import System.Environment
 

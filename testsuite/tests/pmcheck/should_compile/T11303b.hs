@@ -3,6 +3,10 @@
 
 module T11303b where
 
+import Data.List (foldl)
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 data family Letter a
 
 data instance Letter a = A | B | C | D | E | F | G | H | I | J

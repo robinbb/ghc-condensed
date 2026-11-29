@@ -1,5 +1,9 @@
 module T6070 where
 
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 import qualified Data.Map as M
 
 -- Should unbox `x`, so signature 1!P(..,..)

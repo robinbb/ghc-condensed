@@ -1,24 +1,24 @@
-T16110_Fail1.hs:8:19: error: [GHC-76037]
+T16110_Fail1.hs:10:19: error: [GHC-76037]
     Not in scope: type variable ‘a’
 
-T16110_Fail1.hs:8:21: error: [GHC-76037]
+T16110_Fail1.hs:10:21: error: [GHC-76037]
     Not in scope: type variable ‘b’
 
-T16110_Fail1.hs:8:32: error: [GHC-76037]
+T16110_Fail1.hs:10:32: error: [GHC-76037]
     Not in scope: type variable ‘a’
 
-T16110_Fail1.hs:8:34: error: [GHC-76037]
+T16110_Fail1.hs:10:34: error: [GHC-76037]
     Not in scope: type variable ‘b’
 
-T16110_Fail1.hs:11:15: error: [GHC-10498]
+T16110_Fail1.hs:13:15: error: [GHC-10498]
     Conflicting definitions for ‘dup’
-    Bound at: T16110_Fail1.hs:11:15-17
-              T16110_Fail1.hs:11:19-21
-              T16110_Fail1.hs:11:23-25
+    Bound at: T16110_Fail1.hs:13:15-17
+              T16110_Fail1.hs:13:19-21
+              T16110_Fail1.hs:13:23-25
 
-T16110_Fail1.hs:14:21: error: [GHC-76037]
+T16110_Fail1.hs:16:21: error: [GHC-76037]
     Not in scope: type variable ‘a’
 
-T16110_Fail1.hs:17:21: error: [GHC-76037]
+T16110_Fail1.hs:19:21: error: [GHC-76037]
     Not in scope: type variable ‘k’
 

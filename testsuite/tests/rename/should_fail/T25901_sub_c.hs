@@ -1,5 +1,7 @@
 module T25901_sub_c where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind (Type)
 import T25901_sub_c_helper
 

@@ -2,6 +2,15 @@ Compute the digits of "e" using continued fractions.
 Original program due to Dale Thurston, Aug 2001
 
 > module Main where
+> import Data.Bool ((&&), (||))
+> import Data.Function (($))
+> import Data.Eq (Eq((==)))
+> import Data.Ord (Ord((<), (<=), (>)))
+> import Data.Int (Int)
+> import Text.Read (read)
+> import Text.Show (Show(show))
+> import System.IO (print)
+> import Prelude (Integer, Integral(div), Num(abs, signum, (*), (+), (-)))
 > import System.Environment (getArgs)
 > import Control.Monad (replicateM_)
 > import NofibUtils (hash)

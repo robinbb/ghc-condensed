@@ -2,6 +2,8 @@
 
 module Kind where
 
+import Prelude (undefined)
+
 import Data.Kind (Type)
 
 class C (a :: Type -> Type) where

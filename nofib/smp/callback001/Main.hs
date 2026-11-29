@@ -11,6 +11,11 @@
 
 module Main where
 
+import Data.Function (($))
+import Data.Int (Int)
+import Text.Read (read)
+import Prelude (Num((*), (+)))
+
 import Control.Concurrent
 import Control.Monad
 import Data.IORef

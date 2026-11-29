@@ -4,6 +4,14 @@
 -- ==========================================================--
 
 module Main where
+import Data.List (concat, elem, filter, length, map, notElem, (++))
+import Data.Bool (Bool(False))
+import Data.Char (Char)
+import Data.Function (($))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, getContents, print, readFile)
 import BaseDefs
 import Utils
 import MyUtils

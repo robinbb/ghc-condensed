@@ -18,6 +18,10 @@ module Text.Parsec.Text
     ( Parser, GenParser, parseFromFile
     ) where
 
+import Data.Either (Either)
+import Control.Monad (Monad(return))
+import System.IO (FilePath, IO)
+
 import qualified Data.Text as Text
 import qualified Data.Text.IO as T
 

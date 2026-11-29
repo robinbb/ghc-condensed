@@ -2,6 +2,9 @@
 
 module T11984 where
 
+import Data.Bool (Bool)
+import Prelude (undefined)
+
 data family Sing (a :: k)
 
 data Schema = Sch [Bool]

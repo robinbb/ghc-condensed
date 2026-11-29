@@ -3,6 +3,8 @@
 
 module TT where
 
+import Data.Int (Int)
+
 data T = T {t1, t2 :: Int}
 
 f :: T -> Int

@@ -2,6 +2,10 @@
 
 module T13526 where
 
+import Data.Maybe (Maybe(Just))
+import Data.Char (Char)
+import Prelude (error)
+
 class C a where
   op :: a -> a
 

@@ -2,6 +2,13 @@
 
 module Main where
 
+import Data.List ((++))
+import Data.Function (($), (.))
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (print)
+import Prelude (Num((+), (-)))
+
 data Tree = Leaf !Int | Fork !Tree !Tree deriving Show
 
 fullTree 0 = Leaf 1

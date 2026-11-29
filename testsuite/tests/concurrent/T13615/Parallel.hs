@@ -3,6 +3,8 @@
 module Parallel
     (NFData, parMap, rdeepseq) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad
 import GHC.Exts
 import Control.DeepSeq

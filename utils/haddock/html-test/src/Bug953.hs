@@ -1,6 +1,8 @@
 {-# LANGUAGE Haskell2010 #-}
 module Bug953 where
 
+import Prelude
+
 {- | A foo
 
 ==== __Examples__

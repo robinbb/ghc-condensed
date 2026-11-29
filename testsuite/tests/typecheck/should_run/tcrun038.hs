@@ -1,5 +1,9 @@
 module Main where
 
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Num((+)))
+
 import TcRun038_B( Foo(..), bar )
 
 instance Foo Int where

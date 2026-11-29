@@ -14,6 +14,13 @@
 
 module Main where
 
+import Data.List ((++))
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>=)))
+import Prelude (Integral(div), Num(abs, (+), (-)))
+
 import Data.Array.Byte
 import Data.Bits
 import Control.Monad

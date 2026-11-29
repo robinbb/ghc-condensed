@@ -2,6 +2,9 @@
 {-# LANGUAGE MagicHash #-}
 module Main (main) where
 
+import Data.Function (($))
+import System.IO (IO, print)
+
 import GHC.Exts
 
 f1 :: Int# -> Bool

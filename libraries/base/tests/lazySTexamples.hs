@@ -1,3 +1,13 @@
+import Data.List (repeat, take, (++))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)), sequence)
+import Control.Applicative (Applicative(pure))
+import Data.Enum (Enum(pred))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO, print)
+import Prelude (Integer, Num((*), (+)), error)
 import Data.STRef.Lazy
 import Control.Monad.ST.Lazy as L
 import Control.Monad.ST.Strict as S

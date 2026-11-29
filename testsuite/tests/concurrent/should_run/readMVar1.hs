@@ -1,5 +1,10 @@
 module Main where
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import Prelude (Num((-)))
+
 import Control.Concurrent
 
 main = do

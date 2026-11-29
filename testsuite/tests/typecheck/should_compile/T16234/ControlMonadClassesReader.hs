@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module ControlMonadClassesReader where
 
+import Control.Monad (Monad)
+
 import qualified Control.Monad.Trans.State.Lazy as SL
 import ControlMonadClassesCore
 import ControlMonadClassesEffects

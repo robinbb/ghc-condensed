@@ -3,6 +3,12 @@
 -- | From Note [Boxity analysis] and related Notes
 module T19871 where
 
+import Data.Bool (Bool(False, True), otherwise, (||))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num((+), (-)), seq)
+
 data Huge
   = Huge
   { f1 :: Bool

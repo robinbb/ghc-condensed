@@ -3,6 +3,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module Bug where
 
+import Data.Bool (Bool(True))
+
 import Data.Kind (Constraint, Type)
 
 type Sing :: k -> Type

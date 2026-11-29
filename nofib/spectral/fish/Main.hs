@@ -1,5 +1,13 @@
 module Main (main) where
 
+import Data.List (length, (++))
+import Data.Function (($), (.))
+import Data.Ord (Ord(min))
+import Data.Int (Int)
+import Text.Read (read)
+import Text.Show (Show(showsPrec), showChar, showString)
+import Prelude (Integral(div), Num((*), (+), (-)), seq)
+
 import System.Environment
 import Control.Monad
 

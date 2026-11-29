@@ -14,6 +14,19 @@
 
 module ATTParser where
 
+import Data.List (all, break, concatMap, dropWhile, elem, lines, lookup,
+                  map, reverse, takeWhile, words, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO, readFile)
+import Prelude (Integer, error, fromIntegral)
+
 import Control.Applicative ((<|>))
 import Data.Word (Word32, Word64)
 import Data.Int (Int64)

@@ -3,6 +3,8 @@
 {-# LANGUAGE TypeOperators #-}
 module T14873 where
 
+import Data.Bool (Bool)
+
 import Data.Kind (Type)
 
 data family Sing (a :: k)

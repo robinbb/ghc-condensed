@@ -1,6 +1,8 @@
 
 module UnsatisfiableFail2 where
 
+import Data.Bool (Bool(False))
+
 import GHC.TypeError
 import Data.Type.Bool ( If )
 import Data.Kind

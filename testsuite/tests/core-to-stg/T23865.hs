@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies, GADTs #-}
 module T23865 where
 
+import Data.Function (id)
+
 import Data.Kind
 
 data Checked

@@ -2,6 +2,8 @@
 
 module Data.Time.Clock.Internal.UTCDiff where
 
+import Prelude (Num((+), (-)))
+
 import Data.Time.Clock.Internal.NominalDiffTime
 import Data.Time.Clock.Internal.UTCTime
 import Data.Time.Clock.POSIX

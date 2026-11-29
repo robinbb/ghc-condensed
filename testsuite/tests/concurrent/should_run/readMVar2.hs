@@ -1,5 +1,9 @@
 module Main where
 
+import Control.Monad (Monad((>>)))
+import Data.Int (Int)
+import Prelude (error)
+
 import Control.Concurrent
 
 main = do

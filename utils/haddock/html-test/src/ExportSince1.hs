@@ -5,6 +5,8 @@ module ExportSince1
   , HelloClass(..)
   ) where
 
+import Prelude
+
 -- | @since 1.0
 hello1 :: String
 hello1 = "Hello"

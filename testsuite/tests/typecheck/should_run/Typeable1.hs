@@ -1,5 +1,11 @@
 {-# LANGUAGE GADTs #-}
 
+import Data.Maybe (Maybe)
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (undefined)
 import Type.Reflection
 import Data.Kind
 

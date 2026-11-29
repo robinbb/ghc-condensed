@@ -4,6 +4,13 @@
 module ShouldCompile where
 
 
+import Data.List (head, tail)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Char (Char)
+import Data.Function (id, ($))
+import Data.Int (Int)
+
 {-------- Examples from the paper ---------}
 
 f :: (forall a. [a] -> a) -> (Int, Char)

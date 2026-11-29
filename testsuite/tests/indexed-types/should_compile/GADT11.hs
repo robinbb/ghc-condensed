@@ -2,6 +2,8 @@
 
 module ShouldCompile where
 
+import Prelude (type (~))
+
 data Z
 data S a
 

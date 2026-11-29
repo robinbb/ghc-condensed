@@ -16,6 +16,10 @@ execute the multiplication to check for overflow.
 
 module Main where
 
+import Data.Function (($), (.))
+import Text.Show (Show(show))
+import System.IO (IO, print)
+
 import GHC.Exts
 
 -- The argument and return types are unimportant: They're only used to force

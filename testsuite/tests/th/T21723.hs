@@ -1,5 +1,8 @@
 module Main where
 
+import Data.Function (($))
+import System.IO (IO, putStrLn)
+
 import Language.Haskell.TH
 
 main :: IO ()

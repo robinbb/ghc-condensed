@@ -2,6 +2,13 @@
 
 {-# OPTIONS_GHC -Wall -Werror #-}
 
+import Data.List (map, null, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Control.Monad (Monad(return), mapM_)
+import Data.String (String)
+import System.IO (IO, print)
 import Control.Monad (unless)
 import Control.Monad.IO.Class (liftIO)
 import Control.Arrow ((>>>))

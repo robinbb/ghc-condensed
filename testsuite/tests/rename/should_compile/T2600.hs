@@ -2,6 +2,8 @@
 
 module T2600 where
 
+import Data.List (map)
+
 -- ** See trac #10595 for why we're okay with this generating warnings! **
 
 class T t where

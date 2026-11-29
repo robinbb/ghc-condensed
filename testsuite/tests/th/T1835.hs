@@ -1,6 +1,15 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Main where
 
+import Data.Bool (Bool, not)
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (print, putStrLn)
+
 import Language.Haskell.TH
 import Language.Haskell.TH.Syntax
 

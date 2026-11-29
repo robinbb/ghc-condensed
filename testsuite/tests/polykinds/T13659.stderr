@@ -1,4 +1,4 @@
-T13659.hs:14:15: error: [GHC-83865]
+T13659.hs:16:15: error: [GHC-83865]
     • Expected kind ‘[Type]’, but ‘a’ has kind ‘Type’
     • In the first argument of ‘Format’, namely ‘a’
       In the type ‘Format a’

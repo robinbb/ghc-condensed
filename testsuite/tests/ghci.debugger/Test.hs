@@ -1,4 +1,5 @@
 module Test.Test2 where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Typeable
 
 data Show1 = S1 Char Char Char

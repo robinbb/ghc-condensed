@@ -1,5 +1,10 @@
 module CaseBinderCPR where
 
+import Data.List ((!!))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (seq)
+
 -- This example, taken from nofib's transform (and heavily reduced) ensures that
 -- CPR information is added to a case binder
 

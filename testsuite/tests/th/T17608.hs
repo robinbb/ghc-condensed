@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T17608 where
 
+import Data.Bool (Bool(True))
+
 $([d| infixl 4 `f`
       f :: Bool
       f = let infixl 4 `h`

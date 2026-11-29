@@ -1,4 +1,4 @@
-T26391.hs:9:5: error: [GHC-14392]
+T26391.hs:11:5: error: [GHC-14392]
     Invalid record update.
     No constructor in scope has all of the following fields:
       ‘getSum’, ‘getProduct’

@@ -1,5 +1,8 @@
 module ShouldSucceed where
 
+import Data.Bool (Bool(False, True), not)
+import Data.Eq (Eq((/=), (==)))
+
 data T a = D (B a) | C
 data B b = X | Y b
 

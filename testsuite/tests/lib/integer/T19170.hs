@@ -1,5 +1,9 @@
 module Main where
 
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import System.IO (IO, print)
+
 import Data.Bits
 import GHC.Natural
 import GHC.Num.Natural

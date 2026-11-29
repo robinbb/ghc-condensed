@@ -1,5 +1,9 @@
 module Lookup where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+import Data.String (String)
+
 import Vtslib
 
 import Core_datatype

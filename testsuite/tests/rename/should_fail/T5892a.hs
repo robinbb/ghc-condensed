@@ -3,6 +3,8 @@
 
 module T5892a where
 
+import Data.Int (Int)
+
 import Data.Tree ( Tree( Node, rootLabel ))
 -- Not importing field 'subForest'
 

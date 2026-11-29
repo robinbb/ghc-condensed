@@ -1,3 +1,10 @@
+import Data.List (null, (++))
+import Data.Bool (not)
+import Data.Function (($))
+import Data.Eq (Eq((/=)))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Num((-)))
 import Foreign
 import Control.Monad
 

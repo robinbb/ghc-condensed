@@ -4,6 +4,12 @@
 
 module Main where
 
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read, read)
+import System.IO (print)
+import Prelude (Num((+)))
+
 data T a where
   MkT :: Num a => a -> T a
 

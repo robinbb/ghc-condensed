@@ -3,6 +3,14 @@
 module Main
 where
 
+import Data.Char (Char)
+import Control.Monad (mapM_)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Double, Float, Integer)
+
 import Language.Haskell.TH
 
 main :: IO ()

@@ -4,6 +4,10 @@
 -- Check some predefined types
 module EmptyCase001 where
 
+import Data.Char (Char)
+import Data.Int (Int)
+import Data.String (String)
+
 -- Non-exhaustive with *infinite* inhabitants
 f1 :: Int -> a
 f1 = \case

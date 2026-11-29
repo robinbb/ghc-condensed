@@ -8,6 +8,14 @@
 
 module Main where
 
+import Data.List (head, null, (!!))
+import Data.Bool (Bool, (&&))
+import Control.Monad (Monad(return, (>>)))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Read (read)
+import System.IO (print, putStrLn)
+
 import System.Environment
 import System.Exit
 

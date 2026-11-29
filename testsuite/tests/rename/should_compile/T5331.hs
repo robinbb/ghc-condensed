@@ -3,6 +3,8 @@
 
 module Foo where
 
+import Data.Int (Int)
+
 data T a 
 
 data S = forall a.S1

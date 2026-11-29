@@ -2,6 +2,8 @@
 {-# LANGUAGE UnicodeSyntax #-}
 module Linear13 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 incorrectLet :: a ⊸ ()
 incorrectLet a = let x = a in ()
 

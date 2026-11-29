@@ -25,6 +25,14 @@ module Data.Text.Internal.StrictBuilder
   , unsafeFromWord8
   ) where
 
+import Data.Char (Char)
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Prelude (Num((+)))
+
 import Control.Monad.ST (ST, runST)
 import Control.Monad.ST.Unsafe (unsafeIOToST, unsafeSTToIO)
 import Data.Functor (void)

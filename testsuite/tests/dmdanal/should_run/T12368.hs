@@ -2,6 +2,11 @@
 -- information escapes
 
 -- Needs to be a product type
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num((+), (-)), error, seq)
 data Stream = S Int Stream
 
 bar :: Int -> Stream -> Int

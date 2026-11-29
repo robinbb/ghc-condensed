@@ -2,6 +2,12 @@
 
 module Main where
 
+import Data.List ((++))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+import Prelude (undefined)
+
 import GHC.Exts
 import GHC.Types
 

@@ -3,6 +3,13 @@
 
 module ShouldCompile where
 
+import Data.List (head, null, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+import Prelude (error)
+
 ehead xs loc | null xs = error ("4"++loc)
              | True = head xs
 

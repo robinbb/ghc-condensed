@@ -3,6 +3,9 @@
 
 module T12763 where
 
+import Data.Int (Int)
+import Prelude (undefined)
+
 class C a | -> a where
    m :: a -> ()
 

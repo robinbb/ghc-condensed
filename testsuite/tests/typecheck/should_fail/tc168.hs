@@ -11,6 +11,8 @@
 
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 class C a b where { op :: a -> b }
 
 g x = fst (op x)

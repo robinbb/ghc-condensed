@@ -2,6 +2,8 @@
 module T13470 where
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- Used to suggest importing not
 pattern XInstrProxy :: (Bool -> Bool) -> a
 pattern XInstrProxy not <- _

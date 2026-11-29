@@ -2,6 +2,7 @@
 
 {-# LANGUAGE Haskell2010, NamedDefaults #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Monoid (Monoid, Product, Sum)
 import ExportMonoidProduct ()
 import ExportMonoidSum ()

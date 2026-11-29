@@ -3,6 +3,8 @@
 
 module Bug1 where
 
+ import Data.Maybe (Maybe(Just))
+
  data A a where
    MkA :: A ()
 

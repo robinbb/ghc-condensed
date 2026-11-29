@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T22717b where
 
+import Data.Int (Int)
+
 import T22717c ()
 import T22717d
 

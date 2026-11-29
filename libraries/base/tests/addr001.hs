@@ -1,6 +1,9 @@
 -- !!! Testing that Show for Addr is OK..
 module Main(main) where
 
+import Data.Bounded (Bounded(maxBound, minBound))
+import System.IO (IO, print)
+
 import Foreign.Ptr
 
 main :: IO ()

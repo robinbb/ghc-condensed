@@ -1,5 +1,16 @@
 module Graph  where
 
+import Data.List (concat, elem, length, map, tail, (++))
+import Data.Bool (Bool(True), otherwise)
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, min, (<), (<=), (>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Float, Fractional((/)), Integral(div, toInteger),
+                Num(fromInteger, (*), (+), (-)), RealFrac(round), error)
+
 import Parse
 import StdLib
 import PSlib

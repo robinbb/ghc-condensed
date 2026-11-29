@@ -3,6 +3,8 @@
 {-# OPTIONS_GHC -fplugin T11525_Plugin #-}
 module T11525 where
 
+import Prelude (type (~))
+
 import GHC.TypeLits
 import Data.Proxy
 

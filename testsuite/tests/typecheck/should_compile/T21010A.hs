@@ -3,6 +3,7 @@
 {-# LANGUAGE TypeOperators #-}
 
 module T21010A ( WrapMono, Constrained(..), withMonoCoercible ) where
+import Prelude (type (~))
 import T21010B ( WrapMono(..), withMonoCoercible )
 
 import Data.Kind ( Type, Constraint )

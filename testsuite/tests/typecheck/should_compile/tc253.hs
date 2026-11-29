@@ -5,6 +5,12 @@
   -- this is needed because |FamHelper a x| /< |Fam a x|
 module ShouldCompile where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool)
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Num((+)), undefined, type (~))
+
 import Data.Kind (Type)
 
 class Cls (a :: Type) where

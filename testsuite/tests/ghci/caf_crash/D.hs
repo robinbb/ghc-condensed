@@ -1,6 +1,8 @@
 {-# OPTIONS_GHC -Wno-x-partial #-}
 module D where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import A
 
 data MyFunc = MyFunc String (IO Int)

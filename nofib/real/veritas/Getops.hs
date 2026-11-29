@@ -1,5 +1,8 @@
 module Getops where
 
+import Data.Bool (Bool(False, True))
+import Data.Char (Char)
+
 import Core_datatype
 
 import Vtslib

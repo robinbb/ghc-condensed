@@ -1,6 +1,11 @@
 
 module Main(main) where
 
+import Control.Monad (sequence_)
+import Data.Int (Int)
+import System.IO (IO, print, putStrLn)
+import Prelude (Double, Float, Integer, RealFloat(decodeFloat, encodeFloat))
+
 main = sequence_ [ f x y | x <- [0,
                                  1000,
                                  1000000000000,              -- > 2^32

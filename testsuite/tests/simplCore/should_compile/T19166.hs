@@ -1,5 +1,8 @@
 module T19166 where
 
+import Data.Int (Int)
+import Prelude (undefined)
+
 import Data.Bits
 
 foo :: Int -> Int

@@ -3,6 +3,8 @@
 
 module T14885c where
 
+import Data.Maybe (Maybe(Just))
+
 pattern P1 :: forall a. a -> Maybe a
 pattern P1 x <- Just x where
   P1 x = Just (x :: a)

@@ -5,6 +5,8 @@
 
 module Roles13 where
 
+import Data.Int (Int)
+
 newtype Age = MkAge Int
 newtype Wrap a = MkWrap a
 

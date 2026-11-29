@@ -1,5 +1,9 @@
 module Main where
 
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+
 import Control.Concurrent
 import Control.Exception
 import Control.Monad

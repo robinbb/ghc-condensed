@@ -1,5 +1,7 @@
 module T22924b where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Coerce
 
 newtype R = MkR [R]

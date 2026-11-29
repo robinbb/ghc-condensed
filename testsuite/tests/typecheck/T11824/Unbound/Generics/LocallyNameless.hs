@@ -1,5 +1,7 @@
 module Unbound.Generics.LocallyNameless where
 
+import Data.Bool (Bool(False))
+
 import Data.Typeable (Typeable)
 
 data Name a = Name

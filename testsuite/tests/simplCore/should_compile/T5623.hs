@@ -1,5 +1,8 @@
 module T5623 where
 
+import System.IO (IO)
+import Prelude (Float, Num((+)))
+
 import Foreign.Storable
 import Control.Monad
 import GHC.Ptr

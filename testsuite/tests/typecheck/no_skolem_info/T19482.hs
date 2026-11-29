@@ -4,6 +4,8 @@
 
 module Bug where
 
+import Prelude (undefined, type (~))
+
 instance BugClass ((s : sx) :: [r]) where
     bugList = testF @r @s
 

@@ -1,4 +1,4 @@
-{-# LANGUAGE NoImplicitPrelude, TypeFamilies #-}
+{-# LANGUAGE TypeFamilies #-}
 
 module T5853 where
 import Data.Kind (Type)

@@ -2,6 +2,18 @@ module Test.Calendar.Week (
     testWeek,
 ) where
 
+import Data.List (elem, length, take)
+import Data.Bool (Bool, (&&))
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<=), (>=)))
+import Data.Enum (Enum(fromEnum, pred, succ, toEnum))
+import Data.String (String)
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (IO)
+
 import Data.Time.Calendar
 import Data.Time.Calendar.OrdinalDate
 import Data.Time.Calendar.WeekDate

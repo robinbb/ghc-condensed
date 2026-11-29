@@ -2,6 +2,11 @@
 
 module Main where
 
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Integral(mod), Num((+)))
+
 sumOfMultiplesOf :: Int -> [Int] -> Int
 sumOfMultiplesOf p ns
   = {- This is a join point (and it will stay that way---it won't get floated to

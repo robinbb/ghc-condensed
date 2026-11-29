@@ -1,5 +1,20 @@
 module Main where
 
+import Data.List (any, elem, foldr, length, map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (IO, writeFile)
+import Prelude (Num((+)))
+
 import GHC
 import GHC.ResponseFile (unescapeArgs)
 import GHC.Settings

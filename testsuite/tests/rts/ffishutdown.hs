@@ -1,3 +1,6 @@
+import Data.Function (($), (.))
+import System.IO (IO)
+import Prelude (Double, Num((*)))
 import Control.Concurrent
 import Control.Monad
 import Foreign.Ptr

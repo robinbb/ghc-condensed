@@ -2,6 +2,12 @@
 {-# OPTIONS_GHC -fno-warn-unused-binds #-}
 module Main where
 
+import Data.List ((++))
+import Control.Monad (mapM_)
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO, putStrLn)
+
 import Debug.Trace
 
 f0 a = "fun"

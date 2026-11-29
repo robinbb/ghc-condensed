@@ -1,4 +1,11 @@
 
+import Data.Either (Either(Left, Right))
+import Control.Monad (Monad(return), mapM_, sequence, (=<<))
+import Data.Bounded (Bounded(minBound))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, print, putStrLn)
+import Prelude (Integral(div, divMod, mod, quot, quotRem, rem))
 import Control.Exception as E
 
 import Data.Int

@@ -2,6 +2,8 @@
 {-# LANGUAGE ConstraintKinds, TypeFamilies #-}
 module T9569 where
 
+import Prelude (undefined)
+
 import GHC.Exts
 
 data Proxy (c :: Constraint)

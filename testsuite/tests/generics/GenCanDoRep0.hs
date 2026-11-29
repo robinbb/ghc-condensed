@@ -4,6 +4,8 @@
 
 module CanDoRep0 where
 
+import Data.Int (Int)
+
 import GHC.Generics (Generic)
 
 

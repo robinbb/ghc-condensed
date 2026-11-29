@@ -1,5 +1,8 @@
 module C (f, g, h) where
 
+import Data.Int (Int)
+import Prelude (Integral(div), Num((+)))
+
 import D
  
 g x = f x + 1

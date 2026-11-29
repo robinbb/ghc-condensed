@@ -1,5 +1,7 @@
 module A where
 
+import System.IO (print)
+
 -- E source imports B
 -- In interface file see source module dependencies: B {-# SOURCE #-}
 import E

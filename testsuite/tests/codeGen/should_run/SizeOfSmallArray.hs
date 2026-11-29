@@ -2,6 +2,15 @@
 
 module Main ( main ) where
 
+import Data.List (reverse, (++))
+import Data.Bool (otherwise)
+import Data.Function (flip, ($))
+import Data.Ord (Ord((<)))
+import Data.String (String)
+import Text.Show (shows)
+import System.IO (putStr)
+import Prelude (Num((+)))
+
 import GHC.Exts
 import GHC.ST
 

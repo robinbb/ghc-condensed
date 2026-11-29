@@ -1,6 +1,8 @@
 
 module T18412 where
 
+import Data.Bool (Bool(False, True))
+
 hr :: (forall a. a -> a) -> ()
 hr _ = ()
 

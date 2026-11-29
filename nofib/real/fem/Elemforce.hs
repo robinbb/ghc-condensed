@@ -9,6 +9,9 @@
 
 module Elemforce ( forces, getefrc ) where
 
+import Data.Int (Int)
+import Prelude (Float, Floating(sqrt), Fractional((/)), Num((*), (+), (-)))
+
 import Basics
 import Vector
 import DB_interface

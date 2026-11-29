@@ -4,6 +4,13 @@
 {-# OPTIONS_GHC -Wno-simplifiable-class-constraints #-}
 module Main where
 
+import Data.List (map)
+import Data.Tuple (fst)
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (Num((+)))
+
 import qualified GHC.Stack as Ghc
 
 class Trivial where

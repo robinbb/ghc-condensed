@@ -4,6 +4,20 @@ module UnitTests.Distribution.Client.Init.NonInteractive
   ( tests
   ) where
 
+import Data.List (elem, foldl', map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), (&&))
+import Data.Function (flip, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+import System.IO (IO)
+
 import Test.Tasty
 import Test.Tasty.HUnit
 

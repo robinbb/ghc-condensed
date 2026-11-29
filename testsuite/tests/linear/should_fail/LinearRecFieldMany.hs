@@ -1,6 +1,8 @@
 {-# LANGUAGE LinearTypes #-}
 module LinearRecFieldMany where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Exts (Multiplicity(..))
 
 data C = C { urC %'Many :: Int }

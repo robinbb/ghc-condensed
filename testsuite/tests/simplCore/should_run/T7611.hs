@@ -1,5 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 
+import Data.Function (id)
+import System.IO (IO, putStrLn)
 import GHC.Exts
 
 newtype Age = Age Int

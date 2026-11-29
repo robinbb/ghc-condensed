@@ -14,6 +14,7 @@
 -- Make sure the parsing is actually the correct
 -- one by running this after it's compiled.
 
+import System.IO (print)
 import GHC.Exts
 
 --is floating-point consistently safe to test like this,

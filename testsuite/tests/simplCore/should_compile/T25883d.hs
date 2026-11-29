@@ -2,6 +2,10 @@
 
 module T25883d (y) where
 
+import Data.Function (id)
+import Data.Int (Int)
+import Prelude (Num)
+
 import T25883d_import
 
 instance {-# INCOHERENT #-} C () where

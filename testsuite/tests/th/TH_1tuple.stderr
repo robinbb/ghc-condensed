@@ -1,4 +1,4 @@
-TH_1tuple.hs:11:6: error: [GHC-83865]
+TH_1tuple.hs:12:6: error: [GHC-83865]
     • Expecting one more argument to ‘Solo’
       Expected a type,
       but ‘Solo’ has kind

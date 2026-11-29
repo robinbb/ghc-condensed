@@ -3,6 +3,9 @@
 
 module Main where
 
+import System.IO (IO, print)
+import Prelude (Num((+)))
+
 import GHC.Exts
 
 type D8# = (# DoubleX2#, Double#, DoubleX2#, Double#, DoubleX2# #)

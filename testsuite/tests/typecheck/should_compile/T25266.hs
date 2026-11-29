@@ -2,10 +2,19 @@
 {-# LANGUAGE GHC2021 #-}
 {-# LANGUAGE ConstraintKinds #-}
 {-# LANGUAGE DerivingStrategies #-}
-{-# LANGUAGE ImplicitPrelude #-}
 {-# LANGUAGE TypeFamilies #-}
 
 module GHC25266 where
+
+import Data.Bool (otherwise)
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor)
+import Control.Monad (Monad)
+import Control.Applicative (Applicative(pure))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Integer, Num((-)), undefined, type (~))
 
 import Control.Monad.IO.Class (MonadIO (liftIO))
 import Control.Monad.Trans.Class (MonadTrans (lift))

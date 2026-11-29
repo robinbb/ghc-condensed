@@ -1,5 +1,8 @@
 module T17752 where
 
+import Data.List (elem, notElem)
+import Data.Int (Int)
+
 -- All occurrences of elem should be optimized away.
 -- For strings these should result in loops after inlining foldCString.
 -- For lists it should result in a case expression.

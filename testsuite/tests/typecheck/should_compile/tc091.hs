@@ -52,6 +52,11 @@ all right.
 -}
 module ShouldSucceed where
 
+import Data.List (length)
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import Prelude (Integral(div))
+
 sort :: Ord a => [a] -> [a]
 sort xs = s xs (length xs)
    where

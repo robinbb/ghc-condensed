@@ -11,6 +11,13 @@
 >		unlabelButtons,mark,reset)
 
 > where
+> import Data.List ((++))
+> import Data.Bool (otherwise)
+> import Data.Char (Char)
+> import Data.Eq (Eq((==)))
+> import Data.Int (Int)
+> import Data.String (String)
+> import Prelude (Num((+), (-)))
 > import Params (Command(..),Button(..),delimiter,renderHeight,windowWidth,
 >		 windowHeight,renderLeft,buttons,mouseCaptionAcross,
 >		 mouseCaptionDown,button1TextOrigin,button,button1Box,

@@ -1,4 +1,9 @@
 
+import Data.Bool (otherwise)
+import Control.Monad (Monad(return))
+import Data.String (String)
+import System.IO (IO, putStrLn)
+import Prelude (IOError, ioError)
 import System.Environment (getEnv)
 import System.IO.Error (catchIOError, isDoesNotExistError)
 

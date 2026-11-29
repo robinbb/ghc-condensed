@@ -1,5 +1,8 @@
 module Callee where
 
+import Data.Int (Int)
+import Prelude (undefined)
+
 import Mid
 
 -- The real UC is a *unary* class: one method, no superclasses.  So a (UC a)

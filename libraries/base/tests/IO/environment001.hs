@@ -1,3 +1,6 @@
+import Data.List (length, (++))
+import Text.Show (Show(show))
+import System.IO (print, putStrLn)
 import System.Environment
 
 main = do

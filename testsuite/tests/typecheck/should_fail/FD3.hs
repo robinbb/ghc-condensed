@@ -4,6 +4,8 @@
 
 module ShouldCompile where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data A a = A
 
 class MkA a b | a -> b where

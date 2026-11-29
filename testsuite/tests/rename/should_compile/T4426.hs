@@ -1,6 +1,8 @@
 
 module T4426 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- GHC 8.0 no longer allows implicit quantification
 -- on the RHS.  This is more consistent:
 --       type F a = a -> m a

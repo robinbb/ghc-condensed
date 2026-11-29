@@ -1,5 +1,7 @@
 module Test.Calendar.ClipDatesRef where
 
+import Data.String (String)
+
 clipDatesYearAndDayRef :: [String]
 clipDatesYearAndDayRef =
     [ "1968--4 = 1968-001"

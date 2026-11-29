@@ -2,6 +2,8 @@
 
 module InlinePatSyn_InlineBuilder where
 
+import Prelude (Num((+)))
+
 -- Pattern with "INLINE" pragma, both builder and matcher should be inlined
 pattern InlinePattern a = [[[[a]]]]
 {-# INLINE InlinePattern #-}

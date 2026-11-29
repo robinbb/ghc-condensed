@@ -2,6 +2,10 @@
 
 module SimplCastPerf where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+import Prelude (undefined)
+
 infixr 5 :*
 data a :* b
 data HNil

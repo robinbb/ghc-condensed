@@ -5,6 +5,8 @@
 
 module Append where
 
+import Data.String (String)
+
 import GHC.Exts
 import Types
 \end{code}

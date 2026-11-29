@@ -2,6 +2,8 @@
 
 module T23739_idv where
 
+import Data.Function (id)
+
 idv :: forall a -> a -> a
 idv t x = x :: t
 

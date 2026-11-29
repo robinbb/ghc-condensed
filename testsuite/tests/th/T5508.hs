@@ -2,6 +2,9 @@
 
 module T5508 where
 
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return))
+
 import Language.Haskell.TH
 
 thb = $(do { let x = mkName "x"

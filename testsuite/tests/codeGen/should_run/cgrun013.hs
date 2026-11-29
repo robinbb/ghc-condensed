@@ -6,6 +6,15 @@ Date: Wed, 23 Oct 91 16:19:46 BST
 -}
 module Main where
 
+import Data.List (head, (++))
+import Data.Bool (Bool, (||))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>)))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (print)
+import Prelude (Num((+)))
+
 class Foo a where
         o1 :: a -> a -> Bool
         o2 :: a -> Int

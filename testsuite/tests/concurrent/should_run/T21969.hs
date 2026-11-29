@@ -1,5 +1,14 @@
 module Main where
 
+import Data.Maybe (Maybe(Just))
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Int (Int)
+import Text.Read (read)
+import System.IO (IO)
+
 import           Control.Concurrent      (ThreadId, forkIO, killThread,
                                           threadDelay)
 import           Control.Concurrent.MVar (newEmptyMVar, putMVar, takeMVar)

@@ -6,6 +6,9 @@
 
 module T7196 where
 
+import Data.Char (Char)
+import Data.Int (Int)
+
 data T a = A
   { m1  :: a
   , m2  :: a

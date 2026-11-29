@@ -2,6 +2,8 @@
 
 module T23557_aux where
 
+import Data.Int (Int)
+
 foo :: Int
 foo = 23
 

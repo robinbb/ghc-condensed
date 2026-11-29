@@ -1,5 +1,11 @@
 module Main where
 
+import Data.Bool (otherwise)
+import Control.Monad (Monad(return), MonadFail(fail))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+import System.IO (IO, print)
+
 import GHC.TypeLits
 import GHC.TypeNats.Experimental
 import GHC.TypeLits.Experimental

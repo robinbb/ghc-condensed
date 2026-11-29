@@ -2,6 +2,9 @@
 
 module T8392 where
 
+import Data.Int (Int)
+import Prelude (Num((+)), type (~))
+
 class Fun f a b where
     fun :: f -> a -> b
 

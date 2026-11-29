@@ -1,3 +1,5 @@
+import Data.Int (Int)
+import System.IO (print)
 main = print (id2 (id2 id2) (42::Int))
 --      where
 --      id2 = s k k

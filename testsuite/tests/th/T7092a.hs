@@ -1,6 +1,10 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T7092a where
 
+import Data.Function (($))
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 import Language.Haskell.TH
 
 code :: Q Exp

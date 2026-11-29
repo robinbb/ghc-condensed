@@ -5,6 +5,8 @@
 
 module T26686 where
 
+import Data.Int (Int)
+
 import Data.Kind
 
 data A

@@ -2,6 +2,10 @@
 -- top-level.
 module Bug where
 
+import Data.Function ((.))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Semigroup (Semigroup((<>)))
+
 import Control.Monad.Trans.State.Strict (State, modify')
 import Data.Text (Text)
 import qualified Data.Text.Lazy.Builder as B

@@ -68,6 +68,10 @@ module Documentation.Haddock
   , withGhc
   ) where
 
+import Control.Monad (Monad(return))
+import Data.String (String)
+import System.IO (IO)
+
 import Documentation.Haddock.Markup (markup)
 import Haddock
 import Haddock.Interface

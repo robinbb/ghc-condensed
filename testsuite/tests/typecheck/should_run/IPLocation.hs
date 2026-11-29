@@ -2,6 +2,11 @@
 {-# OPTIONS_GHC -dcore-lint #-}
 module Main where
 
+import Data.Function (id, ($))
+import Data.Int (Int)
+import System.IO (IO, putStrLn)
+import Prelude (Num((-)))
+
 import GHC.Stack
 
 f0 = putStrLn $ prettyCallStack ?loc

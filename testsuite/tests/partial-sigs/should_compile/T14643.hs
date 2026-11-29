@@ -2,6 +2,8 @@
 
 module T14653 where
 
+import Prelude (Num((-)))
+
 af, ag :: (Num a,_) => a -> a
 -- It's important that one signature covers both
 

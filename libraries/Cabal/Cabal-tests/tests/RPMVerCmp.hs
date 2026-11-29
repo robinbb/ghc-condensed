@@ -2,6 +2,17 @@
 {-# LANGUAGE OverloadedStrings        #-}
 module Main where
 
+import Data.List (filter, map, (++))
+import Data.Function (flip, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Num(abs))
+
 import Foreign.C.String (CString)
 import Foreign.C.Types  (CInt (..))
 import System.IO.Unsafe (unsafePerformIO)

@@ -1,6 +1,10 @@
 {-# LANGUAGE TemplateHaskell #-}
 module QQ where
 
+import Data.Maybe (Maybe(Just))
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 import Language.Haskell.TH.Quote
 import Language.Haskell.TH
 

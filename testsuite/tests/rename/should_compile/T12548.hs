@@ -3,6 +3,8 @@
 
 module Foo (data P) where
 
+import Data.Int (Int)
+
 -- x is used!!
 x :: Int
 x = 0

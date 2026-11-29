@@ -8,6 +8,8 @@
 
 module TypeCast where
 
+import Data.Function (id)
+
 import FakePrelude
 
 --

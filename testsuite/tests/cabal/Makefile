@@ -176,7 +176,7 @@ shadow:
 	$(LOCAL_GHC_PKGSHADOW12) list
 	@echo "databases 1 and 3:"
 	$(LOCAL_GHC_PKGSHADOW13) list
-	echo "main = return ()" >shadow.hs
+	printf 'import Prelude\nmain = return ()\n' >shadow.hs
 #
 # In this test, the later database defines a new shadow-1-XXX which
 # shadows the old one, making shadowdep unsatisfiable.
@@ -210,7 +210,7 @@ T12485a:
 	'$(GHC_PKG)' --no-user-package-db -f T12485a.package.conf register -v0 --force shadow1.pkg
 	'$(GHC_PKG)' --no-user-package-db -f T12485b.package.conf register -v0 --force shadow2.pkg
 	'$(GHC_PKG)' --no-user-package-db -f T12485c.package.conf register -v0 --force shadow3.pkg
-	echo "main = return ()" > T12485a.hs
+	printf 'import Prelude\nmain = return ()\n' > T12485a.hs
 	# Normal test
 	@echo "should SUCCEED"
 	'$(TEST_HC)' $(TEST_HC_OPTS) -package-db T12485a.package.conf -package-db T12485b.package.conf -package shadowdep -c T12485a.hs -fno-code

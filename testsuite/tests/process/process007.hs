@@ -1,4 +1,8 @@
 
+import Data.List ((++))
+import Data.Bool (Bool(True))
+import Control.Monad ((=<<))
+import Text.Show (Show(show))
 import System.Process
 import System.IO
 import System.Posix

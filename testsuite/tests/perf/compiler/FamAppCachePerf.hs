@@ -3,6 +3,8 @@
 
 module FamAppCachePerf where
 
+import Data.Int (Int)
+
 import Data.Kind
 import GHC.TypeNats
 

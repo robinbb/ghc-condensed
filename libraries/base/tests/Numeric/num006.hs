@@ -2,6 +2,10 @@
 --
 module Main(main) where
 
+import Data.List (map)
+import Data.Int (Int)
+import System.IO (print, putStrLn)
+
 import Numeric
 import Data.Char
 

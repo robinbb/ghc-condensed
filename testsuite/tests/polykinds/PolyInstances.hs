@@ -3,6 +3,8 @@
 
 module PolyInstances where
 
+import Prelude (undefined)
+
 import Data.Kind
 import Data.Proxy
 

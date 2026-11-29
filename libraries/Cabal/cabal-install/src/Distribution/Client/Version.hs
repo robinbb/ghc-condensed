@@ -9,6 +9,8 @@ module Distribution.Client.Version
   , cabalInstallGitInfo
   ) where
 
+import Data.String (String)
+
 import Distribution.Version
 
 import qualified Paths_cabal_install as PackageInfo

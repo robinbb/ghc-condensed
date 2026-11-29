@@ -5,6 +5,9 @@
 
 module T3330a where
 
+import Data.Tuple (snd)
+import Prelude (error)
+
 import Data.Kind (Type)
 
 newtype Writer w a = Writer { runWriter :: (a, w) }

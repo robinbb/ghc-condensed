@@ -12,6 +12,22 @@ module HackageBenchmark (
   , shouldContinueAfterFirstTrial
   ) where
 
+import Data.List (length, lines, map, maximum, null, unwords, words, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(min, (>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (FilePath, IO, putStr, putStrLn)
+import Prelude (Double, Fractional(fromRational, (/)), Num(abs, (-)),
+                Real(toRational), error, realToFrac)
+
 import Control.Concurrent.Async (concurrently)
 import Control.Monad (forM, replicateM, unless, when)
 import qualified Data.ByteString as BS

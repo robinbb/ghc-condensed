@@ -2,6 +2,8 @@
 
 module LevAddrToAny where
 
+import Data.Int (Int)
+
 import GHC.Exts
   ( Int#
   , Int (I#)

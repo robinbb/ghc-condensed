@@ -3,6 +3,19 @@
 -- | ISO 8601 Ordinal Date format
 module Data.Time.Calendar.OrdinalDate (Day, Year, DayOfYear, WeekOfYear, module Data.Time.Calendar.OrdinalDate) where
 
+import Data.List ((++))
+import Data.Maybe (Maybe)
+import Data.Tuple (snd)
+import Data.Bool (Bool, not, (&&), (||))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(min))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Integral(div, mod, toInteger),
+                Num(fromInteger, (*), (+), (-)), fromIntegral)
+
 import Data.Time.Calendar.Days
 import Data.Time.Calendar.Private
 import Data.Time.Calendar.Types

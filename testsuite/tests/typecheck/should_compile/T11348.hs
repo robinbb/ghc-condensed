@@ -3,6 +3,8 @@
 
 module T11348 where
 
+import Data.Bool (Bool)
+
 import Data.Kind
 import Data.Proxy
 

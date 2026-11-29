@@ -3,6 +3,14 @@
 {-# LANGUAGE BangPatterns #-}
 module Main where
 
+import Data.List (length, take, (++))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Ord (Ord((<)))
+import Text.Show (Show(show))
+import Prelude (Integral(div), Num((*)), error, fromIntegral, (^))
+
 import GHC.Exts
 import GHC.IO
 import GHC.Stats

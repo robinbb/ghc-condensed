@@ -2,6 +2,9 @@
 {-# LANGUAGE TypeFamilies #-}
 module T16183 where
 
+import Data.Maybe (Maybe)
+import Data.Int (Int)
+
 import Data.Kind
 
 $([d| type F1 = (Maybe :: Type -> Type) Int

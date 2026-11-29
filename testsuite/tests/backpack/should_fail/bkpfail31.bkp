@@ -1,15 +1,18 @@
 unit p where
     signature A where
+        import Prelude
         data T
         x :: T
 unit q where
     dependency signature p[A=<A>]
     signature A (x) where
     module M where
+        import Prelude
         import A
         y = x
 unit pimpl where
     module A where
+        import Prelude
         -- type T = Bool
         x = True
 unit r where

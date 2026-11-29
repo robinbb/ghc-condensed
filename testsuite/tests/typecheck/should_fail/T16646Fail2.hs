@@ -4,6 +4,8 @@
 {-# LANGUAGE TypeApplications #-}
 module T16646Fail where
 
+import Data.Function (const)
+
 import Data.Kind
 import Data.Proxy
 import GHC.Exts

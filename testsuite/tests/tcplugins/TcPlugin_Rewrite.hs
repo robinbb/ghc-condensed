@@ -6,6 +6,8 @@
 
 module TcPlugin_Rewrite where
 
+import Prelude (type (~))
+
 import Data.Kind
   ( Type )
 

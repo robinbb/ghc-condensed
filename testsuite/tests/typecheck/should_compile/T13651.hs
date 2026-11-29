@@ -2,6 +2,8 @@
 {-# LANGUAGE TypeFamilies, TypeFamilyDependencies, TypeOperators #-}
 module T13651 where
 
+import Prelude (undefined, type (~))
+
 type family F r s = f | f -> r s
 
 type instance F (Bar h (Foo r)) (Bar h (Foo s)) = Bar h (Bar r s)

@@ -1,6 +1,9 @@
 {-# LANGUAGE TypeOperators #-}
 module T15457 where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 import Data.Type.Equality
 
 data a ! b; infix 0 !

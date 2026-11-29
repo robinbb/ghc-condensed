@@ -1,3 +1,6 @@
+import Data.Function (($))
+import Control.Monad ((=<<))
+import System.IO (print, putStrLn)
 import System.Process
 import System.Timeout
 

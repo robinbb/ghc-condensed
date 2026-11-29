@@ -1,5 +1,8 @@
 module Spec where
 
+import Data.List (reverse, (++))
+import Data.Int (Int)
+
 class C a where { foo,bar :: [a] -> [a] }
 
 instance C Int where

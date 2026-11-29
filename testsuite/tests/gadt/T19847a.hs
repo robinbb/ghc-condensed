@@ -2,6 +2,11 @@
 
 module T19847a where
 
+import Data.Bool (Bool(True))
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Prelude (error, type (~))
+
 data T a b c where
   MkT :: forall c y x b. (x~y, c~[x], Ord x) => x -> y -> T (x,y) b c
 

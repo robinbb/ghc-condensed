@@ -3,6 +3,8 @@
 module TH_repE1
 where
 
+import Prelude (undefined)
+
 import Language.Haskell.TH
 
 $( do let emptyListExpr :: ExpQ

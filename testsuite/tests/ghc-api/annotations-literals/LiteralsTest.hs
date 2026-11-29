@@ -1,6 +1,8 @@
 {-# LANGUAGE MagicHash #-}
 module LiteralsTest where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 x,y :: Int
 x = 0003
 y = 0x04

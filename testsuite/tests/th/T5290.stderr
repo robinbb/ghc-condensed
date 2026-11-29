@@ -1,4 +1,4 @@
-T5290.hs:(7,2)-(9,79): Splicing declarations
+T5290.hs:(11,2)-(13,79): Splicing declarations
     let n = mkName "T"
     in
       return

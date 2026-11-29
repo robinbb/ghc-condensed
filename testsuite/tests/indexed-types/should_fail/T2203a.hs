@@ -2,6 +2,8 @@
 
 module T2203a where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 class Foo a where
    type TheFoo a
    foo :: TheFoo a -> a

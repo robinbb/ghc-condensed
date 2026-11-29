@@ -4,6 +4,17 @@ module UnitTests.Distribution.Client.Init.Golden
   ( tests
   ) where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (IO)
+
 import Test.Tasty
 import Test.Tasty.Golden
 import Test.Tasty.HUnit

@@ -7,6 +7,8 @@
 
 module SlowTypecheck where
 
+import Data.Int (Int)
+
 import Language.Haskell.Syntax.Expr
 import GHC (GhcPs)
 

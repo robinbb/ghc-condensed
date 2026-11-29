@@ -1,4 +1,5 @@
 unit p where
     signature ShouldFail where
+        import Prelude
         instance Show Int
         instance Show Int

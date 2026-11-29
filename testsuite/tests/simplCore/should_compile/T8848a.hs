@@ -1,6 +1,9 @@
 {-# OPTIONS_GHC -fno-warn-redundant-constraints #-}
 module T8848a where
 
+import Data.Ord (Ord)
+import Data.Int (Int)
+
 f :: Ord a => b -> a -> a
 f y x = x
 

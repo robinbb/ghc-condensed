@@ -1,3 +1,6 @@
+import Data.Int (Int)
+import System.IO (IO, putStrLn)
+import Prelude (Integer)
 main :: IO ()
 main = do
    case 0::Int of

@@ -2,6 +2,12 @@
 
 module Text.XHtml.Extras where
 
+import Data.List (map, (++))
+import Data.Function ((.))
+import Data.Foldable (Foldable(foldMap))
+import Data.String (String)
+import Text.Show (Show)
+
 import qualified Data.Text.Lazy as LText
 
 import Text.XHtml.Internals

@@ -9,6 +9,14 @@ module Mgrfuns(
        selectwin, setevent, setmode, shapewindow, standend,
        stringto, standout, textregion, textreset) where
 
+import Data.List (foldr, length, (++))
+import Data.Bool ((||))
+import Data.Char (Char)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Num((+), (-)))
+
 import Diff
 
 --CR should try to generalise this to cope with more (all?) commands

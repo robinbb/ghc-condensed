@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T9580a( Dimensional ) where
 
+import Data.Int (Int)
+
 import Data.Kind (Type)
 
 data family Dimensional var :: Type -> Type

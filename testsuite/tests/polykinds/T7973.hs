@@ -2,6 +2,9 @@
 
 module Test where
 
+import Text.Show (Show(show))
+import Prelude (type (~))
+
 import Data.Kind (Type)
 
 -- Kind-level proxies.

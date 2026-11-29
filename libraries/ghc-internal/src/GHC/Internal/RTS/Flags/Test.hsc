@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | Module with fewer dependencies than GHC.Internal.RTS.Flags
 -- that allows to quickly test if some flag is set.

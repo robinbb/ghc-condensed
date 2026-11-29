@@ -2,6 +2,8 @@
 
 module T24961 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Types
 
 data R = MkR { a::Int, b::Bool }

@@ -7,5 +7,7 @@
 
 module ShouldCompile where
 
+import Data.Char (Char)
+
 t :: [(Char,Char)]
 t = [ (a,b) | a <- "foo" | b <- "bar" ]

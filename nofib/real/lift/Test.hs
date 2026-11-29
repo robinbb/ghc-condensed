@@ -1,4 +1,5 @@
 module Test where
+import Data.Bool (Bool(False, True))
 import LambdaLift
 import Utilities
 program =

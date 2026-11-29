@@ -1,5 +1,7 @@
 module Deadlock where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Distribution.TestSuite
 
 import Lib

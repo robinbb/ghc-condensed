@@ -1,5 +1,8 @@
 module T27314 where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Int (Int)
+
 data Box = Box { unBox :: Maybe Int }
 
 f :: Box -> Int

@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 module T22315a.Main where
 
 import T22315a.Lib

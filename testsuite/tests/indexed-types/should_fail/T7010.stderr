@@ -1,4 +1,4 @@
-T7010.hs:55:27: error: [GHC-83865]
+T7010.hs:58:27: error: [GHC-83865]
     • Couldn't match type: IO Float
                      with: Serial (IO Float)
       Expected: (Float, ValueTuple Vector)

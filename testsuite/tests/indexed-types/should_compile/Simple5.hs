@@ -2,6 +2,10 @@
 
 module ShouldCompile where
 
+import Data.Char (Char)
+import Data.Int (Int)
+import Data.String (String)
+
 import Data.Kind (Type)
 
 data family C9 a b :: Type

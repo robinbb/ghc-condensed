@@ -3,6 +3,8 @@
 
 module T12151 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 class Put a where
     put :: a
 

@@ -1,4 +1,17 @@
 {-# LANGUAGE OverloadedStrings #-}
+import Data.List (length, lookup, map, zipWith, (++), (!!))
+import Data.Maybe (maybe)
+import Data.Bool (Bool(False, True), not, (&&), (||))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, min))
+import Data.Int (Int)
+import Text.Read (read)
+import Text.Show (Show(show))
+import Prelude (Num((-)), error, fromIntegral)
 import Data.String
 import T14908_Deps
 import Data.List (nub, sort)

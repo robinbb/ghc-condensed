@@ -13,6 +13,18 @@
 
 module Input_proc ( read_fs_cs, read_data ) where
 
+import Data.List (drop, dropWhile, elem, head, length, map, null, take,
+                  takeWhile, words)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function ((.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (reads)
+import Prelude (Num((+), (-)))
+
 import Defs
 import S_Array	-- not needed w/ proper module handling
 import Norm	-- ditto

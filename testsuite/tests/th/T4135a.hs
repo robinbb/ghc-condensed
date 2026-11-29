@@ -3,6 +3,9 @@
 
 module T4135a where
 
+import Data.List (head)
+import Data.String (String)
+
 import Control.Monad
 import Language.Haskell.TH
 

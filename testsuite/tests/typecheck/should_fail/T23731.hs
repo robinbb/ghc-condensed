@@ -2,6 +2,10 @@
 
 module T23731 where
 
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+
 import Data.Monoid (Sum(..))
 import Data.Coerce (coerce)
 

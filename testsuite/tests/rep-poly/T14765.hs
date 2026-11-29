@@ -3,6 +3,8 @@
 
 module T14765 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Exts
 
 fold :: forall rep a (r :: TYPE rep).

@@ -1,5 +1,7 @@
 {-# LANGUAGE UnliftedDatatypes #-}
 
+import Data.List (foldl, foldr)
+import System.IO (print)
 import GHC.Exts
 import GHC.Types
 

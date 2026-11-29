@@ -2,6 +2,8 @@
 
 module T7804 where
 
+import Data.Int (Int)
+
 type family F f a
 
 data Proxy a = P

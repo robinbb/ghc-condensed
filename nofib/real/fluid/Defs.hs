@@ -15,6 +15,9 @@ module Defs (
 	large_scalor, small, large
 	) where
 
+import Data.Int (Int)
+import Prelude (Float)
+
 import S_Array
 import Norm	-- not needed w/ proper module handling
 

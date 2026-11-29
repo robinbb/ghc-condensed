@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 -- NB: This currently doesn't work with cabal-install, as the depsolver
 -- doesn't know to compute a dependency for sublib in exe, resulting in

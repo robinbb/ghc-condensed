@@ -5,6 +5,8 @@
 -- See #14473
 -- This is a testcase for unboxed literals.
 
+import Data.Eq (Eq((==)))
+import System.IO (print)
 import GHC.Types
 
 main :: IO ()

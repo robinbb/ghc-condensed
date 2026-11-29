@@ -1,6 +1,11 @@
 {-# LANGUAGE FunctionalDependencies #-}
 module T5978 where
 
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Function (id)
+import Prelude (Double, Float, undefined)
+
 class C from to | from -> to where
 
 instance C Float Char where

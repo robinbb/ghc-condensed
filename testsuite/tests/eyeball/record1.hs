@@ -4,6 +4,7 @@
 -- #2581
 
 module ShouldCompile where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Array.Base
 
 data MBloom s a = MB {

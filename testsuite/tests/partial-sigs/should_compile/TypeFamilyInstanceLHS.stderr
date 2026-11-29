@@ -8,8 +8,8 @@ COERCION AXIOMS
   axiom TypeFamilyInstanceLHS.D:R:FInt_1 :: F Int _1 = Int
 FAMILY INSTANCES
   type instance F Int _ = Int
-                  -- Defined at TypeFamilyInstanceLHS.hs:7:15
+                  -- Defined at TypeFamilyInstanceLHS.hs:12:15
   type instance F Bool _ = Bool
-                  -- Defined at TypeFamilyInstanceLHS.hs:8:15
+                  -- Defined at TypeFamilyInstanceLHS.hs:13:15
 Dependent modules: []
 Dependent packages: [base-4.23.0.0]

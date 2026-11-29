@@ -6,6 +6,13 @@
 
 module Expr1 where
 
+import Data.List ((++))
+import Data.Bool (Bool(True))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show), ShowS, shows)
+import Prelude (Integer, error)
+
 import Data.Kind (Type)
 
 data Expr :: Type -> Type where       -- Not a GADT at all

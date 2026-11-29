@@ -1,6 +1,8 @@
 {-# LANGUAGE CPP #-}
 module IntSetValidity (valid) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Bits (xor, (.&.))
 import Data.IntSet.Internal.IntTreeCommons (Prefix(..), nomatch)
 import Data.IntSet.Internal

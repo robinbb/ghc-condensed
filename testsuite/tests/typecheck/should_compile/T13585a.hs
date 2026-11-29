@@ -2,6 +2,11 @@
 
 module T13585a where
 
+import Data.Maybe (Maybe)
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Prelude (undefined, type (~))
+
 import Data.Monoid (First(..))
 import Data.Functor.Identity
 import Data.Kind (Type)

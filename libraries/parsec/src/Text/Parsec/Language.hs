@@ -25,6 +25,9 @@ module Text.Parsec.Language
     , GenLanguageDef
     ) where
 
+import Data.List ((++))
+import Data.Bool (Bool(False, True))
+
 import Text.Parsec
 import Text.Parsec.Token
 

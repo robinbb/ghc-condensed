@@ -5,6 +5,9 @@
 
 module Misc where
 
+import Data.List ((++))
+import Text.Show (Show(show))
+
 import Debug.Trace
 
 debug s v = trace (s ++" : "++ show v ++ "\n") v

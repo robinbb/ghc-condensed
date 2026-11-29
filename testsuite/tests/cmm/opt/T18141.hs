@@ -2,6 +2,8 @@
 
 module T18141 where
 
+import Data.Bool (otherwise, (&&))
+
 import GHC.Exts
 
 divInt8# :: Int8# -> Int8# -> Int8#

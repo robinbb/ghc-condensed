@@ -4,6 +4,8 @@
 
 module ShouldCompile where
 
+import Data.Bool (Bool(True))
+
 f x = x
 f y = y
 f z = z

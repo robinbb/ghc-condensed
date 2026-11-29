@@ -2,6 +2,14 @@
 {-# LANGUAGE MagicHash #-}
 module Main where
 
+import Data.List ((++))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative((<*>)))
+import Data.Ord (Ord((<)))
+import Text.Show (Show(show))
+import Prelude (Integral(div), Num((-)), error, (^))
+
 import GHC.Exts
 import GHC.IO
 import GHC.Stats

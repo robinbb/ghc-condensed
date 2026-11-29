@@ -1,5 +1,11 @@
 module T14270 (mkTrApp) where
 
+import Data.List (sum)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (const)
+import Data.Eq (Eq((==)))
+import Prelude (undefined)
+
 import Data.Kind (Type)
 
 data TypeRep a = TypeRep

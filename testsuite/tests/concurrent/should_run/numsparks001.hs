@@ -1,4 +1,7 @@
 
+import Data.List (length)
+import Control.Monad (Monad((>>=)))
+import System.IO (print)
 import GHC.Conc
 
 main = do

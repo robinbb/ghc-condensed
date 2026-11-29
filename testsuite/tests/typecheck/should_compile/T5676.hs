@@ -1,6 +1,8 @@
 {-# OPTIONS_GHC -fno-warn-redundant-constraints #-}
 module Foo where
 
+import Data.Functor (Functor(fmap))
+
 data T a = T a
 
 class C a where

@@ -3,6 +3,9 @@
 {-# OPTIONS_GHC -fdefer-typed-holes #-}
 module T12589 where
 
+import Data.Bounded (Bounded(minBound))
+import Prelude (undefined)
+
 import Data.Proxy
 
 hcpure :: proxy c -> (forall a. c a => f a) -> h f xs

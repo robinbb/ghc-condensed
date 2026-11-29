@@ -4,6 +4,8 @@
 
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Array.MArray (thaw,freeze)
 import Data.Array.Unboxed as UA (UArray,listArray)
 import Data.Array.IArray as IA (Array,listArray)

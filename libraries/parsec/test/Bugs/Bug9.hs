@@ -1,5 +1,12 @@
 module Bugs.Bug9 ( main ) where
 
+import Data.Function (($))
+import Data.Functor (Functor((<$)), (<$>))
+import Control.Applicative (Applicative((<*)))
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (Integer)
+
 import           Control.Applicative            ((<$), (<$>), (<*))
 import           Text.Parsec
 import           Text.Parsec.Expr

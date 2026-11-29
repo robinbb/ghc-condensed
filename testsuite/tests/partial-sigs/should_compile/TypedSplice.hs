@@ -3,6 +3,8 @@
 {-# LANGUAGE PartialTypeSignatures #-}
 module TypedSplice where
 
+import Data.Bool (Bool, not)
+
 import Language.Haskell.TH
 
 metaExp :: Code Q (Bool -> Bool)

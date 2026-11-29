@@ -1,6 +1,9 @@
 {-# LANGUAGE ImpredicativeTypes, TypeFamilies, UndecidableInstances #-}
 module CoerceToVDQ where
 
+import Data.Bool (Bool)
+import Data.Function (id)
+
 import Data.Kind
 import GHC.Exts (UnliftedType)
 

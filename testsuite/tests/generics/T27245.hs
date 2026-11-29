@@ -3,6 +3,15 @@
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE AllowAmbiguousTypes #-}
 
+import Data.List (foldr)
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq)
+import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Text.Show (Show)
+import System.IO (IO, print)
+import Prelude (undefined)
 import GHC.Generics
 import Data.Coerce
 import Data.Semigroup

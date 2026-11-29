@@ -152,6 +152,17 @@ importing any modules it requires:
 > module LambdaLift where
 >
 >
+> import Data.List (filter, foldl, foldr, head, map, maximum, repeat, zip,
+>                   (++))
+> import Data.Tuple (fst)
+> import Data.Bool (Bool(False, True), not, (||))
+> import Data.Char (Char)
+> import Data.Function ((.))
+> import Data.Eq (Eq((==)))
+> import Data.Ord (Ord(max, (>=)))
+> import Data.Int (Int)
+> import Prelude (Integer, Num((+)))
+>
 > import Utilities
 
 Here, the module we will be defining is called @LambdaLift@, and it imports

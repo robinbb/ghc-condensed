@@ -1,5 +1,8 @@
 module T19890 where
 
+import Data.Bool (Bool(False, True))
+import Prelude (Num((+)))
+
 newtype Wombat a = Wombat (a->a)
 
 foo :: Num a => Bool -> Wombat a

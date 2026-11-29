@@ -1,5 +1,8 @@
 module Main where
 
+import Control.Monad (Monad(return))
+import System.IO (IO)
+
 -- Previously GHC was printing this warning:
 --
 --   Main.hs:5:1: Warning:

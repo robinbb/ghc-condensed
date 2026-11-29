@@ -1,4 +1,5 @@
 module ShouldCompile where
+import Prelude (Num((+)))
 a ---> b = a + a
 foo = 3
  ---> 4

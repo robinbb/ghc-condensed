@@ -6,6 +6,13 @@ Generating info files.
 
 > module Info (genInfoFile) where
 
+> import Data.List (filter, foldr, foldr1, length, map, splitAt, zipWith,
+>                   (++))
+> import Data.Function (id, (.))
+> import Data.Eq (Eq((/=), (==)))
+> import Data.Int (Int)
+> import Data.String (String)
+> import Text.Show (shows)
 > import Paths_happy		( version )
 > import LALR 			( Lr0Item )
 > import GenUtils               ( str, interleave, interleave', ljustify )

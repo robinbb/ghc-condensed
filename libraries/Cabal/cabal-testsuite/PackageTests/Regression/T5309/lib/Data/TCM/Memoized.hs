@@ -16,6 +16,8 @@ module Data.TCM.Memoized
   , FFI.getMedianAndCost
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.TCM.Memoized.FFI as FFI
 
 

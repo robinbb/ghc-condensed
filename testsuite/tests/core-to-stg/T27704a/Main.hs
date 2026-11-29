@@ -1,4 +1,6 @@
 module Main where
+import Data.Int (Int)
+import System.IO (IO, print)
 import Mid
 import Callee ()
 

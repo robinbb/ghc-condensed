@@ -5,6 +5,8 @@ module FillArray
   ( fill
   ) where
 
+import Data.Function (($))
+
 import GHC.Exts
 import GHC.IO
 

@@ -3,6 +3,8 @@
 module T5515 where
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 class ctx (Arg ctx) => Bome ctx where 
   type BArg ctx
 instance ctx a => Bome ctx where 

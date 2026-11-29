@@ -1,5 +1,5 @@
 {-# LANGUAGE Trustworthy #-}
-{-# LANGUAGE NoImplicitPrelude, PatternSynonyms, MagicHash #-}
+{-# LANGUAGE PatternSynonyms, MagicHash #-}
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  GHC.Internal.Tuple

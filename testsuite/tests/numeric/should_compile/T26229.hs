@@ -2,6 +2,11 @@
 
 module T26229 where
 
+import Data.Bool (otherwise)
+import Data.Ord (Ord((<)))
+import Prelude (Double, Float, Floating(sqrt), Fractional((/)),
+                Num((*), (+), (-)))
+
 sqrte2pqiq :: (Floating a, Ord a) => a -> a -> a
 sqrte2pqiq e qiq -- = sqrt (e*e + qiq)
   | e < - 1.5097698010472593e153 = -(qiq/e) - e

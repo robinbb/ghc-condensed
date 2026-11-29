@@ -1,3 +1,7 @@
+import Control.Monad (Monad(return))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Prelude (Num((+)), seq)
 import Data.List (foldr)
 
 {-

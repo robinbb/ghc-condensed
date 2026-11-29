@@ -1,6 +1,8 @@
 {-# LANGUAGE ImplicitParams #-}
 module T7525 where
 
+import Data.Bool (Bool(True), (&&))
+
 hmm :: Bool
 hmm = let ?a = True in ?a && ?b
 

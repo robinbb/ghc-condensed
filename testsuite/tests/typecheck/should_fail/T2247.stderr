@@ -1,4 +1,4 @@
-T2247.hs:7:10: error: [GHC-21572]
+T2247.hs:9:10: error: [GHC-21572]
     • Illegal instance declaration for ‘FD a b’:
         The liberal coverage condition fails in class ‘FD’
           for functional dependency: ‘a -> b’

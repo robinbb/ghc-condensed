@@ -1,4 +1,4 @@
-T11313.hs:7:11: error: [GHC-83865]
+T11313.hs:9:11: error: [GHC-83865]
     • Expected kind ‘Type -> Type’, but ‘Type’ has kind ‘Type’
     • In the type ‘Type’
       In the expression: fmap @Type

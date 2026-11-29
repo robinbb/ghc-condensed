@@ -1,5 +1,7 @@
 {-# OPTIONS -XTemplateHaskell #-} 
 module TH( x ) where 
+import Control.Monad (Monad(return))
+import Data.Int (Int)
 import Language.Haskell.TH
 
 data T f = MkT (f Int)

@@ -1,5 +1,7 @@
 module T8 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Functor.Identity
 
 top = runIdentity $ f 15

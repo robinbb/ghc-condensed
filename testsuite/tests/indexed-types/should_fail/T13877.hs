@@ -7,6 +7,8 @@
 {-# LANGUAGE TypeOperators #-}
 module T13877 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind
 
 data family Sing (a :: k)

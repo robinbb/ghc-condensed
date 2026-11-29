@@ -9,6 +9,8 @@ module GHC.TypeNats.Experimental (
     log2SNat,
 ) where
 
+import Prelude (Integral(div, mod), Num((*), (+), (-)), fromIntegral, (^))
+
 import GHC.Internal.TypeNats
 import GHC.Internal.Bignum.Natural (naturalLog2)
 

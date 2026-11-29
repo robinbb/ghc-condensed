@@ -2,6 +2,8 @@
 {-# OPTIONS_GHC -O #-}
 module T23209_Aux where
 
+import Data.Function (id)
+
 newtype I = MkI { uI :: () -> () }
 newtype ArrayWriter = ArrayWriter (() -> I)
 data Allocator = Allocator !ArrayWriter

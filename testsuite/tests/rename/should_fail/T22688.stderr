@@ -1,4 +1,4 @@
-T22688.hs:5:10: error: [GHC-53946]
+T22688.hs:7:10: error: [GHC-53946]
     • Illegal instance for data type ‘Foo’.
       Instance heads must be of the form
         C ty_1 ... ty_n

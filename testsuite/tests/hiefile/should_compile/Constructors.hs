@@ -1,6 +1,11 @@
 module Constructors where
 
 
+import Data.List (map, reverse, sum)
+import Data.Function (($), (.))
+import Data.Int (Int)
+import Prelude (Num((*), (+)), undefined)
+
 data Foo
     = Bar
     | Baz

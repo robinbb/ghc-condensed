@@ -1,4 +1,8 @@
 {-# LANGUAGE CPP #-}
+import Data.List (last, (++))
+import Data.Either (Either)
+import Control.Monad (Monad(return))
+import System.IO (print)
 import Control.Concurrent
 import Control.Exception
 import Foreign

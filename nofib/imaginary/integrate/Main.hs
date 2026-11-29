@@ -1,5 +1,12 @@
 module Main (integrate1D, main) where
 
+import Data.List (head, map, sum, tail, take, zipWith, (!!))
+import Data.Function (($))
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+import Prelude (Double, Fractional((/)), Num((*), (+), (-)), seq, (^))
+
 import System.Environment
 
 integrate1D :: Double -> Double -> (Double->Double) -> Double

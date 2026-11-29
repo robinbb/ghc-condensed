@@ -2,6 +2,9 @@ module UnitTests.Distribution.Solver.Modular.Builder
   ( tests
   ) where
 
+import Data.List (map)
+import Data.Int (Int)
+
 import Distribution.Solver.Modular.Builder
 
 import Test.Tasty

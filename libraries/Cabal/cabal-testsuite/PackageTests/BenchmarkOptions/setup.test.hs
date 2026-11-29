@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 -- Test --benchmark-option(s) flags on ./Setup bench
 main = setupAndCabalTest $ do

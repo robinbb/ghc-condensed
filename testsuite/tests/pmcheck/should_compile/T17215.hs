@@ -1,5 +1,10 @@
 module Lib where
 
+import Data.Bool (Bool(False, True))
+import Control.Applicative (Applicative((<*>)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.String (String)
+
 foo :: Bool -> String
 foo True = "True"
 foo i = case i of

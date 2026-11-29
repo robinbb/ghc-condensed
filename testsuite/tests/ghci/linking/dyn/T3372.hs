@@ -21,8 +21,8 @@ import qualified GHC.Exts
 main :: IO ()
 main = do let test1 = "TestMain1.hs"
           let test2 = "TestMain2.hs"
-          writeFile test1 "module Main where main = return () ; test1 = (1,2,3)"
-          writeFile test2 "module Main where main = return () ; test2 = (3,2,1)"
+          writeFile test1 "module Main where import Prelude ; main = return () ; test1 = (1,2,3)"
+          writeFile test2 "module Main where import Prelude ; main = return () ; test2 = (3,2,1)"
           --
           ghc_1 <- newGhcServer
           ghc_2 <- newGhcServer

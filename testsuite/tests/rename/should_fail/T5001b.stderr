@@ -1,4 +1,4 @@
 
-T5001b.hs:10:17: error: [GHC-44432]
+T5001b.hs:12:17: error: [GHC-44432]
     The INLINE pragma for ‘genum’ lacks an accompanying binding
 

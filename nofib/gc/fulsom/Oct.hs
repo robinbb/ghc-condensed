@@ -19,6 +19,13 @@
 
 module Oct (octcsg) where
 
+import Data.List (map)
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>)))
+import Data.Int (Int)
+import Prelude (Num((+), (-)))
+
 import Csg
 import Interval
 import Types

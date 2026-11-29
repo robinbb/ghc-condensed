@@ -1,5 +1,4 @@
 {-# LANGUAGE MagicHash         #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE Trustworthy       #-}
 
 -----------------------------------------------------------------------------

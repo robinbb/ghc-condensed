@@ -1,6 +1,9 @@
 {-# LANGUAGE TypeFamilies #-}
 module T16326_TH where
 
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+
 import Control.Monad.IO.Class
 import Data.Kind
 import Data.Proxy

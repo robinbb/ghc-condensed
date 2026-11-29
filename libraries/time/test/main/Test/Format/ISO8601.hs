@@ -4,6 +4,21 @@ module Test.Format.ISO8601 (
     testISO8601,
 ) where
 
+import Data.List (filter, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False), not)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Fractional(fromRational), Integer, Num(negate, (*), (+)),
+                asTypeOf, (^))
+
 import Data.Coerce
 import Data.Ratio
 import Data.Time

@@ -2,6 +2,14 @@
 
 module Main where
 
+import Data.Maybe (Maybe(Nothing))
+import Data.Bool (Bool)
+import Control.Monad (Monad(return), MonadFail(fail))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Num((+), (-)))
+
 succeed :: a -> Maybe a
 succeed = return
 

@@ -2,6 +2,8 @@
 
 module Foo(foo) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 foo :: Int -> Int
 foo n = baz (n+1) (bar1 n)
 

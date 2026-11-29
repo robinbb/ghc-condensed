@@ -7,6 +7,8 @@
 -- constructing and deconstructing unboxed tuples of various types.
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Exts
 import System.IO
 import Data.List (intersperse)
@@ -83,6 +85,7 @@ header =
     \{-# LANGUAGE UnboxedTuples #-}\n\
     \{-# LANGUAGE UnboxedSums #-}\n\
     \module Main where\n\
+    \import Prelude\n\
     \import GHC.Exts\n\
     \import GHC.Word\n\
     \import GHC.Int\n\

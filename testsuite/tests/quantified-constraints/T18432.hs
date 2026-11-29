@@ -3,6 +3,8 @@
 module Bug where
 
 
+import Data.Int (Int)
+
 import Data.Kind (Type)
 import Data.Proxy
 

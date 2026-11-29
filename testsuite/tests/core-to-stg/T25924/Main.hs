@@ -1,4 +1,6 @@
 module Main where
+import Data.Function (($))
+import System.IO (IO, putStrLn)
 import B
 
 getCounterRef' :: forall b r.

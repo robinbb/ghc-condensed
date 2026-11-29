@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module M where
 
+import Prelude (undefined, type (~))
+
 class (a ~ b) => Aggregate a b where
 instance Aggregate a a where
 

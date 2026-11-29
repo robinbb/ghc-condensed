@@ -2,6 +2,14 @@
 
 module ShouldCompile where
 
+import Data.Maybe (Maybe(Nothing))
+import Data.Either (Either)
+import Data.Char (Char)
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+
 data Rep t where
   Rint :: Rep Int
   Rchar :: Rep Char

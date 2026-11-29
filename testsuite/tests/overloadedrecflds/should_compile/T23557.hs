@@ -2,6 +2,8 @@
 
 module T23557 (main) where
 
+import System.IO (IO, print)
+
 import T23557_aux (foo)
 
 main :: IO ()

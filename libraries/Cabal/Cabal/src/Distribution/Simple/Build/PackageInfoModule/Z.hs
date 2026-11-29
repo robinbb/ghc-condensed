@@ -2,6 +2,12 @@
 
 module Distribution.Simple.Build.PackageInfoModule.Z (render, Z (..)) where
 
+import Data.Bool (Bool)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import Text.Show (Show(show))
+
 import Distribution.ZinzaPrelude
 
 data Z = Z

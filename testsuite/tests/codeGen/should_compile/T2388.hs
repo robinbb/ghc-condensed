@@ -1,5 +1,8 @@
 module Q where
 
+import Data.Char (Char)
+import Data.Eq (Eq((/=)))
+
 import Data.Bits
 import Data.Word
 import Data.Int

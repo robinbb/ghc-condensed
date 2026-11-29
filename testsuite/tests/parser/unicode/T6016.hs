@@ -1,5 +1,8 @@
 module Main where
 
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+
 import Control.Exception
 import Data.Char
 import System.IO

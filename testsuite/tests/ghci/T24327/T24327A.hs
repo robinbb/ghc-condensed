@@ -1,5 +1,10 @@
 module T24327A where
 
+import Data.List (length)
+import Data.Char (Char)
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 {-# INLINE foo1 #-}
 foo1 :: Char -> Int -> Int
 foo1 _  y = bar1 y

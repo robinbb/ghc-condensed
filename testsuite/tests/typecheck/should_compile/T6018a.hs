@@ -2,6 +2,10 @@
 
 module T6018a where
 
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Int (Int)
+
 import Data.Kind (Type)
 import {-# SOURCE #-} T6018 -- test support for hs-boot files
 

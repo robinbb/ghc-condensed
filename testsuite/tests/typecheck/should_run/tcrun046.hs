@@ -2,6 +2,11 @@
 
 module Main where
 
+import Data.Bool (Bool)
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import System.IO (print)
+
 -- Here we abstract over a *constraint*!
 -- T :: Constraint -> *
 

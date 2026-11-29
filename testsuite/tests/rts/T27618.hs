@@ -4,6 +4,15 @@
 
 module Main (main) where
 
+import Data.Maybe (Maybe)
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO, putStrLn)
+import Prelude (seq)
+
 import Control.Concurrent
 import Control.Monad
 import Data.IORef

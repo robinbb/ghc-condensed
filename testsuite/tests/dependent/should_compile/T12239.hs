@@ -2,6 +2,10 @@
 
 module T12239 where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+import Data.String (String)
+
 import Data.Kind (Type)
 
 data N = Z | S N

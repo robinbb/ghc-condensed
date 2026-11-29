@@ -3,6 +3,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T4083 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data family F a
 newtype instance F [a] = Maybe a
 

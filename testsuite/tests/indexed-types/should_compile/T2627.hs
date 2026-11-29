@@ -2,6 +2,9 @@
 
 module T2627 where
 
+import Data.Int (Int)
+import Prelude (type (~))
+
 data R a b
 data W a b
 data Z

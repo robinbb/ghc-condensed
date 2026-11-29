@@ -4,6 +4,8 @@
 
 module T15870 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data Optic a where
   --Index :: Nat    -> Optic a
   --Name  :: Symbol -> Optic a

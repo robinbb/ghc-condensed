@@ -6,6 +6,9 @@
 module LongWayOverlapping where
 
 
+import Data.Bool (Bool)
+import Data.Char (Char)
+
 class M a where
 
 class M a => XMLG a

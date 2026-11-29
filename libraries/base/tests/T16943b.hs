@@ -1,5 +1,10 @@
 module Main(main) where
 
+import Data.List (cycle, length, scanr, take)
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (print)
+
 scoreWeek :: [Int] -> [[Int]]
 scoreWeek xs =
   take 168

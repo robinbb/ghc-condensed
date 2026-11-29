@@ -2,6 +2,24 @@
 {-# OPTIONS_GHC -Wno-orphans #-}
 module Test.QuickCheck.Instances.Cabal () where
 
+import Data.List (all, any, break, concat, drop, dropWhile, elem, filter,
+                  foldr, length, map, null, take, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (uncurry)
+import Data.Bool (Bool(True), not, otherwise, (&&), (||))
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative(liftA2, pure, (<*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, max, min, (<), (<=), (>)),
+                 Ordering(EQ, GT, LT))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (FilePath)
+import Prelude (Integral(div), Num((+), (-)))
+
 #if !MIN_VERSION_base(4,18,0)
 import Control.Applicative        (liftA2)
 #endif

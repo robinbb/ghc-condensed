@@ -4,6 +4,10 @@
 
 module T25834 where
 
+import Data.Char (Char)
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 import Data.Kind (Type)
 import Language.Haskell.TH hiding (Type)
 

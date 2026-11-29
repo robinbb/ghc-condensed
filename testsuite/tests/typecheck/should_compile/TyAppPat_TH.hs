@@ -6,6 +6,9 @@
 
 module Main where
 
+import Data.Maybe (Maybe(Just))
+import System.IO (print)
+
 import Language.Haskell.TH
 
 apat :: Q Pat

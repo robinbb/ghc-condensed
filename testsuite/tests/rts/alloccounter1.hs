@@ -1,5 +1,10 @@
 module Main where
 
+import Data.List (last)
+import Data.Eq (Eq((==)))
+import System.IO (print)
+import Prelude (Num((-)))
+
 import Control.Exception
 import Control.Monad
 import Data.List (sort)

@@ -1,6 +1,5 @@
 {-# LANGUAGE Unsafe #-}
-{-# LANGUAGE NoImplicitPrelude
-           , BangPatterns
+{-# LANGUAGE BangPatterns
            , MagicHash
            , UnboxedTuples
   #-}

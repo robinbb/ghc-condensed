@@ -2,6 +2,13 @@
 
 module T24824 where
 
+import Data.Bool (Bool)
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (undefined)
+
 import GHC.Hs hiding (DataConCantHappen)
 
 main :: IO ()

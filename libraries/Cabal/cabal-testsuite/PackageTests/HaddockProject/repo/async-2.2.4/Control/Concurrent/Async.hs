@@ -4,6 +4,8 @@ module Control.Concurrent.Async (
   ) where
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- -----------------------------------------------------------------------------
 -- STM Async API
 

@@ -26,6 +26,22 @@ module Haddock (
   withGhc
 ) where
 
+import Data.List (any, concat, concatMap, drop, elem, filter, foldr, last,
+                  lookup, map, notElem, null, unlines, unwords, (++))
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), mapM, mapM_, (=<<))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+import Prelude (error, ($!))
+
 import Control.Concurrent.MVar (modifyMVar, modifyMVar_, newMVar)
 import Control.DeepSeq (force)
 import Control.Monad hiding (forM_)

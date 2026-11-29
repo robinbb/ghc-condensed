@@ -1,5 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T7729a where
+import Data.Maybe (Maybe)
+import Data.Function (const, ($), (.))
+import Control.Applicative (Applicative(pure, (<*>)))
 import Data.Kind (Type)
 import Control.Monad
 

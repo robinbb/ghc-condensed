@@ -1,3 +1,6 @@
+import Data.Function (($))
+import System.IO (IO, print)
+import Prelude (Integral(div))
 import Foreign
 import Foreign.C
 

@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 -- Test that if test suite has a name which conflicts with a package
 -- which is in the database, we can still use the test case (they

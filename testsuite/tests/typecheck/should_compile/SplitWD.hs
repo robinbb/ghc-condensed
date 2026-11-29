@@ -3,6 +3,9 @@
 
 module SplitWD where
 
+import Text.Show (Show)
+import Prelude (undefined)
+
 import Data.Kind ( Type )
 
 data Nat = Zero | Succ Nat

@@ -3,6 +3,8 @@
 
 module T18960b where
 
+import Prelude (undefined)
+
 pattern P :: a -> a
 pattern P x = x
 {-# COMPLETE P :: () #-}

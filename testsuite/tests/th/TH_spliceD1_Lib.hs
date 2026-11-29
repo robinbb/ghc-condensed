@@ -1,6 +1,9 @@
 {-# LANGUAGE TemplateHaskell #-}
 
 module TH_spliceD1_Lib where
+import Data.Function (($))
+import Control.Monad (sequence)
+import Prelude (undefined)
 import Language.Haskell.TH
 
 foo :: Q [Dec]

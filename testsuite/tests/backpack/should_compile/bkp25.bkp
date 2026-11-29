@@ -1,25 +1,32 @@
 unit p where
     signature A where
+        import Prelude
         data A
     signature B(module B, A) where
+        import Prelude
         import A
     module P where
+        import Prelude
         import A
         import B
         type ZZ = A
 
 unit r where
     module Impl where
+        import Prelude
         data A = A
 
 unit q where
     dependency p[A=<A>,B=<B>]
     dependency r
     signature A(module A, A) where
+        import Prelude
         import Impl(A)
     signature B(module B, A) where
+        import Prelude
         import Impl(A)
     module M where
+        import Prelude
         import A
         import B
         import P

@@ -1,8 +1,9 @@
-
-T10463.hs:5:9: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
-    • Found type wildcard ‘_’ standing for ‘[Char]’
+T10463.hs:7:9: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+    • Found type wildcard ‘_’ standing for ‘[GHC.Internal.Types.Char]’
     • In a pattern type signature: _
       In the pattern: x :: _
       In an equation for ‘f’: f (x :: _) = x ++ ""
     • Relevant bindings include
-        f :: [Char] -> [Char] (bound at T10463.hs:5:1)
+        f :: [GHC.Internal.Types.Char] -> [GHC.Internal.Types.Char]
+          (bound at T10463.hs:7:1)
+

@@ -3,6 +3,9 @@
 {-# LANGUAGE PatternSynonyms, GADTs #-}
 module ShouldCompile where
 
+import Data.Bool (Bool, (&&))
+import Data.Eq (Eq((==)))
+
 data T a where
         MkT :: (Eq b) => a -> b -> T a
 

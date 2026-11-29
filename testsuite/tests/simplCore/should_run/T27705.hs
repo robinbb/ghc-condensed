@@ -1,5 +1,8 @@
 module Main where
 
+import Data.Int (Int)
+import System.IO (IO, print)
+
 import T27705_Inst
 
 -- The dictionaries (D1/D2) are mutually recursive. We have to watch

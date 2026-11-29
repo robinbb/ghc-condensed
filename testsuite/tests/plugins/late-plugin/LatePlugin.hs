@@ -1,5 +1,12 @@
 module LatePlugin where
 
+import Data.List (map, (++))
+import Data.Tuple (uncurry)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+
 import Data.Bool
 import GHC.Core
 import GHC.Core.TyCo.Compare

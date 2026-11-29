@@ -280,14 +280,7 @@ tcRnModuleTcRnM hsc_env mod_sum
         $ do
         { -- Deal with imports; first add all the implicit imports.
           dflags <- getDynFlags
-        ; let
-            implicit_imports = mkImplicitImports dflags (moduleName this_mod) import_decls
-            is_prelude_import :: LImportDecl GhcPs -> Bool
-            is_prelude_import (L _ (ImportDecl { ideclExt = ext })) =
-              ideclOrigin ext == ImplicitPreludeImport
-
-        ; when (any is_prelude_import implicit_imports) $ do
-            addDiagnostic TcRnImplicitImportOfPrelude
+        ; let implicit_imports = mkImplicitImports dflags (moduleName this_mod)
 
         ; raw_sig_imports <- liftIO
                              $ findExtraSigImports hsc_env hsc_src

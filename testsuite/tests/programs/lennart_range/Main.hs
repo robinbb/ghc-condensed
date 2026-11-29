@@ -21,4 +21,7 @@ one that works.
 -- I have turned this into a general test of extreme constants.
 -- WDP 94/12
 
+import Text.Show (shows)
+import System.IO (putStr)
+import Prelude (Double)
 main = putStr (shows (1.82173691287639817263897126389712638972163e-300::Double) "\n")

@@ -4,6 +4,7 @@
 -- stuff as we can.
 unit p where
     signature H where
+        import Prelude
         import Data.Kind (Type)
         x :: (forall a. a -> a) -> (Int, Bool)
         data T a = T (a -> a) | S (S a)
@@ -26,6 +27,7 @@ unit p where
 -- keep this synced up!
 unit q where
     signature H where
+        import Prelude
         import Data.Kind (Type)
         x :: (forall a. a -> a) -> (Int, Bool)
         data T a = T (a -> a) | S (S a)
@@ -49,6 +51,7 @@ unit r where
     dependency p[H=<H>]
     dependency q[H=<H>]
     module M where
+        import Prelude
         import H
         a = x id
         b = T (id :: String -> String)
@@ -61,6 +64,7 @@ unit r where
 
 unit h-impl where
     module H where
+        import Prelude
         import Data.Kind (Type)
         x :: (forall a. a -> a) -> (Int, Bool)
         x f = (f 2, f True)

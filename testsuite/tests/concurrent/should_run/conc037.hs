@@ -2,6 +2,10 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 module Main where
 
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (IO, putStrLn)
+
 import Control.Concurrent
 
 #if defined(mingw32_HOST_OS)

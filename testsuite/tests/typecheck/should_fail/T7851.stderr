@@ -1,6 +1,6 @@
-T7851.hs:5:10: error: [GHC-83865]
-    • Couldn't match expected type: IO a1
-                  with actual type: a0 -> IO ()
+T7851.hs:7:10: error: [GHC-83865]
+    • Couldn't match expected type: GHC.Internal.Types.IO a1
+                  with actual type: a0 -> GHC.Internal.Types.IO ()
     • Probable cause: ‘print’ is applied to too few arguments
       In a stmt of a 'do' block: print
       In the expression:

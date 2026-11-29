@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- This module is compiled with -hide-all-packages (see all.T), so neither
 -- base nor GHC.Essentials can be found.  Without -frebindable-known-names GHC

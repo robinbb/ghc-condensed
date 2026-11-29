@@ -2,6 +2,9 @@
 {-# LANGUAGE GADTs, TypeFamilies, ViewPatterns, TypeOperators, PatternSynonyms #-}
 module Lib where
 
+import Data.Bool (Bool(False, True))
+import Data.Function (const)
+
 import Data.Type.Equality
 
 data family T a

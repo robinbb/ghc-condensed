@@ -34,6 +34,14 @@ module Lucid
   , width_
   ) where
 
+import Data.List (map)
+import Data.Bool (not, otherwise, (&&))
+import Data.Function (($))
+import Data.Foldable (Foldable(foldMap))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat))
+
 import qualified Data.Text as T
 import qualified Data.Text.Lazy as TL
 import qualified Data.Text.Lazy.Builder as B

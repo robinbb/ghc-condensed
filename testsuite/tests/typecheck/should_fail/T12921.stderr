@@ -1,4 +1,4 @@
-T12921.hs:4:1: error: [GHC-39999]
+T12921.hs:6:1: error: [GHC-39999]
     • Ambiguous type variable ‘a0’ arising from an annotation
       prevents the constraint ‘(GHC.Internal.Data.Data.Data
                                   a0)’ from being solved.
@@ -16,7 +16,7 @@ T12921.hs:4:1: error: [GHC-39999]
     • In the annotation:
         {-# ANN module "HLint: ignore Reduce duplication" #-}
 
-T12921.hs:4:16: error: [GHC-39999]
+T12921.hs:6:16: error: [GHC-39999]
     • Ambiguous type variable ‘a0’ arising from the literal ‘"HLint: ignore Reduce duplication"’
       prevents the constraint ‘(GHC.Internal.Data.String.IsString
                                   a0)’ from being solved.
@@ -29,6 +29,6 @@ T12921.hs:4:16: error: [GHC-39999]
     • In the annotation:
         {-# ANN module "HLint: ignore Reduce duplication" #-}
 
-T12921.hs:7:8: error: [GHC-88464]
+T12921.hs:9:8: error: [GHC-88464]
     Variable not in scope: choice :: [a0] -> Int -> Int
 

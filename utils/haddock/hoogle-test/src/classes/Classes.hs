@@ -2,6 +2,8 @@
 module Classes where
 
 
+import Prelude
+
 class Foo f where
 
     bar :: f a -> f b -> f (a, b)

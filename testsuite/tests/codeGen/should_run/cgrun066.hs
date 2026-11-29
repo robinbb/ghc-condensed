@@ -1,5 +1,8 @@
 {-# LANGUAGE MagicHash, BangPatterns #-}
 
+import Data.Bool (otherwise)
+import Data.Function (($))
+import System.IO (print)
 import Foreign.C
 import Data.Word
 import Foreign.Ptr

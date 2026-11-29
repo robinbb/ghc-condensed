@@ -6,6 +6,8 @@
 
 module KeyValue where
 
+import Data.Function (($))
+
 import Data.Kind
 
 data AccValidation err a = AccFailure err | AccSuccess a

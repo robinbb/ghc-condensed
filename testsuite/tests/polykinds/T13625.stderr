@@ -1,4 +1,4 @@
-T13625.hs:4:11: error: [GHC-56753]
+T13625.hs:6:11: error: [GHC-56753]
     • Data constructor ‘Y’ cannot be used here
         (it is defined and used in the same recursive group)
     • In the kind ‘Y’

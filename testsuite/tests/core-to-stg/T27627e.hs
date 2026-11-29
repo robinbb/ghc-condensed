@@ -3,6 +3,12 @@
 -- T27627b's class shape, with a method and a recursive instance.
 module Main where
 
+import Data.Bool (Bool(True))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (Num((+)))
+
 class Eq a => TC a
 class (forall a. TC (f a)) => UQ f where { uqDummy :: f Int -> Int }
 

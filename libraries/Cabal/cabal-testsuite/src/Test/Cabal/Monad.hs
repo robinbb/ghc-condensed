@@ -65,6 +65,18 @@ module Test.Cabal.Monad (
 
 ) where
 
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (id, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+import Prelude (IOError, error)
+
 import Test.Cabal.Script
 import Test.Cabal.Plan
 import Test.Cabal.OutputNormalizer

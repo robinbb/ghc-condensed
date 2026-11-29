@@ -1,6 +1,13 @@
 
 module Main where
 
+import Data.List ((++))
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+
 class C a where
   op :: (Show a, Show b) => a -> b -> String
         -- This class op has local quantification, but

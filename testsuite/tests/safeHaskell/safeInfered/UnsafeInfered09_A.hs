@@ -1,6 +1,8 @@
 -- | Unsafe as we explicitly marked UnsafeInfered09_B as unsafe
 module UnsafeInfered09_A where
 
+import Data.Int (Int)
+
 import UnsafeInfered09_B
 
 g :: Int

@@ -52,6 +52,9 @@ module Data.ByteString.Builder.Prim.Binary (
 
   ) where
 
+import Data.Function (flip)
+import Prelude (Double, Float, error, fromIntegral)
+
 import Data.ByteString.Builder.Prim.Internal
 import Data.ByteString.Builder.Prim.Internal.Floating
 import Data.ByteString.Utils.ByteOrder

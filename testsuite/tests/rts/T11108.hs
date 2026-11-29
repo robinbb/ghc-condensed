@@ -1,5 +1,13 @@
 {-# LANGUAGE BangPatterns #-}
 
+import Data.List (repeat, take)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (const, ($))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative((<*>)))
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (Num((+)))
 import Control.Monad.Fix
 import Data.IORef
 import System.Mem.Weak

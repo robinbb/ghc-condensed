@@ -1,5 +1,6 @@
 {-# LANGUAGE Haskell2010 #-}
 module Bold where
+import Prelude
 -- | Some __bold text__.
 --
 -- * __Bold__ in a list

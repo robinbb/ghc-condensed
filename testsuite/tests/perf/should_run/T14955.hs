@@ -1,5 +1,9 @@
 module Main where
 
+import Data.List (replicate)
+import Data.Bool (Bool(False))
+import System.IO (print)
+
 import T14955a
 
 --test1 :: [Bool] -> Bool

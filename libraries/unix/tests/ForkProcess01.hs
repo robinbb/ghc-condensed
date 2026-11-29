@@ -3,6 +3,15 @@
 
 module Main where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Data.Eq (Eq((/=)))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (error)
+
 import Control.Monad
 import System.Exit
 import System.Posix.Process

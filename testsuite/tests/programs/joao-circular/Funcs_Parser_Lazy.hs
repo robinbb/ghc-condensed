@@ -2,6 +2,15 @@
 
 module Funcs_Parser_Lazy ( runParser ) where
 
+import Data.Bool (Bool(False, True))
+import Data.Function ((.))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, putStr, readFile)
+import Prelude (Integral(toInteger), Num((-)), error, seq)
+
 import Funcs_Lexer
 
 import Data_Lazy

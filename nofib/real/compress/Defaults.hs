@@ -8,6 +8,9 @@
 module Defaults
 where
 
+import Data.Int (Int)
+import Prelude ((^))
+
 -- Maximum number of table entries (probably = 2^code_bits)
 
 max_entries :: Int

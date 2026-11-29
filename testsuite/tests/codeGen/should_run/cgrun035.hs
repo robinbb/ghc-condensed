@@ -1,5 +1,9 @@
 module Main (main) where
 
+import Text.Show (shows)
+import System.IO (IO, putStr)
+import Prelude (Double, realToFrac)
+
 import Foreign.C
 import System.IO.Unsafe ( unsafePerformIO )
 

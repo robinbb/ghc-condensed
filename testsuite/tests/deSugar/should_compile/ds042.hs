@@ -2,6 +2,10 @@
 -- !!! special handling of unboxed tuples in desugarer.
 module ShouldCompile where
 
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Prelude (Num((-)))
+
 f :: Int -> (Int,Int)
 f x = 
   case f x of

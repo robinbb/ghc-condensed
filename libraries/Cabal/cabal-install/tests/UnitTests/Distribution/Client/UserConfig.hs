@@ -4,6 +4,17 @@ module UnitTests.Distribution.Client.UserConfig
   ( tests
   ) where
 
+import Data.List (map, null, unlines, (++))
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (mapM_)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+import System.IO (FilePath, IO, appendFile, writeFile)
+
 import Control.Exception (bracket)
 import Control.Monad (replicateM_)
 import Data.List (nub, sort)

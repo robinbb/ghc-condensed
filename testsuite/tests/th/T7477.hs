@@ -2,6 +2,10 @@
 
 module T7477 where
 
+import Data.Bool (Bool)
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+
 import Language.Haskell.TH
 
 type family F (a :: k)

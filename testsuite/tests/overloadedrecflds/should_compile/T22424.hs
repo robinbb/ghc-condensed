@@ -3,6 +3,11 @@
 
 module T22424 where
 
+import Data.Maybe (Maybe(Nothing))
+import Data.Bool (Bool, (&&))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure, (<*>)))
+
 import Language.Haskell.TH
 import Language.Haskell.TH.Syntax
 

@@ -1,5 +1,9 @@
 module Main (main) where
 
+import Data.List (length)
+import System.IO (print)
+import Prelude (Num((*)))
+
 import GHC.Conc
 
 main = do

@@ -2,6 +2,16 @@
 
 module Main where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True))
+import Data.Char (Char)
+import Data.Function (id, ($))
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (print)
+import Prelude (Float)
+
 import GHC.Generics (Generic1)
 import GMap
 

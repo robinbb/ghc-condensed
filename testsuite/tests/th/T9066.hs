@@ -2,6 +2,9 @@
 
 module T9066 where
 
+import Data.Either (Either)
+import Data.Int (Int)
+
 $([d| data Blargh = (:<=>) Int Int
       infix 4 :<=>
 

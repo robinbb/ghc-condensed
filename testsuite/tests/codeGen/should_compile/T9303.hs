@@ -1,5 +1,10 @@
 module M (f) where
 
+import Data.Bool (otherwise)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (undefined)
+
 f :: Int -> Int
 f i = go [ 1, 0 ]
     where

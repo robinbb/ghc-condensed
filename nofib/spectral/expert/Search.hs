@@ -12,6 +12,9 @@ part of the result, and answers are fed in as part of the argument.
 ------------------------------------------------------------------------------}
 
 module Search where
+import Data.List (concat, drop, length, null, take, zip, (++))
+import Data.Bool (not)
+import Data.String (String)
 import Result
 import Table
 import Knowledge

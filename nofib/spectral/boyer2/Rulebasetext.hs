@@ -16,6 +16,8 @@ Haskell version:
 
 module Rulebasetext (rules) where
 
+import Data.String (String)
+
 rules :: [String]
 
 -- Rule base extracted from Gabriel pages 118 to 126

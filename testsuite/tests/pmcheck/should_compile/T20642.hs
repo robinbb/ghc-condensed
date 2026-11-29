@@ -3,6 +3,10 @@
 
 module T20642 where
 
+import Data.List (splitAt)
+import Data.Maybe (Maybe)
+import Data.Bool (Bool)
+
 foo :: [a] -> [a]
 foo [] = []
 foo xs = ys

@@ -1,3 +1,5 @@
+import Data.Function (($))
+import System.IO (print)
 import Control.Concurrent
 import Control.Exception
 

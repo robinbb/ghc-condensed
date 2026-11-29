@@ -2,6 +2,8 @@
 
 module LinearLet where
 
+import Data.Maybe (Maybe(Just))
+
 import GHC.Types
 
 f :: a -> a

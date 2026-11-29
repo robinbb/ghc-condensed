@@ -4,6 +4,14 @@ module Distribution.Compat.Binary
   , module Data.Binary
   ) where
 
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (snd)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)))
+import Data.String (String)
+import System.IO (FilePath, IO)
+
 import Control.Exception (ErrorCall (..), catch, evaluate)
 import Data.ByteString.Lazy (ByteString)
 

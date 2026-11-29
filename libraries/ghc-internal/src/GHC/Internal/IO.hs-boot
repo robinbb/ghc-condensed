@@ -1,5 +1,4 @@
 {-# LANGUAGE Unsafe #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 {-# OPTIONS_GHC -fdefines-known-key-names #-}
 module GHC.Internal.IO where

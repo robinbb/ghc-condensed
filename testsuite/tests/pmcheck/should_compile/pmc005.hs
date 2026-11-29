@@ -3,6 +3,8 @@
 
 module PMC005 where
 
+import Data.Bool (Bool)
+
 data T a where
   TList :: T [a]
   TBool :: T Bool

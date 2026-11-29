@@ -41,6 +41,8 @@ module Control.Monad.Trans.Select (
     selectToContT,
     ) where
 
+import Data.Function (const, ($), (.))
+
 import Control.Monad.IO.Class
 import Control.Monad.Trans.Class
 import Control.Monad.Trans.Cont

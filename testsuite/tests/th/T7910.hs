@@ -2,6 +2,10 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Main where
 
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import System.IO (print)
+
 import Language.Haskell.TH
 import Language.Haskell.TH.Syntax
 

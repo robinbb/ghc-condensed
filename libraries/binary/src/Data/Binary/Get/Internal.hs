@@ -41,6 +41,18 @@ module Data.Binary.Get.Internal (
 
     ) where
 
+import Data.List (dropWhile, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>), (>=)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Num((+), (-)), error, fromIntegral, ($!))
+
 import Foreign
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Unsafe as B

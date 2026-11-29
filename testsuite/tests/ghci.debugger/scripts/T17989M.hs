@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified T17989A
 import qualified T17989B as B
 import           T17989C

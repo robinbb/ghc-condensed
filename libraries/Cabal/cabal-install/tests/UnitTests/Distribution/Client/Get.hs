@@ -1,6 +1,16 @@
 
 module UnitTests.Distribution.Client.Get (tests) where
 
+import Data.List (elem, lines, map, reverse, take, words, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, readFile, writeFile)
+import Prelude (undefined)
+
 import Distribution.Client.Get
 
 import Distribution.Client.Types.SourceRepo (SourceRepositoryPackage (..))

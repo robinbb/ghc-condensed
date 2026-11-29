@@ -64,6 +64,15 @@ module System.Posix.Process (
 
  ) where
 
+import Data.List (map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import System.IO (FilePath, IO)
+import Prelude (undefined)
+
 #include "HsUnix.h"
 
 import Foreign

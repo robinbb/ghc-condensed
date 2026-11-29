@@ -1,5 +1,11 @@
 {-# LANGUAGE Haskell2010, PatternSynonyms, TemplateHaskell, ViewPatterns #-}
 
+import Data.Function ((.))
+import Control.Monad (Monad((>>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (read)
+import System.IO (putStrLn)
 import Language.Haskell.TH (runQ)
 import Language.Haskell.TH.Ppr (pprint)
 

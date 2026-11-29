@@ -2,6 +2,8 @@
 
 module T8832 where
 
+import Prelude (Integer)
+
 import Data.Bits
 import Data.Int
 import Data.Word

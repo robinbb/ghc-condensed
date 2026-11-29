@@ -4,6 +4,9 @@
 -- testing that the plugin can alter the parsed representation
 module A where
 
+import Data.List (map)
+import Text.Show (Show(show))
+
 map x = ()
 
 x = map show [1,2,3]

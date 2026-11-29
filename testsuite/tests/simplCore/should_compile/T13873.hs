@@ -1,5 +1,9 @@
 module T13873 where
 
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 data ST s = MkST
 
 class M a where

@@ -3,6 +3,8 @@
 
 module T18869 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data Foo where
   MkFoo :: { foo :: !a } -> Foo
 

@@ -1,6 +1,11 @@
 
 module T21265 (extractorProduct') where
 
+import Data.Maybe (Maybe(Nothing))
+import Data.Bool (Bool)
+import Control.Applicative (Applicative)
+import Data.Int (Int)
+
 class GSerialiseProduct f where
   dummy :: f x -> ()
   productExtractor :: TransFusion [] ((->) Bool) (f Int)

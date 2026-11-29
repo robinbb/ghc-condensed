@@ -10,6 +10,8 @@
 
 module ShouldFail where
 
+import Data.Bool (Bool(False, True))
+
 data PatchSeq p a b where
     Nil   :: PatchSeq p a a
     U  :: p a b -> PatchSeq p a b

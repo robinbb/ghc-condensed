@@ -4,6 +4,9 @@
              TypeOperators #-}
 module T13025a where
 
+import Data.Function ((.))
+import Prelude (type (~))
+
 import Data.Kind (Type)
 
 data Nat = Z | S Nat

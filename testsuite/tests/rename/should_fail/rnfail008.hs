@@ -2,6 +2,8 @@
 
 module Test where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 class K a where
         op1 :: a -> a -> a
         op2 :: Int -> a

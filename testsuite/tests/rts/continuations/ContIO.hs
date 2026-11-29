@@ -5,6 +5,8 @@
 -- 'IO'. This isn't provided anywhere in @base@ because it's still very unsafe!
 module ContIO where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Prim
 import GHC.Types
 

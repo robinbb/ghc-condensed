@@ -1,5 +1,7 @@
 module Test20239 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- | Leading Haddock Comment
 -- Running over two lines
 data instance Method PGMigration = MigrationQuery Query

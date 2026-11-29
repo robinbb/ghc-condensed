@@ -1,3 +1,8 @@
+import Data.Bool (Bool(False, True))
+import Data.Function (const, ($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import System.IO (print)
 import GHC.Conc
 import GHC.IO
 import GHC.IO.FD as FD

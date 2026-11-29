@@ -1,3 +1,9 @@
+import Data.List (unlines)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import System.IO (IO, putStrLn)
+import Prelude (error)
 import Control.Exception
 import Control.Exception.Annotation
 import GHC.Internal.Exception.Backtrace

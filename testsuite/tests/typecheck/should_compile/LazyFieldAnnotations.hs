@@ -5,6 +5,9 @@
 -- constructor-field position.
 module LazyFieldAnnotations where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 -- Haskell-98 prefix and record fields
 data A = A ~Int Bool
 data B = B { b1 :: ~Int, b2 :: !Bool }

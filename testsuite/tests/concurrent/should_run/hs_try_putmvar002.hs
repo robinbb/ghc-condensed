@@ -1,6 +1,10 @@
 {-# LANGUAGE MagicHash #-}
 module Main where
 
+import Data.Function (($))
+import Text.Read (read)
+import System.IO (IO)
+
 import Control.Concurrent
 import Control.Exception
 import Control.Monad

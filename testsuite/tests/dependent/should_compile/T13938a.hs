@@ -8,6 +8,8 @@
 {-# LANGUAGE TypeOperators #-}
 module T13938a where
 
+import Control.Monad (Monad(return))
+
 import Data.Kind (Type)
 
 data family Sing (a :: k)

@@ -1,5 +1,7 @@
 > module Build_Tm where
 
+> import Data.List (map, (++))
+> import Prelude (error)
 > import Unparse
 
 > import Kernel

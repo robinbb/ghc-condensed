@@ -1,5 +1,11 @@
 {-# LANGUAGE CPP #-}
 
+import Data.List ((++))
+import Data.Bool (Bool(True))
+import Data.Function (id, ($))
+import Data.Ord (Ord((>=)))
+import Text.Show (Show(show))
+import Prelude (Num((*), (-)), error, fromIntegral)
 import Control.Concurrent
 import Control.Monad
 import GHC.Clock

@@ -4,6 +4,8 @@
 {-# OPTIONS_GHC -Wall #-}
 module Bug where
 
+import Prelude (undefined)
+
 import Data.Kind
 
 -- type SingFunction2 f = forall t1 t2. Sing t1 -> Sing t2 -> Sing (f `Apply` t1 `Apply` t2)

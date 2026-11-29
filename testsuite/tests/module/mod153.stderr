@@ -1,8 +1,8 @@
-
 mod153.hs:2:11: error: [GHC-87543]
     Ambiguous occurrence ‘id’.
     It could refer to
        either ‘Prelude.id’,
-              imported from ‘Prelude’
+              imported from ‘Prelude’ at mod153.hs:3:1-14
               (and originally defined in ‘GHC.Internal.Base’),
-           or ‘M.id’, defined at mod153.hs:2:21.
+           or ‘M.id’, defined at mod153.hs:4:1.
+

@@ -4,6 +4,13 @@
 {-# LANGUAGE TypeOperators #-}
 module Main where
 
+import Data.List (and, map, zipWith)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=)))
+import System.IO (IO, print)
+import Prelude (type (~))
+
 import Data.Function (on)
 import Language.Haskell.TH.Syntax
 

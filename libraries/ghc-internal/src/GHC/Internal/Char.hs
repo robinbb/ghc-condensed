@@ -1,5 +1,5 @@
 {-# LANGUAGE Trustworthy #-}
-{-# LANGUAGE NoImplicitPrelude, MagicHash #-}
+{-# LANGUAGE MagicHash #-}
 
 module GHC.Internal.Char
     ( -- * Utilities

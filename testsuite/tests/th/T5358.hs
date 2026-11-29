@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T5358 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Language.Haskell.TH
 
 t1, t2 :: Int

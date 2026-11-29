@@ -5,6 +5,8 @@
 
 module T4178 where
 
+import Data.Int (Int)
+
 data True = T
 data False = F
 

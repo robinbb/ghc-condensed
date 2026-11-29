@@ -81,6 +81,9 @@ module GHC.Compact (
   compactSized,
   ) where
 
+import Data.Bool (otherwise)
+import Data.Function (($))
+
 import Control.Concurrent.MVar
 import GHC.Exts
 import GHC.IO

@@ -1,6 +1,14 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Main where
 
+import Data.List (take)
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Enum (Enum(succ))
+import System.IO (IO, print)
+import Prelude (Integer, Num((*)))
+
 import Control.Monad.Fix
 import Language.Haskell.TH
 import Control.Monad.State

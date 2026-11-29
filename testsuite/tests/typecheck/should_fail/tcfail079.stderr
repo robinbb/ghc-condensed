@@ -1,4 +1,4 @@
-tcfail079.hs:9:1: error: [GHC-55233]
+tcfail079.hs:11:1: error: [GHC-55233]
     • Newtype has non-Type return kind ‘TYPE GHC.Internal.Types.IntRep’
     • In the newtype declaration for ‘Unboxed’
     Suggested fix:

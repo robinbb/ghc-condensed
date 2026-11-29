@@ -4,6 +4,7 @@
 -- and the direct imports.
 module OverDirectThisModC
 where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import OverDirectThisModB
 import OverDirectThisModA (C, D)
 

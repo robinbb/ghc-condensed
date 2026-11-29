@@ -2,6 +2,8 @@
 
 module ShouldFail where
 
+import Data.Eq (Eq)
+
 data T a = T1 a | T2
 
 -- This fails as we need an (Eq a) context

@@ -1,5 +1,7 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 
+import Data.Function (($))
+import System.IO (IO)
 import Control.Concurrent
 import Foreign
 import Foreign.C

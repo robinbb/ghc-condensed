@@ -23,6 +23,9 @@ not intended to be used directly in programs.
 
 module Result where
 
+import Data.Bool (Bool(False, True), not)
+import Data.Function ((.))
+
 data Result a r = Answer a | Reason r
 
 

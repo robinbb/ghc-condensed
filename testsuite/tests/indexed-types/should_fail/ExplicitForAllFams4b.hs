@@ -3,6 +3,8 @@
 
 module ExplicitForAllFams4 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 type family J a
 type instance forall a b. J [a]    = Float
 type instance forall b.   J _      = Maybe b

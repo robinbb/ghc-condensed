@@ -2,6 +2,9 @@
 
 module T21302 where
 
+import Data.Eq (Eq)
+import Data.Int (Int)
+
 data BoxAssocDouble = BoxAssocDouble (BoxAssoc Int)
   deriving (Eq)
 

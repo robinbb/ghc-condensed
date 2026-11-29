@@ -1,5 +1,5 @@
 {-# LANGUAGE Trustworthy #-}
-{-# LANGUAGE MagicHash, NoImplicitPrelude, UnboxedTuples, UnliftedFFITypes #-}
+{-# LANGUAGE MagicHash, UnboxedTuples, UnliftedFFITypes #-}
 
 -- | Users should not import this module.  It is GHC internal only.
 

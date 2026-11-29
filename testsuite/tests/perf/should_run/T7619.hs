@@ -1,5 +1,9 @@
 {-# LANGUAGE TypeFamilies #-}
 module Main where
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num((-)), seq)
 data family Foo a
 
 data instance Foo Int = FooInt Int Int

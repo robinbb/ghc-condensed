@@ -1,4 +1,5 @@
 
+import System.IO (IO, print)
 import Foreign.C
 
 -- This should not be parsed as "static foo", importing "foo"

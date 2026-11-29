@@ -1,6 +1,18 @@
 -- The Game of Life
 -- (from John Launchbury)
 
+import Data.List (concat, foldr, init, iterate, last, length, map, tail,
+                  take, zip, zip3, zipWith3, (++))
+import Data.Bool (otherwise, (||))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>)))
+import Data.Int (Int)
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (print)
+import Prelude (Num((+), (-)))
 import Control.Monad
 import System.Environment
 

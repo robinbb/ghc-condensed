@@ -1,4 +1,4 @@
 TYPE SIGNATURES
-  bravo :: forall {w}. Num w => w
+  bravo :: forall {w}. GHC.Internal.Num.Num w => w
 Dependent modules: []
 Dependent packages: [base-4.23.0.0]

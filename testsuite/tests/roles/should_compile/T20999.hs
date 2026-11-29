@@ -1,6 +1,8 @@
 {-# LANGUAGE RoleAnnotations #-}
 module T20999 where
 
+import Data.Int (Int)
+
 type T a = Int
 
 type role M nominal phantom

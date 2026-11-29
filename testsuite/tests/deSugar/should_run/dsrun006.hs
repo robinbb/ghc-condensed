@@ -25,6 +25,8 @@ fails with:
 -}
 --module Main(main) where
 
+import Data.Int (Int)
+import System.IO (print)
 data X = A {a :: Int} | B {a :: Int}
 
 f x = let A {a=a} = x

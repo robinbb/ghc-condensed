@@ -2,6 +2,8 @@
 {-# LANGUAGE DerivingVia #-}
 module T16181 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad.Trans.Class
 import Control.Monad.Reader
 import Data.Functor.Const (Const(..))

@@ -8,6 +8,9 @@
 
 module ShouldCompile where
 
+import Data.Int (Int)
+import Prelude (Integral(div), Num((-)), even, seq)
+
 import ATLoop_help
 
 foo :: FooT Int -> Int -> Int

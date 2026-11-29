@@ -3,6 +3,12 @@
 {-# LANGUAGE TypeFamilies     #-}
 module Main where
 
+import Data.List (filter, null)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), not)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+
 import System.IO
 import GHC
 import GHC.Unit.Types (GenUnit(..), Definite(..))
@@ -13,7 +19,7 @@ import System.Environment( getArgs )
 
 main::IO()
 main = do
-        let c="module Test where\ndata DataT=MkData {name :: String}\n"
+        let c="module Test where\nimport Prelude\ndata DataT=MkData {name :: String}\n"
         writeFile "Test.hs" c
         [libdir] <- getArgs
         ok<-    runGhc (Just libdir) $ do

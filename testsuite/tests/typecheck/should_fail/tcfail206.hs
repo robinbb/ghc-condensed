@@ -1,6 +1,8 @@
 {-# LANGUAGE TupleSections, UnboxedTuples #-}
 module ShouldCompile where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 a :: Bool -> (Int, Bool)
 a = ( , True)
 

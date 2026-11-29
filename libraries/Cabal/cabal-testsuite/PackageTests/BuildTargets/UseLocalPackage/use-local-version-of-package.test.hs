@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 
 -- Test that "cabal v2-build pkg" builds the local pkg-1.0, which has an exe

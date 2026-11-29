@@ -4,6 +4,7 @@
 
 -- bitwise instructions on floating point vectors
 
+import System.IO (IO, print, putStrLn)
 import GHC.Exts
 import GHC.Int
 import GHC.Prim

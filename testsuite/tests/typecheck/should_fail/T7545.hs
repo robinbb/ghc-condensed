@@ -1,5 +1,7 @@
 module T7545 where
 
+import Prelude (undefined)
+
 class C a where
    f :: a -> b
 

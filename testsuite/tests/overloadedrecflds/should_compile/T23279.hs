@@ -2,6 +2,9 @@
 
 module T23279 where
 
+import Data.Bool (Bool(False))
+import Data.Int (Int)
+
 import T23279_aux
 
 import GHC.Records

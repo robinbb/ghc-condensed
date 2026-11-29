@@ -1,3 +1,7 @@
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>=)))
+import System.IO (IO, print)
+import Prelude (Integer, Num((+), (-)))
 føb :: Integer -> Integer
 føb n
   | n == 0 = 0

@@ -1,5 +1,6 @@
 \begin{code}
 module Input where
+import Data.List ((++))
 import Interpret
 import Euclid
 import Params

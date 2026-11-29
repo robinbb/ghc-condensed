@@ -67,6 +67,14 @@ module System.Posix.Process.Common (
 
  ) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (fromIntegral)
+
 #include "HsUnix.h"
 
 import Foreign.C.Error

@@ -1,5 +1,9 @@
 module Main (main) where
 
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (putStrLn)
+
 import EffBench
 import Control.Exception.Base
 

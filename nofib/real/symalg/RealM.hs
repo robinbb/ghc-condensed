@@ -1,6 +1,14 @@
 module RealM (RealT, evalReal, int2Real, addReal, subReal, mulReal,
               divReal, sqrtReal) where
 
+import Data.Bool ((&&))
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>), (>=)))
+import Prelude (Floating(sqrt), Integer, Integral(quot),
+                Num(abs, fromInteger, (*), (+), (-)), RealFrac(round), even,
+                odd, (^))
+
 data Tree a = TreeC a (Tree a) (Tree a)
 
 data RealT = RealC (Tree Integer) deriving ()

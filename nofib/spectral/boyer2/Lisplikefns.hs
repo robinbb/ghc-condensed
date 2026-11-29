@@ -22,6 +22,14 @@ module Lisplikefns (
 
 where
 
+import Data.Bool (Bool(False, True), otherwise, (||))
+import Data.Function ((.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<)))
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (error)
+
 type Token = String -- "(" or ")" or "Lisp Symbol"
 
 data Lisplist = Nil | Atom Token | Cons (Lisplist, Lisplist) deriving (Eq,Show{-was:Text-})

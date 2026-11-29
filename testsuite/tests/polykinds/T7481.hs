@@ -2,6 +2,9 @@
 
 module T7481 where
 
+import Data.Int (Int)
+import Prelude (type (~))
+
 import Data.Kind (Type)
 import Data.Proxy
 

@@ -2,6 +2,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T13780c where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind
 import T13780b
 

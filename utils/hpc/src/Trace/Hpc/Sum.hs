@@ -5,6 +5,12 @@
 -- License            : BSD-3-Clause
 module Trace.Hpc.Sum (sumPlugin) where
 
+import Data.Maybe (Maybe(Just))
+import Data.Function (($), (.))
+import Data.String (String)
+import System.IO (IO, print)
+import Prelude (Integer, Num((+)), ($!))
+
 import Control.DeepSeq
 import Control.Monad
 import Trace.Hpc.Flags

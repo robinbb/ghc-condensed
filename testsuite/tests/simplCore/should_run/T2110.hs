@@ -1,5 +1,8 @@
 {-# LANGUAGE MagicHash #-}
 
+import Data.List (map)
+import Data.Function (id)
+import System.IO (IO, putStrLn)
 import GHC.Exts
 import Unsafe.Coerce
 

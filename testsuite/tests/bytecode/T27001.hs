@@ -3,6 +3,8 @@
 -- See #27001.
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 go :: Int -> Double -> Double
 go 0 !acc = acc
 go n !acc = go (n - 1) (acc + 1.0)

@@ -2,6 +2,8 @@
 
 module T11793 where
 
+import Data.Int (Int)
+
 class C a where
   op :: (?x::Int) => a -> a
 

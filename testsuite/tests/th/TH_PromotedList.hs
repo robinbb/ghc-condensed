@@ -3,6 +3,10 @@
 
 module TH_PromotedList where
 
+import Data.Bool (Bool(False, True))
+import Control.Monad (Monad(return, (>>)))
+import Data.Int (Int)
+
 import Language.Haskell.TH
 
 $(let ty = AppT (AppT PromotedConsT (ConT ''Int))

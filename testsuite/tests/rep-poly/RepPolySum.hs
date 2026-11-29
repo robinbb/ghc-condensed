@@ -3,6 +3,8 @@
 
 module RepPolySum1 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Exts
 
 foo :: forall (rep :: RuntimeRep) (a :: TYPE rep). () -> (# Int# | a #)

@@ -1,3 +1,4 @@
+import Data.Function (($))
 import Control.Monad
 import Control.Concurrent
 import Control.Concurrent.MVar

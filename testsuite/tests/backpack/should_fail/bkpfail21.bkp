@@ -1,12 +1,16 @@
 unit p where
     signature A where
+        import Prelude
         data T
     signature C(module C, T) where
+        import Prelude
         import A
 unit q where
     signature B where
+        import Prelude
         data T
     signature C(module C, T) where
+        import Prelude
         import B
 unit r where
     dependency p[A=<H1>,C=<H3>]

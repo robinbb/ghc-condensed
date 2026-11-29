@@ -1,6 +1,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE QuasiQuotes #-}
 
+import System.IO (IO, print, putStrLn)
 import T13688Quasi
 
 pattern A = [aQuoter|hello world|]

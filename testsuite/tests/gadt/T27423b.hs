@@ -1,6 +1,8 @@
 {-# LANGUAGE GADTs #-}
 module T27423b where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- Record-style GADT constructors must remain unparenthesisable, per
 -- GHC Proposal #402: this is out of scope for #27423 and should
 -- continue to be rejected.

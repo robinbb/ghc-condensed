@@ -6,6 +6,13 @@
 
 module ShouldCompile where
 
+import Data.Bool (Bool)
+import Data.Eq (Eq)
+import Data.Enum (Enum)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show)
+
 import Data.Word
 import Data.Int
 import Data.Typeable

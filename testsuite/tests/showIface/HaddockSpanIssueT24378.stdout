@@ -6,24 +6,14 @@ docs:
 '<>', ':=:', 'Bool'
 -}
               identifiers:
-                {EpAnn EpaSpan HaddockSpanIssueT24378.hs:4:2-3 NameAnnTrailing [] EpaComments []}
-                GHC.Internal.Base.<>
-                {EpAnn EpaSpan HaddockSpanIssueT24378.hs:2:6-9 NameAnnTrailing [] EpaComments []}
-                GHC.Internal.Data.Foldable.elem
-                {EpAnn EpaSpan HaddockSpanIssueT24378.hs:2:14-18 NameAnnTrailing [] EpaComments []}
-                GHC.Internal.System.IO.print
                 {EpAnn EpaSpan HaddockSpanIssueT24378.hs:2:6-9 NameAnnTrailing [] EpaComments []}
                 elem
-                {EpAnn EpaSpan HaddockSpanIssueT24378.hs:4:15-18 NameAnnTrailing [] EpaComments []}
-                GHC.Internal.Types.Bool
        export docs:
          []
        declaration docs:
          [elem -> [text:
                      {-| '()', 'elem'.-}
                    identifiers:
-                     {EpAnn EpaSpan HaddockSpanIssueT24378.hs:8:12-15 NameAnnTrailing [] EpaComments []}
-                     GHC.Internal.Data.Foldable.elem
                      {EpAnn EpaSpan HaddockSpanIssueT24378.hs:8:12-15 NameAnnTrailing [] EpaComments []}
                      elem]]
        arg docs:
@@ -37,7 +27,6 @@ docs:
          Just GHC2021
        language extensions:
          ForeignFunctionInterface
-         ImplicitPrelude
          BangPatterns
          NamedFieldPuns
          GADTSyntax

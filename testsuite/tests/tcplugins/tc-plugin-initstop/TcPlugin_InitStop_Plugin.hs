@@ -1,5 +1,7 @@
 module TcPlugin_InitStop_Plugin (plugin) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- base
 import System.IO
   ( hFlush,stdout )

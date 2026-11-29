@@ -1,6 +1,15 @@
 -- | Check that large objects are properly accounted for by GHC.Stats
 module Main (main) where
 
+import Data.List (length)
+import Data.Function (($), (.))
+import Control.Applicative (Applicative(pure))
+import Data.Ord (Ord((<)))
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (IO, print, putStrLn)
+import Prelude (Num((*)), fromIntegral)
+
 import Control.Monad
 import Control.Exception
 import Control.Concurrent

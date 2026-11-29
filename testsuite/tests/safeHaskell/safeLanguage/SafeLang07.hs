@@ -12,6 +12,8 @@
 -- API of Y1.
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import SafeLang07_A
 
 class IntIso t where

@@ -2,6 +2,11 @@
 
 module ShouldSucceed where
 
+import Data.Eq (Eq)
+import Text.Read (Read(readsPrec))
+import Text.Show (Show(showsPrec))
+import Prelude (error)
+
 data Z a b
   = C1 (T a)
   | C2 (Z [a] [b])

@@ -1,5 +1,5 @@
 
-T23740c.hs:8:10: error: [GHC-45510]
+T23740c.hs:10:10: error: [GHC-45510]
     • Term variable ‘a’ cannot be used here
         (term variables cannot be promoted)
     • In the type signature: g :: a -> a

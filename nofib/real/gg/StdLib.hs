@@ -1,4 +1,13 @@
  module StdLib where
+ import Data.List (length, null, tail, (++))
+ import Data.Bool (Bool, otherwise)
+ import Data.Char (Char)
+ import Data.Eq (Eq((/=), (==)))
+ import Data.Ord (Ord((<), (>)))
+ import Data.Enum (Enum(fromEnum))
+ import Data.Int (Int)
+ import Data.String (String)
+ import Prelude (Num((*), (+), (-)), (^))
  pair :: a -> b -> (a,b)
  pair a b = (a,b)
  fstcons :: a -> ([a],b) -> ([a],b)

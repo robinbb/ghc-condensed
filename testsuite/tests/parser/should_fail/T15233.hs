@@ -1,5 +1,7 @@
 module T15233 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- ghc-8.6 would accept (but silently ignore) both of the following:
 infixl 7 :
 {-# DEPRECATED (:) "Deprecting cons" #-}

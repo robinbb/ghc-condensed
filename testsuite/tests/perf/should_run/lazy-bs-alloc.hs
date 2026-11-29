@@ -1,5 +1,8 @@
 module Main (main) where
 
+import Control.Monad (Monad((>>=)))
+import System.IO (IO)
+
 import System.Environment (getArgs)
 import qualified Data.ByteString.Lazy as L
 

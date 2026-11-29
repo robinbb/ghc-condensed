@@ -1,5 +1,7 @@
 module T13895 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Data (Data, Typeable)
 import Data.Kind
 

@@ -1,5 +1,9 @@
 module T11071 where
 
+import Data.Function (const)
+import Control.Monad (Monad(return))
+import System.IO (IO)
+
 import Data.List (lines)
 import qualified Data.Map as M ()
 import qualified Data.IntMap as M ()

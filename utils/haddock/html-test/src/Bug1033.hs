@@ -4,6 +4,8 @@
 
 module Bug1033 where
 
+import Prelude
+
 import GHC.Generics
 
 data Foo = Foo

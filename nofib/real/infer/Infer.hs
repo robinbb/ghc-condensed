@@ -1,5 +1,8 @@
 module Infer (inferTerm) where
 
+import Data.List (concat, elem, length, map, zip)
+import Data.Function ((.))
+
 import Data.List(nub)
 
 import  MyList                  (minus)

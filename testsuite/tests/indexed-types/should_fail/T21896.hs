@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE TypeFamilies, TypeFamilyDependencies #-}
 module Bug where
 

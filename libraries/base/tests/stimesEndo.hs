@@ -1,5 +1,11 @@
 module Main where
 
+import Data.List (map)
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (Num((+)))
+
 import Data.Semigroup
 
 adder :: Int -> Endo Int

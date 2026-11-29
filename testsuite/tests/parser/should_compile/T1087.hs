@@ -2,6 +2,8 @@
 
 module T1087 where
 
+import Data.Bool (Bool(False))
+
 prefix_1 = let at a !b = False in at 1 2
 prefix_2 = let (.!.) a !b = False in 1 .!. 2
 

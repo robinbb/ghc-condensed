@@ -4,6 +4,8 @@
 
 module Dup where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data T = MkT | MkT
 
 data S = MkT

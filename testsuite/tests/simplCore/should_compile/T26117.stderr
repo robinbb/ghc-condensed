@@ -1,4 +1,4 @@
-T26117.hs:17:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
+T26117.hs:21:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
     • No explicit implementation for
         ‘op2’
     • In the instance declaration for ‘C a [b]’
@@ -90,7 +90,7 @@ T26117.$fCaList1 :: GHC.Internal.Prim.Addr#
  Unf=Unf{Src=<vanilla>, TopLvl=True,
          Value=True, ConLike=True, WorkFree=True, Expandable=True,
          Guidance=IF_ARGS [] 70 0}]
-T26117.$fCaList1 = "T26117.hs:17:10-37|\CANop2\EM"#
+T26117.$fCaList1 = "T26117.hs:21:10-37|\CANop2\EM"#
 
 -- RHS size: {terms: 6, types: 15, coercions: 0, joins: 0/0}
 T26117.$fCaList_$cop2 [InlPrag=[2]]
@@ -186,7 +186,7 @@ T26117.$fCaList_$s$fCaList [InlPrag=CONLIKE]
                   GHC.Internal.Control.Exception.Base.noMethodBindingError
                     @GHC.Internal.Types.LiftedRep
                     @(F Int -> Int -> [b] -> Int)
-                    "T26117.hs:17:10-37|\CANop2\EM"#]
+                    "T26117.hs:21:10-37|\CANop2\EM"#]
 T26117.$fCaList_$s$fCaList = \ (@b) _ [Occ=Dead] -> lvl2 @b
 
 -- RHS size: {terms: 4, types: 9, coercions: 0, joins: 0/0}

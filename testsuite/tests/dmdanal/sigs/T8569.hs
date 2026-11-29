@@ -2,6 +2,8 @@
 
 module T8569 where
 
+import Data.Int (Int)
+
 data Rep t where
   Rint :: Rep Int
   Rdata :: Rep i -> (t -> i) -> Rep t

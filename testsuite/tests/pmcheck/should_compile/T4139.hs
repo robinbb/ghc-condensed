@@ -3,6 +3,9 @@
 
 module T4139 where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 data F a where
   FInt :: F Int
   FBool :: F Bool

@@ -1,3 +1,7 @@
+import Data.List (head, replicate, (++))
+import Text.Show (Show(show))
+import System.IO (IO, print, writeFile)
+import Prelude (Num((*), (+)), seq)
 import System.Environment
 import qualified Data.ByteString.Lazy as BL
 import Data.Word

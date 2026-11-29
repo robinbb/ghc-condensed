@@ -21,6 +21,9 @@ module Data.ByteString.Utils.UnalignedAccess
   , unalignedReadU64
   ) where
 
+import Data.Function (($))
+import System.IO (IO)
+
 import Foreign.Ptr
 import Data.Word
 

@@ -7,6 +7,8 @@
 
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data T s = forall x. T (s -> (x -> s) -> (x, s, Int))
 
 run :: T s -> Int

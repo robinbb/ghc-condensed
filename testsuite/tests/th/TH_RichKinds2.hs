@@ -5,6 +5,14 @@
 
 module TH_RichKinds2 where
 
+import Data.List (length, (++), (!!))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), (||))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Prelude (Num((+)))
+
 import qualified Data.Kind as K
 import Data.Char
 import Data.List (splitAt, span, elemIndex)

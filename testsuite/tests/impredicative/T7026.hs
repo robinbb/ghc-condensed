@@ -2,6 +2,10 @@
 
 module Bug where
 
+    import Data.Maybe (Maybe(Just))
+    import Data.Bool (Bool)
+    import Data.Char (Char)
+
     f1 :: Maybe ((?a :: Bool) => Char)
     f1 = Just 'C'
 

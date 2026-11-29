@@ -3,6 +3,8 @@
 
 module T14794b (testExported, data TestExported) where
 
+import Data.Bool (Bool(True))
+
 -- These should generate warnings:
 
 testExported = True

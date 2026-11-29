@@ -1,5 +1,11 @@
 module Main(main) where
 
+import Data.List (take)
+import Data.Bool (otherwise)
+import Data.Eq (Eq((==)))
+import System.IO (print)
+import Prelude (Integer, Integral(mod), Num((+)))
+
 main = print (take 2 (edi2 0))
 
 -- In 6.12, edi2 lead to a stack overflow (see #3677)

@@ -2,6 +2,8 @@
 
 module T7148 where
 
+import Data.Function (id)
+
 data SameType a b where
   Refl :: SameType a a
  

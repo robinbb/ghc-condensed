@@ -1,6 +1,14 @@
 {-# LANGUAGE CPP #-}
 module Main where
 
+import Data.Bool (Bool(False, True))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (print, putStr)
+import Prelude (Num((+)), error)
+
 import Data.List
 import Control.Exception
 

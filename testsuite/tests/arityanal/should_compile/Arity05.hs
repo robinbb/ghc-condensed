@@ -1,5 +1,7 @@
 module F5 where
 
+import Prelude (Num((+)))
+
 -- result not satisfiable
 f5g h z = (h z) + 1
 f5h f x g = f x + f5g g x -- + (f (x+1))

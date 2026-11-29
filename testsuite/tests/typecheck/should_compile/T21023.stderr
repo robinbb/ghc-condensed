@@ -1,5 +1,5 @@
 TYPE SIGNATURES
-  f :: forall {b} {a}. Num b => a -> (a, b)
-  x :: forall {a}. Num a => a
+  f :: forall {b} {a}. GHC.Internal.Num.Num b => a -> (a, b)
+  x :: forall {a}. GHC.Internal.Num.Num a => a
 Dependent modules: []
 Dependent packages: [base-4.23.0.0]

@@ -3,6 +3,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T14728a where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Functor.Identity
 import Data.Kind
 

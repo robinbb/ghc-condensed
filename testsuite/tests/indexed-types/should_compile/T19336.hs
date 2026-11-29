@@ -5,6 +5,12 @@
 
 module T19336 where
 
+import Data.Function (id)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (error)
+
 import GHC.TypeLits
 
 class X a b where

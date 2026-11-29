@@ -1,5 +1,6 @@
 unit p where
     signature A where
+        import Prelude
         x :: Bool
         y :: Bool
     module B where
@@ -8,6 +9,7 @@ unit q where
     signature A (x) where
 unit aimpl where
     module A where
+        import Prelude
         x = True
 unit r where
     dependency q[A=aimpl:A]

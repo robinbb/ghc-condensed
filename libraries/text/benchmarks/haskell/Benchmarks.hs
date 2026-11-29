@@ -5,6 +5,10 @@ module Main
     ( main
     ) where
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(pure))
+
 import Test.Tasty.Bench (defaultMain, bgroup, env)
 import System.FilePath ((</>))
 import System.IO

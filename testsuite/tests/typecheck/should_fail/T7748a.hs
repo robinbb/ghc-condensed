@@ -8,6 +8,9 @@
 
 module T7748a where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (const)
+
 test :: a -> r -> ()
 test zd
  = let f = let g = case zd of

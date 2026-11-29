@@ -1,6 +1,8 @@
 {-# OPTIONS_GHC -Wno-x-partial #-}
 module Test where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 f :: Int -> Int
 f x = x + head caf
 

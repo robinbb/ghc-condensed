@@ -2,6 +2,9 @@
 
 module T5032 where
 
+import Data.Bool (Bool(True))
+import Data.Function (id)
+
 id1 :: a -> a
 (id1) = id
 

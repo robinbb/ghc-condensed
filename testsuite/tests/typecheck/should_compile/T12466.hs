@@ -1,6 +1,10 @@
 {-# LANGUAGE TypeFamilies #-}
 module T12466 where
 
+import Data.Char (Char)
+import Data.Int (Int)
+import Prelude (type (~))
+
 class Foo a where
   foo :: (a ~ Int => Int) -> a -> a
   foo _ a2 = a2

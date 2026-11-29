@@ -2,6 +2,12 @@
 {-# OPTIONS_GHC -fno-spec-constr #-}
 module Main(main) where
 
+import Data.List (map, sum)
+import Data.Tuple (snd)
+import Data.Function (($), (.))
+import Data.String (String)
+import System.IO (print)
+
 import SpecTyFam_Import (specMe, MaybeShowNum)
 import GHC.Exts
 

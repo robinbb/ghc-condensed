@@ -3,6 +3,11 @@
            , TypeApplications
   #-}
 
+import Data.Bool (Bool(False, True))
+import Data.Char (Char)
+import Data.Eq (Eq)
+import Data.Int (Int)
+import System.IO (print)
 import GHC.Records (HasField(..))
 
 type family B where B = Bool

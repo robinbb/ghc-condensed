@@ -4,6 +4,8 @@
 
 module T4903a where
 
+import Data.Bool (Bool, (&&))
+
 import Data.Kind
 
 class El phi ix where

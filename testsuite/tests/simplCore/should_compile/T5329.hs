@@ -9,6 +9,8 @@
 module T5329 where
 
 
+import Prelude (type (~))
+
 import Data.Kind (Type)
 data PZero
 data PSucc (p :: Type)

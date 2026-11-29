@@ -2,6 +2,8 @@
 
 module T26860ppr_overloaded where
 
+import Data.Int (Int)
+
 -- Test that the error message containing the string literal is well-formatted.
 -- See also: parser/should_fail/MultilineStringsError
 x :: Int

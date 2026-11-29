@@ -2,6 +2,10 @@
 
 module T2893c where
 
+import Data.Bool (Bool(False), (&&))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>=)))
+
 data Rose f x = Rose x (f (Rose f x))
 
 instance Eq a => Eq (Rose f a)  where

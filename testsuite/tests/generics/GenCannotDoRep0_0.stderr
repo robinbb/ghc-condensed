@@ -1,4 +1,4 @@
-GenCannotDoRep0_0.hs:11:45: error: [GHC-16437]
+GenCannotDoRep0_0.hs:13:45: error: [GHC-16437]
     • Can't make a derived instance of ‘Generic Dynamic’:
         Constructor ‘Dynamic’ has existential type variables in its type
     • In the data type declaration for ‘Dynamic’

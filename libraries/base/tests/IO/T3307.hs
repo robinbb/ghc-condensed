@@ -1,3 +1,8 @@
+import Data.Bool (not)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad((>>=)))
+import Data.String (String)
 import Control.Exception
 
 import System.Directory

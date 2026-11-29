@@ -2,6 +2,14 @@
 
 module Main where
 
+import Data.List (reverse)
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad((>>)))
+import Text.Show (Show)
+import System.IO (print, putStr)
+import Prelude (Num((*)))
+
 -- Derive functor for a simple data type
 
 data List a = Nil | Cons a (List a)

@@ -6,6 +6,10 @@
 
 module T21261 where
 
+import Data.Maybe (Maybe(Just))
+import Data.Int (Int)
+import Prelude (Num((+)), seq)
+
 -- README: The convention here is that bindings starting with 'yes' should be
 -- eta-reduced and become trivial, while bindings starting with 'no' should not
 -- be eta-reduced.

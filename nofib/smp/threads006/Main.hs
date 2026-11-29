@@ -1,3 +1,6 @@
+import Data.List (map)
+import Data.Function (($), (.))
+import Text.Read (read)
 import System.IO
 import System.Environment
 import System.CPUTime

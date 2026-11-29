@@ -5,6 +5,8 @@
 -- Test case reduced from HsOpenSSL package BN module
 module Bad where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Control.Exception hiding (try)
 import           Foreign
 import qualified Data.ByteString as BS

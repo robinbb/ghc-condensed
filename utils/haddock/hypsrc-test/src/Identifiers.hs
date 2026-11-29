@@ -2,6 +2,8 @@
 module Identifiers where
 
 
+import Prelude
+
 foo, bar, baz :: Int -> Int -> Int
 foo x y = x + x * bar y x * y + y
 bar x y = y + x - baz x y - x + y

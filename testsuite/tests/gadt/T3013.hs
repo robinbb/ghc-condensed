@@ -4,6 +4,8 @@
 
 module T3013 where
 
+import Data.Int (Int)
+
 data T where
   A, B :: T
   C :: T

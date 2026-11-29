@@ -1,6 +1,7 @@
 
 ==================== Parser ====================
 module HaddockTySyn where
+import Data.Int ( Int )
 type T =
     -- | Comment on type synonym RHS
     Int

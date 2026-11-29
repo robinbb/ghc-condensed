@@ -4,6 +4,8 @@
 
 module T3208b where
   
+import Prelude (type (~))
+
 class SUBST s where
     type STerm s
 

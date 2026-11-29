@@ -2,6 +2,10 @@
 
 module Main where
 
+import Data.Maybe (Maybe)
+import Data.Function (($))
+import System.IO (IO, print)
+
 import T17744A
 
 main :: IO ()

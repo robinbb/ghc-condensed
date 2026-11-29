@@ -11,6 +11,18 @@ module Data.Time.LocalTime.Internal.TimeZone (
     utc,
 ) where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Char (Char)
+import Data.Function (($))
+import Data.Eq (Eq)
+import Data.Ord (Ord(max, (<)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integral(div, mod), Num(negate, (*), (+), (-)), seq)
+
 import Control.DeepSeq
 import Data.Data
 import Data.Time.Calendar.Private

@@ -1,6 +1,15 @@
 
 module Main (main) where
 
+import Data.List (iterate, map, take)
+import Data.Bool (Bool, otherwise)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>)))
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (Integral(mod), Num((+)), odd)
+
 main :: IO ()
 main = print ok
 

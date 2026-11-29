@@ -1,5 +1,10 @@
 module Main where
 
+import Data.List (length)
+import Data.Function (($), (.))
+import Data.Int (Int)
+import System.IO (IO, print)
+
 -- Main.hs
 import GHC.Stack
 

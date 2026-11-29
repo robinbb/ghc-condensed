@@ -1,3 +1,9 @@
+import Data.List (map, sum)
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (even)
 import Data.Maybe
 
 main :: IO ()

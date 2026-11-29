@@ -1,6 +1,11 @@
 {-# LANGUAGE DeriveLift #-}
 module T14682 where
 
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Text.Show (Show)
+
 import Data.Data
 import Data.Ix
 import Language.Haskell.TH.Syntax

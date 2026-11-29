@@ -5,6 +5,12 @@
 
 module Main where
 
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Num((*), (+)))
+
 data T = C { x :: Int, y :: Int }
        | D { x :: Int, b :: Bool }
 

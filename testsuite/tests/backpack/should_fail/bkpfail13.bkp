@@ -1,13 +1,16 @@
 -- Q by a different name
 unit p where
     signature Q where
+        import Prelude
         f :: Int
     module P where
 unit q where
     module QMe where
+        import Prelude
         f = True
 unit r where
     dependency p[Q=q:QMe]
     signature H where
     module R where
+        import Prelude
         import P

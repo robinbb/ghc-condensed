@@ -1,5 +1,10 @@
 module A () where
 
+import Data.Bool (otherwise)
+import Data.Ord (Ord((>=)))
+import Data.Enum (Enum)
+import Data.Int (Int)
+
 -- This checks that the order of dictionary binds doesn't depend on the
 -- order of Uniques.
 -- Consider succ from Enum, it requires Num Int and Eq Int. The order of

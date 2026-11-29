@@ -4,6 +4,10 @@
 
 module Main where
 
+import Data.List (sum)
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+
 import GHC.Exts(the,groupWith)
 
 main = putStrLn (show output)

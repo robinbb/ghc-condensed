@@ -1,5 +1,9 @@
 module UtilsCodegen where
 
+import Data.List (unlines, (++))
+import Data.Function (const, flip, ($))
+import System.IO (FilePath, IO)
+
 {-
 Generate the utility code for hsc2hs.
 

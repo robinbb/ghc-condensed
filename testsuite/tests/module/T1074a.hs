@@ -2,6 +2,10 @@
 
 module Test where
 
+import Data.List ((++))
+import Data.Function (($))
+import System.IO (FilePath)
+
 import qualified System.FilePath as FilePath.Native
          ( joinPath )
 import qualified System.FilePath.Posix as FilePath.Posix

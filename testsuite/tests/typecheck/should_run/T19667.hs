@@ -1,6 +1,10 @@
 {-# LANGUAGE TypeApplications #-}
 module Main (main) where
 
+import Data.Function (($))
+import Data.String (String)
+import System.IO (IO, print)
+
 import Data.Proxy (Proxy(..))
 import GHC.Exts (withDict)
 import GHC.TypeLits (Symbol)

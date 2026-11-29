@@ -2,6 +2,13 @@
 
 module T11122 where
 
+import Data.Functor (Functor(fmap), (<$>))
+import Data.Int (Int)
+import Text.Read (read)
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (undefined)
+
 data Parser a
 
 instance Functor Parser where

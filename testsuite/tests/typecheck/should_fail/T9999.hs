@@ -2,6 +2,8 @@
 
 module T9999 where
 
+import Data.Eq (Eq((==)))
+
 import Data.Typeable
 
 data family F a

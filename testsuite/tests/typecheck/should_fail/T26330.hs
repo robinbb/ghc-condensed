@@ -1,5 +1,9 @@
 module T26330 where
 
+import Data.Bool (Bool)
+import Data.Function (id)
+import Data.Int (Int)
+
 woo :: Bool -> Int
 woo _ = 3
 wam :: Int -> Int

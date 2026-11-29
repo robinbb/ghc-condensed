@@ -4,6 +4,10 @@
 
 module T26051_Import (specMe, MaybeShowNum) where
 
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integral(div), Num((+)))
+
 import Data.Kind
 
 type family MaybeShowNum a n :: Constraint where

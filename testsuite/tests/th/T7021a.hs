@@ -3,6 +3,11 @@
 
 module T7021a where
 
+import Data.Maybe (Maybe(Just))
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Num, undefined)
+
 import GHC.Exts
 import Language.Haskell.TH
 

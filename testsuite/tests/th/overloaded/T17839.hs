@@ -1,6 +1,13 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T17839 where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (flip, ($))
+import Control.Monad (Monad(return))
+import Data.Ord (Ord)
+import Data.Monoid (Monoid)
+import Prelude (undefined)
+
 import Language.Haskell.TH
 import Language.Haskell.TH.Syntax
 import qualified Data.Map as Map

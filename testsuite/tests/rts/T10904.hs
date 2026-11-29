@@ -1,3 +1,5 @@
+import Text.Read (read)
+import System.IO (IO)
 import Control.Concurrent
 import Control.Monad
 import Foreign

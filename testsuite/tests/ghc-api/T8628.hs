@@ -1,5 +1,9 @@
 module Main where
 
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either)
+import Data.Function (($))
+
 import System.IO
 import GHC.Driver.Session
 import GHC

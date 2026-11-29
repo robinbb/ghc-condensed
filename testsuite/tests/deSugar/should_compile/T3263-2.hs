@@ -2,6 +2,9 @@
 
 module T3263 where
 
+import Control.Monad (Monad(return, (>>)))
+import Data.Int (Int)
+
 -- No warning
 t1 :: Monad m => m Int
 t1 = do

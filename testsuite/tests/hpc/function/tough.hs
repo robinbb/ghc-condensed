@@ -1,3 +1,10 @@
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Num((+), (-)), error)
 import Control.Exception as E
 
 -- This test shows what hpc can really do.

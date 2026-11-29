@@ -3,6 +3,8 @@
 
 module Main (main) where
 
+import System.IO (IO, print)
+
 import Foreign.C
 
 main :: IO ()

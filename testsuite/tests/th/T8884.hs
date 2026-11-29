@@ -2,6 +2,10 @@
 
 module T8884 where
 
+import Data.Maybe (Maybe(Just))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+
 import Language.Haskell.TH
 import System.IO
 

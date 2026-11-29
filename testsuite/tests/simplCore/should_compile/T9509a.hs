@@ -1,5 +1,9 @@
 module T9509a (foo) where
 
+import Control.Monad (Monad(return, (>>=)))
+import Data.Ord (Ord(compare), Ordering(LT))
+import System.IO (IO)
+
 import Data.IORef
 
 foo :: Ord a => a -> IO a

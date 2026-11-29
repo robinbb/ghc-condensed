@@ -1,6 +1,8 @@
 {-# LANGUAGE GADTs #-}
 module T22235 (f) where
 
+import Data.Int (Int)
+
 import Data.Kind (Type)
 import Data.Type.Equality ((:~:)(..))
 

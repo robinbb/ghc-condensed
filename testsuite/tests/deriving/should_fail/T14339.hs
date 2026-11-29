@@ -2,6 +2,9 @@
 {-# LANGUAGE UndecidableInstances #-}
 module Bug where
 
+import Data.Int (Int)
+import Prelude (undefined)
+
 import GHC.TypeLits
 
 newtype Foo = Foo Int

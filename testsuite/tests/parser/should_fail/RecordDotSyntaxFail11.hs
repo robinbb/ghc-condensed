@@ -1,5 +1,8 @@
 {-# LANGUAGE OverloadedRecordDot #-}
 
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (print)
 data Foo = Foo { foo :: Bar }
 data Bar = Bar { bar :: Int }
 

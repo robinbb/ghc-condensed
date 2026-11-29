@@ -5,6 +5,8 @@
 
 module T3018 where
 
+import Prelude (undefined)
+
 import Data.Kind (Type)
 import Control.Monad
 

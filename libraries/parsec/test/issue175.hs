@@ -1,5 +1,13 @@
 module Main (main) where
 
+import Data.List (length)
+import Data.Either (Either(Left, Right))
+import Data.Char (Char)
+import Data.Function (($))
+import Control.Monad (Monad((>>)))
+import Text.Show (Show(show))
+import System.IO (IO)
+
 import Text.Parsec
 import Text.Parsec.Error
 import Text.Parsec.String (Parser)

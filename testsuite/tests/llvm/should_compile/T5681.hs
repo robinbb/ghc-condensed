@@ -3,6 +3,8 @@
 -- Test case for #5681
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Exts
 
 work :: Int -> Int

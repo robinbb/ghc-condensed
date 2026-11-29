@@ -16,6 +16,9 @@ Reported by Armin Groesslinger
 module ShouldCompile
 where
 
+import Data.List (map, (++))
+import Prelude (Num)
+
 data X a = X a
 
 class Y a b | a -> b where

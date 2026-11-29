@@ -1,5 +1,7 @@
 module LogFun where
 
+import Data.Int (Int)
+
 type TT1 = (Int,Int)
 type TT2 = (Int,Int,Int,Int)
 

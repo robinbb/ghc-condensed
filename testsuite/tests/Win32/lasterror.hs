@@ -1,6 +1,7 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 -- Test that the Win32 error code from getLastError is thread-local.
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import System.Win32
 import Control.Monad
 import Control.Concurrent

@@ -31,6 +31,18 @@ module Control.Applicative.Lift (
     eitherToErrors
   ) where
 
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False))
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Data.Foldable (Foldable(foldMap))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare), Ordering(GT, LT))
+import Data.Monoid (Monoid(mappend))
+import Text.Read (Read(readsPrec))
+import Text.Show (Show(showsPrec))
+
 #if MIN_VERSION_base(4,18,0)
 import Data.Foldable1 (Foldable1(foldMap1))
 #endif

@@ -2,6 +2,8 @@
 
 module Bug where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 class C a b | a -> b where
   op :: a -> b -> ()
 

@@ -9,6 +9,12 @@ module Benchmarks.Search
     , benchmark
     ) where
 
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import System.IO (FilePath, IO)
+import Prelude (fromIntegral)
+
 import Test.Tasty.Bench (Benchmark, bench, bgroup, whnf)
 import qualified Data.Text as T
 import qualified Data.Text.IO as T

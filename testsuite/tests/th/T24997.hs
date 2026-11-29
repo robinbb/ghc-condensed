@@ -1,5 +1,12 @@
 {-# LANGUAGE Haskell2010, TemplateHaskell, UnboxedSums #-}
 
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Function ((.))
+import Control.Monad (Monad((>>=)))
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+import System.IO (putStrLn)
 import Language.Haskell.TH (runQ, Type (UnboxedSumT, UnboxedTupleT))
 import Language.Haskell.TH.Ppr (pprint)
 

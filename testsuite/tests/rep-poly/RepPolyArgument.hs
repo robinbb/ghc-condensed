@@ -2,6 +2,8 @@
 
 module RepPolyArgument where
 
+import Prelude (undefined)
+
 import GHC.Exts
 
 type R :: forall k. k

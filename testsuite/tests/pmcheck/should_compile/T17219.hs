@@ -3,6 +3,8 @@
 
 module Weird where
 
+import Data.Int (Int)
+
 import Data.Sequence
 
 f :: Seq Int -> ()

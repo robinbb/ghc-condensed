@@ -1,5 +1,7 @@
 module T23083 where
 
+import Prelude (Integer, seq)
+
 -- Just ($), but NOINLINE so that we don't inline it eagerly, subverting the
 -- test case
 ($$) :: (a -> b) -> a -> b

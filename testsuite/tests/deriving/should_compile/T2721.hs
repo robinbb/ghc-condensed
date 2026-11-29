@@ -4,6 +4,9 @@
 
 module T2721 where
 
+import Data.Function (id)
+import Data.Int (Int)
+
 class C a where
   type T a
   foo :: a -> T a

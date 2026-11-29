@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 module Endo where
 
 -- This test threw up a WARNING (in a -DDEBUG compiler)

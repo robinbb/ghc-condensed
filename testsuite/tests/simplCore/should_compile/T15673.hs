@@ -1,5 +1,10 @@
 module T14573 where
 
+import Data.List (sum, zipWith)
+import Data.Function (($))
+import Data.Int (Int)
+import Prelude (Integer)
+
 import Data.Bits (shift)
 
 badOne :: [Int] -> Integer     -- replace Integer by Int and all is good!

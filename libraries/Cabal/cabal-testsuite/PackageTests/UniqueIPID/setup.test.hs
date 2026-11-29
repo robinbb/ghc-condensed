@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 import Data.List
 -- Test that setup computes different IPIDs when dependencies change

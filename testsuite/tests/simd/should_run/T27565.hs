@@ -1,5 +1,6 @@
 {-# LANGUAGE MagicHash, UnboxedTuples #-}
 module Main (main) where
+import System.IO (IO, print)
 import GHC.Exts
 import GHC.Int (Int8(..), Int16(..), Int32(..), Int64(..))
 

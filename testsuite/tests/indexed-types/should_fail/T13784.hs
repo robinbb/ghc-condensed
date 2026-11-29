@@ -4,6 +4,9 @@
 
 module T13784 where
 
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+
 import Data.Kind (Type)
 import Data.Monoid ((<>))
 

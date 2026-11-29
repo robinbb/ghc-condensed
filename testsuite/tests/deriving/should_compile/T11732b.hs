@@ -2,6 +2,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T11732b where
 
+import Data.Functor (Functor)
+
 data P1   (a :: k) = MkP1 deriving Functor
 data P2 k (a :: k) = MkP2 deriving Functor
 

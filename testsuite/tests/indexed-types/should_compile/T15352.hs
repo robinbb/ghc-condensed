@@ -4,6 +4,8 @@
 
 module T15352 where
 
+import Prelude (type (~))
+
 import Data.Kind
 
 class C (x :: Type) (y :: k) where

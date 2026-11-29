@@ -1,6 +1,7 @@
 {-# LANGUAGE TypeFamilies #-}
 
 module T4056 where
+import Prelude (undefined)
 import Language.Haskell.TH
 
 astTest :: Q [Dec]

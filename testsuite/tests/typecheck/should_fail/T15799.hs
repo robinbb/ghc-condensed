@@ -6,6 +6,7 @@
 {-# Language TypeApplications  #-}
 
 module T15799 where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified GHC.TypeLits as TypeLits
 import GHC.TypeLits (Nat, KnownNat)
 import Data.Kind

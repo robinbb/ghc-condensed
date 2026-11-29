@@ -3,6 +3,8 @@
 
 module T2247 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 class FD a b | a -> b
 instance CFD a b => FD a b
 

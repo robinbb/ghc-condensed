@@ -3,6 +3,7 @@
 
 -- Tests defaulting plugins
 module Main where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import GHC.TypeLits
 import Data.Proxy
 import DefaultLifted

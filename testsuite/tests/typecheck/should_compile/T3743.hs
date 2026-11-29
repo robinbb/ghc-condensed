@@ -3,6 +3,8 @@
 
 module T3743 where
 
+import Prelude (undefined)
+
 class Foo a
 
 data M where M :: Foo a => a -> M

@@ -1,5 +1,9 @@
 module Main where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import System.IO (IO, putStrLn)
+
 import Control.Concurrent
 import Control.Monad
 import System.Posix

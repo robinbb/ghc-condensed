@@ -2,6 +2,13 @@
 
 module Main where
 
+import Data.List (map)
+import Data.Tuple (snd)
+import Data.Function (($), (.))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+
 import GHC.Stack
 
 f1 :: (?loc :: CallStack) => String

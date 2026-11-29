@@ -1,5 +1,8 @@
 {-# LANGUAGE FunctionalDependencies #-}
 module T9612 where
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import Data.Int (Int)
 import Data.Monoid
 import Control.Monad.Trans.Writer.Lazy( Writer, WriterT )
 import Data.Functor.Identity( Identity )

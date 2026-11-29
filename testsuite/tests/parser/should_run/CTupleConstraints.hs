@@ -1,6 +1,10 @@
 
 module CTupleConstraints where
 
+import Control.Monad (Monad)
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+
 import Data.Tuple.Experimental (CTuple2, Constraints)
 
 type C1 m = Constraints '(Monad m, Monad m)

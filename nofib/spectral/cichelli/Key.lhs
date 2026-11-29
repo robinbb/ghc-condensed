@@ -1,5 +1,6 @@
 > module Key where
 
+> import Data.String (String)
 > keys :: [String]
 
 YesIts 2470 [('h',0),('d',7),('s',2),('v',6),('c',3),('r',0),('e',3),('t',8)]

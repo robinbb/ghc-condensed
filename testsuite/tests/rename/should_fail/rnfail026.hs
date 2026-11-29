@@ -6,6 +6,8 @@
 module ShouldCompile ( Set ) where
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data Set a = Set [a]
        deriving (Eq, Ord, Read, Show)
 {-

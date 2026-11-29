@@ -2,6 +2,11 @@
 {-# OPTIONS_GHC -Wno-x-partial #-}
 {-# LANGUAGE FunctionalDependencies #-}
 
+import Data.List (head)
+import Data.Bool (Bool(True))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import Prelude (undefined)
 class C a where
 
 class D a where

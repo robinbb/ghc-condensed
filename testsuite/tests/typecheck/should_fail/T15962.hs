@@ -4,6 +4,10 @@
 
 module T15962 where
 
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Prelude (undefined)
+
 import Data.Kind (Type)
 
 type Exp a = a -> Type

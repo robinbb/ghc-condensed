@@ -1,5 +1,8 @@
 module T22048 where
 
+import Data.List (map)
+import Data.Bool (Bool(False, True), not)
+
 {-# NOINLINE g #-}
 g :: Bool -> Bool
 g = not

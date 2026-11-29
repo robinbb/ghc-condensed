@@ -1,17 +1,21 @@
 unit i where
     module I where
+        import Prelude
         data I = I
 unit p where
     dependency i
     signature A(module A, I) where
+        import Prelude
         import I
         f :: I -> I
         g :: I
 unit q where
     dependency p[A=<A>]
     signature A where
+        import Prelude
         data I
         f :: I -> I
     module B where
+        import Prelude
         import A
         x = f g

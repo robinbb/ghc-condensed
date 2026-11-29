@@ -1,5 +1,4 @@
 {-# LANGUAGE Trustworthy          #-}
-{-# LANGUAGE NoImplicitPrelude    #-}
 {-# LANGUAGE CPP                  #-}
 -- Whether there are identities depends on the platform
 {-# OPTIONS_HADDOCK hide #-}

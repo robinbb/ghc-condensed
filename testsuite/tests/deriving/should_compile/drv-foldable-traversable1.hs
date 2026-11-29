@@ -4,6 +4,8 @@
 module ShouldCompile where
 
 
+import Data.Functor (Functor)
+
 import Data.Kind (Type)
 import Data.Foldable
 import Data.Traversable

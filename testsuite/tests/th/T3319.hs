@@ -2,6 +2,8 @@
 
 module T3319 where
 
+import Control.Monad (Monad(return))
+
 import Foreign.Ptr
 import Language.Haskell.TH
 

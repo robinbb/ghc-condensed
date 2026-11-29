@@ -2,6 +2,8 @@
 
 module ShouldCompile where
 
+import Prelude (error)
+
 f = error []
 
 g = error ""

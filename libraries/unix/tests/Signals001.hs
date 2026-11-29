@@ -4,6 +4,11 @@
 
 module Signals001 (main) where
 
+import Data.List (filter)
+import Data.Bool (not)
+import Data.Function (id, ($))
+import System.IO (IO)
+
 import Control.Monad
 import System.Posix.Signals
 

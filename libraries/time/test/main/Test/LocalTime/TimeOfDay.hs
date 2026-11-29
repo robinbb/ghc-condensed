@@ -2,6 +2,9 @@ module Test.LocalTime.TimeOfDay (
     testTimeOfDay,
 ) where
 
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+
 import Data.Time.LocalTime
 import Test.Arbitrary ()
 import Test.Tasty

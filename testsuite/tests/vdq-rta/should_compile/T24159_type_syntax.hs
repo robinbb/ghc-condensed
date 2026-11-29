@@ -2,6 +2,11 @@
 
 module T24159_type_syntax where
 
+import Data.Function (id)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Num((+)))
+
 import GHC.Exts
 
 idVis :: forall a -> a -> a

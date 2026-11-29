@@ -2,6 +2,10 @@
              , TypeApplications, TypeFamilies  #-}
 
 module T12045TH1 where
+import Data.Maybe (Maybe)
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Int (Int)
 import Data.Kind
 import Language.Haskell.TH hiding (Type)
 

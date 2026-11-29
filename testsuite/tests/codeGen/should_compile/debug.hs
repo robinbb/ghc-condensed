@@ -1,4 +1,8 @@
 module Main where
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Num((+), (-)))
 fib :: Int -> Int
 fib 0 = 1 -- GHC should merge the blocks
 fib 1 = 1 -- of these two alternatives

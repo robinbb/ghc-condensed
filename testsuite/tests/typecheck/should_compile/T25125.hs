@@ -1,5 +1,8 @@
 module T25125 where
 
+import Data.String (String)
+import Prelude (undefined)
+
 import GHC.TypeNats
 
 newtype NonEmptyText (n :: Nat) = NonEmptyText String

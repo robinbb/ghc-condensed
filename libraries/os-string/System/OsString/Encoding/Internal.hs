@@ -1,5 +1,4 @@
-{-# LANGUAGE NoImplicitPrelude
-           , BangPatterns
+{-# LANGUAGE BangPatterns
            , TypeApplications
            , MultiWayIf
   #-}

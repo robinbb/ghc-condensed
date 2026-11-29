@@ -6,6 +6,8 @@
 
 module TcOK where
 
+import Data.Int (Int)
+
 class A ctxt c where
     meth :: ctxt => c -> c
 

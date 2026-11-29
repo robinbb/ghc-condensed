@@ -2,6 +2,8 @@
 
 module T7796 where
 
+import Data.Eq (Eq((==)))
+
 import GHC.Exts
 
 --

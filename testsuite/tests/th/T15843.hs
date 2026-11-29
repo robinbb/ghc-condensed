@@ -2,6 +2,14 @@
 {-# LANGUAGE UnboxedTuples #-}
 module Main where
 
+import Data.List ((++))
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Control.Monad (Monad((>>), (>>=)), mapM_)
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+import System.IO (IO, print, putStrLn)
+
 import Language.Haskell.TH
 
 import T15843a

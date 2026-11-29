@@ -3,6 +3,9 @@
 
 module RuleEqs where
 
+import Data.Function (id, (.))
+import Data.Monoid (Monoid(mconcat))
+
 import qualified Data.List
 
 type family Element mono

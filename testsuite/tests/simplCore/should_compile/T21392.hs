@@ -1,5 +1,13 @@
 module T21392 (f) where
 
+import Data.List (length, reverse)
+import Data.Tuple (fst)
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (Num((+)), seq)
+
 import Data.List (foldl', insertBy)
 import Data.Ord
 

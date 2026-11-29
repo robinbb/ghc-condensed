@@ -2,6 +2,16 @@ module UnitTests.Distribution.Simple.Glob
     ( tests
     ) where
 
+import Data.List (filter, (++))
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+import System.IO (FilePath, IO, writeFile)
+
 import Control.Monad
 import Data.Foldable (for_)
 import Data.Function (on)

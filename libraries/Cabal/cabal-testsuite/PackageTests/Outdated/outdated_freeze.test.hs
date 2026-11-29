@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 main = cabalTest $ withRepo "repo" $ do
   forM_ ["--v2-freeze-file", "--freeze-file"] $ \arg -> do

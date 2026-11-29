@@ -1,6 +1,8 @@
 
 module TypeRepCon1 where
 
+import Data.Bool (Bool(False, True))
+
 import Type.Reflection
   ( TypeRep, data Con )
 

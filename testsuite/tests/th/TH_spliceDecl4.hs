@@ -2,6 +2,9 @@
 
 module TH_spliceDecl4 where
 
+import Data.List ((++))
+import Data.String (String)
+
 import TH_spliceDecl4_Lib
 
 instance IncrSelf String where

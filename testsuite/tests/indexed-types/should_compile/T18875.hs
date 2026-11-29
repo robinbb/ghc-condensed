@@ -2,6 +2,9 @@
 
 module T18875 where
 
+import Data.Maybe (Maybe(Just))
+import Prelude (type (~))
+
 -- This exercises Note [Type equality cycles] in GHC.Tc.Solver.Equality
 
 type family G a b where

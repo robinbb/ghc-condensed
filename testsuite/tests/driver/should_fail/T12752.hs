@@ -1,4 +1,5 @@
 {-# LANGUAGE CPP #-}
+import Prelude (IO, String, putStrLn)
 
 -- This should fail to compile with "ghc -Wcpp-undef -Werror ...".
 #if this_cpp_identifier_does_not_exist

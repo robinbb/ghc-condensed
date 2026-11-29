@@ -239,7 +239,6 @@ docs:
          ForeignFunctionInterface
          TemplateHaskell
          TemplateHaskellQuotes
-         ImplicitPrelude
          BangPatterns
          TypeFamilies
          NamedFieldPuns

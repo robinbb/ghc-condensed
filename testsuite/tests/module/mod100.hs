@@ -1,6 +1,9 @@
 -- !!! Empty where declarations list
 module Mod100 where
 
+import Data.Char (Char)
+import Data.Int (Int)
+
 y = 3
 
 x = v where v = 2 where

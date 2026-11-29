@@ -8,6 +8,17 @@
 
 module Main (main) where
 
+import Data.List (concat, foldl, length, map, reverse, span, sum, (++))
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord(max, (<), (<=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (print)
+import Prelude (Num((*), (+), (-)))
+
 import Data.Char
 import Control.Monad (replicateM_)
 import System.Environment

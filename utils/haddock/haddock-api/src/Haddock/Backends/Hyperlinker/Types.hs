@@ -3,6 +3,10 @@
 
 module Haddock.Backends.Hyperlinker.Types where
 
+import Data.Eq (Eq)
+import Text.Show (Show)
+import System.IO (FilePath)
+
 import Data.ByteString (ByteString)
 import Data.Map (Map)
 import qualified GHC

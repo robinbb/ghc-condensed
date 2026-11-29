@@ -6,6 +6,16 @@ module Haddock.Interface.Json
   , renderJson
   ) where
 
+import Data.List (map)
+import Data.Maybe (Maybe, maybe)
+import Data.Tuple (fst)
+import Data.Bool (Bool)
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+
 import Control.Arrow
 import Data.Map (Map)
 import qualified Data.Map as Map

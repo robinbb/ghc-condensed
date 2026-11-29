@@ -3,6 +3,8 @@
 
 module T11966 where
 
+import Prelude (undefined)
+
 import Data.Kind (Type)
 import GHC.TypeLits (Symbol)
 

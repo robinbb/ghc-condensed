@@ -2,6 +2,12 @@ module UnitTests.Distribution.Client.Init
   ( tests
   ) where
 
+import Data.Maybe (Maybe(Nothing))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Monoid (Monoid(mappend, mempty))
+import System.IO (IO)
+
 import Test.Tasty
 
 import qualified UnitTests.Distribution.Client.Init.FileCreators as FileCreators

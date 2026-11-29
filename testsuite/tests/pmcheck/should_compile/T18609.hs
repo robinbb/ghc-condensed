@@ -4,6 +4,11 @@
 -- | All examples from https://arxiv.org/abs/1702.02281
 module GarrigueLeNormand where
 
+import Data.Bool (Bool(False))
+import Data.Char (Char)
+import Data.Int (Int)
+import Prelude (Float)
+
 import Data.Kind
 
 data N = Z | S N

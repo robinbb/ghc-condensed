@@ -2,6 +2,10 @@
 
 module ExplicitForAllFams2 where
 
+import Data.Maybe (Maybe)
+import Data.Either (Either)
+import Data.Bool (Bool)
+
 import Data.Kind (Type)
 
 -- Even more tests

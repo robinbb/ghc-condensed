@@ -1,4 +1,4 @@
-mod53.hs:4:22: error: [GHC-00158]
+mod53.hs:5:22: error: [GHC-00158]
     • Can't make a derived instance of ‘C T’:
         ‘C’ is not a stock derivable class (Eq, Show, etc.)
     • In the data type declaration for ‘T’

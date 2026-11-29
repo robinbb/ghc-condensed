@@ -5,6 +5,25 @@
 
 module Data where
 
+import Data.List (foldr, lookup, map, (++))
+import Data.Maybe (Maybe)
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (id, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Enum (Enum(succ))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show, showList, showsPrec), showChar, showString,
+                  shows)
+import System.IO (IO)
+import Prelude (Double, Floating(acos, asin, cos, sin, sqrt),
+                Fractional((/)), Integral(quot, rem),
+                Num(negate, (*), (+), (-)), RealFrac(floor, properFraction),
+                error, fromIntegral)
+
 import Data.Array
 
 import CSG

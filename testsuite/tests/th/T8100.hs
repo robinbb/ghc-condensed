@@ -2,6 +2,12 @@
 
 module T8100 where
 
+import Data.Maybe (Maybe(Nothing))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import Data.Ord (Ord(compare), Ordering)
+import Data.Int (Int)
+
 import Language.Haskell.TH
 
 data Foo a = Foo a

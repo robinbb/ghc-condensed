@@ -4,6 +4,8 @@ module MultilineStringsPerf (
   longMultilineStringLiteral,
 ) where
 
+import Data.String (String)
+
 longStringLiteral :: String
 longStringLiteral =
   "\

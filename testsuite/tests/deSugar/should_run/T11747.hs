@@ -1,6 +1,10 @@
 {-# LANGUAGE GADTs, Strict, TypeApplications
              #-}
 
+import Data.Maybe (Maybe)
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+import System.IO (IO, print)
 import Data.Typeable
 
 zero :: forall x. Typeable x => Maybe x

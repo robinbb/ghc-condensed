@@ -3,6 +3,8 @@
 
 module T14066 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind ( Type )
 import Data.Type.Equality
 import Data.Proxy

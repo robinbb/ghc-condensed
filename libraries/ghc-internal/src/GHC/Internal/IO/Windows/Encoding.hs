@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP                  #-}
-{-# LANGUAGE NoImplicitPrelude    #-}
 {- |
    Module      :  System.Win32.Encoding
    Copyright   :  2012 shelarcy

@@ -16,6 +16,10 @@ soon).
 
 module ShouldCompile where
 
+        import Control.Monad (Monad)
+        import Data.Int (Int)
+        import System.IO (IO)
+
         class (Monad m) => Stream m h | h->m where
                 vMkIOError :: h -> Int
 

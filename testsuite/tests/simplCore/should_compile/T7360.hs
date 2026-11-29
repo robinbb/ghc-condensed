@@ -3,6 +3,8 @@
 
 module T7360 where
 
+import Data.Int (Int)
+
 import GHC.List as L
 
 data Foo = Foo1 | Foo2 | Foo3 !Int

@@ -5,6 +5,10 @@
 module InstEqContext2  where 
 
 
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (undefined, type (~))
+
 import Data.Kind (Type)
 data E (v :: Type) a = E a
 data RValue

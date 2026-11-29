@@ -1,5 +1,7 @@
 module Base where
 
+import Control.Monad (Monad)
+
 data QName = QName
 data Definition = D
 

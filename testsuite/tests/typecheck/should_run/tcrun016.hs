@@ -7,6 +7,13 @@
 
 module Main where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool)
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import System.IO (print)
+import Prelude (Integer, error)
+
 main = print (get ((AttributeLeaf (MyLabel "x") 4)::Env1) (MyLabel "x"))
 
 class Eq l => Domain d l | d -> l where

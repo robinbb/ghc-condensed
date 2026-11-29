@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import B
 
 -- See B.hs for an explanation on how this bug is triggered.

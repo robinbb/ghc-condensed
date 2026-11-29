@@ -9,6 +9,8 @@
 
 module Math where
 
+import Prelude
+
 -- | Math (inline) for 'normalDensity'
 -- \(\int_{-\infty}^{\infty} e^{-x^2/2} = \sqrt{2\pi}\)
 -- \[\int_{-\infty}^{\infty} e^{-x^2/2} = \sqrt{2\pi}\]

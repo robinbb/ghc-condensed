@@ -1,3 +1,7 @@
+import Data.Function (($))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord((<)))
+import Prelude (Num((+), (-)), seq)
 import Control.Exception
 import Control.Concurrent
 import GHC.Conc

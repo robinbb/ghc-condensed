@@ -3,6 +3,8 @@
 
 module T18572 where
 
+import Data.Bool (Bool(False, True))
+
 True = True -- no warning
 
 data SBool (b :: Bool) where

@@ -1,4 +1,8 @@
 {-# OPTIONS_GHC -Wno-x-partial #-}
+import Data.List (head)
+import Data.Function (($))
+import System.IO (IO, print)
+import Prelude (error)
 import System.Environment
 
 -- This covers #11303, wherein the pattern checker would explode

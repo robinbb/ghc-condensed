@@ -1,5 +1,8 @@
 module Main where
 
+import Data.Int (Int)
+import System.IO (IO)
+
 import Control.Monad
 import System.Mem.StableName
 

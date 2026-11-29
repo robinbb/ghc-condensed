@@ -2,6 +2,8 @@
 
 module T9156_DF where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data X = MkX
 
 data family D a

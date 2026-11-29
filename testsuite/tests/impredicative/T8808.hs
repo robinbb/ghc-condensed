@@ -2,6 +2,12 @@
 
 module Test where
 
+import Data.List (reverse)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Char (Char)
+import Data.Function ((.))
+import Data.Int (Int)
+
 f1 :: Maybe (forall a. [a] -> [a]) -> Maybe ([Int], [Char])
 f1 (Just g) = Just (g [3], g "hello")
 f1 Nothing  = Nothing

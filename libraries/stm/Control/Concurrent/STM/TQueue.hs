@@ -47,6 +47,15 @@ module Control.Concurrent.STM.TQueue (
         isEmptyTQueue,
   ) where
 
+import Data.List (null, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import System.IO (IO)
+
 import GHC.Conc
 import Control.Monad (unless)
 import Data.Typeable (Typeable)

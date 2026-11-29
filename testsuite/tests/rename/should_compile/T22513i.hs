@@ -2,6 +2,10 @@
 
 module T22513i where
 
+import Control.Monad (Monad(return))
+import Text.Show (Show)
+import Prelude (id)  -- in scope on purpose: the warning below is about it
+
 import Language.Haskell.TH
 
 sp :: Q ()

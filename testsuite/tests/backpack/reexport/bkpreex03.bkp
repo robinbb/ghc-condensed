@@ -1,7 +1,10 @@
 unit p where
     module M1 where
+        import Prelude
         data M = M
     module M2 where
+        import Prelude
         data M = M
     signature A(module A, M) where
+        import Prelude
         import M1

@@ -2,6 +2,9 @@
 
 module Main where
 
+import Data.Function (id)
+import System.IO (print, putStrLn)
+
 import Language.Haskell.TH
 
 main = do

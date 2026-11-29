@@ -5,6 +5,12 @@ module ActionsAndObservations
   )
 where
 
+import Data.Bool ((||))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+
 -- used to represent computations (in translation testing)
 --
 --   * An action changes the state of a machine.

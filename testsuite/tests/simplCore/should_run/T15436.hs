@@ -1,5 +1,9 @@
 module Main where
 
+import Text.Show (Show)
+import System.IO (print)
+import Prelude (Num((+), (-)))
+
 import GHC.Enum
 
 data XXX = AL | AK | AZ | AR | CA | CO | CT | DE | FL

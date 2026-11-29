@@ -1,5 +1,15 @@
 module Auxil where
 
+import Data.List (all, concat, foldr, head, last, length, map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False), not, otherwise, (||))
+import Data.Char (Char)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, min, (>)))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Num((+), (-)))
+
 import Key
 
 data Key = K String Char Char Int {- String, end letters, length of string -}

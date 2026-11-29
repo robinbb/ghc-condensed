@@ -1,5 +1,13 @@
 module Goals where
 
+import Data.List (head, map, (++))
+import Data.Bool (Bool(False, True))
+import Data.Function (id)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Num((+), (-)), error)
+
 import Unparse
 
 import X_interface

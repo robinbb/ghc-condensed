@@ -1,6 +1,20 @@
 
  module Main (main) where
 
+ import Data.List (concat, head, lines, map, span, take, unlines, unwords,
+                   words, (++))
+ import Data.Tuple (fst)
+ import Data.Bool (Bool(False, True), (&&), (||))
+ import Data.Function (const, (.))
+ import Data.Eq (Eq((==)))
+ import Data.Ord (Ord((<=), (>=)))
+ import Data.Int (Int)
+ import Data.String (String)
+ import Text.Read (read)
+ import Text.Show (Show(show))
+ import System.IO (getContents, putStr, readFile)
+ import Prelude (error)
+
  import GenUtils
  import DataTypes
  import Parser

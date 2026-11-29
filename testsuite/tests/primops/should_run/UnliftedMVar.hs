@@ -6,6 +6,8 @@
 
 module Main where
 
+import System.IO (print)
+
 import Data.Kind
 import GHC.Exts
 import GHC.IO

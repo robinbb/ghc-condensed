@@ -3,6 +3,10 @@
 
 module Obj where
 
+import Data.Function (($))
+import Data.String (String)
+import Text.Show (Show(show))
+
 import GHC.Exts
 import GHC.Word
 import GHC.Int

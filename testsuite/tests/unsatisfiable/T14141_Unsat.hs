@@ -7,6 +7,9 @@
 
 module T14141_Unsat where
 
+import Data.Char (Char)
+import Data.Int (Int)
+
 import GHC.TypeError
 import Data.Kind
   ( Constraint, Type )

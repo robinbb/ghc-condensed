@@ -13,6 +13,13 @@ module Haddock.Parser
   , parseIdent
   ) where
 
+import Data.List (init)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
+import Data.Function ((.))
+import Data.Eq (Eq((/=)))
+import Data.String (String)
+
 import Data.Text (Text)
 import GHC.Data.FastString (fsLit)
 import GHC.Data.StringBuffer (stringToStringBuffer)

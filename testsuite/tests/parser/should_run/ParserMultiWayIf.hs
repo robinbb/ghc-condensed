@@ -2,6 +2,12 @@
 
 module Main where
 
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import System.IO (print)
+
 x  = 10
 x1 = if | x < 10 -> "< 10" | otherwise -> ""
 x2 = if | x < 10 -> "< 10"

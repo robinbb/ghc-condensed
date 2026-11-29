@@ -4,6 +4,8 @@
 
 module Foo where
 
+import Text.Show (Show)
+
 import Data.Data(Data)
 
 deriving instance (Data a,Data b) => Data (a->b)

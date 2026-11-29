@@ -4,6 +4,8 @@
 
 module Text.XHtml.Strict.Attributes where
 
+import Data.Int (Int)
+
 import Text.XHtml.Internals
 import qualified Data.Text.Lazy as LText
 

@@ -6,6 +6,8 @@ module Table
   , fancyTable
   ) where
 
+import Prelude
+
 -- | Table with header.
 --
 -- +------+--------------+------------------------------------------+

@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T8227a where
 
+import Prelude (Double)
+
 import Data.Kind (Type)
 
 type family V a :: Type

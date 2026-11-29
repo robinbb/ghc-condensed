@@ -2,6 +2,9 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Main where
 
+import Control.Monad (Monad(return))
+import System.IO (putStrLn)
+
 import Simple.DataStructures
 import Language.Haskell.TH.Syntax
 

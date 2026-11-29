@@ -1,6 +1,12 @@
 {-# OPTIONS_GHC -O -fforce-recomp #-}
 {-# OPTIONS_GHC -fmax-worker-args=0 #-}
 
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Integer, Num((+)), seq)
 data Config
   = Cfg
   { a      :: Integer

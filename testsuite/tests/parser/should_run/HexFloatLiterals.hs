@@ -1,4 +1,7 @@
 
+import Control.Monad (mapM_)
+import System.IO (IO, print, putStrLn)
+import Prelude (Double, Float)
 import Numeric(showHFloat)
 
 main :: IO ()

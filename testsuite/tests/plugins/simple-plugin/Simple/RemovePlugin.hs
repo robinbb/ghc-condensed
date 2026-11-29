@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module Simple.RemovePlugin where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad.IO.Class
 import Data.List (intercalate)
 import GHC.Driver.Plugins

@@ -5,6 +5,8 @@
 
 module T27336 where
 
+import Data.Ord (Ordering(EQ, GT, LT))
+
 import Data.Proxy ( Proxy(..) )
 import GHC.TypeNats ( type (+), CmpNat, Nat, Natural, natVal )
 

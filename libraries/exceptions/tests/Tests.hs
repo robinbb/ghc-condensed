@@ -1,5 +1,8 @@
 module Main where
 
+import Data.Function (($))
+import System.IO (IO)
+
 import Test.Tasty (defaultMain, testGroup)
 
 import qualified Control.Monad.Catch.Tests

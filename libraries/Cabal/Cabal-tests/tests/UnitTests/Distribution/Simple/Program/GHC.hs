@@ -1,5 +1,15 @@
 module UnitTests.Distribution.Simple.Program.GHC (tests) where
 
+import Data.List (unlines, (++))
+import Data.Maybe (Maybe(Just))
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+
 import qualified Data.Map as Map
 import Data.Algorithm.Diff (PolyDiff (..), getDiff)
 import Test.Tasty          (TestTree, testGroup)

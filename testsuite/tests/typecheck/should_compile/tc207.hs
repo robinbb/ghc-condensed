@@ -4,6 +4,10 @@
 
 module ShouldCompile where
 
+import Data.List (null, tail)
+import Data.Bool (Bool(True), otherwise)
+import Data.Eq (Eq)
+
 foo xs = let
            f :: Eq a => [a] -> [a]
            f [] = []

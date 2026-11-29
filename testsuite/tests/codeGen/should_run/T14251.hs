@@ -1,6 +1,11 @@
 {-# LANGUAGE MagicHash, BangPatterns #-}
 module Main where
 
+import Data.List (last, length, (++))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+
 import GHC.Exts
 
 {-# NOINLINE f #-}

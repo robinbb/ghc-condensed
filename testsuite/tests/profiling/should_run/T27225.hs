@@ -2,6 +2,10 @@
 
 module Main (main) where
 
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import System.IO (IO, putStrLn)
+
 import Control.Exception.Backtrace
 
 {-# SCC bottom #-}

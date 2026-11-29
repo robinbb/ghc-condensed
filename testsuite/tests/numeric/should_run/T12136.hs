@@ -4,6 +4,10 @@
 
 module Main where
 
+import Data.Function (($))
+import System.IO (print)
+import Prelude (Integer, Num((*), (-)))
+
 import Data.Bits
 
 #if WORD_SIZE_IN_BITS != 64 && WORD_SIZE_IN_BITS != 32

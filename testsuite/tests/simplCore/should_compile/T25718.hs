@@ -1,5 +1,10 @@
 module T25718 where
 
+import Data.Bool (Bool)
+import Data.Function ((.))
+import Data.Ord (Ord((<), (<=)))
+import Prelude (fromIntegral)
+
 import Data.Char
 import Data.Word
 

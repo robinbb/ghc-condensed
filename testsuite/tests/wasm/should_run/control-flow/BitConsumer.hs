@@ -11,6 +11,21 @@ module BitConsumer
   )
 where
 
+import Data.List (reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad((>>=)), MonadFail(fail))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Data.Enum (Enum(pred))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integer, Integral(div), Num((+)))
+
 -- A "bit consumer" simulates a computation.
 -- It can be run by supplying it with a sequence of Booleans.
 -- The Booleans determine the results of observations that

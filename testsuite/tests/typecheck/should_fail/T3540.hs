@@ -1,6 +1,8 @@
 {-# LANGUAGE ImplicitParams, TypeFamilies #-}
 module T3540 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 thing ::  (a~Int)
 thing = undefined
 

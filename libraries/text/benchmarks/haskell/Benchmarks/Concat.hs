@@ -2,6 +2,9 @@
 
 module Benchmarks.Concat (benchmark) where
 
+import Data.Function (($))
+import Control.Monad (Monad((>>)))
+
 import Control.Monad.Trans.Writer
 import Test.Tasty.Bench (Benchmark, bgroup, bench, whnf)
 import Data.Text as T

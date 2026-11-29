@@ -3,6 +3,10 @@
 {-# OPTIONS_GHC -fprint-explicit-kinds #-}
 module T10604_deriving where
 
+import Data.Bool (Bool)
+import Data.Functor (Functor)
+import Data.Int (Int)
+
 import GHC.Generics
 import Data.Kind (Type)
 

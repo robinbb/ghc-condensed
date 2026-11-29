@@ -1,6 +1,13 @@
 {-# LANGUAGE BangPatterns, MagicHash #-}
 module Main where
 
+import Data.List (map, sum)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import System.IO (IO, print)
+import Prelude (undefined, (^))
+
 import Data.Bits (finiteBitSize)
 import GHC.Exts
 

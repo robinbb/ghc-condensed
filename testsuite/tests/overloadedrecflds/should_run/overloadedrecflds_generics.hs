@@ -9,6 +9,11 @@
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE TypeFamilies #-}
 
+import Data.Bool (Bool(True))
+import Data.Function ((.))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (print)
 import GHC.Generics
 import Data.Data
 import Data.Proxy

@@ -1,5 +1,11 @@
 module T20103 where
 
+import Data.List (head, length)
+import Data.Tuple (fst)
+import Data.Function (($), (.))
+import Data.Int (Int)
+import Prelude (Num((-)))
+
 import GHC.Stack
 
 -- foo should receive Arity=2

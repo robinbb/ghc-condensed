@@ -5,6 +5,11 @@
 
 module ShouldCompile where
 
+import Data.Bool (Bool(True))
+import Data.Eq (Eq)
+import Text.Show (Show)
+import Prelude (undefined)
+
 data T a where
         MkT :: (Eq b) => a -> b -> T a
 

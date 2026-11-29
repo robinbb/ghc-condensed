@@ -1,5 +1,14 @@
 module T15630a where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Int (Int)
+import Data.String (String)
+
 data IValue = IDefault
             | IInt Int
             | IBlob String

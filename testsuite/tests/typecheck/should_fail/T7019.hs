@@ -4,6 +4,8 @@
 
 module T7019a where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 newtype Free c a = Free { runFree :: forall r. c r => (a -> r) -> r }
 
 type C c = forall a. c (Free c a)

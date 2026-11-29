@@ -1,4 +1,6 @@
 module F where
+import Control.Monad (Monad((>>=)))
+import System.IO (IO, print)
 import System.Environment
 
 foreign export ccall f :: IO ()

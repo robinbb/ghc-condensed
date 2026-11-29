@@ -2,6 +2,13 @@
 
 module T27124a where
 
+import Data.Bool (Bool(False, True))
+import Data.Function ((.))
+import Data.Eq (Eq)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO, print)
+
 import Data.String (IsString(..))
 
 newtype Wrap a = Wrap a deriving (Eq, Show)

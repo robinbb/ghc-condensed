@@ -13,6 +13,8 @@
 
 module MassiveArray where
 
+import Data.Function (($))
+
 import Data.Array
 
 f = array (0, 499)

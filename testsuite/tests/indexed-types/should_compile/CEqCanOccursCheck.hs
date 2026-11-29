@@ -3,6 +3,9 @@
 
 module CEqCanOccursCheck where
 
+import Data.Bool (Bool(True))
+import Prelude (undefined, type (~))
+
 type family F a where
   F Bool = Bool
 type family G a b where

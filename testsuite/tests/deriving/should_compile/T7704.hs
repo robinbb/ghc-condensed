@@ -2,6 +2,8 @@
 
 module T7704 where
 
+import Data.Int (Int)
+
 import Data.Typeable
 
 data A1 = A1 deriving Typeable

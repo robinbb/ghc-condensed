@@ -2,6 +2,16 @@
 
 module VtaParse where
 
+import Data.List (concat)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Function (id, ($))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, print)
+import Prelude (Num((+)))
+
 import Data.Proxy
 
 data Foo = Foo { first :: Int, second :: Bool} deriving Show

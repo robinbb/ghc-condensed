@@ -2,6 +2,11 @@
 
 module Main where
 
+import Data.Tuple (snd)
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (error)
+
 import Data.Maybe
 import Debug.Trace
 import GHC.IsList

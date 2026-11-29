@@ -13,6 +13,9 @@
 -- strict for the indices. To test this, we do (a!1)
 -- twice, expecting to see the same value..
 --
+import Data.List (zip)
+import Control.Monad (Monad((>>)))
+import System.IO (print)
 import Data.Array
 
 main =

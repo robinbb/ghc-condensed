@@ -1,5 +1,8 @@
 module T24944a where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 data TyCon = TyCon {
         tyConNullaryTy :: TyCon,
         tyConDetails :: !TyConDetails

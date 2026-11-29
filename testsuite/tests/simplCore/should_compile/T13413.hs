@@ -1,6 +1,10 @@
 {-# LANGUAGE MagicHash #-}
 module T13413 where
 
+import Data.Bool (otherwise)
+import Control.Monad (Monad(return))
+import System.IO (IO)
+
 import GHC.Exts
 
 fillBlock2 :: (Int# -> Int# -> IO ())

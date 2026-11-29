@@ -1,6 +1,15 @@
 
  module InterpUtils where
 
+ import Data.List (concat, filter, head, length, map, unwords, (++))
+ import Data.Bool (Bool(False, True), otherwise, (||))
+ import Data.Function (const, id, (.))
+ import Data.Eq (Eq((/=), (==)))
+ import Data.Int (Int)
+ import Data.String (String)
+ import Text.Show (Show(show))
+ import Prelude (Num((*), (+), (-)), error)
+
  import GenUtils
  import DataTypes
  import Data.Array -- 1.3

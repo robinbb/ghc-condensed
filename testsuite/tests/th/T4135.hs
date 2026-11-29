@@ -1,6 +1,11 @@
 {-# LANGUAGE TypeFamilies,TemplateHaskell #-}
 module Bug where
 
+import Data.Maybe (Maybe)
+import Data.Char (Char)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+
 import Language.Haskell.TH
 import System.IO
 

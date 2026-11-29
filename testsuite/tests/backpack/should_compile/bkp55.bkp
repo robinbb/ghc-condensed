@@ -1,11 +1,14 @@
 unit p where
     signature A where
+        import Prelude
         p :: Int
 
 unit q where
     dependency signature p[A=<B>]
     signature B (module B) where
+        import Prelude
         q :: Int
     module M where
+        import Prelude
         import B
         f = p + q

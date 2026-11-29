@@ -1,5 +1,12 @@
 module Lib (g) where
 
+import Data.List (replicate, (++))
+import Data.Bool (Bool)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (seq)
+
 {-# NOINLINE consume #-}
 consume :: Int -> Int
 consume n = n `seq` 0

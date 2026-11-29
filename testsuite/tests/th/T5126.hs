@@ -1,6 +1,9 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T5126 where
 
+import Data.Int (Int)
+import Prelude (undefined)
+
 import Language.Haskell.TH
 import Language.Haskell.TH.Syntax
 

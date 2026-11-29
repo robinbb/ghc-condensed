@@ -1,6 +1,8 @@
 {-# OPTIONS_GHC -fno-warn-redundant-constraints #-}
 module T5514 where
 
+import Data.Function (const, id)
+
 class Foo a where
         foo :: a -> a
 

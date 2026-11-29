@@ -1,6 +1,9 @@
 module T11770 where
 
 
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 foo :: Int -> Int ->  Int
 foo 10 c = 0
 foo n c =

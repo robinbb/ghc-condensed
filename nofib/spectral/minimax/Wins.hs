@@ -1,5 +1,7 @@
 module Wins where
 
+import Data.Int (Int)
+
 type Win = [[Int]]
 
 wins :: [Win]

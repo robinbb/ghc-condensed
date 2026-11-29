@@ -1,6 +1,8 @@
 
 module T18863d where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind
 
 type D :: forall j -> forall i.   (i -> j) -> Type

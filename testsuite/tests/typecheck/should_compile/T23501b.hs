@@ -5,6 +5,9 @@
 -- Derived from T18986a by replacing tyvar binders with wildcards
 module T23501b where
 
+import Data.Maybe (Maybe)
+import Data.Int (Int)
+
 import Data.Kind (Type)
 
 data T where

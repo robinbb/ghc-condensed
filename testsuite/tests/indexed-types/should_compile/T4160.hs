@@ -4,6 +4,9 @@
 
 module Foo where
 
+import Data.Int (Int)
+import Prelude (error, type (~))
+
 import Data.Kind (Type)
 
 data P f g r = f r :*: g r

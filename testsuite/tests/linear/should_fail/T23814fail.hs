@@ -3,6 +3,8 @@
 
 module T23814fail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 f' :: Bool -> Int %1 -> Int
 f' b x =
   if

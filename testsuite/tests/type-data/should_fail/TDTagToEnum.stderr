@@ -1,5 +1,5 @@
 
-TDTagToEnum.hs:10:5: error: [GHC-96189]
+TDTagToEnum.hs:12:5: error: [GHC-96189]
     • Bad call to tagToEnum# at type Letter
         Result type cannot be headed by a `type data` type
     • In the expression: tagToEnum# 0#

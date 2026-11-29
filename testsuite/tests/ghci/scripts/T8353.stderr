@@ -1,105 +1,105 @@
-Defer03.hs:4:5: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
+Defer03.hs:6:5: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
     • Couldn't match expected type ‘Int’ with actual type ‘Char’
     • In the expression: 'p'
       In an equation for ‘a’: a = 'p'
 
-Defer03.hs:7:5: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+Defer03.hs:9:5: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: Int
     • In an equation for ‘f’: f = _
-    • Relevant bindings include f :: Int (bound at Defer03.hs:7:1)
+    • Relevant bindings include f :: Int (bound at Defer03.hs:9:1)
       Valid hole fits include
-        a :: Int (defined at Defer03.hs:4:1)
-        f :: Int (bound at Defer03.hs:7:1)
+        a :: Int (defined at Defer03.hs:6:1)
+        f :: Int (bound at Defer03.hs:9:1)
         maxBound :: forall a. Bounded a => a
           with maxBound @Int
-          (imported from ‘Prelude’
+          (imported from ‘Prelude’ at Defer03.hs:3:1-14
            (and originally defined in ‘GHC.Internal.Enum’))
         minBound :: forall a. Bounded a => a
           with minBound @Int
-          (imported from ‘Prelude’
+          (imported from ‘Prelude’ at Defer03.hs:3:1-14
            (and originally defined in ‘GHC.Internal.Enum’))
 
-Defer03.hs:4:5: error: [GHC-83865]
+Defer03.hs:6:5: error: [GHC-83865]
     • Couldn't match expected type ‘Int’ with actual type ‘Char’
     • In the expression: 'p'
       In an equation for ‘a’: a = 'p'
 
-Defer03.hs:7:5: error: [GHC-88464]
+Defer03.hs:9:5: error: [GHC-88464]
     • Found hole: _ :: Int
     • In an equation for ‘f’: f = _
-    • Relevant bindings include f :: Int (bound at Defer03.hs:7:1)
+    • Relevant bindings include f :: Int (bound at Defer03.hs:9:1)
       Valid hole fits include
-        a :: Int (defined at Defer03.hs:4:1)
-        f :: Int (bound at Defer03.hs:7:1)
+        a :: Int (defined at Defer03.hs:6:1)
+        f :: Int (bound at Defer03.hs:9:1)
         maxBound :: forall a. Bounded a => a
           with maxBound @Int
-          (imported from ‘Prelude’
+          (imported from ‘Prelude’ at Defer03.hs:3:1-14
            (and originally defined in ‘GHC.Internal.Enum’))
         minBound :: forall a. Bounded a => a
           with minBound @Int
-          (imported from ‘Prelude’
+          (imported from ‘Prelude’ at Defer03.hs:3:1-14
            (and originally defined in ‘GHC.Internal.Enum’))
 
-Defer03.hs:4:5: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
+Defer03.hs:6:5: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
     • Couldn't match expected type ‘Int’ with actual type ‘Char’
     • In the expression: 'p'
       In an equation for ‘a’: a = 'p'
 
-Defer03.hs:7:5: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+Defer03.hs:9:5: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: Int
     • In an equation for ‘f’: f = _
-    • Relevant bindings include f :: Int (bound at Defer03.hs:7:1)
+    • Relevant bindings include f :: Int (bound at Defer03.hs:9:1)
       Valid hole fits include
-        a :: Int (defined at Defer03.hs:4:1)
-        f :: Int (bound at Defer03.hs:7:1)
+        a :: Int (defined at Defer03.hs:6:1)
+        f :: Int (bound at Defer03.hs:9:1)
         maxBound :: forall a. Bounded a => a
           with maxBound @Int
-          (imported from ‘Prelude’
+          (imported from ‘Prelude’ at Defer03.hs:3:1-14
            (and originally defined in ‘GHC.Internal.Enum’))
         minBound :: forall a. Bounded a => a
           with minBound @Int
-          (imported from ‘Prelude’
+          (imported from ‘Prelude’ at Defer03.hs:3:1-14
            (and originally defined in ‘GHC.Internal.Enum’))
 
-Defer03.hs:4:5: error: [GHC-83865]
+Defer03.hs:6:5: error: [GHC-83865]
     • Couldn't match expected type ‘Int’ with actual type ‘Char’
     • In the expression: 'p'
       In an equation for ‘a’: a = 'p'
 
-Defer03.hs:7:5: error: [GHC-88464]
+Defer03.hs:9:5: error: [GHC-88464]
     • Found hole: _ :: Int
     • In an equation for ‘f’: f = _
-    • Relevant bindings include f :: Int (bound at Defer03.hs:7:1)
+    • Relevant bindings include f :: Int (bound at Defer03.hs:9:1)
       Valid hole fits include
-        a :: Int (defined at Defer03.hs:4:1)
-        f :: Int (bound at Defer03.hs:7:1)
+        a :: Int (defined at Defer03.hs:6:1)
+        f :: Int (bound at Defer03.hs:9:1)
         maxBound :: forall a. Bounded a => a
           with maxBound @Int
-          (imported from ‘Prelude’
+          (imported from ‘Prelude’ at Defer03.hs:3:1-14
            (and originally defined in ‘GHC.Internal.Enum’))
         minBound :: forall a. Bounded a => a
           with minBound @Int
-          (imported from ‘Prelude’
+          (imported from ‘Prelude’ at Defer03.hs:3:1-14
            (and originally defined in ‘GHC.Internal.Enum’))
 
-Defer03.hs:4:5: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
+Defer03.hs:6:5: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
     • Couldn't match expected type ‘Int’ with actual type ‘Char’
     • In the expression: 'p'
       In an equation for ‘a’: a = 'p'
 
-Defer03.hs:7:5: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+Defer03.hs:9:5: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: Int
     • In an equation for ‘f’: f = _
-    • Relevant bindings include f :: Int (bound at Defer03.hs:7:1)
+    • Relevant bindings include f :: Int (bound at Defer03.hs:9:1)
       Valid hole fits include
-        a :: Int (defined at Defer03.hs:4:1)
-        f :: Int (bound at Defer03.hs:7:1)
+        a :: Int (defined at Defer03.hs:6:1)
+        f :: Int (bound at Defer03.hs:9:1)
         maxBound :: forall a. Bounded a => a
           with maxBound @Int
-          (imported from ‘Prelude’
+          (imported from ‘Prelude’ at Defer03.hs:3:1-14
            (and originally defined in ‘GHC.Internal.Enum’))
         minBound :: forall a. Bounded a => a
           with minBound @Int
-          (imported from ‘Prelude’
+          (imported from ‘Prelude’ at Defer03.hs:3:1-14
            (and originally defined in ‘GHC.Internal.Enum’))
 

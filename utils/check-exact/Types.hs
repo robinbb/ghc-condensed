@@ -6,6 +6,16 @@
 
 module Types where
 
+import Data.List ((++))
+import Data.Maybe (Maybe)
+import Data.Function (($))
+import Data.Eq (Eq)
+import Data.Ord (Ord(compare))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Num)
+
 import GHC hiding (EpaComment)
 import GHC.Utils.Outputable hiding ( (<>) )
 import Data.Data (Data)

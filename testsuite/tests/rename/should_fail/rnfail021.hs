@@ -2,5 +2,7 @@
 
 module Foo where
 
+import Data.Eq (Eq)
+
 (Baz.f, x) = True
 

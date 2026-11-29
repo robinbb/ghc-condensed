@@ -24,6 +24,21 @@ module Data.Text.Internal.IO
     , hPutStrLn
     ) where
 
+import Data.List (filter, null, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import System.IO (IO)
+import Prelude (Num((+), (-)), error, ioError, ($!))
+
 import qualified Control.Exception as E
 import qualified Data.ByteString as B
 import Data.ByteString.Builder (hPutBuilder, charUtf8)

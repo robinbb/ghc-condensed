@@ -2,6 +2,9 @@
 
 module T5684 where
 
+import Data.Bool (Bool(False, True))
+import Prelude (undefined)
+
 class B a b | a -> b where
   op :: a -> b -> ()
 

@@ -3,6 +3,16 @@
 
 module Main where
 
+import Data.List (concat, filter, lookup, map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), not)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO, putStr, putStrLn)
+
 import GHC.Driver.Env
 import GHC.Unit.Module
 import GHC.Driver.Session

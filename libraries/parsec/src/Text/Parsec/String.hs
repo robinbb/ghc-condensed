@@ -18,6 +18,11 @@ module Text.Parsec.String
     ( Parser, GenParser, parseFromFile
     ) where
 
+import Data.Either (Either)
+import Control.Monad (Monad(return))
+import Data.String (String)
+import System.IO (FilePath, IO, readFile)
+
 import Text.Parsec.Error
 import Text.Parsec.Prim
 

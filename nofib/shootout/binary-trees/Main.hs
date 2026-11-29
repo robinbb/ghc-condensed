@@ -7,6 +7,15 @@
 -- Contributed by Don Stewart
 -- Parallelized by Louis Wasserman
 
+import Data.List (map, (++))
+import Data.Bool (Bool(True), not, otherwise)
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Data.Ord (Ord(max, (<=)))
+import Data.Int (Int)
+import Text.Read (read)
+import Text.Show (Show(show))
+import Prelude (Num((*), (+), (-)))
 import System.Environment
 import Control.Monad
 import System.Mem

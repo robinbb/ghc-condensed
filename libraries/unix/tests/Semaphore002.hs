@@ -1,5 +1,10 @@
 module Main (main) where
 
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import System.IO (IO)
+import Prelude (Num((*)))
+
 import Control.Concurrent
 import System.Posix
 

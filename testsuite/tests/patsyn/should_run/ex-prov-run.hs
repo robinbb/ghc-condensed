@@ -3,6 +3,11 @@
 {-# LANGUAGE PatternSynonyms, GADTs #-}
 module Main where
 
+import Data.Bool (Bool(False, True), (&&))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import System.IO (print)
+
 data T a where
         MkT :: (Eq b) => a -> b -> T a
 

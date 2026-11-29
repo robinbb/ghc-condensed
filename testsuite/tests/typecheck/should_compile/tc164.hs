@@ -2,6 +2,8 @@
 
 module ShouldCompile where
 
+import Prelude (Integer)
+
 data UniqueSupply = US Integer
 
 newUnique :: (?uniqueSupply :: UniqueSupply) => Integer

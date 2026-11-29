@@ -1,5 +1,7 @@
 module Proposal229b ((~), (@)) where
 
+import Data.Bool (Bool(False, True))
+
 (~) :: a -> b -> (a, b)
 x ~ y = (x, y)
 

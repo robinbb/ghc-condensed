@@ -1,5 +1,8 @@
 module ShouldSucceed where
 
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 -- !!! another simple test of class and instance code.
 
 class A a where

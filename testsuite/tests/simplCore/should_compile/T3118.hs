@@ -22,6 +22,9 @@
 
 module T3118 where
 
+import Data.Bool (Bool(True))
+import Data.Int (Int)
+
 data Colour = Red | Green | Blue
 
 

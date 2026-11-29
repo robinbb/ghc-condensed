@@ -2,6 +2,8 @@
 
 module PMC003 where
 
+import Data.Bool (Bool(False, True))
+
 f :: Bool -> Bool -> ()
 f _    False = ()
 f True False = ()

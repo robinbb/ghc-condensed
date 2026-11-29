@@ -1,6 +1,10 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 module Main where
 
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Integral(quot), Num((+)))
+
 {-# NOINLINE test_reg #-}
 test_reg :: Int -> IO ()
 test_reg x = c_foo 0 0 x (x + x `quot` 10) 0 0 0 0

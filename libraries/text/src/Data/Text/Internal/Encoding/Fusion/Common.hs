@@ -29,6 +29,13 @@ module Data.Text.Internal.Encoding.Fusion.Common
     , restreamUtf32BE
     ) where
 
+import Data.Bool (otherwise)
+import Data.Char (Char)
+import Data.Function (($))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Prelude (Num((*), (+), (-)), fromIntegral)
+
 import Data.Bits ((.&.), shiftR)
 import Data.Text.Internal.Fusion (Step(..), Stream(..))
 import Data.Text.Internal.Fusion.Types (RS(..))

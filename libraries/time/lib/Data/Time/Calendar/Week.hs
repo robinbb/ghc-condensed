@@ -2,6 +2,17 @@
 
 module Data.Time.Calendar.Week where
 
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Data.Enum (Enum(enumFromThenTo, enumFromTo, fromEnum, pred, succ,
+                    toEnum))
+import Data.Int (Int)
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Integral(mod, toInteger),
+                Num(fromInteger, negate, (*), (+), (-)))
+
 import Control.DeepSeq
 import Data.Data
 import Data.Fixed

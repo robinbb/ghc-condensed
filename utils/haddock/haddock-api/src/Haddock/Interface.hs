@@ -36,6 +36,19 @@ module Haddock.Interface (
 ) where
 
 
+import Data.List (concatMap, drop, elem, filter, length, map, notElem, null,
+                  reverse, (++))
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (const, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integral(div), Num((*)), error)
+
 import Control.Monad
 import Data.List (isPrefixOf)
 import qualified Data.List as List

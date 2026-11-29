@@ -22,6 +22,17 @@
 
 module Main (main) where
 
+import Data.List (concat, dropWhile, filter, length, map, maximum,
+                  replicate, sum, take, zipWith3, (++))
+import Data.Bool (Bool(False), not)
+import Data.Function (id, ($), (.))
+import Data.Ord (Ord(compare, (<=), (>)), Ordering(EQ, GT, LT))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Double, Fractional((/)), IOError, Integer, Num((-)), error,
+                fromIntegral)
+
 import Control.Exception
 import Control.Monad
 import Data.List (intersperse, transpose, tails, isSuffixOf, sort, sortBy)

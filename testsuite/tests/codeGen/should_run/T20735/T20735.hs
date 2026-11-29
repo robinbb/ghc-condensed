@@ -2,6 +2,8 @@
 
 module Main (main) where
 
+import Control.Monad (Monad((>>), (>>=)))
+
 import Data.Int
 import System.IO
 

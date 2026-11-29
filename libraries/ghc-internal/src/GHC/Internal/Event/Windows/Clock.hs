@@ -1,5 +1,4 @@
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 module GHC.Internal.Event.Windows.Clock (
     Clock,
     Seconds,

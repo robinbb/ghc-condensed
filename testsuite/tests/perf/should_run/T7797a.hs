@@ -1,5 +1,10 @@
 module T7797a where
 
+import Data.Bool (otherwise)
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Prelude (Num((+)), error)
+
 class Size t where
   size :: t -> t -> Int
   burg :: t -> t

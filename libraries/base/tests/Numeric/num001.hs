@@ -1,5 +1,8 @@
 module Main(main) where
 
+import System.IO (print)
+import Prelude (Double)
+
 import Numeric
 import Data.Ratio
 

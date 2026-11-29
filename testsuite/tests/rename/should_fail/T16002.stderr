@@ -1,4 +1,4 @@
-T16002.hs:8:3: error: [GHC-88221]
+T16002.hs:10:3: error: [GHC-88221]
     • Mismatched type name in type family instance.
         Expected: B
           Actual: A

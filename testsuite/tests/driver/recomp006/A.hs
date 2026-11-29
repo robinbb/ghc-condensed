@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeOperators #-}
 module A where
 
+import Data.Int (Int)
+
 import B ((:-))
 
 -- assumes :- is right-associative

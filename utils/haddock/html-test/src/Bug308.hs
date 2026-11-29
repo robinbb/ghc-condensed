@@ -5,6 +5,8 @@
 -- expected.
 module Bug308 where
 
+import Prelude
+
 -- | start#startAnchor# followed by middle#middleAnchor# and end#endAnchor#
 f :: ()
 f = ()

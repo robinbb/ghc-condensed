@@ -11,6 +11,8 @@ module Test.Haddock.Xhtml
   , stripVersions
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 {-
 This module used to actually parse the HTML (using the `xml` parsing library)
 which made it was possible to do more proper normalization of things like ids or

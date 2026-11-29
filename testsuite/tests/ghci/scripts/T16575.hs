@@ -1,5 +1,9 @@
 module Ghost where
 
+import Data.Bool (Bool(False, True))
+import Data.Eq (Eq((==)))
+import Text.Show (Show)
+
 data X = A | B
     deriving (Show)
 

@@ -1,6 +1,8 @@
 {-# LANGUAGE GADTs #-}
 module T14719 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data Foo1 where
   MkFoo1 :: Bool
 

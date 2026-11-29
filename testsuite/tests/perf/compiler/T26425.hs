@@ -2,6 +2,9 @@
 
 module Reproducer (strToInt) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Int (Int)
+
 import qualified Data.Text as T
 
 {- This program results in a nested chain of join points and cases which tests

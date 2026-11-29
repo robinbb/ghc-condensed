@@ -1,4 +1,4 @@
-mod54.hs:3:22: error: [GHC-39999]
+mod54.hs:4:22: error: [GHC-39999]
     • No instance for ‘Eq T’
         arising from the 'deriving' clause of a data type declaration
       Possible fix:

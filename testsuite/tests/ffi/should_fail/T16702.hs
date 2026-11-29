@@ -4,6 +4,8 @@
 
 module T16702 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Foreign.C.Types
 import Foreign.Ptr
 import Data.Kind (Type)

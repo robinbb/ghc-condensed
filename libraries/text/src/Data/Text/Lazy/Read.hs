@@ -21,6 +21,19 @@ module Data.Text.Lazy.Read
     , double
     ) where
 
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool, otherwise, (||))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=)))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Double, Fractional(fromRational, (/)), Integer, Integral,
+                Num(abs, fromInteger, negate, (*), (+), (-)), fromIntegral,
+                ($!), (^^), (^))
+
 import Control.Monad (liftM)
 import Data.Char (ord)
 import Data.Int (Int8, Int16, Int32, Int64)

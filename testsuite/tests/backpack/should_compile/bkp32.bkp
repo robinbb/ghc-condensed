@@ -2,11 +2,13 @@
 {-# LANGUAGE RoleAnnotations #-}
 unit prelude-sig where
     signature Prel where
+        import Prelude
         data List a = Nil | Cons a (List a)
 
 unit arrays-sig where
     dependency prelude-sig[Prel=<Prel>]
     signature Array where
+        import Prelude
         import Data.Kind (Type)
         import Prel
         data Arr (i :: Type) (e :: Type)
@@ -15,13 +17,16 @@ unit arrays-sig where
 unit structures where
     dependency arrays-sig[Prel=<Prel>, Array=<Array>]
     module Set where
+        import Prelude
         import Prel
         data S a = S (List a)
     module Graph where
+        import Prelude
         import Prel
         import Array
         data G = G (Arr Int [Int])
     module Tree where
+        import Prelude
         import Prel
         import Graph
         data T = T G
@@ -29,6 +34,7 @@ unit structures where
 unit arrays-a where
     dependency prelude-sig[Prel=<Prel>]
     module Array where
+        import Prelude
         import Data.Kind (Type)
         import qualified Prel as P
         type role Arr representational representational
@@ -39,6 +45,7 @@ unit arrays-a where
 unit arrays-b where
     dependency prelude-sig[Prel=<Prel>]
     module Array where
+        import Prelude
         import Prel
         data Arr i e = ANil | ACons i e (Arr i e)
         -- NB: If you uncomment this, GHC decides to order the
@@ -60,6 +67,7 @@ unit multiinst where
     dependency structures[Prel=<Prel>,Array=arrays-a[Prel=<Prel>]:Array] (Graph as GA)
     dependency structures[Prel=<Prel>,Array=arrays-b[Prel=<Prel>]:Array] (Graph as GB)
     module Client where
+        import Prelude
         import qualified GA
         import qualified GB
         x = GA.G
@@ -73,6 +81,7 @@ unit applic-left where
     dependency arrays-a[Prel=<Prel>]
     dependency structures[Prel=<Prel>,Array=arrays-a[Prel=<Prel>]:Array] (Graph)
     module Left where
+        import Prelude
         import Graph
         x :: G
         x = undefined
@@ -81,6 +90,7 @@ unit applic-right where
     dependency arrays-a[Prel=<Prel>]
     dependency structures[Prel=<Prel>,Array=arrays-a[Prel=<Prel>]:Array] (Graph)
     module Right where
+        import Prelude
         import Graph
         f :: G -> G
         f = id
@@ -89,6 +99,7 @@ unit applic-bot where
     dependency applic-left[Prel=<Prel>]
     dependency applic-right[Prel=<Prel>]
     module Bot where
+        import Prelude
         import Left
         import Right
         g = f x

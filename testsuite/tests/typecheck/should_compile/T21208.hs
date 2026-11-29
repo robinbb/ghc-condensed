@@ -2,6 +2,8 @@
 
 module T21208 where
 
+import Prelude (undefined)
+
 type family F a
 
 inject :: a -> F a

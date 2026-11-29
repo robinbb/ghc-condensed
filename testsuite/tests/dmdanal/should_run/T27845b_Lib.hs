@@ -1,5 +1,9 @@
 module T27845b_Lib where
 
+import Data.List (replicate, (++))
+import Data.Int (Int)
+import Prelude (Num((+)), seq)
+
 outer :: a -> Int -> [a]
 outer a n =
   let {-# INLINABLE [2] g #-}

@@ -4,6 +4,10 @@
 
 module T26396 where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False))
+import Data.Eq (Eq((==)))
+
 import Data.Kind
 import Data.Type.Equality
 import GHC.TypeNats

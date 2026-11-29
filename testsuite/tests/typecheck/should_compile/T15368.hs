@@ -2,6 +2,8 @@
 
 module T15368 where
 
+import Prelude (undefined)
+
 import Data.Kind (Type)
 
 transitive :: (a, b) -> (b, c) -> (a, c)

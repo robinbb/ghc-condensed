@@ -2,6 +2,8 @@
 
 module T19709a where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Exts
 
 $( let levid :: forall (r :: RuntimeRep) (a :: TYPE r). a -> a

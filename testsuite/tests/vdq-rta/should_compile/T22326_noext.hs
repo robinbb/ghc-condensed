@@ -2,6 +2,8 @@
 
 module T22326_noext where
 
+import Data.String (String)
+
 import T22326_noext_def
 
 -- The calls to id_vdq are accepted, even though RequiredTypeArguments are

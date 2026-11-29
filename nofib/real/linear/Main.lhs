@@ -69,6 +69,14 @@
   conv2 : sqrt(r,r) < 0.0000004
 
 \begin{code}
+import Data.List (concat, map, take, (++))
+import Data.Char (Char)
+import Data.Function (($))
+import Data.Ord (Ord((<)))
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (print)
+import Prelude (Floating(sqrt), error)
 import Matrix  -- matrix implementation
 import Input   -- read gcomp data files
 import Misc    -- for timing function and takeuntil

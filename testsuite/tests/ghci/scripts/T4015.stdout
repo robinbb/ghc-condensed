@@ -10,22 +10,22 @@ data R
   | S {x :: Char}
   | T {y :: Int, z :: Float}
   | W
-  	-- Defined at T4015.hs:3:1
+  	-- Defined at T4015.hs:7:1
 type R :: Type
 data R = ... | S {...} | ...
-  	-- Defined at T4015.hs:4:10
+  	-- Defined at T4015.hs:8:10
 type R :: Type
 data R = ... | T {...} | ...
-  	-- Defined at T4015.hs:5:10
+  	-- Defined at T4015.hs:9:10
 type R :: Type
 data R = ... | W
-  	-- Defined at T4015.hs:6:10
+  	-- Defined at T4015.hs:10:10
 type R :: Type
 data R = R {x :: Char, ...} | S {x :: Char} | ...
-  	-- Defined at T4015.hs:3:14
+  	-- Defined at T4015.hs:7:14
 type R :: Type
 data R = R {..., y :: Int, ...} | ... | T {y :: Int, ...} | ...
-  	-- Defined at T4015.hs:3:25
+  	-- Defined at T4015.hs:7:25
 type R :: Type
 data R = R {..., z :: Float} | ... | T {..., z :: Float} | ...
-  	-- Defined at T4015.hs:3:35
+  	-- Defined at T4015.hs:7:35

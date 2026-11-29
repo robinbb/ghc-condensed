@@ -16,6 +16,13 @@
 {-# LANGUAGE BangPatterns, MagicHash #-}
 {-# OPTIONS_GHC -fexcess-precision #-}
 
+import Data.List (foldr, head, replicate)
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Ord (Ord((<), (<=)))
+import System.IO (IO, readIO)
+import Prelude (Double, Floating(sqrt), Fractional((/)), Num((*), (+), (-)),
+                ($!))
 import System.Environment
 import Foreign.Marshal.Array
 import Foreign

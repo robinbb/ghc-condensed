@@ -1,3 +1,6 @@
+import Data.List (last)
+import Data.Eq (Eq((==)))
+import System.IO (IO, getContents)
 import Data.List (group)
 import System.Exit (exitFailure, exitSuccess)
 

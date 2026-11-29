@@ -2,6 +2,12 @@
 
 module StaticPointers02 where
 
+import Data.Char (Char)
+import Data.Function (const, id, (.))
+import Control.Monad (Monad(return, (>>)))
+import Data.Int (Int)
+import System.IO (IO, getLine)
+
 import GHC.StaticPtr
 import Data.Typeable
 

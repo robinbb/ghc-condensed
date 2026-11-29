@@ -1,10 +1,10 @@
-T7903.hs:7:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
+T7903.hs:10:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
     • No explicit implementation for
-        either ‘==’ or ‘/=’
+        either ‘GHC.Internal.Classes.==’ or ‘GHC.Internal.Classes./=’
     • In the instance declaration for ‘Eq (a -> b)’
 
-T7903.hs:8:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
+T7903.hs:11:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
     • No explicit implementation for
-        either ‘compare’ or ‘<=’
+        either ‘GHC.Internal.Classes.compare’ or ‘GHC.Internal.Classes.<=’
     • In the instance declaration for ‘Ord (a -> b)’
 

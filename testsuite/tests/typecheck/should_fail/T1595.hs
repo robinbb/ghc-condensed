@@ -5,6 +5,8 @@
 
 module T1595 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 foo1, bar1 :: DoesNotExist
 foo1 = undefined
 bar1 = undefined

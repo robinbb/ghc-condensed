@@ -2,6 +2,9 @@
 
 module T26451 where
 
+import Data.Bool (Bool(True))
+import Data.Char (Char)
+
 type family F a
 type instance F Bool = [Char]
 

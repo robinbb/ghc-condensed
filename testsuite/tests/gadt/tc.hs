@@ -14,6 +14,15 @@
 
 module Main where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), otherwise)
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import System.IO (putStrLn)
+import Prelude (error)
+
 -- Untyped world --------------------------------------------
 data UTerm = UVar String
            | ULam String UType UTerm

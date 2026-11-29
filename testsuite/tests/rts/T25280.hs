@@ -1,5 +1,14 @@
 module Main where
 
+import Data.List ((++))
+import Data.Bool (Bool(True), otherwise)
+import Data.Function (($))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO, putStrLn)
+import Prelude (Num((+)))
+
 import Control.Concurrent
 import qualified System.Posix.Process as SPP
 import System.Directory

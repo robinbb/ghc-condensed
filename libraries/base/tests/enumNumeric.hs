@@ -1,3 +1,7 @@
+import Data.List (map)
+import Data.Function (($))
+import System.IO (IO, print)
+import Prelude (Double, Fractional((/)))
 main :: IO ()
 main = do
     print $ map (/2) ([5..6] :: [Double])

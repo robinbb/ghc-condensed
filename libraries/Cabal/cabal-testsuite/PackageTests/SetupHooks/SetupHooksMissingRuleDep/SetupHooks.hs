@@ -3,6 +3,8 @@
 
 module SetupHooks where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Distribution.Simple.LocalBuildInfo (interpretSymbolicPathLBI)
 import Distribution.Simple.SetupHooks
 import Distribution.Utils.Path (sameDirectory, makeRelativePathEx)

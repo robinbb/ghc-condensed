@@ -2,6 +2,9 @@
 
 module T16980 where
 
+import Data.Function (($), (.))
+import Control.Monad (Monad(return), (=<<))
+
 import Language.Haskell.TH
 import Language.Haskell.TH.Ppr
 

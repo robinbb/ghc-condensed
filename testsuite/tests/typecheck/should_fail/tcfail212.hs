@@ -1,6 +1,8 @@
 {-# LANGUAGE ConstraintKinds, MagicHash #-}
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Exts
 
 -- If we turn on ConstraintKinds the typing rule for

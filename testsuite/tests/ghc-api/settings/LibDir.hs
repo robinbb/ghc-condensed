@@ -1,5 +1,19 @@
 module Main where
 
+import Data.List (dropWhile, filter, map, reverse, (++))
+import Data.Maybe (Maybe(Just))
+import Data.Tuple (fst)
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad((>>)), mapM_)
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, print, putStrLn, writeFile)
+
 import Control.Monad (when)
 import Control.Monad.IO.Class (liftIO)
 import Data.List (intercalate)

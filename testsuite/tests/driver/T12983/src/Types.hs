@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Types where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Hospital
 import Language.Haskell.TH
 

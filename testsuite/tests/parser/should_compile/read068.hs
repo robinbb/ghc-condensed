@@ -18,7 +18,6 @@
 --
 --xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
-{-# LANGUAGE NoImplicitPrelude #-}
 
 import Prelude
 

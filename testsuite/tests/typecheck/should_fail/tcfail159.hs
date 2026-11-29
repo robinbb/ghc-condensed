@@ -2,6 +2,8 @@
 
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 h :: Int -> (# Int, Int #)
 h x = (# x,x #)
 

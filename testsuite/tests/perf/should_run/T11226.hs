@@ -1,5 +1,12 @@
 module Main where
 
+import Data.List (map, sum)
+import Data.Function (($))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (Integral(divMod), Num((+), (-)), (^))
+
 main :: IO ()
 main = print $ sum $ map bitcount [0, 4 .. 2 ^ (24 :: Int) - 1]
 

@@ -2,6 +2,8 @@
 
 module T10570 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Proxy
 
 class ConsByIdx2 x a m cls | x -> m where

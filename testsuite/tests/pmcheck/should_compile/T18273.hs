@@ -5,6 +5,8 @@
 
 module Bug where
 
+import Data.Bool (Bool(False, True))
+
 import Data.Kind
 import Data.Void
 

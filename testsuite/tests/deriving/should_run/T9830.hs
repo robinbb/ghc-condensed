@@ -1,6 +1,11 @@
 {-# LANGUAGE StandaloneDeriving #-}
 module Main where
 
+import Data.List ((++))
+import Data.Function (($))
+import Text.Show (Show(showsPrec))
+import System.IO (IO, putStrLn)
+
 import T9830a
 
 deriving instance (Show a, Show b) => Show (ADT a b)

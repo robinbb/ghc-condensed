@@ -3,6 +3,8 @@
 
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import T2902_B_PairingSum
 
 f :: Int -> PSum Int Int

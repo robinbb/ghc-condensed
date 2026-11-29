@@ -5,6 +5,8 @@
 
 module Pixmap where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Char
 import System.IO hiding (try)
 import Text.ParserCombinators.Parsec

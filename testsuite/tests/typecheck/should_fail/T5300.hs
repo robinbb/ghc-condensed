@@ -2,6 +2,10 @@
 {-# LANGUAGE FunctionalDependencies #-}
 module T5300 where
 
+import Data.Function ((.))
+import Control.Monad (Monad(return, (>>=)))
+import Prelude (undefined)
+
 import Control.Monad.Trans.State (StateT)
 
 class C1 a b c | a -> b

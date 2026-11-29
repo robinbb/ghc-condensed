@@ -2,6 +2,10 @@
 
 module ShouldFail where
 
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+
 import Control.Concurrent
 
 -- Attempt to put a polymorphic value in an MVar

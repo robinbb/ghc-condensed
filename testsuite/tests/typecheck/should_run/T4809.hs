@@ -1,6 +1,9 @@
 {- # LANGUAGE MonoLocalBinds # -}
 module Main where
 
+import Data.Maybe (Maybe(Nothing))
+import System.IO (IO, print)
+
 import T4809_IdentityT (IdentityT(..), XML, runIdentityT)
 import T4809_XMLGenerator (XMLGenT(..), XMLGen(genElement), Child, EmbedAsChild(..), unXMLGenT)
 import System.IO (BufferMode(..), hSetBuffering, stdout)

@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T18308 where
 
+import Data.Int (Int)
+
 import Data.Kind (Type)
 import Data.Proxy (Proxy)
 

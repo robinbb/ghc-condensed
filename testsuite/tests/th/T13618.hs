@@ -2,6 +2,14 @@
 {-# LANGUAGE TypeFamilies #-}
 module Main where
 
+import Data.List (all)
+import Data.Maybe (Maybe)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import System.IO (IO, print)
+import Prelude (error)
+
 import Language.Haskell.TH
 import Language.Haskell.TH.Syntax (lift)
 

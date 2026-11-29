@@ -5,6 +5,14 @@ module T15005 (
     rawAlgorithmWithSize
     ) where
 
+import Data.Bool (otherwise, (||))
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, min, (<), (<=), (>=)), Ordering)
+import Data.Enum (Enum(pred, succ))
+import Data.Int (Int)
+import Prelude (Integral(div, mod), Num((*), (+), (-)), error, (^))
+
 -- Control
 
 import Control.Applicative

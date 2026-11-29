@@ -38,7 +38,6 @@ Flag bootstrap
 Library
     default-language: Haskell2010
     other-extensions: DeriveGeneric
-    default-extensions: NoImplicitPrelude
 
     exposed-modules:
             GHC.ForeignSrcLang.Type

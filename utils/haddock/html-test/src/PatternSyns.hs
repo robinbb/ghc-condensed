@@ -4,6 +4,8 @@
 -- | Testing some pattern synonyms
 module PatternSyns where
 
+import Prelude
+
 import Data.Kind (Type)
 
 -- | FooType doc

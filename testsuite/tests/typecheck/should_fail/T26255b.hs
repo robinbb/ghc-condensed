@@ -3,6 +3,12 @@
 
 module T26255b where
 
+import Data.List (head)
+import Data.Function (($))
+import Data.String (String)
+import System.IO (IO, putStrLn)
+import Prelude (type (~))
+
 import Data.Proxy
 import GHC.TypeLits
 

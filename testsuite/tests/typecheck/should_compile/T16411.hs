@@ -3,6 +3,9 @@
 {-# OPTIONS_GHC -Wpartial-fields #-}
 module T16411 where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 import Data.Type.Equality
 
 data T1 z where

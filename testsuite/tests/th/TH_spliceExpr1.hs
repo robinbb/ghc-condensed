@@ -3,6 +3,10 @@
 module TH_spliceExpr1
 where
 
+import Data.Function (($))
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 import Language.Haskell.TH
 
 foo :: Int

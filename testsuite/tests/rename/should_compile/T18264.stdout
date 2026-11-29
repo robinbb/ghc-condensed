@@ -1,3 +1,4 @@
+import Data.Bool ( (||) )
 import Data.Char ( isDigit, isLetter )
 import Data.List ( sortOn )
 import Data.Maybe ( isJust, fromJust )

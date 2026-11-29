@@ -3,6 +3,9 @@
 {-# LANGUAGE TypeOperators #-}
 module Bug where
 
+import Data.Either (Either)
+import Prelude (Num((+)))
+
 import Data.Type.Equality
 
 data S (a :: Either x y)

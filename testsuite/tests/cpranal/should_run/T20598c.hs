@@ -1,3 +1,5 @@
+import Data.Function (($))
+import System.IO (IO, print)
 import T20598a
 import T20598b
 

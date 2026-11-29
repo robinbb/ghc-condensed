@@ -2,6 +2,11 @@
 
 module PolyKinds12 where
 
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False, True))
+import Data.Char (Char)
+import Data.Int (Int)
+
 type family If1 (b::Bool) (t::k) (f::k) :: k
 type instance If1 True t f = t
 type instance If1 False t f = f

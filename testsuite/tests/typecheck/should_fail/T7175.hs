@@ -2,6 +2,8 @@
 
 module T7175 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 type family F a
 
 data G1 a where

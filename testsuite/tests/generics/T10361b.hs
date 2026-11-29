@@ -7,6 +7,10 @@
 
 module T10361b where
 
+import Data.Function (id, ($))
+import Data.Int (Int)
+import Prelude (Float, type (~))
+
 import GHC.Generics
 
 ---------------------------------------------------------------------

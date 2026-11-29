@@ -1,4 +1,5 @@
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 foreign import javascript "(($1) => { return $1; })"
   bool_id :: Bool -> Bool
 

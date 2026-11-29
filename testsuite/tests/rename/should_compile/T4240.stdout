@@ -1,1 +1,2 @@
+import Data.Int ( Int )
 import T4240B ( m )

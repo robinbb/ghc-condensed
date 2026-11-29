@@ -5,6 +5,8 @@
 -- | Make sure FFI must be IO type
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Foreign.C
 
 foreign import ccall "SafeLang08_A" c_sin :: CDouble -> CDouble

@@ -2,6 +2,7 @@
 -- leads to a suitable error
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import OverloadedRecFldsFail04_A as I
 
 -- Qualified overloaded fields are not allowed here

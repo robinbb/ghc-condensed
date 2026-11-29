@@ -14,6 +14,8 @@ module T12545a
   , ElemsOf
   ) where
 
+import Prelude (type (~))
+
 import Data.Kind (Type)
 import Data.Proxy (Proxy(..))
 

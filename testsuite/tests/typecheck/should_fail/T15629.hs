@@ -2,6 +2,9 @@
 {-# LANGUAGE TypeOperators #-}
 module Bug (f) where
 
+import Data.Int (Int)
+import Data.String (String)
+
 import Data.Kind
 import Data.Proxy
 

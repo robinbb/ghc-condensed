@@ -1,3 +1,7 @@
+import Data.List (lookup)
+import Data.Bool (Bool(False, True))
+import Data.Functor ((<$>))
+import System.IO (print)
 import System.Environment.Blank
 
 main = do

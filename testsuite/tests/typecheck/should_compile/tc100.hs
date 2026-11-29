@@ -2,6 +2,8 @@
 -- !!! a blackhole (as reported by P. Callaghan.)
 module ShouldCompile where
 
+import Data.Maybe (Maybe)
+
 type C a = D a -> a
 newtype D a = DD (D_ a)
 type D_ a = C (Maybe a)

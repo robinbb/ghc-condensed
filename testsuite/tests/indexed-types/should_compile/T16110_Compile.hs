@@ -2,6 +2,9 @@
 {-# LANGUAGE TypeFamilies #-}
 module T16110_Compile where
 
+import Data.Either (Either)
+import Data.Int (Int)
+
 import Data.Kind (Type)
 
 class C (a :: Type) where

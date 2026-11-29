@@ -2,6 +2,12 @@
 -- and `filter`.
 module ElemFusionUnknownList where
 
+import Data.List (concatMap, elem, filter, map, notElem)
+import Data.Bool (Bool)
+import Data.Function ((.))
+import Data.Int (Int)
+import Prelude (Num((+)), odd)
+
 fusionElemMap :: Int -> [Int] -> Bool
 fusionElemMap x = elem x . map (+1)
 

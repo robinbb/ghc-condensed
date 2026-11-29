@@ -2,6 +2,8 @@
 
 module T12127a where
 
+import Data.Int (Int)
+
 class C a where
   data T a
 

@@ -3,6 +3,12 @@ module T23002
     bfEnc,
     bfDec) where
 
+import Data.List (length, zip, zipWith, (!!))
+import Data.Function (($))
+import Data.Ord (Ord((<)))
+import Data.Enum (Enum(fromEnum))
+import Prelude (Integral(mod), Num((*), (+), (-)), fromIntegral)
+
 import Data.Array
 import Data.Bits
 import Data.Word

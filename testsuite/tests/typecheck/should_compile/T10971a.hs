@@ -2,6 +2,8 @@
 {-# LANGUAGE ExtendedDefaultRules #-}
 module T10971a where
 
+import Data.List (length)
+
 import Data.Traversable (fmapDefault)
 
 f = \x -> length x

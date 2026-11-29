@@ -4,6 +4,13 @@
 -- least in this case we expect to be the case.
 -- However this test isn't quite robust, should it fail in
 -- the future we might want to redo it or mark it fragile.
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Data.Ord (Ord((<)))
+import System.IO (IO, print)
+import Prelude (Num((+)))
 import Data.Time.Clock
 
 import Data.Int

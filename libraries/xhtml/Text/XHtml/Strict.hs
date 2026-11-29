@@ -20,6 +20,9 @@ module Text.XHtml.Strict (
      module Text.XHtml.Extras
   ) where
 
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+
 import qualified Data.Text.Lazy as LText
 
 import Text.XHtml.Internals

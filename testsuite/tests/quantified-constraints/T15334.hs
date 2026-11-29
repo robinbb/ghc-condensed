@@ -2,6 +2,8 @@
 
 module T15334 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 class C m a
 class D m a
 

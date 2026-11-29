@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Bifunctor
 import Foreign.Ptr
 import qualified Data.ByteString as BS

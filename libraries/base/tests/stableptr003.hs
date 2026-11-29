@@ -1,5 +1,11 @@
 module Main where
 
+import Data.List (map, zip)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import System.IO (print)
+import Prelude (Integer)
+
 import Control.Monad
 import System.Mem.StableName
 import Control.Exception

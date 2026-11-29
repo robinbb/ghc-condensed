@@ -1,8 +1,10 @@
 unit p where
     signature A where
+        import Prelude
         data T
         x :: Bool
     signature B where
+        import Prelude
         import A
         y :: T
 unit q where

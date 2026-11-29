@@ -4,6 +4,10 @@
 module T24582(woo) where
 
 
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (error)
+
 foo :: String -> Int -> a
 {-# NOINLINE foo #-}
 foo s _ = error s

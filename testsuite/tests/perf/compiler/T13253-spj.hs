@@ -2,6 +2,12 @@
 
 module T13253 where
 
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Data.Ord (Ord((<), (>)))
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 f :: Int -> Bool -> Bool
 {-# INLINE f #-}
 f y x = case x of { True -> y>0 ; False -> y<0 }

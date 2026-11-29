@@ -27,6 +27,10 @@ module Data.Text.Internal.Validate
   , isValidUtf8ByteArrayPinned
   ) where
 
+import Data.Bool (Bool, otherwise)
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+
 import Data.Array.Byte (ByteArray(ByteArray))
 import Data.ByteString (ByteString)
 import GHC.Exts (isTrue#,isByteArrayPinned#)

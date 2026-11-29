@@ -2,6 +2,8 @@
 {-# LANGUAGE Safe #-}
 module UnsafeInfered08 where
 
+import Data.Int (Int)
+
 import safe UnsafeInfered08_A
 
 f :: Int

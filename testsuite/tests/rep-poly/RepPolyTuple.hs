@@ -3,6 +3,8 @@
 
 module RepPolyTuple where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Exts
 
 foo :: forall (r :: RuntimeRep) (a :: TYPE r). () -> (# a, a, a #)

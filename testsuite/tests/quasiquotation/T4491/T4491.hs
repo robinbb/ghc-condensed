@@ -2,6 +2,12 @@
 
 module Main where
 
+import Data.Maybe (Maybe(Nothing))
+import Data.Function (const)
+import Data.Int (Int)
+import Data.Ratio (Rational)
+import System.IO (IO, print)
+
 import Language.Haskell.TH.Quote
 
 import qualified A as B

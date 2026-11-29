@@ -8,6 +8,8 @@
 
 
 module BarakiMeet where
+import Data.List (foldr, map)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
 import BaseDefs
 import MyUtils
 import Utils

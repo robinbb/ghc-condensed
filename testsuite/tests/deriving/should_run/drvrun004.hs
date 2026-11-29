@@ -1,5 +1,10 @@
 module Main where
 
+import Data.Int (Int)
+import Text.Read (Read, read)
+import Text.Show (Show(show))
+import System.IO (print)
+
 data Hash = Hash{ (#) :: Int }
  deriving (Show, Read)
 

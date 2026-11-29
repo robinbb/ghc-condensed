@@ -1,4 +1,4 @@
-tcfail008.hs:4:7: error: [GHC-39999]
+tcfail008.hs:6:7: error: [GHC-39999]
     • No instance for ‘Num [Int]’ arising from the literal ‘2’
     • In the second argument of ‘(:)’, namely ‘2’
       In the expression: 1 : 2

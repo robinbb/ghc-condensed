@@ -2,6 +2,11 @@
 -- not on the numeric thread id, which may wrap around (#16761).
 module Main (main) where
 
+import Control.Monad (Monad((>>=)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare), Ordering(EQ))
+import System.IO (IO, print)
+
 import Control.Concurrent
 import System.Mem (performGC)
 

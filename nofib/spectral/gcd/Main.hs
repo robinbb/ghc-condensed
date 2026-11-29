@@ -14,6 +14,16 @@ Sergey Mechveliani
 mechvel@botik.ru
 -}
 
+import Data.List (map)
+import Data.Bool ((&&))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Text.Read (read)
+import Text.Show (shows)
+import System.IO (putStr)
+import Prelude (Integer, Integral(quotRem), Num(abs, (*), (+), (-)),
+                fromIntegral, gcd)
 import System.Environment
 
 --------------------------------------------------------------------

@@ -1,5 +1,10 @@
 module Main where
 
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (IO)
+
 import GHC.Stack.Annotation.Experimental
 import Control.Exception
 import Control.Exception.Backtrace

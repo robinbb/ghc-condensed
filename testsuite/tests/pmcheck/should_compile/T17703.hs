@@ -4,6 +4,9 @@
 
 module Lib where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 data S a where
   S1 :: S Int
   S2 :: S Bool

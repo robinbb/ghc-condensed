@@ -1,5 +1,11 @@
 module Main where
 
+import Data.List (map, unlines, (++))
+import Data.Maybe (Maybe(Just))
+import Data.Function (($), (.))
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+
 import GHC
 import GHC.Driver.Session
 import GHC.Driver.Monad

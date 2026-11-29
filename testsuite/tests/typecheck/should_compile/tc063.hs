@@ -1,5 +1,7 @@
 module ShouldSucceed where
 
+import Data.Bool (Bool(False, True))
+
 data X a = Tag a 
 
 class Reps r where

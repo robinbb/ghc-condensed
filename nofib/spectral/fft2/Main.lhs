@@ -1,5 +1,12 @@
 > module Main(main) -- floating point benchmark - Fourier transforms
 > where             --     Rex Page (rpage@trc.amoco.com)
+> import Data.List (elem, length, map, repeat, sum, take, (++))
+> import Data.Function (($), (.))
+> import Control.Monad (Monad(return))
+> import Text.Read (read)
+> import Text.Show (Show(show))
+> import System.IO (putStr)
+> import Prelude (Double, Floating(sin), Fractional((/)), Num((+), (-)), seq)
 > import Fourier    --     Amoco Production Research, Sep 1992
 > import Complex_Vectors
 > import Data.Complex

@@ -2,6 +2,13 @@
 
 module T12427b where
 
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad((>>=)))
+import Control.Applicative (Applicative(pure, (<*>)))
+import System.IO (IO)
+import Prelude (undefined)
+
 newtype Acquire a = Acquire {unAcquire :: (forall b. b -> b) -> IO a}
 
 instance Functor Acquire where

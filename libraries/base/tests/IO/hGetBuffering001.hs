@@ -1,3 +1,7 @@
+import Data.List (map)
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>), (>>=)), sequence)
 import System.IO
 
 main = 

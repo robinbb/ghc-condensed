@@ -2,6 +2,11 @@
 
 module Splices where
 
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(True), not)
+import Data.Function (id)
+import Data.Eq (Eq((==)))
+
 import Language.Haskell.TH
 import Language.Haskell.TH.Lib (wildCardT)
 

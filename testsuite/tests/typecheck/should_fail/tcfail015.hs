@@ -1,5 +1,7 @@
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data AList a = ANull | ANode a (AList a)
 
 type IntList = AList Int

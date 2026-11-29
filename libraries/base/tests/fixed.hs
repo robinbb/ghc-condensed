@@ -2,6 +2,14 @@
 
 module Main where
 
+import Data.Bool (Bool(True))
+import Data.Function (id, ($))
+import Control.Monad (mapM_)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Fractional, Num(negate, (*), (+), (-)))
+
 import Data.Fixed
 
 nums :: Fractional a => [a]

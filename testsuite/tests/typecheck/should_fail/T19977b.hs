@@ -4,6 +4,8 @@
 
 module T19977b where
 
+import Prelude (undefined)
+
 -- See Note [Inferring principal types] in Ghc.Tc.Solver
 
 class C a

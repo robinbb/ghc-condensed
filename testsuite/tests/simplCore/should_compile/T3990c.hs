@@ -4,6 +4,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T3990c where
 
+import Data.Int (Int)
+
 type family F a
 
 data D1 = MkD1 {-# UNPACK #-} !(F Int)

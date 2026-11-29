@@ -1,5 +1,10 @@
 module Main(main) where
 
+import Data.Bool (Bool)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import System.IO (IO, print)
+
 import Data.Typeable
 import Data.Kind
 

@@ -1,5 +1,8 @@
 module T8124 where
 
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 f :: Int -> Int
 f x = x + 1
 

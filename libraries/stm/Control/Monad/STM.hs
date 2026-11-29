@@ -50,6 +50,9 @@ module Control.Monad.STM (
         catchSTM
   ) where
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+
 #ifdef __GLASGOW_HASKELL__
 #if ! (MIN_VERSION_base(4,3,0))
 import GHC.Conc hiding (catchSTM)

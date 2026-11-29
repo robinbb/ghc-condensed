@@ -1,6 +1,11 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Main where
 
+import Data.Function ((.))
+import Control.Monad (mapM_)
+import System.IO (IO, print)
+import qualified Prelude (id)
+
 import Data.Maybe (Maybe(..))
 import Data.Ord (Ord)
 import Language.Haskell.TH (mkName, nameSpace)

@@ -7,6 +7,9 @@
 
 module T11503 where
 
+import Data.Bool (Bool(True))
+import Data.Int (Int)
+
 import GHC.TypeLits
   ( TypeError, ErrorMessage(..) )
 import GHC.TypeNats

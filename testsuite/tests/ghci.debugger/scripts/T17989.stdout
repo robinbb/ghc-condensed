@@ -17,13 +17,13 @@
 "T17989C.priv"
 "foo"
 "main"
-Breakpoint 0 activated at T17989B.hs:10:9-25
-Breakpoint 1 activated at T17989B.hs:7:6-11
-Breakpoint 2 activated at T17989A.hs:10:7-13
-Breakpoint 3 activated at T17989A.hs:4:9-14
-Breakpoint 4 activated at T17989C.hs:4:9-26
-Breakpoint 4 was already set at T17989C.hs:4:9-26
-Breakpoint 5 activated at T17989M.hs:6:8-51
+Breakpoint 0 activated at T17989B.hs:15:9-25
+Breakpoint 1 activated at T17989B.hs:12:6-11
+Breakpoint 2 activated at T17989A.hs:15:7-13
+Breakpoint 3 activated at T17989A.hs:9:9-14
+Breakpoint 4 activated at T17989C.hs:9:9-26
+Breakpoint 4 was already set at T17989C.hs:9:9-26
+Breakpoint 5 activated at T17989M.hs:7:8-51
 4 4 ":break "
 "B.bar"
 "B.foo"

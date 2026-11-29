@@ -1,5 +1,9 @@
 -- a prefix minus precedence test
 
+import Data.Int (Int)
+import Text.Show (shows)
+import System.IO (putStr)
+import Prelude (Num((*)), (^))
 f :: Int -> Int -> Int -> Int
 f x y z = - x * y ^ z
 

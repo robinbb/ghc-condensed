@@ -1,5 +1,8 @@
 module T26722 where
 
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+
 data T = MkT ![Int]
 
 g s True  t = f s t t

@@ -4,6 +4,8 @@
 {-# LANGUAGE UndecidableInstances #-}
 module T8165_fail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind
 
 class C (a :: k) where

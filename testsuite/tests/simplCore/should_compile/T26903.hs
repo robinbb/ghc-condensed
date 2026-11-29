@@ -1,6 +1,11 @@
 {-# LANGUAGE DefaultSignatures #-}
 module T26903 where
 
+import Data.List (reverse, (++))
+import Data.Function (($))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+
 newtype T a = MkT [a]
 
 class C a where

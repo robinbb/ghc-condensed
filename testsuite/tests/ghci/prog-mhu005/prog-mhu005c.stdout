@@ -1,3 +1,4 @@
 :module +*B -- added automatically
+import (generated) Prelude -- implicit
 "Can access all public and private symbols of B"
 50

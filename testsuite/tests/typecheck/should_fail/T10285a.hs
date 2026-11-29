@@ -2,6 +2,8 @@
 
 module T10285a (N, coercion) where
 
+import Data.Int (Int)
+
 import Data.Type.Coercion
 
 newtype N a = MkN Int

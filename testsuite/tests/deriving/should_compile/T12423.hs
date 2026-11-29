@@ -1,6 +1,10 @@
 {-# LANGUAGE DefaultSignatures, DeriveAnyClass #-}
 module T12423 where
 
+import Data.Either (Either)
+import Data.Bool (Bool)
+import Data.Eq (Eq((==)))
+
 class Eq1 f where
   (==#) :: Eq a => f a -> f a -> Bool
   default (==#) :: Eq (f a) => f a -> f a -> Bool

@@ -1,3 +1,5 @@
+import Data.Function (($))
+import System.IO (IO, putStr)
 import Data.IORef
 import Control.Monad
 import Control.Exception

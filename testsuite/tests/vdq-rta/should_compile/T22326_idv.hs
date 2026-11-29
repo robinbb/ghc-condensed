@@ -4,6 +4,14 @@
 
 module T22326_idv where
 
+import Data.Maybe (Maybe(Nothing))
+import Data.Either (Either(Left))
+import Data.Bool (Bool(False, True))
+import Data.Char (Char)
+import Data.Function (id)
+import Data.Int (Int)
+import Prelude (Double)
+
 -- Definition:
 idv :: forall a -> a -> a
 idv (type t) x = x :: t

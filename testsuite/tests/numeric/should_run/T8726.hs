@@ -1,3 +1,11 @@
+import Data.List (map, sum, (++))
+import Data.Bool (Bool, otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integer, Integral(div, divMod, mod, quot, quotRem, rem),
+                Num(abs, negate, signum, (*), (+), (-)))
 import Control.Monad
 import Data.Bits
 import Data.List (sortBy)

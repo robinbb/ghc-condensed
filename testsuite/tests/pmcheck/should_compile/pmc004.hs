@@ -3,6 +3,10 @@
 
 module PMC004 where
 
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Int (Int)
+
 data F a where
   F1 :: F Int
   F2 :: F Bool

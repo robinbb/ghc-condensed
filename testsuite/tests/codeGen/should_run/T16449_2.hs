@@ -2,6 +2,8 @@
 
 module Main where
 
+import System.IO (print)
+
 import GHC.Exts
 import GHC.Int
 

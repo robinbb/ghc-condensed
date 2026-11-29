@@ -1,5 +1,9 @@
 module Main (main) where
 
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+
 data Command
   = Command1
   | Command2

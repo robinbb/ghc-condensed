@@ -5,6 +5,9 @@ module Distribution.Types.ComponentInclude
   , ci_cname
   ) where
 
+import Data.Bool (Bool)
+import Data.Function ((.))
+
 import Distribution.Types.AnnotatedId
 import Distribution.Types.ComponentName
 import Distribution.Types.PackageId

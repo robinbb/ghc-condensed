@@ -9,6 +9,14 @@ module T9630a (
       Serialize(..), GSerialize (..), Putter, Get
     ) where
 
+import Data.Maybe (Maybe)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mappend, mempty))
+
 import Data.ByteString.Builder (Builder)
 import Data.ByteString as B
 import GHC.Generics

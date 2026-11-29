@@ -18,6 +18,24 @@ module Test.Cabal.Prelude (
     module Distribution.Simple.Program,
 ) where
 
+import Data.List (all, any, concatMap, elem, filter, length, lines, map,
+                  null, replicate, takeWhile, unlines, words, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (flip, id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail), mapM,
+                      mapM_, sequence, sequence_, (=<<))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<=), (>=)))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import Prelude (Integer, error, seq, ($!))
+
 import Test.Cabal.NeedleHaystack
 import Test.Cabal.Script
 import Test.Cabal.Run

@@ -1,4 +1,4 @@
-T4875.hs:27:24: error: [GHC-83865]
+T4875.hs:29:24: error: [GHC-83865]
     • Expected kind ‘Type -> Type’, but ‘r’ has kind ‘Type’
     • In the type signature: multiplicities :: r c -> [c]
       In the class declaration for ‘Morphic’

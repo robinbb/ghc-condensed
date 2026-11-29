@@ -9,6 +9,8 @@
 
 module T5462No1 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Generics hiding (C, C1, D)
 import GFunctor
 

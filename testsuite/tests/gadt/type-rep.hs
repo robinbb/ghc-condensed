@@ -2,6 +2,13 @@
 
 module Main where
 
+import Data.Either (Either(Left, Right))
+import Data.Char (Char)
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (print)
+import Prelude (Num((+)))
+
 data Rep t where
   Rint :: Rep Int
   Rchar :: Rep Char

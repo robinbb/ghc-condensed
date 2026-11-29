@@ -3,6 +3,9 @@
 -- !!! entities.
 module ShouldCompile where
 
+import Data.Ord (Ord)
+import Data.Int (Int)
+
 import Data.List ( sort )
 
 x :: Int

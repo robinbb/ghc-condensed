@@ -7,6 +7,8 @@
 
 module T17202 where
 
+import Prelude (type (~))
+
 import Data.Kind (Type)
 
 type family F a

@@ -5,6 +5,12 @@
 -- License            : BSD-3-Clause
 module Trace.Hpc.Map (mapPlugin) where
 
+import Data.List (map)
+import Data.Maybe (Maybe(Just))
+import Data.Function ((.))
+import Data.String (String)
+import System.IO (IO, print)
+
 import Trace.Hpc.Flags
 import Trace.Hpc.Plugin
 import Trace.Hpc.Tix

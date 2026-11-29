@@ -1,4 +1,8 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import System.IO (IO)
+import Prelude (fromIntegral)
 import Foreign
 import Foreign.C
 

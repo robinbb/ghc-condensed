@@ -3,6 +3,8 @@
 
 module T2436( C(..), T(..), module T2436a, S(..) ) where
 
+import Data.Int (Int)
+
 import T2436a
 
 class C a where

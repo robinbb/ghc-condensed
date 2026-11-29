@@ -4,6 +4,10 @@ module Paths_happy (
         getDataFileName
         ) where
 
+import Data.List ((++))
+import Control.Monad (Monad(return))
+import System.IO (FilePath, IO)
+
 import Data.Version
 
 version = Version {versionBranch = [1,16], versionTags = []}

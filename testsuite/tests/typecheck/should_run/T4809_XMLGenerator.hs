@@ -18,6 +18,14 @@
 -----------------------------------------------------------------------------
 module T4809_XMLGenerator where
 
+import Data.List (concat)
+import Data.Maybe (Maybe)
+import Data.Function (($), (.))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (putStrLn)
+import Prelude (type (~))
+
 import Control.Applicative
 import Control.Monad
 import Control.Monad.Trans

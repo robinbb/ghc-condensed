@@ -1,5 +1,12 @@
 module Main (main) where
 
+import Data.Function (($))
+import Control.Monad (Monad((>>)))
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+import System.IO (putStrLn)
+import Prelude (Num((+), (-)))
+
 import Control.Exception.Base
 import qualified Control.Monad.State.Strict as S
 

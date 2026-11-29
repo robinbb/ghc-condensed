@@ -3,6 +3,8 @@
 
 module T2944 where
 
+import Prelude (type (~))
+
 import Data.Kind (Type)
 
 type family T a :: Type

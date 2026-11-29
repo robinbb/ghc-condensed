@@ -1,5 +1,7 @@
 module T9739 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 class Class3 a => Class1 a where
 
 class Class2 t a where

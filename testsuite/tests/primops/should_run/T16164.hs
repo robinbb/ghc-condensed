@@ -1,3 +1,10 @@
+import Data.List (replicate, reverse, (++))
+import Data.Bool (Bool, (&&))
+import Data.Function ((.))
+import Control.Monad (mapM_)
+import Data.Eq (Eq((==)))
+import System.IO (IO, print)
+import Prelude (Integral)
 import Data.Bits        (FiniteBits (..), unsafeShiftL, unsafeShiftR, (.&.),
                          (.|.))
 import Data.Char        (intToDigit)

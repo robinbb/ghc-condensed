@@ -1,20 +1,23 @@
-T10971a.hs:7:1: warning: [GHC-38417] [-Wmissing-signatures (in -Wall)]
-    Top-level binding with no type signature:
-      f :: Foldable t => t a -> Int
-
-T10971a.hs:8:1: warning: [GHC-38417] [-Wmissing-signatures (in -Wall)]
-    Top-level binding with no type signature:
-      g :: Traversable t => (a -> b) -> t a -> t b
-
-T10971a.hs:8:6: warning: [GHC-63397] [-Wname-shadowing (in -Wall)]
-    This binding for ‘f’ shadows the existing binding
-      defined at T10971a.hs:7:1
-
 T10971a.hs:9:1: warning: [GHC-38417] [-Wmissing-signatures (in -Wall)]
     Top-level binding with no type signature:
-      h :: Traversable t => (a -> b) -> t a -> (t b, Int)
+      f :: GHC.Internal.Data.Foldable.Foldable t =>
+           t a -> GHC.Internal.Types.Int
 
-T10971a.hs:9:6: warning: [GHC-63397] [-Wname-shadowing (in -Wall)]
+T10971a.hs:10:1: warning: [GHC-38417] [-Wmissing-signatures (in -Wall)]
+    Top-level binding with no type signature:
+      g :: GHC.Internal.Data.Traversable.Traversable t =>
+           (a -> b) -> t a -> t b
+
+T10971a.hs:10:6: warning: [GHC-63397] [-Wname-shadowing (in -Wall)]
     This binding for ‘f’ shadows the existing binding
-      defined at T10971a.hs:7:1
+      defined at T10971a.hs:9:1
+
+T10971a.hs:11:1: warning: [GHC-38417] [-Wmissing-signatures (in -Wall)]
+    Top-level binding with no type signature:
+      h :: GHC.Internal.Data.Traversable.Traversable t =>
+           (a -> b) -> t a -> (t b, GHC.Internal.Types.Int)
+
+T10971a.hs:11:6: warning: [GHC-63397] [-Wname-shadowing (in -Wall)]
+    This binding for ‘f’ shadows the existing binding
+      defined at T10971a.hs:9:1
 

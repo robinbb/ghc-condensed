@@ -1,6 +1,8 @@
 {-# LANGUAGE Haskell2010 #-}
 module A where
 
+import Prelude
+
 data A = A
 
 other :: Int

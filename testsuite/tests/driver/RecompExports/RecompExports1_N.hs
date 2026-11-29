@@ -1,5 +1,7 @@
 module RecompExports1_N where
 
+import Data.Int (Int)
+
 import RecompExports1_M(foo, T(Foo), S(..))
 
 quux :: Int

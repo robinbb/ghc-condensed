@@ -1,6 +1,9 @@
 
 ==================== Parser ====================
 module CommentsDataInstanceDeriving where
+import Data.Eq ( Eq )
+import Data.Ord ( Ord )
+import Text.Show ( Show )
 <document comment>
 data family U a
 <document comment>

@@ -7,6 +7,16 @@ module Main
   , runStep
   ) where
 
+import Data.List (map, unlines, unwords, (++))
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+import Data.Ord (Ord((>)))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (FilePath, IO, putStr)
+
 import Control.Monad (forM_)
 import qualified Data.Text as T
 import qualified Data.Text.IO as T

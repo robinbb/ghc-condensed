@@ -22,6 +22,14 @@ module Data.Time.Calendar.MonthDay (
     monthLength,
 ) where
 
+import Data.List ((!!))
+import Data.Maybe (Maybe)
+import Data.Bool (Bool)
+import Control.Monad (Monad(return))
+import Data.Ord (Ord((<=), (>)))
+import Data.Int (Int)
+import Prelude (Integral(div), Num((*), (+), (-)), fromIntegral)
+
 import Data.Time.Calendar.Private
 import Data.Time.Calendar.Types
 

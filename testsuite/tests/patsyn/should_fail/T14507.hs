@@ -5,6 +5,8 @@
 
 module T14507 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Type.Reflection
 import Data.Kind
 

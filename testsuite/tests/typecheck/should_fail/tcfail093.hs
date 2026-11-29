@@ -4,6 +4,8 @@
 
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- A stripped down functional-dependency
 -- example that causes GHC 4.08.1 to crash with:
 -- "basicTypes/Var.lhs:194: Non-exhaustive patterns in function readMutTyVar"

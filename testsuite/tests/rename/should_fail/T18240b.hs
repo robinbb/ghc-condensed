@@ -3,6 +3,8 @@
 {-# LANGUAGE StandaloneDeriving #-}
 module T18240b where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Proxy
 
 data T a b

@@ -1,5 +1,7 @@
 module T17901 where
 
+import Data.Int (Int)
+
 data T = A | B | C
 
 f1 wombat1 x = case x of

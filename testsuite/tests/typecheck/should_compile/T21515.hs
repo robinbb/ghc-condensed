@@ -3,6 +3,9 @@
 {-# LANGUAGE TypeOperators #-}
 module T21515 where
 
+import Data.Function ((.))
+import Prelude (undefined, type (~))
+
 import Data.Kind
 
 type family Code a :: [[Type]]

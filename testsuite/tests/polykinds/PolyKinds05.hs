@@ -1,6 +1,8 @@
 
 module PolyKinds05 where
 
+import Data.Maybe (Maybe)
+
 data A f
 data B = B1 (A Maybe)
 

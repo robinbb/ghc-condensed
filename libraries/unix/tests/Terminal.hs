@@ -1,5 +1,7 @@
 module Main where
 
+import System.IO (IO)
+
 import System.Posix
 import Test.Tasty.HUnit
 

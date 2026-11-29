@@ -1,6 +1,8 @@
 
 module T15264 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Proxy
 
 bad1 :: forall (a :: k). Proxy a -> ()

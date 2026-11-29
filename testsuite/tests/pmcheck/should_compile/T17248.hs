@@ -1,6 +1,8 @@
 {-# LANGUAGE BangPatterns #-}
 module Lib where
 
+import Data.Bool (Bool(True))
+
 data T1 a = T1 a
 newtype T2 a = T2 a
 

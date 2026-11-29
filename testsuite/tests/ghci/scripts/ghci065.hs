@@ -9,6 +9,10 @@
 {-# LANGUAGE TypeFamilies #-}
 module Test where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 -- | This is the haddock comment of a data declaration for Data1.
 data Data1 = Val1a | Val1b
 

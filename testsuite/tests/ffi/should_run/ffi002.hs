@@ -1,6 +1,12 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 module Foo where
 
+import Data.List (length)
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num((-)))
+
 foreign export ccall foo :: Int -> IO Int
 
 foo :: Int -> IO Int

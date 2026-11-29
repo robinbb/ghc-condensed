@@ -1,5 +1,9 @@
 module T19232 where
 
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+
 -- | `x` is not used strictly and hence will not be available unboxed, so
 -- the `otherwise` RHS does not have the CPR property, even if it returns
 -- a case binder.

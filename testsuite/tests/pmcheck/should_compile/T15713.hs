@@ -2,6 +2,10 @@
 
 module T15713 where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function ((.))
+import Data.Eq (Eq)
+
 import Data.String
 
 data Expr = App Expr Expr | Var String

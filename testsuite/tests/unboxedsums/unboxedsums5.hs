@@ -2,6 +2,10 @@
 
 module Lib where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+import Data.String (String)
+
 -- No spaces needed in the type syntax
 type T = (#Int|Bool|String#)
 

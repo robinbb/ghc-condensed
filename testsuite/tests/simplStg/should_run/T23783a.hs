@@ -1,4 +1,6 @@
 module T23783a where
+import Data.Int (Int)
+import Prelude (Num((-)), seq)
 import Debug.Trace
 data T a = MkT (T a) (T a) !a !Int
 wombat t x = MkT t t x 2

@@ -1,5 +1,7 @@
 module Simple.TrustworthyPlugin (plugin) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Plugins
 import GHC.Tc.Utils.Monad
 import System.IO

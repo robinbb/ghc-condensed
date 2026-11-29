@@ -3,6 +3,8 @@
 {-# LANGUAGE TypeOperators #-}
 module Bug where
 
+import System.IO (IO)
+
 import Data.Coerce (coerce)
 import Data.Kind (Type)
 import GHC.TypeNats (Nat, type (<=))

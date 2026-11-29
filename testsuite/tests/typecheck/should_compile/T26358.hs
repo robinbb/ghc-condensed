@@ -1,6 +1,11 @@
 {-# LANGUAGE TypeFamilies #-}
 
 module T26358 where
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Int (Int)
+import Data.Word (Word)
+import Prelude (Float)
 import Data.Kind
 import Data.Proxy
 

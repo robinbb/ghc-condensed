@@ -2,6 +2,9 @@
 
 module ShouldCompile where
 
+import Data.Int (Int)
+import Prelude (seq)
+
 type family T a
 
 f :: a -> T a -> Int

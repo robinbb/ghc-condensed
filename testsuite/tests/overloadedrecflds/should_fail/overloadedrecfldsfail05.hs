@@ -2,6 +2,9 @@
 
 module Main (main, T(MkT)) where
 
+import Data.Int (Int)
+import System.IO (print)
+
 data S = MkS { foo :: Int }
 data T = MkT { foo :: Int }
 

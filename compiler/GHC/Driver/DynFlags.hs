@@ -1373,13 +1373,11 @@ languageExtensions :: Maybe Language -> [LangExt.Extension]
 languageExtensions Nothing = languageExtensions (Just defaultLanguage)
 
 languageExtensions (Just Haskell98)
-    = [LangExt.ImplicitPrelude,
-       LangExt.FieldSelectors
+    = [LangExt.FieldSelectors
       ]
 
 languageExtensions (Just Haskell2010)
-    = [LangExt.ImplicitPrelude,
-       LangExt.EmptyDataDecls,
+    = [LangExt.EmptyDataDecls,
        LangExt.ForeignFunctionInterface,
        LangExt.PatternGuards,
        LangExt.DoAndIfThenElse,
@@ -1387,8 +1385,7 @@ languageExtensions (Just Haskell2010)
        ]
 
 languageExtensions (Just GHC2021)
-    = [LangExt.ImplicitPrelude,
-       LangExt.EmptyDataDecls,
+    = [LangExt.EmptyDataDecls,
        LangExt.ForeignFunctionInterface,
        LangExt.PatternGuards,
        LangExt.DoAndIfThenElse,

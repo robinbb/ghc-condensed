@@ -1,3 +1,6 @@
+import Data.Maybe (Maybe)
+import Control.Monad (Monad(return))
+import Data.Int (Int)
 f :: Maybe Int
 f = do
    i <- return 1

@@ -1,5 +1,8 @@
 module T14881Aux where
 
+import Data.Int (Int)
+import Prelude (undefined)
+
 -- unambiguous function name.
 adjust :: ()
 adjust = undefined

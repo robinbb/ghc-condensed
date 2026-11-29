@@ -7,6 +7,13 @@
 
 module Main where
 
+import Data.List (filter, length)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False), not)
+import Data.Function (const, (.))
+import System.IO (IO, print)
+import Prelude (error)
+
 main :: IO ()
 main = print (length (filter (not . foo)
                              (filter (const False) [Nothing])))

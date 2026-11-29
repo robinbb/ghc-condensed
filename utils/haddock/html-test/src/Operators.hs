@@ -5,6 +5,8 @@
 -- | Test operators with or without fixity declarations
 module Operators where
 
+import Prelude
+
 import Data.Kind (Type)
 
 -- | Operator with no fixity

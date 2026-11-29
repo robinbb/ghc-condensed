@@ -2,6 +2,12 @@
 
 module Main where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Control.Monad ((=<<))
+import Data.Bounded (Bounded(maxBound, minBound))
+import System.IO (print, putStrLn)
+import Prelude (Fractional((/)), Integer)
+
 import GHC.Int
 import GHC.Word
 import GHC.Prim

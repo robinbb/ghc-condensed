@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Bug where
 
+import System.IO (IO, putStrLn)
+
 import Language.Haskell.TH
 
 main :: IO ()

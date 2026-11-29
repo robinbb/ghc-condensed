@@ -1,5 +1,10 @@
 module T15907 where
 
+import Data.List (length, map, (++))
+import Text.Show (Show(show))
+import System.IO (IO, putStr)
+import Prelude (Num((-)))
+
 import T15907A
 
 testMemo :: IO ()

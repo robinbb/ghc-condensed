@@ -1,4 +1,4 @@
-tcfail159.hs:9:11: error: [GHC-83865]
+tcfail159.hs:11:11: error: [GHC-83865]
     • Couldn't match a lifted type with an unlifted type
       Expected: Type
         Actual: TYPE

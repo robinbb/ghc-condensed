@@ -3,6 +3,9 @@
 -- Make sure the parsing is actually the correct
 -- one by running this after it's compiled.
 
+import Data.Bool (Bool(True))
+import System.IO (print)
+import Prelude (Num((*), (+), (-)), undefined, (^))
 negatedExpression = - (3 + 4)
 
 negatedTightlyBinding = -3^4

@@ -2,6 +2,11 @@
 
 module T10873 where
 
+import Data.Maybe (Maybe(Just))
+import Data.Ord (Ord)
+import Data.Enum (Enum)
+import Text.Show (Show)
+
 pattern Pat1 :: () => Show a => a -> Maybe a
 pattern Pat1 x <- Just x
 

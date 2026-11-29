@@ -3,6 +3,8 @@
 
 module ShouldCompile where
 
+import Text.Show (Show)
+
 pattern Single :: Show a => a -> [a]
 pattern Single x = [x]
 

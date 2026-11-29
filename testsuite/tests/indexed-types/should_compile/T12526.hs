@@ -1,6 +1,9 @@
 {-# LANGUAGE TypeFamilies, MonoLocalBinds #-}
 module T12526 where
 
+import Data.Bool (Bool)
+import Prelude (Float, undefined, type (~))
+
 import Data.Kind (Type)
 
 type family P (s :: Type -> Type) :: Type -> Type -> Type

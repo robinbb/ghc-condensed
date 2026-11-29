@@ -5,6 +5,9 @@
 
 module T15695 where
 
+import Data.Either (Either(Left, Right))
+import Prelude (undefined)
+
 import Data.Kind
 import Data.Type.Equality
 

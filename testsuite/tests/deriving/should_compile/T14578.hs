@@ -3,6 +3,8 @@
 module T14578 where
 
 
+import Data.Functor (Functor)
+
 import Data.Kind (Type)
 import Control.Applicative
 import Data.Functor.Compose

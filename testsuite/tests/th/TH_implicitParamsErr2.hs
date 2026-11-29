@@ -1,5 +1,6 @@
 {-# LANGUAGE ImplicitParams #-}
 {-# LANGUAGE TemplateHaskell #-}
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Language.Haskell.TH
 
 main = $(letE [ implicitParamBindD "x" [e| 1 |]

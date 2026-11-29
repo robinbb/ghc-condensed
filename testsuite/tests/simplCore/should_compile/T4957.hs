@@ -1,6 +1,8 @@
 {-# LANGUAGE MagicHash #-}
 module T4957 where
 
+import Prelude (Num((-)))
+
 import GHC.Base
 
 f :: Bool -> Int -> Int

@@ -2,6 +2,11 @@
 
 module Main (main) where
 
+import Data.List (head, length, map)
+import Data.Eq (Eq((/=)))
+import System.IO (IO, print)
+import Prelude (seq)
+
 import           Data.ByteString        (ByteString)
 import qualified Data.ByteString        as B
 

@@ -1,3 +1,6 @@
+import Data.Function (($))
+import System.IO (print)
+import Prelude ((^))
 import Data.Bits
 import GHC.Num.Natural
 

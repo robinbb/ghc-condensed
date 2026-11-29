@@ -1,3 +1,4 @@
+import Control.Monad (Monad((>>=)))
 import System.IO
 
 file = "readwrite003.txt"

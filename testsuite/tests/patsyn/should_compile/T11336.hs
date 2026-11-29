@@ -4,6 +4,9 @@
 
 module Bug where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Prelude (undefined)
+
 data AST s a
   where
     Sym  :: s a -> AST s a

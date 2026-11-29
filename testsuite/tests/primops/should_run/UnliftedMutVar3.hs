@@ -6,6 +6,10 @@
 
 module Main where
 
+import Data.List (unwords)
+import Data.String (String)
+import System.IO (putStrLn)
+
 import GHC.Exts
 import GHC.IO
 

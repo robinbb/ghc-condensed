@@ -3,6 +3,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T16326_Compile2 where
 
+import Data.Bool (Bool)
+
 import Data.Kind
 
 type family Wat :: forall a. a

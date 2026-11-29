@@ -2,6 +2,16 @@ module Term
   (VarId, Term (Var, Abs, App, Let), readsId)
 where
 
+import Data.List (foldl, foldr)
+import Data.Bool ((&&))
+import Data.Function ((.))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read(readsPrec))
+import Text.Show (Show(showsPrec))
+
 import Parse
 import Shows
 type  VarId   =  String

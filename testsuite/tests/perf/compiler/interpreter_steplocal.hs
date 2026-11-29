@@ -1,5 +1,9 @@
 module Main where
 
+import Data.Function (($))
+import System.IO (print)
+import Prelude (Num((+), (-)))
+
 main = print $ fib 20
 
 fib 0 = 0

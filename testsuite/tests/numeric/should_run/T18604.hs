@@ -1,5 +1,8 @@
 module Main (main) where
 
+import System.IO (IO, print)
+import Prelude (Num((-)))
+
 import Numeric.Natural
 
 main :: IO ()

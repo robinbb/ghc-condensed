@@ -9,7 +9,8 @@
 -- GHC version, and may also provide a common default vocabulary.
 
 -- Every module in GHC
---   * Is compiled with -XNoImplicitPrelude
+--   * Has no implicit Prelude import (no module compiled by this
+--     compiler has one)
 --   * Explicitly imports GHC.Prelude
 
 module GHC.Prelude
@@ -36,11 +37,11 @@ negatively.
 {-
 Note [Why do we import Prelude here?]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-The files ghc-boot-th.cabal, ghc-boot.cabal, ghci.cabal and
-ghc-heap.cabal contain the directive default-extensions:
-NoImplicitPrelude. There are two motivations for this:
-  - Consistency with the compiler directory, which enables
-    NoImplicitPrelude;
+No module this compiler compiles imports the Prelude implicitly (the
+ImplicitPrelude extension is gone), so ghc-boot-th, ghc-boot, ghci and
+ghc-heap import it explicitly, as the compiler directory does. Two
+motivations stand behind the explicit import here:
+  - Consistency with the compiler directory;
   - Allows loading the above dependent packages with ghc-in-ghci,
     giving a smoother development experience when adding new
     extensions.

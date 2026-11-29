@@ -2,6 +2,15 @@ module Dcore ( int_to_str , list_to_str , str_to_int , str_to_list
 		, encode )
 	      where
 
+import Data.List (concat, length, map, (++))
+import Data.Bool (otherwise)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Data.Enum (Enum(toEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Num((*), (+), (-)), error)
+
 import Sub_Core1
 
 import Sub_Core2

@@ -4,6 +4,8 @@
 
 module Infix where
 
+import Data.Int (Int)
+
 type family x :+: y
 type instance Int :+: Int = Int
 

@@ -1,4 +1,4 @@
-T16946.hs:11:9: error: [GHC-71451]
+T16946.hs:13:9: error: [GHC-71451]
     • Cannot generalise type; skolem ‘k’ would escape its scope
       if I tried to quantify (x0 :: k) in this type:
         forall k (c :: k -> k -> Type)

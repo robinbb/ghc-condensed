@@ -48,6 +48,8 @@ module Control.Monad.Trans.Class (
     -- $example3
   ) where
 
+import Control.Monad (Monad)
+
 -- | The class of monad transformers.
 -- For any monad @m@, the result @t m@ should also be a monad,
 -- and 'lift' should be a monad transformation from @m@ to @t m@,

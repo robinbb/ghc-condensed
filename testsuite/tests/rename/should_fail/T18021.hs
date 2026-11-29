@@ -3,6 +3,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T18021 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 class C a where
   data D a
 

@@ -4,6 +4,8 @@
 
 module T17267a where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- Now rejected
 class C a b where
   op :: a -> b

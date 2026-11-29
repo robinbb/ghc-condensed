@@ -2,6 +2,8 @@
 
 module T20465 where
 
+import Data.Int (Int)
+
 import Data.Kind
 import Data.Proxy
 

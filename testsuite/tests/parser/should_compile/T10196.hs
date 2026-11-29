@@ -1,5 +1,7 @@
 module T10196 where
 
+import Data.Int (Int)
+
 data X = Xᵦ | Xᵤ | Xᵩ | Xᵢ | Xᵪ | Xᵣ
 
 f :: Int

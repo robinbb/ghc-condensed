@@ -1,5 +1,8 @@
 module Main (main) where
 
+import Data.Bool (Bool(True))
+import System.IO (IO, putStrLn)
+
 data T = MkT !Bool
 
 f :: Bool -> IO ()

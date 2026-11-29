@@ -2,6 +2,8 @@
 
 module ExplicitSpecificity1 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 foo :: forall {a}. a -> a
 foo x = x
 

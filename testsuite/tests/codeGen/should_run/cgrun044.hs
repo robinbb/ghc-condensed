@@ -2,6 +2,21 @@
 -- !!! Testing IEEE Float and Double extremity predicates.
 module Main(main) where
 
+import Data.List (head, map, take, unlines, zipWith, (++))
+import Data.Bool (otherwise, (&&))
+import Data.Function (id, ($))
+import Control.Monad (sequence, sequence_)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Double, Float, Fractional((/)), Num((-)),
+                RealFloat(encodeFloat, floatDigits, floatRadix, floatRange,
+                  isDenormalized, isInfinite, isNaN, isNegativeZero),
+                asTypeOf, undefined, (^))
+
 import Data.Char
 import Control.Monad.ST
 import Data.Word

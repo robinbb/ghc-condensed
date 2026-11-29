@@ -3,6 +3,15 @@
 {-# LANGUAGE BangPatterns, MagicHash #-}
 module Main where
 
+import Data.List ((++))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Fractional((/)))
+
 import GHC.Exts
 
 main :: IO ()

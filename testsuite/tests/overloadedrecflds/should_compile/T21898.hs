@@ -2,6 +2,8 @@
 
 module T21898 where
 
+import Data.Int (Int)
+
 pattern P :: Int -> Int -> (Int, Int)
 pattern P { proj_x, proj_y } = (proj_x, proj_y)
 

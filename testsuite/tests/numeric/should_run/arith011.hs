@@ -1,5 +1,20 @@
 -- !!! Testing Int and Word
 module Main(main) where
+import Data.List (map, take, (++))
+import Data.Maybe (Maybe(Nothing))
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (($))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, (<), (<=), (>), (>=)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Enum (Enum(toEnum))
+import Data.String (String)
+import Text.Read (Read, read)
+import Text.Show (Show(show))
+import System.IO (IO, print, putStr, putStrLn)
+import Prelude (Integer, Integral(div, divMod, mod, quot, quotRem, rem),
+                Num(fromInteger, negate, (*), (+), (-)), Real(toRational),
+                asTypeOf, fromIntegral)
 import Data.Int
 import Data.Word
 import Data.Bits

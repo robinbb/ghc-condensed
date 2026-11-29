@@ -2,6 +2,8 @@
 
 module CbvOverlap where
 
+import Data.Int (Int)
+
 -- This is concerned with Note [Type equality cycles] and class lookup
 
 class C a where

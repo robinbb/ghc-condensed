@@ -4,6 +4,10 @@
 
 module Main (main) where
 
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+import Prelude (Integral(div), Num(abs, (*), (+)), (^))
+
 import GHC.Base
 import GHC.Num.Integer
 import Control.Monad

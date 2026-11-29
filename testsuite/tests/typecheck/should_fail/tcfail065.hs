@@ -21,6 +21,7 @@ Enjoy!
 - ----------------------------
 -}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 class HasX a where
   setX :: x->a->a
 

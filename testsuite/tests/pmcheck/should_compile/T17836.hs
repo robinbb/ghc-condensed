@@ -3,6 +3,12 @@
 {-# LANGUAGE PatternSynonyms #-}
 module PM where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (error)
+
 import Data.Type.Equality ( type (:~:)(..) )
 import qualified Data.Kind
 

@@ -6,6 +6,13 @@
 -- | Utilities for the @closure_size@ tests
 module ClosureSizeUtils (assertSize, assertSizeUnlifted) where
 
+import Data.List ((++))
+import Data.Function (($))
+import Data.Eq (Eq((/=)))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Num((+)))
+
 import Control.Monad
 import GHC.Exts
 import GHC.Exts.Heap.Closures

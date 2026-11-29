@@ -3,6 +3,9 @@
 module Main where
 
 
+  import Data.Function (id)
+  import System.IO (print)
+
   data TT  = TT
   data TTT = TTT
 

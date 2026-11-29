@@ -1,3 +1,6 @@
+import Data.Function (($))
+import Data.Int (Int)
+import Text.Read (read)
 import Control.Concurrent
 import Control.Exception
 import Control.Monad

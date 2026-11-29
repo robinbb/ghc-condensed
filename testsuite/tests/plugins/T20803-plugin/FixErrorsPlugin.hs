@@ -4,6 +4,8 @@
 
 module FixErrorsPlugin where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Plugins
 import GHC.Types.Error
 import GHC.Hs

@@ -5,6 +5,9 @@
 
 module ShouldCompile where
 
+import Data.List (concatMap)
+import Data.String (String)
+
 newtype CFTree = CFTree (String, [CFTree])
 
 prCFTree :: CFTree -> String

@@ -2,6 +2,13 @@
 module T11397 where
 
 
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (curry, uncurry)
+import Data.Function (id, ($))
+import Data.Ord (Ord((<)))
+import Prelude (Num((+), (-)), undefined)
+
 f :: a -> [Maybe a]
 f x =
    let switch l = [l Nothing, l (Just x)]

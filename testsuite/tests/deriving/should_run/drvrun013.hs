@@ -8,6 +8,11 @@
 
 module Main where
 
+import Data.Bool (Bool(False, True))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import System.IO (print)
+
 newtype B = MkB Int
 instance Eq B where
   (MkB 1) == (MkB 2) = True     -- Non-standard equality

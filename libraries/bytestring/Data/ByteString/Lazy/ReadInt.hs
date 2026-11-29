@@ -21,6 +21,8 @@ module Data.ByteString.Lazy.ReadInt
     , readWord64
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.ByteString.Internal as BI
 #ifdef BYTESTRING_STRICT
 import Data.ByteString

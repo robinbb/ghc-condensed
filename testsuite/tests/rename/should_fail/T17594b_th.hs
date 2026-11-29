@@ -3,6 +3,8 @@
 
 module T17594b_th where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Language.Haskell.TH as TH
 
 id10 :: a -> a

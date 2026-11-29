@@ -2,6 +2,8 @@
 {-# LANGUAGE DeriveFunctor #-}
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- Derive Functor on a type that uses 'a' in the wrong places
 
 newtype InFunctionArgument a = InFunctionArgument (a -> Int)

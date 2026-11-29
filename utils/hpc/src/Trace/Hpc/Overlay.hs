@@ -4,6 +4,20 @@
 -- License            : BSD-3-Clause
 module Trace.Hpc.Overlay where
 
+import Data.List (any, concatMap, filter, foldr, length, lines, map, zip,
+                  (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left))
+import Data.Bool (Bool(False, True), (&&), (||))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return), mapM, sequence)
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, print, writeFile)
+import Prelude (Integer, Num((-)), error)
+
 import qualified Data.Map as Map
 import Data.Tree
 import Trace.Hpc.Flags

@@ -2,6 +2,8 @@
 
 module T18357b where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind
 
 type family Star where Star = Type

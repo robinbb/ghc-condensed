@@ -42,6 +42,11 @@
 
 module Elemstif( beam2d ) where
 
+import Data.Bool ((&&), (||))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (Float, Floating(sqrt), Fractional((/)), Num((*), (+), (-)))
+
 import Basics
 import Vector
 import Matrix

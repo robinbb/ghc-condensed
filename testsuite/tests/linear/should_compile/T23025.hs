@@ -1,6 +1,8 @@
 {-# LANGUAGE LinearTypes, BangPatterns #-}
 module T23025 where
 
+import Data.Maybe (Maybe(Just))
+
 import Data.Void
 import GHC.Types (Multiplicity)
 

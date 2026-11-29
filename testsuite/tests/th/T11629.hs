@@ -1,6 +1,13 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T11629 where
 
+import Data.List (map, (++))
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=)))
+import Text.Show (Show(show))
+import Prelude (error)
+
 import Control.Monad
 import Language.Haskell.TH
 

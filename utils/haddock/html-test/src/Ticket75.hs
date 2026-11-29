@@ -2,6 +2,8 @@
 {-# LANGUAGE TypeOperators #-}
 module Ticket75 where
 
+import Prelude
+
 data a :- b = Q
 
 -- | A reference to ':-'

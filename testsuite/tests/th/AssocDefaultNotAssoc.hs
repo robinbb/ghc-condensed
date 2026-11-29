@@ -2,6 +2,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module AssocDefaultNotAssoc where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Language.Haskell.TH
 
 type family F a

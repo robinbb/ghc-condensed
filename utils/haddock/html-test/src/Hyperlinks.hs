@@ -1,6 +1,8 @@
 {-# LANGUAGE Haskell2010 #-}
 module Hyperlinks where
 
+import Prelude
+
 -- |
 -- A plain URL: <http://example.com/>
 --

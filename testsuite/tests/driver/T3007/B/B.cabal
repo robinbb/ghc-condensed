@@ -5,4 +5,3 @@ Library
     Build-Depends:   A == 0
     Exposed-Modules: B
     Other-Modules:   Internal
-    Extensions: NoImplicitPrelude

@@ -3,6 +3,12 @@
 
 module T10891 where
 
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Function (id)
+import Control.Monad (Monad(return, (>>)))
+import Data.Int (Int)
+
 import Language.Haskell.TH hiding (Type)
 import System.IO
 import Data.Kind (Type)

@@ -24,6 +24,18 @@ Notes:
 \begin{code}
 module Matlib (scale, precond, uncondition) where
 
+import Data.List (concat, drop, filter, foldl1, head, last, length, map,
+                  take, (++), (!!))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), (&&))
+import Data.Char (Char)
+import Data.Function ((.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=), (>), (>=)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Integral(div), Num((-)), error)
+
 import Data.List (genericLength)
 import Matrix
 import AbsDensematrix

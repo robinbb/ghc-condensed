@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE InterruptibleFFI #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 module GHC.Internal.IO.Handle.Lock (
     FileLockingNotSupported(..)

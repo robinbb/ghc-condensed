@@ -4,6 +4,11 @@
 
 module T12522a where
 
+import Data.List ((++))
+import Data.Function (($))
+import Text.Show (Show(show))
+import Prelude (undefined)
+
 import Data.Kind (Type)
 
 newtype I a = I a

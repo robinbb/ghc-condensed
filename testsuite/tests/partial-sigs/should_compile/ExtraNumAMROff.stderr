@@ -1,4 +1,4 @@
 TYPE SIGNATURES
-  foo :: forall a. Num a => a
+  foo :: forall a. GHC.Internal.Num.Num a => a
 Dependent modules: []
 Dependent packages: [base-4.23.0.0]

@@ -2,6 +2,9 @@
 
 module T10806 where
 
+import Data.Bool (Bool)
+import System.IO (print)
+
 import GHC.TypeLits (Nat, type (<=))
 
 data Q a where

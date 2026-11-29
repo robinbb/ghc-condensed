@@ -2,6 +2,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module TemplateHaskellSplices where
 
+import Prelude
+
 import TemplateHaskellQuasiquotes
 
 $(aDecl)

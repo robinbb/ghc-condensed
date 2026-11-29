@@ -8,6 +8,8 @@
 -- just checking that GHC can parse %fetch_fooXX
 -- and %load/%store with explicit ordering
 
+import Data.Function (($))
+import System.IO (print)
 import GHC.Exts
 import GHC.Int
 import GHC.ST

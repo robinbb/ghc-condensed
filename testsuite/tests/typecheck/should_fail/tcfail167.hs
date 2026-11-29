@@ -5,6 +5,9 @@
 
 module ShouldCompile where
 
+import Data.Char (Char)
+import Prelude (Float)
+
 data T a where
     C1 :: T Char
     C2 :: T Float

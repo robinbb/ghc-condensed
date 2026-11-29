@@ -11,6 +11,11 @@ module Parse
        useP)                                          --  using a parser
       where
 
+import Data.List (head, null, tail, (++))
+import Data.Bool (Bool)
+import Data.Eq (Eq((==)))
+import Data.String (String)
+
 import Data.Char -- 1.3
 
 infixr 1      `elseP`

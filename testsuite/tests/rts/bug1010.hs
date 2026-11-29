@@ -1,5 +1,11 @@
 module Main where
 
+import Data.List (head, length, (++))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+import System.IO (print)
+
 break2 p (x:xs) = if p x then 
                     ([],x:xs)
                   else

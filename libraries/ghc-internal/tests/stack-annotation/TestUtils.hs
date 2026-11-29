@@ -9,6 +9,13 @@ module TestUtils (
 )
 where
 
+import Data.List ((++))
+import Data.Function (($), (.))
+import Control.Monad (Monad((>>=)), mapM_)
+import Control.Applicative (Applicative(pure))
+import Data.String (String)
+import System.IO (IO, putStrLn)
+
 import Control.Exception
 import GHC.Exts
 import GHC.Exts.Heap.Closures as Closures

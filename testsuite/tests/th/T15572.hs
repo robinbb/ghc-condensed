@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T15572 where
 
+import Control.Applicative (Applicative(pure))
+
 import Language.Haskell.TH
 
 $([d| type AbsoluteUnit1 = '() |])

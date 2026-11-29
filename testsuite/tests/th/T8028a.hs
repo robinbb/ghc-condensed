@@ -1,5 +1,8 @@
 module T8028a where
 
+import Data.Maybe (Maybe(Nothing))
+import Control.Monad (Monad(return))
+
 import Language.Haskell.TH
 
 x :: Q [Dec]

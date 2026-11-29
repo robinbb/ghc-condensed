@@ -1,5 +1,9 @@
 {-# LANGUAGE MagicHash #-}
 
+import Data.Bool (Bool)
+import Data.Eq (Eq((/=)))
+import Data.Bounded (Bounded(maxBound))
+import System.IO (IO, print)
 import GHC.Int
 import GHC.Prim
 

@@ -4,6 +4,16 @@
 
 module Haddock.Backends.Hyperlinker.Parser (parse) where
 
+import Data.List (reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(pure, (*>)))
+import Data.Eq (Eq((/=)))
+import System.IO (FilePath)
+import Prelude (Num((-)), fromIntegral)
+
 import Control.Applicative (Alternative (..))
 import Control.Monad.Trans.Class
 import Control.Monad.Trans.Maybe

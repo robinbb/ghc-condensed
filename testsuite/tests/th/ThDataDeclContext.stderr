@@ -1,4 +1,4 @@
-ThDataDeclContext.hs:8:2: error: [GHC-86171]
+ThDataDeclContext.hs:10:2: error: [GHC-86171]
     A data type declaration may not have a context: [AppT (ConT GHC.Internal.Classes.Eq) (VarT a)]
     When splicing a TH declaration:
       data GHC.Internal.Classes.Eq a => T a = MkT a

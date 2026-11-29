@@ -1,6 +1,8 @@
 {-# LANGUAGE Haskell2010 #-}
 module DeprecatedClass where
 
+import Prelude
+
 -- | some class
 class SomeClass a where
   -- | documentation for foo

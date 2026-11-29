@@ -1,18 +1,18 @@
-T2994.hs:11:10: error: [GHC-83865]
+T2994.hs:13:10: error: [GHC-83865]
     • Expecting one more argument to ‘MonadReader Int’
       Expected a constraint,
       but ‘MonadReader Int’ has kind
       ‘k -> Constraint’
     • In the instance declaration for ‘MonadReader Int’
 
-T2994.hs:13:10: error: [GHC-83865]
+T2994.hs:15:10: error: [GHC-83865]
     • Expecting one more argument to ‘MonadReader (Reader' r)’
       Expected a constraint,
       but ‘MonadReader (Reader' r)’ has kind
       ‘k -> Constraint’
     • In the instance declaration for ‘MonadReader (Reader' r)’
 
-T2994.hs:15:10: error: [GHC-83865]
+T2994.hs:17:10: error: [GHC-83865]
     • Expected kind ‘(Type -> Type) -> Constraint’,
         but ‘MonadReader r r’ has kind ‘Constraint’
     • In the instance declaration for ‘MonadReader r r (Reader' r)’

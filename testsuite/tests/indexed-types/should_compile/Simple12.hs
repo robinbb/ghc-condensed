@@ -2,6 +2,8 @@
 
 module Simple12 where
 
+import Prelude (undefined)
+
 type family F a
 
 same :: a -> a -> a

@@ -4,6 +4,10 @@
 
 module ShouldCompile where
 
+import Data.List ((++))
+import Data.Bool (Bool)
+import Prelude (error)
+
 class Data a where {}
 
 type GenericQ r = forall a. Data a => a -> r

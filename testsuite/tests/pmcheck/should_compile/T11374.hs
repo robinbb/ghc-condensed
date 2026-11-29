@@ -3,6 +3,16 @@
 
 module T11374 where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Bounded (Bounded)
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (Integer)
+
 data Type   = TCon TCon [Type]
             | TUser String [Type] Type
             | TRec [(String,Type)]

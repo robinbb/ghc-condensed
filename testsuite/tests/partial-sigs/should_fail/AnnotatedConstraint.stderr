@@ -1,7 +1,7 @@
-AnnotatedConstraint.hs:4:25: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+AnnotatedConstraint.hs:7:25: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
     • Found type wildcard ‘_’ standing for ‘a’
       Where: ‘a’ is a rigid type variable bound by
                the inferred type of foo :: Eq a => a -> (a, a)
-               at AnnotatedConstraint.hs:4:1-26
+               at AnnotatedConstraint.hs:7:1-26
     • In the type signature: foo :: Eq a => a -> (a, _)
 

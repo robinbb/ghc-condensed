@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 module Dummy where
 
 import GHC.Internal.Bignum.Integer ()

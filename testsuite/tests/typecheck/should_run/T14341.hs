@@ -1,5 +1,8 @@
 {-# LANGUAGE TypeApplications #-}
 
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (IO, print)
 import Type.Reflection
 
 main :: IO ()

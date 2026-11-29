@@ -4,6 +4,7 @@
 
 -- bitwise instructions on unsigned integer vectors
 
+import System.IO (IO, print, putStrLn)
 import GHC.Exts
 import GHC.Word
 import GHC.Prim

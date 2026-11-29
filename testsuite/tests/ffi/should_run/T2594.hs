@@ -1,5 +1,6 @@
 {-# options -fffi #-}
 
+import System.IO (IO, print)
 import Foreign
 import Foreign.C.Types
 

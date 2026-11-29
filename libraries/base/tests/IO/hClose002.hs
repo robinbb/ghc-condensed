@@ -1,3 +1,5 @@
+import Data.Either (Either)
+import Data.Function (($))
 import System.IO
 import Control.Exception
 

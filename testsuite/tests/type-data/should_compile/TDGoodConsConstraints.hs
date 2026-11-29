@@ -2,6 +2,8 @@
 {-# LANGUAGE GADTs #-}
 module TDGoodConsConstraints where
 
+import Data.Int (Int)
+
 import Data.Kind (Type)
 import Data.Type.Equality
 

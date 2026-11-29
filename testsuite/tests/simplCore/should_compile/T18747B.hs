@@ -5,6 +5,8 @@
 {-# LANGUAGE UndecidableInstances #-}
 module T18747B where
 
+import Data.Bool (Bool)
+
 import Data.Kind
 import Data.Type.Equality
 

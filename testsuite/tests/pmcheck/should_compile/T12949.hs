@@ -1,5 +1,7 @@
 module T12949 where
 
+import Data.Maybe (Maybe(Just, Nothing))
+
 class Foo a where
   foo :: Maybe a
 

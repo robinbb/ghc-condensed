@@ -2,6 +2,8 @@
 
 module T2767a where
 
+import Control.Monad (Monad(return))
+
 import Data.Kind (Type)
 
 main = return ()

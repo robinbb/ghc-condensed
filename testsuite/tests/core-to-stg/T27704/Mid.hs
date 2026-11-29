@@ -1,6 +1,10 @@
 {-# LANGUAGE GADTs, ConstraintKinds #-}
 module Mid where
 
+import Data.List (length)
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 import {-# SOURCE #-} Callee
 
 class UC a => MC a where

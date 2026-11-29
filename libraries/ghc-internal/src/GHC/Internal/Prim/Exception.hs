@@ -1,6 +1,5 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 {-# OPTIONS -Wno-unused-imports #-}
     -- See wrinkle (TD1)

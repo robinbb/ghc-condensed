@@ -1,6 +1,13 @@
 {-# LANGUAGE MagicHash #-}
 -- !!! test tryTakeMVar
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>)))
+import Data.Int (Int)
+import System.IO (IO, print, putStrLn)
+import Prelude (Num((*)))
 import Control.Concurrent
 import Control.Exception
 

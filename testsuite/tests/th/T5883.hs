@@ -2,6 +2,8 @@
 {-# LANGUAGE TypeFamilies    #-}
 module T5883 where
 
+import Text.Show (Show(show))
+
 import Language.Haskell.TH
 
 $( [d|

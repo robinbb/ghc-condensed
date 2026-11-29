@@ -19,6 +19,11 @@
 
 module Vector where
 
+import Data.Bool (Bool(True))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord(max))
+import Prelude (Floating(sqrt), Fractional((/)), Num((*), (+), (-)))
+
 import Interval
 import Types
 

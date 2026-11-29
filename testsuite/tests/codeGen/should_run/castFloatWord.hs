@@ -1,3 +1,8 @@
+import Data.List (map, (++))
+import Data.Function (($), (.))
+import Control.Monad (mapM_)
+import System.IO (IO, print, putStrLn)
+import Prelude ((^))
 import Data.Bits
 import GHC.Float
 import GHC.Word

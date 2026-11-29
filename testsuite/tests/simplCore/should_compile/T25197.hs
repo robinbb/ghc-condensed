@@ -2,6 +2,10 @@
 
 module T25197 where
 
+import Data.Function (($))
+import System.IO (IO, print)
+import Prelude (Num((+)))
+
 import T25197_TH
 import GHC.Exts
 

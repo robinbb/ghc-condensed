@@ -9,6 +9,14 @@
 -- argument.
 module Main where
 
+import Data.List (map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Prelude (error)
+
 import GHC
 import GHC.Driver.Session
 import GHC.Driver.Backend

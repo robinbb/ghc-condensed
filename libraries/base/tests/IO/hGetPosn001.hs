@@ -2,6 +2,10 @@
 
 module Main(main) where
 
+import Data.Either (either)
+import Text.Show (Show(show))
+import Prelude (error)
+
 import Control.Monad
 import System.Directory (removeFile, doesFileExist)
 import System.IO

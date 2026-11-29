@@ -1,4 +1,5 @@
 module T12035 where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import T12035a
 type T = Bool
 --y = f True

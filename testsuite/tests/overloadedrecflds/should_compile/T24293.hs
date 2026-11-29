@@ -1,5 +1,9 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T24293 where
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+import Text.Show (Show(show))
 import Language.Haskell.TH
 
 data Cheval = Cheval { hibou :: Int }

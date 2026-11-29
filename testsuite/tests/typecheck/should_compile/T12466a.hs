@@ -4,6 +4,8 @@
 {-# LANGUAGE TypeOperators #-}
 module T12466a where
 
+import Prelude (type (~))
+
 import GHC.TypeLits (Nat)
 import Unsafe.Coerce (unsafeCoerce)
 

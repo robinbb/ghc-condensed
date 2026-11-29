@@ -1,4 +1,4 @@
-Breakpoint 0 activated at result001.hs:1:13-21
-Stopped in Main.f, result001.hs:1:13-21
+Breakpoint 0 activated at result001.hs:4:13-21
+Stopped in Main.f, result001.hs:4:13-21
 _result :: [b] = _
 xs :: [b] = _

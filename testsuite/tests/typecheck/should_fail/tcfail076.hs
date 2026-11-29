@@ -11,6 +11,8 @@ Needless to say that it uses some of GHC's arcane type extensions.
 
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data ContT m a          =  KContT (forall res. (a -> m res) -> m res)
 unKContT (KContT x)     =  x
 

@@ -1,3 +1,8 @@
+import Data.List (map)
+import Data.Function (($))
+import System.IO (IO, print)
+import Prelude (Float, Fractional((/)), Num((*)),
+                RealFloat(exponent, significand), RealFrac(truncate), seq)
 import Data.Word( Word8 )
 
 toV :: Float -> Word8

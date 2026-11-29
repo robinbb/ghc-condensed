@@ -9,6 +9,8 @@ module Minimal
   , EmptyMin(..)
   ) where
 
+import Prelude
+
 class Foo a where
   -- | Any two of these are required...
   foo :: a

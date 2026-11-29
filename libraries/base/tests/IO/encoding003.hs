@@ -1,3 +1,4 @@
+import Control.Monad (Monad((>>=)))
 import System.IO
 import System.Directory
 import Data.Char

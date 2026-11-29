@@ -4,6 +4,12 @@
 
 module Main where
 
+        import Data.Maybe (Maybe(Just, Nothing))
+        import Data.Ord (Ord)
+        import Data.String (String)
+        import Text.Show (Show(show))
+        import System.IO (putStrLn)
+
         import Data.List( sort )
 
         just = [Just "fred",Just "bill"]

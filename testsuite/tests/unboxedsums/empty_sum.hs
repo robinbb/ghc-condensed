@@ -2,6 +2,10 @@
 
 module Main where
 
+import Data.List ((++))
+import Data.String (String)
+import System.IO (IO, putStrLn)
+
 type Null = (# #)
 
 {-# NOINLINE showNull #-}

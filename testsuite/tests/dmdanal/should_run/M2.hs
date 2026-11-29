@@ -1,5 +1,10 @@
 module M2 where
 
+import Data.Function (($), (.))
+import Data.Enum (Enum(succ))
+import Data.Int (Int)
+import Prelude (Float, Num((+)), fromIntegral, seq)
+
 -- f's stable unfolding template is the PAP `mk g`, which is not
 -- eta-expanded, so its DmdType has depth 0. The big lambda keeps the
 -- template large enough that f does not certainlyWillInline, so it is

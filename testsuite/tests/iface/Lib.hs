@@ -1,5 +1,7 @@
 module Lib where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Utils.Binary
 import GHC.Iface.Binary
 import qualified Data.ByteString as B

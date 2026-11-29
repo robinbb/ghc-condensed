@@ -1,5 +1,13 @@
 module LazyHClose (testSuite) where
 
+import Data.Function (const, ($))
+import Control.Monad (Monad(return), mapM_)
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO, appendFile)
+import Prelude (seq)
+
 import Control.Monad (void, forM_)
 import Data.ByteString.Internal (toForeignPtr)
 import Foreign.C.String (withCString)

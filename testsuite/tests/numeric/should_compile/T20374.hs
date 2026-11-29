@@ -4,6 +4,9 @@
 
 module T20374 where
 
+import Data.Bounded (Bounded(maxBound))
+import Prelude (error)
+
 import GHC.Exts
 
 foo0 (# #) = timesInt2# 100005# 6832#

@@ -1,6 +1,8 @@
 
 module T1969 where
 
+import Data.String (String)
+
 class C a where
     c :: a -> String
     d :: a -> String

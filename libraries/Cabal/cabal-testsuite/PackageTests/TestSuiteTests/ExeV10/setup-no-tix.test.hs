@@ -8,6 +8,7 @@
 #define MIN_VERSION_Cabal(x,y,z) 1
 #endif
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 import Distribution.Simple.Hpc
 #if MIN_VERSION_Cabal(3,11,0)

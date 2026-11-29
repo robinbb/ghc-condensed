@@ -4,6 +4,9 @@
 
 module Foo2 where
 
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 data T t a where
   T :: a -> T () a
 

@@ -4,6 +4,10 @@
 
 module Nilsson where
 
+import Data.Function (const, id, (.))
+import Data.String (String)
+import Prelude (Double, undefined)
+
 data Event a = NoEvent | Event a
 
 fromEvent :: Event a -> a

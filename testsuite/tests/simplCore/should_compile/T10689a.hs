@@ -16,6 +16,8 @@ ghc-stage2: panic! (the 'impossible' happened)
 
 module List (sFoldr1) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind (Type)
 
 data Proxy t

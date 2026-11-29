@@ -4,6 +4,8 @@
 
 module Q where
 
+import Prelude (error)
+
 class Transformer t a | t -> a where
     transform :: t -> l a -> (forall l'. l' a -> b) -> b
 

@@ -8,6 +8,7 @@
 -- to a foreign function.
 -- See test T16650a for more commentary.
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import GHC.Exts
 import GHC.Word
 import GHC.IO

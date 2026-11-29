@@ -1,5 +1,7 @@
 module T9445 (Transform) where
 
+import Prelude (Float, Num(abs))
+
 data Transform = Transform
     { m00 :: !Float, m10 :: !Float, m20 :: !Float
     , m01 :: !Float, m11 :: !Float, m21 :: !Float

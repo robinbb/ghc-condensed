@@ -1,6 +1,12 @@
 {-# LANGUAGE BangPatterns #-}
 module Main where
 
+import Data.List ((++))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False))
+import Data.Function (($))
+import System.IO (IO, putStrLn)
+
 import GHC.ByteCode.Linker
 import GHC.Core.Opt.Monad
 import Data.Array

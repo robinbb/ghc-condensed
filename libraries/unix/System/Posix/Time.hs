@@ -20,6 +20,8 @@ module System.Posix.Time (
         -- how much already supported by System.Time?
   ) where
 
+import System.IO (IO)
+
 import System.Posix.Types
 import Foreign
 import Foreign.C

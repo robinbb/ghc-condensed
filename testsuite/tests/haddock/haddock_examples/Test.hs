@@ -107,6 +107,12 @@ module Test (
       , SinceClass(..) -- ^ @since 5.0
    ) where
 
+import Data.Maybe (Maybe)
+import Data.Bool (Bool)
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Float, undefined)
+
 import Hidden
 import Visible
 

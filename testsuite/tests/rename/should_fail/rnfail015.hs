@@ -1,5 +1,7 @@
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- !!! duplicate constructors in datatype
 -- (bug report from Alex Ferguson, c. 2.06)
 

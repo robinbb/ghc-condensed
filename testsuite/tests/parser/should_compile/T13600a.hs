@@ -1,5 +1,7 @@
 module T13600a where
 
+import Data.List ((!!))
+
 f ! x = f !! x
 
 x = [1,2,3] ! 1

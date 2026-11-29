@@ -37,6 +37,9 @@ the minimum of recompilation.
 \prog{maxchar} is the largest integer code in the implementation.
 \begin{haskell}
 
+> import Data.Int (Int)
+> import Data.String (String)
+> import Text.Show (ShowS, showChar, showString)
 > maxchar ::  Int
 > maxchar  =  127
 

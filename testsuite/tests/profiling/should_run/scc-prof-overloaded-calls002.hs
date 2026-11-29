@@ -8,6 +8,15 @@
 
 module Main where
 
+import Data.Function (($))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Enum (Enum)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO, putStrLn)
+import Prelude (Integral, Num, Real)
+
 data X = X
 
 instance Show     X where

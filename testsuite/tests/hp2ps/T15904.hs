@@ -1,5 +1,8 @@
 module T15904 (main) where
 
+import Control.Monad (mapM_)
+import System.IO (IO, putStrLn)
+
 import System.Environment
 
 main :: IO ()

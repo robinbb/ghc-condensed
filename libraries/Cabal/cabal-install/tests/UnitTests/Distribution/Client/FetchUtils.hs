@@ -4,6 +4,19 @@ module UnitTests.Distribution.Client.FetchUtils
   )
 where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>)))
+import Control.Applicative (Applicative(pure))
+import Data.Ord (Ord((<)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (error, undefined, userError)
+
 import Control.Concurrent (threadDelay)
 import Control.Exception
 import Data.Time.Clock (NominalDiffTime, UTCTime, diffUTCTime, getCurrentTime)

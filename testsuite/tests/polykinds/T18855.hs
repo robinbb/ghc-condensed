@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module Bug where
 
+import Data.Either (Either)
+
 import Data.Kind
 
 type family Apply (f :: a -> b) (x :: a) :: b

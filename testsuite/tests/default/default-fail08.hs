@@ -2,6 +2,7 @@
 
 {-# LANGUAGE Haskell2010, ConstraintKinds, NamedDefaults #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Functor.Identity (Identity (Identity))
 
 class C a b where

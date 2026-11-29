@@ -5799,6 +5799,9 @@ packages:
     git: https://github.com/HeinrichApfelmus/vault.git
     tag: v0.3.2.0
   tests: true
+  patched: >-
+    src/Data/Unique/Really/Core.h, the included template that is the module, imports the
+    Prelude: the import tool rewrites Haskell sources only (patches/vault.patch)
 - name: vector-algorithms
   version: 0.9.1.0
   tier: 2

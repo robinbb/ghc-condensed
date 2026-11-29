@@ -2,6 +2,11 @@
 
 module T24810 where
 
+import Data.Bool (Bool(True))
+import Data.Eq (Eq)
+import System.IO (IO, print)
+import Prelude (type (~))
+
 import GHC.TypeLits
 
 -------------------------

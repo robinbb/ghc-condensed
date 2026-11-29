@@ -5,6 +5,14 @@
 
 module Main where
 
+import Data.List (foldl1, iterate, take, unwords, (++))
+import Data.Ord (Ord(max))
+import Data.Int (Int)
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+import Prelude (Integral(mod, quot), Num((+)), seq)
+
 import System.Environment(getArgs)
 import Control.Parallel
 import Tree

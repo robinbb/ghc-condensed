@@ -12,6 +12,11 @@
 
 module Main where
 
+import Data.List ((++))
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Num((-)))
+
 go :: [Int] -> [Int] -> [Int]
 go (0:xs) !k = k
 go (n:xs) !k = go (n-1 : xs) (k ++ k)

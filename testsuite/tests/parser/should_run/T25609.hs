@@ -1,4 +1,5 @@
 
+import System.IO (IO, print)
 main :: IO ()
 main = do
   -- strings with comment tokens

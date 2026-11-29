@@ -1,6 +1,5 @@
 {-# LANGUAGE Trustworthy #-}
-{-# LANGUAGE NoImplicitPrelude
-           , BangPatterns
+{-# LANGUAGE BangPatterns
            , MagicHash
            , UnboxedTuples
   #-}

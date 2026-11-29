@@ -2,5 +2,7 @@
 
 module T11462 where
 
+import Prelude (undefined)
+
 impossible :: a
 impossible = undefined

@@ -2,6 +2,14 @@
 
 module Main( main ) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read, read)
+import Text.Show (Show(show))
+import System.IO (print)
+
 data Command = Commit (Maybe String) | Foo | Baz Bool | Boz Int
              deriving (Read,Show)
 

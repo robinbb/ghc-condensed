@@ -5,6 +5,8 @@ module Utils.MergeFunc
   , MapSet_WhenMissingSetFunc(..)
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.QuickCheck (CoArbitrary, Function, Arbitrary(..), oneof)
 import Utils.Strictness (Func, Func2, Func3)
 

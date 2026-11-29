@@ -1,6 +1,7 @@
 
 ==================== Parser ====================
 module ShouldCompile where
+import Data.Eq ( Eq )
 test ::
   (Eq a) =>
   -- | doc1

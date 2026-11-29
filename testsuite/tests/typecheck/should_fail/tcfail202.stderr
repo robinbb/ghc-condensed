@@ -1,5 +1,5 @@
-tcfail202.hs:10:10: error: [GHC-46208]
+tcfail202.hs:12:10: error: [GHC-46208]
     Functional dependencies conflict between instance declarations:
-      instance C Bool Int Float -- Defined at tcfail202.hs:10:10
-      instance C Char Int Double -- Defined at tcfail202.hs:11:10
+      instance C Bool Int Float -- Defined at tcfail202.hs:12:10
+      instance C Char Int Double -- Defined at tcfail202.hs:13:10
 

@@ -1,6 +1,9 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T5566 where
 
+import Data.Int (Int)
+import Text.Show (Show(show))
+
 class C a where
      c :: a
 

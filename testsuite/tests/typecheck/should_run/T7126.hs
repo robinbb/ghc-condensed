@@ -2,6 +2,11 @@
 
 module Main where
 
+import Data.Function (id, ($))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO, print)
+
 main :: IO ()
 main =  do
   let k1 = func1 1 :: Int

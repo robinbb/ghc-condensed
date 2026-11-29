@@ -13,6 +13,15 @@
 
 	mapcat - map a function over a list and concatenates the results
 
+> import Data.List (and, concat, filter, foldr, length, map, (++))
+> import Data.Bool (Bool, otherwise, (&&))
+> import Data.Char (Char)
+> import Data.Eq (Eq((/=), (==)))
+> import Data.Ord (Ord((<=)))
+> import Data.Enum (Enum(fromEnum))
+> import Data.Int (Int)
+> import Data.String (String)
+> import Prelude (Integral(div), Num((*), (+), (-)), (^))
 > mapcat :: (a->[b]) -> [a] -> [b]
 > mapcat f x = foldr (++) [] (map f x)
 

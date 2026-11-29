@@ -1,3 +1,5 @@
+import System.IO (print)
+import Prelude (Num((+), (-)))
 import Data.Word
 fib :: Word -> Word
 fib 0 = 1

@@ -2,6 +2,11 @@
 
 module Main where
 
+import Data.Bool (Bool)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import System.IO (print)
+
 data Term a where
    Lit    :: Int -> Term Int
    IsZero :: Term Int -> Term Bool

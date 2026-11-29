@@ -2,6 +2,14 @@ module Test.Calendar.ClipDates (
     clipDates,
 ) where
 
+import Data.List (concatMap, map, zip, (++))
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integer)
+
 import Data.Time.Calendar
 import Data.Time.Calendar.OrdinalDate
 import Data.Time.Calendar.WeekDate

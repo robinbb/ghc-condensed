@@ -1,6 +1,8 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
 import GHC.Exts
 import GHC.IO
 import ClosureSizeUtils

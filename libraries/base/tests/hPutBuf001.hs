@@ -1,3 +1,5 @@
+import Data.Bool (Bool(True))
+import Data.Function (($))
 import System.IO
 import Foreign
 import Foreign.C

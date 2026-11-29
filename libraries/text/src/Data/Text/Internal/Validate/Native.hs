@@ -7,6 +7,11 @@ module Data.Text.Internal.Validate.Native
   , isValidUtf8ByteArrayHaskell
   ) where
 
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 import Data.Array.Byte (ByteArray(ByteArray))
 import Data.ByteString (ByteString)
 import GHC.Exts (ByteArray#,Int(I#),indexWord8Array#)

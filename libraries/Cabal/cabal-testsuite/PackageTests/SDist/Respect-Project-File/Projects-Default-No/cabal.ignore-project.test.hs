@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Cabal.Prelude
 
 -- This test correctly writes sdist/uv-0.1.tar.gz for the uv.cabal package.

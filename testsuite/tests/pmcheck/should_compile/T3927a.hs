@@ -3,6 +3,8 @@
 
 module T3927a where
 
+import Data.Int (Int)
+
 type family F a
 type instance F a = ()
 

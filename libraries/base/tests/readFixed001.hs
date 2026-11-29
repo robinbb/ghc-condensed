@@ -1,4 +1,7 @@
 
+import Data.String (String)
+import Text.Read (reads)
+import System.IO (IO, print)
 import Data.Fixed
 
 main :: IO ()

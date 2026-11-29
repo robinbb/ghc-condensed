@@ -1,5 +1,11 @@
 module Distribution.Types.ParStrat where
 
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+
 -- | How to control parallelism, e.g. a fixed number of jobs or by using a system semaphore.
 data ParStratX sem
   = -- | Compile in parallel with the given number of jobs (`-jN` or `-j`).

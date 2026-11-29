@@ -3,6 +3,8 @@
 
 module T17162 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 charIsRepresentable :: TextEncoding -> Char -> IO Bool
 charIsRepresentable !enc c =
   withCString enc [c]

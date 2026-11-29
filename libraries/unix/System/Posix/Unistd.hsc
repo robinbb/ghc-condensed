@@ -51,6 +51,13 @@ module System.Posix.Unistd (
 -}
   ) where
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import System.IO (IO)
+import Prelude (Integer, Integral(divMod), Num((*)), fromIntegral)
+
 #include "HsUnix.h"
 
 import Foreign.C.Error

@@ -6,6 +6,12 @@
 --
 module Engine(prove) where
 
+import Data.List ((++))
+import Data.Bool (otherwise)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (Num((+), (-)))
+
 import PrologData
 import Subst
 

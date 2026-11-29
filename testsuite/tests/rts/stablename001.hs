@@ -1,3 +1,7 @@
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import System.IO (print)
+import Prelude (Integer, seq)
 import System.Mem.StableName
 import System.Mem
 

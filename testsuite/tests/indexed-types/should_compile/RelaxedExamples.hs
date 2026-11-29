@@ -2,6 +2,9 @@
 
 module RelaxedExamples where
 
+import Data.Bool (Bool)
+import Data.Char (Char)
+
 type family F1 a
 type family F2 a
 type family F3 a

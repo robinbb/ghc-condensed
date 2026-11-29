@@ -1,5 +1,11 @@
 module Main where
 
+import Data.List (length)
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integer, error)
+
 import Data.Bits
 import Control.Monad
 

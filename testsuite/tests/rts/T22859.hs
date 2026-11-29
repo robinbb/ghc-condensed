@@ -1,6 +1,13 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
 
+import Data.List (length)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
+import Data.Function (flip, ($), (.))
+import Data.Ord (Ord((>)))
+import Text.Show (Show(show))
+import Prelude (Num((+)))
 import Control.Exception
 import Control.Exception.Backtrace
 import Control.Concurrent

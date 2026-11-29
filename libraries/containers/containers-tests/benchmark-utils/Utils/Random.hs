@@ -2,6 +2,10 @@ module Utils.Random
   ( shuffle
   ) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
+import Prelude (Num((-)))
+
 import Data.List (unfoldr)
 import qualified Data.Sequence as Seq
 import System.Random (StdGen, mkStdGen, randomR)

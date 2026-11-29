@@ -1,6 +1,10 @@
 module T9233a where
 
 
+import Data.Bool (Bool)
+import Control.Monad (Monad(return))
+import Data.String (String)
+
 data X = X {
   f1 :: String,
   f2 :: !Bool,

@@ -1,6 +1,15 @@
 
 module Main(main) where
 
+import Data.List (head, length, map, tail)
+import Data.Bool (Bool(True))
+import Data.Ord (Ord((<), (<=)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+import Prelude (Floating(exp), Fractional((/)), Integral(div, mod),
+                Num((*), (+), (-)), RealFrac(truncate), fromIntegral)
+
 --import Int( Num(fromInt) )
 
 newtype RNG_State = RNG_State (Int, Int, Int)

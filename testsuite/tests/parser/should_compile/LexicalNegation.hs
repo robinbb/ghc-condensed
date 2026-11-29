@@ -2,6 +2,11 @@
 
 module LexicalNegation where
 
+import Data.Bool (Bool)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (Num((*), (+), (-)))
+
 import Data.Ratio
 
 x :: Int

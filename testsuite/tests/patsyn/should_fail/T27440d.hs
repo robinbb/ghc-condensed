@@ -1,6 +1,8 @@
 {-# LANGUAGE ExistentialQuantification, PatternSynonyms, TypeAbstractions #-}
 module T27440d where
 
+import Text.Show (Show)
+
 data S = forall a. Show a => MkS a
 
 pattern P :: Show a => a -> S

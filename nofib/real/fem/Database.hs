@@ -11,6 +11,12 @@
 -- **********************************************************************
 
 module Database(idatabase,rdatabase) where
+import Data.List (drop, dropWhile, elem, length, reverse, takeWhile, words)
+import Data.Tuple (fst, snd)
+import Data.Char (Char)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (Float, Fractional((/)), Num((*), (+), (-)))
 import Data.Array
 import Data.Char (isDigit)
 

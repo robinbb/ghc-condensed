@@ -27,6 +27,13 @@ module Data.Text.Unsafe
     , dropWord8
     ) where
 
+import Data.Bool (otherwise)
+import Data.Char (Char)
+import Data.Ord (Ord((<), (>=)))
+import Data.Int (Int)
+import Text.Show (Show)
+import Prelude (Num((+), (-)))
+
 #if defined(ASSERTS)
 import Control.Exception (assert)
 import GHC.Stack (HasCallStack)

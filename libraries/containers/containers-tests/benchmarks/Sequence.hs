@@ -1,6 +1,21 @@
 {-# LANGUAGE BangPatterns #-}
 module Main where
 
+import Data.List (foldl, foldl', foldr, map, take)
+import Data.Tuple (uncurry)
+import Data.Char (Char)
+import Data.Function (flip, id, ($), (.))
+import Control.Monad (Monad(return))
+import Data.Foldable (Foldable(foldMap))
+import Data.Traversable (Traversable(sequenceA, traverse))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, (>)))
+import Data.Bounded (Bounded(maxBound))
+import Data.Enum (Enum(toEnum))
+import Data.Int (Int)
+import Prelude (Floating(sqrt), Integral(div, mod), Num((*), (+), (-)),
+                RealFrac(floor), even, fromIntegral, seq)
+
 import Control.Applicative
 import Control.DeepSeq (rnf)
 import Control.Exception (evaluate)

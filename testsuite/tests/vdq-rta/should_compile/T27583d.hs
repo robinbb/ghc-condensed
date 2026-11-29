@@ -1,6 +1,8 @@
 {-# LANGUAGE GADTs, RequiredTypeArguments, PatternSynonyms #-}
 module T27583d where
 
+import Data.Int (Int)
+
 data T a where
   MkT :: forall a -> a -> T a
 

@@ -1,3 +1,4 @@
 module P where
+import Prelude
 instance Show (a -> b) where
     show = undefined

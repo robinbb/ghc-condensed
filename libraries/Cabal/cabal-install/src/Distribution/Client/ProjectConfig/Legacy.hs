@@ -32,6 +32,8 @@ module Distribution.Client.ProjectConfig.Legacy
   , renderPackageLocationToken
   ) where
 
+import Control.Monad (mapM_, sequence)
+
 import Data.Coerce (coerce)
 import Distribution.Client.Compat.Prelude
 

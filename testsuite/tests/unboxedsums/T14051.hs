@@ -2,6 +2,10 @@
 
 module Main where
 
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import System.IO (IO, print)
+
 import T14051a
 
 main :: IO ()

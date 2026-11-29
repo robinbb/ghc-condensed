@@ -5,6 +5,9 @@
 
 module T10421_Y where
 
+import System.IO (IO)
+import Prelude (undefined)
+
 import T10421_Form
 
 mreq :: a -> b -> c -> IO (FormResult d, ())

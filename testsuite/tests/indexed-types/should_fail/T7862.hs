@@ -6,6 +6,8 @@
 
 module T7862 where
 
+import Prelude (Num, undefined)
+
 type family Scalar t
 
 newtype Tower s a = Tower [a]

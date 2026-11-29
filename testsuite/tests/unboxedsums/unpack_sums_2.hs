@@ -1,5 +1,8 @@
 module Lib where
 
+import Data.Int (Int)
+import Prelude (Float)
+
 data Number = F {-# UNPACK #-} !Float | I {-# UNPACK #-} !Int
 
 -- This UNPACK was causing a panic:

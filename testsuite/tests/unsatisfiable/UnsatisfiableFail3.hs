@@ -1,6 +1,11 @@
 
 module UnsatisfiableFail3 where
 
+import Data.Bool (Bool)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (Double, Num((+)))
+
 import GHC.TypeError
 
 

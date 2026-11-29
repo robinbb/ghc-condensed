@@ -1,5 +1,7 @@
 module T7944 where
 
+import Data.Function (($))
+
 import GHC.Exts
 
 -- Force specialisation of "go"

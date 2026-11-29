@@ -1,5 +1,10 @@
 module Main where
 
+import Data.Function (($))
+import Data.Word (Word)
+import System.IO (IO, print)
+import Prelude (Integral(mod))
+
 testfn :: Word -> IO ()
 testfn wseq = do
   print $ wseq `mod` 1

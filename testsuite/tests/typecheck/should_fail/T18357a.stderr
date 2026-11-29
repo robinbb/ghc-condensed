@@ -1,4 +1,4 @@
-T18357a.hs:9:10: error: [GHC-25897]
+T18357a.hs:11:10: error: [GHC-25897]
     • Couldn't match kind ‘r’ with ‘LiftedRep’
       Expected kind ‘TYPE r’, but ‘Int’ has kind ‘Type’
     • In the type ‘Int’

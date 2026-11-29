@@ -3,6 +3,9 @@
 module TH_reifyType1
 where
 
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 import Language.Haskell.TH
 
 foo :: Int -> Int

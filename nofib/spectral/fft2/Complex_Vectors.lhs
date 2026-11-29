@@ -1,6 +1,11 @@
 > module Complex_Vectors
 >         (ComplexF, rootsOfUnity,thetas, norm,distance)
 > where
+> import Data.List (map, sum, zipWith)
+> import Data.Function ((.))
+> import Data.Int (Int)
+> import Prelude (Double, Floating(cos, pi, sin, sqrt), Fractional((/)),
+>                 Integral(toInteger), Num(fromInteger, (*), (-)), (^))
 > import Data.Complex
 
 > type ComplexF = Complex Double

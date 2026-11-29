@@ -1,4 +1,6 @@
 {-# LANGUAGE MagicHash #-}
+import Data.List (concatMap, last, length)
+import System.IO (print)
 import System.Mem
 import GHC.Base
 

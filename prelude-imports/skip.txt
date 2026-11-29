@@ -1,0 +1,41 @@
+# Sources the import tool leaves alone, one path or glob per line, relative
+# to the repository root. These modules are compiled with -XNoImplicitPrelude
+# or -XRebindableSyntax from their test's all.T or Makefile rather than from
+# a pragma, so they already live without the implicit import.
+testsuite/tests/package/package01.hs
+testsuite/tests/package/package01e.hs
+testsuite/tests/package/package02.hs
+testsuite/tests/package/package03.hs
+testsuite/tests/package/ImportReexport.hs
+testsuite/tests/cabal/T12485/Main.hs
+testsuite/tests/cabal/T27013d/Composition.hs
+testsuite/tests/module/base01/GHC/*.hs
+# Templates happy copies into every generated parser, after the grammar's
+# own header block; the preamble belongs in the grammar file. (alex's
+# templates start under a conditional and are left alone anyway.)
+external-packages/vendored/happy-lib/data/*.hs
+external-packages/projects/purescript/vendored/happy-lib-*/data/*.hs
+# Parser test fixtures, read as data and compared with golden files (the
+# same list as FIXTURES in external-packages/lib/strip.rb).
+external-packages/haskell-src-exts/tests/examples/*
+# Haskell literals a test reads as data (http2's EncodeSpec `read`s this
+# file); found by the corpus test diff of phase 0.
+external-packages/http2/bench-hpack/*
+# hpc's test fixtures: compiled by the tests at run time and read as text
+# by the markup tests, whose gold HTML quotes the source.
+utils/hpc/test/GHC/inputs/*
+utils/hpc/test/Markup/input/*
+utils/hpc/test/Report/input/*
+utils/hpc/test/ShowTix/input/*
+# The same fixtures seen through the libtests project's link.
+external-packages/projects/libtests/hpc-bin/test/GHC/inputs/*
+external-packages/projects/libtests/hpc-bin/test/Markup/input/*
+external-packages/projects/libtests/hpc-bin/test/Report/input/*
+external-packages/projects/libtests/hpc-bin/test/ShowTix/input/*
+# alex's lexer templates are fragments spliced into generated lexers, whose
+# imports come from the grammar's header.
+external-packages/alex/data/*
+external-packages/projects/*/vendored/alex-*/data/*
+# happy's parser templates are fragments too.
+external-packages/vendored/happy-lib/data/*
+external-packages/projects/*/vendored/happy-lib-*/data/*

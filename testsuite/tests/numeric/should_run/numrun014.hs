@@ -4,6 +4,9 @@
 
 module Main (main) where
 
+import System.IO (IO, print, putStrLn)
+import Prelude (Double, Float, Fractional((/)), Num((*), (+), (-)))
+
 zero :: Double
 zero = 0
 

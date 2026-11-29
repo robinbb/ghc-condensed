@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import System.FilePath (normalise)
 import Test.Cabal.Prelude
 main = setupTest $ do

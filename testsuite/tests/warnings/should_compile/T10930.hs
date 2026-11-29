@@ -1,6 +1,8 @@
 {-# LANGUAGE NegativeLiterals #-}
 module T10930 where
 
+import Data.Word (Word)
+
 import Numeric.Natural
 
 x = -123 :: Word

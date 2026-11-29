@@ -3,6 +3,9 @@ module Types
   , SOHandleExport
   ) where
 
+import Data.String (String)
+import System.IO (IO)
+
 import Foreign
 
 data SOHandles = SOHandles

@@ -3,6 +3,8 @@
 
 module T14162 where
 
+import Data.Maybe (Maybe(Nothing))
+
 import Data.Kind
 
 data SubList (a :: Maybe w) :: Type where

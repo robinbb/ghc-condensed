@@ -2,6 +2,15 @@ module Trit (Trit, rationalToTrit, getIntegral, getFraction, getFraction',
                 neg, addTrits, subTrits, shiftLeft, shiftRight, multiply
                 ) where
 
+import Data.List (init, last, take, (++))
+import Data.Tuple (fst, snd)
+import Data.Bool (otherwise)
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Prelude (Integer, Integral(div), Num((*), (-)), Real(toRational))
+
 import Stream
 import Utilities
 import Data.Ratio

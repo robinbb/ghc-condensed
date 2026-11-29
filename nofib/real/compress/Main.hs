@@ -13,6 +13,12 @@
 
 module Main (main) where
 
+import Data.List (length, map, take)
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+import Data.Enum (Enum(toEnum))
+import Prelude (Integral(mod), Num((-)))
+
 import Defaults
 import BinConv          -- binary conversion routines
 import Encode     -- coding routine

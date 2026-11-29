@@ -1,6 +1,9 @@
 -- !!! Test that we can call a foreign import "wrapper" using foreign
 -- import "dynamic", in both IO and non-IO flavours.
 
+import Control.Monad (Monad(return))
+import System.IO (IO, print)
+import Prelude (Num((*)))
 import Foreign
 import Foreign.C
 

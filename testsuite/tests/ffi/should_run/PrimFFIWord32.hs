@@ -4,6 +4,8 @@
 
 module Main where
 
+import System.IO (IO, print)
+
 import GHC.Exts
 
 foreign import ccall "add_all_word32"

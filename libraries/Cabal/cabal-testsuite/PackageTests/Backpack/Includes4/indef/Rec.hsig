@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 signature Rec(A(..), B(..)) where
 data A = A B
 data B = B A

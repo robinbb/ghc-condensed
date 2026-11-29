@@ -1,6 +1,8 @@
 {-# LANGUAGE GADTs #-}
 module T12087 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data F1 a where
   MkF1 :: Ord a => Eq a => a -> F1 a
 

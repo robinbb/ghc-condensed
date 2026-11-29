@@ -3,6 +3,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module Bug1103 where
 
+import Prelude
+
 import Data.Kind
 
 data family   Foo1 :: Type -> Type

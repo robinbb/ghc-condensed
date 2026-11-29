@@ -3,6 +3,9 @@
 -- See #14473
 -- This is a testcase for underscores in invalid positions.
 
+import Data.Function ((.))
+import System.IO (IO, print)
+import Prelude (Num((+)))
 main :: IO ()
 main = do
     print [

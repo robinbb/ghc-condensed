@@ -1,23 +1,23 @@
-T10999.hs:5:6: error: [GHC-88464]
+T10999.hs:7:6: error: [GHC-88464]
     • Found extra-constraints wildcard standing for ‘Ord a’
       Where: ‘a’ is a rigid type variable bound by
                the inferred type of f :: Ord a => () -> Set.Set a
-               at T10999.hs:6:1-28
+               at T10999.hs:8:1-28
       To use the inferred type, enable PartialTypeSignatures
     • In the type signature: f :: _ => () -> _
 
-T10999.hs:5:17: error: [GHC-88464]
+T10999.hs:7:17: error: [GHC-88464]
     • Found type wildcard ‘_’ standing for ‘Set.Set a’
       Where: ‘a’ is a rigid type variable bound by
                the inferred type of f :: Ord a => () -> Set.Set a
-               at T10999.hs:6:1-28
+               at T10999.hs:8:1-28
       To use the inferred type, enable PartialTypeSignatures
     • In the type signature: f :: _ => () -> _
 
-T10999.hs:8:28: error: [GHC-39999]
+T10999.hs:10:28: error: [GHC-39999]
     • Could not deduce ‘Ord b0’ arising from a use of ‘f’
       from the context: Ord b
-        bound by the inferred type of g :: Ord b => [b] at T10999.hs:8:1-31
+        bound by the inferred type of g :: Ord b => [b] at T10999.hs:10:1-31
       The type variable ‘b0’ is ambiguous
       Potentially matching instances:
         instance Ord a => Ord (Set.Intersection a)

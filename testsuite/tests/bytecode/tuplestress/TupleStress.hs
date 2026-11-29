@@ -17,6 +17,19 @@
 
 module Main where
 
+import Data.List (all, and, (++))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Bool (otherwise, (&&))
+import Data.Function (const, ($))
+import Control.Monad (Monad(return, (>>=)), mapM, sequence)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Num((+), (-)), error, even, fromIntegral)
+
 import qualified Obj      as O
 import qualified ByteCode as B
 

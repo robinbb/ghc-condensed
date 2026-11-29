@@ -9,6 +9,9 @@
 
 module Foo where
 
+import Data.Function (id)
+import Data.Int (Int)
+
 f :: (Int -> Int) -> Int
 {-# NOINLINE f #-}
 f g = g 4

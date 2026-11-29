@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T21038 where
 
+import Data.Function (($))
+
 data Foo = MkFoo (forall a. a -> a)
 
 worksOnAllGHCs1 :: Foo

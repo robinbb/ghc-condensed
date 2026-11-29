@@ -1,4 +1,5 @@
 signature A.Sig where
+import Prelude
 
 data A
 

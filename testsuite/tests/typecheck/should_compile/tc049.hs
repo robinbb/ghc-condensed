@@ -1,5 +1,10 @@
 module ShouldSucceed where
 
+import Data.Bool (Bool(False, True))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=)))
+import Prelude (Num((+), (-)))
+
 fib n = if n <= 2 then n else fib (n-1) + fib (n-2)
 
 ----------------------------------------

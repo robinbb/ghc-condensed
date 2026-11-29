@@ -1,6 +1,8 @@
 {-# LANGUAGE UndecidableInstances #-}
 module Simpl020_A where
 
+import Data.Int (Int)
+
 class GUIValue a
 
 class GUIObject w where

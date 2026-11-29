@@ -1,6 +1,9 @@
 -- !!! Testing layout rule
 module ShouldCompile where
 
+import Control.Monad (Monad(return))
+import System.IO (IO)
+
 l1 :: IO ()
 l1 = do
   return a

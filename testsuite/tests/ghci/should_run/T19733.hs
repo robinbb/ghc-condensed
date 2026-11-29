@@ -6,6 +6,10 @@
 
 module Main where
 
+import Data.Function (($))
+import Control.Monad (Monad((>>)))
+import System.IO (putStrLn)
+
 import           GHC.Exts
 import           GHC.IO
 import           Foreign.C

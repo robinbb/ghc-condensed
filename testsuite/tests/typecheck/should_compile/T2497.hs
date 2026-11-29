@@ -2,6 +2,9 @@
 
 module ShouldCompile() where
 
+import Data.Bool (Bool)
+import Data.Eq (Eq((==)))
+
 foo x = x
 {-# NOINLINE [1] foo #-}
 

@@ -5,6 +5,9 @@
 
 module T19622 where
 
+import Data.Bool (Bool(True))
+import Prelude (type (~))
+
 import Data.Kind (Type)
 
 data A

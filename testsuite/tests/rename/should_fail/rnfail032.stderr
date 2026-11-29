@@ -7,4 +7,4 @@ rnfail032.hs:2:21: error: [GHC-76037]
           ‘Data.List.or’ (imported from Data.List),
           ‘Data.List.all’ (imported from Data.List)
       • Remove ‘map’ from the explicit hiding list in the import of
-        ‘Data.List’ (at rnfail032.hs:3:1-41).
+        ‘Data.List’ (at rnfail032.hs:4:1-41).

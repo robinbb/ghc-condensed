@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T14904b where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind
 
 type family F f :: Type where

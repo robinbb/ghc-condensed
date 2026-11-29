@@ -1,4 +1,4 @@
-T14033.hs:7:16: error: [GHC-23517]
+T14033.hs:9:16: error: [GHC-23517]
     • A newtype constructor must have exactly one field
         but ‘Zero’ has none
       Zero :: Zero

@@ -2,6 +2,10 @@
 
 module ShouldFail where
 
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Int (Int)
+
 import Data.Kind (Type)
 
 -- must fail: AT must be in class instance

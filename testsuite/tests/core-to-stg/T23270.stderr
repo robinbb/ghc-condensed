@@ -11,7 +11,7 @@ T23270.f
       case x of {
         GHC.Internal.Maybe.Nothing -> GHC.Types.I# 0#;
         GHC.Internal.Maybe.Just _ [Occ=Dead] ->
-          case "T23270.hs:4:7-28|case"# of sat [Occ=Once1, Dmd=SL]
+          case "T23270.hs:7:7-28|case"# of sat [Occ=Once1, Dmd=SL]
           { __DEFAULT ->
           case GHC.Internal.Control.Exception.Base.patError
                  @GHC.Types.LiftedRep @() sat

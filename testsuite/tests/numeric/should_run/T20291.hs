@@ -4,6 +4,18 @@
 
 module Main where
 
+import Data.List ((++))
+import Data.Either (Either(Left, Right))
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Control.Monad (mapM_)
+import Data.Eq (Eq((==)))
+import Data.Enum (Enum(fromEnum))
+import Data.Int (Int)
+import Text.Show (shows)
+import System.IO (IO, putStrLn)
+import Prelude (Num((+), (-)), fromIntegral, (^))
+
 import Control.Exception
 import Numeric.Natural
 

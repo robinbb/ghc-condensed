@@ -1,13 +1,16 @@
 unit p-impls where
     module P(hello) where
+        import Prelude
         hello = "Hello "
     module Q(hello, world) where
+        import Prelude
         import P
         world = "World"
 
 unit main where
     dependency p-impls
     module Main where
+        import Prelude
         import P
         import Q
         main = putStrLn (hello ++ world)

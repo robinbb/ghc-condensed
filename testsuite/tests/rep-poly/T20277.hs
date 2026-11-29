@@ -3,6 +3,8 @@
 
 module T20277 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Exts
 
 -- This one crucially must cause an error,

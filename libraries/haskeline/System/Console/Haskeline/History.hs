@@ -24,6 +24,18 @@ module System.Console.Haskeline.History(
                         stifleAmount,
                         ) where
 
+import Data.List (filter, length, lines, take, unlines)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(True), otherwise)
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+
 import qualified Data.Sequence as Seq
 import Data.Sequence ( Seq, (<|), ViewL(..), ViewR(..), viewl, viewr )
 import Data.Foldable (toList)

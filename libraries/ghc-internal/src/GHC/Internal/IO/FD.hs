@@ -1,6 +1,5 @@
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE CPP
-           , NoImplicitPrelude
            , BangPatterns
   #-}
 {-# OPTIONS_GHC -Wno-identities #-}

@@ -1,5 +1,7 @@
 -- Type checking time for this test used to be quadratic in the number of `a`s
 -- in `main` from GHC 7.8 to 8.6. It appears to have been fixed in 8.8.
+import Control.Monad (Monad(return, (>>)))
+import System.IO (IO, putStrLn)
 begin :: Monad m => (m () -> t) -> t
 begin cont = cont (return ())
 

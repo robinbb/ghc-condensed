@@ -2,6 +2,8 @@
 
 module T7837 where
 
+import Prelude (Double, Fractional((/)), Num(abs, signum), type (~))
+
 type family Scalar a
 class Fractional (Scalar a) => Norm a where
   norm :: a -> Scalar a

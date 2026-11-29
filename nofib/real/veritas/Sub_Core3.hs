@@ -14,6 +14,15 @@
 
 module Sub_Core3 where
 
+import Data.List (map, (++))
+import Data.Bool (Bool(False, True), not, (&&), (||))
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Num((+)), error)
+
 import Vtslib
 
 import Core_datatype

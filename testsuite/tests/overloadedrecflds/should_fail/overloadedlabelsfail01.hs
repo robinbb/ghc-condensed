@@ -1,5 +1,7 @@
 {-# LANGUAGE OverloadedLabels #-}
 
+import Control.Monad (Monad(return))
+import Data.Int (Int)
 import GHC.OverloadedLabels
 
 -- No instance for (OverloadedLabel "x" t0)

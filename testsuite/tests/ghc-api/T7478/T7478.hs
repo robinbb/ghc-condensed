@@ -2,6 +2,16 @@
 {-# LANGUAGE NamedFieldPuns #-}
 module Main (main) where
 
+import Data.List (map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True))
+import Data.Function (const, ($), (.))
+import Control.Monad (Monad(return), mapM_)
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (FilePath, IO, print, putStrLn)
+import Prelude (error)
+
 import Data.List ((\\))
 import Control.Monad (void)
 import System.Environment

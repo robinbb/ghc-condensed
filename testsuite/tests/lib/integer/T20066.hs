@@ -1,6 +1,10 @@
 {-# OPTIONS_GHC -O #-}
 module Main where
 
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (fromIntegral)
+
 import Numeric.Natural
 
 i :: Int

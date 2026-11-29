@@ -57,6 +57,13 @@ module Data.Text.Lazy.Encoding
     , encodeUtf8BuilderEscaped
     ) where
 
+import Data.List (foldr)
+import Data.Either (Either)
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Prelude (seq)
+
 import Control.Exception (evaluate, try)
 import Data.Monoid (Monoid(..))
 import Data.Text.Encoding.Error (OnDecodeError, UnicodeException, strictDecode, lenientDecode)

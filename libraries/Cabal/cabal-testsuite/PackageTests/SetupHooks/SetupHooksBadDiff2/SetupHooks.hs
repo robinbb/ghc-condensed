@@ -2,6 +2,8 @@
 
 module SetupHooks where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Distribution.Simple.SetupHooks
 
 import Control.Monad ( void )

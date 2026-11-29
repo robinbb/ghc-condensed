@@ -8,6 +8,15 @@
 -- uninitialized memory from a freed StgAsyncIOResult.
 {-# OPTIONS_GHC -O -fno-full-laziness #-}
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either(Left, Right))
+import Data.Bool (not, otherwise, (&&))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
 import Control.Concurrent (threadDelay, myThreadId, forkIO, killThread, rtsSupportsBoundThreads)
 import Control.Exception
 import Data.IORef

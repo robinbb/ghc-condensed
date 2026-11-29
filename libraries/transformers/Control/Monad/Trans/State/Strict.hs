@@ -71,6 +71,10 @@ module Control.Monad.Trans.State.Strict (
     -- $labelling
   ) where
 
+import Data.Tuple (fst, snd)
+import Data.Function (($), (.))
+import Prelude (($!))
+
 import Control.Monad.IO.Class
 import Control.Monad.Signatures
 import Control.Monad.Trans.Class

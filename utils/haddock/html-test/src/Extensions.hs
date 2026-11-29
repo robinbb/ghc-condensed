@@ -2,6 +2,8 @@
 {-# OPTIONS_HADDOCK show-extensions #-}
 module Extensions where
 
+import Prelude
+
 -- | Bar
 foobar :: t
 foobar = undefined

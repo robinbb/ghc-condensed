@@ -1,15 +1,18 @@
 unit p where
     signature A where
+        import Prelude
         data K a
         instance Show (K (a -> b))
 unit q where
     signature A where
+        import Prelude
         data K a
         instance {-# INCOHERENT #-} Show a => Show (K a)
 unit r where
     dependency p[A=<A>]
     dependency q[A=<A>]
     module R where
+        import Prelude
         import A
         f :: Show a => K a -> String
         f = show

@@ -1,6 +1,9 @@
 {-# LANGUAGE Haskell2010 #-}
 module Main (main) where
 
+import Data.Maybe (Maybe(Just))
+import System.IO (print)
+
 import Data.Typeable
 import GHC.Types
 

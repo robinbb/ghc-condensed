@@ -2,6 +2,10 @@
 
 module T14729 where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+import Prelude (undefined)
+
 import Data.Kind
 
 data P k :: k -> Type

@@ -6,6 +6,8 @@
 
 module ShouldCompile where
 
+import Control.Monad (Monad)
+
 class Foo r a | r -> a where
     foo :: r -> a
 

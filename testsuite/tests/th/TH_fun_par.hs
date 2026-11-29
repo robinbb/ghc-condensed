@@ -2,6 +2,14 @@
 
 module TH_fun_par where
 
+import Data.List (length)
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False, True))
+import Data.Function (const, ($), (.))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import Prelude (Num((+)), even)
+
 import Data.Foldable (for_)
 import System.IO
 import Language.Haskell.TH

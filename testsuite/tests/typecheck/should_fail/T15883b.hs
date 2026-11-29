@@ -4,6 +4,8 @@
 
 module T15883b where
 
+import Data.Eq (Eq)
+
 import GHC.Exts
 
 newtype Foo rep = MkFoo (forall (a :: TYPE rep). a)

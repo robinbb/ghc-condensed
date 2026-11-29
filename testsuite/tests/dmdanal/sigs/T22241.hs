@@ -1,6 +1,12 @@
 {-# LANGUAGE GHC2021 #-}
 module T22241 where
 
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Prelude (even)
+
 data D = D { unD :: !Int }
 
 -- We should unbox y here, which only happens if DmdAnal sees that $WD will

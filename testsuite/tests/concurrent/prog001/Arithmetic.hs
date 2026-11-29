@@ -1,5 +1,11 @@
 module Arithmetic where
 
+import Data.List (drop, tail, take, (!!))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+
 import Control.Concurrent
 import Control.Concurrent.MVar
 import System.IO.Unsafe

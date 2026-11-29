@@ -1,4 +1,4 @@
-T11563.hs:6:10: error: [GHC-22979]
+T11563.hs:8:10: error: [GHC-22979]
     • Variable ‘s’ occurs more often
         in the constraint ‘C s’ than in the instance head ‘C T’
     • In the instance declaration for ‘C T’

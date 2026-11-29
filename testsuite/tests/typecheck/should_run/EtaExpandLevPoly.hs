@@ -2,6 +2,8 @@
 
 module Main where
 
+import System.IO (IO, print)
+
 import GHC.Exts
 
 data G a where

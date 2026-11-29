@@ -2,6 +2,10 @@
 
 module T12150 where
 
+import Data.Functor (Functor(fmap))
+import Data.String (String)
+import Prelude (undefined)
+
 data Result a = Success a | Error String
 
 {- 80 guards

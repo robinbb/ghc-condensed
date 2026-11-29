@@ -1,15 +1,18 @@
 unit p where
     signature A where
+        import Prelude
         infixl 7 `mul`
         mul :: Int -> Bool -> Char
 unit q where
     signature A where
+        import Prelude
         infixl 7 `mul`
         mul :: Int -> Bool -> Char
 unit r where
     dependency p[A=<A>]
     dependency q[A=<A>]
     module B where
+        import Prelude
         import A
         infixl 6 `plu`
         plu :: () -> Char -> String

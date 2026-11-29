@@ -3,6 +3,8 @@
 {-# LANGUAGE StaticPointers #-}
 module T12622_A where
 
+import Data.Bool (Bool(True))
+
 import Data.Typeable
 import GHC.StaticPtr
 

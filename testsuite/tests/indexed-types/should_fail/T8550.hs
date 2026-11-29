@@ -2,6 +2,8 @@
 
 module T8550 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 type family F a
 type instance F () = F ()
 data A where

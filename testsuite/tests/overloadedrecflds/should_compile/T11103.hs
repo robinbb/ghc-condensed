@@ -2,6 +2,10 @@
 
 module T11103 where
 
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import Prelude (error)
+
 import Language.Haskell.TH
 import Language.Haskell.TH.Syntax
 

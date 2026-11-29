@@ -2,6 +2,12 @@
 
 module ShouldCompile where
 
+import Data.Char (Char)
+import Control.Monad (Monad((>>=)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Double, Float)
+
 -- simple functions
 
 foreign import ccall unsafe "a" a :: IO Int

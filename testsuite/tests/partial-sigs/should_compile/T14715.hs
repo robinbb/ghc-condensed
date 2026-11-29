@@ -2,6 +2,9 @@
 {-# LANGUAGE TypeFamilies #-}
 module T14715 (bench_mulPublic) where
 
+import System.IO (IO)
+import Prelude (undefined, type (~))
+
 data Cyc r
 data CT zp r'q
 class Reduce a b

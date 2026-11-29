@@ -2,6 +2,8 @@
 
 module T14045a where
 
+import Data.Bool (Bool(False, True))
+
 import Data.Kind
 
 class C (a :: k) where

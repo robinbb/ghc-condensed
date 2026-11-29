@@ -4,6 +4,11 @@
 
 module Lib (foo) where
 
+import Data.Char (Char)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare))
+import Data.Word (Word)
+
 import qualified Data.Map as M
 
 newtype Fix f = Fix (f (Fix f))

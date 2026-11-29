@@ -1,3 +1,6 @@
+import Data.Function (($))
+import System.IO (IO, putStrLn)
+import Prelude (Double)
 import Text.Printf
 
 main :: IO ()

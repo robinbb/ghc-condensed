@@ -3,6 +3,9 @@
 
 {-# LANGUAGE TypeFamilies #-}
 
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+import System.IO (print)
 data family F a
 
 data instance F Int  = MkFInt  { foo :: Int }

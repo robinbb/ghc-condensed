@@ -2,6 +2,10 @@
 
 module CommentsDataInstanceDeriving where
 
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Text.Show (Show)
+
 -- | Comment on the U data family
 data family U a
 

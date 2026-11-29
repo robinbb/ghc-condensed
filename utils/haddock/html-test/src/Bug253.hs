@@ -6,6 +6,8 @@
 -- source.
 module Bug253 where
 
+import Prelude
+
 -- | This link should generate @#v@ anchor: 'DoesNotExist.fakeFakeFake'
 foo :: ()
 foo = ()

@@ -1,6 +1,8 @@
 {-# LANGUAGE PatternSynonyms #-}
 module T15517 where
 
+import Data.Bool (Bool(False))
+
 data Nat = Z | S Nat
 
 pattern Zpat = Z

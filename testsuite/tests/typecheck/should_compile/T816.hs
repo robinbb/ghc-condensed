@@ -3,6 +3,8 @@
 
 module T816 where
 
+import Data.Int (Int)
+
 class Foo x y | x -> y where
   foo :: x -> y
 

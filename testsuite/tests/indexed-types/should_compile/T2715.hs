@@ -6,6 +6,11 @@
 
 module T2715 where
 
+import Data.Bool (Bool)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Data.Enum (Enum(toEnum))
+
 import Data.Kind (Type)
 
 data Interval v where

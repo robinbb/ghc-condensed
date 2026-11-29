@@ -1,6 +1,9 @@
 {-# LANGUAGE TemplateHaskell #-}
 module QQ where
 
+import Control.Monad (Monad(return))
+import Prelude (undefined)
+
 import Language.Haskell.TH.Quote
 import Language.Haskell.TH.Syntax
 import Language.Haskell.TH

@@ -1,5 +1,11 @@
 module Main where
 
+import Data.List (replicate)
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Double, seq, (^))
+
 -- This test works efficiently because the full laziness
 -- pass now floats out applications
 --      \x -> f y (x+1)

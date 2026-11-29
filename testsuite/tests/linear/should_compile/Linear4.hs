@@ -3,6 +3,8 @@
 {-# LANGUAGE GADTs #-}
 module Linear4 where
 
+import Data.Bool (Bool(False, True))
+
 correctCase :: Bool ⊸ a ⊸ a
 correctCase x n =
   case x of

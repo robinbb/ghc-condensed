@@ -6,6 +6,16 @@
 --
 module Interact(Interactive, skip, end, readln, writeln, readch) where
 
+import Data.List (dropWhile, reverse, tail, takeWhile, (++))
+import Data.Bool (Bool, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function ((.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Num((+), (-)))
+
 -- The functions defined in this module provide basic facilities for
 -- writing line-oriented interactive programs (i.e. a function mapping
 -- an input string to an appropriate output string).  These definitions

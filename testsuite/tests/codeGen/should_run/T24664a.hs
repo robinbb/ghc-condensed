@@ -6,6 +6,10 @@
 
 module Main where
 
+import Control.Monad (Monad((>>)))
+import Data.String (String)
+import System.IO (IO, putStrLn)
+
 import GHC.Exts (Int64#, intToInt64#)
 
 takesInt64a :: String -> Int64# -> String -> IO ()

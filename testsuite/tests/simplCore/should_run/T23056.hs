@@ -1,5 +1,8 @@
 module Main where
 
+import Control.Applicative (Applicative(pure))
+import System.IO (IO, putStrLn)
+
 fun :: IO ()
 fun = pure ()
 {-# noinline fun #-}

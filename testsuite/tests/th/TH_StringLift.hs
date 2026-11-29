@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskellQuotes #-}
 module TH_StringLift where
 
+import Data.String (String)
+
 import Language.Haskell.TH.Syntax
 
 foo :: Quote m => String -> Code m String

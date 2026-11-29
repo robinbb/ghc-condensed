@@ -1,6 +1,9 @@
 
 module ShouldCompile where
 
+import Data.Ord (Ord((>)))
+import Prelude (Num((+)))
+
 -- Check that we can have a forall to the right of a double-arrow
 
 f :: forall a. (Num a) => forall b. (Ord b) => a -> b -> b -> a

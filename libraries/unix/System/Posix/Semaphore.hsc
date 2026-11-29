@@ -21,6 +21,16 @@ module System.Posix.Semaphore
      semPost, semGetValue)
     where
 
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>)))
+import Data.Eq (Eq((==)))
+import Data.Enum (Enum(fromEnum, toEnum))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO)
+import Prelude (fromIntegral)
+
 #include "HsUnix.h"
 #include <semaphore.h>
 #include <fcntl.h>

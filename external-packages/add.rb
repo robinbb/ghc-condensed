@@ -38,6 +38,7 @@
 require 'optparse'
 require 'open3'
 require 'fileutils'
+require_relative 'lib/dist'
 require_relative 'lib/hackage'
 require_relative 'lib/manifest'
 require_relative 'lib/strip'
@@ -47,7 +48,7 @@ REPO = File.expand_path('..', ROOT)
 
 opts = { tier: nil, role: nil, closure: false, dry_run: false, vendor: false,
          replace: false, refresh: false, remove: false, version: nil, fetch: false,
-         freeze: nil, build_root: '_build' }
+         freeze: nil, build_root: '_build', rewrite: true }
 OptionParser.new do |o|
   o.banner = 'Usage: add.rb [options] NAME...'
   o.on('--tier N', Integer, 'Tier for the added packages (default 1, or that of the replaced entry)') { |v| opts[:tier] = v }
@@ -61,7 +62,8 @@ OptionParser.new do |o|
   o.on('--fetch', 'Materialise every manifest entry missing from the working tree, apply patches, then exit') { opts[:fetch] = true }
   o.on('--version V', 'Use this release instead of the latest (one package only)') { |v| opts[:version] = v }
   o.on('--freeze PROJECT', 'Record the exact dependency versions of a standalone project, then exit') { |v| opts[:freeze] = v }
-  o.on('--build-root DIR', 'Hadrian build root whose compiler --freeze solves with (default _build)') { |v| opts[:build_root] = v }
+  o.on('--build-root DIR', 'Hadrian build root whose compiler --freeze solves with and --fetch builds with (default _build)') { |v| opts[:build_root] = v }
+  o.on('--no-rewrite', 'After --fetch, leave the fetched modules without listed Prelude imports') { opts[:rewrite] = false }
 end.parse!
 names = ARGV
 abort 'add.rb: no package names given' if names.empty? && !opts[:refresh] && !opts[:fetch] && !opts[:freeze]
@@ -238,6 +240,53 @@ end
 # Apply a corpus patch, whose diffs are against external-packages/<corpus
 # path>/, to another copy of the same package version. Returns whether
 # it applied.
+# This compiler never imports the Prelude implicitly, so every module of a
+# fetched package gets listed imports of the Prelude names it uses, in the
+# tree's style (prelude-imports/README.md): the preamble goes into the
+# modules that relied on the implicit import, the ordinary corpus build runs
+# once with -ddump-minimal-imports (a warm dist rebuilds the fetched
+# packages alone), and the preamble is replaced by the lines the dumps
+# justify; a module without a dump keeps a bare `import Prelude` with a
+# marker comment. The modules that never had the implicit import are known
+# only before the strip, which removes the NoImplicitPrelude pragmas and
+# cabal fields that said so: implicit_prelude_skips lists them first.
+def implicit_prelude_skips(dirs)
+  skips = []
+  dirs.each do |dir|
+    Dir.glob(File.join(ROOT, dir, '**', '*.{hs,lhs,hsc,hs-boot,hsig,x,y,cabal}'), File::FNM_DOTMATCH).each do |f|
+      next unless File.file?(f) && File.binread(f).match?(/\bNoImplicitPrelude\b/)
+
+      rel = f.delete_prefix(REPO + '/')
+      skips << (f.end_with?('.cabal') ? File.dirname(rel) + '/*' : rel)
+    end
+  end
+  skips.uniq
+end
+
+def rewrite_imports(dirs, skips, opts)
+  paths = dirs.map { |d| File.join(ROOT, d) }.select { |d| Dir.exist?(d) }
+  return if paths.empty?
+
+  tool = File.join(REPO, 'prelude-imports', 'imports.rb')
+  # The modules compiled with NoImplicitPrelude or RebindableSyntax are
+  # recorded for good: a later pass over the tree cannot tell them apart.
+  record = File.join(ROOT, 'no-implicit-prelude.txt')
+  known = File.exist?(record) ? File.readlines(record).map(&:chomp) : []
+  new_skips = skips - known
+  File.open(record, 'a') { |io| new_skips.each { |l| io.puts l } } unless new_skips.empty?
+  skip_file = File.join(ROOT, 'dist', 'prelude-imports-skip.txt')
+  FileUtils.mkdir_p(File.dirname(skip_file))
+  File.write(skip_file, (File.readlines(File.join(REPO, 'prelude-imports', 'skip.txt')).map(&:chomp) + known + skips).uniq.join("\n") + "\n")
+  puts "inserting the Prelude import preamble into #{paths.size} fetched package directories"
+  puts run!('ruby', tool, 'insert', '--skip', skip_file, *paths).lines.last.to_s
+  puts 'building the corpus once with -ddump-minimal-imports (expected failures leave their dumps)'
+  ok, out, err = run('ruby', File.join(ROOT, 'check.rb'), '--all', '--no-tests', '--build-root', opts[:build_root],
+                     '--ghc-options', '-ddump-minimal-imports')
+  puts((out + err).lines.grep(/build finished|check\.rb:/).join) unless ok && out.empty?
+  puts run!('ruby', tool, 'collect', '--layout', 'cabal', '--missing', 'bare',
+            '--dumps', Dist.dir(ROOT, opts[:build_root]), *paths).lines.first.to_s
+end
+
 def apply_patch_in(patch, corpus_path, dir)
   strip = 2 + corpus_path.split('/').size
   rel = File.join('external-packages', dir)
@@ -381,9 +430,12 @@ end
 # standalone projects, then the patches. The package sources are not
 # committed to this repository; the manifest is.
 if opts[:fetch]
+  fetched = []
   manifest.packages.each do |e|
     dir = checkout_dir(e)
     next if Dir.exist?(File.join(ROOT, dir))
+
+    fetched << dir
 
     src = e['source']
     if src['tree']
@@ -414,12 +466,14 @@ if opts[:fetch]
 
       puts "#{proj}: sdist #{name}-#{version}"
       vendor_private(proj, name, version) unless opts[:dry_run]
+      fetched << File.join('projects', proj, 'vendored', "#{name}-#{version}")
     end
   end
 # Extensions this compiler has removed must not be named where a
 # package enables them (see lib/strip.rb). Every package present is
 # stripped, so a checkout older than a removal is caught too.
 unless opts[:dry_run]
+  skips = implicit_prelude_skips(fetched)
   # In-tree packages are stripped with the tree, not here.
   dirs = manifest.packages.reject { |e| e['source']['tree'] }.map { |e| File.join(ROOT, e['path']) }.select { |d| Dir.exist?(d) }
   dirs += Dir.glob(File.join(ROOT, 'projects', '*', 'vendored', '*')).select { |d| File.directory?(d) }
@@ -453,6 +507,7 @@ end
       puts(applied ? "applied #{File.basename(p)} to #{dir}" : "#{File.basename(p)}: already applied to #{dir} or does not apply")
     end
   end
+  rewrite_imports(fetched, skips, opts) if opts[:rewrite] && !opts[:dry_run] && !fetched.empty?
   exit 0
 end
 

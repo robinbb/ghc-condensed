@@ -2,6 +2,9 @@
 
 module ShouldSucceed where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 class H a where
  op1 :: a -> a -> a
 

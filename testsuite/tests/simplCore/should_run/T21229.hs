@@ -2,6 +2,12 @@
 {-# LANGUAGE AllowAmbiguousTypes #-}
 module Main where
 
+import Data.Function (($))
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (print)
+import Prelude (Num((-)))
+
 data B = T | F deriving Show
 
 class Sing (b :: B) where sing :: B

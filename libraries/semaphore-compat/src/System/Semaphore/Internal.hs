@@ -27,6 +27,11 @@ module System.Semaphore.Internal
   , Impl.get_time_seed
   ) where
 
+import Data.Maybe (Maybe)
+import Data.Either (Either)
+import Data.Int (Int)
+import System.IO (IO)
+
 -- base
 import Data.Coerce ( coerce )
 import GHC.Stack ( HasCallStack )

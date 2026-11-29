@@ -4,6 +4,8 @@
 
 module Foo where
 
+import Data.Eq (Eq)
+
 foo = (1,)
 
 bar = (# 1, #)

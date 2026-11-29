@@ -3,6 +3,8 @@
 
 module T26941_aux where
 
+import Data.Maybe (Maybe(Just))
+
 import Data.Kind
 import GHC.TypeLits
 

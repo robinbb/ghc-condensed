@@ -2,6 +2,11 @@ module FiniteMap
       (FM, emptyFM, unitFM, extendFM, makeFM, unmakeFM, thenFM, plusFM,
        lookupFM, lookupElseFM, mapFM, domFM, ranFM, disjointFM) where
 
+import Data.List (and, elem, head, (++))
+import Data.Bool (Bool, not)
+import Data.Eq (Eq((==)))
+import Prelude (error)
+
 data  FM a b  =  MkFM [(a,b)]
 emptyFM                               ::  FM a b
 emptyFM                               =   MkFM []

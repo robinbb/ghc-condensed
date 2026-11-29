@@ -1,6 +1,8 @@
 {-# LANGUAGE GHC2021 #-}
 module ShouldFail where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data Bar = Bar { flag :: Bool } deriving( Show )
 
 data State = State { bar :: Bar, baz :: Float }

@@ -5,6 +5,12 @@
 -- ==========================================================--
 
 module FrontierMisc2 where
+import Data.List (foldr, length, null, take)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Ord (Ord((<), (>)))
+import Data.Int (Int)
+import Prelude (Integral(mod))
 import BaseDefs
 import Utils
 import MyUtils

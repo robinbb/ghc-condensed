@@ -5,6 +5,8 @@
 
 module T13487 where
 
+import Data.Int (Int)
+
 import Data.Kind (Constraint)
 import GHC.TypeLits
 

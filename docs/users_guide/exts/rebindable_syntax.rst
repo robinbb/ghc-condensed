@@ -3,30 +3,16 @@
 Rebindable syntax and the implicit Prelude import
 -------------------------------------------------
 
-.. extension:: ImplicitPrelude
-    :shortdesc: Implicitly import ``Prelude``.
-
-    :implied by: :extension:`RebindableSyntax` implies :extension:`NoImplicitPrelude`.
-    :since: 6.8.1
-
-    Implicitly import the ``Prelude`` module by default.
-
-    The implicit import can be refined in a module by explicitly writing an
-    import of the form::
-
-      import Prelude (foo)
-
-    This will only import ``foo`` from ``Prelude`` rather than the whole module
-    as the implicit import.
-
-GHC normally imports the ``Prelude`` module for
-you. If you'd rather it didn't, then give it a ``-XNoImplicitPrelude``
-option. The idea is that you can then import a Prelude of your own.
+This compiler never imports the ``Prelude`` module implicitly: it has no
+``ImplicitPrelude`` extension, and every module names what it uses from the
+``Prelude`` in an import of its own, ``import Prelude (foo)`` bringing
+``foo`` alone into scope. (GHCi still imports the ``Prelude`` into the
+interactive context.) A module that wants a Prelude of its own imports that
+one instead.
 
 .. extension:: RebindableSyntax
     :shortdesc: Allow rebinding of builtin syntax.
 
-    :implies: :extension:`NoImplicitPrelude`
     :since: 7.0.1
 
     Enable rebinding of a variety of usually-built-in operations.
@@ -68,8 +54,6 @@ not the Prelude versions:
 -  An overloaded label "``#foo``" means "``fromLabel @"foo"``", rather than
    "``GHC.OverloadedLabels.fromLabel @"foo"``" (see :ref:`overloaded-labels`).
 
-:extension:`RebindableSyntax` implies :extension:`NoImplicitPrelude`.
-
 In all cases, the static semantics should be
 that of the desugared form, even if that is a little unexpected. For
 example, the static semantics of the literal ``368`` is exactly that of
@@ -89,8 +73,8 @@ Custom Prelude modules named ``Prelude``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 If you call your custom Prelude module ``Prelude`` and place it in a file called
-``Prelude.hs``, then your custom Prelude will be implicitly imported instead of
-the default Prelude.
+``Prelude.hs``, then a module that writes ``import Prelude`` imports your
+custom Prelude instead of the default one.
 
 Here is an example that compiles: ::
 
@@ -102,13 +86,15 @@ Here is an example that compiles: ::
     $ cat B.hs
     module B where
 
+    import Prelude
+
     foo = a
 
     $ ghc Prelude.hs B.hs
     [1 of 2] Compiling Prelude          ( Prelude.hs, Prelude.o )
     [2 of 2] Compiling B                ( B.hs, B.o )
 
-The new ``Prelude`` is implicitly imported in ``B.hs``.
+``B.hs`` imports the new ``Prelude``.
 
 Here is an example that does not compile::
 
@@ -126,8 +112,7 @@ The original ``Prelude`` module is shadowed by the custom Prelude in this case.
 To include the original Prelude in your custom Prelude, you can explicitly
 import it with the ``-XPackageImports`` option and ``import "base" Prelude``.
 
-Writing an explicit import of ``Prelude`` will suppress the implicit import. This
-allows you to refine the implicit import::
+A module may import only part of its ``Prelude``::
 
     $ cat Prelude.hs
     module Prelude where
@@ -141,7 +126,7 @@ allows you to refine the implicit import::
 
     import Prelude (b)
 
-    -- a is now not in scope, there is no implicit Prelude import
+    -- a is not in scope: the import list does not name it
     foo = a
     qux = b
 
@@ -156,36 +141,6 @@ allows you to refine the implicit import::
         |
       5 | foo = a
         |
-
-
-.. note::
-  Importing a module named ``Prelude`` with the :extension:`PackageImports` extension will
-  not affect the implicit ``Prelude`` import::
-
-    > cat Prelude.hs
-    module Prelude where
-
-    a = ()
-
-    > cat B.hs
-    {-# LANGUAGE PackageImports #-}
-    module B where
-
-    import "base" Prelude
-
-    -- This definition comes from the implicit prelude import
-    foo = a
-
-    -- These definitions come from the package import
-    baz :: Int -> Int -> Int
-    baz = (+)
-
-    > ghc B.hs
-    [1 of 2] Compiling Prelude          ( Prelude.hs, Prelude.o )
-    [2 of 2] Compiling B                ( B.hs, B.o )
-
-  If you want to use package imports then you should explicitly disable the import
-  of the implicit prelude module by enabling :extension:`NoImplicitPrelude`.
 
 
 Things unaffected by :extension:`RebindableSyntax`

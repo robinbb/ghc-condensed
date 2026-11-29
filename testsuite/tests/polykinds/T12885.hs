@@ -2,6 +2,9 @@
 
 module Foo where
 
+import Data.Eq (Eq((==)))
+import Text.Show (Show)
+
 import GHC.Exts
 
 f :: F [a] => a -> Bool

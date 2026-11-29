@@ -1,5 +1,5 @@
 {-# LANGUAGE LinearTypes #-}
-{-# LANGUAGE NoImplicitPrelude, BangPatterns #-}
+{-# LANGUAGE BangPatterns #-}
 
 {-
 This is a simplified version of Data.OldList module from base.

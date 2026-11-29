@@ -1,5 +1,5 @@
-T19415b.hs:14:8: error: [GHC-39999]
-    • No instance for ‘Ping (T a0) (T b) Char’
+T19415b.hs:16:8: error: [GHC-39999]
+    • No instance for ‘Ping (T a0) (T b) GHC.Internal.Types.Char’
         arising from a use of ‘foo’
       Insoluble functional dependencies wrt top-level instances
     • In the expression: foo 'c' MkT

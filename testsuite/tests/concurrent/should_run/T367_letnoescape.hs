@@ -2,6 +2,8 @@
 
 -- Should be compiled with -O0
 
+import Control.Monad (Monad(return))
+import System.IO (putStrLn)
 import Control.Concurrent
 import GHC.Conc
 import GHC.Exts

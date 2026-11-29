@@ -1,3 +1,4 @@
+import Control.Monad (Monad((>>=)))
 import System.IO
 
 file = "hGetContentsS001.txt"

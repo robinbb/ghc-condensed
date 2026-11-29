@@ -3,6 +3,9 @@
 
 module MonoLocalBinds where
 
+import Data.Bool (Bool(True))
+import Data.String (String)
+
 monoLoc :: forall a. a -> ((a, String), (a, String))
 monoLoc x = (g True , g 'v')
   where

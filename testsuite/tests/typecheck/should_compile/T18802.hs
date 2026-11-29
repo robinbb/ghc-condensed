@@ -2,6 +2,9 @@
 
 module T18802 where
 
+import Data.Bool (Bool(False))
+import Data.Int (Int)
+
 -- Check that we handle higher-rank types properly.
 data R b = MkR { f :: (forall a. a -> a) -> (Int,b), c :: Int }
 

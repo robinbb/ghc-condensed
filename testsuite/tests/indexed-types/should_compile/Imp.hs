@@ -3,6 +3,9 @@
 module Imp
 where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 import Exp (C, T, S)
 
 instance C Int where

@@ -1,6 +1,8 @@
 {-# LANGUAGE MagicHash #-}
 module Main where
 
+import System.IO (print)
+
 import GHC.Exts
 
 {-# NOINLINE up #-}

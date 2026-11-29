@@ -17,6 +17,11 @@ module Main
   ( main
   ) where
 
+import Data.List (replicate)
+import Data.Function (($))
+import Data.Enum (Enum)
+import System.IO (IO, print)
+
 import GHC.Generics
 import Data.Typeable
 import Data.Binary

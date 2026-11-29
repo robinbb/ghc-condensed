@@ -4,6 +4,13 @@
 module T29054 where
 
 
+import Data.Bool (Bool, otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import Prelude (undefined)
+
 ------------------------------------------------------------------------------
 import           Control.Monad.ST                     (ST)
 import           Data.Maybe                           (fromMaybe)

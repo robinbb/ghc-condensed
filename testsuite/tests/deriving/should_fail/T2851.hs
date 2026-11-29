@@ -3,6 +3,8 @@
 
 module T2851 where
 
+import Text.Show (Show)
+
 import Data.Kind (Type)
 
 type family F a :: Type

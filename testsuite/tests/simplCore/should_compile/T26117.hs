@@ -7,6 +7,10 @@
 
 module T26117 where
 
+import Data.Bool (Bool, otherwise)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+
 type family F a
 type instance F Int = Bool
 

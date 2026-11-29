@@ -1,6 +1,16 @@
 
  module Parser (pgnLexer,pgnParser) where
 
+ import Data.List (all, dropWhile, elem, map, reverse, take, takeWhile,
+                   unwords, zip, (++))
+ import Data.Bool (Bool, otherwise, (||))
+ import Data.Function (id, (.))
+ import Data.Eq (Eq((/=)))
+ import Data.Int (Int)
+ import Data.String (String)
+ import Text.Read (read)
+ import Prelude (error)
+
  import GenUtils
  import DataTypes
  import Data.Char -- 1.3

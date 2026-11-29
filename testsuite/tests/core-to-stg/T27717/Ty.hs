@@ -1,6 +1,8 @@
 {-# LANGUAGE UndecidableSuperClasses #-}
 module Ty where
 
+import Data.Int (Int)
+
 data T a = MkT a
 
 class CB a => CA a where

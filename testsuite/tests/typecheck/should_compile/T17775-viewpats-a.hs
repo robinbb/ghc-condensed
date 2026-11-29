@@ -2,6 +2,10 @@
 
 module ViewPats where
 
+import Data.Bool (Bool)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+
 ex1 :: forall a. a -> a -> Int -> Eq a => Bool
 -- Accept; we skolemise over three args
 ex1 x ((== x) -> result) _ = result

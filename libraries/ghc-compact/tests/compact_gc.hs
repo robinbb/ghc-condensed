@@ -1,3 +1,7 @@
+import Data.List (length)
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (print)
 import Control.Monad
 import GHC.Compact
 import qualified Data.Map as Map

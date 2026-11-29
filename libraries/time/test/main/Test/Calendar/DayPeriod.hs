@@ -2,6 +2,15 @@ module Test.Calendar.DayPeriod (
     testDayPeriod,
 ) where
 
+import Data.List (all, map)
+import Data.Bool ((&&))
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>=)))
+import Text.Show (Show)
+
 import Data.Time.Calendar
 import Data.Time.Calendar.Month
 import Data.Time.Calendar.Quarter

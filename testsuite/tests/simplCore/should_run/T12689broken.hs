@@ -1,3 +1,6 @@
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (print)
 data T6 = MkT6Bad {-# UNPACK #-} !Int | MkT6Good {-# UNPACK #-} !Int deriving Show
 
 {-# RULES

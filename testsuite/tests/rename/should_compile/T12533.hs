@@ -2,6 +2,8 @@
 
 module T12533 where
 
+import Prelude (undefined)
+
 class Foo x where
   foo :: forall a . x a -> x a
   default foo :: forall a . x a -> x a

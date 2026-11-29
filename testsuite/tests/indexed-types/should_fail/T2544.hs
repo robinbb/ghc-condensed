@@ -4,6 +4,8 @@
 
 module T2544 where
 
+import Data.Int (Int)
+
 import Data.Kind
 
 data (:|:) a b = Inl a | Inr b

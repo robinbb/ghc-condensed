@@ -4,6 +4,10 @@
 
 module T3590 where
 
+import Data.Maybe (Maybe)
+import Data.Function ((.))
+import Control.Monad (Monad((>>=)))
+
 import Data.Kind (Type)
 
 newtype ListT m a =

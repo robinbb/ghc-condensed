@@ -8,6 +8,16 @@ module Distribution.Compat.Internal.TempFile
   , createTempDirectory
   ) where
 
+import Data.List ((++))
+import Data.Either (Either(Left, Right))
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+import Prelude (Num((+)), ioError)
+
 import Distribution.Compat.Exception
 
 import System.FilePath ((</>))

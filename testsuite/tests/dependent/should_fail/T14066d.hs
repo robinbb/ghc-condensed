@@ -1,6 +1,8 @@
 
 module T14066d where
 
+import Data.Maybe (Maybe)
+
 import Data.Proxy
 
 g :: (forall c b (a :: c). (Proxy a, Proxy c, b)) -> ()

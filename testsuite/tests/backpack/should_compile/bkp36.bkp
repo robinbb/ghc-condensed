@@ -1,12 +1,15 @@
 {-# LANGUAGE TypeFamilies #-}
 unit f where
     module F where
+        import Prelude
         type family F a
 unit p where
     dependency f
     signature A where
+        import Prelude
         data T
     module P where
+        import Prelude
         import F
         import A
         type instance F T = Bool
@@ -14,6 +17,7 @@ unit q where
     dependency p[A=<B>]
     dependency f
     module Q where
+        import Prelude
         import F
         import B
         import P

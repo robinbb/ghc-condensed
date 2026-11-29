@@ -1,6 +1,9 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T18097 where
 
+import Data.String (String)
+import System.IO (putStrLn)
+
 import Language.Haskell.TH
 import GHC.Tuple
 

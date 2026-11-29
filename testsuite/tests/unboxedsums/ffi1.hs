@@ -2,6 +2,8 @@
 
 module Lib where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Exts
 
 -- Can't unboxed tuples and sums to FFI, we should fail appropriately.

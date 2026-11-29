@@ -1,4 +1,5 @@
 module Annfail09 where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 -- Testing that we detect references to ids defined in module being compiled in annotations
 
 g = 10

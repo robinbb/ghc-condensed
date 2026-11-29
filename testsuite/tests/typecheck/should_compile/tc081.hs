@@ -3,6 +3,10 @@
 --
 module ShouldSucceed where
 
+import Data.Bool (Bool(True))
+import Data.Ord (Ord((<), (>)))
+import Prelude (Num((+)))
+
 f x = (x+1, x<3, g True, g 'c')
         where
         g y = if x>2 then [] else [y]

@@ -1,5 +1,4 @@
 {-# LANGUAGE Trustworthy #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- |
 -- Module      :  GHC.Internal.Fingerprint.Type

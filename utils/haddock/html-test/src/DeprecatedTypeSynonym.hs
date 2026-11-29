@@ -2,6 +2,8 @@
 
 module DeprecatedTypeSynonym where
 
+import Prelude
+
 -- | some documentation
 type TypeSyn = String
 {-# DEPRECATED TypeSyn "TypeSyn" #-}

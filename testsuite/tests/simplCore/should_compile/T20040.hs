@@ -4,6 +4,8 @@
 
 module T20040 where
 
+import Data.Function (($))
+
 import Data.Coerce
 
 data Nat = Z | S Nat

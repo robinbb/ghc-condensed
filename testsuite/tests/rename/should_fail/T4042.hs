@@ -2,6 +2,8 @@
 
 module T4042 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 f :: A -> A
 f
 -- The above line is a naked Template Haskell splice

@@ -2,6 +2,8 @@
 -- !!! 500 defns chained together with "where"s
 module Main(main) where
 
+import Prelude (undefined)
+
 main = undefined
 a500 =	let a000 = []
 	    a001 = a000

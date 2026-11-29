@@ -1,5 +1,8 @@
 {-# LANGUAGE PatternSynonyms #-}
 
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Num((+), (-)), undefined)
 pattern MkS { x } = [x]
 pattern MkT { x, y } = (x,y)
 

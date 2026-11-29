@@ -1,6 +1,8 @@
 
 module ShouldCompile where
 
+import Data.Int (Int)
+
 import Control.Monad.ST
 import Data.STRef
 

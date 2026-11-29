@@ -3,6 +3,10 @@
 
 module KindEqualities where
 
+import Data.Maybe (Maybe(Nothing))
+import Data.Bool (Bool(False))
+import Data.Int (Int)
+
 import Data.Kind
 
 data TyRep1 :: Type -> Type where

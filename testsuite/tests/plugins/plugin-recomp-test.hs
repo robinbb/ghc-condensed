@@ -3,6 +3,8 @@
 --  * Get to see command line options
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 main = do
     putStrLn "Program Started"
     putStrLn "Program Ended"

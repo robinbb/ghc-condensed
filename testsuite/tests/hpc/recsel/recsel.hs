@@ -1,5 +1,14 @@
 {-# LANGUAGE RecordWildCards, NamedFieldPuns #-}
 
+import Data.Either (Either(Left))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return), mapM_)
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Num((+)))
 import Control.Monad.Identity
 import Data.Maybe
 import Data.List

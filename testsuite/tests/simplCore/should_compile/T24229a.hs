@@ -1,5 +1,9 @@
 module T24229a where
 
+import Data.Maybe (Maybe(Just))
+import Data.Int (Int)
+import Prelude (Num((-)))
+
 newtype N a = MkN a
 
 foo :: Int -> N (a,a) -> Maybe (a,a)

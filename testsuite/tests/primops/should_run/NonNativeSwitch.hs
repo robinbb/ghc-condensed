@@ -2,6 +2,7 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
 
+import System.IO (IO, putStrLn)
 import GHC.Exts
 import GHC.Word (Word8(..), Word16(..), Word32(..))
 

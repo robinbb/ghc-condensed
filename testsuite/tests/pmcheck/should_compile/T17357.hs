@@ -4,6 +4,10 @@
 {-# LANGUAGE BangPatterns #-}
 module Lib where
 
+import Data.Bool (Bool(False, True))
+import Data.Function (const)
+import Prelude (seq)
+
 import Data.Void
 
 strictConst :: a -> b -> a

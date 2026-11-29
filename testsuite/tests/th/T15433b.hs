@@ -4,6 +4,9 @@
 
 module T15433b where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Int (Int)
+
 import T15433_aux ( wild )
 
 type family F a where

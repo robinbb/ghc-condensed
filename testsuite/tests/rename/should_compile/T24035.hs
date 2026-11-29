@@ -1,4 +1,6 @@
 module T24035 where
+import Data.Bool (Bool)
+import Data.Int (Int)
 import T24035_aux (R1 (MkR1, ra), rb)
 
 x :: R1 -> Bool

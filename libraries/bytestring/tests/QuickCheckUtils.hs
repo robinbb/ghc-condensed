@@ -9,6 +9,19 @@ module QuickCheckUtils
   , tooStrictErr
   ) where
 
+import Data.List (filter, map)
+import Data.Bool (not)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Data.Enum (Enum(toEnum))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Double, Floating(sqrt), Integral(div), RealFrac(round),
+                error, fromIntegral)
+
 import Test.Tasty.QuickCheck
 import Text.Show.Functions
 

@@ -5,6 +5,9 @@
 -- `-XUnsafe`.
 module SafeInfered05 where
 
+import Data.Int (Int)
+import Data.String (String)
+
 import safe SafeInfered05_A
 
 instance C [a] where

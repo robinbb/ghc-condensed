@@ -10,6 +10,10 @@ module Benchmarks.EncodeUtf8
     ( benchmark
     ) where
 
+import Data.Function (($), (.))
+import Data.String (String)
+import Prelude (fromIntegral)
+
 import Test.Tasty.Bench (Benchmark, bgroup, bench, nf, whnf)
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Builder as B

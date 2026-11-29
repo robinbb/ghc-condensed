@@ -8,6 +8,8 @@
 {-# LANGUAGE UndecidableInstances #-}
 module T15703 where
 
+import Data.Function ((.))
+
 import Data.Kind
 import Data.Type.Equality
 import GHC.Generics

@@ -2,6 +2,9 @@
 
 module T22715_2a where
 
+import Data.Functor (Functor)
+import System.IO (IO)
+
 newtype IdentityT m a = IdentityT (m a) deriving Functor
 newtype IdT m a = IdT {runIdT :: m a} deriving Functor
 

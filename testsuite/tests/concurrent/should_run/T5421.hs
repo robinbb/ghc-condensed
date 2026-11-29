@@ -1,3 +1,5 @@
+import Data.Function (($))
+import Control.Monad (Monad(return))
 import Control.Concurrent
 import Control.Monad.Fix
 

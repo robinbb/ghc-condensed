@@ -1,6 +1,8 @@
 {-# LANGUAGE CApiFFI #-}
 module T22043 where
 
+import System.IO (IO)
+
 import Foreign.C.Types
 import Foreign.C.ConstPtr
 

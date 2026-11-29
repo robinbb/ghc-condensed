@@ -1,5 +1,10 @@
 module Main where
 
+import Data.List ((++))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+
 import Ast
 import Parser
 import Env

@@ -1,5 +1,7 @@
 module T17140 where
 
+import Data.Int (Int)
+
 import T17140a
 
 data B = B A

@@ -2,6 +2,11 @@
 
 module T10306 where
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Text.Show (Show(show))
+import Prelude (error)
+
 import Language.Haskell.TH
 import GHC.TypeLits
 

@@ -2,6 +2,15 @@
 {-# LANGUAGE StaticPointers #-}
 module Main where
 
+import Data.List (null)
+import Data.Bool (Bool, not, (&&))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (Num((+)))
+
 import Control.Monad (when)
 import Data.List ((\\))
 import GHC.StaticPtr

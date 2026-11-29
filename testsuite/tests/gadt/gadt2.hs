@@ -4,6 +4,11 @@
 
 module Main where
 
+import Data.Bool (Bool(False, True))
+import Data.Ord (Ord((>), (>=)), Ordering(EQ, GT, LT))
+import System.IO (print)
+import Prelude (Integral)
+
 data T = forall a. Integral a => T a
 
 f :: T -> Bool

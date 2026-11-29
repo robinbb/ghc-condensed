@@ -5,6 +5,10 @@
 
 module Main (main) where
 
+import Data.Maybe (Maybe)
+import System.IO (IO, print, putStrLn)
+import Prelude (Num((+)), undefined)
+
 import GHC.Exts
 import GHC.Arr
 

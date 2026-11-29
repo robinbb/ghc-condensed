@@ -1,6 +1,8 @@
 {-# LANGUAGE LinearTypes #-}
 module T20232 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Types (Multiplicity)
 
 data C a = forall (p :: Multiplicity). C (a %p -> a)

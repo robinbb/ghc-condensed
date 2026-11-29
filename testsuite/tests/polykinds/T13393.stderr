@@ -1,11 +1,12 @@
-T13393.hs:54:3: error: [GHC-39999]
+T13393.hs:64:3: error: [GHC-39999]
     • Ambiguous type variable ‘t0’ arising from a use of ‘mapM’
-      prevents the constraint ‘(Traversable t0)’ from being solved.
+      prevents the constraint ‘(GHC.Internal.Data.Traversable.Traversable
+                                  t0)’ from being solved.
       Probable fix: use a type annotation to specify what ‘t0’ should be.
       Potentially matching instances:
-        instance Traversable (Either a)
+        instance GHC.Internal.Data.Traversable.Traversable (Either a)
           -- Defined in ‘GHC.Internal.Data.Traversable’
-        instance Traversable Identity
+        instance GHC.Internal.Data.Traversable.Traversable Identity
           -- Defined in ‘GHC.Internal.Data.Traversable’
         ...plus four others
         ...plus 12 instances involving out-of-scope types

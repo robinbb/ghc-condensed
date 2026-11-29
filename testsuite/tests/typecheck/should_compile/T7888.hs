@@ -1,6 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 
 module T7888 where
+import Prelude (undefined)
 import GHC.Err( undefined )
 import GHC.Exts
 

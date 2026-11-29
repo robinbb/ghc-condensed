@@ -3,6 +3,9 @@
 
 module Main (main) where
 
+import System.IO (print)
+import Prelude ((^))
+
 import Data.List (group)
 import Data.Bits
 import Data.Word

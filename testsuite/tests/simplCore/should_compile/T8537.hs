@@ -2,6 +2,8 @@
 
 module T8537 where
 
+import Data.Int (Int)
+
 import Data.Functor
 
 data Nat = S !Nat  | Z

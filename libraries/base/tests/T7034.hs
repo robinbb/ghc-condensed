@@ -1,3 +1,8 @@
+import Data.Function (($))
+import Data.String (String)
+import Text.Read (read)
+import System.IO (IO, print)
+import Prelude (Double)
 main :: IO ()
 main = do
   print $ r "1E100000"

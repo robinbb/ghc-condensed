@@ -1,6 +1,10 @@
 {-# LANGUAGE TypeFamilies #-}
 module T10808 where
 
+import Data.Bool (Bool(True))
+import Data.Char (Char)
+import Data.Int (Int)
+
 type family F a
 type family G a
 

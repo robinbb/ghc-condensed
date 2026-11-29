@@ -1,5 +1,4 @@
 {-# language TypeFamilies,
-  NoImplicitPrelude,
   GADTs,
   ConstraintKinds, UndecidableInstances,
   FunctionalDependencies, UndecidableSuperClasses #-}

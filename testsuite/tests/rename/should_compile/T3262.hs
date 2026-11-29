@@ -4,6 +4,9 @@
  
 module T3262 where
 
+import Control.Monad (Monad(return))
+import Prelude (Num((+)))
+
 f x = let _ignored = 10 in
       let _ignored = 20 in
       x + _ignored

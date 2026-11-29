@@ -1,4 +1,6 @@
 {-# LANGUAGE MagicHash, UnboxedTuples #-}
+import Data.Function (($))
+import System.IO (IO, print)
 import GHC.Exts
 
 unpackFloatX4 :: FloatX4# -> (Float, Float, Float, Float)

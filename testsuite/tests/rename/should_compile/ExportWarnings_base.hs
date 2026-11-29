@@ -6,6 +6,8 @@ module ExportWarnings_base (
     {-# DEPRECATED [] #-} V
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 x :: Bool
 x = True
 

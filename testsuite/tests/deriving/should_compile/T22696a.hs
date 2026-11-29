@@ -1,6 +1,9 @@
 {-# LANGUAGE UndecidableInstances #-}
 module T22696a where
 
+import Data.Int (Int)
+import Prelude (undefined)
+
 import GHC.TypeLits
 
 newtype Foo = Foo Int

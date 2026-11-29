@@ -2,6 +2,10 @@
 
 module ImplicitParamFDs where
 
+import Data.Bool (Bool(True))
+import Data.Int (Int)
+import Prelude (Integer)
+
 import Data.Char
 
 bar :: (?x::Bool) => Bool

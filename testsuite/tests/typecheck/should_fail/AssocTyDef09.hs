@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module AssocTyDef01 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 type family OtherTyp a
 
 class Cls a where

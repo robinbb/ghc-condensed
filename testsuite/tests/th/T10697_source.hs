@@ -1,6 +1,10 @@
 {-# LANGUAGE StrictData, TemplateHaskell #-}
 module Main where
 
+import Control.Monad (Monad(return), mapM_)
+import Data.Int (Int)
+import System.IO (IO, print)
+
 import Language.Haskell.TH
 import T10697_sourceUtil
 

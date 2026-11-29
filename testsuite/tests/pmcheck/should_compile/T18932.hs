@@ -2,6 +2,8 @@
 
 module T18932 where
 
+import Data.Int (Int)
+
 import Data.Void
 
 data T a = MkT1 Int | MkT2 !a

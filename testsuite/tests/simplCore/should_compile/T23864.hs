@@ -2,6 +2,14 @@
 {-# LANGUAGE RecordWildCards #-}
 module M where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(True), otherwise)
+import Data.Function (const, ($), (.))
+import Control.Monad (Monad)
+import Control.Applicative (Applicative(pure))
+import Prelude (undefined)
+
 import Control.Monad.State
 import GHC.Hs
 import GHC.Types.SrcLoc

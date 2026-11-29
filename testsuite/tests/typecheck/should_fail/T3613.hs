@@ -2,6 +2,10 @@
 
 module T3613 where
 
+import Data.Maybe (Maybe)
+import System.IO (IO)
+import Prelude (undefined)
+
 import Control.Monad
 
 foo :: Maybe ()

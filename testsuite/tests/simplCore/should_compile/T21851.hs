@@ -1,6 +1,9 @@
 {-# OPTIONS_GHC -ddump-simpl #-}
 
 module T21851 (g') where
+import Data.Tuple (fst)
+import Data.Int (Int)
+import Prelude (Num)
 import T21851a
 
 g :: Num a => a -> a

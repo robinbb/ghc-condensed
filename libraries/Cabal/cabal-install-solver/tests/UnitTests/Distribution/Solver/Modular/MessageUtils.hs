@@ -1,5 +1,7 @@
 module UnitTests.Distribution.Solver.Modular.MessageUtils ( tests ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Distribution.Solver.Modular.MessageUtils
     (allKnownExtensions, cutoffRange, withinRange, mostSimilarElement)
 import Language.Haskell.Extension (knownLanguages)

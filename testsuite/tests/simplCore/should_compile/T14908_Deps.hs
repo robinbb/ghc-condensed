@@ -11,6 +11,19 @@ module T14908_Deps
   , quickCheckWith
   ) where
 
+import Data.List ((++))
+import Data.Bool (Bool, otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Ord (Ord(max, (<=), (>=)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Integral(mod, toInteger),
+                Num(abs, fromInteger, (*), (+), (-)))
+
 import System.CPUTime (getCPUTime)
 
 newtype Reader r a = Reader { runReader :: r -> a }

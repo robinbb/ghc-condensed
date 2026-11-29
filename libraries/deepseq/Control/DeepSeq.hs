@@ -87,6 +87,16 @@ module Control.DeepSeq (
   rnf2,
 ) where
 
+import Data.List (foldr)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Function ((.))
+import Control.Monad (Monad((>>=)))
+import Data.Ord (Ordering)
+import Prelude (Double, Float, Integer, seq)
+
 import Control.Applicative
 import Control.Concurrent (MVar, ThreadId)
 import Control.Exception (MaskingState (..))

@@ -1,8 +1,10 @@
 unit p where
     signature A where
+        import Prelude
         data T
         x :: Bool
     signature B where
+        import Prelude
         import A
         y :: T
         z :: Bool
@@ -11,13 +13,16 @@ unit q where
     signature A (x) where
     signature B (z) where
     module M(y) where
+        import Prelude
         import A
         import B
         y = x && z
 unit pimpl where
     module A where
+        import Prelude
         x = True
     module B where
+        import Prelude
         z = False
 unit r where
     dependency q[A=pimpl:A,B=pimpl:B]

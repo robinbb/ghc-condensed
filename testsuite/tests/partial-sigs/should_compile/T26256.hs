@@ -4,6 +4,11 @@
 
 module M (go) where
 
+import Data.Maybe (Maybe)
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Int (Int)
+
 import Data.Kind
 
 type Apply :: (Type -> Type) -> Type

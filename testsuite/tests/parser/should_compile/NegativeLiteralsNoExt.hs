@@ -4,6 +4,8 @@
 -- we parse unboxed literals appropriately.
 module NegativeLiteralsNoExt where
 
+import Prelude (Num((-)))
+
 import GHC.Exts
 
 ------------------------------------

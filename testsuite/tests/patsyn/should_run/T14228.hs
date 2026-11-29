@@ -2,6 +2,8 @@
 {-# LANGUAGE PatternSynonyms #-}
 module Main where
 
+import System.IO (putStrLn)
+
 type Maybe' t = (# t | () #)
 
 pattern Just' :: a -> Maybe' a

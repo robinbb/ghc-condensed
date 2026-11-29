@@ -449,6 +449,15 @@ module Data.ByteString.Builder.Prim (
 -}
   ) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(min, (<), (<=), (>=)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Prelude (Integral(div), Num((+)), fromIntegral)
+
 import           Data.ByteString.Builder.Internal
 
 import qualified Data.ByteString               as S

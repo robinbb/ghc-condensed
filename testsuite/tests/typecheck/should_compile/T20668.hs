@@ -4,6 +4,8 @@
 
 module T20668 where
 
+import Prelude (undefined)
+
 type family F a
 
 inject :: a -> F a

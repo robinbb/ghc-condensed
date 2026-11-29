@@ -1,5 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 
+import Data.Functor (Functor(fmap))
+import System.IO (IO, putStrLn)
 import GHC.Exts
 import Unsafe.Coerce
 import Data.Array

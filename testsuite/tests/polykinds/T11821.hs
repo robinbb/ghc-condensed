@@ -1,6 +1,8 @@
 {-# LANGUAGE GADTs, TypeFamilies, UndecidableInstances #-}
 module NotInScope where
 
+import Prelude (type (~))
+
 import Data.Proxy
 import Data.Kind (Type)
 

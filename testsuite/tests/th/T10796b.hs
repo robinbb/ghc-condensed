@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T10796b where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Set (Set, fromList)
 import Language.Haskell.TH.Quote (dataToPatQ)
 

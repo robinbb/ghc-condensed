@@ -5,6 +5,8 @@
 
 module Obj where
 
+import Prelude (Num((+)))
+
 import GHC.Exts
 import GHC.Word
 

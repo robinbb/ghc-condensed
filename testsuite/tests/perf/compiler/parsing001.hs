@@ -1,5 +1,6 @@
 -- lots of identifiers
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Wibble  -- this will make the build fail just after parsing
 
 x = a aa aaa aaaa aaaaa aaaaaa aaaaaaa aaaaaaaa aaaaaaaaa aaaaaaaaaa

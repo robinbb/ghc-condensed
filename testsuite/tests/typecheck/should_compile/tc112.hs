@@ -6,6 +6,9 @@
 
 module ShouldCompile where
 
+import Data.Bool (Bool)
+import Data.Eq (Eq((==)))
+
 class C a b | a -> b where f :: a -> b
 
 g :: (C a b, Eq b) => a -> Bool

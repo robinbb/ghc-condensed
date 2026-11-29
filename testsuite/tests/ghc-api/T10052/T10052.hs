@@ -3,6 +3,14 @@
 {-# OPTIONS_GHC -Wno-x-partial #-}
 module Main where
 
+import Data.List (head, map, tail)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import System.IO (IO)
+
 import System.Environment
 import GHC
 

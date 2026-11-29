@@ -1,5 +1,8 @@
 module Utilities (toBinary, fl) where
 
+import Data.List ((++))
+import Prelude (Integer, Integral(div, mod))
+
 import Stream
 import Data.Ratio
 

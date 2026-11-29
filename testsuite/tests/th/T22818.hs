@@ -2,6 +2,9 @@
 {-# LANGUAGE TypeData #-}
 module T22818 where
 
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+
 import Language.Haskell.TH
 import System.IO
 

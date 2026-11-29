@@ -3,6 +3,9 @@
 
 module T18982 where
 
+import Data.Int (Int)
+import Prelude (Num((+)), seq, type (~))
+
 data Box a where
   Box :: a -> Box a
 

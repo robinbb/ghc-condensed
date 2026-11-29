@@ -7,6 +7,15 @@
 
 module Main (main) where
 
+import Data.List (length, replicate)
+import Data.Bool (otherwise, (&&))
+import Data.Function (const, flip, id, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, (<), (<=)))
+import Data.String (String)
+import Data.Monoid (Monoid(mappend, mempty))
+import Prelude (Num((*), (+), (-)), error, fromIntegral, undefined, ($!))
+
 import Data.Semigroup
 
 import qualified Data.ByteString      as S

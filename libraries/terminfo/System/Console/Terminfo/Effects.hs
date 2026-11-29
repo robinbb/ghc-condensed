@@ -32,6 +32,11 @@ module System.Console.Terminfo.Effects(
                     protectedOn
                     ) where
 
+import Data.List (map)
+import Data.Bool (Bool(False))
+import Data.Function (const, ($))
+import Data.Int (Int)
+
 import System.Console.Terminfo.Base
 import Control.Monad
 

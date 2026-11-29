@@ -6,6 +6,11 @@ module Distribution.Client.Signal
   )
 where
 
+import Data.Maybe (Maybe(Nothing))
+import Data.Function (($))
+import Text.Show (Show(show))
+import System.IO (IO)
+
 import qualified Control.Exception as Exception
 
 #ifndef mingw32_HOST_OS

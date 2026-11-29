@@ -1,4 +1,8 @@
 
+import Data.Function (const, id, ($))
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Num((-)), undefined)
 newtype FMList = FM {unFM :: forall m. m -> m}
 
 main = print (delete 2000 (FM id) :: Int)

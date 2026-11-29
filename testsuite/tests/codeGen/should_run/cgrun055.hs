@@ -3,6 +3,14 @@
 
 module Main where
 
+import Data.List (length, (++))
+import Data.Bool (Bool)
+import Data.Eq (Eq((==)))
+import Data.Enum (Enum(succ))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (undefined)
+
 import System.Environment (getArgs)
 
 -- NOTE: When if you remove Eight (or any other constructor) everything works

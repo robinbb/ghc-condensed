@@ -2,6 +2,8 @@
 -- !!! test that exporting the same thing multiple times works.
 module ShouldCompile where
 
+import Prelude (Integral(div), Num((+)))
+
 import Data.Int
 
 foreign export ccall "addByte" (+) :: Int8  -> Int8  -> Int8

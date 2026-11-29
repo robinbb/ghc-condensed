@@ -2,6 +2,10 @@
 
 module ColInference  where
 
+import Data.Bool (Bool, otherwise)
+import Data.Int (Int)
+import Prelude (Num((+)), type (~))
+
 type family Elem c
 
 type instance Elem [e] = e

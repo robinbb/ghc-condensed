@@ -4,6 +4,12 @@
 {-# LANGUAGE StandaloneDeriving #-}
 module Main where
 
+import Data.Function (($))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (IO, print)
+
 import Data.Proxy
 
 class C a where

@@ -1,2 +1,2 @@
-T5425.hs:4:1: error: [GHC-21231] lexical error at character '\955'
+T5425.hs:5:1: error: [GHC-21231] lexical error at character '\955'
 

@@ -864,7 +864,7 @@ test(
     'T25763',
     [
         collect_compiler_runtime(5),
-        pre_cmd(f'seq 400000 | sed "s/.*/-XCPP/" > t25763.txt && echo "main = pure ()" > t25763.hs'),
+        pre_cmd(f'seq 400000 | sed "s/.*/-XCPP/" > t25763.txt && printf "import Prelude\nmain = pure ()\n" > t25763.hs'),
     ],
     multimod_compile,
     ['t25763', '@t25763.txt -c -fno-code'])

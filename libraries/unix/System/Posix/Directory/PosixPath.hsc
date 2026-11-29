@@ -46,6 +46,14 @@ module System.Posix.Directory.PosixPath (
    Common.changeWorkingDirectoryFd,
   ) where
 
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Monoid (Monoid(mempty))
+import System.IO (IO)
+import Prelude (Num((*)), fromIntegral)
+
 import Control.Monad ((>=>))
 import Data.Maybe
 import System.Posix.Types

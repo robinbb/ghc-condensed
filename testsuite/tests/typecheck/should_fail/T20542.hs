@@ -1,6 +1,10 @@
 
 module T20542 where
 
+import Data.String (String)
+import Text.Read (Read, read)
+import Text.Show (Show(show))
+
 class Foo a b where
     foo :: a -> b
 

@@ -1,6 +1,7 @@
 {-# LANGUAGE OverloadedRecordDot #-} -- Enable '.'
 {-# LANGUAGE NoOverloadedRecordUpdate #-} -- Definitely not enable overloaded updates.
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 data Foo = Foo { foo :: Bar }
 data Bar = Bar { bar :: Baz }
 data Baz = Baz { baz :: Quux }

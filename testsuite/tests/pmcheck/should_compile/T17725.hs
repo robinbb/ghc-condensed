@@ -2,6 +2,9 @@
 {-# LANGUAGE BangPatterns #-}
 module Lib where
 
+import Data.Bool (Bool(True))
+import Data.Int (Int)
+
 newtype IInt = IInt Int
 
 f :: IInt -> Bool -> ()

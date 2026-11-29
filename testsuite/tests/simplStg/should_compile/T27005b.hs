@@ -1,6 +1,8 @@
 {-# LANGUAGE BangPatterns, UnboxedTuples #-}
 module T27005b where
 
+import Data.Bool (Bool)
+
 -- A function returning an unboxed tuple whose single component is itself a
 -- function. With the TagFun/TagVal split, `f`'s tag signature records that the
 -- returned component is properly tagged (TagEPT), so when `g` scrutinises the

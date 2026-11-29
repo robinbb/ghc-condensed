@@ -1,5 +1,9 @@
 module Main where
 
+import Data.List (foldr)
+import Data.Function (($))
+import Prelude (Num((+)))
+
 import Control.Concurrent
 import Control.Exception
 

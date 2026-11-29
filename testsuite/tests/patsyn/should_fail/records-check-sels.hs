@@ -1,6 +1,9 @@
 {-# LANGUAGE PatternSynonyms #-}
 module Qux where
 
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(True))
+
 -- Make sure selectors aren't generated for normal synonyms
 
 pattern Uni a = Just a

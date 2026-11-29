@@ -5,6 +5,12 @@
 -- unification in QuickLook.
 module T26030 where
 
+import Data.Bool (Bool(False))
+import Data.Char (Char)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import System.IO (IO)
+
 import Data.Kind
 
 type S :: Type -> Type

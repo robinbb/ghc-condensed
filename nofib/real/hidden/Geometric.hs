@@ -1,4 +1,8 @@
 module Geometric (Geom(..)) where
+import Data.List (map)
+import Data.Bool (Bool)
+import Data.Eq (Eq((==)))
+import Prelude (Num((*), (-)))
 import Numbers
 import Vectors
 import EdgePlate

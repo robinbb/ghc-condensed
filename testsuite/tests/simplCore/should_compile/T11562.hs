@@ -1,6 +1,5 @@
 {-# LANGUAGE ConstraintKinds #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- #11562 reported an ASSERT error
 -- It only showed up /without/ -O, and obviously

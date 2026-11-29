@@ -1,1 +1,4 @@
-import Control.Applicative ( (<**>) )
+import Control.Applicative ( Applicative(pure), (<**>) )
+import Control.Monad ( Monad((>>=)) )
+import System.IO ( print )
+import Text.Show ( Show(show) )

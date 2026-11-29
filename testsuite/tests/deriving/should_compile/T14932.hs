@@ -4,6 +4,8 @@
 {-# LANGUAGE TypeOperators #-}
 module T14932 where
 
+import Prelude (undefined, type (~))
+
 import Data.Kind (Constraint, Type)
 
 class Zero a where

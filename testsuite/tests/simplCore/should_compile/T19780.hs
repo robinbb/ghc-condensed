@@ -1,6 +1,15 @@
 {-# LANGUAGE BangPatterns #-}
 module Data.ByteString.Search.DFA (strictSearcher) where
 
+import Data.Bool (Bool, otherwise, (&&), (||))
+import Data.Function ((.))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Data.Enum (Enum(enumFromTo))
+import Data.Int (Int)
+import Prelude (Num((*), (+), (-)), fromIntegral, ($!))
+
 import qualified Data.ByteString as S
 import Data.ByteString.Unsafe (unsafeIndex)
 

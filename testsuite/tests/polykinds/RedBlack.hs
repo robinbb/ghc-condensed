@@ -4,6 +4,12 @@
 {-# LANGUAGE StandaloneDeriving #-}
 module RedBlackTree where
 
+import Data.Bool (Bool(False, True), (&&))
+import Data.Function (flip, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))
+import Text.Show (Show)
+
 import Data.Kind (Type)
 
 data Nat = Zero | Succ Nat deriving (Eq, Ord, Show)

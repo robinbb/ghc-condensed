@@ -1,6 +1,8 @@
 {-# LANGUAGE Haskell2010 #-}
 module TitledPicture where
 
+import Prelude
+
 -- | Picture for 'foo' without a title <<bar>>
 foo = 5
 

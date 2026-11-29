@@ -1,3 +1,6 @@
+import Data.List ((++))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
 import Foreign
 import Data.Word
 import Control.Monad

@@ -1,5 +1,5 @@
-
-T5051.hs:7:30: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
+T5051.hs:11:30: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
     • No explicit implementation for
-        either ‘==’ or ‘/=’
+        either ‘GHC.Internal.Classes.==’ or ‘GHC.Internal.Classes./=’
     • In the instance declaration for ‘Eq [T]’
+

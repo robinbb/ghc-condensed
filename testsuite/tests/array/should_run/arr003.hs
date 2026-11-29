@@ -9,6 +9,9 @@
 -- to have its spine be evaluated - so the indexing below
 -- should cause a failure.
 --
+import Data.List (zip)
+import Data.Int (Int)
+import System.IO (print)
 import Data.Array
 
 main =

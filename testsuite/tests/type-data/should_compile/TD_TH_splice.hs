@@ -4,6 +4,8 @@
 
 module TD_TH_splice where
 
+import Data.Functor (Functor(fmap))
+
 import Data.Kind (Type)
 
 -- splice should be equivalent to giving the declaration directly

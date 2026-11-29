@@ -1,6 +1,8 @@
 -- !!! Testing IO.hFileSize
 module Main(main) where
 
+import Data.Maybe (Maybe(Just))
+
 import Control.Monad
 import System.Directory ( removeFile, doesFileExist )
 import System.IO

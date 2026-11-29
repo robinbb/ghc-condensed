@@ -1,6 +1,8 @@
 {-# LANGUAGE EmptyDataDecls, TypeFamilies #-}
 module T22717c() where
 
+import Data.Int (Int)
+
 import T22717d
 
 data Private

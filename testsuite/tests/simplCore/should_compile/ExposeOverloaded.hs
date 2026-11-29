@@ -4,6 +4,17 @@
 
 module ExposeOverloaded where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq)
+import Data.Ord (Ord((>)))
+import Data.Enum (Enum(fromEnum, pred, succ))
+import Data.Int (Int)
+import Prelude (type (~))
+
 -- Will get an unfolding because of the Functor
 foo :: Functor f => Maybe (Maybe (Maybe (Maybe (Maybe (Maybe (f a))))))
     -> (a -> b)

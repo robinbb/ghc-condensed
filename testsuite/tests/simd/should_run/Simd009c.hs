@@ -5,6 +5,14 @@
 
 module Simd009c where
 
+import Data.List ((++))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative((*>)))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+
 import Control.Monad ( unless )
 import Data.Foldable ( for_ )
 import GHC.Exts

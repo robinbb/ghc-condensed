@@ -23,6 +23,13 @@
 module RandomFix(random) where
 
 
+import Data.List (foldr, splitAt)
+import Data.Bool ((&&))
+import Data.Ord (Ord((<), (<=), (>)))
+import Data.Int (Int)
+import Prelude (Integer, Integral(div, divMod, mod, quot),
+                Num((*), (+), (-)), error, fromIntegral)
+
 random :: (Integer, Integer) -> Integer -> [Integer]
 random (l, h) s =
     if l > h then error "Random.random: Empty interval" else

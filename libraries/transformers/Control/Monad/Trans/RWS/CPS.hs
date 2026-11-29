@@ -67,6 +67,11 @@ module Control.Monad.Trans.RWS.CPS (
     liftCatch,
   ) where
 
+import Data.Tuple (uncurry)
+import Data.Function (id, ($), (.))
+import Data.Monoid (Monoid(mappend, mempty))
+import Prelude (seq)
+
 import Control.Applicative
 import Control.Monad
 import Control.Monad.Fix

@@ -3,6 +3,12 @@
 
 module T26051(main, foo) where
 
+import Data.List (map, sum)
+import Data.Tuple (snd)
+import Data.Function (($), (.))
+import Data.String (String)
+import System.IO (print)
+
 import T26051_Import (specMe, MaybeShowNum)
 import GHC.Exts
 

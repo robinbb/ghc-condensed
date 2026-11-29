@@ -7,6 +7,8 @@
 
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Generics hiding (C, C1, D)
 import GEq1A
 import Enum

@@ -1,5 +1,4 @@
 {-# language TypeFamilies #-}
-{-# language NoImplicitPrelude #-}
 {-# language GADTs #-}
 {-# language ConstraintKinds #-}
 {-# LANGUAGE TypeAbstractions #-}

@@ -18,6 +18,16 @@ module Data.Time.Format.Format.Class (
     remBy,
 ) where
 
+import Data.List (dropWhile, length, null, replicate, take, (++))
+import Data.Bool (Bool(False, True))
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(max, (<), (>)))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Integer, Num(negate, (*), (+), (-)), RealFrac(floor))
+
 import Data.Char
 import Data.Fixed
 import Data.Maybe

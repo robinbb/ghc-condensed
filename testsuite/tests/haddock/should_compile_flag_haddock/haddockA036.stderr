@@ -1,6 +1,8 @@
 
 ==================== Parser ====================
 module ConstructorFields where
+import Data.Int ( Int )
+import Data.String ( String )
 data Foo
   = -- | doc on `Bar` constructor
     Bar Int String |

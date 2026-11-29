@@ -2,6 +2,10 @@
 {-# LANGUAGE StandaloneDeriving #-}
 module T8740 where
 
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+
 data Abstract
 data Reified
 data Player

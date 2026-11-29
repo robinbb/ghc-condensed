@@ -3,6 +3,14 @@
 
 module Main where
 
+import Data.List (concat, length, map, repeat, take, (++))
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Control.Monad (mapM)
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+import Prelude (Num((-)))
+
 import Data.Char
 
 main = do

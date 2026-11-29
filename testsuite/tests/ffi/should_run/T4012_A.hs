@@ -3,6 +3,9 @@
 
 module T4012_A where
 
+import Data.Function (($))
+import System.IO (IO)
+
 import Foreign.C
 
 a :: IO ()

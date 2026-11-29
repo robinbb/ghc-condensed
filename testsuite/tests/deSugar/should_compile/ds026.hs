@@ -2,6 +2,8 @@
 
 module ShouldCompile where
 
+import Data.Eq (Eq)
+
 class Foo a where
   op :: a -> a
 

@@ -1,6 +1,12 @@
 --Immutable array with IORefs to lists
 
 module Store1 where
+import Data.List (repeat, take)
+import Data.Function (($))
+import Control.Monad (Monad(return), sequence)
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (($!))
 import Data.IORef
 import Data.Array
 

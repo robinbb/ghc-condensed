@@ -1,4 +1,6 @@
 {-# LANGUAGE PatternSynonyms #-}
+import Control.Monad (Monad(return))
+import System.IO (IO)
 import Data.Type.Equality ( (~) )
 import Data.Maybe ( Just )
 import Data.Maybe ( Some )

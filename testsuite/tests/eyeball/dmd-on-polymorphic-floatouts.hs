@@ -1,6 +1,8 @@
 {-# OPTIONS_GHC -fglasgow-exts -O -ddump-prep #-}
 module Max(result) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 foo ys = foldr (\x xs -> x : reverse xs) [] ys
 
 result xs =

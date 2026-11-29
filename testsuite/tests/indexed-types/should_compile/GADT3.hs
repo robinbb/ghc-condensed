@@ -4,6 +4,8 @@
 
 module GADT3 where
 
+import Prelude (type (~))
+
 data EQUAL x y where
   EQUAL :: x~y => EQUAL x y
 

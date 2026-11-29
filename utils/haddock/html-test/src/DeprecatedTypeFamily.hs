@@ -2,6 +2,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module DeprecatedTypeFamily where
 
+import Prelude
+
 import Data.Kind (Type)
 
 -- | some documentation

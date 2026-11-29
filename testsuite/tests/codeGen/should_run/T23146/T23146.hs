@@ -1,5 +1,7 @@
 {-# LANGUAGE GADTs #-}
 
+import Data.Bool (Bool(True))
+import System.IO (IO, print)
 import T23146A
 
 fieldsSam :: NP xs -> NP xs -> Bool

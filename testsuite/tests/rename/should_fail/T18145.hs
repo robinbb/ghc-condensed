@@ -3,6 +3,8 @@
 
 module T18145 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 type family A :: k
 type instance forall. A = Nothing :: Maybe a -- 'a' should be out of scope
 

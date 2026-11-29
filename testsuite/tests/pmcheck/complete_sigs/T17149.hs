@@ -4,6 +4,9 @@
 
 module Bug where
 
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(True))
+
 class Member a b where
   prj :: b -> Maybe a
 

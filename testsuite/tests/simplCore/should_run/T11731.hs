@@ -1,5 +1,11 @@
 module Main (main ) where
 
+import Data.Tuple (fst, snd)
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num((+), (-)), seq)
+
 import Debug.Trace
 
 foo :: (a,b) -> a

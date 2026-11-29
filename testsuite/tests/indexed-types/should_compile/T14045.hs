@@ -2,6 +2,8 @@
 
 module T14045 where
 
+import Data.Bool (Bool(False, True))
+
 import Data.Kind
 
 data family Sing (a :: k)

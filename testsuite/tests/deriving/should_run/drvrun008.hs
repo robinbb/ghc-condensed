@@ -3,6 +3,11 @@
 
 module Main( main ) where
 
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+
 data X = X !Int deriving Eq
 
 main = putStrLn (show (X 2 == X 2))

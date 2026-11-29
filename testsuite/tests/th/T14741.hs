@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE MagicHash #-}
 
+import Data.Function (($))
+import System.IO (IO, putStrLn)
 import Language.Haskell.TH.Lib
 import Data.Word
 import Foreign.ForeignPtr

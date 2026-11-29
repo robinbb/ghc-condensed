@@ -5,6 +5,12 @@ module Gadt17_help (
       TernOp (..), applyTernOp
     ) where
 
+import Data.Bool (Bool(True))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Double, Float)
+
 data TypeWitness a   where
     TWInt    ::         TypeWitness Int
     TWBool   ::         TypeWitness Bool

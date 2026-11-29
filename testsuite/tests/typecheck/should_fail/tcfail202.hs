@@ -6,6 +6,8 @@
 
 module Foo where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 class C a b c | b -> c
 instance C Bool Int Float
 instance C Char Int Double

@@ -1,5 +1,7 @@
 module T15155 (a, B(..), b) where
 
+import Data.Int (Int)
+
 import Debug.Trace
 
 newtype A = A Int

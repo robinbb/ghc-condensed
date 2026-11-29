@@ -2,6 +2,9 @@
 
 module T3901 where
 
+import Data.Int (Int)
+import Text.Show (Show)
+
 import GHC.Exts (groupWith)
 
 data Rec = Rec {a :: Int} deriving (Show)

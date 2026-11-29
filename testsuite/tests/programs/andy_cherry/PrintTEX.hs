@@ -1,6 +1,16 @@
 
  module PrintTEX (texPrinter) where
 
+ import Data.List (concat, head, iterate, last, map, null, repeat, reverse,
+                   unlines, zip3, (++))
+ import Data.Tuple (fst)
+ import Data.Bool (Bool(False, True))
+ import Data.Function ((.))
+ import Data.Eq (Eq((==)))
+ import Data.String (String)
+ import Text.Show (Show(show))
+ import Prelude (Integral(rem), Num((-)), error)
+
  import GenUtils
  import DataTypes
  import Data.Array -- 1.3

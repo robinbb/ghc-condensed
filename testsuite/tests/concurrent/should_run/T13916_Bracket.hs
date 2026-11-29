@@ -18,6 +18,8 @@ module T13916_Bracket (
     withEnvCache, withEnv
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Concurrent.STM
 import Control.Concurrent.STM.TSem
 import Control.Exception hiding (handle)

@@ -2,6 +2,9 @@
 
 module T17551 where
 
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+
 import Language.Haskell.TH
 
 data Foo = Foo { foo :: Int }

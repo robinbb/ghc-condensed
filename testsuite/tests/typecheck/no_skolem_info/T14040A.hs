@@ -1,5 +1,7 @@
 module Bug where
 
+import Prelude (undefined, type (~))
+
 import Data.Kind
 import Data.Proxy
 

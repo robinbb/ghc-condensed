@@ -5,6 +5,9 @@
 -- our heuristics.
 module SH_Overlap5 where
 
+import Data.Int (Int)
+import Data.String (String)
+
 import safe SH_Overlap5_A
 
 instance

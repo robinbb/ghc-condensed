@@ -1,4 +1,4 @@
-T15859a.hs:18:26: error: [GHC-91028]
+T15859a.hs:20:26: error: [GHC-91028]
     • Expected kind ‘k0’, but ‘A’ has kind ‘forall k -> k -> Type’
       Cannot instantiate unification variable ‘k0’
       with a kind involving polytypes: forall k -> k -> Type

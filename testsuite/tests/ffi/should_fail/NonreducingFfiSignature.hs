@@ -4,6 +4,8 @@
 
 module NonreducingFfiSignature (c_pow) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Foreign.C.Types (CDouble(..))
 import Data.Kind (Type)
 

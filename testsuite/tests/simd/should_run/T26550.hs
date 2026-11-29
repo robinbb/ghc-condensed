@@ -3,6 +3,12 @@
 
 module Main where
 
+import Data.List (unlines, (++))
+import Data.Function (($))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Num((+)))
+
 import GHC.Exts
 
 type D3# = (# Double#, DoubleX2# #)

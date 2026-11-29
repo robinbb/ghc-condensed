@@ -1,5 +1,5 @@
 
-T7788.hs:9:7: error: [GHC-40404]
+T7788.hs:11:7: error: [GHC-40404]
     • Reduction stack overflow; size = 201
       When simplifying the following type: F (Id (Fix Id))
     • In the expression: undefined

@@ -5,6 +5,9 @@
 
 module Main where
 
+import Data.Int (Int)
+import System.IO (IO, print)
+
 class    c => IdCt c
 instance c => IdCt c
 

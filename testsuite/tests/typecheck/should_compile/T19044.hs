@@ -1,5 +1,8 @@
 module T19044 where
 
+import Data.Maybe (Maybe(Nothing))
+import Data.Function (const, id)
+
 class C a b where
   m :: a -> b
 

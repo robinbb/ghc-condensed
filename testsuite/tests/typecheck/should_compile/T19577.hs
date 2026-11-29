@@ -5,6 +5,10 @@
 
 module T19577 where
 
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+import Prelude (type (~))
+
 data SBool (b :: Bool) where
   STrue :: forall b. (b ~ 'True) => SBool b
   SFalse :: forall b. (b ~ 'False) => SBool b

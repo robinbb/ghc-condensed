@@ -1,5 +1,9 @@
 module Main where
 
+import Control.Monad (mapM)
+import Text.Read (lex)
+import System.IO (print, putStrLn)
+
 import Text.ParserCombinators.ReadP
 import qualified Text.Read.Lex
 

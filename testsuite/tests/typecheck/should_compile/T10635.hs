@@ -2,6 +2,11 @@
 
 module T9939 where
 
+import Data.Bool (Bool, (&&))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Prelude (type (~))
+
 f1 :: (Eq a, Ord a) => a -> a -> Bool
 -- Eq a redundant
 f1 x y = (x == y) && (x > y)

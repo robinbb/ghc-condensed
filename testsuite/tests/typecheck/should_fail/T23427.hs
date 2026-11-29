@@ -1,6 +1,9 @@
 {-# LANGUAGE GHC2021 #-}
 module T23427 where
 
+import Data.Function (const)
+import Prelude (Num)
+
 class C a where
     f :: a -> a
 

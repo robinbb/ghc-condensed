@@ -1,6 +1,8 @@
 
 module SAKS_014 where
 
+import Data.Maybe (Maybe)
+
 import Data.Kind (Type)
 
 type T :: (k -> Type) -> (k -> Type)

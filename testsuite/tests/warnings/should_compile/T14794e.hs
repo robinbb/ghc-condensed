@@ -3,6 +3,8 @@
 
 module T14794e (testExported, data TestExported) where
 
+import Data.Bool (Bool(True))
+
 -- These should generate warnings:
 
 pattern TestExported <- True

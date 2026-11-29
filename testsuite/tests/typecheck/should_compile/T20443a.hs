@@ -2,6 +2,8 @@
 
 module T20443a where
 
+import Data.Int (Int)
+
 import Data.Kind
 
 data Proxy t where

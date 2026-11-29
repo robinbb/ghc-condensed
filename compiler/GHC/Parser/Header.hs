@@ -35,7 +35,7 @@ import GHC.Parser           ( parseHeader )
 import GHC.Parser.Lexer
 
 import GHC.Hs
-import GHC.Builtin.Modules( mAIN_NAME, eSSENTIALS_NAME, pRELUDE_NAME, usesEssentialsModule )
+import GHC.Builtin.Modules( mAIN_NAME, eSSENTIALS_NAME, usesEssentialsModule )
 
 import GHC.Types.Error
 import GHC.Types.UnresolvedImport
@@ -50,8 +50,6 @@ import GHC.Utils.Panic
 import GHC.Utils.Monad
 import GHC.Utils.Error
 import GHC.Utils.Exception as Exception
-
-import qualified GHC.LanguageExtensions as LangExt
 
 import GHC.Data.StringBuffer
 import GHC.Data.Maybe
@@ -116,7 +114,7 @@ mkUnresolvedImports
   -> [LImportDecl GhcPs] -- ^ user-written imports
   -> [UnresolvedImport RawPkgQual]
 mkUnresolvedImports dflags this_mod imps
-  = map (mkUnresolvedImport . unLoc) (mkImplicitImports dflags this_mod imps ++ imps)
+  = map (mkUnresolvedImport . unLoc) (mkImplicitImports dflags this_mod ++ imps)
 
 -- | The (unresolved) import corresponding to an import declarations.
 mkUnresolvedImport :: ImportDecl GhcPs -> UnresolvedImport RawPkgQual
@@ -126,37 +124,14 @@ mkUnresolvedImport decl =
                    , ui_boot     = ideclSource decl
                    , ui_mod_name = reLoc (hsModuleName <$> ideclName decl) }
 
--- | The import declarations GHC generates: 'Prelude' and 'GHC.Essentials'.
-mkImplicitImports :: DynFlags -> ModuleName -> [LImportDecl GhcPs]
-                  -> [LImportDecl GhcPs]
-mkImplicitImports dflags this_mod import_decls
-  =  mkPrelImports this_mod (xopt LangExt.ImplicitPrelude dflags) import_decls
-  ++ mkEssentialsImports dflags this_mod
-
-mkPrelImports :: ModuleName
-              -> Bool -> [LImportDecl GhcPs]
-              -> [LImportDecl GhcPs]
--- ^ Construct the implicit declaration "import Prelude" (or not)
+-- | The import declaration GHC generates: 'GHC.Essentials'.
 --
--- NB: opt_NoImplicitPrelude is slightly different to import Prelude ();
--- because the former doesn't even look at Prelude.hi for instance
--- declarations, whereas the latter does.
-mkPrelImports this_mod implicit_prelude import_decls
-  | this_mod == pRELUDE_NAME
-   || explicit_prelude_import
-   || not implicit_prelude
-  = []
-  | otherwise = [generatedImportDecl ImplicitPreludeImport pRELUDE_NAME]
-  where
-      explicit_prelude_import = any is_prelude_import import_decls
-
-      is_prelude_import (L _ (decl::ImportDecl GhcPs)) =
-        hsModuleName (unLoc (ideclName decl)) == pRELUDE_NAME
-        -- See #17045, package qualified imports are never counted as
-        -- explicit prelude imports
-        && case ideclPkgQual decl of
-            NoRawPkgQual -> True
-            RawPkgQual {} -> False
+-- This compiler never imports the 'Prelude' implicitly: the ImplicitPrelude
+-- extension is gone, off, and a module names every Prelude entity it uses
+-- in an import of its own. GHCi alone adds a Prelude import to the
+-- interactive context (see 'getImplicitPreludeImports' in GHCi.UI).
+mkImplicitImports :: DynFlags -> ModuleName -> [LImportDecl GhcPs]
+mkImplicitImports = mkEssentialsImports
 
 -- | Construct the implicit 'GHC.Essentials' import declaration used to
 -- resolve known entities.

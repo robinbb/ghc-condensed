@@ -9,6 +9,9 @@
 
 module FormParse where
   
+import Data.Char (Char)
+import Data.Eq (Eq((==)))
+
 import Control.Monad
 import Simpl009Help
 

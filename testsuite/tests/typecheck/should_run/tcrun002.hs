@@ -1,6 +1,10 @@
 -- !!! space leak from overloading !!!
 module Main where
 
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Num((+)), seq)
+
 -- This program develops a space leak if sfoldl isn't compiled with some
 -- care.  See comment about polymorphic recursion in TcMonoBinds.lhs
 

@@ -8,6 +8,8 @@
 
 module ShouldFail where
 
+import Control.Monad (Monad)
+
 data S m t a = Ok a | Cont (M m t a)
 data M m t a = Monad m => M { unM::(m (S m t a))}
 

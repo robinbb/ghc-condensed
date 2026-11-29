@@ -2,6 +2,8 @@
 
 module ShouldCompile where
 
+import Data.Bool (Bool(True), (&&))
+
 infix 2 --+, -->
 
 ps  -->  True   = True

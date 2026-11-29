@@ -1,8 +1,10 @@
 unit h where
     signature H where
+        import Prelude
         data T = T1
 unit t-impl where
     module T where
+        import Prelude
         data T = T2
 unit p where
     dependency h[H=<H>]
@@ -11,10 +13,12 @@ unit p where
     -- it could, if it more aggressively checked for type-compatibility
     -- when a hole gets resolved
     signature H(module H, T(..)) where
+        import Prelude
         import T
 unit h-impl where
     dependency t-impl
     module H(T(..)) where
+        import Prelude
         import T
 unit q where
     -- Fortunately, you'll never be able to instantiate these signatures;

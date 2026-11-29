@@ -2,6 +2,8 @@
              TypeFamilies, TypeApplications #-}
 
 module DumpRenamedAst where
+import Data.Either (Either)
+import System.IO (putStrLn)
 import Data.Kind
 
 import Data.Kind (Type)

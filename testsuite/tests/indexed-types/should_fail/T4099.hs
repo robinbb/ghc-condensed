@@ -2,6 +2,10 @@
 
 module T4099 where
 
+import Data.Maybe (Maybe)
+import Data.Int (Int)
+import Prelude (error)
+
 type family T a
 
 foo :: a -> T a -> Int

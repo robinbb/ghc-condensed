@@ -1,3 +1,9 @@
+import Data.Bool (otherwise)
+import Control.Monad (Monad(return, (>>=)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import System.IO (IO, print)
+import Prelude (undefined, userError)
 import Control.Exception
 
 -- This should result in the "What" exception, not the undefined.

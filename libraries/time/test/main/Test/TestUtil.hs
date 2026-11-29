@@ -1,5 +1,14 @@
 module Test.TestUtil where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (undefined)
+
 import Test.QuickCheck.Property
 import Test.Tasty
 import Test.Tasty.HUnit

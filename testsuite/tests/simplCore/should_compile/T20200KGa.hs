@@ -1,5 +1,9 @@
 module T20200KGa where
 
+import Data.Function (id, ($))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+
 import {-# SOURCE #-} T20200KG
 
 getOpen :: (Subst a, Monad m) => Open a -> m a

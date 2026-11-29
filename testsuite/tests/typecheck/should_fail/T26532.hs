@@ -4,6 +4,10 @@
 
 module T26532 where
 
+import Data.Bool (Bool)
+import Data.Eq (Eq)
+import Data.Int (Int)
+
 import Data.Kind
 import Type.Reflection
 

@@ -1,5 +1,8 @@
 module Test where
 
+import Data.Int (Int)
+import Prelude (Double, Num((-)), RealFrac(round))
+
 -- !!! caused compiler to generate bogus HC code, fixed in
 -- basicTypes/Literal.lhs rev. 1.36.
 

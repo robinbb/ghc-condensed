@@ -3,6 +3,8 @@
 {-# LANGUAGE UndecidableInstances #-}
 module Bug where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 type family T t
 type family S s
 

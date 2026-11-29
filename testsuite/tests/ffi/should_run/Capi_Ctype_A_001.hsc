@@ -3,6 +3,9 @@
 
 module Capi_Ctype_A_001 where
 
+import Data.Function (($))
+import Control.Monad (Monad(return))
+
 #include "capi_ctype_001.h"
 
 import Foreign

@@ -1,6 +1,10 @@
 {-# LANGUAGE TypeFamilies #-}
 module T13662 (run) where
 
+import Data.Function (id)
+import Data.Int (Int)
+import Prelude (Float, Num((*)), undefined, type (~))
+
 import Data.Kind (Type)
 
 newtype Value a = Value a

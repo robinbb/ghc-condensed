@@ -4,6 +4,11 @@
 
 module T7332 where
 
+import Data.Function (id)
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (type (~))
+
 import GHC.Exts( IsString(..) )
 import Data.Kind (Type)
 import Data.Monoid

@@ -1,6 +1,13 @@
 {-# LANGUAGE GADTs #-}
 module Main where
 
+import Data.List (foldr)
+import Data.Foldable (Foldable)
+import Data.Eq (Eq)
+import Data.Int (Int)
+import System.IO (print)
+import Prelude (Num((+)))
+
 data T t a where
   T :: (Foldable t, Eq a) => t a -> T t a
 

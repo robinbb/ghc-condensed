@@ -2,6 +2,8 @@
 {-# LANGUAGE ImplicitParams #-}
 module ImplicitParams where
 
+import Prelude
+
 data X = X
 
 c :: (?x :: X) => X

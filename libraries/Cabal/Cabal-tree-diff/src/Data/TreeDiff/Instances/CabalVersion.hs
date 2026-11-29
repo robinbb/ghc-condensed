@@ -2,6 +2,8 @@
 {-# OPTIONS_GHC -Wno-orphans #-}
 module Data.TreeDiff.Instances.CabalVersion where
 
+import Data.Function (($))
+
 import Data.TreeDiff
 import Distribution.Version (Version, VersionRange, versionNumbers)
 

@@ -1,6 +1,9 @@
 {-# LANGUAGE FunctionalDependencies #-}
 module T12640 where
 
+import Data.Bool (Bool(True), (||))
+import System.IO (print)
+
 class Ex2 a b c | a b -> c where
   (+++) :: a -> b -> c
 

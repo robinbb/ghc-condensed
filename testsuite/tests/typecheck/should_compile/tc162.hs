@@ -10,6 +10,10 @@
 
 module ShouldCompile where
 
+import Data.String (String)
+import System.IO (IO, putStrLn)
+import Prelude (undefined)
+
 newtype Bug s a = Bug a
 
 runBug :: (forall s. Bug s a) -> a

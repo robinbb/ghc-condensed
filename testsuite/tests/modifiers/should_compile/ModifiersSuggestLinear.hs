@@ -2,6 +2,9 @@
 
 module ModifiersSuggestLinear where
 
+import Data.Int (Int)
+import Prelude (undefined)
+
 import GHC.TypeLits (Nat)
 import GHC.Types (Multiplicity(..))
 

@@ -3,6 +3,9 @@
 
 module TH_tf2 where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 {-
 $( [d| class C a where
          data T a

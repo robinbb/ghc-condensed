@@ -8,6 +8,9 @@
 
 module EtaExpandDataCon where
 
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+
 import Data.Coerce
 import Data.Kind
 import GHC.Exts

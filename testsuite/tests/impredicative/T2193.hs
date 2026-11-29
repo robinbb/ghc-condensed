@@ -4,6 +4,10 @@
 
 module Main where
 
+import Data.Functor (Functor(fmap))
+import System.IO (print)
+import Prelude (Num((*)), undefined)
+
 data Foo x y = Foo {foo1 :: x, foo2 :: y}
 instance Functor (Foo x) where
     fmap f (Foo x y) = Foo x (f y)

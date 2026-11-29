@@ -3,6 +3,10 @@
 {-# Language GADTs                    #-}
 {-# Language TypeFamilies             #-}
 
+import Data.Maybe (Maybe(Just))
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (IO, print)
 import Data.Kind
 import Type.Reflection
 

@@ -4,6 +4,11 @@
 
 module Main where
 
+import Data.Either (Either(Right))
+import Data.Bool (not)
+import Data.Function (($))
+import System.IO (print, putStr)
+
 import GHC.Exts
 import GHC.Types
 

@@ -3,6 +3,16 @@
 {-# LANGUAGE UnboxedTuples #-}
 module Main where
 
+import Data.List (replicate, (++))
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return), mapM_)
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Integral(div), Num(negate, (-)), fromIntegral)
+
 #include "MachDeps.h"
 
 import GHC.Ptr(Ptr(..), nullPtr, plusPtr, minusPtr)

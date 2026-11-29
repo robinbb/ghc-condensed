@@ -1,3 +1,12 @@
+import Data.List (any, lines, (++))
+import Data.Tuple (uncurry)
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO, putStrLn)
+import Prelude (error, undefined)
 import Control.Concurrent.STM
 import Control.Exception
 import Control.Exception.Backtrace (BacktraceMechanism(IPEBacktrace), setBacktraceMechanismState)

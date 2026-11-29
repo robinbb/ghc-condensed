@@ -2,6 +2,9 @@
 
 module FDsFromGivens2 where
 
+import Data.Char (Char)
+import Prelude (undefined)
+
 class C a b | a -> b where
    cop :: a -> b -> ()
 

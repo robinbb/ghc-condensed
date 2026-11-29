@@ -2,6 +2,9 @@
 {-# LANGUAGE TypeOperators #-}
 module Bug where
 
+import Data.Int (Int)
+import Data.String (String)
+
 import Data.Proxy (Proxy(..))
 import Data.Type.Equality ((:~:)(..))
 

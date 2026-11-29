@@ -2,6 +2,12 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnliftedFFITypes #-}
 
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import System.IO (IO)
 import GHC.Exts (StackSnapshot#, ThreadId#)
 import GHC.Conc.Sync (ThreadId(..))
 import GHC.Stack.CloneStack

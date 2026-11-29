@@ -2,6 +2,11 @@
 
 module T27828a where
 
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Int (Int)
+import Prelude (error, type (~))
+
 import Data.Proxy
 
 type family F a where

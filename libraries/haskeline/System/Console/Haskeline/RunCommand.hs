@@ -1,5 +1,12 @@
 module System.Console.Haskeline.RunCommand (runCommandLoop) where
 
+import Data.List (concat, lines, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=)))
+import Data.String (String)
+
 import System.Console.Haskeline.Command
 import System.Console.Haskeline.Term
 import System.Console.Haskeline.LineState

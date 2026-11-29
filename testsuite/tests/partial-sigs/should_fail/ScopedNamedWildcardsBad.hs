@@ -2,6 +2,8 @@
 
 module ScopedNamedWildcardsBad where
 
+import Data.Bool (not)
+
 -- If named wildcards are properly scoped, this should lead to
 -- a constraint (Bool ~ Char)
 foo :: _a -> _

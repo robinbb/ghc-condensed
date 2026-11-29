@@ -2,6 +2,8 @@
 
 module Test where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Maybe
 import GHC.Exts
 import GHC.Wasm.Prim

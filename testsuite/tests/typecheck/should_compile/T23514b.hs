@@ -2,6 +2,9 @@
 {-# LANGUAGE TypeAbstractions #-}
 module T23514b where
 
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either)
+
 import GHC.Types
 
 type F :: Type -> forall k. Maybe k

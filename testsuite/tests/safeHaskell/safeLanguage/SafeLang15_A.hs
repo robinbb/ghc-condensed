@@ -1,5 +1,10 @@
 module SafeLang15_A (IsoInt, h, showH, P, p, showP) where
 
+import Data.List ((++))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+
 newtype IsoInt = I Int
 
 h :: IsoInt

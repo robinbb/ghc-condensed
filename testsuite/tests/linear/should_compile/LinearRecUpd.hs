@@ -1,6 +1,8 @@
 {-# LANGUAGE Strict #-}
 module LinearRecUpd where
 
+import Data.Int (Int)
+
 nextM :: Env -> Env
 nextM e = e{dfsE=0}
 

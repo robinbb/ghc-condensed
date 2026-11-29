@@ -1,5 +1,6 @@
 
 -- Lambda calculus AST
+import Prelude  -- prelude-imports: no dump; list the names by hand
 data Expr
   = Var String
   | Lam String Expr

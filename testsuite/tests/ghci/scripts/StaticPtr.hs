@@ -2,6 +2,9 @@
 
 module StaticPtr where
 
+import Data.Int (Int)
+import Data.String (String)
+
 import GHC.StaticPtr
 
 topLevelStatic :: StaticPtr String

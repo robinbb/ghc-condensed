@@ -1,6 +1,10 @@
 {-# LANGUAGE TypeFamilies, ConstraintKinds #-}
 
 module Foo( shared, foo, bar) where
+import Data.List (map)
+import Data.Function (($), (.))
+import Data.Int (Int)
+import Prelude (Num(negate))
 -- module Foo where
 
 import Data.Kind

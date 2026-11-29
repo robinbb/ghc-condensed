@@ -1,4 +1,6 @@
 module Main where
 
+import System.IO (print)
+
 main = print v
 

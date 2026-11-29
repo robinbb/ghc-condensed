@@ -1,6 +1,8 @@
 {-# LANGUAGE BangPatterns #-}
 module Main where
 
+import Data.List (length)
+
 import GHC.Profiling
 import Control.Exception
 

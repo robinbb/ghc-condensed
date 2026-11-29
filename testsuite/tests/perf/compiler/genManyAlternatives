@@ -22,6 +22,7 @@ MODULE=ManyAlternatives
 # some code that's quadratic in the number of alternatives.
 
 echo "module $MODULE where" > $MODULE.hs
+echo "import Prelude" >> $MODULE.hs
 echo >> $MODULE.hs
 echo "data A$SIZE = A0" >> $MODULE.hs
 i=1; while test $i -lt $SIZE; do

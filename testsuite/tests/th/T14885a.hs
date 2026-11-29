@@ -2,6 +2,8 @@
 
 module T14885a where
 
+import Data.Int (Int)
+
 class Foo1 a where
   bar1 :: forall b. a -> b -> b
   bar1 _ x = (x :: b)

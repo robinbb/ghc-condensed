@@ -62,6 +62,10 @@ module Control.Monad.Trans.RWS.Lazy (
     liftCatch,
   ) where
 
+import Data.Tuple (uncurry)
+import Data.Function (($), (.))
+import Data.Monoid (Monoid(mappend, mempty))
+
 import Control.Monad.IO.Class
 import Control.Monad.Signatures
 import Control.Monad.Trans.Class

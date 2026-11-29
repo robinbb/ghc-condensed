@@ -1,6 +1,12 @@
 {-# LANGUAGE AllowAmbiguousTypes, TypeFamilies, QuantifiedConstraints, TypeAbstractions #-}
 module B where
 
+import Data.Function (id, ($))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Prelude (error, undefined, type (~))
+
 import Data.Kind
 
 class ABITypeable a where

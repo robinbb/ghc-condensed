@@ -1,5 +1,8 @@
 module Main(main) where
 
+import Data.Function (($))
+import System.IO (IO, print)
+
 import Foreign
 import Foreign.C
 

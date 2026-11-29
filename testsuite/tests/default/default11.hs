@@ -2,6 +2,8 @@
 
 {-# LANGUAGE Haskell2010, ExtendedDefaultRules, NamedDefaults, OverloadedStrings #-}
 
+import Data.Monoid (Monoid(mempty))
+import System.IO (print)
 import Data.Foldable (fold)
 
 main = do

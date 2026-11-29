@@ -3,6 +3,7 @@
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UnliftedFFITypes #-}
 
+import Data.Function (($))
 import Foreign
 import GHC.Exts
 import GHC.IO

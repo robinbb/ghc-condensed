@@ -1,5 +1,5 @@
 
-T11381.hs:7:23: error: [GHC-43991]
+T11381.hs:9:23: error: [GHC-43991]
     • Illegal injectivity annotation
     • In the type family declaration for ‘F’
     Suggested fix:

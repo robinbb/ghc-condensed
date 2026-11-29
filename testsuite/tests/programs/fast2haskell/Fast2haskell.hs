@@ -6,6 +6,7 @@
             land_i, lnot_i, lor_i, lshift_i, rshift_i,
             descr,
             destr_update, indassoc, lowbound, tabulate, upbound, update, valassoc) where {
+            import Prelude;
             import Data.Bits;
 --            import Word2;
             import Data.Word;

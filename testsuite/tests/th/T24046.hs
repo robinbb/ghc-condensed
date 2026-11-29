@@ -2,6 +2,11 @@
 
 module T24046 where
 
+import Data.Maybe (Maybe(Nothing))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Prelude (undefined)
+
 import Language.Haskell.TH.Syntax
 
 -- Test added in relation to this issue: https://gitlab.haskell.org/ghc/ghc/-/issues/24046

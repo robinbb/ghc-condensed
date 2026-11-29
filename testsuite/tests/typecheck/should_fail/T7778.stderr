@@ -1,9 +1,9 @@
-T7778.hs:3:7: error: [GHC-83865]
+T7778.hs:5:7: error: [GHC-83865]
     • Expected kind ‘Type -> Constraint’,
         but ‘Num Int => Num’ has kind ‘Type’
     • In the type signature: v :: ((Num Int => Num) ()) => ()
 
-T7778.hs:3:19: error: [GHC-83865]
+T7778.hs:5:19: error: [GHC-83865]
     • Expecting one more argument to ‘Num’
       Expected a type, but ‘Num’ has kind ‘Type -> Constraint’
     • In the type signature: v :: ((Num Int => Num) ()) => ()

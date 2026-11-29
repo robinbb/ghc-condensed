@@ -1,5 +1,8 @@
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE MagicHash #-}
+import Data.Function (($))
+import Data.String (String)
+import System.IO (print)
 import GHC.Exts
 import Type.Reflection
 

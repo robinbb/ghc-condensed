@@ -4,6 +4,16 @@
 
 > where
 
+> import Data.List (concat, cycle, drop, head, iterate, length, map, repeat,
+>                   sum, tail, take, takeWhile, zipWith)
+> import Data.Bool (otherwise)
+> import Data.Function ((.))
+> import Data.Eq (Eq((/=), (==)))
+> import Data.Ord (Ord((>)))
+> import Data.Int (Int)
+> import Prelude (Double, Floating(cos), Fractional((/)),
+>                 Integral(div, mod, toInteger),
+>                 Num(fromInteger, (*), (+), (-)))
 > import Data.Complex--1.3
 > import Data.List(transpose)--1.3
 > import Complex_Vectors

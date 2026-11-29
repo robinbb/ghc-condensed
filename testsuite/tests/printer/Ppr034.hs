@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 module Algebra.Additive (
     -- * Class
     C,

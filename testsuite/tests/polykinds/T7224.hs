@@ -2,6 +2,8 @@
 
 module T7224 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind
 
 type PMonad' :: (i -> i -> Type -> Type) -> Constraint

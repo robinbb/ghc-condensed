@@ -4,6 +4,10 @@
 
 module Scopes where
 
+import Data.Char (Char)
+import Data.Int (Int)
+import Prelude (Num((+)), subtract)
+
 -- Verify that evidence bound by pattern
 -- synonyms has correct scope
 pattern LL :: Num a => a -> a

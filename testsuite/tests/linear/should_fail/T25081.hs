@@ -3,6 +3,8 @@
 
 module T25081 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 dup_last :: a %1 -> [a]
 dup_last x = [ x | _ <- [0,1]]
 

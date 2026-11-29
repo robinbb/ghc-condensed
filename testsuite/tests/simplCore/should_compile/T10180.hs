@@ -1,6 +1,10 @@
 {-# LANGUAGE TypeOperators, TypeFamilies, GADTs, EmptyCase #-}
 module T10180 where
 
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Int (Int)
+
 newtype Foo = Foo Int
 
 type family Bar a

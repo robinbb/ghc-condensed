@@ -1,5 +1,9 @@
 -- !!! Test getCPUTime
 
+import Data.Bool (otherwise)
+import Control.Monad (Monad(return))
+import Data.Ord (Ord((<=)))
+import Prelude (Integer, Num((+), (-)))
 import System.CPUTime
 import System.IO
 

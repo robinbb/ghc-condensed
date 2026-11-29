@@ -2,6 +2,8 @@
 
 module SpecEMultipleTys where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 bar :: Num a => a -> a -> a
 bar x y = 2 * ( x + y )
 

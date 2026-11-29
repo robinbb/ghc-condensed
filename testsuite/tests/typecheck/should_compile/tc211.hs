@@ -12,6 +12,10 @@
 
 module ShouldCompile where
 
+import Data.List (head, tail)
+import Data.Function (id)
+import Data.Int (Int)
+
 xs :: [forall a. a->a]
 xs = [\x -> x]
 

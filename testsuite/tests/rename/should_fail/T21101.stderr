@@ -1,4 +1,4 @@
-T21101.hs:7:3: error: [GHC-47217]
+T21101.hs:9:3: error: [GHC-47217]
     Invalid record pattern ‘D{..}’.
     The data constructor ‘D’ does not have named record fields.
     Suggested fixes:

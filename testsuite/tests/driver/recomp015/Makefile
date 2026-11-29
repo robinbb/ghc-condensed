@@ -26,7 +26,7 @@ recomp015: clean
 	# number of sections)
 	'$(TEST_HC)' $(TEST_HC_OPTS) Generate.hs
 	./Generate > ManySections.s
-	echo 'main = putStrLn "Running main..."' > Main.hs
+	printf 'import Prelude\nmain = putStrLn "Running main..."\n' > Main.hs
 	'$(TEST_HC)' $(TEST_HC_OPTS) -c ManySections.s
 	'$(TEST_HC)' $(TEST_HC_OPTS) --make -O Main.hs ManySections.o
 	./Main

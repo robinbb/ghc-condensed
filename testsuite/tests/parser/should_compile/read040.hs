@@ -3,5 +3,8 @@
 
 module ShouldCompile where
 
+import Data.Bool (Bool(True))
+import Control.Monad (Monad(return))
+
 f () = do { x :: Bool <- return True
           ; return x }

@@ -15,6 +15,7 @@ module System.Semaphore.TestHelper (
     killHelper,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Exception ( bracket, try, SomeException )
 import Control.Monad ( when )
 import Data.IORef ( IORef, newIORef, readIORef, writeIORef, modifyIORef' )

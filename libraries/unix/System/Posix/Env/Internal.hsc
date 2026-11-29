@@ -1,5 +1,9 @@
 module System.Posix.Env.Internal where
 
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import System.IO (IO)
+
 #include "HsUnix.h"
 
 import Foreign

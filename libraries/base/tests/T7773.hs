@@ -1,3 +1,4 @@
+import System.IO (putStrLn)
 import Control.Concurrent
 import System.Posix.IO
 

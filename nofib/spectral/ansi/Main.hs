@@ -4,6 +4,18 @@
 -- People are often quite surprised the first time they see a program like
 -- this written in a functional language.
 
+import Data.List (concat, foldr, length, repeat, reverse, tail, take, (++))
+import Data.Bool (otherwise)
+import Data.Char (Char)
+import Data.Function (id, (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (interact)
+import Prelude (Integral(div), Num((+), (-)))
 import System.Environment
 
 -- Basic screen control codes:

@@ -1,5 +1,10 @@
 module Bug where
 
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Ord (Ord((<)))
+import Prelude (Num((+)), error, fromIntegral)
+
 import Foreign hiding ( unsafePerformIO )
 import Foreign.ForeignPtr
 import Data.Char

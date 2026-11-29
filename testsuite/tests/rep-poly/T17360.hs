@@ -1,6 +1,8 @@
 {-# LANGUAGE UnliftedNewtypes #-}
 module T17360 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Exts
 
 newtype Id (a :: TYPE r) = Id a

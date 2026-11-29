@@ -5,6 +5,7 @@
 {-# LANGUAGE UnboxedSums #-}
 {-# LANGUAGE TypeFamilies #-}
 
+import System.IO (print)
 import GHC.Int (Int(I#))
 import GHC.Word (Word(W#))
 import GHC.Exts (Int#,Word#,(+#))

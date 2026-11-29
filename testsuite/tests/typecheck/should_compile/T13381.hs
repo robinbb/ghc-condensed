@@ -2,6 +2,10 @@
 
 module T13381 where
 
+import Data.Char (Char)
+import Data.Int (Int)
+import Prelude (error)
+
 data Exp a = Exp
 
 fromExp :: Exp a -> a

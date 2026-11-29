@@ -1,6 +1,8 @@
 {-# LANGUAGE Haskell2010 #-}
 module T14172 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Functor.Compose
 import T14172a
 

@@ -2,6 +2,9 @@
 
 module T21037 where
 
+import Data.Functor (Functor)
+import Control.Monad (Monad)
+
 type f ~> g = forall x. f x -> g x
 
 class (forall f. Functor f => Functor (h f)) => HFunctor h where

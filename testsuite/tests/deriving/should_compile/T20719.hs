@@ -2,6 +2,8 @@
 
 module T20719 where
 
+import Data.Eq (Eq)
+
 import Data.Proxy
 
 type Method a = forall b . Eq b => Proxy (a, b)

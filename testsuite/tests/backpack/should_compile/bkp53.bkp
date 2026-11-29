@@ -2,11 +2,13 @@
 -- Role merging test
 unit p where
     signature A where
+        import Prelude
         type role T nominal representational
         data T a b
         newtype S a b = MkS (T a b)
 unit q where
     signature A where
+        import Prelude
         type role T representational nominal
         data T a b
         newtype S a b = MkS (T a b)
@@ -14,6 +16,7 @@ unit r where
     dependency p[A=<A>]
     dependency q[A=<A>]
     module M where
+        import Prelude
         import A
         import Data.Coerce
         f :: (Coercible a1 a2, Coercible b1 b2) => T a1 b1 -> T a2 b2

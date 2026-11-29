@@ -3,6 +3,8 @@ module T11983 where
 
 
 
+import System.IO (IO)
+
 import Foreign.Ptr
 
 foreign import ccall "intptr_example"

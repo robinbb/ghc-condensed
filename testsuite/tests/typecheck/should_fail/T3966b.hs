@@ -3,6 +3,9 @@
 
 module T3966b where
 
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 data T = MkT {-# UNPACK #-} !(Int -> Bool)
 
 data G where

@@ -30,6 +30,14 @@
 
 module Generics where
 
+import Data.List (foldl1, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (error)
+
 internal msg
    = error ("\ncacheann: Internal error: " ++ msg ++ "\n")
 incomplete msg

@@ -1,4 +1,3 @@
-{-# OPTIONS -XNoImplicitPrelude #-}
 
 -- This one crashed GHC 6.6 in lookupDeprec
 -- See #1128

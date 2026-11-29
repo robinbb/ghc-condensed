@@ -3,6 +3,12 @@
 -- | Import unsafe module Control.ST to make sure it fails
 module Main where
 
+import Data.List ((++))
+import Data.Function (($))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+
 import Control.Monad.ST.Unsafe
 
 f :: Int

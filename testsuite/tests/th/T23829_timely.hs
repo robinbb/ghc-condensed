@@ -1,6 +1,10 @@
 {-# LANGUAGE TemplateHaskellQuotes, TypeApplications #-}
 module T99999_timely (main) where
 
+import Control.Monad (Monad((>>=)))
+import Data.Int (Int)
+import System.IO (IO, print)
+
 import Language.Haskell.TH
 import Data.Proxy
 

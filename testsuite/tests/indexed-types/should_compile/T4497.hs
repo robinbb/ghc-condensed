@@ -3,6 +3,8 @@
 
 module T4497 where
 
+import Prelude (Double, Num, undefined)
+
 norm2PropR a = twiddle (norm2 a) a
 
 twiddle :: Normed a => a -> a -> Double  

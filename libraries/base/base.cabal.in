@@ -28,7 +28,6 @@ extra-doc-files:
 
 Library
     default-language: Haskell2010
-    default-extensions: NoImplicitPrelude
     build-depends:
         ghc-internal == @ProjectVersionForLib@.*,
         ghc-prim,
