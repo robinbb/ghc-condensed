@@ -13,8 +13,8 @@ Read first:
   of each field of an entry.
 - `README.md`, section "Nix": the build environment, the testsuite and the
   warnings comparison.
-- `external-packages/README.md` and `external-packages/patches/README.md`:
-  the corpus driver, its tiers and policies.
+- `external-packages/README.md`: the corpus driver, its tiers and
+  policies.
 - `git log`: each removal commit's message is the detailed record of what
   that removal touched and why. Follow their shape for the next one.
 
@@ -95,7 +95,8 @@ Read first:
   `langExtsToInject`; removing another name from that list means extending
   both. A corpus package that runs happy at build time must name it in
   `build-tool-depends`, or cabal takes the unpatched happy on the nix PATH
-  (alex's patch adds the field). alex injects only CPP and MagicHash.
+  (alex's cabal file carries the field). alex injects only CPP and
+  MagicHash.
 
 ## Building and testing
 
@@ -192,9 +193,11 @@ regenerate the parser and lexer for the same check.
   removes the other compilers' dists but then runs a tier; to clean alone,
   recompute the digest (SHA-256 of `stage1/bin/ghc` followed by
   `package.conf.d/package.cache`, first 12 hex digits) and remove the rest.
-- The package directories are git-ignored, so `rg` skips them silently; use
-  `grep` or a Ruby `Dir.glob` keyed on the manifest paths. Some clone
-  directories are unbuilt copies (`pandoc/`, `cborg/serialise`,
+- The package sources are in the tree since 2026-11-30 (a pristine commit,
+  then the fork's edits; `external-packages/upstream.txt` records each
+  directory's origin), so `rg` and `git grep` see them and a change to a
+  package is an ordinary commit. Some directories are unbuilt siblings in
+  multi-package clones (`pandoc/`, `cborg/serialise`,
   `foundation/foundation`): hits there mean nothing.
 - `add.rb --fetch` ends by rewriting the imports of what it fetched: the
   Prelude preamble and the block of rebindable names (`imports.rb insert`,
@@ -210,27 +213,18 @@ regenerate the parser and lexer for the same check.
   `add.rb` does. `Strip.tree` over the whole directory rewrites unbuilt
   sibling packages and parser fixtures. After a strip, grep the bare name
   again: a non-breaking space or an odd layout can defeat the pragma regex.
-- Patch recipe: copy the package to a scratch directory, `git init`,
-  reverse-apply any existing patch to recover the pristine, commit,
-  re-apply, edit, and take `git diff` without the `diff --git` and `index`
-  lines; verify with `git apply --check` (`-p` by directory depth) on a
-  fresh copy. Same-version copies under `projects/purescript/vendored/` need
-  the same hunks, or a `purescript-<pkg>.patch` when the version differs.
-- Patches are diffs against the stripped tree, since `add.rb --fetch` strips
-  before it applies them. After every removal run
-  `ruby external-packages/audit-patches.rb`: it rebuilds each patched
-  package's pristine source, strips it, applies the patch and compares with
-  the working copy. A patch whose context the strip now touches, or which
-  adds a pragma the compiler now rejects, is stale, and `add.rb --fetch`
-  would skip it silently; regenerate it from the stripped pristine (kept
-  with `--keep DIR`) and the working copy.
+- A deliberate deviation from upstream is an edit committed with the
+  removal and noted, with its reason, in the manifest's `patched` field.
+  The pristine sources are in the absorption commit of 2026-11-30, so
+  `git diff` against it shows the fork's whole deviation. A same-version
+  copy under `projects/*/vendored/` needs the same edit.
 - `haskell-src-meta` maps template-haskell's `Extension` constructors in
   both directions and `persistent` lists required extensions by constructor:
-  both patches grow with every removal. Find such code uses with a grep for
+  both need an edit with every removal. Find such code uses with a grep for
   the bare constructor name over the corpus sources.
 - Implicit users of an extension are found only by building: a package under
   Haskell98 or Haskell2010 can rely on it without naming it. Expect two or
-  three build rounds per tier when patching, since cabal stops at the first
+  three build rounds per tier when editing, since cabal stops at the first
   failing module per component.
 - Never run cabal by hand inside a `dist/` directory, and never add a
   package the compiler's global database already provides at the same
@@ -289,9 +283,10 @@ The inventory of sites, from the removals done so far:
   regenerated before the build by running the new script through the old
   stage 1 ghci with `-XName` added to the testsuite's flags.
 - Corpus: the `REMOVED` list (or `RENAMED`) in
-  `external-packages/lib/strip.rb`, the working copies stripped, the
-  `haskell-src-meta` patch, `manifest.yaml` for any new patch, and
-  `audit-patches.rb` run over the result.
+  `external-packages/lib/strip.rb`, the working copies stripped
+  (`Strip.tree` over the manifest paths and `projects/*/vendored/*`), the
+  `haskell-src-meta` edit, and `manifest.yaml`'s `patched` field for any
+  new deviation, all committed with the removal.
 - A hard-coded-off removal also takes the syntax out: tokens, AST
   constructors, Template Haskell constructors, and the in-tree users
   (ghc-internal and base are Haskell2010 and may rely on the extension

@@ -32,8 +32,7 @@
 # under projects/NAME/) is solved on its own: --freeze records the exact
 # dependency versions its own bounds select in projects/NAME/
 # cabal.project.freeze, and --fetch then vendors private copies of them
-# under projects/NAME/vendored/, applying the corpus patches to copies of
-# the same package versions.
+# under projects/NAME/vendored/.
 
 require 'optparse'
 require 'open3'
@@ -59,7 +58,7 @@ OptionParser.new do |o|
   o.on('--replace', 'Remove an existing entry (and its submodule or vendored copy) first') { opts[:replace] = true }
   o.on('--refresh', 'Advance submodules whose packages are behind their latest release, then exit') { opts[:refresh] = true }
   o.on('--remove', 'Remove the named packages from the corpus, then exit') { opts[:remove] = true }
-  o.on('--fetch', 'Materialise every manifest entry missing from the working tree, apply patches, then exit') { opts[:fetch] = true }
+  o.on('--fetch', 'Materialise every manifest entry missing from the working tree, then exit') { opts[:fetch] = true }
   o.on('--version V', 'Use this release instead of the latest (one package only)') { |v| opts[:version] = v }
   o.on('--freeze PROJECT', 'Record the exact dependency versions of a standalone project, then exit') { |v| opts[:freeze] = v }
   o.on('--build-root DIR', 'Hadrian build root whose compiler --freeze solves with and --fetch builds with (default _build)') { |v| opts[:build_root] = v }
@@ -339,16 +338,6 @@ def rewrite_imports(dirs, skips, rs_skips, opts)
             '--dumps', Dist.dir(ROOT, opts[:build_root]), *paths).lines.first.to_s
 end
 
-def apply_patch_in(patch, corpus_path, dir)
-  strip = 2 + corpus_path.split('/').size
-  rel = File.join('external-packages', dir)
-  ok, = run('git', 'apply', '--check', "-p#{strip}", "--directory=#{rel}", patch)
-  return false unless ok
-
-  run!('git', 'apply', "-p#{strip}", "--directory=#{rel}", patch)
-  true
-end
-
 # Returns a manifest entry for the package, obtaining its source first.
 def obtain(manifest, pkg, role, tier, dry_run, vendor: false)
   entry = { 'name' => pkg.name, 'version' => pkg.version, 'tier' => tier,
@@ -477,10 +466,11 @@ if opts[:refresh]
   exit 0
 end
 
-# Rebuild the working tree from the manifest: clones at their recorded
-# tags or commits, vendored sdists, the private dependency copies of the
-# standalone projects, then the patches. The package sources are not
-# committed to this repository; the manifest is.
+# Materialise what the working tree lacks for the manifest: clones at
+# their recorded tags or commits, vendored sdists, the private dependency
+# copies of the standalone projects. The package sources are committed
+# (absorbed on 2026-11-30), so this only serves a new or replaced entry;
+# the result is committed like any other change.
 if opts[:fetch]
   fetched = []
   manifest.packages.each do |e|
@@ -533,33 +523,6 @@ unless opts[:dry_run]
   stripped = dirs.sum { |d| Strip.tree(d).size }
   puts "stripped removed extensions from #{stripped} file(s)" if stripped.positive?
 end
-  Dir.glob(File.join(ROOT, 'patches', '*.patch')).sort.each do |p|
-    next if opts[:dry_run]
-
-    ok, = run('git', 'apply', '--check', p)
-    if ok
-      run!('git', 'apply', p)
-      puts "applied #{File.basename(p)}"
-    else
-      puts "#{File.basename(p)}: already applied or does not apply"
-    end
-    # The same patch applies to a standalone project's private copy of
-    # the same package version.
-    name = File.basename(p, '.patch')
-    corpus = manifest.find(name)
-    next unless corpus
-
-    manifest.projects.each do |proj|
-      version = (frozen_versions(proj) || {})[name]
-      next unless version == corpus['version']
-
-      dir = File.join('projects', proj, 'vendored', "#{name}-#{version}")
-      next unless Dir.exist?(File.join(ROOT, dir))
-
-      applied = apply_patch_in(p, corpus['path'], dir)
-      puts(applied ? "applied #{File.basename(p)} to #{dir}" : "#{File.basename(p)}: already applied to #{dir} or does not apply")
-    end
-  end
   rewrite_imports(fetched, skips, rs_skips, opts) if opts[:rewrite] && !opts[:dry_run] && !fetched.empty?
   exit 0
 end

@@ -97,8 +97,7 @@ haddock-library 1.11.0 for pandoc while the tree ships 1.12.0).
   dependency versions that the project's own bounds select, relaxing
   only the bounds on packages the compiler ships, since those versions
   are fixed by the compiler under test; and `add.rb --fetch` vendors
-  private copies of them under `projects/NAME/vendored/`, applying the
-  corpus patches to copies of the same package versions. A `constraints:`
+  private copies of them under `projects/NAME/vendored/`. A `constraints:`
   field on an entry adds solver constraints to its project. The private
   copies are built alongside the root but not reported individually.
 - **Environment.** A package's `env:` field sets variables for its test
@@ -143,9 +142,10 @@ haddock-library 1.11.0 for pandoc while the tree ships 1.12.0).
 - **Packages are not modified.** The point is to discover which packages do
   not build or pass with this compiler, so sources stay as released, except
   where the manifest's `patched` field records a deliberate exception
-  (hashable, which half the corpus sits on). One mechanical exception
-  applies to every package: `add.rb --fetch` rewrites the names of
-  language extensions this compiler no longer accepts (listed in
+  (hashable, which half the corpus sits on); the edit itself is an
+  ordinary commit, since the sources are in the tree. One mechanical
+  exception applies to every package: `add.rb --fetch` rewrites the names
+  of language extensions this compiler no longer accepts (listed in
   `lib/strip.rb`) in LANGUAGE pragmas, OPTIONS_GHC flags and cabal
   extensions fields, dropping a removed extension, whose behaviour is
   always on, renaming a removed alias such as Rank2Types to the name
@@ -156,9 +156,8 @@ haddock-library 1.11.0 for pandoc while the tree ships 1.12.0).
   extension, and so is NoImplicitPrelude, after the fetch has noted which
   modules had it: those keep their own imports, the others get listed
   Prelude imports (see "Fetching the corpus"); the per-instance pragmas a
-  package then needs, found by
-  building it and reading the overlap errors, are a patch. Packages
-  that do not build or
+  package then needs, found by building it and reading the overlap errors,
+  are edited in as a deliberate exception. Packages that do not build or
   whose tests fail are kept, with `expected: build-failure`, `test-failure`,
   `flaky` or `unsolvable` and the cause in the manifest. The driver reports
   them as known and fails only on unexpected results, including a known
@@ -190,43 +189,38 @@ haddock-library 1.11.0 for pandoc while the tree ships 1.12.0).
   and writes the manifest.
 - `intree.rb`: links the in-tree packages into their projects and writes
   the wrapper packages (see the policies).
-- `vendored/`: unpacked sdists for packages without a git repository
-  (not committed; see below).
-- `projects/NAME/`: a standalone project's generated `cabal.project` and
-  its `cabal.project.freeze`, both committed; its clones and its
-  `vendored/` copies are not. The links and wrappers of `libtests` and
-  `cabal` are committed.
-- `patches/`: the deliberate exceptions, as diffs (see its README).
-- `audit-patches.rb`: checks every patch against a freshly fetched and
-  stripped copy of its package, as `add.rb --fetch` would apply it; a
-  working copy that differs from the patched copy by Prelude import lines
-  alone, which the fetch writes afterwards, counts as reproduced. Run
-  it after every removal.
+- `vendored/`: unpacked sdists for packages without a git repository.
+- `projects/NAME/`: a standalone project's generated `cabal.project`, its
+  `cabal.project.freeze`, its clones and its `vendored/` private copies;
+  `intree.rb` writes the links and wrappers of `libtests` and `cabal`.
+- `upstream.txt`: the origin of every package directory absorbed on
+  2026-11-30: the clone's commit and the tags at it, or the sdist and the
+  cabal-file revision applied. A directory added later is described by
+  its manifest entry and the commit that adds it.
 
 ## What is committed
 
-Only the tooling, this documentation, `manifest.yaml`, the generated
-project files, the standalone projects' freeze files and `patches/` are
-committed. The package sources are
-not: the clones and vendored sdists live in the working tree only,
-ignored by git, so that the repository's history carries neither the
-code of several hundred upstream packages nor submodule entries for
-them. On a
-fresh clone, inside `nix develop` with network access:
+Everything, the package sources included. Until 2026-11-30 the clones and
+vendored sdists lived in the working tree only and `add.rb --fetch`
+rebuilt them from the manifest, stripping, patching and rewriting each
+copy on the way; since then they are ordinary files, absorbed in two
+commits so that the fork's deviation from upstream stays readable: first
+the pristine sources exactly as fetched (`upstream.txt` records each
+directory's origin), then the fork's edits on top (the stripped extension
+names, the former patches, the Prelude import rewriting). A later edit to
+a package is an ordinary commit, like an edit to an absorbed library, and
+a fresh clone of this repository needs no fetch.
 
-    $ ruby external-packages/add.rb --fetch
-
-clones every repository at its recorded tag or commit, vendors every
-sdist and every standalone project's private copies, strips the removed
-extensions, applies the patches, and then gives every module it fetched
-its Prelude imports: this compiler never imports the Prelude implicitly,
-so the modules that relied on the implicit import get a listed import of
-the Prelude names they use, found by building the corpus once with
-`-ddump-minimal-imports` (`prelude-imports/README.md`; the build needs
-`--build-root`, and `--no-rewrite` skips the step). A module whose dump
-the build did not produce keeps a bare `import Prelude` with a marker
-comment. `--fetch` skips whatever is already present, so it is safe to
-rerun.
+`add.rb --fetch` still materialises what a new manifest entry lacks: it
+clones or vendors the missing directories, strips the removed extensions
+and gives every module it fetched its Prelude imports: this compiler
+never imports the Prelude implicitly, so the modules that relied on the
+implicit import get a listed import of the Prelude names they use, found
+by building the corpus once with `-ddump-minimal-imports`
+(`prelude-imports/README.md`; the build needs `--build-root`, and
+`--no-rewrite` skips the step). A module whose dump the build did not
+produce keeps a bare `import Prelude` with a marker comment. The result
+is committed with `git add -A external-packages`.
 
 ## Adding or bumping a package
 
@@ -241,7 +235,8 @@ release tags or as vendored sdists. Then run `check.rb
 solver still asks for, and run the check. Record each new failure in
 the manifest with a reason. `add.rb --refresh` moves multi-package
 repositories forward, `add.rb --replace [--vendor] [--version V] NAME`
-swaps a package's source, and `add.rb --remove NAME` drops one.
+swaps a package's source, and `add.rb --remove NAME` drops one. Each
+edits the working tree; commit the result like any other change.
 
 A standalone project is added by hand: write its manifest entries with
 `project: NAME` and paths under `projects/NAME/`, run `add.rb --fetch`

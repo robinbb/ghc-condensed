@@ -13,8 +13,8 @@
 #   ruby external-packages/overlap-pragmas.rb [--apply] --root DIR LOG...
 #
 # Paths in the errors are resolved under DIR by suffix. Run, rebuild and
-# run again until no proposal is left; then record the package's pragmas
-# as a patch (see patches/README.md).
+# run again until no proposal is left; then note the deviation in the
+# manifest's `patched` field and commit the edited sources.
 require 'set'
 apply = ARGV.delete('--apply')
 root = ARGV[ARGV.index('--root') + 1]; ARGV.delete_at(ARGV.index('--root')); ARGV.delete(root)

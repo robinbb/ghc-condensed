@@ -11,7 +11,8 @@
 # left with nothing in it goes with its line. An extension that set a
 # default for every instance of its module (OverlappingInstances,
 # IncoherentInstances) is dropped like the others; the per-instance
-# pragmas a package then needs are recorded as a patch.
+# pragmas a package then needs are edited in and noted in the manifest's
+# `patched` field.
 module Strip
   # The extensions this compiler has removed. Their behaviour is fixed
   # (always on, or always off for CUSKs, StarIsType, DeepSubsumption,

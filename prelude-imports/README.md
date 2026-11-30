@@ -149,9 +149,9 @@ writing it.
 ## The corpus after the removal
 
 Since the ImplicitPrelude removal, `external-packages/add.rb --fetch`
-runs the tool over every package it fetched, after the strip and the
-patches: `insert` with the repository's `skip.txt` plus the modules the
-fetch saw compiled with NoImplicitPrelude or RebindableSyntax (recorded
+runs the tool over every package it fetched, after the strip: `insert`
+with the repository's `skip.txt` plus the modules the fetch saw compiled
+with NoImplicitPrelude or RebindableSyntax (recorded
 before the strip removed the pragma or cabal field, since a stripped tree
 no longer shows which modules never had the implicit import; the record
 is `external-packages/no-implicit-prelude.txt`, which every later pass
@@ -166,9 +166,8 @@ preamble with `collect --homes ... --missing keep`, so that the lines the
 preamble kept count as the module's own: the preamble carries Prelude
 names alone, and the gated `fromString`, `fromListN` or `fromLabel` would
 otherwise be out of scope. A warm dist rebuilds the fetched packages
-alone, so the step costs one build of what was fetched. `add.rb --no-rewrite` skips it, and
-`audit-patches.rb` disregards import lines when it compares a patched
-file with the working copy.
+alone, so the step costs one build of what was fetched;
+`add.rb --no-rewrite` skips it.
 
 ## The rebindable names (phase 2)
 
