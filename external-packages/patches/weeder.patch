@@ -1,0 +1,180 @@
+--- a/external-packages/weeder/src/Weeder/Main.hs
++++ b/external-packages/weeder/src/Weeder/Main.hs
+@@ -36,8 +36,7 @@ import qualified System.FilePath.Glob as Glob
+ -- ghc
+ import GHC.Iface.Ext.Binary ( HieFileResult( HieFileResult, hie_file_result ), readHieFileWithVersion )
+ import GHC.Iface.Ext.Types ( HieFile( hie_hs_file ), hieVersion )
+-import GHC.Types.Name.Cache ( initNameCache, NameCache )
+-import GHC.Builtin.Utils (knownKeyNames)
++import GHC.Types.Name.Cache ( newNameCache, NameCache )
+ 
+ -- optparse-applicative
+ import Options.Applicative
+@@ -124,39 +123,38 @@ data CLIArguments = CLIArguments
+ 
+ 
+ parseCLIArguments :: Parser CLIArguments
+-parseCLIArguments = do
+-    configPath <- strOption
++parseCLIArguments = CLIArguments
++    <$> strOption
+         ( long "config"
+             <> help "A file path for Weeder's configuration."
+             <> value "./weeder.toml"
+             <> metavar "<weeder.toml>"
+         )
+-    hieExt <- strOption
++    <*> strOption
+         ( long "hie-extension"
+             <> value ".hie"
+             <> help "Extension of HIE files"
+             <> showDefault
+         )
+-    hieDirectories <- many (
++    <*> many (
+         strOption
+             ( long "hie-directory"
+                 <> help "A directory to look for .hie files in. Maybe specified multiple times. Default ./."
+             )
+         )
+-    requireHsFiles <- switch
++    <*> switch
+           ( long "require-hs-files"
+               <> help "Skip stale .hie files with no matching .hs modules"
+           )
+-    writeDefaultConfig <- switch
++    <*> switch
+           ( long "write-default-config"
+               <> help "Write a default configuration file if the one specified by --config does not exist"
+           )
+-    noDefaultFields <- switch
++    <*> switch
+           ( long "no-default-fields"
+               <> help "Do not use default field values for missing fields in the configuration."
+           )
+-    capabilities <- nParser <|> jParser
+-    pure CLIArguments{..}
++    <*> (nParser <|> jParser)
+     where
+       jParser = Just <$> option auto
+           ( short 'j'
+@@ -258,7 +256,7 @@ getHieFiles hieExt hieDirectories requireHsFiles = do
+ 
+   nameCache <-
+     -- See: https://gitlab.haskell.org/ghc/ghc/-/issues/26055
+-    initNameCache 'r' knownKeyNames
++    newNameCache
+ 
+   a <- async $ handleWeederException do
+     readHieFiles nameCache hieFilePaths hieFileResultsChan hsFilePaths
+--- a/external-packages/weeder/test/Spec/ApplicativeDo.failing
++++ b/external-packages/weeder/test/Spec/ApplicativeDo.failing
+@@ -1,2 +1 @@
+-main: test/Spec/ApplicativeDo/ApplicativeDo.hs:6:1: (Instance) :: Functor Foo
+-main: test/Spec/ApplicativeDo/ApplicativeDo.hs:9:1: (Instance) :: Applicative Foo
++main: test/Spec/ApplicativeDo/ApplicativeDo.hs:24:1: (Instance) :: Monad Foo
+--- a/external-packages/weeder/test/Spec/ApplicativeDo/ApplicativeDo.hs
++++ b/external-packages/weeder/test/Spec/ApplicativeDo/ApplicativeDo.hs
+@@ -14,3 +14,6 @@ root = do
+   a <- Foo 1
+   b <- Foo 2
+   pure (a + b)
++
++instance Monad Foo where
++  Foo a >>= f = f a
+--- a/external-packages/weeder/test/Spec/BasicExample.stdout
++++ b/external-packages/weeder/test/Spec/BasicExample.stdout
+@@ -1 +1 @@
+-main: test/Spec/BasicExample/BasicExample.hs:4:1: unrelated
++main: test/Spec/BasicExample/BasicExample.hs:7:1: unrelated
+--- a/external-packages/weeder/test/Spec/ConfigInstanceModules.stdout
++++ b/external-packages/weeder/test/Spec/ConfigInstanceModules.stdout
+@@ -1,2 +1,2 @@
+-main: test/Spec/ConfigInstanceModules/Module1.hs:3:24: (Instance) :: Show T
+-main: test/Spec/ConfigInstanceModules/Module2.hs:3:30: (Instance) :: Bounded T
++main: test/Spec/ConfigInstanceModules/Module1.hs:8:24: (Instance) :: Show T
++main: test/Spec/ConfigInstanceModules/Module2.hs:8:30: (Instance) :: Bounded T
+--- a/external-packages/weeder/test/Spec/DeriveGeneric.stdout
++++ b/external-packages/weeder/test/Spec/DeriveGeneric.stdout
+@@ -1 +1 @@
+-main: test/Spec/DeriveGeneric/DeriveGeneric.hs:12:7: (Instance) :: FromJSON T
++main: test/Spec/DeriveGeneric/DeriveGeneric.hs:15:7: (Instance) :: FromJSON T
+--- a/external-packages/weeder/test/Spec/InstanceTypeclass.stdout
++++ b/external-packages/weeder/test/Spec/InstanceTypeclass.stdout
+@@ -1,2 +1,2 @@
+-main: test/Spec/InstanceTypeclass/InstanceTypeclass.hs:4:1: Foo
+-main: test/Spec/InstanceTypeclass/InstanceTypeclass.hs:10:1: (Instance) :: Foo Char
++main: test/Spec/InstanceTypeclass/InstanceTypeclass.hs:7:1: Foo
++main: test/Spec/InstanceTypeclass/InstanceTypeclass.hs:13:1: (Instance) :: Foo Char
+--- a/external-packages/weeder/test/Spec/ModuleRoot.stdout
++++ b/external-packages/weeder/test/Spec/ModuleRoot.stdout
+@@ -1,2 +1,2 @@
+-main: test/Spec/ModuleRoot/InstanceNotRoot.hs:9:1: (Instance) :: C T
++main: test/Spec/ModuleRoot/InstanceNotRoot.hs:11:1: (Instance) :: C T
+ main: test/Spec/ModuleRoot/M.hs:11:1: weed
+--- a/external-packages/weeder/test/Spec/Monads.failing
++++ b/external-packages/weeder/test/Spec/Monads.failing
+@@ -1,3 +1,3 @@
+-main: test/Spec/Monads/Monads.hs:20:1: (Instance) :: Functor Identity'
+-main: test/Spec/Monads/Monads.hs:23:1: (Instance) :: Applicative Identity'
+-main: test/Spec/Monads/Monads.hs:27:1: (Instance) :: Monad Identity'
++main: test/Spec/Monads/Monads.hs:25:1: (Instance) :: Functor Identity'
++main: test/Spec/Monads/Monads.hs:28:1: (Instance) :: Applicative Identity'
++main: test/Spec/Monads/Monads.hs:32:1: (Instance) :: Monad Identity'
+--- a/external-packages/weeder/test/Spec/NumInstanceLiteral.failing
++++ b/external-packages/weeder/test/Spec/NumInstanceLiteral.failing
+@@ -1 +0,0 @@
+-main: test/Spec/NumInstanceLiteral/NumInstanceLiteral.hs:7:1: (Instance) :: Num Modulo1
+--- a/external-packages/weeder/test/Spec/OverloadedLabels.stdout
++++ b/external-packages/weeder/test/Spec/OverloadedLabels.stdout
+@@ -1 +1 @@
+-main: test/Spec/OverloadedLabels/OverloadedLabels.hs:17:1: (Instance) :: Has Point "y" Int
++main: test/Spec/OverloadedLabels/OverloadedLabels.hs:18:1: (Instance) :: Has Point "y" Int
+--- a/external-packages/weeder/test/Spec/OverloadedLists.failing
++++ b/external-packages/weeder/test/Spec/OverloadedLists.failing
+@@ -1 +0,0 @@
+-main: test/Spec/OverloadedLists/OverloadedLists.hs:9:1: (Instance) :: IsList (BetterList x)
+--- a/external-packages/weeder/test/Spec/OverloadedStrings.failing
++++ b/external-packages/weeder/test/Spec/OverloadedStrings.failing
+@@ -1 +0,0 @@
+-main: test/Spec/OverloadedStrings/OverloadedStrings.hs:10:1: (Instance) :: IsString BetterString
+--- a/external-packages/weeder/test/Spec/RangeEnum.failing
++++ b/external-packages/weeder/test/Spec/RangeEnum.failing
+@@ -1 +0,0 @@
+-main: test/Spec/RangeEnum/RangeEnum.hs:14:13: (Instance) :: Enum Colour
+--- a/external-packages/weeder/test/Spec/RootClasses.stdout
++++ b/external-packages/weeder/test/Spec/RootClasses.stdout
+@@ -1 +1 @@
+-main: test/Spec/RootClasses/RootClasses.hs:5:34: (Instance) :: Enum T
++main: test/Spec/RootClasses/RootClasses.hs:12:34: (Instance) :: Enum T
+--- a/external-packages/weeder/test/Spec/StandaloneDeriving.stdout
++++ b/external-packages/weeder/test/Spec/StandaloneDeriving.stdout
+@@ -1 +1 @@
+-main: test/Spec/StandaloneDeriving/StandaloneDeriving.hs:6:1: (Instance) :: Show A
++main: test/Spec/StandaloneDeriving/StandaloneDeriving.hs:9:1: (Instance) :: Show A
+--- a/external-packages/weeder/test/Spec/Types.stdout
++++ b/external-packages/weeder/test/Spec/Types.stdout
+@@ -1 +1 @@
+-main: test/Spec/Types/Usages.hs:16:1: notRoot
++main: test/Spec/Types/Usages.hs:21:1: notRoot
+--- a/external-packages/weeder/test/Spec/Types/Usages.hs
++++ b/external-packages/weeder/test/Spec/Types/Usages.hs
+@@ -8,6 +8,7 @@ numberUsage :: forall a. Number -> Number
+ numberUsage = id
+ 
+ -- should depend on Modulo1
++modulo1Usage :: Modulo1
+ modulo1Usage = minBound
+ 
+ -- exists to force type inference of modulo1Root to Modulo1
+--- a/external-packages/weeder/test/Spec/TypesUnused.stdout
++++ b/external-packages/weeder/test/Spec/TypesUnused.stdout
+@@ -1,4 +1,4 @@
+-main: test/Spec/TypesUnused/TypesUnused.hs:6:1: Modulo1
+-main: test/Spec/TypesUnused/TypesUnused.hs:8:1: Number
+-main: test/Spec/TypesUnused/TypesUnused.hs:10:1: Vector
+-main: test/Spec/TypesUnused/TypesUnused.hs:12:1: Family
++main: test/Spec/TypesUnused/TypesUnused.hs:8:1: Modulo1
++main: test/Spec/TypesUnused/TypesUnused.hs:10:1: Number
++main: test/Spec/TypesUnused/TypesUnused.hs:12:1: Vector
++main: test/Spec/TypesUnused/TypesUnused.hs:14:1: Family

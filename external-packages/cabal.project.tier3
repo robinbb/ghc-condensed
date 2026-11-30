@@ -15,6 +15,7 @@ packages:
   aeson/attoparsec-aeson
   aeson/text-iso8601
   alex
+  alga
   ansi-terminal/ansi-terminal
   ansi-terminal/ansi-terminal-types
   ansi-wl-pprint
@@ -99,6 +100,7 @@ packages:
   free
   generic-data
   generic-deriving
+  generic-lens/generic-lens-core
   generic-random
   generically
   generics-sop/generics-sop
@@ -301,6 +303,7 @@ packages:
   threads
   time-hourglass
   toml-parser
+  toml-reader
   transformers-base
   transformers-compat
   traverse-with-class
@@ -385,6 +388,7 @@ packages:
   vendored/filepath-bytestring
   vendored/foldl
   vendored/fsnotify
+  vendored/generic-lens
   vendored/ghc-hs-meta
   vendored/git-annex
   vendored/git-lfs
@@ -484,6 +488,7 @@ packages:
   vendored/tasty
   vendored/tasty-bench
   vendored/tasty-hunit
+  vendored/tasty-hunit-compat
   vendored/tasty-quickcheck
   vendored/tasty-rerun
   vendored/tasty-smallcheck
@@ -537,6 +542,7 @@ packages:
   wai/wai-extra
   wai/warp
   wai/warp-tls
+  weeder
   wherefrom-compat
   wl-pprint-text
   word-wrap
@@ -889,6 +895,9 @@ package warp-tls
   tests: True
 
 package web-routes
+  tests: True
+
+package weeder
   tests: True
 
 package witherable

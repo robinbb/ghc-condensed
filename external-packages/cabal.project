@@ -9,6 +9,7 @@ packages:
   adjunctions
   aeson
   aeson/text-iso8601
+  alga
   ansi-terminal/ansi-terminal
   ansi-terminal/ansi-terminal-types
   ansi-wl-pprint
@@ -34,8 +35,10 @@ packages:
   filepattern
   free
   generic-deriving
+  generic-lens/generic-lens-core
   generic-random
   generically
+  glob
   happstack-static-routing
   haskell-filesystem/system-filepath
   haskell-lexer
@@ -76,6 +79,7 @@ packages:
   megaparsec
   network-bsd
   network-uri
+  optics/indexed-profunctors
   parser-combinators
   prettyprinter/prettyprinter
   prettyprinter/prettyprinter-ansi-terminal
@@ -107,6 +111,7 @@ packages:
   these/semialign
   these/these
   threads
+  toml-reader
   transformers-base
   transformers-compat
   unix-compat
@@ -125,6 +130,7 @@ packages:
   vendored/dlist
   vendored/fgl
   vendored/file-embed
+  vendored/generic-lens
   vendored/happstack-lite
   vendored/happstack-server
   vendored/happy
@@ -153,6 +159,7 @@ packages:
   vendored/tasty
   vendored/tasty-bench
   vendored/tasty-hunit
+  vendored/tasty-hunit-compat
   vendored/tasty-quickcheck
   vendored/tasty-smallcheck
   vendored/test-framework
@@ -161,6 +168,7 @@ packages:
   vendored/unliftio-core
   vendored/witherable
   vendored/xml
+  weeder
   wherefrom-compat
   zlib/zlib
 
@@ -308,6 +316,9 @@ package unordered-containers
   tests: True
 
 package utf8-string
+  tests: True
+
+package weeder
   tests: True
 
 package witherable

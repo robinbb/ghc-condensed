@@ -204,6 +204,9 @@ end
 # standalone project's package.
 def checkout_dir(e)
   parts = e['path'].split('/')
+  # a vendored sdist lives in its own directory under vendored/
+  return e['path'] if e['source']['sdist'] && !e['project']
+
   e['project'] ? parts[0, 3].join('/') : parts.first
 end
 
@@ -247,15 +250,29 @@ end
 # once with -ddump-minimal-imports (a warm dist rebuilds the fetched
 # packages alone), and the preamble is replaced by the lines the dumps
 # justify; a module without a dump keeps a bare `import Prelude` with a
-# marker comment. The modules that never had the implicit import are known
-# only before the strip, which removes the NoImplicitPrelude pragmas and
-# cabal fields that said so: implicit_prelude_skips lists them first.
+# marker comment. The syntax is rebindable too, so every module also gets
+# the block of the names its literals, `do` and overloaded syntax resolve
+# through (prelude-imports/homes-rebindable.txt: fromInteger, >>=, the
+# gated fromString, fromListN, fromLabel, getField, ...), reduced from the
+# same dumps after the preamble, so that the lines the preamble kept count
+# as the module's own. The modules that never had the implicit import are
+# known only before the strip, which removes the NoImplicitPrelude pragmas
+# and cabal fields that said so: implicit_prelude_skips lists them first;
+# rebindable_skips the RebindableSyntax ones among them, which get no
+# block, since their syntax already resolves through their own scope.
 def implicit_prelude_skips(dirs)
   skips = []
   dirs.each do |dir|
     Dir.glob(File.join(ROOT, dir, '**', '*.{hs,lhs,hsc,hs-boot,hsig,x,y,cabal}'), File::FNM_DOTMATCH).each do |f|
-      # RebindableSyntax implies NoImplicitPrelude
-      next unless File.file?(f) && File.binread(f).match?(/\b(NoImplicitPrelude|RebindableSyntax)\b/)
+      # RebindableSyntax implies NoImplicitPrelude. In a Haskell source only
+      # a pragma counts: a comment may name the extension (weeder's
+      # OverloadedStrings test fixture does).
+      next unless File.file?(f)
+
+      text = File.binread(f)
+      names = /\b(NoImplicitPrelude|RebindableSyntax)\b/
+      enabled = f.end_with?('.cabal') ? text.match?(names) : text.scan(/\{-#.*?#-\}/m).any? { |p| p.match?(names) }
+      next unless enabled
 
       rel = f.delete_prefix(REPO + '/')
       skips << (f.end_with?('.cabal') ? File.dirname(rel) + '/*' : rel)
@@ -264,7 +281,25 @@ def implicit_prelude_skips(dirs)
   skips.uniq
 end
 
-def rewrite_imports(dirs, skips, opts)
+def rebindable_skips(dirs)
+  skips = []
+  dirs.each do |dir|
+    Dir.glob(File.join(ROOT, dir, '**', '*.{hs,lhs,hsc,hs-boot,hsig,x,y,cabal}'), File::FNM_DOTMATCH).each do |f|
+      next unless File.file?(f)
+
+      text = File.binread(f)
+      names = /\bRebindableSyntax\b/
+      enabled = f.end_with?('.cabal') ? text.match?(names) : text.scan(/\{-#.*?#-\}/m).any? { |p| p.match?(names) }
+      next unless enabled
+
+      rel = f.delete_prefix(REPO + '/')
+      skips << (f.end_with?('.cabal') ? File.dirname(rel) + '/*' : rel)
+    end
+  end
+  skips.uniq
+end
+
+def rewrite_imports(dirs, skips, rs_skips, opts)
   paths = dirs.map { |d| File.join(ROOT, d) }.select { |d| Dir.exist?(d) }
   return if paths.empty?
 
@@ -278,13 +313,29 @@ def rewrite_imports(dirs, skips, opts)
   skip_file = File.join(ROOT, 'dist', 'prelude-imports-skip.txt')
   FileUtils.mkdir_p(File.dirname(skip_file))
   File.write(skip_file, (File.readlines(File.join(REPO, 'prelude-imports', 'skip.txt')).map(&:chomp) + known + skips).uniq.join("\n") + "\n")
+  # The RebindableSyntax modules are recorded apart, since the record above
+  # cannot tell them from the NoImplicitPrelude ones; only they skip the
+  # block.
+  rs_record = File.join(ROOT, 'rebindable-syntax.txt')
+  rs_known = File.exist?(rs_record) ? File.readlines(rs_record).map(&:chomp) : []
+  new_rs = rs_skips - rs_known
+  File.open(rs_record, 'a') { |io| new_rs.each { |l| io.puts l } } unless new_rs.empty?
+  rs_skip_file = File.join(ROOT, 'dist', 'prelude-imports-supplement-skip.txt')
+  File.write(rs_skip_file, (File.readlines(File.join(REPO, 'prelude-imports', 'skip.txt')).map(&:chomp) + rs_known + rs_skips).uniq.join("\n") + "\n")
+  table = File.join(REPO, 'prelude-imports', 'homes-rebindable.txt')
   puts "inserting the Prelude import preamble into #{paths.size} fetched package directories"
   puts run!('ruby', tool, 'insert', '--skip', skip_file, *paths).lines.last.to_s
+  puts "inserting the block of rebindable names into #{paths.size} fetched package directories"
+  puts run!('ruby', tool, 'insert', '--supplement', '--homes', table, '--skip', rs_skip_file, *paths).lines.last.to_s
   puts 'building the corpus once with -ddump-minimal-imports (expected failures leave their dumps)'
   ok, out, err = run('ruby', File.join(ROOT, 'check.rb'), '--all', '--no-tests', '--build-root', opts[:build_root],
                      '--ghc-options', '-ddump-minimal-imports')
   puts((out + err).lines.grep(/build finished|check\.rb:/).join) unless ok && out.empty?
   puts run!('ruby', tool, 'collect', '--layout', 'cabal', '--missing', 'bare',
+            '--dumps', Dist.dir(ROOT, opts[:build_root]), *paths).lines.first.to_s
+  # after the preamble's collect, so that the lines it kept count as the
+  # module's own imports
+  puts run!('ruby', tool, 'collect', '--layout', 'cabal', '--homes', table, '--missing', 'keep', '--skip', rs_skip_file,
             '--dumps', Dist.dir(ROOT, opts[:build_root]), *paths).lines.first.to_s
 end
 
@@ -475,6 +526,7 @@ if opts[:fetch]
 # stripped, so a checkout older than a removal is caught too.
 unless opts[:dry_run]
   skips = implicit_prelude_skips(fetched)
+  rs_skips = rebindable_skips(fetched)
   # In-tree packages are stripped with the tree, not here.
   dirs = manifest.packages.reject { |e| e['source']['tree'] }.map { |e| File.join(ROOT, e['path']) }.select { |d| Dir.exist?(d) }
   dirs += Dir.glob(File.join(ROOT, 'projects', '*', 'vendored', '*')).select { |d| File.directory?(d) }
@@ -508,7 +560,7 @@ end
       puts(applied ? "applied #{File.basename(p)} to #{dir}" : "#{File.basename(p)}: already applied to #{dir} or does not apply")
     end
   end
-  rewrite_imports(fetched, skips, opts) if opts[:rewrite] && !opts[:dry_run] && !fetched.empty?
+  rewrite_imports(fetched, skips, rs_skips, opts) if opts[:rewrite] && !opts[:dry_run] && !fetched.empty?
   exit 0
 end
 

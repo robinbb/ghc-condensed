@@ -1,0 +1,104 @@
+--- a/external-packages/generic-lens/generic-lens-core/src/Data/Generics/Internal/Errors.hs
++++ b/external-packages/generic-lens/generic-lens-core/src/Data/Generics/Internal/Errors.hs
+@@ -43,7 +43,7 @@ type family Defined (break :: Type -> Type) (err :: Constraint) (a :: k) :: k wh
+   Defined Void1 _ _ = Any
+   Defined _ _     k = k
+ 
+-type family Defined_list (break :: [*]) (err :: Constraint) (a :: k) :: k where
++type family Defined_list (break :: [Type]) (err :: Constraint) (a :: k) :: k where
+   Defined_list '[Void] _ _ = Any
+   Defined_list _ _        k = k
+ 
+--- a/external-packages/generic-lens/generic-lens-core/src/Data/Generics/Internal/Families/Changing.hs
++++ b/external-packages/generic-lens/generic-lens-core/src/Data/Generics/Internal/Families/Changing.hs
+@@ -16,6 +16,7 @@ module Data.Generics.Internal.Families.Changing
+   , UnifyHead
+   ) where
+ 
++import Data.Kind (Type)
+ import GHC.TypeLits (Nat, type (-), type (+), TypeError, ErrorMessage (..))
+ 
+ {-
+@@ -55,6 +56,7 @@ type family P :: Nat -> k -> PTag -> k
+ 
+ type Indexed t = Indexed' t 0
+ 
++type Indexed' :: k -> Nat -> k
+ type family Indexed' (t :: k) (next :: Nat) :: k where
+   Indexed' (t (a :: j) :: k) next = (Indexed' t (next + 1)) (P next a 'PTag)
+   Indexed' t _ = t
+@@ -62,6 +64,7 @@ type family Indexed' (t :: k) (next :: Nat) :: k where
+ data Sub where
+   Sub :: Nat -> k -> Sub
+ 
++type Unify :: k -> k -> [Sub]
+ type family Unify (a :: k) (b :: k) :: [Sub] where
+   Unify (p n _ 'PTag) a' = '[ 'Sub n a']
+   Unify (a x) (b y) = Unify x y ++ Unify a b
+@@ -77,7 +80,7 @@ type family (xs :: [k]) ++ (ys :: [k]) :: [k] where
+   '[] ++ ys = ys
+   (x ': xs) ++ ys = x ': (xs ++ ys)
+ 
+-type family Infer (s :: *) (a' :: *) (b :: *) :: * where
++type family Infer (s :: Type) (a' :: Type) (b :: Type) :: Type where
+   Infer (s a) a' b
+     = ReplaceArgs (s a) (Unify a' b)
+   Infer s _ _ = s
+@@ -95,6 +98,7 @@ type family Infer (s :: *) (a' :: *) (b :: *) :: * where
+ --  ReplaceArg (t a) ('S pos) to = ReplaceArg t pos to a
+ --  ReplaceArg t _ _ = t
+ 
++type ReplaceArg :: k -> Nat -> j -> k
+ type family ReplaceArg (t :: k) (pos :: Nat) (to :: j) :: k where
+   ReplaceArg (t a) 0 to = t to
+   ReplaceArg (t a) pos to = ReplaceArg t (pos - 1) to a
+@@ -104,6 +108,7 @@ type family ReplaceArgs (t :: k) (subs :: [Sub]) :: k where
+   ReplaceArgs t '[] = t
+   ReplaceArgs t ('Sub n arg ': ss) = ReplaceArgs (ReplaceArg t n arg) ss
+ 
++type LookupParam :: k -> Nat -> Maybe Nat
+ type family LookupParam (a :: k) (p :: Nat) :: Maybe Nat where
+   LookupParam (param (n :: Nat)) m = 'Nothing
+   LookupParam (a (_ (m :: Nat))) n = IfEq m n ('Just 0) (MaybeAdd (LookupParam a n) 1)
+@@ -118,10 +123,12 @@ type family IfEq (a :: k) (b :: k) (t :: l) (f :: l) :: l where
+   IfEq a a t _ = t
+   IfEq _ _ _ f = f
+ 
++type ArgCount :: k -> Nat
+ type family ArgCount (t :: k) :: Nat where
+   ArgCount (f a) = 1 + ArgCount f
+   ArgCount a = 0
+ 
++type ArgAt :: k -> Nat -> j
+ type family ArgAt (t :: k) (n :: Nat) :: j where
+   ArgAt (t a) 0 = a
+   ArgAt (t a) n = ArgAt t (n - 1)
+--- a/external-packages/generic-lens/generic-lens-core/src/Data/Generics/Internal/Families/Collect.hs
++++ b/external-packages/generic-lens/generic-lens-core/src/Data/Generics/Internal/Families/Collect.hs
+@@ -24,6 +24,7 @@ module Data.Generics.Internal.Families.Collect
+ import Data.Type.Bool     (If)
+ import Data.Type.Equality (type (==))
+ import GHC.Generics
++import Data.Kind          (Type)
+ import GHC.TypeLits       (Symbol, CmpSymbol)
+ 
+ import Data.Generics.Product.Internal.HList (type (++))
+@@ -100,7 +101,7 @@ type family (a :: Count) <&> (b :: Count) :: Count where
+   a <&> a = a
+   _ <&> _ = 'Multiple
+ 
+-type family CollectFieldsOrdered (r :: * -> *) :: [Symbol] where
++type family CollectFieldsOrdered (r :: Type -> Type) :: [Symbol] where
+   CollectFieldsOrdered (l :*: r)
+     = Merge (CollectFieldsOrdered l) (CollectFieldsOrdered r)
+   CollectFieldsOrdered (S1 ('MetaSel ('Just name) _ _ _) _)
+--- a/external-packages/generic-lens/generic-lens-core/src/Data/Generics/Internal/GenericN.hs
++++ b/external-packages/generic-lens/generic-lens-core/src/Data/Generics/Internal/GenericN.hs
+@@ -32,6 +32,7 @@ data family Param :: Nat -> j -> k
+ newtype instance Param n (a :: Type)
+   = StarParam { getStarParam :: a}
+ 
++type Indexed :: k -> Nat -> k
+ type family Indexed (t :: k) (i :: Nat) :: k where
+   Indexed (t a) i = Indexed t (i + 1) (Param i a)
+   Indexed t _     = t

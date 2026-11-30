@@ -105,35 +105,35 @@ After a build with `-ddump-minimal-imports`, GHC has written one
 merging all imports of the same module into one entry. `collect` finds the
 dump for each source by the build's layout: `--layout hadrian` looks under
 `<build-root>/stage1/<package dir>/build/` (stage 0 when stage 1 never
-compiled it); `--layout testsuite` under the `<test>.run` directories
-kept by `hadrian/build test --keep-test-files`, taking the directory named
-after the source when there is one and otherwise uniting the dumps of
-that module in the test directory; `--layout cabal` under the component
-directories of `dist/`, choosing the component by `hs-source-dirs` and
-`main-is`. The dump entry for each preamble module is filtered to the
-names the preamble offered, so the module's own imports of the same
-module do not leak in; a preamble line whose module the source already
-imports whole and unqualified is dropped as redundant, and so is a name
-the module imports under its parent (`IsString(..)` provides `fromString`;
-GHC credits that import with the use and reports a line naming the method
-alone as unused, which fails a package built with -Werror=unused-imports). Modules without a
-dump keep the preamble (`--missing keep`), get `import Prelude` with a
-marker comment for hand work (`--missing bare`), go back to their
-original text (`--missing revert`, for sources the build never compiles),
-or, with a homes table, get a reduced block completed to the whole one
-(`--missing full`: nothing justifies the reduction, so the next build
-judges it; a module without a block gets none). A `Main` takes only the
-dump of the component whose `main-is` names it; a source handed to a
+compiled it); `--layout testsuite` under the `<test>.run` directories kept
+by `hadrian/build test --keep-test-files`, taking the directory named after
+the source when there is one and otherwise uniting the dumps of that module
+in the test directory; `--layout cabal` under the component directories of
+`dist/`, choosing the component by `hs-source-dirs` and `main-is`. The dump
+entry for each preamble module is filtered to the names the preamble
+offered, so the module's own imports of the same module do not leak in; a
+preamble line whose module the source already imports whole and unqualified
+is dropped as redundant, and so is a name the module imports under its
+parent (`IsString(..)` provides `fromString`; GHC credits that import with
+the use and reports a line naming the method alone as unused, which fails a
+package built with -Werror=unused-imports). Modules without a dump keep the
+preamble (`--missing keep`; a supplement block still loses the names the
+module's other imports provide, a whole Prelude import's among them), get
+`import Prelude` with a marker comment for hand work (`--missing bare`), go
+back to their original text (`--missing revert`, for sources the build never
+compiles), or, with a homes table, get a reduced block completed to the
+whole one (`--missing full`: nothing justifies the reduction, so the next
+build judges it; a module without a block gets none). A `Main` takes only
+the dump of the component whose `main-is` names it; a source handed to a
 preprocessor (`{-# OPTIONS_GHC -F -pgmF ... #-}`) is skipped, since the
 compiler reads the preprocessor's output, and so are the sources `skip.txt`
 (or `--skip FILE`) lists, as for `insert`: a fixture that compiles but must
-keep no import would otherwise get a block from its dump.
-A dump without an entry for every home was written by a compile that
-had no preamble (a template, or a module rebuilt after collecting) and
-counts as missing, with the bare import whatever the mode. `revert`
-removes the preamble only; a collected module cannot be put back, so
-build the dumps once, collect once, and restore sources from git or
-`add.rb --fetch` when a redo is needed.
+keep no import would otherwise get a block from its dump. A dump without an
+entry for every home was written by a compile that had no preamble (a
+template, or a module rebuilt after collecting) and counts as missing, with
+the bare import whatever the mode. `revert` removes the preamble only; a
+collected module cannot be put back, so build the dumps once, collect once,
+and restore sources from git or `add.rb --fetch` when a redo is needed.
 
 The dump is written by `reportUnusedNames` after type inference, so a
 type error or an out-of-scope variable suppresses it; a second pass with
@@ -159,8 +159,14 @@ over the corpus must honour, as a module that imports what it uses
 clashes with the preamble), one corpus build through
 `check.rb --all --no-tests --ghc-options=-ddump-minimal-imports`, and
 `collect --layout cabal --missing bare` with the dist directory as the
-dump root. A warm dist rebuilds the fetched packages alone, so the step
-costs one build of what was fetched. `add.rb --no-rewrite` skips it, and
+dump root. The block of rebindable names (below) goes in with `insert
+--supplement` before the build, skipping only the RebindableSyntax modules
+(`external-packages/rebindable-syntax.txt`), and is collected after the
+preamble with `collect --homes ... --missing keep`, so that the lines the
+preamble kept count as the module's own: the preamble carries Prelude
+names alone, and the gated `fromString`, `fromListN` or `fromLabel` would
+otherwise be out of scope. A warm dist rebuilds the fetched packages
+alone, so the step costs one build of what was fetched. `add.rb --no-rewrite` skips it, and
 `audit-patches.rb` disregards import lines when it compares a patched
 file with the working copy.
 

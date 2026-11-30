@@ -525,6 +525,21 @@ module PreludeImports
         r['how'] = 'dump-without-preamble' unless dumps.empty?
         missing = 'bare' if !dumps.empty? && missing == 'revert'
         case missing
+        when 'keep'
+          # a supplement block kept for want of a dump still loses the names
+          # the module's other imports provide: beside the whole Prelude
+          # import the preamble's collect left as a marker, its gated lines
+          # alone remain
+          if opts[:homes] && found[1].positive?
+            block_lines = src.lines[found[0], found[1]].map { |l| l.chomp.delete_prefix(src.prefix).strip }
+            current = block_lines.each_with_object({}) { |l, h| e = (Dump.new(l).entries.first rescue nil); h[e.module] = e.items if e }
+            kept = collector.drop_redundant(current, src, found)
+            if kept != current
+              new_lines = homes.modules.flat_map { |m| kept[m] ? Array(Format.import_line(m, Format.sort_items(kept[m]))) : [] }
+              src.write(src.replace_block(found[0], found[1], new_lines)) unless opts[:dry_run]
+              r['status'] = 'kept-reduced'
+            end
+          end
         when 'bare'
           replace_all(src, found, qualified ? preamble + [QUALIFIED_LINE] : preamble, ["import Prelude  #{MARKER}"]) unless opts[:dry_run]
           r['status'] = 'bare'
