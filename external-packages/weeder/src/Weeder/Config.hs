@@ -1,10 +1,7 @@
-{-# language ApplicativeDo #-}
 {-# language BlockArguments #-}
 {-# language OverloadedStrings #-}
 {-# language RecordWildCards #-}
-{-# language LambdaCase #-}
 {-# language PatternSynonyms #-}
-{-# language FlexibleInstances #-}
 {-# language DeriveTraversable #-}
 {-# language NamedFieldPuns #-}
 
@@ -35,6 +32,25 @@ module Weeder.Config
    where
 
 -- base
+import Data.String (fromString)
+
+import Data.List (filter, map, null, unlines, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either, either)
+import Data.Bool (Bool(False), not)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad((>>=)), MonadFail(fail))
+import Control.Applicative (Applicative(pure))
+import Data.Foldable (Foldable)
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+
 import Control.Applicative ((<|>), empty)
 import Data.Bifunctor (bimap)
 import Data.Char (toLower)

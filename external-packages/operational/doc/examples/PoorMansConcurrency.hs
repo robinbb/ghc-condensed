@@ -6,8 +6,10 @@
     http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.39.8039
 
 ------------------------------------------------------------------------------}
-{-# LANGUAGE GADTs, Rank2Types #-}
+{-# LANGUAGE GADTs #-}
 module PoorMansConcurrency where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Monad
 import Control.Monad.Operational

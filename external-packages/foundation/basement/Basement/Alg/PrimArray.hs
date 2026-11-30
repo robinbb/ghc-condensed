@@ -1,4 +1,3 @@
-{-# LANGUAGE MultiParamTypeClasses      #-}
 {-# LANGUAGE MagicHash                  #-}
 module Basement.Alg.PrimArray
     ( Indexable, index

@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable, RankNTypes #-}
 -- | /NOTE/ It is recommended to start using "Data.Conduit.Combinators" instead
 -- of this module.
 --

@@ -34,9 +34,29 @@ module Text.Regex.TDFA.TNFA
   , QNFA(..), QT(..), QTrans, TagUpdate(..)
   ) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List (all, foldr, foldr1, map, null, reverse, unlines, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Char (Char)
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)), sequence, (=<<))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))
+import Data.Enum (Enum(pred, succ))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (seq, ($!))
+
 {- By Chris Kuklewicz, 2007. BSD License, see the LICENSE file. -}
 
 import Control.Monad(when)
+import Control.Monad.Fix(mfix)
 import Control.Monad.State(State,runState,execState,get,put,modify)
 import Data.Array.IArray(Array,array)
 import Data.Char(toLower,toUpper,isAlpha,ord)
@@ -327,9 +347,9 @@ newQNFA :: String -> QT -> S QNFA
 newQNFA s qt = do
   (thisI,oldQs) <- get
   let futureI = succ thisI in seq futureI $ debug (">newQNFA< "++s++" : "++show thisI) $ do
-  let qnfa = mkQNFA thisI qt -- (strictQT qt) -- making strictQNFA kills test (1,11) ZZZ
-  put $! (futureI, oldQs . ((thisI,qnfa):))
-  return qnfa
+    let qnfa = mkQNFA thisI qt -- (strictQT qt) -- making strictQNFA kills test (1,11) ZZZ
+    put $! (futureI, oldQs . ((thisI,qnfa):))
+    return qnfa
 
 -- == -- == -- == -- == -- == -- == -- == -- == -- == -- == -- == -- == -- == -- == -- == -- == -- == -- ==
 -- E related functions
@@ -493,8 +513,8 @@ qToNFA compOpt qTop = (q_id startingQNFA
                               _ -> (fromQT . preferNullViews (nullQ q) . getQT $ e,False)  -- is NOT same as skipping
                        else (fromQT . resetOrbitsQT resetTheseOrbits . enterOrbitQT mOrbit -- resetOrbitsQT and enterOrbitQT commute
                              . preferNullViews (nullQ q) . getQT . leaveOrbit mOrbit $ e,False)  -- perform resets when accepting 0 characters
-        in if cannotAccept q then return e' else mdo
-        mqt <- inStar q this
+        in if cannotAccept q then return e' else fmap snd $ mfix $ \ ~(this',_) -> do
+        mqt <- inStar q this'
         (this,ans) <- case mqt of
                         Nothing -> err ("Weird pattern in getTransTagless/Star: " ++ show (qTop,qIn))
                         Just qt -> do
@@ -505,9 +525,9 @@ qToNFA compOpt qTop = (q_id startingQNFA
                                   then return . fromQNFA =<< newQNFA "getTransTagless/Star" thisQT
                                   else return . fromQT $ thisQT
                           return (thisE,ansE)
-        return (if mayFirstBeNull then (if clear then this  -- optimization to possibly preserve QNFA
-                                                 else ans)
-                  else this)
+        return (this, if mayFirstBeNull then (if clear then this  -- optimization to possibly preserve QNFA
+                                                       else ans)
+                        else this)
 
       {- NonEmpty is like actNullable (Or [Empty,q]) without the extra tag to prefer the first Empty branch -}
       NonEmpty q -> ecart ("\n> getTransTagless/NonEmpty"++show qIn)  $ do
@@ -659,8 +679,8 @@ qToNFA compOpt qTop = (q_id startingQNFA
                        else let nQ = fromQT . resetOrbitsQT resetTheseOrbits . enterOrbitQT mOrbit
                                      . preferNullViews (nullQ q) . getQT . leaveOrbit mOrbit
                             in ((nQ eLoop,fmap nQ mAccepting,Nothing),False)
-        if cannotAccept q then return ac0 else mdo
-          mChildAccepting <- act q (this,Nothing,Nothing)
+        if cannotAccept q then return ac0 else fmap snd $ mfix $ \ ~(this',_) -> do
+          mChildAccepting <- act q (this',Nothing,Nothing)
           (thisAC@(this,_,_),ansAC) <-
             case mChildAccepting of
               Nothing -> err $ "Weird pattern in getTransTagless/Star: " ++ show (qTop,qIn)
@@ -682,8 +702,8 @@ qToNFA compOpt qTop = (q_id startingQNFA
                         Nothing -> Just . fromQT $ childQT
                     ansAll = (fromQT skipQT, skipAccepting, Nothing)
                 return (thisAll,ansAll)
-          return (if mayFirstBeNull then (if clear then thisAC else ansAC)
-                    else thisAC)
+          return (this, if mayFirstBeNull then (if clear then thisAC else ansAC)
+                          else thisAC)
       NonEmpty q -> ecart ("\n> actNullableTagless/NonEmpty"++show qIn) $ do
         -- We *know* that q is nullable from Pattern and CorePattern checks, but assert here anyway
         when (mustAccept q) (err $ "actNullableTagless/NonEmpty : provided with a *mustAccept* pattern: "++show (qTop,qIn))

@@ -17,6 +17,8 @@ module Data.Hourglass.Internal.Win
     , systemGetElapsedP
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import System.IO.Unsafe
 import System.Win32.Time
 import Data.Hourglass.Types

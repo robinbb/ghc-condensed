@@ -1,10 +1,12 @@
-{-# LANGUAGE BangPatterns, Rank2Types, OverloadedStrings,
+{-# LANGUAGE BangPatterns, OverloadedStrings,
     RecordWildCards, MagicHash, UnboxedTuples #-}
 
 module Data.Attoparsec.Internal.Fhthagn
     (
       inlinePerformIO
     ) where
+
+import System.IO (IO)
 
 import GHC.Exts (realWorld#)
 import GHC.IO (IO(IO))

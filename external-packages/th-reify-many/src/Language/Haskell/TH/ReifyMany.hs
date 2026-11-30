@@ -31,6 +31,15 @@
 -- should exist.  See this function's docs for details.
 module Language.Haskell.TH.ReifyMany where
 
+import Control.Monad ((>>=), (>>))
+
+import Data.List (concat, map, (++))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False), (&&))
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return), MonadFail(fail), mapM)
+
 import qualified Control.Monad.State as State
 import           Data.Maybe (isNothing)
 import qualified Data.Set as S

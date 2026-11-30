@@ -1,6 +1,11 @@
-{-# LANGUAGE FlexibleInstances, MultiParamTypeClasses, StandaloneDeriving #-}
+{-# LANGUAGE StandaloneDeriving #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 module Extensions (extensionProperties) where
+
+import Prelude (fromInteger)
+
+import Control.Monad (Monad)
+import Data.Eq (Eq((==)))
 
 import Test.Tasty
 import Test.Tasty.SmallCheck

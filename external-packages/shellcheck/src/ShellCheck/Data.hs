@@ -1,5 +1,10 @@
 module ShellCheck.Data where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Nothing))
+import Control.Monad (Monad(return))
+import Data.String (String)
+
 import ShellCheck.Interface
 import Data.Version (showVersion)
 

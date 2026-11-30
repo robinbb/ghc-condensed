@@ -25,6 +25,10 @@ module Text.Pandoc.Class
 
 -- We export CommonState as an opaque object.  Accessors for
 -- its fields are provided in Text.Pandoc.Class.PandocMonad.
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Text.Pandoc.Class.CommonState (CommonState)
 import Text.Pandoc.Class.PandocMonad
 import Text.Pandoc.Class.PandocIO

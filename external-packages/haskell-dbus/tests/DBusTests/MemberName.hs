@@ -14,6 +14,17 @@
 
 module DBusTests.MemberName (test_MemberName) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.List (replicate, (++))
+import Data.Bool (Bool(False))
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+
 import Data.Maybe
 import Test.QuickCheck
 import Test.Tasty

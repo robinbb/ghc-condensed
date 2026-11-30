@@ -3,13 +3,22 @@
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DeriveTraversable #-}
 {-# LANGUAGE EmptyDataDecls #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE Safe #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeFamilies #-}
 
 module Data.Bifunctor.Sum where
+
+import Data.Bool (Bool(False))
+import Data.Function (($))
+import Data.Functor (Functor, (<$>))
+import Data.Foldable (Foldable)
+import Data.Traversable (Traversable)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare), Ordering(GT, LT))
+import Data.Monoid (Monoid(mappend))
+import Text.Read (Read(readList, readsPrec))
+import Text.Show (Show(showList, showsPrec))
 
 import Data.Bifunctor
 import Data.Bifunctor.Functor

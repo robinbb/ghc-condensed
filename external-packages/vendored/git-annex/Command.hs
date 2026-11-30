@@ -10,6 +10,14 @@ module Command (
 	module ReExported
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+
 import Annex.Common as ReExported
 import Types.Command as ReExported
 import Types.DeferredParse as ReExported

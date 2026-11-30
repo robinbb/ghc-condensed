@@ -2,6 +2,10 @@
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 module Macro.DeepSeq where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Macro.Types
 
 import Control.DeepSeq

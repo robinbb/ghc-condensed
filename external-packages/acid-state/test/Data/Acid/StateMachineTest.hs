@@ -1,8 +1,6 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE RecordWildCards #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TypeFamilies #-}
 
@@ -39,7 +37,28 @@ module Data.Acid.StateMachineTest
   , genBomb
   ) where
 
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List ((++))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool, not)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return), (=<<))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+import Prelude (error, type (~))
+
 import           Control.DeepSeq
+import           Data.Kind (Type)
 import           Control.Exception (Exception, IOException, throw, catch, try, evaluate)
 import           Control.Monad.IO.Class ( MonadIO(..) )
 import           Control.Monad.State    ( State, evalState, execState )
@@ -119,7 +138,7 @@ $(SafeCopy.deriveSafeCopy 0 'SafeCopy.base ''Bomb)
 -- can transition between 'StateOpen' and 'StateClosed' by opening and
 -- closing the state.  Both of the latter keep track of the current
 -- value of the state.
-data Model s (v :: * -> *)
+data Model s (v :: Type -> Type)
     = StateAbsent    -- ^ State is not present on disk
     | StateClosed s  -- ^ State is present on disk, but not in memory
     | StateOpen   s (Var (Opaque (Acid.AcidState s)) v) -- ^ State is open in memory
@@ -175,7 +194,7 @@ acidStateInterface fp =
                        }
 
 
-data Open s (v :: * -> *) = Open s
+data Open s (v :: Type -> Type) = Open s
   deriving Show
 
 #if MIN_VERSION_hedgehog(1,1,0)
@@ -207,7 +226,7 @@ open AcidStateInterface{..} gen_initial_state =
     update StateOpen{}     _        _   = error "open: state already open!"
 
 
-data WithState s (v :: * -> *) = WithState String (Var (Opaque (Acid.AcidState s)) v)
+data WithState s (v :: Type -> Type) = WithState String (Var (Opaque (Acid.AcidState s)) v)
   deriving (Show)
 
 #if MIN_VERSION_hedgehog(1,1,0)
@@ -268,7 +287,7 @@ kill AcidStateInterface{..} =
 
 
 
-data AcidCommand s e (v :: * -> *) = AcidCommand e (Var (Opaque (Acid.AcidState s)) v)
+data AcidCommand s e (v :: Type -> Type) = AcidCommand e (Var (Opaque (Acid.AcidState s)) v)
   deriving (Show)
 
 #if MIN_VERSION_hedgehog(1,1,0)

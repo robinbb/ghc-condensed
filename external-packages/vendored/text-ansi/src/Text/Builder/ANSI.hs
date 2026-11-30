@@ -54,6 +54,12 @@ module Text.Builder.ANSI
   )
 where
 
+import Prelude (fromInteger)
+
+import Data.Bool (Bool, otherwise)
+import Data.Eq (Eq((==)))
+import Data.Semigroup (Semigroup((<>)))
+
 import Data.Text.Builder.Linear (Builder)
 import qualified Data.Text.Builder.Linear as Builder
 import Data.Word (Word8)

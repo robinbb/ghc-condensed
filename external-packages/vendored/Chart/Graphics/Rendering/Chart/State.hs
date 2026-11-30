@@ -1,4 +1,4 @@
-{-# LANGUAGE TemplateHaskell, FlexibleInstances #-}
+{-# LANGUAGE TemplateHaskell #-}
 module Graphics.Rendering.Chart.State(
   plot,
   plotLeft,
@@ -16,6 +16,8 @@ module Graphics.Rendering.Chart.State(
   liftEC,
   liftCState,
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Lens
 import Control.Monad.State

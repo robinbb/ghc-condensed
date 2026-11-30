@@ -4,6 +4,9 @@ License: BSD3
 -}
 module Tests(tests) where
 
+import Data.Bool (Bool(True))
+import Data.Ord (Ord((<=), (>)))
+
 import Test.HUnit
 
 import System.Log

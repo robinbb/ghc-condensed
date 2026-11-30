@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts           #-}
 {-# LANGUAGE OverloadedStrings          #-}
 {- |
 Module      : Text.Pandoc.Parsing.Smart
@@ -23,6 +22,19 @@ module Text.Pandoc.Parsing.Smart
   , smartPunctuation
   )
 where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (not)
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor (Functor((<$)), (<$>))
+import Control.Monad (Monad(return, (>>)), (=<<))
+import Control.Applicative (Applicative(pure))
+import Data.Monoid (Monoid(mconcat))
 
 import Control.Monad (guard , void)
 import Text.Pandoc.Builder (Inlines)

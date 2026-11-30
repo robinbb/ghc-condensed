@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 -- | A full tutorial for this module is available at:
 -- <https://github.com/snoyberg/conduit/blob/master/PROCESS.md>.
 --
@@ -31,6 +30,17 @@ module Data.Streaming.Process
     , module System.Process
     ) where
 
+import Data.List (any, concat, map, unwords)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (either)
+import Data.Bool (otherwise, (||))
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+import System.IO (IO)
+
 import           Control.Applicative             as A ((<$>), (<*>))
 import           Control.Concurrent              (forkIOWithUnmask)
 import           Control.Concurrent.STM          (STM, TMVar, atomically,
@@ -43,7 +53,7 @@ import           Data.Maybe                      (fromMaybe)
 import           Data.Streaming.Process.Internal
 import           Data.Typeable                   (Typeable)
 import           System.Exit                     (ExitCode (ExitSuccess))
-import           System.IO                       (hClose)
+import           System.IO                       (Handle, hClose)
 import           System.Process
 
 #if MIN_VERSION_process(1,2,0)
@@ -143,12 +153,15 @@ streamingProcessHandleTMVar (StreamingProcessHandle _ var _) = var
 -- and @std_err@ will be ignored by this function.
 --
 -- Since 0.1.4
-streamingProcess :: (MonadIO m, InputSource stdin, OutputSink stdout, OutputSink stderr)
+streamingProcess :: forall m stdin stdout stderr. (MonadIO m, InputSource stdin, OutputSink stdout, OutputSink stderr)
                => CreateProcess
                -> m (stdin, stdout, stderr, StreamingProcessHandle)
 streamingProcess cp = liftIO $ do
-    let (getStdin, stdinStream) = isStdStream
+    let getStdin :: Maybe Handle -> IO stdin
+        (getStdin, stdinStream) = isStdStream
+        getStdout :: Maybe Handle -> IO stdout
         (getStdout, stdoutStream) = osStdStream
+        getStderr :: Maybe Handle -> IO stderr
         (getStderr, stderrStream) = osStdStream
 
 #if MIN_VERSION_process(1,2,0)

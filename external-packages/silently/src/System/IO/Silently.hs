@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 -- | Need to prevent output to the terminal, a file, or stderr?
 --   Need to capture it and use it for your own means?

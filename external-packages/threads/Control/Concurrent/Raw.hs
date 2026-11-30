@@ -1,6 +1,7 @@
-{-# LANGUAGE CPP, NoImplicitPrelude, MagicHash, UnboxedTuples #-}
+{-# LANGUAGE CPP, MagicHash, UnboxedTuples #-}
 
 module Control.Concurrent.Raw ( rawForkIO, rawForkOn ) where
+
 
 import Data.Function ( ($) )
 import GHC.IO        ( IO(IO) )

@@ -10,6 +10,10 @@ module Optics.Zoom
   , MagnifyMany(..)
   ) where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad.Reader (ReaderT (..), MonadReader)
 import Control.Monad.State (MonadState (..))
 import Control.Monad.Trans.Except (ExceptT (..), runExceptT)

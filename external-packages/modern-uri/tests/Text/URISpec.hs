@@ -3,6 +3,8 @@
 
 module Text.URISpec (spec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad
 import Data.ByteString (ByteString)
 import Data.List.NonEmpty (NonEmpty (..))

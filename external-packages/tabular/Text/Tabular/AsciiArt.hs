@@ -1,5 +1,18 @@
 module Text.Tabular.AsciiArt where
 
+import Prelude (fromInteger)
+
+import Data.List (concat, concatMap, length, map, maximum, replicate,
+                  unlines, zipWith, (++))
+import Data.Either (either)
+import Data.Tuple (fst, uncurry)
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Num((-)))
+
 import Data.List (intersperse, transpose)
 import Text.Tabular
 

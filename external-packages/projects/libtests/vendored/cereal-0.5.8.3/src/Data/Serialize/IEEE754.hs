@@ -1,6 +1,4 @@
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 #ifndef MIN_VERSION_base
 #define MIN_VERSION_base(x,y,z) 1
@@ -25,6 +23,8 @@ module Data.Serialize.IEEE754 (
     , putFloat64be
 
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Word ( Word32, Word64 )
 import Data.Serialize.Get

@@ -1,5 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# OPTIONS_GHC -fno-warn-warnings-deprecations #-}
@@ -134,6 +132,21 @@ module Yesod.Core
     , CssUrl
     , renderCssUrl
     ) where
+
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromRational, negate)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either)
+import Data.Bool (Bool)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Read (reads)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integer, Integral, Num(fromInteger), fromIntegral)
 
 import Yesod.Core.Content
 import Yesod.Core.Dispatch

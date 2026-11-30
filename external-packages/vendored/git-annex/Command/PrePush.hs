@@ -7,6 +7,12 @@
 
 module Command.PrePush where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($))
+
 import Command
 import Remote.List
 import Types.Remote

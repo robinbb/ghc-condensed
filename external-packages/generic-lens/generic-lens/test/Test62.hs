@@ -1,5 +1,6 @@
 {-# LANGUAGE DataKinds, DeriveGeneric, TypeApplications #-}
 module Test62 (example, example_) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Generics.Product (field, field_, position, position_)
 import Data.Generics.Internal.VL.Lens (set)
 import GHC.Generics (Generic)

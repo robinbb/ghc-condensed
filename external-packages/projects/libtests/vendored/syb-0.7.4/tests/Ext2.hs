@@ -1,6 +1,7 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 
 module Ext2 (tests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 -- Tests for ext2 and friends
 

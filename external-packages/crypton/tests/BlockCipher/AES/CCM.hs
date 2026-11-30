@@ -2,6 +2,11 @@
 
 module BlockCipher.AES.CCM where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Int (Int)
+
 import qualified Data.ByteString as B
 
 -- (key, iv, header, in, out+atag, taglen)

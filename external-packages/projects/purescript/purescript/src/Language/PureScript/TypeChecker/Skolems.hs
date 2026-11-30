@@ -8,6 +8,8 @@ module Language.PureScript.TypeChecker.Skolems
   , skolemEscapeCheck
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Control.Monad.Error.Class (MonadError(..))

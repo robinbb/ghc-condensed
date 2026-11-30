@@ -35,6 +35,8 @@ module Data.Generics.Sum.Constructors
   , AsConstructor0 (..)
   ) where
 
+import Prelude (undefined)
+
 import "this" Data.Generics.Internal.VL.Prism
 
 import "generic-lens-core" Data.Generics.Internal.Void

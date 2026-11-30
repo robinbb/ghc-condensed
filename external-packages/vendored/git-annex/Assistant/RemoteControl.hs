@@ -10,6 +10,12 @@ module Assistant.RemoteControl (
 	RemoteDaemon.Consumed(..)
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($))
+
 import Assistant.Common
 import qualified RemoteDaemon.Types as RemoteDaemon
 

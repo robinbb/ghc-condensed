@@ -107,6 +107,21 @@ module Network.TLS.Extension (
     EncryptedClientHello (..),
 ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Tuple (fst, snd)
+import Data.Bool ((&&))
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Bounded (Bounded)
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integral(div), Num((*), (+)), fromIntegral)
+
 import qualified Control.Exception as E
 import Crypto.HPKE
 import qualified Data.ByteString as B

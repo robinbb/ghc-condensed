@@ -9,6 +9,19 @@
 
 module P2P.Http.Url where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False), not, otherwise, (||))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+
 import Data.List
 import Network.URI
 import System.FilePath.Posix as P

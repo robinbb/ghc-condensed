@@ -23,6 +23,21 @@ module Remote.Compute (
 	defaultComputeParams,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Function (const, flip, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (Float, Fractional((/)), Num((*), (-)), RealFrac(floor),
+                error, fromIntegral)
+
 import Annex.Common
 import qualified Annex
 import Types.Remote

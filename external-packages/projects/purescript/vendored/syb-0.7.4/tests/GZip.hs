@@ -1,7 +1,12 @@
-{-# LANGUAGE DeriveDataTypeable  #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module GZip (tests) where
+
+import Prelude (fromInteger, fromRational)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max))
+import Prelude (Num((*)))
 
 {-
 

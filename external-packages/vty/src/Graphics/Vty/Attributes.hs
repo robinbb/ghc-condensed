@@ -59,6 +59,16 @@ module Graphics.Vty.Attributes
   )
 where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe)
+import Data.Bool (Bool)
+import Data.Function (($))
+import Data.Eq (Eq((/=)))
+import Text.Read (Read)
+import Text.Show (Show)
+
 import Control.DeepSeq
 import Data.Bits
 import Data.Text (Text)

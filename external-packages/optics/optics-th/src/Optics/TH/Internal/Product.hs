@@ -13,6 +13,10 @@ module Optics.TH.Internal.Product
   , HasFieldClasses
   ) where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad
 import Control.Monad.State
 import Data.Either

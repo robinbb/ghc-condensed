@@ -3,6 +3,10 @@
 
 module HTTP2TransportSpec (spec) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.ByteString (ByteString)
 import Network.Wai.Handler.Warp.HTTP2.Types (isHTTP2)
 import Network.Wai.Handler.Warp.Types (Transport (..))

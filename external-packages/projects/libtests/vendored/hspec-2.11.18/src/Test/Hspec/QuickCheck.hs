@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE ConstraintKinds #-}
 module Test.Hspec.QuickCheck (
 -- * Params
@@ -13,6 +12,9 @@ module Test.Hspec.QuickCheck (
 , xprop
 , fprop
 ) where
+
+import Data.Function ((.))
+import Data.String (String)
 
 import           Test.Hspec
 import           Test.QuickCheck

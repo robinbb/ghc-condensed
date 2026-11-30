@@ -21,6 +21,7 @@ module Basement.Compat.Typeable
     ) where
 
 #if !MIN_VERSION_base(4,7,0)
+
 import Data.Proxy (Proxy(..))
 import qualified Prelude (undefined)
 #endif

@@ -10,6 +10,13 @@ module Network.Wai.Handler.Warp.SendFile (
 #endif
 ) where
 
+import Prelude (fromInteger)
+
+import Data.Bool (otherwise)
+import Data.Function (($))
+import System.IO (IO)
+import Prelude (Integer, Num((+), (-)), fromIntegral)
+
 import qualified Data.ByteString as BS
 import Network.Socket (Socket)
 import Network.Socket.BufferPool

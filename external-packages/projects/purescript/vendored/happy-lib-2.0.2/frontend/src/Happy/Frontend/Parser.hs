@@ -1,10 +1,20 @@
 {-# OPTIONS_GHC -w #-}
-{-# OPTIONS -XMagicHash -XBangPatterns -XTypeSynonymInstances -XFlexibleInstances -cpp #-}
+{-# OPTIONS -XMagicHash -XBangPatterns -cpp #-}
 #if __GLASGOW_HASKELL__ >= 710
 {-# OPTIONS_GHC -XPartialTypeSignatures #-}
 #endif
 {-# OPTIONS_GHC -w #-}
 module Happy.Frontend.Parser (ourParser) where
+import Prelude (fromInteger)
+import Data.List (reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Control.Monad (Monad(return, (>>=)))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integral(mod), Num((*), (+), (-)), error, seq)
+import qualified Prelude (Bool(..), Int, Monad(return, (>>=)), String,
+                          concatMap, map, otherwise, zip, (!!))
 import Happy.Frontend.ParseMonad.Class
 import Happy.Frontend.ParseMonad
 import Happy.Frontend.AbsSyn

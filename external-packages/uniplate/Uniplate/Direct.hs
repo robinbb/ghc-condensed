@@ -1,7 +1,8 @@
-{-# LANGUAGE CPP, FlexibleInstances, FlexibleContexts, MultiParamTypeClasses #-}
+{-# LANGUAGE CPP #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 
 module Uniplate.Direct where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Generics.Uniplate.Direct
 #include "CommonInc.hs"
 

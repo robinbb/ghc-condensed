@@ -15,6 +15,22 @@ module Data.ByteString.Base16.Internal
 ) where
 
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Either (Either(Left, Right))
+import Data.Bool (otherwise)
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integral(divMod), Num((*), (+)), fromIntegral)
+
 import Data.Bits ((.&.), (.|.), unsafeShiftR)
 import qualified Data.ByteString as B
 import Data.ByteString.Internal (ByteString(..))

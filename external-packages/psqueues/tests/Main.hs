@@ -1,3 +1,6 @@
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (IO)
 import           Data.Tagged          (Tagged (..), untag)
 
 import           Test.Tasty           (TestTree, defaultMain, testGroup)

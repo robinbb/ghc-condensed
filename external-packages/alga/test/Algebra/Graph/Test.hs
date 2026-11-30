@@ -18,6 +18,8 @@ module Algebra.Graph.Test (
     transitiveAxioms, preorderAxioms, size10, test
     ) where
 
+import Data.String (fromString)
+
 import Data.List (sort)
 import Data.List.Extra (nubOrd)
 import Prelude hiding ((+), (*))

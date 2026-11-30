@@ -1,8 +1,11 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE TypeFamilies #-}
 module Main where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Gauge.Main
 

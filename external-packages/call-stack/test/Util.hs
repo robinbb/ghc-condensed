@@ -1,6 +1,8 @@
 {-# LANGUAGE CPP #-}
 module Util (SrcLoc(..), mapLocations, (</>)) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           System.FilePath
 
 #if MIN_VERSION_base(4,8,1) && !MIN_VERSION_base(4,9,0)

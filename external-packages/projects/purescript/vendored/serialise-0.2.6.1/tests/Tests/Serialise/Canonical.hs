@@ -1,9 +1,9 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE StandaloneDeriving #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 module Tests.Serialise.Canonical where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 #if !MIN_VERSION_base(4,8,0)
 import Control.Applicative

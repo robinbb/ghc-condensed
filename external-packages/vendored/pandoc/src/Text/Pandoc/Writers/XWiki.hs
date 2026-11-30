@@ -33,6 +33,20 @@ XWiki Syntax:  <http://www.xwiki.org/xwiki/bin/view/Documentation/UserGuide/Feat
 -}
 
 module Text.Pandoc.Writers.XWiki ( writeXWiki ) where
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (filter, foldr, length, map, repeat, take, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (uncurry)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap, (<$)), (<$>))
+import Control.Monad (Monad(return), mapM)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
 import Control.Monad.Reader (ReaderT, asks, local, runReaderT)
 import qualified Data.Set as Set
 import qualified Data.Text as Text

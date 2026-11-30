@@ -1,5 +1,7 @@
 module Bench.Vector.TestData.ParenTree where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.Vector.Unboxed as V
 
 parenTree :: Int -> (V.Vector Int, V.Vector Int)

@@ -32,6 +32,8 @@ module Codec.Encryption.RSA(
   decrypt
   )where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Codec.Utils
 import Codec.Encryption.RSA.NumberTheory
 

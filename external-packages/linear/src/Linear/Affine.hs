@@ -1,18 +1,12 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE DeriveTraversable #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE StandaloneDeriving #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 -----------------------------------------------------------------------------
 -- |
@@ -24,6 +18,17 @@
 -- Operations on affine spaces.
 -----------------------------------------------------------------------------
 module Linear.Affine where
+
+import Data.Maybe (Maybe)
+import Data.Function (($), (.))
+import Control.Monad (Monad)
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Semigroup (Semigroup)
+import Data.Monoid (Monoid)
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Floating(sqrt), Fractional, Num((*)), type (~))
 
 import Control.Applicative
 import Control.DeepSeq

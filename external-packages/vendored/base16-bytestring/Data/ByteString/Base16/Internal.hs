@@ -15,6 +15,8 @@ module Data.ByteString.Base16.Internal
 ) where
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Bits ((.&.), (.|.), unsafeShiftR)
 import qualified Data.ByteString as B
 import Data.ByteString.Internal (ByteString(..))

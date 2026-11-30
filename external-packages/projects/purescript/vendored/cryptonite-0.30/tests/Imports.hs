@@ -7,6 +7,8 @@ module Imports
     , module X
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Word (Word16, Word32, Word64)
 import Data.ByteString (ByteString)
 

@@ -1,6 +1,9 @@
 {-# LANGUAGE OverloadedStrings   #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 module Main (main) where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Data.Functor.Classes       (liftEq)
 import           Data.Proxy                 (Proxy (..))

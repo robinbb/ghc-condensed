@@ -1,6 +1,8 @@
 {-# LANGUAGE MagicHash #-}
 module Data.Array.Static.Builder where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Static
 
 buildStaticArray :: (StaticElement e,Show i) => (i,i) -> [e] -> String

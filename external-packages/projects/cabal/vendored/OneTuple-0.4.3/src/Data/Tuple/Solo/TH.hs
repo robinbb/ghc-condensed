@@ -10,6 +10,7 @@ module Data.Tuple.Solo.TH (
 
 
 #if MIN_VERSION_template_haskell(2,17,0)
+
 import Language.Haskell.TH (tupE)
 #else
 import Data.Tuple.Solo

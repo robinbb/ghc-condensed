@@ -1,8 +1,19 @@
-{-# LANGUAGE BangPatterns, ScopedTypeVariables #-}
+{-# LANGUAGE BangPatterns #-}
 {- |
 -- borrowed from snap-server. Check there periodically for updates.
 -}
 module Happstack.Server.Internal.TimeoutSocket where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False), not, (||))
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>)))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import System.IO (FilePath, IO)
 
 import           Control.Applicative           (pure)
 import           Control.Concurrent            (threadWaitWrite)

@@ -4,13 +4,14 @@
 --
 
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TypeApplications #-}
 
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 
 module Main (main) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Bits
 import Data.Int

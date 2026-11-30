@@ -1,5 +1,3 @@
-{-# LANGUAGE DataKinds #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE ForeignFunctionInterface #-}
 {-# LANGUAGE TypeFamilies #-}
 
@@ -13,6 +11,11 @@
 -- Module containing the binding functions to work with the
 -- MD2 cryptographic hash.
 module Crypto.Hash.MD2 (MD2 (..)) where
+
+import Prelude (fromInteger)
+
+import Text.Show (Show)
+import System.IO (IO)
 
 import Crypto.Hash.Types
 import Data.Data

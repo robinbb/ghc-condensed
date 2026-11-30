@@ -24,6 +24,13 @@ module Logs.Chunk (
 	getCurrentChunks,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+
 import Annex.Common
 import Logs
 import Logs.MapLog

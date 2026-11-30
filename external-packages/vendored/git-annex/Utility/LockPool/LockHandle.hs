@@ -18,6 +18,16 @@ module Utility.LockPool.LockHandle (
 	tryMakeLockHandle,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import System.IO (IO)
+
 import qualified Utility.LockPool.STM as P
 import Utility.LockPool.STM (LockFile)
 import Utility.DebugLocks

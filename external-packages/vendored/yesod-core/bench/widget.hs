@@ -1,9 +1,12 @@
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE OverloadedStrings #-}
 -- BigTable benchmark implemented using Hamlet.
 {-# LANGUAGE QuasiQuotes #-}
 
 module Main where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Gauge.Main
 import Text.Hamlet

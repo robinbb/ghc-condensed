@@ -17,6 +17,8 @@ module Template
     , renderTemplate
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Char (isDigit, isAlpha)
 import Data.List (isPrefixOf)
 import Control.Applicative

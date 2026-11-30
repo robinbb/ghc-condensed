@@ -22,6 +22,8 @@ module Crypto.Math.Polynomial (
     negPoly,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Arrow (first)
 import Data.List (intercalate, sort)
 import Data.Vector (Vector, (!))

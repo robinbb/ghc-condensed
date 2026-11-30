@@ -47,6 +47,10 @@ module Codec.Serialise
   , hPutSerialise
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import           Control.Monad.ST
 import           System.IO                        (Handle, IOMode (..), withFile)
 import           Control.Exception                (throw, throwIO)

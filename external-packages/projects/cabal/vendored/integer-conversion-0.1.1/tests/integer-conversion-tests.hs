@@ -1,6 +1,8 @@
 {-# OPTIONS_GHC -Wno-orphans #-}
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.QuickCheck       ((===))
 import Test.Tasty            (defaultMain, testGroup)
 import Test.Tasty.QuickCheck (Arbitrary (..), label, testProperty)

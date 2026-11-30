@@ -10,6 +10,18 @@
 
 module Command.WebApp where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), otherwise, (||))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (error)
+
 import Command
 import Assistant
 import Assistant.Common

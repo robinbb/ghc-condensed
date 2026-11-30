@@ -23,6 +23,10 @@ module Data.ByteString.Base16.Internal.W16.Loop
 ) where
 
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Bits
 import Data.ByteString.Internal
 import Data.ByteString.Base16.Internal.Utils

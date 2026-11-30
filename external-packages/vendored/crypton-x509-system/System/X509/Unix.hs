@@ -15,6 +15,13 @@ module System.X509.Unix (
     getSystemCertificateStore,
 ) where
 
+import Data.Function ((.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)), mapM)
+import Data.String (String)
+import Data.Monoid (Monoid(mconcat))
+import System.IO (FilePath, IO)
+
 import Data.X509.CertificateStore
 import System.Environment (getEnv)
 import System.X509.Common (maybeSSLCertEnvOr)

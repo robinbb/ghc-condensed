@@ -5,6 +5,8 @@ module MWC.KS (
   tests
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.Vector.Unboxed as U
 
 import Statistics.Test.KolmogorovSmirnov

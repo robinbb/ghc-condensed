@@ -1,10 +1,24 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 -- | Utilities to parse 'Expr'.
 --
 -- /Note:/ we don't parse diffs.
 module Data.TreeDiff.Parser (
     exprParser
     ) where
+
+import Control.Monad ((>>=))
+
+import Data.List (concat, notElem, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool, (&&), (||))
+import Data.Char (Char)
+import Data.Function ((.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative((*>), (<*), (<*>)))
+import Data.Eq (Eq((/=)))
+import Data.String (String)
+import Prelude (Num(fromInteger))
 
 import Control.Applicative (many, optional, (<|>))
 import Data.Char           (chr, isAlphaNum, isPunctuation, isSymbol)

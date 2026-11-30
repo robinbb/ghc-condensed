@@ -2,6 +2,10 @@
 
 module ResponseHeaderSpec (main, spec) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.ByteString
 import qualified Network.HTTP.Types as H
 import Network.Wai.Handler.Warp.Header

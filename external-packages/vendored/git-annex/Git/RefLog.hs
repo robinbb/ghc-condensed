@@ -7,6 +7,12 @@
 
 module Git.RefLog where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($), (.))
+
 import Common
 import Git
 import Git.Command

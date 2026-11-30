@@ -1,6 +1,9 @@
-{-# LANGUAGE RankNTypes #-}
 -- cabal v2-build generate-mix32 && $(cabal-plan list-bin generate-mix32)
 module Main (main) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 
 import Prelude ()
 import Prelude.Compat

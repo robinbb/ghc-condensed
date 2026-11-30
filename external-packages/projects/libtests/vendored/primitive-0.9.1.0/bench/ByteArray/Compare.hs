@@ -1,5 +1,4 @@
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module ByteArray.Compare
   ( benchmark
@@ -7,6 +6,8 @@ module ByteArray.Compare
   , argumentMedium
   , argumentLarge
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Primitive
 import Data.Word

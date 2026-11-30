@@ -40,6 +40,17 @@ module Data.X509.Signed
     , signedToExact
     ) where
 
+import Prelude (fromInteger)
+
+import Data.List (concatMap, map, reverse, (++))
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst, snd)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq)
+import Data.String (String)
+import Text.Show (Show(show))
+
 import Control.Arrow (first)
 import Data.ByteString (ByteString)
 import qualified Data.ByteString as B
@@ -55,7 +66,7 @@ import qualified Data.ASN1.BinaryEncoding.Raw as Raw (toByteString)
 --
 -- When dealing with external certificate, use the SignedExact structure
 -- not this one.
-data (Show a, Eq a, ASN1Object a) => Signed a = Signed
+data Signed a = Signed
     { signedObject    :: a            -- ^ Object to sign
     , signedAlg       :: SignatureALG -- ^ Signature Algorithm used
     , signedSignature :: B.ByteString -- ^ Signature as bytes
@@ -63,7 +74,7 @@ data (Show a, Eq a, ASN1Object a) => Signed a = Signed
 
 -- | Represent the signed object plus the raw data that we need to
 -- keep around for non compliant case to be able to verify signature.
-data (Show a, Eq a, ASN1Object a) => SignedExact a = SignedExact
+data SignedExact a = SignedExact
     { getSigned          :: Signed a     -- ^ get the decoded Signed data
     , exactObjectRaw     :: B.ByteString -- ^ The raw representation of the object a
                                          -- TODO: in later version, replace with offset in exactRaw

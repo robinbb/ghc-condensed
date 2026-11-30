@@ -27,6 +27,12 @@ module Database.Persist.ImplicitIdDef
     , unsafeClearDefaultImplicitId
     ) where
 
+import Data.String (fromString)
+
+import Data.Maybe (Maybe(Nothing))
+import Data.Function (($))
+import Data.Monoid (Monoid(mappend))
+
 import Language.Haskell.TH
 
 import Database.Persist.Class (BackendKey)

@@ -4,6 +4,10 @@
 
 module TOML.DecodeSpec (spec) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Int (Int8)
 import Data.Map.Strict (Map)
 import Data.Map.Strict qualified as Map

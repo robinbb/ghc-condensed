@@ -1,11 +1,19 @@
 --------------------------------------------------------------------------------
 -- | Describes writable items; items that can be saved to the disk
-{-# LANGUAGE FlexibleInstances    #-}
-{-# LANGUAGE TypeSynonymInstances #-}
 module Hakyll.Core.Writable
     ( Writable (..)
     ) where
 
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Char (Char)
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import System.IO (FilePath, IO, writeFile)
 
 --------------------------------------------------------------------------------
 import qualified Data.ByteString                 as SB

@@ -7,10 +7,8 @@
  -}
 
 {-# LANGUAGE QuasiQuotes, TypeFamilies, TypeOperators, TemplateHaskell #-}
-{-# LANGUAGE OverloadedStrings, GADTs, FlexibleContexts, EmptyDataDecls #-}
-{-# LANGUAGE MultiParamTypeClasses, GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE DataKinds, FlexibleInstances #-}
+{-# LANGUAGE OverloadedStrings, GADTs, EmptyDataDecls #-}
+{-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE StandaloneDeriving #-}
@@ -22,6 +20,15 @@ module Database.ImportFeed (
 	isKnownUrl,
 	isKnownItemId,
 ) where
+
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
 
 import Database.Types
 import qualified Database.Queue as H

@@ -1,4 +1,3 @@
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE Safe #-}
 -----------------------------------------------------------------------------
 -- |
@@ -18,7 +17,6 @@ module Data.Isomorphism
 import Control.Category
 import Data.Semigroupoid
 import Data.Groupoid
-import Prelude ()
 
 data Iso k a b = Iso { embed :: k a b, project :: k b a }
 

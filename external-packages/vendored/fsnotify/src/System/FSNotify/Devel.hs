@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
 
 -- | Some additional functions on top of "System.FSNotify".
 --

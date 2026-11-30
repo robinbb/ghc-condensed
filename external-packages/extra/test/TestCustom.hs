@@ -1,6 +1,13 @@
 
 module TestCustom(testSetup, testCustom) where
 
+import Prelude (fromInteger)
+
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=), (==)))
+import Data.Enum (Enum(pred))
+
 import Control.Concurrent.Extra
 import Control.Monad
 import System.IO.Extra

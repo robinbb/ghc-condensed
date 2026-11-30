@@ -1,10 +1,6 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE Rank2Types #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  Control.Lens.Internal.Level
@@ -25,8 +21,6 @@ module Control.Lens.Internal.Level
   , Deepening(..), deepening
   , Flows(..)
   ) where
-
-import Prelude ()
 
 import Control.Lens.Internal.Prelude
 import Data.Functor.Apply

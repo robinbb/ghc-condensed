@@ -19,6 +19,27 @@
 -- Run with, e.g.:
 --   cabal bench --benchmark-options="800 1600 3200"
 module Main (main) where
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (any, elem, filter, foldl', foldr, length, lookup, map,
+                  notElem, null, replicate, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return), mapM, mapM_)
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Double, Fractional((/)), Num((*), (+), (-)),
+                RealFrac(floor), error, fromIntegral)
 import Citeproc
 import Citeproc.CslJson (CslJson, renderCslJson)
 import Control.Exception (evaluate)

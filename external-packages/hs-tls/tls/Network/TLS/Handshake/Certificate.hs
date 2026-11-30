@@ -8,6 +8,20 @@ module Network.TLS.Handshake.Certificate (
     extractCAname,
 ) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List (any, concatMap, elem, lookup, map, null, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(True), not, otherwise, (&&))
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return))
+import Data.Ord (Ord((<), (>)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Num((*)))
+
 import qualified Control.Exception as E
 import Control.Monad (unless)
 import Control.Monad.State.Strict

@@ -2,7 +2,6 @@
 --
 -- <http://www.bittorrent.org/beps/bep_0003.html>
 
-{-# LANGUAGE DeriveDataTypeable #-}
 
 module Data.Torrent
 	( Torrent(..)
@@ -13,6 +12,18 @@ module Data.Torrent
 	, torrentSize
 	, showTorrent
 	) where
+
+import Control.Monad ((>>=))
+
+import Data.List (map, sum, (++))
+import Data.Either (Either(Left, Right))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return), MonadFail(fail))
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Integer)
 
 import Data.BEncode
 import Data.BEncode.Reader

@@ -1,6 +1,5 @@
-{-# LANGUAGE CPP, NoImplicitPrelude, PackageImports #-}
+{-# LANGUAGE CPP, PackageImports #-}
 {-# LANGUAGE Trustworthy #-}
-{-# LANGUAGE ExplicitNamespaces #-}
 module Data.Type.Equality.Compat (
   -- * The equality types
   (:~:)(..),
@@ -19,6 +18,7 @@ module Data.Type.Equality.Compat (
   -- * Boolean type-level equality
   type (==),
 ) where
+
 
 import "base" Data.Type.Equality
 

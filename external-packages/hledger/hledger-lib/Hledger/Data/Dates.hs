@@ -1,7 +1,5 @@
-{-# LANGUAGE FlexibleContexts    #-}
 {-# LANGUAGE NoMonoLocalBinds    #-}
 {-# LANGUAGE OverloadedStrings   #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeFamilies        #-}
 {-|
 
@@ -94,6 +92,8 @@ module Hledger.Data.Dates (
   nextNthWeekdayOfMonth,
   isEmptySpan
 ) where
+
+import Data.String (fromString)
 
 import Prelude hiding (Applicative(..))
 import Control.Applicative (Applicative(..))

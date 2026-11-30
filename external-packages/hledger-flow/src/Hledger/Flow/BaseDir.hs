@@ -10,6 +10,22 @@ module Hledger.Flow.BaseDir
   )
 where
 
+import Control.Monad ((>>), (>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (concat, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+import Prelude (Num((-)))
+
 import Control.Monad (when)
 import Control.Monad.Catch (MonadThrow, throwM)
 import Control.Monad.IO.Class (MonadIO, liftIO)

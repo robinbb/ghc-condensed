@@ -1,4 +1,4 @@
-{-# LANGUAGE ScopedTypeVariables, CPP #-}
+{-# LANGUAGE CPP #-}
 {-|
     This module constructs command lines. You may either use the helper functions
     ('flagNone', 'flagOpt', 'mode' etc.) or construct the type directly. These
@@ -64,6 +64,19 @@ module System.Console.CmdArgs.Explicit(
     module System.Console.CmdArgs.Explicit.SplitJoin,
     Complete(..), complete
     ) where
+
+import Prelude (fromInteger)
+
+import Data.List (all, concatMap, elem, foldl, head, length, lookup, map,
+                  words, (++), (!!))
+import Data.Either (Either(Left, Right))
+import Data.Bool ((&&))
+import Data.Function (($), (.))
+import Data.Ord (Ord((<), (>=)))
+import Data.String (String)
+import Text.Read (Read, lex, read, reads)
+import Text.Show (Show(show))
+import Prelude (Num((-)), errorWithoutStackTrace)
 
 import System.Console.CmdArgs.Explicit.Type
 import System.Console.CmdArgs.Explicit.Process

@@ -1,5 +1,7 @@
 module SipHash (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Utils                        (numberedList, unS)
 import           Imports                      (TestTree, testGroup, testCase, (@?=))
 import qualified Data.ByteArray          as B

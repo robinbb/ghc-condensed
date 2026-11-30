@@ -1,9 +1,6 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE IncoherentInstances #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TemplateHaskell #-}
 
 -- Copyright (C) 2009-2012 John Millikin <john@john-millikin.com>
@@ -20,6 +17,25 @@
 -- along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 module DBus.Internal.Types where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (any, concat, concatMap, filter, length, map, null,
+                  reverse, sum, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>)), mapM)
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>), (>=)))
+import Data.String (String)
+import Text.Show (Show(show, showsPrec), showParen, showString, shows)
+import Prelude (Double, Num((+)), error, fromIntegral, userError)
 
 import           Control.DeepSeq
 import           Control.Monad (liftM, when, (>=>))
@@ -508,13 +524,13 @@ instance IsAtom String where
     toAtom = toAtom . Data.Text.pack
     fromAtom = fmap Data.Text.unpack . fromAtom
 
-instance IsValue String where
+instance {-# OVERLAPPING #-} IsValue String where
     typeOf_ _ = TypeString
     toValue = ValueAtom . toAtom
     fromValue (ValueAtom x) = fromAtom x
     fromValue _ = Nothing
 
-instance IsVariant String where
+instance {-# OVERLAPPING #-} IsVariant String where
     toVariant = Variant . toValue
     fromVariant (Variant val) = fromValue val
 

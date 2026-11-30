@@ -1,12 +1,8 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE DefaultSignatures #-}
 {-# LANGUAGE EmptyCase #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE Safe #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE TypeSynonymInstances #-}
 
 module Generics.Deriving.Functor (
   -- * Generic Functor class
@@ -19,6 +15,12 @@ module Generics.Deriving.Functor (
   , GFunctor'(..)
 
   ) where
+
+import Data.Maybe (Maybe)
+import Data.Either (Either)
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
+import System.IO (IO)
 
 import           Control.Applicative (Const, ZipList)
 

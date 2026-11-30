@@ -6,6 +6,8 @@ module Network.HTTP.Semantics.ReadN (
 )
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Concurrent.STM
 import qualified Data.ByteString as B
 import Data.IORef

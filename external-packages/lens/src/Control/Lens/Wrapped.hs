@@ -1,13 +1,8 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE Rank2Types #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE DefaultSignatures #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE ViewPatterns #-}
 
@@ -71,6 +66,15 @@ module Control.Lens.Wrapped
   -- * Generics
   , _GWrapped'
   ) where
+
+import Data.Maybe (Maybe)
+import Data.Either (Either)
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Data.Eq (Eq)
+import Data.Ord (Ord, Ordering)
+import Data.String (String)
+import Prelude (Double, Float, type (~))
 
 #include "HsBaseConfig.h"
 

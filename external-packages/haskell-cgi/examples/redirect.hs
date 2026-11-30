@@ -1,5 +1,6 @@
 -- Redirect to the URL given by the url parameter.
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Network.CGI (MonadCGI, CGIResult, runCGI, getInput, output, redirect)
 
 redirectToURL :: MonadCGI m => m CGIResult

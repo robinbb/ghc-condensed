@@ -2,6 +2,18 @@
 
 module Hledger.Flow.PathHelpers where
 
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (Num((+)))
+
 import Control.Monad.Catch (Exception, MonadThrow, throwM)
 import Control.Monad.IO.Class (MonadIO, liftIO)
 import qualified Data.Text as T

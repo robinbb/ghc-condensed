@@ -3,6 +3,13 @@
 
 module Ed448Spec (spec) where
 
+import Data.String (fromString)
+
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Data.Eq (Eq)
+import Text.Show (Show(show))
+
 import Crypto.Error
 import qualified Crypto.PubKey.Ed448 as Ed448
 import Imports

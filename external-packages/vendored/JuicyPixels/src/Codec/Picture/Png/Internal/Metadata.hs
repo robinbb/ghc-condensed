@@ -5,6 +5,22 @@ module Codec.Picture.Png.Internal.Metadata( extractMetadatas
                                  , encodeMetadatas
                                  ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Either (Either)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(pure, (<*), (<*>)))
+import Data.Foldable (Foldable(foldMap))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show)
+import Prelude (fromIntegral)
+
 #if !MIN_VERSION_base(4,8,0)
 import Control.Applicative( (<$>), (<*>), pure )
 import Data.Monoid( Monoid, mempty )

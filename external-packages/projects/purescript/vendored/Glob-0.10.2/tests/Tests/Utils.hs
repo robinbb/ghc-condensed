@@ -2,6 +2,8 @@
 
 module Tests.Utils (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Maybe
 import Data.List (isSuffixOf)
 import Test.Framework

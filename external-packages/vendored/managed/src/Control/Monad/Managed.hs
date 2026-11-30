@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP        #-}
-{-# LANGUAGE RankNTypes #-}
 
 {-| An example Haskell program to copy data from one handle to another might
     look like this:
@@ -107,6 +106,8 @@ module Control.Monad.Managed (
     -- $reexports
     module Control.Monad.IO.Class
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Monad.IO.Class (MonadIO(liftIO))
 import Control.Monad.Fail as MonadFail (MonadFail(..))

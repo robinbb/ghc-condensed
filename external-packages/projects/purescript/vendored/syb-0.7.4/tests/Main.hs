@@ -1,6 +1,8 @@
 
 module Main where
 
+import Data.Function (($))
+
 import Test.Tasty
 import Test.Tasty.HUnit
 import System.Exit

@@ -2,6 +2,8 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-} -- orphan Arbitrary instance is fine
 
+import Data.String (fromString)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified Data.Map as Map
 
 import Test.Hspec

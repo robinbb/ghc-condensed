@@ -51,6 +51,10 @@ module Optics.Indexed
   , ifor
   ) where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Optics.Indexed.Core
 import Optics.IxAffineFold
 import Optics.IxAffineTraversal

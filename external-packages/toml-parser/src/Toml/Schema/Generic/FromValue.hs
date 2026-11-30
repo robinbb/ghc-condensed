@@ -1,4 +1,4 @@
-{-# Language DataKinds, InstanceSigs, ScopedTypeVariables, TypeOperators #-}
+{-# Language TypeOperators #-}
 {-|
 Module      : Toml.Schema.Generic.FromValue
 Description : GHC.Generics derived table parsing
@@ -19,6 +19,16 @@ module Toml.Schema.Generic.FromValue (
     GFromArray(..),
     genericFromArray,
     ) where
+
+import Control.Monad ((>>=))
+
+import Data.List (length, null, (++))
+import Data.Maybe (Maybe)
+import Data.Bool (Bool(True))
+import Data.Functor ((<$>))
+import Control.Monad (MonadFail(fail))
+import Control.Applicative (Applicative(pure))
+import Text.Show (Show(show))
 
 import Control.Monad.Trans.State (StateT(..))
 import Data.Coerce (coerce)

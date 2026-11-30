@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 module Control.Monad.Fail.Compat (
   module Base
 ) where

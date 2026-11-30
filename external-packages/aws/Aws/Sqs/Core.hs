@@ -1,6 +1,8 @@
 {-# LANGUAGE CPP #-}
 module Aws.Sqs.Core where
 
+import Data.String (fromString)
+
 import           Aws.Core
 import           Aws.S3.Core                    (LocationConstraint, locationUsClassic, locationUsWest, locationUsWest2, locationApSouthEast, locationApSouthEast2, locationApNorthEast, locationEu, locationEuWest2)
 import qualified Blaze.ByteString.Builder       as Blaze

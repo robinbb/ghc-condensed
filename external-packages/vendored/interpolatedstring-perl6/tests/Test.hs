@@ -2,6 +2,8 @@
 
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Text.InterpolatedString.Perl6
 import Test.HUnit
 import GHC.Exts(fromString)

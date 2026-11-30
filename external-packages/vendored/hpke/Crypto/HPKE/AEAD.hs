@@ -1,9 +1,19 @@
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE TypeSynonymInstances #-}
 
 module Crypto.HPKE.AEAD (
     Aead (..),
 ) where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Function (const, ($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Prelude (Num((-)))
 
 import Crypto.Cipher.AES (AES128, AES256)
 import qualified Crypto.Cipher.ChaChaPoly1305 as CCP

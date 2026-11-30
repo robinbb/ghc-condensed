@@ -1,7 +1,6 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE DefaultSignatures #-}
 {-# LANGUAGE Trustworthy #-}
 #if __GLASGOW_HASKELL__ >= 806
@@ -30,6 +29,20 @@ module Data.Bytes.Get
   , runGetS
   ) where
 
+import Control.Monad ((>>), (>>=))
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool)
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative)
+import Data.Ord (Ord((>=)))
+import Data.String (String)
+import Data.Monoid (Monoid)
+import Prelude (Integral, type (~))
+
+import Data.Kind (Type)
 import Control.Monad (liftM, unless)
 import Control.Monad.Trans.Class (MonadTrans(..))
 import Control.Monad.Trans.Except as Except
@@ -63,10 +76,10 @@ class (
 #endif
      Integral (Remaining m), Fail.MonadFail m, Applicative m) => MonadGet m where
   -- | An 'Integral' number type used for unchecked skips and counting.
-  type Remaining m :: *
+  type Remaining m :: Type
 
   -- | The underlying ByteString type used by this instance
-  type Bytes m :: *
+  type Bytes m :: Type
 
   -- | Skip ahead @n@ bytes. Fails if fewer than @n@ bytes are available.
   skip :: Int -> m ()

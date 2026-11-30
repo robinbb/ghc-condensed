@@ -1,5 +1,4 @@
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE FlexibleContexts #-}
 -- | Goodness of fit runs tests.
 module Statistics.Test.Runs (
     runsTest

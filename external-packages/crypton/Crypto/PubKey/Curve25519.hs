@@ -1,5 +1,4 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 -- |
 -- Module      : Crypto.PubKey.Curve25519
@@ -24,6 +23,17 @@ module Crypto.PubKey.Curve25519 (
     toPublic,
     generateSecretKey,
 ) where
+
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.Bool (Bool(True), otherwise)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (IO)
 
 import Crypto.Debug (DebugShow (..), debugShowBytes)
 import Data.Bits

@@ -26,6 +26,19 @@ module Network.CGI.Cookie (
                             , showCookie, readCookies
                            ) where
 
+import Prelude (fromInteger)
+
+import Data.List (break, drop, dropWhile, last, null, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show)
+
 import Data.Char (isSpace)
 import Data.List (intercalate)
 import Data.Maybe (catMaybes)

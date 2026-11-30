@@ -1,6 +1,10 @@
 -- | EXPERIMENTAL
 module Optics.View where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad.Reader.Class (MonadReader, asks)
 import Control.Monad.State (MonadState, gets)
 import Control.Monad.Writer (MonadWriter, listen)

@@ -3,6 +3,8 @@ module Test.LocalTime.CalendarDiffTime
   )
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Time.Compat
 import Test.Arbitrary ()
 import Test.Tasty

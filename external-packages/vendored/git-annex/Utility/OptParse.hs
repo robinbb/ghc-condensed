@@ -10,6 +10,16 @@ module Utility.OptParse (
 	invertableSwitch',
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (last, (++))
+import Data.Bool (Bool(False, True))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+
 import Options.Applicative
 
 -- | A switch that can be enabled using --foo and disabled using --no-foo.

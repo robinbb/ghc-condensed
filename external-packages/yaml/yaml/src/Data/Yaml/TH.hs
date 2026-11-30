@@ -1,6 +1,4 @@
 {-# LANGUAGE CPP                 #-}
-{-# LANGUAGE LambdaCase          #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Data.Yaml.TH
   ( -- * Decoding
@@ -21,6 +19,15 @@ module Data.Yaml.TH
   , (.!=)
   , FromJSON (..)
   ) where
+
+import Control.Monad ((>>=), (>>))
+
+import Data.List ((++))
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (MonadFail(fail))
+import Data.String (String)
+import System.IO (FilePath)
 
 import           Data.Text.Encoding
 import qualified Data.Text as T

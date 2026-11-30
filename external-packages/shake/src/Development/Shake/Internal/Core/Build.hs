@@ -1,6 +1,5 @@
-{-# LANGUAGE LambdaCase #-}
-{-# LANGUAGE RecordWildCards, PatternGuards, ScopedTypeVariables, NamedFieldPuns, GADTs #-}
-{-# LANGUAGE Rank2Types, ConstraintKinds, TypeOperators, TupleSections, ViewPatterns #-}
+{-# LANGUAGE RecordWildCards, PatternGuards, NamedFieldPuns, GADTs #-}
+{-# LANGUAGE ConstraintKinds, TypeOperators, TupleSections, ViewPatterns #-}
 
 module Development.Shake.Internal.Core.Build(
     getDatabaseValue, getDatabaseValueGeneric,
@@ -8,6 +7,16 @@ module Development.Shake.Internal.Core.Build(
     applyKeyValue,
     apply, apply1,
     ) where
+
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(True), otherwise, (&&), (||))
+import Data.Function (const, id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Num((-)), error, type (~))
 
 import Development.Shake.Classes
 import General.Pool

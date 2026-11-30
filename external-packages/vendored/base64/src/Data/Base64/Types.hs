@@ -1,6 +1,3 @@
-{-# language DataKinds #-}
-{-# language PolyKinds #-}
-{-# language RankNTypes #-}
 {-# language TypeFamilies #-}
 {-# language UndecidableInstances #-}
 -- |

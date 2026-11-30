@@ -1,5 +1,7 @@
 module PackIntSpec (spec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.ByteString.Char8 as C8
 import Network.Wai.Handler.Warp.PackInt
 import Test.Hspec

@@ -9,6 +9,19 @@
 
 module Assistant.MakeRemote where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Enum (Enum(succ))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Num((+)))
+
 import Assistant.Common
 import Assistant.Ssh
 import qualified Types.Remote as R

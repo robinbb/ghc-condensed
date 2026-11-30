@@ -21,6 +21,7 @@ module GHC.Integer.Logarithms.Compat
 #if __GLASGOW_HASKELL__ >= 702
 
 -- Stuff is already there
+
 import GHC.Integer.Logarithms
 
 #else

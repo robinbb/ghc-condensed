@@ -1,4 +1,4 @@
-{-# LANGUAGE NoImplicitPrelude, PackageImports #-}
+{-# LANGUAGE PackageImports #-}
 module Data.Semigroup.Compat (
     Semigroup(..)
   , stimesMonoid
@@ -26,5 +26,6 @@ module Data.Semigroup.Compat (
   , ArgMin
   , ArgMax
   ) where
+
 
 import "base-compat" Data.Semigroup.Compat

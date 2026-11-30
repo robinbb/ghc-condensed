@@ -1,5 +1,7 @@
 module VerifyUtf8Width where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Verify
 
 import Graphics.Text.Width

@@ -3,6 +3,14 @@ module Test.Framework.Runners.Options (
         TestPattern
     ) where
 
+import Data.Maybe (Maybe(Nothing))
+import Data.Bool (Bool)
+import Data.Function ((.))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+import System.IO (FilePath)
+
 import Test.Framework.Options
 import Test.Framework.Utilities
 import Test.Framework.Runners.TestPattern

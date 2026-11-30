@@ -6,6 +6,8 @@ module QCSupport
       P(..)
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Int (Int8, Int16, Int32, Int64)
 import Data.Word (Word8, Word16, Word32, Word64)
 import qualified Data.ByteString.Char8 as SB

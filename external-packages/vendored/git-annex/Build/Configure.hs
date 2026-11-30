@@ -5,6 +5,20 @@
 
 module Build.Configure where
 
+import Data.Eq ((==))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Data.Ord (Ord((<)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (error)
+
 import Build.TestConfig
 import Build.Version
 import Utility.SafeCommand

@@ -42,6 +42,9 @@ module SqliteInit (
   , MonadFail
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Init
     ( TestFn(..), truncateTimeOfDay, truncateUTCTime
     , truncateToMicro, arbText, liftA2, GenerateKey(..)

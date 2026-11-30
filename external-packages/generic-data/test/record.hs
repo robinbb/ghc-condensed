@@ -2,10 +2,9 @@
 -- (https://www.benjamin.pizza/posts/2017-12-15-functor-functors.html)
 
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeApplications #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Applicative (Alternative)
 import Data.Coerce
 import Data.Functor.Classes

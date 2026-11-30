@@ -15,7 +15,7 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE DeriveFoldable, FlexibleContexts #-}
+{-# LANGUAGE DeriveFoldable #-}
 
 module Utility.Matcher (
 	Token(..),
@@ -38,6 +38,21 @@ module Utility.Matcher (
 
 	prop_matcher_sane
 ) where
+
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, uncurry)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Foldable (Foldable)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (Num((+), (-)))
 
 import Common
 

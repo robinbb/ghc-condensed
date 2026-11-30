@@ -1,5 +1,14 @@
 module Data.Encoding.ISO2022 where
 
+import Control.Monad ((>>=), (>>))
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
+import Data.Char (Char)
+import Control.Monad (Monad(return), mapM_)
+import Data.Eq (Eq((==)))
+import Data.String (String)
+
 import Data.Encoding.Base
 import Data.Encoding.ByteSource
 import Data.Encoding.ByteSink

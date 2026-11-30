@@ -1,5 +1,3 @@
-{-# LANGUAGE DataKinds #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE ForeignFunctionInterface #-}
 {-# LANGUAGE TypeFamilies #-}
 
@@ -13,6 +11,11 @@
 -- Module containing the binding functions to work with the
 -- Tiger cryptographic hash.
 module Crypto.Hash.Tiger (Tiger (..)) where
+
+import Prelude (fromInteger)
+
+import Text.Show (Show)
+import System.IO (IO)
 
 import Crypto.Hash.Types
 import Data.Data

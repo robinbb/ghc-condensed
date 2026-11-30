@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Network.Test.Common
   ( -- * Client server configuration
@@ -24,6 +23,9 @@ module Network.Test.Common
   , testMsg
   , lazyTestMsg
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 
 #if __GLASGOW_HASKELL__ < 709
 import Control.Applicative ((<$>))

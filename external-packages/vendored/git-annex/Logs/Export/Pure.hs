@@ -22,6 +22,16 @@ module Logs.Export.Pure (
 	updateForExportChange,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(True), otherwise, (||))
+import Data.Function (const, (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord)
+import Text.Show (Show)
+
 import Annex.Common
 import Annex.VectorClock
 import qualified Git

@@ -1,11 +1,6 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE Rank2Types #-}
 {-# LANGUAGE DefaultSignatures #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE PolyKinds #-}
 
 #ifdef TRUSTWORTHY
 {-# LANGUAGE Trustworthy #-} -- template-haskell
@@ -86,8 +81,6 @@ module Control.Lens.Plated
   , GPlated1
   )
   where
-
-import Prelude ()
 
 import Control.Comonad.Cofree
 import qualified Control.Comonad.Trans.Cofree as CoTrans

@@ -21,6 +21,8 @@ module Text.XML.Light.Output
   , tagEnd, xml_header
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Text.XML.Light.Types
 import Data.Char
 import Data.List ( isPrefixOf )

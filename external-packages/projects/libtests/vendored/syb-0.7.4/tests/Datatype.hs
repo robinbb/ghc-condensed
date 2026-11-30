@@ -1,8 +1,9 @@
 {-# LANGUAGE CPP                #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 
 -- These are simple tests to observe (data)type representations.
 module Datatype  where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Test.Tasty.HUnit
 

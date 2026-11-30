@@ -1,6 +1,12 @@
-{-# LANGUAGE GeneralizedNewtypeDeriving, DeriveDataTypeable, TypeFamilies #-}
+{-# LANGUAGE GeneralizedNewtypeDeriving, TypeFamilies #-}
 
 module Test.Self(main, cabalBuildDepends) where
+
+import Data.Bool (not, (||))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.String (String)
 
 import Development.Shake
 import Development.Shake.Classes

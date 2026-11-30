@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 
 -- |
@@ -19,6 +18,18 @@ module Crypto.PubKey.DH (
     getShared,
     tryGetShared,
 ) where
+
+import Prelude (fromInteger)
+
+import Data.Bool (otherwise, (||))
+import Data.Function (($), (.))
+import Data.Eq (Eq)
+import Data.Ord (Ord((<=), (>=)))
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Text.Read (Read)
+import Text.Show (Show(show, showsPrec), showString)
+import Prelude (Integer, Num((-)), Real, seq)
 
 import Crypto.Debug (DebugShow (..))
 import Crypto.Error (

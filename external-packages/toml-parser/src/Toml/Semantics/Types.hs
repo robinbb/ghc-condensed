@@ -37,6 +37,19 @@ module Toml.Semantics.Types (
     valueType,
     ) where
 
+import Data.List (map)
+import Data.Bool (Bool(False), (&&))
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
+import Data.Foldable (Foldable)
+import Data.Traversable (Traversable)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Double, Integer, type (~))
+
 import Data.Map (Map)
 import Data.String (IsString(fromString))
 import Data.Text (Text)

@@ -1,6 +1,8 @@
 
 module Main(main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Paths_js_dgtable
 import qualified Language.Javascript.DGTable as DGTable
 import Data.Version

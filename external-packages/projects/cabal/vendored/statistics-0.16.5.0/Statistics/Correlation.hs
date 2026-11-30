@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE BangPatterns #-}
 -- |
 -- Module      : Statistics.Correlation.Pearson
@@ -13,6 +12,14 @@ module Statistics.Correlation
     , spearman2
     , spearmanMatByRow
     ) where
+
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Prelude (Double, error)
 
 import qualified Data.Vector.Generic as G
 import qualified Data.Vector.Unboxed as U

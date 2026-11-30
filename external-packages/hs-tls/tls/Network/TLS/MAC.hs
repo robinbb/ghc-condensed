@@ -9,6 +9,13 @@ module Network.TLS.MAC (
     PRF,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Integral(div, mod), Num((+), (-)), error, fromIntegral)
+
 import Data.ByteArray (ByteArray, ByteArrayAccess)
 import qualified Data.ByteArray as BA
 

@@ -1,5 +1,7 @@
 module System.IO.UTF8 where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Data.ByteString qualified as BS

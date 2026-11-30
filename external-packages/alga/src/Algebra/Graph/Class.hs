@@ -46,6 +46,19 @@ module Algebra.Graph.Class (
     path, circuit, clique, biclique, star, tree, forest
     ) where
 
+import Data.Eq ((==))
+
+import Data.List (filter, map, null, zip, (++))
+import Data.Maybe (Maybe)
+import Data.Tuple (uncurry)
+import Data.Bool (Bool, not)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+
 import Data.Tree (Forest, Tree (..))
 
 import Algebra.Graph.Label (Dioid, one)

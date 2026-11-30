@@ -32,6 +32,8 @@ module Codec.Encryption.RSA.EMEOAEP(
    decode
    )where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Codec.Utils (Octet)
 import Data.Bits
 

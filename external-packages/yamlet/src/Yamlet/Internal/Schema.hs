@@ -19,6 +19,23 @@ module Yamlet.Internal.Schema
   , exponentOutOfRange
   ) where
 
+import Data.String (fromString)
+
+import Data.List (all, any, concatMap, elem, foldr, replicate, (++))
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=), (>), (>=)), Ordering(GT))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import Prelude (Integer, Integral(div, toInteger),
+                Num(abs, fromInteger, negate, (*), (+), (-)), (^))
+
 import Control.Monad
 import Data.Bifunctor
 import Data.Char

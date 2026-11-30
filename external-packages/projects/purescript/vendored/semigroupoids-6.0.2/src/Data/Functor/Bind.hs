@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE Trustworthy #-}
 -----------------------------------------------------------------------------
 -- |
@@ -31,6 +30,8 @@ module Data.Functor.Bind (
   , apDefault
   , returning
   ) where
+
+import Data.Function (flip, ($))
 
 import Data.Functor.Apply
 import Data.Functor.Bind.Class

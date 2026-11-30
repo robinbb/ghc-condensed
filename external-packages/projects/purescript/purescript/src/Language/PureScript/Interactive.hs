@@ -9,6 +9,8 @@ module Language.PureScript.Interactive
   , runMake
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 import Protolude (ordNub)
 

@@ -4,6 +4,11 @@ module Network.TLS.Util.ASN1 (
     encodeASN1Object,
 ) where
 
+import Data.Either (Either(Left, Right))
+import Data.Function (($))
+import Data.String (String)
+import Text.Show (Show(show))
+
 import Data.ASN1.BinaryEncoding (DER (..))
 import Data.ASN1.Encoding (decodeASN1', encodeASN1')
 import Data.ASN1.Types (ASN1Object, fromASN1, toASN1)

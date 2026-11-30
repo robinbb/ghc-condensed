@@ -11,6 +11,20 @@ module Commonmark.Entity
   )
 where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False), not, otherwise, (&&), (||))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>)))
+import Data.Semigroup (Semigroup((<>)))
+import Prelude (Integer, Num(fromInteger))
+
 import qualified Data.Map.Strict as Map
 import Commonmark.TokParsers
 import Commonmark.Tokens

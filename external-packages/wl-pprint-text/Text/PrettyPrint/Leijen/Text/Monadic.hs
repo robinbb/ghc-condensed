@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, FlexibleInstances #-}
+{-# LANGUAGE CPP #-}
 
 -----------------------------------------------------------------------------
 -- |
@@ -68,8 +68,6 @@ module Text.PrettyPrint.Leijen.Text.Monadic (
    displayB, displayT, displayTStrict, displayIO, putDoc, hPutDoc
 
    ) where
-
-import Prelude ()
 
 import Prelude.Compat hiding ((<$>))
 

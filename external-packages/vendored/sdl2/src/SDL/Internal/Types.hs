@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
 module SDL.Internal.Types
   ( Joystick(..)
@@ -6,6 +5,10 @@ module SDL.Internal.Types
   , Window(..)
   , Renderer(..)
   ) where
+
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Text.Show (Show)
 
 import Data.Data (Data)
 import Data.Typeable

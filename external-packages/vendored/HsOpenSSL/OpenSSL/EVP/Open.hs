@@ -9,6 +9,14 @@ module OpenSSL.EVP.Open
     , openLBS
     )
     where
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import System.IO (IO)
+import Prelude (fromIntegral)
 import qualified Data.ByteString.Char8 as B8
 import qualified Data.ByteString.Lazy.Char8 as L8
 import qualified Data.ByteString.Unsafe as B8

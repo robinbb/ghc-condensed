@@ -20,6 +20,19 @@ module Backend.Hash (
 	genTestKey,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (fromIntegral)
+
 import Annex.Common
 import qualified Annex
 import Backend.Utilities

@@ -1,8 +1,10 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 module Data.Monoid.Compat (
   module Base
 , (<>)
 ) where
+
+import Data.Semigroup (Semigroup((<>)))
 
 import Data.Monoid as Base
 #if MIN_VERSION_base(4,9,0)

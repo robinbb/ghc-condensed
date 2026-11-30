@@ -3,15 +3,8 @@
 {-# LANGUAGE DeriveFunctor #-}
 {-# LANGUAGE DeriveTraversable #-}
 {-# LANGUAGE DoAndIfThenElse #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE KindSignatures #-}
-{-# LANGUAGE LambdaCase #-}
-{-# LANGUAGE NoMonomorphismRestriction #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE StandaloneDeriving #-}
 module Hedgehog.Internal.State (
   -- * Variables
@@ -49,6 +42,8 @@ module Hedgehog.Internal.State (
   , executeSequential
   , executeParallel
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import qualified Control.Concurrent.Async.Lifted as Async
 import           Control.Exception.Safe (MonadCatch)

@@ -2,10 +2,10 @@
 {-# LANGUAGE DeriveGeneric       #-}
 {-# LANGUAGE PackageImports      #-}
 {-# LANGUAGE RecordWildCards     #-}
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE FlexibleInstances   #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 module Data.Swagger.Schema.ValidationSpec where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Control.Applicative
 import           Control.Lens                        ((&), (.~), (?~))

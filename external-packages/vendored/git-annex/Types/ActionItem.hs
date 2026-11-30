@@ -5,12 +5,22 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE TypeSynonymInstances, FlexibleInstances #-}
 
 module Types.ActionItem (
 	module Types.ActionItem,
 	StringContainingQuotedPath(..),
 ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (uncurry)
+import Data.Function (flip, id, ($))
+import Data.Eq (Eq)
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show)
 
 import Key
 import Types.Transfer

@@ -1,5 +1,4 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE CPP #-}
 {-# OPTIONS_GHC -fno-warn-missing-fields #-}
 -- | A Shakespearean module for Roy, introducing type-safe,
@@ -47,6 +46,16 @@ module Text.Roy
     , roySettings
 #endif
     ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import System.IO (FilePath)
 
 import Language.Haskell.TH.Quote (QuasiQuoter (..))
 import Language.Haskell.TH.Syntax

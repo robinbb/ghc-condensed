@@ -1,8 +1,6 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings #-}
 
 module SDL.Init
@@ -12,6 +10,21 @@ module SDL.Init
   , quit
   , version
   ) where
+
+import Control.Monad ((>>=))
+import Data.String (fromString)
+
+import Data.Function (($))
+import Data.Functor (Functor)
+import Control.Monad (Monad(return, (>>)))
+import Data.Foldable (Foldable)
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Enum (Enum)
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Integral, fromIntegral)
 
 import Control.Monad.IO.Class (MonadIO, liftIO)
 import Data.Bitmask (foldFlags)

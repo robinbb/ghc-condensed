@@ -23,6 +23,10 @@ Written by John Goerzen, jgoerzen\@complete.org
 module Magic.Init(magicOpen, magicLoad, magicLoadDefault)
 where
 
+import Data.Function (($))
+import Data.String (String)
+import System.IO (IO)
+
 import Foreign.Ptr
 import Foreign.C.String
 import Magic.Types

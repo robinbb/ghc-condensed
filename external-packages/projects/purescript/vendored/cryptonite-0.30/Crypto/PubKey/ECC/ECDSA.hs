@@ -1,6 +1,5 @@
 -- | /WARNING:/ Signature operations may leak the private key. Signature verification
 -- should be safe.
-{-# LANGUAGE DeriveDataTypeable #-}
 module Crypto.PubKey.ECC.ECDSA
     ( Signature(..)
     , PublicPoint
@@ -17,6 +16,17 @@ module Crypto.PubKey.ECC.ECDSA
     , verify
     , verifyDigest
     ) where
+
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(False), otherwise, (||))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>=)))
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Integer, Integral(mod), Num((*), (+), (-)))
 
 import Control.Monad
 import Data.Data

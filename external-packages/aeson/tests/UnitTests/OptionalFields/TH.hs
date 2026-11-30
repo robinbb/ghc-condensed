@@ -5,6 +5,10 @@
 
 module UnitTests.OptionalFields.TH (omitTH) where
 
+import Prelude (fromInteger)
+
+import Data.Function (($))
+
 import UnitTests.OptionalFields.Common
 
 $(deriveJSON  omittingOptions    ''RecordA)

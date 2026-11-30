@@ -6,6 +6,8 @@ module Network.Socket.Win32.MsgHdr
     ( MsgHdr(..)
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 #include "HsNet.h"
 
 import Network.Socket.Imports

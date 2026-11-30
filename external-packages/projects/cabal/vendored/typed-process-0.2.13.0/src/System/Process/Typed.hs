@@ -1,11 +1,7 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE TypeFamilies #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE RecordWildCards #-}
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveFunctor #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 -- | The simplest way to get started with this API is to turn on
 -- @OverloadedStrings@ and call 'runProcess'.  The following will
 -- write the contents of @/home@ to @stdout@ and then print the exit
@@ -134,6 +130,22 @@ module System.Process.Typed
     , withProcess
     , withProcess_
     ) where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False), not, otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>)))
+import Control.Applicative (Applicative(pure, (<*), (<*>)))
+import Data.Ord (Ord(max, min))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integral(div), Num((*)), fromIntegral)
 
 import Control.Exception hiding (bracket, finally)
 import Control.Monad.IO.Class

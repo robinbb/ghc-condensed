@@ -1,12 +1,5 @@
 {-# LANGUAGE ConstraintKinds #-}
-{-# LANGUAGE DataKinds #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE InstanceSigs #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
@@ -20,6 +13,13 @@ module Servant.Server.UVerb
     IsServerResource,
   )
 where
+
+import Data.String (fromString)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($), (.))
+import Control.Applicative (Applicative(pure))
 
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Lazy as BSL

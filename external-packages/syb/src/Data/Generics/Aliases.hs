@@ -1,4 +1,4 @@
-{-# LANGUAGE RankNTypes, CPP #-}
+{-# LANGUAGE CPP #-}
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  Data.Generics.Aliases
@@ -88,6 +88,9 @@ module Data.Generics.Aliases (
 
 #ifdef __HADDOCK__
 import Prelude
+#else
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Function (const, id, (.))
 #endif
 import Control.Monad
 import Data.Data

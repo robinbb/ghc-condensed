@@ -1,13 +1,13 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 module Control.Concurrent.MVar.Compat (
   module Base
 , withMVarMasked
 ) where
+import Control.Monad (return)
 import Control.Concurrent.MVar as Base
 
 #if !(MIN_VERSION_base(4,7,0))
 import Control.Exception (mask_, onException)
-import Control.Monad (return)
 import Data.Function (($))
 import System.IO (IO)
 

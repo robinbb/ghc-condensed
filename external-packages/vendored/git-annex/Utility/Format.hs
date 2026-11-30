@@ -18,6 +18,24 @@ module Utility.Format (
 	prop_encode_c_decode_c_roundtrip
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (any, concatMap, drop, filter, length, repeat, reverse,
+                  take, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show)
+import Prelude (Num((*), (-)), fromIntegral)
+import qualified Prelude (read)
+
 import Text.Printf (printf)
 import Data.Char (isAlphaNum, isOctDigit, isHexDigit, isSpace, chr, ord, isAscii)
 import Data.Maybe (fromMaybe)

@@ -6,6 +6,8 @@ module Util.Sanitize
     , prelude
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Char (toLower, toUpper)
 import Data.Set (Set)
 import qualified Data.Set as S

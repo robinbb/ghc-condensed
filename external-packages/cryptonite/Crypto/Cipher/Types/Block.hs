@@ -7,10 +7,8 @@
 --
 -- Block cipher basic types
 --
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE ExistentialQuantification #-}
 {-# LANGUAGE ViewPatterns #-}
-{-# LANGUAGE Rank2Types #-}
 module Crypto.Cipher.Types.Block
     (
     -- * BlockCipher
@@ -36,6 +34,23 @@ module Crypto.Cipher.Types.Block
     --, cfb8Decrypt
     ) where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
+import Data.List (iterate, (!!))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Data.Monoid (Monoid(mconcat))
+import System.IO (IO)
+import Prelude (Integral(divMod), Num((+), (-)), asTypeOf, fromIntegral,
+                undefined)
+
+import           Data.Kind (Type)
 import           Data.Word
 import           Crypto.Error
 import           Crypto.Cipher.Types.Base
@@ -50,7 +65,7 @@ import           Foreign.Ptr
 import           Foreign.Storable
 
 -- | an IV parametrized by the cipher
-data IV c = forall byteArray . ByteArray byteArray => IV byteArray
+data IV (c :: Type) = forall byteArray . ByteArray byteArray => IV byteArray
 
 instance BlockCipher c => ByteArrayAccess (IV c) where
     withByteArray (IV z) f = withByteArray z f
@@ -182,7 +197,7 @@ cbcEncryptGeneric :: (ByteArray ba, BlockCipher cipher) => cipher -> IV cipher -
 cbcEncryptGeneric cipher ivini input = mconcat $ doEnc ivini $ chunk (blockSize cipher) input
   where doEnc _  []     = []
         doEnc iv (i:is) =
-            let o = ecbEncrypt cipher $ B.xor iv i
+            let o = ecbEncrypt cipher (B.xor iv i) `asTypeOf` input
              in o : doEnc (IV o) is
 
 cbcDecryptGeneric :: (ByteArray ba, BlockCipher cipher) => cipher -> IV cipher -> ba -> ba
@@ -198,7 +213,7 @@ cfbEncryptGeneric cipher ivini input = mconcat $ doEnc ivini $ chunk (blockSize 
   where
         doEnc _  []     = []
         doEnc (IV iv) (i:is) =
-            let o = B.xor i $ ecbEncrypt cipher iv
+            let o = B.xor i (ecbEncrypt cipher iv) `asTypeOf` input
              in o : doEnc (IV o) is
 
 cfbDecryptGeneric :: (ByteArray ba, BlockCipher cipher) => cipher -> IV cipher -> ba -> ba

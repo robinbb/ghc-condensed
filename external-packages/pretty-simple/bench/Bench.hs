@@ -1,6 +1,8 @@
 
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Monoid ((<>))
 import Data.Text.Lazy (Text)
 import Criterion.Main (Benchmark, bench, bgroup, defaultMain, nf)

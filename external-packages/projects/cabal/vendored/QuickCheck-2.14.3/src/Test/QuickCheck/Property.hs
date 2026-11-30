@@ -2,12 +2,25 @@
 -- | Combinators for constructing properties.
 {-# LANGUAGE CPP #-}
 #ifndef NO_TYPEABLE
-{-# LANGUAGE DeriveDataTypeable #-}
 #endif
 #ifndef NO_SAFE_HASKELL
 {-# LANGUAGE Safe #-}
 #endif
 module Test.QuickCheck.Property where
+
+import Prelude (fromInteger, fromRational)
+
+import Data.List (foldr, lines, map, unlines, (++))
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (uncurry)
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function (id, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Double, Fractional((/)), seq, undefined, (^))
 
 --------------------------------------------------------------------------
 -- imports

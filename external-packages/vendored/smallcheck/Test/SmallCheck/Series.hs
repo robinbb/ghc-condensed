@@ -12,7 +12,7 @@
 --
 -- You'll typically need the following extensions:
 --
--- >{-# LANGUAGE FlexibleInstances, MultiParamTypeClasses #-}
+-- >
 --
 -- SmallCheck itself defines data generators for all the data types used
 -- by the "Prelude".
@@ -26,14 +26,7 @@
 {-# LANGUAGE CPP                   #-}
 {-# LANGUAGE DefaultSignatures     #-}
 {-# LANGUAGE DeriveTraversable     #-}
-{-# LANGUAGE FlexibleContexts      #-}
-{-# LANGUAGE FlexibleInstances     #-}
-{-# LANGUAGE LambdaCase            #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE NoImplicitPrelude     #-}
-{-# LANGUAGE RankNTypes            #-}
 {-# LANGUAGE Safe                  #-}
-{-# LANGUAGE ScopedTypeVariables   #-}
 {-# LANGUAGE TypeOperators         #-}
 
 module Test.SmallCheck.Series (
@@ -44,7 +37,7 @@ module Test.SmallCheck.Series (
   --
   -- Here's a complete example:
   --
-  -- >{-# LANGUAGE FlexibleInstances, MultiParamTypeClasses #-}
+  -- >
   -- >{-# LANGUAGE DeriveGeneric #-}
   -- >
   -- >import Test.SmallCheck.Series

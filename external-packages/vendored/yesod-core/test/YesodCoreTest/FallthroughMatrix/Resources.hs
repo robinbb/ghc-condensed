@@ -22,6 +22,10 @@
 -- @SecondFooR@'s @POST@ leaf it would 200, which would be a contract change.
 module YesodCoreTest.FallthroughMatrix.Resources where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Yesod.Core
 import Yesod.Routes.TH.Types
 

@@ -7,6 +7,8 @@
 
 module Utility.Hash.XXH3 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Utility.Hash.Types
 
 import qualified Data.ByteString.Lazy as L

@@ -28,6 +28,25 @@ module Algebra.Graph.Label (
     Optimum (..), ShortestPath, AllShortestPaths, CountShortestPaths, WidestPath
     ) where
 
+import Data.Eq ((==))
+
+import Data.List (foldr, (++))
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Foldable (Foldable)
+import Data.Eq (Eq)
+import Data.Ord (Ord(min, (<), (>=)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Int (Int)
+import Data.Word (Word)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Show (Show(show, showsPrec), showParen, shows)
+import Prelude (Integer, Num(abs, fromInteger, negate, signum, (*), (+)),
+                error)
+
 import Control.Monad
 import Data.Coerce
 import Data.Maybe

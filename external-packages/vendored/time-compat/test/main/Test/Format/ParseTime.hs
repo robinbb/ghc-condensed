@@ -6,6 +6,8 @@ module Test.Format.ParseTime
   )
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad
 import Data.Char
 import Data.Maybe

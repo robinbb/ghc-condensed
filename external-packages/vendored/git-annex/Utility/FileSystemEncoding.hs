@@ -21,6 +21,19 @@ module Utility.FileSystemEncoding (
 	truncateFilePath,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (reverse)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Control.Monad (Monad((>>=)), (=<<))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import Prelude (Num((-)))
+
 import qualified GHC.IO.Encoding as Encoding
 import System.IO
 import qualified Data.ByteString as S

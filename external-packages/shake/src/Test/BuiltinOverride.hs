@@ -1,8 +1,16 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE TypeFamilies #-}
 
 module Test.BuiltinOverride (main) where
+
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+import Data.Monoid (Monoid(mempty))
+import Prelude (Num((+)))
 
 import Control.Concurrent
 import Development.Shake

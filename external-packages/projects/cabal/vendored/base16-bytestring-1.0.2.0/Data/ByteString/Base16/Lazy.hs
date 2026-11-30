@@ -24,6 +24,13 @@ module Data.ByteString.Base16.Lazy
 ) where
 
 
+import Data.String (fromString)
+
+import Data.Either (Either(Left, Right))
+import Data.Function (flip, (.))
+import Data.Functor (Functor(fmap))
+import Data.String (String)
+
 import qualified Data.ByteString as BS
 import qualified Data.ByteString.Lazy as LBS
 import qualified Data.ByteString.Base16 as B16

@@ -1,9 +1,6 @@
 {-# OPTIONS_HADDOCK hide #-}
 {-# LANGUAGE PackageImports #-}
 {-# LANGUAGE GADTs                     #-}
-{-# LANGUAGE NoMonomorphismRestriction #-}
-{-# LANGUAGE Rank2Types                #-}
-{-# LANGUAGE ScopedTypeVariables       #-}
 {-# LANGUAGE TypeFamilies              #-}
 {-# LANGUAGE TypeFamilyDependencies    #-}
 {-# LANGUAGE TypeOperators             #-}
@@ -21,6 +18,11 @@
 --
 -----------------------------------------------------------------------------
 module Data.Generics.Internal.VL.Prism where
+
+import Data.Either (Either(Left, Right), either)
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Applicative (Applicative(pure))
 
 import qualified "generic-lens-core" Data.Generics.Internal.Profunctor.Prism as P
 

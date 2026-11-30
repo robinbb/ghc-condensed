@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 -- The following (possibly unnecessary) options are included due to
 -- the use of unsafePerformIO below.
 {-# OPTIONS_GHC -fno-cse -fno-full-laziness #-}

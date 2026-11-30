@@ -15,6 +15,8 @@
 
 module Data.Text.Encoding.Lens where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Lens
 import Data.ByteString
 import Data.Text

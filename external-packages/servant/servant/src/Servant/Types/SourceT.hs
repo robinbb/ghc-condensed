@@ -1,6 +1,8 @@
 {-# LANGUAGE CPP                 #-}
 module Servant.Types.SourceT where
 
+import Data.String (fromString)
+
 import           Control.Monad.Except
                  (ExceptT (..), runExceptT, throwError)
 import           Control.Monad.Morph

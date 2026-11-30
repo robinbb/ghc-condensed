@@ -3,6 +3,8 @@
 {-# LANGUAGE GADTs #-}
 module BDD where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad (ap)
 import Test.Framework (defaultMain, TestName, Test, testGroup)
 import Test.Framework.Providers.HUnit (testCase)

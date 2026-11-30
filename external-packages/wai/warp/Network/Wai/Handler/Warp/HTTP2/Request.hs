@@ -8,6 +8,14 @@ module Network.Wai.Handler.Warp.HTTP2.Request (
     modifyHTTP2Data,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.List (map)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import System.IO (IO)
+import Prelude (fromIntegral, ($!))
+
 import Control.Arrow (first)
 import qualified Data.ByteString.Char8 as C8
 import Data.IORef

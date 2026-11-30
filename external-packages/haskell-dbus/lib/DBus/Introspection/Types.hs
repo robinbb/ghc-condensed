@@ -1,5 +1,10 @@
 module DBus.Introspection.Types where
 
+import Data.Bool (Bool)
+import Data.Eq (Eq)
+import Data.String (String)
+import Text.Show (Show)
+
 import qualified DBus as T
 
 data Object = Object

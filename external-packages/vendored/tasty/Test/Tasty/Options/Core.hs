@@ -12,6 +12,23 @@ module Test.Tasty.Options.Core
   )
   where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Read (reads)
+import Text.Show (Show)
+import Prelude (Fractional((/)), Integer, Num(fromInteger, (*)),
+                RealFrac(round), (^))
+
 import Control.Monad (mfilter)
 import Data.Proxy
 import Data.Fixed

@@ -1,5 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE RankNTypes #-}
 -- | Streaming compression and decompression using conduits.
 --
 -- Parts of this code were taken from zlib-enum and adapted for conduits.
@@ -13,6 +11,16 @@ module Data.Conduit.Zlib (
     -- * Re-exported from zlib-bindings
     WindowBits (..), defaultWindowBits
 ) where
+
+import Prelude (fromInteger, negate)
+
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Data.Int (Int)
+import System.IO (IO)
 
 import Data.Streaming.Zlib
 import Data.Conduit

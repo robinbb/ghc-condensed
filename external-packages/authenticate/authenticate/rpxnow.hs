@@ -1,4 +1,6 @@
-{-# LANGUAGE TypeFamilies, QuasiQuotes, TemplateHaskell, MultiParamTypeClasses, OverloadedStrings #-}
+{-# LANGUAGE TypeFamilies, QuasiQuotes, TemplateHaskell, OverloadedStrings #-}
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 import Yesod
 import Web.Authenticate.Rpxnow
 import Data.Maybe (fromMaybe)

@@ -2,6 +2,8 @@
 
 module Tests.Matcher (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad (ap)
 import Test.Framework
 import Test.Framework.Providers.QuickCheck2

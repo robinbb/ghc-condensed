@@ -1,5 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable   #-}
-{-# LANGUAGE FlexibleContexts     #-}
 {-# LANGUAGE MonoLocalBinds       #-}
 {-# LANGUAGE UndecidableInstances #-}
 
@@ -16,6 +14,9 @@ maybe not quite true because it seems like we need to allow
 undecidable instances.
 
 -}
+
+import Data.Eq ((==))
+import Prelude (fromInteger)
 
 import Data.Dynamic
 import Data.Generics

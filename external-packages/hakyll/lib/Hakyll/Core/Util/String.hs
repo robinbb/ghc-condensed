@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts, ScopedTypeVariables #-}
 --------------------------------------------------------------------------------
 -- | Miscellaneous string manipulation functions.
 module Hakyll.Core.Util.String
@@ -9,6 +8,16 @@ module Hakyll.Core.Util.String
     , removeWinPathSeparator
     ) where
 
+
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (concatMap, dropWhile, filter, null, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (not, otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
 
 --------------------------------------------------------------------------------
 import Data.Char (isSpace)

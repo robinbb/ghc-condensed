@@ -19,6 +19,21 @@ module Data.Torrent.Scrape
     , scrapeUrl
     ) where
 
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
+
+import Data.List (break, foldr, null, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool ((&&), (||))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>)))
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Integer, Integral(divMod))
+
 import Data.Char
 import Data.BEncode
 import qualified Data.ByteString.Lazy.Char8 as BS

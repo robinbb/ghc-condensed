@@ -12,6 +12,8 @@ module Data.X509.Memory
     , pemToKey
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.ASN1.Types
 import Data.ASN1.BinaryEncoding
 import Data.ASN1.BitArray

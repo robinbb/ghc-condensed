@@ -5,6 +5,8 @@
 
 module Network.PublicSuffixList.DataStructure (dataStructure) where
 
+import Data.String (fromString)
+
 import           Data.ByteString.Char8 ()
 
 import Network.PublicSuffixList.Types

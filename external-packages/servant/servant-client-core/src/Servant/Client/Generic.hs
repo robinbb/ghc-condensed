@@ -1,8 +1,4 @@
 {-# OPTIONS_GHC -fno-warn-orphans  #-}
-{-# LANGUAGE FlexibleContexts      #-}
-{-# LANGUAGE KindSignatures        #-}
-{-# LANGUAGE RankNTypes            #-}
-{-# LANGUAGE ScopedTypeVariables   #-}
 {-# LANGUAGE TypeFamilies          #-}
 {-# LANGUAGE TypeOperators         #-}
 
@@ -11,6 +7,9 @@ module  Servant.Client.Generic (
     genericClient,
     genericClientHoist,
     ) where
+
+import Data.Function (($))
+import Prelude (type (~))
 
 import           Data.Proxy
                  (Proxy (..))

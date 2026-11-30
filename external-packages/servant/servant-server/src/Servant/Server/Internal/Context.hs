@@ -1,9 +1,4 @@
-{-# LANGUAGE DataKinds             #-}
-{-# LANGUAGE FlexibleContexts      #-}
-{-# LANGUAGE FlexibleInstances     #-}
 {-# LANGUAGE GADTs                 #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE ScopedTypeVariables   #-}
 {-# LANGUAGE TypeFamilies          #-}
 {-# LANGUAGE TypeOperators         #-}
 
@@ -11,6 +6,15 @@ module Servant.Server.Internal.Context
   ( module Servant.Server.Internal.Context
   , module Servant.API.TypeLevel.List
   ) where
+
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Bool (Bool(True), (&&))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Text.Show (Show(show, showsPrec), showParen, showString, shows)
 
 import           Data.Kind 
                  (Type)

@@ -4,6 +4,10 @@ module Micro
   ( benchmarks -- :: [Benchmark]
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import           Criterion.Main
 import           Control.DeepSeq
 import qualified Data.ByteString        as B

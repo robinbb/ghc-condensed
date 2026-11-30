@@ -1,6 +1,17 @@
 {-# LANGUAGE QuasiQuotes     #-}
 {-# LANGUAGE TemplateHaskell #-}
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+import Data.List ((++))
+import Data.Bool (Bool(False, True))
+import Control.Monad (Monad(return), MonadFail(fail))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, print, putStr, putStrLn)
+import Prelude (Num((+)))
 import qualified BF
 import qualified Hs
 import qualified HsHere

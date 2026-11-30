@@ -4,6 +4,8 @@ module Verify.Graphics.Vty.Prelude
   )
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Graphics.Vty.Debug
 
 import Verify

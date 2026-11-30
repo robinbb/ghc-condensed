@@ -1,9 +1,12 @@
-{-# LANGUAGE DataKinds         #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TypeOperators     #-}
 
 module Servant.Server.UsingContextSpec where
+
+import Data.String (fromString)
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Network.Wai
 import           Test.Hspec

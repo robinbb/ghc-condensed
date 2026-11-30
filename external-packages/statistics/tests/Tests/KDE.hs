@@ -3,6 +3,8 @@ module Tests.KDE (
   tests
   )where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Vector.Unboxed             ((!))
 import Numeric.Sum                     (kbn, sumVector)
 import Statistics.Sample.KernelDensity

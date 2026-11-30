@@ -34,6 +34,10 @@ module Crypto.Internal.WordArray
     , mutableArray32Freeze
     ) where
 
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Control.Monad (Monad((>>), (>>=)))
+
 import Data.Word
 import Data.Bits (xor)
 import Crypto.Internal.Compat

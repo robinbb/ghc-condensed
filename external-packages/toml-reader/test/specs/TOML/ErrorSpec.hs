@@ -2,6 +2,10 @@
 
 module TOML.ErrorSpec (spec) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad (forM_)
 import Data.List.NonEmpty qualified as NonEmpty
 import Data.Map.Strict qualified as Map

@@ -5,13 +5,15 @@
 -- Stability   : experimental
 -- Portability : unknown
 --
-{-# LANGUAGE DeriveDataTypeable #-}
 module Data.ASN1.OID
     ( OID
     -- * classes
     , OIDable(..)
     , OIDNameable(..)
     ) where
+
+import Data.Maybe (Maybe)
+import Prelude (Integer)
 
 -- | Standard ASN.1 Object ID (OID)
 type OID = [Integer]

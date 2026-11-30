@@ -11,6 +11,8 @@ module Lua.Warn
   ( hsluaL_setwarnf
   ) where
 
+import System.IO (IO)
+
 import Lua.Types (State (State))
 
 -- | Sets a warning function. This is a simplified version of

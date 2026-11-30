@@ -6,10 +6,6 @@
 -- Portability : unknown
 --
 -- CMS and ASN.1 utilities
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UndecidableInstances #-}
 module Crypto.Store.CMS.Util
@@ -45,6 +41,8 @@ module Crypto.Store.CMS.Util
     -- * Miscellaneous functions
     , orElse
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Applicative
 

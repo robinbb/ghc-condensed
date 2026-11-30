@@ -1,6 +1,8 @@
 {-# LANGUAGE DeriveGeneric #-}
 module Fancy where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Map        (Map)
 import GHC.Generics    (Generic (..))
 import Test.QuickCheck (Arbitrary (..), elements, genericShrink)

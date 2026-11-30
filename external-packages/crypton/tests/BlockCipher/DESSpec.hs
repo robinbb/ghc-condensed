@@ -3,6 +3,12 @@
 
 module BlockCipher.DESSpec (spec) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Function (const, ($))
+import Prelude (undefined)
+
 import BlockCipher
 import qualified Crypto.Cipher.DES as DES
 import Imports

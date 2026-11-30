@@ -9,6 +9,18 @@
 
 module Annex.RepoSize.LiveUpdate where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool, not, otherwise, (&&))
+import Data.Function (const, ($))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((>=)))
+import Text.Show (Show(show))
+import Prelude (Num((+)))
+
 import Annex.Common
 import Logs.Presence.Pure
 import Database.RepoSize.Handle

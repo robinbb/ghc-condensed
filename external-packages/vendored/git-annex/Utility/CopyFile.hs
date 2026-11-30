@@ -12,6 +12,14 @@ module Utility.CopyFile (
 	CopyMetaData(..)
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (const, ($))
+import Data.Eq (Eq((==)))
+
 import Common
 import qualified BuildInfo
 import qualified Utility.RawFilePath as R

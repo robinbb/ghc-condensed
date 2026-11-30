@@ -229,6 +229,7 @@ module Options.Applicative (
   ) where
 
 -- reexport Applicative here for convenience
+
 import Control.Applicative
 
 import Options.Applicative.Common

@@ -6,6 +6,8 @@
 {-# OPTIONS_GHC -fno-warn-unused-do-bind #-}
 module HtmlBenchmarks where
 
+import Data.String (fromString)
+
 import           Data.Monoid (Monoid,mappend,mempty)
 import           Data.Text (Text)
 import qualified Data.Text as T

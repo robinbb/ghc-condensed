@@ -18,4 +18,3 @@ module Data.CharSet.Posix
 
 import Data.CharSet.Posix.Ascii
 import Data.CharSet.Posix.Unicode
-import Prelude ()

@@ -19,6 +19,10 @@ module Data.Text.Lazy.Optics
   , pattern Text
   ) where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.ByteString.Lazy (ByteString)
 import Data.Text.Lazy (Text)
 import qualified Data.Text.Lazy as Text

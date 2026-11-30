@@ -4,6 +4,8 @@
 -- Instead, modify xml/debiancontrol.xml and 'make bootstrap'.
 module Skylighting.Syntax.Debiancontrol (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

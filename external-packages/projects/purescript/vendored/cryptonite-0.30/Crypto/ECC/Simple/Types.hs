@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 -- |
 -- Module      : Crypto.ECC.Simple.Types
@@ -56,6 +55,15 @@ module Crypto.ECC.Simple.Types
     , SEC_t571k1(..)
     , SEC_t571r1(..)
     ) where
+
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Integer, Integral(div), Num((+), (-)), seq)
 
 import           Data.Data
 import           Crypto.Internal.Imports

@@ -1,5 +1,5 @@
-{-# LANGUAGE CPP, FlexibleInstances, UndecidableInstances, OverlappingInstances, OverloadedStrings, TypeFamilies, RankNTypes, DeriveDataTypeable, StandaloneDeriving, FlexibleContexts, TypeSynonymInstances, ScopedTypeVariables, GADTs
-           , GeneralizedNewtypeDeriving, LambdaCase #-}
+{-# LANGUAGE CPP, UndecidableInstances, OverloadedStrings, TypeFamilies, StandaloneDeriving, GADTs
+           , GeneralizedNewtypeDeriving #-}
 
 -----------------------------------------------------------------------------
 {- |
@@ -35,6 +35,7 @@ module Language.Javascript.JMacro.Base (
   -- * Utility
   jsSaturate, jtFromList, SaneDouble(..)
   ) where
+import Data.String (fromString)
 import Prelude hiding (tail, init, head, last, minimum, maximum, foldr1, foldl1, (!!), read)
 import Control.Applicative hiding (empty)
 import Control.Arrow ((***))

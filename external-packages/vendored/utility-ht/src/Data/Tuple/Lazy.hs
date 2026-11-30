@@ -18,7 +18,9 @@ where one variant is definitely better than the other one.
 Instead of lazy pattern matching with \code{(a,b)}
 we may use \function{fst} and \function{snd}.
 -}
+
 {-# INLINE mapPair #-}
+
 mapPair :: (a -> c, b -> d) -> (a,b) -> (c,d)
 mapPair ~(f,g) ~(a,b) = (f a, g b)
 

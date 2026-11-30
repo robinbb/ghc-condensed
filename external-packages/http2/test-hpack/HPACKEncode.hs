@@ -7,6 +7,9 @@ module HPACKEncode (
     CompressionAlgo (..),
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Control.Monad (when)
 import Data.ByteString (ByteString)
 import qualified Data.ByteString.Base16 as B16

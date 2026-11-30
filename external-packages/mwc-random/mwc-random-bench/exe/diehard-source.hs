@@ -1,5 +1,6 @@
 -- Enthropy source for dieharder tests.
 -- See run-dieharder-test.sh for details
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Monad           (forever)
 import Data.Word               (Word32)
 import System.IO               (hPutBuf,stdout)

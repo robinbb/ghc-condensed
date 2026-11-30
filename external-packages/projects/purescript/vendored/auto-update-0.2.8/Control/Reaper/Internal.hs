@@ -1,5 +1,7 @@
 module Control.Reaper.Internal (Reaper (..)) where
 
+import System.IO (IO)
+
 -- | A data structure to hold reaper APIs.
 data Reaper workload item = Reaper
     { reaperAdd :: item -> IO ()

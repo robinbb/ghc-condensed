@@ -41,7 +41,6 @@ tested-with: GHC ==7.0.1, GHC ==7.0.4, GHC ==7.2.2, GHC ==7.4.2, GHC ==7.6.3, GH
 
 common defaults
   default-language: Haskell2010
-  other-extensions: FlexibleInstances, TypeSynonymInstances
 
   -- NB: 'pretty' is needed by the "Codec.Text.Raw" API
   build-depends:

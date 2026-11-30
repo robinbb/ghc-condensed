@@ -4,6 +4,8 @@ module Tests.Base ( PString(unPS), Path(unP), COpts(unCOpts)
                   , (-->), fromRight, isRight
                   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import System.FilePath (extSeparator, pathSeparators)
 import Test.QuickCheck
 

@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts  #-}
 {-# LANGUAGE ViewPatterns      #-}
 {-# LANGUAGE OverloadedStrings #-}
 {- |
@@ -13,6 +12,28 @@
 Conversion of man to 'Pandoc' document.
 -}
 module Text.Pandoc.Readers.Man (readMan) where
+
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (all, break, cycle, elem, length, map, null, repeat,
+                  reverse, zip, zipWith)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (snd, uncurry)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (const, id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return), mapM)
+import Control.Applicative (Applicative(pure, (*>), (<*)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>), (>=)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show(show))
+import Prelude (Fractional((/)), Num((+)), fromIntegral)
+import qualified Prelude (MonadFail(fail))
 
 import Data.Char (toLower)
 import Data.Default (Default)

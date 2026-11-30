@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeSynonymInstances, FlexibleInstances, MultiParamTypeClasses #-}
 
 module TestUtil(
     (==>), QFilePath(..), QFilePathValidW(..), QFilePathValidP(..),
@@ -7,6 +6,8 @@ module TestUtil(
     module Test.QuickCheck,
     module Data.Maybe
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Test.QuickCheck hiding ((==>))
 import Data.Maybe

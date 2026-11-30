@@ -1,5 +1,7 @@
 module Test.Hspec.Api.Format.V2.Config where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Control.Exception (SomeException)
 import qualified Test.Hspec.Core.Format as Latest
 

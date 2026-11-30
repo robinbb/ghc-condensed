@@ -2,6 +2,16 @@
 
 module Text.XmlHtml.CursorTests (cursorTests) where
 
+import Control.Monad ((>>), (>>=))
+import Data.String (fromString)
+import Prelude (fromInteger, negate)
+
+import Data.List (all, map)
+import Data.Bool (Bool(False, True), not)
+import Data.Function (const, ($), (.))
+import Control.Monad (Monad(return), (=<<))
+import Data.Eq (Eq((/=), (==)))
+
 import           Data.Maybe
 import           Test.Hspec
 import           Test.HUnit hiding (Test, Node)

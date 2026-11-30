@@ -1,5 +1,3 @@
-{-# LANGUAGE DataKinds #-}
-{-# LANGUAGE DuplicateRecordFields #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE UndecidableInstances #-}
 -- | Test that 'declareFieldLabels' and 'declareLenses' work in the presence of
@@ -7,6 +5,10 @@
 -- or field name contain a colon, and with data families (because data families
 -- are weird).
 module Optics.TH.Tests.DuplicateRecordFields where
+
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Optics.Core
 import Optics.TH

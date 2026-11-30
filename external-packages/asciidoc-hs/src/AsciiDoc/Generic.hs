@@ -1,13 +1,19 @@
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE DefaultSignatures #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE UndecidableInstances #-}
 
 module AsciiDoc.Generic
   ( HasInlines(..)
   , HasBlocks(..)
   ) where
+
+import Data.Function ((.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Foldable (Foldable(foldMap))
+import Data.Traversable (Traversable)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
 
 import GHC.Generics hiding (Meta)
 import AsciiDoc.AST

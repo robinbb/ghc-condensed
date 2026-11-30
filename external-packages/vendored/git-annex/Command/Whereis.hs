@@ -9,6 +9,16 @@
 
 module Command.Whereis where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (const, id, ($), (.))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+
 import Command
 import Remote
 import Logs.Trust

@@ -23,6 +23,18 @@ module Assistant.TransferQueue (
 	dequeueTransfers,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Function (const, id, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=)))
+import Data.Enum (Enum(pred, succ))
+import Data.Int (Int)
+import Data.String (String)
+
 import Assistant.Common
 import Assistant.DaemonStatus
 import Assistant.Types.TransferQueue

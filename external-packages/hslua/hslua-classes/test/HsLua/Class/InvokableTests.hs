@@ -9,6 +9,10 @@ Tests that Lua functions can be called from Haskell.
 -}
 module HsLua.Class.InvokableTests (tests) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.ByteString.Char8 as Char8
 import HsLua.Class.Invokable (invoke)
 import HsLua.Core (Lua, openlibs)

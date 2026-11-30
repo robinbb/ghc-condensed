@@ -23,6 +23,19 @@ module Numeric.MathFunctions.Comparison
     , within
     ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Bool (Bool(False), otherwise, (&&))
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, (<), (<=), (>), (>=)))
+import Data.Bounded (Bounded(maxBound))
+import Data.Int (Int)
+import Prelude (Double, Fractional((/)), Num(abs, (+), (-)), fromIntegral,
+                ($!))
+
 import Control.Monad.ST (runST)
 import Data.Primitive.ByteArray (newByteArray, readByteArray, writeByteArray)
 import Data.Word (Word64)

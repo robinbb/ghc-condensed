@@ -1,6 +1,4 @@
-{-# LANGUAGE LambdaCase        #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RankNTypes        #-}
 {- |
    Module      : Text.Pandoc.Lua.Init
    Copyright   : © 2017-2026 Albert Krewinkel
@@ -13,6 +11,17 @@ module Text.Pandoc.Lua.Init
   ( initLua
   , userInit
   ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=)))
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (FilePath)
 
 import Control.Monad (when)
 import Control.Monad.Catch (throwM)

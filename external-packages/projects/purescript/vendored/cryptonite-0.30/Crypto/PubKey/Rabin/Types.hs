@@ -10,6 +10,16 @@ module Crypto.PubKey.Rabin.Types
     , generatePrimes
     ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Bool (Bool)
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Show (Show)
+import Prelude (Integer, Integral(div), Num((*), (-)))
+
 import Crypto.Number.Basic (numBits)
 import Crypto.Number.Prime (generatePrime, findPrimeFromWith)
 import Crypto.Random.Types

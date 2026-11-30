@@ -15,6 +15,15 @@ not guaranteed to be stable, even between minor releases of this library.
 -}
 module System.IO.CodePage.Internal where
 
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Bool (Bool(False), otherwise)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+import Prelude (error)
+
 import           System.IO (TextEncoding, latin1, utf8, utf16le, utf16be, utf32le, utf32be)
 
 #ifdef WINDOWS

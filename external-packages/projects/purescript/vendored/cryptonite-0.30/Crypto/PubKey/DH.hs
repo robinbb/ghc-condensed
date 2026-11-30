@@ -5,7 +5,6 @@
 -- Stability   : experimental
 -- Portability : Good
 --
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 module Crypto.PubKey.DH
     ( Params(..)
@@ -18,6 +17,17 @@ module Crypto.PubKey.DH
     , generatePublic
     , getShared
     ) where
+
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Integer, Integral(div), Num((+)), Real, seq)
 
 import Crypto.Internal.Imports
 import Crypto.Number.ModArithmetic (expSafe)

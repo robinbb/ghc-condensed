@@ -7,6 +7,22 @@ module WaiAppStatic.CmdLine (
     Args (..),
 ) where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
+import Data.List (break, drop, map)
+import Data.Maybe (Maybe(Nothing))
+import Data.Bool (Bool)
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat))
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+
 import Control.Arrow (second, (***))
 import Control.Monad (unless)
 import qualified Data.ByteString.Char8 as S8

@@ -7,6 +7,20 @@ module Hakyll.Web.CompressCss
     ) where
 
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (drop, dropWhile, elem, notElem, span, take, (++))
+import Data.Bool (otherwise)
+import Data.Char (Char)
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Data.Eq (Eq((/=)))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Num((+), (-)))
+
 --------------------------------------------------------------------------------
 import           Data.Char               (isSpace)
 import           Data.List               (dropWhileEnd, isPrefixOf)

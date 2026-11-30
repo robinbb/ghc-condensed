@@ -6,16 +6,10 @@
 -- Portability : unknown
 --
 -- Cryptographic Message Syntax algorithms
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE RecordWildCards #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TupleSections #-}
 {-# LANGUAGE TypeFamilies #-}
@@ -92,6 +86,9 @@ module Crypto.Store.CMS.Algorithms
     , signatureGenerate
     , signatureVerify
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 
 import Control.Applicative
 import Control.Monad (guard, unless, when)

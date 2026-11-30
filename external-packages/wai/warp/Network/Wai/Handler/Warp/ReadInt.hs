@@ -9,6 +9,11 @@ module Network.Wai.Handler.Warp.ReadInt (
     readInt64,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import Prelude (Integral, Num((*), (+), (-)), fromIntegral)
+
 import qualified Data.ByteString as S
 import Data.Word8 (isDigit, _0)
 

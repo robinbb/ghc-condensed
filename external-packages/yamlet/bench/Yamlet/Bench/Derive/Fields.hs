@@ -4,6 +4,11 @@ module Yamlet.Bench.Derive.Fields
   ( fields
   ) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Text qualified as T
 
 -- | The fields of a record of the benchmarks for the number, given to its

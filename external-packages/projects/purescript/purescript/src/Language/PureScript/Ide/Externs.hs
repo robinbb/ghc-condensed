@@ -5,6 +5,9 @@ module Language.PureScript.Ide.Externs
   , convertExterns
   ) where
 
+
+import Data.String (fromString)
+
 import Protolude hiding (to, from, (&))
 
 import Codec.CBOR.Term as Term

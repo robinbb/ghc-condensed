@@ -47,6 +47,8 @@ Thomas
 -- This code is modified from the example Thomas gave.
 module TBChanBench (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Criterion
 import Criterion.Main
 import Control.Concurrent.STM

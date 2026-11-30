@@ -1,8 +1,28 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
+import Data.String (fromString)
+import Prelude (fromInteger, negate)
+import Data.List (concat, concatMap, filter, length, map, product, repeat,
+                  replicate, reverse, scanl, sum, tail, take, unlines, zip,
+                  (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(True))
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), mapM_, sequence_)
+import Control.Applicative (Applicative(liftA2, pure, (*>), (<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(min, (<=)))
+import Data.Enum (Enum(enumFromTo))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (IO, putStr)
+import Prelude (Integer, Integral(div, mod), Num((*), (+), (-)), even, odd,
+                seq, subtract, undefined, ($!))
 import Test.Hspec
 import Test.Hspec.QuickCheck (prop)
 import Test.QuickCheck (getPositive)
@@ -741,7 +761,8 @@ main = hspec $ do
 
     describe "mtl instances" $ do
         it "ErrorT" $ do
-            let src = flip catchError (const $ C.yield 4) $ do
+            let src :: ConduitT () Int (Either DummyError) ()
+                src = flip catchError (const $ C.yield 4) $ do
                     lift $ return ()
                     C.yield 1
                     lift $ return ()
@@ -754,7 +775,8 @@ main = hspec $ do
             runConduit (src .| CL.consume) `shouldBe` Right [1, 2, 4 :: Int]
         describe "WriterT" $
             it "pass" $
-                let writer = W.pass $ do
+                let writer :: ConduitT () Void (W.Writer [Int]) ()
+                    writer = W.pass $ do
                       W.tell [1 :: Int]
                       pure ((), (2:))
                 in execWriter (runConduit writer) `shouldBe` [2, 1]

@@ -1,8 +1,4 @@
-{-# LANGUAGE DataKinds #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE ForeignFunctionInterface #-}
-{-# LANGUAGE KindSignatures #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UndecidableInstances #-}
@@ -21,6 +17,11 @@ module Crypto.Hash.Skein256 (
     Skein256_224 (..),
     Skein256_256 (..),
 ) where
+
+import Prelude (fromInteger)
+
+import Text.Show (Show)
+import System.IO (IO)
 
 import Crypto.Hash.Types
 import Crypto.Internal.Nat

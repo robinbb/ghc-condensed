@@ -2,6 +2,8 @@
 
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Control.Monad
 import qualified Data.ByteString.Base16 as B16
 import qualified Data.ByteString.Char8  as B

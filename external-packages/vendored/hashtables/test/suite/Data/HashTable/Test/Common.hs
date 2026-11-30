@@ -1,7 +1,6 @@
 {-# LANGUAGE BangPatterns             #-}
 {-# LANGUAGE CPP                      #-}
 {-# LANGUAGE ForeignFunctionInterface #-}
-{-# LANGUAGE RankNTypes               #-}
 
 module Data.HashTable.Test.Common
   ( FixedTableType

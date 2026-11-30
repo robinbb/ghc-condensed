@@ -8,6 +8,18 @@ module Data.HashTable.Internal.CheapPseudoRandomBitStream
   , getNBits
   ) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Data.Word (Word)
+import Prelude (Num((+), (-)), fromIntegral, ($!))
+
 import           Control.Applicative
 import           Control.Monad.ST
 import           Data.Bits                     ((.&.))

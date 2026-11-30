@@ -10,6 +10,16 @@
 
 module Assistant.Install where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=)))
+import Data.String (String)
+
 import Assistant.Common
 import Assistant.Install.AutoStart
 import Config.Files

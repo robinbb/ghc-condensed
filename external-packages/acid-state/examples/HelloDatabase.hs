@@ -3,6 +3,19 @@
 
 module HelloDatabase (main) where
 
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (null, take, unwords, (++))
+import Data.Function (($))
+import Control.Monad (Monad(return), mapM_)
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO, putStrLn)
+
 import           Data.Acid
 
 import           Control.Monad.Reader (ask)

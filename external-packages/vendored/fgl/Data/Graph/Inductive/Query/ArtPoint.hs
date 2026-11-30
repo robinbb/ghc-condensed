@@ -2,6 +2,21 @@ module Data.Graph.Inductive.Query.ArtPoint(
     ap
 ) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
+import Data.List (concatMap, elem, filter, head, length, map, minimum, null,
+                  tail)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False), not, otherwise)
+import Data.Eq (Eq)
+import Data.Ord (Ord(min, (>), (>=)))
+import Data.Int (Int)
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Num((+)))
+
 import Data.Graph.Inductive.Graph
 
 

@@ -11,6 +11,13 @@ module Typst.Symbols (
 )
 where
 
+import Data.String (fromString)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Text.Read (Read)
+import Text.Show (Show)
+
 import Data.Text (Text)
 
 

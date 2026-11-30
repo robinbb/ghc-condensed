@@ -1,6 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings #-} -- the module name is a lie!!!
 {-# LANGUAGE QuasiQuotes #-}
 {-# LANGUAGE TemplateHaskell #-}
@@ -13,6 +10,10 @@ module YesodCoreTest.NoOverloadedStrings
     , Widget
     , resourcesY
     ) where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Test.Hspec
 import YesodCoreTest.NoOverloadedStringsSub

@@ -34,6 +34,20 @@ module Network.HTTP.Stream
 
        ) where
 
+import Prelude (fromInteger)
+
+import Data.List (map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (IO)
+
 -----------------------------------------------------------------
 ------------------ Imports --------------------------------------
 -----------------------------------------------------------------

@@ -13,6 +13,9 @@ module Data.Streaming.FileRead
     , readChunk
     ) where
 
+import Data.Functor (Functor(fmap))
+import System.IO (FilePath, IO)
+
 #if WINDOWS
 
 import System.Win32File

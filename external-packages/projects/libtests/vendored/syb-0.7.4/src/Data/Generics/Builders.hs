@@ -1,5 +1,5 @@
-{-# LANGUAGE ScopedTypeVariables  #-}
-{-# LANGUAGE FlexibleContexts     #-}
+
+
 
 -----------------------------------------------------------------------------
 -- |
@@ -16,6 +16,8 @@
 -----------------------------------------------------------------------------
 
 module Data.Generics.Builders (empty, constrs) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Data
 import Data.Generics.Aliases (extB)

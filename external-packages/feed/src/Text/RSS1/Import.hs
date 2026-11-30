@@ -14,6 +14,9 @@ module Text.RSS1.Import
   ( elementToFeed
   ) where
 
+
+import Data.String (fromString)
+
 import Prelude.Compat
 
 import Data.XML.Compat

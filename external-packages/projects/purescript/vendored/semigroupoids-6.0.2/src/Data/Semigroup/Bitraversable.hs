@@ -15,6 +15,9 @@ module Data.Semigroup.Bitraversable
   , bifoldMap1Default
   ) where
 
+import Data.Function ((.))
+import Data.Semigroup (Semigroup)
+
 import Control.Applicative
 #if !(MIN_VERSION_base(4,11,0))
 import Data.Semigroup

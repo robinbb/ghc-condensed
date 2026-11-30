@@ -30,6 +30,24 @@ module Types.NumCopies (
 	SafeDropAnalysis(..),
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (filter, length, map, minimum, zip)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (const, id, ($), (.))
+import Control.Monad (Monad(return), mapM)
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, (>), (>=)))
+import Data.Int (Int)
+import Text.Read (Read)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Num((*)))
+
 import Types.UUID
 import Types.Key
 import Utility.Exception (bracketIO)

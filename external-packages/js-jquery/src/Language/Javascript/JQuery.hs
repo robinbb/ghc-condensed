@@ -27,6 +27,13 @@ module Language.Javascript.JQuery(
     version, file, url
     ) where
 
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+
 import qualified Paths_js_jquery as Paths
 import Data.List
 import Data.Version

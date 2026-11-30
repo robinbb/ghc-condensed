@@ -1,7 +1,6 @@
 -- This template expects CPP definitions for:
 --     PLATFORM_NAME = Posix | Windows
 
-{-# LANGUAGE RankNTypes #-}
 
 -- | Test functions that are common to Posix and Windows
 module Common.PLATFORM_NAME
@@ -10,6 +9,8 @@ module Common.PLATFORM_NAME
   ,parseSucceeds
   ,parserTest
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Applicative ((<|>))
 import Control.Monad (forM_, void)

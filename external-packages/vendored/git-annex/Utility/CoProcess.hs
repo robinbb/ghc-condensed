@@ -18,6 +18,18 @@ module Utility.CoProcess (
 	receive,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (otherwise)
+import Data.Function (const, ($))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (FilePath)
+import Prelude (Num((-)))
+
 import Common
 
 import Control.Concurrent.MVar

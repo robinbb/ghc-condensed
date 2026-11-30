@@ -1,5 +1,5 @@
-{-# LANGUAGE ScopedTypeVariables  #-}
-{-# LANGUAGE FlexibleContexts     #-}
+
+
 
 -----------------------------------------------------------------------------
 -- |
@@ -16,6 +16,12 @@
 -----------------------------------------------------------------------------
 
 module Data.Generics.Builders (empty, constrs) where
+
+import Prelude (fromInteger, fromRational)
+
+import Data.List (map)
+import Data.Int (Int)
+import Prelude (Double, Float, Integer, undefined)
 
 import Data.Data
 import Data.Generics.Aliases (extB)

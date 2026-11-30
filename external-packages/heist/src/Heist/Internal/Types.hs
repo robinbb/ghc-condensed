@@ -1,10 +1,6 @@
 {-# LANGUAGE BangPatterns               #-}
 {-# LANGUAGE CPP                        #-}
-{-# LANGUAGE DeriveDataTypeable         #-}
-{-# LANGUAGE FlexibleInstances          #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE MultiParamTypeClasses      #-}
-{-# LANGUAGE ScopedTypeVariables        #-}
 {-# LANGUAGE UndecidableInstances       #-}
 
 {-|
@@ -19,6 +15,10 @@ module Heist.Internal.Types
   ( module Heist.Internal.Types.HeistState
   , module Heist.Internal.Types
   ) where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 ------------------------------------------------------------------------------
 import           Data.HashMap.Strict (HashMap)

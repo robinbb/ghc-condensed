@@ -9,6 +9,14 @@ module Data.Text.Zipper.Generic.Words
   )
 where
 
+import Prelude (fromInteger)
+
+import Data.List (length, null, (!!))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Eq (Eq((==)))
+import Prelude (Num((-)))
+
 import Data.Char
 
 import Data.Text.Zipper

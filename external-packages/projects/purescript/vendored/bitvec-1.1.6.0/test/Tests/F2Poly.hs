@@ -5,6 +5,8 @@ module Tests.F2Poly
   ( f2polyTests
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Exception
 import Data.Bit
 import Data.Bits

@@ -32,6 +32,8 @@ module Data.ByteString.Lazy.Search.KMP (-- * Overview
                                         , strictify
                                         ) where
 
+import Data.Function ((.))
+
 import Data.ByteString.Search.Internal.KnuthMorrisPratt (matchSL, indicesL)
 import qualified Data.ByteString as S
 import qualified Data.ByteString.Lazy as L

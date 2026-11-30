@@ -16,6 +16,18 @@
 
 module Logs.Transitions where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show(show))
+import Prelude (fromIntegral)
+
 import Annex.Common
 import Annex.VectorClock
 import Logs.Line

@@ -1,5 +1,11 @@
 module UnitTests.Weeder.ConfigSpec (tests) where
 
+import Data.Either (Either(Right))
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+
 import Weeder.Config
 import qualified TOML
 import qualified Data.Text as T

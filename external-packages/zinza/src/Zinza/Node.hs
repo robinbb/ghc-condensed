@@ -7,6 +7,16 @@ module Zinza.Node (
     (>>==),
     ) where
 
+import Data.List (map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Functor (Functor, (<$>))
+import Control.Monad (Monad((>>=)))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Foldable (Foldable)
+import Data.Traversable (Traversable(traverse))
+import Data.String (String)
+import Text.Show (Show)
+
 import Zinza.Expr
 import Zinza.Pos
 import Zinza.Var

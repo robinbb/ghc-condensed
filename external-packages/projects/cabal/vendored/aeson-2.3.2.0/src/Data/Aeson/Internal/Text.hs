@@ -4,6 +4,11 @@ module Data.Aeson.Internal.Text (
     unsafeDecodeASCII,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+
 import           Data.ByteString                (ByteString)
 import qualified Data.Text                      as T
 

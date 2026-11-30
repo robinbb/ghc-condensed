@@ -6,6 +6,11 @@ module Numeric.Extra(
     intToDouble, intToFloat, floatToDouble, doubleToFloat
     ) where
 
+import Data.Maybe (Maybe(Just))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Double, Float, RealFloat, fromIntegral, realToFrac)
+
 import Numeric
 
 

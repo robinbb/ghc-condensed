@@ -21,6 +21,9 @@
 -- Generic basic utility functions
 module ShellCheck.Prelude where
 
+import Data.List (drop, last, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+
 import Data.Semigroup
 
 

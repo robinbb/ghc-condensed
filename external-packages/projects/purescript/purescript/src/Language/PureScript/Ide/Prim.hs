@@ -1,5 +1,6 @@
 module Language.PureScript.Ide.Prim (idePrimDeclarations) where
 
+
 import Protolude
 
 import Data.Text qualified as T

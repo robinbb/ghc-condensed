@@ -5,7 +5,6 @@
  - License: BSD-2-clause
  -}
 
-{-# LANGUAGE FlexibleInstances #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 
 module Utility.SimpleProtocol (
@@ -28,6 +27,16 @@ module Utility.SimpleProtocol (
 	dupIoHandles,
 	getProtocolLine,
 ) where
+
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (id, ($))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integer, Num((-)))
 
 import Data.Char
 import GHC.IO.Handle

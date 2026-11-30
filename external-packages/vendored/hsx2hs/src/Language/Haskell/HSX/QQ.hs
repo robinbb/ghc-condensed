@@ -40,6 +40,8 @@ module Language.Haskell.HSX.QQ
     where
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Language.Haskell.Exts.Syntax           as Hs
 import           Language.Haskell.Exts                  hiding (Exp, parse, parseExp)
 import           Language.Haskell.HSX.Transform         (transformExp)

@@ -1,6 +1,4 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DerivingStrategies #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE OverloadedLabels #-}
@@ -10,6 +8,17 @@
 {-# LANGUAGE UndecidableInstances #-}
 
 module Database.Persist.TH.MaybeFieldDefsSpec where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import GHC.OverloadedLabels (fromLabel)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe)
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Data.String (String)
 
 import TemplateTestImports
 

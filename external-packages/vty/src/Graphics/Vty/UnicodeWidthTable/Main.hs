@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE CPP #-}
 -- | This module provides a command-line tool implementation for
 -- building Vty character width tables and updating the user's local Vty
@@ -17,6 +16,26 @@ module Graphics.Vty.UnicodeWidthTable.Main
   ( defaultMain
   )
 where
+
+import Control.Monad (fail, (>>=), (>>))
+
+import Data.List (elem, foldr, null)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), not, (||))
+import Data.Char (Char)
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return), mapM_)
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq)
+import Data.Enum (Enum(fromEnum, toEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (FilePath, IO, putStrLn)
+import Prelude (error)
 
 import qualified Control.Exception as E
 import Control.Monad (when)

@@ -1,8 +1,9 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE RecordWildCards #-}
 
 module Network.HTTP2.Client.Run where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Concurrent
 import Control.Concurrent.Async

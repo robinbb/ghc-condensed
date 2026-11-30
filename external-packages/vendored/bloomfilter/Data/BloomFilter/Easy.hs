@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 
 -- |
 -- Module: Data.BloomFilter.Easy
@@ -27,6 +26,18 @@ module Data.BloomFilter.Easy
     , safeSuggestSizing
     , suggestSizing
     ) where
+
+import Prelude (fromInteger, negate)
+
+import Data.List (length, minimum, (++))
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False), otherwise, (||))
+import Data.Function (id, (.))
+import Data.Ord (Ord((<=), (>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Double, Floating(log, (**)), Fractional((/)), Num((*), (-)),
+                RealFrac(ceiling, truncate), error, fromIntegral)
 
 import Data.BloomFilter (Bloom)
 import Data.BloomFilter.Hash (Hashable, cheapHashes)

@@ -1,10 +1,7 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE QuasiQuotes #-}
 {-# LANGUAGE RecordWildCards #-}
@@ -15,6 +12,21 @@
 {-# LANGUAGE UndecidableInstances #-}
 
 module Database.Persist.TH.JsonEncodingSpec where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either(Left, Right))
+import Data.Function (id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO)
 
 import TemplateTestImports
 

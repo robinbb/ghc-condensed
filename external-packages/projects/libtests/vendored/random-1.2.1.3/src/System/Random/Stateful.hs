@@ -1,9 +1,6 @@
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE FunctionalDependencies #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UndecidableInstances #-}
@@ -103,6 +100,17 @@ module System.Random.Stateful
   -- * References
   -- $references
   ) where
+
+import Control.Monad ((>>=))
+
+import Data.Tuple (fst)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap, (<$)), (<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Text.Show (Show)
 
 import Control.DeepSeq
 import Control.Monad (replicateM)

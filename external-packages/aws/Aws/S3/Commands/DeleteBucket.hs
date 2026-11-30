@@ -1,6 +1,11 @@
 module Aws.S3.Commands.DeleteBucket
 where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Text.Show (Show)
+
 import           Aws.Core
 import           Aws.S3.Core
 import           Data.ByteString.Char8      ({- IsString -})

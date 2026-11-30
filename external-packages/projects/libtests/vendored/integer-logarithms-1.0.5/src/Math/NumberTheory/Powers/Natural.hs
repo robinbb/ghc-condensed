@@ -16,6 +16,10 @@ module Math.NumberTheory.Powers.Natural
     , naturalWordPower
     ) where
 
+import Data.Int (Int)
+import Data.Word (Word)
+import Prelude ((^))
+
 import Numeric.Natural (Natural)
 
 -- | Power of an 'Natural' by the left-to-right repeated squaring algorithm.

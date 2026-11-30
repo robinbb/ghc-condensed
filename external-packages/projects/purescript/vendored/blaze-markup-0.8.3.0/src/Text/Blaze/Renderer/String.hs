@@ -8,6 +8,12 @@ module Text.Blaze.Renderer.String
     , renderHtml
     ) where
 
+import Data.String (fromString)
+
+import Data.List ((++))
+import Data.Function (flip, id, ($), (.))
+import Data.String (String)
+
 import Data.List (isInfixOf)
 
 import qualified Data.ByteString.Char8 as SBC

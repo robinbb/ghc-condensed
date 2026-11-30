@@ -15,6 +15,9 @@ module Servant.Server.StaticFiles
     serveDirectory
   ) where
 
+import Data.Function (flip, (.))
+import System.IO (FilePath)
+
 import           Data.ByteString
                  (ByteString)
 import           Network.Wai.Application.Static

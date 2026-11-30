@@ -7,6 +7,14 @@
 
 module Command.Copy where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True), otherwise, (||))
+import Data.Function (const, id, ($), (.))
+import Data.Ord (Ord((<)))
+
 import Command
 import qualified Annex
 import qualified Command.Move

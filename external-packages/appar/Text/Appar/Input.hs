@@ -1,6 +1,7 @@
-{-# LANGUAGE TypeSynonymInstances, FlexibleInstances #-}
 
 module Text.Appar.Input where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import qualified Data.ByteString.Char8 as S
 import qualified Data.ByteString.Lazy.Char8 as L

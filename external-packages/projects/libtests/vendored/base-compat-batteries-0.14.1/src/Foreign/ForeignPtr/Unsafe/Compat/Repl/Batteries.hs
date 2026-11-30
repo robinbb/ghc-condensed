@@ -5,4 +5,5 @@
 module Foreign.ForeignPtr.Unsafe.Compat.Repl.Batteries (
   module Foreign.ForeignPtr.Unsafe.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" Foreign.ForeignPtr.Unsafe.Compat

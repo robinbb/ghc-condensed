@@ -32,6 +32,23 @@ module Network.CGI.Protocol (
   maybeRead, replace
  ) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List (break, drop, lookup, map, notElem, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst)
+import Data.Bool (Bool(True), (&&), (||))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Data.String (String)
+import Text.Read (Read, reads)
+import Text.Show (Show)
+import Prelude (Num((*), (+)))
+
 import Control.Monad.Trans (MonadIO(..))
 import Data.Char (chr, isHexDigit, digitToInt)
 import Data.List (intercalate)

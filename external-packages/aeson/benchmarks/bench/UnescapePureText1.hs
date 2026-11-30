@@ -12,6 +12,8 @@ module UnescapePureText1
       unescapeText
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Exception (evaluate, throw, try)
 import Control.Monad (when)
 import Data.ByteString as B

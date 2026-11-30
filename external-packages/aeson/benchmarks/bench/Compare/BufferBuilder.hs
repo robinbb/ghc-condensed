@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE RecordWildCards #-}
 
@@ -6,6 +5,12 @@
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 
 module Compare.BufferBuilder () where
+
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
 
 import Prelude.Compat hiding ((<>))
 

@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE ForeignFunctionInterface #-}
 -- | Miscellaneous information about the system environment.
 module System.Environment.Compat (

@@ -2,11 +2,8 @@
 {-# LANGUAGE CPP                   #-}
 {-# LANGUAGE DefaultSignatures     #-}
 {-# LANGUAGE DeriveGeneric         #-}
-{-# LANGUAGE FlexibleInstances     #-}
 {-# LANGUAGE GADTs                 #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings     #-}
-{-# LANGUAGE ScopedTypeVariables   #-}
 {-# LANGUAGE TypeOperators         #-}
 
 {-# OPTIONS_HADDOCK not-home #-}
@@ -85,6 +82,9 @@ module Prettyprinter.Internal (
 
 
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import           Control.Applicative
 import           Data.Int
 import           Data.List.NonEmpty  (NonEmpty (..))
@@ -107,6 +107,20 @@ import Numeric.Natural
 import Data.Foldable    (Foldable (..))
 import Data.Traversable (Traversable (..))
 import Prelude          hiding (null, foldr, foldr1)
+#else
+import Data.List (foldr, foldr1, map, null, repeat, replicate, zipWith)
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Char (Char)
+import Data.Function (const, id, (.))
+import Data.Functor (Functor(fmap))
+import Data.Foldable (Foldable(foldMap))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, min, (<), (<=), (>)))
+import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Text.Show (Show(show, showsPrec), ShowS, showChar, showString)
+import Prelude (Double, Float, Integer, Num((*), (+), (-)), RealFrac(floor),
+                error, fromIntegral, type (~))
 #endif
 
 import Data.Functor.Identity

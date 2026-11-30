@@ -7,6 +7,14 @@
 
 module Command.VFilter where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($), (.))
+import Data.Ord (Ord((>)))
+import Data.String (String)
+
 import Command
 import qualified Annex
 import Annex.View

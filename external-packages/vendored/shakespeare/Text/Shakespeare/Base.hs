@@ -1,5 +1,4 @@
 {-# LANGUAGE TemplateHaskell #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveLift #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE CPP #-}
@@ -26,6 +25,26 @@ module Text.Shakespeare.Base
     , readFileQ
     , readFileRecompileQ
     ) where
+
+import Prelude (fromInteger)
+
+import Data.List (elem, foldl, foldl1, length, lookup, map, null, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), otherwise, (||))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Data.String (String)
+import Data.Ratio (Rational)
+import Text.Read (Read, reads)
+import Text.Show (Show)
+import System.IO (FilePath, IO)
+import Prelude (Double, Integer, Real(toRational), error)
 
 import Language.Haskell.TH.Syntax hiding (makeRelativeToProject)
 import Language.Haskell.TH (appE)
@@ -75,7 +94,7 @@ derefTuple = try $ do
   _ <- char ')'
   return $ DerefTuple x
 
-parseDeref :: UserParser a Deref
+parseDeref :: forall a. UserParser a Deref
 parseDeref = do
     skipMany (oneOf " \t")
     derefList <|> derefTuple <|> derefOther
@@ -83,6 +102,7 @@ parseDeref = do
     derefOther = do
         x <- derefSingle
         derefInfix x <|> derefPrefix x
+    delim :: UserParser a ()
     delim = (many1 (char ' ') >> return())
             <|> lookAhead (oneOf "(\"" >> return ())
     derefOp = try $ do
@@ -114,6 +134,7 @@ parseDeref = do
         x <- derefTuple <|> derefList <|> derefOp <|> derefParens <|> numeric <|> strLit <|> ident
         fields <- many recordDot
         pure $ foldl DerefGetField x fields
+    recordDot :: UserParser a String
     recordDot = do
         _ <- char '.'
         x <- lower <|> char '_'
@@ -131,6 +152,7 @@ parseDeref = do
         derefSingle' = do
             x <- try $ delim >> derefSingle
             deref' $ lhs . (:) x
+    numeric :: UserParser a Deref
     numeric = do
         n <- (char '-' >> return "-") <|> return ""
         x <- many1 digit
@@ -139,12 +161,15 @@ parseDeref = do
             Nothing -> DerefIntegral $ read' "Integral" $ n ++ x
             Just z -> DerefRational $ toRational
                        (read' "Rational" $ n ++ x ++ '.' : z :: Double)
+    strLit :: UserParser a Deref
     strLit = do
         _ <- char '"'
         chars <- many quotedChar
         _ <- char '"'
         return $ DerefString chars
+    quotedChar :: UserParser a Char
     quotedChar = (char '\\' >> escapedChar) <|> noneOf "\""
+    escapedChar :: UserParser a Char
     escapedChar =
         let cecs = [('n', '\n'),  ('r', '\r'), ('b', '\b'), ('t', '\t')
                    ,('\\', '\\'), ('"', '"'),  ('\'', '\'')]

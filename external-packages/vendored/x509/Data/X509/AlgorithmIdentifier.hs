@@ -11,6 +11,17 @@ module Data.X509.AlgorithmIdentifier
     , SignatureALG(..)
     ) where
 
+import Prelude (fromInteger)
+
+import Data.List (lookup, (++))
+import Data.Maybe (maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Function (id, ($), (.))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+import Prelude (Integer, error)
+
 import Data.ASN1.Types
 import Data.List (find)
 

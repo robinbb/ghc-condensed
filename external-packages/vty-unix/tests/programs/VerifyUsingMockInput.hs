@@ -1,9 +1,8 @@
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 -- Generate some input bytes and delays between blocks of input bytes.
 -- Verify the events produced are as expected.
 module Main where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Verify.Graphics.Vty.Output
 

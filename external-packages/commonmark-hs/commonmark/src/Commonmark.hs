@@ -3,7 +3,6 @@
 The basic task of this library is to parse text as commonmark.
 Usage example:
 
-> {-# LANGUAGE ScopedTypeVariables #-}
 > import Commonmark
 > import Data.Text.IO as TIO
 > import Data.Text.Lazy.IO as TLIO

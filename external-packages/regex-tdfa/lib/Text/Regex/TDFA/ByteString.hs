@@ -17,6 +17,19 @@ module Text.Regex.TDFA.ByteString(
  ,regexec
  ) where
 
+import Prelude (fromInteger)
+
+import Data.List (length, map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False))
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Num((+)))
+
 import Data.Array((!),elems)
 import qualified Data.ByteString.Char8 as B(ByteString,take,drop,unpack)
 

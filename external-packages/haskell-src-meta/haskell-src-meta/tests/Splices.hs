@@ -8,11 +8,23 @@
 {-# LANGUAGE TypeApplications      #-}
 
 #if MIN_VERSION_template_haskell(2,14,0)
-{-# LANGUAGE ExplicitForAll        #-}
 {-# LANGUAGE QuantifiedConstraints #-}
 #endif
 
 -- | Tests stuff mostly by just compiling correctly
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger, negate)
+import Data.List (unlines)
+import Data.Either (either)
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (error, (^))
 import qualified Language.Haskell.Exts.Extension as Extension
 import qualified Language.Haskell.Exts.Parser    as Parser
 import qualified Language.Haskell.Meta           as Meta

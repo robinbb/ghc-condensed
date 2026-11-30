@@ -1,10 +1,20 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE ExistentialQuantification #-}
 {-# LANGUAGE OverloadedStrings #-}
 
 module HashSpec (
     spec,
 ) where
+
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (foldl, map, zip3, zipWith, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($), (.))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Num((+)), error)
 
 import Crypto.Hash
 

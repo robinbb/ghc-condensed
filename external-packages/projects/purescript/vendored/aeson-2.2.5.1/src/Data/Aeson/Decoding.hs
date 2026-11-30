@@ -1,5 +1,3 @@
-{-# LANGUAGE RankNTypes          #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 -- | Convertion to and from @aeson@ 'A.Value'.
 -- 
 module Data.Aeson.Decoding (
@@ -15,6 +13,13 @@ module Data.Aeson.Decoding (
     toEitherValue,
     unescapeText,
 ) where
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Control.Applicative (Applicative(pure))
+import Data.String (String)
 
 import           Control.Monad.Catch                 (MonadThrow (..))
 import           Data.Aeson.Types.Internal           (AesonException (..), formatError)

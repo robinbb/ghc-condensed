@@ -1,5 +1,4 @@
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE ForeignFunctionInterface #-}
 {-# LANGUAGE RecordWildCards #-}
 
@@ -18,6 +17,8 @@ module RingOfQueues (
     dequeue,
     delete,
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Monad (replicateM)
 import Data.Array (Array, listArray, (!))

@@ -7,6 +7,10 @@
 -- in subsequent releases.
 module Optics.Internal.Indexed where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind (Type)
 import GHC.TypeLits
 

@@ -1,5 +1,6 @@
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 count file = readFile file >>= print . length . lexList
 
 lexList x = case lex x of

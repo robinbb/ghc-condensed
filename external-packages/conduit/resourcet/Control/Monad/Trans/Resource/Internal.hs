@@ -1,12 +1,7 @@
 {-# OPTIONS_HADDOCK not-home #-}
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# LANGUAGE RankNTypes #-}
 
 module Control.Monad.Trans.Resource.Internal(
     InvalidAccess(..)
@@ -23,6 +18,25 @@ module Control.Monad.Trans.Resource.Internal(
   , ResourceCleanupException (..)
   , stateCleanupChecked
 ) where
+
+import Prelude (fromInteger)
+
+import Data.List (concat)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either, either)
+import Data.Function (const, flip, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>), (>>=)), MonadFail, mapM_)
+import Control.Applicative (Applicative(liftA2, pure, (*>), (<*), (<*>)))
+import Data.Eq (Eq((==)))
+import Data.Bounded (Bounded(minBound))
+import Data.Int (Int)
+import Data.Word (Word)
+import Data.String (String)
+import Data.Monoid (Monoid)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Num((+), (-)))
 
 import Control.Exception (throw,Exception,SomeException)
 import Control.Applicative (Applicative (..), Alternative(..))

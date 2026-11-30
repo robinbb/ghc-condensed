@@ -8,6 +8,10 @@ module CMS.Instances
     , arbitraryEnvDev
     ) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Data.ASN1.Types
 import qualified Data.ByteArray as B
 import           Data.ByteString (ByteString)

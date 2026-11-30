@@ -1,7 +1,5 @@
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingVia #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TypeFamilies #-}
@@ -11,6 +9,8 @@
 {-# OPTIONS_GHC -fplugin=Test.Tasty.Inspection.Plugin #-}
 -- | Most basic inspection tests
 module Inspect.DerivingVia where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Test.Tasty
 import Test.Tasty.Inspection

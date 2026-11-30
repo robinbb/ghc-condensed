@@ -4,6 +4,8 @@
 -- Instead, modify xml/rmarkdown.xml and 'make bootstrap'.
 module Skylighting.Syntax.Rmarkdown (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

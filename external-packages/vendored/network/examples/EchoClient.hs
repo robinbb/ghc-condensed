@@ -3,6 +3,10 @@
 -- Echo client program
 module Main (main) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Control.Exception as E
 import qualified Data.ByteString.Char8 as C
 import qualified Data.List.NonEmpty as NE

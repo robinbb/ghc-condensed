@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 #if HAVE_QUANTIFIED_CONSTRAINTS
 {-# LANGUAGE QuantifiedConstraints #-}
@@ -13,6 +12,13 @@ module Test.QuickCheck.Classes.Monad
     monadLaws
 #endif
   ) where
+
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq)
+import Text.Show (Show)
+import Prelude (Integer)
 
 import Control.Applicative
 import Test.QuickCheck hiding ((.&.))

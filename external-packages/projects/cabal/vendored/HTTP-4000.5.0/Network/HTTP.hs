@@ -70,6 +70,19 @@ module Network.HTTP
        , getResponseCode -- :: Result (Request ty) -> IO ResponseCode
        ) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(True))
+import Control.Monad (Monad(return), MonadFail(fail))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (error)
+
 -----------------------------------------------------------------
 ------------------ Imports --------------------------------------
 -----------------------------------------------------------------

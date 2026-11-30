@@ -17,4 +17,3 @@ module Data.Text.Short.Unsafe
     ) where
 
 import Data.Text.Short.Internal
-import Prelude ()

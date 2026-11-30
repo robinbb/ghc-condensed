@@ -1,13 +1,7 @@
 {-# LANGUAGE ConstraintKinds #-}
-{-# LANGUAGE DataKinds #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE KindSignatures #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE MultiWayIf #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE RecordWildCards #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 -- |
 -- Module      :  Text.URI.Render
@@ -28,6 +22,23 @@ module Text.URI.Render
     renderStr',
   )
 where
+
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False, True), otherwise, (&&), (||))
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>=)))
+import Data.Word (Word)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Text.Show (ShowS)
+import Prelude (Integral(quotRem), fromIntegral)
 
 import Data.ByteString (ByteString)
 import qualified Data.ByteString as B

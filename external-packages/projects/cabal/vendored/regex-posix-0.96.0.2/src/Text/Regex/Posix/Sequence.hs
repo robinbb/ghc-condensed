@@ -47,6 +47,10 @@ module Text.Regex.Posix.Sequence(
   execNotEOL     -- not at end of line
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger)
+
 import Prelude
   ( Char
   , Int, (-), fromEnum, fromIntegral, pred

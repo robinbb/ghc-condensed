@@ -1,6 +1,8 @@
 -- Description of choice of approximation boundaries in sinc function
 module Sinc where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Numeric.MathFunctions.Constants (m_epsilon)
 
 

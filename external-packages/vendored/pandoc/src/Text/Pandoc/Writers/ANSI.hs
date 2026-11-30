@@ -12,6 +12,26 @@
 Conversion of 'Pandoc' documents to Ansi terminal output.
 -}
 module Text.Pandoc.Writers.ANSI ( writeANSI ) where
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (filter, foldr, length, lookup, map, notElem, null,
+                  reverse, splitAt, sum, take, zipWith)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>=)), mapM)
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, (>), (>=)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Prelude (Fractional((/)), Integral(div), Num((*), (+), (-)),
+                Real(toRational), RealFrac(floor), fromIntegral)
 import Control.Monad.State.Strict ( StateT, gets, modify, evalStateT )
 import Control.Monad (foldM)
 import Data.List (intersperse)
@@ -113,6 +133,7 @@ titleBlock width meta =
     subtitle = fromMaybe D.empty $ getField "subtitle" meta
     author =  D.vcat $ fromMaybe [] $ getField "author" meta
     date = D.italic (fromMaybe D.empty $ getField "date" meta)
+    most :: D.Doc Text
     most = (title $$ subtitle) $+$ author $+$ date
 
 hangMarks :: Int -> [D.Doc Text] -> [D.Doc Text] -> D.Doc Text
@@ -247,7 +268,8 @@ blockToANSI opts (Table _ (Caption _ caption) colSpecs (TableHead _ thead) tbody
         then (RowSpan rspan - 1, cspan)
         else spans
     makeCell r colPos ws aln cspan inner = do
-      let (ws', render) = next ws aln cspan
+      let render :: D.Doc Text -> D.Doc Text
+          (ws', render) = next ws aln cspan
       innerDoc <- blockListToANSI opts inner
       return ((render innerDoc):r, colPos + cspan, ws')
     tcell AlignLeft    = D.lblock

@@ -11,6 +11,8 @@
  -}
 module Data.Graph.Inductive.Proxy where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.Graph.Inductive.PatriciaTree as P
 import qualified Data.Graph.Inductive.Tree         as T
 

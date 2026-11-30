@@ -5,6 +5,8 @@ module Data.Aeson.Internal.Prelude (
     module X,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Applicative as X (Alternative (..), Const(..), liftA2)
 import Control.Monad as X (void, when, unless, liftM2)
 import Control.Monad.Fix as X (MonadFix (..))

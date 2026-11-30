@@ -1,11 +1,8 @@
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE FlexibleContexts  #-}
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE DefaultSignatures
            , TypeOperators
            , BangPatterns
-           , KindSignatures
-           , ScopedTypeVariables #-}
+ #-}
 
 #ifndef MIN_VERSION_base
 #define MIN_VERSION_base(x,y,z) 1
@@ -44,6 +41,8 @@ module Data.Serialize (
     , GSerializeGet(..)
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.Kind (Type)
 import Data.Serialize.Put
 import Data.Serialize.Get
 import Data.Serialize.IEEE754
@@ -699,7 +698,7 @@ instance GSerializeGet a => GetSum (C1 c a) where
 class SumSize f where
     sumSize :: Tagged f Word64
 
-newtype Tagged (s :: * -> *) b = Tagged {unTagged :: b}
+newtype Tagged (s :: Type -> Type) b = Tagged {unTagged :: b}
 
 instance (SumSize a, SumSize b) => SumSize (a :+: b) where
     sumSize = Tagged $ unTagged (sumSize :: Tagged a Word64) +

@@ -27,6 +27,8 @@ module QC.IPv6.Internal where {-
     , fromIPv6Addr
     , toDoubleColon
     ) where -}
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 
 import Debug.Trace
 import Control.Monad (replicateM)

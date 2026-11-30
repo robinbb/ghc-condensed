@@ -1,7 +1,5 @@
 {-# LANGUAGE DerivingStrategies         #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE LambdaCase                 #-}
-{-# LANGUAGE RankNTypes                 #-}
 {- |
 Module      : Text.GridTable.Trace
 Copyright   : © 2022-2023 Posit Software, PBC
@@ -17,6 +15,8 @@ module Text.GridTable.Trace
   , initialTraceInfo
   , tableFromTraceInfo
   ) where
+
+import Data.String (fromString)
 
 import Prelude hiding (lines)
 import Control.Applicative ((<|>))

@@ -1,11 +1,28 @@
 {-# LANGUAGE BangPatterns, CPP, GeneralizedNewtypeDeriving, MagicHash,
-    Rank2Types, UnboxedTuples #-}
-{-# LANGUAGE DeriveGeneric, ScopedTypeVariables, PackageImports #-}
+    UnboxedTuples #-}
+{-# LANGUAGE DeriveGeneric, PackageImports #-}
 
 -- | QuickCheck tests for the 'Data.Hashable' module.  We test
 -- functions by comparing the C and Haskell implementations.
 
 module Properties (properties) where
+
+import Prelude (fromInteger)
+
+import Data.List (cycle, length, map)
+import Data.Maybe (Maybe)
+import Data.Either (Either)
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord)
+import Data.Enum (Enum(toEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Double, Floating(sqrt), Integral(mod), Num((+)), Real,
+                RealFrac(round), error, undefined)
 
 import Data.Hashable (Hashable, hash, hashByteArray, hashPtr,
          Hashed, hashed, unhashed, hashWithSalt)

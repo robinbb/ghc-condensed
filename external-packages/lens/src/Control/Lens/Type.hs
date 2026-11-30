@@ -1,16 +1,9 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE Rank2Types #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE Trustworthy #-}
 
 #if __GLASGOW_HASKELL__ >= 806
-{-# LANGUAGE PolyKinds #-}
 #else
-{-# LANGUAGE TypeInType #-}
 #endif
 -------------------------------------------------------------------------------
 -- |
@@ -61,8 +54,6 @@ module Control.Lens.Type
   , Optical, Optical'
   , Optic, Optic'
   ) where
-
-import Prelude ()
 
 import Control.Lens.Internal.Prelude
 import Control.Lens.Internal.Setter

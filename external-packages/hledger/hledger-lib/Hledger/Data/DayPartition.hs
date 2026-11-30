@@ -22,6 +22,23 @@ module Hledger.Data.DayPartition
 , tests_DayPartition
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromRational, negate)
+
+import Data.List (and, concatMap, map, zip, zipWith)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), (&&))
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (mapM, mapM_)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(min, (<), (>=)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show)
+import Prelude (Integer, Integral(toInteger), Num(fromInteger, (*), (-)))
+
 import Data.List.NonEmpty (NonEmpty(..))
 import qualified Data.List.NonEmpty as NE
 import Data.Map qualified as M

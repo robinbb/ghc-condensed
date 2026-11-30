@@ -6,6 +6,16 @@ module Network.Wai.Middleware.ForceSSLSpec (
     spec,
 ) where
 
+import Control.Monad ((>>=), (>>))
+import Data.String (fromString)
+
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (IO)
+
 import Control.Monad (forM_)
 import Data.ByteString (ByteString)
 #if __GLASGOW_HASKELL__ < 804

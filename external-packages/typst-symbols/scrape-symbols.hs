@@ -4,8 +4,11 @@ hs-source-dirs: .
 -}
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE LambdaCase #-}
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
 import Data.Maybe (fromMaybe)
 import Data.Char (chr)
 import Text.HTML.Scalpel

@@ -2,6 +2,12 @@
 module Text.Collate.CanonicalCombiningClass
   ( canonicalCombiningClass )
 where
+import Prelude (fromInteger)
+import Data.Bool (otherwise)
+import Data.Function ((.))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Prelude (($!))
 import Text.Collate.UnicodeData (genCanonicalCombiningClassMap)
 import qualified Data.IntMap as M
 import Data.Maybe (fromMaybe)

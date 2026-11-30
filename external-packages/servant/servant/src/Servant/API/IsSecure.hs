@@ -1,9 +1,13 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric      #-}
 module Servant.API.IsSecure
   ( -- $issecure
     IsSecure(..)
   ) where
+
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Text.Read (Read)
+import Text.Show (Show)
 
 import           Data.Typeable
                  (Typeable)

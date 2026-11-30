@@ -1,9 +1,6 @@
 {-# OPTIONS_HADDOCK hide #-}
 {-# LANGUAGE PackageImports #-}
 {-# LANGUAGE GADTs                     #-}
-{-# LANGUAGE NoMonomorphismRestriction #-}
-{-# LANGUAGE Rank2Types                #-}
-{-# LANGUAGE ScopedTypeVariables       #-}
 {-# LANGUAGE TypeFamilies              #-}
 {-# LANGUAGE TypeFamilyDependencies    #-}
 {-# LANGUAGE TypeOperators             #-}
@@ -22,6 +19,9 @@
 --
 -----------------------------------------------------------------------------
 module Data.Generics.Internal.VL.Lens where
+
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor, (<$>))
 
 import "generic-lens-core" Data.Generics.Internal.Profunctor.Lens (ALens (..), idLens)
 

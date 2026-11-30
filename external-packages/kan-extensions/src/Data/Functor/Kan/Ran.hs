@@ -1,5 +1,4 @@
-{-# LANGUAGE Rank2Types, GADTs #-}
-{-# LANGUAGE PolyKinds #-}
+{-# LANGUAGE GADTs #-}
 {-# LANGUAGE Trustworthy #-}
 -------------------------------------------------------------------------------------------
 -- |
@@ -23,6 +22,9 @@ module Data.Functor.Kan.Ran
   , repToRan, ranToRep
   , composedRepToRan, ranToComposedRep
   ) where
+
+import Data.Function (flip, id, ($), (.))
+import Data.Functor (Functor(fmap))
 
 import Data.Functor.Adjunction
 import Data.Functor.Composition

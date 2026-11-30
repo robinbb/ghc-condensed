@@ -21,6 +21,8 @@ module Data.Aeson.Text
     , encodeToTextBuilder
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Aeson.Internal.Prelude
 
 import Data.Aeson.Types (Value(..), ToJSON(..))

@@ -2,9 +2,6 @@
 {-# LANGUAGE AllowAmbiguousTypes #-}
 {-# LANGUAGE ConstraintKinds           #-}
 {-# LANGUAGE GADTs                     #-}
-{-# LANGUAGE NoMonomorphismRestriction #-}
-{-# LANGUAGE Rank2Types                #-}
-{-# LANGUAGE ScopedTypeVariables       #-}
 {-# LANGUAGE TypeFamilies              #-}
 {-# LANGUAGE TypeFamilyDependencies    #-}
 {-# LANGUAGE TypeOperators             #-}
@@ -24,6 +21,11 @@
 module Data.Generics.Internal.VL.Traversal where
 
 -- | Type alias for traversal
+
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Applicative (Applicative(pure, (<*>)))
+
 type Traversal' s a
   = forall f. Applicative f => (a -> f a) -> s -> f s
 

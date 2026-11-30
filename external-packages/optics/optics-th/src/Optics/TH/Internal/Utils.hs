@@ -1,5 +1,9 @@
 module Optics.TH.Internal.Utils where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad
 import Data.Maybe
 import Language.Haskell.TH
@@ -137,7 +141,6 @@ requireExtensions what extLists = do
 requireExtensionsForLabels :: Q ()
 requireExtensionsForLabels = requireExtensions "LabelOptic instances"
   [ [DataKinds]
-  , [FlexibleInstances]
   , [MultiParamTypeClasses]
   , [TypeFamilies, GADTs]
   , [UndecidableInstances]
@@ -145,8 +148,7 @@ requireExtensionsForLabels = requireExtensions "LabelOptic instances"
 
 requireExtensionsForFields :: Q ()
 requireExtensionsForFields = requireExtensions "field optics"
-  [ [FlexibleInstances]
-  , [FunctionalDependencies]
+  [ [FunctionalDependencies]
   ]
 
 ------------------------------------------------------------------------

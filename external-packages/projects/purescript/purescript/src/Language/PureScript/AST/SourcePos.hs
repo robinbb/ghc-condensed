@@ -4,6 +4,8 @@
 --
 module Language.PureScript.AST.SourcePos where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Codec.Serialise (Serialise)

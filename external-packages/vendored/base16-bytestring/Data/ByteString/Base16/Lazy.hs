@@ -24,6 +24,10 @@ module Data.ByteString.Base16.Lazy
 ) where
 
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.ByteString as BS
 import qualified Data.ByteString.Lazy as LBS
 import qualified Data.ByteString.Base16 as B16

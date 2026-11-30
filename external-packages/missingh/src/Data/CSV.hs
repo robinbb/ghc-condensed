@@ -21,6 +21,12 @@ Written by John Goerzen, jgoerzen\@complete.org
 -}
 
 module Data.CSV (csvFile, genCsvFile) where
+import Control.Monad ((>>=))
+import Data.List (concat, concatMap, map, unlines, (++))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.String (String)
 import safe Text.ParserCombinators.Parsec
     ( char,
       noneOf,

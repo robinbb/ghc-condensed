@@ -1,7 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE RankNTypes #-}
 -- |
 -- Module      : Data.Vector.Generic.New
 -- Copyright   : (c) Roman Leshchinskiy 2008-2010
@@ -26,6 +23,8 @@ module Data.Vector.Generic.New (
   -- * References
   -- $references
 ) where
+
+import Control.Monad ((>>), (>>=))
 
 import qualified Data.Vector.Generic.Mutable as MVector
 

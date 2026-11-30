@@ -1,5 +1,7 @@
 module Language.PureScript.CST.Monad where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Data.List (sortOn)

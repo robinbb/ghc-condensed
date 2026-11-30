@@ -3,6 +3,10 @@
 {-# LANGUAGE OverloadedStrings #-}
 module KAT_PubKey.ECDSA (ecdsaTests) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Crypto.Number.Serialize
 
 import qualified Crypto.PubKey.ECC.ECDSA as ECDSA

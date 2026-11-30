@@ -1,12 +1,11 @@
 {-# OPTIONS_GHC -Wno-orphans            #-}
 
-{-# LANGUAGE FlexibleInstances   #-}
-{-# LANGUAGE NumericUnderscores  #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Main
   ( main
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import qualified Control.Exception as E
 import           Control.Monad ( when )

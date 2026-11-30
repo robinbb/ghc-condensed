@@ -270,6 +270,12 @@ module Lua
   , pattern LUA_COPYRIGHT
   ) where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger, negate)
+
+import Control.Monad (Monad(return))
+import System.IO (IO)
+
 import Foreign.C (CInt)
 import Lua.Auxiliary
 import Lua.Call

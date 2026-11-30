@@ -150,6 +150,8 @@ module Web.Routes.Boomerang
     , boomerangToPathSegments
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Function          (on)
 import Data.List              (maximumBy)
 import Data.Text              (Text, pack, unpack)

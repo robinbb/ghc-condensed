@@ -1,8 +1,6 @@
 {-# LANGUAGE CPP                        #-}
-{-# LANGUAGE DeriveDataTypeable         #-}
 {-# LANGUAGE OverloadedStrings          #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE RankNTypes                 #-}
 {-# LANGUAGE TupleSections              #-}
 {-# LANGUAGE PatternSynonyms            #-}
 {-# LANGUAGE ViewPatterns               #-}
@@ -292,6 +290,8 @@ module Turtle.Prelude (
     , ProcFailed(..)
     , ShellFailed(..)
     ) where
+
+import Data.String (fromString)
 
 import Control.Applicative
 import Control.Concurrent (threadDelay)

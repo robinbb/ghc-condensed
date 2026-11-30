@@ -83,6 +83,8 @@ module Test.Hspec.Api.Formatters.V1 (
 , modifyConfig
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Hspec.Core.Formatters.V1
 import Test.Hspec.Core.Runner (Config(..))
 import Test.Hspec.Core.Format hiding (FailureReason(..))

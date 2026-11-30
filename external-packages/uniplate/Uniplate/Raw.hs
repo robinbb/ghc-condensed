@@ -1,6 +1,8 @@
 
 module Uniplate.Raw(benchmark) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Uniplate.Type
 
 

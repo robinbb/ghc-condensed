@@ -29,6 +29,8 @@ module RandomSkewHeap (
     delete,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.List (partition)
 import System.IO.Unsafe (unsafePerformIO)
 import System.Random.MWC (GenIO, createSystemRandom, uniformR)

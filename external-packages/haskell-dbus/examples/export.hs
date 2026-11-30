@@ -16,6 +16,12 @@
 
 module Main (main) where
 
+import Data.Eq ((==))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import System.IO (IO)
+
 import           Control.Concurrent (threadDelay)
 import           Control.Monad
 import           System.Exit

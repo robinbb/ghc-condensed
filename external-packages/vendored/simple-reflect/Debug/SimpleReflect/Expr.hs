@@ -21,6 +21,27 @@ module Debug.SimpleReflect.Expr
     , expr, reduce, reduction
     ) where
 
+import Control.Monad ((>>=))
+
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, max, min, (>)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Enum (Enum(enumFrom, enumFromThen, enumFromThenTo, enumFromTo,
+                    fromEnum, pred, succ, toEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup)
+import Text.Show (Show(show, showsPrec), ShowS, showParen, showString)
+import Prelude (Double, Floating(acos, acosh, asin, asinh, atan, atanh, cos,
+                  cosh, exp, log, pi, sin, sinh, sqrt, (**)),
+                Fractional(fromRational, recip, (/)), Integer,
+                Integral(div, divMod, mod, quot, quotRem, rem, toInteger),
+                Num(abs, fromInteger, negate, signum, (*), (+), (-)),
+                Real(toRational), error)
+
 import Data.List
 import Data.Monoid
 #if MIN_VERSION_base(4,9,0) && !(MIN_VERSION_base(4,11,0))

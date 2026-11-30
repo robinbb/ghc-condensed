@@ -12,6 +12,15 @@ module Development.Shake.Internal.Paths(
     readDataFileHTML
     ) where
 
+import Data.List (map, unlines, (++))
+import Data.Bool (Bool)
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=)))
+import Data.String (String)
+import System.IO (IO)
+
 import Control.Monad.Extra
 import Data.Version
 import System.FilePath

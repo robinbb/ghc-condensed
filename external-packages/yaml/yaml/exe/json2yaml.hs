@@ -1,6 +1,7 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE NamedFieldPuns #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified Data.Aeson           as J
 import qualified Data.ByteString      as S
 import qualified Data.ByteString.Lazy as L

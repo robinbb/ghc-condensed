@@ -14,6 +14,10 @@ module Algebra.Graph.Test.Labelled.AdjacencyMap (
     testLabelledAdjacencyMap
     ) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Monoid (Any, Sum (..))
 
 import Algebra.Graph.Label

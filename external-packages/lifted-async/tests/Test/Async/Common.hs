@@ -1,9 +1,10 @@
-{-# LANGUAGE FlexibleContexts #-}
 module Test.Async.Common
   ( value
   , TestException(..)
   , module X
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Exception.Lifted
 import Test.Tasty as X

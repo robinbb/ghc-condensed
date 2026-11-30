@@ -2,6 +2,26 @@
 
 module ChannelBindingSpec where
 
+import Data.Eq ((==))
+import Control.Monad ((>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (words, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Function (id, ($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative((<*>)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integer, Integral(div, mod), error, fromIntegral)
+
 import Control.Concurrent.Async (concurrently)
 import Crypto.Error (CryptoFailable (..))
 import qualified Crypto.Hash as H

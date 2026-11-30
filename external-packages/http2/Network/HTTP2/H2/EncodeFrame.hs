@@ -1,5 +1,7 @@
 module Network.HTTP2.H2.EncodeFrame where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Network.HTTP2.Frame
 
 import Imports

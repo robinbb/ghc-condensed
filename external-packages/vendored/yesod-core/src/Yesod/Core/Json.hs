@@ -37,6 +37,20 @@ module Yesod.Core.Json
     , contentTypeHeaderIsJson
     ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map, (++))
+import Data.Maybe (Maybe(Just), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Text.Show (Show(show))
+
 import Yesod.Core.Handler (HandlerFor, getRequest, invalidArgs, redirect, selectRep, provideRep, rawRequestBody, ProvidedRep, lookupHeader)
 import Control.Monad.Trans.Writer (Writer)
 import Data.Monoid (Endo)

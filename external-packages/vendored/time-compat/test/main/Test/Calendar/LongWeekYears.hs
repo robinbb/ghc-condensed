@@ -3,6 +3,8 @@ module Test.Calendar.LongWeekYears
   )
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Time.Calendar.Compat
 import Data.Time.Calendar.WeekDate.Compat
 import Test.Calendar.LongWeekYearsRef

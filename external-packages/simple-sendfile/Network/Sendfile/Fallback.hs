@@ -3,6 +3,8 @@ module Network.Sendfile.Fallback (
   , sendfileWithHeader
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad.IO.Class (MonadIO(liftIO))
 import Data.ByteString (ByteString)
 import Data.Conduit

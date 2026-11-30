@@ -2,6 +2,7 @@
 
 module TextBuilder.Domains.ByteString where
 
+
 import qualified Data.ByteString as ByteString
 import qualified Data.Text.Array as TextArray
 import TextBuilder.Prelude

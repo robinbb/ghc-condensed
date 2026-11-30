@@ -6,6 +6,11 @@ module Commonmark.Parser
     , ParseError
     ) where
 
+import Data.Either (Either)
+import Data.Function ((.))
+import Control.Monad (Monad)
+import Data.String (String)
+
 import           Commonmark.Blocks
 import           Commonmark.Inlines
 import           Commonmark.Tokens

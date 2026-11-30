@@ -3,6 +3,8 @@
 
 module Config where
 
+import Data.String (fromString)
+
 import Data.Text (Text)
 import qualified Data.Yaml as Y
 import Data.Yaml (FromJSON(..), (.:))

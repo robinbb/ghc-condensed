@@ -1,6 +1,17 @@
 {-# LANGUAGE OverloadedStrings, DeriveGeneric  #-}
 module Regression.Issue571 (issue571) where
 
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False))
+import Data.Function (($))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Text.Show (Show)
+
 import Test.Tasty (TestTree)
 import Test.Tasty.HUnit (testCase, (@?=))
 import GHC.Generics (Generic)

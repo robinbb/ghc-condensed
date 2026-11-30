@@ -47,6 +47,8 @@ module Data.FileEmbed
     , strToExp
     ) where
 
+import Data.String (fromString)
+
 import Language.Haskell.TH.Syntax
     ( Exp (AppE, ListE, LitE, TupE, SigE, VarE)
     , Lit (..)
@@ -73,7 +75,6 @@ import Data.ByteString.Unsafe (unsafePackAddressLen)
 import System.IO.Error (isDoesNotExistError)
 import System.IO.Unsafe (unsafePerformIO)
 import System.FilePath ((</>), takeDirectory, takeExtension)
-import Data.String (fromString)
 import Prelude as P
 import Data.List (sortBy)
 import Data.Ord (comparing)

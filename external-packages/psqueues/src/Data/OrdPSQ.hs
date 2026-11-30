@@ -12,7 +12,6 @@
 -- <http://hackage.haskell.org/package/PSQueue-1.1 PSQueue> package but
 -- our benchmarks showed it perform quite a bit faster.
 {-# LANGUAGE Safe                #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 module Data.OrdPSQ
     ( -- * Type
       OrdPSQ

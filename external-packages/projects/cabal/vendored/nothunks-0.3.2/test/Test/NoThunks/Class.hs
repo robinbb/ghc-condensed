@@ -1,15 +1,10 @@
 {-# LANGUAGE BangPatterns        #-}
 {-# LANGUAGE CPP                 #-}
-{-# LANGUAGE DataKinds           #-}
 {-# LANGUAGE DeriveFunctor       #-}
 {-# LANGUAGE DeriveGeneric       #-}
 {-# LANGUAGE DerivingVia         #-}
-{-# LANGUAGE FlexibleContexts    #-}
-{-# LANGUAGE FlexibleInstances   #-}
-{-# LANGUAGE LambdaCase          #-}
 {-# LANGUAGE MagicHash           #-}
 {-# LANGUAGE OverloadedStrings   #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE StandaloneDeriving  #-}
 {-# LANGUAGE TypeApplications    #-}
 {-# LANGUAGE TypeFamilies        #-}
@@ -24,6 +19,9 @@
 -- We avoid bang patterns as well as the use of '($!)', to make sure that these
 -- tests pass with @-O0@.
 module Test.NoThunks.Class (tests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 
 import Control.Monad.IO.Class
 import Data.Kind

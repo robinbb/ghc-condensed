@@ -13,6 +13,10 @@ module Algebra.Graph.Test.Undirected (
     testUndirected
     ) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Algebra.Graph.Undirected
 import Algebra.Graph.Test
 import Algebra.Graph.Test.API (toIntAPI, undirectedGraphAPI)

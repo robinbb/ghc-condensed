@@ -9,6 +9,19 @@
 
 module Annex.Drop where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (either)
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (const, id, ($), (.))
+import Data.Ord (Ord((>), (>=)))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Num((-)))
+
 import Annex.Common
 import Logs.Trust
 import Annex.NumCopies

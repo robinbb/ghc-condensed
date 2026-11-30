@@ -13,6 +13,11 @@
 -- This version of the test fails with the minimizer as implemented
 -- after the changes in 4f0b51b8c370d0dd0f9c65af98282789f1cb035f.
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>))
+import GHC.IsList (fromList, fromListN, toList)
+import Prelude (fromInteger, fromRational, negate)
+import Control.Monad (Monad((>>=)))
 import Control.Monad (when)
 import System.Exit
 

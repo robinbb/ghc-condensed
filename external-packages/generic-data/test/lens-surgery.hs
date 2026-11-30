@@ -1,11 +1,11 @@
 {-# LANGUAGE
-    DataKinds,
     DeriveGeneric,
     TypeApplications,
     TypeOperators #-}
 
 {-# OPTIONS_GHC -Wno-unused-top-binds #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Coerce (coerce)
 import Data.Functor.Identity (Identity(..))
 import Test.Tasty

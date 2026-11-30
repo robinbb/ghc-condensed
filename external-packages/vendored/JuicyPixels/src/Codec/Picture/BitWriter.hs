@@ -1,4 +1,4 @@
-{-# LANGUAGE Rank2Types #-}
+
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE CPP #-}
 -- | This module implement helper functions to read & write data
@@ -28,6 +28,21 @@ module Codec.Picture.BitWriter( BoolReader
                               , execBoolReader
                               , runBoolReaderWith
                               ) where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger, negate)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool, otherwise)
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>)))
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>), (>=)))
+import Data.Int (Int)
+import Prelude (Num((*), (+), (-)), fromIntegral)
 
 #if !MIN_VERSION_base(4,8,0)
 import Control.Applicative( (<*>), (<$>) )

@@ -1,14 +1,13 @@
 {-# LANGUAGE CPP                        #-}
-{-# LANGUAGE FlexibleContexts           #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MultiWayIf                 #-}
-{-# LANGUAGE RankNTypes                 #-}
-{-# LANGUAGE ScopedTypeVariables        #-}
 {-# LANGUAGE TypeFamilies               #-}
 {-# LANGUAGE UndecidableInstances       #-}
 module Tests.Boundary
   ( testTree -- :: TestTree
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import qualified Data.ByteString as BS
 import qualified Data.ByteString.Lazy as BSL

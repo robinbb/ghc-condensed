@@ -2,6 +2,23 @@
 
 module HPACK.EncodeSpec where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.List (drop, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), otherwise, (||))
+import Data.Function (id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return), mapM_, sequence_)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (IO, print, putStrLn, readFile)
+import Prelude (Num((*), (+), (-)), error, fromIntegral)
+
 #if __GLASGOW_HASKELL__ < 709
 import Control.Applicative ((<$>))
 #endif

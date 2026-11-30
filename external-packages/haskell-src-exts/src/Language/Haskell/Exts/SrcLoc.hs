@@ -1,4 +1,4 @@
-{-# LANGUAGE DeriveDataTypeable, DeriveGeneric #-}
+{-# LANGUAGE DeriveGeneric #-}
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  Language.Haskell.Exts.SrcLoc
@@ -14,6 +14,19 @@
 --
 -----------------------------------------------------------------------------
 module Language.Haskell.Exts.SrcLoc where
+
+import Prelude (fromInteger, negate)
+
+import Data.List (map, unwords, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool)
+import Data.Function (id, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, min, (<), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show, showsPrec), showParen, showString)
+import Prelude (Num((-)))
 
 import Data.Data
 import GHC.Generics (Generic)

@@ -8,6 +8,14 @@ module Crypto.Cipher.CAST5 (
     CAST5,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.Bool (Bool(False), otherwise)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=)))
+import Prelude (Num((-)))
+
 import Crypto.Cipher.CAST5.Primitive
 import Crypto.Cipher.Types
 import Crypto.Error

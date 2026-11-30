@@ -6,6 +6,8 @@ module Network.HTTP.Semantics.File (
     defaultPositionReadMaker,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import System.IO
 
 import Network.ByteOrder

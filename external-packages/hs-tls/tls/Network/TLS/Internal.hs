@@ -17,6 +17,8 @@ module Network.TLS.Internal (
     paddingIsValid,
 ) where
 
+import System.IO (IO)
+
 import Data.IORef
 
 import Network.TLS.Core (recvPacket12, sendPacket12)

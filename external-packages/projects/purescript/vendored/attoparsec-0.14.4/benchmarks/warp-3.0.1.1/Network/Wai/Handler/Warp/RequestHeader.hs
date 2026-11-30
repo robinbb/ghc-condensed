@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE BangPatterns #-}
 
@@ -6,6 +5,9 @@ module Network.Wai.Handler.Warp.RequestHeader (
       parseHeaderLines
     , parseByteRanges
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 
 import Control.Exception (Exception, throwIO)
 import Control.Monad (when)

@@ -3,6 +3,17 @@
 
 module Main where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import GHC.IsList (fromList, fromListN, toList)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool ((||))
+import Control.Monad (Monad(return))
+import Data.Ord (Ord((>)))
+import System.IO (IO)
+
 import qualified BaseDir.Integration
 import qualified CSVImport.Integration
 import qualified CSVImport.Unit

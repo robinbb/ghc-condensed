@@ -18,6 +18,27 @@ module Yamlet.Internal.Parser
   , foldedText
   ) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+import Prelude (fromInteger, negate)
+
+import Data.List (all, any, concatMap, dropWhile, elem, filter, foldl,
+                  foldr, iterate, map, null, or, replicate, reverse, sum,
+                  takeWhile, (++))
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (snd, uncurry)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (const, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure, (<*)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(max, (<), (<=), (>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import Prelude (Num((*), (+), (-)), fromIntegral, ($!))
+
 import Control.Monad
 import Data.ByteString qualified as BS
 import Data.Char

@@ -33,6 +33,19 @@ module Control.Monad.Free.TH
    -- $examples
   ) where
 
+import Prelude (fromInteger)
+
+import Data.List (any, concat, concatMap, elem, filter, foldl, foldr, init,
+                  last, length, map, notElem, null, reverse, unlines, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (const, ($), (.))
+import Data.Functor ((<$>))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Text.Show (Show)
+
 import Control.Arrow
 import Control.Monad
 import Data.Char (toLower)

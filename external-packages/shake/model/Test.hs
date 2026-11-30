@@ -8,6 +8,17 @@ module Test(
     Property
     ) where
 
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False))
+import Data.Function (flip, ($), (.))
+import Data.Functor ((<$>))
+import Data.Eq (Eq((/=)))
+import System.IO (IO, putStrLn)
+import Prelude (Integral(div))
+
 import Control.Monad.State
 import Data.IORef
 import Data.List.Extra

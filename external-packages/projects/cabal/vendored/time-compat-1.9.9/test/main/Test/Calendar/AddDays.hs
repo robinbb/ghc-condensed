@@ -3,6 +3,8 @@ module Test.Calendar.AddDays
   )
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Time.Calendar.Compat
 import Test.Calendar.AddDaysRef
 import Test.Tasty

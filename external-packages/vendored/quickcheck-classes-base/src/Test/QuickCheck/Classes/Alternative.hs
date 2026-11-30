@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 #if HAVE_QUANTIFIED_CONSTRAINTS
 {-# LANGUAGE QuantifiedConstraints #-}
@@ -13,6 +12,11 @@ module Test.QuickCheck.Classes.Alternative
     alternativeLaws
 #endif
   ) where
+
+import Data.Function (($))
+import Data.Eq (Eq)
+import Text.Show (Show)
+import Prelude (Integer)
 
 import Control.Applicative (Alternative(..))
 import Test.QuickCheck hiding ((.&.))

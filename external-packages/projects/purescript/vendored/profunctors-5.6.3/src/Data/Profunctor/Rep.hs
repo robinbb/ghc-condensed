@@ -1,9 +1,5 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE PolyKinds #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UndecidableInstances #-}
@@ -44,6 +40,10 @@ module Data.Profunctor.Rep
   , coprepCounit
   ) where
 
+import Data.Function (const, ($), (.))
+import Control.Monad (Monad((>>=)))
+
+import Data.Kind (Type)
 import Control.Applicative
 import Control.Arrow
 import Control.Comonad
@@ -59,7 +59,7 @@ import Data.Tagged
 -- | A 'Profunctor' @p@ is 'Representable' if there exists a 'Functor' @f@ such that
 -- @p d c@ is isomorphic to @d -> f c@.
 class (Sieve p (Rep p), Strong p) => Representable p where
-  type Rep p :: * -> *
+  type Rep p :: Type -> Type
   -- | Laws:
   --
   -- @
@@ -120,7 +120,7 @@ tabulated = dimap tabulate (fmap sieve)
 -- | A 'Profunctor' @p@ is 'Corepresentable' if there exists a 'Functor' @f@ such that
 -- @p d c@ is isomorphic to @f d -> c@.
 class (Cosieve p (Corep p), Costrong p) => Corepresentable p where
-  type Corep p :: * -> *
+  type Corep p :: Type -> Type
   -- | Laws:
   --
   -- @

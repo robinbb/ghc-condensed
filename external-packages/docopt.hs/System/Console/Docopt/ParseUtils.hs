@@ -6,6 +6,8 @@ module System.Console.Docopt.ParseUtils
     )
     where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import System.Console.Docopt.ApplicativeParsec
 
 import           Data.Map (Map)

@@ -3,7 +3,6 @@
 {-# LANGUAGE MagicHash                #-}
 {-# LANGUAGE UnboxedTuples            #-}
 {-# LANGUAGE ForeignFunctionInterface #-}
-{-# LANGUAGE ScopedTypeVariables      #-}
 
 #include "cbor.h"
 
@@ -86,6 +85,15 @@ module Codec.CBOR.Magic
   , copyByteStringToByteArray
   , copyByteArrayToByteString
   ) where
+
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger, negate)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import System.IO (IO)
+import Prelude (Integer, Num((+), (-)), fromIntegral, ($!))
 
 import           GHC.Exts
 import           GHC.ST (ST(ST))

@@ -20,6 +20,19 @@ module Data.ASN1.BinaryEncoding.Parse
     , parseBS
     ) where
 
+import Prelude (fromInteger)
+
+import Data.List (concat, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Prelude (Num((+)), fromIntegral)
+
 import Control.Arrow (first)
 import Data.ByteString (ByteString)
 import qualified Data.ByteString as B

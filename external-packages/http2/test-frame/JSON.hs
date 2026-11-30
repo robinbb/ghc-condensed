@@ -1,10 +1,12 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE RecordWildCards #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 
 module JSON where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 
 #if __GLASGOW_HASKELL__ < 709
 import Control.Applicative ((<$>), (<*>))

@@ -174,6 +174,8 @@ module Data.Aeson.Types
     , formatError
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Aeson.Encoding (Encoding, unsafeToEncoding, fromEncoding, Series, pairs)
 import Data.Aeson.Types.Class
 import Data.Aeson.Types.Internal

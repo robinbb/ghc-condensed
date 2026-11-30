@@ -35,8 +35,7 @@ common common-options
   build-depends:       base                 >= 4.11   && < 5
                      , hslua-core           >= 2.1    && < 2.4
                      , hslua-packaging      >= 2.4    && < 2.5
-  default-extensions:  LambdaCase
-                     , OverloadedStrings
+  default-extensions: OverloadedStrings
 
   ghc-options:         -Wall
                        -Wcpp-undef

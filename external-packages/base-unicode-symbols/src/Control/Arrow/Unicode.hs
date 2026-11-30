@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude, UnicodeSyntax, TypeOperators #-}
+{-# LANGUAGE CPP, UnicodeSyntax, TypeOperators #-}
 
 module Control.Arrow.Unicode
     ( (⋙)
@@ -10,11 +10,13 @@ module Control.Arrow.Unicode
     , (⫴)
     ) where
 
+
 -------------------------------------------------------------------------------
 -- Imports
 -------------------------------------------------------------------------------
 
 -- from base:
+
 import Control.Arrow ( Arrow, (***), ArrowChoice, (+++), (|||) )
 import Data.Either   ( Either )
 

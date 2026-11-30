@@ -10,6 +10,22 @@ module Brick.Widgets.ProgressBar
   )
 where
 
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational)
+
+import Data.List (length, replicate, splitAt, (++))
+import Data.Maybe (Maybe)
+import Data.Bool ((&&))
+import Data.Char (Char)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, min, (<), (>)))
+import Data.Enum (Enum(toEnum))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Prelude (Float, Integral(div), Num((*), (-)), RealFrac(round))
+
 import Lens.Micro ((^.))
 import Data.Maybe (fromMaybe)
 #if !(MIN_VERSION_base(4,11,0))

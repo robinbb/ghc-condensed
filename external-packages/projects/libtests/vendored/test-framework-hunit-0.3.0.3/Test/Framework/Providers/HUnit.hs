@@ -8,6 +8,16 @@ module Test.Framework.Providers.HUnit (
         hUnitTestToTests,
     ) where
 
+import Control.Monad ((>>=), (>>))
+
+import Data.List (concatMap, null, (++))
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+
 import Test.Framework.Providers.API
 
 import qualified Test.HUnit.Base

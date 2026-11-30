@@ -1,7 +1,7 @@
-{-# LANGUAGE FlexibleInstances    #-}
-{-# LANGUAGE TypeSynonymInstances #-}
 
 module Main(main) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Codec.Encryption.AES      as AES
 import           Codec.Encryption.Blowfish as Blowfish

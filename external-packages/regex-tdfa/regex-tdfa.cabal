@@ -108,17 +108,10 @@ library
   default-language:     Haskell2010
   default-extensions:   BangPatterns
                         ExistentialQuantification
-                        FlexibleContexts
-                        FlexibleInstances
                         ForeignFunctionInterface
                         FunctionalDependencies
                         MagicHash
-                        MultiParamTypeClasses
-                        NondecreasingIndentation
-                        RecursiveDo
-                        ScopedTypeVariables
                         TypeOperators
-                        TypeSynonymInstances
                         UnboxedTuples
                         UnliftedFFITypes
   other-extensions:     CPP
@@ -157,9 +150,6 @@ test-suite regex-tdfa-unittest
                       , utf8-string        >= 1.0.1  && < 1.1
 
   default-language:     Haskell2010
-  default-extensions:   FlexibleInstances
-                        FlexibleContexts
-                        Rank2Types
   other-extensions:     GeneralizedNewtypeDeriving
 
   ghc-options:          -funbox-strict-fields

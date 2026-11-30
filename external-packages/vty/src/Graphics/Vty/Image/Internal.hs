@@ -16,6 +16,21 @@ module Graphics.Vty.Image.Internal
   )
 where
 
+import Prelude (fromInteger)
+
+import Data.List (concat, replicate, (++))
+import Data.Bool (Bool(False), otherwise)
+import Data.Function (($))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Read (Read)
+import Text.Show (Show(show))
+import Prelude (Num((+), (-)), error, seq)
+
 import Graphics.Vty.Attributes
 import Graphics.Text.Width
 

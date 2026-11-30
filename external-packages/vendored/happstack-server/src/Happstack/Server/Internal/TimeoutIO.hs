@@ -2,6 +2,10 @@ module Happstack.Server.Internal.TimeoutIO
     ( TimeoutIO(..)
     ) where
 
+import Data.Maybe (Maybe)
+import Data.Bool (Bool)
+import System.IO (FilePath, IO)
+
 import qualified Data.ByteString.Char8          as B
 import qualified Data.ByteString.Lazy.Char8     as L
 import Happstack.Server.Internal.TimeoutManager (Handle)

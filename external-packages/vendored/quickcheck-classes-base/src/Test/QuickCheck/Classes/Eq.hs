@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 
 {-# OPTIONS_GHC -Wall #-}
 
@@ -6,6 +5,12 @@ module Test.QuickCheck.Classes.Eq
   ( eqLaws
   , substitutiveEqLaws
   ) where
+
+import Data.Bool (Bool(False, True), not)
+import Data.Function (($))
+import Data.Eq (Eq((/=), (==)))
+import Text.Show (Show)
+import Prelude (Integer)
 
 import Data.Proxy (Proxy)
 import Test.QuickCheck hiding ((.&.))

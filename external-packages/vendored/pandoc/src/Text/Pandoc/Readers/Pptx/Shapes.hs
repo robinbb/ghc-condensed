@@ -22,6 +22,22 @@ module Text.Pandoc.Readers.Pptx.Shapes
   , extractDrawingMLText
   ) where
 
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (any, concatMap, filter, length, lookup, map, null,
+                  replicate)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False), not, otherwise, (&&), (||))
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show)
+
 import Codec.Archive.Zip (Archive, findEntryByPath, fromEntry)
 import qualified Data.ByteString.Lazy as B
 import Data.List (find, groupBy)

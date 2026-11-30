@@ -9,6 +9,18 @@
 
 module Command.Map where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (const, flip, id, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Prelude (error)
+
 import Command
 import qualified Git
 import qualified Git.Url

@@ -89,6 +89,14 @@ module Yamlet.Syntax
     -- $emptyLines
   ) where
 
+import Prelude (fromInteger)
+
+import Data.Either (Either)
+import Data.Bool (otherwise)
+import Control.Monad (Monad((>>=)))
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 import Data.ByteString qualified as BS
 import Data.Text qualified as T
 

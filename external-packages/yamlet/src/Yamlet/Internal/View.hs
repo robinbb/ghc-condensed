@@ -14,6 +14,15 @@ module Yamlet.Internal.View
   , inputText
   ) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (Integer)
+
 import Data.Maybe
 import Data.Text qualified as T
 import GHC.Generics

@@ -1,5 +1,8 @@
 {-# LANGUAGE BangPatterns, CPP #-}
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 import Common ()
 import Control.Applicative (many)
 import Test.Tasty.Bench (bench, bgroup, defaultMain, nf)

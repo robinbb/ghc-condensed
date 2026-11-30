@@ -67,11 +67,8 @@ library
 
   default-language:   Haskell2010
   other-extensions:
-    MultiParamTypeClasses
     FunctionalDependencies
-    FlexibleInstances
     UndecidableInstances
-    Rank2Types
     GADTs
 
   build-depends:

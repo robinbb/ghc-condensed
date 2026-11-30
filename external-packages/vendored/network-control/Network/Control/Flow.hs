@@ -27,6 +27,8 @@ module Network.Control.Flow (
     checkRxLimit,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Bits
 
 -- | Default max streams. (64)

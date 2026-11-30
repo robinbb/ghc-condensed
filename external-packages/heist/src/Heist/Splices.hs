@@ -13,6 +13,10 @@ module Heist.Splices
   , module Heist.Splices.Markdown
   ) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 #if !MIN_VERSION_base(4,8,0)
 import           Data.Monoid (Monoid(..))
 #endif

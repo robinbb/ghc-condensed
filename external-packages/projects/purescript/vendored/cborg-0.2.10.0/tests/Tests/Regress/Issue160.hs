@@ -1,6 +1,8 @@
 {-# LANGUAGE CPP #-}
 module Tests.Regress.Issue160 ( testTree ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Codec.CBOR.Decoding
 import           Codec.CBOR.Read
 

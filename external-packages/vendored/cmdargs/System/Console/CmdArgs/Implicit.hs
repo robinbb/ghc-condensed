@@ -88,6 +88,17 @@ module System.Console.CmdArgs.Implicit(
     Data, Typeable
     ) where
 
+import Control.Monad ((>>))
+
+import Data.List ((++))
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return), (=<<))
+import Data.String (String)
+import System.IO (IO, putStr)
+import Prelude (error)
+
 import Data.Data
 import Data.Maybe
 import Data.Generics.Any

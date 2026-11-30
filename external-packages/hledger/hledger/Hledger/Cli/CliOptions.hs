@@ -6,10 +6,8 @@ related utilities used by hledger commands.
 -}
 
 {-# LANGUAGE CPP                 #-}
-{-# LANGUAGE FlexibleContexts    #-}
 {-# LANGUAGE OverloadedStrings   #-}
 {-# LANGUAGE PackageImports      #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TemplateHaskell     #-}
 {-# LANGUAGE TypeFamilies        #-}
 {-# LANGUAGE TypeOperators       #-}
@@ -90,6 +88,29 @@ module Hledger.Cli.CliOptions (
 --  module System.Console.CmdArgs.Explicit,
 )
 where
+
+import Control.Monad (fail)
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (all, break, concat, drop, dropWhile, elem, filter, init,
+                  lines, map, null, reverse, takeWhile, unlines, unwords,
+                  zipWith, (++))
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (curry, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), mapM)
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (IO, putStr, putStrLn)
+import Prelude (type (~))
 
 import Control.Exception qualified as C
 import Control.Monad (when)

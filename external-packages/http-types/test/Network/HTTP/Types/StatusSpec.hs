@@ -3,6 +3,9 @@
 
 module Network.HTTP.Types.StatusSpec (main, spec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Char8 as B8
 import Data.Function (on)

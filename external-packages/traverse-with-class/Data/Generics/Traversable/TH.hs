@@ -2,11 +2,13 @@
 -- | For the generated instances you'll typically need the following
 -- extensions:
 --
--- >{-# LANGUAGE TemplateHaskell, MultiParamTypeClasses, FlexibleInstances, ConstraintKinds, UndecidableInstances #-}
+-- >{-# LANGUAGE TemplateHaskell, ConstraintKinds, UndecidableInstances #-}
 module Data.Generics.Traversable.TH
   ( deriveGTraversable
   , gtraverseExpr
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Language.Haskell.TH
 import Control.Monad

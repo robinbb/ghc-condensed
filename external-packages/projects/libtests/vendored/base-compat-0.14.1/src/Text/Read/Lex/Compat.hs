@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 {-# LANGUAGE Trustworthy #-}
 module Text.Read.Lex.Compat (
   module Base

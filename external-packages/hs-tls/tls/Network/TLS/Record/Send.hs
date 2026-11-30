@@ -5,6 +5,12 @@ module Network.TLS.Record.Send (
     sendBytes,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.Either (Either)
+import Data.Function (($), (.))
+import System.IO (IO)
+
 import Control.Concurrent.MVar
 import Control.Monad.State.Strict
 import qualified Data.ByteString as B

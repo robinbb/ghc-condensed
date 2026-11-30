@@ -1,9 +1,8 @@
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE TemplateHaskell #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE KindSignatures #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 module Main where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import System.CPUTime.Rdtsc
 import System.IO.Unsafe

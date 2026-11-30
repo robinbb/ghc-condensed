@@ -1,11 +1,5 @@
 {-# LANGUAGE
     AllowAmbiguousTypes,
-    DataKinds,
-    FlexibleContexts,
-    FlexibleInstances,
-    MultiParamTypeClasses,
-    PolyKinds,
-    ScopedTypeVariables,
     TypeFamilies,
     TypeOperators,
     UndecidableInstances #-}
@@ -21,6 +15,11 @@
 -- export it from an external module.
 
 module Generic.Data.Internal.Microsurgery where
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False))
+import Data.Function (id)
+import Prelude (type (~))
 
 import Data.Coerce (Coercible, coerce)
 import Data.Kind (Type)

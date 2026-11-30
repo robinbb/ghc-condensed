@@ -16,6 +16,18 @@
 
 module DBusTests.Serialization (test_Serialization) where
 
+import Control.Monad ((>>=))
+import Data.String (fromString)
+
+import Data.Either (Either(Right))
+import Data.Bool (Bool(True))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(min))
+import Data.Bounded (Bounded(maxBound))
+import Prelude (Double, Integral(toInteger), Num(fromInteger))
+
 import Data.ByteString (ByteString)
 import Data.Int (Int16, Int32, Int64)
 import Data.Map (Map)

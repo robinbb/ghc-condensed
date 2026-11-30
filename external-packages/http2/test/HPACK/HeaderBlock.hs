@@ -2,6 +2,8 @@
 
 module HPACK.HeaderBlock where
 
+import Data.String (fromString)
+
 import Data.ByteString (ByteString)
 import Data.ByteString.Base16
 import Network.HTTP.Types

@@ -42,6 +42,8 @@ module Data.Generics.Product.Positions
   , setPosition
   ) where
 
+import Prelude (undefined)
+
 import "this" Data.Generics.Internal.VL.Lens as VL
 
 import "generic-lens-core" Data.Generics.Internal.Void

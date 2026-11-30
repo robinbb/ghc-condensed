@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE EmptyDataDecls     #-}
 
 -- A bit more test code for the 2nd boilerplate paper.
@@ -6,6 +5,17 @@
 -- We just wanted to typecheck the fragments as shown in the paper.
 
 module Encode () where
+
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List (concat, foldr, (++))
+import Data.Tuple (snd)
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)), sequence_)
+import Control.Applicative (Applicative(liftA2, pure, (*>), (<*), (<*>)))
+import Data.Int (Int)
+import Prelude (Num((-)), undefined)
 
 import Control.Applicative (Applicative(..))
 import Control.Monad (ap, liftM)

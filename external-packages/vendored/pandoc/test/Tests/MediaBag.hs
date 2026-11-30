@@ -1,6 +1,19 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Tests.MediaBag (tests) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (notElem)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (not, (&&))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Data.Eq (Eq((/=)))
+import Data.Monoid (Monoid(mempty))
+
 import Test.Tasty
 import Test.Tasty.HUnit
 -- import Tests.Helpers

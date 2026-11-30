@@ -1,12 +1,14 @@
-{-# LANGUAGE NoImplicitPrelude, UnicodeSyntax #-}
+{-# LANGUAGE UnicodeSyntax #-}
 
 module Data.Ord.Unicode ( (≤), (≥), (≮), (≯) ) where
+
 
 -------------------------------------------------------------------------------
 -- Imports
 -------------------------------------------------------------------------------
 
 -- from base:
+
 import Data.Bool ( Bool )
 import Data.Ord  ( Ord, (<=), (>=) )
 

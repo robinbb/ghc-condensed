@@ -2,6 +2,10 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Test.Hedgehog.Confidence where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Hedgehog
 import qualified Hedgehog.Range as Range
 import qualified Hedgehog.Internal.Gen as Gen

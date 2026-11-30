@@ -1,4 +1,4 @@
-{-# LANGUAGE ScopedTypeVariables, CPP, BangPatterns, RankNTypes #-}
+{-# LANGUAGE CPP, BangPatterns #-}
 #if __GLASGOW_HASKELL__ == 700
 -- This is needed as a workaround for an old bug in GHC 7.0.1 (Trac #4498)
 {-# LANGUAGE MonoPatBinds #-}
@@ -131,6 +131,8 @@ module Data.ByteString.Builder.Internal (
   -- , putLiftIO
 
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Control.Arrow (second)
 

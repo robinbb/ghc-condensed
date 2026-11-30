@@ -1,7 +1,6 @@
 {-# LANGUAGE CPP                 #-}
 {-# LANGUAGE OverloadedStrings   #-}
 {-# LANGUAGE RecordWildCards     #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-|
 
 
@@ -40,6 +39,31 @@ module Hledger.Data.Account
 -- -- * Tests
 , tests_Account
 ) where
+
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (all, any, concatMap, drop, filter, foldl', iterate,
+                  lookup, map, null, takeWhile, unlines)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Tuple (uncurry)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (flip, id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Foldable (Foldable(foldMap))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, (>)), Ordering(EQ, GT, LT))
+import Data.Bounded (Bounded(maxBound))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show, showsPrec), showChar, showParen, showString,
+                  shows)
+import System.IO (IO, putStrLn)
+import Prelude (Num((-)), undefined)
+import qualified Prelude (Foldable(foldr))
 
 import Control.Applicative ((<|>))
 import Data.HashSet qualified as HS

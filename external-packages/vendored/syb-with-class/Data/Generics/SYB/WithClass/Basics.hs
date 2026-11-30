@@ -1,5 +1,5 @@
-{-# LANGUAGE UndecidableInstances, Rank2Types,
-    CPP, KindSignatures, MultiParamTypeClasses, EmptyDataDecls #-}
+{-# LANGUAGE UndecidableInstances,
+    CPP, EmptyDataDecls #-}
 
 {- |
 
@@ -17,6 +17,8 @@ module Data.Generics.SYB.WithClass.Basics (
  module Data.Generics.SYB.WithClass.Basics
 
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 #if MIN_VERSION_base(4,7,0)
 import Data.Typeable hiding (Proxy)

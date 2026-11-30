@@ -1,9 +1,25 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE OverloadedStrings #-}
 -- | NOTE: This module is a highly experimental preview release. It may change
 -- drastically, or be entirely removed, in a future release.
 module Data.Yaml.Parser where
+
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Data.String (fromString)
+
+import Data.List (concat, lookup, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (uncurry)
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)), MonadFail(fail), mapM)
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show)
+import System.IO (FilePath, IO)
 
 import Control.Applicative
 import Control.Exception (Exception)

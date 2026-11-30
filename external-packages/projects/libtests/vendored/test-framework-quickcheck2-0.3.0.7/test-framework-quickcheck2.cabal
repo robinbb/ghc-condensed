@@ -34,11 +34,9 @@ extra-doc-files:  ChangeLog.md
 Library
         Default-Language:       Haskell2010
         Other-Extensions:       CPP
-                                DeriveDataTypeable
                                 ExistentialQuantification
-                                MultiParamTypeClasses
                                 TypeOperators
-                                TypeSynonymInstances
+
 
         Exposed-Modules:        Test.Framework.Providers.QuickCheck2
 

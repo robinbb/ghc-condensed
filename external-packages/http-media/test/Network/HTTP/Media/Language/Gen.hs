@@ -16,6 +16,10 @@ module Network.HTTP.Media.Language.Gen
   )
 where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.ByteString (ByteString)
 import Data.CaseInsensitive (CI)
 import qualified Network.HTTP.Media.Gen as Gen

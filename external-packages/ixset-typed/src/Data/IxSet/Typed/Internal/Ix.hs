@@ -1,6 +1,4 @@
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE KindSignatures #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# OPTIONS_HADDOCK not-home #-}
 
 
@@ -29,6 +27,8 @@ module Data.IxSet.Typed.Internal.Ix
     , intersection
     )
     where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Control.DeepSeq (NFData(..))
 import           Control.Monad (guard)

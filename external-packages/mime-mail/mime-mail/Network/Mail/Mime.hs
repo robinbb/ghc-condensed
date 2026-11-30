@@ -45,6 +45,8 @@ module Network.Mail.Mime
     , mkImageParts
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.ByteString.Lazy as L
 import Blaze.ByteString.Builder.Char.Utf8
 import Blaze.ByteString.Builder

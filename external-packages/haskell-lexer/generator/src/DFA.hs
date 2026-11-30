@@ -1,5 +1,7 @@
 module DFA where
 -- import qualified OrdMap as OM
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.Map as OM
 import MUtils(apFst,mapFst,mapSnd,collectByFst,collectBySnd,usort)
 import Data.Maybe(fromJust)

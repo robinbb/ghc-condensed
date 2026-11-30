@@ -174,6 +174,9 @@ module Data.Aeson.Types
     , formatError
     ) where
 
+import Data.Function ((.))
+import Data.Foldable (Foldable)
+
 import Data.Aeson.Encoding (Encoding, unsafeToEncoding, fromEncoding, Series, pairs)
 import Data.Aeson.Types.Class
 import Data.Aeson.Types.Internal

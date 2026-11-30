@@ -18,6 +18,22 @@ module Network.HTTP.Client.Cookies
     , defaultPath
     ) where
 
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (filter, foldl, map, take)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=), (>=)))
+import Data.Int (Int)
+import Prelude (Fractional(fromRational), Integral, Num((+), (-)),
+                Real(toRational))
+
 import qualified Data.ByteString as BS
 import qualified Data.ByteString.Char8 as S8
 import Data.Maybe

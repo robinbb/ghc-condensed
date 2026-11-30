@@ -1,14 +1,6 @@
-{-# LANGUAGE TypeInType #-}
 {-# LANGUAGE AllowAmbiguousTypes    #-}
 {-# LANGUAGE ConstraintKinds        #-}
-{-# LANGUAGE DataKinds              #-}
-{-# LANGUAGE FlexibleContexts       #-}
-{-# LANGUAGE FlexibleInstances      #-}
 {-# LANGUAGE FunctionalDependencies #-}
-{-# LANGUAGE KindSignatures         #-}
-{-# LANGUAGE MultiParamTypeClasses  #-}
-{-# LANGUAGE PolyKinds              #-}
-{-# LANGUAGE ScopedTypeVariables    #-}
 {-# LANGUAGE TypeApplications       #-}
 {-# LANGUAGE TypeFamilies           #-}
 {-# LANGUAGE TypeOperators          #-}
@@ -39,6 +31,11 @@ module Data.Generics.Product.Internal.Positions
   , derived0
   , derived'
   ) where
+
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False, True))
+import Data.Function ((.))
+import Prelude (type (~))
 
 import Data.Kind      (Type, Constraint)
 import Data.Type.Bool (If, Not, type (&&))

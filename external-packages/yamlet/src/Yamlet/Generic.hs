@@ -249,6 +249,24 @@ module Yamlet.Generic
   , Generic
   ) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+import Prelude (fromInteger)
+
+import Data.List (any, elem, filter, foldr, map, null, (++))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure, (*>), (<*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (Num((+)), error, seq, type (~))
+
 import Control.Exception hiding (TypeError)
 import Control.Monad
 import Data.Char

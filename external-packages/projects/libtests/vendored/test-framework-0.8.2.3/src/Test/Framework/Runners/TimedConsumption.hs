@@ -2,6 +2,13 @@ module Test.Framework.Runners.TimedConsumption (
         consumeListInInterval
     ) where
 
+import Data.Function ((.))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num((-)), fromIntegral)
+
 import Test.Framework.Utilities
 
 import System.CPUTime ( getCPUTime )

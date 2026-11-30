@@ -1,6 +1,10 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Main where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.ByteString.Char8 as BC8
 import Control.Concurrent
 import Control.Exception

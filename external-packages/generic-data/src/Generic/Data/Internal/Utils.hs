@@ -1,8 +1,6 @@
 {-# LANGUAGE
     BangPatterns,
     EmptyCase,
-    FlexibleContexts,
-    PolyKinds,
     Trustworthy #-}
 
 -- | Utilities.
@@ -16,6 +14,10 @@
 -- export it from an external module.
 
 module Generic.Data.Internal.Utils where
+
+import Data.Bool (Bool(False))
+import Data.Function ((.))
+import Data.String (String)
 
 import Data.Coerce
 import GHC.Generics

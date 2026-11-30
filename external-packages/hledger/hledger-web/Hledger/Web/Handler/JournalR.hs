@@ -7,6 +7,11 @@
 
 module Hledger.Web.Handler.JournalR where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
 import Hledger
 import Hledger.Cli.CliOptions
 import Hledger.Web.Import

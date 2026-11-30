@@ -19,6 +19,9 @@ module Data.Void.Unsafe
   , unsafeVacuousM
   ) where
 
+import Data.Functor (Functor)
+import Control.Monad (Monad)
+
 import Data.Void
 
 #ifdef UNSAFE

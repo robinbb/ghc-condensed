@@ -2,6 +2,8 @@
 
 module Examples.ComposSYB(module Examples.ComposSYB, module Data.Generics.PlaySYB) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Generics.PlaySYB
 import Data.Generics
 

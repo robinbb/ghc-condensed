@@ -4,6 +4,8 @@
 -- Instead, modify xml/elixir-heex.xml and 'make bootstrap'.
 module Skylighting.Syntax.ElixirHeex (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

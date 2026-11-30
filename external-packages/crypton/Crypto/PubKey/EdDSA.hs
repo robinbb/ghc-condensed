@@ -1,9 +1,5 @@
-{-# LANGUAGE DataKinds #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 
@@ -50,6 +46,25 @@ module Crypto.PubKey.EdDSA (
     verifyPh,
     generateSecretKey,
 ) where
+
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>)))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Integral(div), Num((-)), error, fromIntegral, undefined,
+                type (~))
 
 import Crypto.Debug (DebugShow (..), debugShowBytes)
 import Data.Bits

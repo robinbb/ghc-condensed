@@ -4,6 +4,8 @@
 -- Instead, modify xml/cmake.xml and 'make bootstrap'.
 module Skylighting.Syntax.Cmake (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

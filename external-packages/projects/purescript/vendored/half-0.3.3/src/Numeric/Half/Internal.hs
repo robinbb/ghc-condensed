@@ -41,6 +41,26 @@ module Numeric.Half.Internal
   , pure_halfToFloat
   ) where
 
+import Data.List (foldl)
+import Data.Tuple (snd)
+import Data.Bool (Bool, (&&))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, (<), (<=), (>), (>=)))
+import Text.Read (Read(readList, readsPrec))
+import Text.Show (Show(showsPrec))
+import Prelude (Float, Floating(acos, acosh, asin, asinh, atan, atanh, cos,
+                  cosh, exp, log, logBase, pi, sin, sinh, sqrt, tan, tanh,
+                  (**)), Fractional(fromRational, recip, (/)), Integer,
+                Num(abs, fromInteger, negate, signum, (*), (+), (-)),
+                Real(toRational), RealFloat(atan2, decodeFloat, encodeFloat,
+                  exponent, floatDigits, floatRadix, floatRange,
+                  isDenormalized, isIEEE, isInfinite, isNaN, isNegativeZero,
+                  scaleFloat, significand),
+                RealFrac(ceiling, floor, properFraction, round, truncate),
+                fromIntegral, undefined, (^))
+
 import Control.DeepSeq (NFData (..))
 import Data.Bits
 import Data.Function (on)
@@ -216,12 +236,14 @@ instance Lift Half where
 ieee754_f16_decode :: Half -> (Integer, Int)
 ieee754_f16_decode (Half (CUShort i)) =
   let
+      _HHIGHBIT, _HMSBIT :: Integer
       _HHIGHBIT                       = 0x0400
       _HMSBIT                         = 0x8000
       _HMINEXP                        = ((_HALF_MIN_EXP) - (_HALF_MANT_DIG) - 1)
       _HALF_MANT_DIG                  = floatDigits (undefined::Half)
       (_HALF_MIN_EXP, _HALF_MAX_EXP)  = floatRange  (undefined::Half)
 
+      high1 :: Integer
       high1 = fromIntegral i
       high2 = high1 .&. (_HHIGHBIT - 1)
 
@@ -261,6 +283,7 @@ pure_floatToHalf' 0 = 0
 pure_floatToHalf' x = let
   (m, n) = decodeFloat x
   -- sign bit
+  s :: Int
   s = if signum m < 0 then 0x8000 else 0
   m1 = fromIntegral $ abs m :: Int
   -- bit len of m1, here m1 /= 0

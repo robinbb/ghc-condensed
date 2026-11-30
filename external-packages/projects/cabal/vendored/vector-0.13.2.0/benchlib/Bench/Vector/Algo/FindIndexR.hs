@@ -1,6 +1,8 @@
 module Bench.Vector.Algo.FindIndexR (findIndexR, findIndexR_naive, findIndexR_manual)
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Vector.Unboxed (Vector)
 import qualified Data.Vector.Generic as V
 

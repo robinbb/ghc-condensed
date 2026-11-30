@@ -1,5 +1,7 @@
 module GRead (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 {-
 
 The following examples achieve branch coverage for the various

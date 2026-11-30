@@ -25,6 +25,15 @@ Written by John Goerzen, jgoerzen\@complete.org
 module System.Debian.ControlParser(control, depPart)
     where
 
+import Control.Monad ((>>=))
+
+import Data.List (unlines, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Char (Char)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.String (String)
+
 import safe Data.List.Utils ( split )
 import safe Text.ParserCombinators.Parsec
     ( char,

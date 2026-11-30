@@ -8,9 +8,19 @@
  -}
 
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RankNTypes #-}
 
 module Remote.Directory.LegacyChunked where
+
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True), otherwise, (||))
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=)))
+import System.IO (FilePath)
+import Prelude (Num((-)), error, fromIntegral)
 
 import qualified Data.ByteString.Lazy as L
 import qualified Data.ByteString as S

@@ -1,10 +1,9 @@
-{-# LANGUAGE CPP, MagicHash, UnboxedTuples, RankNTypes,
+{-# LANGUAGE CPP, MagicHash, UnboxedTuples,
     ExistentialQuantification #-}
 #if __GLASGOW_HASKELL__ >= 701
 {-# LANGUAGE Trustworthy #-}
 #endif
 #if __GLASGOW_HASKELL__ < 710
-{-# LANGUAGE DeriveDataTypeable #-}
 #endif
 {-# OPTIONS -Wall -fno-warn-implicit-prelude -fno-warn-unused-imports #-}
 
@@ -27,12 +26,29 @@
 
 module Control.Concurrent.Async.Internal where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Control.Concurrent.STM.TMVar
 import Control.Exception
 import Control.Concurrent
 import qualified Data.Foldable as F
 #if !MIN_VERSION_base(4,6,0)
 import Prelude hiding (catch)
+#else
+import Data.List (foldr, map, replicate)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (not, otherwise)
+import Data.Function (flip, id, ($), (.))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, (>), (>=)))
+import Data.Bounded (Bounded(maxBound))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Show (Show(showsPrec), showParen, showString)
+import Prelude (Num((+)), subtract)
 #endif
 import Control.Monad
 import Control.Applicative

@@ -12,6 +12,8 @@ module Alternative (
     stringToInteger,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Char (ord)
 import Data.Word (Word8)
 

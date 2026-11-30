@@ -4,6 +4,8 @@
 -- Instead, modify xml/xul.xml and 'make bootstrap'.
 module Skylighting.Syntax.Xul (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

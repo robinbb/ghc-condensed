@@ -6,6 +6,16 @@ module Hakyll.Web.Pandoc.Biblio.Tests
     ) where
 
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)))
+import System.IO (FilePath)
+
 --------------------------------------------------------------------------------
 import           System.FilePath            ((</>))
 import           Test.Tasty                 (TestTree, testGroup)

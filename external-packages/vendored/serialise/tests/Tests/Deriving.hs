@@ -3,6 +3,10 @@
 
 module Tests.Deriving (testTree) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           GHC.Generics
 
 import qualified Codec.Serialise as Serialise

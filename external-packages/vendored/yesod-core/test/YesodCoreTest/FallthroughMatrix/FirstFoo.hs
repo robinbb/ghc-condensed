@@ -1,6 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE QuasiQuotes #-}
 {-# LANGUAGE TemplateHaskell #-}
@@ -19,6 +16,10 @@
 -- to it. An instance that 404s on its own would silently defeat the top
 -- module's @fallthrough = True@ intent.
 module YesodCoreTest.FallthroughMatrix.FirstFoo where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Yesod.Core
 import YesodCoreTest.FallthroughMatrix.Resources

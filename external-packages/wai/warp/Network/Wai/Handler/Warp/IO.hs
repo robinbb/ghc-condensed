@@ -1,5 +1,15 @@
 module Network.Wai.Handler.Warp.IO where
 
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integer, Integral(toInteger), Num((+), (-)), error,
+                fromIntegral)
+
 import Control.Exception (mask_)
 import qualified Data.ByteString as B (length)
 import Data.ByteString.Builder (Builder)

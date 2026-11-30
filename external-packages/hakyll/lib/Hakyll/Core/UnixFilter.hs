@@ -8,6 +8,20 @@ module Hakyll.Core.UnixFilter
     ) where
 
 
+import Data.Eq ((==))
+import Control.Monad ((>>=))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (lines, unwords, (++))
+import Data.Maybe (Maybe(Just))
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>)), MonadFail(fail))
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (seq)
+
 --------------------------------------------------------------------------------
 import           Control.Concurrent      (forkIO)
 import           Control.Concurrent.MVar (newEmptyMVar, putMVar, takeMVar)

@@ -23,6 +23,15 @@ module Backend (
 	isCryptographicallySecure,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False), not)
+import Data.Function (($), (.))
+import Data.String (String)
+
 import qualified Data.Map as M
 
 import Annex.Common

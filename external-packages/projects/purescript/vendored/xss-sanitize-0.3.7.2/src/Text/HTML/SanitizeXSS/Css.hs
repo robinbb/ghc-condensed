@@ -6,6 +6,8 @@ module Text.HTML.SanitizeXSS.Css (
 #endif
   ) where
 
+import Data.String (fromString)
+
 import Data.Text (Text)
 import qualified Data.Text as T
 import Data.Attoparsec.Text

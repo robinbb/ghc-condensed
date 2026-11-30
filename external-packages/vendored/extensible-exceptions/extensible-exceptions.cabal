@@ -32,5 +32,5 @@ Library {
         build-depends: base<4
     exposed-modules:
         Control.Exception.Extensible
-    extensions: CPP, ExistentialQuantification, DeriveDataTypeable
+    extensions: CPP, ExistentialQuantification
 }

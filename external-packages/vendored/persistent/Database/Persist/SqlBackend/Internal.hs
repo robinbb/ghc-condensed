@@ -1,7 +1,14 @@
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE RecordWildCards #-}
 
 module Database.Persist.SqlBackend.Internal where
+
+import Data.Maybe (Maybe(Nothing))
+import Data.Either (Either)
+import Data.Bool (Bool)
+import Data.Function (id, ($))
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+import System.IO (IO)
 
 import Data.List.NonEmpty (NonEmpty)
 import Data.Text (Text)

@@ -13,6 +13,24 @@
 module Text.DocTemplates.Parser
     ( compileTemplate ) where
 
+import Prelude (fromInteger, negate)
+
+import Data.List (all, break, dropWhile, notElem, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show(show))
+import Prelude (Num((+)))
+
 import Data.Char (isAlphaNum)
 import Control.Monad (guard, when)
 import Control.Monad.Trans (lift)

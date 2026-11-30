@@ -2,6 +2,10 @@
 {-# LANGUAGE BangPatterns #-}
 module KAT_Ed448 ( tests ) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Crypto.Error
 import qualified Crypto.PubKey.Ed448 as Ed448
 import           Imports

@@ -1,5 +1,13 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE OverloadedStrings #-}
+import Control.Monad ((>>=), (>>))
+import Data.String (fromString)
+import Data.Maybe (Maybe(Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Function (const, ($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import System.IO (IO)
 import Test.Hspec
 import Network.Connection
 import Network.HTTP.Client

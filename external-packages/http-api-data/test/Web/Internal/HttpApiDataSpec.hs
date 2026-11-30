@@ -1,6 +1,21 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 module Web.Internal.HttpApiDataSpec (spec) where
 
+
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.List (filter, (++))
+import Data.Maybe (Maybe(Nothing))
+import Data.Either (Either(Right))
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ordering)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integer)
 
 import qualified Data.ByteString            as BS
 import           Data.ByteString.Builder    (toLazyByteString)

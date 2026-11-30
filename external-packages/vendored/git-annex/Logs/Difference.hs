@@ -12,6 +12,12 @@ module Logs.Difference (
 	module Logs.Difference.Pure
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($), (.))
+
 import qualified Data.Map as M
 import qualified Data.Attoparsec.ByteString as A
 import Data.ByteString.Builder

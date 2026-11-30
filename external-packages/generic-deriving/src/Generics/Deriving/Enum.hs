@@ -1,12 +1,7 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE DefaultSignatures #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE KindSignatures #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE TypeSynonymInstances #-}
 
 #include "HsBaseConfig.h"
 
@@ -28,6 +23,19 @@ module Generics.Deriving.Enum (
   , rangeDefault, indexDefault, inRangeDefault
 
   ) where
+
+import Prelude (fromInteger, negate)
+
+import Data.List (concat, drop, foldr, length, map, take, zip, (++), (!!))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either)
+import Data.Bool (Bool(False, True), (&&))
+import Data.Function (const, (.))
+import Data.Ord (Ord((<=), (>)), Ordering)
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Enum (Enum)
+import Prelude (Double, Float, Integer, Integral, Num((+), (-)), error,
+                fromIntegral)
 
 import           Control.Applicative (Const, ZipList)
 
@@ -114,8 +122,9 @@ instance (Enum' f, Enum' g) => Enum' (f :*: g) where
 genumDefault :: (Generic a, Enum' (Rep a)) => [a]
 genumDefault = map to enum'
 
-toEnumDefault :: (Generic a, Enum' (Rep a)) => Int -> a
-toEnumDefault i = let l = enum'
+toEnumDefault :: forall a. (Generic a, Enum' (Rep a)) => Int -> a
+toEnumDefault i = let l :: [Rep a ()]
+                      l = enum'
                   in if (length l > i)
                       then to (l !! i)
                        else error "toEnum: invalid index"

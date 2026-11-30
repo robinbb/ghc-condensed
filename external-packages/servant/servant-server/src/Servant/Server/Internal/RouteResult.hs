@@ -1,9 +1,15 @@
 {-# LANGUAGE DeriveFunctor         #-}
-{-# LANGUAGE FlexibleInstances     #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE TypeFamilies          #-}
 {-# LANGUAGE UndecidableInstances  #-}
 module Servant.Server.Internal.RouteResult where
+
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq)
+import Text.Read (Read)
+import Text.Show (Show)
 
 import           Control.Monad
                  (ap, liftM)

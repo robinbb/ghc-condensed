@@ -23,6 +23,16 @@ module Logs.View (
 	prop_branchView_legal,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Text.Show (Show(show))
+import Prelude (Num((+)), fromIntegral)
+
 import Annex.Common
 import Types.View
 import Types.MetaData

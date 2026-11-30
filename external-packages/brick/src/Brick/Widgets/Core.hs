@@ -1,7 +1,4 @@
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE TupleSections #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
@@ -123,6 +120,30 @@ module Brick.Widgets.Core
   , cropToContext
   )
 where
+
+import Data.String (fromString)
+import Prelude (fromInteger, negate)
+
+import Data.List (concatMap, filter, foldl, length, maximum, null,
+                  replicate, take, unzip, zip, zipWith, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, max, min, (<), (<=), (>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show(show))
+import Prelude (Double, Fractional((/)), Integral(div),
+                Num(abs, (*), (+), (-)), Real(toRational), RealFrac(round),
+                error, fromIntegral, type (~), ($!))
 
 #if !(MIN_VERSION_base(4,11,0))
 import Data.Monoid ((<>))

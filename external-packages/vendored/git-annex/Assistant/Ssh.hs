@@ -9,6 +9,19 @@
 
 module Assistant.Ssh where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (id, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show(show))
+
 import Annex.Common
 import Utility.Tmp
 import Utility.Tmp.Dir

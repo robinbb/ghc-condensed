@@ -3,13 +3,11 @@
 {-# LANGUAGE Trustworthy #-}
 #endif
 #ifndef NO_MULTI_PARAM_TYPE_CLASSES
-{-# LANGUAGE MultiParamTypeClasses #-}
 #endif
 #ifndef NO_NEWTYPE_DERIVING
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 #endif
 #ifndef NO_TYPEABLE
-{-# LANGUAGE DeriveDataTypeable #-}
 #endif
 -- | Modifiers for test data.
 --
@@ -72,6 +70,8 @@ module Test.QuickCheck.Modifiers
   , PrintableString(..)
   )
  where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 --------------------------------------------------------------------------
 -- imports

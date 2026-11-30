@@ -51,8 +51,7 @@ library
   hs-source-dirs:      src
   exposed-modules:     HsLua.Module.DocLayout
   other-extensions:    CPP
-                     , FlexibleInstances
-                     , LambdaCase
+
 
 test-suite hslua-module-doclayout-test
   import:              common-options

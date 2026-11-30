@@ -44,6 +44,8 @@ This module defines 'Default' instances for the types 'S.Set', 'M.Map',
 -}
 module Data.Default.Instances.Containers () where
 
+import Data.Monoid (Monoid(mempty))
+
 import Data.Default.Class
 import Data.Monoid (mempty)
 import qualified Data.Set as S

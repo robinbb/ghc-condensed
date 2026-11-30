@@ -1,13 +1,8 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE Safe #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE ConstraintKinds #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE Rank2Types #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE EmptyCase #-}
 -----------------------------------------------------------------------------
@@ -29,6 +24,10 @@ module Data.Functor.Contravariant.Generic
   , Deciding1(..)
   ) where
 
+import Data.Either (Either(Left, Right))
+import Data.Function (($), (.))
+
+import Data.Kind (Type)
 import Data.Functor.Contravariant
 import Data.Functor.Contravariant.Divisible
 import GHC.Generics
@@ -56,7 +55,7 @@ instance (Generic a, GG (Rep a), GDeciding q (Rep' a)) => Deciding q a  where
 
 type Rep' a = Swizzle (Rep a)
 type Rep1' f = Swizzle (Rep1 f)
-type family Swizzle (r :: * -> *) :: * -> *
+type family Swizzle (r :: Type -> Type) :: Type -> Type
 type instance Swizzle (M1 i c f) = M1 i c (Swizzle f)
 type instance Swizzle V1 = V1
 type instance Swizzle U1 = U1

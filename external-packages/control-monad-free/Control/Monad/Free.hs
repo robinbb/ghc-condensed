@@ -1,9 +1,6 @@
 {-# LANGUAGE StandaloneDeriving #-}
-{-# LANGUAGE Rank2Types #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE DeriveGeneric, DeriveDataTypeable #-}
-{-# LANGUAGE FlexibleInstances, FlexibleContexts, UndecidableInstances #-}
+{-# LANGUAGE DeriveGeneric #-}
+{-# LANGUAGE UndecidableInstances #-}
 {-# OPTIONS -Wno-name-shadowing #-}
 
 module Control.Monad.Free (
@@ -24,6 +21,18 @@ module Control.Monad.Free (
 -- * Translate between Free monad and Free monad transformer computations
    trans, trans', untrans,liftFree
   ) where
+
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), not)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail), mapM,
+                      mapM_, sequence, sequence_, (=<<))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, (>)), Ordering(GT, LT))
+import Text.Show (Show(showList, showsPrec), showParen)
 
 import Control.Applicative
 import Control.Monad hiding (fail)

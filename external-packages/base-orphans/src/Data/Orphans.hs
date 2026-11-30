@@ -1,16 +1,9 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DataKinds #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveFoldable #-}
 {-# LANGUAGE DeriveFunctor #-}
 {-# LANGUAGE DeriveTraversable #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE KindSignatures #-}
-{-# LANGUAGE PolyKinds #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE TypeFamilies #-}
@@ -18,7 +11,6 @@
 {-# LANGUAGE UndecidableInstances #-}
 
 #if __GLASGOW_HASKELL__ < 806
-{-# LANGUAGE TypeInType #-}
 #endif
 
 {-# OPTIONS_GHC -Wno-deprecations #-}
@@ -31,6 +23,7 @@ module Data.Orphans () where
 
 #ifdef __GLASGOW_HASKELL__
 # if !(MIN_VERSION_base(4,11,0))
+
 import qualified Control.Monad.Fail as Fail (MonadFail(..))
 # endif
 

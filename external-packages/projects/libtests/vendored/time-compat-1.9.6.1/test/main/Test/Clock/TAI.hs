@@ -2,6 +2,8 @@ module Test.Clock.TAI
     ( testTAI
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Time.Compat
 import Data.Time.Clock.TAI.Compat
 import Test.Tasty

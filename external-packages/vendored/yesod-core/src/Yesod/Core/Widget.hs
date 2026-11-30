@@ -1,14 +1,9 @@
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE QuasiQuotes #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TupleSections #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE TypeSynonymInstances #-}
 {-# LANGUAGE UndecidableInstances #-}
 
 -- | Widgets combine HTML with JS and CSS dependencies with a unique identifier
@@ -57,6 +52,19 @@ module Yesod.Core.Widget
     , whamletFileWithSettings
     , asWidgetT
     ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either, either)
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Monoid (Monoid(mempty))
+import System.IO (FilePath)
+import Prelude (type (~))
 
 import Data.Monoid (Last (..))
 import qualified Text.Blaze.Html5 as H

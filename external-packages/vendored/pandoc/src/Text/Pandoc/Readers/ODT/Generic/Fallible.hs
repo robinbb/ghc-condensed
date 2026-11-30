@@ -18,6 +18,14 @@ module Text.Pandoc.Readers.ODT.Generic.Fallible
   , chooseMaxWith
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Function (($))
+import Data.Monoid (Monoid(mappend))
+
 -- | Default for now. Will probably become a class at some point.
 type Failure = ()
 

@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedStrings #-}
 {- |
 Module      : Text.Pandoc.Lua.Filter
@@ -13,6 +12,19 @@ module Text.Pandoc.Lua.Filter
   ( runFilterFile
   , runFilterFile'
   ) where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (foldr)
+import Data.Maybe (Maybe(Just))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative(pure, (<*)))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord((>=)))
+import System.IO (FilePath)
+import Prelude (Num((-)))
 import Control.Monad ((>=>), (<$!>))
 import HsLua as Lua
 import Text.Pandoc.Definition (Pandoc)

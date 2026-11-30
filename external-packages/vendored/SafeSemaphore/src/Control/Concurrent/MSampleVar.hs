@@ -1,4 +1,4 @@
-{-# LANGUAGE DeriveDataTypeable, CPP #-}
+{-# LANGUAGE CPP #-}
 --
 -- Module      :  Control.Concurrent.MSampleVar
 -- Copyright   :  (c) Chris Kuklewicz 2011
@@ -26,6 +26,14 @@ module Control.Concurrent.MSampleVar
          writeSV,    -- :: MSampleVar a -> a -> IO ()
          isEmptySV,  -- :: MSampleVar a -> IO Bool
        ) where
+
+import Control.Monad ((>>), (>>=))
+
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return), (=<<))
+import Data.Eq (Eq)
+import System.IO (IO)
 
 import Control.Monad(void,join)
 import Control.Concurrent.MVar(MVar,newMVar,newEmptyMVar,tryTakeMVar,takeMVar,putMVar,withMVar,isEmptyMVar)

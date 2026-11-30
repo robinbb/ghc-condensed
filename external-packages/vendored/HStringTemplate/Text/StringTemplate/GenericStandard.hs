@@ -1,10 +1,11 @@
-{-# LANGUAGE FlexibleInstances, OverlappingInstances, UndecidableInstances, Rank2Types, ScopedTypeVariables #-}
+{-# LANGUAGE UndecidableInstances #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 --------------------------------------------------------------------
 -- | Generic Instance for ToSElem using standard Data.Generic libraries.
 --------------------------------------------------------------------}
 
 module Text.StringTemplate.GenericStandard() where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified Data.Map as M
 import Text.StringTemplate.Classes
 import Text.StringTemplate.Instances()

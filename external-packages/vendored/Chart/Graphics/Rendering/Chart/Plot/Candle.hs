@@ -23,6 +23,8 @@ module Graphics.Rendering.Chart.Plot.Candle(
     plot_candle_values,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Lens hiding (op)
 
 import Graphics.Rendering.Chart.Geometry hiding (close)

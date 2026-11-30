@@ -13,6 +13,17 @@
 -- more description and examples.
 module Data.List.Split.Internals where
 
+import Data.List (concatMap, drop, elem, filter, length, map, null, span,
+                  take, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (const, id, ($), (.))
+import Control.Monad (Monad((>>=)))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Show (Show)
+import Prelude (Integral)
+
 import Data.List (genericSplitAt)
 
 -- * Types and utilities

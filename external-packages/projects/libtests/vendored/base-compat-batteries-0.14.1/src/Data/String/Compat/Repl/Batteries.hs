@@ -5,4 +5,5 @@
 module Data.String.Compat.Repl.Batteries (
   module Data.String.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" Data.String.Compat

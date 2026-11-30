@@ -3,6 +3,8 @@
 
 module DocTest.Data.Monoid.HT where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Monoid.HT
 import qualified Test.DocTest.Driver as DocTest
 

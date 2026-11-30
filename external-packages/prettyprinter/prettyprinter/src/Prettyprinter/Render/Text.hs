@@ -18,6 +18,12 @@ module Prettyprinter.Render.Text (
 
 
 
+import Control.Monad ((>>))
+
+import Data.Function ((.))
+import Control.Applicative (Applicative(pure))
+import Data.Monoid (Monoid(mempty))
+
 import           Data.Text              (Text)
 import qualified Data.Text.IO           as T
 import qualified Data.Text.Lazy         as TL

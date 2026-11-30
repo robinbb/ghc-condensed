@@ -1,13 +1,9 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveFoldable #-}
 {-# LANGUAGE DeriveFunctor #-}
 {-# LANGUAGE DeriveTraversable #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE KindSignatures #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
@@ -18,18 +14,14 @@
 #endif
 
 #if __GLASGOW_HASKELL__ >= 706
-{-# LANGUAGE PolyKinds #-}
 #endif
 
 #if __GLASGOW_HASKELL__ >= 708
-{-# LANGUAGE DataKinds #-}
 # if __GLASGOW_HASKELL__ < 710
-{-# LANGUAGE NullaryTypeClasses #-}
 # endif
 #endif
 
 #if __GLASGOW_HASKELL__ >= 800 && __GLASGOW_HASKELL__ < 806
-{-# LANGUAGE TypeInType #-}
 #endif
 
 {-# OPTIONS_GHC -fno-warn-deprecations #-}
@@ -39,6 +31,8 @@ Exports orphan instances that mimic instances available in later versions of @ba
 To use them, simply @import Data.Orphans ()@.
 -}
 module Data.Orphans () where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 #if __GLASGOW_HASKELL__ >= 701 && !(MIN_VERSION_base(4,12,0))
 import           GHC.Generics as Generics hiding (prec)

@@ -1,5 +1,7 @@
 module Network.Wai.Test.Internal where
 
+import System.IO (IO)
+
 import Control.Monad.Trans.Reader (ReaderT, runReaderT)
 import qualified Control.Monad.Trans.State as ST
 import Data.ByteString (ByteString)

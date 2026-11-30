@@ -1,7 +1,6 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE Safe #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 module Protolude.Safe (
     headMay
@@ -25,6 +24,10 @@ module Protolude.Safe (
   , atDef
 ) where
 
+
+import Data.Eq ((==))
+import Data.String (fromString)
+import Prelude (fromInteger)
 
 import Data.Ord (Ord, (<))
 import Data.Int (Int)

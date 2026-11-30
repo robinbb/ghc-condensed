@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE ConstraintKinds #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE TupleSections #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UndecidableInstances #-}
@@ -12,6 +10,14 @@ module Yesod.Core.Class.Handler
     , liftHandlerT
     , liftWidgetT
     ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Monoid (Monoid)
 
 import Yesod.Core.Types
 import Control.Monad.Logger (MonadLogger)

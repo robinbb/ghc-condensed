@@ -1,6 +1,8 @@
 {-# LANGUAGE CPP #-}
 module Examples.LongSub where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Monoid
 import Options.Applicative
 

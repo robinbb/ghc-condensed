@@ -1,6 +1,10 @@
 
 module Test.Util(main) where
 
+import Control.Monad ((>>))
+
+import Data.Function (($))
+
 import Development.Shake.Util
 import Test.Type
 

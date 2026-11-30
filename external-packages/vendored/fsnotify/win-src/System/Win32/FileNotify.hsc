@@ -3,7 +3,7 @@
 {-# LANGUAGE InterruptibleFFI #-}
 #endif
 
-{-# LANGUAGE LambdaCase #-}
+
 
 module System.Win32.FileNotify (
   Handle
@@ -11,6 +11,8 @@ module System.Win32.FileNotify (
   , getWatchHandle
   , readDirectoryChanges
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Char (isSpace)
 import Foreign ((.|.), Ptr, FunPtr, alloca, allocaBytes, castPtr, nullFunPtr, peekByteOff, plusPtr)

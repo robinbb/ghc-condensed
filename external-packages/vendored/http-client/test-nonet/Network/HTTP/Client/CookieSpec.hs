@@ -1,6 +1,18 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Network.HTTP.Client.CookieSpec where
 
+import Control.Monad ((>>), (>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (and, map, or)
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False, True), not)
+import Data.Function (($))
+import Control.Monad (Monad(return), mapM_)
+import Data.String (String)
+import System.IO (IO)
+
 import           Control.Monad (when)
 import           Data.Monoid
 import           Data.Time.Clock

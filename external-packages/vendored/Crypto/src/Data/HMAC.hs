@@ -16,6 +16,8 @@ module Data.HMAC(
    HashMethod(HashMethod, digest, input_blocksize),
    ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Digest.SHA1 as SHA1
 import Data.Digest.MD5 as MD5
 import Data.Word (Word32)

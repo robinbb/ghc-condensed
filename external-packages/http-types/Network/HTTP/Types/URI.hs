@@ -83,6 +83,9 @@ module Network.HTTP.Types.URI (
 )
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Control.Arrow (second, (***))
 import Data.Bits (shiftL, (.|.))
 import qualified Data.ByteString as B

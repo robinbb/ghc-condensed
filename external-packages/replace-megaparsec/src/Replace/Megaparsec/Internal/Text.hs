@@ -12,7 +12,6 @@
 --
 -- Names in this module may change without a major version increment.
 
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 
@@ -23,6 +22,16 @@ module Replace.Megaparsec.Internal.Text
   , anyTillText
   )
 where
+
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Ord (Ord((<), (>), (>=)))
+import Prelude (Num((-)), type (~))
 
 import Control.Monad
 import qualified Data.Text as T

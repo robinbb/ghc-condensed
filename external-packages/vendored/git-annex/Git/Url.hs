@@ -14,6 +14,16 @@ module Git.Url (
 	path,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import System.IO (FilePath)
+import Prelude (Integer, Num((-)))
+
 import Network.URI hiding (scheme, authority, path)
 
 import Common

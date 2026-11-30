@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, RankNTypes, BangPatterns #-}
+{-# LANGUAGE CPP, BangPatterns #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE Trustworthy #-}
 -----------------------------------------------------------------------------

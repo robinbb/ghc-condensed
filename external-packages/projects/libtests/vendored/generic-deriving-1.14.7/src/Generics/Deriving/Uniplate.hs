@@ -1,11 +1,6 @@
 {-# LANGUAGE DefaultSignatures #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE TypeSynonymInstances #-}
 
 {- |
 Module      :  Generics.Deriving.Uniplate
@@ -48,6 +43,17 @@ module Generics.Deriving.Uniplate (
   , Context'(..)
   ) where
 
+
+import Data.List (foldr, map, (++))
+import Data.Maybe (Maybe, maybe)
+import Data.Either (Either)
+import Data.Tuple (uncurry)
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Int (Int)
+import Prelude (Double, Float, error)
 
 import Generics.Deriving.Base
 

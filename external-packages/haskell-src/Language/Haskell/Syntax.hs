@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP                #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 
 -----------------------------------------------------------------------------
 -- |
@@ -62,6 +61,8 @@ module Language.Haskell.Syntax (
     SrcLoc(..),
   ) where
 
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 #ifdef __GLASGOW_HASKELL__
 import           Data.Generics.Basics

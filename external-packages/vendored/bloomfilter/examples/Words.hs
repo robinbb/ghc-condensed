@@ -4,6 +4,8 @@
 
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad (forM_, mapM_)
 import qualified Data.BloomFilter as BF
 import Data.BloomFilter.Hash (cheapHashes)

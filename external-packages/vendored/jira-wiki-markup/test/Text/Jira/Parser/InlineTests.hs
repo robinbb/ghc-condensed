@@ -11,6 +11,9 @@ Tests for the jira wiki inline markup parsers.
 -}
 module Text.Jira.Parser.InlineTests (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Data.Either (isLeft)
 import Data.Text ()
 import Text.Jira.Markup

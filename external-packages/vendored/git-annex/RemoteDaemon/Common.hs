@@ -13,6 +13,16 @@ module RemoteDaemon.Common
 	, robustConnection
 	) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (const, ($))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Prelude (Num((*)))
+
 import qualified Annex
 import Annex.Common
 import RemoteDaemon.Types

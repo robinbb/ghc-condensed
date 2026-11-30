@@ -15,6 +15,20 @@ module Documentation.Haddock.Parser.Identifier (
   parseValid,
 ) where
 
+import Control.Monad (fail, guard, (>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.List (elem)
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Char (Char)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (Num((+), (-)))
+
 import Documentation.Haddock.Types           ( Namespace(..) )
 import Documentation.Haddock.Parser.Monad
 import qualified Text.Parsec as Parsec
@@ -26,7 +40,6 @@ import Data.Text (Text)
 import qualified Data.Text as T
 
 import           Data.Char (isAlpha, isAlphaNum)
-import Control.Monad (guard)
 import Data.Maybe
 import CompatPrelude
 

@@ -1,4 +1,9 @@
 {-# LANGUAGE BangPatterns #-}
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+import Data.Function (($))
+import System.IO (IO)
 import           Control.Monad          (forM)
 import qualified Data.ByteString.Base16 as Base16
 import qualified Data.ByteString.Char8  as BS8

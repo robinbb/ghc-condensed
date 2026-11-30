@@ -1,5 +1,4 @@
 {-# LANGUAGE Safe #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 module Protolude.Semiring
   ( Semiring,

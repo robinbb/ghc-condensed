@@ -1,5 +1,16 @@
 {-# LANGUAGE CPP, OverloadedStrings #-}
 module Cheapskate.Html (renderDoc, renderBlocks, renderInlines) where
+import Data.String (fromString)
+import Prelude (fromInteger)
+import Data.List (length, map, null, span, (++), (!!))
+import Data.Bool (Bool(..), not, otherwise, (&&), (||))
+import Data.Function (id, ($), (.))
+import Control.Monad (mapM_)
+import Data.Foldable (Foldable(..))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>=)))
+import Data.String (String)
+import Prelude (Num((-)))
 import Cheapskate.Types
 import Data.Text (Text)
 import Data.Char (isDigit, isHexDigit, isAlphaNum)

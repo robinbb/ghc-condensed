@@ -12,6 +12,16 @@ module Graphics.Vty.Platform.Unix.Input.Terminfo
   )
 where
 
+import Prelude (fromInteger)
+
+import Data.List (concat, map, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (flip, ($), (.))
+import Data.Eq (Eq((/=)))
+import Data.Enum (Enum(toEnum))
+import Data.String (String)
+import Text.Show (Show(show))
+
 import Data.Maybe (mapMaybe)
 import Graphics.Vty.Input.Events
 import qualified Graphics.Vty.Platform.Unix.Input.Terminfo.ANSIVT as ANSIVT

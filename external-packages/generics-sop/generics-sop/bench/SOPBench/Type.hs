@@ -1,11 +1,10 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE KindSignatures #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TypeFamilies #-}
 module SOPBench.Type where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.DeepSeq
 import qualified Generics.SOP as SOP

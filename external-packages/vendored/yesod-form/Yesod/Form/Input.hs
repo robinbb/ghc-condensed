@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE OverloadedStrings #-}
 
 -- | Provides for getting input from either GET or POST params without
@@ -13,6 +12,19 @@ module Yesod.Form.Input
     , ireq
     , iopt
     ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(pure, (<*>)))
 
 import Yesod.Form.Types
 import Data.Text (Text)

@@ -1,9 +1,10 @@
-{-# LANGUAGE RankNTypes #-}
 
 -- | Tests for "Test.ChasingBottoms.SemanticOrd". The functions using
 -- tweaks are currently not tested.
 
 module Test.ChasingBottoms.SemanticOrd.Tests (tests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Test.ChasingBottoms.SemanticOrd
 import Test.ChasingBottoms.TestUtilities

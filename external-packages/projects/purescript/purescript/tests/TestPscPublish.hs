@@ -1,5 +1,8 @@
 module TestPscPublish where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
 import Prelude
 
 import Control.Exception (tryJust)

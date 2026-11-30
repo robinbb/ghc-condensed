@@ -4,6 +4,20 @@
 
 module Common.Unit where
 
+import Control.Monad ((>>))
+import Data.String (fromString)
+import GHC.IsList (fromListN)
+import Prelude (fromInteger)
+
+import Data.List (take, (++))
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either(Left, Right))
+import Data.Function (($))
+import Control.Monad (Monad(return), mapM_)
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+
 import Hledger.Flow.BaseDir (relativeToBase')
 import Hledger.Flow.Common
 import Hledger.Flow.DocHelpers (docURL)
@@ -26,7 +40,7 @@ testShowCmdArgs :: Test
 testShowCmdArgs =
   TestCase
     ( do
-        let opts = ["--number", "/tmp/file with spaces"]
+        let opts = ["--number", "/tmp/file with spaces"] :: [T.Text]
         let expected = "--number '/tmp/file with spaces'"
         let actual = showCmdArgs opts
         assertEqual "Convert command-line arguments to text" expected actual
@@ -113,10 +127,10 @@ testGroupValuesBy :: Test
 testGroupValuesBy =
   TestCase
     ( do
-        let values = ["b2", "a1", "b1", "a2"]
+        let values = ["b2", "a1", "b1", "a2"] :: [String]
         let grouped = groupValuesBy (take 1) values
         let normalize = Map.map List.sort
-        let expected = Map.fromList [("a", ["a1", "a2"]), ("b", ["b1", "b2"])]
+        let expected = Map.fromList [("a", ["a1", "a2"]), ("b", ["b1", "b2"])] :: Map.Map String [String]
         assertEqual "Group values by key" (normalize expected) (normalize grouped)
     )
 

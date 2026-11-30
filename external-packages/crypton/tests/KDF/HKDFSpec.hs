@@ -2,6 +2,16 @@
 
 module KDF.HKDFSpec (spec) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (zip)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Num((*), (+)))
+
 import Control.Exception (evaluate)
 import Crypto.Error (CryptoError (..), CryptoFailable (..))
 import Crypto.Hash (HashAlgorithm, SHA1, SHA256, SHA384, SHA512)

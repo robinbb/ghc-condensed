@@ -6,6 +6,9 @@ module Language.PureScript.Ide.Rebuild
   , rebuildFile
   ) where
 
+
+import Data.String (fromString)
+
 import Protolude hiding (moduleName)
 
 import "monad-logger" Control.Monad.Logger (LoggingT, MonadLogger, logDebug)

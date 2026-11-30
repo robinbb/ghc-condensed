@@ -32,6 +32,8 @@ module Aws.DynamoDb.Commands.Table
     ) where
 
 -------------------------------------------------------------------------------
+import Data.String (fromString)
+
 import           Control.Applicative
 import           Data.Aeson            ((.!=), (.:), (.:?), (.=))
 import qualified Data.Aeson            as A

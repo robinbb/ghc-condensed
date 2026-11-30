@@ -7,6 +7,8 @@ module Language.Haskell.HsColour.ColourHighlight
   , hlProjectToBasicColour8
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Word
 
 -- | Colours supported by ANSI codes.

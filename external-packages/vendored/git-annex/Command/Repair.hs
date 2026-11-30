@@ -7,6 +7,13 @@
 
 module Command.Repair where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool, otherwise, (||))
+import Data.Function (($), (.))
+
 import Command
 import qualified Annex
 import qualified Git.Repair

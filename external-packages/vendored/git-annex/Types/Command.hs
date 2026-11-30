@@ -5,9 +5,20 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE RankNTypes #-}
 
 module Types.Command where
+
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe)
+import Data.Bool (Bool)
+import Data.Eq (Eq((==)))
+import Data.Bounded (Bounded)
+import Data.Enum (Enum)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO)
 
 import Data.Ord
 import Options.Applicative.Types (Parser)

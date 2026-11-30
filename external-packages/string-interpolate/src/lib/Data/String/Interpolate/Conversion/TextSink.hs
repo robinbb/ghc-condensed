@@ -1,14 +1,13 @@
 {-# OPTIONS -Wno-orphans           #-}
 {-# LANGUAGE CPP                   #-}
-{-# LANGUAGE DataKinds             #-}
-{-# LANGUAGE FlexibleInstances     #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE Strict                #-}
 {-# LANGUAGE TypeFamilies          #-}
 
 module Data.String.Interpolate.Conversion.TextSink
   ()
 where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import qualified Data.ByteString         as B
 import qualified Data.ByteString.Builder as LB

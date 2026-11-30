@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE PatternGuards #-}
 {- |
@@ -16,6 +15,25 @@ JIRA:
 <https://jira.atlassian.com/secure/WikiRendererHelpAction.jspa?section=all>
 -}
 module Text.Pandoc.Writers.Jira ( writeJira ) where
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (all, elem, length, lookup, map, notElem, null, reverse,
+                  (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (uncurry)
+import Data.Bool (Bool(False, True), otherwise, (&&), (||))
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return), mapM, (=<<))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show(show))
+import Prelude (Num((+)))
 import Control.Monad.Reader (ReaderT, ask, asks, runReaderT)
 import Control.Monad.State.Strict (StateT, evalStateT, gets, modify)
 import Data.Text (Text)

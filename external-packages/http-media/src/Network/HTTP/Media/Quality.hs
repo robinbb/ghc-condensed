@@ -15,6 +15,8 @@ module Network.HTTP.Media.Quality
   )
 where
 
+import Data.String (fromString)
+
 import Data.ByteString (ByteString)
 import qualified Data.ByteString.Char8 as BS
 import Data.ByteString.UTF8 (toString)

@@ -49,6 +49,20 @@ module Crypto.PubKey.ECC.P256 (
     scalarToInteger,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Tuple (fst)
+import Data.Bool (Bool, otherwise)
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare), Ordering)
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Integer, error)
+
 import Data.Word
 import Foreign.C.Types
 import Foreign.Ptr

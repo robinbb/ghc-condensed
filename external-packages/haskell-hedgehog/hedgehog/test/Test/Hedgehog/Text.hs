@@ -1,6 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 module Test.Hedgehog.Text where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Data.Int (Int64)
 import           Data.Typeable (Typeable)

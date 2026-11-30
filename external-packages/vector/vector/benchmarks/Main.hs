@@ -1,6 +1,8 @@
 {-# LANGUAGE BangPatterns #-}
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Bench.Vector.Algo.MutableSet      (mutableSet)
 import Bench.Vector.Algo.ListRank        (listRank)
 import Bench.Vector.Algo.Rootfix         (rootfix)

@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import System.Console.Terminal.Size
 import System.IO
 import GHC.IO.Handle

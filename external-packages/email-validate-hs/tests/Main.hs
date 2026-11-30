@@ -4,6 +4,9 @@
 
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Control.Exception (evaluate)
 import Control.Monad (forM_)
 import Data.ByteString (ByteString)

@@ -1,9 +1,9 @@
 {
 {-# LANGUAGE FunctionalDependencies #-}
-{-# LANGUAGE FlexibleInstances #-}
 -- For ancient GHC 7.0.4
-{-# LANGUAGE MultiParamTypeClasses #-}
 module Main where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Monad (when)
 import Data.Char

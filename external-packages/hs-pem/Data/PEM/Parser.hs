@@ -17,6 +17,20 @@ module Data.PEM.Parser
     , pemParseLBS
     ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (map, null, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (otherwise, (&&))
+import Data.Function (($))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((>)))
+import Data.Enum (Enum(fromEnum))
+import Data.String (String)
+import Prelude (fromIntegral)
+
 import Data.Either (partitionEithers)
 import Data.ByteString (ByteString)
 import qualified Data.ByteString.Char8 as BC

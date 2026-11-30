@@ -1,5 +1,7 @@
 module Foreign.Marshal.Utils.CompatSpec (main, spec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Hspec
 
 import Foreign.Marshal.Alloc

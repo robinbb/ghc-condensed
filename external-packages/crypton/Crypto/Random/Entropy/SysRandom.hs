@@ -18,6 +18,15 @@ module Crypto.Random.Entropy.SysRandom (
     SysRandom,
 ) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import System.IO (IO)
+import Prelude (fromIntegral)
+
 import Crypto.Random.Entropy.Source
 import Data.Word (Word8)
 import Foreign.C.Types

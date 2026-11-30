@@ -13,6 +13,8 @@ module Text.CSS.Parse
     , parseAttrs
     ) where
 
+import Data.String (fromString)
+
 import Prelude hiding (takeWhile, take)
 import Data.Attoparsec.Text
 import Data.Text (Text, strip)

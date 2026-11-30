@@ -3,6 +3,12 @@ module Network.Wai.Middleware.AcceptOverride (
     acceptOverride,
 ) where
 
+import Data.String (fromString)
+
+import Data.List (lookup)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+
 import Control.Monad (join)
 import Network.Wai
 

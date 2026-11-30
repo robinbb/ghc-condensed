@@ -2,6 +2,11 @@ module Yamlet.Aeson.Test.Decode
   ( decodeTests
   ) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Applicative
 import Data.Aeson qualified as A
 import Data.Aeson.Types qualified as A

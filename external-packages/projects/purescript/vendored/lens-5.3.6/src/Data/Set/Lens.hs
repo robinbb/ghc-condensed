@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE Rank2Types #-}
 
 {-# LANGUAGE Trustworthy #-}
 
@@ -19,6 +18,8 @@ module Data.Set.Lens
   ( setmapped
   , setOf
   ) where
+
+import Data.Ord (Ord)
 
 import Control.Lens.Getter ( Getting, views )
 import Control.Lens.Setter ( setting )

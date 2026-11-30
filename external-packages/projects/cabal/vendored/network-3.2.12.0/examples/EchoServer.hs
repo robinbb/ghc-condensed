@@ -1,6 +1,8 @@
 -- Echo server program
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Concurrent (forkFinally)
 import qualified Control.Exception as E
 import Control.Monad (forever, unless, void)

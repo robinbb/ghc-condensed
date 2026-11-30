@@ -5,6 +5,9 @@ module Spec.SelfWeeding.SelfWeeding where
 -- itself (a root pattern, a root-instance and a root-module that match
 -- nothing).
 
+import Data.Int (Int)
+import Prelude (Num(fromInteger, (+)))
+
 root :: Int
 root = helper + 1
 

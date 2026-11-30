@@ -11,6 +11,8 @@ module Language.PureScript.Make.Actions
   , ffiCodegen'
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Control.Monad (unless, when)

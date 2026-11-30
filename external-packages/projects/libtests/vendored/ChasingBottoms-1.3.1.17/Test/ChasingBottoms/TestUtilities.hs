@@ -26,6 +26,8 @@ module Test.ChasingBottoms.TestUtilities
   , pair3
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.QuickCheck
 import Data.List
 import Control.Arrow

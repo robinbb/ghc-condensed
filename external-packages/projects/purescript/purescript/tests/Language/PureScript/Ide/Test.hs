@@ -1,6 +1,13 @@
 {-# LANGUAGE PackageImports    #-}
 module Language.PureScript.Ide.Test where
 
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import GHC.Records (getField)
+import Prelude (fromInteger, fromRational, negate)
+
 import Control.Concurrent.STM (newTVarIO, readTVarIO)
 import "monad-logger" Control.Monad.Logger (NoLoggingT(..))
 import Data.IORef (newIORef)

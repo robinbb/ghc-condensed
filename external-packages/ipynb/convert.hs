@@ -3,7 +3,8 @@
 -- stack runghc --package aeson-pretty convert.hs -- my.ipynb
 
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
+import Data.String (fromString)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Ipynb
 import Data.ByteString.Lazy as LB
 import Data.Aeson.Encode.Pretty (Config(..), defConfig,

@@ -30,6 +30,24 @@ module Yamlet.Internal.Emit
   , spaces
   ) where
 
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import GHC.Records (getField)
+import Prelude (fromInteger)
+
+import Data.List (all, dropWhile, elem, foldr, length, map, null, replicate,
+                  span, (++))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (id, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=), (>), (>=)), Ordering(LT))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Prelude (Num((+), (-)), fromIntegral, subtract, (^))
+
 import Data.ByteString qualified as BS
 import Data.Char
 import Data.Containers.ListUtils

@@ -5,4 +5,5 @@
 module System.IO.Error.Compat.Repl (
   module System.IO.Error.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" System.IO.Error.Compat

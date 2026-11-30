@@ -8,6 +8,11 @@ module Crypto.Random.Probabilistic (
     probabilisticFrom,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.Tuple (fst)
+import Data.Function (($))
+
 import Crypto.Hash (SHA512 (..), hashWith)
 import Crypto.Internal.ByteArray (ByteArrayAccess, ScrubbedBytes)
 import qualified Crypto.Internal.ByteArray as B

@@ -3,6 +3,8 @@ module SimpleVersus
   ( benchmarks -- :: [Benchmark]
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Control.DeepSeq
 import           Criterion.Main
 import qualified Data.Binary                      as Binary

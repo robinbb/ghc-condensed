@@ -1,5 +1,4 @@
 {-# LANGUAGE MultiWayIf #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 -- | Best-effort terminfo-based color mode detection.
 --
 -- This module is exposed for testing purposes only; applications should
@@ -8,6 +7,18 @@ module Graphics.Vty.Platform.Unix.Output.Color
   ( detectColorMode
   )
 where
+
+import Prelude (fromInteger)
+
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Data.String (String)
+import System.IO (IO)
+import Prelude (Num((-)), fromIntegral)
 
 import System.Environment (lookupEnv)
 

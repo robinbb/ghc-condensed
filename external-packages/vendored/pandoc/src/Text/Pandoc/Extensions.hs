@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable         #-}
 {-# LANGUAGE DeriveGeneric              #-}
 {-# LANGUAGE OverloadedStrings          #-}
 {- |
@@ -32,6 +31,23 @@ module Text.Pandoc.Extensions ( Extension(..)
                               , githubMarkdownExtensions
                               , multimarkdownExtensions )
 where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Read (Read)
+import Text.Show (Show(show))
 import Data.Data (Data)
 import qualified Data.Text as T
 import Data.Typeable (Typeable)

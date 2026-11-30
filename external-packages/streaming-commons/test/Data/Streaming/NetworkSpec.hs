@@ -1,6 +1,17 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Data.Streaming.NetworkSpec where
 
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (elem, null, take)
+import Data.Tuple (snd)
+import Data.Bool (Bool(True), otherwise)
+import Data.Function (const, ($), (.))
+import Control.Monad (Monad((>>=)))
+import Data.Ord (Ord((>=)))
+
 import           Control.Concurrent.Async (withAsync)
 import           Control.Exception        (bracket)
 import           Control.Monad            (forever, replicateM_)

@@ -3,20 +3,15 @@
 -- __Note__: the contents of this module are re-exported by
 -- "Test.QuickCheck". You do not need to import it directly.
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleContexts #-}
 #ifndef NO_GENERICS
-{-# LANGUAGE DefaultSignatures, FlexibleContexts, TypeOperators #-}
-{-# LANGUAGE FlexibleInstances, KindSignatures, ScopedTypeVariables #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
+{-# LANGUAGE DefaultSignatures, TypeOperators #-}
 #if __GLASGOW_HASKELL__ >= 710
 #define OVERLAPPING_ {-# OVERLAPPING #-}
 #else
-{-# LANGUAGE OverlappingInstances  #-}
 #define OVERLAPPING_
 #endif
 #endif
 #ifndef NO_POLYKINDS
-{-# LANGUAGE PolyKinds #-}
 #endif
 #ifndef NO_SAFE_HASKELL
 {-# LANGUAGE Trustworthy #-}
@@ -83,6 +78,33 @@ module Test.QuickCheck.Arbitrary
   , infiniteList -- :: Arbitrary a => Gen [a]
   )
  where
+
+import Control.Monad ((>>=))
+
+import Data.List (all, concat, drop, filter, iterate, length, map, null,
+                  take, takeWhile, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, uncurry)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return), mapM)
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, max, min, (<), (<=), (>), (>=)),
+                 Ordering(EQ, GT, LT))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Enum (Enum(enumFromThen, fromEnum, toEnum))
+import Data.Int (Int)
+import Data.Word (Word)
+import Data.Ratio (Rational)
+import Text.Show (Show(show))
+import Prelude (Double, Float, Fractional(fromRational, recip, (/)),
+                Integer, Integral(div, mod, quot, toInteger),
+                Num(abs, fromInteger, negate, (*), (+), (-)),
+                Real(toRational), RealFrac(round, truncate), asTypeOf,
+                fromIntegral, seq)
 
 --------------------------------------------------------------------------
 -- imports

@@ -1,14 +1,29 @@
-{-# LANGUAGE DataKinds #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE TemplateHaskell #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE QuasiQuotes #-}
 {-# OPTIONS_GHC -fno-warn-missing-fields #-}
 
 module Text.Internal.Lucius where
+
+import Prelude (fromInteger)
+
+import Data.List (concat, dropWhile, length, map, null, reverse, (++))
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False, True), otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail), mapM)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=)))
+import Data.Enum (Enum(toEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mconcat))
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (Num((-)), error)
 
 import Text.Shakespeare.Base
 import Language.Haskell.TH.Quote (QuasiQuoter (..))

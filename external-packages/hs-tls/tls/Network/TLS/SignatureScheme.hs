@@ -51,6 +51,15 @@ module Network.TLS.SignatureScheme (
     ecdsaSchemes,
 ) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
+import Data.Bool (Bool(False, True))
+import Data.Eq (Eq)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Num((-)))
+
 import Numeric (showHex)
 
 import Network.TLS.Imports

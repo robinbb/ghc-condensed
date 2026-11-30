@@ -10,6 +10,10 @@
 -- Benchmarking IO output speed of writing a string in Utf8 encoding to a file.
 module Utf8IO (main)  where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Control.Monad
 import           Control.Exception (evaluate)
 

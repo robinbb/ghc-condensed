@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 #if __GLASGOW_HASKELL__ >= 702
 {-# LANGUAGE Trustworthy #-}
 #endif
@@ -13,6 +13,7 @@ import Text.Read.Lex as Base
 import Data.Char (ord)
 import Prelude
 import Text.ParserCombinators.ReadP (ReadP)
+#else
 #endif
 
 #if !(MIN_VERSION_base(4,16,0))

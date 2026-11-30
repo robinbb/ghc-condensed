@@ -1,5 +1,12 @@
 module Foreign.Marshal.Utils.CompatSpec (main, spec) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (IO)
+
 import Test.Hspec
 
 import Foreign.Marshal.Alloc

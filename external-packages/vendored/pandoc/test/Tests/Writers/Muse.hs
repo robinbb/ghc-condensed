@@ -1,6 +1,8 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Tests.Writers.Muse (tests) where
 
+import Data.String (fromString)
+
 import Prelude hiding (unlines)
 import Data.Text (Text, unlines)
 import Test.Tasty

@@ -29,6 +29,25 @@ module Text.Pandoc.Class.PandocPure
   , runPure
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (filter, lookup, map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either)
+import Data.Bool (Bool(False, True), not)
+import Data.Function (flip, ($), (.))
+import Data.Functor (Functor, (<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative)
+import Data.Int (Int)
+import Data.Semigroup (Semigroup)
+import Data.Monoid (Monoid(mempty))
+import System.IO (FilePath, IO)
+import Prelude (userError)
+
 import Codec.Archive.Zip
 import Control.Monad.Trans ( MonadTrans(lift) )
 import Control.Monad.Except

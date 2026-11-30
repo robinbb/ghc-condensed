@@ -1,4 +1,3 @@
-{-# LANGUAGE MultiParamTypeClasses #-}
 
 module Network.TLS.Record.State (
     CryptState (..),
@@ -20,6 +19,15 @@ module Network.TLS.Record.State (
     getBulk,
     getMacSequence,
 ) where
+
+import Prelude (fromInteger)
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Data.Eq (Eq)
+import Text.Show (Show)
+import Prelude (Num((+)))
 
 import Control.Monad.State.Strict
 import qualified Data.ByteArray as BA
@@ -160,6 +168,8 @@ computeDigest _ver tstate hdr content = (digest, incrRecordState tstate)
     hashA = cipherHash cipher
     encodedSeq = encodeWord64 $ msSequence $ stMacState tstate
 
+    macF :: BA.ScrubbedBytes -> ByteString -> BA.ScrubbedBytes
+    msg :: ByteString
     (macF, msg) = (hmac hashA, B.concat [encodedSeq, encodeHeader hdr, content])
 
 makeDigest :: Header -> ByteString -> RecordM ByteString

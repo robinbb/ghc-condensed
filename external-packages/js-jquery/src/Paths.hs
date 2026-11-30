@@ -1,6 +1,8 @@
 -- | Fake cabal module for local building
 module Paths_js_jquery (getDataFileName, version) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Version
 import System.Directory
 import System.FilePath

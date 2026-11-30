@@ -1,6 +1,4 @@
 {-# LANGUAGE CPP                #-}
-{-# LANGUAGE FlexibleInstances  #-}
-{-# LANGUAGE NoImplicitPrelude  #-}
 {-# LANGUAGE OverloadedStrings  #-}
 module Text.DocLayout.HasChars (HasChars(..)) where
 import Prelude

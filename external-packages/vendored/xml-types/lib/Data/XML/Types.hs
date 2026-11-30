@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP #-}
 #if __GLASGOW_HASKELL__
-{-# LANGUAGE DeriveDataTypeable #-}
 #if MIN_VERSION_base(4,4,0)
 {-# LANGUAGE DeriveGeneric #-}
 #endif
@@ -70,6 +69,19 @@ module Data.XML.Types
 	, attributeContent
 	, attributeText
 	) where
+
+import Prelude (fromInteger)
+
+import Data.List (break, drop, lookup, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(False))
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad((>>=)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare))
+import Text.Show (Show(show))
+import Prelude (error, seq)
 
 import           Control.Monad ((>=>))
 import           Data.Function (on)

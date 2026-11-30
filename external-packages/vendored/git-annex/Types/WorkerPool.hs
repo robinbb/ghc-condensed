@@ -7,6 +7,20 @@
 
 module Types.WorkerPool where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (all, concat, length, map, repeat, replicate, take,
+                  unwords, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Num((*)))
+
 import Types.Direction
 
 import Control.Concurrent

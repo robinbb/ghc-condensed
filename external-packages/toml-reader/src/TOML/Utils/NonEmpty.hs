@@ -4,6 +4,9 @@ module TOML.Utils.NonEmpty (
   zipHistory,
 ) where
 
+import Data.Function (($))
+import Data.Semigroup (Semigroup((<>)))
+
 import Data.List (scanl')
 import Data.List.NonEmpty (NonEmpty ((:|)))
 import Data.List.NonEmpty qualified as NonEmpty

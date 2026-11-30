@@ -1,7 +1,26 @@
-{-# Language StandaloneDeriving, DeriveDataTypeable, FlexibleContexts, UndecidableInstances, FlexibleInstances #-}
+{-# Language StandaloneDeriving, UndecidableInstances #-}
 module Language.Javascript.JMacro.Types (
   JType(..), Constraint(..), JLocalType, VarRef, anyType, parseType, runTypeParser
   ) where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either)
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>)), MonadFail(fail), (=<<))
+import Control.Applicative (Applicative((<*)))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Num((+)), error)
 
 import Control.Applicative hiding ((<|>))
 import Data.Char

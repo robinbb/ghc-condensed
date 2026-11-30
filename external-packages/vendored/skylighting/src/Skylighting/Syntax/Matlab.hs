@@ -4,6 +4,8 @@
 -- Instead, modify xml/matlab.xml and 'make bootstrap'.
 module Skylighting.Syntax.Matlab (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

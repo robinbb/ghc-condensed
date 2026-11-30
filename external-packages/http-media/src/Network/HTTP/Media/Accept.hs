@@ -5,6 +5,11 @@ module Network.HTTP.Media.Accept
   )
 where
 
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False))
+import Data.Eq (Eq((==)))
+import Text.Show (Show)
+
 import Data.ByteString (ByteString)
 import qualified Data.CaseInsensitive as CI
 import Data.Proxy (Proxy)

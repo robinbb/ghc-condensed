@@ -12,6 +12,16 @@ module Text.Collate.Normalize
   ( toNFD
   )
 where
+import Prelude (fromInteger)
+import Data.List (break, foldr, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool, otherwise, (&&), (||))
+import Data.Function ((.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=), (>=)))
+import Data.Int (Int)
+import Data.Monoid (Monoid(mempty))
+import Prelude (Integral(div, mod), Num((+), (-)))
 import qualified Data.IntMap as M
 import Text.Collate.UnicodeData (genCanonicalDecompositionMap)
 import Text.Collate.CanonicalCombiningClass (canonicalCombiningClass)

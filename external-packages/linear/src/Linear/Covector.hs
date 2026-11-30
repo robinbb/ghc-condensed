@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, MultiParamTypeClasses, FlexibleInstances, FlexibleContexts #-}
+{-# LANGUAGE CPP #-}
 -----------------------------------------------------------------------------
 -- |
 -- License     :  BSD-style (see the file LICENSE)
@@ -12,6 +12,9 @@ module Linear.Covector
   ( Covector(..)
   , ($*)
   ) where
+
+import Data.Function (const, ($), (.))
+import Prelude (Num(abs, fromInteger, negate, signum, (*), (+), (-)), error)
 
 import Control.Applicative
 import Control.Monad

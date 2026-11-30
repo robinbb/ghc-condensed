@@ -5,7 +5,6 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE TypeSynonymInstances, FlexibleInstances #-}
 {-# LANGUAGE OverloadedStrings #-}
 
 module Types.GitConfig ( 
@@ -29,6 +28,23 @@ module Types.GitConfig (
 	mkRemoteConfigKey,
 	annexInsteadOfUrl,
 ) where
+
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (either)
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (const, id, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (FilePath)
+import Prelude (Double, Fractional((/)), Integer, Num((*)))
 
 import Common
 import qualified Git
@@ -338,6 +354,7 @@ extractGitConfig configsource r = GitConfig
 	getbool k d = fromMaybe d $ getmaybebool k
 	getmaybebool k = Git.Config.isTrueFalse' =<< getmaybe' k
 	getmayberead k = readish =<< getmaybe k
+	getmaybe :: ConfigKey -> Maybe String
 	getmaybe = fmap fromConfigValue . getmaybe'
 	getmaybe' k = Git.Config.getMaybe k r
 	getlist k = map fromConfigValue $ Git.Config.getList k r
@@ -583,6 +600,7 @@ extractRemoteGitConfig r remotename = do
 	getbool k d = fromMaybe d $ getmaybebool k
 	getmaybebool k = Git.Config.isTrueFalse' =<< getmaybe' k
 	getmayberead k = readish =<< getmaybe k
+	getmaybe :: RemoteGitConfigField -> Maybe String
 	getmaybe = fmap fromConfigValue . getmaybe'
 	getmaybe' :: RemoteGitConfigField -> Maybe ConfigValue
 	getmaybe' f =

@@ -8,6 +8,8 @@ module Language.PureScript.Linter.Exhaustive
   ( checkExhaustiveExpr
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 import Protolude (ordNub)
 

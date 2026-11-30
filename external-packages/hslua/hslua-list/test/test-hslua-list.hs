@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings   #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeApplications    #-}
 {-|
 Module      : Main
@@ -10,6 +9,10 @@ Maintainer  : Albert Krewinkel <tarleb@hslua.org>
 Tests for the list type.
 -}
 module Main (main) where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import HsLua.Core as Lua
 import HsLua.List

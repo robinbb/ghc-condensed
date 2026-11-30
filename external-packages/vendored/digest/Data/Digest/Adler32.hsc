@@ -1,4 +1,4 @@
-{-# LANGUAGE ForeignFunctionInterface, FlexibleInstances #-}
+{-# LANGUAGE ForeignFunctionInterface #-}
 ------------------------------------------------------------
 -- |
 -- Copyright    :   (c) 2008 Eugene Kirpichov
@@ -15,6 +15,14 @@
 module Data.Digest.Adler32 (
     Adler32, adler32, adler32Update
 ) where
+
+import Prelude (fromInteger)
+
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import System.IO (IO)
+import Prelude (fromIntegral)
 
 import Data.ByteString.Unsafe (unsafeUseAsCStringLen)
 import Foreign

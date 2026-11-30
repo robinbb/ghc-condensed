@@ -7,10 +7,7 @@
 -- Portability: Non-portable (GHC extensions)
 --
 
-{-# LANGUAGE FlexibleContexts           #-}
-{-# LANGUAGE FlexibleInstances          #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE MultiParamTypeClasses      #-}
 
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 
@@ -20,6 +17,8 @@ module Math.NumberTheory.TestUtils
   , Huge (..)
   , testSmallAndQuick
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Test.Tasty
 import Test.Tasty.SmallCheck as SC

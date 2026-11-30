@@ -69,6 +69,20 @@ module Text.XML.Light.Cursor
 
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
+
+import Data.List (foldl, length, null, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool, not)
+import Data.Function (flip)
+import Control.Monad (Monad(return), (=<<))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Text.Show (Show)
+import Prelude (Num((-)), ($!))
+
 import Text.XML.Light.Types
 import Data.Maybe(isNothing)
 import Control.Monad(mplus)

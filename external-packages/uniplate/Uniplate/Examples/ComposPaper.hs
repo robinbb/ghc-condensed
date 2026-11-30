@@ -3,6 +3,8 @@
 module Examples.ComposPaper where
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- any one of the following will work
 import Examples.ComposBasic
 --import Examples.ComposOverlap

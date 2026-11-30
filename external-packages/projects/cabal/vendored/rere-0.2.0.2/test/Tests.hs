@@ -1,6 +1,8 @@
 {-# LANGUAGE CPP #-}
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.QuickCheck       (label, (===), property)
 import Test.Tasty            (defaultMain, testGroup)
 import Test.Tasty.QuickCheck (testProperty)

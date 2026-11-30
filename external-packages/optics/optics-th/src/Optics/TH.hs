@@ -74,6 +74,9 @@ module Optics.TH
   , abbreviatedNamer
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import GHC.OverloadedLabels (fromLabel)
+
 import Control.Monad.Trans.Class
 import Control.Monad.Trans.State
 import Control.Monad.Trans.Writer

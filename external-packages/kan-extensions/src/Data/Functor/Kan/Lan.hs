@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE Rank2Types #-}
-{-# LANGUAGE PolyKinds #-}
 -------------------------------------------------------------------------------------------
 -- |
 -- Copyright 	: 2008-2016 Edward Kmett
@@ -23,6 +21,10 @@ module Data.Functor.Kan.Lan
   , adjointToLan, lanToAdjoint
   , composedAdjointToLan, lanToComposedAdjoint
   ) where
+
+import Data.Tuple (fst, snd)
+import Data.Function (const, id, (.))
+import Control.Applicative (Applicative(liftA2, pure, (<*>)))
 
 #if !(MIN_VERSION_base(4,18,0))
 import Control.Applicative

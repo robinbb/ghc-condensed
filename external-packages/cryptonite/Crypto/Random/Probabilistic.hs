@@ -9,6 +9,9 @@ module Crypto.Random.Probabilistic
     ( probabilistic
     ) where
 
+import Data.Tuple (fst)
+import Data.Function (($))
+
 import Crypto.Internal.Compat
 import Crypto.Random.Types
 import Crypto.Random

@@ -1,7 +1,7 @@
-{-# LANGUAGE DataKinds #-}
-{-# LANGUAGE KindSignatures #-}
 
 module Spec.TypeDataDecl.TypeDataDecl where
+
+import Data.Int (Int)
 
 data Kind = MkKind
 

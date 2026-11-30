@@ -1,9 +1,22 @@
 -- GENERATED CODE - DO NOT MODIFY
 -- See Generate.hs for details of how to generate
 
-{-# LANGUAGE ExtendedDefaultRules, ScopedTypeVariables, TypeApplications, ViewPatterns #-}
+{-# LANGUAGE ExtendedDefaultRules, TypeApplications, ViewPatterns #-}
 {-# OPTIONS_GHC -Wno-x-partial -Wno-unrecognised-warning-flags #-}
 module TestGen(tests) where
+import Prelude (fromInteger, fromRational, negate)
+import Data.Bool (Bool(False, True), not, (&&))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, max, min, (<), (<=), (>=)),
+                 Ordering(EQ, GT, LT))
+import Data.Enum (Enum(pred, succ))
+import Data.Int (Int)
+import Text.Read (read)
+import Text.Show (Show(show))
+import Prelude (Double, Integral(mod), Num(abs, (*), (+), (-)),
+                RealFrac(round), even, odd, seq, undefined)
 import TestUtil
 import qualified Data.Ord
 import Test.QuickCheck.Instances.Semigroup ()

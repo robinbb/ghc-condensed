@@ -18,6 +18,22 @@ module Crypto.Number.Prime (
     isCoprime,
 ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (and, any, filter, map)
+import Data.Maybe (Maybe(Just))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=), (>), (>=)))
+import Data.Int (Int)
+import Prelude (Integer, Integral(div, mod), Num((*), (+), (-)), error,
+                even, fromIntegral)
+
 import Crypto.Error
 import Crypto.Number.Basic (gcde, sqrti)
 import Crypto.Number.Compat

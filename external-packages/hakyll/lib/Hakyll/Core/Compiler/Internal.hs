@@ -2,10 +2,8 @@
 -- | Internally used compiler module
 {-# LANGUAGE CPP                        #-}
 {-# LANGUAGE DeriveFunctor              #-}
-{-# LANGUAGE FlexibleInstances          #-}
 {-# LANGUAGE GADTs                      #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE MultiParamTypeClasses      #-}
 module Hakyll.Core.Compiler.Internal
     ( -- * Types
       Snapshot
@@ -35,6 +33,24 @@ module Hakyll.Core.Compiler.Internal
     , compilerTellCacheHits
     ) where
 
+
+import Data.Eq ((==))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (lines, map, unlines, (++))
+import Data.Maybe (maybe)
+import Data.Either (Either(Left, Right))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Num((+)))
 
 --------------------------------------------------------------------------------
 import           Control.Applicative            (Alternative (..))

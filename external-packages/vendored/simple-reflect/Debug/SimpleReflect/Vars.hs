@@ -24,6 +24,10 @@ module Debug.SimpleReflect.Vars
     , (⊗), (⊕), (@@)
     ) where
 
+import Prelude (fromInteger)
+
+import Data.List ((++))
+
 import Debug.SimpleReflect.Expr
 
 ------------------------------------------------------------------------------

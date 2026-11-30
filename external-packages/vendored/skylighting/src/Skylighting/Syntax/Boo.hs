@@ -4,6 +4,8 @@
 -- Instead, modify xml/boo.xml and 'make bootstrap'.
 module Skylighting.Syntax.Boo (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

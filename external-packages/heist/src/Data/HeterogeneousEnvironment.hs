@@ -1,5 +1,4 @@
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE RankNTypes   #-}
 
 ------------------------------------------------------------------------------
 module Data.HeterogeneousEnvironment
@@ -17,6 +16,8 @@ module Data.HeterogeneousEnvironment
   ) where
 
 ------------------------------------------------------------------------------
+import Data.String (fromString)
+
 import           Control.Monad
 import           Data.IntMap   (IntMap)
 import qualified Data.IntMap   as IM

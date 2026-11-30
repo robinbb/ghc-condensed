@@ -8,6 +8,8 @@ module Language.PureScript.Roles
   , displayRole
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Codec.Serialise (Serialise)

@@ -1,5 +1,7 @@
 {-# LANGUAGE OverloadedStrings #-}
 
+import Data.String (fromString)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified System.FilePath as FilePath
 import qualified System.FilePath.ByteString as RawFilePath
 import Criterion.Main

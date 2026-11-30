@@ -10,6 +10,20 @@ module Data.Text.Builder.Linear.Dec.Unbounded (
 )
 where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (($))
+import Control.Monad (Monad((>>=)))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>=)))
+import Data.Int (Int)
+import Data.Word (Word)
+import Prelude (Integer, Integral(rem, toInteger), Num((*), (+), (-)),
+                fromIntegral)
+
 import Data.Bits (Bits (..), FiniteBits (..))
 import Data.Text.Array qualified as A
 import Data.Word (Word64)
@@ -270,11 +284,11 @@ selectPower _ = case finiteBitSize @Word 0 of
 -- NOTE: ensure to not inline the following numbers, in order to avoid allocations.
 
 tenPower18 ∷ N.Natural
-tenPower18 = 1e18
+tenPower18 = 1_000_000_000_000_000_000
 {-# NOINLINE tenPower18 #-}
 
 tenPower38 ∷ N.Natural
-tenPower38 = 1e38
+tenPower38 = 100_000_000_000_000_000_000_000_000_000_000_000_000
 {-# NOINLINE tenPower38 #-}
 
 padWithZeros ∷ ∀ s. A.MArray s → Int → Int → ST s ()

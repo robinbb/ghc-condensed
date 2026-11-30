@@ -1,4 +1,3 @@
-{-# LANGUAGE RankNTypes #-}
 -- |
 -- Module:      Data.Swagger.Operation
 -- Maintainer:  Nickolay Kudasov <nickolay@getshoptv.com>
@@ -33,6 +32,10 @@ module Data.Swagger.Operation (
   -- * Miscellaneous
   declareResponse,
 ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 
 import Prelude ()
 import Prelude.Compat

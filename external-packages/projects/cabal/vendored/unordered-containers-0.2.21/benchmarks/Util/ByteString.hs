@@ -2,6 +2,8 @@
 -- random 'ByteString's.
 module Util.ByteString where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.ByteString       as S
 import qualified Data.ByteString.Char8 as C
 import qualified Util.String           as String

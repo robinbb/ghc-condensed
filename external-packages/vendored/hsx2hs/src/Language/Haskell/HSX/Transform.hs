@@ -20,6 +20,7 @@ module Language.Haskell.HSX.Transform (
     , transformExp
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Language.Haskell.Exts.Syntax
 import Language.Haskell.Exts.Build
 import Control.Applicative (Applicative(pure, (<*>)))

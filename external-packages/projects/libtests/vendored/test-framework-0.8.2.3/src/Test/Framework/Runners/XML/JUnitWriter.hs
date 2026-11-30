@@ -6,6 +6,16 @@ module Test.Framework.Runners.XML.JUnitWriter (
 #endif
     ) where
 
+import Data.List (concatMap, map, null, reverse)
+import Data.Maybe (Maybe)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (id, (.))
+import Data.Functor (Functor(fmap))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Double)
+
 import Test.Framework.Core (TestName)
 import Test.Framework.Runners.Core (RunTest(..), FinishedTest)
 

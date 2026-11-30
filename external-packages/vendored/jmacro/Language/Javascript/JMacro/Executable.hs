@@ -1,6 +1,8 @@
-{-# LANGUAGE GADTs, RankNTypes #-}
+{-# LANGUAGE GADTs #-}
 
 module Main where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Text.PrettyPrint.Leijen.Text (hPutDoc)
 import Control.Applicative

@@ -9,7 +9,6 @@
 --
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 module Crypto.PubKey.Curve25519
     ( SecretKey
     , PublicKey
@@ -23,6 +22,17 @@ module Crypto.PubKey.Curve25519
     , toPublic
     , generateSecretKey
     ) where
+
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.Bool (Bool(True), otherwise)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (IO)
 
 import           Data.Bits
 import           Data.Word

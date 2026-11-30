@@ -6,6 +6,10 @@
 -- in subsequent releases.
 module Optics.Internal.Traversal where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Profunctor.Indexed
 
 import Optics.Internal.Optic

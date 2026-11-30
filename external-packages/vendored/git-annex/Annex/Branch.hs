@@ -49,6 +49,17 @@ module Annex.Branch (
 	updatedFromTree,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromRational, negate)
+
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integer, Num(fromInteger, (+)), fromIntegral)
+
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Lazy as L
 import qualified Data.Set as S

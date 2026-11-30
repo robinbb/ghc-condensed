@@ -1,9 +1,13 @@
-{-# LANGUAGE ScopedTypeVariables #-}
+
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE CPP #-}
 module Codec.Picture.VectorByteConversion( blitVector
                                          , toByteString
                                          , imageFromUnsafePtr ) where
+
+import Data.Function (($))
+import Data.Int (Int)
+import Prelude (Num((*), (+)), undefined, type (~))
 
 import Data.Word( Word8 )
 import Data.Vector.Storable( Vector, unsafeToForeignPtr, unsafeFromForeignPtr0 )

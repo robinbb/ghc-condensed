@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ParallelListComp  #-}
 {-# LANGUAGE TemplateHaskell   #-}
 {-# LANGUAGE TupleSections     #-}
 {-# LANGUAGE RecordWildCards   #-}
@@ -14,6 +13,22 @@ module Hledger.Cli.Commands.Roi (
   roimode
   , roi
 ) where
+
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Right), either)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False), (||))
+import Data.Function (id, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Double, Floating((**)), Fractional((/)),
+                Num(abs, (*), (+), (-)), fromIntegral, realToFrac)
 
 import Control.Monad
 import Data.Time.Calendar

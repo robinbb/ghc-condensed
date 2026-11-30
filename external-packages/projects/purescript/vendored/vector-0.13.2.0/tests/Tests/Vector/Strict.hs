@@ -1,6 +1,8 @@
 {-# LANGUAGE ConstraintKinds #-}
 module Tests.Vector.Strict (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Tasty
 import qualified Data.Vector.Strict
 import Tests.Vector.Property

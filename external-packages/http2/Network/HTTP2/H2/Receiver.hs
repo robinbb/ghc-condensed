@@ -3,7 +3,6 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE PatternGuards #-}
 {-# LANGUAGE RecordWildCards #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Network.HTTP2.H2.Receiver (
     frameReceiver,
@@ -11,6 +10,8 @@ module Network.HTTP2.H2.Receiver (
     closureServer,
     sendPing,
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Concurrent
 import Control.Concurrent.STM

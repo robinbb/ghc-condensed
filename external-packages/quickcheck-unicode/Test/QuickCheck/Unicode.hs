@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleInstances #-}
 
 -- |
 -- Module      : Test.QuickCheck.Unicode
@@ -48,6 +47,22 @@ module Test.QuickCheck.Unicode
     -- * Shrinking functions
     , shrinkChar
     ) where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (filter, map, or)
+import Data.Bool (Bool, not, (&&), (||))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show)
 
 import Control.Applicative ((<$>))
 import Data.Bits ((.&.))

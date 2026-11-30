@@ -17,6 +17,10 @@
 
 module Command.Ide (command) where
 
+
+import Control.Monad (fail)
+import Data.String (fromString)
+
 import Protolude
 
 import Data.Aeson qualified as Aeson

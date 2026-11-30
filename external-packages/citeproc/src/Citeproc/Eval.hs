@@ -1,12 +1,32 @@
 {-# LANGUAGE StrictData #-}
-{-# LANGUAGE LambdaCase #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TupleSections #-}
 module Citeproc.Eval
   ( evalStyle )
 where
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger, negate)
+import Data.List (all, any, concat, concatMap, drop, dropWhile, elem,
+                  filter, foldl, foldl', foldr, length, map, notElem, null,
+                  repeat, reverse, span, take, takeWhile, zip, zip3,
+                  zipWith, (++))
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst, snd, uncurry)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)), mapM, mapM_, (=<<))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(max, (<), (<=), (>), (>=)), Ordering(EQ, GT, LT))
+import Data.Bounded (Bounded(maxBound))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show(show))
+import Prelude (Integral(divMod, mod), Num(abs, (+), (-)))
 import Citeproc.Types
 import Citeproc.Style (mergeLocales)
 import qualified Citeproc.Unicode as Unicode

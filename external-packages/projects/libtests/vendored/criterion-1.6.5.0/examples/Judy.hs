@@ -1,8 +1,8 @@
-{-# LANGUAGE FlexibleInstances, ScopedTypeVariables #-}
 {-# OPTIONS_GHC -fno-full-laziness #-}
 
 -- cabal install judy
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Monad (forM_)
 import Criterion.Config
 import Criterion.Main

@@ -1,6 +1,17 @@
 {-# LANGUAGE CPP #-}
 module Codec.Picture.Gif.Internal.LZW( decodeLzw, decodeLzwTiff ) where
 
+import Prelude (fromInteger)
+
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(min, (<), (<=), (>=)))
+import Data.Int (Int)
+import Prelude (Integral(div), Num((*), (+), (-)), fromIntegral, (^))
+
 #if !MIN_VERSION_base(4,8,0)
 import Control.Applicative( (<$>) )
 #endif

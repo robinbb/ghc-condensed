@@ -1,4 +1,4 @@
-{-# LANGUAGE BangPatterns, CPP, GADTs, OverloadedStrings, RankNTypes,
+{-# LANGUAGE BangPatterns, CPP, GADTs, OverloadedStrings,
     RecordWildCards #-}
 -- |
 -- Module      :  Data.Attoparsec.ByteString.Internal
@@ -67,6 +67,7 @@ module Data.Attoparsec.ByteString.Internal
     , match
     , atEnd
     ) where
+import Data.String (fromString)
 
 #if !MIN_VERSION_base(4,8,0)
 import Control.Applicative ((<$>))

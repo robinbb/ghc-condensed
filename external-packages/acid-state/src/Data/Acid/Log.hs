@@ -22,6 +22,24 @@ module Data.Acid.Log
     , findLogFiles
     ) where
 
+
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (drop, length, map, maximum, null, reverse, take,
+                  takeWhile, unzip, (++))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, (<), (<=), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Read (reads)
+import Prelude (Num((*), (+), (-)), error, fromIntegral, ($!))
+
 import Data.Acid.Archive (Archiver(..), Entries(..), entriesToList)
 import Data.Acid.Core
 import System.Directory

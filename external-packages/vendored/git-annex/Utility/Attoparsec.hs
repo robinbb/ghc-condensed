@@ -8,6 +8,15 @@
 
 module Utility.Attoparsec where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool ((&&))
+import Data.Functor (Functor(fmap))
+import Data.Ord (Ord((<=), (>=)))
+import Prelude (Integral, Num((*), (+), (-)), fromIntegral)
+
 import qualified Data.Attoparsec.ByteString as A
 import qualified Data.ByteString as B
 

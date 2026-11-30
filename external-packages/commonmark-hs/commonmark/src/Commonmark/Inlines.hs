@@ -1,10 +1,7 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE LambdaCase        #-}
 {-# LANGUAGE BangPatterns      #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TupleSections     #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE StrictData        #-}
 
 module Commonmark.Inlines
@@ -34,6 +31,28 @@ module Commonmark.Inlines
   , withAttributes
   )
 where
+
+import Data.String (fromString)
+import Prelude (fromInteger, negate)
+
+import Data.List (break, concatMap, dropWhile, foldl', foldr, length, map,
+                  null, reverse, splitAt, takeWhile, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor((<$)), (<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail))
+import Control.Applicative (Applicative((*>), (<*)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(min, (<), (<=), (>), (>=)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Text.Show (Show(show))
+import Prelude (Integral(mod), Num((+), (-)), ($!))
 
 import           Commonmark.Tag             (htmlTag, Enders, defaultEnders)
 import           Commonmark.Tokens
@@ -148,12 +167,13 @@ defaultInlineParser =
          Right codetoks -> return $ code . normalizeCodeSpan . untokenize $
                                     codetoks
 
-unChunks :: IsInline a => [Chunk a] -> a
+unChunks :: forall a. IsInline a => [Chunk a] -> a
 unChunks = {-# SCC unChunks #-} foldl' mappend mempty . go
     where
       go []     = []
       go (c:cs) =
-        let (f, rest) =
+        let f :: a -> a
+            (f, rest) =
              case cs of
                (Chunk (AddAttributes attrs) _pos _ts : ds) ->
                  (addAttributes attrs, ds)

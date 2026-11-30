@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# OPTIONS_GHC -Wno-missing-signatures #-}
 -----------------------------------------------------------------------------
 -- |
@@ -129,6 +128,13 @@ module Data.CharSet.Unicode.Block
     , halfwidthAndFullwidthForms
     , specials
     ) where
+
+import Data.Maybe (Maybe)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Data.String (String)
+import Text.Show (Show)
+import qualified Prelude (map)
 
 import Data.Char
 import Data.CharSet

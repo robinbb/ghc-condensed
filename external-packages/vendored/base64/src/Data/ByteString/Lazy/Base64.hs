@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE DataKinds #-}
 -- |
 -- Module       : Data.ByteString.Lazy.Base64
 -- Copyright    : (c) 2019-2026 Emily Pillmore
@@ -26,6 +25,14 @@ module Data.ByteString.Lazy.Base64
 , parseBase64
 ) where
 
+
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Either (Either)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap, (<$)))
+import Control.Applicative (Applicative(pure))
 
 import Data.Base64.Types
 import qualified Data.ByteString as BS

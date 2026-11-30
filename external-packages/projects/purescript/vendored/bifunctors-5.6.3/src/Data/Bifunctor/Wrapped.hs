@@ -1,6 +1,5 @@
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE EmptyDataDecls #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE Safe #-}
 {-# LANGUAGE TypeFamilies #-}
 
@@ -17,6 +16,22 @@
 module Data.Bifunctor.Wrapped
   ( WrappedBifunctor(..)
   ) where
+
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
+
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(pure))
+import Data.Foldable (Foldable(foldMap))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, (>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Read (Read(readList, readsPrec), lex, readParen)
+import Text.Show (Show(showList, showsPrec), showChar, showParen,
+                  showString)
 
 import Data.Biapplicative
 import Data.Bifoldable

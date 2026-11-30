@@ -14,6 +14,8 @@ module Crypto.Random.Entropy.Windows
     ( WinCryptoAPI
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Int (Int32)
 import Data.Word
 import Foreign.C.String (CString, withCString)

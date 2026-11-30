@@ -1,7 +1,6 @@
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 module Test.QuickCheck.Instances.Array () where
 
-import Prelude ()
 import Test.QuickCheck.Instances.CustomPrelude
 
 import Control.Applicative (liftA2)

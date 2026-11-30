@@ -10,7 +10,6 @@
 
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE TemplateHaskell #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 
 module Graphics.Rendering.Chart.Axis.Floating(
@@ -29,6 +28,8 @@ module Graphics.Rendering.Chart.Axis.Floating(
 
     loga_labelf
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.List(minimumBy, nub)
 import Data.Ord (comparing)

@@ -9,18 +9,13 @@
 --
 -- Using this module is limited to GHC 7.10 and above.
 --
-{-# LANGUAGE KindSignatures            #-}
-{-# LANGUAGE DataKinds                 #-}
 {-# LANGUAGE GADTs                     #-}
 {-# LANGUAGE TypeOperators             #-}
 {-# LANGUAGE TypeFamilies              #-}
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE ScopedTypeVariables       #-}
 {-# LANGUAGE UndecidableInstances      #-}
 {-# LANGUAGE AllowAmbiguousTypes       #-}
-{-# LANGUAGE DeriveDataTypeable        #-}
 {-# LANGUAGE DeriveGeneric             #-}
-{-# LANGUAGE FlexibleContexts          #-}
 module Basement.Sized.List
     ( ListN
     , toListN

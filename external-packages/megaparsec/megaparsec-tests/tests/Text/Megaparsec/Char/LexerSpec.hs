@@ -1,9 +1,10 @@
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE MultiWayIf #-}
 {-# LANGUAGE TupleSections #-}
 {-# LANGUAGE TypeFamilies #-}
 
 module Text.Megaparsec.Char.LexerSpec (spec) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Monad
 import qualified Data.CaseInsensitive as CI

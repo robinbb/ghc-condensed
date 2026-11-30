@@ -1,7 +1,8 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 module DataFamilies.Properties (tests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Prelude.Compat
 

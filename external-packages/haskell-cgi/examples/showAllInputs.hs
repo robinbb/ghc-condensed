@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Network.CGI (runCGI, getInputs, output)
 
 main :: IO ()

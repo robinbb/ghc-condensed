@@ -3,6 +3,19 @@
 
 module FileIO(FHandle,open,write,flush,close) where
 
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just))
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>)))
+import System.IO (FilePath, IO)
+import Prelude (fromIntegral)
+
 import System.Posix
   ( Fd(Fd), openFd, fdWriteBuf, closeFd
   , OpenMode(WriteOnly)

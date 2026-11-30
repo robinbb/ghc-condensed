@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE Trustworthy #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 module Protolude.Monad (
     Monad((>>=), return)
@@ -39,6 +38,7 @@ module Protolude.Monad (
 
   , (<$!>)
   ) where
+
 
 import Protolude.Base (seq)
 import Data.List (concat)

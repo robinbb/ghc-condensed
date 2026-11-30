@@ -3,6 +3,7 @@
 module Test.Async.Reader
   ( readerTestGroup
   ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Monad (void, when)
 import Control.Monad.Reader (runReaderT, liftIO)
 import Data.Maybe (isJust, isNothing)

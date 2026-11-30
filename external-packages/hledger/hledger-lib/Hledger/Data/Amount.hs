@@ -177,6 +177,8 @@ module Hledger.Data.Amount (
   tests_Amount
 ) where
 
+import Data.String (fromString)
+
 import Prelude hiding (Applicative(..))
 import Control.Applicative (Applicative(..), (<|>))
 import Control.Monad (foldM)

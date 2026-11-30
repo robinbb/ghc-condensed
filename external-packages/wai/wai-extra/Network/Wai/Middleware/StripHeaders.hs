@@ -14,6 +14,12 @@ module Network.Wai.Middleware.StripHeaders (
     stripHeadersIf,
 ) where
 
+import Data.List (filter, map, notElem)
+import Data.Tuple (fst)
+import Data.Bool (Bool)
+import Data.Function (($))
+import Data.Eq (Eq((/=)))
+
 import Data.ByteString (ByteString)
 import qualified Data.CaseInsensitive as CI
 import Network.Wai (

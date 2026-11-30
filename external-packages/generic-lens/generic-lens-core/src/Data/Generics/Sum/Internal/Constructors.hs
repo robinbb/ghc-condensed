@@ -1,12 +1,6 @@
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE AllowAmbiguousTypes    #-}
 {-# LANGUAGE ConstraintKinds        #-}
-{-# LANGUAGE DataKinds              #-}
-{-# LANGUAGE FlexibleInstances      #-}
 {-# LANGUAGE FunctionalDependencies #-}
-{-# LANGUAGE KindSignatures         #-}
-{-# LANGUAGE MultiParamTypeClasses  #-}
-{-# LANGUAGE ScopedTypeVariables    #-}
 {-# LANGUAGE TypeApplications       #-}
 {-# LANGUAGE TypeFamilies           #-}
 {-# LANGUAGE TypeOperators          #-}
@@ -36,6 +30,10 @@ module Data.Generics.Sum.Internal.Constructors
 
   , derived0
   ) where
+
+import Data.Bool (Bool(False, True))
+import Data.Function ((.))
+import Prelude (type (~))
 
 import Data.Generics.Internal.Families
 import Data.Generics.Internal.Errors

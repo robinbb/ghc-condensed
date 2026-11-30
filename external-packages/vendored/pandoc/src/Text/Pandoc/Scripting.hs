@@ -1,6 +1,5 @@
 {-# LANGUAGE OverloadedStrings    #-}
 {-# LANGUAGE ImpredicativeTypes   #-}
-{-# LANGUAGE ScopedTypeVariables  #-}
 {- |
 Module      : Text.Pandoc.Scripting
 Copyright   : © 2022-2024 Albert Krewinkel
@@ -15,6 +14,15 @@ module Text.Pandoc.Scripting
   , noEngine
   )
 where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe)
+import Data.String (String)
+import System.IO (FilePath)
 
 import Control.Monad.Except (throwError)
 import Control.Monad.IO.Class (MonadIO)

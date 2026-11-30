@@ -7,6 +7,15 @@
 
 module Assistant.Threads.Pusher where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(True), not)
+import Data.Function (($), (.))
+import Text.Show (Show(show))
+import Prelude (fromIntegral)
+
 import Assistant.Common
 import Assistant.Commits
 import Assistant.Pushes

@@ -13,6 +13,15 @@ Tests for the Man reader.
 -}
 module Tests.Readers.Man (tests) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map, replicate)
+import Data.Function (($), (.))
+import Data.String (String)
+
 import Data.Text (Text)
 import Test.Tasty
 import Test.Tasty.HUnit (HasCallStack)

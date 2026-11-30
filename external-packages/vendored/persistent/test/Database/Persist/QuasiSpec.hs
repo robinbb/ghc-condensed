@@ -5,6 +5,9 @@
 
 module Database.Persist.QuasiSpec where
 
+import Data.String (fromString)
+import GHC.IsList (fromList, fromListN, toList)
+
 import Prelude hiding (lines)
 
 import Control.Exception

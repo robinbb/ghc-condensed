@@ -7,6 +7,10 @@
 
 module Assistant.WebApp.Common (module X) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Assistant.Common as X
 import Assistant.WebApp as X
 import Assistant.WebApp.Page as X

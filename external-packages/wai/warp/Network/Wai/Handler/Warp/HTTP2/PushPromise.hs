@@ -1,7 +1,13 @@
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Network.Wai.Handler.Warp.HTTP2.PushPromise where
+
+import Prelude (fromInteger)
+
+import Data.Either (Either(Left, Right))
+import Data.Function (($))
+import System.IO (IO)
+import Prelude (fromIntegral)
 
 import qualified Control.Exception as E
 import qualified Network.HTTP.Types as H

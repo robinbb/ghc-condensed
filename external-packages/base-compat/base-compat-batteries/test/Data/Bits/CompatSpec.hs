@@ -1,5 +1,15 @@
 module Data.Bits.CompatSpec (main, spec) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Integer)
+
 import Test.Hspec
 import Data.Bits.Compat
 

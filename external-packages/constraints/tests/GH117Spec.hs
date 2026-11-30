@@ -1,10 +1,14 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeApplications #-}
 
 module GH117Spec (main, spec) where
+
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import System.IO (IO)
 
 import Test.Hspec
 

@@ -1,12 +1,13 @@
 {-# LANGUAGE CPP                      #-}
-{-# LANGUAGE PolyKinds                #-}
 {-# LANGUAGE QuantifiedConstraints    #-}
 {-# LANGUAGE Safe                     #-}
-{-# LANGUAGE StandaloneKindSignatures #-}
 {-# LANGUAGE TypeOperators            #-}
 module Data.OrdP (
     OrdP (..),
 ) where
+
+import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))
+import Data.Semigroup (Semigroup((<>)))
 
 import Control.Applicative  (Const (..))
 import Data.Functor.Product (Product (..))

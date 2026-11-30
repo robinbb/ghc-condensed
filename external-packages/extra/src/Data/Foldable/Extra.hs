@@ -14,6 +14,17 @@ module Data.Foldable.Extra
     , compareLength
     ) where
 
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), not)
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad)
+import Control.Applicative (Applicative(pure))
+import Data.Ord (Ord(compare, (>)), Ordering(GT))
+import Data.Int (Int)
+import Prelude (Num((*), (+), (-)))
+
 import Data.Foldable
 import qualified Control.Monad.Extra as MX
 

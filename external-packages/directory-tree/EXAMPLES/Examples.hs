@@ -1,6 +1,8 @@
 module Main
     where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import System.Directory.Tree
 import qualified Data.Foldable as F
 import qualified Data.Traversable as T

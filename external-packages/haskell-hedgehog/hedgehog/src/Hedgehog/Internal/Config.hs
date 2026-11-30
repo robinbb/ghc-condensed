@@ -2,8 +2,6 @@
 {-# LANGUAGE DeriveLift #-}
 {-# LANGUAGE DoAndIfThenElse #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE LambdaCase #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TemplateHaskell #-}
 module Hedgehog.Internal.Config (
     UseColor(..)
@@ -28,6 +26,8 @@ module Hedgehog.Internal.Config (
   , detectWorkers
   , detectSkip
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Control.Monad.IO.Class (MonadIO(..))
 

@@ -1,4 +1,6 @@
 {-# LANGUAGE OverloadedStrings #-}
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 import Test.HUnit hiding (Test)
 import Test.Hspec
 import Test.Hspec.QuickCheck

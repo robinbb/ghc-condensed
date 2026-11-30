@@ -1,6 +1,7 @@
 -- This example demonstrates how to correctly benchmark a function
 -- that performs lazy I/O.
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Criterion.Main
 
 main :: IO ()

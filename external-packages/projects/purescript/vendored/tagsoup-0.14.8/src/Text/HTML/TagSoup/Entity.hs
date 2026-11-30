@@ -6,6 +6,19 @@ module Text.HTML.TagSoup.Entity(
     xmlEntities, htmlEntities
     ) where
 
+import Control.Monad ((>>))
+
+import Data.List (all, any, concatMap, elem, null, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool, not)
+import Data.Char (Char)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.String (String)
+import Text.Read (ReadS, reads)
+import Prelude (Integer, Integral(toInteger), Num(fromInteger))
+
 import Data.Char (chr, ord)
 import qualified Data.IntMap as IntMap
 import Data.Ix

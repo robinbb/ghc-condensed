@@ -5,6 +5,17 @@ module Hakyll.Core.Identifier.Tests
     ) where
 
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (concat)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Data.Semigroup (Semigroup((<>)))
+
 --------------------------------------------------------------------------------
 import qualified Test.QuickCheck                as Q
 import           Test.Tasty                     (TestTree, testGroup)

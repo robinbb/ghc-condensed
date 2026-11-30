@@ -35,6 +35,15 @@ module Toml.Syntax.ParserUtils (
     pop,
     ) where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True))
+import Data.Functor (Functor(fmap), (<$>))
+import Data.String (String)
+import Prelude (Double, Integer, error)
+
 import Data.Text (Text)
 import Data.Time
 import Data.List.NonEmpty (NonEmpty((:|)))

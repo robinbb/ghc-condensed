@@ -8,6 +8,9 @@ module ParsersBench.Json.Attoparsec
   )
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import qualified Data.Attoparsec.ByteString as A
 import Data.Attoparsec.ByteString.Char8
 import Data.ByteString (ByteString)

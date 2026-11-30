@@ -18,6 +18,17 @@ module Utility.LockPool.PidLock (
 	checkSaneLock,
 ) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True))
+import Data.Function (const, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.String (String)
+import System.IO (IO)
+
 import qualified Utility.LockFile.PidLock as F
 import Utility.LockFile.LockStatus
 import qualified Utility.LockPool.STM as P

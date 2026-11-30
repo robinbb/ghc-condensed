@@ -18,6 +18,8 @@ module Unicode.Internal.Unfold
     , toList
     ) where
 
+import Data.Functor (Functor(fmap))
+
 import GHC.Base (build)
 
 -- | An @Unfold a b@ is a generator of a stream of values of type @b@ from a

@@ -13,6 +13,8 @@ module Data.ByteString.Base16.Internal.Head
 ) where
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Base16.Types (Base16, extractBase16)
 import qualified Data.ByteString as BS (empty)
 import Data.ByteString.Internal

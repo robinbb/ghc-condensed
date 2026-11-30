@@ -52,6 +52,10 @@ module String.ANSI
   )
 where
 
+import Data.Function ((.))
+import Data.Foldable (Foldable(foldMap))
+import Data.String (String)
+
 import qualified Data.Text as Text
 import Data.Text.Builder.Linear (Builder)
 import qualified Data.Text.Builder.Linear as Builder

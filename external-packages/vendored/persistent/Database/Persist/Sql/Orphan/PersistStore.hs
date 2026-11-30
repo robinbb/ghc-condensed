@@ -16,6 +16,31 @@ module Database.Persist.Sql.Orphan.PersistStore
     , fieldDBName
     ) where
 
+import Control.Monad ((>>))
+import Data.String (fromString)
+
+import Data.List (concat, concatMap, filter, length, map, replicate,
+                  reverse, splitAt, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)), mapM, mapM_)
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Data.Bounded (Bounded)
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend))
+import Text.Read (Read)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integral(div), Num, Real, error, fromIntegral, userError,
+                type (~))
+
 import Control.Exception (throwIO)
 import Control.Monad.IO.Class
 import Control.Monad.Trans.Reader (ReaderT, ask)

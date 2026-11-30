@@ -15,6 +15,16 @@ module Yesod.EmbeddedStatic.Types(
   , ebDevelExtraFiles
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Nothing))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import System.IO (IO)
+
 import Data.Default
 import Language.Haskell.TH
 import Network.Mime (MimeType)

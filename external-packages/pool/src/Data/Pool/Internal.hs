@@ -6,6 +6,23 @@
 -- in subsequent releases.
 module Data.Pool.Internal where
 
+import Prelude (fromInteger, fromRational)
+
+import Data.List (map, null, replicate, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>), (>=)))
+import Data.Bounded (Bounded(maxBound))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Double, Integral(mod, quotRem, rem), Num((*), (+), (-)),
+                RealFrac(ceiling), error, fromIntegral, ($!))
+
 import Control.Concurrent
 import Control.Concurrent.STM
 import Control.Exception

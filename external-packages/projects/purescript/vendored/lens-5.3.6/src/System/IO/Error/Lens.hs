@@ -1,6 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  System.IO.Error.Lens
@@ -12,6 +9,9 @@
 --
 ----------------------------------------------------------------------------
 module System.IO.Error.Lens where
+
+import Data.Maybe (Maybe)
+import Data.String (String)
 
 import Control.Lens
 import GHC.IO.Exception

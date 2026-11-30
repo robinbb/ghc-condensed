@@ -9,6 +9,16 @@
 
 module Assistant.WebApp.Configurators.WebDAV where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+
 import Assistant.WebApp.Common
 import Creds
 import qualified Remote.WebDAV as WebDAV

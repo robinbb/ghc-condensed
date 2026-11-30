@@ -1,6 +1,8 @@
 {-# LANGUAGE BangPatterns #-}
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Bits
 import System.Random.SplitMix
 import Control.Monad (when)

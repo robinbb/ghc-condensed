@@ -1,6 +1,10 @@
 {-# language DeriveAnyClass, DeriveGeneric, OverloadedStrings #-}
 module Main where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Gauge
 
 import qualified Blaze.ByteString.Builder.HTTP as Blaze

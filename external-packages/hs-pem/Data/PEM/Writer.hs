@@ -11,6 +11,15 @@ module Data.PEM.Writer
     , pemWriteBS
     ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (concatMap, map, null, (++))
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Ord (Ord((>)))
+import Data.String (String)
+
 import Data.PEM.Types
 import Data.ByteString (ByteString)
 import qualified Data.ByteString as B

@@ -15,6 +15,8 @@ module Crypto.Store.KeyWrap.RC2
     , unwrap
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Data.ByteArray (ByteArray)
 import qualified Data.ByteArray as B
 import           Data.Maybe (fromJust)

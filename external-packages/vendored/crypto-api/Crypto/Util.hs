@@ -1,6 +1,21 @@
 -- |A small selection of utilities that might be of use to others working with bytestring/number combinations.
 module Crypto.Util where
 
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False), otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(min, (<), (<=), (>=)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Integer, Num((+), (-)), fromIntegral)
+
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Lazy as L
 import Data.ByteString.Unsafe (unsafeIndex, unsafeUseAsCStringLen)

@@ -40,6 +40,9 @@
 
 module Text.Regex.Base.Impl(polymatch,polymatchM) where
 
+import Control.Monad (fail)
+import Prelude (fromInteger)
+
 import Prelude
   ( Maybe(Nothing,Just)
   , ($)

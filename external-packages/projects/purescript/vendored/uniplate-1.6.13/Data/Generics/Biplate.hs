@@ -1,4 +1,3 @@
-{-# LANGUAGE MultiParamTypeClasses #-}
 
 {- |
     /DEPRECATED/: Use "Data.Generics.Uniplate.Operations" instead.
@@ -25,6 +24,10 @@ module Data.Generics.Biplate
     module Data.Generics.UniplateStrOn,
     module Data.Generics.Biplate
     ) where
+
+import Data.Maybe (Maybe)
+import Data.Function ((.))
+import Control.Monad (Monad)
 
 import Data.Generics.UniplateStrOn
 

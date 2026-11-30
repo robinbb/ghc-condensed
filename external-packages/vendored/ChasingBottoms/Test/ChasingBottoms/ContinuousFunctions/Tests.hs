@@ -1,5 +1,4 @@
-{-# LANGUAGE CPP, DeriveDataTypeable, MonoLocalBinds, NamedFieldPuns,
-             ScopedTypeVariables #-}
+{-# LANGUAGE CPP, MonoLocalBinds, NamedFieldPuns #-}
 
 -- TODO: Tests passed even though for finiteTreeOf and finiteListOf
 -- transform was only applied once at the top-level!
@@ -8,6 +7,8 @@
 -- tests are rather weak.
 
 module Test.ChasingBottoms.ContinuousFunctions.Tests (tests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Test.ChasingBottoms.ContinuousFunctions
 import Test.ChasingBottoms.IsBottom

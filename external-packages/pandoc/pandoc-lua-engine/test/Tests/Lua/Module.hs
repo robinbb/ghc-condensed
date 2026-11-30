@@ -11,6 +11,8 @@ Lua module tests
 -}
 module Tests.Lua.Module (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import System.FilePath ((</>))
 import Test.Tasty (TestName, TestTree)
 import Test.Tasty.Lua (testLuaFile)

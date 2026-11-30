@@ -12,6 +12,8 @@ module Unicode.Internal.Char.UnicodeData.DecompositionsK2
 (decompose)
 where
 
+import Data.Char (Char)
+
 {-# NOINLINE decompose #-}
 decompose :: Char -> [Char]
 decompose = \case

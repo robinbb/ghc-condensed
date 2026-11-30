@@ -56,6 +56,17 @@ module Crypto.Random.SysDRG (
     sysDRGBytes,
 ) where
 
+import Control.Monad ((>>=))
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (fromIntegral)
+
 import Data.Word (Word8)
 import Foreign.C.Types (CInt (..))
 import Foreign.Ptr (Ptr)

@@ -8,6 +8,8 @@ module Data.HashTable.Internal.Array
   ) where
 
 
+import Data.Int (Int)
+
 import           Control.Monad.ST
 #ifdef BOUNDS_CHECKING
 import qualified Data.Vector.Mutable as M

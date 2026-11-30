@@ -13,6 +13,10 @@ module Data.Graph.Test.Typed (
     testTyped
     ) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Algebra.Graph.Test
 import Algebra.Graph.AdjacencyMap ( forest, empty, vertex, edge, vertices
                                   , isSubgraphOf, vertexList, hasVertex )

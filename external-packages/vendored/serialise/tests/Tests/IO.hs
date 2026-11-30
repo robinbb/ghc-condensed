@@ -2,6 +2,7 @@
 module Tests.IO
   ( testTree -- :: TestTree
   ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import           System.FilePath
 import           System.Directory  (removeFile)
 import           Control.Exception (bracket)

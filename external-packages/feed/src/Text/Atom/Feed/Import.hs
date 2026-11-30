@@ -38,6 +38,9 @@ module Text.Atom.Feed.Import
   , pInReplyTo
   ) where
 
+
+import Data.String (fromString)
+
 import Prelude.Compat
 
 import Control.Monad.Compat (guard, mplus)

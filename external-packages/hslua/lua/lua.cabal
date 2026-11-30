@@ -127,7 +127,6 @@ library
   hs-source-dirs:      src
   default-extensions:  CApiFFI
                      , ForeignFunctionInterface
-                     , LambdaCase
                      , StrictData
   other-extensions:    CPP
                      , DeriveGeneric

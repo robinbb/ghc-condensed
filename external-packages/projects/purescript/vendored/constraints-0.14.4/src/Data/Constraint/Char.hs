@@ -1,12 +1,8 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE AllowAmbiguousTypes #-}
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE ConstraintKinds #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE TypeFamilies #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE DataKinds #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE CPP #-}
 -- | Utilities for working with 'KnownChar' constraints.
 --
@@ -17,6 +13,10 @@ module Data.Constraint.Char
   , charToNat
   , natToChar
   ) where
+
+import Data.Function (($))
+import Data.Int (Int)
+import Prelude (fromIntegral)
 
 import Data.Char
 import Data.Constraint

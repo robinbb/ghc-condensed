@@ -1,4 +1,4 @@
-{-# LANGUAGE BangPatterns, CPP, FlexibleInstances #-}
+{-# LANGUAGE BangPatterns, CPP #-}
 -- |Pure implementations of the SHA suite of hash functions. The implementation
 -- is basically an unoptimized translation of FIPS 180-2 into Haskell. If you're
 -- looking for performance, you probably won't find it here.
@@ -39,6 +39,21 @@ module Data.Digest.Pure.SHA
        )
  where
  
+import Control.Monad ((>>))
+import Prelude (fromInteger, negate)
+
+import Data.List (foldl', foldr, map)
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq)
+import Data.Ord (Ord((<=), (>)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integer, Integral(div, mod, toInteger), Num((*), (+), (-)),
+                error, fromIntegral, ($!))
+
 import Data.Binary
 import Data.Binary.Get
 import Data.Binary.Put
@@ -239,7 +254,8 @@ generic_pad a b lSize bs =
 
 generic_pad_chunks :: Word64 -> Word64 -> Int -> Int -> [SBS.ByteString]
 generic_pad_chunks a b lSize len =
-  let lenBits = fromIntegral $ len * 8
+  let lenBits :: Word64
+      lenBits = fromIntegral $ len * 8
       k = calc_k a b lenBits
       -- INVARIANT: k is necessarily > 0, and (k + 1) is a multiple of 8.
       kBytes = (k + 1) `div` 8

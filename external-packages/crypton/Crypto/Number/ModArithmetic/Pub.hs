@@ -14,6 +14,22 @@ module Crypto.Number.ModArithmetic.Pub (
     expPubBytes,
 ) where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
+import Data.List (break, scanl, sum, take, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False), not, otherwise, (||))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, (<=), (>=)), Ordering(EQ, LT))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Integer, Num((+)), even, fromIntegral)
+
 import Crypto.Internal.ByteArray (
     ByteArray,
     ByteArrayAccess,

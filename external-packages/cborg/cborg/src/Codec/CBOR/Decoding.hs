@@ -1,7 +1,6 @@
 {-# LANGUAGE CPP          #-}
 {-# LANGUAGE MagicHash    #-}
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE RankNTypes   #-}
 
 -- |
 -- Module      : Codec.CBOR.Decoding

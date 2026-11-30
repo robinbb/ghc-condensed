@@ -13,6 +13,9 @@ Tests for the `system` Lua module.
 -}
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Control.Monad (void)
 import HsLua.Core as Lua
 import HsLua.Module.System (documentedModule)

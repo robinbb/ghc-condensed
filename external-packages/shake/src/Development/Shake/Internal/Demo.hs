@@ -2,6 +2,16 @@
 -- | Demo tutorial, accessed with --demo
 module Development.Shake.Internal.Demo(demo) where
 
+import Prelude (fromInteger)
+
+import Data.Bool (Bool(False, True), not)
+import Data.Function (const, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+
 import Development.Shake.Internal.Paths
 import Development.Shake.Command
 

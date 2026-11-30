@@ -4,6 +4,8 @@ module Main
 ) where
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad (liftM)
 
 import qualified Data.ByteString as BS

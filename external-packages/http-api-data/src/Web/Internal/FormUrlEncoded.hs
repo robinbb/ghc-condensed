@@ -1,20 +1,40 @@
 {-# LANGUAGE ConstraintKinds            #-}
-{-# LANGUAGE DataKinds                  #-}
 {-# LANGUAGE DefaultSignatures          #-}
 {-# LANGUAGE DeriveGeneric              #-}
-{-# LANGUAGE FlexibleContexts           #-}
-{-# LANGUAGE FlexibleInstances          #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE KindSignatures             #-}
-{-# LANGUAGE MultiParamTypeClasses      #-}
 {-# LANGUAGE OverloadedStrings          #-}
-{-# LANGUAGE PolyKinds                  #-}
-{-# LANGUAGE ScopedTypeVariables        #-}
 {-# LANGUAGE TypeFamilies               #-}
 {-# LANGUAGE TypeOperators              #-}
 {-# LANGUAGE UndecidableInstances       #-}
 module Web.Internal.FormUrlEncoded where
 
+import Data.Eq ((==))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (concatMap, map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Bool (Bool(True))
+import Data.Char (Char)
+import Data.Function (flip, id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq)
+import Data.Ord (Ord((>)), Ordering)
+import Data.Int (Int)
+import Data.Word (Word)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Read (Read)
+import Text.Show (Show(show, showsPrec), showParen, showString, shows)
+import Prelude (Double, Float, Integer, error)
+
+import Data.Kind (Type)
 import           Control.Applicative        (Const(Const))
 import           Control.Arrow              ((***))
 import           Control.Monad              ((<=<))
@@ -337,7 +357,7 @@ type family NotSupported (cls :: k1) (a :: k2) (reason :: Symbol) :: Constraint 
 genericToForm :: forall a. (Generic a, GToForm a (Rep a)) => FormOptions -> a -> Form
 genericToForm opts = gToForm (Proxy :: Proxy a) opts . from
 
-class GToForm t (f :: * -> *) where
+class GToForm t (f :: Type -> Type) where
   gToForm :: Proxy t -> FormOptions -> f x -> Form
 
 instance (GToForm t f, GToForm t g) => GToForm t (f :*: g) where
@@ -492,7 +512,7 @@ toEntriesByKeyStable = fmap (sortOn fst) . toEntriesByKey
 genericFromForm :: forall a. (Generic a, GFromForm a (Rep a)) => FormOptions -> Form -> Either Text a
 genericFromForm opts f = to <$> gFromForm (Proxy :: Proxy a) opts f
 
-class GFromForm t (f :: * -> *) where
+class GFromForm t (f :: Type -> Type) where
   gFromForm :: Proxy t -> FormOptions -> Form -> Either Text (f x)
 
 instance (GFromForm t f, GFromForm t g) => GFromForm t (f :*: g) where

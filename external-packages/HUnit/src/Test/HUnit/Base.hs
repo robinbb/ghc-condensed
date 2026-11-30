@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleContexts #-}
 
 #if __GLASGOW_HASKELL__ >= 704
 {-# LANGUAGE ConstraintKinds #-}
@@ -44,6 +43,8 @@ module Test.HUnit.Base
   ReportStart, ReportProblem,
   performTest
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Monad (unless, foldM)
 import Data.CallStack

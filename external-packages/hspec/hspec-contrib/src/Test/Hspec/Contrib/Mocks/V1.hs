@@ -1,10 +1,18 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE ConstraintKinds #-}
 module Test.Hspec.Contrib.Mocks.V1 (
   stubAction
 , withSpy
 ) where
+
+import Control.Monad ((>>))
+
+import Data.List (reverse)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)))
+import System.IO (IO)
 
 import           Test.HUnit
 import           Data.CallStack (HasCallStack)

@@ -1,4 +1,4 @@
-{-# LANGUAGE BangPatterns, CPP, FlexibleContexts, Rank2Types #-}
+{-# LANGUAGE BangPatterns, CPP #-}
 {-# OPTIONS_GHC -fsimpl-tick-factor=200 #-}
 -- |
 -- Module    : Statistics.Function
@@ -35,6 +35,17 @@ module Statistics.Function
     , for
     , rfor
     ) where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger, negate)
+
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, min))
+import Data.Int (Int)
+import Prelude (Double, Fractional((/)), Num((*), (+), (-)))
 
 #include "MachDeps.h"
 

@@ -32,6 +32,22 @@ module HsLua.Module.Path (
   )
 where
 
+import Control.Monad ((>>), (>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (length, replicate, (++))
+import Data.Maybe (Maybe(Just))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($), (.))
+import Control.Monad (mapM_)
+import Control.Applicative (Applicative((*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat))
+import System.IO (FilePath)
+
 import Data.Text (Text)
 import Data.Version (Version, makeVersion)
 import HsLua.Core

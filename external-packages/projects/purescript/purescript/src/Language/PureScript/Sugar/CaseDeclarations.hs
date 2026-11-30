@@ -8,6 +8,8 @@ module Language.PureScript.Sugar.CaseDeclarations
   , desugarCaseGuards
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 import Protolude (ordNub)
 

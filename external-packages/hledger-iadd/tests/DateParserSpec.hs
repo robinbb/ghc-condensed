@@ -3,6 +3,20 @@
 
 module DateParserSpec (spec) where
 
+import Data.Eq ((==))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List ((++))
+import Data.Bool (Bool(False))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integer)
+
 import           Test.Hspec
 import           Test.QuickCheck
 import           Test.QuickCheck.Instances()

@@ -5,6 +5,9 @@ module ParsersBench.Log.Megaparsec
   )
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Control.Monad
 import Data.ByteString (ByteString)
 import Data.Char (chr)

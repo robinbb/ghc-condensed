@@ -28,6 +28,11 @@ module Control.Monad.Permutations
   )
 where
 
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad((>>=)))
+
 import Control.Applicative
 
 -- | An 'Applicative' wrapper-type for constructing permutation parsers.

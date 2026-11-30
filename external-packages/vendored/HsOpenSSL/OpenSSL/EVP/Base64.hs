@@ -14,6 +14,17 @@ module OpenSSL.EVP.Base64
     , decodeBase64LBS
     )
     where
+import Prelude (fromInteger)
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO)
+import Prelude (Integral(div, mod), Num((*), (+), (-)), fromIntegral)
 import           Control.Exception (assert)
 import           Data.ByteString.Internal (createAndTrim)
 import           Data.ByteString.Unsafe (unsafeUseAsCStringLen)

@@ -32,7 +32,6 @@
 --   * BLOCK_SHIFT  12
 --
 {-# LANGUAGE MagicHash           #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE UnboxedTuples       #-}
 module Basement.Block.Mutable
     ( Block(..)

@@ -1,6 +1,22 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Tests.Writers.Docx (tests) where
 
+import Control.Monad (fail)
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (any, filter, length, lines, map, null, unlines, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (not)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), (=<<))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+
 import Codec.Archive.Zip (Archive, findEntryByPath, fromEntry, toArchive)
 import qualified Data.ByteString.Lazy as BL
 import Data.List (isInfixOf, isPrefixOf)

@@ -5,6 +5,17 @@
 {-# OPTIONS_HADDOCK hide #-}
 module Test.QuickCheck.Features where
 
+import Data.Eq ((==))
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (concat, (++))
+import Data.Bool (Bool(False, True), not)
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>)), mapM_)
+import Data.String (String)
+import System.IO (IO, putStr, putStrLn)
+
 import Test.QuickCheck.Property hiding (Result, reason)
 import qualified Test.QuickCheck.Property as P
 import Test.QuickCheck.Test

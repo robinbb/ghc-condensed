@@ -9,6 +9,8 @@ module Data.Lens.Light.Template (
    nameMakeLens, makeLenses, makeLens
    ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Language.Haskell.TH.Syntax
 import Control.Monad (liftM, when, (<=<))
 import Data.Maybe (catMaybes)

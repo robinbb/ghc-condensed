@@ -1,5 +1,7 @@
 module Monitor (monitor, labelMe) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad
 import Data.List
 import Data.Maybe

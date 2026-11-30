@@ -13,6 +13,17 @@ module Git.Config.Url (
 	prop_httpConfigKeys_sane,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), otherwise, (&&), (||))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare))
+import Data.String (String)
+import Prelude (error)
+
 import qualified Data.Map as M
 import Network.URI
 import Data.Function
@@ -50,6 +61,7 @@ httpConfigKeys nonurlspecifickey@(ConfigKey key) urltomatch c =
 		then l ++ [nonurlspecifickey]
 		else l
   where
+	httpprefix :: String
 	httpprefix = "http."
 	keysuffix = case decodeBS key of
 		('h':'t':'t':'p':'.':rest) -> '.' : rest

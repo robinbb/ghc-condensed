@@ -20,6 +20,12 @@ module Numeric.Polynomial (
   , evaluateOddPolynomialL
   ) where
 
+import Prelude (fromInteger)
+
+import Data.Bool (otherwise)
+import Data.Function ((.))
+import Prelude (Num((*), (+)))
+
 import qualified Data.Vector.Generic as G
 import qualified Data.Vector         as V
 import           Data.Vector.Generic  (Vector)

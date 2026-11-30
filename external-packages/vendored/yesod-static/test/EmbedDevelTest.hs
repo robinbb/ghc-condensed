@@ -5,6 +5,9 @@
 
 module EmbedDevelTest where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 -- Tests the development mode of the embedded static subsite by
 -- using a custom generator testGen.
 

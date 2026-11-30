@@ -1,9 +1,9 @@
-{-# LANGUAGE TypeSynonymInstances #-}
 {-# LANGUAGE TemplateHaskell #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 
 -- | The test works if it builds!
 module Main where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Monad
 import Language.Haskell.TH.ReifyMany

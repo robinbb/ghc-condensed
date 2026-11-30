@@ -1,6 +1,10 @@
 {-# LANGUAGE OverloadedStrings #-}
 module KAT_HKDF (tests) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Crypto.KDF.HKDF as HKDF
 import Crypto.Hash (SHA256(..), HashAlgorithm)
 import qualified Data.ByteString as B

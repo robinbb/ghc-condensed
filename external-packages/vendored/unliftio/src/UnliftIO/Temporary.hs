@@ -47,6 +47,19 @@ module UnliftIO.Temporary
   , withTempDirectory
   ) where
 
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (uncurry)
+import Data.Bool (otherwise)
+import Data.Function (const, ($), (.))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+import Prelude (Num((+)))
+
 import Control.Monad.IO.Unlift
 import Control.Monad (liftM)
 import UnliftIO.Exception

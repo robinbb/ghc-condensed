@@ -1,10 +1,6 @@
 {-# LANGUAGE DefaultSignatures #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE Safe #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE TypeSynonymInstances #-}
 
 module Generics.Deriving.Foldable (
   -- * Generic Foldable class
@@ -34,6 +30,14 @@ module Generics.Deriving.Foldable (
   -- * Internal Foldable class
   , GFoldable'(..)
   ) where
+
+import Data.Either (Either)
+import Data.Bool (Bool, not)
+import Data.Function (flip, id, (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, min), Ordering(GT))
+import Data.Monoid (Monoid(mappend, mempty))
+import Prelude (Num, error, ($!))
 
 import           Control.Applicative (Const, ZipList)
 

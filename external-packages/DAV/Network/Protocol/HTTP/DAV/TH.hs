@@ -20,6 +20,16 @@
 
 module Network.Protocol.HTTP.DAV.TH where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe)
+import Data.Bool (otherwise)
+import Control.Monad (MonadFail(fail))
+import Data.Eq (Eq((==)))
+import Text.Read (Read(readsPrec))
+import Text.Show (Show(show))
+
 import Control.Lens (makeLenses)
 import qualified Data.ByteString as B
 import Network.HTTP.Client (Manager, Request)

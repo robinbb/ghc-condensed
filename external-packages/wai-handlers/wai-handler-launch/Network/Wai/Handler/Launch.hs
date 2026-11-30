@@ -9,6 +9,23 @@ module Network.Wai.Handler.Launch
     , runHostPortFullUrl
     ) where
 
+import Prelude (fromInteger)
+
+import Data.List (filter, lookup, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (either)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mappend))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Num((*), (-)))
+
 import Network.Wai
 import Network.Wai.Internal
 import Network.HTTP.Types

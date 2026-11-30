@@ -9,6 +9,8 @@
 -- generated code.
 module Route.DeepAritySpec (spec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Hspec
 import Language.Haskell.TH (recover)
 import Yesod.Routes.TH.Internal

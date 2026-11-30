@@ -1,12 +1,27 @@
 {-# language RecordWildCards #-}
 {-# language BlockArguments #-}
-{-# language LambdaCase #-}
 {-# language NamedFieldPuns #-}
-{-# LANGUAGE FlexibleContexts #-}
 
 module Weeder.Run ( runWeeder, Weed(..), DeclarationWeed(..), DeadRoot(..), formatWeed ) where
 
 -- base
+
+import Data.List (any, concatMap, map, null, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Control.Applicative (Applicative(liftA2, pure))
+import Data.Foldable (Foldable(foldMap))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Show (Show(show))
+import System.IO (FilePath)
+
 import Control.Applicative ( liftA2 )
 import Control.Monad ( guard )
 import Data.List ( sortOn )

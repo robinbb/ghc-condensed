@@ -1,6 +1,3 @@
-{-# LANGUAGE DataKinds     #-}
-{-# LANGUAGE PolyKinds     #-}
-{-# LANGUAGE RankNTypes    #-}
 {-# LANGUAGE TypeOperators #-}
 
 module Servant.Server.Internal.ErrorFormatter
@@ -14,6 +11,9 @@ module Servant.Server.Internal.ErrorFormatter
   , MkContextWithErrorFormatter
   , mkContextWithErrorFormatter
   ) where
+
+import Data.Function (const)
+import Data.String (String)
 
 import           Data.Kind (Type)
 import           Data.Typeable

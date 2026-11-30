@@ -1,7 +1,7 @@
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE RankNTypes #-}
 module SOPBench.Show where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.List (intersperse)
 import Generics.SOP

@@ -22,10 +22,13 @@ module Data.Format
     , integerFormat
     , decimalFormat
     ) where
+import Prelude (fromInteger, negate)
 
 #if MIN_VERSION_base(4,9,0)
 import Control.Monad.Fail
 import Prelude hiding (fail)
+#else
+import Prelude  -- prelude-imports: no dump; list the names by hand
 #endif
 #if MIN_VERSION_base(4,8,0)
 import Data.Void

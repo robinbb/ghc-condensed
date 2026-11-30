@@ -5,4 +5,5 @@
 module Data.Semigroup.Compat.Repl (
   module Data.Semigroup.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" Data.Semigroup.Compat

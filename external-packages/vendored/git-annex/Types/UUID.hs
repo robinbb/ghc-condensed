@@ -5,11 +5,22 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE TypeSynonymInstances, FlexibleInstances #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE CPP #-}
 
 module Types.UUID where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool, otherwise)
+import Data.Function (id, (.))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Semigroup (Semigroup)
+import Text.Read (Read)
+import Text.Show (Show)
 
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Short as SB

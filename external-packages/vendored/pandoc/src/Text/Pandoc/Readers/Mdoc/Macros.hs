@@ -11,6 +11,13 @@
 -}
 module Text.Pandoc.Readers.Mdoc.Macros (isParsedMacro, isCallableMacro) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool)
+
 import Data.Set (member, fromList, Set)
 import Data.Text
 

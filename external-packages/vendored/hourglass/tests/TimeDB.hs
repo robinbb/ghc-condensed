@@ -1,6 +1,8 @@
 {-# LANGUAGE BangPatterns #-}
 module TimeDB (parseTimeConv) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Char (isDigit)
 import Data.Int
 import Data.Hourglass

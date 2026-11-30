@@ -5,11 +5,22 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE FlexibleContexts, TypeFamilies, QuasiQuotes #-}
-{-# LANGUAGE MultiParamTypeClasses, TemplateHaskell #-}
-{-# LANGUAGE OverloadedStrings, RankNTypes #-}
+{-# LANGUAGE TypeFamilies, QuasiQuotes #-}
+{-# LANGUAGE TemplateHaskell #-}
+{-# LANGUAGE OverloadedStrings #-}
 
 module Assistant.WebApp.Form where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (either)
+import Data.Function (id, ($))
+import Data.String (String)
 
 import Assistant.WebApp.Types
 import Assistant.Gpg

@@ -1,5 +1,6 @@
 {-# LANGUAGE BangPatterns, CPP #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Common ()
 import Control.Applicative (many)
 import Test.Tasty.Bench (bench, bgroup, defaultMain, nf)

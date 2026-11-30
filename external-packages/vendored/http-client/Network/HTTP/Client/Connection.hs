@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE ViewPatterns #-}
 module Network.HTTP.Client.Connection
@@ -14,6 +13,24 @@ module Network.HTTP.Client.Connection
     , withSocket
     , strippedHostName
     ) where
+
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (break, reverse, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left), either)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (id, ($), (.))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.Enum (Enum(toEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Num((*), (+)), error, ($!))
 
 import Data.ByteString (ByteString, empty)
 import Data.IORef

@@ -17,6 +17,18 @@ module Statistics.Matrix.Types
     , debug
     ) where
 
+import Prelude (fromInteger)
+
+import Data.List (break, dropWhile, length, map, maximum, repeat, replicate,
+                  reverse, splitAt, unlines, unwords, unzip, zipWith, (++))
+import Data.Maybe (Maybe(Just))
+import Data.Function (flip, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Double, Num((-)))
+
 import Data.Char (isSpace)
 import Numeric (showFFloat)
 import qualified Data.Vector.Unboxed as U

@@ -36,6 +36,8 @@ module DaVinciTypes(
    )
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 --- API commands ----------------------------------------------------------
 
 data DaVinciCmd =                   -- Commands of the API (top-level). 

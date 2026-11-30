@@ -1,5 +1,9 @@
 module Data.Ord.HT where
 
+import Data.Bool (Bool, (&&))
+import Data.Function ((.))
+import Data.Ord (Ord(compare, max, min, (<=)), Ordering)
+
 import Data.Function.HT (compose2, )
 
 {-# INLINE comparing #-}

@@ -78,6 +78,10 @@ module Heist.Interpreted
   , renderWithArgs
   ) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Heist.Interpreted.Internal
 import Heist.Common (mapSplices, bindAttributeSplices)
 

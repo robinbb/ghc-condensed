@@ -1,4 +1,4 @@
-{-# LANGUAGE RecordWildCards, ScopedTypeVariables, TupleSections #-}
+{-# LANGUAGE RecordWildCards, TupleSections #-}
 
 module Development.Shake.Internal.History.Shared(
     Shared, newShared,

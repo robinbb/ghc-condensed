@@ -1,6 +1,19 @@
 
 module Test.Database(main) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger, fromRational)
+
+import Data.Tuple (fst)
+import Data.Bool (Bool(True), not)
+import Data.Function (const, flip, ($))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=)))
+import Data.Enum (Enum(succ))
+import Text.Show (Show(show))
+import System.IO (appendFile, print, writeFile)
+
 import Control.Concurrent.Extra
 import Control.Exception.Extra
 import Control.Monad

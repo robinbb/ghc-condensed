@@ -6,13 +6,25 @@
  -}
 
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE LambdaCase #-}
 {-# OPTIONS_GHC -fno-warn-tabs #-}
 
 module Utility.Directory.Create (
 	createDirectoryUnder,
 	createDirectoryUnder',
 ) where
+
+import Data.Eq ((==))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (filter, map, null, reverse, scanl1, unwords, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (not, otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=)))
+import System.IO (IO)
 
 import Control.Monad
 import Control.Monad.IO.Class

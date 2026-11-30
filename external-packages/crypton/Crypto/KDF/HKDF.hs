@@ -1,5 +1,4 @@
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 -- |
 -- Module      : Crypto.KDF.HKDF
@@ -19,6 +18,16 @@ module Crypto.KDF.HKDF (
     tryExpand,
     toPRK,
 ) where
+
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Eq (Eq)
+import Data.Ord (Ord((<=), (>), (>=)))
+import Data.Int (Int)
+import Prelude (Num((*), (+), (-)), undefined)
 
 import Crypto.Error
 import Crypto.Hash
@@ -120,6 +129,7 @@ tryExpand prkAt infoAt outputLength
         | n <= 0 = []
         | otherwise =
             let input = B.concat [tim1, info, B.singleton i] :: ScrubbedBytes
+                ti :: ScrubbedBytes
                 ti = B.convert $ hF input
                 hashLen = B.length ti
                 r = n - hashLen

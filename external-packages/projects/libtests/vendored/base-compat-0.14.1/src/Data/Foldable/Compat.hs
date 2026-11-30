@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 module Data.Foldable.Compat (
   module Base
 #if !(MIN_VERSION_base(4,10,0))
@@ -8,6 +8,7 @@ module Data.Foldable.Compat (
 ) where
 
 #if MIN_VERSION_base(4,10,0)
+
 import Data.Foldable as Base
 #else
 import Data.Foldable as Base hiding (maximumBy, minimumBy)

@@ -1,12 +1,27 @@
 {-# LANGUAGE CPP                   #-}
-{-# LANGUAGE DataKinds             #-}
 {-# LANGUAGE DeriveGeneric         #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings     #-}
 {-# LANGUAGE PackageImports        #-}
-{-# LANGUAGE PolyKinds             #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 module Servant.API.ContentTypesSpec where
+
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List (all, last)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import Prelude (Float, Fractional((/)), undefined)
 
 import           Data.Aeson (FromJSON, ToJSON (..), Value, decode, encode, object, (.=), eitherDecode)
 import           Data.ByteString.Char8 (ByteString)

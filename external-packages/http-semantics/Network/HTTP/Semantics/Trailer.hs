@@ -1,5 +1,7 @@
 module Network.HTTP.Semantics.Trailer where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Network.ByteOrder
 import qualified Network.HTTP.Types as H
 

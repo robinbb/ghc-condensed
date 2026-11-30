@@ -1,12 +1,7 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE RecordWildCards #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 {-|
 Module      : Text.Pretty.Simple.Internal.Printer
@@ -19,6 +14,25 @@ Portability : POSIX
 -}
 module Text.Pretty.Simple.Internal.Printer
   where
+
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (all, foldr, map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), otherwise, (||))
+import Data.Char (Char)
+import Data.Function (id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure, (*>), (<*)))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show, ShowS)
+import System.IO (IO)
 
 -- We don't need these imports for later GHCs as all required functions
 -- are exported from Prelude

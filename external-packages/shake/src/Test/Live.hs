@@ -1,6 +1,11 @@
 
 module Test.Live(main) where
 
+import Control.Monad ((>>))
+
+import Data.List (words)
+import Data.Function (($))
+
 import Development.Shake
 import Test.Type
 

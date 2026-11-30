@@ -1,9 +1,7 @@
 {-# LANGUAGE CPP #-}
 
 # ifndef HASKELL98
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE Safe #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeFamilies #-}
@@ -42,6 +40,8 @@ module Control.Monad.Trans.Select (
     -- * Monad transformation
     selectToContT,
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Monad.IO.Class
 import Control.Monad.Trans.Class

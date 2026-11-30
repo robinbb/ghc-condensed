@@ -14,6 +14,15 @@ module Annex.AutoMerge
 	, commitResolvedMerge
 	) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (const, flip, id, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+
 import Annex.Common
 import qualified Annex
 import qualified Annex.Queue

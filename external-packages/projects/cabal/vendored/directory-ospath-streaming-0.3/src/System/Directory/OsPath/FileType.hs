@@ -5,7 +5,6 @@
 -- Maintainer: serg.foo@gmail.com
 
 {-# LANGUAGE CPP                 #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module System.Directory.OsPath.FileType
   ( getFileType
@@ -17,6 +16,8 @@ module System.Directory.OsPath.FileType
   , symlinkDirectory
   , symlinkOther
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import System.OsPath.Types (OsPath)
 import System.Directory.OsPath.Types

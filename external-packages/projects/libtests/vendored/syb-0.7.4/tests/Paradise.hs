@@ -1,5 +1,7 @@
 module Paradise (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 {-
 
 This test runs the infamous PARADISE benchmark,

@@ -1,5 +1,4 @@
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE BinaryLiterals #-}
 module Djot.Parse
 (   Parser
   , Chunk(..)
@@ -39,6 +38,26 @@ module Djot.Parse
   , utf8ToStr
 )
 where
+
+import Prelude (fromInteger)
+
+import Data.List (dropWhile, length, span, take)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (snd)
+import Data.Bool (Bool(True), otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Foldable (Foldable(foldMap))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show)
+import Prelude (Integral(mod), Num((+), (-)), fromIntegral)
 
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Char8 as B8

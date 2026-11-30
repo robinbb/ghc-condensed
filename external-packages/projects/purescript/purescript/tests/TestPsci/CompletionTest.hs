@@ -1,5 +1,8 @@
 module TestPsci.CompletionTest where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
 import Prelude
 
 import Test.Hspec (Spec, SpecWith, beforeAll, context, shouldBe, specify)

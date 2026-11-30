@@ -9,6 +9,18 @@
 
 module Annex.ExternalAddonProcess where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool)
+import Data.Function (const, ($), (.))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+
 import qualified Annex
 import Annex.Common
 import Git.Env

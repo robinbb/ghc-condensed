@@ -13,6 +13,19 @@ Tests for the Txt2Tags reader.
 -}
 module Tests.Readers.Txt2Tags (tests) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map, null, replicate, zip)
+import Data.Maybe (Maybe(Just))
+import Data.Bool (not)
+import Data.Function (($), (.))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mconcat, mempty))
+
 import Data.List (intersperse)
 import Data.Text (Text)
 import qualified Data.Text as T

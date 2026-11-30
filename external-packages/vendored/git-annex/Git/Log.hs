@@ -7,6 +7,17 @@
 
 module Git.Log where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Enum (Enum(toEnum))
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (FilePath)
+
 import Common
 import Git
 import Git.Command

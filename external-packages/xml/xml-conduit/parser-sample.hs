@@ -1,4 +1,6 @@
 {-# LANGUAGE OverloadedStrings #-}
+import Data.String (fromString)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import           Control.Monad.Trans.Resource
 import           Data.Conduit                 (Consumer, Sink, ($$))
 import           Data.Text                    (Text, unpack)

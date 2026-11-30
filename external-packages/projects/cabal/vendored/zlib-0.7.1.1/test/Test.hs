@@ -1,6 +1,7 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE RankNTypes #-}
 module Main where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Codec.Compression.Zlib.Internal
 import qualified Codec.Compression.Zlib     as Zlib
@@ -18,6 +19,7 @@ import Control.Monad
 import Control.Monad.ST.Lazy (ST)
 import Control.Exception
 import Data.Bits (finiteBitSize, shiftL)
+import Data.Int (Int64)
 import qualified Data.ByteString.Char8 as BS.Char8
 import qualified Data.ByteString.Lazy as BL
 import qualified Data.ByteString      as BS
@@ -291,6 +293,7 @@ test_compress_large_chunk =
   where
     test = GZip.decompress (GZip.compress (BL.replicate len 0)) == BL.replicate len 0
 
+    len :: Int64
     len = case finiteBitSize (0 :: Int) of
       64 -> (1 `shiftL` 32) + 1
       _ -> 0 -- ignore it

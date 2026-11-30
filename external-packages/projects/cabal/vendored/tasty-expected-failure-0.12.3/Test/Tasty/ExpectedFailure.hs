@@ -1,6 +1,18 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable, ScopedTypeVariables, LambdaCase #-}
 module Test.Tasty.ExpectedFailure (expectFail, expectFailBecause, ignoreTest, ignoreTestBecause, wrapTest) where
+
+import Prelude (fromInteger)
+
+import Data.List (foldr, last, map, (++))
+import Data.Either (Either(Left, Right))
+import Data.Bool (otherwise)
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import System.IO (IO)
+import Prelude (fromIntegral, seq)
 
 import Test.Tasty.Options
 import Test.Tasty.Runners

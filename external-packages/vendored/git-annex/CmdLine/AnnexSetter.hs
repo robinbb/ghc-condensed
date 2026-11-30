@@ -7,6 +7,12 @@
   
 module CmdLine.AnnexSetter where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (id)
+
 import Common
 import Annex
 import Types.DeferredParse

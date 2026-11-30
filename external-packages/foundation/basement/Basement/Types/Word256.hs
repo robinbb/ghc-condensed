@@ -1,7 +1,6 @@
 {-# LANGUAGE CPP                #-}
 {-# LANGUAGE MagicHash          #-}
 {-# LANGUAGE UnboxedTuples      #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 module Basement.Types.Word256
     ( Word256(..)
     , (+)

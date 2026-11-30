@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE KindSignatures #-}
 {-# LANGUAGE ImplicitParams #-}
 
 #if __GLASGOW_HASKELL__ >= 704
@@ -18,6 +17,12 @@ module Data.CallStack (
 , callStack
 , callSite
 ) where
+
+import Prelude (fromInteger)
+
+import Data.List (drop, reverse)
+import Data.Function (id, ($))
+import Data.String (String)
 
 import Data.Maybe
 import Data.SrcLoc

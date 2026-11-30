@@ -24,6 +24,17 @@ module Criterion.Measurement.Types.Internal
   , SPEC(..)
   ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (unlines)
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Ord (Ord((<=)))
+import System.IO (IO)
+import Prelude (Num((-)), error, seq)
+
 import Data.Int (Int64)
 import Control.Exception
 import GHC.Types (SPEC(..))

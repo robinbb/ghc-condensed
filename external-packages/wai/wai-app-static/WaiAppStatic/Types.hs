@@ -21,6 +21,18 @@ module WaiAppStatic.Types (
     StaticSettings (..),
 ) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either)
+import Data.Bool (Bool, otherwise)
+import Data.Function (($))
+import Control.Monad (mapM)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Integer)
+
 import Data.ByteString (ByteString)
 import Data.ByteString.Builder (Builder)
 import Data.Text (Text)

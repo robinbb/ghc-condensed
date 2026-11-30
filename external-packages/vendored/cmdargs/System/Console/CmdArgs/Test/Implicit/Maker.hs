@@ -1,6 +1,7 @@
-{-# LANGUAGE DeriveDataTypeable, RecordWildCards #-}
+{-# LANGUAGE RecordWildCards #-}
 {-# OPTIONS_GHC -fno-cse -fno-warn-unused-binds -fno-warn-missing-fields #-}
 module System.Console.CmdArgs.Test.Implicit.Maker where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import System.Console.CmdArgs
 import System.Console.CmdArgs.Test.Implicit.Util
 

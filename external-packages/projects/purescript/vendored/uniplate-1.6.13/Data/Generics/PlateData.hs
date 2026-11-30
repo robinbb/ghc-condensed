@@ -1,4 +1,4 @@
-{-# LANGUAGE ScopedTypeVariables, FlexibleInstances, MultiParamTypeClasses, UndecidableInstances, ExistentialQuantification, Rank2Types #-}
+{-# LANGUAGE UndecidableInstances, ExistentialQuantification #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 
 {- |
@@ -12,6 +12,10 @@ module Data.Generics.PlateData
     (
     module Data.Generics.Biplate
     ) where
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Prelude (undefined)
 
 import Data.Generics.Biplate
 import Data.Generics.Uniplate.Internal.Utils

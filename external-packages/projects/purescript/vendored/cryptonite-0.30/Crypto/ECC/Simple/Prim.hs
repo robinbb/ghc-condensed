@@ -1,7 +1,6 @@
 -- | Elliptic Curve Arithmetic.
 --
 -- /WARNING:/ These functions are vulnerable to timing attacks.
-{-# LANGUAGE ScopedTypeVariables #-}
 module Crypto.ECC.Simple.Prim
     ( scalarGenerate
     , scalarFromInteger
@@ -15,6 +14,19 @@ module Crypto.ECC.Simple.Prim
     , isPointAtInfinity
     , isPointValid
     ) where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (and)
+import Data.Bool (Bool(False, True), otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return), (=<<))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>=)))
+import Data.Int (Int)
+import Prelude (Integer, Integral(div, mod), Num((*), (+), (-)), odd, (^))
 
 import Data.Maybe
 import Data.Proxy

@@ -1,4 +1,4 @@
-{-# LANGUAGE ScopedTypeVariables, CPP, ForeignFunctionInterface,
+{-# LANGUAGE CPP, ForeignFunctionInterface,
              MagicHash, UnboxedTuples #-}
 {-# OPTIONS_HADDOCK hide #-}
 #if __GLASGOW_HASKELL__ >= 701
@@ -76,6 +76,8 @@ module Data.ByteString.Builder.ASCII
     , lazyByteStringHex
 
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Data.ByteString                                as S
 import           Data.ByteString.Lazy                           as L

@@ -21,6 +21,10 @@ module Text.Pandoc.Lua
   , getEngine
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Text.Pandoc.Lua.Custom (loadCustom)
 import Text.Pandoc.Lua.Engine (getEngine, applyFilter)
 import Text.Pandoc.Lua.Global (Global (..), setGlobals)

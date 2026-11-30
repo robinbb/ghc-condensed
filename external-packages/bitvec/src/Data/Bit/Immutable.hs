@@ -1,10 +1,6 @@
 {-# LANGUAGE BangPatterns         #-}
-{-# LANGUAGE BinaryLiterals       #-}
 {-# LANGUAGE CPP                  #-}
-{-# LANGUAGE FlexibleContexts     #-}
 {-# LANGUAGE MagicHash            #-}
-{-# LANGUAGE RankNTypes           #-}
-{-# LANGUAGE FlexibleInstances    #-}
 {-# LANGUAGE UndecidableInstances #-}
 
 {-# OPTIONS_GHC -Wno-orphans #-}
@@ -38,6 +34,8 @@ module Data.Bit.ImmutableTS
   , countBits
   , listBits
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 #include "MachDeps.h"
 
@@ -735,6 +733,7 @@ nthInWords (Bit True) !k !off !len !arr = go off k
       then go (n + 1) (l - c)
       else Right (mulWordSize (n - off) + unsafeNthTrueInWord l w)
    where
+    w :: Word
     w = indexByteArray arr n
     c = popCount w
 nthInWords (Bit False) !k !off !len !arr = go off k
@@ -745,6 +744,7 @@ nthInWords (Bit False) !k !off !len !arr = go off k
       then go (n + 1) (l - c)
       else Right (mulWordSize (n - off) + unsafeNthTrueInWord l w)
    where
+    w :: Word
     w = complement (indexByteArray arr n)
     c = popCount w
 

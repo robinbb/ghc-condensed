@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeSynonymInstances, DeriveDataTypeable, FlexibleInstances, RankNTypes, CPP #-}
+{-# LANGUAGE CPP #-}
 
 module Happstack.Server.Internal.Types
     (Request(..), Response(..), RqBody(..), Input(..), HeaderPair(..),
@@ -19,6 +19,26 @@ module Happstack.Server.Internal.Types
      showRsValidator, EscapeHTTP(..)
     ) where
 
+
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.Either (Either)
+import Data.Bool (Bool(False, True), not, (&&), (||))
+import Data.Char (Char)
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return), MonadFail(fail), (=<<))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<=), (>=)))
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Data.Word (Word)
+import Data.String (String)
+import Text.Read (Read, reads)
+import Text.Show (Show(show, showsPrec), showString, shows)
+import System.IO (FilePath, IO)
+import Prelude (Double, Float, Integer, Num, error)
 
 import Control.Exception (Exception, SomeException)
 #if !MIN_VERSION_transformers(0,6,0)

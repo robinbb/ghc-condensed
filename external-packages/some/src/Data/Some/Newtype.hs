@@ -1,9 +1,6 @@
 {-# LANGUAGE GADTs                    #-}
 {-# LANGUAGE PatternSynonyms          #-}
-{-# LANGUAGE PolyKinds                #-}
-{-# LANGUAGE RankNTypes               #-}
 {-# LANGUAGE RoleAnnotations          #-}
-{-# LANGUAGE StandaloneKindSignatures #-}
 {-# LANGUAGE Trustworthy              #-}
 module Data.Some.Newtype (
     Some(Some),
@@ -14,6 +11,20 @@ module Data.Some.Newtype (
     foldSome,
     traverseSome,
     ) where
+
+import Prelude (fromInteger)
+
+import Data.Bool ((||))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad((>>=)))
+import Control.Applicative (Applicative(liftA2, pure, (*>), (<*), (<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, (>)))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Text.Read (Read(readsPrec), lex, readParen)
+import Text.Show (Show(showsPrec), showParen, showString)
 
 import Control.Applicative (Applicative (..))
 import Control.DeepSeq     (NFData (..))

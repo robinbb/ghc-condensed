@@ -27,6 +27,12 @@ module Text.XML.Cursor.Generic
     , (>=>)
     ) where
 
+import Data.List (foldl', foldr, map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (flip, id, ($), (.))
+import Control.Monad (Monad((>>=)))
+import Text.Show (Show(show))
+
 import Data.Maybe (maybeToList)
 import Data.List (foldl')
 import Control.Monad ((>=>))

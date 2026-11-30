@@ -25,6 +25,11 @@ module Lua.Call
   ( hslua_pushhsfunction
   ) where
 
+import Control.Monad (Monad((>>=)))
+import Data.Eq (Eq((==)))
+import System.IO (IO)
+import Prelude (error)
+
 import Foreign.C (CInt (CInt))
 import Foreign.Ptr (Ptr, castPtr, nullPtr)
 import Foreign.StablePtr (StablePtr, deRefStablePtr, newStablePtr)

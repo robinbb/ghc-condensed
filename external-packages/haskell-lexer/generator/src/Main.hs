@@ -1,5 +1,6 @@
 -- This program generates the core of lexical analyser for Haskell
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Spec.HaskellLexicalSyntax(program) -- The lexical syntax specification
 import LexerGen(lexerGen)                 -- The lexer generator implementation
 import System.Environment(getArgs)

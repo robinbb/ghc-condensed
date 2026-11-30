@@ -1,5 +1,16 @@
 module Tests.Writers.Powerpoint (tests) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (unzip, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+
 import Control.Arrow ((***))
 import Tests.Writers.OOXML (ooxmlTest)
 import Text.Pandoc

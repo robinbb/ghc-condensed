@@ -4,6 +4,9 @@
 
 module Regress (regressions) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Test.Tasty (TestTree, testGroup)
 import Control.Monad (when)
 import Test.Tasty.HUnit (testCase, Assertion, assertFailure, (@?=))

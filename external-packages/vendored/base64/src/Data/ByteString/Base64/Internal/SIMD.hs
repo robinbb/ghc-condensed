@@ -19,6 +19,8 @@ module Data.ByteString.Base64.Internal.SIMD
 , decodePrefix
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Foreign.C.Types (CSize(..))
 import Foreign.Ptr (Ptr)
 import Data.Word (Word8)

@@ -7,6 +7,12 @@
 
 module Types.BranchState where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False))
+
 import Common
 import qualified Git
 import Types.Transitions

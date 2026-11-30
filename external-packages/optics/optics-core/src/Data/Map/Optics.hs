@@ -50,6 +50,10 @@ module Data.Map.Optics
   , ge
   ) where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Map (Map)
 import qualified Data.Map as Map
 

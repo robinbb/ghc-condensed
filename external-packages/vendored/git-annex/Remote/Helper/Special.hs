@@ -5,7 +5,6 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE OverloadedStrings #-}
 
 module Remote.Helper.Special (
@@ -35,6 +34,17 @@ module Remote.Helper.Special (
 	lookupName,
 	module X
 ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (snd)
+import Data.Bool (Bool(True), not, otherwise, (&&))
+import Data.Function (const, id, ($), (.))
+import Data.String (String)
+import Prelude (Num((+)), error)
 
 import Annex.Common
 import Annex.SpecialRemote.Config

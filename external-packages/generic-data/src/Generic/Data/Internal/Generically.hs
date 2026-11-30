@@ -1,6 +1,5 @@
 {-# LANGUAGE
   CPP,
-  FlexibleContexts,
   TypeFamilies,
   UndecidableInstances,
   UndecidableSuperClasses #-}
@@ -24,6 +23,20 @@ module Generic.Data.Internal.Generically
   , Generically1(..)
   , FiniteEnumeration(..)
   , GenericProduct(..) ) where
+
+import Data.List (foldr)
+import Data.Function ((.))
+import Data.Functor (Functor)
+import Data.Foldable (Foldable(foldMap))
+import Data.Traversable (Traversable(sequenceA, traverse))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Enum (Enum(enumFrom, enumFromThen, enumFromThenTo, enumFromTo,
+                    fromEnum, toEnum))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Show (Show(showsPrec))
 
 import GHC.Generics
 import Data.Functor.Classes

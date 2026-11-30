@@ -32,6 +32,24 @@ module HsLua.Marshalling.Push
   , pushAsTable
   ) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger, negate)
+
+import Data.List (length)
+import Data.Maybe (Maybe(Nothing))
+import Data.Bool (Bool(False, True), (&&))
+import Data.Function (($), (.))
+import Control.Monad (Monad((>>=)), mapM_)
+import Control.Applicative (Applicative((*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>=)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integer, Integral,
+                RealFloat(floatDigits, floatRadix, floatRange),
+                fromIntegral, realToFrac)
+
 import Control.Monad (forM_, zipWithM_)
 import Data.ByteString (ByteString)
 import Data.Map (Map, toList)

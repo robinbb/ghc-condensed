@@ -1,8 +1,10 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE TypeSynonymInstances #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 module Test.QuickCheck.IO where
+
+import Data.Maybe (Maybe(Just))
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>)))
 
 import qualified Control.Exception as E
 import           Test.HUnit.Lang

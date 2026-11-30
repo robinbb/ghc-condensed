@@ -27,6 +27,24 @@ module Data.Ini.Config.Raw
   )
 where
 
+import Control.Monad ((>>=), (>>))
+
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False))
+import Data.Char (Char)
+import Data.Function ((.))
+import Data.Functor (Functor(fmap, (<$)), (<$>))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show)
+import Prelude (fromIntegral)
+
 import Control.Monad (void)
 import qualified Data.Foldable as F
 import Data.Monoid ((<>))

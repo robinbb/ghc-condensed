@@ -7,6 +7,8 @@ module Data.Graph.Inductive.Internal.Thread(
     threadList', threadList, threadMaybe', threadMaybe, splitPar, splitParM
 ) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+
 -- import Graph
 -- import GraphData
 -- import qualified Diet as D

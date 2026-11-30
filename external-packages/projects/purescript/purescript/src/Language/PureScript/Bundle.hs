@@ -17,6 +17,8 @@ module Language.PureScript.Bundle
   , Module
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Control.DeepSeq (NFData)

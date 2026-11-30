@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase #-}
 {-|
 Module      : Text.Jira.Markup
 Copyright   : © 2019–2023 Albert Krewinkel
@@ -27,6 +26,15 @@ module Text.Jira.Markup
   , normalizeInlines
   , iconText
   ) where
+
+import Data.String (fromString)
+
+import Data.Char (Char)
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Text.Show (Show)
 
 import Data.Text (Text, append)
 

@@ -1,10 +1,6 @@
 {-# LANGUAGE BangPatterns               #-}
-{-# LANGUAGE FlexibleInstances          #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE NoMonomorphismRestriction  #-}
 {-# LANGUAGE OverloadedStrings          #-}
-{-# LANGUAGE ScopedTypeVariables        #-}
-{-# LANGUAGE TypeSynonymInstances       #-}
 
 module Heist.Compiled.LowLevel
   (
@@ -16,5 +12,9 @@ module Heist.Compiled.LowLevel
   , adjustPromise
 
   ) where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Heist.Compiled.Internal

@@ -39,6 +39,8 @@ module MissingH.Network.Gopher (-- * Types
                                )
     where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import MissingH.Printf
 import MissingH.Str
 import Data.FiniteMap

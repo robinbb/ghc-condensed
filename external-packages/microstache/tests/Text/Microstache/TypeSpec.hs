@@ -5,6 +5,9 @@ module Text.Microstache.TypeSpec
   , spec )
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Data.Semigroup ((<>))
 import Test.Hspec
 import Text.Microstache.Type

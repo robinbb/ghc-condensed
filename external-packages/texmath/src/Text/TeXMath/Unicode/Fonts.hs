@@ -29,6 +29,12 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 Utilities to convert between MS font codepoints and unicode characters.
 -}
 module Text.TeXMath.Unicode.Fonts (getUnicode, Font(..), textToFont) where
+import Data.Eq ((==))
+import Data.String (fromString)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Char (Char)
+import Data.Eq (Eq)
+import Text.Show (Show)
 import qualified Data.Map as M
 import qualified Data.Text as T
 

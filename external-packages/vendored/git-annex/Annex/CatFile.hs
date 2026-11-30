@@ -26,6 +26,16 @@ module Annex.CatFile (
 	catObjectMetaDataHidden,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($), (.))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import System.IO (FilePath)
+import Prelude (Integer, fromIntegral)
+
 import qualified Data.ByteString.Lazy as L
 import qualified Data.Map as M
 import System.PosixCompat.Types

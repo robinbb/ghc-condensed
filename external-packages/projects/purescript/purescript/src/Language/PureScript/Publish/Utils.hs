@@ -1,5 +1,7 @@
 module Language.PureScript.Publish.Utils where
 
+import Data.String (fromString)
+
 import Prelude
 
 import System.Directory (getCurrentDirectory)

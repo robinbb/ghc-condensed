@@ -9,6 +9,18 @@ module Hledger.Write.Html.Blaze (
     formatCell,
     ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (filter, foldl, map, (++))
+import Data.Bool (not)
+import Data.Function (id, ($), (.))
+import Control.Applicative (Applicative(pure))
+import Data.Ord (Ord((>)))
+import Text.Show (Show(show))
+
 import Hledger.Write.Html.Attribute qualified as Attr
 import Hledger.Write.Spreadsheet qualified as Spr
 import Hledger.Write.Html.HtmlCommon (Lines, borderStyles)

@@ -1,5 +1,5 @@
-{-# LANGUAGE OverloadedStrings, DeriveDataTypeable, DeriveGeneric,
-    FlexibleContexts, GeneralizedNewtypeDeriving, PatternGuards, CPP,
+{-# LANGUAGE OverloadedStrings, DeriveGeneric,
+    GeneralizedNewtypeDeriving, PatternGuards, CPP,
     TemplateHaskell , PatternSynonyms, ViewPatterns, StrictData #-}
 
 {-
@@ -85,6 +85,27 @@ module Text.Pandoc.Definition ( Pandoc(..)
                               , CitationMode(..)
                               , pandocTypesVersion
                               ) where
+
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.List (concat, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False), otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (MonadFail(fail))
+import Control.Applicative (Applicative((<*>)))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare))
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Text.Read (Read)
+import Text.Show (Show(show))
+import Prelude (Double, Num)
 
 import Data.Generics (Data, Typeable)
 import Data.Ord (comparing)

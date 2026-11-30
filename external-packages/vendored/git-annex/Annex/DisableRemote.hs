@@ -9,6 +9,17 @@
 
 module Annex.DisableRemote (disableRemote) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Prelude (error)
+
 import Git
 import Annex.Common
 import qualified Annex

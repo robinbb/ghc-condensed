@@ -8,6 +8,8 @@
 
 module System.Process.Concurrent where
 
+import Data.Maybe (Maybe)
+
 import System.Console.Concurrent
 import System.Process hiding (createProcess, waitForProcess)
 import System.IO

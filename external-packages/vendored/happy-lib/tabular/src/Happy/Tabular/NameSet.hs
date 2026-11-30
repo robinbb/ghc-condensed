@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Happy.Tabular.NameSet (
     -- * Set type

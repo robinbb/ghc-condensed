@@ -7,7 +7,6 @@
 --
 -- Cryptographic Error enumeration and handling
 --
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE TypeFamilies       #-}
 module Crypto.Error.Types
     ( CryptoError(..)
@@ -18,6 +17,17 @@ module Crypto.Error.Types
     , eitherCryptoError
     , maybeCryptoError
     ) where
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq((==)))
+import Data.Enum (Enum)
+import Text.Show (Show)
+import System.IO (IO)
 
 import qualified Control.Exception as E
 import           Data.Data

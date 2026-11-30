@@ -16,6 +16,23 @@ module Yesod.Default.Util
     , wfsHamletSettings
     ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (concat, map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Right), either)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (const, id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return), mapM)
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath, putStrLn)
+import Prelude (error)
+
 import qualified Data.ByteString.Lazy as L
 import Data.FileEmbed (makeRelativeToProject)
 import Data.Text (Text, pack, unpack)
@@ -117,7 +134,7 @@ combine func file isReload tls = do
             , show file
             , ", but no templates were found."
             ]
-#if MIN_VERSION_template_haskell(2,17,0)
+#if MIN_VERSION_template_haskell(2,17,0) && !MIN_VERSION_template_haskell(2,25,0)
         exps -> return $ DoE Nothing $ map NoBindS exps
 #else
         exps -> return $ DoE $ map NoBindS exps

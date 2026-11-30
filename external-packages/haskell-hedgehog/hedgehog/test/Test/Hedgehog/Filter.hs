@@ -1,7 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE FlexibleContexts #-}
 module Test.Hedgehog.Filter where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Data.Foldable (toList)
 import qualified Data.Set as Set

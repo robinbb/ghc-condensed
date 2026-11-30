@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 
 -- | Extra functions for working with times. Unlike the other modules in this package, there is no
 --   corresponding @System.Time@ module. This module enhances the functionality
@@ -11,6 +10,22 @@ module System.Time.Extra(
     showDuration,
     offsetTime, offsetTimeIncrease, duration
     ) where
+
+import Prelude (fromInteger, fromRational)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (otherwise)
+import Data.Function (const, ($))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>), (>=)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Double, Fractional((/)), Integral(divMod), Num((*), (-)),
+                RealFrac(ceiling, round), fromIntegral)
 
 import Control.Concurrent
 import System.Clock

@@ -1,6 +1,4 @@
-{-# LANGUAGE LambdaCase           #-}
 {-# LANGUAGE OverloadedStrings    #-}
-{-# LANGUAGE ScopedTypeVariables  #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 {- |
    Module      : Text.Pandoc.Lua.Marshaling.ReaderOptions
@@ -18,6 +16,17 @@ module Text.Pandoc.Lua.Marshal.ReaderOptions
   , pushReaderOptions
   , pushReaderOptionsReadonly
   ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>=)), (=<<))
+import Control.Applicative (Applicative((*>)))
+import Text.Show (Show(show))
 
 import Data.Default (def)
 import HsLua as Lua

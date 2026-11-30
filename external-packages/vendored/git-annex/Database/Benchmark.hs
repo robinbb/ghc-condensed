@@ -10,6 +10,16 @@
 
 module Database.Benchmark (benchmarkDbs) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False))
+import Data.Function (($))
+import Text.Show (Show(show))
+import Prelude (Integer, Num((+)))
+
 import Annex.Common
 import Annex.Tmp
 import Types.Benchmark

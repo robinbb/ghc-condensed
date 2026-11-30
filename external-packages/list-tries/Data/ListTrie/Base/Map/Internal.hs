@@ -4,6 +4,8 @@
 module Data.ListTrie.Base.Map.Internal
    (module Data.ListTrie.Base.Map, difference) where
 
+import Data.Maybe (Maybe(Nothing))
+
 import Data.ListTrie.Base.Map
 
 -- Moved this outside Map because it's an odd one out: union and intersection

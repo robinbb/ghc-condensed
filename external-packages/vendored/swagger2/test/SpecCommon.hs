@@ -1,5 +1,7 @@
 module SpecCommon where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Aeson
 import Data.Aeson.Key
 import Data.ByteString.Builder (toLazyByteString)

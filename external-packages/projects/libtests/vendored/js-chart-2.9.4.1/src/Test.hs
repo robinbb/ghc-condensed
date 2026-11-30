@@ -1,6 +1,8 @@
 
 module Main(main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Paths_js_chart
 import qualified Language.Javascript.Chart as Chart
 import Data.Version

@@ -3,7 +3,6 @@
 -- Copyright 2022 Michael B. Gale (github@michael-gale.co.uk)
 -------------------------------------------------------------------------------
 
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeApplications #-}
 
 -- | This module exports variants of the functions from "Network.Wait"
@@ -20,6 +19,8 @@ module Network.Wait.Redis (
     waitRedisVerboseFormat,
     waitRedisWith
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 -------------------------------------------------------------------------------
 

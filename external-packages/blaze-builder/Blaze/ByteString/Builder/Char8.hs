@@ -30,6 +30,11 @@ module Blaze.ByteString.Builder.Char8
     , fromLazyText
     ) where
 
+import Data.Char (Char)
+import Data.Function ((.))
+import Data.String (String)
+import Text.Show (Show(show))
+
 import Blaze.ByteString.Builder.Compat.Write ( Write, writePrimFixed )
 import           Data.ByteString.Builder ( Builder )
 import qualified Data.ByteString.Builder as B

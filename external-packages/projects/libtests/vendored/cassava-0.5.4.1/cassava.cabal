@@ -70,17 +70,9 @@ Library
   other-extensions:
     BangPatterns
     CPP
-    DataKinds
     DefaultSignatures
     DeriveFunctor
-    FlexibleContexts
-    FlexibleInstances
-    KindSignatures
-    MultiParamTypeClasses
     OverloadedStrings
-    PolyKinds
-    Rank2Types
-    ScopedTypeVariables
     TypeOperators
     UndecidableInstances
 

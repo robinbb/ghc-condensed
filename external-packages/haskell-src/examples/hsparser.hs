@@ -3,6 +3,8 @@
 
 module Main (main, mainArgs, testLexer) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.List
 import Language.Haskell.Lexer (lexer, Token(EOF))
 import Language.Haskell.ParseMonad (runParserWithMode)

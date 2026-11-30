@@ -6,6 +6,13 @@ module Utils
   ( openBrowserWith
   ) where
 
+import Data.Bool (Bool)
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import System.IO (IO)
+
 import System.Exit ( ExitCode (..) )
 import System.Process ( proc, waitForProcess, withCreateProcess )
 

@@ -1,4 +1,6 @@
-{-# LANGUAGE TypeFamilies, QuasiQuotes, TemplateHaskell, MultiParamTypeClasses, OverloadedStrings #-}
+{-# LANGUAGE TypeFamilies, QuasiQuotes, TemplateHaskell, OverloadedStrings #-}
+import Data.String (fromString)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Yesod.Core
 import Web.Authenticate.OpenId
 import qualified Web.Authenticate.OpenId.Providers as P

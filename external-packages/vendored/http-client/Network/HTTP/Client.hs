@@ -1,5 +1,4 @@
 {-# LANGUAGE DeriveTraversable #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE CPP #-}
 -- |
@@ -213,6 +212,20 @@ module Network.HTTP.Client
       -- * Cookies
     , module Network.HTTP.Client.Cookies
     ) where
+
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor)
+import Control.Monad (Monad(return))
+import Data.Foldable (Foldable)
+import Data.Traversable (Traversable)
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (IO)
 
 import Network.HTTP.Client.Body
 import Network.HTTP.Client.Connection (makeConnection, socketConnection, strippedHostName)

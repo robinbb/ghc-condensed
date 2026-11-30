@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
 -- | Pearson's chi squared test.
 module Statistics.Test.ChiSquared (
     chi2test

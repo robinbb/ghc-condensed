@@ -1,6 +1,8 @@
 -- | Like @<https://hackage.haskell.org/package/aeson-qq/docs/Data-Aeson-QQ.html Data.Aeson.QQ>@ but without interpolation.
 module Data.Aeson.QQ.Simple (aesonQQ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Data.Aeson
 import qualified Data.Text                  as T
 import qualified Data.Text.Encoding         as TE

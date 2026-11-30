@@ -7,6 +7,9 @@
 -- | on GitHub, because the registry does not have this requirement.
 module Language.PureScript.Publish.Registry.Compat where
 
+
+import Data.String (fromString)
+
 import Protolude
 import Data.Map qualified as Map
 import Web.Bower.PackageMeta qualified as Bower

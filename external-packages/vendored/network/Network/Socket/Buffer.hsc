@@ -22,6 +22,15 @@ module Network.Socket.Buffer (
   , recvBufMsgOv
   ) where
 
+import Prelude (fromInteger, negate)
+
+import Data.Bool (otherwise, (||))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import System.IO (IO)
+import Prelude (IOError, fromIntegral, ioError)
+
 #if !defined(mingw32_HOST_OS)
 import Foreign.C.Error (getErrno, eAGAIN, eWOULDBLOCK)
 #endif

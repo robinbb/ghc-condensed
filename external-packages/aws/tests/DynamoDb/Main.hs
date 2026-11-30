@@ -3,10 +3,7 @@
 -- ------------------------------------------------------ --
 
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE FlexibleContexts #-}
 
 -- |
 -- Module: Main
@@ -21,6 +18,10 @@
 module Main
 ( main
 ) where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Aws
 import qualified Aws.DynamoDb as DY

@@ -7,7 +7,6 @@
 #endif
 #endif
 #ifndef NO_ST_MONAD
-{-# LANGUAGE Rank2Types #-}
 #endif
 {-|
 Module   : Test.QuickCheck.Monadic
@@ -73,6 +72,17 @@ module Test.QuickCheck.Monadic (
   , runSTGen
 #endif
   ) where
+
+import Control.Monad ((>>))
+
+import Data.List ((++))
+import Data.Bool (Bool(False, True))
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)), MonadFail(fail))
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO)
 
 --------------------------------------------------------------------------
 -- imports

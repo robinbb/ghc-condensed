@@ -1,7 +1,5 @@
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeFamilies #-}
 
 -- | A module for shell-like programming in Haskell.
@@ -95,6 +93,30 @@ module Shelly
          , find, findWhen, findFold, findDirFilter, findDirFilterWhen, findFoldDirFilter
          , followSymlink
          ) where
+
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (all, concatMap, filter, foldl1, foldr1, last, lookup, map,
+                  maximum, (++))
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst, uncurry)
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Char (Char)
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail), mapM,
+                      mapM_, (=<<))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Read (Read, lex, reads)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Double, IOError, Num((*), (+)), error, realToFrac,
+                userError, type (~))
 
 import Shelly.Base
 import Shelly.Directory
@@ -1000,6 +1022,7 @@ shelly' ros action = do
         trc = sTrace st
         ranCommands = return . mappend "Ran commands: \n" . T.unpack $ trc
 
+    shelly_dir :: FilePath
     shelly_dir = ".shelly"
     shellyFile = chdir_p shelly_dir $ do
       fs <- ls "."

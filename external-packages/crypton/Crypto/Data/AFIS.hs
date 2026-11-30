@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 
 -- |
 -- Module      : Crypto.Data.AFIS
@@ -19,6 +18,20 @@ module Crypto.Data.AFIS (
     merge,
     tryMerge,
 ) where
+
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
+import Data.List (map)
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return), mapM_)
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Integral(mod, quotRem), Num((*), (+), (-)), fromIntegral,
+                ($!))
 
 import Control.Monad (foldM, forM_)
 import Crypto.Error

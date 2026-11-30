@@ -4,6 +4,8 @@ module GHC.Paths (
         ghc, ghc_pkg, libdir, docdir
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 libdir, docdir, ghc, ghc_pkg :: FilePath
 
 libdir  = GHC_PATHS_LIBDIR

@@ -1,6 +1,17 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 
 module Ext2 (tests) where
+
+import Prelude (fromInteger)
+
+import Data.List (map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Char (Char)
+import Data.Function (const, id, ($), (.))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Text.Show (Show)
+import Prelude (Num((+)), undefined)
 
 -- Tests for ext2 and friends
 

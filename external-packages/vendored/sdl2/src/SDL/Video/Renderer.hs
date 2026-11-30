@@ -1,10 +1,6 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveFunctor #-}
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE TypeFamilies #-}
@@ -138,6 +134,8 @@ module SDL.Video.Renderer
   , RendererInfo(..)
   , getRenderDriverInfo
   ) where
+
+import Data.String (fromString)
 
 import Control.Monad (void)
 import Control.Monad.IO.Class (MonadIO, liftIO)

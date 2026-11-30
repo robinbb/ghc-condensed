@@ -1,7 +1,6 @@
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE DeriveFunctor #-}
-{-# LANGUAGE FlexibleInstances, TypeOperators, ScopedTypeVariables, NamedFieldPuns #-}
-{-# LANGUAGE GADTs, GeneralizedNewtypeDeriving, DeriveDataTypeable, RecordWildCards #-}
+{-# LANGUAGE TypeOperators, NamedFieldPuns #-}
+{-# LANGUAGE GADTs, GeneralizedNewtypeDeriving, RecordWildCards #-}
 
 
 -- | This module provides functions for calling command line programs, primarily
@@ -586,24 +585,24 @@ instance CmdResult [FSATrace BS.ByteString] where
     cmdResult = ([ResultFSATraceBS []], \[ResultFSATraceBS x] -> x)
 
 instance CmdString a => CmdResult (Stdout a) where
-    cmdResult = let (a,b) = cmdString in ([ResultStdout a], \[ResultStdout x] -> Stdout $ b x)
+    cmdResult = let (a,b) = (cmdString :: (Str, Str -> a)) in ([ResultStdout a], \[ResultStdout x] -> Stdout $ b x)
 
 instance CmdString a => CmdResult (StdoutTrim a) where
-    cmdResult = let (a,b) = cmdString in ([ResultStdout a], \[ResultStdout x] -> StdoutTrim $ b $ strTrim x)
+    cmdResult = let (a,b) = (cmdString :: (Str, Str -> a)) in ([ResultStdout a], \[ResultStdout x] -> StdoutTrim $ b $ strTrim x)
 
 instance CmdString a => CmdResult (Stderr a) where
-    cmdResult = let (a,b) = cmdString in ([ResultStderr a], \[ResultStderr x] -> Stderr $ b x)
+    cmdResult = let (a,b) = (cmdString :: (Str, Str -> a)) in ([ResultStderr a], \[ResultStderr x] -> Stderr $ b x)
 
 instance CmdString a => CmdResult (Stdouterr a) where
-    cmdResult = let (a,b) = cmdString in ([ResultStdouterr a], \[ResultStdouterr x] -> Stdouterr $ b x)
+    cmdResult = let (a,b) = (cmdString :: (Str, Str -> a)) in ([ResultStdouterr a], \[ResultStdouterr x] -> Stdouterr $ b x)
 
 instance CmdResult () where
     cmdResult = ([], \[] -> ())
 
 instance (CmdResult x1, CmdResult x2) => CmdResult (x1,x2) where
     cmdResult = (a1++a2, \rs -> let (r1,r2) = splitAt (length a1) rs in (b1 r1, b2 r2))
-        where (a1,b1) = cmdResult
-              (a2,b2) = cmdResult
+        where (a1,b1) = cmdResult :: ([Result], [Result] -> x1)
+              (a2,b2) = cmdResult :: ([Result], [Result] -> x2)
 
 cmdResultWith :: forall b c. CmdResult b => (b -> c) -> ([Result], [Result] -> c)
 cmdResultWith f = second (f .) cmdResult
@@ -644,9 +643,9 @@ instance (CmdResult x1, CmdResult x2, CmdResult x3, CmdResult x4, CmdResult x5) 
 --   By default the @stderr@ stream will be captured for use in error messages, and also echoed. To only echo
 --   pass @'WithStderr' 'False'@, which causes no streams to be captured by Shake, and certain programs (e.g. @gcc@)
 --   to detect they are running in a terminal.
-command :: (Partial, CmdResult r) => [CmdOption] -> String -> [String] -> Action r
+command :: forall r. (Partial, CmdResult r) => [CmdOption] -> String -> [String] -> Action r
 command opts x xs = withFrozenCallStack $ b <$> commandExplicitAction (Params "command" opts a x xs)
-    where (a,b) = cmdResult
+    where (a,b) = cmdResult :: ([Result], [Result] -> r)
 
 -- | A version of 'command' where you do not require any results, used to avoid errors about being unable
 --   to deduce 'CmdResult'.
@@ -729,11 +728,11 @@ instance (IsCmdArgument a, CmdArguments r) => CmdArguments (a -> r) where
     cmdArguments xs x = cmdArguments $ xs `mappend` toCmdArgument x
 instance CmdResult r => CmdArguments (Action r) where
     cmdArguments (CmdArgument x) = case partitionEithers x of
-        (opts, x:xs) -> let (a,b) = cmdResult in b <$> commandExplicitAction (Params "cmd" opts a x xs)
+        (opts, x:xs) -> let (a,b) = (cmdResult :: ([Result], [Result] -> r)) in b <$> commandExplicitAction (Params "cmd" opts a x xs)
         _ -> error "Error, no executable or arguments given to Development.Shake.cmd"
 instance CmdResult r => CmdArguments (IO r) where
     cmdArguments (CmdArgument x) = case partitionEithers x of
-        (opts, x:xs) -> let (a,b) = cmdResult in b <$> commandExplicitIO (Params "cmd" opts a x xs)
+        (opts, x:xs) -> let (a,b) = (cmdResult :: ([Result], [Result] -> r)) in b <$> commandExplicitIO (Params "cmd" opts a x xs)
         _ -> error "Error, no executable or arguments given to Development.Shake.cmd"
 instance CmdArguments CmdArgument where
     cmdArguments = id

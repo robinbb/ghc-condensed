@@ -1,5 +1,7 @@
 module Sets (benchmarks) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Tasty.Bench
 import Data.Char (ord)
 import qualified Data.Attoparsec.Text.FastSet as FastSet

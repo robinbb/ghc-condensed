@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 module Control.Monad.IO.Class.Compat (
 #if MIN_VERSION_base(4,9,0)
   module Base
@@ -6,5 +6,6 @@ module Control.Monad.IO.Class.Compat (
 ) where
 
 #if MIN_VERSION_base(4,9,0)
+
 import Control.Monad.IO.Class as Base
 #endif

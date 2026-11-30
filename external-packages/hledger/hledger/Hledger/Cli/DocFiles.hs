@@ -1,6 +1,5 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE PackageImports #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-|
 
@@ -18,6 +17,17 @@ module Hledger.Cli.DocFiles (
   ,runTldrForPage
 
   ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (lookup, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Data.Semigroup (Semigroup((<>)))
 
 import Control.Exception
 import Data.ByteString (ByteString)

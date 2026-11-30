@@ -12,6 +12,26 @@
 
 module Web.Bower.PackageMeta.Internal where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (concat, elem, foldr, lookup, map, notElem, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (const, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq)
+import Data.Ord (Ord((<=)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+
 import Control.Monad
 import Control.Category ((>>>))
 import Control.Monad.Error.Class (MonadError(..))

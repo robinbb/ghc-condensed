@@ -6,13 +6,23 @@ The @descriptions@ command lists all unique descriptions seen in transactions, s
 
 {-# LANGUAGE MultiWayIf #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TemplateHaskell #-}
 
 module Hledger.Cli.Commands.Descriptions (
   descriptionsmode
  ,descriptions
 ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map)
+import Data.Maybe (Maybe(Just))
+import Data.Function (($))
+import Control.Monad (mapM_)
+import System.IO (IO)
 
 import Data.List.Extra (nubSort)
 import Data.Text.IO qualified as T

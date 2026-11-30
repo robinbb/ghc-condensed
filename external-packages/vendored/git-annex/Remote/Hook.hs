@@ -5,9 +5,17 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE RankNTypes #-}
 
 module Remote.Hook (remote) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True))
+import Data.Function (const, ($), (.))
+import Data.String (String)
+import System.IO (FilePath)
 
 import Annex.Common
 import Types.Remote

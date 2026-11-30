@@ -10,6 +10,17 @@
 
 module Assistant.Threads.MountWatcher where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (either)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True))
+import Data.Function (const, ($), (.))
+import Text.Show (Show(show))
+
 import Assistant.Common
 import Assistant.DaemonStatus
 import Assistant.Sync

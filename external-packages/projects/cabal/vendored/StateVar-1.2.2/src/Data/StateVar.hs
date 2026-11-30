@@ -1,8 +1,5 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE FunctionalDependencies #-}
-{-# LANGUAGE FlexibleInstances #-}
 #if USE_DEFAULT_SIGNATURES
 {-# LANGUAGE DefaultSignatures #-}
 #endif
@@ -82,6 +79,13 @@ module Data.StateVar
   , StateVar(StateVar), makeStateVar
   , mapStateVar
   ) where
+
+import Control.Monad ((>>=))
+
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap))
+import System.IO (IO)
+import Prelude (type (~), ($!))
 
 import Control.Concurrent.STM
 import Control.Monad.IO.Class

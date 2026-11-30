@@ -24,6 +24,19 @@ module Graphics.Vty.Span
   )
 where
 
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just))
+import Data.Tuple (snd)
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Num((+), (-)), error, fromIntegral, ($!))
+
 import Graphics.Vty.Attributes (Attr)
 import Graphics.Vty.Image
 import Graphics.Vty.Image.Internal ( clipText )

@@ -12,6 +12,9 @@ Tests for utility types and functions
 -}
 module HsLua.Class.UtilTests (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Data.Either (isLeft, isRight)
 import HsLua.Class.Peekable
 import HsLua.Class.Pushable

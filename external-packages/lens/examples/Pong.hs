@@ -1,4 +1,4 @@
-{-# LANGUAGE TemplateHaskell, Rank2Types, NoMonomorphismRestriction #-}
+{-# LANGUAGE TemplateHaskell #-}
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  Main
@@ -11,6 +11,8 @@
 -- A simple game of pong using gloss.
 -----------------------------------------------------------------------------
 module Main where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Lens hiding ((:>), at)
 import Control.Monad.State (State, execState, get)

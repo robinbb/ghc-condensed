@@ -1,7 +1,4 @@
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeOperators #-}
 
 -- |
@@ -15,6 +12,24 @@
 --
 -- Conversion of 'Pandoc' documents to (pandoc specific) xml markup.
 module Text.Pandoc.Writers.XML (writeXML) where
+
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (concatMap, map, null, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mconcat))
+import Text.Show (Show(show))
+import Prelude (Num((+)))
 
 import Data.Map (Map, toList)
 import Data.Maybe (mapMaybe)

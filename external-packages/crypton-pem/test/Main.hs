@@ -4,6 +4,8 @@ module Main
   ( main
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Control.Monad ( replicateM )
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Char8 as BC

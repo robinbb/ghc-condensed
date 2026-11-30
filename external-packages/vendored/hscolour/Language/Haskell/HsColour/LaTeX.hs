@@ -1,6 +1,8 @@
 -- | Formats Haskell source code using LaTeX macros.
 module Language.Haskell.HsColour.LaTeX (hscolour, top'n'tail) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Language.Haskell.HsColour.Classify as Classify
 import Language.Haskell.HsColour.Colourise
 import Language.Haskell.HsColour.General

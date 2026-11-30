@@ -14,6 +14,8 @@ pretty-print JSON.
 
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Aeson (encode)
 import Data.Aeson.TH (defaultOptions, deriveJSON)
 import qualified Data.ByteString.Lazy as LByteString (ByteString, toStrict)

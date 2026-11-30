@@ -31,6 +31,8 @@ module Test.QuickCheck.Text
   )
  where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 --------------------------------------------------------------------------
 -- imports
 

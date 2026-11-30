@@ -1,4 +1,3 @@
-{-# LANGUAGE DataKinds #-}
 -- |
 -- Module: Optics.IxSetter
 -- Description: An indexed version of a 'Optics.Setter.Setter'.
@@ -56,6 +55,10 @@ module Optics.IxSetter
   -- * Re-exports
   , FunctorWithIndex(..)
   ) where
+
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Profunctor.Indexed
 

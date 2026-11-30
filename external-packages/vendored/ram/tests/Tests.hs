@@ -1,7 +1,7 @@
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE Rank2Types #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 module Main where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Imports
 import           Utils

@@ -4,9 +4,10 @@ hopefully, more accurate than the previous one.
 <https://en.wikipedia.org/wiki/Newton's_method Newton's method>
 to find zeroes of a function is one such algorithm.
 
-> {-# LANGUAGE FlexibleInstances, MultiParamTypeClasses, UndecidableInstances #-}
+> {-# LANGUAGE UndecidableInstances #-}
 > module Main where
 
+> import Prelude  -- prelude-imports: no dump; list the names by hand
 > import Control.Comonad.Trans.Coiter
 > import Control.Comonad.Env
 > import Data.Foldable (toList, find)

@@ -18,6 +18,8 @@ module Data.Bit.SIMD
   , selectBitsC
   ) where
 
+import System.IO (IO)
+
 import Control.Monad.ST
 import Control.Monad.ST.Unsafe (unsafeIOToST)
 import Data.Primitive.ByteArray

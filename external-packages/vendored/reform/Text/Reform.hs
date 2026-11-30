@@ -7,6 +7,8 @@ module Text.Reform
     )
     where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Monoid
 import Text.Reform.Backend
 import Text.Reform.Core

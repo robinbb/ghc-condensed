@@ -30,6 +30,8 @@ module Language.Haskell.ParseMonad(
                 pushContextL, popContextL
         ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Control.Applicative     as App
 import           Control.Monad           (ap, liftM)
 import qualified Control.Monad.Fail      as Fail

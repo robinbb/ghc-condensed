@@ -4,6 +4,8 @@
 
 module Text.Regex.TDFA.Wrap(Regex(..),CompOption(..),ExecOption(..),(=~),(=~~)) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 {- By Chris Kuklewicz, 2007-2009. BSD License, see the LICENSE file. -}
 
 import Text.Regex.Base.RegexLike(RegexMaker(..),RegexContext(..))

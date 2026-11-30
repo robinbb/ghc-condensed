@@ -3,6 +3,22 @@
 
 module ConfigParserSpec (spec) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Right), either)
+import Data.Bool (Bool(False, True))
+import Data.Function (const, ($))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (Integer)
+
 import           Test.Hspec
 import           Test.QuickCheck
 

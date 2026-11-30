@@ -3,6 +3,26 @@
 
 module Network.SocketSpec (main, spec) where
 
+import Data.String (fromString)
+import Prelude (fromInteger, negate)
+
+import Data.List (null, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not)
+import Data.Function (const, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq((==)))
+import Data.Enum (Enum(toEnum))
+import Data.Int (Int)
+import Data.Monoid (Monoid(mempty))
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (error)
+
 import Control.Concurrent (threadDelay, forkIO)
 import Control.Concurrent.MVar (newEmptyMVar, putMVar, readMVar, takeMVar)
 import Control.Exception (bracket)

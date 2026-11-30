@@ -7,6 +7,11 @@ module Network.Wai.Util (
     trimWS,
 ) where
 
+import Data.List (map)
+import Data.Bool (Bool)
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+
 import qualified Data.ByteString as S
 import Data.Word8 (Word8, _comma, _space)
 

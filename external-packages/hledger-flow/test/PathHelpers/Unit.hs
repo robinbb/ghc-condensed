@@ -2,6 +2,9 @@
 
 module PathHelpers.Unit where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Hledger.Flow.PathHelpers
 import Path
 import Test.HUnit

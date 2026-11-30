@@ -1,7 +1,5 @@
 {- You can't export a data family constructor, so there's an "unused" warning -}
 {-# LANGUAGE DerivingVia #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TypeApplications #-}
@@ -12,8 +10,18 @@ module Database.Persist.Compatible.Types
     ( Compatible (..)
     ) where
 
+import Data.Function (($), (.))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Bounded (Bounded)
+import Data.Enum (Enum)
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Integral, Num, Real)
+
 import Control.Monad.Trans.Reader (withReaderT)
 import Data.Aeson
+import Data.Kind (Type)
 import Database.Persist.Class
 import Database.Persist.Sql.Class
 
@@ -52,7 +60,7 @@ import Database.Persist.Sql.Class
 -- @
 --
 -- @since 2.12
-newtype Compatible b s = Compatible {unCompatible :: s}
+newtype Compatible (b :: Type) s = Compatible {unCompatible :: s}
 
 instance
     (BackendCompatible b s, HasPersistBackend b)

@@ -1,9 +1,19 @@
 {-# LANGUAGE DeriveGeneric      #-}
 {-# LANGUAGE DeriveTraversable  #-}
-{-# LANGUAGE DeriveDataTypeable #-}
-{-# LANGUAGE FlexibleInstances #-}
 module Text.DocLayout.Attributed (Attributed(..), Attr(..), Link, fromList, singleton)
   where
+
+import Data.Maybe (Maybe(Nothing))
+import Data.Function (($), (.))
+import Data.Functor (Functor)
+import Data.Foldable (Foldable)
+import Data.Traversable (Traversable)
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Read (Read)
+import Text.Show (Show)
 
 import Data.String
 import Text.DocLayout.ANSIFont (Font, baseFont)

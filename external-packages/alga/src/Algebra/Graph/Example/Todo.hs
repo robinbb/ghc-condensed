@@ -9,6 +9,20 @@ module Algebra.Graph.Example.Todo (
 
 -- Based on https://blogs.ncl.ac.uk/andreymokhov/graphs-in-disguise/
 
+import Data.Eq ((==))
+
+import Data.List (map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (snd)
+import Data.Function (const, id, ($), (.))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Integer, Num(abs, fromInteger, negate, signum, (*), (+)),
+                subtract)
+
 import Data.Map (Map)
 import Data.String
 

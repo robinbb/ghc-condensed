@@ -1,6 +1,8 @@
 -- | The data type of compiler options
 module Language.PureScript.Options where
 
+import Data.String (fromString)
+
 import Prelude
 import Data.Set qualified as S
 import Data.Map (Map)

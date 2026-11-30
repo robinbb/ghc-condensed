@@ -1,5 +1,7 @@
 module Tests.Matrix (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Statistics.Matrix hiding (map)
 import Statistics.Matrix.Algorithms
 import Test.Tasty (TestTree, testGroup)

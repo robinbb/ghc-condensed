@@ -6,7 +6,6 @@
  -}
 
 {-# LANGUAGE PackageImports #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE OverloadedStrings, CPP #-}
 
 module Utility.Hash.HMAC (
@@ -14,6 +13,16 @@ module Utility.Hash.HMAC (
 	calcMac,
 	props_macs_stable,
 ) where
+
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map, (++))
+import Data.Bool (Bool)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.String (String)
 
 import Utility.Hash.Types
 import qualified Data.ByteString as S

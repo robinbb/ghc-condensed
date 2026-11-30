@@ -1,5 +1,17 @@
 module Test.Framework.Seed where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (map, splitAt)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Read (Read(readsPrec))
+import Text.Show (Show(show))
+import System.IO (IO)
+
 import Test.Framework.Utilities
 
 import System.Random (StdGen, mkStdGen, randomIO)

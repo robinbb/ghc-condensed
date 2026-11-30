@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP               #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE MagicHash         #-}
 {-# LANGUAGE UnliftedFFITypes  #-}
 
@@ -8,6 +7,12 @@ module Data.Digest.CRC32C
   , crc32c
   , crc32cUpdate
   ) where
+
+import Prelude (fromInteger)
+
+import Data.Function (($), (.))
+import System.IO (IO)
+import Prelude (fromIntegral)
 
 import qualified Data.ByteString                as BS
 import qualified Data.ByteString.Lazy           as BL

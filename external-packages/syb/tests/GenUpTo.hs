@@ -1,8 +1,16 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 
 {-# OPTIONS_GHC -Wno-unrecognised-warning-flags -Wno-x-partial #-}
 
 module GenUpTo (tests) where
+
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
+import Data.List (concat, head, map)
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Text.Show (Show)
+import Prelude (Num((-)))
 
 {-
 
@@ -51,11 +59,12 @@ data Exp = Zero
 
 
 -- Generate all terms of a given depth
-genUpTo :: Data a => Int -> [a]
+genUpTo :: forall a. Data a => Int -> [a]
 genUpTo 0 = []
 genUpTo d = result
    where
      -- Getting hold of the result (type)
+     result :: [a]
      result = concat (map recurse cons)
 
      -- Retrieve constructors of the requested type

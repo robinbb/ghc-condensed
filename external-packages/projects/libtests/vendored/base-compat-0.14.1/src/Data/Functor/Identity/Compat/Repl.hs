@@ -5,4 +5,5 @@
 module Data.Functor.Identity.Compat.Repl (
   module Data.Functor.Identity.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" Data.Functor.Identity.Compat

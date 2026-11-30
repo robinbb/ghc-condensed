@@ -15,6 +15,8 @@ module Weigh.GHCStats
   )
   where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Word
 import GHC.Stats
 import System.Mem

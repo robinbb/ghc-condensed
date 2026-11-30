@@ -1,4 +1,3 @@
-{-# LANGUAGE RankNTypes #-}
 
 {-| This module provides `ByteString` analogs of several utilities in
     "Turtle.Prelude".  The main difference is that the chunks of bytes read by
@@ -43,6 +42,8 @@ module Turtle.Bytes (
     , systemStrict
     , systemStrictWithErr
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Applicative
 import Control.Concurrent.Async (Async, Concurrently(..))

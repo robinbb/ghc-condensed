@@ -12,6 +12,24 @@ module Text.Pandoc.Readers.Org.ExportSettings
   ( exportSettings
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map)
+import Data.Maybe (maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), (&&))
+import Data.Function (($), (.))
+import Data.Functor (Functor((<$)), (<$>))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative((*>), (<*)))
+import Data.Eq (Eq((/=)))
+import Data.Int (Int)
+import Text.Read (reads)
+
 import Text.Pandoc.Class.PandocMonad (PandocMonad, report)
 import Text.Pandoc.Logging (LogMessage (UnknownOrgExportOption))
 import Text.Pandoc.Readers.Org.ParserState

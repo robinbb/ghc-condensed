@@ -19,6 +19,8 @@ module Data.Memory.Internal.Compat
     , byteSwap16
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import System.IO.Unsafe
 import Data.Word
 import Data.Bits

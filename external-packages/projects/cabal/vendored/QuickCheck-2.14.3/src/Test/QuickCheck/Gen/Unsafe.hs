@@ -3,7 +3,6 @@
 {-# LANGUAGE Safe #-}
 #endif
 #ifndef NO_ST_MONAD
-{-# LANGUAGE Rank2Types #-}
 #endif
 -- | Unsafe combinators for the 'Gen' monad.
 --

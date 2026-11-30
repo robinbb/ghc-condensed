@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 module Foreign.ForeignPtr.Unsafe.Compat (
   -- ** Unsafe low-level operations
   unsafeForeignPtrToPtr

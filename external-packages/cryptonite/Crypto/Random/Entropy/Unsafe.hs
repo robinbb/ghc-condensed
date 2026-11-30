@@ -10,6 +10,16 @@ module Crypto.Random.Entropy.Unsafe
     , module Crypto.Random.Entropy.Backend
     ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Bool (otherwise)
+import Control.Monad (Monad(return), MonadFail(fail))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num((+), (-)), error)
+
 import Data.Word (Word8)
 import Foreign.Ptr (Ptr, plusPtr)
 import Crypto.Random.Entropy.Backend

@@ -13,6 +13,20 @@
 
 module CmdLine.Seek where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (const, flip, id, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>)))
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (FilePath)
+import Prelude (fromIntegral)
+
 import Annex.Common
 import Types.Command
 import Types.FileMatcher

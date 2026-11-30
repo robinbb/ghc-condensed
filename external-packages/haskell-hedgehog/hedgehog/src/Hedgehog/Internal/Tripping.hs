@@ -3,6 +3,8 @@ module Hedgehog.Internal.Tripping (
     tripping
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Hedgehog.Internal.Property (MonadTest, Diff(..), success, failWith)
 import           Hedgehog.Internal.Show (valueDiff, mkValue, showPretty)
 import           Hedgehog.Internal.Source (HasCallStack, withFrozenCallStack)
@@ -22,6 +24,7 @@ import           Hedgehog.Internal.Source (HasCallStack, withFrozenCallStack)
 -- trippingShowRead a = tripping a show readEither
 -- @
 tripping ::
+     forall m f a b.
      (MonadTest m, Applicative f, Show b, Show (f a), Eq (f a), HasCallStack)
   => a
   -> (a -> b)
@@ -29,6 +32,7 @@ tripping ::
   -> m ()
 tripping x encode decode =
   let
+    mx :: f a
     mx =
       pure x
 

@@ -1,3 +1,15 @@
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+import Data.Maybe (Maybe(Just))
+import Data.Char (Char)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord(compare), Ordering(EQ, GT))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num((*)))
 import Distribution.Simple
 main :: IO ()
 main = defaultMain

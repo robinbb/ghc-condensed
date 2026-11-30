@@ -3,7 +3,6 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE Trustworthy #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Utils
     ( roundTo
@@ -11,6 +10,18 @@ module Utils
     , maxExpt
     , magnitude
     ) where
+
+import Control.Monad ((>>), (>>=))
+
+import Data.List (all, replicate)
+import Data.Bool (Bool(True), otherwise, (&&))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>=)))
+import Data.Int (Int)
+import Prelude (Integer, Integral(quot), Num(fromInteger, (*), (+), (-)),
+                error, even, (^))
 
 import GHC.Base (Int(I#), Char(C#), chr#, ord#, (+#))
 

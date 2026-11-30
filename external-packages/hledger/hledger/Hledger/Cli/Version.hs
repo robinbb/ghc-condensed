@@ -23,6 +23,24 @@ module Hledger.Cli.Version (
 )
 where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (any, break, concat, drop, length, lookup, map, null,
+                  reverse, take, words, (++))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool, otherwise, (&&), (||))
+import Data.Function (id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return), MonadFail(fail))
+import Control.Applicative (Applicative(pure, (*>), (<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+
 import GitHash (GitInfo, giHash, giCommitDate)  -- giDirty
 import System.Info (os, arch)
 import Data.List (intercalate)

@@ -9,6 +9,17 @@ module Hledger.Cli.Commands.Import (
 )
 where
 
+import Data.Eq ((==))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False, True))
+import Data.Function (flip, ($), (.))
+import Control.Applicative (Applicative(pure))
+import Data.Semigroup (Semigroup((<>)))
+
 import Control.Monad
 import Data.List
 import Data.Text.IO qualified as T

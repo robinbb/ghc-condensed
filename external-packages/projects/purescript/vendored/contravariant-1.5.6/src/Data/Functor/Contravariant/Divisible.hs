@@ -35,6 +35,16 @@ module Data.Functor.Contravariant.Divisible
   -- $decidable
   ) where
 
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), (&&))
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>)))
+import Data.Ord (Ordering(EQ, GT, LT))
+import Data.Monoid (Monoid(mappend, mempty))
+
 import Control.Applicative
 import Control.Applicative.Backwards
 import Control.Arrow

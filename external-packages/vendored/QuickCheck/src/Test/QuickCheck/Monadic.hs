@@ -3,7 +3,6 @@
 {-# LANGUAGE Safe #-}
 #endif
 #ifndef NO_ST_MONAD
-{-# LANGUAGE Rank2Types #-}
 #endif
 {-|
 Module   : Test.QuickCheck.Monadic
@@ -80,6 +79,8 @@ module Test.QuickCheck.Monadic (
 #endif
 #endif
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 --------------------------------------------------------------------------
 -- imports

@@ -5,6 +5,8 @@ module Network.HPACK.Huffman.Bit (
     fromBits,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Imports
 
 -- | Data type for Bit.

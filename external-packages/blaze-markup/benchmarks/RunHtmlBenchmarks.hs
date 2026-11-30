@@ -3,6 +3,8 @@
 --
 module RunHtmlBenchmarks where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Criterion.Main
 import qualified Data.Text.Lazy as LT
 import qualified Data.ByteString.Lazy as LB

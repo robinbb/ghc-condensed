@@ -30,6 +30,8 @@ module System.Console.ANSI.Windows.Win32.Types
   , withHandleToHANDLE
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Concurrent.MVar ( readMVar )
 import Control.Exception ( bracket, throwIO )
 import Control.Monad ( when )

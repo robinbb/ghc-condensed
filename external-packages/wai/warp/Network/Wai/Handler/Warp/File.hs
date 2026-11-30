@@ -8,6 +8,16 @@ module Network.Wai.Handler.Warp.File (
     H.parseByteRanges,
 ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (filter)
+import Data.Bool (otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Text.Show (Show)
+import Prelude (Integer, Num((+), (-)))
+
 import qualified Data.ByteString.Char8 as C8 (pack)
 import Network.HTTP.Date (HTTPDate, parseHTTPDate)
 import qualified Network.HTTP.Types as H

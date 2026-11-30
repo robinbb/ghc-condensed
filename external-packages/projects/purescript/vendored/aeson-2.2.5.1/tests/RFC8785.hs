@@ -1,6 +1,9 @@
 {-# LANGUAGE QuasiQuotes, OverloadedStrings #-}
 module RFC8785 (rfc8785Tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Data.Text (Text)
 import Data.Word (Word64)
 import Test.Tasty (TestTree, testGroup)

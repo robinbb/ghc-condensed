@@ -7,6 +7,12 @@
 
 module Command.Push (cmd) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($))
+
 import Command
 import Command.Sync hiding (cmd)
 

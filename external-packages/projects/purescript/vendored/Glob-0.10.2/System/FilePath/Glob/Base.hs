@@ -22,6 +22,31 @@ module System.FilePath.Glob.Base
    , isLiteral
    ) where
 
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
+
+import Data.List (all, break, concat, concatMap, elem, filter, foldr, head,
+                  length, map, null, replicate, span, splitAt, tail, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>)), sequence)
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, (>)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Enum (Enum(succ))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Text.Read (Read)
+import Text.Show (Show(show, showsPrec), showParen, showString)
+import Prelude (Num((+)), error)
+
 import Control.Arrow                     (first)
 import Control.Monad.Trans.Class         (lift)
 import Control.Monad.Trans.Except        (ExceptT, runExceptT, throwE)

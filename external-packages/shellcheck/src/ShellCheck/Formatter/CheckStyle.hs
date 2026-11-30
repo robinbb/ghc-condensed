@@ -19,6 +19,15 @@
 -}
 module ShellCheck.Formatter.CheckStyle (format) where
 
+import Control.Monad ((>>=), (>>))
+
+import Data.Maybe (Maybe(Just))
+import Data.Either (either)
+import Data.Bool (Bool(True))
+import Data.Function (const, id, ($), (.))
+import Control.Monad (Monad(return), mapM_)
+import Text.Show (Show(show))
+
 import ShellCheck.Interface
 import ShellCheck.Formatter.Format
 

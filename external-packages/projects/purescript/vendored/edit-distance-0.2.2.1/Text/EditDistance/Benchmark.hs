@@ -1,6 +1,8 @@
 {-# OPTIONS_GHC -fno-full-laziness #-}
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Text.EditDistance.EditCosts
 import           Text.EditDistance.MonadUtilities
 import qualified Text.EditDistance as BestEffort

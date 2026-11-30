@@ -5,6 +5,8 @@ module Test.Format.Compile
     (
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- Doesn't work with old time
 -- 
 -- import Data.Time.Compat

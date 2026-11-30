@@ -5,14 +5,27 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE RankNTypes, OverloadedStrings #-}
+{-# LANGUAGE OverloadedStrings #-}
 
 module Remote.Bup (remote) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function (const, ($), (.))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (error)
 
 import qualified Data.Map as M
 import qualified Data.ByteString as S
 import qualified Data.ByteString.Lazy as L
-import Data.ByteString.Lazy.UTF8 (fromString)
+import qualified Data.ByteString.Lazy.UTF8 as BU
 import Control.Concurrent.Async
 
 import Annex.Common
@@ -346,7 +359,7 @@ bup2GitRemote (BupRepoRemote r) =
 bupRef :: Key -> String
 bupRef k
 	| Git.Ref.legal True shown = shown
-	| otherwise = "git-annex-" ++ show (digestToHash (sha2_256 (fromString shown)))
+	| otherwise = "git-annex-" ++ show (digestToHash (sha2_256 (BU.fromString shown)))
   where
 	shown = serializeKey k
 

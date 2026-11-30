@@ -1,6 +1,4 @@
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UndecidableInstances #-}
@@ -54,6 +52,20 @@ module Crypto.PubKey.ECDSA (
     signDeterministic,
     signDigestDeterministic,
 ) where
+
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Tuple (fst)
+import Data.Bool (Bool(False), not, otherwise, (&&), (||))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>), (>=)), Ordering(LT))
+import Data.Enum (Enum(succ))
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Integer, Integral(divMod, mod), Num((*), (-)), seq)
 
 import Control.Monad
 

@@ -12,6 +12,16 @@ Render blaze-html Html to DocLayout document (so it can be wrapped).
 -}
 module Text.Pandoc.Writers.Blaze ( layoutMarkup )
 where
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (map)
+import Data.Bool (Bool(False, True), otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
 import Text.Blaze
 import qualified Data.ByteString as S
 import Data.List (isInfixOf)

@@ -6,9 +6,22 @@
  -}
 
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleContexts #-}
 
 module Remote.WebDAV.DavLocation where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (any, elem, length, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (otherwise, (||))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Ord (Ord((>)))
+import Data.String (String)
+import System.IO (FilePath)
 
 import Types
 import Types.Export
@@ -49,7 +62,7 @@ keyLocation k = keyDir k ++ fromOsPath (keyFile k)
  - those. -}
 exportLocation :: ExportLocation -> Either String DavLocation
 exportLocation l =
-	let p = fromOsPath $ fromExportLocation l
+	let p = fromOsPath $ fromExportLocation l :: String
 	in if any (`elem` p) illegalinurl
 		then Left ("Cannot store file containing '#' or '?' on webdav: " ++ p)
 		else Right p

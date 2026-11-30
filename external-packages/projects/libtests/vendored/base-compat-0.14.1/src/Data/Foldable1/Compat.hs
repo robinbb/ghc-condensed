@@ -1,10 +1,12 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 module Data.Foldable1.Compat (
 #if MIN_VERSION_base(4,18,0)
   module Base
 #endif
 ) where
 
+
 #if MIN_VERSION_base(4,18,0)
+
 import Data.Foldable1 as Base
 #endif

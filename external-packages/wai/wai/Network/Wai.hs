@@ -99,6 +99,18 @@ module Network.Wai (
     modifyResponse,
 ) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False), otherwise)
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return))
+import Data.Ord (Ord((<=)))
+import Data.Monoid (Monoid(mempty))
+import System.IO (FilePath, IO)
+import Prelude (Num((-)), fromIntegral)
+
 import Control.Monad (unless)
 import qualified Data.ByteString as B
 import Data.ByteString.Builder (

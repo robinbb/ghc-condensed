@@ -9,6 +9,9 @@ Maintainer  : emertens@gmail.com
 -}
 module FromValueSpec (spec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Control.Applicative ((<|>), empty)
 import Control.Monad (when)
 import Test.Hspec (it, shouldBe, Spec)

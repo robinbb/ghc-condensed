@@ -2,6 +2,8 @@
 
 module System.Console.CmdArgs.Test.SplitJoin(test) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import System.Console.CmdArgs.Explicit
 import System.Console.CmdArgs.Test.Util
 import Control.Monad

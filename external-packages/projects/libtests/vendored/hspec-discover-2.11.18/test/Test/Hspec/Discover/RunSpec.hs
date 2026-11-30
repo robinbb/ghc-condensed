@@ -1,5 +1,7 @@
 module Test.Hspec.Discover.RunSpec (spec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Helper
 import           Test.Mockery.Directory
 
@@ -16,7 +18,7 @@ spec = do
       run ["test/Spec.hs", "", "out"]
       readFile "out" `shouldReturn` unlines [
           "{-# LINE 1 \"test/Spec.hs\" #-}"
-        , "{-# LANGUAGE NoImplicitPrelude #-}"
+        , ""
         , "{-# OPTIONS_GHC -w -Wall -fno-warn-warnings-deprecations #-}"
         , "module Main where"
         , "import qualified FooSpec"
@@ -40,7 +42,7 @@ spec = do
       run ["test/Spec.hs", "", "out", "--no-main"]
       readFile "out" `shouldReturn` unlines [
           "{-# LINE 1 \"test/Spec.hs\" #-}"
-        , "{-# LANGUAGE NoImplicitPrelude #-}"
+        , ""
         , "{-# OPTIONS_GHC -w -Wall -fno-warn-warnings-deprecations #-}"
         , "module Spec where"
         , "import qualified FooSpec"
@@ -64,7 +66,7 @@ spec = do
       run ["test/Spec.hs", "", "out"]
       readFile "out" `shouldReturn` unlines [
           "{-# LINE 1 \"test/Spec.hs\" #-}"
-        , "{-# LANGUAGE NoImplicitPrelude #-}"
+        , ""
         , "{-# OPTIONS_GHC -w -Wall -fno-warn-warnings-deprecations #-}"
         , "module Main where"
         , "import qualified SpecHook"
@@ -88,7 +90,7 @@ spec = do
       run ["test/Spec.hs", "", "out"]
       readFile "out" `shouldReturn` unlines [
           "{-# LINE 1 \"test/Spec.hs\" #-}"
-        , "{-# LANGUAGE NoImplicitPrelude #-}"
+        , ""
         , "{-# OPTIONS_GHC -w -Wall -fno-warn-warnings-deprecations #-}"
         , "module Main where"
         , "import Test.Hspec.Discover"

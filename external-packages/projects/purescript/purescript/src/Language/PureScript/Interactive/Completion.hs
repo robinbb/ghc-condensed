@@ -6,6 +6,8 @@ module Language.PureScript.Interactive.Completion
   , formatCompletions
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 import Protolude (ordNub)
 

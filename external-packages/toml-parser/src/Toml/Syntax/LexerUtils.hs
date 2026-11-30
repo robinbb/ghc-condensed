@@ -46,6 +46,21 @@ module Toml.Syntax.LexerUtils (
     mkError,
     ) where
 
+import Prelude (fromInteger)
+
+import Data.List (drop, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False), otherwise)
+import Data.Function ((.))
+import Data.Functor (Functor((<$)), (<$>))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (error, seq, undefined)
+
 import Data.Char (ord, chr, isAscii, isControl)
 import Data.Foldable (asum)
 import Data.Text (Text)

@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE ConstraintKinds #-}
 module Test.Hspec.Core.Formatters.Pretty.ParserSpec (
   spec
@@ -6,6 +5,10 @@ module Test.Hspec.Core.Formatters.Pretty.ParserSpec (
 , Address(..)
 , person
 ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 
 import           Prelude ()
 import           Helper

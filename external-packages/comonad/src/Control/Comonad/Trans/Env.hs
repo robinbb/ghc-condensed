@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE Safe #-}
 {-# LANGUAGE StandaloneDeriving #-}
 -----------------------------------------------------------------------------
@@ -55,6 +54,17 @@ module Control.Comonad.Trans.Env
   , asks
   , local
   ) where
+
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
+import Data.Function ((.))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Foldable (Foldable(foldMap))
+import Data.Traversable (Traversable(traverse))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Prelude (error)
 
 import Control.Comonad
 import Control.Comonad.Hoist.Class

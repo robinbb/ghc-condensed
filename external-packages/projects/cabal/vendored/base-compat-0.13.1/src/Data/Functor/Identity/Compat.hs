@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 module Data.Functor.Identity.Compat (
 #if MIN_VERSION_base(4,8,0)
   module Base
@@ -6,5 +6,6 @@ module Data.Functor.Identity.Compat (
 ) where
 
 #if MIN_VERSION_base(4,8,0)
+
 import Data.Functor.Identity as Base
 #endif

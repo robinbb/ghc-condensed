@@ -1,12 +1,12 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE Trustworthy #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 module Protolude.Exceptions (
   hush,
   note,
   tryIO,
 ) where
+
 
 import Protolude.Base (IO)
 import Data.Function ((.))

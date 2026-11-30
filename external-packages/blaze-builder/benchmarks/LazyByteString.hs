@@ -13,6 +13,10 @@
 -- implemented with slicing only.
 module LazyByteString where -- (main)  where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Char
 import Data.Word
 import Data.Monoid

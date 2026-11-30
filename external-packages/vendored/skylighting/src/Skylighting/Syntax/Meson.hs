@@ -4,6 +4,8 @@
 -- Instead, modify xml/meson.xml and 'make bootstrap'.
 module Skylighting.Syntax.Meson (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

@@ -7,6 +7,9 @@ module Language.PureScript.Ide.Logging
        , labelTimespec
        ) where
 
+
+import Data.String (fromString)
+
 import Protolude
 
 import "monad-logger" Control.Monad.Logger (LogLevel(..), LoggingT, MonadLogger, filterLogger, logOtherN, runStdoutLoggingT)

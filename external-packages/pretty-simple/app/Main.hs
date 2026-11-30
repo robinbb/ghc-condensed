@@ -1,5 +1,7 @@
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- This is a small executable that will pretty-print anything from stdin.
 -- It can be installed to `~/.local/bin` if you enable the flag `buildexe` like so:
 --

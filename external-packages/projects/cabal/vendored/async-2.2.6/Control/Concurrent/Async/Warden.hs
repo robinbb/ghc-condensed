@@ -6,8 +6,6 @@
   LICENSE file in the root directory of this source tree.
 -}
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 -- | A more flexible way to create 'Async's and have them automatically
 -- cancelled when the 'Warden' is shut down.
@@ -21,6 +19,8 @@ module Control.Concurrent.Async.Warden
   , spawnMask
   , WardenException(..)
   ) where
+
+import Control.Monad (return, (>>=))
 
 import Control.Concurrent (forkIO)
 import Control.Concurrent.Async (Async)
@@ -36,6 +36,15 @@ import Prelude hiding(mapM_)
 import Control.Monad hiding(mapM_)
 import Data.Foldable(mapM_)
 #else
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return), mapM_)
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (($!))
 import Control.Monad
 #endif
 

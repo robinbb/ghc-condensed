@@ -1,4 +1,3 @@
-{-# LANGUAGE RankNTypes #-}
 
 module Options.Applicative.Internal
   ( P

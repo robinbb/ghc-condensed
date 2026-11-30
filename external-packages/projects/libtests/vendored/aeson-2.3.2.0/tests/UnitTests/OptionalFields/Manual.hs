@@ -6,6 +6,9 @@
 
 module UnitTests.OptionalFields.Manual (omitManual) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 #if !MIN_VERSION_base(4,11,0)
 import Data.Semigroup ((<>))
 #endif

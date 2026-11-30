@@ -19,6 +19,17 @@ The Grammar data type.
 >       mapDollarDollar
 >       ) where
 
+> import Prelude (fromInteger)
+> import Data.List (reverse, (++))
+> import Data.Maybe (Maybe(Just, Nothing))
+> import Data.Bool (Bool(False, True))
+> import Data.Char (Char)
+> import Data.Function ((.))
+> import Data.Eq (Eq((==)))
+> import Data.Int (Int)
+> import Data.String (String)
+> import Text.Read (reads)
+> import Text.Show (Show(show, showsPrec), showString, shows)
 > import Data.Array
 > import Data.Char (isAlphaNum)
 > type Name = Int

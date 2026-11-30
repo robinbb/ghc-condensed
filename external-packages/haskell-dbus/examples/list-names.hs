@@ -16,6 +16,13 @@
 
 module Main (main) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import System.IO (IO)
+
 import           Data.List (sort)
 import           DBus
 import           DBus.Client

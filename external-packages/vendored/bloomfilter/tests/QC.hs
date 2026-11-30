@@ -1,5 +1,7 @@
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad (forM_)
 import qualified Data.BloomFilter.Easy as B
 import Data.BloomFilter.Hash (Hashable(..), hash64)

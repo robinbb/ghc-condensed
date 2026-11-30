@@ -13,6 +13,18 @@
 -- than one capability, which is why the suite has them.
 module SysDRGSpec (spec) where
 
+import Prelude (fromInteger)
+
+import Data.List (concat, length, replicate, (++))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), mapM, mapM_)
+import Data.Ord (Ord(min, (>)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Num((*)), seq)
+
 import Control.Concurrent (
     forkIO,
     getNumCapabilities,

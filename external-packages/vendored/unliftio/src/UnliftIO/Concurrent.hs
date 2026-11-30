@@ -1,4 +1,3 @@
-{-# LANGUAGE RankNTypes #-}
 -- | Unlifted "Control.Concurrent".
 --
 -- This module is not reexported by "UnliftIO",
@@ -33,6 +32,11 @@ module UnliftIO.Concurrent
     -- * Weak references to ThreadIds
     mkWeakThreadId
   ) where
+
+import Data.Either (Either)
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Data.Int (Int)
 
 import Control.Monad.IO.Class (MonadIO, liftIO)
 import System.Posix.Types (Fd)

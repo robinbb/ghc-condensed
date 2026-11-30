@@ -1,5 +1,7 @@
 module Test.LocalTime.TimeRef where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Int
 
 is64Bit :: Bool

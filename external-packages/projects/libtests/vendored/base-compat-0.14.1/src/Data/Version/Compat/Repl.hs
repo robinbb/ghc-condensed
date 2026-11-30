@@ -5,4 +5,5 @@
 module Data.Version.Compat.Repl (
   module Data.Version.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" Data.Version.Compat

@@ -1,7 +1,8 @@
-{-#LANGUAGE DeriveDataTypeable#-}
 {-#LANGUAGE BangPatterns#-}
 
 module UnliftIO.PooledAsyncSpec (spec) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Test.Hspec
 import Control.Concurrent

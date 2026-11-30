@@ -1,10 +1,7 @@
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE DeriveFunctor #-}
 
@@ -19,6 +16,27 @@ module Yesod.Core.Types (
   , module Yesod.Routes.Class
   , module Yesod.Core.TypeCache
   ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left), either)
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor (Functor, (<$>))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Read (Read)
+import Text.Show (Show)
+import System.IO (FilePath, IO)
+import Prelude (seq, type (~))
 
 import Data.Aeson (ToJSON)
 import qualified Data.ByteString.Builder            as BB

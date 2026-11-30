@@ -8,6 +8,8 @@ module Network.Socket.Win32.HostName (
 )
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Foreign.C.Types
 import Foreign.Marshal.Utils
 import Foreign.Ptr

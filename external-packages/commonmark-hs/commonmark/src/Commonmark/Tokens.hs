@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE BangPatterns #-}
 
 module Commonmark.Tokens
@@ -9,6 +8,20 @@ module Commonmark.Tokens
   , tokenize
   , untokenize
   ) where
+
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (map)
+import Data.Bool (Bool(True), otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function ((.))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.String (String)
+import Data.Monoid (Monoid(mconcat))
+import Text.Show (Show)
+import Prelude (Integral(mod), Num((-)))
 
 import           Unicode.Char    (isAlphaNum, isMark)
 import           Unicode.Char.General.Compat  (isSpace)

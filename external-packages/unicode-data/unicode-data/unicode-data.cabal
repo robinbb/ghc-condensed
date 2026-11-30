@@ -49,11 +49,7 @@ common default-extensions
       DeriveGeneric
       MagicHash
       RecordWildCards
-      ScopedTypeVariables
       TupleSections
-      FlexibleContexts
-      LambdaCase
-
       -- Experimental, may lead to issues
       UnboxedTuples
 

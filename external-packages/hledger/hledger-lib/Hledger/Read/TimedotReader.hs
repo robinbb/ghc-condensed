@@ -38,6 +38,22 @@ module Hledger.Read.TimedotReader (
 )
 where
 
+import Data.Eq ((==))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (concat, filter, length, lookup, map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False), not)
+import Data.Function (const, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure, (<*)))
+import Data.Ord (Ord(max, (>=)))
+import Data.String (String)
+import System.IO (FilePath, IO)
+import Prelude (Fractional((/)), Num((*), (+)), fromIntegral)
+
 --- ** imports
 import Control.Monad
 import Control.Monad.Except (ExceptT, liftEither)

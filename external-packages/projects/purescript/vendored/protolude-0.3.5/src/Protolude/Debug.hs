@@ -1,5 +1,4 @@
 {-# LANGUAGE Trustworthy #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 {-# OPTIONS_GHC -fno-warn-warnings-deprecations #-}
 
 module Protolude.Debug (
@@ -14,6 +13,10 @@ module Protolude.Debug (
   notImplemented,
   witness,
 ) where
+
+
+import Control.Monad ((>>))
+import Data.String (fromString)
 
 import Data.Text (Text, unpack)
 import Control.Monad (Monad, return)

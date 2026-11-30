@@ -10,6 +10,13 @@ module Logs.Import (
 	getContentIdentifierTree
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool ((&&))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+
 import Annex.Common
 import Git.Types
 import Git.Sha

@@ -3,6 +3,7 @@ module Data.Tuple.Strict where
 -- * Pair
 
 {-# INLINE mapPair #-}
+
 mapPair :: (a -> c, b -> d) -> (a,b) -> (c,d)
 mapPair (f,g) (a,b) = (f a, g b)
 

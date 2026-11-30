@@ -16,6 +16,8 @@
 -- via 'findNestedRoute'.
 module Route.MissingFocusTargetSpec (spec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Hspec
 import Data.Maybe (isNothing)
 import Language.Haskell.TH (recover)

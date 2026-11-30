@@ -2,6 +2,9 @@
 
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Data.Aeson (encode)
 import Options.Applicative
 import qualified Data.Text.IO as TIO

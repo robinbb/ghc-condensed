@@ -1,8 +1,5 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings #-}
 
 module SDL.Video.OpenGL
@@ -28,6 +25,23 @@ module SDL.Video.OpenGL
   -- * Function Loading
   , Raw.glGetProcAddress
   ) where
+
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger, negate)
+
+import Data.List ((++))
+import Data.Function (($))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Bounded (Bounded)
+import Data.Enum (Enum)
+import Text.Read (Read)
+import Text.Show (Show(show))
+import Prelude (error)
 
 import Control.Monad.IO.Class (MonadIO, liftIO)
 import Data.Data (Data)

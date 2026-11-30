@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE Safe #-}
 
 -----------------------------------------------------------------------------
@@ -20,6 +19,10 @@ module Control.Alternative.Free.Final
   , liftAlt
   , hoistAlt
   ) where
+
+import Data.Function (($), (.))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
 
 import Control.Applicative
 import Data.Functor.Apply

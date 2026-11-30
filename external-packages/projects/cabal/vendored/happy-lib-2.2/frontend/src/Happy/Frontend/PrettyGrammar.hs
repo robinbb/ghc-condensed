@@ -3,6 +3,8 @@ module Happy.Frontend.PrettyGrammar where
 
 #if MIN_VERSION_base(4,11,0)
 import Prelude hiding ((<>))
+#else
+import Prelude  -- prelude-imports: no dump; list the names by hand
 #endif
 import Happy.Frontend.AbsSyn
 

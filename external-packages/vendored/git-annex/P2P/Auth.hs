@@ -9,6 +9,16 @@
 
 module P2P.Auth where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True))
+import Data.Function (id, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+
 import Annex.Common
 import Creds
 import P2P.Address

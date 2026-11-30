@@ -1,10 +1,11 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TypeApplications #-}
 
 module Main where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Kind
 import Data.Proxy

@@ -1,4 +1,4 @@
-{-# LANGUAGE FlexibleContexts, ScopedTypeVariables, TypeOperators, TypeFamilies #-}
+{-# LANGUAGE TypeOperators, TypeFamilies #-}
 module Text.Boomerang.Prim
     ( -- * Types
     Parser(..), Boomerang(..), PrinterParser, (.~)

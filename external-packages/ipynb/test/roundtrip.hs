@@ -1,6 +1,7 @@
 {-# LANGUAGE OverloadedStrings   #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 import Control.Monad (unless)
 import Data.Aeson (Value (..), eitherDecode, encode)
 import qualified Data.ByteString.Lazy as BL

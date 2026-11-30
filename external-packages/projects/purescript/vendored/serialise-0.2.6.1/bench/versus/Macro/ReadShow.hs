@@ -2,6 +2,8 @@
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 module Macro.ReadShow where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Macro.Types
 import Data.ByteString.Lazy.Char8 as BS
 

@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE Safe #-}
 {-# LANGUAGE DeriveGeneric      #-}
 {-# LANGUAGE TypeOperators      #-}
@@ -27,6 +26,9 @@ module Data.Strict.Tuple (
 ) where
 
 -- import parts explicitly, helps with compatibility
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
+
 import           Prelude (Functor (..), Eq (..), Ord (..), Show (..), Read (..), (.), Bounded, map, ($)
                          , (&&), showParen, showString, readParen, lex, return)
 import           Control.Applicative ((<$>), (<*>))

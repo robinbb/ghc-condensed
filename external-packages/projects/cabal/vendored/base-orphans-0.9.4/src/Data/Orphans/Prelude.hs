@@ -1,10 +1,7 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE ConstraintKinds #-}
-{-# LANGUAGE KindSignatures #-}
-{-# LANGUAGE ExplicitNamespaces #-}
 
 #if __GLASGOW_HASKELL__ >= 806
-{-# LANGUAGE NoStarIsType #-}
 #endif
 
 {-# OPTIONS_GHC -Wno-deprecations #-}
@@ -21,6 +18,10 @@ module Data.Orphans.Prelude
 #if !defined(__GLASGOW_HASKELL__) || MIN_VERSION_base(4,21,0)
     () where
 #else
+    import Data.Eq ((==))
+    import Control.Monad (fail, (>>=), (>>))
+    import Prelude (fromInteger, fromRational, negate)
+
     ( module OrphansPrelude
     , realPart
     , imagPart

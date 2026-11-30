@@ -5,6 +5,16 @@ module Network.TLS.Handshake.Server.ServerHello12 (
     sendServerHello12,
 ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (id, ($), (.))
+import Data.Eq (Eq((/=)))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (error)
+
 import Data.ByteArray (convert)
 
 import Network.TLS.Cipher

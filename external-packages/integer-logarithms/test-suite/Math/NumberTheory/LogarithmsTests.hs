@@ -14,6 +14,18 @@ module Math.NumberTheory.LogarithmsTests
   ( testSuite
   ) where
 
+import Prelude (fromInteger)
+
+import Data.Bool (Bool, (&&), (||))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>)))
+import Data.Bounded (Bounded(maxBound))
+import Data.Int (Int)
+import Data.Word (Word)
+import Prelude (Integer, Integral(div, toInteger), Num((+), (-)),
+                fromIntegral, (^))
+
 import Test.Tasty
 import Numeric.Natural
 

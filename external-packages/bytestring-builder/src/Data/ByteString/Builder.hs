@@ -255,6 +255,8 @@ module Data.ByteString.Builder
 
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Data.ByteString.Builder.Internal
 import qualified Data.ByteString.Builder.Prim  as P
 import qualified Data.ByteString.Lazy.Internal as L

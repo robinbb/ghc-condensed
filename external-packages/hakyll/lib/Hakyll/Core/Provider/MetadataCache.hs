@@ -7,6 +7,21 @@ module Hakyll.Core.Provider.MetadataCache
     ) where
 
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (not, otherwise)
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(pure))
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
+import System.IO (IO)
+import Prelude (error)
+
 --------------------------------------------------------------------------------
 import           Control.Monad                 (unless)
 import           Data.Maybe                    (fromMaybe)

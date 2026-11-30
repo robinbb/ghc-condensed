@@ -306,6 +306,16 @@ module UnliftIO.Foreign (
 #endif
   ) where
 
+import Data.Maybe (Maybe, maybe)
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.String (String)
+import System.IO (FilePath)
+import Prelude (Num)
+
 import Control.Monad.IO.Unlift
 import Data.Bits
 import Data.Int

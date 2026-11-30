@@ -1,7 +1,7 @@
 -- | This is a module which contains some ad-hoc HTML combinators for use when
 -- benchmarking
 --
-{-# LANGUAGE OverloadedStrings, NoMonomorphismRestriction #-}
+{-# LANGUAGE OverloadedStrings #-}
 module BenchmarkUtils
     ( Html
     , toHtml
@@ -22,6 +22,8 @@ module BenchmarkUtils
     , img
     , id
     ) where
+
+import Data.String (fromString)
 
 import Prelude hiding (div, head, id)
 import Text.Blaze

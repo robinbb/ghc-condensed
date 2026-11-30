@@ -1,5 +1,10 @@
-{-# LANGUAGE DataKinds #-}
 module Unit.V (tests) where
+
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
 
 import Control.DeepSeq (rnf)
 import qualified Data.Vector.Unboxed as U (fromList)

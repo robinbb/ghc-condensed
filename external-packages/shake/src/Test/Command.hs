@@ -1,6 +1,19 @@
-{-# LANGUAGE Rank2Types, ScopedTypeVariables #-}
 
 module Test.Command(main) where
+
+import Prelude (fromInteger, fromRational)
+
+import Data.Maybe (Maybe(Nothing))
+import Data.Bool (Bool(False, True), otherwise, (||))
+import Data.Function (const, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn, writeFile)
+import Prelude (Num((+)), error)
 
 import Development.Shake
 import Development.Shake.FilePath
@@ -27,7 +40,8 @@ main = testBuild test $ do
                           name ~> do need ["helper/shake_helper" <.> exe]; test
 
     let helper_source = unlines
-            ["import System.Process"
+            ["import Prelude"
+            ,"import System.Process"
             ,"import Control.Monad"
             ,"import Control.Concurrent"
             ,"import System.Directory"

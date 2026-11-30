@@ -2,6 +2,22 @@
 
 module HTTP2.GiveUpSpec (spec) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integral(div, mod), fromIntegral, userError)
+
 import Control.Concurrent
 import Control.Concurrent.STM
 import qualified Control.Exception as E

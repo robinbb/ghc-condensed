@@ -2,6 +2,14 @@
 
 module ThreadSpec where
 
+import Control.Monad ((>>), (>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (concat, replicate)
+import Data.Function (($))
+import System.IO (IO)
+
 import Control.Concurrent
 import Control.Concurrent.Async
 import Data.ByteString (ByteString)

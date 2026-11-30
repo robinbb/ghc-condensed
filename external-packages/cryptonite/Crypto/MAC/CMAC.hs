@@ -16,6 +16,18 @@ module Crypto.MAC.CMAC
     , subKeys
     ) where
 
+import Prelude (fromInteger)
+
+import Data.List (foldl', head, replicate, reverse, splitAt, tail, zip,
+                  (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (otherwise)
+import Data.Function (id, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Integral(quotRem), Num((*), (-)), error)
+
 import           Data.Word
 import           Data.Bits (setBit, testBit, shiftL)
 import           Data.List (foldl')

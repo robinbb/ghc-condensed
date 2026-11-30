@@ -3,6 +3,14 @@ module Aws.Ses.Commands.VerifyEmailIdentity
     , VerifyEmailIdentityResponse(..)
     ) where
 
+import Data.String (fromString)
+
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Text.Show (Show)
+
 import Data.Text (Text)
 import Data.Text.Encoding as T (encodeUtf8)
 import Data.Typeable

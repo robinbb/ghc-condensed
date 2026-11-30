@@ -35,8 +35,6 @@ module Control.Lens.Internal.FieldTH
   , HasFieldClasses
   ) where
 
-import Prelude ()
-
 import Control.Lens.At
 import Control.Lens.Fold
 import Control.Lens.Indexed

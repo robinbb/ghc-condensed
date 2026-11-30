@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleInstances #-}
 module OpTest where
 
 import qualified Prelude

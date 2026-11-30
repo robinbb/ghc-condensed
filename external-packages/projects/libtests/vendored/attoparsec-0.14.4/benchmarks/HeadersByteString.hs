@@ -1,5 +1,7 @@
 module HeadersByteString (headers) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Common (pathTo, rechunkBS)
 import Test.Tasty.Bench (Benchmark, bench, bgroup, nf, nfIO)
 import HeadersByteString.Atto (request, response)

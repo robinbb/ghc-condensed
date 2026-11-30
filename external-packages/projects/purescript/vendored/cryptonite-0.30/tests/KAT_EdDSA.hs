@@ -5,6 +5,10 @@
 {-# LANGUAGE RecordWildCards #-}
 module KAT_EdDSA ( tests ) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Crypto.Error
 import           Crypto.ECC
 import           Crypto.Hash.Algorithms

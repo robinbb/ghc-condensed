@@ -39,6 +39,8 @@ modules we are going to use. To avoid name clashes, we just import everything
 while renaming the module namespace so that we can use unqualified names most
 of the time and revert to nice and short qualified names when there is a clash.
 
+> import Data.String (fromString)
+> import Prelude  -- prelude-imports: no dump; list the names by hand
 > import Control.Monad (forM_)
 
 > import Text.Blaze.Html5 as H

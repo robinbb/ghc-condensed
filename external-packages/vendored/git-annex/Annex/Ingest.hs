@@ -28,6 +28,18 @@ module Annex.Ingest (
 	addingExistingLink,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function (const, flip, ($), (.))
+import Data.Eq (Eq((/=)))
+import Text.Show (Show(show))
+
 import Annex.Common
 import Types.KeySource
 import Types.FileMatcher

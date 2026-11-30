@@ -3,6 +3,8 @@
 {-# OPTIONS_GHC -fwarn-incomplete-patterns -Werror #-}
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Applicative  (Applicative (..))
 import Control.Monad.Fix    (MonadFix (..))
 import Data.Data            (Data)

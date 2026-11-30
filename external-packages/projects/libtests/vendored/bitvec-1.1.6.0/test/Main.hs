@@ -2,6 +2,8 @@
 
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Exception
 import Data.Bit
 import Test.Tasty

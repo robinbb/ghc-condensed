@@ -3,6 +3,13 @@
 {-# LANGUAGE QuasiQuotes #-}
 module Main where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($))
+import System.IO (IO)
+
 import Criterion.Main
 import Text.Hamlet
 import Text.Hamlet.Monad

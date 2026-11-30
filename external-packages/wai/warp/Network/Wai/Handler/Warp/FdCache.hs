@@ -13,6 +13,19 @@ module Network.Wai.Handler.Warp.FdCache (
 #endif
 ) where
 
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (snd, uncurry)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), mapM_)
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import System.IO (FilePath, IO)
+
 #ifndef WINDOWS
 import Control.Reaper
 import Data.IORef

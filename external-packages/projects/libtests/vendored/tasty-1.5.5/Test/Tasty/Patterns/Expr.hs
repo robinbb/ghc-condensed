@@ -10,6 +10,9 @@ module Test.Tasty.Patterns.Expr
   , makeExprParser )
 where
 
+import Data.List (foldl, foldr)
+import Data.Function (id, ($), (.))
+
 import Control.Monad
 
 choice :: MonadPlus m => [m a] -> m a

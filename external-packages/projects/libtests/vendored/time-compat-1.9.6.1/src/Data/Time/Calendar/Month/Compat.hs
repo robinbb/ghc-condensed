@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP                #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 #if __GLASGOW_HASKELL__ >= 710
 {-# LANGUAGE PatternSynonyms    #-}
 {-# LANGUAGE ViewPatterns       #-}
@@ -22,6 +21,7 @@ module Data.Time.Calendar.Month.Compat (
 ) where
 
 #if MIN_VERSION_time(1,11,0)
+
 import Data.Time.Calendar
 import Data.Time.Calendar.Month
 

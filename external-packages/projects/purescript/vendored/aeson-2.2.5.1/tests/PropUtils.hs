@@ -1,6 +1,4 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RankNTypes #-}
 
 module PropUtils (
     encodeInteger,
@@ -26,6 +24,12 @@ module PropUtils (
     isNullaryTaggedObject,
     isUntaggedValueETI,
 ) where
+
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
 
 import Prelude.Compat
 

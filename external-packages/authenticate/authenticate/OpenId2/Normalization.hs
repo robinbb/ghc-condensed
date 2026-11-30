@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
 --------------------------------------------------------------------------------
 -- |
 -- Module      : Network.OpenID.Normalization
@@ -13,6 +12,8 @@
 module OpenId2.Normalization
     ( normalize
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 -- Friends
 import OpenId2.Types

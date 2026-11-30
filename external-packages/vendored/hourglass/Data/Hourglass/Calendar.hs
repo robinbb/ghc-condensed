@@ -20,6 +20,16 @@ module Data.Hourglass.Calendar
     , dateTimeFromUnixEpochP
     ) where
 
+import Prelude (fromInteger)
+
+import Data.List ((!!))
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (($))
+import Data.Eq (Eq((/=), (==)))
+import Data.Enum (Enum(fromEnum, toEnum))
+import Data.Int (Int)
+import Prelude (Integral(div, mod), Num((*), (+), (-)), fromIntegral)
+
 import Data.Hourglass.Types
 import Data.Hourglass.Internal
 

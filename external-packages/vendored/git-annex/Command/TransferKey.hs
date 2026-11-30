@@ -7,6 +7,15 @@
 
 module Command.TransferKey where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Text.Show (Show(show))
+
 import Command
 import Annex.Content
 import Logs.Location

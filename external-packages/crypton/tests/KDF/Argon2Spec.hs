@@ -2,6 +2,17 @@
 
 module KDF.Argon2Spec (spec) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (zipWith)
+import Data.Either (Either(Left, Right))
+import Data.Function (($))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+
 import Control.Exception (evaluate)
 import Crypto.Error
 import qualified Crypto.KDF.Argon2 as Argon2

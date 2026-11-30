@@ -131,7 +131,6 @@ Library
     , network-uri   >= 2.6       && < 2.7
 
   default-language: Haskell98
-  default-extensions: FlexibleInstances
 
   if flag(warn-as-error)
     ghc-options:      -Werror

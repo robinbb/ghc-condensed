@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase        #-}
 {-# LANGUAGE OverloadedStrings #-}
 {- |
    Module      : Text.Pandoc.Writers.LaTeX.Notes
@@ -14,6 +13,19 @@ Output tables as LaTeX.
 module Text.Pandoc.Writers.LaTeX.Notes
   ( notesToLaTeX
   ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (length, map, reverse)
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Ord (Ord((>)))
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import Prelude (Num((-)))
 
 import Data.List (intersperse)
 import Text.DocLayout ( Doc, braces, empty, text, vcat, ($$))

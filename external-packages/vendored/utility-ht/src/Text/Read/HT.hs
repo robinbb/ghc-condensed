@@ -1,5 +1,16 @@
 module Text.Read.HT where
 
+import Data.List (concatMap, filter, map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst, snd)
+import Data.Function (const, (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read(readsPrec), ReadS, lex, readParen, reads)
+import Prelude (error)
+
 {-| Parse a string containing an infix operator. -}
 {-# INLINE readsInfixPrec #-}
 readsInfixPrec :: (Read a, Read b) =>

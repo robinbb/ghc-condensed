@@ -1,5 +1,7 @@
 module Data where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Tree
 import Data.Word
 import Numeric.Natural (Natural)

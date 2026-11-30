@@ -45,6 +45,10 @@ module Optics.IxLens
   , withIxLensVL
   ) where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Void
 
 import Data.Profunctor.Indexed

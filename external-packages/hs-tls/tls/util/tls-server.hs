@@ -4,6 +4,10 @@
 
 module Main where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Control.Exception as E
 import Data.IORef
 import qualified Data.Map.Strict as M

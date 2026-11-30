@@ -19,6 +19,7 @@ module Codec.Archive.Tar.Types.Tests
   , prop_fromTarPathToWindowsPath
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Codec.Archive.Tar.PackAscii
 import Codec.Archive.Tar.Types
 

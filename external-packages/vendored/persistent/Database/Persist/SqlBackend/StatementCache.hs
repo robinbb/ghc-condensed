@@ -9,6 +9,13 @@ module Database.Persist.SqlBackend.StatementCache
     , mkStatementCache
     ) where
 
+import Control.Monad ((>>=))
+
+import Data.Maybe (Maybe)
+import Data.Functor ((<$>))
+import Data.Int (Int)
+import System.IO (IO)
+
 import Data.Foldable
 import Data.IORef
 import Data.Map (Map)

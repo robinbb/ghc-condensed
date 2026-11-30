@@ -7,6 +7,8 @@ module Data.Hashable.Mix (
     mixHash,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 #include "MachDeps.h"
 
 import Data.Bits (unsafeShiftR, xor)

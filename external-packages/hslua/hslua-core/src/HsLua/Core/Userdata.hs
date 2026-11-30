@@ -1,4 +1,3 @@
-{-# LANGUAGE RankNTypes #-}
 {-|
 Module      : HsLua.Core.Userdata
 Copyright   : © 2007–2012 Gracjan Polak;
@@ -17,6 +16,13 @@ module HsLua.Core.Userdata
   , fromuserdata
   , putuserdata
   ) where
+
+import Data.Maybe (Maybe)
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Int (Int)
+import Prelude (fromIntegral)
 
 import HsLua.Core.Types (LuaE, Name (..), StackIndex, liftLua, fromLuaBool)
 import Lua.Userdata

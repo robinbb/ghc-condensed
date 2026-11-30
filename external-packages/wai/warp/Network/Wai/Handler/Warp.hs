@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE PatternGuards #-}
-{-# LANGUAGE RankNTypes #-}
 {-# OPTIONS_GHC -fno-warn-deprecations #-}
 
 ---------------------------------------------------------
@@ -167,6 +166,13 @@ module Network.Wai.Handler.Warp (
     promisedWeight,
     defaultPushPromise,
 ) where
+
+import Prelude (fromInteger)
+
+import Data.Bool (Bool(False), otherwise)
+import Data.Function ((.))
+import System.IO (FilePath, IO)
+import Prelude (Integer, error, userError)
 
 import Data.Streaming.Network (HostPreference)
 import qualified Data.Vault.Lazy as Vault

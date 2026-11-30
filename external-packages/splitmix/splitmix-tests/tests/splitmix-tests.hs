@@ -1,5 +1,7 @@
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Bits      ((.&.))
 import Data.Int       (Int64)
 import Data.Word      (Word64)

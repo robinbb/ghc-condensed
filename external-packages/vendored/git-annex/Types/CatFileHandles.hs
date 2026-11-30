@@ -13,6 +13,13 @@ module Types.CatFileHandles (
 	emptyCatMap,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Functor ((<$>))
+import System.IO (FilePath, IO)
+
 import Control.Concurrent.STM
 import qualified Data.Map as M
 

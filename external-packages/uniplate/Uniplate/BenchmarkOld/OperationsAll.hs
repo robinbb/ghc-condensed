@@ -1,6 +1,8 @@
 
 module OperationsAll(tasksExpr, tasksStm, tasksPar) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Operations
 import qualified OperationsTypeable
 import qualified OperationsData

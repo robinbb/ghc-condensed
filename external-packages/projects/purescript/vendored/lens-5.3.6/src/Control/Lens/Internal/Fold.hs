@@ -1,6 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE Rank2Types #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
 
@@ -27,8 +25,6 @@ module Control.Lens.Internal.Fold
   -- * Semigroups for folding
   , NonEmptyDList(..)
   ) where
-
-import Prelude ()
 
 import Control.Lens.Internal.Getter
 import Control.Lens.Internal.Prelude

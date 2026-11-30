@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 -- |
 -- Module:      Data.Aeson
 -- Copyright:   (c) 2011-2016 Bryan O'Sullivan
@@ -167,6 +166,13 @@ module Data.Aeson
     -- * Parsing
     , parseIndexedJSON
     ) where
+
+import Data.Maybe (Maybe)
+import Data.Either (Either)
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
+import Data.String (String)
+import System.IO (FilePath, IO)
 
 import Control.Monad.Catch (MonadThrow (..))
 import Data.Aeson.Types.FromJSON (parseIndexedJSON)

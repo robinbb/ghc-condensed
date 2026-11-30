@@ -40,6 +40,19 @@ module Yesod.Test.TransversingCSS (
   )
 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (all, concatMap, elem, map, null)
+import Data.Maybe (Maybe(Nothing))
+import Data.Either (Either)
+import Data.Bool (Bool(False), not, otherwise)
+import Data.Function (flip, ($), (.))
+import Data.Functor ((<$>))
+import Data.String (String)
+
 import Yesod.Test.CssQuery
 import qualified Data.Text as T
 import Text.XML

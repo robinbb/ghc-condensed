@@ -1,8 +1,17 @@
-{-# LANGUAGE ScopedTypeVariables, DeriveDataTypeable #-}
 
 -- Initially copied from https://raw.githubusercontent.com/snoyberg/conduit/master/resourcet/test/main.hs
 -- on 2018-10-11
 module Test.Cleanup(main) where
+
+import Prelude (fromInteger)
+
+import Data.Either (Either(Left))
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Num((+)), error, undefined)
 
 import General.Cleanup
 import Data.Typeable

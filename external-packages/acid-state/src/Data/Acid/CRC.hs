@@ -5,6 +5,15 @@ module Data.Acid.CRC
     ( crc16
     ) where
 
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function ((.))
+import Prelude (fromIntegral, seq)
+
 import Data.Word                                ( Word16 )
 import Data.Array.Unboxed                       ( UArray, listArray )
 import Data.Array.Base                          ( unsafeAt )

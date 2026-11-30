@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 module Data.Version.Compat (
   module Base
 , makeVersion

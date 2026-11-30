@@ -16,9 +16,9 @@
 -- You should have received a copy of the GNU General Public License
 -- along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-{-# LANGUAGE OverloadedStrings, ConstraintKinds, FlexibleContexts,
-             QuasiQuotes, RankNTypes, GeneralizedNewtypeDeriving,
-             FlexibleInstances, MultiParamTypeClasses, UndecidableInstances,
+{-# LANGUAGE OverloadedStrings, ConstraintKinds,
+             QuasiQuotes, GeneralizedNewtypeDeriving,
+             UndecidableInstances,
              TypeFamilies, CPP #-}
 
 module Network.Protocol.HTTP.DAV (
@@ -49,6 +49,26 @@ module Network.Protocol.HTTP.DAV (
   , closeDAVContext
   , module Network.Protocol.HTTP.DAV.TH
 ) where
+
+import Control.Monad (fail)
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (elem, lookup, map, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either, either)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (flip, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>), (>>=)), (=<<))
+import Control.Applicative (Applicative(liftA2))
+import Data.Eq (Eq((==)))
+import Data.Enum (Enum(fromEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (error, fromIntegral)
 
 import Network.Protocol.HTTP.DAV.TH
 

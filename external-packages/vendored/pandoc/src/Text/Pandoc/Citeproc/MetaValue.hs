@@ -6,6 +6,23 @@ module Text.Pandoc.Citeproc.MetaValue
   )
 where
 
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map)
+import Data.Bool (Bool(False, True), otherwise, (||))
+import Data.Function (id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)), mapM)
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>)))
+import Data.Int (Int)
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+import Prelude (Num((+)))
+
 import Citeproc.Types
 import Text.Pandoc.Definition
 import Text.Pandoc.Builder as B

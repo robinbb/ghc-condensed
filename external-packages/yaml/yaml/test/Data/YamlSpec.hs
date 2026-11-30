@@ -1,11 +1,12 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE PackageImports #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TupleSections #-}
 
 module Data.YamlSpec (main, spec) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import qualified Text.Libyaml as Y
 import qualified Data.ByteString as BS

@@ -32,17 +32,10 @@ Library
                           Text.Boomerang.TH
 
         Other-Extensions:
-                          DeriveDataTypeable,
-                          FlexibleContexts,
-                          FlexibleContexts,
-                          FlexibleInstances,
-                          RankNTypes,
-                          ScopedTypeVariables,
                           TemplateHaskell,
                           TypeFamilies,
                           TypeFamilies,
-                          TypeOperators,
-                          TypeSynonymInstances
+                          TypeOperators 
 
 source-repository head
     type:     git

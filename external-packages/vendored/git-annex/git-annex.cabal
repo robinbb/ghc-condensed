@@ -301,7 +301,6 @@ Executable git-annex
   CC-Options: -Wall
   GHC-Options: -Wall -fno-warn-tabs  -Wincomplete-uni-patterns
   Default-Language: Haskell2010
-  Default-Extensions: LambdaCase
   Other-Extensions: TemplateHaskell
   -- Some things don't work with the non-threaded RTS.
   GHC-Options: -threaded
@@ -326,7 +325,9 @@ Executable git-annex
   if flag(Memory)
     Build-Depends: memory, crypton (< 1.1.0)
   else
-    Build-Depends: ram, crypton (>= 1.1.0)
+    -- Utility.IPAddress, Utility.AuthToken and Utility.Hash.Types import
+    -- from "memory" unconditionally, so this branch needs it too.
+    Build-Depends: ram, memory, crypton (>= 1.1.0)
 
   -- Fully optimize for production.
   if flag(Production)

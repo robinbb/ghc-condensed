@@ -1,6 +1,7 @@
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE FlexibleContexts #-}
 module ECDSA (tests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import qualified Crypto.ECC as ECDSA
 import qualified Crypto.PubKey.ECC.ECDSA as ECC

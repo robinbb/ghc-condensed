@@ -4,6 +4,14 @@ module Hakyll.Web.Html.Tests
     ) where
 
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (concat, map)
+import Data.Bool (Bool(False, True))
+import Data.Function (const, id, ($))
+
 --------------------------------------------------------------------------------
 import           Data.Char        (toUpper)
 import           Test.Tasty       (TestTree, testGroup)

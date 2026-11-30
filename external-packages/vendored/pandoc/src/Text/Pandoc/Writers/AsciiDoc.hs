@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP  #-}
-{-# LANGUAGE LambdaCase        #-}
 {-# LANGUAGE OverloadedStrings #-}
 {- |
    Module      : Text.Pandoc.Writers.AsciiDoc
@@ -25,6 +24,28 @@ module Text.Pandoc.Writers.AsciiDoc (
   writeAsciiDocLegacy,
   writeAsciiDoctor
   ) where
+import Control.Monad (fail, (>>=))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (all, any, concatMap, drop, elem, length, map, maximum,
+                  notElem, null, replicate, sum, take, unzip, zipWith, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>)), mapM)
+import Control.Applicative (Applicative(pure, (*>), (<*)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>), (>=)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show(show))
+import Prelude (Fractional((/)), Integer, Num((*), (+), (-)),
+                RealFrac(floor))
 import Control.Monad (foldM)
 import Control.Monad.State.Strict
     ( StateT, MonadState(get), gets, modify, evalStateT )
@@ -357,7 +378,7 @@ blockToAsciiDoc opts block@(Table _ blkCapt specs thead@(TableHead _ originalHea
                                           else empty
 
   let makeCellWithSpansAndAlignment (Cell _ alignment rowSpan colSpan blocks) = do
-        let spanFactor = colSpanFactor colSpan <> rowSpanFactor rowSpan
+        let spanFactor = colSpanFactor colSpan <> rowSpanFactor rowSpan :: Doc Text
         cell <- makeCell blocks
         let alignedCell = alignmentOperator alignment <> cell
 

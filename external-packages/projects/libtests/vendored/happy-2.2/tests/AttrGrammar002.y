@@ -40,6 +40,7 @@ bit
 
 
 {
+import Prelude  -- prelude-imports: no dump; list the names by hand
 happyError msg = fail $ "parse error: "++msg
 
 main = case parse ""      of { Nothing ->

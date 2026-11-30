@@ -2,6 +2,10 @@
 
 module BlockCipher.CAST5Spec (spec) where
 
+import Data.String (fromString)
+
+import Prelude (undefined)
+
 import BlockCipher
 import qualified Crypto.Cipher.CAST5 as CAST5
 import Test.Hspec (Spec)

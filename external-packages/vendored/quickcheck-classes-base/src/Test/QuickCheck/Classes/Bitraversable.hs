@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 #if HAVE_QUANTIFIED_CONSTRAINTS
 {-# LANGUAGE QuantifiedConstraints #-}
@@ -13,6 +12,12 @@ module Test.QuickCheck.Classes.Bitraversable
     bitraversableLaws
 #endif
   ) where
+
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq)
+import Text.Show (Show)
+import Prelude (Integer)
 
 import Data.Bitraversable(Bitraversable(..))
 import Test.QuickCheck hiding ((.&.))

@@ -1,10 +1,14 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 -- | See https://www.openssl.org/docs/ssl/SSL_CTX_set_options.html
 module OpenSSL.SSL.Option
     ( SSLOption(..)
     , optionToIntegral
     )
     where
+import Prelude (fromInteger)
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Text.Show (Show)
+import Prelude (Integral)
 import Data.Typeable
 
 #include <openssl/ssl.h>

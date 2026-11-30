@@ -4,6 +4,23 @@
 
 module Common.Integration (tests) where
 
+import Data.String (fromString)
+import GHC.IsList (fromListN)
+import Prelude (fromInteger, fromRational)
+
+import Data.List (map, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), not)
+import Data.Function (id, ($))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (FilePath, IO, writeFile)
+import Prelude (ioError, userError)
+
 import Control.Concurrent.MVar (newEmptyMVar, putMVar, takeMVar, tryTakeMVar)
 import Control.Concurrent.STM (atomically, newTChanIO, tryReadTChan)
 import Control.Exception (bracket, finally)

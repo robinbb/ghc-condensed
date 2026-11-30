@@ -6,4 +6,6 @@ module Data.Semialign.Indexed (
     RepeatWithIndex (..),
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Semialign.Internal

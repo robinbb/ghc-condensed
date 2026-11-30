@@ -20,6 +20,7 @@ module Language.PureScript.Ide.SourceFile
   , extractTypeAnnotations
   ) where
 
+
 import Protolude
 
 import Control.Parallel.Strategies (withStrategy, parList, rseq)

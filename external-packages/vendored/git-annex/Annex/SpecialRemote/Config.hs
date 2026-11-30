@@ -5,10 +5,23 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE TypeSynonymInstances, FlexibleInstances #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 
 module Annex.SpecialRemote.Config where
+
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst, snd, uncurry)
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function (const, flip, id, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare), Ordering)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (error)
 
 import Common
 import Types.Remote (configParser, typename)

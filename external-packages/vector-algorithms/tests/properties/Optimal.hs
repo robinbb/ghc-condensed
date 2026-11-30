@@ -1,9 +1,19 @@
-{-# LANGUAGE TypeOperators, FlexibleContexts #-}
+{-# LANGUAGE TypeOperators #-}
 
 -- Exhaustive test sets for proper sorting and stability of
 -- optimal sorts
 
 module Optimal where
+
+import Prelude (fromInteger)
+
+import Data.List (concatMap, map, replicate, zip, (++))
+import Data.Tuple (fst)
+import Data.Bool (otherwise)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import Prelude (Num((+), (-)))
 
 import Control.Arrow
 import Control.Monad

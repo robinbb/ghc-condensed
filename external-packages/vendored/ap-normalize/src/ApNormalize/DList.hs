@@ -1,5 +1,3 @@
-{-# LANGUAGE
-  RankNTypes #-}
 
 -- | This structure is part of the definition of 'ApNormalize.Aps'.
 
@@ -10,6 +8,10 @@ module ApNormalize.DList
   , lowerApDList
   , Yoneda(..)
   ) where
+
+import Data.Function (id, (.))
+import Data.Functor (Functor(fmap))
+import Control.Applicative (Applicative(pure, (<*>)))
 
 -- | Type of applicative difference lists.
 --

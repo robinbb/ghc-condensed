@@ -1,5 +1,9 @@
-{-# LANGUAGE RankNTypes #-}
 module Control.Foldl.Optics where
+
+import Data.Either (Either(Left, Right), either)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Applicative (Applicative(pure))
 
 import Data.Profunctor
 

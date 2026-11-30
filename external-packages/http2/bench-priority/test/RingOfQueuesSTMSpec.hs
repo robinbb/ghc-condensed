@@ -2,6 +2,8 @@
 
 module RingOfQueuesSTMSpec where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Concurrent.STM
 import Data.IORef (readIORef)
 import Data.List (group, sort)

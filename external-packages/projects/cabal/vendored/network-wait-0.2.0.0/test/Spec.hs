@@ -6,6 +6,7 @@
 {-# OPTIONS_GHC -Wno-unused-imports #-}
 {-# LANGUAGE TypeApplications #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Concurrent
 import Control.Monad.Catch
 import Control.Retry

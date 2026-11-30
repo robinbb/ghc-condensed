@@ -1,9 +1,7 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE RecordWildCards #-}
-{-# LANGUAGE BangPatterns, CPP, ForeignFunctionInterface,
-    ScopedTypeVariables #-}
+{-# LANGUAGE BangPatterns, CPP, ForeignFunctionInterface #-}
 
 -- |
 -- Module      : Criterion.Measurement
@@ -47,7 +45,6 @@ import GHC.Stats (RTSStats(..), GCDetails(..))
 #else
 import GHC.Stats (GCStats(..))
 #endif
-import Prelude ()
 import Prelude.Compat
 import System.Mem (performGC, performMinorGC)
 import Text.Printf (printf)

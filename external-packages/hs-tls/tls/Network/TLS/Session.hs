@@ -3,6 +3,11 @@ module Network.TLS.Session (
     noSessionManager,
 ) where
 
+import Data.Maybe (Maybe(Nothing))
+import Data.Bool (Bool(False))
+import Control.Monad (Monad(return))
+import System.IO (IO)
+
 import Network.TLS.Types
 
 -- | A session manager.

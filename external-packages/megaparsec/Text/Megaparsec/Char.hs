@@ -1,7 +1,4 @@
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE Safe #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 
@@ -59,6 +56,13 @@ module Text.Megaparsec.Char
     string',
   )
 where
+
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool, (&&), (||))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Prelude (type (~))
 
 import Control.Applicative
 import Data.Char

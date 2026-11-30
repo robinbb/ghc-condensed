@@ -9,6 +9,13 @@ module Network.TLS.Handshake.Random (
     isDowngraded,
 ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Bool (Bool(False), otherwise, (||))
+import Data.Function (($))
+import System.IO (IO)
+
 import qualified Data.ByteString as B
 
 import Network.TLS.Context.Internal

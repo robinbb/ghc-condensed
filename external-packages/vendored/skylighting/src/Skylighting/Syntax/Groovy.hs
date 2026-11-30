@@ -4,6 +4,8 @@
 -- Instead, modify xml/groovy.xml and 'make bootstrap'.
 module Skylighting.Syntax.Groovy (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Codec.Crypto.RSA.Pure
 import Control.Monad
 import Data.Binary

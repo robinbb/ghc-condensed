@@ -15,13 +15,10 @@ Most of the code for reading rules files and csv files is in this module.
 
 --- ** language
 {-# LANGUAGE CPP    #-}
-{-# LANGUAGE FlexibleInstances    #-}
 {-# LANGUAGE OverloadedStrings    #-}
 {-# LANGUAGE RecordWildCards      #-}
-{-# LANGUAGE ScopedTypeVariables  #-}
 {-# LANGUAGE ViewPatterns         #-}
 {-# OPTIONS_GHC -Wno-unrecognised-pragmas #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE TupleSections #-}
 
 --- ** exports
@@ -42,6 +39,8 @@ module Hledger.Read.RulesReader (
 where
 
 --- ** imports
+import Data.String (fromString)
+
 import Prelude hiding (Applicative(..))
 import Control.Applicative (Applicative(..))
 import Control.Concurrent (forkIO)

@@ -26,6 +26,18 @@ module Codec.Binary.Uu
     , decode
     ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>)))
+import Data.Eq (Eq((==)))
+import Data.Enum (Enum(fromEnum, toEnum))
+import System.IO (IO)
+import Prelude (Integral(div), Num((*)))
+
 import Data.ByteString.Unsafe
 import Foreign
 import Foreign.C.Types

@@ -9,6 +9,18 @@
 
 module Git.Sha where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (otherwise, (&&))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Num((-)), fromIntegral)
+
 import Common
 import Git.Types
 

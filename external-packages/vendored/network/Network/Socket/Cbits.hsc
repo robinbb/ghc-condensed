@@ -2,6 +2,8 @@ module Network.Socket.Cbits where
 
 #include "HsNet.h"
 
+import Prelude (fromInteger)
+
 import Network.Socket.Imports
 
 -- | This is the value of SOMAXCONN, typically 128.

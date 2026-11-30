@@ -7,6 +7,23 @@ module Test.Tasty.CmdLine
   , defaultMainWithIngredients
   ) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.List (unlines, (++))
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return), mapM_)
+import Data.Foldable (Foldable(foldMap))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+import Prelude (Num((+)))
+
 import Control.Arrow
 import Data.Maybe
 import Data.Proxy

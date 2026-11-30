@@ -1,9 +1,5 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE MonoLocalBinds #-}
 {-# LANGUAGE ConstraintKinds #-}
 {-# LANGUAGE Trustworthy #-}
@@ -115,6 +111,18 @@ module Lens.Micro
   LensLike, LensLike',
 )
 where
+
+import Data.List (lines, unwords, words)
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(True), not)
+import Data.Function (const, flip, id, ($), (.))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Data.Semigroup (Semigroup)
+import Text.Read (Read, reads)
+import Text.Show (Show(show))
+import Prelude (Num((+)), error, subtract)
 
 import Lens.Micro.FieldN
 import Lens.Micro.Type

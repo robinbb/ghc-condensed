@@ -14,12 +14,13 @@
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE Rank2Types #-}
 module Data.Memory.Encoding.Base32
     ( toBase32
     , unBase32Length
     , fromBase32
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Data.Memory.Internal.Compat
 import           Data.Word

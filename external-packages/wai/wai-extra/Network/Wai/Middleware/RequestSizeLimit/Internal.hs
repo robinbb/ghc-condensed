@@ -5,6 +5,9 @@ module Network.Wai.Middleware.RequestSizeLimit.Internal (
     setOnLengthExceeded,
 ) where
 
+import Data.Maybe (Maybe)
+import System.IO (IO)
+
 import Data.Word (Word64)
 import Network.Wai (Middleware, Request)
 

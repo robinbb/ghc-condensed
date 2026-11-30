@@ -24,6 +24,8 @@ module Data.ByteString.Base16
 , decodeLenient
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.ByteString (empty)
 import Data.ByteString.Base16.Internal (encodeLoop, decodeLoop, lenientLoop, mkBS, withBS)
 import Data.ByteString.Internal (ByteString)

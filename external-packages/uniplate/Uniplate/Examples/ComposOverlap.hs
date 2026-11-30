@@ -2,6 +2,8 @@
 
 module Examples.ComposOverlap(module Examples.ComposOverlap, module Data.Generics.PlayMPTC) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Generics.PlayMPTC
 
 

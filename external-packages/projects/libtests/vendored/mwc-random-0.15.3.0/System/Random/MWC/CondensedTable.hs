@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
 -- |
 -- Module    : System.Random.MWC.CondensedTable
 -- Copyright : (c) 2012 Aleksey Khudyakov

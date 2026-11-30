@@ -46,6 +46,17 @@ module Network.Socket.ByteString.IO
     , Cmsg(..)
     ) where
 
+import Data.Eq ((==))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (otherwise)
+import Data.Function (id, ($), (.))
+import Data.Eq (Eq((/=)))
+import System.IO (IO)
+import Prelude (Num((-)), fromIntegral, ioError, seq)
+
 import Control.Concurrent (threadWaitWrite, rtsSupportsBoundThreads)
 import Data.ByteString (ByteString)
 import qualified Data.ByteString as B

@@ -23,6 +23,22 @@ module Crypto.PubKey.ECC.Prim (
     isPointInSubgroup,
 ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger, negate)
+
+import Data.List (and)
+import Data.Tuple (uncurry)
+import Data.Bool (Bool(False, True), otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return), (=<<))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(max, (<), (<=), (>), (>=)))
+import Data.Int (Int)
+import Prelude (Integer, Integral(div, divMod, mod), Num((*), (+), (-)),
+                odd, (^))
+
 import Crypto.Error (maybeCryptoError)
 import Crypto.Internal.ECC (CurveField (..), MulResult (..), curveMul)
 import Crypto.Number.Basic (numBits)

@@ -17,6 +17,18 @@ module Brick.Widgets.Edit.EmacsBindings
   , renderEditor
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe)
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Text.Show (Show)
+
 import           Brick
 import           Graphics.Vty
 import qualified Brick.Widgets.Edit as E

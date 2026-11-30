@@ -9,6 +9,10 @@
 -- splice in "Hierarchy". Shares @hierarchyResources@ from "Hierarchy.ResourceTree".
 module Hierarchy.Nest3 where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Yesod.Routes.TH
 import Hierarchy.ResourceTree
 import Yesod.Core

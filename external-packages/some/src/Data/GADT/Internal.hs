@@ -1,12 +1,27 @@
 {-# LANGUAGE GADTs                    #-}
-{-# LANGUAGE PolyKinds                #-}
-{-# LANGUAGE RankNTypes               #-}
 {-# LANGUAGE RoleAnnotations          #-}
 {-# LANGUAGE Safe                     #-}
-{-# LANGUAGE ScopedTypeVariables      #-}
-{-# LANGUAGE StandaloneKindSignatures #-}
 {-# LANGUAGE TypeOperators            #-}
 module Data.GADT.Internal where
+
+import Prelude (fromInteger, negate)
+
+import Data.List (splitAt, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False), (||))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative(liftA2, pure, (*>), (<*), (<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, (>)), Ordering(EQ, GT, LT))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Text.Read (Read(readsPrec), lex, readParen)
+import Text.Show (Show(showsPrec), ShowS, showChar, showParen, showString)
+import Prelude (error, type (~))
 
 import Control.Applicative  (Applicative (..))
 import Data.Functor.Product (Product (..))

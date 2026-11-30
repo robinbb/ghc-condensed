@@ -1,5 +1,14 @@
 module RunSpec ( runSpec ) where
 
+import Control.Monad ((>>), (>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (elem)
+import Data.Bool (Bool(False, True))
+import Data.Function (flip, ($))
+import Control.Monad (Monad(return))
+
 import TestInit
 
 import qualified Data.Text as T

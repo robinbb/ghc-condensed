@@ -15,6 +15,8 @@ module Hledger.Data.Currency (
   currencyCodeToSymbol,
 )
 where
+import Data.String (fromString)
+import Data.Maybe (Maybe)
 import Data.Map qualified as M
 import           Data.Text (Text)
 

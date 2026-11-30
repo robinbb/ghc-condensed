@@ -1,9 +1,11 @@
 {-# LANGUAGE ViewPatterns #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE CPP #-}
 module Data.Conduit.StreamSpec where
+
+import Data.Eq ((==))
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 
 import           Control.Applicative
 import qualified Control.Monad

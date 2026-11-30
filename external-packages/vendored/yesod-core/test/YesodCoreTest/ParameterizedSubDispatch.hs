@@ -1,6 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TypeFamilies #-}
@@ -16,6 +13,10 @@
 -- 2. ParamSubsite (from ParameterizedSubData) - with associated types,
 --    dynamic pieces in nested route parents, and ConstraintKinds
 module YesodCoreTest.ParameterizedSubDispatch where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Yesod.Core
 import Data.Text (Text)

@@ -1,5 +1,4 @@
 -- | The 'These' type and associated operations.
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric      #-}
 {-# LANGUAGE OverloadedStrings  #-}
 {-# LANGUAGE Safe               #-}
@@ -25,6 +24,10 @@ module Data.These (
     , distrPairThese
     , undistrPairThese
     ) where
+
+import Control.Monad (fail)
+import Data.String (fromString)
+import Prelude (fromInteger)
 
 import Control.Applicative  (Applicative (..), (<$>))
 import Control.DeepSeq      (NFData (..), NFData1 (..), NFData2 (..))

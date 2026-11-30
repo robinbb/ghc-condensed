@@ -2,15 +2,9 @@
 {-# LANGUAGE AllowAmbiguousTypes    #-}
 {-# LANGUAGE ConstraintKinds        #-}
 {-# LANGUAGE CPP                    #-}
-{-# LANGUAGE DataKinds              #-}
-{-# LANGUAGE FlexibleInstances      #-}
 {-# LANGUAGE FunctionalDependencies #-}
-{-# LANGUAGE MultiParamTypeClasses  #-}
 #if MIN_VERSION_base(4,12,0)
-{-# LANGUAGE NoStarIsType           #-}
 #endif
-{-# LANGUAGE PolyKinds              #-}
-{-# LANGUAGE ScopedTypeVariables    #-}
 {-# LANGUAGE TypeApplications       #-}
 {-# LANGUAGE TypeOperators          #-}
 {-# LANGUAGE TypeFamilies           #-}
@@ -39,6 +33,12 @@ module Data.Generics.Labels
   , Constructor(..)
   , Constructor'
   ) where
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Functor (Functor)
+import Control.Applicative (Applicative)
+import Data.Ord (Ordering(GT, LT))
+import Prelude (type (~))
 
 import "this" Data.Generics.Product
 import "this" Data.Generics.Sum

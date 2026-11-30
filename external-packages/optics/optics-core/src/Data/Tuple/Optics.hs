@@ -44,6 +44,10 @@ module Data.Tuple.Optics
   , _1', _2', _3', _4', _5', _6', _7', _8', _9'
   ) where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Functor.Identity
 import Data.Functor.Product
 import GHC.Generics ((:*:)(..))

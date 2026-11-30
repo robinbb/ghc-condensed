@@ -16,6 +16,22 @@ module Hledger.Data.Timeclock (
 )
 where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (filter, length, map, replicate, reverse, take, unlines,
+                  (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Function (flip, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, max, (<), (>), (>=)))
+import Data.Semigroup (Semigroup((<>)))
+import Text.Read (Read(readsPrec))
+import Text.Show (Show(show))
+import Prelude (Fractional((/)), Num((+)))
+
 import Data.List (partition, sortBy, uncons)
 import Data.Maybe (fromMaybe)
 import Data.Text qualified as T

@@ -1,6 +1,13 @@
 -- | Signature generation.
 module Crypto.PubKey.ECC.Generate where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Prelude (Integer, Num((-)))
+
 import Crypto.Random.Types
 import Crypto.PubKey.ECC.Types
 import Crypto.PubKey.ECC.ECDSA

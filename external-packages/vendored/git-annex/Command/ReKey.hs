@@ -9,6 +9,19 @@
 
 module Command.ReKey where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Tuple (uncurry)
+import Data.Bool (Bool(False, True), otherwise, (||))
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.String (String)
+import Text.Show (Show(show))
+
 import Command
 import qualified Annex
 import Annex.Content

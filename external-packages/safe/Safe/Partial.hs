@@ -1,5 +1,4 @@
 {-# LANGUAGE ConstraintKinds #-}
-{-# LANGUAGE KindSignatures  #-}
 {-# LANGUAGE CPP             #-}
 {-# LANGUAGE ImplicitParams  #-}
 
@@ -26,6 +25,7 @@ module Safe.Partial(Partial) where
 
 
 #if OPTION == 0
+
 import GHC.Exts
 #else
 import GHC.Stack

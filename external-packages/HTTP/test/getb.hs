@@ -3,6 +3,7 @@
 
 -- ghc --make -package HTTP get.hs -o get
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Char (intToDigit)
 import Network.HTTP
 import Network.URI

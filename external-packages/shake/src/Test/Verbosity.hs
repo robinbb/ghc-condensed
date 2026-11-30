@@ -1,6 +1,14 @@
 
 module Test.Verbosity(main) where
 
+import Control.Monad ((>>), (>>=))
+
+import Data.List (map, unwords, (++))
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Applicative (Applicative(pure))
+import Text.Show (Show(show))
+
 import Development.Shake
 import Test.Type
 

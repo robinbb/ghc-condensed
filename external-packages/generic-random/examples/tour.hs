@@ -1,13 +1,10 @@
 -- Just another toy example
 
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE InstanceSigs #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE TypeOperators #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Monad (replicateM)
 import GHC.Generics
 import Test.QuickCheck (Arbitrary(..), Gen, quickCheck, sample, generate)

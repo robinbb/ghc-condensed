@@ -26,6 +26,8 @@ module Codec.Binary.UTF8.String (
     , utf8Encode
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Word        (Word8,Word32)
 import Data.Bits        ((.|.),(.&.),shiftL,shiftR)
 import Data.Char        (chr,ord)

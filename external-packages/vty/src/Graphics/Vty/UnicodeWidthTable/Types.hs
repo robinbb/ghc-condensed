@@ -4,6 +4,9 @@ module Graphics.Vty.UnicodeWidthTable.Types
   )
 where
 
+import Data.Eq (Eq)
+import Text.Show (Show)
+
 import Data.Word (Word8, Word32)
 
 -- | A range of code points in a width table.

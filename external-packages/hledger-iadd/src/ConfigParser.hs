@@ -1,9 +1,6 @@
 {-# LANGUAGE RecordWildCards #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE TypeSynonymInstances #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE GADTs, DeriveFunctor, ScopedTypeVariables #-}
+{-# LANGUAGE GADTs, DeriveFunctor #-}
 {-# LANGUAGE CPP #-}
 
 -- | Applicative config parser.
@@ -44,6 +41,25 @@ module ConfigParser
        , Option
        , OptionArgument()
        ) where
+
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map, (++))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (snd)
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Control.Applicative (Applicative((*>), (<*), (<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Read (Read, read)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+import Prelude (Integer)
 
 import           Control.Applicative hiding (many, some)
 import           Control.Applicative.Free
@@ -116,7 +132,7 @@ class OptionArgument a where
 --
 -- Can be combined with the 'Applicative' instance for 'OptParser'. See the
 -- module documentation for an example.
-option :: OptionArgument a
+option :: forall a. OptionArgument a
        => Text -- ^ The option name
        -> a -- ^ The default value
        -> Text
@@ -124,7 +140,8 @@ option :: OptionArgument a
           -- create helpful comments.
        -> OptParser a
 option name def help = liftAp $ Option parser typename name help def (printArgument def)
-  where (typename, parser) = mkParser
+  where parser :: OParser a
+        (typename, parser) = mkParser
 
 customOption :: Text -- ^ The option name
              -> a -- ^ The default Value

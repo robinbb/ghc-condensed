@@ -5,10 +5,21 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE FlexibleInstances, RankNTypes #-}
 {-# OPTIONS_GHC -fno-warn-tabs #-}
 
 module Author where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool, otherwise)
+import Data.Function ((.))
+import Control.Monad (Monad)
+import Control.Applicative (Applicative(pure))
+import Data.Ord (Ord((>=)))
+import Data.Enum (Enum(pred))
+import Data.Int (Int)
 
 data Author = JoeyHess
 

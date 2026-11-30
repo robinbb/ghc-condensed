@@ -3,6 +3,17 @@
 
 module Test.History(main) where
 
+import Data.List (elem, (++))
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq)
+import Data.Bounded (Bounded)
+import Data.Enum (Enum)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (FilePath, writeFile)
+import Prelude (error)
+
 import Control.Monad.Extra
 import Development.Shake
 import Test.Type

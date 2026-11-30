@@ -17,6 +17,8 @@ module Utility.DirWatcher.Kqueue (
 	runHooks,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Common
 import Utility.DirWatcher.Types
 import Utility.OpenFd

@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE Safe #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 module Protolude.Either (
   maybeToLeft
@@ -12,6 +11,8 @@ module Protolude.Either (
 , fromLeft
 , fromRight
 ) where
+
+import Data.Monoid (Monoid(mempty))
 
 import Data.Function (const)
 import Data.Monoid (Monoid, mempty)

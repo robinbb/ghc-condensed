@@ -3,6 +3,8 @@
 
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Properties (properties)
 import Regress (regressions)
 import Test.Tasty (defaultMain, testGroup)

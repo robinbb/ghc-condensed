@@ -1,6 +1,4 @@
-{-# LANGUAGE LambdaCase           #-}
 {-# LANGUAGE OverloadedStrings    #-}
-{-# LANGUAGE ScopedTypeVariables  #-}
 {- |
    Module      : Text.Pandoc.Lua.Marshal.PandocError
    Copyright   : © 2020-2024 Albert Krewinkel
@@ -17,6 +15,15 @@ module Text.Pandoc.Lua.Marshal.PandocError
   , typePandocError
   )
   where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Monoid (Monoid(mempty))
 
 import HsLua (LuaError, Peeker, Pusher, liftLua, pushText)
 import HsLua.Packaging

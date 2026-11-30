@@ -4,6 +4,10 @@ module Codec.Archive.Tar.Unpack.Tests
   ( case_modtime_1970
   ) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Codec.Archive.Tar as Tar
 import qualified Codec.Archive.Tar.Types as Tar
 import Codec.Archive.Tar.Types (GenEntries(..), Entries, GenEntry(..))

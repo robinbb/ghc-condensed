@@ -23,6 +23,8 @@ module Crypto.Internal.CompatPrim
     , convert4To32
     ) where
 
+import Data.Bool (Bool)
+
 #if !defined(ARCH_IS_LITTLE_ENDIAN) && !defined(ARCH_IS_BIG_ENDIAN)
 import Data.Memory.Endian (getSystemEndianness, Endianness(..))
 #endif

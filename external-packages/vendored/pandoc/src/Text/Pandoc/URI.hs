@@ -17,6 +17,20 @@ module Text.Pandoc.URI ( urlEncode
                        , uriPathToPath
                        , pBase64DataURI
                        ) where
+import Control.Monad ((>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), not, (||))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (MonadFail(fail))
+import Control.Applicative (Applicative(pure, (*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat))
+import System.IO (FilePath)
 import qualified Network.HTTP.Types as HTTP
 import Data.ByteString.Base64 (decodeLenient)
 import Text.Pandoc.MIME (MimeType)

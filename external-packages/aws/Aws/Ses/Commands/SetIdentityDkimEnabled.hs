@@ -3,6 +3,15 @@ module Aws.Ses.Commands.SetIdentityDkimEnabled
     , SetIdentityDkimEnabledResponse(..)
     ) where
 
+import Data.String (fromString)
+
+import Data.Bool (Bool)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Text.Show (Show)
+
 import           Aws.Core
 import           Aws.Ses.Core
 import           Data.Text          (Text)

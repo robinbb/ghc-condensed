@@ -4,6 +4,8 @@
 -- Instead, modify xml/quarto.xml and 'make bootstrap'.
 module Skylighting.Syntax.Quarto (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

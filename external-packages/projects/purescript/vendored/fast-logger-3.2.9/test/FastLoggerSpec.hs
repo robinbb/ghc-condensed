@@ -3,6 +3,23 @@
 
 module FastLoggerSpec (spec) where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
+import Data.List (cycle, filter, take)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False))
+import Data.Function (flip, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (mapM_)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+import Prelude (Num(abs, (*), (-)))
+
 #if __GLASGOW_HASKELL__ < 709
 import Control.Applicative ((<$>))
 #endif

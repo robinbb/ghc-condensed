@@ -1,6 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE ViewPatterns #-}
 {-# LANGUAGE PatternSynonyms #-}
 -----------------------------------------------------------------------------
@@ -19,6 +17,11 @@ module Data.Text.Lens
   , _Text
   , pattern Text
   ) where
+
+import Data.Char (Char)
+import Data.Function (id, (.))
+import Data.Int (Int)
+import Data.String (String)
 
 import           Control.Lens.Type
 import           Control.Lens.Getter

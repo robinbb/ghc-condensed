@@ -5,6 +5,11 @@ module Yamlet.Aeson.Test.Helpers
   , Server (..)
   ) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Aeson qualified as A
 import Data.Aeson.Key qualified as K
 import Data.List.NonEmpty qualified as NE

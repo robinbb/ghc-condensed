@@ -1,12 +1,7 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedLists #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Typst.Evaluate
   ( evaluateTypst,
@@ -14,10 +9,35 @@ module Typst.Evaluate
   )
 where
 
+import Control.Monad ((>>))
+import Data.String (fromString)
+import GHC.IsList (fromList, fromListN, toList)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (break, drop, filter, map, notElem, reverse, takeWhile,
+                  unlines, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad((>>=)), MonadFail(fail), mapM, (=<<))
+import Control.Applicative (Applicative(pure, (*>), (<*)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<)), Ordering(EQ, GT, LT))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (Floating(pi), Fractional((/)), Num((*), (+)),
+                Real(toRational), fromIntegral)
+
 import Control.Monad (MonadPlus (mplus), foldM, foldM_, when)
 import Control.Monad.State (MonadTrans (lift))
 import Data.List (intersperse, sortOn)
-import Data.Foldable (toList)
+import qualified Data.Foldable as F
 import qualified Data.Map as M
 import qualified Data.Map.Ordered as OM
 import Data.Maybe (isJust, fromMaybe)
@@ -71,7 +91,7 @@ evaluateTypst operations inputs fp =
         els <- element (Identifier "document")
                    Arguments {positional = [VContent contents],
                               named = []}
-        case toList els of
+        case F.toList els of
           [e] -> pure e
           _ -> fail "element returned something other than a singleton")
     (initialEvalState inputs) { evalOperations = operations,
@@ -615,7 +635,7 @@ evalExpr expr = applyShowRulesToVal =<<
           -- fall back on default values for settable element fields,
           -- e.g. it.marker in #show list: it => .. (see #100)
           VContent cs
-            | [Elt eltname _ _] <- toList cs,
+            | [Elt eltname _ _] <- F.toList cs,
               Just v <-
                 M.lookup eltname elementDefaults
                   >>= M.lookup (Identifier fld) ->

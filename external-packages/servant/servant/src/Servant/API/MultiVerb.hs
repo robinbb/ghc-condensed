@@ -1,4 +1,3 @@
-{-# LANGUAGE ApplicativeDo #-}
 {-# LANGUAGE EmptyCase #-}
 
 -- | MultiVerb is a part of the type-level eDSL that allows you to express complex routes
@@ -35,6 +34,24 @@ module Servant.API.MultiVerb
     UnrenderResult(..),
   ) where
 
+
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True))
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor)
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Foldable (Foldable(foldMap))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show)
+import Prelude (type (~))
 
 import Control.Applicative (Alternative(..), empty)
 import Control.Monad (ap, MonadPlus(..))

@@ -1,5 +1,11 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 module Data.Number.Erf(Erf(..), InvErf(..)) where
+import Prelude (fromInteger, fromRational, negate)
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=)))
+import Prelude (Double, Float, Floating(exp, log, pi, sqrt),
+                Fractional((/)), Num((*), (+), (-)), realToFrac)
 import Foreign.C
 
 foreign import ccall "erf" c_erf :: CDouble -> CDouble

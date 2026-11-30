@@ -1,5 +1,16 @@
 module Data.Tuple.Example where
 
+import Prelude (fromInteger)
+
+import Data.List (foldr, iterate, repeat)
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO, print, putStrLn)
+import Prelude (Num((+)))
+
 import qualified Data.Tuple.Lazy as Lazy
 import qualified Data.Tuple.Strict as Strict
 

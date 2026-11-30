@@ -1,9 +1,5 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
 {- |
    Module      : Text.Pandoc.Chunks
@@ -26,6 +22,26 @@ module Text.Pandoc.Chunks
   , tocToList
   , SecInfo(..)
   ) where
+
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (break, concatMap, drop, elem, filter, foldr, lookup, map,
+                  zipWith, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=), (>)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (Num((+)), error)
 
 import Text.Pandoc.Definition
 import Text.Pandoc.Shared (makeSections, stringifyInlines,

@@ -16,6 +16,8 @@ module Bench.Common
   , randomIndicesAndBools
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Bit
 import Data.Bits
 import qualified Data.IntSet as IS

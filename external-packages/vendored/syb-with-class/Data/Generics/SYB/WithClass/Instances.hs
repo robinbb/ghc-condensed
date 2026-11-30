@@ -5,15 +5,17 @@
 --
 ------------------------------------------------------------------------------
 
-{-# LANGUAGE TemplateHaskell, FlexibleContexts, FlexibleInstances,
-             UndecidableInstances, CPP, MultiParamTypeClasses #-}
+{-# LANGUAGE TemplateHaskell,
+             UndecidableInstances, CPP #-}
 #if MIN_VERSION_base(4,7,0)
-{-# LANGUAGE StandaloneDeriving, DeriveDataTypeable #-}
+{-# LANGUAGE StandaloneDeriving #-}
 #endif
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 -- This is a module full of orphans, so don't warn about them
 
 module Data.Generics.SYB.WithClass.Instances () where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Generics.SYB.WithClass.Basics
 import Data.Generics.SYB.WithClass.Derive

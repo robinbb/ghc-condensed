@@ -3,6 +3,20 @@
 
 module Yesod.Core.Internal.LiteApp where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (null)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Read (Read)
+import Text.Show (Show)
+
 import Yesod.Routes.Class
 import Yesod.Core.Class.Yesod
 import Yesod.Core.Class.Dispatch

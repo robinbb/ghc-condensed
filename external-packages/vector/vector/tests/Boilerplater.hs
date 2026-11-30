@@ -1,5 +1,7 @@
 module Boilerplater where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.List (stripPrefix)
 import Test.Tasty.QuickCheck
 

@@ -6,6 +6,22 @@ The code generator.
 
 > module Happy.Backend.LALR.ProduceCode (produceParser) where
 
+> import Control.Monad ((>>=), (>>))
+> import Prelude (fromInteger, negate)
+> import Data.List (concatMap, drop, elem, filter, foldl1, foldr, foldr1,
+>                   head, last, length, lookup, map, notElem, null, replicate,
+>                   reverse, take, unlines, unwords, zip, zipWith, (++))
+> import Data.Maybe (Maybe(Just, Nothing))
+> import Data.Tuple (fst)
+> import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+> import Data.Char (Char)
+> import Data.Function (flip, id, ($), (.))
+> import Control.Monad (Monad(return))
+> import Data.Eq (Eq((/=), (==)))
+> import Data.Ord (Ord(compare, max, (<), (<=), (>), (>=)), Ordering(GT, LT))
+> import Data.String (String)
+> import Text.Show (Show(show), ShowS, showChar, showString, shows)
+> import Prelude (Num((*), (+), (-)), error, fromIntegral)
 > import Happy.Paths  ( version )
 > import Data.Version              ( showVersion )
 > import Happy.Grammar
@@ -1136,13 +1152,13 @@ slot is free or not.
 >     -- offset 0 isn't allowed
 >   if off == 0 then try_next else do
 >
->     -- don't use an offset we've used before
->   b <- readArray off_arr off
->   if b /= 0 then try_next else do
+>       -- don't use an offset we've used before
+>     b <- readArray off_arr off
+>     if b /= 0 then try_next else do
 >
->     -- check whether the actions for this state fit in the table
->   ok <- fits off state table
->   if not ok then try_next else return off
+>         -- check whether the actions for this state fit in the table
+>       ok <- fits off state table
+>       if not ok then try_next else return off
 >  where
 >       try_next = findFreeOffset (off+1) table off_arr state
 

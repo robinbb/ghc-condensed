@@ -1,11 +1,8 @@
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE FlexibleContexts  #-}
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE DefaultSignatures
            , TypeOperators
            , BangPatterns
-           , KindSignatures
-           , ScopedTypeVariables #-}
+ #-}
 
 #ifndef MIN_VERSION_base
 #define MIN_VERSION_base(x,y,z) 1
@@ -44,6 +41,26 @@ module Data.Serialize (
     , GSerializeGet(..)
     ) where
 
+import Prelude (fromInteger, negate)
+
+import Data.List (foldr, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Char (Char)
+import Data.Function (flip, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure, (*>), (<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>), (>=)), Ordering(EQ, GT, LT))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Double, Float, Integer, Integral(div),
+                Num(abs, signum, (*), (+), (-)), error, fromIntegral, seq,
+                until, ($!), (^))
+
+import Data.Kind (Type)
 import Data.Serialize.Put
 import Data.Serialize.Get
 import Data.Serialize.IEEE754
@@ -699,7 +716,7 @@ instance GSerializeGet a => GetSum (C1 c a) where
 class SumSize f where
     sumSize :: Tagged f Word64
 
-newtype Tagged (s :: * -> *) b = Tagged {unTagged :: b}
+newtype Tagged (s :: Type -> Type) b = Tagged {unTagged :: b}
 
 instance (SumSize a, SumSize b) => SumSize (a :+: b) where
     sumSize = Tagged $ unTagged (sumSize :: Tagged a Word64) +

@@ -1,6 +1,12 @@
 
 module Test.Rebuild(main) where
 
+import Data.Either (Either(Right))
+import Data.Function (($), (.))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.String (String)
+import Text.Show (Show(show))
+
 import Development.Shake
 import Test.Type
 import Text.Read

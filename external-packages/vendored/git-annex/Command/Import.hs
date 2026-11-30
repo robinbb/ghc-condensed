@@ -5,9 +5,22 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE ApplicativeDo, OverloadedStrings #-}
+{-# LANGUAGE OverloadedStrings #-}
 
 module Command.Import where
+
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath)
 
 import Command
 import qualified Git
@@ -74,19 +87,20 @@ data ImportOptions
 		}
 
 optParser :: CmdParamsDesc -> Parser ImportOptions
-optParser desc = do
-	ps <- cmdParams desc
-	mfromremote <- optional $ mkParseRemoteOption <$> parseFromOption
-	content <- invertableSwitch "content" True
+optParser desc = mk
+	<$> cmdParams desc
+	<*> optional (mkParseRemoteOption <$> parseFromOption)
+	<*> invertableSwitch "content" True
 		( help "do not get contents of imported files"
 		)
-	dupmode <- fromMaybe Default <$> optional duplicateModeParser
-	ic <- Command.Add.checkGitIgnoreSwitch
-	message <- many (strOption
+	<*> (fromMaybe Default <$> optional duplicateModeParser)
+	<*> Command.Add.checkGitIgnoreSwitch
+	<*> many (strOption
 		( long "message" <> short 'm' <> metavar "MSG"
 		<> help "commit message"
 		))
-	pure $ case mfromremote of
+	where
+	mk ps mfromremote content dupmode ic message = case mfromremote of
 		Nothing -> LocalImportOptions ps dupmode ic
 		Just r -> case ps of
 			[bs] -> 

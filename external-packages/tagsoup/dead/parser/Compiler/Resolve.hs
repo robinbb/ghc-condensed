@@ -1,6 +1,8 @@
 
 module Compiler.Resolve(resolve) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Compiler.Lp
 import Compiler.Util
 

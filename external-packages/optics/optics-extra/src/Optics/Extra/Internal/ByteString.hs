@@ -10,6 +10,10 @@ module Optics.Extra.Internal.ByteString
   , traversedLazy8
   ) where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Bits
 import Data.Char
 import Data.Int

@@ -30,6 +30,10 @@ module Data.Colour.SRGB.Linear
  )
 where
 
+import Prelude (fromRational)
+
+import Prelude (Fractional)
+
 import qualified Data.Colour.Internal as Internal(Colour(RGB))
 import Data.Colour.Internal (Colour)
 import Data.Colour.Chan

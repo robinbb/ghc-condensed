@@ -6,10 +6,6 @@
 {-# LANGUAGE PatternGuards #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE EmptyDataDecls #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE TypeSynonymInstances #-}
 {-# LANGUAGE UndecidableInstances #-}
 
 #if __GLASGOW_HASKELL__ >= 806
@@ -72,6 +68,24 @@ module Data.Functor.Classes.Generic.Internal
   , IsNullaryDataType(..)
   , IsNullaryCon(..)
   ) where
+
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.List (elem, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (not, otherwise, (&&), (||))
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return), mapM_)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, (>)))
+import Data.String (String)
+import Data.Monoid (Monoid(mappend))
+import Text.Read (ReadS)
+import Text.Show (Show(showList, showsPrec), ShowS, showChar, showParen,
+                  showString, shows)
+import Prelude (Num((+)), error, undefined)
 
 import Data.Char (isSymbol, ord)
 import Data.Functor.Classes

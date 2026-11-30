@@ -19,6 +19,14 @@ module Annex.MetaData.StandardFields (
 	itemIdField
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Eq (Eq((/=), (==)))
+import Data.Semigroup (Semigroup((<>)))
+
 import Types.MetaData
 
 import qualified Data.Text as T

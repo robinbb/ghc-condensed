@@ -17,6 +17,12 @@ module Control.Concurrent.Stream
   , forConcurrentlyBounded
   ) where
 
+import Data.List (foldr1, length, map, replicate, reverse)
+import Data.Function (const, flip, ($), (.))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (fromIntegral)
+
 import Control.Concurrent.Async
 import Control.Concurrent.STM
 import Control.Exception

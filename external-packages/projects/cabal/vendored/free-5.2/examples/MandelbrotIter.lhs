@@ -5,6 +5,7 @@ For example: @ghc -o 'mandelbrot_iter' -O2 MandelbrotIter.lhs ; ./mandelbrot_ite
 > {-# LANGUAGE PackageImports #-}
 > module Main where
 
+> import Prelude  -- prelude-imports: no dump; list the names by hand
 > import Control.Arrow hiding (loop)
 > import Control.Monad.IO.Class (MonadIO(..))
 > import Control.Monad.Trans.Iter

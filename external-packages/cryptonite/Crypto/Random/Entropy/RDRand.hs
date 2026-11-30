@@ -10,6 +10,16 @@ module Crypto.Random.Entropy.RDRand
     ( RDRand
     ) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (fromIntegral)
+
 import Foreign.Ptr
 import Foreign.C.Types
 import Data.Word (Word8)

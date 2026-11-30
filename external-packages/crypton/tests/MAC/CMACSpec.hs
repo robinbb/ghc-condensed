@@ -1,5 +1,18 @@
 module MAC.CMACSpec (spec) where
 
+import Prelude (fromInteger)
+
+import Data.List (foldl, map, replicate, zipWith, (++))
+import Data.Either (either)
+import Data.Bool (otherwise)
+import Data.Function (flip, id, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Num((*), (+), (-)), error, fromIntegral)
+
 import Crypto.Cipher.AES (AES128, AES192, AES256)
 import Crypto.Cipher.TripleDES (DES_EDE2, DES_EDE3)
 import Crypto.Cipher.Types (

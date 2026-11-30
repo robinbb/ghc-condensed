@@ -33,6 +33,26 @@ module Hledger.Data.RawOptions (
 )
 where
 
+import Control.Monad (fail, (>>))
+import Prelude (fromRational, negate)
+
+import Data.List (elem, filter, length, lookup, map, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad((>>=)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<=), (>=)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import Prelude (Integral(toInteger), Num(fromInteger), odd)
+
 import Data.Maybe (fromMaybe, isJust, mapMaybe)
 import Data.Default (Default(..))
 import Safe (headMay, lastMay, readDef)

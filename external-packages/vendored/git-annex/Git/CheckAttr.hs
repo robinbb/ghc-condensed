@@ -7,6 +7,16 @@
 
 module Git.CheckAttr where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (snd)
+import Data.Bool (Bool(True), otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Prelude (Num((*), (+)))
+
 import Common
 import Git
 import Git.Command

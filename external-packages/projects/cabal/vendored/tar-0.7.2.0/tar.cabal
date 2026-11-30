@@ -85,7 +85,7 @@ library tar-internal
     CPP
     GeneralizedNewtypeDeriving
     PatternGuards
-    ScopedTypeVariables
+
 
   ghc-options: -Wall -fno-warn-unused-imports
 
@@ -125,8 +125,7 @@ test-suite properties
 
   other-extensions:
     CPP
-    BangPatterns,
-    ScopedTypeVariables
+    BangPatterns 
 
   ghc-options: -fno-ignore-asserts
 

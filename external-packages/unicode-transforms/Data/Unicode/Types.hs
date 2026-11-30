@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP                #-}
 #if __GLASGOW_HASKELL__ < 7100
-{-# LANGUAGE DeriveDataTypeable #-}
 #endif
 -- |
 -- Module      : Data.Unicode.Types
@@ -18,6 +17,10 @@ module Data.Unicode.Types
     (
       NormalizationMode(..)
     ) where
+
+import Data.Eq (Eq)
+import Data.Enum (Enum)
+import Text.Show (Show)
 
 import           Data.Typeable (Typeable)
 

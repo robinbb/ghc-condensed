@@ -7,6 +7,8 @@ module Network.TLS.Handshake (
     handshakeServer,
 ) where
 
+import Data.Function (($))
+
 import Network.TLS.Context.Internal
 import Network.TLS.Handshake.Client
 import Network.TLS.Handshake.Common

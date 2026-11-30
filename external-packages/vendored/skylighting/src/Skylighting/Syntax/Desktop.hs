@@ -4,6 +4,8 @@
 -- Instead, modify xml/desktop.xml and 'make bootstrap'.
 module Skylighting.Syntax.Desktop (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 module Text.Read.Compat (
    -- * The 'Read' class
    Read(..),
@@ -21,6 +20,7 @@ module Text.Read.Compat (
    readMaybe
 
  ) where
+
 
 import Text.Read
 import Text.ParserCombinators.ReadPrec

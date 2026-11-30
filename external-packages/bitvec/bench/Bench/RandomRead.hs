@@ -2,6 +2,8 @@ module Bench.RandomRead
   ( benchRandomRead
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad.ST
 import Data.Bit
 import qualified Data.Bit.ThreadSafe as TS

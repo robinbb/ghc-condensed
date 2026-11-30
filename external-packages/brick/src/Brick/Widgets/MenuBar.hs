@@ -1,4 +1,3 @@
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# OPTIONS_GHC -fno-warn-unused-top-binds #-}
 -- | This module provides a menu bar for grouping menus together.
@@ -71,6 +70,20 @@ module Brick.Widgets.MenuBar
   , setMenuBarOrientation
   )
 where
+
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.List (filter, zip)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), not)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Prelude (Num((+), (-)), error)
 
 import Control.Monad (when)
 import Data.Maybe (isJust, listToMaybe, fromMaybe)

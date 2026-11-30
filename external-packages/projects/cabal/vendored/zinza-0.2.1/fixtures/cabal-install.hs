@@ -1,5 +1,8 @@
 {-# OPTIONS_GHC -fno-warn-unused-imports #-}
 module DemoCabalInstall (render) where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 import Prelude (String, fst, snd, ($), return)
 import Control.Monad (forM_)
 import CabalInstall

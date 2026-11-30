@@ -18,6 +18,11 @@ module Crypto.PubKey.ECC.DH
     , getShared
     ) where
 
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import Prelude (Integral(div), Num((+)))
+
 import Crypto.Number.Generate (generateMax)
 import Crypto.Number.Serialize (i2ospOf_)
 import Crypto.PubKey.ECC.Prim (pointMul)

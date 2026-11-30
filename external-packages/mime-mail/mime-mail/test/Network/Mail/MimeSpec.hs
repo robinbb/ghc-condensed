@@ -1,6 +1,9 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Network.Mail.MimeSpec where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Test.Hspec
 import Test.Hspec.QuickCheck
 import Network.Mail.Mime

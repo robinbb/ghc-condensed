@@ -1,9 +1,9 @@
-{-# LANGUAGE ScopedTypeVariables, RankNTypes,
-             DeriveDataTypeable #-}
 
 -- | Tests of the functions in "Test.ChasingBottoms.Approx".
 
 module Test.ChasingBottoms.Approx.Tests (tests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 -- Improve the testing here. (Use QuickCheck when there is some proper
 -- infrastructure for testing bottoms and infinite stuff. Hmm... This

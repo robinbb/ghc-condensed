@@ -5,6 +5,18 @@ module Hakyll.Core.Util.Parser
     ) where
 
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (elem)
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq((/=)))
+import Data.String (String)
+
 --------------------------------------------------------------------------------
 import           Control.Applicative ((<|>))
 import           Control.Monad       (guard, mzero, void)

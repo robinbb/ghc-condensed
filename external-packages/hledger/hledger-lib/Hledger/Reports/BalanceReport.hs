@@ -4,9 +4,7 @@ Balance report, used by the balance command.
 
 -}
 
-{-# LANGUAGE FlexibleInstances   #-}
 {-# LANGUAGE OverloadedStrings   #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Hledger.Reports.BalanceReport (
   BalanceReport,
@@ -18,6 +16,18 @@ module Hledger.Reports.BalanceReport (
   tests_BalanceReport
 )
 where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map)
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either(Right))
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+import Data.Int (Int)
 
 import Data.Time.Calendar
 

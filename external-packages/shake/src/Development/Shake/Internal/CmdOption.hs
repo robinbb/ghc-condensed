@@ -1,5 +1,12 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 module Development.Shake.Internal.CmdOption(CmdOption(..)) where
+
+import Data.Bool (Bool)
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (FilePath)
+import Prelude (Double)
 
 import Data.Data
 import qualified Data.ByteString.Lazy.Char8 as LBS

@@ -11,6 +11,17 @@ module Text.HTML.TagSoup.Tree
     flattenTree, renderTree, renderTreeOptions, RenderOptions(..), transformTree, universeTree
     ) where
 
+import Prelude (fromInteger)
+
+import Data.List (concatMap, drop, map, take, (++))
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Text.Show (Show)
+import Prelude (error)
+
 import Text.HTML.TagSoup (parseTags, parseTagsOptions, renderTags, renderTagsOptions, ParseOptions(..), RenderOptions(..))
 import Text.HTML.TagSoup.Type
 import Control.Arrow

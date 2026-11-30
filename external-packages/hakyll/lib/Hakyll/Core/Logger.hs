@@ -1,6 +1,5 @@
 --------------------------------------------------------------------------------
 -- | Produce pretty, thread-safe logs
-{-# LANGUAGE Rank2Types #-}
 module Hakyll.Core.Logger
     ( Verbosity (..)
     , Logger

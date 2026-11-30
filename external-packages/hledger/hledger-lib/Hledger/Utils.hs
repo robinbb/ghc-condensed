@@ -74,6 +74,24 @@ module Hledger.Utils (
 )
 where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational)
+
+import Data.List (all, break, concat, dropWhile, foldl', foldr, iterate,
+                  length, map, null, unlines, (++), (!!))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False), otherwise)
+import Data.Function (const, flip, id, ($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, min, (<), (>=)))
+import Data.Bounded (Bounded(minBound))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Fractional((/)), Integer, Integral(div, quot),
+                Num(negate, (+)))
+
 import Data.Char (toLower)
 import Data.List (intersperse)
 import Data.List.Extra (chunksOf, foldl1', uncons, unsnoc)

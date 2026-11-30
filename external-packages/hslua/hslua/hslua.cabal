@@ -101,8 +101,7 @@ test-suite test-hslua
                      , tasty                    >= 0.11
                      , tasty-hunit              >= 0.9
                      , text                     >= 1.2    && < 2.2
-  other-extensions:    LambdaCase
-                     , OverloadedStrings
+  other-extensions: OverloadedStrings
                      , TypeApplications
 
 executable hslua

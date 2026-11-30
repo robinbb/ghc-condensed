@@ -1,4 +1,6 @@
 {-# LANGUAGE OverloadedStrings #-}
+import Data.String (fromString)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.ByteString (ByteString)
 import Data.Streaming.Text
 import System.Environment (getArgs)

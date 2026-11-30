@@ -116,6 +116,9 @@ module Development.Shake(
     putLoud, putNormal, putQuiet
     ) where
 
+import Data.String (String)
+import Prelude (Double, type (~))
+
 -- I would love to use module export in the above export list, but alas Haddock
 -- then shows all the things that are hidden in the docs, which is terrible.
 import Control.Monad.IO.Class

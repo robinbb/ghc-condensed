@@ -1,6 +1,8 @@
 -- cf. Test.NumericPrelude.Utility
 module Test.Utility where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Test.QuickCheck as QC
 
 import Data.List.HT (mapAdjacent, )

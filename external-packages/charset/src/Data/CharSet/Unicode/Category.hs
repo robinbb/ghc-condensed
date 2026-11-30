@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  Data.CharSet.Unicode.Category
@@ -43,6 +42,14 @@ module Data.CharSet.Unicode.Category
     -- ** Other
     , control, format, privateUse, surrogate, notAssigned, other
     ) where
+
+import Data.Maybe (Maybe)
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show)
+import qualified Prelude (map)
 
 import Data.Char
 import Data.CharSet

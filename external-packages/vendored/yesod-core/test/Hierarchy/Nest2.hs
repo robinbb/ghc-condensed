@@ -8,6 +8,10 @@
 -- empty path does not yield @NestInnerIndexR@ — pinning cross-module nested parse.
 module Hierarchy.Nest2 where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Yesod.Routes.Class
 import Yesod.Routes.TH
 import Hierarchy.ResourceTree

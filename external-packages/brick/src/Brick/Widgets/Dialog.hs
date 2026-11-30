@@ -39,6 +39,20 @@ module Brick.Widgets.Dialog
   )
 where
 
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Function (id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+
 import Lens.Micro
 import Lens.Micro.Mtl ((%=))
 #if !(MIN_VERSION_base(4,11,0))

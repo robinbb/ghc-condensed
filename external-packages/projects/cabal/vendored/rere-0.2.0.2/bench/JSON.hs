@@ -1,8 +1,9 @@
 {-# LANGUAGE CPP                 #-}
 {-# LANGUAGE GADTs               #-}
 {-# LANGUAGE OverloadedStrings   #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 module Main (main, jsonRE, jsonRE', jsonNames, jsonCFG, jsonDerp, derp) where
+
+import Data.String (fromString)
 
 import Prelude hiding (exponent)
 

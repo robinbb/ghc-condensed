@@ -2,6 +2,7 @@
 module Test.Async.State
   ( stateTestGroup
   ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Monad (void, when)
 import Control.Monad.State (runStateT, get, modify, liftIO)
 import Data.Maybe (isJust, isNothing)

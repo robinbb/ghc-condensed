@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleInstances #-}
 module Data.Text.Zipper.Generic
     ( GenericTextZipper(..)
     , Data.Text.Zipper.Generic.textZipper

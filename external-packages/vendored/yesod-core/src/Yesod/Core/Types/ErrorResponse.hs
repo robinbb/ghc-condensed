@@ -2,6 +2,13 @@
 
 module Yesod.Core.Types.ErrorResponse where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Eq (Eq)
+import Text.Show (Show)
+
 import GHC.Generics (Generic)
 import Data.Text
 import Control.DeepSeq (NFData)

@@ -1,6 +1,8 @@
 module Aws.S3.Commands.HeadObject
 where
 
+import Data.String (fromString)
+
 import           Aws.Core
 import           Aws.S3.Core
 import           Control.Applicative

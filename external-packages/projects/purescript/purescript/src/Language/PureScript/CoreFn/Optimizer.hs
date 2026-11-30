@@ -1,5 +1,6 @@
 module Language.PureScript.CoreFn.Optimizer (optimizeCoreFn) where
 
+
 import Protolude hiding (Type, moduleName)
 
 import Control.Monad.Supply (Supply)

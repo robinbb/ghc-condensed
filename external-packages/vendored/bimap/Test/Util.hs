@@ -3,6 +3,8 @@ module Test.Util (
     extractTests,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Arrow
 import Data.List
 import Language.Haskell.TH

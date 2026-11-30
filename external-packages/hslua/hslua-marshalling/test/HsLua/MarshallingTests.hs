@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase        #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-|
 Module      : HsLua.MarshallingTests
@@ -11,6 +10,9 @@ Portability : OverloadedStrings, TypeApplications
 Test marshalling of basic values.
 -}
 module HsLua.MarshallingTests (tests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 
 import Control.Monad ((<$!>))
 import HsLua.Core

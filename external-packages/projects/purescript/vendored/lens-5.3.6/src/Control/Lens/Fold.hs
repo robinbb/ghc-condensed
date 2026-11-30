@@ -1,8 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE Rank2Types #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE ConstraintKinds #-}
 {-# LANGUAGE Trustworthy #-}
 
@@ -143,8 +139,6 @@ module Control.Lens.Fold
   , foldMapBy
   , foldMapByOf
   ) where
-
-import Prelude ()
 
 import Control.Applicative.Backwards
 import Control.Comonad

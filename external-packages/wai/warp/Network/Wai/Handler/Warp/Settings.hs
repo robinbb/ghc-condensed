@@ -3,11 +3,22 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE PatternGuards #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE ViewPatterns #-}
 
 module Network.Wai.Handler.Warp.Settings where
+
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Bool (Bool(False, True), otherwise, (||))
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integer, Num((*)))
 
 import Control.Concurrent.STM (STM)
 import Control.Exception (SomeException (..), fromException, throw)

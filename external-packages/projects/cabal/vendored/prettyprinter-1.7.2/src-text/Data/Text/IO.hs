@@ -7,6 +7,8 @@
 
 module Data.Text.IO where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified System.IO
 
 hPutStr = System.IO.hPutStr

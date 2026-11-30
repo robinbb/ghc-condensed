@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE RecordWildCards, CPP #-}
 -- | This module provides an abstract interface for performing terminal
 -- output and functions for accessing the current terminal or a specific
@@ -17,6 +16,26 @@ module Graphics.Vty.Output
   , showCursor
   )
 where
+
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
+import Data.List (replicate)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord(compare, max, min, (<), (<=), (>=)),
+                 Ordering(EQ, GT, LT))
+import Data.Enum (Enum(fromEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Read (Read)
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Num((+), (-)), error)
 
 import Blaze.ByteString.Builder (Write, writeToByteString)
 import Blaze.ByteString.Builder.ByteString (writeByteString)

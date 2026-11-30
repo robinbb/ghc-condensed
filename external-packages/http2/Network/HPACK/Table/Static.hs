@@ -6,6 +6,10 @@ module Network.HPACK.Table.Static (
     staticTableList,
 ) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Array (Array, listArray)
 import Data.Array.Base (unsafeAt)
 import Network.HPACK.Table.Entry

@@ -19,6 +19,22 @@ module Text.Pandoc.Translations (
                          , translateTerm
                          )
 where
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (map, null)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+import System.IO (FilePath)
 import Text.Pandoc.Translations.Types
 import Text.Pandoc.Class (PandocMonad(..), toTextM, report)
 import Text.Pandoc.Class.CommonState (CommonState(..))

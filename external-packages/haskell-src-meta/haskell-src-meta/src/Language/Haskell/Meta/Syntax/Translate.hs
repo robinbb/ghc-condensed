@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP                  #-}
-{-# LANGUAGE FlexibleInstances    #-}
 {-# LANGUAGE TemplateHaskell      #-}
-{-# LANGUAGE TypeSynonymInstances #-}
 
 {- |
   Module      :  Language.Haskell.Meta.Syntax.Translate
@@ -16,6 +14,21 @@ module Language.Haskell.Meta.Syntax.Translate (
     module Language.Haskell.Meta.Syntax.Translate
   , TyVarBndr_
 ) where
+
+import Prelude (fromInteger)
+
+import Data.List (concat, concatMap, foldl, foldr, length, map, repeat,
+                  replicate, unzip, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (otherwise)
+import Data.Char (Char)
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Double, Float, Integer, Integral(toInteger),
+                Num(negate, (-)), Real(toRational), error, fromIntegral)
 
 import qualified Data.Char                      as Char
 import qualified Data.List                      as List
@@ -272,7 +285,7 @@ instance ToExp (Exts.Exp l) where
   toExp (Exts.If _ a b c)              = TH.CondE (toExp a) (toExp b) (toExp c)
   toExp (Exts.MultiIf _ ifs)           = TH.MultiIfE (map toGuard ifs)
   toExp (Exts.Case _ e alts)           = TH.CaseE (toExp e) (map toMatch alts)
-#if MIN_VERSION_template_haskell(2,17,0)
+#if MIN_VERSION_template_haskell(2,17,0) && !MIN_VERSION_template_haskell(2,25,0)
   toExp (Exts.Do _ ss)                 = TH.DoE Nothing (map toStmt ss)
 #else
   toExp (Exts.Do _ ss)                 = TH.DoE (map toStmt ss)

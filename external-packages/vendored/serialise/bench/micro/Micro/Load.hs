@@ -1,6 +1,8 @@
 {-# LANGUAGE BangPatterns #-}
 module Micro.Load (mkBigTree, mkBigTrees) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Micro.Types
 import Micro.ReadShow ()
 

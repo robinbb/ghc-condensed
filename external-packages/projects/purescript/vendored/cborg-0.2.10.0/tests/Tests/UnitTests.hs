@@ -3,6 +3,8 @@
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 module Tests.UnitTests (testTree) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.ByteString.Lazy as LBS
 
 import           Test.Tasty (TestTree, testGroup)

@@ -13,6 +13,10 @@ module Algebra.Graph.Test.Relation.Symmetric (
     testSymmetricRelation
     ) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Algebra.Graph.Relation.Symmetric
 import Algebra.Graph.Test
 import Algebra.Graph.Test.API (toIntAPI, symmetricRelationAPI)

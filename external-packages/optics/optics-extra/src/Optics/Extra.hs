@@ -3,6 +3,10 @@ module Optics.Extra
   , module O
   ) where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Optics.Core
 
 import Optics.At      as O

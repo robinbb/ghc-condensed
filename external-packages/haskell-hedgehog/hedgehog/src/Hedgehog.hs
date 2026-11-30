@@ -167,6 +167,8 @@ module Hedgehog (
   , HTraversable(..)
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Data.Functor.Classes (Eq1, eq1, Ord1, compare1, Show1, showsPrec1)
 
 import           Hedgehog.Internal.Barbie (FunctorB(..), TraversableB(..), Rec(..))

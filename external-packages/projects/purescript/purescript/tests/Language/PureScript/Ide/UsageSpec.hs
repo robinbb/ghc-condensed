@@ -1,5 +1,12 @@
 module Language.PureScript.Ide.UsageSpec where
 
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import GHC.Records (getField)
+import Prelude (fromInteger, fromRational, negate)
+
 import Protolude
 
 import Data.Text qualified as Text

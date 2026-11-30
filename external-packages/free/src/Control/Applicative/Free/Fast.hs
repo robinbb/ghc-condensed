@@ -1,5 +1,4 @@
 {-# LANGUAGE GADTs              #-}
-{-# LANGUAGE RankNTypes         #-}
 {-# LANGUAGE Safe #-}
 
 --------------------------------------------------------------------------------
@@ -23,6 +22,9 @@ module Control.Applicative.Free.Fast
   , runAp_
   , hoistAp
   ) where
+
+import Data.Function (const, id, (.))
+import Data.Monoid (Monoid)
 
 import           Control.Applicative
 import           Data.Functor.Apply

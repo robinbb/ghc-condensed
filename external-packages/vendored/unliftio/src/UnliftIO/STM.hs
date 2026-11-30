@@ -87,6 +87,10 @@ module UnliftIO.STM
   , STM.isFullTBQueue
   ) where
 
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Data.Int (Int)
+
 import Control.Concurrent.STM (STM, TVar, TMVar, TChan, TQueue, TBQueue)
 import qualified Control.Concurrent.STM as STM
 import Control.Monad.IO.Unlift

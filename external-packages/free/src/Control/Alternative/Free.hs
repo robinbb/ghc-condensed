@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE Rank2Types #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE Safe #-}
 
 -----------------------------------------------------------------------------
@@ -24,6 +22,12 @@ module Control.Alternative.Free
   , liftAlt
   , hoistAlt
   ) where
+
+import Data.List (foldr, map, (++))
+import Data.Function (flip, id, ($), (.))
+import Control.Monad (Monad((>>=)))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mconcat, mempty))
 
 import Control.Applicative
 import Data.Functor.Apply

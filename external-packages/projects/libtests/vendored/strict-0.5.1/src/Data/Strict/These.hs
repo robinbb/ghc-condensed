@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric      #-}
 {-# LANGUAGE OverloadedStrings  #-}
 {-# LANGUAGE Safe               #-}
@@ -25,6 +24,9 @@ module Data.Strict.These (
     , distrPairThese
     , undistrPairThese
     ) where
+
+import Data.String (fromString)
+import Prelude (fromInteger)
 
 import Control.Applicative  (Applicative (..), (<$>))
 import Control.DeepSeq      (NFData (..))

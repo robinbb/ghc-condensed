@@ -1,7 +1,5 @@
 {-# OPTIONS_GHC -O0 #-}
 {-# LANGUAGE DeriveAnyClass       #-}
-{-# LANGUAGE FlexibleContexts     #-}
-{-# LANGUAGE FlexibleInstances    #-}
 {-# LANGUAGE TypeFamilies         #-}
 {-# LANGUAGE UndecidableInstances #-}
 module TestBarbiesW
@@ -22,6 +20,8 @@ module TestBarbiesW
   )
 
 where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Functor.Barbie
 import Barbies.Bare

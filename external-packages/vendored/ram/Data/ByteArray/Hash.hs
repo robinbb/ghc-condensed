@@ -25,6 +25,8 @@ module Data.ByteArray.Hash
     , fnv1a_64Hash
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Data.Memory.Internal.Compat
 import           Data.Memory.Hash.SipHash
 import           Data.Memory.Hash.FNV

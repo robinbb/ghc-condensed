@@ -1,4 +1,3 @@
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE Trustworthy #-}
@@ -77,6 +76,10 @@ module Data.Conduit.List
       -- * Misc
     , sequence
     ) where
+
+import Data.Eq ((==))
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 
 import qualified Prelude
 import Prelude

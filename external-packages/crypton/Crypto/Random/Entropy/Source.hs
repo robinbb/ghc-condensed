@@ -6,6 +6,13 @@
 -- Portability : Good
 module Crypto.Random.Entropy.Source where
 
+import Data.Maybe (Maybe)
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO)
+
 import Control.Exception (Exception)
 import Data.Word (Word8)
 import Foreign.Ptr

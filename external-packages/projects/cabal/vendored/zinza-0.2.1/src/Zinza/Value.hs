@@ -1,5 +1,11 @@
 module Zinza.Value where
 
+import Data.Maybe (Maybe(Nothing))
+import Data.Either (Either)
+import Data.Bool (Bool)
+import Data.Functor (Functor(fmap))
+import Data.String (String)
+
 import qualified Data.Map.Strict as Map
 
 import Zinza.Errors

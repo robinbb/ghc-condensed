@@ -7,6 +7,10 @@
 --
 module Crypto.Random.Entropy.Source where
 
+import Data.Maybe (Maybe)
+import Data.Int (Int)
+import System.IO (IO)
+
 import Foreign.Ptr
 import Data.Word (Word8)
 

@@ -1,13 +1,23 @@
 -- | Higher-quality random generator for PSQ structures which generates a PSQ
 -- from a series of actions
 {-# LANGUAGE TypeFamilies        #-}
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE FlexibleContexts    #-}
-{-# LANGUAGE FlexibleInstances   #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 module Data.PSQ.Class.Gen
     ( arbitraryPSQ
     ) where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Text.Show (Show)
 
 import           Control.Applicative (pure, (<$>), (<*>))
 import           Test.QuickCheck     (Gen, Arbitrary (..), frequency, choose,

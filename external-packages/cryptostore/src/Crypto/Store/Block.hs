@@ -11,12 +11,13 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE UnboxedTuples #-}
 module Crypto.Store.Block
     ( Block, Offset(..), CountOf(..), PrimType(..)
     , createWithPtr, Crypto.Store.Block.map, unsafeCast, unsafeIndex
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Memory.Endian
 

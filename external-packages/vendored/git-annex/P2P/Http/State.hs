@@ -9,11 +9,26 @@
 
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE TupleSections #-}
 
 module P2P.Http.State where
+
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (const, id, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>), (>=)))
+import Data.Enum (Enum(pred, succ))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup)
+import Text.Show (Show(show))
+import Prelude (Integer, Num((-)), fromIntegral)
 
 import Annex.Common
 import qualified Annex

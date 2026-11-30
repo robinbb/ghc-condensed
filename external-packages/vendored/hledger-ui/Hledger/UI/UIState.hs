@@ -42,6 +42,25 @@ module Hledger.UI.UIState
 )
 where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (length, map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either)
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function (const, ($), (.))
+import Data.Foldable (Foldable(foldMap))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, (<), (>=)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Prelude (Num((+), (-)))
+
 import Brick.Widgets.Edit
 import Data.Bifunctor (first)
 import Data.Foldable (asum)

@@ -1,4 +1,3 @@
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE TemplateHaskell #-}
 
 -- |
@@ -28,6 +27,12 @@ module Text.URI.QQ
     fragment,
   )
 where
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(True))
+import Control.Monad (MonadFail(fail))
+import Data.Eq (Eq((==)))
+import Prelude (error)
 
 import Control.Exception (Exception (..), SomeException)
 import Data.Text (Text)

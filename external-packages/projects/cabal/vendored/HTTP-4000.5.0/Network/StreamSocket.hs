@@ -25,6 +25,23 @@ module Network.StreamSocket
    , myrecv
    ) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List (drop, head, length, null, reverse, (++))
+import Data.Either (Either(Left, Right))
+import Data.Bool ((||))
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Num((-)), ioError)
+
 import Network.Stream
    ( Stream(..), ConnError(ErrorReset, ErrorMisc), Result
    )

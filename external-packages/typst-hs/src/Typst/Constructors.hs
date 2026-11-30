@@ -1,14 +1,29 @@
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedLists #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TupleSections #-}
 
 module Typst.Constructors
   ( getConstructor
   )
 where
+
+import Data.String (fromString)
+import GHC.IsList (fromList, fromListN, toList)
+import Prelude (fromInteger)
+
+import Data.List (drop, repeat, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(False), otherwise, (&&))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad((>>=)), MonadFail(fail), mapM)
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=), (>=)))
+import Data.Int (Int)
+import Prelude (Integer, Integral(quotRem), Num(negate, (*), (+), (-)),
+                fromIntegral)
 
 import qualified Data.Vector as V
 import qualified Data.Map.Ordered as OM

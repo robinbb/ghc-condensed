@@ -1,5 +1,7 @@
 module MyFormatter (use, register, formatter, module Api) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.List
 import Test.Hspec.Api.Format.V1 as Api
 

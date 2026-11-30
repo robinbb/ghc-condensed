@@ -9,6 +9,10 @@ module Data.Tree.Optics
   , branches
   ) where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Tree (Tree (..))
 
 import Optics.Lens

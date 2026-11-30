@@ -1,7 +1,6 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE PatternGuards #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE RecordWildCards #-}
 
 -- | HTTP over TLS support for Warp via the TLS package.
@@ -57,6 +56,24 @@ module Network.Wai.Handler.WarpTLS (
     -- * Low-level
     attachConn
 ) where
+
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (elem)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (const, id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>)), mapM, mapM_, (=<<))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, min, (<=)))
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (FilePath, IO)
+import Prelude (Num((*)), error)
 
 import Control.Applicative ((<|>))
 import Control.Concurrent.STM

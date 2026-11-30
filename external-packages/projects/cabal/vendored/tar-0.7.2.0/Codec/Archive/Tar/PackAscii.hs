@@ -15,6 +15,12 @@ module Codec.Archive.Tar.PackAscii
   , osPathToFilePath
   ) where
 
+import Data.List (all, (++))
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import System.IO (FilePath)
+import Prelude (error)
+
 import Data.ByteString (ByteString)
 import qualified Data.ByteString.Char8 as BS.Char8
 import qualified Data.ByteString.Short as Sh

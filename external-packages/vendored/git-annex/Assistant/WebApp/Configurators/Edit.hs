@@ -6,9 +6,20 @@
  -}
 
 {-# LANGUAGE QuasiQuotes, TemplateHaskell, OverloadedStrings #-}
-{-# LANGUAGE FlexibleContexts #-}
 
 module Assistant.WebApp.Configurators.Edit where
+
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (either)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (const, id, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.String (String)
+import Text.Show (Show)
 
 import Assistant.WebApp.Common
 import Assistant.WebApp.Gpg

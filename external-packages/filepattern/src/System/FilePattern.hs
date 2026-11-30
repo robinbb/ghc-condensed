@@ -1,4 +1,4 @@
-{-# LANGUAGE ConstraintKinds, RecordWildCards, ScopedTypeVariables #-}
+{-# LANGUAGE ConstraintKinds, RecordWildCards #-}
 
 -- | A module for matching files using patterns such as @\"src\/**\/*.png\"@ for all @.png@ files
 --  recursively under the @src@ directory. See '?==' for the semantics of

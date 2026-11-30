@@ -7,6 +7,14 @@
 
 module Logs.PreferredContent.Raw where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($), (.))
+import Data.String (String)
+import Prelude (error)
+
 import Annex.Common
 import qualified Annex.Branch
 import qualified Annex

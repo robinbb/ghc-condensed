@@ -17,6 +17,15 @@ module Utility.Batch (
 	batchCommandEnv,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool)
+import Data.Function (id, ($), (.))
+import Data.String (String)
+
 import Common
 
 #if defined(linux_HOST_OS)

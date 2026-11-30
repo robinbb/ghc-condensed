@@ -1,6 +1,9 @@
 {-# LANGUAGE CPP #-}
 module Main (main) where
 
+import Data.Function (($))
+import System.IO (IO)
+
 import Test.Tasty (defaultMain, testGroup, TestTree)
 
 import qualified Prop.Quaternion

@@ -6,6 +6,23 @@ module Network.Wai.Middleware.RequestLogger.JSON (
     requestToJSON,
 ) where
 
+import Data.Eq ((==))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Data.Ord (Ord((>=)))
+import Data.String (String)
+import Data.Ratio (Rational)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Read (read)
+import Text.Show (Show(show))
+import Prelude (Double, Fractional(fromRational), Integral(toInteger),
+                Num((*)), Real(toRational))
+
 import Data.Aeson
 import qualified Data.ByteString.Builder as BB (toLazyByteString)
 import qualified Data.ByteString.Char8 as S8

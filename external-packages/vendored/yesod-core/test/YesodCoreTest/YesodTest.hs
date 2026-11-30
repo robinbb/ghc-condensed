@@ -9,6 +9,8 @@ module YesodCoreTest.YesodTest
   , module Test.Hspec
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Yesod.Core
 import Network.Wai.Test
 import Network.Wai

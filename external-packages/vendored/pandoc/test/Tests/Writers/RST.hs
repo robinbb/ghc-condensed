@@ -1,6 +1,18 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Tests.Writers.RST (tests) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (unlines, (++))
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either(Left, Right))
+import Data.Function (($), (.))
+import Data.String (String)
+import Prelude (error)
+
 import Control.Monad.Identity
 import Test.Tasty
 import Test.Tasty.HUnit

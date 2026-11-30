@@ -5,6 +5,24 @@ module Regex.KDE.Compile
   (compileRegex)
   where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (any, elem, foldr1, map, maximum, notElem, replicate, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (const, id, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=), (>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show(show))
+import Prelude (Num((+), (-)), ($!))
+
 import qualified Data.ByteString as B
 import qualified Data.Text as T
 import Data.ByteString (ByteString)

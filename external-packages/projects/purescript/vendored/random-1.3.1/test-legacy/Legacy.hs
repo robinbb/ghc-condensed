@@ -1,5 +1,7 @@
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Random1283 as Random1283
 import qualified RangeTest as RangeTest
 import qualified T7936 as T7936

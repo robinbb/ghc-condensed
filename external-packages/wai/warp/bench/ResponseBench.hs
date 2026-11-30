@@ -6,6 +6,9 @@
 -- header composition, chunking, buffer management and timeout handling.
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Control.Concurrent.STM (newTVarIO)
 import Control.Monad (replicateM_)
 import Criterion.Main

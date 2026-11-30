@@ -16,6 +16,12 @@ module Crypto.Internal.Poly1305 (
     key,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Eq (Eq((/=)))
+
 import Crypto.Error
 import Crypto.Internal.ByteArray (ByteArrayAccess, ScrubbedBytes)
 import qualified Crypto.Internal.ByteArray as B

@@ -10,6 +10,10 @@
 -- | Test runner.
 module Main (main) where
 
+import Control.Monad ((>>))
+
+import System.IO (IO)
+
 --------------------------------------------------------------------------------
 
 import qualified DListProperties

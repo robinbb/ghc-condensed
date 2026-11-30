@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, ForeignFunctionInterface, BangPatterns, ScopedTypeVariables #-}
+{-# LANGUAGE CPP, ForeignFunctionInterface, BangPatterns #-}
 {-|
  Maintainer: Thomas.DuBuisson@gmail.com
  Stability: beta
@@ -22,6 +22,11 @@ module System.Entropy
           hGetEntropy,
           closeHandle
         ) where
+
+import Data.Maybe (Maybe)
+import Data.Function (flip, (.))
+import Data.Int (Int)
+import System.IO (IO)
 
 #ifdef ghcjs_HOST_OS
 import System.EntropyGhcjs

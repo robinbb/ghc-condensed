@@ -1,8 +1,4 @@
-{-# LANGUAGE DataKinds #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE ForeignFunctionInterface #-}
-{-# LANGUAGE KindSignatures #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UndecidableInstances #-}
@@ -21,6 +17,16 @@ module Crypto.Hash.SHAKE (
     SHAKE256 (..),
     HashSHAKE (..),
 ) where
+
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Integral(divMod), Num((-)))
 
 import Control.Monad (when)
 import Crypto.Hash.Types

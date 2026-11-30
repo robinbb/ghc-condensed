@@ -2,7 +2,6 @@
 {-# LANGUAGE TupleSections #-}
 {-# LANGUAGE DeriveLift #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 module Text.Collate.Lang
   ( Lang(..)
   , parseLang
@@ -10,6 +9,23 @@ module Text.Collate.Lang
   , lookupLang
   )
 where
+import Prelude (fromInteger)
+import Data.List (lookup, map, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, (&&), (||))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>), (>=)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat))
+import Text.Show (Show(show))
+import Prelude (Num((+)))
 import Data.Maybe (listToMaybe, mapMaybe)
 import Control.Monad (mzero)
 import Data.Ord (Down(..))

@@ -1,5 +1,13 @@
 module Main where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($))
+import System.IO (IO)
+
 import Test.Hspec
 
 import qualified Database.Persist.ClassSpec as ClassSpec

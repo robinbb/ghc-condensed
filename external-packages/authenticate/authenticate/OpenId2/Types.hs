@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 --------------------------------------------------------------------------------
 -- |
 -- Module      : Network.OpenID.Types
@@ -16,6 +15,8 @@ module OpenId2.Types (
   , IdentType (..)
   , AuthenticateException (..)
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 -- Libraries
 import Data.Data (Data)

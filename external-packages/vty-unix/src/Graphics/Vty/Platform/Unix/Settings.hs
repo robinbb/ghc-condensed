@@ -1,8 +1,5 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE FlexibleContexts #-}
 -- | Runtime settings for @vty-unix@. Most applications will not need to
 -- change any of these settings.
 module Graphics.Vty.Platform.Unix.Settings
@@ -12,6 +9,19 @@ module Graphics.Vty.Platform.Unix.Settings
   , defaultSettings
   )
 where
+
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO)
 
 import Control.Exception (Exception(..), throwIO)
 import Control.Monad (when, void)

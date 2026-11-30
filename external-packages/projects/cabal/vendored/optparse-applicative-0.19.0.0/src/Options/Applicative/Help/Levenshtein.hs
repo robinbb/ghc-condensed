@@ -2,6 +2,16 @@ module Options.Applicative.Help.Levenshtein (
     editDistance
   ) where
 
+import Prelude (fromInteger, negate)
+
+import Data.List (head, last, length, tail, (!!))
+import Data.Bool ((&&))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(min, (<), (>)))
+import Data.Int (Int)
+import Prelude (Num((+), (-)))
+
 -- | Calculate the Damerau-Levenshtein edit distance
 --   between two lists (strings).
 --

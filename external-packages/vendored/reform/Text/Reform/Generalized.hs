@@ -1,8 +1,10 @@
-{-# LANGUAGE ScopedTypeVariables, TypeFamilies, ViewPatterns #-}
+{-# LANGUAGE TypeFamilies, ViewPatterns #-}
 {- |
 This module provides helper functions for HTML input elements. These helper functions are not specific to any particular web framework or html library.
 -}
 module Text.Reform.Generalized where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Applicative    ((<$>))
 import Control.Monad          (foldM)

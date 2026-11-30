@@ -6,6 +6,8 @@ module Data.Aeson.Internal.UnescapeFromText
   ( unescapeFromText
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Control.Exception           (throwIO, try)
 import           Data.Bits                   (shiftL, shiftR, (.&.), (.|.))
 import           Data.Text.Encoding.Error    (UnicodeException (..))

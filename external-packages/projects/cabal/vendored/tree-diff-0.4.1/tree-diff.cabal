@@ -119,10 +119,7 @@ library
     CPP
     ConstraintKinds
     DefaultSignatures
-    FlexibleContexts
     GADTs
-    RankNTypes
-    ScopedTypeVariables
     TypeOperators
 
   hs-source-dirs:   src

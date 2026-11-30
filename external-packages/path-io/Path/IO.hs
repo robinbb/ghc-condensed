@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TupleSections #-}
 {-# LANGUAGE TypeFamilies #-}
@@ -118,6 +117,19 @@ module Path.IO
     getModificationTime,
   )
 where
+
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), (||))
+import Data.Function (const, flip, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq)
+import Data.String (String)
+import Data.Monoid (Monoid)
+import Text.Show (Show)
+import System.IO (FilePath, IO)
+import Prelude (IOError, Integer)
 
 import Control.Arrow ((***))
 import Control.Monad

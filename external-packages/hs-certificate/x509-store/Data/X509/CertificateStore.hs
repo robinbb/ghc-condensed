@@ -9,6 +9,8 @@ module Data.X509.CertificateStore
     , listCertificates
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Char (isDigit, isHexDigit)
 import Data.Either (rights)
 import Data.List (foldl', isPrefixOf)

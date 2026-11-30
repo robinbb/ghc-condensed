@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 {-# LANGUAGE Safe #-}
 #if MIN_VERSION_ghc_prim(0,7,0)
 {-# LANGUAGE PatternSynonyms #-}
@@ -22,6 +22,7 @@ module Data.Tuple.Compat
   , getSolo
 #endif
   ) where
+
 
 import Data.Tuple
 

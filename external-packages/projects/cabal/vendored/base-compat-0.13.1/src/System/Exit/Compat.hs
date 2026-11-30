@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 {-# LANGUAGE CPP #-}
 module System.Exit.Compat (
   module Base

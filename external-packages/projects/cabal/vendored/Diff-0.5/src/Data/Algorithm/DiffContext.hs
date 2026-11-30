@@ -17,6 +17,18 @@ module Data.Algorithm.DiffContext
     , prettyContextDiff
     ) where
 
+import Prelude (fromInteger)
+
+import Data.List (concatMap, drop, length, map, reverse, take)
+import Data.Maybe (Maybe(Just), maybe)
+import Data.Bool (Bool(False, True), not, (&&))
+import Data.Function (($), (.))
+import Data.Eq (Eq)
+import Data.Ord (Ord(max, (<=), (>)))
+import Data.Int (Int)
+import Data.Monoid (Monoid(mappend, mempty))
+import Prelude (Num((*), (-)))
+
 import Data.Algorithm.Diff (PolyDiff(..), Diff, getGroupedDiff)
 import Data.List (groupBy)
 import Data.Monoid (mappend)

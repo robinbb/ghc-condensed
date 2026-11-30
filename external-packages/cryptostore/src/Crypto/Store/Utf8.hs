@@ -13,6 +13,8 @@ module Crypto.Store.Utf8
     ( stringFromUTF8, stringToUTF8
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Data.Bits
 import           Data.ByteString (ByteString)
 import qualified Data.ByteString as B

@@ -1,7 +1,25 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 module Network.HTTP.ClientSpec where
+
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (map, replicate, tail, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), (&&))
+import Data.Function (const, flip, ($), (.))
+import Control.Monad (Monad(return, (>>)), mapM_)
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (IO, print)
+import Prelude (IOError, error)
 
 import           Control.Concurrent        (threadDelay, yield)
 import           Control.Concurrent.Async  (withAsync)

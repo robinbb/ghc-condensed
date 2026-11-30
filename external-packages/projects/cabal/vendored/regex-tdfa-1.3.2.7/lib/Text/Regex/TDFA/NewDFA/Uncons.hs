@@ -1,5 +1,8 @@
 module Text.Regex.TDFA.NewDFA.Uncons(Uncons(uncons)) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Char (Char)
+
 import qualified Data.ByteString.Char8 as SBS(ByteString,uncons)
 import qualified Data.ByteString.Lazy.Char8 as LBS(ByteString,uncons)
 import Data.Sequence(Seq,viewl,ViewL(EmptyL,(:<)))

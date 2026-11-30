@@ -7,6 +7,23 @@ module Network.HTTP.Client.Response
     , getOriginalRequest
     ) where
 
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (elem, filter, lookup, map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>=)), (=<<))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=), (>)))
+import Data.Int (Int)
+import Data.Monoid (Monoid(mempty))
+import System.IO (IO)
+
 import Data.ByteString (ByteString)
 import qualified Data.ByteString.Char8 as S8
 import qualified Data.ByteString.Lazy as L

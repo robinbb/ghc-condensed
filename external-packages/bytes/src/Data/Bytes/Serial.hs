@@ -1,11 +1,8 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE DefaultSignatures #-}
 {-# LANGUAGE ForeignFunctionInterface #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE UndecidableInstances #-}
 #if defined(__GLASGOW_HASKELL__)
 # if __GLASGOW_HASKELL__ >= 704
@@ -52,6 +49,22 @@ module Data.Bytes.Serial
   , GSerialEndian(..)
   , GSerial1(..)
   ) where
+
+import Data.Eq ((==))
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (uncurry)
+import Data.Bool (Bool, otherwise)
+import Data.Char (Char)
+import Data.Function (flip, ($), (.))
+import Data.Eq (Eq)
+import Data.Ord (Ord((<), (>=)), Ordering)
+import Data.Enum (Enum(fromEnum, toEnum))
+import Prelude (Double, Float, Fractional(fromRational, (/)), Integer,
+                Integral(toInteger), Num(fromInteger, (*)),
+                Real(toRational), RealFrac(truncate), error, fromIntegral,
+                undefined)
 
 import Control.Applicative
 import Control.Monad

@@ -34,6 +34,25 @@ module DBus.Notify
     , Capability (..)
     ) where
 
+import Data.Eq ((==))
+import Data.String (fromString)
+import Prelude (fromInteger, negate)
+
+import Data.List (concatMap, head, map, span, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (uncurry)
+import Data.Bool (Bool, otherwise)
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq)
+import Data.Ord (Ord((>)))
+import Data.Enum (Enum(fromEnum))
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+import Prelude (error, fromIntegral)
+
 import DBus
 import DBus.Client
 import Control.Applicative

@@ -5,7 +5,6 @@
 -- Stability   : experimental
 -- Portability : Good
 --
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 module Crypto.PubKey.RSA.Types
     ( Error(..)
@@ -19,6 +18,13 @@ module Crypto.PubKey.RSA.Types
     , private_n
     , private_e
     ) where
+
+import Data.Function ((.))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Integer, seq)
 
 import           Data.Data
 import           Crypto.Internal.Imports

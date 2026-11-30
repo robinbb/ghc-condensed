@@ -1,5 +1,10 @@
 module FooSpec (main, spec) where
 
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import           Test.Hspec
 
 main :: IO ()

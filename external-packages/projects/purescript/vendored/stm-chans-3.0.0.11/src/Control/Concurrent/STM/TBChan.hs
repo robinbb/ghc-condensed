@@ -3,7 +3,6 @@
 
 #if __GLASGOW_HASKELL__ < 912
 -- ghc-9.12: "all types now auto-derive Typeable"
-{-# LANGUAGE DeriveDataTypeable #-}
 #endif
 
 #if __GLASGOW_HASKELL__ >= 701

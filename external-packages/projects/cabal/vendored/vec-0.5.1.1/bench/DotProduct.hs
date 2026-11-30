@@ -1,5 +1,7 @@
 module DotProduct where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.Type.Nat        as N
 import qualified Data.Vec.Lazy        as L
 import qualified Data.Vec.Lazy.Inline as I

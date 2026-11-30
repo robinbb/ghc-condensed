@@ -29,6 +29,25 @@ module Yesod.Routes.TH.RenderRoute
     , discoveryMode
     ) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (filter, last, map, splitAt, zip, (++))
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function (const, id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat))
+import Text.Read (Read)
+import Text.Show (Show(show))
+import Prelude (Num((+), (-)))
+
 import Data.Maybe
 import Yesod.Routes.TH.Types
 import Language.Haskell.TH (varE, varP)

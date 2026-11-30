@@ -30,6 +30,8 @@ module Data.ByteString.Search.KMP ( -- * Overview
                                     , nonOverlappingIndices
                                     ) where
 
+import Data.Int (Int)
+
 import Data.ByteString.Search.Internal.KnuthMorrisPratt (matchSS, indicesS)
 import qualified Data.ByteString as S
 

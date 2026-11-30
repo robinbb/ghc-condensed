@@ -20,6 +20,8 @@
 
 module Data.Generics.SYB.WithClass.Derive where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Language.Haskell.TH
 import Data.List
 import Control.Monad

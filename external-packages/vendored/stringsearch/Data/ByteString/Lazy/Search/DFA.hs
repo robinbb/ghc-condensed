@@ -34,6 +34,16 @@ module Data.ByteString.Lazy.Search.DFA ( -- * Overview
                                        , splitKeepFront
                                        ) where
 
+import Prelude (fromInteger, negate)
+
+import Data.List (foldr, map, null, repeat, reverse, (++))
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function (const, flip, id, (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Prelude (Num((+), (-)), error, fromIntegral)
+
 import Data.ByteString.Search.Internal.Utils (automaton, keep, ldrop, lsplit)
 import Data.ByteString.Search.Substitution
 

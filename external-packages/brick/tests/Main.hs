@@ -3,6 +3,22 @@
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TypeFamilies #-}
 
+import Prelude (fromInteger)
+import Data.List (and, map)
+import Data.Maybe (Maybe, maybe)
+import Data.Bool (Bool, (&&))
+import Data.Function (id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative(liftA2, pure, (<*>)))
+import Data.Traversable (Traversable(sequenceA))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare), Ordering)
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Num((+), (-)), type (~))
 import Data.Bool (bool)
 import System.Exit (exitFailure, exitSuccess)
 

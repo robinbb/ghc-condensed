@@ -7,6 +7,23 @@
 
 module Text.Regex.TDFA.ReadRegex (parseRegex) where
 
+import Prelude (fromInteger)
+
+import Data.List (concat, null, unwords)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail), (=<<))
+import Data.Ord (Ord((<=), (>)))
+import Data.Enum (Enum(succ))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (read)
+import Text.Show (Show(show))
+import Prelude (seq)
+
 {- By Chris Kuklewicz, 2007. BSD License, see the LICENSE file. -}
 
 import Text.Regex.TDFA.Pattern {- all -}
@@ -79,7 +96,7 @@ p_bound atom = try $ between (char '{') (char '}') (p_bound_spec atom)
 
 p_bound_spec :: Pattern -> P Pattern
 p_bound_spec atom = do lowS <- many1 digit
-                       let lowI = read lowS
+                       let lowI = read lowS :: Int
                        highMI <- option (Just lowI) $ try $ do
                                    _ <- char ','
   -- parsec note: if 'many digits' fails below then the 'try' ensures
@@ -87,7 +104,7 @@ p_bound_spec atom = do lowS <- many1 digit
   -- for any non '}' garbage after the 'many digits'.
                                    highS <- many digit
                                    if null highS then return Nothing -- no upper bound
-                                     else do let highI = read highS
+                                     else do let highI = read highS :: Int
                                              guard (lowI <= highI)
                                              return (Just (read highS))
                        return (PBound lowI highMI atom)

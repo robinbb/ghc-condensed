@@ -42,6 +42,8 @@ module Graphics.Rendering.Chart.SparkLine
   , sparkWidth
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad
 import Data.List
 import Data.Ord

@@ -1,5 +1,9 @@
 module Main (main) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import qualified Data.ByteString.Lazy   as LBS
 import qualified Codec.Compression.GZip as GZip
 import           Control.Monad (unless)

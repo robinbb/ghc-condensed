@@ -12,13 +12,26 @@ Tests for the PPTX reader.
 -}
 module Tests.Readers.Pptx (tests) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just))
+import Data.Function ((.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad((>>=)))
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
+import System.IO (FilePath)
+
 import qualified Data.ByteString as BS
 import qualified Data.ByteString.Lazy as B
 import Test.Tasty
 import Test.Tasty.Golden.Advanced
 import Tests.Helpers
 import Text.Pandoc
-import Text.Pandoc.UTF8 as UTF8
+import qualified Text.Pandoc.UTF8 as UTF8
 
 defopts :: ReaderOptions
 defopts = def{ readerExtensions = getDefaultExtensions "pptx" }

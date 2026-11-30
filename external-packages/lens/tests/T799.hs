@@ -1,6 +1,4 @@
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE FunctionalDependencies #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TypeFamilies #-}
 -- | Test 'makeFields' on a field whose type has a data family. Unlike for
@@ -10,6 +8,8 @@
 -- This tests that the fix for #799 is valid by putting this in a module in
 -- which UndecidableInstances is not enabled.
 module T799 where
+
+import Data.Int (Int)
 
 import Control.Lens
 

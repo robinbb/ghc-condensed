@@ -2,6 +2,10 @@
 
 module TodoSpec where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Aeson
 import qualified Data.ByteString.Lazy.Char8 as BL8
 import Prelude.Compat

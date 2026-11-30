@@ -4,6 +4,7 @@
 -- The numbers reported by this benchmark can be made "more correct"
 -- by compiling with the -fno-full-laziness option.
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Criterion.Main (bench, bgroup, defaultMain, nfIO, whnf)
 import Data.Conduit (runConduit, (.|))
 import Data.Functor.Identity (Identity(..))

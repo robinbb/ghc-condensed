@@ -11,6 +11,12 @@ module System.Log.FastLogger.Date (
     simpleTimeFormat',
 ) where
 
+import Data.String (fromString)
+
+import Data.Function ((.))
+import Control.Monad (Monad((>>=)))
+import System.IO (IO)
+
 import Control.AutoUpdate (defaultUpdateSettings, mkAutoUpdate, updateAction, updateThreadName)
 import Data.UnixTime (formatUnixTime, fromEpochTime)
 import System.Log.FastLogger.Types (FormattedTime, TimeFormat)

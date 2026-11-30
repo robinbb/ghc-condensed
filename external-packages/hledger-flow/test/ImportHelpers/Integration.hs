@@ -3,6 +3,18 @@
 
 module ImportHelpers.Integration (tests) where
 
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (drop, filter, map, take, (++))
+import Data.Bool (Bool(False, True), not)
+import Data.Function (($), (.))
+import Control.Monad (Monad((>>=)), mapM)
+import Data.Eq (Eq((/=)))
+import System.IO (IO)
+import Prelude (ioError, userError)
+
 import qualified Data.List as List
 import Data.Either (isLeft)
 import qualified Data.Text.IO as T

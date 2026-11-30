@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedStrings #-}
 
 module Database.Persist.Quasi.Internal.TypeParser
@@ -8,6 +7,20 @@ module Database.Persist.Quasi.Internal.TypeParser
     , innerTypeExpr
     , typeExprContent
     ) where
+
+import Control.Monad ((>>=))
+import Data.String (fromString)
+
+import Data.List ((++))
+import Data.Char (Char)
+import Data.Function (($))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Applicative (Applicative(pure, (*>), (<*)))
+import Data.Eq (Eq)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat))
+import Text.Show (Show)
 
 import Data.Text (Text)
 import qualified Data.Text as T

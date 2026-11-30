@@ -34,7 +34,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 -}
 
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DefaultSignatures, TypeOperators, FlexibleContexts #-}
+{-# LANGUAGE DefaultSignatures, TypeOperators #-}
 
 {-|
 Module      : Data.Default.Internal
@@ -43,6 +43,14 @@ Description : Implementation details.
 Nothing to see here.
 -}
 module Data.Default.Internal (Default(..), GDefault(..)) where
+
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Nothing))
+import Data.Bool (Bool(False))
+import Control.Applicative (Applicative(pure))
+import Data.Ord (Ordering)
+import Prelude (Double, Float, Integer, Integral, Num, RealFloat)
 
 import Data.Int
 import Data.Word

@@ -37,6 +37,9 @@ module Language.PureScript.Ide.State
   , resolveDataConstructorsForModule
   ) where
 
+
+import Data.String (fromString)
+
 import Protolude hiding (moduleName, unzip)
 
 import Control.Concurrent.STM (TVar, modifyTVar, readTVar, readTVarIO, writeTVar)

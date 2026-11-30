@@ -1,5 +1,15 @@
 module RemoteClient (main) where
 
+
+import Data.Eq ((==))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List ((++))
+import Data.Function (($))
+import Text.Show (Show(show))
+import Prelude (Num((-)))
+
 import           Control.Monad
 import           Data.Acid
 import           Data.Acid.Advanced

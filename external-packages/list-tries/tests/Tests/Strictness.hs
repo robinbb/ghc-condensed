@@ -4,6 +4,8 @@
 
 module Tests.Strictness (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.ChasingBottoms.IsBottom   (isBottom)
 import Test.Framework                 (testGroup)
 import Test.Framework.Providers.HUnit (testCase)

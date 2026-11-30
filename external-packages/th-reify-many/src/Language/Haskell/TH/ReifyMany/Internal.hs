@@ -1,6 +1,18 @@
 {-# LANGUAGE CPP #-}
 module Language.Haskell.TH.ReifyMany.Internal where
 
+import Control.Monad ((>>=))
+
+import Data.List (concatMap, filter, map, null, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), not)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return), MonadFail(fail), mapM)
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+
 #if !(MIN_VERSION_template_haskell(2,7,0))
 import Data.List (foldl')
 #endif

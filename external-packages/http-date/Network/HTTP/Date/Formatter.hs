@@ -2,6 +2,18 @@
 
 module Network.HTTP.Date.Formatter (formatHTTPDate) where
 
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Bool (otherwise, (||))
+import Data.Function (($))
+import Control.Monad (mapM_)
+import Data.Ord (Ord((<), (>)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Integral(quot, quotRem, rem), Num((*), (+)), fromIntegral)
+
 import Data.ByteString.Char8 ()
 import Data.ByteString.Internal
 import Data.Word

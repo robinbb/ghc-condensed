@@ -1,6 +1,14 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Main ( main ) where
 
+import Prelude (fromInteger)
+
+import Data.List (map, (++))
+import Data.Char (Char)
+import Data.Function (($))
+import Data.String (String)
+import System.IO (IO)
+
 import           Data.ByteString                    ( ByteString )
 import           Data.ByteString.Short              ( toShort )
 import qualified Data.ByteString.Char8      as BC8  ( pack, map )

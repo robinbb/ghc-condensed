@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase        #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TypeApplications  #-}
 {-|
@@ -14,6 +13,10 @@ Portability : non-portable (depends on GHC)
 Test that conversions from and to the Lua stack are isomorphisms.
 -}
 module HsLua.ObjectOrientationTests (tests) where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import HsLua.Core
 import HsLua.ObjectOrientation

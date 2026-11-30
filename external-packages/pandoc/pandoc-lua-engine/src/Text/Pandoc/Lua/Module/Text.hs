@@ -11,6 +11,16 @@ module Text.Pandoc.Lua.Module.Text
   ( documentedModule
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (maybe)
+import Data.Function ((.))
+import Control.Applicative (Applicative(pure))
+import Data.Traversable (Traversable(traverse))
+
 import Data.Version (makeVersion)
 import HsLua
 import Text.Pandoc.Error (PandocError)

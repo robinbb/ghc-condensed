@@ -29,7 +29,12 @@ module Data.Convertible.Base( -- * The conversion process
                               prettyConvertError
                              )
 where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 #if !MIN_VERSION_mtl(2,3,0)
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad.Error
 #endif
 import Data.Typeable

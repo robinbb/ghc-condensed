@@ -6,7 +6,6 @@
 -- Portability : portable
 --
 
-{-# LANGUAGE FlexibleContexts #-}
 
 module Basement.String.Encoding.Encoding
     ( Encoding(..)

@@ -1,4 +1,3 @@
-{-# LANGUAGE Rank2Types #-}
 
 -----------------------------------------------------------------------------
 -- |
@@ -14,8 +13,6 @@ module Data.Typeable.Lens
   ( _cast
   , _gcast
   ) where
-
-import Prelude ()
 
 import Control.Lens
 import Control.Lens.Internal.Prelude

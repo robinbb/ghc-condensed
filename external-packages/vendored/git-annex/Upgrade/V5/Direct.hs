@@ -18,6 +18,14 @@ module Upgrade.V5.Direct (
 	removeInodeCache,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False), otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+
 import Annex.Common
 import qualified Git
 import qualified Git.Config

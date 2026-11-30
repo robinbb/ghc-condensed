@@ -11,6 +11,15 @@ module Data.X509.OID (
     curvesOIDTable,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.List (lookup)
+import Data.Maybe (Maybe)
+import Data.Tuple (fst, snd)
+import Data.Function ((.))
+import Data.Functor ((<$>))
+import Data.Eq (Eq((==)))
+
 import Crypto.PubKey.ECC.Types
 import Data.ASN1.OID
 import Data.List (find)

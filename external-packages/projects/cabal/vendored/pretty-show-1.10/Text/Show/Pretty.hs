@@ -43,6 +43,8 @@ module Text.Show.Pretty
   , ppValue
   ) where
 
+import Prelude (fromInteger)
+
 import Data.Char(isHexDigit)
 import Text.PrettyPrint
 import qualified Text.Show.Parser as P

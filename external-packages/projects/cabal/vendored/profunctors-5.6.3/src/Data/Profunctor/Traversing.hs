@@ -1,5 +1,4 @@
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE DeriveFunctor #-}
 {-# LANGUAGE Safe #-}
 module Data.Profunctor.Traversing
@@ -17,6 +16,13 @@ module Data.Profunctor.Traversing
   , leftTraversing
   , rightTraversing
   ) where
+
+import Data.Either (Either(Left, Right), either)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad)
+import Data.Foldable (Foldable(foldMap))
+import Data.Monoid (Monoid)
 
 import Control.Applicative
 import Control.Arrow (Kleisli(..))

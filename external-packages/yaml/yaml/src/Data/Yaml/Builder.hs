@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE CPP #-}
 -- | NOTE: This module is a highly experimental preview release. It may change
@@ -37,6 +36,8 @@ module Data.Yaml.Builder
     , FormatOptions
     , setWidth
     ) where
+
+import Data.String (fromString)
 
 import Prelude hiding (null)
 

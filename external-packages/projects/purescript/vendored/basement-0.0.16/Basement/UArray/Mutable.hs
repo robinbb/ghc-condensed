@@ -11,7 +11,6 @@
 --
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 module Basement.UArray.Mutable
     ( MUArray(..)
     -- * Property queries

@@ -12,6 +12,10 @@ module Unicode.Internal.Char.SpecialCasing.LowerCaseMapping
 (toSpecialLowerCase)
 where
 
+import Prelude (fromInteger)
+
+import Data.Char (Char)
+
 import Data.Int (Int64)
 
 {-# NOINLINE toSpecialLowerCase #-}

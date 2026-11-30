@@ -44,6 +44,10 @@ module Codec.Serialise.Tutorial
   ) where
 
 -- These are necessary for haddock to properly hyperlink
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Codec.Serialise
 import Codec.Serialise.Decoding
 import Codec.Serialise.Class

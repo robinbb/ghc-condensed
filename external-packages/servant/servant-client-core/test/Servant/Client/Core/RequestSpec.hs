@@ -3,6 +3,11 @@
 module Servant.Client.Core.RequestSpec (spec) where
 
 
+import Data.Eq ((==))
+import Data.String (fromString)
+import GHC.OverloadedLabels (fromLabel)
+import Prelude (fromInteger, fromRational, negate)
+
 import           Prelude ()
 import           Prelude.Compat
 import           Control.Monad

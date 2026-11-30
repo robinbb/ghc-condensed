@@ -24,6 +24,7 @@ module Crypto.Internal.CompatPrim (
 ) where
 
 #if !defined(ARCH_IS_LITTLE_ENDIAN) && !defined(ARCH_IS_BIG_ENDIAN)
+
 import Data.Memory.Endian (getSystemEndianness, Endianness(..))
 #endif
 

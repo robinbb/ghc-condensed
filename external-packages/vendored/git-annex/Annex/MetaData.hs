@@ -13,6 +13,19 @@ module Annex.MetaData (
 	module X
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either)
+import Data.Tuple (fst)
+import Data.Bool (Bool(False), not)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>), (>=)))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Double)
+
 import Annex.Common
 import qualified Annex
 import Types.MetaData as X

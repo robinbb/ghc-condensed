@@ -1,6 +1,7 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 
 module System.Console.CmdArgs.Test.GetOpt where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Data
 import System.Console.CmdArgs.GetOpt

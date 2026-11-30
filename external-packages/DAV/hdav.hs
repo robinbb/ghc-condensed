@@ -17,8 +17,8 @@
 -- along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleContexts #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Paths_DAV (version)
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Lazy as BL

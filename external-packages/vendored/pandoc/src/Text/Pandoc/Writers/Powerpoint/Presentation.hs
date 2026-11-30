@@ -1,5 +1,4 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE LambdaCase                 #-}
 {-# LANGUAGE MultiWayIf                 #-}
 {-# LANGUAGE OverloadedStrings          #-}
 {-# LANGUAGE PatternGuards              #-}
@@ -42,6 +41,28 @@ module Text.Pandoc.Writers.Powerpoint.Presentation ( documentToPresentation
                                                    , TeXString(..)
                                                    , LinkTarget(..)
                                                    ) where
+
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (all, any, break, concat, concatMap, elem, filter, length,
+                  lookup, map, maximum, notElem, null, repeat, reverse,
+                  span, take, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (uncurry)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, (<)), Ordering(EQ, GT, LT))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show)
+import System.IO (FilePath)
+import Prelude (Double, Integer, Num((+)))
 
 import Control.Monad
 import Control.Monad.Reader

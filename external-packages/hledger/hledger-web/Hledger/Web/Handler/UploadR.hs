@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE NamedFieldPuns #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE QuasiQuotes #-}
@@ -8,6 +7,11 @@ module Hledger.Web.Handler.UploadR
   ( getUploadR
   , postUploadR
   ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
 
 import Control.Monad.Except (runExceptT)
 import Data.ByteString.Lazy qualified as BL

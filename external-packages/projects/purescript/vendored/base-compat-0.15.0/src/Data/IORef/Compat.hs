@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 module Data.IORef.Compat (
   module Base
 , modifyIORef'

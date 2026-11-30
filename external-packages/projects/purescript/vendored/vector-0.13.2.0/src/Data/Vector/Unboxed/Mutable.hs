@@ -67,6 +67,8 @@ module Data.Vector.Unboxed.Mutable (
   PrimMonad, PrimState, RealWorld
 ) where
 
+import Prelude (fromInteger)
+
 import Data.Vector.Unboxed.Base
 import qualified Data.Vector.Generic.Mutable as G
 import Data.Vector.Fusion.Util ( delayed_min )

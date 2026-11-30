@@ -1,7 +1,6 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeApplications #-}
 
@@ -16,6 +15,8 @@
 module PrimLaws
   ( primLaws
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Monad.Primitive (primitive_)
 import Control.Monad.ST

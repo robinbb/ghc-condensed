@@ -1,5 +1,7 @@
 module Ext () where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- There were typos in these definitions in the ICFP 2004 paper.
 
 import Data.Generics

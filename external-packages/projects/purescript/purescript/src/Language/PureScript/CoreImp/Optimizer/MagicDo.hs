@@ -2,6 +2,8 @@
 -- and bind for the Eff monad, as well as some of its actions.
 module Language.PureScript.CoreImp.Optimizer.MagicDo (magicDoEffect, magicDoEff, magicDoST, inlineST) where
 
+import Data.String (fromString)
+
 import Prelude
 import Protolude (ordNub)
 

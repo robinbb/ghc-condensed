@@ -1,5 +1,7 @@
 module Codec.Binary.XxBench where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Criterion.Main (bench, nf)
 
 import Codec.Binary.Xx

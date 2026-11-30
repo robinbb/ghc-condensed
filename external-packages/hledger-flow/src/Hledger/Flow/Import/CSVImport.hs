@@ -6,6 +6,8 @@ module Hledger.Flow.Import.CSVImport
   )
 where
 
+import Data.String (fromString)
+
 import Control.Concurrent.STM
 import Control.Monad
 import Data.Maybe (fromMaybe)

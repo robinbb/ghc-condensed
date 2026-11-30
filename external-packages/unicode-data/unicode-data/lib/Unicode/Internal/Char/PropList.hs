@@ -16,6 +16,14 @@ module Unicode.Internal.Char.PropList
     , isWhite_Space
     ) where
 
+import Prelude (fromInteger)
+
+import Data.Bool (Bool, (&&))
+import Data.Char (Char)
+import Data.Ord (Ord((<=), (>=)))
+import Data.Int (Int)
+import Prelude (Num((+), (-)))
+
 import Data.Bits (Bits(..))
 import Data.Char (ord)
 import Data.Int (Int8)

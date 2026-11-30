@@ -1,7 +1,5 @@
-{-# LANGUAGE TemplateHaskell, TypeSynonymInstances, FlexibleInstances, 
-  UndecidableInstances, OverlappingInstances, MultiParamTypeClasses,
-  IncoherentInstances
-  #-}
+{-# LANGUAGE TemplateHaskell, 
+  UndecidableInstances #-}
 
 -- | QuasiQuoter for interpolated strings using Perl 6 syntax.
 --
@@ -142,6 +140,8 @@
 --
 
 module Text.InterpolatedString.Perl6 (qq, qc, q, ShowQ(..)) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import qualified Language.Haskell.TH as TH
 import Language.Haskell.TH.Quote

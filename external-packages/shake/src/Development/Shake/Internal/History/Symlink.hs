@@ -5,6 +5,14 @@ module Development.Shake.Internal.History.Symlink(
     createLinkMaybe
     ) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False), not)
+import Data.Function (($), (.))
+import Control.Applicative (Applicative(pure))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+
 import Control.Monad.Extra
 import General.Extra
 import System.Directory

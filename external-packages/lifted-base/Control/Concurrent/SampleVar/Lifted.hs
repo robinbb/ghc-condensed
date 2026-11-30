@@ -1,6 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE NoImplicitPrelude #-}
-{-# LANGUAGE FlexibleContexts #-}
 
 #if __GLASGOW_HASKELL__ >= 702
 {-# LANGUAGE Trustworthy #-}
@@ -33,6 +31,10 @@ module Control.Concurrent.SampleVar.Lifted
 --------------------------------------------------------------------------------
 
 -- from base:
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Control.Concurrent.SampleVar ( SampleVar )
 import qualified Control.Concurrent.SampleVar as SampleVar
 import Data.Bool ( Bool )

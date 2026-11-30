@@ -154,14 +154,8 @@ library
   other-extensions:
     BangPatterns
     CPP
-    DeriveDataTypeable
-    FlexibleContexts
-    FlexibleInstances
     GADTs
-    KindSignatures
     MagicHash
-    MultiParamTypeClasses
-    ScopedTypeVariables
     Trustworthy
     TypeOperators
     UnliftedFFITypes

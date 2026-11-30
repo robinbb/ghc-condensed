@@ -1,6 +1,14 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Regression.Issue351 (issue351) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (map)
+import Data.Function (($))
+import Data.Int (Int)
+import Data.String (String)
+
 import Test.Tasty (TestTree, testGroup)
 import Test.Tasty.HUnit (testCase, assertEqual)
 import Data.Maybe (fromMaybe)

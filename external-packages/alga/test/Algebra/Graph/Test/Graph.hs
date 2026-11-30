@@ -14,6 +14,10 @@ module Algebra.Graph.Test.Graph (
     testGraph
     ) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Either
 
 import Algebra.Graph

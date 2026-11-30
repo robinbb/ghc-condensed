@@ -43,15 +43,13 @@ Library
                  cereal >= 0.2,
                  tagged >= 0.1,
                  entropy, transformers
-  ghc-options:
   hs-source-dirs:
   exposed-modules: Crypto.Classes, Crypto.Types, Crypto.HMAC,
                    Crypto.Random, Crypto.Padding, Crypto.Modes,
                    Crypto.Util, Crypto.Classes.Exceptions
   other-modules: Crypto.CPoly
-  extensions: ForeignFunctionInterface, MultiParamTypeClasses,
-              BangPatterns, FunctionalDependencies, FlexibleInstances,
-              TypeSynonymInstances
+  extensions: ForeignFunctionInterface,
+              BangPatterns, FunctionalDependencies 
   c-sources: cbits/misc.c
   include-dirs: cbits
   if flag(ALL_CPOLYS)

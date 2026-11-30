@@ -2,6 +2,15 @@
 
 module Brick.Widgets.BetterDialog ( dialog )where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($), (.))
+import Data.Ord (Ord(min))
+import Prelude (Integral(div), Num((-)))
+
 import Brick
 import Brick.Widgets.Border
 import Graphics.Vty

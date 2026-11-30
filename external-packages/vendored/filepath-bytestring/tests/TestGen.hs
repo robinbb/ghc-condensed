@@ -1,6 +1,7 @@
 -- GENERATED CODE: See ../Generate.hs
 {-# LANGUAGE OverloadedStrings #-}
 module TestGen(tests) where
+import Data.String (fromString)
 import TestUtil
 import Data.Char
 import Data.Semigroup

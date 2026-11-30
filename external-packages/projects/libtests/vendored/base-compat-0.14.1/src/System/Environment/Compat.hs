@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE ForeignFunctionInterface #-}
 -- | Miscellaneous information about the system environment.
 module System.Environment.Compat (
@@ -12,5 +11,6 @@ module System.Environment.Compat (
 , withProgName
 , getEnvironment
 ) where
+
 
 import           System.Environment

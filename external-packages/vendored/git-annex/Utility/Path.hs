@@ -27,6 +27,20 @@ module Utility.Path (
 	searchPathContents,
 ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (fst)
+import Data.Bool (Bool(False), not, otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=), (>)))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO)
+import Prelude (Num((+), (-)))
+
 import qualified Data.ByteString as B
 import Data.List
 import Data.Maybe

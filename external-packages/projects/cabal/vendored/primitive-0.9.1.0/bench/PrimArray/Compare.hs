@@ -1,5 +1,4 @@
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module PrimArray.Compare
   ( benchmarkLt
@@ -9,6 +8,8 @@ module PrimArray.Compare
   , argumentA
   , argumentB
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Primitive
 import Data.Word

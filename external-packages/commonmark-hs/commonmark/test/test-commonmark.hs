@@ -1,7 +1,8 @@
 {-# LANGUAGE CPP                 #-}
 {-# LANGUAGE OverloadedStrings   #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
+import Data.String (fromString)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import           Commonmark
 import           Control.Monad         (when)
 import           Data.Functor.Identity

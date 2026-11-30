@@ -4,6 +4,8 @@
 -- Instead, modify xml/sci.xml and 'make bootstrap'.
 module Skylighting.Syntax.Sci (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

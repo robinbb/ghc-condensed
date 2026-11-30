@@ -9,6 +9,8 @@
 -- (although I would be really surprised if it did, I haven't seen the films)
 module StarWars where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Generics
 import Data.Generics.Product
 

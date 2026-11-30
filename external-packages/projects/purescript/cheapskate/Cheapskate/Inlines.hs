@@ -5,6 +5,7 @@ module Cheapskate.Inlines (
       , pReference
       , pLinkLabel)
 where
+import Data.String (fromString)
 import Cheapskate.ParserCombinators
 import Cheapskate.Util
 import Cheapskate.Types

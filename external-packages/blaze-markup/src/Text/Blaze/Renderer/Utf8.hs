@@ -8,6 +8,12 @@ module Text.Blaze.Renderer.Utf8
     , renderHtmlToByteStringIO
     ) where
 
+import Data.String (fromString)
+
+import Data.Function (($), (.))
+import Data.Monoid (Monoid(mappend, mempty))
+import System.IO (IO)
+
 import Data.Monoid (mappend, mempty)
 import Data.List (isInfixOf)
 

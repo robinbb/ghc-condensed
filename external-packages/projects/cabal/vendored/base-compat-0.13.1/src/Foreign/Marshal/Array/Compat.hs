@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 module Foreign.Marshal.Array.Compat (
   module Base
 , callocArray

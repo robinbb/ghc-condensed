@@ -1,7 +1,5 @@
 {-# LANGUAGE AllowAmbiguousTypes  #-}
 {-# LANGUAGE DeriveAnyClass       #-}
-{-# LANGUAGE FlexibleContexts     #-}
-{-# LANGUAGE PolyKinds            #-}
 {-# LANGUAGE TypeFamilies         #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
@@ -33,6 +31,8 @@ module TestBiBarbies
   )
 
 where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Barbies
 import Data.Distributive

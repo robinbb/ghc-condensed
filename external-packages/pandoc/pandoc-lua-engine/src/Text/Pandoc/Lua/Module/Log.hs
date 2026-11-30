@@ -12,6 +12,17 @@ module Text.Pandoc.Lua.Module.Log
   ( documentedModule
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (const, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Semigroup (Semigroup((<>)))
+import Prelude (subtract)
+
 import Data.Version (makeVersion)
 import HsLua
 import Text.Pandoc.Class (report, runSilently)

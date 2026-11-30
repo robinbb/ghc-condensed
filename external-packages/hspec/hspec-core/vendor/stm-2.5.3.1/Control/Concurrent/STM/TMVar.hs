@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, DeriveDataTypeable, MagicHash, UnboxedTuples #-}
+{-# LANGUAGE CPP, MagicHash, UnboxedTuples #-}
 
 #if __GLASGOW_HASKELL__ >= 701
 {-# LANGUAGE Trustworthy #-}
@@ -41,6 +41,8 @@ module Control.Concurrent.STM.TMVar (
         mkWeakTMVar
 #endif
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 #ifdef __GLASGOW_HASKELL__
 import GHC.Base

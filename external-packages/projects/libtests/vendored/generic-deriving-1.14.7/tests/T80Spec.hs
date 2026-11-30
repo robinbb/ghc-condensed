@@ -1,9 +1,9 @@
-{-# LANGUAGE DataKinds #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TypeFamilies #-}
 
 module T80Spec (main, spec) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Generics.Deriving.TH
 import Test.Hspec

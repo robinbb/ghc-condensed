@@ -18,6 +18,8 @@ module Data.Benchmarks.UnorderedCollections.Distributions
   ) where
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Control.Concurrent.Thread as Th
 import           Control.DeepSeq
 import           Control.Monad

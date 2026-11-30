@@ -12,6 +12,10 @@
 -- module can supply the matching 'YesodSubDispatchNested' instance.
 module YesodCoreTest.SplitSubsite.Data where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Yesod.Core
 
 data SplitSub = SplitSub

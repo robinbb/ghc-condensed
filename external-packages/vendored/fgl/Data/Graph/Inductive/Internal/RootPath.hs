@@ -9,6 +9,13 @@ module Data.Graph.Inductive.Internal.RootPath (
     getLPathNodes
 ) where
 
+import Data.List (filter, head, map, reverse)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst)
+import Data.Bool (Bool, otherwise)
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+
 import Data.Graph.Inductive.Graph
 
 type LRTree a = [LPath a]

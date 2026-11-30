@@ -1,15 +1,11 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE Rank2Types #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE ViewPatterns #-}
 {-# LANGUAGE Trustworthy #-}
 
 #if __GLASGOW_HASKELL__ >= 806
-{-# LANGUAGE PolyKinds #-}
 #else
-{-# LANGUAGE TypeInType #-}
 #endif
 
 #include "lens-common.h"
@@ -77,6 +73,14 @@ module Control.Lens.Iso
   -- * Coercions
   , coerced
   ) where
+
+import Data.Tuple (curry, uncurry)
+import Data.Bool (Bool, otherwise)
+import Data.Function (flip, id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Data.Eq (Eq)
+import Data.Enum (Enum(fromEnum, toEnum))
+import Data.Int (Int)
 
 import Control.Lens.Equality (simple)
 import Control.Lens.Getter

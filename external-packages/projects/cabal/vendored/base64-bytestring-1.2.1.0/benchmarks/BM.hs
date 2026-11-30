@@ -5,6 +5,10 @@ module Main
 ( main
 ) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 #if __GLASGOW_HASKELL__ > 702
 #if !MIN_VERSION_bytestring(0,10,0)
 import Control.DeepSeq (NFData(rnf))

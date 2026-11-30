@@ -2,6 +2,9 @@
 
 module Text.Megaparsec.Byte.LexerSpec (spec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Control.Applicative
 import Data.ByteString (ByteString)
 import qualified Data.ByteString as B

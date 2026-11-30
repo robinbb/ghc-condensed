@@ -15,6 +15,21 @@ module Citeproc.Element
   , getTextContent
   )
 where
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Data.List (concatMap, foldr, map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either, either)
+import Data.Bool (Bool(False), otherwise)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return), mapM)
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Data.Semigroup (Semigroup)
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show)
+import Prelude (error)
 import Citeproc.Types
 import Data.Maybe (fromMaybe)
 import Control.Monad (foldM)

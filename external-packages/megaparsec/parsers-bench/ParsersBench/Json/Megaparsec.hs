@@ -6,6 +6,9 @@ module ParsersBench.Json.Megaparsec
   )
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Control.Applicative
 import Data.ByteString (ByteString)
 import qualified Data.HashMap.Strict as H

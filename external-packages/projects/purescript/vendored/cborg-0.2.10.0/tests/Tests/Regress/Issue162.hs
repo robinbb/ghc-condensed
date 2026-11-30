@@ -1,5 +1,7 @@
 module Tests.Regress.Issue162 ( testTree ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Control.Monad (void)
 import           Control.Applicative ((<$), (<*))
 import           Data.Word

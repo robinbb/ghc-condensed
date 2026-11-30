@@ -11,7 +11,6 @@
 {-# LANGUAGE Trustworthy #-}
 # endif
 # if __GLASGOW_HASKELL__ >= 708
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE StandaloneDeriving #-}
 # endif
 #endif
@@ -74,6 +73,8 @@ module Data.Functor.Classes (
     showsUnary1,
     showsBinary1,
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Applicative (Const(Const))
 import Data.Functor.Identity (Identity(Identity))

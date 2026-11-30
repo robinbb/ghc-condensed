@@ -1,5 +1,14 @@
 module FindSpec ( findSpec ) where
 
+import Data.String (fromString)
+
+import Data.List (map)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>), (>>=)), mapM)
+import Data.String (String)
+import System.IO (IO)
+
 import TestInit
 import Data.List (sort)
 import Data.Text (replace, pack, unpack)

@@ -1,5 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE ConstraintKinds #-}
 {-# LANGUAGE FunctionalDependencies #-}
 {-# LANGUAGE QuasiQuotes #-}
@@ -18,6 +16,10 @@
 -- type families stay well-scoped. This proves that opting a /subsite/ into
 -- parameterized subroutes actually parameterizes its subroutes.
 module YesodCoreTest.ParamSubsite.Data where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Yesod.Core
 

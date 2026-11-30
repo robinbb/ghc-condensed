@@ -1,9 +1,13 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE StandaloneDeriving #-}
 
 module Cheapskate.Types where
+import Data.Bool (Bool(False, True))
+import Data.Char (Char)
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Text.Show (Show)
 import Data.Sequence (Seq)
 import Data.Default
 import Data.Text (Text)

@@ -9,6 +9,15 @@
 
 module Annex.PidLock where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (fst)
+import Data.Bool (otherwise)
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((==)))
+import System.IO (FilePath)
+
 import Annex.Common
 import Git
 #ifndef mingw32_HOST_OS

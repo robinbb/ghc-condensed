@@ -1,8 +1,8 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE TypeSynonymInstances #-}
+
+
 {-# LANGUAGE TypeFamilies #-}
-{-# LANGUAGE ScopedTypeVariables #-}
+
 -- | Module implementing a basic png export, no filtering is applyed, but
 -- export at least valid images.
 module Codec.Picture.Png.Internal.Export( PngSavable( .. )
@@ -11,6 +11,21 @@ module Codec.Picture.Png.Internal.Export( PngSavable( .. )
                                , encodeDynamicPng
                                , writeDynamicPng
                                ) where
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+import Data.List (concat)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(True), otherwise, (||))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>)))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord((<=), (>), (>=)))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import System.IO (FilePath, IO)
+import Prelude (Num((*), (+), (-)), fromIntegral, undefined, type (~))
 #if !MIN_VERSION_base(4,8,0)
 import Data.Monoid( mempty )
 #endif

@@ -75,6 +75,8 @@ module Test.Hspec (
 , hspec
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Test.Hspec.Core.Spec
 import           Test.Hspec.Core.Hooks
 import           Test.Hspec.Runner

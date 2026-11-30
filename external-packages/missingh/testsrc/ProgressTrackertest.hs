@@ -7,6 +7,12 @@ For license and copyright information, see the file LICENSE
 -}
 
 module ProgressTrackertest(tests) where
+import Prelude (fromInteger, fromRational)
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Data.Eq (Eq((/=)))
+import Data.Int (Int)
+import Prelude (Num((+)))
 import Data.Progress.Tracker
 import Test.HUnit
 import Control.Concurrent.MVar

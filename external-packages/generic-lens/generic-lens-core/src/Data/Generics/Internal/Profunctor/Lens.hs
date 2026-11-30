@@ -1,8 +1,5 @@
 {-# OPTIONS_HADDOCK hide #-}
 {-# LANGUAGE GADTs                     #-}
-{-# LANGUAGE NoMonomorphismRestriction #-}
-{-# LANGUAGE Rank2Types                #-}
-{-# LANGUAGE ScopedTypeVariables       #-}
 {-# LANGUAGE TupleSections             #-}
 {-# LANGUAGE TypeFamilies              #-}
 {-# LANGUAGE TypeFamilyDependencies    #-}
@@ -21,6 +18,11 @@
 --
 -----------------------------------------------------------------------------
 module Data.Generics.Internal.Profunctor.Lens where
+
+import Data.Either (Either(Left, Right))
+import Data.Tuple (snd)
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor(fmap))
 
 import Data.Profunctor.Indexed        (Profunctor(..), Strong(..))
 import Data.Bifunctor

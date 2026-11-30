@@ -18,6 +18,24 @@ module Criterion.Internal
     , runFixedIters
     ) where
 
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger, fromRational)
+
+import Data.List (any, concatMap, length, splitAt, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool, otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (writeFile)
+import Prelude (Double, Num((*), (+)), RealFrac(round), error, ($!))
+
 import qualified Data.Aeson as Aeson
 import Control.DeepSeq (rnf)
 import Control.Exception (evaluate)

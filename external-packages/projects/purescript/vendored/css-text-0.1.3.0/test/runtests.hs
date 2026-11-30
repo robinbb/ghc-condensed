@@ -1,4 +1,6 @@
 {-# LANGUAGE OverloadedStrings #-}
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 import Text.CSS.Parse
 import Text.CSS.Render
 import Test.Hspec

@@ -1,5 +1,4 @@
 {-# LANGUAGE ConstraintKinds  #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE TypeFamilies     #-}
 {-# LANGUAGE TypeOperators    #-}
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
@@ -47,6 +46,8 @@ module Servant.API.Generic (
     -- * re-exports
     Generic (Rep),
   ) where
+
+import Data.Function ((.))
 
 -- Based on servant-generic licensed under MIT License
 --

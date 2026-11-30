@@ -5,4 +5,5 @@
 module Data.IORef.Compat.Repl.Batteries (
   module Data.IORef.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" Data.IORef.Compat

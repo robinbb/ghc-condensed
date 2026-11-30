@@ -4,6 +4,8 @@
 --
 module Test.Codec.Compression.Zlib.Internal where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Codec.Compression.Zlib.Internal
 import Test.Codec.Compression.Zlib.Stream ()
 import Test.QuickCheck

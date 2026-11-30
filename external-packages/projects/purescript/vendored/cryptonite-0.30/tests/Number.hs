@@ -1,6 +1,10 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Number (tests) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Imports
 
 import Data.ByteArray (Bytes)

@@ -7,6 +7,13 @@
 
 module Backend.Variety where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($))
+import Prelude (error)
+
 import qualified Data.Map as M
 
 import Annex.Common

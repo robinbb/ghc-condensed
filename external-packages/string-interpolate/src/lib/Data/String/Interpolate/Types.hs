@@ -4,6 +4,8 @@ module Data.String.Interpolate.Types
   )
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data InterpSegment
   = Expression String
   | Verbatim String

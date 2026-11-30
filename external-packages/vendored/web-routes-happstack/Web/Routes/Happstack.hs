@@ -1,5 +1,7 @@
-{-# LANGUAGE FlexibleContexts, FlexibleInstances, MultiParamTypeClasses, TypeSynonymInstances, UndecidableInstances, PackageImports #-}
+{-# LANGUAGE UndecidableInstances, PackageImports #-}
 module Web.Routes.Happstack where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Applicative ((<$>))
 import Control.Monad (MonadPlus(mzero))

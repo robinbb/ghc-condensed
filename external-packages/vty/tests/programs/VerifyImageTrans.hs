@@ -1,6 +1,8 @@
 {-# LANGUAGE NamedFieldPuns #-}
 module VerifyImageTrans where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Verify.Graphics.Vty.Image
 
 import Graphics.Vty.Image.Internal

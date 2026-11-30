@@ -1,9 +1,10 @@
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE BlockArguments #-}
 
 module TestString ( tests ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Replace.Megaparsec
 import Text.Megaparsec

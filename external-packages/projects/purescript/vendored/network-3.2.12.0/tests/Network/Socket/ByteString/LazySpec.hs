@@ -3,6 +3,8 @@
 
 module Network.Socket.ByteString.LazySpec (main, spec) where
 
+import Data.String (fromString)
+
 import Prelude hiding (getContents)
 
 import Control.Concurrent (threadDelay)

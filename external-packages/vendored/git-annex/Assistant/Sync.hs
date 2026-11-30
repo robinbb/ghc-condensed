@@ -9,6 +9,16 @@
 
 module Assistant.Sync where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (const, flip, ($), (.))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+
 import Assistant.Common
 import Assistant.Pushes
 import Assistant.Alert

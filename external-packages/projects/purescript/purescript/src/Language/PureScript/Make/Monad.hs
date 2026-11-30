@@ -19,6 +19,8 @@ module Language.PureScript.Make.Monad
   , copyFile
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Codec.Serialise (Serialise)

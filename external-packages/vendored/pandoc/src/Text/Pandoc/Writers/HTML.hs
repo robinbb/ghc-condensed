@@ -1,9 +1,6 @@
 {-# LANGUAGE BangPatterns        #-}
-{-# LANGUAGE FlexibleContexts    #-}
-{-# LANGUAGE LambdaCase          #-}
 {-# LANGUAGE MultiWayIf          #-}
 {-# LANGUAGE OverloadedStrings   #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeApplications    #-}
 {-# LANGUAGE ViewPatterns        #-}
 {- |
@@ -30,6 +27,28 @@ module Text.Pandoc.Writers.HTML (
   writeRevealJs,
   tagWithAttributes
   ) where
+import Control.Monad (fail)
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (all, any, break, concatMap, elem, filter, foldl, init,
+                  last, length, lookup, map, notElem, null, reverse, sum,
+                  zipWith, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), mapM, mapM_, (=<<))
+import Control.Applicative (Applicative(pure, (*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=), (>)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show(show))
+import Prelude (Integer, Num((*), (+), (-)), RealFrac(truncate), even)
+import qualified Prelude (MonadFail(fail))
 import Control.Monad.State.Strict
     ( StateT, MonadState(get), gets, modify, evalStateT )
 import Control.Monad ( liftM, when, foldM, unless )

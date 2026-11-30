@@ -1,6 +1,8 @@
 {-# LANGUAGE CPP #-}
 module UnliftIO.DirectorySpec (spec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Hspec
 #if MIN_VERSION_directory(1,3,1)
 import System.FilePath

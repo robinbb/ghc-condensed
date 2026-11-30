@@ -1,5 +1,4 @@
 {-# OPTIONS_GHC -fno-warn-orphans #-}
-{-# LANGUAGE FlexibleInstances    #-}
 {- |
    Module      : Text.Pandoc.Lua.Orphans
    Copyright   : © 2012-2024 John MacFarlane
@@ -12,6 +11,13 @@
 Orphan instances for Lua's Pushable and Peekable type classes.
 -}
 module Text.Pandoc.Lua.Orphans () where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function ((.))
+import Text.Show (Show(show))
 
 import Data.Version (Version)
 import HsLua

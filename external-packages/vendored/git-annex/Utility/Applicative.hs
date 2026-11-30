@@ -11,6 +11,13 @@ module Utility.Applicative (
 	(<$$>),
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
+
 {- Like <$> , but supports one level of currying.
  - 
  - foo v = bar <$> action v  ==  foo = bar <$$> action

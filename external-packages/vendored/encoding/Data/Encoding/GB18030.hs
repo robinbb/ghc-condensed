@@ -1,9 +1,17 @@
 {- This file has been auto-generated. Do not edit it. -}
-{-# LANGUAGE MagicHash,DeriveDataTypeable #-}
+{-# LANGUAGE MagicHash #-}
 {- | GB18030 is a chinese character encoding that is mandatory in china (if you - don't implement it, you're not allowed to sell your software there). -}
 module Data.Encoding.GB18030
   (GB18030(GB18030))
   where
+
+import Prelude (fromInteger, negate)
+
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq)
+import Data.Ord (Ord((<), (>)))
+import Text.Show (Show)
+import Prelude (Num((*), (+), (-)), fromIntegral)
 
 import Control.Throws
 import Data.Encoding.Base

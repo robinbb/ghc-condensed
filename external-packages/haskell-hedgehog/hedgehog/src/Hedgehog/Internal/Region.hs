@@ -11,6 +11,8 @@ module Hedgehog.Internal.Region (
   , finishRegion
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Control.Concurrent.STM (STM, TVar)
 import qualified Control.Concurrent.STM.TMVar as TMVar
 import qualified Control.Concurrent.STM.TVar as TVar

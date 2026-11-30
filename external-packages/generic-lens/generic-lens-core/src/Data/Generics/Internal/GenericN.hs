@@ -1,10 +1,4 @@
 {-# OPTIONS_HADDOCK hide          #-}
-{-# LANGUAGE DataKinds            #-}
-{-# LANGUAGE FlexibleContexts     #-}
-{-# LANGUAGE FlexibleInstances    #-}
-{-# LANGUAGE InstanceSigs         #-}
-{-# LANGUAGE PolyKinds            #-}
-{-# LANGUAGE ScopedTypeVariables  #-}
 {-# LANGUAGE TypeFamilies         #-}
 {-# LANGUAGE TypeOperators        #-}
 {-# LANGUAGE UndecidableInstances #-}
@@ -38,6 +32,7 @@ data family Param :: Nat -> j -> k
 newtype instance Param n (a :: Type)
   = StarParam { getStarParam :: a}
 
+type Indexed :: k -> Nat -> k
 type family Indexed (t :: k) (i :: Nat) :: k where
   Indexed (t a) i = Indexed t (i + 1) (Param i a)
   Indexed t _     = t

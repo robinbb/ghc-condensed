@@ -11,6 +11,14 @@
 -}
 module Text.Pandoc.Readers.Mdoc.Standards (standard) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe)
+import Data.Function (flip)
+
 import Data.Map (fromList, Map)
 import qualified Data.Map as M
 import Data.Text

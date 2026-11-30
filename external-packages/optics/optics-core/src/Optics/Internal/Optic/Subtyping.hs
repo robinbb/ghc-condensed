@@ -8,6 +8,10 @@
 -- in subsequent releases.
 module Optics.Internal.Optic.Subtyping where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.TypeLits (ErrorMessage(..), TypeError)
 
 import Optics.Internal.Optic.TypeLevel

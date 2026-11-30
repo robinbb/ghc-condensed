@@ -20,6 +20,9 @@ module Time.System
     , timezoneCurrent
     ) where
 
+import Data.Function ((.))
+import System.IO (IO)
+
 import Control.Applicative
 import Time.Types
 import Data.Hourglass.Time

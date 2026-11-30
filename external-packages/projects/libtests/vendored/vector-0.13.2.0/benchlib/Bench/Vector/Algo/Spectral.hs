@@ -1,5 +1,7 @@
 module Bench.Vector.Algo.Spectral ( spectral ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Vector.Unboxed as V
 
 import Data.Bits

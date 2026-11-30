@@ -3,6 +3,8 @@
 
 module Version where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Data.Version (showVersion)

@@ -56,6 +56,21 @@ module System.IO.Binary(
                        hFullBlockInteract, fullBlockInteract
                         ) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List (length, (++))
+import Data.Char (Char)
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (FilePath, IO)
+import Prelude (Num((+), (-)))
+
 import Data.Word (Word8())
 import Foreign.C.String (peekCStringLen, withCString)
 import Foreign.C.Types (CChar())

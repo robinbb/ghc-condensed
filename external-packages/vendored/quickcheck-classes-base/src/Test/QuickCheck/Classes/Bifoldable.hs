@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 #if HAVE_QUANTIFIED_CONSTRAINTS
 {-# LANGUAGE QuantifiedConstraints #-}
@@ -14,6 +13,12 @@ module Test.QuickCheck.Classes.Bifoldable
   , bifoldableFunctorLaws
 #endif
   ) where
+
+import Data.Function (id, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Show (Show)
+import Prelude (Integer)
 
 #if HAVE_BINARY_LAWS
 import Data.Bifoldable(Bifoldable(..))

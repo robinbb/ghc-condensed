@@ -4,6 +4,9 @@
 
 module FileGeneratorTests (fileGenSpecs) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Control.Exception
 import Control.Monad (forM_)
 import GeneratorTestUtil

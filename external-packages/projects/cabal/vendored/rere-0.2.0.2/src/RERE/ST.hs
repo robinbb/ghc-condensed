@@ -1,7 +1,6 @@
 {-# LANGUAGE CPP                 #-}
 -- #define RERE_DEBUG
 
-{-# LANGUAGE ScopedTypeVariables #-}
 
 #ifdef RERE_DEBUG
 #if __GLASGOW_HASKELL__ >=702
@@ -23,6 +22,28 @@ module RERE.ST (
     matchST,
     matchDebugST,
     ) where
+
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List (unlines, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (flip, id, ($), (.))
+import Data.Functor (Functor(fmap, (<$)), (<$>))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>)))
+import Data.Enum (Enum(succ))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show, showsPrec), ShowS, showChar, showParen,
+                  showString, shows)
+import System.IO (IO, putStr)
+import Prelude (Num((+), (-)))
 
 #ifdef RERE_DEBUG
 import Debug.Trace

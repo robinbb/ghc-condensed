@@ -24,6 +24,8 @@ module DListProperties (test) where
 
 --------------------------------------------------------------------------------
 
+import GHC.IsList (fromListN)
+
 import qualified Control.Applicative as Applicative
 import Data.DList
 import qualified Data.List as List

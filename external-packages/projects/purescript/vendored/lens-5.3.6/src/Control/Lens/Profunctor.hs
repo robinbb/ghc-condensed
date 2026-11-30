@@ -26,8 +26,6 @@ module Control.Lens.Profunctor
   , toTraversal
   ) where
 
-import Prelude ()
-
 import Control.Lens.Internal.Prelude
 import Control.Lens.Type (Optic, LensLike)
 import Control.Lens.Internal.Context (Context (..), sell)

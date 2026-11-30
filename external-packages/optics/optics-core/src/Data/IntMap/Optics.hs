@@ -43,6 +43,10 @@ module Data.IntMap.Optics
   , ge
   ) where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.IntMap (IntMap)
 import qualified Data.IntMap as IntMap
 

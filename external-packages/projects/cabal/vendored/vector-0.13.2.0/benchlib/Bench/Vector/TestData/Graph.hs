@@ -2,6 +2,8 @@ module Bench.Vector.TestData.Graph
   ( randomGraph
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import System.Random.Stateful
 import qualified Data.Vector as V
 import qualified Data.Vector.Mutable as MV

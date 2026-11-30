@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 
 -- |
 -- Module      : Data.X509.Internal
@@ -17,6 +16,16 @@ module Data.X509.Internal (
     safeDecode,
     safeCharacterToString,
 ) where
+
+import Data.List (length, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (otherwise)
+import Data.Function (const, flip, ($), (.))
+import Control.Monad (Monad(return, (>>=)))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (seq)
 
 import Control.Exception (
     SomeAsyncException,

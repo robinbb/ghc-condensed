@@ -1,14 +1,34 @@
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE StrictData #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE OverloadedStrings #-}
 module Text.Pandoc.Citeproc
   ( processCitations,
     getReferences,
   )
 where
+
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (concatMap, dropWhile, elem, filter, foldr, init, last,
+                  map, null, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (const, id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)), mapM, mapM_)
+import Control.Applicative (Applicative(pure))
+import Data.Foldable (Foldable(foldMap))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((>)))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show(show))
+import System.IO (FilePath)
 
 import Citeproc
 import Citeproc.Pandoc ()

@@ -1,4 +1,4 @@
-{-# LANGUAGE NumDecimals #-}
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Default.Class
 import qualified Data.Vector.Unboxed as U
 import Text.Printf

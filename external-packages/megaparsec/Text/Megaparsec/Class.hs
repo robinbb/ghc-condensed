@@ -1,6 +1,4 @@
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE FunctionalDependencies #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE Safe #-}
 {-# LANGUAGE TupleSections #-}
 {-# LANGUAGE UndecidableInstances #-}
@@ -24,6 +22,16 @@ module Text.Megaparsec.Class
   ( MonadParsec (..),
   )
 where
+
+import Data.Maybe (Maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
 
 import Control.Monad
 import Control.Monad.Identity

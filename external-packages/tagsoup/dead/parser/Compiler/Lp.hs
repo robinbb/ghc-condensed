@@ -1,6 +1,7 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 
 module Compiler.Lp where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Data
 import Compiler.Util

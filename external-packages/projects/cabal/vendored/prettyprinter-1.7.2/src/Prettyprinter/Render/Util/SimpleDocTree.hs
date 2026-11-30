@@ -23,6 +23,21 @@ module Prettyprinter.Render.Util.SimpleDocTree (
 
 
 
+import Data.List (map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Char (Char)
+import Data.Function (const, (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad((>>=)), MonadFail(fail))
+import Data.Foldable (Foldable(foldMap))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Text.Show (Show)
+import qualified Prelude (Foldable(foldr))
+
 import           Control.Applicative
 import           Data.Text           (Text)
 import qualified Data.Text           as T

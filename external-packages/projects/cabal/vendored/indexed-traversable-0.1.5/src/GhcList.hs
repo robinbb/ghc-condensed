@@ -9,6 +9,7 @@ module GhcList (
 ) where
 
 #if MIN_VERSION_base(4,17,0)
+
 import GHC.List (build)
 #else
 import GHC.Exts (build)

@@ -1,6 +1,6 @@
 -- File created: 2008-11-07 17:30:16
 
-{-# LANGUAGE CPP, MultiParamTypeClasses, FlexibleInstances #-}
+{-# LANGUAGE CPP #-}
 
 module Data.ListTrie.Base.Map
    ( Map(..), OrdMap(..)

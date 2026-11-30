@@ -4,6 +4,8 @@ module DoubleToScientific (
     doubleToScientificTests,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- import Debug.Trace
 -- import Data.Ratio ((%))
 

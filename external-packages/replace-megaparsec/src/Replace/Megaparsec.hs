@@ -81,11 +81,7 @@
 -- that possible without adding new typeclasses.
 
 
-{-# LANGUAGE LambdaCase #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE TypeFamilies #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE TypeOperators #-}
@@ -116,6 +112,18 @@ module Replace.Megaparsec
   )
 where
 
+
+import Data.List (foldr)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Traversable (Traversable(traverse))
+import Data.Ord (Ord((>=)))
+import Data.Monoid (Monoid(mconcat))
+import Prelude (undefined, type (~))
 
 import Data.Bifunctor
 import Data.Functor.Identity

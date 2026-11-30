@@ -14,6 +14,21 @@
 -- Exposes documentation data types used for (some) of Haddock.
 module Documentation.Haddock.Types where
 
+import Data.List (foldr, map)
+import Data.Maybe (Maybe)
+import Data.Tuple (snd)
+import Data.Function (flip, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Foldable (Foldable)
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+
 #if !MIN_VERSION_base(4,8,0)
 import Control.Applicative
 import Data.Foldable

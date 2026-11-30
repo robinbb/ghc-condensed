@@ -1,6 +1,4 @@
 {-# LANGUAGE CPP
-           , NoImplicitPrelude
-           , FlexibleContexts
            , TupleSections #-}
 
 #if __GLASGOW_HASKELL__ >= 702
@@ -54,6 +52,8 @@ module Control.Concurrent.MVar.Lifted
 --------------------------------------------------------------------------------
 
 -- from base:
+import Control.Monad ((>>), (>>=))
+
 import Prelude       ( (.) )
 import Data.Bool     ( Bool(False, True) )
 import Data.Function ( ($) )
@@ -157,11 +157,11 @@ modifyMVar :: (MonadBaseControl IO m) => MVar a -> (a -> m (a, b)) -> m b
 modifyMVar mv f = control $ \runInIO -> mask $ \restore -> do
     aborted <- newIORef True
     let f' x = do
-        (x', a) <- f x
-        liftBase $ mask_ $ do
-          writeIORef aborted False
-          MVar.putMVar mv x'
-        return a
+          (x', a) <- f x
+          liftBase $ mask_ $ do
+            writeIORef aborted False
+            MVar.putMVar mv x'
+          return a
     x <- MVar.takeMVar mv
     stM <- restore (runInIO (f' x)) `onException` MVar.putMVar mv x
     abort <- readIORef aborted
@@ -195,11 +195,11 @@ modifyMVarMasked :: (MonadBaseControl IO m) => MVar a -> (a -> m (a, b)) -> m b
 modifyMVarMasked mv f = control $ \runInIO -> mask_ $ do
     aborted <- newIORef True
     let f' x = do
-        (x', a) <- f x
-        liftBase $ do
-          writeIORef aborted False
-          MVar.putMVar mv x'
-        return a
+          (x', a) <- f x
+          liftBase $ do
+            writeIORef aborted False
+            MVar.putMVar mv x'
+          return a
     x <- MVar.takeMVar mv
     stM <- runInIO (f' x) `onException` MVar.putMVar mv x
     abort <- readIORef aborted

@@ -18,6 +18,16 @@ module Backend.GitRemoteAnnex (
 	isGitRemoteAnnexKey,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True))
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Prelude (Num((-)))
+
 import Annex.Common
 import Types.Key
 import Types.Backend

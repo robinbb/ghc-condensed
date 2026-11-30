@@ -1,7 +1,7 @@
 {-# LANGUAGE TupleSections #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE FlexibleInstances #-}
+
+
+
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE CPP #-}
@@ -15,6 +15,30 @@ module Codec.Picture.Jpg( decodeJpeg
                         , encodeJpeg
                         , JpgEncodable
                         ) where
+
+import Prelude (fromInteger, negate)
+
+import Data.List (concat, head, length, lookup, map, maximum, sum, take,
+                  zip, (++), (!!))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), mapM, mapM_, sequence_)
+import Control.Applicative (Applicative(pure))
+import Data.Foldable (Foldable(foldMap))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(max, min, (<), (>), (>=)))
+import Data.Enum (Enum(fromEnum, toEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+import Prelude (Integral(div, divMod, quot), Num(abs, (*), (+), (-)), error,
+                fromIntegral, undefined, type (~))
 
 #if !MIN_VERSION_base(4,8,0)
 import Data.Foldable( foldMap )

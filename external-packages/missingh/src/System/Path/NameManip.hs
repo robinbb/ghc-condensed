@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase #-}
 {-# OPTIONS_GHC -fno-warn-name-shadowing #-}
 {- |
    Module     : System.Path.NameManip
@@ -14,6 +13,16 @@ Written by Volker Wysk
 -}
 
 module System.Path.NameManip where
+
+import Data.List (break, filter, init, last, reverse, tail, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst, snd)
+import Data.Bool ((&&))
+import Data.Function (flip, ($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import System.IO (IO)
 
 import           Data.List        (intercalate, unfoldr)
 import           System.Directory (getCurrentDirectory)

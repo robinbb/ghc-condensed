@@ -19,6 +19,15 @@ module Annex.DirHashes (
 	display_32bits_as_dir
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Int (Int)
+import Prelude (fromIntegral)
+
 import Data.Default
 import Data.Bits
 import qualified Data.List.NonEmpty as NE

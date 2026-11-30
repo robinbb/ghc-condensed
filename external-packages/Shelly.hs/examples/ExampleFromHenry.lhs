@@ -18,6 +18,12 @@ Shelly tells you to start with this, so here it is:
 > {-# LANGUAGE OverloadedStrings #-}
 > {-# LANGUAGE ExtendedDefaultRules #-}
 > {-# OPTIONS_GHC -fno-warn-type-defaults #-}
+> import Data.Eq ((==))
+> import Control.Monad (fail, (>>=), (>>))
+> import Data.String (fromString)
+> import Prelude (fromInteger, fromRational, negate)
+> import Data.Function (($))
+> import System.IO (IO)
 > import Shelly
 > import qualified Data.Text as T
 > import Data.Text (Text)

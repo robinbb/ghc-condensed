@@ -11,6 +11,8 @@
 --
 module Compat (constructBS) where
 
+import Data.Int (Int)
+
 import Foreign.ForeignPtr (ForeignPtr)
 import Data.Word (Word8)
 import Data.ByteString.Internal (ByteString (..))

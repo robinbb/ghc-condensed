@@ -2,6 +2,16 @@
 
 module Network.TLS.Types.Session where
 
+import Prelude (fromInteger)
+
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq)
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Text.Show (Show(show, showsPrec), ShowS, showChar, showParen,
+                  showString, shows)
+
 import Codec.Serialise
 import Crypto.Debug (DebugShow (..))
 import qualified Data.ByteString as B

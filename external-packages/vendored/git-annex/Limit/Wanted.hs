@@ -7,6 +7,15 @@
 
 module Limit.Wanted where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Right))
+import Data.Bool (Bool(False))
+import Data.Function (const, ($))
+import Data.String (String)
+
 import Annex.Common
 import Annex.Wanted
 import Limit

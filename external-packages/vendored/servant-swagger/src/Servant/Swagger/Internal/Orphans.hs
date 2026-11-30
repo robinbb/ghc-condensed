@@ -1,9 +1,10 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 
 module Servant.Swagger.Internal.Orphans where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Proxy (Proxy (..))
 import Data.Swagger

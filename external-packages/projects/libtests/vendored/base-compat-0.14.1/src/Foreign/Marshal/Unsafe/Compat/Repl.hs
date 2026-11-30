@@ -5,4 +5,5 @@
 module Foreign.Marshal.Unsafe.Compat.Repl (
   module Foreign.Marshal.Unsafe.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" Foreign.Marshal.Unsafe.Compat

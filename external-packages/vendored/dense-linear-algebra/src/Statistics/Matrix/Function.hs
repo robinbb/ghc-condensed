@@ -2,6 +2,14 @@
 -- |
 module Statistics.Matrix.Function where
 
+import Prelude (fromInteger)
+
+import Data.Bool (otherwise)
+import Control.Monad (Monad(return, (>>)))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (Double, Num((*), (+)))
+
 -- | Multiply a number by itself.
 square :: Double -> Double
 square x = x * x

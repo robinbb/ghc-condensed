@@ -123,6 +123,8 @@ module Turtle.Tutorial (
     -- $faq
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Turtle
 
 -- $introduction

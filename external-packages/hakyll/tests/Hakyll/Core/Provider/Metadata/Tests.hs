@@ -5,6 +5,16 @@ module Hakyll.Core.Provider.Metadata.Tests
     ) where
 
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Function (($))
+import Data.Eq (Eq)
+import Data.String (String)
+import Text.Show (Show(show))
+
 --------------------------------------------------------------------------------
 #if MIN_VERSION_aeson(2,0,0)
 import qualified Data.Aeson.KeyMap             as KeyMap

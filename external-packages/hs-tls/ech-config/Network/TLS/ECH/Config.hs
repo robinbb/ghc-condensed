@@ -32,6 +32,24 @@ module Network.TLS.ECH.Config (
     sizeOfECHConfig,
 ) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List (init, map, sum, takeWhile, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Function (id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)), MonadFail(fail), mapM)
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+import Prelude (Num((+), (-)), fromIntegral)
+
 import qualified Control.Exception as E
 import Control.Monad (unless, when)
 import qualified Data.ByteString as BS

@@ -3,6 +3,8 @@
 --
 module Language.PureScript.Linter (lint, module L) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Control.Monad.Writer.Class (MonadWriter(..), censor)

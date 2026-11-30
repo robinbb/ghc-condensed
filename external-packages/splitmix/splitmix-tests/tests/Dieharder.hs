@@ -1,7 +1,8 @@
 {-# LANGUAGE BangPatterns        #-}
 {-# LANGUAGE GADTs               #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 module Main (main) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Concurrent.QSem
 import Control.DeepSeq         (force)

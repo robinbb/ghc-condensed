@@ -1,10 +1,12 @@
 {-# LANGUAGE CPP        #-}
-{-# LANGUAGE RankNTypes #-}
 
 #ifndef BITVEC_THREADSAFE
 module Tests.SetOps (setOpTests) where
 #else
 module Tests.SetOpsTS (setOpTests) where
+import Data.Eq ((==))
+import Prelude (fromInteger, fromRational, negate)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 #endif
 
 import Support (twoTimesMore)

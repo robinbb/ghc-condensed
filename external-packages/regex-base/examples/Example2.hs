@@ -1,4 +1,7 @@
 {-# OPTIONS_GHC -fglasgow-exts #-}
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 import Text.Regex.Base
 import Text.Regex.Posix(Regex,(=~),(=~~)) -- or DFA or PCRE or PosixRE
 import qualified Data.ByteString.Char8 as B(ByteString,pack)

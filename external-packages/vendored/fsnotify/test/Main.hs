@@ -5,6 +5,8 @@
 
 module Main where
 
+import Data.String (fromString)
+
 import Control.Monad
 import Control.Monad.IO.Class
 import Data.String.Interpolate

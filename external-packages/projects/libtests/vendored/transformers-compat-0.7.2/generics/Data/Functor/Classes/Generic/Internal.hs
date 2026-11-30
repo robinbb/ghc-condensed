@@ -6,12 +6,7 @@
 {-# LANGUAGE PatternGuards #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE EmptyDataDecls #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE TypeSynonymInstances #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 
 #if __GLASGOW_HASKELL__ >= 708
 {-# LANGUAGE EmptyCase #-}
@@ -103,6 +98,8 @@ module Data.Functor.Classes.Generic.Internal
   , IsNullaryDataType(..)
   , IsNullaryCon(..)
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Char (isSymbol, ord)
 import Data.Functor.Classes

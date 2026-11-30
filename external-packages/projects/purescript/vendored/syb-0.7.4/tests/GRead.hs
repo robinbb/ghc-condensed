@@ -1,5 +1,13 @@
 module GRead (tests) where
 
+import Prelude (fromInteger, negate)
+
+import Data.List ((++))
+import Data.Bool (Bool(True))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+
 {-
 
 The following examples achieve branch coverage for the various

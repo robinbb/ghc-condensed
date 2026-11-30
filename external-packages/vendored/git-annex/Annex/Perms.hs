@@ -32,6 +32,16 @@ module Annex.Perms (
 	hasThawHook,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (either)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), otherwise, (||))
+import Data.Function (const, flip, ($), (.))
+import Data.Eq (Eq((==)))
+
 import Annex.Common
 import Annex.Hook
 import Utility.FileMode

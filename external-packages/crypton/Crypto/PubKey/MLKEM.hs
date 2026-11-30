@@ -30,7 +30,6 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Crypto.PubKey.MLKEM (
     -- * Parameter sets
@@ -60,6 +59,19 @@ module Crypto.PubKey.MLKEM (
     encapsulationCoinsSize,
     sharedSecretSize,
 ) where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (error, type (~))
 
 import Data.Proxy (Proxy (..))
 import Foreign.C.Types (CInt (..))

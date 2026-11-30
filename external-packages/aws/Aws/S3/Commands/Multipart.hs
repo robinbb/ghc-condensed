@@ -1,5 +1,6 @@
 module Aws.S3.Commands.Multipart
 where
+import Data.String (fromString)
 import           Aws.Aws
 import           Aws.Core
 import           Aws.S3.Core

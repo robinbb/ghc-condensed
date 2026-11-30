@@ -1,6 +1,8 @@
 
 module KAT_CMAC (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Crypto.MAC.CMAC as CMAC
 import           Crypto.Cipher.Types (Cipher, cipherInit, BlockCipher, ecbEncrypt, blockSize)
 import           Crypto.Error (eitherCryptoError)

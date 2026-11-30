@@ -48,7 +48,7 @@ test-suite test-sha
                  QuickCheck >= 2.5 && < 3,
                  test-framework >= 0.8.0.3 && < 10000,
                  test-framework-quickcheck2 >= 0.3.0.2 && < 10000
-  extensions: BangPatterns, MultiParamTypeClasses, DeriveDataTypeable
+  extensions: BangPatterns
   GHC-Options: -O2 -Wall -fno-ignore-asserts -fno-warn-orphans
                -funbox-strict-fields -fwarn-tabs
   cpp-options: -DSHA_TEST

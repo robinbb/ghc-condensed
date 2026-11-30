@@ -11,6 +11,8 @@ pretty-print a Haskell data type.
 -}
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Text.Pretty.Simple (pPrint)
 
 import Example.Data (bar)

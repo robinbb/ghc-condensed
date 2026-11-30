@@ -3,6 +3,17 @@
 module Text.Pandoc.Citeproc.Data
   (biblatexStringMap)
 where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (foldr, length, map)
+import Data.Either (Either(Right))
+import Data.Function (id, ($))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord((>)))
+import Data.Monoid (Monoid(mempty))
+import System.IO (FilePath)
 import Data.FileEmbed
 import Data.ByteString (ByteString)
 import qualified Data.Map as M

@@ -14,6 +14,18 @@ module Data.Hourglass.Zone
     , TimezoneMinutes(..)
     ) where
 
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Bool (otherwise)
+import Data.Function ((.))
+import Data.Eq (Eq)
+import Data.Ord (Ord((<), (>)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integral(divMod), Num(abs))
+
 -- | standard representation for timezone
 class Timezone tz where
     -- | offset in minutes from UTC. valid values should be between -12*60 to +14*60

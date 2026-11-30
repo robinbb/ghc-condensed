@@ -9,6 +9,17 @@
 
 module Command.Init where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(True), otherwise, (||))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=)))
+import Data.String (String)
+import Text.Show (Show(show))
+
 import Command
 import Annex.Init
 import Annex.Version

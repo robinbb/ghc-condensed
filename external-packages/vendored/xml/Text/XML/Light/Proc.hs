@@ -13,6 +13,14 @@
 
 module Text.XML.Light.Proc where
 
+import Data.List (concatMap, filter)
+import Data.Maybe (Maybe)
+import Data.Bool (Bool, otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+
 import Text.XML.Light.Types
 
 import Data.Maybe(listToMaybe)

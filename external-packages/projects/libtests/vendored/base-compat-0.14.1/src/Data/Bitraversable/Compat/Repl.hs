@@ -5,4 +5,5 @@
 module Data.Bitraversable.Compat.Repl (
   module Data.Bitraversable.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" Data.Bitraversable.Compat

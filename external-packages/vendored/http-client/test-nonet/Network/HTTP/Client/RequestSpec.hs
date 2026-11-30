@@ -1,6 +1,23 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Network.HTTP.Client.RequestSpec where
 
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (lookup, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False))
+import Data.Function (const, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (error)
+
 import Blaze.ByteString.Builder (fromByteString)
 import Control.Applicative as A ((<$>))
 import Control.Monad (join, forM_, (<=<))

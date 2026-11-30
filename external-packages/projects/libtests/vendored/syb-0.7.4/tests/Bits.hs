@@ -1,6 +1,7 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 
 module Bits (tests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 {-
 
@@ -173,11 +174,12 @@ readB x = ReadB (\bs -> if length bs >= x
 
 
 -- | Generically map bit streams to terms
-readBin :: Data t => ReadB t
+readBin :: forall t. Data t => ReadB t
 readBin = result
  where
 
   -- The worker, which we also use as type argument
+  result :: ReadB t
   result = if isAlgType myDataType
 
              then do bin <- readB (lengthNat (max - 1))

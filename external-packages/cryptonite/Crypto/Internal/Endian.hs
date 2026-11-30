@@ -11,6 +11,8 @@ module Crypto.Internal.Endian
     , fromLE64, toLE64
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Crypto.Internal.Compat (byteSwap64)
 import Data.Word (Word64)
 

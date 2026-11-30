@@ -1,9 +1,10 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE MultiWayIf #-}
 {-# LANGUAGE PatternSynonyms #-}
 module TwinkleBear.Lesson05 (main) where
+
+import Data.String (fromString)
 
 import Prelude hiding (init)
 import Control.Applicative

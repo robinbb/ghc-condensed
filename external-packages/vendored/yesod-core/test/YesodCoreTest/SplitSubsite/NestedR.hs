@@ -1,6 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TypeFamilies #-}
@@ -17,6 +14,10 @@
 -- 'isInstance' and delegates to it — exactly the cross-module splitting that
 -- "YesodCoreTest.NestedDispatch.Runtime" demonstrates for top-level sites.
 module YesodCoreTest.SplitSubsite.NestedR (NestedR(..)) where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Yesod.Core
 import Yesod.Core.Dispatch

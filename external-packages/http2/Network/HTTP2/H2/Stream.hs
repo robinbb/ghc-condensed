@@ -2,6 +2,8 @@
 
 module Network.HTTP2.H2.Stream where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Concurrent
 import Control.Concurrent.STM
 import qualified Control.Exception as E

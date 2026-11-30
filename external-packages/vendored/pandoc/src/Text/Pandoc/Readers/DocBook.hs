@@ -1,6 +1,4 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE LambdaCase #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE TemplateHaskell #-}
 {- |
    Module      : Text.Pandoc.Readers.DocBook
@@ -14,6 +12,23 @@
 Conversion of DocBook XML to 'Pandoc' document.
 -}
 module Text.Pandoc.Readers.DocBook ( readDocBook ) where
+import Control.Monad (fail)
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (any, break, drop, elem, filter, length, map, maximum,
+                  minimum, null, replicate, sum, take, zip, zipWith, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (flip, id, ($), (.))
+import Data.Functor (Functor(fmap, (<$)), (<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), mapM, mapM_, sequence)
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=), (>), (>=)))
+import Data.Int (Int)
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show)
+import Prelude (Fractional((/)), Num((*), (+), (-)))
 import Control.Monad (MonadPlus(mplus))
 import Control.Applicative ()
 import Control.Monad.State.Strict
@@ -985,7 +1000,8 @@ parseBlock (Elem e) = do
   if qName (elName e) `elem` sectionTags
      then return parsedBlock
      else return $ addPandocAttributes (getRoleAttr e) parsedBlock
-   where skip = do
+   where skip :: PandocMonad m => DB m Blocks
+         skip = do
            let qn = qName $ elName e
            let name = if "pi-" `T.isPrefixOf` qn
                          then "<?" <> qn <> "?>"
@@ -1375,7 +1391,8 @@ parseInline (Elem e) = do
   return $ case qName (elName e) of
     "emphasis" -> parsedInline
     _ -> addPandocAttributes (getRoleAttr e) parsedInline
-   where skip = do
+   where skip :: PandocMonad m => DB m Inlines
+         skip = do
            let qn = qName $ elName e
            let name = if "pi-" `T.isPrefixOf` qn
                          then "<?" <> qn <> "?>"

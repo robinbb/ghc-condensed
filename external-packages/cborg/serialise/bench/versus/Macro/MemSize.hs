@@ -1,6 +1,10 @@
 {-# LANGUAGE BangPatterns #-}
 module Macro.MemSize where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Macro.Types
 
 class MemSize a where

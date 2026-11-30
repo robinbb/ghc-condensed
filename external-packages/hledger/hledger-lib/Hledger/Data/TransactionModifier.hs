@@ -12,6 +12,8 @@ module Hledger.Data.TransactionModifier (
 )
 where
 
+import Data.String (fromString)
+
 import Prelude hiding (Applicative(..))
 import Control.Applicative (Applicative(..), (<|>))
 import Data.Function ((&))

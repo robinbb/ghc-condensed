@@ -12,10 +12,7 @@
 -- 'pandocBiblioCompiler' is a convenience wrapper which works like 'pandocCompiler',
 -- but also takes paths to compiled bibliography and csl files;
 -- 'pandocBibliosCompiler' is similar but instead takes a glob pattern for bib files.
-{-# LANGUAGE Arrows                     #-}
-{-# LANGUAGE DeriveDataTypeable         #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE LambdaCase                 #-}
 {-# LANGUAGE OverloadedStrings          #-}
 module Hakyll.Web.Pandoc.Biblio
     ( CSL (..)
@@ -30,6 +27,24 @@ module Hakyll.Web.Pandoc.Biblio
     , pandocBibliosCompiler
     ) where
 
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (foldr, map, zipWith, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, uncurry)
+import Data.Function (const, flip, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative(pure))
+import Data.Enum (Enum(toEnum))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integer)
 
 --------------------------------------------------------------------------------
 import           Control.Monad                 (liftM)

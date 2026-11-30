@@ -2,6 +2,23 @@
 
 module Test.Docs(main) where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just), maybe)
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad ((=<<))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<=), (>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (error)
+
 import Development.Shake
 import Development.Shake.FilePath
 import qualified System.FilePattern.Directory as IO
@@ -72,8 +89,8 @@ main = testBuild (notCI . defaultTest) $ do
 
         let (imports,rest) = partition ("import " `isPrefixOf`) $ showCode src
         writeFileChanged out $ unlines $
-            ["{-# LANGUAGE DeriveDataTypeable, RankNTypes, ExtendedDefaultRules, GeneralizedNewtypeDeriving #-}"
-            ,"{-# LANGUAGE NoMonomorphismRestriction, ScopedTypeVariables, ConstraintKinds, FlexibleContexts, TypeFamilies #-}"
+            ["{-# LANGUAGE ExtendedDefaultRules, GeneralizedNewtypeDeriving #-}"
+            ,"{-# LANGUAGE ConstraintKinds, TypeFamilies #-}"
             ,"{-# OPTIONS_GHC -w #-}"
             ,"module " ++ takeBaseName out ++ "() where"
             ,"import Control.Applicative"

@@ -1,4 +1,3 @@
-{-# language ExplicitNamespaces #-}
 -- |
 -- Module       : Data.Base16.Types
 -- Copyright    : (c) 2019-2026 Emily Pillmore
@@ -18,6 +17,8 @@ module Data.Base16.Types
 , extractBase16
 ) where
 
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.DeepSeq (NFData(..))
 import Data.Functor.Classes (Eq1(..), Ord1(..))

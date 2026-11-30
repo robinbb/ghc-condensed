@@ -1,12 +1,13 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE CPP #-}
 
 module ErrorMessages
   (
     tests
   ) where
+
+
+import Data.String (fromString)
 
 import Prelude.Compat
 

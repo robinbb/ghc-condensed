@@ -7,6 +7,15 @@
 
 module Logs.SingleValue.Pure where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+
 import Annex.Common
 import Logs.Line
 import Annex.VectorClock

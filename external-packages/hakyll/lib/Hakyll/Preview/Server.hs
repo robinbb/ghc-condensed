@@ -6,6 +6,19 @@ module Hakyll.Preview.Server
     ) where
 
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List ((++))
+import Data.Maybe (Maybe)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integer)
+
 --------------------------------------------------------------------------------
 import           Data.String
 import qualified Network.Wai.Handler.Warp       as Warp

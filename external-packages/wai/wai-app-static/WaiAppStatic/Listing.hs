@@ -6,6 +6,23 @@ module WaiAppStatic.Listing (
     defaultListing,
 ) where
 
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (concat, cycle, filter, length, map, null, replicate,
+                  reverse, unlines, zip, (++))
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return), mapM_)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, (>)), Ordering(GT, LT))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integral(div), Num((-)), realToFrac)
+
 import qualified Data.Text as T
 import Data.Time
 import Data.Time.Clock.POSIX

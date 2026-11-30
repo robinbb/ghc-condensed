@@ -23,6 +23,12 @@ module Data.Acid.Advanced
     , defaultArchiver
     ) where
 
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Acid.Abstract
 import Data.Acid.Archive
 import Data.Acid.Core

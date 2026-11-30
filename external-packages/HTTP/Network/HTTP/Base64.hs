@@ -21,6 +21,18 @@ module Network.HTTP.Base64
    , Octet
    ) where
 
+import Prelude (fromInteger)
+
+import Data.List (map, null, splitAt, (++))
+import Data.Bool (otherwise, (&&))
+import Data.Char (Char)
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Num((+), (-)), error, fromIntegral)
+
 {------------------------------------------------------------------------
 This is what RFC2045 had to say:
 

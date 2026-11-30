@@ -1,5 +1,15 @@
-{-# LANGUAGE FlexibleInstances,FlexibleContexts,MultiParamTypeClasses,CPP #-}
+{-# LANGUAGE CPP #-}
 module Data.Encoding.ByteSink where
+
+import Prelude (fromInteger)
+
+import Data.Either (Either(Left, Right))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Prelude (Num((+)), fromIntegral)
 
 import Data.Encoding.Exception
 

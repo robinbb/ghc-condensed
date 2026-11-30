@@ -1,5 +1,7 @@
 {-# LANGUAGE QuasiQuotes #-}
 {-# LANGUAGE OverloadedStrings #-}
+import Data.String (fromString)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Text.Hamlet.XML
 import qualified Text.XML as X
 import Test.HUnit

@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 #if HAVE_QUANTIFIED_CONSTRAINTS
 {-# LANGUAGE QuantifiedConstraints #-}
@@ -13,6 +12,14 @@ module Test.QuickCheck.Classes.Traversable
     traversableLaws
 #endif
   ) where
+
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Foldable (Foldable(foldMap))
+import Data.Traversable (Traversable(sequenceA, traverse))
+import Data.Eq (Eq((==)))
+import Text.Show (Show)
+import Prelude (Integer)
 
 import Data.Foldable (foldMap)
 import Data.Traversable (Traversable,fmapDefault,foldMapDefault,sequenceA,traverse)

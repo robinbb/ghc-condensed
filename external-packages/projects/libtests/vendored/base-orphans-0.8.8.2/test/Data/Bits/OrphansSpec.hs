@@ -1,6 +1,8 @@
 {-# LANGUAGE CPP #-}
 module Data.Bits.OrphansSpec (main, spec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Hspec
 
 #if MIN_VERSION_base(4,6,0)

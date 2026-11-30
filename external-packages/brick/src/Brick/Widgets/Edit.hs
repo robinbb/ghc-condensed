@@ -1,7 +1,5 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TemplateHaskell #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE CPP #-}
 -- | This module provides a basic text editor widget. You'll need to
 -- embed an 'Editor' in your application state and transform it with
@@ -41,6 +39,25 @@ module Brick.Widgets.Edit
   , DecodeUtf8(..)
   )
 where
+
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (concat)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (snd)
+import Data.Bool (Bool)
+import Data.Function (id, ($), (.))
+import Data.Functor ((<$>))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid)
+import Text.Show (Show(show))
 
 #if !(MIN_VERSION_base(4,11,0))
 import Data.Monoid

@@ -5,6 +5,10 @@ module Text.Microstache.RenderSpec
   , spec )
 where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Exception (evaluate)
 import Data.Aeson (object, KeyValue (..), Value (..))
 import Data.Text (Text)

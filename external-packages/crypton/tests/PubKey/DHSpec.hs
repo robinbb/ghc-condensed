@@ -2,6 +2,16 @@
 
 module PubKey.DHSpec (spec) where
 
+import Data.String (fromString)
+import Prelude (fromInteger, negate)
+
+import Data.Bool (Bool(True))
+import Data.Function (const, ($))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO)
+import Prelude (Num((+), (-)))
+
 import Control.Exception (evaluate)
 import Crypto.Error
 import qualified Crypto.PubKey.DH as DH

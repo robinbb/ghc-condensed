@@ -1,8 +1,20 @@
-{-# LANGUAGE PatternGuards, ScopedTypeVariables, BangPatterns, FlexibleContexts #-}
+{-# LANGUAGE PatternGuards, BangPatterns #-}
 
 module Text.EditDistance.STUArray (
         levenshteinDistance, levenshteinDistanceWithLengths, restrictedDamerauLevenshteinDistance, restrictedDamerauLevenshteinDistanceWithLengths
     ) where
+
+import Prelude (fromInteger)
+
+import Data.List (length)
+import Data.Bool ((&&))
+import Data.Char (Char)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(min, (>)))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Num((+), (-)))
 
 import Text.EditDistance.EditCosts
 import Text.EditDistance.MonadUtilities

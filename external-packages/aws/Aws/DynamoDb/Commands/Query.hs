@@ -21,6 +21,19 @@ module Aws.DynamoDb.Commands.Query
     , QueryResponse (..)
     ) where
 
+import Control.Monad ((>>=))
+import Data.String (fromString)
+
+import Data.List (map, (++))
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return), MonadFail(fail))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Text.Read (Read)
+import Text.Show (Show)
+
 -------------------------------------------------------------------------------
 import           Control.Applicative
 import           Data.Aeson

@@ -1,18 +1,14 @@
-{-# LANGUAGE DeriveDataTypeable        #-}
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE FlexibleContexts          #-}
-{-# LANGUAGE FlexibleInstances         #-}
 {-# LANGUAGE FunctionalDependencies    #-}
-{-# LANGUAGE MultiParamTypeClasses     #-}
-{-# LANGUAGE ScopedTypeVariables       #-}
 {-# LANGUAGE UndecidableInstances      #-}
 
 {-# LANGUAGE CPP #-}
 # if __GLASGOW_HASKELL__ <= 708
-{-# LANGUAGE OverlappingInstances      #-}
 #endif
 
 module GetC (tests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Test.Tasty.HUnit
 

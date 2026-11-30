@@ -7,6 +7,14 @@
 
 module Command.Inprogress where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (const, ($), (.))
+
 import Command
 import Annex.Transfer
 import Utility.Terminal

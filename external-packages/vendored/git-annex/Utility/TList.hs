@@ -26,6 +26,13 @@ module Utility.TList (
 	headTList,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool)
+import Data.Function (const, ($), (.))
+
 import Common
 
 import Control.Concurrent.STM

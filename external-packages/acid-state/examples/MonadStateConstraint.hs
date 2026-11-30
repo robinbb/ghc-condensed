@@ -1,8 +1,20 @@
-{-# LANGUAGE FlexibleContexts   #-}
 {-# LANGUAGE TemplateHaskell    #-}
 {-# LANGUAGE TypeFamilies       #-}
 
 module MonadStateConstraint (main) where
+
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (null, unwords, (++))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO, putStrLn)
 
 import           Control.Monad.Reader
 import           Control.Monad.State

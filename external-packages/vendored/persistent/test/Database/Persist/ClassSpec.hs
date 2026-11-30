@@ -1,5 +1,13 @@
 module Database.Persist.ClassSpec where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Right))
+import Data.Function (($))
+
 import Data.Time
 import Database.Persist.Class
 import Database.Persist.Types

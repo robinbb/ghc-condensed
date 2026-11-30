@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE TypeFamilies #-}
 -- |
 -- Module       : Data.ByteString.Lazy.Base64.URL
@@ -34,6 +33,14 @@ module Data.ByteString.Lazy.Base64.URL
 , parseBase64Unpadded
 ) where
 
+
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Either (Either)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap, (<$)))
+import Control.Applicative (Applicative(pure))
 
 import Data.Base64.Types
 import qualified Data.ByteString as BS

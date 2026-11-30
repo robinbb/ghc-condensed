@@ -847,11 +847,8 @@ Library
 
   default-extensions:
     OverloadedStrings,
-    FlexibleInstances,
-    MultiParamTypeClasses,
     TupleSections,
     PatternGuards,
-    ScopedTypeVariables,
     ExistentialQuantification
 
   ghc-options:         -Wall -fwarn-tabs -fno-warn-orphans

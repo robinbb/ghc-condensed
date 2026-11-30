@@ -1,6 +1,14 @@
 {-# LANGUAGE QuasiQuotes, OverloadedStrings #-}
 module RFC8785 (rfc8785Tests) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Prelude (Double)
+
 import Data.Text (Text)
 import Data.Word (Word64)
 import Test.Tasty (TestTree, testGroup)

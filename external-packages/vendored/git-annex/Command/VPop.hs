@@ -7,6 +7,16 @@
 
 module Command.VPop where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Num((-)))
+
 import Command
 import qualified Git
 import qualified Git.Command

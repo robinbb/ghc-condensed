@@ -1,11 +1,12 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE NamedFieldPuns #-}
-{-# LANGUAGE DisambiguateRecordFields #-}
 module Verify.Graphics.Vty.Image
   ( module Verify.Graphics.Vty.Image
   , module Graphics.Vty.Image
   )
 where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Verify.Graphics.Vty.Attributes
 import Graphics.Vty.Image

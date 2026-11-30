@@ -1,12 +1,7 @@
 {-# LANGUAGE AllowAmbiguousTypes #-}
 {-# LANGUAGE TypeApplications #-}
 {-# language ConstraintKinds #-}
-{-# language DataKinds #-}
-{-# language FlexibleContexts #-}
-{-# language FlexibleInstances #-}
 {-# language FunctionalDependencies #-}
-{-# language MultiParamTypeClasses #-}
-{-# language ScopedTypeVariables #-}
 {-# language TypeFamilies #-}
 {-# language TypeOperators #-}
 {-# language UndecidableInstances #-}
@@ -15,6 +10,9 @@ module Data.Generics.Internal.Wrapped
   ( Context
   , derived
   ) where
+
+import Data.Function ((.))
+import Prelude (type (~))
 
 import Data.Generics.Internal.Profunctor.Iso
 

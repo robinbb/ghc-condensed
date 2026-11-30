@@ -1,4 +1,5 @@
 module BumpVersion (main, Step(..), bumpVersion) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import           Control.Monad
 import qualified Data.Text as T
 import qualified Data.Text.IO as T

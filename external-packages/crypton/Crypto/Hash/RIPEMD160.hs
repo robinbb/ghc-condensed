@@ -1,5 +1,3 @@
-{-# LANGUAGE DataKinds #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE ForeignFunctionInterface #-}
 {-# LANGUAGE TypeFamilies #-}
 
@@ -13,6 +11,11 @@
 -- Module containing the binding functions to work with the
 -- RIPEMD160 cryptographic hash.
 module Crypto.Hash.RIPEMD160 (RIPEMD160 (..)) where
+
+import Prelude (fromInteger)
+
+import Text.Show (Show)
+import System.IO (IO)
 
 import Crypto.Hash.Types
 import Data.Data

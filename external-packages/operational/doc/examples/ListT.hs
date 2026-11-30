@@ -5,8 +5,10 @@
     List Monad Transformer
 
 ------------------------------------------------------------------------------}
-{-# LANGUAGE GADTs, Rank2Types, FlexibleInstances #-}
+{-# LANGUAGE GADTs #-}
 module ListT where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Monad
 import Control.Monad.Operational

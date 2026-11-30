@@ -73,6 +73,14 @@ module Debug.Pretty.Simple
   , pTraceMarkerOptIO
   ) where
 
+import Control.Monad ((>>=))
+
+import Data.Function (($), (.))
+import Control.Applicative (Applicative(pure))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+
 import Control.Monad ((<=<))
 import Data.Text.Lazy (Text, unpack)
 import Debug.Trace

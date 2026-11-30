@@ -21,6 +21,12 @@ module HsLua.Core.Run
   , withGCManagedState
   ) where
 
+import Control.Monad ((>>=))
+
+import Data.Either (Either)
+import Data.Function (flip, ($), (.))
+import System.IO (IO)
+
 import Control.Exception (bracket, try)
 import Control.Monad ((<$!>))
 import Foreign.ForeignPtr

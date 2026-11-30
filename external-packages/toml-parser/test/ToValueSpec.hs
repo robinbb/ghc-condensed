@@ -1,6 +1,10 @@
 {-# Language OverloadedStrings #-}
 module ToValueSpec where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Hspec (it, shouldBe, Spec)
 import Toml (Value'(Integer, Text, List))
 import Toml.Schema (ToValue(toValue))

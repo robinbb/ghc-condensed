@@ -20,6 +20,11 @@ module Data.BitUtil
     ( highestBitMask
     ) where
 
+import Prelude (fromInteger)
+
+import Data.Int (Int)
+import Data.Word (Word)
+
 -- On GHC, include MachDeps.h to get WORD_SIZE_IN_BITS macro.
 #if defined(__GLASGOW_HASKELL__)
 # include "MachDeps.h"

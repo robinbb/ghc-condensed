@@ -19,6 +19,13 @@ module Brick.Animation.Clock
   )
 where
 
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Prelude (Integer, Integral(div, divMod, toInteger),
+                Num(fromInteger, (*), (+), (-)))
+
 import Control.Monad.IO.Class (MonadIO, liftIO)
 import qualified Data.Time.Clock.System as C
 

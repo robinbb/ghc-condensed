@@ -11,6 +11,8 @@ module Text.HTML.DOM
     , parseSTChunks
     ) where
 
+import Data.String (fromString)
+
 import Control.Monad.Trans.Resource
 import Prelude hiding (readFile)
 import qualified Data.ByteString as S

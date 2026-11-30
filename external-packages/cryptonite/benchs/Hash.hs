@@ -2,6 +2,8 @@
 module Main where
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import System.Environment
 import qualified Data.ByteString.Lazy as L
 import "cryptonite" Crypto.Hash

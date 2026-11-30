@@ -1,9 +1,7 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE RecordWildCards #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE Trustworthy #-}
 
 -- |
@@ -30,6 +28,8 @@ module Criterion.Report
     , vector
     , vector2
     ) where
+
+import Data.String (fromString)
 
 import Control.Exception (Exception, IOException, throwIO)
 import Control.Monad (mplus)

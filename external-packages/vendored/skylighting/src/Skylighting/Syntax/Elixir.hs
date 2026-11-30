@@ -4,6 +4,8 @@
 -- Instead, modify xml/elixir.xml and 'make bootstrap'.
 module Skylighting.Syntax.Elixir (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

@@ -1,12 +1,15 @@
 {-# LANGUAGE BangPatterns        #-}
 {-# LANGUAGE OverloadedStrings   #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE ViewPatterns        #-}
 {-# OPTIONS_GHC -O2 #-}
 -- | Parser from lazy 'ByteString' to 'Tokens'.
 module Data.Aeson.Decoding.ByteString.Lazy (
     lbsToTokens,
 ) where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Data.ByteString.Lazy         (ByteString)
 import           Data.Char                    (chr)

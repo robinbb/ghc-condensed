@@ -1,15 +1,8 @@
-{-# LANGUAGE DataKinds              #-}
-{-# LANGUAGE DeriveDataTypeable     #-}
 {-# LANGUAGE DeriveGeneric          #-}
-{-# LANGUAGE FlexibleContexts       #-}
-{-# LANGUAGE FlexibleInstances      #-}
 {-# LANGUAGE FunctionalDependencies #-}
 
 
 {-# LANGUAGE OverloadedStrings      #-}
-{-# LANGUAGE PolyKinds              #-}
-{-# LANGUAGE RankNTypes             #-}
-{-# LANGUAGE ScopedTypeVariables    #-}
 {-# OPTIONS_HADDOCK not-home #-}
 
 module Servant.API.Stream (
@@ -35,6 +28,22 @@ module Servant.API.Stream (
     NetstringFraming,
     ) where
 
+
+import Control.Monad ((>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (foldr)
+import Data.Either (Either(Left, Right), either)
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap, (<$)))
+import Control.Monad (Monad(return), MonadFail(fail))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=)))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (IO)
 
 import           Control.Applicative
                  ((<|>))

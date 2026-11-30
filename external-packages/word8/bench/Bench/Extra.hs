@@ -1,5 +1,7 @@
 module Bench.Extra where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Word8
 
 oldIsAscii :: Word8 -> Bool

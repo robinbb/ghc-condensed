@@ -1,10 +1,28 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 
 module UnixTimeSpec (main, spec) where
+
+import Control.Monad ((>>=))
+import Data.String (fromString)
+
+import Data.List (replicate, zip)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(True), not, (&&))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>)), mapM_)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, (<), (>)))
+import Data.Int (Int)
+import Data.Ratio (Rational)
+import System.IO (IO)
+import Prelude (Fractional((/)), Integer,
+                Num(abs, fromInteger, negate, signum, (*), (+), (-)),
+                Real(toRational), RealFrac(truncate), fromIntegral,
+                realToFrac, seq)
 
 import Control.Concurrent (forkIO)
 import Control.Concurrent.MVar (newEmptyMVar, putMVar, takeMVar)

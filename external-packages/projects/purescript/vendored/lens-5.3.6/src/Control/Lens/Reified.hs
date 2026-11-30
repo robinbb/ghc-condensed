@@ -1,7 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE Rank2Types #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE TypeFamilies #-}
 ------------------------------------------------------------------------------
 -- |
@@ -14,6 +11,13 @@
 --
 ------------------------------------------------------------------------------
 module Control.Lens.Reified where
+
+import Data.List ((++))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (uncurry)
+import Data.Function (flip, id, ($), (.))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
 
 import Control.Applicative
 import Control.Arrow

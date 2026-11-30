@@ -1,11 +1,13 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 -- | White box tests for the internals of "Network.Run.Core".
 --
 -- The transient 'accept' errors and the closer failures handled there
 -- cannot be provoked through a real socket, so they are injected.
 module CoreSpec (spec) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 
 import Control.Concurrent
 import qualified Control.Exception as E

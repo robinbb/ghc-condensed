@@ -68,6 +68,18 @@ module Network.TLS.QUIC (
     defaultSupported,
 ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Either (Either)
+import Data.Tuple (snd)
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO)
+
 import Data.Default (def)
 
 import Network.TLS.Backend

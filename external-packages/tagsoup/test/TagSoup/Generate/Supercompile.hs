@@ -3,6 +3,8 @@
 
 module Supercompile(supercompiler) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Type
 import Simplify
 import Convert

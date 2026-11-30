@@ -1,6 +1,8 @@
-{-# LANGUAGE BangPatterns, CPP, FlexibleContexts #-}
+{-# LANGUAGE BangPatterns, CPP #-}
 
 module Main (main) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Applicative
 import Control.Exception (bracket)

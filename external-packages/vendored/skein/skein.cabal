@@ -86,7 +86,7 @@ Library
         BangPatterns
         CPP
         ForeignFunctionInterface
-        MultiParamTypeClasses
+
 
     Includes:
         skein.h

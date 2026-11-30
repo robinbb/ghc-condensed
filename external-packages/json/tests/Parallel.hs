@@ -18,6 +18,8 @@ module Parallel (
     pNon
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.QuickCheck
 import Data.List
 import Control.Concurrent (forkIO)

@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 
 -- |
 -- Module      : Crypto.Cipher.Types

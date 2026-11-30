@@ -7,6 +7,10 @@ module Web.Browser.OS
   ( openBrowser
   ) where
 
+import Data.Bool (Bool)
+import Data.String (String)
+import System.IO (IO)
+
 import Utils ( openBrowserWith )
 
 -- https://ss64.com/bash/xdg-open.html

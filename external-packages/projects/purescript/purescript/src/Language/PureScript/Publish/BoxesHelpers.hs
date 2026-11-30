@@ -4,6 +4,8 @@ module Language.PureScript.Publish.BoxesHelpers
   , module Language.PureScript.Publish.BoxesHelpers
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Data.Text (Text)

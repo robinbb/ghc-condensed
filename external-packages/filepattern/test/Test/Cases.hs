@@ -1,6 +1,8 @@
 
 module Test.Cases(testCases) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Util
 import System.FilePath((</>))
 import System.Info.Extra

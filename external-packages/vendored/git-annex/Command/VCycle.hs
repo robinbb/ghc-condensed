@@ -9,6 +9,14 @@
 
 module Command.VCycle where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(True), otherwise)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+
 import Command
 import Annex.View
 import Types.View

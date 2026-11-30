@@ -1,6 +1,4 @@
 {-# LANGUAGE CPP                   #-}
-{-# LANGUAGE FlexibleContexts      #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE BangPatterns          #-}
 
 module Aws.Aws
@@ -32,6 +30,8 @@ module Aws.Aws
 , awsIteratedList'
 )
 where
+
+import Data.String (fromString)
 
 import           Aws.Core
 import           Control.Applicative

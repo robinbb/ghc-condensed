@@ -3,6 +3,8 @@ module Test.LocalTime.Time
   )
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Time.Calendar.OrdinalDate.Compat
 import Data.Time.Calendar.WeekDate.Compat
 import Data.Time.Compat

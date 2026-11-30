@@ -3,6 +3,24 @@ module Text.Pandoc.Readers.LaTeX.Macro
   ( macroDef
   )
 where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Control.Monad (guard)
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (filter, length, map, repeat, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Data.Functor (Functor((<$)), (<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail), mapM_)
+import Control.Applicative (Applicative(pure, (*>), (<*)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+import Prelude (Num((+)))
 import Text.Pandoc.Extensions (Extension(..))
 import Text.Pandoc.Logging (LogMessage(MacroAlreadyDefined))
 import Text.Pandoc.Readers.LaTeX.Parsing
@@ -12,7 +30,6 @@ import Text.Pandoc.Shared (safeRead)
 import Text.Pandoc.Parsing hiding (blankline, mathDisplay, mathInline,
                             optional, space, spaces, withRaw, (<|>))
 import Control.Applicative ((<|>), optional)
-import Control.Monad (guard)
 import Data.Char (chr, isLetter, ord)
 import qualified Data.Map as M
 import qualified Data.Set as Set

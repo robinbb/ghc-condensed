@@ -1,5 +1,13 @@
 module Builders (tests) where
 
+import Prelude (fromInteger, fromRational)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Double, Integer)
+
 import Test.Tasty.HUnit
 
 import Data.Generics.Builders

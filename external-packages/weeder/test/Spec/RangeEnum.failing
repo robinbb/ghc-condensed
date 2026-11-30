@@ -1,1 +1,0 @@
-main: test/Spec/RangeEnum/RangeEnum.hs:14:13: (Instance) :: Enum Colour

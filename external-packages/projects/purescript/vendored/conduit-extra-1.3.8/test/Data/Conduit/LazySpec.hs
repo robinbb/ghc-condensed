@@ -1,5 +1,18 @@
 module Data.Conduit.LazySpec (spec) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.List (map, replicate, take)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mconcat))
+import System.IO (IO)
+import Prelude (Num((+)))
+
 import qualified Data.Conduit.Lazy as CLazy
 import Test.Hspec
 import Control.Monad.IO.Class

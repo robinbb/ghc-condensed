@@ -1,4 +1,4 @@
-{-# LANGUAGE DeriveDataTypeable, OverloadedStrings, StandaloneDeriving #-}
+{-# LANGUAGE OverloadedStrings, StandaloneDeriving #-}
 {-# LANGUAGE CPP #-}
 {-# OPTIONS_GHC -Wall -fno-warn-orphans #-}
 -- | This Module provides interface for the instance of 'MonadIO' instead of 'MonadIO'.
@@ -14,6 +14,8 @@ module Web.Authenticate.OAuth.IO
       getAccessTokenProxy, getTokenCredentialProxy,
       getAccessToken'
     ) where
+import Data.Maybe (Maybe)
+import Data.Function (($), (.))
 import Network.HTTP.Client
 import qualified Web.Authenticate.OAuth as OA
 import Web.Authenticate.OAuth hiding

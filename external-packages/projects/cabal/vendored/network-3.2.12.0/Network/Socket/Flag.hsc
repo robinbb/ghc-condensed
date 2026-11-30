@@ -6,6 +6,13 @@
 
 module Network.Socket.Flag where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
+import Data.Eq (Eq)
+import Text.Show (Show)
+import Prelude (Num)
+
 import qualified Data.Semigroup as Sem
 
 import Network.Socket.Imports

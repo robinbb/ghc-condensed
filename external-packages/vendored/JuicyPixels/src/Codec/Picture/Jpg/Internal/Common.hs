@@ -20,6 +20,20 @@ module Codec.Picture.Jpg.Internal.Common
     , toBlockSize
     ) where
 
+import Prelude (fromInteger, negate)
+
+import Data.List (concat)
+import Data.Bool ((&&))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, min, (<), (>=)))
+import Data.Int (Int)
+import Text.Show (Show)
+import Prelude (Integral(div), Num((*), (+), (-)), fromIntegral)
+
 #if !MIN_VERSION_base(4,8,0)
 import Control.Applicative( pure, (<$>) )
 #endif

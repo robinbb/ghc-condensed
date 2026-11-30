@@ -1,6 +1,7 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE OverloadedStrings  #-}
 
+import Data.String (fromString)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import           Control.Exception            (Exception, toException,
                                                fromException)
 import           Control.Monad.IO.Class       (liftIO)

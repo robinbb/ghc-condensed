@@ -2,6 +2,14 @@
 
 module Network.Wai.Handler.Warp.HTTP2.File where
 
+import Control.Monad ((>>=))
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Prelude (fromIntegral)
+
 import Network.HTTP2.Server
 
 import Network.Wai.Handler.Warp.Types

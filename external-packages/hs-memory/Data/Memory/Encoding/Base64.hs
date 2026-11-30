@@ -14,7 +14,6 @@
 {-# LANGUAGE UnboxedTuples     #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE BangPatterns      #-}
-{-# LANGUAGE Rank2Types        #-}
 module Data.Memory.Encoding.Base64
     ( toBase64
     , toBase64URL
@@ -25,6 +24,22 @@ module Data.Memory.Encoding.Base64
     , fromBase64URLUnpadded
     , fromBase64OpenBSD
     ) where
+
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>=)))
+import Data.Enum (Enum(fromEnum))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Integral(div, divMod, mod), Num((*), (+), (-)),
+                fromIntegral)
 
 import           Data.Memory.Internal.Compat
 import           Data.Memory.Internal.Imports

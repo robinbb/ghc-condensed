@@ -10,6 +10,14 @@ Convenience functions for common parameter and result types.
 module HsLua.Packaging.Convenience
 where
 
+import Data.String (fromString)
+
+import Data.Bool (Bool)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Integral)
+
 import Data.Text (Text)
 import HsLua.Marshalling
 import HsLua.Packaging.Function

@@ -7,6 +7,10 @@ build-depends: base, aeson, yaml, http-client, http-client-tls, http-types
 {- | Fetch Stackage LTS -> GHC version map, print as YAML. -}
 module Main where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad ((<=<), unless, forM, forM_)
 import Data.Bifunctor (first)
 import Data.Function (on)

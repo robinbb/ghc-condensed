@@ -16,6 +16,14 @@ module Network.TLS.Types (
     WireBytes,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Integer)
+
 import Network.Socket (HostName)
 
 import Network.TLS.Imports

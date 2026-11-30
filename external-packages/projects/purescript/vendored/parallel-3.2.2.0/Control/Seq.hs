@@ -58,6 +58,14 @@ module Control.Seq
        , seqTuple9
        ) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
+import Data.Function (flip, (.))
+import Data.Foldable (Foldable)
+import Data.Int (Int)
+import Prelude (Num((-)), seq)
+
 import Control.DeepSeq (NFData, deepseq)
 #if MIN_VERSION_base(4,8,0)
 import Data.Foldable (toList)

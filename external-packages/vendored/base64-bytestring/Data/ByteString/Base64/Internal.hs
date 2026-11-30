@@ -25,6 +25,25 @@ module Data.ByteString.Base64.Internal
   , mkBS
   ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger, negate)
+
+import Data.List (concat, (++))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>)), (=<<))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<=), (>), (>=)))
+import Data.Bounded (Bounded(maxBound))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integral(div, divMod, quot, rem), Num((*), (+), (-)), error,
+                fromIntegral)
+
 import Data.Bits ((.|.), (.&.), shiftL, shiftR)
 import qualified Data.ByteString as B
 import Data.ByteString.Internal (ByteString(..), mallocByteString)

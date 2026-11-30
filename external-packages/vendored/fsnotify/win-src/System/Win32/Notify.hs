@@ -1,4 +1,4 @@
-{-# LANGUAGE LambdaCase #-}
+
 {-# LANGUAGE QuasiQuotes #-}
 
 module System.Win32.Notify (
@@ -22,6 +22,8 @@ module System.Win32.Notify (
   -- , fILE_NOTIFY_CHANGE_CREATION
   , fILE_NOTIFY_CHANGE_SECURITY
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Concurrent
 import Control.Exception.Safe (SomeException, catch, throwIO)

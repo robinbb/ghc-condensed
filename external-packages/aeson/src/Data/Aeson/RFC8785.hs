@@ -4,6 +4,8 @@ module Data.Aeson.RFC8785 (
     encodeCanonical,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.List (sortBy)
 import Data.Ord (comparing)
 import GHC.Integer (quotRemInteger)

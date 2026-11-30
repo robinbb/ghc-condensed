@@ -3,6 +3,7 @@
 --Equal states: [[[166,170]],[[2,3],[8,9],[166,167,168,171],[5,31],[10,11],[36,37],[39,40]]]
 {-# OPTIONS_GHC -O #-}
 module Language.Haskell.Lexer.Lex (haskellLex) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Char
 import Language.Haskell.Lexer.Utils
 

@@ -1,12 +1,7 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveFunctor #-}
 {-# LANGUAGE EmptyDataDecls #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE KindSignatures #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TypeFamilies #-}
@@ -17,6 +12,7 @@
 
 module ExampleSpec (main, spec) where
 
+import Data.Kind (Type)
 import           Generics.Deriving
 import           Generics.Deriving.TH
 
@@ -73,7 +69,7 @@ tree :: Tree
 tree = Branch 2 Empty (Branch 1 Empty Empty)
 
 -------------------------------------------------------------------------------
--- Example: lists (kind * -> *)
+-- Example: lists (kind * -> Type)
 -------------------------------------------------------------------------------
 
 data List a = Nil | Cons a (List a)
@@ -231,9 +227,9 @@ data PlainHash a = Hash a Addr# Char# Double# Float# Int# Word#
 data Lexeme = Lexeme
 
 data family MyType3 (a :: v) (b :: w) (c :: x) (d :: y) (e :: z)
-newtype instance MyType3 (f p) (f p) f p (q :: *) = MyType3Newtype q
+newtype instance MyType3 (f p) (f p) f p (q :: Type) = MyType3Newtype q
 data    instance MyType3 Bool  ()    f p q        = MyType3True | MyType3False
-data    instance MyType3 Int   ()    f p (q :: *) = MyType3Hash q Addr# Char# Double# Float# Int# Word#
+data    instance MyType3 Int   ()    f p (q :: Type) = MyType3Hash q Addr# Char# Double# Float# Int# Word#
 
 $(deriveAll0And1 ''Empty)
 $(deriveAll0And1 ''(:/:))

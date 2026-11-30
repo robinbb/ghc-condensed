@@ -4,6 +4,8 @@
 -- Instead, modify xml/fortran-free.xml and 'make bootstrap'.
 module Skylighting.Syntax.FortranFree (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

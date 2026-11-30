@@ -1,6 +1,10 @@
 {-# LANGUAGE TypeApplications #-}
 module Test.Hspec.Core.Runner.JobQueueSpec (spec) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import           Prelude ()
 import           Helper
 

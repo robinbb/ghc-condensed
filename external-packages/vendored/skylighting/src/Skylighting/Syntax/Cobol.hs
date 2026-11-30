@@ -4,6 +4,8 @@
 -- Instead, modify xml/cobol.xml and 'make bootstrap'.
 module Skylighting.Syntax.Cobol (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

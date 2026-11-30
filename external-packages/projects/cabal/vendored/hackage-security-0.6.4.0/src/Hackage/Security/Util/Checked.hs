@@ -1,4 +1,3 @@
-{-# LANGUAGE IncoherentInstances #-}
 {-# LANGUAGE RoleAnnotations     #-}
 
 {-# OPTIONS_GHC -Wno-unused-binds #-}
@@ -18,6 +17,7 @@ module Hackage.Security.Util.Checked (
   , internalError
   ) where
 
+import Data.Kind (Type)
 import Prelude
 import Control.Exception (Exception, IOException)
 import qualified Control.Exception as Base
@@ -33,7 +33,8 @@ class Throws e where
 
 type role Throws representational
 
-unthrow :: forall a e proxy . proxy e -> (Throws e => a) -> a
+-- The kind of e is fixed: PolyKinds is always on in this compiler.
+unthrow :: forall a (e :: Type) proxy . proxy e -> (Throws e => a) -> a
 unthrow _ x = unWrap (coerceWrap (Wrap x :: Wrap e a))
 
 {-------------------------------------------------------------------------------

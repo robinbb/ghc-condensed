@@ -2,7 +2,6 @@
 #if !(MIN_VERSION_base(4,9,0))
 {-# LANGUAGE DefaultSignatures #-}
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 #endif
 module Basement.Compat.Semigroup
     ( Semigroup(..)

@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP #-}
 #ifndef NO_ST_MONAD
-{-# LANGUAGE Rank2Types #-}
 #endif
 #ifndef NO_SAFE_HASKELL
 {-# LANGUAGE Safe #-}
@@ -11,6 +10,21 @@
 -- 'Gen') are re-exported by "Test.QuickCheck". You probably do not
 -- need to import it directly.
 module Test.QuickCheck.Gen where
+
+import Data.List (all, any, length, map, repeat, sum, take, zip, (!!))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>), (>>=)), mapM_, sequence)
+import Data.Eq (Eq((==)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Enum (Enum(fromEnum, toEnum))
+import Text.Show (Show)
+import System.IO (IO, print)
+import Prelude (Double, Float, Floating(log), Integer,
+                Integral(div, toInteger), Num(fromInteger, (*), (+), (-)),
+                RealFrac(round), asTypeOf, error, fromIntegral, ($!))
 
 --------------------------------------------------------------------------
 -- imports

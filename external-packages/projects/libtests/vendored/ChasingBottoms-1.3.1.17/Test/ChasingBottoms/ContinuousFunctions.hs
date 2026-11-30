@@ -1,5 +1,5 @@
-{-# LANGUAGE CPP, RankNTypes, ScopedTypeVariables,
-             GeneralizedNewtypeDeriving, DeriveDataTypeable #-}
+{-# LANGUAGE CPP,
+             GeneralizedNewtypeDeriving #-}
 
 -- TODO: Can we pattern match on functions?
 -- What about functions of several arguments? Can we have interleaved

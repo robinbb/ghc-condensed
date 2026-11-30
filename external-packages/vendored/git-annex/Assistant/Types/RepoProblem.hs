@@ -7,6 +7,13 @@
 
 module Assistant.Types.RepoProblem where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool)
+import Data.Eq (Eq((==)))
+import System.IO (IO)
+
 import Types
 import Utility.TList
 

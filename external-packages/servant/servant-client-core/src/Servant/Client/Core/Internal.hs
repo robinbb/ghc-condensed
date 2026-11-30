@@ -1,5 +1,7 @@
 module Servant.Client.Core.Internal where
 
+import Prelude (seq)
+
 import           Control.DeepSeq
                  (rnf)
 import           Network.HTTP.Media

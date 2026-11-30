@@ -53,6 +53,17 @@ module Control.Monad.Combinators
   )
 where
 
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), (&&))
+import Data.Function (id, ($), (.))
+import Data.Functor ((<$>))
+import Data.Ord (Ord((<=), (>), (>=)))
+import Data.Int (Int)
+import Prelude (Num((-)))
+
 import qualified Control.Applicative.Combinators as C
 import Control.Monad
 

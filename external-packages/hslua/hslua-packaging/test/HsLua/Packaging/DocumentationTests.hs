@@ -10,6 +10,10 @@ Tests for calling exposed Haskell functions.
 -}
 module HsLua.Packaging.DocumentationTests (tests) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Version (makeVersion)
 import HsLua.Core (top, Status (OK))
 import HsLua.Packaging.Documentation

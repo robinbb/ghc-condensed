@@ -6,6 +6,12 @@ module Network.TLS.KeySchedule (
     deriveSecret,
 ) where
 
+import Data.String (fromString)
+
+import Data.Function (($))
+import Data.Int (Int)
+import Prelude (error, fromIntegral)
+
 import qualified Crypto.Hash as H
 import Crypto.KDF.HKDF
 import Data.ByteArray (ByteArray, ByteArrayAccess, convert)

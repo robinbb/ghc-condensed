@@ -1,6 +1,16 @@
 
 module Test.Benchmark(main) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Num((+)))
+
 import General.GetOpt
 import Development.Shake
 import Test.Type

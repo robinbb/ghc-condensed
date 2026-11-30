@@ -1,2 +1,15 @@
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (all, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Char (Char)
+import Data.Function (const, id, ($), (.))
+import Control.Monad (sequence_)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>=)))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (($!))
 import Distribution.Simple
 main = defaultMain

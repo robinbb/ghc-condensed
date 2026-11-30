@@ -1,8 +1,9 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Instances.Integer
   ( benchmarks -- :: [Benchmark]
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Criterion.Main
 import qualified Data.ByteString.Lazy   as BS

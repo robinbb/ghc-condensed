@@ -1,4 +1,3 @@
-{-# LANGUAGE RankNTypes #-}
 
 module Network.HTTP.Semantics.Types (
     -- * Request/response as input
@@ -25,6 +24,8 @@ module Network.HTTP.Semantics.Types (
     Authority,
     Path,
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Exception (SomeException)
 import Data.ByteString.Builder (Builder)

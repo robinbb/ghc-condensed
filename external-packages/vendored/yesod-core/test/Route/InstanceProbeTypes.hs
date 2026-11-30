@@ -1,6 +1,3 @@
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE KindSignatures #-}
-{-# LANGUAGE PolyKinds #-}
 
 -- | Datatypes and a stand-in probe class for "Route.InstanceProbeSpec", in
 -- their own module so the spec's compile-time splices can 'reify' them — a
@@ -29,6 +26,8 @@ module Route.InstanceProbeTypes
     , PolyUnapplied (..)
     , PolyPartial (..)
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Kind (Type)
 

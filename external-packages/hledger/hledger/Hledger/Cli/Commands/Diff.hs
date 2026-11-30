@@ -12,6 +12,24 @@ module Hledger.Cli.Commands.Diff (
  ,diff
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational)
+
+import Data.List (elem, filter, map, zip, (++))
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (uncurry)
+import Data.Bool (Bool(True), otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return), mapM_)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (IO, putStrLn)
+import Prelude (Integer, Num(negate))
+
 import Data.List.Extra ((\\), groupSortOn, nubBy, sortBy)
 import Data.Function (on)
 import Data.Ord (comparing)

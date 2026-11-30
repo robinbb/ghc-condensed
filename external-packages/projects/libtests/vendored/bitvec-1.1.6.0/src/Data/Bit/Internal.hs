@@ -3,7 +3,6 @@
 {-# LANGUAGE DeriveGeneric              #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash                  #-}
-{-# LANGUAGE MultiParamTypeClasses      #-}
 {-# LANGUAGE TypeFamilies               #-}
 {-# LANGUAGE UnboxedTuples              #-}
 {-# LANGUAGE ViewPatterns               #-}
@@ -24,6 +23,26 @@ module Data.Bit.InternalTS
   , flipBit
   , modifyByteArray
   ) where
+
+import Control.Monad ((>>=), (>>))
+
+import Data.List ((++))
+import Data.Bool (Bool(False, True), otherwise, (&&), (||))
+import Data.Function (id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>=)))
+import Data.Bounded (Bounded)
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Data.Word (Word)
+import Text.Read (Read(readsPrec))
+import Text.Show (Show(show, showsPrec), showString)
+import Prelude (Fractional(fromRational, (/)),
+                Integral(quot, quotRem, toInteger),
+                Num(abs, fromInteger, negate, signum, (*), (+), (-)),
+                Real(toRational), error, fromIntegral, odd, ($!))
 
 import Control.DeepSeq
 import Control.Exception

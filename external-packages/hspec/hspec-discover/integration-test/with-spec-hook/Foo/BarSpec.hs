@@ -1,5 +1,10 @@
 module Foo.BarSpec (spec) where
 
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import           Test.Hspec
 
 spec :: SpecWith String

@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings   #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TemplateHaskell     #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 module Data.ByteString.ExtendedTests
@@ -7,6 +6,10 @@ module Data.ByteString.ExtendedTests
     main
   , defaultTestGroup
 ) where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import qualified Data.ByteString.Extended as BS
 import qualified Test.QuickCheck          as QC

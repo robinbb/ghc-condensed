@@ -11,6 +11,15 @@ module Text.Pandoc.Lua.Module.Format
   ( documentedModule
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (maybe)
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
+
 import Data.Version (makeVersion)
 import HsLua
 import Text.Pandoc.Error (PandocError)

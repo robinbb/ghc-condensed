@@ -1,5 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE ViewPatterns #-}
 -----------------------------------------------------------------------------
@@ -16,6 +14,9 @@ module Data.Dynamic.Lens
   ( AsDynamic(..)
   , pattern Data.Dynamic.Lens.Dynamic
   ) where
+
+import Data.Maybe (Maybe(Just))
+import Data.Function ((.))
 
 import Control.Exception
 import Control.Exception.Lens

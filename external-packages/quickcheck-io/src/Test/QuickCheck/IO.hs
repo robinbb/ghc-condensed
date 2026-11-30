@@ -1,8 +1,8 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE TypeSynonymInstances #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 module Test.QuickCheck.IO where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import qualified Control.Exception as E
 import           Test.HUnit.Lang

@@ -2,6 +2,10 @@
 
 module YesodCoreTest.Streaming (specs) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Yesod.Core
 import Test.Hspec
 import Network.Wai.Test

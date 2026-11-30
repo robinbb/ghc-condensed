@@ -11,6 +11,14 @@ module System.Log.FastLogger.File (
     prefixTime,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+import Prelude (Integer, Num((-)))
+
 import Data.ByteString.Char8 (unpack)
 import System.Directory (
     doesDirectoryExist,

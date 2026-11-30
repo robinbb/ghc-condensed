@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE UndecidableInstances #-}
 
 #if __GLASGOW_HASKELL__ >= 806
@@ -38,6 +37,15 @@ module Barbies.Bi
   , Flip(..)
   ) where
 
+
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad)
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Monoid (Monoid)
+import Text.Read (Read)
+import Text.Show (Show)
 
 import Barbies.Internal.Trivial (Unit(..))
 import Barbies.Internal.Writer (execWr, tell)

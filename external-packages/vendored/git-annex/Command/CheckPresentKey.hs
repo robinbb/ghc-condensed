@@ -7,6 +7,16 @@
 
 module Command.CheckPresentKey where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True))
+import Data.Function (flip, ($), (.))
+import Data.String (String)
+
 import Command
 import qualified Remote
 import Remote.List

@@ -20,6 +20,21 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
 module Text.TeXMath.Writers.Eqn (writeEqn) where
 
+import Data.String (fromString)
+import Prelude (fromInteger, negate)
+
+import Data.List (elem, map, zipWith)
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False), otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>), (>=)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import Prelude (Num((*)), RealFrac(floor))
+
 import Text.TeXMath.Shared (toPrimes)
 import Data.List (transpose)
 import Data.Char (isAscii, ord)

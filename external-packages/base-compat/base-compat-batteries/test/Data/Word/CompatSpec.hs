@@ -1,5 +1,11 @@
 module Data.Word.CompatSpec (main, spec) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import System.IO (IO)
+
 import Test.Hspec
 import Data.Word.Compat
 

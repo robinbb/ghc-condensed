@@ -1,5 +1,5 @@
 {-# OPTIONS_GHC -Wall -fwarn-tabs #-}
-{-# LANGUAGE CPP, DeriveDataTypeable #-}
+{-# LANGUAGE CPP #-}
 ----------------------------------------------------------------
 --                                                    2021.10.17
 -- |
@@ -40,6 +40,8 @@ module Control.Concurrent.STM.TBMChan1
     -- ** Other functionality
     , freeSlotsTBMChan
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Typeable       (Typeable)
 import Control.Applicative ((<$>))

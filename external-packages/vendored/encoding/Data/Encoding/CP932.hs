@@ -1,9 +1,17 @@
 {- This file has been auto-generated. Do not edit it. -}
-{-# LANGUAGE MagicHash,DeriveDataTypeable #-}
+{-# LANGUAGE MagicHash #-}
 {- | cp932 is a japanese character encoding. -}
 module Data.Encoding.CP932
   (CP932(CP932))
   where
+
+import Prelude (fromInteger)
+
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq)
+import Data.Ord (Ord((<), (>)))
+import Text.Show (Show)
+import Prelude (Num((*), (+), (-)), fromIntegral)
 
 import Control.Throws
 import Data.Encoding.Base

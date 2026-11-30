@@ -1,11 +1,6 @@
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE TypeFamilies #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE ConstraintKinds #-}
 -- | Allocate resources which are guaranteed to be released.
 --
@@ -55,6 +50,19 @@ module Control.Monad.Trans.Resource
       -- * Reexport
     , MonadThrow (..)
     ) where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Tuple (fst)
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num((+)))
 
 import qualified Data.IntMap as IntMap
 import qualified Data.IORef as I

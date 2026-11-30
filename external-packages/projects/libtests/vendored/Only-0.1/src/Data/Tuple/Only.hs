@@ -1,9 +1,10 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveFunctor      #-}
 {-# LANGUAGE DeriveGeneric      #-}
 {-# LANGUAGE Safe               #-}
 
 module Data.Tuple.Only where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Control.DeepSeq (NFData (rnf))
 import           Data.Data       (Data)

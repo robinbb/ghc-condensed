@@ -12,6 +12,17 @@
 
 module Build.DesktopFile where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(True), not)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import System.IO (FilePath)
+import Prelude (fromIntegral)
+
 import Common
 import Utility.FreeDesktop
 import Config.Files

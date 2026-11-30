@@ -1,7 +1,8 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE TypeApplications #-}
 
 module PropertyKeys ( keysTests ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Prelude.Compat
 

@@ -3,6 +3,28 @@ module Text.TeXMath.Writers.StarMath
   ( writeStarMath
   ) where
 
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (all, any, drop, elem, length, map, repeat, reverse, take,
+                  zip, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (mapM, sequence)
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(max, (<=), (>=)))
+import Data.Int (Int)
+import Data.Ratio (Rational)
+import Data.Semigroup (Semigroup((<>)))
+import Prelude (Num((+), (-)))
+
 import Data.Char (isLetter)
 import qualified Data.List as List
 import qualified Data.Text as T

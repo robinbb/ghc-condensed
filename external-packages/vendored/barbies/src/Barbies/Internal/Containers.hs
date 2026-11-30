@@ -7,10 +7,23 @@ module Barbies.Internal.Containers
 
 where
 
+import Data.Either (Either, either)
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Foldable (Foldable(foldMap))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Monoid (Monoid(mempty))
+import Text.Read (Read)
+import Text.Show (Show)
+
 import Data.Functor.Barbie
 import Data.Bifunctor (first)
 import Data.Bitraversable (bitraverse)
 import Data.Functor.Const
+import Data.Kind (Type)
 import GHC.Generics (Generic)
 
 
@@ -18,7 +31,7 @@ import GHC.Generics (Generic)
 
 -- | Wrapper for barbies that act as containers of @a@
 --   by wearing @('Const' a)@.
-newtype Container b a
+newtype Container (b :: (Type -> Type) -> Type) a
   = Container { getContainer :: b (Const a) }
   deriving  (Generic)
 

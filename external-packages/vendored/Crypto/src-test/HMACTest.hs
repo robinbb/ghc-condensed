@@ -1,5 +1,7 @@
 module Main(main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.HMAC
 import Test.HUnit
 import Codec.Utils (Octet)

@@ -7,13 +7,24 @@ The @codes@ command lists the codes seen in transactions, in the order parsed.
 {-# LANGUAGE MultiWayIf #-}
 {-# LANGUAGE NamedFieldPuns #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TemplateHaskell #-}
 
 module Hledger.Cli.Commands.Codes (
   codesmode
  ,codes
 ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (filter, map)
+import Data.Maybe (Maybe(Just))
+import Data.Bool (not)
+import Data.Function (id, ($), (.))
+import Control.Monad (mapM_)
+import System.IO (IO)
 
 import Data.Text qualified as T
 import Data.Text.IO qualified as T

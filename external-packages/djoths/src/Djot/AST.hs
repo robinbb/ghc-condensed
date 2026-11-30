@@ -1,9 +1,7 @@
 {-# LANGUAGE Strict #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE DeriveTraversable #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DeriveLift #-}
 module Djot.AST
@@ -78,6 +76,8 @@ module Djot.AST
   inlinesToByteString
   )
 where
+
+import Data.String (fromString)
 
 import Prelude hiding (div)
 import Data.ByteString (ByteString)

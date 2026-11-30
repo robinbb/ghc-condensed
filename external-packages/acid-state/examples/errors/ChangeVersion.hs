@@ -3,6 +3,19 @@
 
 module ChangeVersion (main, test) where
 
+
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List ((++))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO, putStrLn)
+import Prelude (error)
+
 import           Data.Acid
 
 import           Control.Exception

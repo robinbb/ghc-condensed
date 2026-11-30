@@ -16,6 +16,25 @@ module Hledger.Data.Errors (
 )
 where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (drop, dropWhile, elem, length, map, maximum, reverse,
+                  splitAt, sum, take, zip)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool, not)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(max))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (Num((+), (-)), subtract)
+
 import Data.Function ((&))
 import Data.List (find)
 import Data.Text (Text)

@@ -15,6 +15,8 @@
 
 module Language.PureScript.Hierarchy where
 
+import Data.String (fromString)
+
 import Prelude
 import Protolude (ordNub)
 

@@ -7,6 +7,17 @@
 --
 module Data.ASN1.Serialize (getHeader, putHeader) where
 
+import Prelude (fromInteger)
+
+import Data.List (length)
+import Data.Bool (Bool, otherwise, (||))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>)))
+import Data.Enum (Enum(fromEnum, toEnum))
+import Prelude (Num((+)), error, fromIntegral)
+
 import qualified Data.ByteString as B
 import Data.ASN1.Get
 import Data.ASN1.Internal

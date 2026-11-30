@@ -12,6 +12,8 @@ module Network.HPACK.Internal (
     module Network.HPACK.Types,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Network.HPACK.HeaderBlock.Decode (
     decodeS,
     decodeSimple,

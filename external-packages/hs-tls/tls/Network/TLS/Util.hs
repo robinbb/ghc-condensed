@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
 
 module Network.TLS.Util (
@@ -16,6 +15,17 @@ module Network.TLS.Util (
     saveMVar,
     restoreMVar,
 ) where
+
+import Prelude (fromInteger)
+
+import Data.Either (Either(Left, Right))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num((+), (-)))
 
 import Control.Concurrent.MVar
 import qualified Control.Exception as E

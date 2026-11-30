@@ -1,4 +1,3 @@
-> {-# LANGUAGE DeriveDataTypeable #-}
 > -- | 
 > -- Module      :  Control.Concurrent.MSemN
 > -- Copyright   :  (c) Chris Kuklewicz 2011
@@ -36,6 +35,10 @@
 >     ,peekAvail
 >     ) where
 > 
+> import Data.Eq ((==))
+> import Control.Monad ((>>=), (>>))
+> import Prelude (fromInteger)
+>
 > import Prelude( Integral,Eq,IO,Int,Integer,Maybe(Just,Nothing),Num((+),(-)),Bool(False,True)
 >               , return,const,fmap,snd,maybe,seq
 >               , (.),(<=),($),($!) )

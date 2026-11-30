@@ -1,12 +1,6 @@
-{-# LANGUAGE DataKinds             #-}
-{-# LANGUAGE DeriveDataTypeable    #-}
 {-# LANGUAGE EmptyCase             #-}
-{-# LANGUAGE FlexibleContexts      #-}
-{-# LANGUAGE FlexibleInstances     #-}
 {-# LANGUAGE GADTs                 #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE Safe                  #-}
-{-# LANGUAGE ScopedTypeVariables   #-}
 {-# LANGUAGE StandaloneDeriving    #-}
 {-# LANGUAGE TypeOperators         #-}
 
@@ -35,6 +29,13 @@ module Data.Type.Nat.LE.ReflStep (
     lePred,
     proofZeroLEZero,
     ) where
+
+import Data.Bool (Bool(True))
+import Data.Function (flip, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare), Ordering(EQ))
+import Text.Show (Show)
+import Prelude (type (~))
 
 import Data.Boring   (Absurd (..), Boring (..))
 import Data.Type.Dec (Dec (..), Decidable (..), Neg)

@@ -9,6 +9,13 @@
 
 module Types.Benchmark where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.String (String)
+import System.IO (IO)
+
 import Annex
 import Types.Command
 #ifdef WITH_BENCHMARK

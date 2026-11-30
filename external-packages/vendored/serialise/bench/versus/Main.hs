@@ -2,6 +2,8 @@ module Main
   ( main -- :: IO ()
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Criterion.Main (bgroup, defaultMain)
 
 -- Import our benchmark suites

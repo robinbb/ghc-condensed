@@ -1,10 +1,25 @@
-{-# LANGUAGE LambdaCase #-}
 
 module Data.Acid.Repair
   ( repairFile
   , repairEvents
   , repairCheckpoints
   ) where
+
+
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (dropWhile, map, reverse, unzip, zip, (++))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), not)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>=)), mapM, mapM_)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Num((+)), error)
 
 import qualified Data.Acid.Archive as Archive
 import Data.Acid.Local (mkEventsLogKey, mkCheckpointsLogKey)

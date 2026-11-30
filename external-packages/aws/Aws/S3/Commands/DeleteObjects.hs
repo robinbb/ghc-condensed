@@ -1,5 +1,7 @@
 module Aws.S3.Commands.DeleteObjects where
 
+import Data.String (fromString)
+
 import           Aws.Core
 import           Aws.S3.Core
 import qualified Crypto.Hash          as CH

@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, DeriveDataTypeable, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 
 #if __GLASGOW_HASKELL__ >= 704
 {-# LANGUAGE Safe #-}
@@ -13,6 +13,9 @@ module Control.Concurrent.Timeout ( timeout, Timeout, timeoutWithPred ) where
 -------------------------------------------------------------------------------
 
 -- from base:
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Control.Concurrent       ( forkIOWithUnmask, myThreadId, throwTo, killThread )
 import Control.Exception        ( Exception, bracket, handleJust )
 import Control.Monad            ( return, (>>), fmap )

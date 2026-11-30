@@ -9,7 +9,6 @@
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE CPP #-}
 
 #if ! MIN_VERSION_aws(0,25,2)
@@ -17,6 +16,22 @@
 #endif
 
 module Remote.S3 (remote, iaHost, configIA, iaItemUrl) where
+
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (const, flip, id, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(max, min, (<), (>), (>=)))
+import Data.Int (Int)
+import Text.Read (reads)
+import Text.Show (Show(show))
+import Prelude (Double, Fractional((/)), Integer, Integral(div, toInteger),
+                Num((*), (+), (-)), RealFrac(ceiling), fromIntegral,
+                type (~))
 
 import qualified Aws as AWS
 import qualified Aws.Core as AWS

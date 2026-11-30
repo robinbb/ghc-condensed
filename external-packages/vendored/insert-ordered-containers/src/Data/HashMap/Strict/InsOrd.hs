@@ -1,11 +1,7 @@
-{-# LANGUAGE DeriveDataTypeable    #-}
 {-# LANGUAGE DeriveFoldable        #-}
 {-# LANGUAGE DeriveFunctor         #-}
 {-# LANGUAGE DeriveTraversable     #-}
-{-# LANGUAGE FlexibleInstances     #-}
 {-# LANGUAGE GADTs                 #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE ScopedTypeVariables   #-}
 {-# LANGUAGE Trustworthy           #-}
 {-# LANGUAGE TypeFamilies          #-}
 -- | 'InsOrdHashMap' is like 'HashMap', but it folds and traverses in insertion order.
@@ -75,6 +71,10 @@ module Data.HashMap.Strict.InsOrd (
     -- * Debugging
     valid,
     ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 
 import Prelude
        (Bool (..), Eq, Functor, Int, Maybe (..), all, const, flip, fmap, fst,

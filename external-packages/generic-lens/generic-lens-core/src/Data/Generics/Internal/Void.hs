@@ -1,4 +1,3 @@
-{-# LANGUAGE PolyKinds #-}
 module Data.Generics.Internal.Void
   ( -- $note
     Void

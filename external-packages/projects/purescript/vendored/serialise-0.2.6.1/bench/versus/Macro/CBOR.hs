@@ -6,6 +6,8 @@
 {-# OPTIONS_GHC -fno-warn-missing-signatures #-}
 module Macro.CBOR (serialise, deserialise, deserialiseNull) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Macro.Types
 
 import Codec.Serialise.Class

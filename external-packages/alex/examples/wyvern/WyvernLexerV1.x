@@ -6,6 +6,8 @@ module WyvernLexerV1
   TokenSoloIdentifier,
   TokenOCB,
   TokenCCB)) where
+import GHC.IsList (fromList, fromListN, toList)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 }
 
 %wrapper "basic"

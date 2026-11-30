@@ -1,5 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeFamilies #-}
 
 -- | DHKEM as an instance of @crypton@'s 'KEM' class.
@@ -41,6 +39,15 @@ module Crypto.HPKE.DHKEM (
     HPKEKEM (..),
     SharedSecret (..),
 ) where
+
+import Control.Monad ((>>=))
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (snd)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
 
 import Crypto.ECC (
     Curve_P256R1,

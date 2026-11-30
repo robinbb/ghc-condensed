@@ -39,6 +39,8 @@ module Data.Generics.Product.Fields
   , setField
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import "this" Data.Generics.Internal.Optics
 
 import "generic-lens-core" Data.Generics.Internal.Void

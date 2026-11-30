@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TemplateHaskell #-}
@@ -53,6 +52,13 @@ module Text.Cassius.Ordered
       -- * Internal
     , cassiusUsedIdentifiers
     ) where
+
+import Control.Monad ((>>=))
+
+import Data.Bool (Bool(True))
+import Data.Function ((.))
+import Data.String (String)
+import System.IO (FilePath)
 
 import Language.Haskell.TH.Quote (QuasiQuoter (..))
 import Language.Haskell.TH.Syntax

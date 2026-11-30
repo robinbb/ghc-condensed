@@ -1,7 +1,6 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE ForeignFunctionInterface #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE ViewPatterns #-}
 module UnliftIO.IO.File.Posix
@@ -11,6 +10,25 @@ module UnliftIO.IO.File.Posix
   , ensureFileDurable
   )
   where
+
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst, uncurry)
+import Data.Bool (Bool(False), otherwise, (&&))
+import Data.Function (const, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad((>>), (>>=)))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+import Prelude (error)
 
 #if __GLASGOW_HASKELL__ < 710
 import Control.Applicative

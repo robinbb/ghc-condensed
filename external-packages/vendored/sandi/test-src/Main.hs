@@ -3,6 +3,8 @@
 
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Tasty
 
 import qualified Codec.Binary.Base16Test as B16Test

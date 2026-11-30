@@ -44,6 +44,26 @@ module Data.ASN1.Prim
     , putOID
     ) where
 
+import Prelude (fromInteger)
+
+import Data.List (foldl, init, length, map, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (const, id, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Double, Fractional((/)), Integer,
+                Integral(div, divMod, mod, toInteger),
+                Num(negate, (*), (+), (-)),
+                RealFloat(decodeFloat, encodeFloat, isNaN), error,
+                fromIntegral, ($!))
+
 import Data.ASN1.Internal
 import Data.ASN1.Stream
 import Data.ASN1.BitArray

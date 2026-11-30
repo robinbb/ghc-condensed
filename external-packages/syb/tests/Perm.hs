@@ -1,8 +1,15 @@
-{-# LANGUAGE DeriveDataTypeable  #-}
-{-# LANGUAGE RankNTypes          #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Perm (tests) where
+
+import Data.List (null)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (not)
+import Data.Function (const, ($))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq)
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (undefined)
 
 {-
 
@@ -91,6 +98,7 @@ buildT :: forall a. Data a => ReadT a
 buildT = result
 
  where
+  result :: ReadT a
   result = do str <- readT
               con <- string2constr str
               ske <- return $ fromConstr con

@@ -9,6 +9,16 @@
 
 module Assistant.WebApp.OtherRepos where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (not)
+import Data.Function (($))
+import Data.String (String)
+import System.IO (FilePath)
+
 import Assistant.Common
 import Assistant.WebApp.Types
 import Assistant.WebApp.Page

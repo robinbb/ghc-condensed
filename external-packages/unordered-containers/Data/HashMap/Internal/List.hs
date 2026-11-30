@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP                 #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# OPTIONS_GHC -fno-full-laziness -funbox-strict-fields #-}
 {-# OPTIONS_HADDOCK not-home #-}
 
@@ -25,6 +24,19 @@ module Data.HashMap.Internal.List
     , deleteBy
     , unorderedCompare
     ) where
+
+import Control.Monad ((>>=))
+
+import Data.List (filter, length)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (flip, ($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))
+import Data.Semigroup (Semigroup((<>)))
+import Prelude (Num(negate))
 
 import Data.List  (sortBy)
 import Data.Maybe (fromMaybe)

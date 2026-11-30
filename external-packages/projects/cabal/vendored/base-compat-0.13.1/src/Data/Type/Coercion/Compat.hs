@@ -1,5 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
-{-# LANGUAGE RankNTypes #-}
+{-# LANGUAGE CPP #-}
 #if __GLASGOW_HASKELL__ >= 702
 {-# LANGUAGE Trustworthy #-}
 #endif
@@ -11,6 +10,7 @@ module Data.Type.Coercion.Compat (
 ) where
 
 #if MIN_VERSION_base(4,7,0)
+
 import Data.Type.Coercion as Base
 
 # if !(MIN_VERSION_base(4,10,0))

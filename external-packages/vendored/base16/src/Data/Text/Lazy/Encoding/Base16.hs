@@ -22,6 +22,8 @@ module Data.Text.Lazy.Encoding.Base16
 ) where
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Base16.Types
 import Data.Bifunctor (first)
 import Data.ByteString.Lazy (ByteString)

@@ -17,6 +17,8 @@ module Codec.Encryption.TEA(
     decrypt
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Bits
 import Data.Word
 

@@ -4,14 +4,14 @@
 -- License:    Apache-2.0 (see LICENSE)
 -- Maintainer: serg.foo@gmail.com
 
-{-# LANGUAGE ApplicativeDo       #-}
 {-# LANGUAGE CPP                 #-}
 {-# LANGUAGE NamedFieldPuns      #-}
 {-# LANGUAGE QuasiQuotes         #-}
 {-# LANGUAGE RecordWildCards     #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module TestMain (main) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Exception
 import Data.Functor.Identity (Identity(..))

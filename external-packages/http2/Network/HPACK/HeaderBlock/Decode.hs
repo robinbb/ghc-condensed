@@ -14,6 +14,8 @@ module Network.HPACK.HeaderBlock.Decode (
     decodeSimple, -- testing
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Control.Exception as E
 import Data.Array.Base (unsafeRead, unsafeWrite)
 import qualified Data.Array.IO as IOA

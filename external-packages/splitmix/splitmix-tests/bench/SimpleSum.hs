@@ -1,6 +1,8 @@
 {-# LANGUAGE CPP #-}
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import System.Environment (getArgs)
 import Data.List (foldl')
 import Data.Word (Word32)

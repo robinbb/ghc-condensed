@@ -21,8 +21,9 @@ literate Haskell code from our test suite.  All the code you see here is
 compiled into our test suite and the results automatically checked by our
 buildbot.  So first we need to get some boilerplate and imports out of the way.
 
-> {-# LANGUAGE NoMonomorphismRestriction #-}
 > module Heist.Tutorial.CompiledSplices where
+> import Data.String (fromString)
+> import Prelude  -- prelude-imports: no dump; list the names by hand
 > import           Heist
 > import qualified Heist.Compiled as C
 > import           Heist.Tutorial.Imports

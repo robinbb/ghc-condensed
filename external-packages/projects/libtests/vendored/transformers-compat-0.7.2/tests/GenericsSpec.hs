@@ -1,6 +1,7 @@
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 module GenericsSpec (main, spec) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Functor.Classes
 import Data.Proxy (Proxy(..))

@@ -1,8 +1,12 @@
-{-# LANGUAGE PolyKinds #-}
 module Barbies.Internal.MonadT
   ( MonadT(..)
   )
 where
+
+import Data.Function (const, id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad)
+import Control.Applicative (Applicative(pure))
 
 import Barbies.Internal.FunctorT(FunctorT(..))
 

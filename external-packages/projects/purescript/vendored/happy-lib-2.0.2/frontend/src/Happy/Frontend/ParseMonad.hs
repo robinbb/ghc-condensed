@@ -1,6 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE TypeSynonymInstances #-}
 
 #if __GLASGOW_HASKELL__ >= 800
 {-# OPTIONS_GHC -Wno-orphans #-}
@@ -9,6 +7,12 @@
 #endif
 
 module Happy.Frontend.ParseMonad where
+
+import Data.Either (Either(Left))
+import Data.Tuple (snd, uncurry)
+import Data.Function (($), (.))
+import Data.Int (Int)
+import Data.String (String)
 
 import Control.Monad.Reader
 import Happy.Frontend.ParseMonad.Class

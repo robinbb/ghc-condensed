@@ -8,9 +8,7 @@
 -- Password-Based Encryption Schemes
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE RecordWildCards #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 module Crypto.Store.PKCS5.PBES1
     ( PBEParameter(..)
     , Key
@@ -27,6 +25,8 @@ module Crypto.Store.PKCS5.PBES1
     , pkcs12mac
     , rc4Combine
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Crypto.Cipher.Types
 import qualified Crypto.Cipher.RC4 as RC4

@@ -1,5 +1,7 @@
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.HUnit ((@?=))
 
 import qualified System.Random.SplitMix32 as SM32

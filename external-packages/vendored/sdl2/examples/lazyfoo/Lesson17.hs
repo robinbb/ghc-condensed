@@ -1,7 +1,8 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedStrings #-}
 module Lazyfoo.Lesson17 (main) where
+
+import Data.String (fromString)
 
 import Prelude hiding (foldl1, and)
 import Control.Monad

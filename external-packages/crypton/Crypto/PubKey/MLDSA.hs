@@ -24,9 +24,7 @@
 -- This is pure ML-DSA: the message goes in whole.  The pre-hash variant
 -- (HashML-DSA) is a different algorithm with a different domain separator
 -- and is not offered here.
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Crypto.PubKey.MLDSA (
     -- * Parameter sets
@@ -86,6 +84,21 @@ module Crypto.PubKey.MLDSA (
     maxContextLength,
     muSize,
 ) where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False), otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (error, fromIntegral)
 
 import Data.Proxy (Proxy (..))
 import Foreign.C.Types (CInt (..), CSize (..))

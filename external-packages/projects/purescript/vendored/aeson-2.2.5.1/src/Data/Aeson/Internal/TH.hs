@@ -1,9 +1,17 @@
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE RankNTypes #-}
 module Data.Aeson.Internal.TH (
     letrecE,
     autoletE,
 ) where
+
+import Control.Monad ((>>=), (>>))
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (const, ($))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(pure))
+import Data.Ord (Ord)
+import Text.Show (Show(show))
 
 import Data.IORef              (IORef, atomicModifyIORef, newIORef, readIORef)
 import Control.Concurrent.MVar (newEmptyMVar, putMVar, takeMVar)

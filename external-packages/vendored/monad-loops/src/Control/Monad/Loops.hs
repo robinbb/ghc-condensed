@@ -18,6 +18,14 @@ module Control.Monad.Loops
         ( module Control.Monad.Loops
         ) where
 
+import Data.List (foldr, reverse)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function (const, flip, id, ($), (.))
+import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))
+import System.IO (IO)
+
 import Control.Monad
 
 import Control.Exception

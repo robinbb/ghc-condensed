@@ -5,11 +5,21 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE DeriveDataTypeable #-}
 
 module Assistant.Threads.Cronner (
 	cronnerThread
 ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, (&&))
+import Data.Function (($), (.))
+import Data.Ord (Ord((<=), (>), (>=)))
+import Text.Show (Show(show))
+import Prelude (RealFrac(truncate))
 
 import Assistant.Common
 import Assistant.DaemonStatus

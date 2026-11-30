@@ -72,6 +72,9 @@ module Data.List.HT (
    L.lengthAtMost,
    ) where
 
+import Data.Maybe (Maybe)
+import Data.Bool (Bool)
+
 import qualified Data.List.HT.Private as L
 import qualified Data.List.Reverse.StrictElement as Rev
 

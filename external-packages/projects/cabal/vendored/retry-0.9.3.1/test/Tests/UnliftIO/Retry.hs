@@ -2,6 +2,8 @@ module Tests.UnliftIO.Retry
     ( tests
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -------------------------------------------------------------------------------
 import           Test.Tasty
 import           Test.Tasty.HUnit            (testCase)

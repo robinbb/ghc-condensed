@@ -5,8 +5,9 @@
 -- Error happens when using alexScan with a lexer that
 -- inspects the context.
 
-{-# LANGUAGE ScopedTypeVariables #-}
 
+import GHC.IsList (fromList, fromListN, toList)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Exception
 import Data.List (isInfixOf)
 }

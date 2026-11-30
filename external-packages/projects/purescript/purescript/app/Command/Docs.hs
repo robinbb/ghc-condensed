@@ -1,6 +1,8 @@
 
 module Command.Docs (command, infoModList) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Command.Docs.Html (asHtml, writeHtmlModules)

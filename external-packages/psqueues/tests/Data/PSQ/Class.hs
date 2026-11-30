@@ -1,21 +1,24 @@
 -- | Generic class with properties and methods that are available for all
 -- different implementations ('IntPSQ', 'OrdPSQ' and 'HashPSQ').
 {-# LANGUAGE TypeFamilies        #-}
-{-# LANGUAGE FlexibleInstances   #-}
-{-# LANGUAGE Rank2Types          #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 module Data.PSQ.Class
     ( PSQ (..)
     ) where
 
+import Data.Maybe (Maybe)
+import Data.Bool (Bool)
+import Data.Ord (Ord)
+import Data.Int (Int)
+
 import           Data.Hashable (Hashable)
+import           Data.Kind     (Type)
 
 import qualified Data.IntPSQ   as IntPSQ
 import qualified Data.HashPSQ  as HashPSQ
 import qualified Data.OrdPSQ   as OrdPSQ
 
-class PSQ (psq :: * -> * -> *) where
-    type Key psq :: *
+class PSQ (psq :: Type -> Type -> Type) where
+    type Key psq :: Type
 
     -- Query
     null

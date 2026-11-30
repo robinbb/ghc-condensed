@@ -7,6 +7,8 @@ module Aeson
     , value'
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 import Data.ByteString.Builder
   (Builder, byteString, toLazyByteString, charUtf8, word8)
 

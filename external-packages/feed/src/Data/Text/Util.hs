@@ -4,6 +4,7 @@ module Data.Text.Util
   , renderFeedWith
   ) where
 
+
 import Prelude.Compat
 
 import Data.Text

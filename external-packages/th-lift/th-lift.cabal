@@ -38,7 +38,7 @@ Library
   Default-Language: Haskell2010
   Exposed-modules:  Language.Haskell.TH.Lift
                     Language.Haskell.TH.Lift.Internal
-  Other-Extensions: CPP,  MagicHash, TypeSynonymInstances, FlexibleInstances, TemplateHaskellQuotes
+  Other-Extensions: CPP,  MagicHash, TemplateHaskellQuotes
   Hs-Source-Dirs:   src
   Build-Depends:    base             >= 4.9  && < 5,
                     th-abstraction   >= 0.5  && < 0.8,

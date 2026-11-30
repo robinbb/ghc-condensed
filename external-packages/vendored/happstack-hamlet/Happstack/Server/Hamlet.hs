@@ -4,6 +4,12 @@ module Happstack.Server.Hamlet
     )
     where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($))
+
 import Data.Text         (Text)
 import Text.Hamlet       (HtmlUrl)
 import Happstack.Server  (Response, toResponse)

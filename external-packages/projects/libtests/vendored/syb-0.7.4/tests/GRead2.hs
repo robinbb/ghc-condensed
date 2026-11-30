@@ -1,7 +1,7 @@
-{-# LANGUAGE DeriveDataTypeable  #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module GRead2 () where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 {-
 

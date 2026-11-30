@@ -24,6 +24,20 @@ module Data.TreeDiff.Pretty (
     escapeName,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.List (all, concatMap, head, last, length, map, notElem, null,
+                  take, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (id, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>=)))
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
+
 import Data.Char          (isAlphaNum, isPunctuation, isSymbol, ord)
 import Data.Either        (partitionEithers)
 import Data.TreeDiff.Expr

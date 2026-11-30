@@ -1,5 +1,7 @@
 {-# LANGUAGE OverloadedStrings #-}
 
+import Data.String (fromString)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified Data.ByteString as B
 import Data.ByteString.Char8 ()
 import Data.Default

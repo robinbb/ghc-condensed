@@ -79,6 +79,8 @@ module Database.Sqlite  (
                         )
     where
 
+import Data.String (fromString)
+
 import Prelude hiding (error)
 import qualified Prelude as P
 

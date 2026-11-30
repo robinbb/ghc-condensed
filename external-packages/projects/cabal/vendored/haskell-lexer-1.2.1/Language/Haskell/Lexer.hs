@@ -9,6 +9,14 @@ module Language.Haskell.Lexer
   , module Language.Haskell.Lexer.Position
   ) where
 
+import Data.List (filter)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool, (&&))
+import Data.Function ((.))
+import Data.Eq (Eq((/=)))
+import Data.Int (Int)
+import Data.String (String)
+
 import Language.Haskell.Lexer.Lex(haskellLex)
 import Language.Haskell.Lexer.Utils
 import Language.Haskell.Lexer.Layout(layoutPre,PosToken)

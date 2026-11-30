@@ -1,11 +1,7 @@
 {-# LANGUAGE PackageImports #-}
 {-# LANGUAGE AllowAmbiguousTypes    #-}
-{-# LANGUAGE FlexibleContexts       #-}
-{-# LANGUAGE FlexibleInstances      #-}
 {-# LANGUAGE FunctionalDependencies #-}
 {-# LANGUAGE MonoLocalBinds         #-}
-{-# LANGUAGE ScopedTypeVariables    #-}
-{-# LANGUAGE TypeInType             #-}
 {-# LANGUAGE UndecidableInstances   #-}
 
 -----------------------------------------------------------------------------
@@ -24,6 +20,8 @@
 module Data.Generics.Product.HList
   ( IsList (..)
   ) where
+
+import Data.Function ((.))
 
 import "this" Data.Generics.Internal.VL.Iso (Iso, iso2isovl)
 

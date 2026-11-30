@@ -12,6 +12,7 @@ module Data.Time.Calendar.Types (
 ) where
 
 #if MIN_VERSION_time(1,11,0)
+
 import Data.Time.Calendar          (DayOfMonth, MonthOfYear, Year)
 import Data.Time.Calendar.MonthDay (DayOfYear)
 import Data.Time.Calendar.WeekDate (WeekOfYear)

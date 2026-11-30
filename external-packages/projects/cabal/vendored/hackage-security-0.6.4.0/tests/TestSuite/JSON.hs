@@ -7,6 +7,8 @@ module TestSuite.JSON (
     prop_aeson_canonical,
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- stdlib
 import Data.Int
 import Data.List (sortBy, nubBy)

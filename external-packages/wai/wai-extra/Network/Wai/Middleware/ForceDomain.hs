@@ -5,6 +5,16 @@
 -- @since 3.0.14
 module Network.Wai.Middleware.ForceDomain where
 
+import Data.String (fromString)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Control.Monad (Monad((>>=)))
+import Data.Eq (Eq((==)))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+
 import Data.ByteString (ByteString)
 #if __GLASGOW_HASKELL__ < 804
 import Data.Monoid ((<>))

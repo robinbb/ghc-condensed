@@ -1,9 +1,8 @@
 
-{-# LANGUAGE DeriveDataTypeable  #-}
-{-# LANGUAGE RankNTypes          #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Reify (tests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 {-
 

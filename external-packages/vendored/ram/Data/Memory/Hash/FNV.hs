@@ -24,6 +24,8 @@ module Data.Memory.Hash.FNV
     , fnv1a_64
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Data.Bits (xor)
 import           Data.Memory.Internal.Compat ()
 import           Data.Memory.Internal.Imports

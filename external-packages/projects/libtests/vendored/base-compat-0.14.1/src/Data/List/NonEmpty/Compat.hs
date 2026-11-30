@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 -- | This backports the modern "Data.Semigroup" interface back to
 -- @base-4.9@/GHC 8.0.
 module Data.List.NonEmpty.Compat (
@@ -80,6 +80,7 @@ module Data.List.NonEmpty.Compat (
   , nonEmpty
   , xor
 ) where
+
 
 import Data.List.NonEmpty
 

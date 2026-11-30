@@ -16,7 +16,6 @@
 --------------------------------------------------------------------
 
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE Safe #-}
 
 module Test.SmallCheck (
@@ -109,6 +108,7 @@ module Test.SmallCheck (
   Reason
 
   ) where
+
 
 import Test.SmallCheck.Property
 import Test.SmallCheck.Drivers

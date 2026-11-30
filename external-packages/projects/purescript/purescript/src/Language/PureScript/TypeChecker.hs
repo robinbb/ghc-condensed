@@ -7,6 +7,8 @@ module Language.PureScript.TypeChecker
   , checkNewtype
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 import Protolude (headMay, maybeToLeft, ordNub, headDef)
 

@@ -5,7 +5,6 @@
 --
 
 {-# LANGUAGE BangPatterns       #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE OverloadedStrings  #-}
 {-# LANGUAGE RecordWildCards    #-}
 
@@ -23,6 +22,24 @@ module Data.Csv.Parser.Megaparsec.Internals
     , escapedField
     , unescapedField)
 where
+
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either(Left, Right))
+import Data.Bool ((&&))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative((*>), (<*)))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show)
+import System.IO (FilePath)
+import Prelude (($!))
 
 import Control.Monad
 import Data.ByteString (ByteString)
@@ -160,6 +177,7 @@ escapedField :: Parser ByteString
 escapedField =
   B.pack <$!> between (char 34) (char 34) (many $ normalChar <|> escapedDq)
   where
+    normalChar, escapedDq :: Parser Word8
     normalChar = anySingleBut 34 <?> "unescaped character"
     escapedDq  = label "escaped double-quote" (34 <$ string "\"\"")
 {-# INLINE escapedField #-}

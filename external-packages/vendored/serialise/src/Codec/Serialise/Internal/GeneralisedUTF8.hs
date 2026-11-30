@@ -9,6 +9,20 @@ module Codec.Serialise.Internal.GeneralisedUTF8
     , isValid
     ) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.List (length)
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (Integral(div), Num((+)), error, fromIntegral)
+
 import Control.Monad.ST
 import Data.Bits
 import Data.Char

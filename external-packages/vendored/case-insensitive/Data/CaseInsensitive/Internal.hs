@@ -1,4 +1,4 @@
-{-# LANGUAGE DeriveDataTypeable, TemplateHaskell, DeriveLift, Unsafe, CPP #-}
+{-# LANGUAGE TemplateHaskell, DeriveLift, Unsafe, CPP #-}
 
 -----------------------------------------------------------------------------
 -- |
@@ -27,6 +27,8 @@ module Data.CaseInsensitive.Internal ( CI
 --------------------------------------------------------------------------------
 
 -- from base:
+import Prelude (fromInteger)
+
 import Control.Applicative (Applicative)
 import Data.Bool      ( (||) )
 import Data.Char      ( Char, toLower )

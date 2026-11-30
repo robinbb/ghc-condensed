@@ -5,6 +5,15 @@ module Graphics.Vty.Attributes.Color240
   )
 where
 
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise, (&&))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=)))
+import Data.Int (Int)
+import Prelude (Integral(div), Num((*), (+), (-)), error, fromIntegral)
+
 import Data.Word (Word8)
 import Text.Printf
 

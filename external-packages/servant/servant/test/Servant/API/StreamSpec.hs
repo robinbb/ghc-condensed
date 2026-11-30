@@ -1,6 +1,20 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Servant.API.StreamSpec where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List (map, (++))
+import Data.Either (Either(Left, Right))
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mconcat))
+import Text.Show (Show(show))
+
 import           Control.Monad.Except
                  (runExcept)
 import qualified Data.Aeson                as Aeson

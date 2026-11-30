@@ -1,5 +1,3 @@
-{-# LANGUAGE DisambiguateRecordFields #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE MultiWayIf #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE ViewPatterns #-}
@@ -8,6 +6,21 @@ module Network.HTTP.Client.Headers
     , validateHeaders
     , HeadersValidationResult (..)
     ) where
+
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Tuple (fst)
+import Data.Bool (Bool(True), otherwise, (&&))
+import Data.Function (id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>), (>=)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num((+), (-)), ($!))
 
 import           Control.Applicative            as A ((<$>), (<*>))
 import           Control.Monad

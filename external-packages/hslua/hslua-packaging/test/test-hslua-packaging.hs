@@ -6,6 +6,8 @@ Maintainer  : Albert Krewinkel <tarleb@hslua.org>
 
 Tests for hslua-packaging.
 -}
+import Data.String (fromString)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Tasty (TestTree, defaultMain, testGroup)
 
 import qualified HsLua.PackagingTests

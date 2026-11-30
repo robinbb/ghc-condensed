@@ -24,6 +24,20 @@ module Commonmark.TokParsers
   , skipWhile
   )
   where
+import Control.Monad (fail)
+import Data.String (fromString)
+import Prelude (fromInteger)
+import Data.List (elem)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Char (Char)
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor((<$)), (<$>))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>=)))
+import Data.Int (Int)
+import Prelude (Num((+), (-)), ($!))
 import           Control.Monad   (mzero, void)
 import           Data.Text       (Text)
 import qualified Data.Text       as T

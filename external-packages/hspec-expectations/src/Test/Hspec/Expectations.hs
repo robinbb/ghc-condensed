@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE ConstraintKinds #-}
-{-# LANGUAGE KindSignatures #-}
 {-# LANGUAGE ImplicitParams #-}
 -- |
 -- Introductory documentation: <https://github.com/hspec/hspec-expectations#readme>
@@ -50,6 +49,8 @@ module Test.Hspec.Expectations (
 -- * Re-exports
 , HasCallStack
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import qualified Test.HUnit
 import           Test.HUnit ((@?=))

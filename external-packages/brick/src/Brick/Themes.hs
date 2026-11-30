@@ -74,6 +74,29 @@ module Brick.Themes
   )
 where
 
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (concat, filter, foldr, lookup, map)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst)
+import Data.Bool (Bool, (&&))
+import Data.Function (const, flip, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return), mapM)
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Read (Read)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+import Prelude (error, fromIntegral)
+
 import GHC.Generics (Generic)
 import Graphics.Vty hiding ((<|>))
 import Control.DeepSeq

@@ -3,6 +3,10 @@ module SimpleVersus
   ( benchmarks -- :: [Benchmark]
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import           Control.DeepSeq
 import           Criterion.Main
 import qualified Data.Binary                      as Binary

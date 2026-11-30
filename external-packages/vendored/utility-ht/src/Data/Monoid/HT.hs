@@ -1,5 +1,8 @@
 module Data.Monoid.HT (cycle, (<>), when, power) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.Monoid (Monoid, mappend, mempty, )
 import Data.Function (fix, )
 

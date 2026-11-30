@@ -1,6 +1,8 @@
 {-# LANGUAGE BangPatterns #-}
 module Throughput.BinaryPut (serialize) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.ByteString.Lazy as L
 import Data.Binary.Put
 

@@ -1,6 +1,8 @@
 module Aws.SimpleDb.Commands.Select
 where
 
+import Data.String (fromString)
+
 import           Aws.Core
 import           Aws.SimpleDb.Core
 import           Control.Applicative

@@ -1,6 +1,7 @@
-{-# LANGUAGE CPP, NoImplicitPrelude, PackageImports #-}
+{-# LANGUAGE CPP, PackageImports #-}
 module Foreign.Compat (
   module Base
 ) where
+
 
 import "base-compat" Foreign.Compat as Base

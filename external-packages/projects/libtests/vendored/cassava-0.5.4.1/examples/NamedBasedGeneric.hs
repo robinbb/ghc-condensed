@@ -1,5 +1,7 @@
 {-# LANGUAGE OverloadedStrings, DeriveGeneric #-}
 
+import Data.String (fromString)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified Data.ByteString.Lazy as BL
 import Data.Csv
 import Data.Text (Text)

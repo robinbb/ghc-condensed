@@ -7,6 +7,15 @@
 
 module Annex.BloomFilter where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Function (($), (.))
+import Data.Int (Int)
+import Prelude (Fractional((/)), fromIntegral)
+
 import Annex.Common
 import qualified Annex
 import Utility.Bloom

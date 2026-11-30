@@ -20,6 +20,20 @@
 {-# LANGUAGE TemplateHaskell #-}
 module ShellCheck.Formatter.Diff (format, ShellCheck.Formatter.Diff.runTests) where
 
+import Prelude (fromInteger)
+
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, (&&))
+import Data.Function (id, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mconcat))
+import Text.Show (Show(show))
+import Prelude (Num((*), (+), (-)), fromIntegral)
+
 import ShellCheck.Interface
 import ShellCheck.Fixer
 import ShellCheck.Formatter.Format

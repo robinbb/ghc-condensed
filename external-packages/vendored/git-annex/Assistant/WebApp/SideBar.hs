@@ -5,9 +5,21 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE QuasiQuotes, TemplateHaskell, OverloadedStrings, FlexibleContexts #-}
+{-# LANGUAGE QuasiQuotes, TemplateHaskell, OverloadedStrings #-}
 
 module Assistant.WebApp.SideBar where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (not, otherwise)
+import Data.Function (($), (.))
+import Data.Ord (Ord((>), (>=)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Num((-)))
 
 import Assistant.Common
 import Assistant.WebApp
@@ -31,7 +43,7 @@ sideBarDisplay = do
 			<$> liftAssistant getDaemonStatus
 		mapM_ renderalert $
 			take displayAlerts $ reverse $ sortAlertPairs alertpairs
-	let ident = "sidebar"
+	let ident = "sidebar" :: Text
 	$(widgetFile "sidebar/main")
 	autoUpdate ident NotifierSideBarR (10 :: Int) (10 :: Int)
   where

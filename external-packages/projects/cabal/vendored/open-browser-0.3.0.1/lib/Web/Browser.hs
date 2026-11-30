@@ -13,6 +13,10 @@ module Web.Browser
   ( openBrowser
   ) where
 
+import Data.Bool (Bool)
+import Data.String (String)
+import System.IO (IO)
+
 import qualified Web.Browser.OS as OS
 
 -- | Seeks to open the given item. If the item is a URL or another item

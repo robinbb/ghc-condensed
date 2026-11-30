@@ -1,5 +1,13 @@
 module Main (main) where
 
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Right))
+import Data.Function (($))
+import Data.Bounded (Bounded(minBound))
+import System.IO (IO)
+import Prelude (Fractional((/)))
+
 import Criterion.Types
 import qualified Data.Aeson as Aeson
 import qualified Data.Vector as V

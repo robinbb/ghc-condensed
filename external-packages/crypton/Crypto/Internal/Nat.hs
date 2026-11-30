@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE ConstraintKinds #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE TypeFamilies #-}
@@ -13,6 +12,10 @@ module Crypto.Internal.Nat
     , type Div8
     , type Mod8
     ) where
+
+import Data.Bool (Bool(False, True))
+import Data.Function ((.))
+import Prelude (Integral(div), Num(fromInteger, (+)), type (~))
 
 import           GHC.TypeLits
 

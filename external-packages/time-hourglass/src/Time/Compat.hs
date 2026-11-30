@@ -1,4 +1,3 @@
-{-# LANGUAGE NumericUnderscores #-}
 
 {- |
 Module      : Time.Compat
@@ -37,6 +36,13 @@ module Time.Compat
   , dateFromMJDEpoch
   , diffTimeToTimeOfDay
   ) where
+
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import Data.Ratio (Rational)
+import Prelude (Integer, Integral(divMod), Num((*), (-)), Real(toRational),
+                RealFrac(properFraction, round), fromIntegral)
 
 import           Time.Time ( timeConvert )
 import           Time.Types ( Date, Elapsed (..), TimeOfDay (..) )

@@ -1,8 +1,6 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE UnboxedTuples #-}
@@ -110,6 +108,22 @@ module Data.Primitive.PrimArray
   , filterPrimArrayP
   , mapMaybePrimArrayP
   ) where
+
+import Prelude (fromInteger)
+
+import Data.List (foldr, map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), (=<<))
+import Control.Applicative (Applicative(liftA2, pure, (*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, min, (<)))
+import Data.String (String)
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show(showsPrec), shows)
+import Prelude (Integral(quot), Num((+), (-)), error)
 
 import GHC.Exts
 import Data.Primitive.Types

@@ -3,7 +3,6 @@
 {-# LANGUAGE Safe #-}
 #endif
 #ifndef NO_ST_MONAD
-{-# LANGUAGE Rank2Types #-}
 #endif
 -- | Unsafe combinators for the 'Gen' monad.
 --
@@ -19,6 +18,8 @@
 -- by applying the same seed to two morally equal generators, you can
 -- see whether they are really equal or not.
 module Test.QuickCheck.Gen.Unsafe where
+
+import Data.Function (flip)
 
 import Test.QuickCheck.Gen
 import Control.Monad

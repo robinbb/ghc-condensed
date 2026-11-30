@@ -1,6 +1,10 @@
 {-# LANGUAGE OverloadedStrings #-}
 module KAT_PubKey.DSA (dsaTests) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Crypto.PubKey.DSA as DSA
 import Crypto.Hash
 

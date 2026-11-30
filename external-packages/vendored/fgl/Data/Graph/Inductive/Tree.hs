@@ -11,6 +11,22 @@
 
 module Data.Graph.Inductive.Tree (Gr,UGr) where
 
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
+
+import Data.List (concatMap, filter, foldl', map, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Tuple (fst, snd, uncurry)
+import Data.Function (const, flip, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(liftA2))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((>)))
+import Text.Read (Read(readsPrec), lex, readParen, reads)
+import Text.Show (Show(show, showsPrec), showParen, showString, shows)
+import Prelude (error)
+
 import Data.Graph.Inductive.Graph
 
 import           Control.Applicative (liftA2)

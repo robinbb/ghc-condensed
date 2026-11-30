@@ -2,6 +2,14 @@
 
 module Crypto.Random.HmacDRG (HmacDRG, initial, update) where
 
+import Prelude (fromInteger)
+
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+
 import Crypto.Hash
 import Crypto.MAC.HMAC (HMAC (..), hmac)
 import Crypto.Random.Types
@@ -23,7 +31,7 @@ initial algorithm = HmacDRG (constant 0x00) (constant 0x01)
 
 -- | Update the DRG state with optional provided data.
 update
-    :: ByteArrayAccess input
+    :: forall input hash. ByteArrayAccess input
     => HashAlgorithm hash
     => input -> HmacDRG hash -> HmacDRG hash
 update input state0 = if M.null input then state1 else state2
@@ -32,6 +40,7 @@ update input state0 = if M.null input then state1 else state2
     state2 = step 0x01 state1
     step byte (HmacDRG key value) = HmacDRG keyNew valueNew
       where
+        keyNew :: Digest hash
         keyNew =
             hmacGetDigest $
                 hmac key $
@@ -39,13 +48,16 @@ update input state0 = if M.null input then state1 else state2
         valueNew = hmacGetDigest $ hmac keyNew value
 
 instance HashAlgorithm hash => DRG (HmacDRG hash) where
+    randomBytesGenerate :: forall byteArray. M.ByteArray byteArray => Int -> HmacDRG hash -> (byteArray, HmacDRG hash)
     randomBytesGenerate count (HmacDRG key value) = (output, state)
       where
         output = M.take count result
         state = update @Bytes M.empty $ HmacDRG key new
+        result :: byteArray
         (result, new) = go M.empty value
         go buffer current
             | M.length buffer >= count = (buffer, current)
             | otherwise = go (buffer <> M.convert next) next
           where
+            next :: Digest hash
             next = hmacGetDigest $ hmac key current

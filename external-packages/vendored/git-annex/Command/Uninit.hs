@@ -7,6 +7,14 @@
 
 module Command.Uninit where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True))
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((>)))
+
 import Command
 import qualified Git
 import qualified Git.Command

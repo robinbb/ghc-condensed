@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE LambdaCase #-}
 
 #include "HsNetDef.h"
 
@@ -19,6 +18,8 @@ module Network.Socket.Win32.Cancel (
     windowsCancelPendingIo,
     withOverlapped,
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Concurrent (forkIO)
 import Control.Concurrent.STM

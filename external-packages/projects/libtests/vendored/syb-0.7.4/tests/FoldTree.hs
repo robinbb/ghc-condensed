@@ -1,5 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable  #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 {-
 
@@ -26,6 +24,8 @@ distinctions' as well.
 -}
 
 module FoldTree (tests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Test.Tasty.HUnit
 

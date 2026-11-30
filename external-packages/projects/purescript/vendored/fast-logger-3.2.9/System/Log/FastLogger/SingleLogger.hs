@@ -5,6 +5,14 @@ module System.Log.FastLogger.SingleLogger (
     newSingleLogger,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($))
+import Data.Eq (Eq((/=)))
+import System.IO (IO)
+import Prelude (Num((+)))
+
 import Control.Concurrent (MVar, forkIO, newEmptyMVar, putMVar, takeMVar)
 import Control.Concurrent.STM
 import qualified Control.Exception as E

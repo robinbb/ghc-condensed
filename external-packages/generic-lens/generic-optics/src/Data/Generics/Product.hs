@@ -29,6 +29,8 @@ module Data.Generics.Product
   , module Data.Generics.Product.Param
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import "this" Data.Generics.Product.Any
 import "this" Data.Generics.Product.Fields
 import "this" Data.Generics.Product.Positions

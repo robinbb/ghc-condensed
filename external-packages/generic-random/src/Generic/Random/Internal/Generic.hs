@@ -1,18 +1,10 @@
 {-# OPTIONS_HADDOCK not-home #-}
 
 {-# LANGUAGE AllowAmbiguousTypes #-}
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveFunctor #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE PolyKinds #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeFamilies #-}
-{-# LANGUAGE TypeInType #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UndecidableInstances #-}
 
@@ -27,6 +19,20 @@
 -- export it from an external module.
 
 module Generic.Random.Internal.Generic where
+
+import Data.Eq ((==))
+import Control.Monad ((>>=))
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Applicative (Applicative(liftA2, pure, (<*>)))
+import Data.Ord (Ord(max, (<)))
+import Data.Int (Int)
+import Prelude (Double, Floating(sqrt), Fractional((/)),
+                Integral(div, divMod), Num(fromInteger, (*), (+), (-)),
+                fromIntegral, type (~), ($!))
 
 import Control.Applicative (Alternative(..), liftA2)
 import Data.Coerce (Coercible, coerce)
@@ -193,9 +199,11 @@ weights :: (Weights_ (Rep a), Int, ()) -> Weights a
 weights (w, n, ()) = Weights w n
 
 -- | Uniform distribution.
-uniform :: UniformWeight_ (Rep a) => Weights a
+uniform :: forall a. UniformWeight_ (Rep a) => Weights a
 uniform =
-  let (w, n) = uniformWeight
+  -- Annotated: without the monomorphism restriction the pattern binding
+  -- generalises and the weight is ambiguous.
+  let (w, n) = uniformWeight :: (Weights_ (Rep a), Int)
   in Weights w n
 
 type family First a :: Symbol where
@@ -248,8 +256,9 @@ class UniformWeight a where
 instance (UniformWeight a, UniformWeight b) => UniformWeight (a :| b) where
   uniformWeight =
     let
-      (a, m) = uniformWeight
-      (b, n) = uniformWeight
+      -- Annotated: see uniform.
+      (a, m) = uniformWeight :: (a, Int)
+      (b, n) = uniformWeight :: (b, Int)
     in
       (N a m b, m + n)
 

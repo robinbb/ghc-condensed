@@ -1,4 +1,4 @@
-{-# LANGUAGE FlexibleInstances, OverloadedStrings #-}
+{-# LANGUAGE OverloadedStrings #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 -- | A preprocessor that finds and combines specs.
 --
@@ -18,6 +18,7 @@ module Test.Hspec.Discover.Run (
 , Hook(..)
 , discover
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import           Control.Monad
 import           Control.Applicative
 import           Data.List
@@ -60,7 +61,7 @@ run args_ = do
 mkSpecModule :: FilePath -> Config -> Maybe [Spec] -> String
 mkSpecModule src conf nodes =
   ( "{-# LINE 1 " . shows src . " #-}\n"
-  . showString "{-# LANGUAGE NoImplicitPrelude #-}\n"
+  . showString "\n"
   . showString "{-# OPTIONS_GHC -w -Wall -fno-warn-warnings-deprecations #-}\n"
   . showString ("module " ++ moduleName src conf ++ " where\n")
   . importList nodes

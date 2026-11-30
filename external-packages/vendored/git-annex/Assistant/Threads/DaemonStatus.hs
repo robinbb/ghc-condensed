@@ -7,6 +7,13 @@
 
 module Assistant.Threads.DaemonStatus where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False))
+import Data.Function (($), (.))
+
 import Assistant.Common
 import Assistant.DaemonStatus
 import Utility.ThreadScheduler

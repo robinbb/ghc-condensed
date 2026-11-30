@@ -1,11 +1,7 @@
 {-# LANGUAGE CPP #-}
 
 #ifndef HASKELL98
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE EmptyDataDecls #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE KindSignatures #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
@@ -13,11 +9,8 @@
 {-# LANGUAGE Trustworthy #-}
 # endif
 # if __GLASGOW_HASKELL__ >= 706
-{-# LANGUAGE PolyKinds #-}
 # endif
 # if __GLASGOW_HASKELL__ >= 708
-{-# LANGUAGE AutoDeriveTypeable #-}
-{-# LANGUAGE DataKinds #-}
 # endif
 #endif
 -- |
@@ -34,6 +27,8 @@
 module Data.Functor.Sum (
     Sum(..),
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Applicative
 import Data.Foldable (Foldable(foldMap))

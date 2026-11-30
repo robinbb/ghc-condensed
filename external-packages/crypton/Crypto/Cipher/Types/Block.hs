@@ -1,6 +1,4 @@
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE Rank2Types #-}
 {-# LANGUAGE ViewPatterns #-}
 
 -- |
@@ -37,9 +35,25 @@ module Crypto.Cipher.Types.Block (
     -- * CFB 8 bits
 ) where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
+import Data.List (iterate, (!!))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>=)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Integral(div, divMod), Num((*), (+), (-)), asTypeOf,
+                fromIntegral, undefined)
+
 -- , cfb8Encrypt
 -- , cfb8Decrypt
 
+import Data.Kind (Type)
 import Crypto.Cipher.Types.AEAD
 import Crypto.Cipher.Types.Base
 import Crypto.Cipher.Types.GF
@@ -61,7 +75,7 @@ import Foreign.Ptr
 import Foreign.Storable
 
 -- | an IV parametrized by the cipher
-data IV c = forall byteArray. ByteArray byteArray => IV !byteArray
+data IV (c :: Type) = forall byteArray. ByteArray byteArray => IV !byteArray
 
 instance BlockCipher c => ByteArrayAccess (IV c) where
     withByteArray (IV z) f = withByteArray z f

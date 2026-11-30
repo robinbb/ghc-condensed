@@ -12,6 +12,10 @@ Decode TOML into JSON for use with <https://github.com/BurntSushi/toml-test>
 -}
 module Main (main) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Aeson qualified as Aeson
 import Data.ByteString.Lazy qualified as BS
 import Data.Text qualified as Text

@@ -2,6 +2,8 @@
 
 module TerminalTest (terminalTests) where
 
+import Data.String (String)
+
 import Test.HUnit.Terminal
 import Test.HUnit
 

@@ -59,6 +59,17 @@ module Data.X509
     , hashDN_old
     ) where
 
+import Prelude (fromInteger)
+
+import Data.List (map)
+import Data.Either (Either)
+import Data.Bool (otherwise, (&&))
+import Data.Function (flip, ($), (.))
+import Data.Ord (Ord((<=), (>=)))
+import Data.Enum (Enum(fromEnum))
+import Data.String (String)
+import Prelude (Num((+), (-)), fromIntegral)
+
 import Control.Arrow (second)
 
 import Data.ASN1.Types

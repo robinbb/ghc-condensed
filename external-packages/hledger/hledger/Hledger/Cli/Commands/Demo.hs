@@ -30,13 +30,30 @@ more casts
 -}
 
 {-# LANGUAGE OverloadedStrings   #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TemplateHaskell     #-}
 
 module Hledger.Cli.Commands.Demo (
   demomode
  ,demo
 ) where
+
+import Control.Monad (fail)
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (concat, drop, length, map, replicate, takeWhile, unlines,
+                  unwords, zip, (++))
+import Data.Either (Either(Right))
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Control.Monad (Monad((>>), (>>=)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (IO, putStr, putStrLn)
+import Prelude (Float, Num((+)), subtract)
 
 import Text.Printf
 import Control.Concurrent (threadDelay)

@@ -1,6 +1,7 @@
-{-# LANGUAGE NoImplicitPrelude, UnicodeSyntax #-}
+{-# LANGUAGE UnicodeSyntax #-}
 
 module Numeric.Natural.Unicode ( ℕ ) where
+
 
 import Numeric.Natural ( Natural )
 

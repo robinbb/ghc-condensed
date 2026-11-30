@@ -1,4 +1,4 @@
-{-# LANGUAGE RecordWildCards, NamedFieldPuns, ScopedTypeVariables, ConstraintKinds, TupleSections #-}
+{-# LANGUAGE RecordWildCards, NamedFieldPuns, ConstraintKinds, TupleSections #-}
 
 module Development.Shake.Internal.Core.Action(
     actionOnException, actionFinally, actionBracket, actionCatch, actionRetry,
@@ -19,6 +19,19 @@ module Development.Shake.Internal.Core.Action(
     getCurrentKey, getLocal,
     actionShareList, actionShareRemove, actionShareSanity
     ) where
+
+import Prelude (fromInteger)
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Ord (Ord((<=), (>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (FilePath, IO)
+import Prelude (Double, Fractional((/)), Num(negate, (+), (-)), error)
 
 import Control.Exception
 import Control.Monad.Extra

@@ -10,6 +10,8 @@ module Tests.Matrix.Types
     , arbMatWith
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad (join)
 import Control.Applicative ((<$>), (<*>))
 import Statistics.Matrix (Matrix(..), fromList)

@@ -7,5 +7,15 @@
 
 module Types.RepoVersion where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Text.Read (Read)
+import Text.Show (Show)
+
 newtype RepoVersion = RepoVersion { fromRepoVersion :: Int }
 	deriving (Eq, Ord, Read, Show)

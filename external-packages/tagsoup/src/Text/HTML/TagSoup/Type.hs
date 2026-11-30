@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 -- | The central type in TagSoup
 
 module Text.HTML.TagSoup.Type(
@@ -18,6 +17,21 @@ module Text.HTML.TagSoup.Type(
     innerText,
     ) where
 
+
+import Prelude (fromInteger)
+
+import Data.List (foldl', lookup, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integral(mod), Num((+), (-)), error)
 
 import Data.List (foldl')
 import Data.Maybe (fromMaybe, mapMaybe)

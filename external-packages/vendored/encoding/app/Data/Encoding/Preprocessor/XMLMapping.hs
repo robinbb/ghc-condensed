@@ -1,5 +1,7 @@
 module Data.Encoding.Preprocessor.XMLMapping where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Word
 import Text.Read
 import Text.Show

@@ -2,7 +2,6 @@
 {-# LANGUAGE NamedFieldPuns #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE PatternGuards #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE RecordWildCards #-}
 {-# LANGUAGE TupleSections #-}
 {- |
@@ -20,6 +19,35 @@ Text.Pandoc.Writers.Powerpoint.Presentation) to a zip archive.
 
 module Text.Pandoc.Writers.Powerpoint.Output ( presentationToArchive
                                              ) where
+
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (all, any, concat, concatMap, drop, elem, filter, foldr,
+                  length, map, maximum, minimum, notElem, null, replicate,
+                  sum, zip, zipWith, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>=)), mapM)
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Foldable (Foldable)
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, max, (<), (<=), (>)), Ordering(EQ, GT, LT))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Read (reads)
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (Double, Fractional((/)), Integer,
+                Integral(div, mod, toInteger), Num((*), (+), (-)),
+                RealFrac(floor, round), fromIntegral)
 
 import Control.Monad ( MonadPlus(mplus), foldM, unless )
 import Control.Monad.Except (throwError, catchError)

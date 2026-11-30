@@ -16,6 +16,8 @@
 module Language.Haskell.HsColour (Output(..), ColourPrefs(..),
                                   hscolour) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Language.Haskell.HsColour.Colourise  (ColourPrefs(..))
 import qualified Language.Haskell.HsColour.TTY        as TTY
 import qualified Language.Haskell.HsColour.HTML       as HTML

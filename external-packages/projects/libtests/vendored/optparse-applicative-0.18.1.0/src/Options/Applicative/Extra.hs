@@ -1,4 +1,3 @@
-{-# LANGUAGE RankNTypes #-}
 module Options.Applicative.Extra (
   -- * Extra parser utilities
   --

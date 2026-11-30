@@ -1,6 +1,5 @@
 
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE TemplateHaskell #-}
 
 module Yesod.Routes.TH.Internal where

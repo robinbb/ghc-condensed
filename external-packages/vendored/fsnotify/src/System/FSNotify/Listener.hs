@@ -1,6 +1,4 @@
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE FunctionalDependencies #-}
-{-# LANGUAGE Rank2Types #-}
 {-# LANGUAGE AllowAmbiguousTypes #-}
 --
 -- Copyright (c) 2012 Mark Dittmer - http://www.markdittmer.org

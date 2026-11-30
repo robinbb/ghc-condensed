@@ -18,9 +18,22 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 -}
 {-# LANGUAGE TemplateHaskell #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE PatternGuards #-}
 module ShellCheck.Analytics (checker, optionalChecks, ShellCheck.Analytics.runTests) where
+
+import Prelude (fromInteger, negate)
+
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, (&&), (||))
+import Data.Function (const, flip, id, ($), (.))
+import Control.Applicative (Applicative((*>)))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (read)
+import Text.Show (Show(show))
+import Prelude (Integer, Num((+), (-)))
 
 import ShellCheck.AST
 import ShellCheck.ASTLib
@@ -3498,6 +3511,7 @@ checkArrayAssignmentIndices params root =
                     mapM_ (checkElement isAssoc) list
             _ -> return ()
 
+    checkElement :: Bool -> Token -> Writer [TokenComment] ()
     checkElement isAssociative t =
         case t of
             T_IndexedElement _ _ (T_Literal id "") ->
@@ -3506,11 +3520,12 @@ checkArrayAssignmentIndices params root =
                 return ()
 
             T_NormalWord _ parts ->
-                let literalEquals = do
-                    T_Literal id str <- parts
-                    let (before, after) = break ('=' ==) str
-                    guard $ all isDigit before && not (null after)
-                    return $ warnWithFix id 2191 "The = here is literal. To assign by index, use ( [index]=value ) with no spaces. To keep as literal, quote it." (surroundWith id params "\"")
+                let literalEquals :: [Writer [TokenComment] ()]
+                    literalEquals = do
+                      T_Literal id str <- parts
+                      let (before, after) = break ('=' ==) str
+                      guard $ all isDigit before && not (null after)
+                      return $ warnWithFix id 2191 "The = here is literal. To assign by index, use ( [index]=value ) with no spaces. To keep as literal, quote it." (surroundWith id params "\"")
                 in
                     if null literalEquals && isAssociative
                     then warn (getId t) 2190 "Elements in associative arrays need index, e.g. array=( [index]=value ) ."

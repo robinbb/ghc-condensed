@@ -1,8 +1,13 @@
 {-|
 General utilities for immutable vectors.
 -}
-{-# LANGUAGE RankNTypes #-}
 module Control.Foldl.Util.Vector where
+
+import Control.Monad ((>>), (>>=))
+
+import Data.Function (($))
+import Data.Enum (Enum(pred))
+import Data.Int (Int)
 
 import Data.Vector.Generic
 import Control.Monad.ST

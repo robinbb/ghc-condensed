@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE PolyKinds    #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
@@ -14,6 +13,9 @@ module Barbies.Internal.DistributiveT
   )
 
 where
+
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
 
 import Barbies.Generics.Distributive (GDistributive(..))
 import Barbies.Internal.FunctorT (FunctorT (..))

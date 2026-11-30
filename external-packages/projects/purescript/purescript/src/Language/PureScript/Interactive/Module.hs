@@ -1,5 +1,7 @@
 module Language.PureScript.Interactive.Module where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Language.PureScript qualified as P

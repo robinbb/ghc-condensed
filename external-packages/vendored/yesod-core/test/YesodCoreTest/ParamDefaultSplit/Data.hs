@@ -1,5 +1,3 @@
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE QuasiQuotes #-}
 {-# LANGUAGE TemplateHaskell #-}
@@ -14,6 +12,10 @@
 -- datatype is in scope there — the precise shape that made the @go@ delegation
 -- probe build the ill-kinded @SubParentDR a@ and abort the splice.
 module YesodCoreTest.ParamDefaultSplit.Data where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Yesod.Core
 

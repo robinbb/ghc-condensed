@@ -10,6 +10,9 @@ module Text.Pandoc.Lua.Marshal.Alignment
   , pushAlignment
   ) where
 
+import Data.Function ((.))
+import Text.Show (Show(show))
+
 import HsLua
 import Text.Pandoc.Definition (Alignment)
 

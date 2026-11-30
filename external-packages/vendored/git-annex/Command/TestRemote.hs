@@ -5,10 +5,24 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE RankNTypes, DeriveFunctor, PackageImports, OverloadedStrings #-}
+{-# LANGUAGE DeriveFunctor, PackageImports, OverloadedStrings #-}
 {-# LANGUAGE CPP #-}
 
 module Command.TestRemote where
+
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromRational, negate)
+
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (id, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (Integral(div), Num(fromInteger, (*), (+), (-)), error)
 
 import Command
 import qualified Annex

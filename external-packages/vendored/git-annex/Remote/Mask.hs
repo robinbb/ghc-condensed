@@ -5,9 +5,18 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE RankNTypes #-}
 
 module Remote.Mask (remote) where
+
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Right))
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Prelude (Num((+)))
 
 import Annex.Common
 import Types.Remote

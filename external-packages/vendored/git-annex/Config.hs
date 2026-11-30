@@ -15,6 +15,17 @@ module Config (
 	remoteConfig,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (fromIntegral)
+
 import Annex.Common
 import qualified Git
 import qualified Git.Config

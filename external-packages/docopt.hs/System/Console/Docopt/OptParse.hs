@@ -3,6 +3,8 @@
 module System.Console.Docopt.OptParse
   where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad (unless)
 
 import qualified Data.Map as M

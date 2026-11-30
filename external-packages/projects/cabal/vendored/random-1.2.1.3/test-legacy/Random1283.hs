@@ -1,5 +1,7 @@
 module Random1283 (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Concurrent
 import Control.Monad
 import Data.Sequence (Seq, ViewL(..), empty, fromList, viewl, (<|), (|>), (><))

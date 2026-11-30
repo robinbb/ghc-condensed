@@ -1,6 +1,8 @@
 {-# OPTIONS_GHC -fno-warn-missing-signatures #-}
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified QC.Buffer as Buffer
 import qualified QC.ByteString as ByteString
 import qualified QC.Combinator as Combinator

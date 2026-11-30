@@ -3,6 +3,8 @@
 
 module DocTest.Data.Function.HT.Private where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Function.HT.Private
 import qualified Test.DocTest.Driver as DocTest
 

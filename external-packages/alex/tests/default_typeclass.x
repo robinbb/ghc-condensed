@@ -1,9 +1,9 @@
 {
-{-# LANGUAGE FlexibleContexts, MultiParamTypeClasses, FunctionalDependencies,
-             FlexibleInstances #-}
+{-# LANGUAGE FunctionalDependencies #-}
 {-# LANGUAGE TemplateHaskell #-} -- issue #125
 
 module Main (main) where
+import GHC.IsList (fromList, fromListN, toList)
 import System.Exit
 import Prelude hiding (lex)
 import qualified Data.Bits

@@ -1,6 +1,14 @@
 -- | TODO Use the built-in wrapping feature in brick-0.20
 module Brick.Widgets.WrappedText (wrappedText) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (concat, map)
+import Data.Function (($), (.))
+import Data.Int (Int)
+
 import           Brick
 import           Data.Text (Text)
 import qualified Data.Text as T

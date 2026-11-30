@@ -1,6 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TypeFamilies #-}
@@ -24,6 +21,10 @@
 -- a parameterized subsite, exercising the @SomeTyArgs@ / @applyTyArgs@ branches
 -- of the dispatch codegen that were previously untested.
 module YesodCoreTest.ParamSubsite.SplitNested () where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Yesod.Core
 import Yesod.Core.Dispatch

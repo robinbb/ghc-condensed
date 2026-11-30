@@ -1,5 +1,7 @@
 module KAT_AES.KATECB where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.ByteString as B
 
 vectors_aes128_enc =

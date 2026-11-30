@@ -2,6 +2,7 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE PackageImports #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import           Criterion.Main
 
 import qualified "cryptohash-sha256"      Crypto.Hash.SHA256        as IUT

@@ -59,6 +59,17 @@ module Criterion.Main
     , runMode
     ) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.List (any, concatMap, map, null)
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False), (||))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return), mapM, mapM_, (=<<))
+import Data.String (String)
+import System.IO (IO, putStrLn)
+
 import Control.Monad (unless)
 import Control.Monad.Trans (liftIO)
 import Criterion.IO.Printf (printError, writeCsv)

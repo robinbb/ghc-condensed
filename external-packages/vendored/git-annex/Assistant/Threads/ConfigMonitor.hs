@@ -7,6 +7,15 @@
 
 module Assistant.Threads.ConfigMonitor where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (fst)
+import Data.Bool (Bool(False))
+import Data.Function (flip, ($), (.))
+import Data.Eq (Eq((/=)))
+
 import Assistant.Common
 import Assistant.BranchChange
 import Assistant.DaemonStatus

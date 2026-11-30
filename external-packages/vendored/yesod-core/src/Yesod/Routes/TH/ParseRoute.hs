@@ -1,7 +1,5 @@
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE ViewPatterns #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 
 module Yesod.Routes.TH.ParseRoute
     ( -- ** ParseRoute
@@ -12,6 +10,19 @@ module Yesod.Routes.TH.ParseRoute
     , buildInlineParseClauses
     , generateParseRouteClause
     ) where
+
+import Data.Eq ((==))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (concat, map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (flip, id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Traversable (Traversable(traverse))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
 
 import qualified Control.Monad.Trans as Trans
 import qualified Data.Set as Set

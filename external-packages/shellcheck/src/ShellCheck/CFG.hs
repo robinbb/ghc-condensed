@@ -38,6 +38,23 @@ module ShellCheck.CFG (
     )
   where
 
+import Prelude (fromInteger)
+
+import Data.List (any, concat, concatMap, drop, dropWhile, elem, filter,
+                  foldl', head, lookup, map, notElem, null, repeat, reverse,
+                  takeWhile, zip, (++))
+import Data.Tuple (fst, uncurry)
+import Data.Bool (Bool(False, True), not, (&&), (||))
+import Data.Function (flip, ($), (.))
+import Data.Functor ((<$>))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mconcat))
+import Text.Show (Show(show))
+import Prelude (Num((+)), error)
+
 import GHC.Generics (Generic)
 import ShellCheck.AST
 import ShellCheck.ASTLib
@@ -1312,6 +1329,7 @@ findPostDominators mainexit graph = asArray
     (_, maxNode) = nodeRange graph
     -- Holes in the array cause "Exception: (Array.!): undefined array element" while
     -- inspecting/debugging, so fill the array first and then update.
+    initializedArray, asArray :: Array Node [Node]
     initializedArray = listArray (0, maxNode) $ repeat []
     asArray = initializedArray // postDoms
 

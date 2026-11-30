@@ -1,10 +1,11 @@
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE TypeFamilies          #-}
 {-# LANGUAGE RecordWildCards       #-}
 module Aws.Iam.Commands.ListMfaDevices
        ( ListMfaDevices(..)
        , ListMfaDevicesResponse(..)
        ) where
+
+import Data.String (fromString)
 
 import Aws.Core
 import Aws.Iam.Core

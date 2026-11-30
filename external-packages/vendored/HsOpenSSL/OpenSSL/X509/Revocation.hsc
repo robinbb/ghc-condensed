@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable       #-}
 {-# LANGUAGE EmptyDataDecls           #-}
 {-# LANGUAGE ForeignFunctionInterface #-}
 {-# LANGUAGE CApiFFI                  #-}
@@ -40,6 +39,15 @@ module OpenSSL.X509.Revocation
     , getRevoked
     )
     where
+import Prelude (fromInteger)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool, (||))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Integer, fromIntegral)
 #include "HsOpenSSL.h"
 import Control.Monad
 #if OPENSSL_VERSION_NUMBER < 0x10000000

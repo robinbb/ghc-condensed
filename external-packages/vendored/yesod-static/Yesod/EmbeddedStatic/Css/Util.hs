@@ -6,6 +6,28 @@
 
 module Yesod.EmbeddedStatic.Css.Util where
 
+import Control.Monad ((>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (any, concat, map, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (snd, uncurry)
+import Data.Bool ((||))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return), MonadFail(fail))
+import Control.Applicative (Applicative(pure, (*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show)
+import System.IO (FilePath, IO)
+import Prelude (error, ($!))
+
 import Control.Applicative ((<|>))
 import Control.Monad (void, foldM)
 import Data.Hashable (Hashable)

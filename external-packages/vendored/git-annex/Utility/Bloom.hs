@@ -18,6 +18,13 @@ module Utility.Bloom (
 	unsafeFreezeMB,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool)
+import Data.Int (Int)
+
 import qualified Data.BloomFilter.Mutable as MBloom
 import qualified Data.BloomFilter as Bloom
 import Data.BloomFilter.Easy (safeSuggestSizing, Bloom)

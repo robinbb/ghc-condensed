@@ -4,6 +4,8 @@ module System.Random.SplitMix.Init (
     initialSeed,
 ) where
 
+import System.IO (IO)
+
 import Data.Word (Word64)
 
 #if defined(SPLITMIX_INIT_GHCJS) && __GHCJS__

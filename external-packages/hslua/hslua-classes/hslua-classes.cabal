@@ -59,13 +59,9 @@ library
                      , HsLua.Class.Util
   hs-source-dirs:      src
   build-depends:       hslua-marshalling >= 2.1    && < 2.4
-  default-extensions:  LambdaCase
   other-extensions:    AllowAmbiguousTypes
                      , CPP
-                     , FlexibleInstances
-                     , MultiParamTypeClasses
                      , OverloadedStrings
-                     , ScopedTypeVariables
                      , TypeApplications
 
 test-suite test-hslua-classes

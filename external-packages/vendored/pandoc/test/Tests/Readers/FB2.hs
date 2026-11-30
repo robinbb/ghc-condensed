@@ -11,6 +11,18 @@ Tests for the FB2 reader.
 -}
 module Tests.Readers.FB2 (tests) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (filter)
+import Data.Maybe (Maybe(Just))
+import Data.Function ((.))
+import Data.Functor ((<$>))
+import Data.Eq (Eq((/=)))
+import Data.Monoid (Monoid(mempty))
+import System.IO (FilePath)
+
 import Test.Tasty
 import Tests.Helpers
 import Test.Tasty.Golden (goldenVsString)

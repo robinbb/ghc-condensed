@@ -88,6 +88,8 @@ module Data.Generics.Traversable.Zipper (
   setHole'
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad (liftM)
 import Data.Generics.Traversable
 import Data.Typeable (Typeable, cast)

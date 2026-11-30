@@ -7,6 +7,10 @@
 -- which UndecidableInstances is not enabled.
 module Optics.TH.Tests.T799 where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Optics.Lens
 import Optics.TH
 

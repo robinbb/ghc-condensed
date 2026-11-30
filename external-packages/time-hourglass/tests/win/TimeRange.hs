@@ -8,6 +8,8 @@ module TimeRange
   , dateRange
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Data.Int ( Int64 )
 
 -- | Windows native functions to convert time cannot handle time before year

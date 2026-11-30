@@ -1,4 +1,4 @@
-{-# LANGUAGE ScopedTypeVariables, ScopedTypeVariables, TupleSections #-}
+{-# LANGUAGE TupleSections #-}
 
 module Happstack.Server.Internal.Handler
     ( request

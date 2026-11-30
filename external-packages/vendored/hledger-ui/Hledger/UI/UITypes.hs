@@ -33,12 +33,27 @@ Brick.defaultMain brickapp st
 
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE DeriveAnyClass     #-}
-{-# LANGUAGE FlexibleInstances  #-}
 {-# LANGUAGE OverloadedStrings  #-}
 {-# LANGUAGE TemplateHaskell    #-}
 {-# LANGUAGE EmptyDataDeriving #-}
 
 module Hledger.UI.UITypes where
+
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (unwords)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (Integer)
 
 -- import Control.Concurrent (threadDelay)
 -- import GHC.IO (unsafePerformIO)

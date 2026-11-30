@@ -6,10 +6,9 @@
 -- see https://github.com/lpsmith/postgresql-simple/issues/223
 -- so applications may want to generate data without them.
 
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE FlexibleInstances #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Char (isAlphaNum)
 import Data.Text as T (Text, pack, unpack)
 import GHC.Generics (Generic)

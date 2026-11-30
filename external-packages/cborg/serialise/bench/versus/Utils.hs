@@ -3,6 +3,10 @@ module Utils
   ( prepBenchmarkFiles -- :: IO ()
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import           Data.Time
 import           System.IO (hFlush, stdout)
 import           System.Mem

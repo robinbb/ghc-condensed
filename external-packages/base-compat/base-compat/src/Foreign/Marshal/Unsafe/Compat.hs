@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 module Foreign.Marshal.Unsafe.Compat (
   -- * Unsafe functions
   unsafeLocalState

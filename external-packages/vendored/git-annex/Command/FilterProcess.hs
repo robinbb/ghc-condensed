@@ -7,6 +7,14 @@
 
 module Command.FilterProcess where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($), (.))
+
 import Command
 import qualified Command.Smudge
 import Git.FilterProcess

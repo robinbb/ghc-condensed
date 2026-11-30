@@ -1,4 +1,3 @@
-{-# LANGUAGE Rank2Types #-}
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  Data.IntSet.Lens
@@ -14,6 +13,8 @@ module Data.IntSet.Lens
   , setmapped
   , setOf
   ) where
+
+import Data.Int (Int)
 
 import Control.Lens
 import qualified Data.IntSet as IntSet

@@ -2,13 +2,14 @@
 -- | Combinators for constructing properties.
 {-# LANGUAGE CPP #-}
 #ifndef NO_TYPEABLE
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE ExistentialQuantification #-}
 #endif
 #ifndef NO_SAFE_HASKELL
 {-# LANGUAGE Safe #-}
 #endif
 module Test.QuickCheck.Property where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 --------------------------------------------------------------------------
 -- imports

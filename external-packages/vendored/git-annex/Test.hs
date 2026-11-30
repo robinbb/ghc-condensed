@@ -10,6 +10,20 @@
 
 module Test where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst, snd, uncurry)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (const, id, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (Integral(div), Num((*)))
+
 import Types.Test
 import Types.RepoVersion
 import Types.Concurrency
@@ -483,6 +497,7 @@ test_add_moved = intmpclonerepo $ do
 	git "mv" [sha1annexedfile, sha1annexedfile ++ ".renamed"] "git mv"
 	git_annex "add" [] "add does not fail on deleted file after move"
   where
+	subdir :: FilePath
 	subdir = "subdir"
 	subfile = toOsPath subdir </> literalOsPath "file"
 
@@ -956,6 +971,7 @@ test_fix = intmpclonerepo $ unlessM (hasUnlockedFiles <$> getTestMode) $ do
 	c <- readFileString (toOsPath newfile)
 	assertEqual "content of moved file" c (content annexedfile)
   where
+	subdir :: FilePath
 	subdir = "s"
 	newfile = subdir ++ "/" ++ annexedfile
 
@@ -1368,6 +1384,7 @@ test_conflict_resolution =
 			checkmerge "r1" r1
 			checkmerge "r2" r2
   where
+	conflictor :: FilePath
 	conflictor = "conflictor"
 	variantprefix = conflictor ++ ".variant"
 	checkmerge what d = do
@@ -1405,6 +1422,7 @@ test_conflict_resolution_adjusted_branch =
 			checkmerge "r1" r1
 			checkmerge "r2" r2
   where
+	conflictor :: FilePath
 	conflictor = "conflictor"
 	variantprefix = conflictor ++ ".variant"
 	checkmerge what d = do
@@ -1443,7 +1461,9 @@ test_mixed_conflict_resolution = do
 				git_annex "sync" ["--no-content"] "sync in mixed conflict"
 			checkmerge "r1" r1
 			checkmerge "r2" r2
+	conflictor :: FilePath
 	conflictor = "conflictor"
+	subfile :: FilePath
 	subfile = fromOsPath (toOsPath conflictor </> literalOsPath "subfile")
 	checkmerge what d = do
 		doesDirectoryExist (toOsPath d </> toOsPath conflictor) 
@@ -1488,6 +1508,7 @@ test_remove_conflict_resolution = do
 				git_annex "sync" ["--no-content"] "sync"
 			checkmerge "r1" r1
 			checkmerge "r2" r2
+	conflictor :: FilePath
 	conflictor = "conflictor"
 	variantprefix = conflictor ++ ".variant"
 	checkmerge what d = do
@@ -1528,6 +1549,7 @@ test_nonannexed_file_conflict_resolution = do
 				git_annex "sync" ["--no-content"] "sync"
 			checkmerge "r1" r1
 			checkmerge "r2" r2
+	conflictor :: FilePath
 	conflictor = "conflictor"
 	nonannexed_content = "nonannexed"
 	variantprefix = conflictor ++ ".variant"
@@ -1575,6 +1597,7 @@ test_nonannexed_symlink_conflict_resolution = do
 					git_annex "sync" ["--no-content"] "sync"
 				checkmerge "r1" r1
 				checkmerge "r2" r2
+	conflictor :: FilePath
 	conflictor = "conflictor"
 	symlinktarget = "dummy-target"
 	variantprefix = conflictor ++ ".variant"
@@ -1620,6 +1643,7 @@ test_uncommitted_conflict_resolution = do
 			-- this case is intentionally not handled
 			-- since the user can recover on their own easily
 			intopdir r2 $ git_annex_shouldfail "sync" ["--no-content"] "sync should not succeed"
+	conflictor :: FilePath
 	conflictor = "conflictor"
 	localcontent = "local"
 	annexedcontent = "annexed"
@@ -1649,6 +1673,7 @@ test_conflict_resolution_symlink_bit = unlessM (hasUnlockedFiles <$> getTestMode
 					git_annex "sync" ["--no-content"] "sync in r1"
 					check_is_link conflictorsubfile "r3"
   where
+	conflictor :: FilePath
 	conflictor = "conflictor"
 	conflictorsubfile = fromOsPath $
 		toOsPath conflictor </> literalOsPath "subfile"
@@ -1682,6 +1707,7 @@ test_mixed_lock_conflict_resolution =
 			checkmerge "r1" r1
 			checkmerge "r2" r2
   where
+	conflictor :: FilePath
 	conflictor = "conflictor"
 	variantprefix = conflictor ++ ".variant"
 	checkmerge what d = intopdir d $ do
@@ -1708,6 +1734,7 @@ test_adjusted_branch_merge_regression = do
 			checkmerge "r1" r1
 			checkmerge "r2" r2
   where
+	conflictor :: FilePath
 	conflictor = "conflictor"
 	setup r = intopdir r $ whensupported $ do
 		disconnectOrigin
@@ -1811,6 +1838,7 @@ test_hook_remote = intmpclonerepo $ do
 	git_annex_shouldfail "drop" [annexedfile, "--numcopies=2"] "drop should not be allowed with numcopies=2"
 	annexed_present annexedfile
   where
+	dir :: FilePath
 	dir = "dir"
 	loc = dir ++ "/$ANNEX_KEY"
 	git_config k v = git "config" [k, v] "git config"
@@ -2025,7 +2053,7 @@ test_addurl = intmpclonerepo $ do
 	writecontent (fromOsPath f) "foo"
 	git_annex_shouldfail "addurl" [url] "addurl should not work on file url"
 	filecmd "addurl" [url] ("addurl on " ++ url)
-	let dest = "addurlurldest"
+	let dest = "addurlurldest" :: FilePath
 	filecmd "addurl" ["--file", dest, url] ("addurl on " ++ url ++ "  with --file")
 	doesFileExist (toOsPath dest)
 		@? (dest ++ " missing after addurl --file")
@@ -2123,6 +2151,7 @@ test_export_import_subdir = intmpclonerepo $ do
 		((v==) <$> readFileString df)
 			@? ("did not find expected content of " ++ fromOsPath df)
 	
+	subdir :: FilePath
 	subdir = "subdir"
 	subannexedfile = fromOsPath $
 		literalOsPath "subdir" </> toOsPath annexedfile

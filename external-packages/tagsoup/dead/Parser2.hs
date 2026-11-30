@@ -5,6 +5,8 @@ module Text.HTML.TagSoup.Parser2(
     ParseOptions(..), parseOptions
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Text.ParserCombinators.LazyParse
 import Data.Char
 import Control.Monad

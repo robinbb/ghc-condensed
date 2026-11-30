@@ -66,6 +66,14 @@ module Toml (
     prettySemanticError,
     ) where
 
+import Data.List (foldr, map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Function ((.))
+import Data.Functor ((<$>))
+import Data.String (String)
+import Text.Show (Show(show), showChar, shows)
+
 import Data.Text (Text)
 import Text.Printf (printf)
 import Toml.Pretty

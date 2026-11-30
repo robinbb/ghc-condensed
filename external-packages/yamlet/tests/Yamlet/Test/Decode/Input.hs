@@ -4,6 +4,11 @@ module Yamlet.Test.Decode.Input
   ( inputTests
   ) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Exception
 import Data.Bifunctor
 import Data.ByteString qualified as BS

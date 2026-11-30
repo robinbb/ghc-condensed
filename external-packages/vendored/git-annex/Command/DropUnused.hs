@@ -9,6 +9,16 @@
 
 module Command.DropUnused where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Data.Int (Int)
+import Text.Show (Show(show))
+
 import Command
 import qualified Annex
 import qualified Command.Drop

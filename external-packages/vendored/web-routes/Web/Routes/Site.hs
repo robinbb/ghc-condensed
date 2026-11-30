@@ -1,5 +1,12 @@
 module Web.Routes.Site where
 
+import Data.List ((++))
+import Data.Maybe (Maybe)
+import Data.Either (Either(Left, Right))
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Data.String (String)
+
 import Data.ByteString
 import Data.Monoid
 import Data.Text (Text)

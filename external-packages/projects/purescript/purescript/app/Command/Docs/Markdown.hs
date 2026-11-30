@@ -3,6 +3,8 @@ module Command.Docs.Markdown
   , writeMarkdownModules
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Data.Text (Text)

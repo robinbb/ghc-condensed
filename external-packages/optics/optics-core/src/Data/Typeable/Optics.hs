@@ -7,6 +7,10 @@ module Data.Typeable.Optics
   , _gcast
   ) where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Typeable
 import Data.Maybe
 

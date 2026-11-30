@@ -6,6 +6,8 @@
 
 module Test25 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Optics.Core
 import Data.Generics.Product
 import GHC.Generics

@@ -19,7 +19,6 @@
 --     * 'LayoutAxis'
 --
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE ExistentialQuantification #-}
 
@@ -96,6 +95,8 @@ module Graphics.Rendering.Chart.Layout
   , slayouts_layouts
   , slayouts_compress_legend
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 #if !MIN_VERSION_base(4,8,0)
 import Control.Applicative ((<$>))

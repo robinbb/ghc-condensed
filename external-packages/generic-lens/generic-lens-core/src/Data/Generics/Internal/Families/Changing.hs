@@ -1,9 +1,6 @@
 {-# LANGUAGE AllowAmbiguousTypes    #-}
-{-# LANGUAGE DataKinds              #-}
-{-# LANGUAGE FlexibleInstances      #-}
 {-# LANGUAGE FunctionalDependencies #-}
 {-# LANGUAGE GADTs                  #-}
-{-# LANGUAGE PolyKinds              #-}
 {-# LANGUAGE TypeFamilies           #-}
 {-# LANGUAGE TypeOperators          #-}
 {-# LANGUAGE UndecidableInstances   #-}
@@ -19,6 +16,10 @@ module Data.Generics.Internal.Families.Changing
   , UnifyHead
   ) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Prelude (type (~))
+
+import Data.Kind (Type)
 import GHC.TypeLits (Nat, type (-), type (+), TypeError, ErrorMessage (..))
 
 {-
@@ -58,6 +59,7 @@ type family P :: Nat -> k -> PTag -> k
 
 type Indexed t = Indexed' t 0
 
+type Indexed' :: k -> Nat -> k
 type family Indexed' (t :: k) (next :: Nat) :: k where
   Indexed' (t (a :: j) :: k) next = (Indexed' t (next + 1)) (P next a 'PTag)
   Indexed' t _ = t
@@ -65,6 +67,7 @@ type family Indexed' (t :: k) (next :: Nat) :: k where
 data Sub where
   Sub :: Nat -> k -> Sub
 
+type Unify :: k -> k -> [Sub]
 type family Unify (a :: k) (b :: k) :: [Sub] where
   Unify (p n _ 'PTag) a' = '[ 'Sub n a']
   Unify (a x) (b y) = Unify x y ++ Unify a b
@@ -80,7 +83,7 @@ type family (xs :: [k]) ++ (ys :: [k]) :: [k] where
   '[] ++ ys = ys
   (x ': xs) ++ ys = x ': (xs ++ ys)
 
-type family Infer (s :: *) (a' :: *) (b :: *) :: * where
+type family Infer (s :: Type) (a' :: Type) (b :: Type) :: Type where
   Infer (s a) a' b
     = ReplaceArgs (s a) (Unify a' b)
   Infer s _ _ = s
@@ -98,6 +101,7 @@ type family Infer (s :: *) (a' :: *) (b :: *) :: * where
 --  ReplaceArg (t a) ('S pos) to = ReplaceArg t pos to a
 --  ReplaceArg t _ _ = t
 
+type ReplaceArg :: k -> Nat -> j -> k
 type family ReplaceArg (t :: k) (pos :: Nat) (to :: j) :: k where
   ReplaceArg (t a) 0 to = t to
   ReplaceArg (t a) pos to = ReplaceArg t (pos - 1) to a
@@ -107,6 +111,7 @@ type family ReplaceArgs (t :: k) (subs :: [Sub]) :: k where
   ReplaceArgs t '[] = t
   ReplaceArgs t ('Sub n arg ': ss) = ReplaceArgs (ReplaceArg t n arg) ss
 
+type LookupParam :: k -> Nat -> Maybe Nat
 type family LookupParam (a :: k) (p :: Nat) :: Maybe Nat where
   LookupParam (param (n :: Nat)) m = 'Nothing
   LookupParam (a (_ (m :: Nat))) n = IfEq m n ('Just 0) (MaybeAdd (LookupParam a n) 1)
@@ -121,10 +126,12 @@ type family IfEq (a :: k) (b :: k) (t :: l) (f :: l) :: l where
   IfEq a a t _ = t
   IfEq _ _ _ f = f
 
+type ArgCount :: k -> Nat
 type family ArgCount (t :: k) :: Nat where
   ArgCount (f a) = 1 + ArgCount f
   ArgCount a = 0
 
+type ArgAt :: k -> Nat -> j
 type family ArgAt (t :: k) (n :: Nat) :: j where
   ArgAt (t a) 0 = a
   ArgAt (t a) n = ArgAt t (n - 1)

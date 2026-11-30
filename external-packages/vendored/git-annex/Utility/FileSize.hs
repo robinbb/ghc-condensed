@@ -14,6 +14,16 @@ module Utility.FileSize (
 	getFileSize',
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import System.IO (IO)
+import Prelude (Integer, fromIntegral)
+
 #ifdef mingw32_HOST_OS
 import Control.Exception (bracket)
 import System.IO

@@ -27,6 +27,9 @@ module Optics.Internal.Optic
   , module Optics.Internal.Optic.TypeLevel
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import GHC.OverloadedLabels (fromLabel)
+
 import Data.Function ((&))
 
 import Data.Profunctor.Indexed

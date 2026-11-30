@@ -3,6 +3,8 @@ module Hedgehog.Main (
     defaultMain
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Control.Monad (unless)
 
 import           System.Exit (exitFailure)

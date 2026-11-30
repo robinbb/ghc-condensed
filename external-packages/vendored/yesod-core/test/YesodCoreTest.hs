@@ -2,6 +2,8 @@
 
 module YesodCoreTest (specs) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import YesodCoreTest.CleanPath
 import YesodCoreTest.Exceptions
 import YesodCoreTest.Widget

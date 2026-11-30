@@ -1,4 +1,3 @@
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE RecordWildCards       #-}
 {-# LANGUAGE TupleSections         #-}
 {-# LANGUAGE TypeFamilies          #-}
@@ -6,6 +5,18 @@ module Aws.Iam.Commands.ListUserPolicies
     ( ListUserPolicies(..)
     , ListUserPoliciesResponse(..)
     ) where
+
+import Control.Monad ((>>=))
+import Data.String (fromString)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Text.Show (Show)
+import Prelude (Integer)
 
 import           Aws.Core
 import           Aws.Iam.Core

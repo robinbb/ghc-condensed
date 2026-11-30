@@ -2,6 +2,18 @@
 
 module TagSoup.Benchmark where
 
+import Data.Bool (Bool(False, True), otherwise, (&&), (||))
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(max, min, (<), (<=), (>)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO, putStrLn)
+import Prelude (Double, Floating(sqrt), Fractional(fromRational, (/)),
+                Integer, Integral(div, mod, toInteger),
+                Num(fromInteger, (*), (+), (-)), Real(toRational),
+                RealFrac(ceiling, floor, round), error, seq)
+
 import Text.HTML.TagSoup
 
 import Control.DeepSeq

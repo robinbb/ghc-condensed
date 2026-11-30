@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP        #-}
 {-# LANGUAGE MagicHash  #-}
-{-# LANGUAGE Rank2Types #-}
 {-# LANGUAGE BangPatterns #-}
 
 -----------------------------------------------------------------------------
@@ -98,6 +97,8 @@ module Data.Serialize.Get (
     , getEitherOf
     , getNested
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import qualified Control.Applicative as A
 import qualified Control.Monad as M

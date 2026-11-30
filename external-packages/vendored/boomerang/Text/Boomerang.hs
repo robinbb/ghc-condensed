@@ -125,6 +125,8 @@ module Text.Boomerang
     )
     where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Text.Boomerang.Combinators
 import Text.Boomerang.Error
 import Text.Boomerang.HStack

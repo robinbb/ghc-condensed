@@ -1,5 +1,7 @@
 module ProcessSpec (processSpec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import System.PosixCompat
 import Test.HUnit
 import Test.Hspec

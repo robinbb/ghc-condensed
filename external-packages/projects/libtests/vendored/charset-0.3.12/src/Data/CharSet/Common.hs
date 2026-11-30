@@ -34,7 +34,6 @@ module Data.CharSet.Common
     , asciiLower
     ) where
 
-import Prelude ()
 import Data.Char
 import Data.CharSet
 

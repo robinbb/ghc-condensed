@@ -1,9 +1,10 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE LambdaCase #-}
 
 -- | Code shared between @yaml2json@ and @json2yaml@.
 
 module Common where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.List            ( intercalate )
 #if !MIN_VERSION_base(4,11,0)

@@ -1,5 +1,7 @@
 module QC.Text.FastSet where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Tasty (TestTree)
 import Test.Tasty.QuickCheck (testProperty)
 import Test.QuickCheck

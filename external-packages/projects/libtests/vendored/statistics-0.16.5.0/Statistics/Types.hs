@@ -1,9 +1,6 @@
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TemplateHaskell #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE DeriveDataTypeable, DeriveGeneric #-}
+{-# LANGUAGE DeriveGeneric #-}
 -- |
 -- Module    : Statistics.Types
 -- Copyright : (c) 2009 Bryan O'Sullivan
@@ -61,6 +58,19 @@ module Statistics.Types
     , WeightedSample
     , Weights
     ) where
+
+import Prelude (fromInteger, fromRational)
+
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>)), MonadFail(fail), (=<<))
+import Data.Eq (Eq)
+import Data.Ord (Ord(max, min, (<), (<=), (>), (>=)))
+import Data.String (String)
+import Prelude (Double, Fractional((/)), Num(abs, negate, (*), (+), (-)),
+                error, seq)
 
 import Control.Monad                ((<=<), liftM2, liftM3)
 import Control.DeepSeq              (NFData(..))

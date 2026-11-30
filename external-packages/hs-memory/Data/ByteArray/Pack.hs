@@ -35,6 +35,19 @@ module Data.ByteArray.Pack
     , skipStorable
     ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (repeat, (++))
+import Data.Either (Either(Left, Right))
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>)))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+
 import           Data.Word
 import           Foreign.Ptr
 import           Foreign.Storable

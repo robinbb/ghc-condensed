@@ -4,6 +4,8 @@
 -- Instead, modify xml/ats.xml and 'make bootstrap'.
 module Skylighting.Syntax.Ats (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

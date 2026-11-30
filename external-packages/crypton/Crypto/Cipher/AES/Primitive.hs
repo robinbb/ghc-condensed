@@ -59,6 +59,24 @@ module Crypto.Cipher.AES.Primitive (
     ccmInit,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool, otherwise, (||))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=), (>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integral(quotRem, toInteger), Num((*), (+), (-)), error,
+                fromIntegral, (^))
+
 import Data.Word
 import Foreign.C.String
 import Foreign.C.Types
@@ -71,6 +89,7 @@ import Crypto.Error
 import Crypto.Internal.ByteArray (
     ByteArray,
     ByteArrayAccess,
+    Bytes,
     ScrubbedBytes,
     withByteArray,
  )
@@ -912,6 +931,7 @@ ccmDecrypt ctx ccm input
 ccmFinish :: AES -> AESCCM -> Int -> AuthTag
 ccmFinish ctx ccm taglen = AuthTag $ if ok == 1 then B.take taglen t else B.empty
   where
+    t :: Bytes
     (ok, t) = unsafeDoIO $ B.allocRet 16 $ \p ->
         fst <$> withCCMKeyAndCopySt ctx ccm (c_aes_ccm_finish (castPtr p))
 

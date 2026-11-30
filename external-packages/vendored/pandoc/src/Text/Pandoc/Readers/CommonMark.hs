@@ -1,6 +1,4 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {- |
    Module      : Text.Pandoc.Readers.CommonMark
    Copyright   : Copyright (C) 2015-2024 John MacFarlane
@@ -16,6 +14,24 @@ CommonMark is a strongly specified variant of Markdown: http://commonmark.org.
 -}
 module Text.Pandoc.Readers.CommonMark (readCommonMark)
 where
+
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (concatMap, foldr, map, null, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (not, otherwise, (&&))
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor((<$)), (<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative((*>), (<*)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import Data.Monoid (Monoid(mconcat))
+import Prelude (Num((+), (-)))
 
 import Commonmark
 import Commonmark.Extensions

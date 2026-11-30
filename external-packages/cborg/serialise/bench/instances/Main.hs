@@ -2,6 +2,10 @@ module Main
   ( main -- :: IO ()
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import           Criterion.Main (bgroup, defaultMain)
 
 import qualified Instances.Float   as Float

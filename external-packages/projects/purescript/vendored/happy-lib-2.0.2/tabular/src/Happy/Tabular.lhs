@@ -6,6 +6,12 @@
 >     select_first_reduction
 >   ) where
 
+> import Prelude (fromInteger)
+> import Data.List (concat, concatMap, filter, length, map, notElem, (++))
+> import Data.Bool (Bool(False, True))
+> import Data.Int (Int)
+> import Data.String (String)
+> import Prelude (Num((-)))
 > import Happy.Grammar
 > import Happy.Tabular.First
 > import Happy.Tabular.LALR

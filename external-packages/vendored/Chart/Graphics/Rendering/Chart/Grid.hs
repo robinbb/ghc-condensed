@@ -26,6 +26,8 @@ module Graphics.Rendering.Chart.Grid (
     fullOverlayOver
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Array
 import Control.Monad
 import Graphics.Rendering.Chart.Renderable

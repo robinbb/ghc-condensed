@@ -1,10 +1,10 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE EmptyCase #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TypeFamilies #-}
 
 module EmptyCaseSpec (main, spec) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Generics.Deriving.TH
 import Test.Hspec

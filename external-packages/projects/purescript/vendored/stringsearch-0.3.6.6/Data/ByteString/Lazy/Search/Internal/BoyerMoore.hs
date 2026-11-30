@@ -44,6 +44,17 @@ module Data.ByteString.Lazy.Search.Internal.BoyerMoore (
                                          ) where
 
 
+import Prelude (fromInteger, negate)
+
+import Data.List (foldr, map, null, repeat, (++))
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function (const, flip, id, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, (<)))
+import Data.Bounded (Bounded(maxBound))
+import Data.Int (Int)
+import Prelude (Num((*), (+), (-)), error, fromIntegral)
+
 import Data.ByteString.Search.Internal.Utils
                 (occurs, suffShifts, ldrop, lsplit, keep, release, strictify)
 import Data.ByteString.Search.Substitution

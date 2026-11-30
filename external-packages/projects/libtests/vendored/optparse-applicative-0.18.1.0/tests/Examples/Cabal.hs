@@ -1,5 +1,7 @@
-{-# LANGUAGE Arrows, CPP #-}
+{-# LANGUAGE CPP #-}
 module Examples.Cabal where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Options.Applicative
 import Options.Applicative.Arrows

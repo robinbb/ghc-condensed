@@ -13,6 +13,19 @@ module Utility.DottedVersion (
 	normalize,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (length, map, replicate, reverse, sum, take, (++))
+import Data.Function (($))
+import Data.Eq (Eq)
+import Data.Ord (Ord(compare))
+import Data.String (String)
+import Text.Read (reads)
+import Text.Show (Show(show))
+import Prelude (Integer, Num((*), (-)), (^))
+
 import Utility.Split
 
 data DottedVersion = DottedVersion String Integer

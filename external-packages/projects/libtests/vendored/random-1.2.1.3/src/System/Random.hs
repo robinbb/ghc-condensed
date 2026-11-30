@@ -58,6 +58,13 @@ module System.Random
   -- $references
   ) where
 
+import Prelude (fromInteger)
+
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Applicative (Applicative((<*>)))
+import Prelude (Integer, Integral(toInteger), Num((-)))
+
 import Control.Arrow
 import Control.Monad.IO.Class
 import Control.Monad.State.Strict

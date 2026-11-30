@@ -1,9 +1,11 @@
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE TypeApplications #-}
 
 module Text.Megaparsec.Byte.BinarySpec (spec) where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import qualified Data.ByteString.Builder as BB
 import qualified Data.ByteString.Lazy as BL

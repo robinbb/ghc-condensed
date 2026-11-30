@@ -1,8 +1,8 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE FlexibleContexts #-}
+
+
+
 module Codec.Picture.Tiff.Internal.Types
     ( BinaryParam( .. )
     , Endianness( .. )
@@ -28,6 +28,22 @@ module Codec.Picture.Tiff.Internal.Types
     , packCompression 
     , predictorOfConstant
     ) where
+
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
+import Data.List (length, reverse, take, (++))
+import Data.Bool ((||))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail), mapM,
+                      mapM_)
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord(compare, (>), (>=)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Num((*), (+), (-)), fromIntegral, odd)
 
 #if !MIN_VERSION_base(4,8,0)
 import Control.Applicative( (<$>), (<*>), pure )

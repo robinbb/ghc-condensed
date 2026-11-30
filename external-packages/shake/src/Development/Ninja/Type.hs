@@ -8,6 +8,18 @@ module Development.Ninja.Type(
     Ninja(..), newNinja, Build(..), Rule(..),
     ) where
 
+import Control.Monad ((>>=))
+
+import Data.Tuple (uncurry)
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (mapM, mapM_, (=<<))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (FilePath, IO)
+
 import Development.Ninja.Env
 import qualified Data.ByteString.Char8 as BS
 import Data.Maybe

@@ -1,5 +1,8 @@
 module Spec.InstanceRootConstraint.InstanceRootConstraint where
 
+import Data.Char (Char)
+import Data.Function (const, id)
+
 class Foo a where
   foo :: a -> Char
 

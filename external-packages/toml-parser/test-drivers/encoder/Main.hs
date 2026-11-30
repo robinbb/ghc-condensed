@@ -12,6 +12,9 @@ Encode TOML into JSON for use with <https://github.com/BurntSushi/toml-test>
 -}
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Control.Applicative (empty)
 import Data.Aeson qualified as Aeson
 import Data.Aeson.Types qualified as Aeson

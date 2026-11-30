@@ -18,7 +18,7 @@ module Data.Acquire
 -- >      --package resourcet
 -- > -}
 -- > 
--- > {-#LANGUAGE ScopedTypeVariables#-}
+-- > 
 -- > 
 -- > import Data.Acquire
 -- > import Control.Monad.Trans.Resource
@@ -66,6 +66,12 @@ module Data.Acquire
     , allocateAcquire
     , ReleaseType (..)
     ) where
+
+import Control.Monad ((>>=))
+
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import System.IO (IO)
 
 import Control.Monad.Trans.Resource.Internal
 import Data.Acquire.Internal

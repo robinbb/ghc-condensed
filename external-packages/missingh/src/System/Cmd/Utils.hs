@@ -91,6 +91,23 @@ module System.Cmd.Utils(-- * High-Level Tools
                    )
 where
 
+import Control.Monad ((>>=), (>>))
+
+import Data.List (lines, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True))
+import Data.Char (Char)
+import Data.Function (($))
+import Control.Monad (Monad(return), MonadFail(fail))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+import Prelude (error, ioError, seq, userError, ($!))
+
 -- FIXME - largely obsoleted by 6.4 - convert to wrappers.
 
 import System.Exit ( ExitCode(ExitFailure, ExitSuccess) )

@@ -53,6 +53,22 @@ module Algebra.Graph.Bipartite.AdjacencyMap (
     consistent
     ) where
 
+import Data.Eq ((==))
+
+import Data.List (cycle, drop, foldr, map, null, unzip, zip, (++))
+import Data.Maybe (Maybe(Just))
+import Data.Tuple (uncurry)
+import Data.Bool (Bool(True), otherwise, (&&))
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Data.Eq (Eq)
+import Data.Ord (Ord(compare, (>)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show(showsPrec), showParen, showString)
+import Prelude (Num(abs, fromInteger, negate, signum, (*), (+)))
+
 import Data.Either
 import Data.List ((\\), sort)
 import Data.Map.Strict (Map)

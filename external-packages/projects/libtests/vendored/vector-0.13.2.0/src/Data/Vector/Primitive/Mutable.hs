@@ -1,9 +1,5 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE RoleAnnotations #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 -- |
 -- Module      : Data.Vector.Primitive.Mutable
 -- Copyright   : (c) Roman Leshchinskiy 2008-2010
@@ -68,6 +64,9 @@ module Data.Vector.Primitive.Mutable (
   -- * Re-exports
   Prim, PrimMonad, PrimState, RealWorld
 ) where
+
+import Data.Eq ((==))
+import Prelude (fromInteger)
 
 import qualified Data.Vector.Generic.Mutable as G
 import           Data.Primitive.ByteArray

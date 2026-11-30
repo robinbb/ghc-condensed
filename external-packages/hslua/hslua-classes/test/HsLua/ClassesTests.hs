@@ -13,6 +13,8 @@ Test that conversions from and to the Lua stack are isomorphisms.
 -}
 module HsLua.ClassesTests (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad (forM, forM_)
 import Data.ByteString (ByteString)
 import Data.Map (Map)

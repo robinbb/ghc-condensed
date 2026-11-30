@@ -1,6 +1,4 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RankNTypes #-}
 
 module PropUtils (
     encodeInteger,
@@ -26,6 +24,9 @@ module PropUtils (
     isNullaryTaggedObject,
     isUntaggedValueETI,
 ) where
+
+
+import Data.String (fromString)
 
 import Prelude.Compat
 
@@ -96,7 +97,7 @@ roundTripNoEnc eq i =
       (ISuccess v)      -> v `eq` i
       (IError path err) -> failure "fromJSON" (formatError path err) i
 
-roundTripOmit :: (FromJSON a, ToJSON a, Show a) =>
+roundTripOmit :: forall a. (FromJSON a, ToJSON a, Show a) =>
              (Maybe a -> Maybe a -> Property) -> a -> Property
 roundTripOmit eq i
     | omitField i = omf `eq` Just i
@@ -105,6 +106,7 @@ roundTripOmit eq i
         Just True -> property True
         Just False -> counterexample (show omf) False
   where
+    omf :: Maybe a
     omf = omittedField
 
 roundTripEq :: (Eq a, FromJSON a, ToJSON a, Show a) => a -> Property

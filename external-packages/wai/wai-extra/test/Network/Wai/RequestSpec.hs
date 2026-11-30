@@ -5,6 +5,20 @@ module Network.Wai.RequestSpec (
     spec,
 ) where
 
+import Control.Monad ((>>), (>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (filter)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=)))
+import System.IO (IO)
+import Prelude (Num((+)))
+
 import Control.Exception (try)
 import Control.Monad (forever)
 import Data.ByteString (ByteString)

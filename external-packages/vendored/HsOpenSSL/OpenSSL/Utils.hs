@@ -10,6 +10,14 @@ module OpenSSL.Utils
     , peekCStringCLen
     )
     where
+import Prelude (fromInteger)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool, otherwise)
+import Data.Function ((.))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import System.IO (IO)
+import Prelude (Num, fromIntegral, undefined)
 import Control.Monad
 import Foreign.C.String
 import Foreign.C.Types

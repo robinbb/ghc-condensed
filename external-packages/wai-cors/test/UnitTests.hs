@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE UnicodeSyntax #-}
 
 -- |
@@ -21,6 +20,8 @@ module Main
 , options
 , head
 ) where
+
+import Data.String (fromString)
 
 import Network.Wai.Middleware.Cors
 import qualified Network.HTTP.Types as HTTP

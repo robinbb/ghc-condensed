@@ -8,6 +8,8 @@
 
 module T7936 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import System.Random (newStdGen)
 import Control.Monad (replicateM_)
 

@@ -1,6 +1,8 @@
 {-# LANGUAGE CPP #-}
 module Examples.Commands where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.List
 import Data.Monoid
 import Options.Applicative

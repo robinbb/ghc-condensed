@@ -1,10 +1,13 @@
-{-# LANGUAGE PolyKinds    #-}
 {-# LANGUAGE TypeFamilies #-}
 module Barbies.Generics.Functor
   ( GFunctor(..)
   )
 
 where
+
+import Data.Function (id, (.))
+import Data.Functor (Functor, (<$>))
+import Prelude (undefined)
 
 import Data.Generics.GenericN
 import Data.Proxy (Proxy (..))

@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 import Prelude hiding (catch)
 
 import Test.Framework (defaultMain, testGroup, Test)

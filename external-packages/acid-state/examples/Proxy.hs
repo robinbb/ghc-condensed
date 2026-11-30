@@ -3,6 +3,18 @@
 
 module Proxy (main) where
 
+
+import Data.Eq ((==))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List ((++))
+import Data.Function (($))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Num((+), (-)))
+
 import           Data.Acid
 import           Data.Acid.Advanced   (scheduleUpdate)
 import           Data.Acid.Remote

@@ -5,6 +5,9 @@ module Data.ByteString.Strict.Optics
   , pattern Chars
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import GHC.OverloadedLabels (fromLabel)
+
 import Data.ByteString (ByteString)
 import qualified Data.ByteString       as Words
 import qualified Data.ByteString.Char8 as Char8

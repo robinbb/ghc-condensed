@@ -17,6 +17,12 @@ by copying the following code into your module:
 -}
 module Data.Ix.Enum where
 
+import Data.List (map)
+import Data.Bool (Bool)
+import Data.Function (($))
+import Data.Enum (Enum(fromEnum, toEnum))
+import Data.Int (Int)
+
 import qualified Data.Ix as Ix
 import qualified GHC.Arr as Arr
 

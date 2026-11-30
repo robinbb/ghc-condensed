@@ -3,6 +3,11 @@
 -- | Various constants which refer to things in the Prelude and other core libraries
 module Language.PureScript.Constants.Libs where
 
+
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Data.String (fromString)
+
 import Protolude qualified as P
 
 import Data.String (IsString)

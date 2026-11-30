@@ -7,6 +7,14 @@
 
 module Assistant.Threads.RemoteControl where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (id, ($), (.))
+import Text.Show (Show(show))
+import Prelude (error)
+
 import Assistant.Common
 import RemoteDaemon.Types
 import Annex.Path

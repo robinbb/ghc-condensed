@@ -1,6 +1,11 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 
 module Labels (tests) where
+
+import Prelude (fromInteger, fromRational)
+
+import Data.Function (($))
+import Data.Int (Int)
+import Prelude (Double)
 
 -- This module tests availability of field labels.
 

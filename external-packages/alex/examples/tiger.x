@@ -14,6 +14,8 @@ module TigerLexer ( main
                   , line_number
                   ) where
 
+import GHC.IsList (fromList, fromListN, toList)
+
 import Prelude
 import System.Console.GetOpt ( OptDescr(..), ArgOrder(..), getOpt, usageInfo )
 import System.Environment ( getArgs, getProgName )

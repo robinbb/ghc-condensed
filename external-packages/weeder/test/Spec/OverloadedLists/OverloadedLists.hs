@@ -2,6 +2,10 @@
 {-# LANGUAGE TypeFamilies #-}
 module Spec.OverloadedLists.OverloadedLists where
 
+import Data.List (foldr)
+import Data.Int (Int)
+import Prelude (Num(fromInteger))
+
 import GHC.IsList ( IsList(..) )
 
 data BetterList x = Nil | Cons x (BetterList x)

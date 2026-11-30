@@ -10,6 +10,24 @@ module Hakyll.Core.Provider.Metadata
     ) where
 
 
+import Control.Monad ((>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (all, drop, dropWhile, length, null, take, takeWhile, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False), not, (&&), (||))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)), MonadFail(fail))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((>=)))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+import Prelude (Num((+)))
+
 --------------------------------------------------------------------------------
 import           Control.Arrow                 (second)
 import           Control.Exception             (Exception, throwIO)

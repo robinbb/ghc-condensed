@@ -26,35 +26,23 @@ common base
     BangPatterns
     BlockArguments
     ConstraintKinds
-    DataKinds
     DefaultSignatures
-    DeriveDataTypeable
     DeriveFoldable
     DeriveFunctor
     DeriveGeneric
     DeriveTraversable
     DerivingStrategies
     EmptyDataDecls
-    FlexibleContexts
-    FlexibleInstances
     FunctionalDependencies
     GADTs
     GeneralizedNewtypeDeriving
-    LambdaCase
     LiberalTypeSynonyms
     MagicHash
-    MultiParamTypeClasses
     MultiWayIf
-    NoImplicitPrelude
-    NoMonomorphismRestriction
-    NumericUnderscores
     OverloadedStrings
-    ParallelListComp
     PatternGuards
     QuasiQuotes
-    RankNTypes
     RecordWildCards
-    ScopedTypeVariables
     StandaloneDeriving
     StrictData
     TemplateHaskell

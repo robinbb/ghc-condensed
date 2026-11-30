@@ -7,6 +7,8 @@
 
 module Data.Text.Lazy.Builder where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 type Builder = String
 fromText = id
 singleton = (:[])

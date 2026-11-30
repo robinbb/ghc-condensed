@@ -1,4 +1,3 @@
-{-# LANGUAGE TypeSynonymInstances #-}
 {-
 Copyright (c) 2008, 2009
 Russell O'Connor
@@ -22,6 +21,8 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 -}
 module Main where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Fixed (Milli, resolution)
 import Data.Word (Word8)

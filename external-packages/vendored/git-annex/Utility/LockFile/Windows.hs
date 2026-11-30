@@ -15,6 +15,10 @@ module Utility.LockFile.Windows (
 	LockHandle
 ) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import System.Win32.Types
 import System.Win32.File
 import Control.Concurrent

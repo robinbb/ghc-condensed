@@ -1,7 +1,7 @@
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE TypeSynonymInstances #-}
+
+
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE ScopedTypeVariables #-}
+
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TupleSections #-}
 {-# LANGUAGE CPP #-}
@@ -28,6 +28,25 @@ module Codec.Picture.Png( -- * High level functions
                         , encodeDynamicPng
                         , writeDynamicPng
                         ) where
+
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.List (concat)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Bool (otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(min, (<), (<=), (>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Prelude (Integral(div, divMod, quotRem), Num(abs, (*), (+), (-)),
+                error, fromIntegral, (^))
 
 #if !MIN_VERSION_base(4,8,0)
 import Control.Applicative( (<$>) )

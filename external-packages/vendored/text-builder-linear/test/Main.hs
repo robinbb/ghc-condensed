@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE GADTs #-}
 #if __GLASGOW_HASKELL__ >= 907
 {-# LANGUAGE TypeAbstractions #-}
@@ -303,11 +302,11 @@ prop8 ∷ Property
 prop8 =
   conjoin
     [ check 0
-    , check 1e18
-    , check 1e19
-    , check 1e20
-    , check 1e50
-    , check 1e100
+    , check (10 ^ (18 ∷ Word))
+    , check (10 ^ (19 ∷ Word))
+    , check (10 ^ (20 ∷ Word))
+    , check (10 ^ (50 ∷ Word))
+    , check (10 ^ (100 ∷ Word))
     , check (10 ^ (400 ∷ Word))
     , check (10 ^ (600 ∷ Word))
     , check (10 ^ (1000 ∷ Word))

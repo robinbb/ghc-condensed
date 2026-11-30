@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP                  #-}
-{-# LANGUAGE DeriveDataTypeable   #-}
 {-# LANGUAGE OverloadedStrings    #-}
-{-# LANGUAGE ScopedTypeVariables  #-}
 {-# LANGUAGE TypeApplications     #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 -- Don't warn about lua_concat; the way it's use here is safe.
@@ -28,6 +26,21 @@ module HsLua.Core.Error
   , popErrorMessage
   , pushTypeMismatchError
   ) where
+
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger, negate)
+
+import Data.List ((++))
+import Data.Either (Either)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>=)), MonadFail(fail))
+import Control.Applicative (Applicative((<*)))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (fromIntegral, ($!))
 
 import Control.Applicative (Alternative (..))
 import Control.Monad ((<$!>), void)

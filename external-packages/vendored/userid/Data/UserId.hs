@@ -1,6 +1,8 @@
-{-# LANGUAGE DeriveDataTypeable, DeriveGeneric, GeneralizedNewtypeDeriving, TemplateHaskell #-}
+{-# LANGUAGE DeriveGeneric, GeneralizedNewtypeDeriving, TemplateHaskell #-}
 {- | This module provides a `UserId` type plus some useful instances for web development. -}
 module Data.UserId where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Applicative ((<$>))
 import Data.Aeson          (FromJSON(..), ToJSON(..), Result(..), fromJSON)

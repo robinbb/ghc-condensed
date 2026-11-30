@@ -4,6 +4,9 @@
 -}
 module HsLua.Core.AuxiliaryTests (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Data.ByteString (ByteString)
 import Data.Maybe (fromMaybe)
 import HsLua.Core (nth)

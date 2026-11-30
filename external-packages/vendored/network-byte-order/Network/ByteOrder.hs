@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE RecordWildCards #-}
 
 -- | Peek and poke functions for network byte order.
@@ -80,6 +79,8 @@ module Network.ByteOrder (
     Word64,
     ByteString,
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Exception (Exception, bracket, throw, throwIO)
 import Control.Monad (when)

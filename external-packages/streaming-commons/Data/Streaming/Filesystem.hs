@@ -1,6 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 -- | Streaming functions for interacting with the filesystem.
 module Data.Streaming.Filesystem
     ( DirStream
@@ -10,6 +8,19 @@ module Data.Streaming.Filesystem
     , FileType (..)
     , getFileType
     ) where
+
+import Control.Monad ((>>=))
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Text.Read (Read)
+import Text.Show (Show)
+import System.IO (FilePath, IO)
 
 import Data.Typeable (Typeable)
 

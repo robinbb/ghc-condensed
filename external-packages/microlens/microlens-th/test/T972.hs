@@ -1,11 +1,11 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE TemplateHaskell #-}
 
 #if __GLASGOW_HASKELL__ >= 800 && __GLASGOW_HASKELL__ < 806
-{-# LANGUAGE TypeInType #-}
 #endif
 module T972 where
+
+import Data.Int (Int)
 
 import Lens.Micro.TH
 #if __GLASGOW_HASKELL__ >= 800

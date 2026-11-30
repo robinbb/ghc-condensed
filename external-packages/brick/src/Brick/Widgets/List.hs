@@ -1,7 +1,5 @@
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DeriveTraversable #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TemplateHaskell #-}
 -- | This module provides a scrollable list type.
@@ -79,6 +77,8 @@ module Brick.Widgets.List
   , Reversible(..)
   )
 where
+
+import Data.String (fromString)
 
 import Prelude hiding (reverse, splitAt)
 

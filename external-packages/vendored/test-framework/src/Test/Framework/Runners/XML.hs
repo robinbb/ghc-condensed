@@ -2,6 +2,17 @@ module Test.Framework.Runners.XML (
         produceReport
     ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger, fromRational)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool)
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import System.IO (IO)
+
 import Test.Framework.Runners.Statistics       ( testCountTotal, TestStatistics(..) )
 import Test.Framework.Runners.Core             ( FinishedTest )
 import Test.Framework.Runners.XML.JUnitWriter  ( RunDescription(..), serialize )

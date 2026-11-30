@@ -39,10 +39,7 @@ Current limitations:
 -}
 
 {-# LANGUAGE CPP                   #-}
-{-# LANGUAGE FlexibleInstances     #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings     #-}
-{-# LANGUAGE ScopedTypeVariables   #-}
 
 module Hledger.Utils.Regex (
   -- * Regexp type and constructors
@@ -63,6 +60,27 @@ module Hledger.Utils.Regex (
   ,regexReplaceAllBy
   )
 where
+
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (all, drop, elem, foldl', reverse, splitAt, (++))
+import Data.Maybe (Maybe, maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst)
+import Data.Bool (Bool(False))
+import Data.Function (id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad((>>=)))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, (>)), Ordering(GT, LT))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Read (Read(readsPrec), lex, read, readParen)
+import Text.Show (Show(showsPrec), showParen, showString)
+import Prelude (Num((+), (-)), errorWithoutStackTrace)
 
 import Control.DeepSeq (NFData(..), rwhnf)
 import Control.Monad (foldM)

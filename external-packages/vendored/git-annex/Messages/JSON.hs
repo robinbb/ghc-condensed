@@ -31,6 +31,23 @@ module Messages.JSON (
 	module Utility.Aeson,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map)
+import Data.Bool (Bool(False, True))
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return), (=<<))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+import Prelude (Integer)
+
 import qualified Data.Map as M
 import qualified Data.Vector as V
 import qualified Data.ByteString as S

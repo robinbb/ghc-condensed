@@ -1,11 +1,11 @@
-{-# LANGUAGE BinaryLiterals      #-}
 {-# LANGUAGE CPP                 #-}
 {-# LANGUAGE MagicHash           #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeApplications    #-}
 {-# LANGUAGE UnboxedTuples       #-}
 {-# OPTIONS_GHC -Wno-x-partial #-}
 module Regressions (tests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Exception     (evaluate)
 import Control.Monad         (replicateM)

@@ -9,6 +9,13 @@
 
 module Assistant.WebApp.Configurators where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($))
+
 import Assistant.WebApp.Common
 import Assistant.WebApp.RepoList
 

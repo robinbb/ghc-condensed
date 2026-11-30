@@ -20,6 +20,17 @@ module OpenSSL.ASN1
     , withASN1Time
     )
     where
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>=)), MonadFail(fail))
+import Data.Eq (Eq((/=)))
+import Data.String (String)
+import System.IO (IO)
+import Prelude (Integer, RealFrac(round), fromIntegral)
 #include "HsOpenSSL.h"
 import           Control.Exception
 import           Data.Time.Clock

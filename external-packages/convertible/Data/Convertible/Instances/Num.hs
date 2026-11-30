@@ -34,6 +34,8 @@ conversions (for instance, Double to Float) and this is not an error.
 module Data.Convertible.Instances.Num()
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Convertible.Base
 import Data.Convertible.Utils
 import Data.Int

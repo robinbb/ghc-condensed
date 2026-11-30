@@ -1,6 +1,7 @@
 {-# OPTIONS -O2 -fglasgow-exts #-}
 
 module Units where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import System.IO
 import qualified Data.Map as M
 

@@ -5,6 +5,24 @@
 module Text.Regex.TDFA.TDFA(patternToRegex,DFA(..),DT(..)
                             ,examineDFA,nfaToDFA,dfaMap) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger, negate)
+
+import Data.List (all, concatMap, filter, foldl, foldr, length, map, null,
+                  unlines, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (flip, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad((>>)), mapM_)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, (>=)), Ordering(EQ, GT, LT))
+import Data.String (String)
+import Data.Monoid (Monoid)
+import Text.Show (Show(show))
+import Prelude (seq)
+
 --import Control.Arrow((***))
 import Data.Monoid as Mon(Monoid(..))
 import Control.Monad.State(State,MonadState(..),execState)

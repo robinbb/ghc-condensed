@@ -11,6 +11,14 @@ module Text.Pandoc.Lua.Module.Scaffolding
   ( documentedModule
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Control.Applicative (Applicative((*>)))
+import Data.Semigroup (Semigroup((<>)))
+
 import HsLua
 import Text.Pandoc.Error (PandocError)
 import Text.Pandoc.Lua.Writer.Scaffolding (pushWriterScaffolding)

@@ -2,6 +2,8 @@
 
 module Control.Monad.CombinatorsSpec (spec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad.Combinators
 import Data.List (intersperse)
 import Data.Maybe (fromJust, isNothing, maybeToList)

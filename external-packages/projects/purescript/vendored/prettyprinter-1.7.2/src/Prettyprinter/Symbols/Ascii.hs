@@ -9,6 +9,8 @@ module Prettyprinter.Symbols.Ascii where
 
 
 
+import Data.String (fromString)
+
 import Prettyprinter.Internal
 
 

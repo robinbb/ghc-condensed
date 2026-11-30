@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP               #-}
-{-# LANGUAGE LambdaCase        #-}
 {-# LANGUAGE OverloadedStrings #-}
 {- |
    Module      : Text.Pandoc.Lua.Module.CLI
@@ -12,6 +11,22 @@ Command line helpers
 module Text.Pandoc.Lua.Module.CLI
   ( documentedModule
   ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)), (=<<))
+import Control.Applicative (Applicative(pure, (*>), (<*>)))
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
 
 import Control.Applicative ((<|>))
 import Data.Version (makeVersion)

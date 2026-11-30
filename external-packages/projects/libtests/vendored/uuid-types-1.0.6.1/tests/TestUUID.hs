@@ -3,6 +3,7 @@
 
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import           Data.Binary                (encode)
 import qualified Data.ByteString.Char8      as BC8
 import qualified Data.ByteString.Lazy       as BL

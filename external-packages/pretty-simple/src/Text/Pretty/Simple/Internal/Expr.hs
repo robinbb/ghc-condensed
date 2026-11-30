@@ -1,9 +1,5 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 {-|
 Module      : Text.Pretty.Simple.Internal.Expr
@@ -16,6 +12,10 @@ Portability : POSIX
 -}
 module Text.Pretty.Simple.Internal.Expr
   where
+
+import Data.Eq (Eq)
+import Data.String (String)
+import Text.Show (Show)
 
 #if __GLASGOW_HASKELL__ < 710
 -- We don't need this import for GHC 7.10 as it exports all required functions

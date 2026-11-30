@@ -3,6 +3,8 @@ module Test.Language.Javascript.ProgramParser
     ( testProgramParser
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 #if ! MIN_VERSION_base(4,13,0)
 import Control.Applicative ((<$>))
 #endif

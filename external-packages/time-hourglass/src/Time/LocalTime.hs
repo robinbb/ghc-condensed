@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleInstances #-}
 
 {- |
 Module      : Time.LocalTime
@@ -23,6 +22,19 @@ module Time.LocalTime
   , localTimeSetTimezone
   , localTimeConvert
   ) where
+
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Bool (otherwise, (&&))
+import Data.Function (($))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare), Ordering(EQ))
+import Text.Read (Read(readList, readsPrec))
+import Text.Show (Show(show))
+import Prelude (Num(negate, (-)))
 
 import           Text.Read ( Read (..), readListPrecDefault )
 import           Time.Diff ( elapsedTimeAddSecondsP )

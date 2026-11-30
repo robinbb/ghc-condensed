@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase        #-}
 {-# LANGUAGE OverloadedStrings #-}
 {- |
    Module      : Text.Pandoc.Lua.Module
@@ -12,6 +11,18 @@ Setting up and initializing Lua modules.
 module Text.Pandoc.Lua.Module
   ( initModules
   ) where
+
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (elem, map)
+import Data.Maybe (Maybe(Nothing), maybe)
+import Data.Tuple (snd)
+import Data.Function (const, ($), (.))
+import Control.Monad (Monad((>>=)), (=<<))
+import Data.Eq (Eq((==)))
+import Prelude (Num((+)), fromIntegral)
 
 import Control.Monad (forM_, when)
 import Data.Version (makeVersion)

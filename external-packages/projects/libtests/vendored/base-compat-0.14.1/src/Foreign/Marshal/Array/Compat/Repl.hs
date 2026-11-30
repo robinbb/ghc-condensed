@@ -5,4 +5,5 @@
 module Foreign.Marshal.Array.Compat.Repl (
   module Foreign.Marshal.Array.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" Foreign.Marshal.Array.Compat

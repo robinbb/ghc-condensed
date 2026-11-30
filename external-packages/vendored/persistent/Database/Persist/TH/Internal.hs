@@ -1,16 +1,10 @@
 {-# LANGUAGE AllowAmbiguousTypes #-}
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveLift #-}
 {-# LANGUAGE DerivingStrategies #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE PolyKinds #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE RecordWildCards #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TupleSections #-}
@@ -80,6 +74,8 @@ module Database.Persist.TH.Internal
 
 -- Development Tip: See persistent-template/README.md for advice on seeing generated Template Haskell code
 -- It's highly recommended to check the diff between master and your PR's generated code.
+
+import Data.String (fromString)
 
 import Prelude hiding (concat, exp, splitAt, take, (++))
 
@@ -970,8 +966,6 @@ mkPersistWith mps preexistingEntities ents' = do
         , [GeneralizedNewtypeDeriving]
         , [StandaloneDeriving]
         , [UndecidableInstances]
-        , [DataKinds]
-        , [FlexibleInstances]
         ]
     persistFieldDecs <- fmap mconcat $ mapM (persistFieldFromEntity mps) ents
     entityDecs <- fmap mconcat $ mapM (mkEntity embedEntityMap entityMap mps) ents
@@ -1191,7 +1185,7 @@ data MkPersistSettings = MkPersistSettings
     -- @
     --
     -- When you have multiple entites with the same field name, you might need to
-    -- add @{-# LANGUAGE DuplicateRecordFields #-}@ for your code to compile.
+    -- add @@ for your code to compile.
     --
     -- @since 2.11.0.0
     , mpsAvoidHsKeyword :: Text -> Text
@@ -3436,7 +3430,6 @@ infixr 5 ++
 mkJSON :: MkPersistSettings -> UnboundEntityDef -> Q [Dec]
 mkJSON _ def | ("json" `notElem` entityAttrs (unboundEntityDef def)) = return []
 mkJSON mps (fixEntityDef -> def) = do
-    requireExtensions [[FlexibleInstances]]
     pureE <- [|pure|]
     apE' <- [|(<*>)|]
 
@@ -3572,7 +3565,6 @@ requirePersistentExtensions = requireExtensions requiredExtensions
             , GeneralizedNewtypeDeriving
             , StandaloneDeriving
             , UndecidableInstances
-            , MultiParamTypeClasses
             ]
 
 mkSymbolToFieldInstances

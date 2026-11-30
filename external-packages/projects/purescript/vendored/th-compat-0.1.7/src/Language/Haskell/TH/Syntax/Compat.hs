@@ -1,19 +1,13 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE FunctionalDependencies #-}
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE KindSignatures #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE PolyKinds #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE RoleAnnotations #-}
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UndecidableInstances #-}
 
 #if __GLASGOW_HASKELL__ >= 810
-{-# LANGUAGE StandaloneKindSignatures #-}
 #endif
 
 -- | This module exists to make it possible to define code that works across
@@ -79,6 +73,14 @@ module Language.Haskell.TH.Syntax.Compat (
   , getPackageRoot
   , makeRelativeToProject
   ) where
+
+import Data.List ((++))
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor)
+import Control.Monad (Monad, MonadFail(fail))
+import Control.Applicative (Applicative(pure))
+import Data.String (String)
+import Prelude (error, type (~))
 
 import qualified Control.Monad.Fail as Fail
 import Control.Monad.IO.Class (MonadIO(..))

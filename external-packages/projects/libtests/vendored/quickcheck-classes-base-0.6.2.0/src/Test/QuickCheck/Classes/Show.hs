@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# OPTIONS_GHC -Wall #-}
 
 {-| Module      : Test.QuickCheck.Classes.Show
@@ -8,6 +7,14 @@
 module Test.QuickCheck.Classes.Show
   ( showLaws
   ) where
+
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show, showList, showsPrec))
 
 import Data.Proxy (Proxy)
 import Test.QuickCheck (Arbitrary, Property, property)

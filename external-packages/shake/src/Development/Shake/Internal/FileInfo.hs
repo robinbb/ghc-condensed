@@ -1,10 +1,21 @@
-{-# LANGUAGE GeneralizedNewtypeDeriving, DeriveDataTypeable, CPP, ForeignFunctionInterface #-}
+{-# LANGUAGE GeneralizedNewtypeDeriving, CPP, ForeignFunctionInterface #-}
 
 module Development.Shake.Internal.FileInfo(
     noFileHash, isNoFileHash,
     FileSize, ModTime, FileHash,
     getFileHash, getFileInfo
     ) where
+
+import Control.Monad ((>>=))
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (const, ($), (.))
+import Control.Monad ((=<<))
+import Control.Applicative (Applicative(pure))
+import Data.Ord (Ord((>)))
+import Data.Bounded (Bounded(maxBound))
+import Prelude (Num(fromInteger, (+), (-)), fromIntegral, ($!))
 
 #ifndef MIN_VERSION_unix
 #define MIN_VERSION_unix(a,b,c) 0

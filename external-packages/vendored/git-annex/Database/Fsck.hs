@@ -6,10 +6,8 @@
  -}
 
 {-# LANGUAGE QuasiQuotes, TypeFamilies, TemplateHaskell #-}
-{-# LANGUAGE OverloadedStrings, GADTs, FlexibleContexts #-}
-{-# LANGUAGE MultiParamTypeClasses, GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE DataKinds, FlexibleInstances #-}
-{-# LANGUAGE RankNTypes #-}
+{-# LANGUAGE OverloadedStrings, GADTs #-}
+{-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE DerivingStrategies #-}
@@ -25,6 +23,15 @@ module Database.Fsck (
 	inDb,
 	FsckedId,
 ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(True), not, otherwise)
+import Data.Function (($), (.))
+import Data.Ord (Ord((>)))
 
 import Database.Types
 import qualified Database.Queue as H

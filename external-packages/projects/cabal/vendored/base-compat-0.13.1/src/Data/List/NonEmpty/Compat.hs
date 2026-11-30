@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 -- | This backports the modern "Data.Semigroup" interface back to
 -- @base-4.9@/GHC 8.0.
 module Data.List.NonEmpty.Compat (
@@ -76,7 +76,9 @@ module Data.List.NonEmpty.Compat (
 #endif
 ) where
 
+
 #if MIN_VERSION_base(4,9,0)
+
 import Data.List.NonEmpty
 
 # if !(MIN_VERSION_base(4,18,0))

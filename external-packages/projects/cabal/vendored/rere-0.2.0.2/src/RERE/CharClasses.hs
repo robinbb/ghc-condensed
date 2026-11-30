@@ -11,6 +11,15 @@ module RERE.CharClasses (
     classOfChar,
     ) where
 
+import Data.List (concatMap)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Bounded (Bounded(maxBound))
+import Data.Enum (Enum(succ))
+
 import RERE.Type
 
 import qualified Data.Set     as Set

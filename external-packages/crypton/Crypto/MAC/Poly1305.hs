@@ -27,6 +27,17 @@ module Crypto.MAC.Poly1305 (
     auth,
 ) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (fromIntegral)
+
 import Crypto.Error
 import Crypto.Internal.ByteArray (
     ByteArrayAccess,

@@ -1,13 +1,7 @@
 {-# LANGUAGE CPP                        #-}
-{-# LANGUAGE DeriveDataTypeable         #-}
-{-# LANGUAGE FlexibleContexts           #-}
-{-# LANGUAGE FlexibleInstances          #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE MultiParamTypeClasses      #-}
-{-# LANGUAGE NoMonomorphismRestriction  #-}
 {-# LANGUAGE OverloadedStrings          #-}
 {-# LANGUAGE RecordWildCards            #-}
-{-# LANGUAGE ScopedTypeVariables        #-}
 {-# LANGUAGE TypeFamilies               #-}
 {-# LANGUAGE UndecidableInstances       #-}
 
@@ -116,7 +110,27 @@ module Aws.DynamoDb.Core
     ) where
 
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst, snd, uncurry)
+import Data.Bool (Bool(False, True))
+import Data.Function (const, flip, id, ($), (.))
+import Data.Eq (Eq)
+import Data.Ord (Ord(compare, (>)))
+import Data.Enum (Enum)
+import Data.Ratio (Rational)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Read (Read)
+import Text.Show (Show(show))
+import Prelude (Double, Fractional(fromRational, (/)), Integer,
+                Integral(divMod), Num((*), (+)), Real(toRational),
+                RealFrac(floor, round), error, fromIntegral, undefined, (^))
+
 -------------------------------------------------------------------------------
+import Data.Kind (Type)
 import           Control.Applicative
 import qualified Control.Exception            as C
 import           Control.Monad
@@ -1244,7 +1258,7 @@ type Success a f r = a -> f r
 
 -- | A continuation-based parser type.
 newtype Parser a = Parser {
-      runParser :: forall f r.
+      runParser :: forall (f :: Type -> Type) (r :: Type).
                    Failure f r
                 -> Success a f r
                 -> f r
@@ -1351,7 +1365,7 @@ instance (Typeable a, DynVal a) => FromDynItem (M.Map T.Text a) where
     parseItem i = M.fromList <$> parseItem i
 
 
-valErr :: forall a. Typeable a => Tagged a DValue -> String
+valErr :: forall (a :: Type). Typeable a => Tagged a DValue -> String
 valErr (Tagged dv) = "Can't convert DynamoDb value " Sem.<> show dv Sem.<>
               " into type " Sem.<> (show (typeOf (undefined :: a)))
 

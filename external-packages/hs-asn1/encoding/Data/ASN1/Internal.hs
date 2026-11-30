@@ -13,6 +13,18 @@ module Data.ASN1.Internal
     , putVarEncodingIntegral
     ) where
 
+import Prelude (fromInteger, negate)
+
+import Data.List (head, map, reverse)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>)))
+import Data.Int (Int)
+import Prelude (Integer, Integral, Num(abs, (*), (+), (-)), fromIntegral,
+                (^))
+
 import Data.Word
 import Data.Bits
 import Data.ByteString (ByteString)

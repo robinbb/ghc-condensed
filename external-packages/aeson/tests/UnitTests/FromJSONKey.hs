@@ -1,6 +1,19 @@
 {-# LANGUAGE DerivingVia, GADTs, GeneralizedNewtypeDeriving, OverloadedStrings #-}
 module UnitTests.FromJSONKey (fromJSONKeyTests) where
 
+import Data.String (fromString)
+
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (error)
+
 import Test.Tasty (TestTree, testGroup)
 import Test.Tasty.HUnit (testCase, Assertion, assertFailure, (@?=))
 import Data.Map.Strict (Map)

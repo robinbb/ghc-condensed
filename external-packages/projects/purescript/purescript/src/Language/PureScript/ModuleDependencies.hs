@@ -7,6 +7,9 @@ module Language.PureScript.ModuleDependencies
   , moduleSignature
   ) where
 
+
+import Data.String (fromString)
+
 import Protolude hiding (head)
 
 import Data.Array ((!))

@@ -1,10 +1,29 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Typst.Module.Calc
   ( calcModule,
   )
 where
+
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map, maximum, minimum, product, sum)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool ((||))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (MonadFail(fail))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>), (>=)))
+import Prelude (Double, Floating(acos, acosh, asin, asinh, atan, atanh, cos,
+                  cosh, exp, log, logBase, pi, sin, sinh, sqrt, tan, tanh,
+                  (**)), Fractional((/)), Integer, Integral(div, quot, rem),
+                Num(abs, (*), (+), (-)), RealFloat(atan2),
+                RealFrac(ceiling, floor, properFraction, round, truncate),
+                even, fromIntegral, gcd, lcm, odd, (^^), (^))
 
 import qualified Data.Map as M
 import Data.Maybe (fromMaybe, mapMaybe)

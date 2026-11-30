@@ -5,6 +5,8 @@ module MWC.QC (
   tests
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Applicative
 
 import Data.Word (Word8,Word16,Word32,Word64,Word)

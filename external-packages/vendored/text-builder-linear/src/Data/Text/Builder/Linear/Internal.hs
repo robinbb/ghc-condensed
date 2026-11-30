@@ -33,6 +33,20 @@ module Data.Text.Builder.Linear.Internal (
   (><),
 ) where
 
+import Data.Eq ((==))
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Bool (not, otherwise, (&&), (||))
+import Data.Function (($))
+import Control.Monad (Monad((>>)))
+import Control.Applicative (Applicative(pure))
+import Data.Ord (Ord((<), (<=), (>=)))
+import Data.Int (Int)
+import Data.Word (Word)
+import Data.Monoid (Monoid(mempty))
+import Prelude (Num((*), (+), (-)), fromIntegral)
+
 import Data.ByteString.Internal (ByteString (..))
 import Data.Text qualified as T
 import Data.Text.Array qualified as A

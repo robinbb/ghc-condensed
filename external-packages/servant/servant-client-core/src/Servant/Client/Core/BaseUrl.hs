@@ -7,6 +7,21 @@ module Servant.Client.Core.BaseUrl (
     InvalidBaseUrlException (..),
     ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (init, null, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool ((&&), (||))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return), MonadFail(fail))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (seq)
+
 import           Control.DeepSeq
                  (NFData (..))
 import           Control.Monad.Catch

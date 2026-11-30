@@ -1,5 +1,8 @@
 module TestHierarchy where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
 import Prelude
 
 import Language.PureScript.Hierarchy (Digraph(..), Graph(..), GraphName(..), SuperMap(..), prettyPrint, typeClassGraph)

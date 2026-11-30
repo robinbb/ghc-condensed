@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings   #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Hledger.Reports.BudgetReport (
   BudgetGoal,
@@ -13,6 +12,23 @@ module Hledger.Reports.BudgetReport (
   tests_BudgetReport
 )
 where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (concatMap, filter, null, unwords, unzip, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (either)
+import Data.Tuple (fst)
+import Data.Bool (Bool(False), otherwise)
+import Data.Function (const, id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad ((=<<))
+import Data.Ord (Ord(max, min))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
 
 import Control.Applicative ((<|>))
 import Control.Monad ((>=>))

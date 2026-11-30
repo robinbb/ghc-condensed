@@ -1,4 +1,3 @@
-{-# LANGUAGE DuplicateRecordFields #-}
 
 -- |
 -- Interaction solver for Coercible constraints
@@ -12,6 +11,8 @@ module Language.PureScript.TypeChecker.Entailment.Coercible
   , solveWanteds
   , insoluble
   ) where
+
+import Data.String (fromString)
 
 import Prelude hiding (interact)
 

@@ -1,5 +1,13 @@
 module FailureSpec ( failureSpec ) where
 
+import Control.Monad ((>>))
+import Data.String (fromString)
+
+import Data.Bool (not)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>=)), (=<<))
+import Prelude (error)
+
 import TestInit
 
 failureSpec :: Spec

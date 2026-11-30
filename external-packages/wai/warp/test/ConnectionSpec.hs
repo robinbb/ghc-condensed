@@ -2,6 +2,10 @@
 
 module ConnectionSpec (spec) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.ByteString (ByteString)
 import qualified Data.ByteString.Char8 as S8
 import Network.HTTP.Types

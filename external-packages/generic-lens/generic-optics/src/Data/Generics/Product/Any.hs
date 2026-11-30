@@ -30,6 +30,8 @@ module Data.Generics.Product.Any
     HasAny (..)
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Optics.Lens
 import "this" Data.Generics.Product.Fields
 import "this" Data.Generics.Product.Positions

@@ -1,8 +1,9 @@
-{-# LANGUAGE DeriveDataTypeable        #-}
 {-# LANGUAGE ExistentialQuantification #-}
 
 module Polymatch () where
 
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Typeable
 import Data.Generics
@@ -58,9 +59,10 @@ deep_rebuild = read . show
 
 
 -- For the record: it's possible.
-shallow_rebuild :: (Data a, Data b) => a -> Maybe b
+shallow_rebuild :: forall a b. (Data a, Data b) => a -> Maybe b
 shallow_rebuild a = b
  where
+  b :: Maybe b
   b      = fromConstrL (kids a) constr
   constr = indexConstr (dataTypeOf b) (constrIndex (toConstr a))
 

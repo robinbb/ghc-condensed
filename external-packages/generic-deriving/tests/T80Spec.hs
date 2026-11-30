@@ -1,9 +1,10 @@
-{-# LANGUAGE DataKinds #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TypeFamilies #-}
 
 module T80Spec (main, spec) where
+
+import Control.Monad (Monad(return))
+import System.IO (IO)
 
 import Generics.Deriving.TH
 import Test.Hspec

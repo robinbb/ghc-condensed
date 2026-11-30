@@ -17,6 +17,23 @@ module Text.Pandoc.Readers.Xlsx.Cells
   , parseCellRef
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool, otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show)
+import Prelude (Double, Num((*), (+), (-)))
+
 import qualified Data.Text as T
 import Data.Text (Text)
 import Data.Char (ord, isAlpha)

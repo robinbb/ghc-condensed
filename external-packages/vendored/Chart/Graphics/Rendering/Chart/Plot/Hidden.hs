@@ -16,6 +16,8 @@ module Graphics.Rendering.Chart.Plot.Hidden(
     plot_hidden_y_values
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Lens
 import Graphics.Rendering.Chart.Plot.Types
 

@@ -23,6 +23,24 @@ module Test.Tasty.Hedgehog (
   , HedgehogShrinkRetries(..)
   ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger, fromRational)
+
+import Data.List (map, splitAt, unwords, words, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Fractional((/)), Num((*)), fromIntegral)
+
 import Data.Maybe (fromMaybe)
 import Data.Typeable
 

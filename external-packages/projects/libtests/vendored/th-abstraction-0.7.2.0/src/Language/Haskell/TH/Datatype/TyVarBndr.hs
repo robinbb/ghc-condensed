@@ -1,4 +1,4 @@
-{-# Language CPP, DeriveDataTypeable, DeriveGeneric, DeriveLift, PatternSynonyms, ViewPatterns #-}
+{-# Language CPP, DeriveGeneric, DeriveLift, PatternSynonyms, ViewPatterns #-}
 
 #if MIN_VERSION_template_haskell(2,12,0)
 {-# Language Safe #-}
@@ -82,6 +82,9 @@ module Language.Haskell.TH.Datatype.TyVarBndr (
   , tvKind
   , tvFlag
   ) where
+
+import Data.List (map)
+import Data.Function (id)
 
 import Control.Applicative
 import Control.Monad

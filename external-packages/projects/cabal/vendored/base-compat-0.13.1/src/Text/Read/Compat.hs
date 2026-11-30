@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 module Text.Read.Compat (
    -- * The 'Read' class
    Read(..),

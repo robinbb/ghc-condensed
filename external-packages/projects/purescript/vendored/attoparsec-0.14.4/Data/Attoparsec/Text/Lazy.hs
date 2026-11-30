@@ -41,6 +41,16 @@ module Data.Attoparsec.Text.Lazy
     , eitherResult
     ) where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO, print)
+import Prelude (seq)
+
 import Control.DeepSeq (NFData(rnf))
 import Data.List (intercalate)
 import Data.Text.Lazy.Internal (Text(..), chunk)

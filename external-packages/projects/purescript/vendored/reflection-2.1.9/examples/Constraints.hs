@@ -1,5 +1,7 @@
-{-# LANGUAGE Rank2Types, TypeFamilies, TypeOperators, ConstraintKinds, PolyKinds, FlexibleInstances, MultiParamTypeClasses, ScopedTypeVariables, FlexibleContexts, UndecidableInstances, CPP #-}
+{-# LANGUAGE TypeFamilies, TypeOperators, ConstraintKinds, UndecidableInstances, CPP #-}
 module Constraints where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Newtype.Generics -- from newtype-generics
 import Data.Constraint          -- from constraints

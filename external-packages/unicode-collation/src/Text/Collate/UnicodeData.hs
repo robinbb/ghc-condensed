@@ -19,6 +19,27 @@ module Text.Collate.UnicodeData
   )
 where
 
+import Control.Monad ((>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (foldr, null, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst)
+import Data.Bool (Bool, not, (&&), (||))
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Data.Monoid (Monoid(mempty))
+import Text.Read (Read, read)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+import Prelude (error)
+
 import qualified Data.ByteString as B
 import qualified Data.IntMap as M
 import Data.Text (Text)

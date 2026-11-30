@@ -32,6 +32,9 @@ module Text.RSS1.Syntax
   , nullContentInfo
   ) where
 
+
+import Data.String (fromString)
+
 import Prelude.Compat
 
 import Data.Text

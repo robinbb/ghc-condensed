@@ -73,12 +73,9 @@ common language
 
     default-language:   GHC2021
 
-    default-extensions: DataKinds
-                        DeriveAnyClass
+    default-extensions: DeriveAnyClass
                         DerivingStrategies
                         DerivingVia
-                        DuplicateRecordFields
-                        LambdaCase
                         MultiWayIf
                         NoFieldSelectors
                         OverloadedRecordDot

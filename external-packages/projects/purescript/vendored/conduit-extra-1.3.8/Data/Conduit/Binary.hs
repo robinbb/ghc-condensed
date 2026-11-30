@@ -1,6 +1,4 @@
-{-# LANGUAGE CPP, RankNTypes #-}
-{-# LANGUAGE DeriveDataTypeable #-}
-{-# LANGUAGE ScopedTypeVariables #-}
+{-# LANGUAGE CPP #-}
 -- | /NOTE/ It is recommended to start using "Data.Conduit.Combinators" instead
 -- of this module.
 --

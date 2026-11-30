@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP                   #-}
 {-# LANGUAGE OverloadedStrings     #-}
-{-# LANGUAGE FlexibleInstances     #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 
 module Text.XmlHtml.TextParser
 ( guessEncoding
@@ -16,6 +14,22 @@ module Text.XmlHtml.TextParser
 
 , module Text.Parsec.Text
 ) where
+
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return), MonadFail(fail))
+import Control.Applicative (Applicative((*>), (<*)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>)))
+import Data.String (String)
+import Text.Show (Show(show))
 
 #if !MIN_VERSION_base(4,8,0)
 import           Control.Applicative

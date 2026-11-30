@@ -5,8 +5,12 @@
 -- Error happens when using alexScan with a lexer that
 -- inspects the context.
 
-{-# LANGUAGE ScopedTypeVariables #-}
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>))
+import GHC.IsList (fromList, fromListN, toList)
+import Prelude (fromInteger, fromRational, negate)
+import Control.Monad (Monad((>>=)))
 import Control.Exception
 import Data.List (isInfixOf)
 }

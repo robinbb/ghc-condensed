@@ -7,6 +7,11 @@ For license and copyright information, see the file LICENSE
 -}
 
 module Strtest(tests) where
+import Prelude (fromInteger)
+import Data.List (map, (++))
+import Data.Maybe (Maybe(Just))
+import Data.Function (($))
+import Text.Show (Show(show))
 import Test.HUnit
 import Data.String.Utils
 import TestUtils

@@ -1,4 +1,3 @@
-{-# LANGUAGE DataKinds, MultiParamTypeClasses, FlexibleInstances, DeriveDataTypeable #-}
 {-# OPTIONS_GHC -Wno-missing-signatures #-}
 module Example where
 

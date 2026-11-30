@@ -1,5 +1,7 @@
 module Network.HTTP.Media.Charset.Tests (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad (join)
 import qualified Data.ByteString.Char8 as BS
 import Data.String (fromString)

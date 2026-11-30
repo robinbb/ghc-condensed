@@ -186,6 +186,10 @@ Unused matches are 'empty' (defined via 'Extract')
 
 module Text.Regex.Base.Context() where
 
+import Data.Eq ((==))
+import Control.Monad (fail)
+import Prelude (fromInteger, negate)
+
 import Prelude
   ( Int
   , Bool(True,False)

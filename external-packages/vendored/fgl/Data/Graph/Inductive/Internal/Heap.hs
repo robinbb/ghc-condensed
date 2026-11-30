@@ -12,6 +12,18 @@ module Data.Graph.Inductive.Internal.Heap(
     build, toList, heapsort
 ) where
 
+import Data.List (foldr, map, (++))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (id, (.))
+import Data.Eq (Eq)
+import Data.Ord (Ord((<)))
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show, shows)
+import System.IO (IO, putStrLn)
+import Prelude (error, seq)
+
 import Text.Show (showListWith)
 
 #if MIN_VERSION_containers (0,4,2)

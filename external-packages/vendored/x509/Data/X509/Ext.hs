@@ -7,8 +7,6 @@
 --
 -- extension processing module.
 --
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 module Data.X509.Ext
     ( Extension(..)
     -- * Common extension usually found in x509v3
@@ -31,6 +29,21 @@ module Data.X509.Ext
     , extensionDecode
     , extensionEncode
     ) where
+
+import Prelude (fromInteger)
+
+import Data.List (concat, concatMap, foldl, lookup, map, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (const, flip, id, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((>=)))
+import Data.Enum (Enum(fromEnum, toEnum))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integer, Num((-)), error, fromIntegral, undefined)
 
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Char8 as BC

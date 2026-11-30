@@ -9,6 +9,8 @@ module Route.MissingFocusTargetTypes
     , bogusName
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Language.Haskell.TH.Syntax (Type(ConT), mkName)
 import Yesod.Routes.TH.Types
 

@@ -5,6 +5,13 @@ module Bench.Vector.Tasty
   , RandomSeed(..)
   ) where
 
+import Prelude (fromInteger)
+
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+
 import Test.Tasty.Options
 
 

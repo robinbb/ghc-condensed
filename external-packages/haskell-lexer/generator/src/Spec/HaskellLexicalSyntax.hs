@@ -10,6 +10,8 @@ are used in the token specifications in the Happy parser.
 
 module Spec.HaskellLexicalSyntax where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.List((\\))
 import Spec.HaskellChars
 import Language.Haskell.Lexer.Tokens

@@ -12,6 +12,8 @@ or quotation marks.
 -}
 module QuoteStr (quoteStr) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Language.Haskell.TH (Exp(LitE), ExpQ, Lit(StringL))
 import Language.Haskell.TH.Quote ( QuasiQuoter(..) )
 import Data.List ( stripPrefix )

@@ -3,7 +3,6 @@
 Syntax extensions for the commonmark library.
 Usage example:
 
-> {-# LANGUAGE ScopedTypeVariables #-}
 > import Commonmark
 > import Commonmark.Extensions
 > import Data.Text.IO as TIO
@@ -43,6 +42,9 @@ module Commonmark.Extensions
     , module Commonmark.Extensions.RebaseRelativePaths
     , gfmExtensions
     ) where
+
+import Control.Monad (Monad)
+import Data.Semigroup (Semigroup((<>)))
 
 import           Commonmark.Extensions.Smart
 import           Commonmark.Extensions.HardLineBreaks

@@ -4,6 +4,8 @@
 -- Instead, modify xml/nix.xml and 'make bootstrap'.
 module Skylighting.Syntax.Nix (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

@@ -7,6 +7,24 @@ module Text.HTML.TagStream
   , tokenStream
   ) where
 
+import Control.Monad (fail)
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<=), (>=)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Show (Show(show))
+import Prelude (Num((-)), error)
+
 import           Control.Applicative
 import           Control.Monad (unless)
 import           Control.Monad.Trans.Resource (MonadThrow)

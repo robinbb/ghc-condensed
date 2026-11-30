@@ -7,6 +7,14 @@ module Network.TLS.Handshake.Client (
     postHandshakeAuthClientWith,
 ) where
 
+import Data.String (fromString)
+
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (($))
+import Data.Eq (Eq((/=)))
+import System.IO (IO)
+import Prelude (error)
+
 import Network.TLS.Context.Internal
 import Network.TLS.Crypto
 import Network.TLS.Extension

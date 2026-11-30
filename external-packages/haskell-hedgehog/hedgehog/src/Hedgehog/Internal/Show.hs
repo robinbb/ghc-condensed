@@ -1,5 +1,4 @@
 {-# OPTIONS_HADDOCK not-home #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE PatternGuards #-}
 module Hedgehog.Internal.Show (
     Name
@@ -21,6 +20,8 @@ module Hedgehog.Internal.Show (
   , takeLeft
   , takeRight
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Data.Bifunctor (second)
 

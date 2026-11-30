@@ -13,6 +13,13 @@ module Text.XmlHtml.HTML.Meta
   , reversePredefinedRefs
   ) where
 
+import Data.String (fromString)
+
+import Data.List (concat, concatMap, elem, head, map, notElem)
+import Data.Bool (Bool)
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+
 #if !MIN_VERSION_base(4,8,0)
 import           Data.Monoid
 #endif

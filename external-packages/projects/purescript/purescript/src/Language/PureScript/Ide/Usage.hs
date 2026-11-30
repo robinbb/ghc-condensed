@@ -6,6 +6,7 @@ module Language.PureScript.Ide.Usage
   , findUsages
   ) where
 
+
 import Protolude hiding (moduleName)
 
 import Control.Lens (preview)

@@ -9,7 +9,6 @@
 -- arbitrary conversion between different time representation
 --
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE ExistentialQuantification #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 module Data.Hourglass.Time
@@ -39,6 +38,11 @@ module Data.Hourglass.Time
     , timeDiffP
     , dateAddPeriod
     ) where
+
+import Prelude (fromInteger)
+
+import Data.Function (const, flip, id, ($))
+import Prelude (Num((-)), fromIntegral)
 
 import Data.Data ()
 import Data.Hourglass.Types

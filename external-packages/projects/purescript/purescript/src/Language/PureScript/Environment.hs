@@ -1,5 +1,7 @@
 module Language.PureScript.Environment where
 
+import Data.String (fromString)
+
 import Prelude
 
 import GHC.Generics (Generic)

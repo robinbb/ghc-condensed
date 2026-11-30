@@ -22,6 +22,18 @@ module Crypto.MAC.HMAC
     , finalize
     ) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, (<)), Ordering(EQ, GT, LT))
+import System.IO (IO)
+import Prelude (undefined)
+
 import           Crypto.Hash hiding (Context)
 import qualified Crypto.Hash as Hash (Context)
 import           Crypto.Hash.IO

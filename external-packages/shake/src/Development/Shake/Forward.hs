@@ -1,4 +1,4 @@
-{-# LANGUAGE GeneralizedNewtypeDeriving, DeriveDataTypeable, Rank2Types, ScopedTypeVariables, ViewPatterns #-}
+{-# LANGUAGE GeneralizedNewtypeDeriving, ViewPatterns #-}
 {-# LANGUAGE TypeFamilies #-}
 
 -- | A module for producing forward-defined build systems, in contrast to standard backwards-defined
@@ -48,6 +48,15 @@ module Development.Shake.Forward(
     forwardOptions, forwardRule,
     cache, cacheAction, cacheActionWith,
     ) where
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.String (String)
+import System.IO (IO)
+import Prelude (Num(abs), error)
 
 import Control.Monad
 import Development.Shake

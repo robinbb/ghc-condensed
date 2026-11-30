@@ -4,7 +4,6 @@
 #endif
 
 #ifdef LANGUAGE_DeriveDataTypeable
-{-# LANGUAGE DeriveDataTypeable #-}
 #endif
 
 #ifdef LANGUAGE_DeriveGeneric
@@ -35,6 +34,8 @@ module Data.Void
   , vacuous
   , vacuousM
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.DeepSeq (NFData(..))
 import Control.Monad (liftM)

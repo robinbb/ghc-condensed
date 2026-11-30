@@ -1,10 +1,20 @@
-{-# LANGUAGE DeriveDataTypeable, FlexibleInstances, MultiParamTypeClasses, FlexibleInstances, TypeOperators, DoAndIfThenElse, GeneralizedNewtypeDeriving, Trustworthy #-}
+{-# LANGUAGE TypeOperators, DoAndIfThenElse, GeneralizedNewtypeDeriving, Trustworthy #-}
 module System.Console.Wizard.Pure
         ( Pure 
         , UnexpectedEOI (..)
         , runPure
         , PureState (..)
         ) where
+
+import Data.List (head, lines, null, tail)
+import Data.Maybe (Maybe)
+import Data.Tuple (fst)
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (seq)
 
 import System.Console.Wizard
 import System.Console.Wizard.Internal 
@@ -28,7 +38,7 @@ type PureState = ([String], Seq Char)
 
 -- | Run a wizard in the Pure backend
 runPure :: Wizard Pure a -> String -> (Maybe a, String)
-runPure wz input = let (a,(_,o)) = runState (run wz) (lines input, empty) 
+runPure wz input = let (a,(_,o)) = runState (run wz) ((lines input, empty) :: PureState) 
                        in (a, toList o)
 
 getPureLine :: State PureState String

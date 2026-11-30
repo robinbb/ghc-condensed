@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, ScopedTypeVariables #-}
+{-# LANGUAGE CPP #-}
 -- | Functions to create temporary files and directories.
 --
 -- Most functions come in two flavours: those that create files/directories
@@ -43,6 +43,20 @@ module System.IO.Temp (
     -- * Auxiliary functions
     getCanonicalTemporaryDirectory
   ) where
+
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (uncurry)
+import Data.Bool (otherwise)
+import Data.Function (const, ($), (.))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Data.Int (Int)
+import Data.Word (Word)
+import Data.String (String)
+import System.IO (FilePath, IO)
+import Prelude (IOError, Integral(div), ioError, undefined)
 
 import qualified Control.Monad.Catch as MC
 

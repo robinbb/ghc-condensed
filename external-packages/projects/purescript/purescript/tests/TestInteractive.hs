@@ -1,5 +1,8 @@
 module TestInteractive where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
 import Prelude
 
 import Test.Hspec (Spec, describe, it, shouldBe, shouldSatisfy)

@@ -1,5 +1,7 @@
 module Control.AutoUpdateSpec (spec) where
 
+import Control.Monad (Monad(return))
+
 -- import Control.AutoUpdate
 -- import Control.Concurrent (threadDelay)
 -- import Control.Monad (replicateM_, forM_)

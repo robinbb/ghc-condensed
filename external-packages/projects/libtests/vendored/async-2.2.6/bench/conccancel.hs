@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Exception
 import Control.Concurrent.Async
 import System.Environment

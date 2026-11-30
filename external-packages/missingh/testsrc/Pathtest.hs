@@ -8,6 +8,12 @@ For license and copyright information, see the file LICENSE
 -}
 
 module Pathtest(tests) where
+import Data.List (map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
 import Test.HUnit
 import System.Path
 import System.FilePath (pathSeparator)

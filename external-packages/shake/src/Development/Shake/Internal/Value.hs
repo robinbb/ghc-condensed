@@ -1,4 +1,4 @@
-{-# LANGUAGE ExistentialQuantification, RecordWildCards, ScopedTypeVariables #-}
+{-# LANGUAGE ExistentialQuantification, RecordWildCards #-}
 {-# LANGUAGE ConstraintKinds #-}
 
 -- | This module implements the Key/Value types, to abstract over hetrogenous data types.
@@ -7,6 +7,12 @@ module Development.Shake.Internal.Value(
     Key, newKey, fromKey, typeKey,
     ShakeValue
     ) where
+
+import Data.List ((++))
+import Data.Bool (Bool(False), otherwise)
+import Data.Function (($))
+import Data.Int (Int)
+import Data.String (String)
 
 import Development.Shake.Classes
 import Development.Shake.Internal.Errors

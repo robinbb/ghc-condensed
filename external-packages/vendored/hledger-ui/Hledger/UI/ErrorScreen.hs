@@ -1,6 +1,5 @@
 -- The error screen, showing a current error condition (such as a parse error after reloading the journal)
 
-{-# LANGUAGE FlexibleContexts  #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE RecordWildCards   #-}
 {-# OPTIONS_GHC -Wno-incomplete-record-updates #-}
@@ -17,7 +16,25 @@ module Hledger.UI.ErrorScreen
  )
 where
 
-import Brick
+import Data.Eq ((==))
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (elem, null)
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Read (read)
+import System.IO (IO)
+
+import Brick hiding (char) -- brick 3.0 added a char widget; this module uses megaparsec's
 -- import Brick.Widgets.Border ("border")
 import Control.Monad.IO.Class (liftIO)
 import Data.Time.Calendar (Day)

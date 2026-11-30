@@ -3,6 +3,12 @@ module Data.Primitive.Internal.Read
   , lexTag
   ) where
 
+import Control.Monad ((>>=))
+
+import Data.Bool (otherwise)
+import Data.Functor (Functor((<$)))
+import Control.Monad (Monad(return), MonadFail(fail))
+
 import Data.Char (isDigit)
 import Text.ParserCombinators.ReadP
 

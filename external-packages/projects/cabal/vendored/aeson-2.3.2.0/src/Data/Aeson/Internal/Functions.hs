@@ -14,6 +14,10 @@ module Data.Aeson.Internal.Functions
     , mapKeyO
     ) where
 
+import Data.Function (id)
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+
 import Data.Hashable (Hashable)
 import qualified Data.HashMap.Strict as H
 import qualified Data.Map as M

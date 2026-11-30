@@ -7,6 +7,18 @@
 -- | Obsolete legacy module
 module Data.Hash.MD5.Zord64_HARD (Zord64) where
 
+import Prelude (negate)
+
+import Data.Bool (otherwise)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>)))
+import Data.Bounded (Bounded)
+import Data.Enum (Enum)
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Integer, Integral(quotRem, toInteger),
+                Num(fromInteger, (*), (+), (-)), Real, error)
+
 import safe Data.Bits ( Bits(complement, (.&.), (.|.), shift) )
 import safe Data.Word ( Word32 )
 

@@ -1,8 +1,10 @@
-{-# LANGUAGE PatternGuards, ScopedTypeVariables #-}
+{-# LANGUAGE PatternGuards #-}
 
 module Text.EditDistance.Tests.Properties (
         tests
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Text.EditDistance.EditCosts
 import qualified Text.EditDistance.SquareSTUArray as SquareSTUArray

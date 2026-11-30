@@ -1,6 +1,8 @@
 
 module Examples.Expr where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Generics.Play
 import Control.Monad.State
 

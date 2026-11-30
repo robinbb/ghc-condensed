@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, FlexibleContexts, FlexibleInstances, MultiParamTypeClasses, TypeFamilies, UndecidableInstances #-}
+{-# LANGUAGE CPP, TypeFamilies, UndecidableInstances #-}
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  Web.Route.RouteT
@@ -13,6 +13,7 @@
 -----------------------------------------------------------------------------
 module Web.Routes.RouteT where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Applicative (Applicative((<*>), pure), Alternative((<|>), empty))
 import Control.Monad (MonadPlus(mzero, mplus))
 import Control.Monad.Catch (MonadCatch(catch), MonadThrow(throwM))
@@ -26,6 +27,7 @@ import Control.Monad.Error (MonadError(throwError, catchError))
 -- Control.Monad.Fail import is redundant since GHC 8.8.1
 import Prelude hiding (fail)
 import Control.Monad.Fail (MonadFail(..))
+#else
 #endif
 import Control.Monad.Fix (MonadFix(mfix))
 import Control.Monad.Reader(MonadReader(ask,local))

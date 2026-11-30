@@ -1,5 +1,15 @@
 module Network.Socket.Handle where
 
+import Control.Monad ((>>), (>>=))
+
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (ioError, userError)
+
 import qualified GHC.IO.Device (IODeviceType (Stream))
 import GHC.IO.Handle.FD (fdToHandle')
 import System.IO (BufferMode (..), Handle, IOMode (..), hSetBuffering)

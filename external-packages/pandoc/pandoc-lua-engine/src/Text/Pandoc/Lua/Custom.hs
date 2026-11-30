@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase          #-}
 {-# LANGUAGE OverloadedStrings   #-}
 {-# LANGUAGE TypeApplications    #-}
 {- |
@@ -10,6 +9,18 @@
 Supports custom parsers written in Lua which produce a Pandoc AST.
 -}
 module Text.Pandoc.Lua.Custom ( loadCustom ) where
+import Data.Eq ((==))
+import Control.Monad (fail)
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (either)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Control.Applicative (Applicative(pure, (<*)))
+import Data.Eq (Eq((/=)))
+import System.IO (FilePath)
 import Control.Exception
 import Control.Monad ((<=<), (<$!>))
 import Control.Monad.IO.Class (MonadIO)

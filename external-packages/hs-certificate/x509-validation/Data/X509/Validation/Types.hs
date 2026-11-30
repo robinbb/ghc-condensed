@@ -11,6 +11,8 @@ module Data.X509.Validation.Types
     , HostName
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.ByteString (ByteString)
 
 type HostName = String

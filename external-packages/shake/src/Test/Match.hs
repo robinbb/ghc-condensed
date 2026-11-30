@@ -2,6 +2,11 @@
 -- | Test the rule matching facilities - alternatives, priority etc.
 module Test.Match(main) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.Function (($))
+
 import Development.Shake
 import Test.Type
 

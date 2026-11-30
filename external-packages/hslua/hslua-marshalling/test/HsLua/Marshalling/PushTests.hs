@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TypeApplications #-}
 {-|
@@ -12,6 +11,9 @@ Portability : OverloadedStrings, TypeApplications
 Test pushing Haskell values to the stack.
 -}
 module HsLua.Marshalling.PushTests (tests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 
 import Control.Monad (forM)
 import Data.ByteString (ByteString)

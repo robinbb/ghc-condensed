@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE TypeFamilies #-}
 --------------------------------------------------------------------
 -- |
@@ -16,10 +15,13 @@ module Data.Bytes.Signed
   , Signed, signed
   ) where
 
+import Prelude (Integer, Integral, Num, fromIntegral)
+
+import Data.Kind (Type)
 import Data.Int
 import Data.Word
 
-type family Unsigned i :: *
+type family Unsigned i :: Type
 
 type instance Unsigned Int = Word
 type instance Unsigned Int8 = Word8
@@ -37,7 +39,7 @@ type instance Unsigned Word64 = Word64
 unsigned :: (Integral i, Num (Unsigned i)) => i -> Unsigned i
 unsigned = fromIntegral
 
-type family Signed i :: *
+type family Signed i :: Type
 type instance Signed Int     = Int
 type instance Signed Int8    = Int8
 type instance Signed Int16   = Int16

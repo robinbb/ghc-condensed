@@ -1,6 +1,10 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 
 module Typed (benchmark) where
+
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 
 import           Bench
 import qualified Typed.Generic  as Generic

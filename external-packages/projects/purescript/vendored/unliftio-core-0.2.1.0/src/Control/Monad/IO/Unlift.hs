@@ -1,4 +1,3 @@
-{-# LANGUAGE RankNTypes #-}
 -- | Please see the README.md file for information on using this
 -- package at <https://www.stackage.org/package/unliftio-core>.
 module Control.Monad.IO.Unlift
@@ -12,6 +11,10 @@ module Control.Monad.IO.Unlift
   , liftIOOp
   , MonadIO (..)
   ) where
+
+import Data.Function (flip, id, ($), (.))
+import Control.Monad (Monad(return, (>>=)))
+import System.IO (IO)
 
 import Control.Monad.IO.Class
 import Control.Monad.Trans.Reader (ReaderT (..))

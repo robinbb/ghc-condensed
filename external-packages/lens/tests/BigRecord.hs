@@ -2,6 +2,9 @@
 
 module BigRecord where
 
+import Data.Bool (Bool(True))
+import Data.Int (Int)
+
 import Control.Lens
 
 data Big = Big

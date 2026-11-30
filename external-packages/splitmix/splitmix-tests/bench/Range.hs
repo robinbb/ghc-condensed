@@ -3,6 +3,8 @@
 {-# LANGUAGE CPP          #-}
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Bits
 import Data.List        (unfoldr)
 import Data.Word        (Word32, Word64)

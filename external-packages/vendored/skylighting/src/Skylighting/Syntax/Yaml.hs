@@ -4,6 +4,8 @@
 -- Instead, modify xml/yaml.xml and 'make bootstrap'.
 module Skylighting.Syntax.Yaml (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

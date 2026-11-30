@@ -7,13 +7,32 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE DeriveFunctor, TemplateHaskell, FlexibleContexts #-}
-{-# LANGUAGE TypeSynonymInstances, FlexibleInstances, RankNTypes #-}
+{-# LANGUAGE DeriveFunctor, TemplateHaskell #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 
 module P2P.Protocol where
+
+import Data.Eq ((==))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map, reverse)
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (const, id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq)
+import Data.Ord (Ord(min, (<=), (>=)))
+import Data.Enum (Enum)
+import Data.String (String)
+import Data.Semigroup (Semigroup)
+import Data.Monoid (Monoid)
+import Text.Show (Show(show))
+import Prelude (Integer, Integral, Num((+), (-)), Real, RealFrac(floor),
+                fromIntegral)
 
 import qualified Utility.SimpleProtocol as Proto
 import Types (Annex)

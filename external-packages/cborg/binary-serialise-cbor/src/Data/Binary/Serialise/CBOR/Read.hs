@@ -17,6 +17,10 @@ module Data.Binary.Serialise.CBOR.Read
  , deserialiseFromBytes
  ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import           Codec.CBOR.Read as X hiding (deserialiseFromBytes)
 import qualified Codec.CBOR.Read as Read
 import           Codec.CBOR.Decoding (Decoder)

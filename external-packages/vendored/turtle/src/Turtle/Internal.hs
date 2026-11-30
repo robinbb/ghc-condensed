@@ -1,5 +1,7 @@
 module Turtle.Internal where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Applicative ((<|>))
 import Control.Exception (handle, throwIO)
 import Data.Text (Text)

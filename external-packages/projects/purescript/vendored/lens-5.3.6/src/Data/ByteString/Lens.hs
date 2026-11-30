@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE ViewPatterns #-}
 {-# LANGUAGE PatternSynonyms #-}
 -----------------------------------------------------------------------------
@@ -19,6 +18,11 @@ module Data.ByteString.Lens
   , pattern Bytes
   , pattern Chars
   ) where
+
+import Data.Char (Char)
+import Data.Function ((.))
+import Data.Int (Int)
+import Data.String (String)
 
 import           Control.Lens
 import           Data.Word (Word8)

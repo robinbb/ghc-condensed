@@ -37,6 +37,8 @@ module System.Directory.OsPath.Streaming
   , symlinkOther
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import System.Directory.OsPath.Contents
 import System.Directory.OsPath.FileType
 import System.Directory.OsPath.Streaming.Internal as Streaming

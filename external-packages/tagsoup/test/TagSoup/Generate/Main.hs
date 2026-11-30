@@ -1,6 +1,17 @@
 
 module Main(main) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Function (($), (.))
+import Data.String (String)
+import System.IO (IO, print, putStr, putStrLn)
+import Prelude (Num((+), (-)))
+
 import Control.Monad
 import Data.List
 import Data.Generics.PlateData

@@ -17,6 +17,15 @@ module Hledger.Cli.Commands.Help (
 
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (elem, take)
+import Data.Bool (not, otherwise)
+import Data.Function (($))
+import Data.Functor ((<$>))
+
 import Data.Maybe
 import Safe (headMay)
 import System.Console.CmdArgs.Explicit

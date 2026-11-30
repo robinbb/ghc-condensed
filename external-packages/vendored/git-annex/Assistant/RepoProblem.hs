@@ -7,6 +7,12 @@
 
 module Assistant.RepoProblem where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (flip, (.))
+
 import Assistant.Common
 import Assistant.Types.RepoProblem
 import Utility.TList

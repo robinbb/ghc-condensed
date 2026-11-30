@@ -1,8 +1,11 @@
-{-# LANGUAGE DataKinds, DeriveGeneric, TypeApplications #-}
+{-# LANGUAGE DeriveGeneric, TypeApplications #-}
 
 module Test24 where
 
 -- Test case from #24, comments preserved
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Lens
 import Data.Generics.Product.Fields
 import Data.Generics.Product.Positions

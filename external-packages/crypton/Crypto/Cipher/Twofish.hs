@@ -4,6 +4,12 @@ module Crypto.Cipher.Twofish (
     Twofish256,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.Functor ((<$>))
+import Control.Monad ((=<<))
+import Prelude (undefined)
+
 import Crypto.Cipher.Twofish.Primitive
 import Crypto.Cipher.Types
 import Crypto.Cipher.Utils

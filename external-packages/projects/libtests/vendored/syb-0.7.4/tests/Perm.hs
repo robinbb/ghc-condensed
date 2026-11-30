@@ -1,8 +1,7 @@
-{-# LANGUAGE DeriveDataTypeable  #-}
-{-# LANGUAGE RankNTypes          #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Perm (tests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 {-
 
@@ -91,6 +90,7 @@ buildT :: forall a. Data a => ReadT a
 buildT = result
 
  where
+  result :: ReadT a
   result = do str <- readT
               con <- string2constr str
               ske <- return $ fromConstr con

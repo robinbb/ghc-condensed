@@ -1,5 +1,7 @@
 module Network.Control.LRUCacheSpec (spec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Maybe
 import Network.Control
 import qualified Network.Control as LRU

@@ -1,5 +1,6 @@
 {-# LANGUAGE BangPatterns #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import           Criterion.Main
 import qualified Crypto.Hash.MD5      as MD5
 import qualified Data.ByteString      as B

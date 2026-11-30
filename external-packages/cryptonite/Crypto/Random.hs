@@ -30,6 +30,15 @@ module Crypto.Random
     , MonadPseudoRandom
     ) where
 
+import Prelude (fromInteger)
+
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((/=)))
+import Data.Int (Int)
+import Prelude (Integer, Integral(mod), Num((*)), (^))
+
 import Crypto.Error
 import Crypto.Random.Types
 import Crypto.Random.ChaChaDRG
@@ -93,6 +102,7 @@ drgNewTest = initializeWords
 -- | Generate @len random bytes and mapped the bytes to the function @f.
 --
 -- This is equivalent to use Control.Arrow 'first' with 'randomBytesGenerate'
-withRandomBytes :: (ByteArray ba, DRG g) => g -> Int -> (ba -> a) -> (a, g)
+withRandomBytes :: forall ba g a. (ByteArray ba, DRG g) => g -> Int -> (ba -> a) -> (a, g)
 withRandomBytes rng len f = (f bs, rng')
-  where (bs, rng') = randomBytesGenerate len rng
+  where bs :: ba
+        (bs, rng') = randomBytesGenerate len rng

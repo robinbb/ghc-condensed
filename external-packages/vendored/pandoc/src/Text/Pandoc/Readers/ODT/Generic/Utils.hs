@@ -19,6 +19,18 @@ module Text.Pandoc.Readers.ODT.Generic.Utils
 , findBy
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (lookup)
+import Data.Tuple (fst)
+import Data.Bool (not)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Int (Int)
+import Text.Read (Read, ReadS, lex, reads)
+
 import Data.Char (isSpace)
 import Data.Maybe
 import Data.Text (Text)

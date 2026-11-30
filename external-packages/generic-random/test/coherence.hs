@@ -1,11 +1,8 @@
 {-# OPTIONS_GHC -fdefer-type-errors -Wno-deferred-type-errors #-}
 {-# LANGUAGE
     BangPatterns,
-    DataKinds,
     DeriveGeneric,
-    ScopedTypeVariables,
     TypeOperators,
-    RebindableSyntax,
     TypeApplications #-}
 
 import Control.Monad (replicateM)

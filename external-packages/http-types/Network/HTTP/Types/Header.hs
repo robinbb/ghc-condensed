@@ -1,8 +1,5 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings #-}
 
 -- | Type and constants for handling HTTP header fields.
@@ -88,6 +85,9 @@ module Network.HTTP.Types.Header (
     parseByteRanges,
 )
 where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Builder as B

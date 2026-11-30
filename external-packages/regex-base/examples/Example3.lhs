@@ -1,5 +1,8 @@
 > {-# OPTIONS_GHC -fglasgow-exts #-}
 
+> import Data.Eq ((==))
+> import Control.Monad (fail, (>>=), (>>))
+> import Prelude (fromInteger, fromRational, negate)
 > import Text.Regex.Base
 
 > import qualified Text.Regex.PCRE as R

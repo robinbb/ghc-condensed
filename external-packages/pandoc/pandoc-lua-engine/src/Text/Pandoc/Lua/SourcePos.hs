@@ -11,6 +11,17 @@ module Text.Pandoc.Lua.SourcePos
   ( luaSourcePos
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+
 import HsLua
 import Text.Parsec.Pos (SourcePos, newPos)
 import Text.Read (readMaybe)

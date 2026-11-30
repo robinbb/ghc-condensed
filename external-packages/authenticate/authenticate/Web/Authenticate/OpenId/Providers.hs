@@ -13,6 +13,8 @@ module Web.Authenticate.OpenId.Providers
     , claimid
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 google :: String
 google = "https://www.google.com/accounts/o8/id"
 {-# DEPRECATED google "Google no longer provides OpenID support" #-}

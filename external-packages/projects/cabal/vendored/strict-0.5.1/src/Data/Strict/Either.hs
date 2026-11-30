@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE Safe #-}
 {-# LANGUAGE DeriveGeneric      #-}
 
@@ -24,6 +23,9 @@ module Data.Strict.Either (
 ) where
 
 -- import parts explicitly, helps with compatibility
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import           Prelude ( Functor (..), Eq (..), Ord (..), Show (..), Read (..), Bool (..), (.), ($)
                          , error, Ordering (..), showParen, showString, lex, return, readParen)
 import           Control.Applicative (pure, (<$>))

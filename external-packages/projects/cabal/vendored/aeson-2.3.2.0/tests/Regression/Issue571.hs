@@ -1,6 +1,10 @@
 {-# LANGUAGE OverloadedStrings, DeriveGeneric  #-}
 module Regression.Issue571 (issue571) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Tasty (TestTree)
 import Test.Tasty.HUnit (testCase, (@?=))
 import GHC.Generics (Generic)

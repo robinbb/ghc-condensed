@@ -3,6 +3,11 @@ module Yamlet.Test.Helpers.Thunks
   ( thunks
   ) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Exts.Heap
 
 -- | The thunks that a value refers to, each with the constructors on the way

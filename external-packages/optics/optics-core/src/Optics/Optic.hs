@@ -73,6 +73,9 @@ module Optics.Optic
   )
   where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import GHC.OverloadedLabels (fromLabel)
+
 import Data.Function
 
 import Optics.Internal.Indexed

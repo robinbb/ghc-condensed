@@ -2,7 +2,6 @@
 {-# LANGUAGE MagicHash          #-}
 {-# LANGUAGE UnboxedTuples      #-}
 {-# LANGUAGE BangPatterns       #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 module Basement.Types.Word128
     ( Word128(..)
     , (+)

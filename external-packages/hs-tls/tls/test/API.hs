@@ -2,6 +2,11 @@
 
 module API where
 
+import Data.String (fromString)
+
+import Data.Function (($))
+import System.IO (IO)
+
 import Control.Applicative
 import Control.Monad
 import Data.ByteString (ByteString)

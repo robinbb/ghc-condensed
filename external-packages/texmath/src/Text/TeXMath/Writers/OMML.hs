@@ -24,6 +24,22 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 module Text.TeXMath.Writers.OMML (writeOMML)
 where
 
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational)
+
+import Data.List (break, concatMap, elem, foldr, length, map, maximum, null,
+                  repeat, take, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Right))
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>)))
+import Data.Int (Int)
+import Data.String (String)
+
 import Text.XML.Light
 import Text.TeXMath.Types
 import Text.TeXMath.Shared (isUppercaseGreek, isRLSequence,

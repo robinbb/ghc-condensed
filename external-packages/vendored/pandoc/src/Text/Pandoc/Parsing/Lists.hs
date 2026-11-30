@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts           #-}
 {-# LANGUAGE OverloadedStrings          #-}
 {- |
 Module      : Text.Pandoc.Parsing.Lists
@@ -20,6 +19,23 @@ module Text.Pandoc.Parsing.Lists
   , upperRoman
   )
 where
+
+import Control.Monad (fail, (>>=))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (concat, length)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor (Functor((<$)), (<$>))
+import Control.Monad (Monad(return, (>>)))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (Num((*), (+), (-)))
+import qualified Prelude (MonadFail(fail))
 
 import Data.Char
   ( isAsciiUpper

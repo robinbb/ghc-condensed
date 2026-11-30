@@ -1,5 +1,4 @@
 {-# LANGUAGE DeriveFoldable #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 -- | Similar to Data.Pool from resource-pool, but resources are
 -- identified by some key. To clarify semantics of this module:
 --
@@ -37,6 +36,21 @@ module Data.KeyedPool
     , Reuse (..)
     , dummyManaged
     ) where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (length, map, span, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>)), mapM_)
+import Data.Ord (Ord((<=), (>), (>=)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num((*), (+), (-)), error, seq, ($!))
 
 import Control.Concurrent (forkIOWithUnmask, threadDelay)
 import Control.Concurrent.STM

@@ -1,9 +1,15 @@
 {-# LANGUAGE TemplateHaskell #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE KindSignatures #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE CPP #-}
 
+import Control.Monad ((>>=), (>>))
+import Data.Either (Either)
+import Data.Char (Char)
+import Control.Monad (Monad(return), (=<<))
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (IO, putStrLn)
+import Prelude (Integer)
 import Language.Haskell.TH.Datatype.TyVarBndr
 import Language.Haskell.TH.ExpandSyns
 import Language.Haskell.TH
@@ -18,7 +24,7 @@ main = do
 -- GHC 7.8 always seems to consider the body of 'ForallT' to have a 'PlainTV',
 -- whereas it always has a 'KindedTV' with GHC 7.10 (in both cases, it doesn't appear
 -- to matter whether the definition of 'ForAll' is actually written with a kind signature).
-              [t| forall a. Show a => a -> (forall (x :: *). [] x) -> (Int,[] Integer) |])
+              [t| forall a. Show a => a -> (forall (x :: $(return StarT)). [] x) -> (Int,[] Integer) |])
 
     putStrLn "Variable capture avoidance test..."
     $(let

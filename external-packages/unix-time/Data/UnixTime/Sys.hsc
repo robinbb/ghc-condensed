@@ -3,6 +3,12 @@
 
 module Data.UnixTime.Sys (getUnixTime) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import System.IO (IO)
+
 import Data.UnixTime.Types
 import Foreign.C.Error
 import Foreign.C.Types

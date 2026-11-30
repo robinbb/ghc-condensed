@@ -6,6 +6,7 @@ A stub file that uses Test.Util to extract and splice all the
 test names from Test.Tests.
 -}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Tests
 import Test.Util
 import System.Exit

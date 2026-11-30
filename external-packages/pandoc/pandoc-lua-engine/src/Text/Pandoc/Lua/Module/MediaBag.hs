@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase        #-}
 {-# LANGUAGE OverloadedStrings #-}
 {- |
    Module      : Text.Pandoc.Lua.Module.MediaBag
@@ -11,6 +10,8 @@ The Lua module @pandoc.mediabag@.
 module Text.Pandoc.Lua.Module.MediaBag
   ( documentedModule
   ) where
+
+import Data.String (fromString)
 
 import Prelude hiding (lookup)
 import Data.Maybe (fromMaybe)

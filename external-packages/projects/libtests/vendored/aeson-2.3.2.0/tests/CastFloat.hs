@@ -5,6 +5,8 @@ module CastFloat (
     castFloatTests,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Tasty (TestTree, testGroup)
 import Test.Tasty.HUnit (testCase, (@?=))
 import Test.Tasty.QuickCheck (testProperty, (===))

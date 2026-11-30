@@ -32,6 +32,8 @@ module Data.ByteString.Builder.Prim.Internal.UncheckedShifts (
   ) where
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 #if !defined(__HADDOCK__)
 import GHC.Base
 import GHC.Word (Word32(..),Word16(..),Word64(..))

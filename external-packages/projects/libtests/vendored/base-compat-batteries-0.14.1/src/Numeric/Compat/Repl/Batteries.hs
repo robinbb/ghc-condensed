@@ -5,4 +5,5 @@
 module Numeric.Compat.Repl.Batteries (
   module Numeric.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" Numeric.Compat

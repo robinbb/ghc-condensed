@@ -18,6 +18,16 @@ module Annex.Queue (
 	mergeFrom,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (FilePath)
+
 import Annex.Common
 import Annex hiding (new)
 import Annex.LockFile

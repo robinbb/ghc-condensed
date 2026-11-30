@@ -1,5 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
-{-# LANGUAGE RankNTypes #-}
+{-# LANGUAGE CPP #-}
 #if __GLASGOW_HASKELL__ >= 702
 {-# LANGUAGE Trustworthy #-}
 #endif
@@ -18,6 +17,7 @@ import Control.Exception
 #if !(MIN_VERSION_base(4,9,0))
 import GHC.IO (unsafeUnmask)
 import Prelude
+#else
 #endif
 
 #if !(MIN_VERSION_base(4,6,0))

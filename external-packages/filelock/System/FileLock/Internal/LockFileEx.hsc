@@ -2,6 +2,10 @@ module System.FileLock.Internal.LockFileEx
 #ifndef USE_LOCKFILEEX
   () where
 #else
+  import Data.Eq ((==))
+  import Control.Monad (fail, (>>=), (>>))
+  import Prelude (fromInteger, fromRational, negate)
+
   (Lock, lock, tryLock, unlock) where
 
 #include <windows.h>

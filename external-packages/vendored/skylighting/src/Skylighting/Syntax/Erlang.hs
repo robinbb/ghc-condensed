@@ -4,6 +4,8 @@
 -- Instead, modify xml/erlang.xml and 'make bootstrap'.
 module Skylighting.Syntax.Erlang (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

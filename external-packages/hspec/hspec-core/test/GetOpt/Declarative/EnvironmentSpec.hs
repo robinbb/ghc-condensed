@@ -2,6 +2,10 @@
 {-# OPTIONS_GHC -fno-warn-incomplete-uni-patterns #-}
 module GetOpt.Declarative.EnvironmentSpec (spec) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import           Prelude ()
 import           Helper
 

@@ -29,6 +29,18 @@ module DBus.Internal.Message
     , setMethodCallFlags
     ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (concat, foldr, null)
+import Data.Maybe (Maybe(Nothing), maybe)
+import Data.Bool (Bool)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show)
+
 import           Data.Bits ((.|.), (.&.))
 import           Data.Maybe (fromMaybe, listToMaybe)
 import           Data.Word (Word8, Word32)

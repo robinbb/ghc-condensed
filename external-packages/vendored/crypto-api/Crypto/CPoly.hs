@@ -5,6 +5,15 @@ module Crypto.CPoly
         cpoly2list,
         cpoly2revlist,
         ) where
+import Data.Eq ((==))
+import Prelude (fromInteger)
+import Data.List (map, (++))
+import Data.Bool (otherwise, (||))
+import Data.Function (($))
+import Data.Ord (Ord((<), (>)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Integral, error, fromIntegral)
 import Data.Bits
 #ifdef ALL_CPOLYS
 import Data.Array

@@ -61,6 +61,21 @@ module ShellCheck.Interface
     , newCheckDescription
     ) where
 
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False))
+import Data.Function (const, ($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (FilePath)
+import Prelude (Integer)
+
 import ShellCheck.AST
 
 import Control.DeepSeq

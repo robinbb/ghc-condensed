@@ -22,6 +22,19 @@ module Hakyll.Core.Provider
     , Internal.resourceBody
     ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (concat, filter)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool)
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import System.IO (FilePath, IO)
+
 --------------------------------------------------------------------------------
 import           Control.Monad                      (forM)
 import qualified Hakyll.Core.Provider.Internal      as Internal

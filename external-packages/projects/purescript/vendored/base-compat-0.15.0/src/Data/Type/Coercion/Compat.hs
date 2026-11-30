@@ -1,5 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
-{-# LANGUAGE RankNTypes #-}
+{-# LANGUAGE CPP #-}
 {-# LANGUAGE Trustworthy #-}
 module Data.Type.Coercion.Compat (
   module Base

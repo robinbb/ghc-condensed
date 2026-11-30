@@ -13,6 +13,11 @@ module Crypto.Random.Entropy.Backend
     , gatherBackend
     ) where
 
+import Data.Maybe (Maybe)
+import Data.Functor (Functor(fmap))
+import Data.Int (Int)
+import System.IO (IO)
+
 import Foreign.Ptr
 import Data.Proxy
 import Data.Word (Word8)

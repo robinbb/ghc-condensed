@@ -1,5 +1,21 @@
 module CiphersSpec where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
+import Data.Tuple (fst)
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(min))
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Integral(mod), Num((+), (-)), fromIntegral)
+
 import qualified Data.ByteArray as BA
 import Data.ByteString (ByteString)
 import qualified Data.ByteString as B

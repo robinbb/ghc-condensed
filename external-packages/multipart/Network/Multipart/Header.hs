@@ -43,6 +43,18 @@ module Network.Multipart.Header (
                               lexeme, ws1, p_token
                           ) where
 
+import Prelude (fromInteger)
+
+import Data.Maybe (maybe)
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool, otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare), Ordering)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show(show))
+
 import Control.Monad
 import Control.Monad.Fail as MFail
 import Data.Char

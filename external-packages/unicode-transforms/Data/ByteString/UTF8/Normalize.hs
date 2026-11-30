@@ -18,6 +18,8 @@ module Data.ByteString.UTF8.Normalize
     , normalize
     ) where
 
+import Data.Function ((.))
+
 import Data.ByteString (ByteString)
 import Data.Text.Encoding (decodeUtf8, encodeUtf8)
 import Data.Unicode.Types (NormalizationMode(..))

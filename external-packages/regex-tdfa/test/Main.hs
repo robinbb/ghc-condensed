@@ -8,6 +8,8 @@
 
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Control.Applicative  as App
 import           Control.Monad
 import qualified Control.Monad.Fail   as Fail

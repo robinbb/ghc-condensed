@@ -1,6 +1,9 @@
 module Main
   ( main -- :: IO ()
   ) where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 import           Test.Tasty (defaultMain, testGroup)
 
 import qualified Tests.IO        as IO

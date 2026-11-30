@@ -13,6 +13,8 @@ module Crypto.Store.Cipher.RC2
     , rc2WithEffectiveKeyLength
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Data.ByteArray (ByteArrayAccess)
 import qualified Data.ByteArray as B
 import           Data.Maybe (fromMaybe)

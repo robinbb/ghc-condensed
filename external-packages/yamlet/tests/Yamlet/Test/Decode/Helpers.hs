@@ -5,6 +5,11 @@ module Yamlet.Test.Decode.Helpers
   , errorWithNote
   ) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.List.NonEmpty qualified as NE
 import Data.Text qualified as T
 

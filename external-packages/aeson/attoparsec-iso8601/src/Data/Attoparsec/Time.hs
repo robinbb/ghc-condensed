@@ -1,5 +1,4 @@
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 -- |
 -- Module:      Data.Aeson.Parser.Time
 -- Copyright:   (c) 2015-2016 Bryan O'Sullivan
@@ -22,6 +21,8 @@ module Data.Attoparsec.Time
     , month
     , quarter
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Applicative ((<|>))
 import Data.Attoparsec.Text (Parser, char, digit, option, anyChar, peekChar, takeWhile1, satisfy)

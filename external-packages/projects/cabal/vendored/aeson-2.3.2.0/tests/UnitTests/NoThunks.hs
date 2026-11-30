@@ -4,6 +4,10 @@
 {-# OPTIONS_GHC -Wno-orphans #-}
 module UnitTests.NoThunks where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Test.Tasty            (TestTree, testGroup)
 
 #if __GLASGOW_HASKELL__ >=902 && __GLASGOW_HASKELL__ <907

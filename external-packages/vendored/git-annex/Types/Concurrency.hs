@@ -5,6 +5,16 @@
 
 module Types.Concurrency where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just))
+import Data.Functor ((<$>))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Data.String (String)
+
 import Utility.PartialPrelude
 
 -- Note that Concurrent 1 is not the same as NonConcurrent;

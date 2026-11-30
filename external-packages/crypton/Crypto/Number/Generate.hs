@@ -12,6 +12,22 @@ module Crypto.Number.Generate (
     generateBetween,
 ) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False), not, otherwise, (&&))
+import Data.Function (flip, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integer, Integral(div, divMod, mod), Num((+), (-)), error)
+
 import Control.Monad (when)
 import Crypto.Internal.ByteArray (ScrubbedBytes)
 import qualified Crypto.Internal.ByteArray as B

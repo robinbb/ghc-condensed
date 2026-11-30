@@ -1,7 +1,7 @@
 -- File created: 2008-11-13 21:13:55
 
-{-# LANGUAGE MultiParamTypeClasses, FunctionalDependencies
-           , FlexibleContexts, Rank2Types #-}
+{-# LANGUAGE FunctionalDependencies
+ #-}
 
 module Data.ListTrie.Base
    ( Trie(..)

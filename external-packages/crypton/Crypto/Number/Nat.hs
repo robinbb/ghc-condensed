@@ -1,4 +1,3 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE TypeOperators #-}
 
 -- |
@@ -37,6 +36,15 @@ module Crypto.Number.Nat (
     isAtMost,
     isAtLeast,
 ) where
+
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True), otherwise)
+import Data.Function (flip)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=)))
+import Prelude (Integral(mod))
 
 import Data.Type.Equality
 import GHC.TypeLits

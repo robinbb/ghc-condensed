@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP #-}
 #ifndef NO_ST_MONAD
-{-# LANGUAGE Rank2Types #-}
 #endif
 #ifndef NO_SAFE_HASKELL
 {-# LANGUAGE Safe #-}
@@ -11,6 +10,8 @@
 -- 'Gen') are re-exported by "Test.QuickCheck". You probably do not
 -- need to import it directly.
 module Test.QuickCheck.Gen where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 --------------------------------------------------------------------------
 -- imports

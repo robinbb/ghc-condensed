@@ -101,6 +101,25 @@ module Generics.Deriving.TH (
     , makeTo1Options
   ) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List (foldl, length, map, maximum, splitAt, zip, zipWith,
+                  zipWith3, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (either)
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)), MonadFail(fail), mapM, (=<<))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=)))
+import Data.Enum (Enum(fromEnum))
+import Data.Int (Int)
+import Text.Read (Read)
+import Text.Show (Show(show))
+import Prelude (Integral(div), Num((-)), error, seq)
+
 import           Control.Monad ((>=>), unless, when)
 
 import qualified Data.Map as Map (empty, fromList)

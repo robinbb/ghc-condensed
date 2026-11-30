@@ -1,4 +1,4 @@
-{-# LANGUAGE MultiParamTypeClasses, FlexibleInstances, DeriveFunctor, FlexibleContexts, TypeOperators, GeneralizedNewtypeDeriving, Trustworthy, ExistentialQuantification, EmptyDataDecls #-}
+{-# LANGUAGE DeriveFunctor, TypeOperators, GeneralizedNewtypeDeriving, Trustworthy, ExistentialQuantification, EmptyDataDecls #-}
 module System.Console.Wizard.Internal ( Wizard (..)
                                       , PromptString (..)
                                       , (:+:) (..)
@@ -16,6 +16,11 @@ module System.Console.Wizard.Internal ( Wizard (..)
                                       , ArbitraryIO (..)
                                       -- $backend
                                       ) where
+import Data.Maybe (Maybe)
+import Data.Char (Char)
+import Data.Function (id, (.))
+import Data.String (String)
+import System.IO (IO)
 import Control.Monad.Free
 import Control.Monad.Trans.Maybe
 import Control.Applicative
@@ -44,7 +49,7 @@ class (Functor sub, Functor sup) => sub :<: sup where
    inj :: sub a -> sup a
 
 instance Functor f => f :<: f where inj = id
-instance (Functor f, Functor g) => f :<: (f :+: g) where inj = Inl
+instance {-# OVERLAPPING #-} (Functor f, Functor g) => f :<: (f :+: g) where inj = Inl
 instance (Functor f, Functor g, Functor h, f :<: g) => f :<: (h :+: g) where inj = Inr . inj
 
 -- | Injection function for free monads, see \"Data Types a la Carte\" from Walter Swierstra, @http:\/\/www.cs.ru.nl\/~W.Swierstra\/Publications\/DataTypesALaCarte.pdf@

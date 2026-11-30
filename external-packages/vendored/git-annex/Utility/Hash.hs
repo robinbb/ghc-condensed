@@ -9,6 +9,16 @@
 
 module Utility.Hash (module X, props_hashes_stable) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map, (++))
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+
 import Utility.Hash.Types as X
 import Utility.Hash.Incremental as X
 #ifdef WITH_BOTAN

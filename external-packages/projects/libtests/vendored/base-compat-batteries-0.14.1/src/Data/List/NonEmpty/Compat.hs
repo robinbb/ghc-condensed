@@ -1,4 +1,4 @@
-{-# LANGUAGE NoImplicitPrelude, PackageImports #-}
+{-# LANGUAGE PackageImports #-}
 module Data.List.NonEmpty.Compat (
   -- * The type of non-empty streams
     NonEmpty(..)
@@ -78,5 +78,6 @@ module Data.List.NonEmpty.Compat (
   , nonEmpty
   , xor
 ) where
+
 
 import "base-compat" Data.List.NonEmpty.Compat

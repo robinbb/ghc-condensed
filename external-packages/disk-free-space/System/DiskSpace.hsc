@@ -13,6 +13,17 @@ module System.DiskSpace
     , getAvailSpace
     ) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import Text.Show (Show)
+import System.IO (FilePath, IO)
+import Prelude (Integer, Num((*)), fromIntegral)
+
 #ifndef CABAL_OS_WINDOWS
 
 import Foreign

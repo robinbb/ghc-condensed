@@ -7,6 +7,11 @@
 --
 module Data.PEM.Types where
 
+import Data.Eq (Eq)
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (seq)
+
 import Data.ByteString (ByteString)
 import Basement.NormalForm
 

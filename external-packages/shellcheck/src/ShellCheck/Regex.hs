@@ -17,10 +17,14 @@
     You should have received a copy of the GNU General Public License
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 -}
-{-# LANGUAGE FlexibleContexts #-}
 
 -- Basically Text.Regex based on regex-tdfa instead of the buggy regex-posix.
 module ShellCheck.Regex where
+
+import Data.Bool (Bool)
+import Data.Function (flip, ($))
+import Data.String (String)
+import Prelude (error)
 
 import Data.List
 import Data.Maybe

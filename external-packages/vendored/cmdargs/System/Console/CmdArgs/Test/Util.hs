@@ -2,6 +2,8 @@
 
 module System.Console.CmdArgs.Test.Util where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import System.Console.CmdArgs.Explicit
 import Data.Maybe
 import Data.Typeable

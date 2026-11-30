@@ -20,6 +20,17 @@ module Data.ByteString.Base64.Internal.W64.Loop
 ) where
 
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
+import Data.Either (Either)
+import Data.Bool (otherwise)
+import Data.Functor ((<$>))
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (fromIntegral)
+
 import Data.Bits
 import Data.ByteString.Internal
 import Data.ByteString.Base64.Internal.Utils

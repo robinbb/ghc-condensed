@@ -41,6 +41,21 @@ module Brick.Widgets.Table
   )
 where
 
+import Prelude (fromInteger)
+
+import Data.List (all, length, map, maximum, sum, zip, zip3, (!!))
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (flip, id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>=)), mapM)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, (<=), (>=)))
+import Data.Int (Int)
+import Data.Monoid (Monoid(mempty))
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Num((+), (-)))
+
 import Control.Monad (forM)
 import qualified Control.Exception as E
 import Data.List (transpose, intersperse, nub)

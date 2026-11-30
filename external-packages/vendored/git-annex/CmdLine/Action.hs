@@ -9,6 +9,20 @@
 
 module CmdLine.Action where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (const, id, ($), (.))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord(max, min, (>), (>=)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Integer, Num((-)), ($!))
+
 import Annex.Common
 import qualified Annex
 import Annex.Concurrent

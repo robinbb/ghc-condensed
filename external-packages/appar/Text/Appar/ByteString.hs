@@ -21,6 +21,8 @@ module Text.Appar.ByteString (
   , module Text.Appar.Parser
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.ByteString.Char8 (ByteString)
 import Text.Appar.Parser
 

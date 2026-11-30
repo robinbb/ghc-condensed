@@ -1,11 +1,7 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE StandaloneDeriving #-}
-{-# LANGUAGE Rank2Types #-}
 {-# LANGUAGE Safe #-}
 
 -----------------------------------------------------------------------------
@@ -49,6 +45,20 @@ module Control.Monad.Trans.Free
   -- * Free Monads With Class
   , MonadFree(..)
   ) where
+
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False), otherwise)
+import Data.Function (const, ($), (.))
+import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail))
+import Data.Foldable (Foldable(foldMap))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, (<=)), Ordering(GT, LT))
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Read (Read(readList, readsPrec))
+import Text.Show (Show(showList, showsPrec))
+import Prelude (Integer, Num((-)))
 
 import Control.Applicative
 import Control.Monad (liftM, MonadPlus(..), ap, join)

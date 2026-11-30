@@ -2,6 +2,7 @@ module Language.PureScript.Linter.Wildcards
   ( ignoreWildcardsUnderCompleteTypeSignatures
   ) where
 
+
 import Protolude hiding (Type)
 
 import Language.PureScript.AST (Binder(..), Declaration, Expr(..), everywhereWithContextOnValues)

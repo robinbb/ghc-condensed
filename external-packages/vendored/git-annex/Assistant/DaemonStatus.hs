@@ -9,6 +9,19 @@
 
 module Assistant.DaemonStatus where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Right))
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Function (const, flip, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (Num((*), (+)), fromIntegral, realToFrac)
+
 import Assistant.Common
 import Assistant.Alert.Utility
 import Utility.Tmp

@@ -46,6 +46,15 @@ module SDL.Raw.Thread (
   atomicUnlock
 ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger, negate)
+
+import Data.Bool (Bool)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import System.IO (IO)
+
 import Control.Monad.IO.Class
 import Data.Word
 import Foreign.C.String

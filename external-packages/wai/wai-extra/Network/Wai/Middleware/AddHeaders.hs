@@ -5,6 +5,9 @@ module Network.Wai.Middleware.AddHeaders (
     addHeaders,
 ) where
 
+import Data.List (map, (++))
+import Data.Function (($))
+
 import Control.Arrow (first)
 import Data.ByteString (ByteString)
 import qualified Data.CaseInsensitive as CI

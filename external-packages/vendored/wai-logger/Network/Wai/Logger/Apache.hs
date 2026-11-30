@@ -8,6 +8,24 @@ module Network.Wai.Logger.Apache (
     serverpushLogStr,
 ) where
 
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe, maybe)
+import Data.Bool (not, otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Foldable (Foldable(foldMap))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=), (>=)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integer, Integral(div, mod), Num((+)))
+
 #ifndef MIN_VERSION_base
 #define MIN_VERSION_base(x,y,z) 1
 #endif

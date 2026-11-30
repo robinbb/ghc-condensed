@@ -86,6 +86,16 @@ module Crypto.Skein
     , Skein_1024_512_Ctx
     ) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import System.IO (IO)
+import Prelude (fromIntegral)
+
 -- from base
 import Control.Monad (unless)
 import Foreign

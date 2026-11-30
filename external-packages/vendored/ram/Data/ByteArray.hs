@@ -12,7 +12,6 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 module Data.ByteArray
     (
     -- * ByteArray Classes
@@ -25,6 +24,7 @@ module Data.ByteArray
     -- * ByteArray methods
     , module Data.ByteArray.Methods
     ) where
+
 
 import           Data.ByteArray.Types
 import           Data.ByteArray.Methods

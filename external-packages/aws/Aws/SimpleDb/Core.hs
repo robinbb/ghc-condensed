@@ -1,5 +1,7 @@
 module Aws.SimpleDb.Core where
 
+import Data.String (fromString)
+
 import           Aws.Core
 import qualified Blaze.ByteString.Builder       as Blaze
 import qualified Blaze.ByteString.Builder.Char8 as Blaze8

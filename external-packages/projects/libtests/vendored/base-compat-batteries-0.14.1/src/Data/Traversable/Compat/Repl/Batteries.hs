@@ -5,4 +5,5 @@
 module Data.Traversable.Compat.Repl.Batteries (
   module Data.Traversable.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" Data.Traversable.Compat

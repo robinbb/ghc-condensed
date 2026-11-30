@@ -5,6 +5,9 @@ module QC.Simple (
       tests
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Control.Applicative ((<|>))
 import Data.ByteString (ByteString)
 import Data.List (foldl')

@@ -1,7 +1,12 @@
-{-# LANGUAGE DataKinds #-}
-{-# LANGUAGE LambdaCase #-}
 
 module Database.Persist.TH.NestedSymbolsInTypeSpecImports where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Functor ((<$>))
 
 import Data.Proxy
 import TemplateTestImports

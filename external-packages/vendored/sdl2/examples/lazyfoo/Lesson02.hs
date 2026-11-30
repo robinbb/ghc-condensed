@@ -1,6 +1,9 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Lazyfoo.Lesson02 (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Control.Concurrent (threadDelay)
 import Control.Monad (void)
 import Foreign.C.Types

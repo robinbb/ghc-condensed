@@ -13,6 +13,13 @@ module Annex.ReplaceFile (
 	replaceFile',
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(True))
+import Data.Function (const, ($))
+
 import Annex.Common
 import Annex.Tmp
 import Annex.Perms

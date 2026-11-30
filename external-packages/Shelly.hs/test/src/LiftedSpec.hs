@@ -2,6 +2,13 @@
 
 module LiftedSpec ( liftedSpec ) where
 
+import Control.Monad ((>>=), (>>))
+import Data.String (fromString)
+
+import Data.Maybe (Maybe(Just))
+import Data.Function (($))
+import Control.Monad ((=<<))
+
 import Test.HUnit hiding (path)
 import Test.Hspec
 import Shelly.Lifted

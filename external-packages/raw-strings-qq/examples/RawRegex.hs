@@ -3,6 +3,8 @@
 module Main
        where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Text.Regex.Posix
 import Text.RawString.QQ
 

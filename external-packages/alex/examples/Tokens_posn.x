@@ -1,5 +1,7 @@
 {
 module Tokens_posn (Token(..), AlexPosn(..), alexScanTokens, token_posn) where
+import GHC.IsList (fromList, fromListN, toList)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 }
 
 %wrapper "posn"

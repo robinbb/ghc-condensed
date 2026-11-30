@@ -12,6 +12,17 @@ module Hledger.Cli.Commands.Balancesheet (
  ,balancesheet
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False, True))
+import Data.Function (id)
+import Data.Functor (Functor(fmap))
+import System.IO (IO)
+
 import System.Console.CmdArgs.Explicit
 
 import Hledger

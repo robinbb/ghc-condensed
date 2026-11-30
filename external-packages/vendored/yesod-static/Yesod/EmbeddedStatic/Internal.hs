@@ -16,6 +16,23 @@ module Yesod.EmbeddedStatic.Internal (
     , widgetSettings
 ) where
 
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (drop, lookup)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Function (const, id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (fromIntegral)
+
 import Data.IORef
 import Language.Haskell.TH
 import Network.HTTP.Types (Status(..), status404, status200, status304)

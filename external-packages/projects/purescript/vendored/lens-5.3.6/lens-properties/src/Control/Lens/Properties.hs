@@ -1,6 +1,4 @@
-{-# LANGUAGE Rank2Types #-}
 {-# LANGUAGE LiberalTypeSynonyms #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 -- | A collection of properties that can be tested with QuickCheck, to guarantee
 -- that you are working with valid 'Lens'es, 'Setter's, 'Traversal's, 'Iso's and
 -- 'Prism's.
@@ -11,6 +9,8 @@ module Control.Lens.Properties
     , isIso
     , isPrism
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Lens
 import Data.Functor.Compose

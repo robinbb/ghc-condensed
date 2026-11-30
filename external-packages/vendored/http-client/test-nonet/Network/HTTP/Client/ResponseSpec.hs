@@ -2,6 +2,14 @@
 {-# LANGUAGE RecordWildCards #-}
 module Network.HTTP.Client.ResponseSpec where
 
+import Control.Monad ((>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Nothing))
+import Data.Function (($))
+import System.IO (IO)
+
 import Test.Hspec
 import Network.HTTP.Client
 import Network.HTTP.Client.Internal

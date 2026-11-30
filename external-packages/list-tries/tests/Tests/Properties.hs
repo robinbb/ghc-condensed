@@ -1,8 +1,10 @@
 -- File created: 2009-01-06 12:59:53
 
-{-# LANGUAGE TemplateHaskell, NoMonomorphismRestriction #-}
+{-# LANGUAGE TemplateHaskell #-}
 
 module Tests.Properties (tests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Arrow    ((&&&), first)
 import Data.Binary      (encode,decode)

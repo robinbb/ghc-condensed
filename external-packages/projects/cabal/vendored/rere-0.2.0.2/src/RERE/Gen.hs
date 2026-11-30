@@ -7,6 +7,22 @@
 -- | Using 'RE' to generate example 'String's.
 module RERE.Gen (generate) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (foldr)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(liftA2))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (ShowS, showChar)
+import Prelude (Num((+), (-)))
+
 import Control.Applicative (liftA2)
 import Data.Char           (ord)
 import Data.Void           (Void, vacuous)

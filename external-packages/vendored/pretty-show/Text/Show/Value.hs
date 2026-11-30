@@ -14,6 +14,17 @@
 {-# LANGUAGE Safe #-}
 module Text.Show.Value ( Name, Value(..), hideCon ) where
 
+import Control.Monad ((>>=))
+
+import Data.List (all, any, map, null, unzip, zip)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool, otherwise, (&&))
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq)
+import Data.String (String)
+import Text.Show (Show)
+
 import Data.Maybe(fromMaybe,isNothing)
 
 -- | A name.

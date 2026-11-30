@@ -62,6 +62,15 @@ module Network.Wai.Logger (
     DateCacheUpdater,
 ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import System.IO (IO)
+import Prelude (Integer)
+
 #if __GLASGOW_HASKELL__ < 709
 import Control.Applicative ((<$>))
 #endif

@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE QuasiQuotes #-}
 {-# LANGUAGE TypeFamilies #-}
@@ -11,6 +10,23 @@ module Yesod.Form.MassInput
     , massDivs
     , massTable
     ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail)
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (length, map, replicate)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not)
+import Data.Function (const, ($), (.))
+import Control.Monad (Monad(return, (>>), (>>=)), mapM)
+import Data.Traversable (Traversable(sequenceA))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Prelude (Num((+), (-)), error, type (~))
 
 import Yesod.Form.Types
 import Yesod.Form.Functions

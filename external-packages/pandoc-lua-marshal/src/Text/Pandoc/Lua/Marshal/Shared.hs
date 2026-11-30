@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts     #-}
 {-# LANGUAGE OverloadedStrings    #-}
 {- |
 Copyright   : © 2021-2026 Albert Krewinkel
@@ -11,6 +10,8 @@ module Text.Pandoc.Lua.Marshal.Shared
   ( -- * Walking
     walkBlocksAndInlines
   ) where
+
+import Data.String (fromString)
 
 import Prelude hiding (lookup)
 import Control.Monad ((>=>))

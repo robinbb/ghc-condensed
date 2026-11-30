@@ -1,5 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE Rank2Types #-}
 -- |
 -- This is a small example of how to construct a projection for a third-party library like
 -- @aeson@.
@@ -8,6 +6,8 @@
 --
 -- > doctest Aeson.hs
 module Aeson where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Lens
 import Data.Aeson

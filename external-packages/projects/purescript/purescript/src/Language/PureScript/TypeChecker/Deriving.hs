@@ -4,6 +4,10 @@
 {-# LANGUAGE TypeAbstractions #-}
 module Language.PureScript.TypeChecker.Deriving (deriveInstance) where
 
+
+import Control.Monad (fail)
+import Data.String (fromString)
+
 import Protolude hiding (Type)
 
 import Control.Lens (both, over)

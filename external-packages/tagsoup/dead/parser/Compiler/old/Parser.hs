@@ -1,6 +1,8 @@
 
 module Compiler.Parser(parse) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Compiler.Type
 import Data.List
 import Data.Char

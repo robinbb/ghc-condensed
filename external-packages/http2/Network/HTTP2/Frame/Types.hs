@@ -3,6 +3,8 @@
 
 module Network.HTTP2.Frame.Types where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Ix
 import Network.Control (WindowSize)
 import Text.Read

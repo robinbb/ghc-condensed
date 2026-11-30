@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE Safe #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 module Protolude.Functor (
   Functor(fmap),
@@ -12,6 +11,8 @@ module Protolude.Functor (
   void,
   foreach,
 ) where
+
+import Data.Functor (Functor(fmap, (<$)), (<$>))
 
 import Data.Function ((.), flip)
 #if MIN_VERSION_base(4,11,0)

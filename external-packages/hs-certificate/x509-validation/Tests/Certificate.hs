@@ -26,6 +26,8 @@ module Certificate
     , mkLeaf
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Applicative
 
 import Crypto.Hash.Algorithms

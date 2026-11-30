@@ -45,6 +45,11 @@ module Crypto.HPKE (
     nTag,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Int (Int)
+
 import Crypto.HPKE.Context
 import Crypto.HPKE.ID
 import Crypto.HPKE.Setup

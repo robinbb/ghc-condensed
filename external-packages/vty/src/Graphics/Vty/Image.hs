@@ -1,6 +1,5 @@
 -- Copyright 2009-2010 Corey O'Connor
 {-# LANGUAGE NamedFieldPuns #-}
-{-# LANGUAGE DisambiguateRecordFields #-}
 -- | A Vty program makes 'Picture's from 'Image's. This module provides
 -- the core constructors for creating, combining, and modifying
 -- 'Image's.
@@ -58,6 +57,21 @@ module Graphics.Vty.Image
   , regionHeight
   )
 where
+
+import Prelude (fromInteger)
+
+import Data.List (foldr, length, replicate)
+import Data.Tuple (fst, snd)
+import Data.Bool (otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, max, min, (<), (<=), (>), (>=)),
+                 Ordering(EQ, GT, LT))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Integral, Num(abs, (*), (+), (-)), error, fromIntegral,
+                ($!))
 
 import Graphics.Vty.Attributes
 import Graphics.Vty.Image.Internal

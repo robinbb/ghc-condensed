@@ -15,6 +15,8 @@ module Network.Run.TCP.Timeout (
     openTCPServerSocketWithOpts,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Control.Exception as E
 import Control.Monad (when)
 import qualified Data.List.NonEmpty as NE

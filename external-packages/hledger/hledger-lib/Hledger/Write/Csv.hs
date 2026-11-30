@@ -20,6 +20,8 @@ module Hledger.Write.Csv (
 where
 
 --- ** imports
+import Data.String (fromString)
+
 import Prelude hiding (Applicative(..))
 import Data.List (intersperse)
 import Data.Text (Text)

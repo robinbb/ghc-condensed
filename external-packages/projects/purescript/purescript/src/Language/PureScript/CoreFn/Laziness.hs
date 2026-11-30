@@ -2,6 +2,9 @@ module Language.PureScript.CoreFn.Laziness
   ( applyLazinessTransform
   ) where
 
+
+import Data.String (fromString)
+
 import Protolude hiding (force)
 import Protolude.Unsafe (unsafeHead)
 

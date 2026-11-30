@@ -3,6 +3,25 @@
 
 module WaiExtraSpec (spec, toRequest) where
 
+import Control.Monad ((>>), (>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (length, lookup, map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (uncurry)
+import Data.Bool (Bool(False, True))
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return), mapM_, (=<<))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Text.Show (Show(show))
+import System.IO (FilePath)
+
 import Codec.Compression.GZip (decompress)
 import Control.Applicative ((<|>))
 import Control.Monad.IO.Class (liftIO)

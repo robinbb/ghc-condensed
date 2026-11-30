@@ -3,6 +3,7 @@
 
 -- Testing example from the documentation
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Applicative (liftA2)
 import Test.Inspection
 import ApNormalize

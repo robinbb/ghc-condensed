@@ -1,8 +1,9 @@
 {-# LANGUAGE BangPatterns        #-}
 {-# LANGUAGE DeriveFunctor       #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 -- | Chi-Squared test for uniformity.
 module Uniformity (testUniformity) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.List                    (intercalate)
 import Data.List                    (foldl')

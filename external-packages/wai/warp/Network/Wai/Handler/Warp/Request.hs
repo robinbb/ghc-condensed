@@ -14,6 +14,8 @@ module Network.Wai.Handler.Warp.Request (
     NoKeepAliveRequest (..),
 ) where
 
+import Data.String (fromString)
+
 import qualified Control.Concurrent as Conc (yield)
 import qualified Data.ByteString as S
 import qualified Data.ByteString.Unsafe as SU

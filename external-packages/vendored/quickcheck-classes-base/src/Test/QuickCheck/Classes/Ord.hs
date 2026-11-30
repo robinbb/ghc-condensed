@@ -1,10 +1,15 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 
 {-# OPTIONS_GHC -Wall #-}
 
 module Test.QuickCheck.Classes.Ord
   ( ordLaws
   ) where
+
+import Data.Bool (Bool(True), (&&), (||))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, (<), (<=), (>)), Ordering(EQ, GT, LT))
+import Text.Show (Show)
 
 import Data.Proxy (Proxy)
 import Test.QuickCheck hiding ((.&.))

@@ -13,6 +13,21 @@ module Text.Pandoc.Readers.LaTeX.Math
   , proof
   )
 where
+import Control.Monad (fail, (>>=))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (lookup, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(False, True))
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor((<$)), (<$>))
+import Control.Monad (Monad(return, (>>)))
+import Control.Applicative (Applicative((<*)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Data.Monoid (Monoid(mempty))
+import Prelude (Num((+), (-)))
 import Data.Maybe (fromMaybe, mapMaybe, listToMaybe)
 import qualified Data.List as L
 import Text.Pandoc.Walk (walk)

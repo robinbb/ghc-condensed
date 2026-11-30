@@ -1,6 +1,4 @@
 {-# LANGUAGE ConstraintKinds #-}
-{-# LANGUAGE DuplicateRecordFields #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE RecordWildCards #-}
 {-# LANGUAGE TypeOperators #-}
 
@@ -28,6 +26,12 @@ module Database.Persist.Sql.Types.Internal
     , IsSqlBackend
     , SqlBackendHooks (..)
     ) where
+
+import Control.Monad ((>>=))
+
+import Data.Function (($), (.))
+import Control.Monad (Monad)
+import Prelude (type (~))
 
 import Control.Monad.Trans.Class (lift)
 import Control.Monad.Trans.Reader (ReaderT, ask, runReaderT)

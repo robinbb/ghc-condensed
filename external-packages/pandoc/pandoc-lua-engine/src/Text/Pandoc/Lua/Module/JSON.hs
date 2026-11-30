@@ -17,6 +17,8 @@ module Text.Pandoc.Lua.Module.JSON (
   )
 where
 
+import Data.String (fromString)
+
 import Prelude hiding (null)
 import Data.Maybe (fromMaybe)
 import Data.Monoid (Alt (..))

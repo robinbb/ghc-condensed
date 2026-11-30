@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 -- | Helpers shared by the specs.
 --
@@ -13,6 +12,10 @@
 --   'forever' loops, so a regression must fail the suite instead of
 --   hanging it.
 module Helper where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Concurrent
 import qualified Control.Exception as E

@@ -8,6 +8,19 @@ module Hakyll.Core.Configuration
     ) where
 
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (elem)
+import Data.Bool (Bool(False, True), otherwise, (||))
+import Data.Function (const, flip, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (FilePath, IO)
+
 --------------------------------------------------------------------------------
 import           Data.Default     (Default (..))
 import           Data.List        (isPrefixOf, isSuffixOf)

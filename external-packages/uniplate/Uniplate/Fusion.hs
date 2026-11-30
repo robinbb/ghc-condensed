@@ -1,6 +1,8 @@
 
 module Uniplate.Fusion(fusion) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Exception
 import Data.Char
 import Data.Generics.Uniplate.Data

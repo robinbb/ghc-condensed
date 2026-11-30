@@ -3,6 +3,7 @@
 -- (c) 2004 University of Durham, Julia Fischer
 -- Portions of the grammar are derived from work by Leung/Mellish/Robertson
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Char
 }
 

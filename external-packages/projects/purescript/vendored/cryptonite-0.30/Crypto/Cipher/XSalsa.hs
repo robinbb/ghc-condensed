@@ -18,6 +18,18 @@ module Crypto.Cipher.XSalsa
     , State
     ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (notElem)
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (error)
+
 import           Crypto.Internal.ByteArray (ByteArrayAccess)
 import qualified Crypto.Internal.ByteArray as B
 import           Crypto.Internal.Compat

@@ -17,6 +17,16 @@
 > , rightRefVal
 > ) where
 
+> import Data.List (dropWhile, elem, null, reverse, span)
+> import Data.Either (Either(Left, Right))
+> import Data.Bool (not, otherwise, (&&), (||))
+> import Data.Eq (Eq((/=), (==)))
+> import Data.Ord (Ord)
+> import Data.Int (Int)
+> import Data.String (String)
+> import Text.Read (read)
+> import Text.Show (Show)
+> import Prelude (error)
 > import Data.Char
 > import Happy.Frontend.ParseMonad.Class
 

@@ -2,6 +2,16 @@
 
 #include "cabal_macros.h"
 
+import Control.Monad ((>>))
+import Data.List (concat, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad((>>=)))
+import Control.Applicative (Applicative((<*>)))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import System.IO (FilePath, IO)
 import qualified Data.ByteString.Lazy.Char8 as LBS
 import           Options.Applicative (Parser, ParserInfo, ParserPrefs)
 import qualified Options.Applicative as Opt

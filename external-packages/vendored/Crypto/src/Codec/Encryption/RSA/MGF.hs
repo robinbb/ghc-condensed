@@ -16,6 +16,8 @@ module Codec.Encryption.RSA.MGF (
    -- * Function Types
    mgf) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Codec.Utils (Octet, i2osp)
 
 -- | Take a hash function, a seed and the intended length of the

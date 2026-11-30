@@ -1,6 +1,7 @@
-{-# LANGUAGE FlexibleInstances #-}
 
 module Codec.Encryption.DESAux (des_enc, des_dec) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Word
 import Data.Bits

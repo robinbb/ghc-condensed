@@ -1,9 +1,4 @@
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE Safe #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UndecidableInstances #-}
 
@@ -111,6 +106,26 @@ module Text.Megaparsec
     setParserState,
   )
 where
+
+import Control.Monad ((>>), (>>=))
+
+import Data.List (elem, notElem, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True))
+import Data.Function (const, flip, ($), (.))
+import Data.Functor (Functor((<$)), (<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative((<*)))
+import Data.Foldable (Foldable)
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO, print, putStr)
+import Prelude (Num((-)))
 
 import Control.Monad.Combinators
 import Control.Monad.Identity

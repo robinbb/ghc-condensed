@@ -2,6 +2,11 @@
 
 module Servant.Client.Core.ServerSentEventsSpec (spec) where
 
+import Data.String (fromString)
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Control.Monad.Trans.Except           (runExceptT)
 import qualified Data.ByteString.Lazy                 as ByteString
 import           Data.Foldable                        (for_)

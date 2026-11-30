@@ -31,6 +31,8 @@ module Data.Generics.Sum.Typed
     AsType (..)
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import "this" Data.Generics.Internal.Optics
 
 import qualified "generic-lens-core" Data.Generics.Sum.Internal.Typed as Core

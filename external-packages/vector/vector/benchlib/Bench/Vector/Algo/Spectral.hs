@@ -1,5 +1,10 @@
 module Bench.Vector.Algo.Spectral ( spectral ) where
 
+import Prelude (fromInteger)
+
+import Prelude (Double, Fractional((/)), Num((*), (+), (-)), fromIntegral,
+                seq)
+
 import Data.Vector.Unboxed as V
 
 import Data.Bits

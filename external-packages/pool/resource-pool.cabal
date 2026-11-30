@@ -49,9 +49,6 @@ library
   default-extensions: DeriveGeneric
                     , DerivingStrategies
                     , ImportQualifiedPost
-                    , LambdaCase
-                    , RankNTypes
-                    , ScopedTypeVariables
                     , TypeApplications
 
 test-suite test
@@ -80,6 +77,4 @@ test-suite test
 
   default-extensions: DerivingStrategies
                     , ImportQualifiedPost
-                    , LambdaCase
-                    , ScopedTypeVariables
                     , TypeApplications

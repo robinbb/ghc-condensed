@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE Rank2Types #-}
-{-# LANGUAGE FlexibleContexts #-}
 
 #ifdef TRUSTWORTHY
 {-# LANGUAGE Trustworthy #-} -- vector, hashable
@@ -74,8 +72,6 @@ module Control.Lens.Indexed
   , itraverseBy
   , itraverseByOf
   ) where
-
-import Prelude ()
 
 import Data.Functor.WithIndex
 import Data.Foldable.WithIndex

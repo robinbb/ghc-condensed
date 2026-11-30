@@ -5,6 +5,8 @@ module Spec.Applicative
 
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Clothes(F(..), G, H, I, FG(..), HI(..), NatTransf(..))
 
 import Data.Functor.Barbie(FunctorB(..), ApplicativeB(..))

@@ -5,6 +5,8 @@ module Network.HTTP.Semantics.Client.Internal (
     defaultAux,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Network.HTTP.Semantics.Types (InpObj (..), OutObj (..))
 
 -- | Request from client.

@@ -1,5 +1,16 @@
 module Text.Regex.TDFA.NewDFA.MakeTest(test_singleline,test_multiline) where
 
+import Prelude (fromInteger)
+
+import Data.List (map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), not, (&&))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Enum (Enum(fromEnum))
+import Prelude (undefined)
+
 import qualified Data.IntSet as ISet(IntSet,member,fromAscList)
 import Text.Regex.TDFA.Common(WhichTest(..),Index)
 import Text.Regex.TDFA.NewDFA.Uncons(Uncons(uncons))

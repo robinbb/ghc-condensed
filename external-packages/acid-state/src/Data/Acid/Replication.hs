@@ -1,6 +1,11 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Data.Acid.Replication where
 
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Acid.Local
 import Data.Acid.Core
 import Data.Acid.Log

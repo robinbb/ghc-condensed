@@ -84,6 +84,8 @@ module Graphics.Rendering.Chart.Drawing
   , point_shape
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Default.Class
 -- lens < 4 includes Control.Lens.Zipper.moveTo which clashes
 -- with Graphics.Rendering.Chart.Geometry.moveTo (so you get

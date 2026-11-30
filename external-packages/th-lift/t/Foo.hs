@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE EmptyDataDecls #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TemplateHaskell #-}
@@ -13,6 +11,14 @@
 #endif
 module Foo where
 
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Function ((.))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Text.Show (Show)
+
 import GHC.Exts (Char#, Double#, Float#, Int#, Word#)
 
 import Language.Haskell.TH.Lift
@@ -20,7 +26,7 @@ import Language.Haskell.TH.Lift
 import Language.Haskell.TH.Lift.Internal (unsafeSpliceCoerce)
 #endif
 
-data (Eq a) => Foo a b = Foo a Char | Bar a
+data Foo a b = Foo a Char | Bar a
     deriving Show
 
 newtype Rec a = Rec { field :: a }

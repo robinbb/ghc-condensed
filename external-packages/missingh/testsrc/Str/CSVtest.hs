@@ -8,6 +8,9 @@ For license and copyright information, see the file LICENSE
 -}
 
 module Str.CSVtest(tests) where
+import Data.Either (Either(Left, Right))
+import Data.Function (($))
+import Text.Show (Show(show))
 import Test.HUnit
 import Data.CSV
 import Text.ParserCombinators.Parsec

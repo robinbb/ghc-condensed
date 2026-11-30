@@ -1,5 +1,13 @@
 module Main where
 
+import Data.Eq ((==))
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Control.Monad (Monad(return))
+import System.IO (IO, putStrLn)
+import Prelude (Num((+)))
+
 import Happstack.Server.Tests (allTests)
 import Test.HUnit (errors, failures, putTextToShowS,runTestText, runTestTT)
 import System.Exit (exitFailure)

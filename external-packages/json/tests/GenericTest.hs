@@ -1,5 +1,6 @@
-{-# LANGUAGE DeriveDataTypeable, ExtendedDefaultRules, EmptyDataDecls #-}
+{-# LANGUAGE ExtendedDefaultRules, EmptyDataDecls #-}
 module Main where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Text.JSON.Generic
 import Data.Word
 import Data.Int

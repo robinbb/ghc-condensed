@@ -5,7 +5,7 @@
  - License: BSD-2-clause
  -}
 
-{-# LANGUAGE OverloadedStrings, ScopedTypeVariables #-}
+{-# LANGUAGE OverloadedStrings #-}
 
 module Utility.DBus (
 	ServiceName,
@@ -14,6 +14,17 @@ module Utility.DBus (
 	runClient,
 	persistentClient,
 ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either, either)
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>)), (=<<))
+import Data.String (String)
+import System.IO (IO)
 
 import Utility.PartialPrelude
 import Utility.Exception

@@ -38,6 +38,19 @@ module System.Random.Array
   , shuffleListST
   ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (length)
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Control.Monad (Monad((>>)))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>), (>=)))
+import System.IO (IO)
+import Prelude (Integral(rem), Num((*), (+), (-)), error, fromIntegral)
+
 import Control.Monad.Trans (lift, MonadTrans)
 import Control.Monad (when)
 import Control.Monad.ST

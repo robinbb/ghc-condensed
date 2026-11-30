@@ -22,6 +22,8 @@ module Control.Monad.IO.Peel (
   liftIOOp_,
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad
 import Control.Monad.IO.Class
 import Control.Monad.Trans.Peel

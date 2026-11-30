@@ -9,6 +9,17 @@
 
 module Types.Direction where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Text.Read (Read)
+import Text.Show (Show)
+
 import Data.ByteString.Short
 
 data Direction = Upload | Download

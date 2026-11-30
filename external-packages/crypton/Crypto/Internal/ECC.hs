@@ -20,6 +20,23 @@ module Crypto.Internal.ECC (
     binaryCurveC,
 ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (lookup, scanl, sum)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool, otherwise, (||))
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, (<), (<=)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Integer, Integral(div), Num((*), (+), (-)), even,
+                fromIntegral)
+
 import Crypto.Internal.Compat (unsafeDoIO)
 import Crypto.Number.Basic (numBits, numBytes)
 import Crypto.Number.F2m (addF2m, divF2m, mulF2m, squareF2m)

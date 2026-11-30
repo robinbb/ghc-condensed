@@ -12,6 +12,12 @@ module HsLua.ObjectOrientation.Operation
   , metamethodName
   ) where
 
+import Data.String (fromString)
+
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Text.Show (Show)
+
 import HsLua.Core (Name)
 
 -- | Lua metadata operation types.

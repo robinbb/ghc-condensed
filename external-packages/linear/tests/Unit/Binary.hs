@@ -1,5 +1,15 @@
 module Unit.Binary (tests) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.Tuple (fst, snd)
+import Data.Char (Char)
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative((<*>)))
+import Prelude (Float, Num((*), (+)))
+
 import Data.Binary.Put
 import Data.Binary.Get
 import Linear

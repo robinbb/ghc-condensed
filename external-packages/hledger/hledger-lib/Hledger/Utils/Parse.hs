@@ -1,8 +1,5 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
@@ -88,6 +85,27 @@ module Hledger.Utils.Parse (
 
 )
 where
+
+import Control.Monad (fail, (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False, True), not, (&&))
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap, (<$)))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative(pure))
+import Data.Foldable (Foldable(foldMap))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (Num((+), (-)), errorWithoutStackTrace, type (~))
 
 import Control.Monad (when)
 import Data.Text qualified as T

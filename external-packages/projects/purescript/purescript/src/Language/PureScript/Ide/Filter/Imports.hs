@@ -1,6 +1,7 @@
 module Language.PureScript.Ide.Filter.Imports where
 
 
+
 import Protolude                     hiding (isPrefixOf)
 
 import Language.PureScript.Ide.Types (IdeDataConstructor(..), IdeDeclaration(..), IdeDeclarationAnn(..), IdeType(..), IdeTypeClass(..), IdeTypeOperator(..), IdeTypeSynonym(..), IdeValue(..), IdeValueOperator(..))

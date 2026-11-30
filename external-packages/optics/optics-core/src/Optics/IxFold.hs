@@ -67,6 +67,10 @@ module Optics.IxFold
   , FoldableWithIndex(..)
   ) where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Applicative.Backwards
 import Data.Monoid
 

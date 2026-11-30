@@ -5,6 +5,8 @@ module Data.Text.Extended (
   , constTimeCompare
 ) where
 
+import Data.String (fromString)
+
 import           Data.Bits
 import           Data.Char
 import           Data.Function       (on)

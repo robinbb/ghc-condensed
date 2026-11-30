@@ -1,7 +1,4 @@
 {-# LANGUAGE DefaultSignatures #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE KindSignatures #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE Safe #-}
 {-# LANGUAGE TypeOperators #-}
 
@@ -16,6 +13,16 @@ module Generics.Deriving.Semigroup.Internal (
   , GSemigroup'(..)
 
   ) where
+
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left))
+import Data.Bool (otherwise)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=)), Ordering)
+import Data.Enum (Enum(pred))
+import Prelude (Integral(quot), Num, error, even)
 
 import Control.Applicative
 import Data.Functor.Identity (Identity)

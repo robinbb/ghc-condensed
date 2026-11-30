@@ -1,11 +1,7 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveFunctor #-}
 {-# LANGUAGE EmptyDataDecls #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE FunctionalDependencies #-}
-{-# LANGUAGE KindSignatures #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UndecidableInstances #-}
 
@@ -34,6 +30,14 @@ module Data.Aeson.Types.Generic
     , ProductSize(..)
     , (:*)(..)
     ) where
+
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Nothing))
+import Data.Function (($))
+import Data.Functor (Functor)
+import Data.Int (Int)
+import Prelude (Num((+)))
 
 import Data.Kind (Type)
 

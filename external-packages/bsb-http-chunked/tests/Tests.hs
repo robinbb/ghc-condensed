@@ -1,6 +1,10 @@
 {-# language OverloadedStrings, MultiWayIf #-}
 module Main where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.ByteString.Builder as B
 
 import Control.Applicative

@@ -5,6 +5,13 @@ module Test.HUnit.Terminal (
         terminalAppearance
     ) where
 
+import Data.List (null, reverse, tail, (++))
+import Data.Bool (not, otherwise)
+import Data.Char (Char)
+import Data.Function (id)
+import Data.String (String)
+import Prelude (error)
+
 import Data.Char (isPrint)
 
 

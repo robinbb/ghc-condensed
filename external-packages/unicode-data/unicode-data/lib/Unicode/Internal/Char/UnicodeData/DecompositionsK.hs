@@ -12,6 +12,8 @@ module Unicode.Internal.Char.UnicodeData.DecompositionsK
 (decompose)
 where
 
+import Data.Char (Char)
+
 import qualified Unicode.Internal.Char.UnicodeData.DecompositionsK2 as DK2
 
 {-# NOINLINE decompose #-}

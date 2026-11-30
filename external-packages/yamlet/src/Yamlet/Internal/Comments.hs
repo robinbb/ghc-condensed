@@ -14,6 +14,20 @@ module Yamlet.Internal.Comments
   , linesAbove
   ) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+import Prelude (fromInteger)
+
+import Data.List (break, concatMap, dropWhile, elem, filter, foldr, null,
+                  replicate, reverse, span, (++))
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad((>>=)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(max, (<), (<=), (>), (>=)))
+import Data.Int (Int)
+import Prelude (Num((+), (-)), seq)
+
 import Control.Applicative
 import Control.DeepSeq
 import Data.Maybe

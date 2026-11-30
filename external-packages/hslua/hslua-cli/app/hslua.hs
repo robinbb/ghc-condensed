@@ -9,6 +9,8 @@ Maintainer  : Albert Krewinkel <tarleb@hslua.org>
 Re-implementation of the standard Lua interpreter.
 -}
 module Main (main) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 import Control.Monad (when)
 import HsLua.Core  as Lua
   (Exception, openlibs, pushboolean, registryindex, run, setfield)

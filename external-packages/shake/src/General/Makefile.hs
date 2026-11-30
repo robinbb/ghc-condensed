@@ -1,6 +1,14 @@
 
 module General.Makefile(parseMakefile) where
 
+import Prelude (fromInteger)
+
+import Data.List (concatMap, map, span, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool, otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+
 import qualified Data.ByteString.Char8 as BS
 import Data.Char
 

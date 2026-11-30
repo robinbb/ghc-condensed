@@ -1,9 +1,15 @@
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE OverloadedStrings #-}
 module Commonmark.Extensions.Subscript
   ( HasSubscript(..)
   , subscriptSpec )
 where
+import Data.String (fromString)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True))
+import Data.Functor ((<$>))
+import Control.Monad (Monad)
+import Control.Applicative (Applicative((<*)))
+import Data.Monoid (Monoid(mempty))
 import Commonmark.Types
 import Commonmark.Syntax
 import Commonmark.Inlines

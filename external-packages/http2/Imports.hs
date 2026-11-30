@@ -23,6 +23,8 @@ module Imports (
     labelMe,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Applicative
 import Control.Monad
 import Data.Bits hiding (Bits)

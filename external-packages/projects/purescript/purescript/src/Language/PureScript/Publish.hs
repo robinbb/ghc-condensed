@@ -17,6 +17,9 @@ module Language.PureScript.Publish
   , getModules
   ) where
 
+
+import Data.String (fromString)
+
 import Protolude hiding (stdin, lines)
 
 import Control.Arrow ((***))

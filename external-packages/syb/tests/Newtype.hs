@@ -1,7 +1,10 @@
 {-# LANGUAGE CPP                #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 
 module Newtype (tests) where
+
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (undefined)
 
 -- The type of a newtype should treat the newtype as opaque
 

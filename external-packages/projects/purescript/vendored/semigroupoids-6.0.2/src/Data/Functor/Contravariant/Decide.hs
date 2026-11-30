@@ -1,7 +1,6 @@
 {-# LANGUAGE BangPatterns     #-}
 {-# LANGUAGE CPP              #-}
 {-# LANGUAGE EmptyCase #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE Safe #-}
 {-# LANGUAGE TypeOperators    #-}
 
@@ -23,6 +22,12 @@ module Data.Functor.Contravariant.Decide (
   , decided
   , gdecided
   ) where
+
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False))
+import Data.Function (id, ($), (.))
+import Data.Ord (Ordering(GT, LT))
 
 import Control.Applicative.Backwards
 import Control.Monad.Trans.Identity

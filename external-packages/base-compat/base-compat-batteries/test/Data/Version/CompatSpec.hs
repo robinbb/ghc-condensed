@@ -1,5 +1,9 @@
 module Data.Version.CompatSpec (spec) where
 
+import Prelude (fromInteger)
+
+import Data.Function (($))
+
 import           Test.Hspec
 import           Data.Version.Compat
 

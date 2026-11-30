@@ -7,6 +7,15 @@
 
 module Command.Assistant where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(True), otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+
 import Command
 import qualified Command.Watch
 import Annex.Init

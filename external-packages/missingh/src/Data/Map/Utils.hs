@@ -28,6 +28,15 @@ module Data.Map.Utils (-- * Basic Utilities
                           )
 where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($), (.))
+import Data.Ord (Ord)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show(show))
+import Prelude (error)
+
 import           Data.List.Utils (flipAL, strFromAL, strToAL)
 import qualified Data.Map
 

@@ -10,6 +10,15 @@
 
 module Assistant where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True), otherwise, (||))
+import Data.Function (flip, id, ($), (.))
+import Data.String (String)
+
 import qualified Annex
 import Assistant.Common
 import Assistant.DaemonStatus

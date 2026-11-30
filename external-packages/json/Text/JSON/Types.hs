@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 -- | Basic support for working with JSON values.
 
 module Text.JSON.Types (
@@ -17,6 +16,8 @@ module Text.JSON.Types (
   , set_field
 
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Typeable ( Typeable )
 import Data.String(IsString(..))

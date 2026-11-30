@@ -4,11 +4,8 @@
 -- Stability   : experimental
 -- Portability : portable
 --
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE CPP #-}
 module Basement.PrimType
     ( PrimType(..)

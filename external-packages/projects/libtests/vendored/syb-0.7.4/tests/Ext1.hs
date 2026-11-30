@@ -1,8 +1,9 @@
 {-# LANGUAGE CPP        #-}
 {-# LANGUAGE MagicHash  #-}
-{-# LANGUAGE RankNTypes #-}
 
 module Ext1 (tests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 {-
 

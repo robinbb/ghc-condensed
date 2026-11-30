@@ -16,6 +16,26 @@ module Hledger.Flow.Import.Inventory
   )
 where
 
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (all, concat, drop, elem, filter, length, map, null,
+                  reverse, take, (++))
+import Data.Maybe (Maybe(Just), maybe)
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), not, (||), (&&))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>=)), mapM)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>=)))
+import Data.String (String)
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integer, Num((+)), ioError, userError)
+
 import Control.Exception (bracket_)
 import Control.Monad (forM)
 import Data.Char (isDigit)

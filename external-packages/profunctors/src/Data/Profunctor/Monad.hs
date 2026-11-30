@@ -1,5 +1,3 @@
-{-# LANGUAGE PolyKinds #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE Safe #-}
 -----------------------------------------------------------------------------
@@ -13,6 +11,9 @@
 --
 ----------------------------------------------------------------------------
 module Data.Profunctor.Monad where
+
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>=)))
 
 import Control.Comonad
 import Data.Bifunctor.Tannen

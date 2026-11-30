@@ -7,7 +7,6 @@
 --
 -- Symmetric cipher basic types
 --
-{-# LANGUAGE DeriveDataTypeable #-}
 module Crypto.Cipher.Types
     (
     -- * Cipher classes

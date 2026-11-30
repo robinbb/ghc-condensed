@@ -17,6 +17,7 @@ module Text.Feed.Export
   , Text.Feed.Export.textFeedWith
   ) where
 
+
 import Prelude.Compat
 
 import Text.Feed.Types

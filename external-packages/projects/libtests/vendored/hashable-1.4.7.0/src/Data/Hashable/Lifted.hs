@@ -28,6 +28,8 @@ module Data.Hashable.Lifted
       -- $motivation
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Hashable.Class
 
 -- $motivation

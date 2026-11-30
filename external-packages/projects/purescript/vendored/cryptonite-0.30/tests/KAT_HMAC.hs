@@ -1,6 +1,10 @@
 {-# LANGUAGE OverloadedStrings #-}
 module KAT_HMAC (tests) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Crypto.MAC.HMAC as HMAC
 import Crypto.Hash (MD5(..), SHA1(..), SHA256(..)
                    , Keccak_224(..), Keccak_256(..), Keccak_384(..), Keccak_512(..)

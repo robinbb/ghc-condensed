@@ -4,6 +4,8 @@ module Language.PureScript.Errors
   , module Language.PureScript.Errors
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 import Protolude (unsnoc)
 

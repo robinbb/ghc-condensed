@@ -2,6 +2,8 @@
 
 module Number.F2m (benchF2m) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import System.Random
 import Test.Tasty.Bench
 

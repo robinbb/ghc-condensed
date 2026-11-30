@@ -5,6 +5,11 @@ module Codec.Picture.InternalHelper ( runGet
                                     , getRemainingBytes
                                     , getRemainingLazyBytes ) where
 
+import Data.Either (Either(Left, Right))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Data.String (String)
+
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Lazy as L
 import Data.Binary( Binary( get ) )

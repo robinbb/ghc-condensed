@@ -8,6 +8,11 @@ For license and copyright information, see the file LICENSE
 -}
 
 module Timetest(tests) where
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+import Data.Bool (Bool(False))
+import Data.Function (($))
+import Text.Show (Show(show))
 import Test.HUnit
 import System.Time.Utils
 import System.Time

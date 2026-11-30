@@ -13,6 +13,8 @@ module Criterion.Collection.Internal.Types
   , setupDataIO
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 ------------------------------------------------------------------------------
 import           Control.DeepSeq
 import           Control.Monad.Reader

@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE Safe #-}
 
 -- |
@@ -22,6 +21,9 @@ module Text.Megaparsec.Lexer
     symbol',
   )
 where
+
+import Data.Function (($), (.))
+import Control.Applicative (Applicative((<*)))
 
 import qualified Data.CaseInsensitive as CI
 import Text.Megaparsec

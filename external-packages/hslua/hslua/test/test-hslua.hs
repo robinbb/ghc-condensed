@@ -6,6 +6,7 @@ Maintainer  : Albert Krewinkel <tarleb@hslua.org>
 
 Tests for HsLua.
 -}
+import System.IO (IO)
 import Test.Tasty (TestTree, defaultMain, testGroup)
 
 import qualified HsLuaTests

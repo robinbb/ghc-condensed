@@ -1,5 +1,3 @@
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {- |
    Module      : Text.Pandoc.XML.Light.Types
    Copyright   : Copyright (C) 2007 Galois, Inc., 2021-2024 John MacFarlane
@@ -35,6 +33,15 @@ module Text.Pandoc.XML.Light.Types
   , fromXLAttr
   , fromXLContent
   ) where
+
+import Data.List (map, (++))
+import Data.Maybe (Maybe(Nothing))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare), Ordering(EQ))
+import Text.Show (Show)
+import Prelude (Integer)
 
 import Data.Text (Text)
 import qualified Data.Text as T

@@ -6,6 +6,8 @@ module Network.Control.Rate (
     addRate,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.IORef
 import Data.UnixTime
 

@@ -36,6 +36,8 @@ module Control.Applicative.Lift (
     eitherToErrors
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Functor.Classes
 
 import Control.Applicative

@@ -9,6 +9,8 @@ module TimeRange
   , dateRange
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Data.Int ( Int64 )
 import           Foreign.C.Types ( CTime )
 import           Foreign.Storable ( sizeOf )

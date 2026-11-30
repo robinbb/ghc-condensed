@@ -24,6 +24,19 @@ module Data.ByteString.Base16
 , decodeLenient
 ) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((>)))
+import Data.Bounded (Bounded(maxBound))
+import Data.String (String)
+import Prelude (Integral(div, quot, rem), Num((*)), error)
+
 import Data.ByteString (empty)
 import Data.ByteString.Base16.Internal (encodeLoop, decodeLoop, lenientLoop, mkBS, withBS)
 import Data.ByteString.Internal (ByteString)

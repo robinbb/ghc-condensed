@@ -5,6 +5,19 @@ module Network.HTTP.Date.Converter (
     utcToHTTPDate,
 ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Nothing))
+import Data.Bool (Bool, otherwise, (&&), (||))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(max, min, (<), (<=)))
+import Data.Int (Int)
+import Prelude (Integral(div, divMod, mod, quot, quotRem),
+                Num((*), (+), (-)), RealFrac(truncate), fromIntegral)
+
 import Data.Time
 import Data.Time.Calendar.WeekDate
 import Foreign.C.Types (CTime (..))

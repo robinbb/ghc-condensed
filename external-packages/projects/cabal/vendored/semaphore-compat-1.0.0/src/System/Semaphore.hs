@@ -21,6 +21,8 @@ module System.Semaphore
   , withAbstractSem
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- base
 import Control.Concurrent
 import Control.Monad

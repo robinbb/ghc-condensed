@@ -9,6 +9,18 @@ The lexer.
 >       TokenId(..),
 >       HasLexer(..) ) where
 
+> import Prelude (fromInteger)
+> import Data.List (dropWhile, foldl, reverse, takeWhile, (++))
+> import Data.Either (Either(Left))
+> import Data.Bool (Bool, not, otherwise, (&&), (||))
+> import Data.Char (Char)
+> import Data.Function ((.))
+> import Data.Eq (Eq((/=), (==)))
+> import Data.Ord (Ord((<=), (>=)))
+> import Data.Int (Int)
+> import Data.String (String)
+> import Text.Show (Show(show))
+> import Prelude (Integer, Num((*), (+), (-)), error)
 > import Happy.Frontend.ParseMonad.Class
 
 > import Data.Char ( isSpace, isAlphaNum, isDigit, digitToInt )

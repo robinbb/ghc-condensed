@@ -419,6 +419,14 @@ module Text.DocTemplates ( renderTemplate
                          , Doc(..)
                          ) where
 
+import Control.Monad ((>>=))
+
+import Data.Either (Either(Left, Right))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import System.IO (FilePath, IO)
+
 import qualified Data.Text.IO as TIO
 import Text.DocLayout (Doc(..))
 import Data.Text (Text)

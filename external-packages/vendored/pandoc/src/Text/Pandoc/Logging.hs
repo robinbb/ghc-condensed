@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric      #-}
 {-# LANGUAGE OverloadedStrings  #-}
 {- |
@@ -21,6 +20,27 @@ module Text.Pandoc.Logging (
   , showLogMessage
   , messageVerbosity
   ) where
+
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (otherwise, (||))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Data.Bounded (Bounded)
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Read (Read)
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (Integer)
 
 import Control.Monad (mzero)
 import Data.Aeson

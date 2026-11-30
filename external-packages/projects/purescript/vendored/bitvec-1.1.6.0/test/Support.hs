@@ -1,12 +1,10 @@
 {-# LANGUAGE CPP                 #-}
-{-# LANGUAGE FlexibleContexts    #-}
-{-# LANGUAGE FlexibleInstances   #-}
-{-# LANGUAGE RankNTypes          #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 
 module Support where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Monad.ST
 import Data.Bit

@@ -18,6 +18,16 @@ module Data.ASN1.BitArray
   , toBitArray
   ) where
 
+import Prelude (fromInteger)
+
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (flip, ($))
+import Data.Eq (Eq)
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import Text.Show (Show)
+import Prelude (Integral(divMod), Num((*), (-)), fromIntegral)
+
 import           Control.Exception ( Exception, throw )
 import           Data.Bits ( clearBit, setBit, testBit )
 import           Data.ByteString ( ByteString )

@@ -2,6 +2,8 @@
 
 module Control.Applicative.PermutationsSpec (spec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Applicative.Permutations
 import Control.Monad
 import Data.List

@@ -8,6 +8,17 @@ module Language.JavaScript.Parser.Grammar7
     , parseLiteral
     ) where
 
+import Prelude (fromInteger, negate)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True))
+import Data.Function (const, ($), (.))
+import Control.Monad (Monad(return, (>>=)))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (error)
+
 import Data.Char
 import Data.Functor (($>))
 import Language.JavaScript.Parser.Lexer

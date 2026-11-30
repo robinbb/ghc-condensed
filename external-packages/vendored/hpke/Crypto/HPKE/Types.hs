@@ -1,5 +1,3 @@
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE TypeSynonymInstances #-}
 
 module Crypto.HPKE.Types (
     HPKEError (..),
@@ -35,6 +33,14 @@ module Crypto.HPKE.Types (
     printf,
     lookupE,
 ) where
+
+import Data.List (lookup)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Function (($), (.))
+import Data.Eq (Eq)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
 
 import Control.Exception (Exception)
 import Crypto.Debug (DebugShow (..))

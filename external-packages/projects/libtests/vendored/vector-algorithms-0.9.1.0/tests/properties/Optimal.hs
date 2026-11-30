@@ -1,9 +1,11 @@
-{-# LANGUAGE TypeOperators, FlexibleContexts #-}
+{-# LANGUAGE TypeOperators #-}
 
 -- Exhaustive test sets for proper sorting and stability of
 -- optimal sorts
 
 module Optimal where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Arrow
 import Control.Monad

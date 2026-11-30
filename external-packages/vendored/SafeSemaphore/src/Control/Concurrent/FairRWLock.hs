@@ -1,4 +1,4 @@
-{-# LANGUAGE DeriveDataTypeable, PatternGuards #-}
+{-# LANGUAGE PatternGuards #-}
 {-| Provides a fair RWLock, similar to one from Java, which is itself documented at
  <http://download.oracle.com/javase/7/docs/api/java/util/concurrent/locks/ReentrantReadWriteLock.html>
 
@@ -41,6 +41,27 @@ module Control.Concurrent.FairRWLock
   , releaseRead, releaseWrite
   , peekLock, checkLock
   ) where
+
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List (foldr, map, replicate, unzip, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)), (=<<))
+import Control.Applicative (Applicative(liftA2))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Data.Enum (Enum(pred, succ))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (error)
 
 import Control.Applicative(liftA2)
 import Control.Concurrent

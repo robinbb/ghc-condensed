@@ -3,6 +3,8 @@ module Utils
   ( prepBenchmarkFiles -- :: IO ()
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Data.Time
 import           System.IO (hFlush, stdout)
 import           System.Mem

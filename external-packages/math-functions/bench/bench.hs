@@ -1,4 +1,8 @@
-{-# LANGUAGE NumDecimals #-}
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+import Data.Function (($))
+import System.IO (IO)
 import Data.Default.Class
 import qualified Data.Vector.Unboxed as U
 import Text.Printf

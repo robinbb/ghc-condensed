@@ -1,6 +1,10 @@
-{-# LANGUAGE ExtendedDefaultRules, FlexibleInstances, GeneralizedNewtypeDeriving, OverloadedStrings, TemplateHaskell, DatatypeContexts #-}
+{-# LANGUAGE ExtendedDefaultRules, GeneralizedNewtypeDeriving, OverloadedStrings, TemplateHaskell #-}
 
 module Main (main) where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Test.Hspec
 import Test.Hspec.QuickCheck

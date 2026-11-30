@@ -1,10 +1,24 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE NumericUnderscores #-}
 {-# LANGUAGE RecordWildCards #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 
 module Main where
+
+import Prelude (fromInteger, negate)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(False, True))
+import Data.Function (const, ($), (.))
+import Control.Monad (Monad(return, (>>), (>>=)), (=<<))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Integral(div), Num((*), (+)), userError)
 
 import Test.Hspec
 

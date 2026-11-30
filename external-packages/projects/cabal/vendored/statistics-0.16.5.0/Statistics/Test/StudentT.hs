@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts, Rank2Types, ScopedTypeVariables #-}
 -- | Student's T-test is for assessing whether two samples have
 --   different mean. This module contain several variations of
 --   T-test. It's a parametric tests and assumes that samples are
@@ -10,6 +9,16 @@ module Statistics.Test.StudentT
     , pairedTTest
     , module Statistics.Test.Types
     ) where
+
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (uncurry)
+import Data.Bool (Bool(False, True), otherwise, (||))
+import Data.Function (($))
+import Data.Ord (Ord((<)))
+import Prelude (Double, Floating(sqrt), Fractional((/)),
+                Num(abs, negate, (*), (+), (-)), fromIntegral)
 
 import Statistics.Distribution hiding (mean)
 import Statistics.Distribution.StudentT

@@ -1,5 +1,7 @@
 module Aws.SimpleDb.Commands.Attributes where
 
+import Data.String (fromString)
+
 import           Aws.Core
 import           Aws.SimpleDb.Core
 import           Control.Applicative

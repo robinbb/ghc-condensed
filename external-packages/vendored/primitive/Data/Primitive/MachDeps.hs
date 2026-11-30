@@ -14,6 +14,8 @@ module Data.Primitive.MachDeps where
 
 #include "MachDeps.h"
 
+import Prelude (fromInteger)
+
 import GHC.Exts
 
 sIZEOF_CHAR,

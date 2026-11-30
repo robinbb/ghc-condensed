@@ -6,6 +6,17 @@ module Text.EditDistance.ArrayUtilities (
     stringToArray
   ) where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
+import Data.List (zip)
+import Data.Tuple (uncurry)
+import Data.Char (Char)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import Data.String (String)
+
 import Control.Monad (forM_)
 import Control.Monad.ST
 

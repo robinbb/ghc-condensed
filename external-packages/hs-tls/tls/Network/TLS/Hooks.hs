@@ -5,6 +5,10 @@ module Network.TLS.Hooks (
     defaultHooks,
 ) where
 
+import Data.Function (const, (.))
+import Data.String (String)
+import System.IO (IO)
+
 import Data.Default (Default (def))
 
 import Network.TLS.Imports

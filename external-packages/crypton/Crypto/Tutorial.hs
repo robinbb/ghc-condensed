@@ -411,3 +411,4 @@ module Crypto.Tutorial (
 -- >     (content, _) = XSalsa.combine state2 c
 -- >     macKey       = throwCryptoError (Poly1305.key (rs :: ByteString))
 -- >     tag          = Poly1305.auth macKey c
+

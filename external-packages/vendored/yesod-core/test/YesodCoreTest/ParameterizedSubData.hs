@@ -1,5 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE ConstraintKinds #-}
 {-# LANGUAGE QuasiQuotes #-}
 {-# LANGUAGE StandaloneDeriving #-}
@@ -25,6 +23,10 @@
 --    more argument to 'NestedR'" because isInstance checks and Proxy
 --    types weren't fully applied. See ParameterizedSubDispatch.hs.
 module YesodCoreTest.ParameterizedSubData where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Yesod.Core
 

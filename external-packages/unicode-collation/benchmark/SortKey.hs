@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings   #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 -- | Benchmark comparing two ways of sorting with a 'Collator':
 --
@@ -11,6 +10,9 @@
 -- depends only on the library, text, deepseq and tasty-bench (no text-icu /
 -- QuickCheck).  Results are forced with 'nf' so the whole sort is measured.
 module Main (main) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 
 import Test.Tasty.Bench
 import Control.DeepSeq (force)

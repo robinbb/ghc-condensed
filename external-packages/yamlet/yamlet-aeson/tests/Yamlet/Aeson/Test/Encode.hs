@@ -2,6 +2,10 @@ module Yamlet.Aeson.Test.Encode
   ( encodeTests
   ) where
 
+import GHC.Records (getField)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Exception
 import Data.Aeson qualified as A
 import Data.Aeson.Encoding qualified as E

@@ -1,12 +1,14 @@
-{-# LANGUAGE NoImplicitPrelude, UnicodeSyntax #-}
+{-# LANGUAGE UnicodeSyntax #-}
 
 module Data.Eq.Unicode ( (≡), (≢), (≠) ) where
+
 
 -------------------------------------------------------------------------------
 -- Imports
 -------------------------------------------------------------------------------
 
 -- from base:
+
 import Data.Bool ( Bool )
 import Data.Eq   ( Eq, (==), (/=) )
 

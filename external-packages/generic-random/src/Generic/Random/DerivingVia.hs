@@ -1,14 +1,8 @@
 {-# LANGUAGE AllowAmbiguousTypes #-}
 {-# LANGUAGE ConstraintKinds #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE TypeFamilies #-}
-{-# LANGUAGE TypeInType #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# OPTIONS_HADDOCK not-home #-}
@@ -28,6 +22,15 @@ module Generic.Random.DerivingVia
     TypeLevelOpts (..),
   )
 where
+
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Text.Show (Show)
+import Prelude (Num((+)), fromIntegral, type (~))
 
 import Data.Coerce (Coercible, coerce)
 import Data.Kind (Type)

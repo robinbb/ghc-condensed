@@ -1,10 +1,10 @@
-{-# LANGUAGE DuplicateRecordFields #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# OPTIONS_GHC -Wall #-}
 
 module Test25 where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Lens
 import Data.Generics.Product

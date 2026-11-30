@@ -26,6 +26,18 @@ module Crypto.PubKey.Curve448
     , generateSecretKey
     ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Bool (Bool(True), otherwise)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Integral(quot))
+
 import           Data.Word
 import           Foreign.Ptr
 

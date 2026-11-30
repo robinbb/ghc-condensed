@@ -1,8 +1,17 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {- | Implements the japanese character encoding ISO 2022-JP.
      See http://tools.ietf.org/html/rfc1468 for reference.
  -}
 module Data.Encoding.ISO2022JP where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise, (||))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Text.Show (Show)
 
 import Data.Typeable
 

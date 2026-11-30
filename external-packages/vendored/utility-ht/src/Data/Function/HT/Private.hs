@@ -1,5 +1,14 @@
 module Data.Function.HT.Private where
 
+import Prelude (fromInteger)
+
+import Data.List (foldl, foldr, iterate, replicate, zip, (!!))
+import Data.Function (flip, id, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Prelude (Integer, Integral(div, divMod), Num((-)), even)
+
 import Data.List (genericReplicate, unfoldr)
 import Data.Maybe.HT (toMaybe)
 import Data.Tuple.HT (swap)

@@ -1,6 +1,3 @@
-{-# LANGUAGE DataKinds #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedLabels #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TypeFamilies #-}
@@ -65,6 +62,10 @@
 -- "{\"responses\":{\"404\":{\"description\":\"Not found\"}}}"
 --
 module Data.Swagger.Optics () where
+
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Aeson (Value)
 import Data.Scientific (Scientific)

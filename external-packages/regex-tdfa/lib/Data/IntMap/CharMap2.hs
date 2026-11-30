@@ -1,6 +1,19 @@
 {-# LANGUAGE CPP #-}
 module Data.IntMap.CharMap2 where
 
+import Data.Maybe (Maybe)
+import Data.Either (Either)
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Read (Read)
+import Text.Show (Show)
+
 #ifdef __GLASGOW_HASKELL__
 import GHC.Base(unsafeChr)
 #else

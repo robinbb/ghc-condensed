@@ -1,6 +1,4 @@
-{-# LANGUAGE Rank2Types
-           , MultiParamTypeClasses
-           , FunctionalDependencies
+{-# LANGUAGE FunctionalDependencies
            , TypeOperators
            , UndecidableInstances #-}
 
@@ -29,6 +27,11 @@ module Data.Functor.Adjunction
   , extractL, duplicateL
   , splitL, unsplitL
   ) where
+
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Function (const, flip, id, ($), (.))
+import Control.Monad (Monad(return))
 
 import Control.Arrow ((&&&), (|||))
 import Control.Monad.Free

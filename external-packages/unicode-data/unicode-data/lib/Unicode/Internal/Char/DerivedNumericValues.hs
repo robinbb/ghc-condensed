@@ -12,6 +12,12 @@ module Unicode.Internal.Char.DerivedNumericValues
 (numericValue)
 where
 
+import Prelude (fromInteger, negate)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Char (Char)
+import Data.Ratio (Rational)
+
 import Data.Ratio ((%))
 
 {-# NOINLINE numericValue #-}

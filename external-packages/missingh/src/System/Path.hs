@@ -30,6 +30,14 @@ module System.Path(-- * Name processing
                      mktmpdir, brackettmpdir, brackettmpdirCWD
                     )
 where
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+import Data.List (drop, take)
+import Data.Maybe (Maybe(Just))
+import Control.Monad (Monad(return), MonadFail(fail))
+import Data.Ord (Ord((<=)))
+import Data.String (String)
+import System.IO (FilePath, IO)
 import Data.List.Utils ( startswith, alwaysElemRIndex )
 #if !(defined(mingw32_HOST_OS) || defined(mingw32_TARGET_OS) || defined(__MINGW32__))
 import System.Directory

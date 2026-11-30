@@ -3,14 +3,10 @@
 {-# LANGUAGE CPP                        #-}
 {-# LANGUAGE DefaultSignatures          #-}
 {-# LANGUAGE DerivingStrategies         #-}
-{-# LANGUAGE FlexibleContexts           #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash                  #-}
-{-# LANGUAGE MultiParamTypeClasses      #-}
 {-# LANGUAGE PackageImports             #-}
-{-# LANGUAGE PolyKinds                  #-}
 {-# LANGUAGE QuantifiedConstraints      #-}
-{-# LANGUAGE ScopedTypeVariables        #-}
 {-# LANGUAGE StandaloneDeriving         #-}
 {-# LANGUAGE Trustworthy                #-}
 {-# LANGUAGE TypeFamilies               #-}
@@ -68,6 +64,29 @@ module Data.Hashable.Class
     , mapHashed
     , traverseHashed
     ) where
+
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger, fromRational)
+
+import Data.List (foldr)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Foldable (Foldable(foldMap))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, (>), (>=)), Ordering)
+import Data.Bounded (Bounded(maxBound))
+import Data.Enum (Enum(fromEnum))
+import Data.Int (Int)
+import Data.Word (Word)
+import Text.Show (Show(show, showsPrec), showChar, showParen, showString)
+import System.IO (IO)
+import Prelude (Double, Float, Integer, Integral(quot), Num(negate, (+)),
+                RealFloat(isIEEE), fromIntegral)
 
 import Control.Applicative    (Const (..))
 import Control.DeepSeq        (NFData (rnf))

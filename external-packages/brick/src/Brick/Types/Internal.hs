@@ -1,6 +1,5 @@
 {-# LANGUAGE DeriveFunctor #-}
 {-# LANGUAGE TemplateHaskell #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DeriveAnyClass #-}
 module Brick.Types.Internal
@@ -93,6 +92,26 @@ module Brick.Types.Internal
   , emptyResult
   )
 where
+
+import Data.Eq ((==))
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (filter)
+import Data.Maybe (Maybe)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool, (&&))
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Read (Read)
+import Text.Show (Show)
+import System.IO (IO)
 
 import Control.Concurrent (ThreadId)
 import Control.Monad.Reader

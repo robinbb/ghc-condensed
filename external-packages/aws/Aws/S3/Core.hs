@@ -1,6 +1,8 @@
 {-# LANGUAGE CPP, BangPatterns #-}
 module Aws.S3.Core where
 
+import Data.String (fromString)
+
 import           Aws.Core
 import           Control.Arrow                  (first, (***))
 import           Control.Monad

@@ -1,12 +1,14 @@
-{-# LANGUAGE NoImplicitPrelude, UnicodeSyntax #-}
+{-# LANGUAGE UnicodeSyntax #-}
 
 module Control.Category.Unicode ( (∘), (⋙), (⋘) ) where
+
 
 -------------------------------------------------------------------------------
 -- Imports
 -------------------------------------------------------------------------------
 
 -- from base:
+
 import Control.Category ( Category, (.), (>>>), (<<<) )
 
 

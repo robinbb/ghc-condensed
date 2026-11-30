@@ -1,18 +1,19 @@
 {-# LANGUAGE AllowAmbiguousTypes #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE ConstraintKinds #-}
 {-# LANGUAGE TypeFamilies #-}
-{-# LANGUAGE KindSignatures #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE DataKinds #-}
 
 module Data.Generics.Product.Internal.Param
   ( Context
   , derived
   ) where
+
+import Data.Bool (Bool(False, True))
+import Data.Function ((.))
+import Data.Functor ((<$>))
+import Prelude (type (~))
 
 import Data.Generics.Product.Internal.Types
 import Data.Generics.Internal.VL.Traversal

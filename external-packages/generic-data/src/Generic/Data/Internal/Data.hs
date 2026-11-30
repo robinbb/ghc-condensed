@@ -1,7 +1,6 @@
 {-# LANGUAGE DeriveFunctor #-}
 {-# LANGUAGE DeriveFoldable #-}
 {-# LANGUAGE DeriveTraversable #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE TypeFamilies #-}
@@ -18,6 +17,16 @@
 -- export it from an external module.
 
 module Generic.Data.Internal.Data where
+
+import Data.Function (flip, (.))
+import Data.Foldable (Foldable)
+import Data.Traversable (Traversable)
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Enum (Enum(fromEnum, toEnum))
+import Data.Monoid (Monoid)
+import Text.Show (Show(showList, showsPrec))
 
 import Control.Applicative
 import Control.Monad

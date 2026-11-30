@@ -1,8 +1,10 @@
-{-# LANGUAGE FlexibleInstances, GeneralizedNewtypeDeriving #-}
+{-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {- |
 This module defines the 'Form' type, its instances, core manipulation functions, and a bunch of helper utilities.
 -}
 module Text.Reform.Core where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Applicative         (Applicative(pure, (<*>)))
 import Control.Applicative.Indexed (IndexedApplicative(ipure, (<<*>>)), IndexedFunctor (imap))

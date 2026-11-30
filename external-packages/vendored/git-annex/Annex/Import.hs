@@ -25,6 +25,21 @@ module Annex.Import (
 	PostExportLogUpdate,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst, uncurry)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Enum (Enum(succ))
+import Data.String (String)
+import Data.Semigroup (Semigroup)
+import Text.Show (Show(show))
+import Prelude (Integer, error)
+
 import Annex.Common
 import Types.Import
 import qualified Types.Remote as Remote

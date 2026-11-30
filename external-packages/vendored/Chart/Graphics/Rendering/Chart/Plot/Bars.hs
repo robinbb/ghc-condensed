@@ -43,6 +43,8 @@ module Graphics.Rendering.Chart.Plot.Bars(
     addLabels
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Arrow
 import Control.Lens
 import Control.Monad

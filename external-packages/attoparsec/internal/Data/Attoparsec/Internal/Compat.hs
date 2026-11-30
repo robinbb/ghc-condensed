@@ -2,6 +2,10 @@
 {-# LANGUAGE MagicHash #-}
 module Data.Attoparsec.Internal.Compat where
 
+import Prelude (fromInteger)
+
+import Data.Int (Int)
+
 import Data.ByteString.Internal (ByteString(..))
 import Data.Word (Word8)
 import Foreign.ForeignPtr (ForeignPtr)

@@ -1,7 +1,9 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE NoMonomorphismRestriction #-}
 
 module WaiAppStaticTest (spec) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 
 import Network.Wai.Application.Static
 import WaiAppStatic.Types

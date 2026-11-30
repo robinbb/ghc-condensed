@@ -4,7 +4,6 @@
 -------------------------------------------------------------------------------
 
 {-# OPTIONS_GHC -Wno-unused-imports #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeApplications #-}
 
 -- | This module contains computations which wait for some networked service
@@ -29,6 +28,17 @@ module Network.Wait (
     -- * Utility
     recoveringWith
 ) where
+
+import Control.Monad ((>>=))
+
+import Data.List (head)
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(True))
+import Data.Function (const, ($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad((>>)))
+import Control.Applicative (Applicative(pure))
+import Data.String (String)
 
 -------------------------------------------------------------------------------
 

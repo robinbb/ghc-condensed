@@ -77,6 +77,10 @@ module Optics.Prism
   )
   where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad
 import Data.Bifunctor
 

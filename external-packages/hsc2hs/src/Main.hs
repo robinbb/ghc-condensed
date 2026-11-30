@@ -9,6 +9,17 @@
 --
 -- See the documentation in the Users' Guide for more details.
 
+import Data.List (concat, drop, filter, foldl, init, last, length, null,
+                  reverse, take, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (not, otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Num((-)))
 import Control.Monad            ( liftM, forM_ )
 import Data.List                ( isSuffixOf )
 import System.Console.GetOpt

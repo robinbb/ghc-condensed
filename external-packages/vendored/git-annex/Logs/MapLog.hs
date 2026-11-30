@@ -17,6 +17,17 @@ module Logs.MapLog (
 	currentVectorClock,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (either)
+import Data.Bool (Bool, otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((>)))
+import Data.Semigroup (Semigroup)
+import Text.Show (Show)
+
 import Common
 import Annex.VectorClock
 import Logs.Line

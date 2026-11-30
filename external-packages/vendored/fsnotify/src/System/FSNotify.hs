@@ -4,11 +4,8 @@
 --
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE NamedFieldPuns #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE RecordWildCards #-}
 
 -- | This library does not currently report changes made to directories,
@@ -68,6 +65,8 @@ module System.FSNotify (
   , watchTree
   , watchTreeChan
   ) where
+
+import Data.String (fromString)
 
 import Prelude hiding (FilePath)
 

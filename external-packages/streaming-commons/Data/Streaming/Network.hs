@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE BangPatterns #-}
 module Data.Streaming.Network
     ( -- * Types
@@ -78,6 +77,26 @@ module Data.Streaming.Network
     , runUnixServer
     , runUnixClient
     ) where
+
+import Control.Monad (fail)
+import Prelude (fromInteger)
+
+import Data.List (concat, filter, length, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False), otherwise)
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>), (>>=)), mapM_)
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(max, (>)))
+import Data.Enum (Enum(succ))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+import Prelude (Num((-)), error, fromIntegral, ($!))
 
 import qualified Network.Socket as NS
 import Data.Streaming.Network.Internal

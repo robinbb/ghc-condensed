@@ -6,6 +6,13 @@ Implementation of FIRST
 
 > module Happy.Tabular.First ( mkFirst, mkClosure ) where
 
+> import Data.List (foldr, iterate, lookup, map)
+> import Data.Maybe (maybe)
+> import Data.Bool (Bool, otherwise, (||))
+> import Data.Function (id, (.))
+> import Data.Eq (Eq((==)))
+> import Data.Ord (Ord((>=)))
+> import Prelude (error)
 > import Happy.Tabular.NameSet ( NameSet )
 > import qualified Happy.Tabular.NameSet as Set
 > import Happy.Grammar

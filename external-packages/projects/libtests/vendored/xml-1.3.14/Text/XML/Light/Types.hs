@@ -11,8 +11,9 @@
 -- Basic XML types.
 --
 
-{-# LANGUAGE DeriveDataTypeable #-}
 module Text.XML.Light.Types where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Typeable(Typeable)
 import Data.Data(Data)

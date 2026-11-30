@@ -2,6 +2,15 @@
 
 module DBusTests.Generation where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just))
+import Data.Function (const, ($))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import System.IO (IO)
+
 import           DBus.Client
 import qualified DBus.Internal.Types as T
 import qualified DBus.Introspection.Types as I

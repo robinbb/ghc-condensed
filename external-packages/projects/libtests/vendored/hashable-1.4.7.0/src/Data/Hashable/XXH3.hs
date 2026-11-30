@@ -2,7 +2,6 @@
 {-# LANGUAGE CPP                 #-}
 {-# LANGUAGE MagicHash           #-}
 {-# LANGUAGE PatternSynonyms     #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE Trustworthy         #-}
 {-# LANGUAGE UnboxedTuples       #-}
 {-# LANGUAGE ViewPatterns        #-}
@@ -23,6 +22,8 @@ module Data.Hashable.XXH3 (
     xxh3_64bit_update_w64,
     xxh3_64bit_update_w32,
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Monad.ST.Unsafe  (unsafeIOToST)
 import Data.Array.Byte          (ByteArray (..), MutableByteArray (..))

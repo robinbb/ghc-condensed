@@ -1,4 +1,4 @@
-{-# LANGUAGE DeriveDataTypeable, DeriveGeneric, OverloadedStrings #-}
+{-# LANGUAGE DeriveGeneric, OverloadedStrings #-}
 -- |
 -- Module    : Statistics.Distribution.DiscreteUniform
 -- Copyright : (c) 2016 André Szabolcs Szelp
@@ -27,6 +27,23 @@ module Statistics.Distribution.DiscreteUniform
     , rangeFrom
     , rangeTo
     ) where
+
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just))
+import Data.Bool (otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>)))
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq)
+import Data.Ord (Ord((<), (<=), (>), (>=)))
+import Data.Int (Int)
+import Prelude (Floating(log), Fractional((/)), Num((+), (-)),
+                RealFrac(floor), error, fromIntegral, (^))
 
 import Control.Applicative (empty)
 import Data.Aeson   (FromJSON(..), ToJSON, Value(..), (.:))

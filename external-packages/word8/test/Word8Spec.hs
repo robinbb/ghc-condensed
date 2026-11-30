@@ -1,5 +1,7 @@
 module Word8Spec where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.Char as C
 import Data.Word8
 import Test.Hspec

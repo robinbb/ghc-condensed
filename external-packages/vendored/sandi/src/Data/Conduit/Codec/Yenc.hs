@@ -4,6 +4,8 @@
 -- License: BSD3
 module Data.Conduit.Codec.Yenc where
 
+import Control.Monad (Monad)
+
 import qualified Codec.Binary.Yenc as Y
 import qualified Data.Conduit.Codec.Util as U
 

@@ -36,6 +36,16 @@ module Data.String.Utils
                         maybeRead
                        ) where
 
+import Data.List (elem, filter, reverse)
+import Data.Maybe (Maybe)
+import Data.Tuple (fst)
+import Data.Bool (otherwise, (&&), (||))
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((/=)))
+import Data.String (String)
+import Text.Read (Read, reads)
+
 import           Data.Char       (isAlpha, isAscii, isDigit)
 import           Data.List.Utils (endswith, join, replace, split, startswith)
 import           Data.Maybe      (listToMaybe)

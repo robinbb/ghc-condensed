@@ -6,7 +6,6 @@ The @notes@ command lists all unique notes (description part after a |) seen in 
 
 {-# LANGUAGE MultiWayIf #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE CPP #-}
 
@@ -14,6 +13,17 @@ module Hledger.Cli.Commands.Notes (
   notesmode
  ,notes
 ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map)
+import Data.Maybe (Maybe(Just))
+import Data.Function (($))
+import Control.Monad (mapM_)
+import System.IO (IO)
 
 import Data.List.Extra (nubSort)
 import Data.Text.IO qualified as T

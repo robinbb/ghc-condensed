@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, ScopedTypeVariables #-}
+{-# LANGUAGE CPP #-}
 
 -- |
 -- Module      :  Test.ChasingBottoms.IsType
@@ -17,6 +17,15 @@ module Test.ChasingBottoms.IsType
   , isList
   , isString
   ) where
+
+import Prelude (fromInteger)
+
+import Data.Bool (Bool(False), not, (&&))
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>=)))
+import Text.Read (reads)
+import Prelude (Integer)
 
 import Data.List
 import Data.Typeable

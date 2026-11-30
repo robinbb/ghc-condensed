@@ -1,8 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE Safe #-}
 -----------------------------------------------------------------------------
 -- |
@@ -15,6 +11,9 @@
 --
 ----------------------------------------------------------------------------
 module Data.Semigroupoid.Ob where
+
+import Data.Function (id)
+import Control.Monad (Monad(return))
 
 import Data.Semigroupoid
 import Data.Functor.Bind

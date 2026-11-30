@@ -13,6 +13,8 @@ module Unicode.Char.Bench
     , bgroupWithChars
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.DeepSeq (NFData (..), deepseq)
 import Control.Exception (evaluate, assert)
 import Data.Char (ord)

@@ -15,6 +15,11 @@ module Linear.Binary
   , getLinear
   ) where
 
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+import Data.Foldable (Foldable)
+import Data.Traversable (Traversable(sequenceA))
+
 import Data.Binary
 import Data.Foldable (traverse_)
 

@@ -7,6 +7,23 @@
 
 module Assistant.Types.Alert where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe)
+import Data.Bool (Bool)
+import Data.Function (($))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Enum (Enum(succ))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Integer)
+
 import Utility.Tense
 
 import Data.Text (Text)

@@ -56,6 +56,8 @@ module Graphics.Rendering.Chart.Axis.Types(
 
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad
 import Data.List(sort,intersperse)
 import Control.Lens hiding (at, re)

@@ -1,6 +1,13 @@
-{-# LANGUAGE TypeFamilies, GeneralizedNewtypeDeriving, DeriveDataTypeable #-}
+{-# LANGUAGE TypeFamilies, GeneralizedNewtypeDeriving #-}
 
 module Test.Lint(main) where
+
+import Prelude (fromRational)
+
+import Data.List ((++))
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+import System.IO (writeFile)
 
 import Development.Shake
 import Development.Shake.Classes

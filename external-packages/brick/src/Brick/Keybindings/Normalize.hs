@@ -3,6 +3,8 @@ module Brick.Keybindings.Normalize
   )
 where
 
+import Data.Function (($))
+
 import Data.Char (toLower)
 import qualified Graphics.Vty as Vty
 

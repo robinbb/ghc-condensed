@@ -38,6 +38,25 @@ module Network.Wai.Middleware.RequestLogger (
     IPAddrSource (..),
 ) where
 
+import Data.Eq ((==))
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (concatMap, elem, lookup, map, null, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (either)
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Function (const, id, ($), (.))
+import Control.Monad (Monad(return, (>>)), (=<<))
+import Control.Applicative (Applicative(pure))
+import Data.Foldable (Foldable(foldMap))
+import Data.Ord (Ord((<=)))
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integer)
+
 import Control.Monad (when)
 import Control.Monad.IO.Class (liftIO)
 import qualified Data.ByteString as BS

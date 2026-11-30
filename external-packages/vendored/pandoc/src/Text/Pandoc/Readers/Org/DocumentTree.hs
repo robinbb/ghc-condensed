@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts  #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TupleSections     #-}
 {- |
@@ -14,6 +13,27 @@ module Text.Pandoc.Readers.Org.DocumentTree
   ( documentTree
   , unprunedHeadlineToBlocks
   ) where
+
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (any, drop, filter, foldr, lookup, map, notElem, null,
+                  (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap, (<$)), (<$>))
+import Control.Monad (Monad(return), mapM, sequence)
+import Control.Applicative (Applicative((*>), (<*), (<*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show(show))
+import Prelude (Num((+)))
 
 import Control.Arrow ((***), first)
 import Control.Monad (guard, mplus)

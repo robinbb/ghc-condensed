@@ -11,6 +11,9 @@ module Language.PureScript.Ide.Imports.Actions
        )
 where
 
+
+import Data.String (fromString)
+
 import Protolude hiding (moduleName)
 
 import Control.Lens ((^.), has)

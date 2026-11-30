@@ -17,6 +17,18 @@ module Utility.ThreadScheduler (
 	unboundDelay,
 ) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Nothing))
+import Data.Function (($))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Integer, Num((*)), fromIntegral)
+
 import Control.Monad
 import qualified Control.Concurrent.Thread.Delay as Unbounded
 #ifndef mingw32_HOST_OS

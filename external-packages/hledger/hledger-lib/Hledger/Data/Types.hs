@@ -20,7 +20,6 @@ For more detailed documentation on each type, see the corresponding modules.
 {-# LANGUAGE CPP        #-}
 {-# LANGUAGE DeriveFunctor        #-}
 {-# LANGUAGE DeriveGeneric        #-}
-{-# LANGUAGE FlexibleInstances    #-}
 {-# LANGUAGE OverloadedStrings    #-}
 {-# LANGUAGE RecordWildCards      #-}
 {-# LANGUAGE StandaloneDeriving   #-}
@@ -33,6 +32,27 @@ module Hledger.Data.Types (
 #endif
 )
 where
+
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (elem, map, unwords, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(False, True), (&&), (||))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))
+import Data.Bounded (Bounded)
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Read (Read)
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (Integer, seq)
 
 import GHC.Generics (Generic)
 import Control.DeepSeq (NFData(..))

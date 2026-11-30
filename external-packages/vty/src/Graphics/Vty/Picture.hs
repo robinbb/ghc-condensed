@@ -14,6 +14,15 @@ module Graphics.Vty.Picture
   )
 where
 
+import Data.List (head, (++))
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Function ((.))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Text.Show (Show)
+import Prelude (seq)
+
 import Graphics.Vty.Image
 import Graphics.Vty.Attributes
 

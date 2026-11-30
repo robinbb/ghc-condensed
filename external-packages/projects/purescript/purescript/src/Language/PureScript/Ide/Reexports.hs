@@ -22,6 +22,9 @@ module Language.PureScript.Ide.Reexports
   , resolveReexports'
   ) where
 
+
+import Data.String (fromString)
+
 import Protolude hiding (moduleName)
 
 import Control.Lens (set)

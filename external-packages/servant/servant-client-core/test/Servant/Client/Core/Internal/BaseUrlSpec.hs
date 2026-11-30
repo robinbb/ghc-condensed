@@ -2,6 +2,12 @@
 module Servant.Client.Core.Internal.BaseUrlSpec (spec) where
 
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import GHC.OverloadedLabels (fromLabel)
+import Prelude (fromInteger, fromRational, negate)
+
 import           Control.DeepSeq
 import           Prelude ()
 import           Prelude.Compat

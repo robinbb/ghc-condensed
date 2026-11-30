@@ -27,6 +27,8 @@ module Lua.Ersatz.Functions
   , hslua_concat
   )where
 
+import System.IO (IO)
+
 import Foreign.C
 import Lua.Types as Lua
 import Foreign.Ptr

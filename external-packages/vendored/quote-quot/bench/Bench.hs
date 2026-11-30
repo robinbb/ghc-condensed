@@ -6,10 +6,11 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TemplateHaskell #-}
 
 module Main (main) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import GHC.Exts
 import Numeric.QuoteQuot

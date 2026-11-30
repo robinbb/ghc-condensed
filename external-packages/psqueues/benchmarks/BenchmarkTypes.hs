@@ -1,6 +1,8 @@
 
 module BenchmarkTypes where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Criterion
 
 type BElem = (Int, Int, ())

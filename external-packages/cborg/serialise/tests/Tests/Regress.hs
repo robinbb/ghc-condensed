@@ -2,6 +2,10 @@ module Tests.Regress
   ( testTree -- :: TestTree
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import           Test.Tasty
 
 import qualified Tests.Regress.Issue13  as Issue13

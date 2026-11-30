@@ -48,6 +48,24 @@ module System.Random.SplitMix (
     unseedSMGen,
     ) where
 
+import Data.Eq ((==))
+import Prelude (fromRational)
+
+import Data.Tuple (uncurry)
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad((>>=)))
+import Data.Ord (Ord(compare, (<), (>), (>=)), Ordering(EQ, GT, LT))
+import Data.Int (Int)
+import Data.Word (Word)
+import Text.Read (Read(readsPrec), lex, readParen)
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Double, Float, Fractional((/)), Integer,
+                Num(fromInteger, (*), (+), (-)), error, fromIntegral, odd,
+                seq, (^))
+
 import Data.Bits             (complement, shiftL, shiftR, xor, (.&.), (.|.))
 import Data.Bits             (countLeadingZeros, popCount, zeroBits)
 import Data.IORef            (IORef, atomicModifyIORef, newIORef)

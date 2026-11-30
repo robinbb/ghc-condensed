@@ -6,7 +6,6 @@
  -}
 
 {-# LANGUAGE BangPatterns, PackageImports, CPP #-}
-{-# LANGUAGE RankNTypes #-}
 
 module Utility.Hash.Crypton (
 	sha1,
@@ -66,6 +65,16 @@ module Utility.Hash.Crypton (
 	mkIncrementalVerifier,
 	hashDigest,
 ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>=)))
+import System.IO (IO)
+import Prelude (Num((+)), fromIntegral)
 
 import qualified Data.ByteString as S
 import qualified Data.ByteString.Lazy as L

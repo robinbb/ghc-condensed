@@ -44,6 +44,20 @@ module System.IO.Echo.Internal (
     , minTTY
     ) where
 
+import Control.Monad ((>>=))
+
+import Data.List ((++))
+import Data.Maybe (maybe)
+import Data.Bool (Bool(False, True), not)
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>)))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO)
+
 import Control.Exception (bracket, throw)
 import Control.Monad (void)
 

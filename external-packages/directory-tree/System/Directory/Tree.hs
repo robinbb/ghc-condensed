@@ -87,6 +87,8 @@ module System.Directory.Tree (
 
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 {-
 TODO:
    NEXT:

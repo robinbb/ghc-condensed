@@ -3,6 +3,8 @@
 
 module DocTest.Data.Maybe.HT where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Maybe.HT
 import qualified Test.DocTest.Driver as DocTest
 

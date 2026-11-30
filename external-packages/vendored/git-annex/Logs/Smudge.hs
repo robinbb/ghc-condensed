@@ -9,6 +9,13 @@
 
 module Logs.Smudge where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+
 import Annex.Common
 import Git.FilePath
 import Logs.File

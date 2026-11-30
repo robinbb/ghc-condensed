@@ -2,6 +2,10 @@
 
 module Server where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad
 import Crypto.Hash (Context, SHA1) -- crypton
 import qualified Crypto.Hash as CH

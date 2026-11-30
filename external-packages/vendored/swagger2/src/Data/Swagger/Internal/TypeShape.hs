@@ -1,10 +1,11 @@
 {-# LANGUAGE ConstraintKinds #-}
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UndecidableInstances #-}
 
 module Data.Swagger.Internal.TypeShape where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Proxy
 import GHC.Generics

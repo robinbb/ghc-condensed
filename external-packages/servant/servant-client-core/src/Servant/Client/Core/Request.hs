@@ -1,12 +1,8 @@
-{-# LANGUAGE DeriveDataTypeable    #-}
 {-# LANGUAGE DeriveFoldable        #-}
 {-# LANGUAGE DeriveFunctor         #-}
 {-# LANGUAGE DeriveGeneric         #-}
 {-# LANGUAGE DeriveTraversable     #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings     #-}
-{-# LANGUAGE RankNTypes            #-}
-{-# LANGUAGE ScopedTypeVariables   #-}
 {-# LANGUAGE TypeFamilies          #-}
 module Servant.Client.Core.Request (
     Request,
@@ -22,6 +18,8 @@ module Servant.Client.Core.Request (
     setRequestBody,
     setRequestBodyLBS,
     ) where
+
+import Data.String (fromString)
 
 import           Prelude ()
 import           Prelude.Compat

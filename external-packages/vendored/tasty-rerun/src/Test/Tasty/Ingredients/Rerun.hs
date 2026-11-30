@@ -53,6 +53,9 @@ module Test.Tasty.Ingredients.Rerun
   , rerunningTests
   ) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Prelude (Enum, Bounded, minBound, maxBound, error, (+))
 
 import Control.Applicative (Const(..), (<$>), pure, (<$))

@@ -23,6 +23,8 @@ module Network.HPACK.Table.Entry (
     maxNumbers,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.ByteString as BS
 import Network.HPACK.Types
 import Network.HTTP.Semantics

@@ -5,4 +5,5 @@
 module Text.Read.Compat.Repl (
   module Text.Read.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" Text.Read.Compat

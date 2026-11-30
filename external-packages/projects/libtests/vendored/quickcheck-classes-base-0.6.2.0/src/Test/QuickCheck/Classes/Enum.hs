@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 
 {-# OPTIONS_GHC -Wall #-}
 
@@ -6,6 +5,14 @@ module Test.QuickCheck.Classes.Enum
   ( enumLaws
   , boundedEnumLaws
   ) where
+
+import Data.List ((++))
+import Data.Bool (Bool(False, True))
+import Data.Function (const)
+import Data.Eq (Eq((/=)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Enum (Enum(pred, succ))
+import Text.Show (Show(show))
 
 import Data.Proxy (Proxy)
 import Test.QuickCheck hiding ((.&.))

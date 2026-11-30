@@ -1,3 +1,12 @@
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+import Data.List (concat, filter, map, replicate, (++))
+import Data.Bool ((||))
+import Data.Char (Char)
+import Data.Function (($))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord((>)))
+import System.IO (IO)
 import Codec.Binary.UTF8.String
 import Test.HUnit (Test (TestCase, TestList, TestLabel), assertEqual, errors, failures, runTestTT)
 import System.Exit (exitFailure)

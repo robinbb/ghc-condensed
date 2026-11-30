@@ -73,6 +73,15 @@ module Network.TLS.Context (
     newRecordLimitRef,
 ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Bool (Bool(False))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import System.IO (IO)
+
 import Control.Concurrent.MVar
 import Control.Monad.State.Strict
 import Data.IORef

@@ -1,5 +1,3 @@
-{-# LANGUAGE DataKinds             #-}
-{-# LANGUAGE PolyKinds             #-}
 {-# LANGUAGE TypeFamilies          #-}
 {-# LANGUAGE TypeOperators         #-}
 {-# LANGUAGE UndecidableInstances  #-}
@@ -23,6 +21,9 @@ module Data.Generics.Internal.Families.Has
   , HasCtorP
   , GTypes
   ) where
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
 
 import Data.Type.Bool     (type (||))
 import Data.Type.Equality (type (==))

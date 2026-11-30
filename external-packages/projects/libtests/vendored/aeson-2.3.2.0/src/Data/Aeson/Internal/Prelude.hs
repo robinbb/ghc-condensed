@@ -5,6 +5,10 @@ module Data.Aeson.Internal.Prelude (
     module X,
 ) where
 
+import Data.List (foldl')
+import Control.Applicative (Applicative(liftA2))
+import Data.Semigroup (Semigroup)
+
 import Control.Applicative as X (Alternative (..), Const(..), liftA2)
 import Control.Monad as X (void, when, unless, liftM2)
 import Control.Monad.Fix as X (MonadFix (..))

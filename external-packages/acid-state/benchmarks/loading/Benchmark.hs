@@ -1,5 +1,9 @@
 {-# LANGUAGE RecordWildCards #-}
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
 import Benchmark.Prelude
 import Criterion.Main
 import qualified Data.Acid as Acid

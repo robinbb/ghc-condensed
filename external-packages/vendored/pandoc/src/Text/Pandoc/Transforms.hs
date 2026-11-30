@@ -17,6 +17,21 @@ module Text.Pandoc.Transforms
   , headerShift
   ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (elem, filter, foldr, length, take)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (not, otherwise, (||))
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Prelude (Num((+)))
+
 import Data.List (sortOn)
 import Data.Text (Text)
 import Network.URI (unEscapeString)

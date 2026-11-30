@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 module Control.Monad.ST.Lazy.Unsafe.Compat (
   -- * Unsafe operations
   unsafeInterleaveST
@@ -6,6 +6,7 @@ module Control.Monad.ST.Lazy.Unsafe.Compat (
 ) where
 
 #if MIN_VERSION_base(4,6,0)
+
 import Control.Monad.ST.Lazy.Unsafe (unsafeInterleaveST, unsafeIOToST)
 #else
 import Control.Monad.ST.Lazy (unsafeInterleaveST, unsafeIOToST)

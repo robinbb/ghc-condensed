@@ -1,4 +1,4 @@
-{-# LANGUAGE RankNTypes, BangPatterns #-}
+{-# LANGUAGE BangPatterns #-}
 -- |
 -- Module      : Crypto.MAC.HMAC.Conduit
 -- License     : BSD-style
@@ -12,6 +12,12 @@ module Crypto.MAC.HMAC.Conduit
     ( -- * Cryptographic hash functions
       sinkHMAC
     ) where
+
+import Control.Monad ((>>=))
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Control.Monad (Monad(return))
+import Prelude (($!))
 
 import Crypto.Hash
 import Crypto.MAC.HMAC

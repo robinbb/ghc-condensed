@@ -44,6 +44,7 @@ module TextBuilder
   )
 where
 
+
 import TextBuilder.Domains.ByteString
 import TextBuilder.Domains.Combinators
 import TextBuilder.Domains.Digits

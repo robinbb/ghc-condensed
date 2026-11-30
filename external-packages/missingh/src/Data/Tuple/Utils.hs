@@ -30,6 +30,7 @@ module Data.Tuple.Utils(
 -- | Construct a pair by duplication of a single value
 --
 -- @since 1.4.3.0
+
 dup :: a -> (a,a)
 dup a = (a,a)
 

@@ -8,6 +8,8 @@
 -- Finite Field Diffie-Hellman Ephemeral Parameters defined in RFC 7919.
 module Network.TLS.Extra.FFDHE where
 
+import Prelude (fromInteger)
+
 import Crypto.PubKey.DH
 import Network.TLS.Crypto.DH (DHParams)
 

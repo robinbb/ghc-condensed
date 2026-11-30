@@ -66,6 +66,17 @@ module Yamlet.Internal.Chars
   , skipBomsIn
   ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (elem, foldr, map)
+import Data.Bool (Bool, not, otherwise, (&&), (||))
+import Data.Function ((.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=), (>), (>=)))
+import Data.Int (Int)
+import Prelude (Integer, Num((+), (-)), fromIntegral)
+
 import Data.Bits
 import Data.Char
 import Data.Text.Array qualified as A

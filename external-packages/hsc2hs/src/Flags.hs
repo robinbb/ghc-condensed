@@ -1,6 +1,16 @@
 
 module Flags where
 
+import Data.List (break, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (FilePath)
+import Prelude (error)
+
 import System.Console.GetOpt
 
 data Mode

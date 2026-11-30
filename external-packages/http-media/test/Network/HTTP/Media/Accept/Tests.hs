@@ -1,5 +1,9 @@
 module Network.HTTP.Media.Accept.Tests (tests) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Network.HTTP.Media.Accept
 import Network.HTTP.Media.Gen
 import Test.Tasty (TestTree, testGroup)

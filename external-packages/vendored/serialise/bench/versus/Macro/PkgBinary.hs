@@ -1,6 +1,8 @@
 {-# OPTIONS_GHC -fno-warn-orphans -fsimpl-tick-factor=500 #-}
 module Macro.PkgBinary where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Macro.Types
 import Data.Binary as Binary
 import Data.Binary.Get as Binary

@@ -1,7 +1,5 @@
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE TypeFamilies #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE Rank2Types #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE Trustworthy #-}
 -----------------------------------------------------------------------------
@@ -18,6 +16,9 @@ module Data.Functor.Contravariant.Yoneda
   ( Yoneda(..)
   , liftYoneda, lowerYoneda
   ) where
+
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap))
 
 import Data.Functor.Contravariant
 import Data.Functor.Contravariant.Adjunction

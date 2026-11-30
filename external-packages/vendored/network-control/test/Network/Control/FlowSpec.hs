@@ -1,8 +1,8 @@
-{-# LANGUAGE LambdaCase #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# OPTIONS_GHC -Wno-orphans -Wno-incomplete-patterns #-}
 
 module Network.Control.FlowSpec (spec) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.List
 import Data.Text.Lazy (unpack)

@@ -7,6 +7,8 @@
 -- attrs land.
 module Route.RouteAttrSpec (spec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Yesod.Core
 import Test.Hspec
 import Yesod.Routes.TH.Types

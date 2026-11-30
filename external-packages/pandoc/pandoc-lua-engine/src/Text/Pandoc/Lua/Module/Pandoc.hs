@@ -1,7 +1,4 @@
-{-# LANGUAGE LambdaCase        #-}
-{-# LANGUAGE FlexibleContexts  #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeApplications  #-}
 {- |
    Module      : Text.Pandoc.Lua.Module.Pandoc
@@ -14,6 +11,8 @@ Main @pandoc@ module, containing element constructors and central functions.
 module Text.Pandoc.Lua.Module.Pandoc
   ( documentedModule
   ) where
+
+import Data.String (fromString)
 
 import Prelude hiding (read)
 import Control.Applicative ((<|>))

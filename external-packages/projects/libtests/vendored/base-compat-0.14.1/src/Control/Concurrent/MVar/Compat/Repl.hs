@@ -5,4 +5,5 @@
 module Control.Concurrent.MVar.Compat.Repl (
   module Control.Concurrent.MVar.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" Control.Concurrent.MVar.Compat

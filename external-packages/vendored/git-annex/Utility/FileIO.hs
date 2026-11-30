@@ -18,7 +18,6 @@
 
 {-# OPTIONS_GHC -fno-warn-tabs #-}
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 module Utility.FileIO
 (
@@ -38,10 +37,14 @@ module Utility.FileIO
 	writeFileString,
 	appendFileString,
 ) where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 
 #ifdef WITH_OSPATH
 
 #ifndef mingw32_HOST_OS
+
 import Utility.FileIO.CloseOnExec
 import Utility.FileIO.String
 #else

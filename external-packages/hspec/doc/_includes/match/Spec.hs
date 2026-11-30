@@ -1,4 +1,5 @@
 -- Spec.hs
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import           Test.Hspec
 
 main :: IO ()

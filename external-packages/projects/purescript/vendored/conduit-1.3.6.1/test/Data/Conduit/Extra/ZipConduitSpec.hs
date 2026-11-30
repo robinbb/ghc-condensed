@@ -1,4 +1,12 @@
 module Data.Conduit.Extra.ZipConduitSpec (spec) where
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+import Data.List (length, replicate)
+import Data.Function (id, ($), (.))
+import Control.Monad (mapM_)
+import Control.Applicative (Applicative(pure, (<*)))
+import Data.Int (Int)
+import Prelude (Num((+)))
 import Test.Hspec
 import Data.Conduit
 import qualified Data.Conduit.List as CL

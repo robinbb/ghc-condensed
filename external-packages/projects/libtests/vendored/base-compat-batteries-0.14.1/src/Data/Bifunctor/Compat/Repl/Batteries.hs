@@ -5,4 +5,5 @@
 module Data.Bifunctor.Compat.Repl.Batteries (
   module Data.Bifunctor.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" Data.Bifunctor.Compat

@@ -13,6 +13,20 @@ module Network.Socks5.Wire
   , SocksResponse (..)
   ) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
+import Data.List (length)
+import Data.Function (flip, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), mapM_)
+import Data.Eq (Eq)
+import Data.Enum (Enum(fromEnum, toEnum))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import Prelude (Num, error, fromIntegral)
+
 import           Control.Monad ( liftM4, replicateM )
 import qualified Data.ByteString as B
 import           Data.Serialize

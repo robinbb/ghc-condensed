@@ -2,6 +2,12 @@
 
 module Network.Socket.Fcntl where
 
+import Prelude (fromInteger)
+
+import Data.Bool (Bool(True))
+import Data.Eq (Eq((/=)))
+import System.IO (IO)
+
 import qualified System.Posix.Internals
 
 #if !defined(mingw32_HOST_OS)

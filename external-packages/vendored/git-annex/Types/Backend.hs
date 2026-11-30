@@ -9,6 +9,15 @@
 
 module Types.Backend where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List ((++))
+import Data.Maybe (Maybe)
+import Data.Bool (Bool)
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+
 import Types.Key
 import Types.KeySource
 import Utility.Metered

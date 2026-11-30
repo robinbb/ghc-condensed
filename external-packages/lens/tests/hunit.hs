@@ -20,6 +20,20 @@
 -----------------------------------------------------------------------------
 module Main (main) where
 
+import Prelude (fromInteger, negate)
+
+import Data.List (last, map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($), (.))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Num((+), (-)))
+
 import Control.Lens
 import Control.Monad.State
 import Data.Char

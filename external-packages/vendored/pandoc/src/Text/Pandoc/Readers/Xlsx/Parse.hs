@@ -21,6 +21,24 @@ module Text.Pandoc.Readers.Xlsx.Parse
   , archiveToXlsx
   ) where
 
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (any, concatMap, filter, lookup, map, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False), not, (&&))
+import Data.Function (const, ($), (.))
+import Control.Monad (Monad(return, (>>=)), mapM)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>=)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+import System.IO (FilePath)
+
 import Codec.Archive.Zip (Archive, Entry, findEntryByPath, fromEntry)
 import Data.List (find)
 import qualified Data.Map.Strict as M

@@ -23,6 +23,17 @@ module Data.Streaming.Zlib.Lowlevel
     , c_call_inflate_set_dictionary
     ) where
 
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Enum (Enum(fromEnum))
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (fromIntegral)
+
 import Data.Functor (void)
 import Foreign.C
 import Foreign.Ptr

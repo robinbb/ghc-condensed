@@ -1,6 +1,8 @@
 -- |
 module Tests.RootFinding ( tests ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Default.Class
 import Test.Tasty
 import Test.Tasty.HUnit

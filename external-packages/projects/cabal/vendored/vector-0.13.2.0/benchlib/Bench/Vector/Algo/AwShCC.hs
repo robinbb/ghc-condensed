@@ -1,6 +1,8 @@
 {-# OPTIONS -fno-spec-constr-count #-}
 module Bench.Vector.Algo.AwShCC (awshcc) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Vector.Unboxed as V
 
 awshcc :: (Int, Vector Int, Vector Int) -> Vector Int

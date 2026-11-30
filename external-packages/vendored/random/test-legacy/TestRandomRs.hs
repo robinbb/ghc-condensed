@@ -12,6 +12,8 @@
 
 module TestRandomRs where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad (liftM)
 import System.Random (randomRs, getStdGen)
 

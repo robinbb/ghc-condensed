@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Network.HTTP.Semantics.FillBuf (
     -- * Filling a buffer
@@ -12,6 +11,8 @@ module Network.HTTP.Semantics.FillBuf (
     fillFileBodyGetNext,
     fillStreamBodyGetNext,
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Exception (SomeException)
 import Control.Monad

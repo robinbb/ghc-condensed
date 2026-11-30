@@ -11,6 +11,18 @@
 -- Generates a string output that is similar to diff normal mode.
 -----------------------------------------------------------------------------
 module Data.Algorithm.DiffOutput where
+import Prelude (fromInteger)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Read (Read, read)
+import Text.Show (Show)
+import Prelude (Num((+), (-)))
 import Data.Algorithm.Diff
 import Text.PrettyPrint hiding ((<>))
 import Data.Char

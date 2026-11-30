@@ -1,7 +1,5 @@
 {-# LANGUAGE ConstraintKinds #-}
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE KindSignatures #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 #if HAVE_QUANTIFIED_CONSTRAINTS
 {-# LANGUAGE QuantifiedConstraints #-}
@@ -15,6 +13,11 @@ module Test.QuickCheck.Classes.Functor
     functorLaws
 #endif
   ) where
+
+import Data.Function (const, id, ($), (.))
+import Data.Eq (Eq)
+import Text.Show (Show)
+import Prelude (Integer)
 
 import Data.Functor
 import Test.QuickCheck hiding ((.&.))

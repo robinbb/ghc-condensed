@@ -1,5 +1,12 @@
 module Data.Record.HT.Private where
 
+import Data.List (all, dropWhile, head, map, (++))
+import Data.Bool (Bool)
+import Data.Function (const, ($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ordering(EQ))
+import Data.Monoid (Monoid(mconcat))
+
 import Data.Monoid (mconcat, )
 import Data.List.HT (switchL, )
 

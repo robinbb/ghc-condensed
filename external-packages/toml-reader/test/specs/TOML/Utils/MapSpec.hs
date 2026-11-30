@@ -1,6 +1,7 @@
-{-# LANGUAGE LambdaCase #-}
 
 module TOML.Utils.MapSpec (spec) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.List.NonEmpty (NonEmpty)
 import Data.List.NonEmpty qualified as NonEmpty

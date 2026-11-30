@@ -1,5 +1,8 @@
 module TestSourceMaps where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
 import Prelude
 
 import Control.Monad (void, forM_)

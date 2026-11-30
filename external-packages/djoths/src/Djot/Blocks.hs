@@ -1,13 +1,13 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE Strict #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 module Djot.Blocks
 ( parseDoc
 , toIdentifier
 )
 where
+
+import Data.String (fromString)
 
 import Prelude hiding (div)
 import Text.Read (readMaybe)

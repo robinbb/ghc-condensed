@@ -4,6 +4,8 @@
 -- Instead, modify xml/eiffel.xml and 'make bootstrap'.
 module Skylighting.Syntax.Eiffel (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

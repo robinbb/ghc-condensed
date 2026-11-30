@@ -10,6 +10,8 @@ module Language.PureScript.TypeChecker.Entailment
   , findDicts
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 import Protolude (ordNub, headMay, headDef)
 

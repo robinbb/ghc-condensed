@@ -11,6 +11,13 @@ module Logs.ContentIdentifier (
 	getContentIdentifiers,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+
 import Annex.Common
 import Logs
 import Logs.MapLog

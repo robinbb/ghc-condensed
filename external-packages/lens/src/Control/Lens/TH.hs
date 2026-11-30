@@ -83,8 +83,6 @@ module Control.Lens.TH
   , classIdNamer
   ) where
 
-import Prelude ()
-
 import Control.Monad.Trans.Class
 import Control.Monad.Trans.State
 import Control.Monad.Trans.Writer

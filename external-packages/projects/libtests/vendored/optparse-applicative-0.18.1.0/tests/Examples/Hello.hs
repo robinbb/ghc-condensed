@@ -1,6 +1,8 @@
 {-# LANGUAGE CPP #-}
 module Examples.Hello where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Options.Applicative
 import Data.Semigroup ((<>))
 import Control.Monad (replicateM_)

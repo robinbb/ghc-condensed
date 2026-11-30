@@ -1,16 +1,9 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE FunctionalDependencies #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE TypeFamilies #-}
-{-# LANGUAGE KindSignatures #-}
 {-# LANGUAGE Trustworthy #-}
 #if !MIN_VERSION_base(4, 9, 0)
-{-# LANGUAGE DataKinds #-}
 #endif
 
 -- This is needed because ErrorT is deprecated.
@@ -52,6 +45,14 @@ module Lens.Micro.Mtl.Internal
 )
 where
 
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
 
 import Control.Applicative
 #if MIN_VERSION_mtl(2, 3, 0)

@@ -1,10 +1,11 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 
 -- | Tests for "Test.ChasingBottoms.Nat".
 
 -- The automatically derived 'Typeable' instance is not tested.
 
 module Test.ChasingBottoms.Nat.Tests (tests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Test.ChasingBottoms.Nat
 import Test.ChasingBottoms.SemanticOrd

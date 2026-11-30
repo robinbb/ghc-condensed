@@ -4,6 +4,8 @@
 -- Instead, modify xml/stan.xml and 'make bootstrap'.
 module Skylighting.Syntax.Stan (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

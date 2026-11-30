@@ -1,10 +1,12 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE EmptyCase #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TypeFamilies #-}
 
 module EmptyCaseSpec (main, spec) where
+
+import Data.Bool (Bool(True))
+import Control.Monad (Monad(return))
+import System.IO (IO)
 
 import Generics.Deriving.TH
 import Test.Hspec

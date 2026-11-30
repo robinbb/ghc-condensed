@@ -13,6 +13,8 @@
 
 module QC.IPv6.Types where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.Text as T
 
 data IPv6Addr = IPv6Addr T.Text

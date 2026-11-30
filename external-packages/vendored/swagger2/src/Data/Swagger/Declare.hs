@@ -1,7 +1,5 @@
 {-# LANGUAGE DeriveFunctor #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE FunctionalDependencies #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE UndecidableInstances #-}
 -- |
 -- Module:      Data.Swagger.Declare
@@ -10,6 +8,9 @@
 --
 -- Declare monad transformer and associated functions.
 module Data.Swagger.Declare where
+
+import Data.Eq ((==))
+import Prelude (fromInteger, fromRational, negate)
 
 import Prelude ()
 import Prelude.Compat

@@ -5,6 +5,8 @@ module Desugar(
     records, untyped, irrefutable, core, core2, singleCase
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import HSE
 import Data.Generics.PlateData
 import Data.Maybe

@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase #-}
 {-|
 Module      : Text.Jira.Parser.Shared
 Copyright   : © 2019–2023 Albert Krewinkel
@@ -15,6 +14,18 @@ module Text.Jira.Parser.Shared
   , icon'
   , colorName
   ) where
+
+import Data.Eq ((==))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (elem, (++))
+import Data.Bool ((||))
+import Data.Function (($))
+import Data.Functor (Functor((<$)), (<$>))
+import Control.Monad (Monad((>>=)), MonadFail(fail))
+import Control.Applicative (Applicative(pure, (*>), (<*), (<*>)))
+import Data.String (String)
 
 import Data.Char (isLetter)
 import Data.Text (Text)

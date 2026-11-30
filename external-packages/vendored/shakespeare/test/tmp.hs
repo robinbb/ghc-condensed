@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 data Url = Home | Img
 renderUrl' Home = "http://localhost/"
 renderUrl' Img = "http://localhost/image.png"

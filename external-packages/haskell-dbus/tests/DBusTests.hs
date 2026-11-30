@@ -17,6 +17,8 @@ module Main
     , main
     ) where
 
+import System.IO (IO)
+
 import Test.Tasty
 
 import DBusTests.Address

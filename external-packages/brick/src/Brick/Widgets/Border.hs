@@ -28,6 +28,20 @@ module Brick.Widgets.Border
   )
 where
 
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(False, True))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Prelude (Num((+), (-)))
+
 #if !(MIN_VERSION_base(4,11,0))
 import Data.Monoid ((<>))
 #endif

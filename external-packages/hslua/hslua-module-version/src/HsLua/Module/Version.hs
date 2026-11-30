@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-|
 Module      : HsLua.Module.Version
@@ -18,6 +17,8 @@ module HsLua.Module.Version (
   , peekVersionFuzzy
   )
 where
+
+import Data.String (fromString)
 
 import Prelude hiding (error)
 import Control.Applicative (optional)

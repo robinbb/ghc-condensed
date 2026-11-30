@@ -98,6 +98,10 @@ module Text.Regex.Posix.Wrap(
 
 #include "myfree.h"
 
+import Data.Eq ((==))
+import Control.Monad ((>>=))
+import Prelude (fromInteger, negate)
+
 import Prelude
   ( Bool(True, False), otherwise
   , Either(Left, Right)

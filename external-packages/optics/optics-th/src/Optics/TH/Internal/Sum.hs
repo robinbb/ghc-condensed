@@ -6,6 +6,10 @@ module Optics.TH.Internal.Sum
   , makeDecPrisms
   ) where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Char
 import Data.Maybe
 import Data.Traversable

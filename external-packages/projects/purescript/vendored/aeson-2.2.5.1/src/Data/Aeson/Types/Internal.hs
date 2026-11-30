@@ -1,8 +1,6 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE Rank2Types #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TemplateHaskellQuotes #-}
 
@@ -81,9 +79,33 @@ module Data.Aeson.Types.Internal
     , DotNetTime(..)
     ) where
 
+import Prelude (fromInteger)
+
+import Data.List (all, concatMap, foldr, map, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (uncurry)
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Char (Char)
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>=)), MonadFail(fail))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Foldable (Foldable(foldMap))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq)
+import Data.Ord (Ord(compare, (<=), (>)), Ordering(EQ, GT, LT))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Read (Read)
+import Text.Show (Show(show, showsPrec), showChar, showParen, showString)
+import Prelude (Integer, Num((-)), error, seq)
+
 import Data.Aeson.Internal.Prelude
 
 import Control.DeepSeq (NFData(..))
+import Data.Kind (Type)
 import Control.Exception (Exception (..))
 import Control.Monad (MonadPlus(..), ap)
 import Data.Char (isLower, isUpper, toLower, isAlpha, isAlphaNum)
@@ -276,7 +298,7 @@ type Success a f r = a -> f r
 --  "parser".  Instead you might like to think of 'Parser' as a "parse result",
 -- i.e. a parser to which the input has already been applied.
 newtype Parser a = Parser {
-      runParser :: forall f r.
+      runParser :: forall (f :: Type -> Type) (r :: Type).
                    JSONPath
                 -> Failure f r
                 -> Success a f r

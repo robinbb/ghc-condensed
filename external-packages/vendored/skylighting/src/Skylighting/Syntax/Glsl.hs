@@ -4,6 +4,8 @@
 -- Instead, modify xml/glsl.xml and 'make bootstrap'.
 module Skylighting.Syntax.Glsl (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

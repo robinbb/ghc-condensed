@@ -1,9 +1,11 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE RecordWildCards #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# OPTIONS_GHC -Wno-deprecations #-}
 -- | Test vectors from RFC 3217.
 module KeyWrap.TripleDES (tripledeskwTests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 
 import Data.ByteString (ByteString, pack)
 import Data.Maybe (fromJust)

@@ -6,6 +6,8 @@ module Network.HTTP2.Server.Worker (
     runServer,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Concurrent.STM
 import qualified Control.Exception as E
 import Data.IORef

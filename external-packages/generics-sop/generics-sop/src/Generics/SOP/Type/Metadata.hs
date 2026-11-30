@@ -1,4 +1,3 @@
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE UndecidableSuperClasses #-}
 -- | Type-level metadata
@@ -32,6 +31,8 @@ module Generics.SOP.Type.Metadata
     -- * re-exports
   , Associativity(..)
   ) where
+
+import Prelude (Num(fromInteger))
 
 #if __GLASGOW_HASKELL__ <802
 import Data.Kind (Type)

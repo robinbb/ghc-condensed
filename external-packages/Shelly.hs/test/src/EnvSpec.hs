@@ -1,6 +1,12 @@
 {-# LANGUAGE CPP #-}
 module EnvSpec ( envSpec ) where
 
+import Control.Monad ((>>=), (>>))
+import Data.String (fromString)
+
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+
 import TestInit
 import Data.Maybe
 

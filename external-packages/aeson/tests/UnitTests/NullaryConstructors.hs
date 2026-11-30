@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE OverloadedStrings #-}
 
 {-# OPTIONS_GHC -fno-warn-deprecations #-}
@@ -7,6 +6,9 @@ module UnitTests.NullaryConstructors
     (
       nullaryConstructors
     ) where
+
+
+import Data.String (fromString)
 
 import Prelude.Compat
 

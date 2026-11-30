@@ -1,6 +1,22 @@
 {-# OPTIONS_GHC -Wno-orphans #-}
 module Main where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (concat, concatMap, map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq((==)))
+import Data.Enum (Enum(fromEnum, toEnum))
+import Text.Show (Show(show, showList))
+import System.IO (IO)
+import Prelude (Integer, error)
+
 import Test.Tasty (defaultMain, testGroup, TestTree)
 import Test.Tasty.QuickCheck (testProperty)
 import Test.Tasty.HUnit (testCase)

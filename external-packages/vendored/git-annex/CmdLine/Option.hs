@@ -9,6 +9,17 @@
 
 module CmdLine.Option where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List ((++))
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat))
+
 import Options.Applicative
 
 import CmdLine.AnnexSetter

@@ -4,6 +4,8 @@
 -- Instead, modify xml/prolog.xml and 'make bootstrap'.
 module Skylighting.Syntax.Prolog (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

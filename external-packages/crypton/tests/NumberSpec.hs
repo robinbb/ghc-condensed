@@ -2,6 +2,22 @@
 
 module NumberSpec (spec) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (and, concat, filter, foldl, iterate, length, map,
+                  replicate, takeWhile, zip, zipWith, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), not, (&&))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=), (>), (>=)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Integer, Integral(div, mod),
+                Num(abs, negate, (*), (+), (-)), error, fromIntegral, odd,
+                seq, (^))
+
 import Imports
 
 import Crypto.Number.Basic

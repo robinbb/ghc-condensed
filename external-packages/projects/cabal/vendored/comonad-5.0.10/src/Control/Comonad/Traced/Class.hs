@@ -1,6 +1,4 @@
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE FunctionalDependencies #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE Safe #-}
 -----------------------------------------------------------------------------
@@ -17,6 +15,9 @@ module Control.Comonad.Traced.Class
   ( ComonadTraced(..)
   , traces
   ) where
+
+import Data.Function ((.))
+import Data.Monoid (Monoid)
 
 import Control.Comonad
 import Control.Comonad.Trans.Class

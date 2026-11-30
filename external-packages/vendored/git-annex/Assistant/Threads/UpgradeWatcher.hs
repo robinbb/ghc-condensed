@@ -11,6 +11,14 @@ module Assistant.Threads.UpgradeWatcher (
 	upgradeWatcherThread
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Prelude (Num((+)))
+
 import Assistant.Common
 import Assistant.Upgrade
 import Utility.DirWatcher

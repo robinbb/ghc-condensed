@@ -1,8 +1,7 @@
-{-# LANGUAGE PolyKinds, StandaloneDeriving #-}
+{-# LANGUAGE StandaloneDeriving #-}
 #if __GLASGOW_HASKELL__ < 806
 -- Before GHC 8.6, TypeInType was required to explicitly quantify kind variables.
 -- After GHC 8.6, this feature was incorporated into PolyKinds.
-{-# LANGUAGE TypeInType #-}
 #endif
 -- | Singleton types corresponding to type-level data structures.
 --
@@ -23,6 +22,14 @@ module Data.SOP.Sing
   , shape
   , lengthSList
   ) where
+
+import Prelude (fromInteger)
+
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Text.Show (Show)
+import Prelude (Num((+)))
 
 import Data.Kind (Type)
 import Data.Proxy (Proxy(..))

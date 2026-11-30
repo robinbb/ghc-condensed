@@ -8,6 +8,8 @@ module Language.PureScript.Sugar.TypeClasses
   , superClassDictionaryNames
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Control.Arrow (first, second)

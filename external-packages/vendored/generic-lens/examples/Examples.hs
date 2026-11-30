@@ -1,20 +1,18 @@
 {-# LANGUAGE AllowAmbiguousTypes          #-}
-{-# LANGUAGE DataKinds                    #-}
 {-# LANGUAGE DeriveGeneric                #-}
-{-# LANGUAGE DuplicateRecordFields        #-}
-{-# LANGUAGE FlexibleContexts             #-}
 {-# LANGUAGE GADTs                        #-}
-{-# LANGUAGE NoMonomorphismRestriction    #-}
 {-# LANGUAGE OverloadedLabels             #-}
 {-# LANGUAGE PartialTypeSignatures        #-}
-{-# LANGUAGE Rank2Types                   #-}
-{-# LANGUAGE ScopedTypeVariables          #-}
 {-# LANGUAGE TypeApplications             #-}
 {-# LANGUAGE UndecidableInstances         #-}
 {-# OPTIONS_GHC -Wno-missing-signatures   #-}
 {-# OPTIONS_GHC -fno-warn-unused-imports  #-}
 
 module Examples where
+
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Function ((&))
 import Data.Generics.Internal.VL.Lens

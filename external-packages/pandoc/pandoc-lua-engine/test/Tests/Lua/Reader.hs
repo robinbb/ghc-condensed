@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase        #-}
 {- |
 Module      : Tests.Lua.Reader
 Copyright   : © 2022-2024 Albert Krewinkel
@@ -8,6 +7,8 @@ Maintainer  : Albert Krewinkel <albert+pandoc@tarleb.com>
 Tests for custom Lua readers.
 -}
 module Tests.Lua.Reader (tests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Arrow ((>>>))
 import Data.Char (chr)

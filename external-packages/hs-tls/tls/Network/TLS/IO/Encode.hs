@@ -7,6 +7,17 @@ module Network.TLS.IO.Encode (
     encodeUpdateTranscriptHash13,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.Either (Either)
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.Monoid (Monoid(mconcat))
+import Text.Show (Show(show))
+import System.IO (IO)
+
 import Control.Concurrent.MVar
 import Control.Monad.State.Strict
 import qualified Data.ByteString as B

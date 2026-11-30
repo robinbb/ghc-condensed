@@ -12,6 +12,18 @@ module Hledger.UI.TransactionScreen
 ,tsHandle
 ) where
 
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromRational, negate)
+
+import Data.Bool (Bool(False), (&&))
+import Data.Function (flip, id, ($), (.))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq((==)))
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import Prelude (Integer, Num(fromInteger, (+), (-)))
+
 import Brick
 import Brick.Widgets.Edit (editorText, renderEditor)
 import Brick.Widgets.List (listMoveTo)

@@ -43,7 +43,7 @@ library
 
     default-language:   GHC2021
     default-extensions:
-        LinearTypes MagicHash NumDecimals UnboxedTuples UnicodeSyntax
+        LinearTypes MagicHash UnboxedTuples UnicodeSyntax
         UnliftedDatatypes ViewPatterns
 
     ghc-options:        -Wall -O2 -fexpose-all-unfoldings
@@ -60,7 +60,7 @@ test-suite linear-builder-tests
     hs-source-dirs:     test
     default-language:   GHC2021
     default-extensions:
-        DerivingStrategies LinearTypes MagicHash NumDecimals
+        DerivingStrategies LinearTypes MagicHash
         PatternSynonyms UnboxedTuples UnicodeSyntax
 
     ghc-options:
@@ -85,7 +85,7 @@ benchmark linear-builder-bench
         BenchText
 
     default-language:   GHC2021
-    default-extensions: CPP LinearTypes NumDecimals UnicodeSyntax
+    default-extensions: CPP LinearTypes UnicodeSyntax
     ghc-options:        -Wall -rtsopts -O2 -fproc-alignment=64
     build-depends:
         base,

@@ -3,6 +3,11 @@
 
 module Tests.Deriving (testTree) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
 import           GHC.Generics
 
 import qualified Codec.Serialise as Serialise

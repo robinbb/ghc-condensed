@@ -1,6 +1,16 @@
-{-# LANGUAGE TypeFamilies, GeneralizedNewtypeDeriving, DeriveDataTypeable #-}
+{-# LANGUAGE TypeFamilies, GeneralizedNewtypeDeriving #-}
 
 module Test.Version(main) where
+
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+import System.IO (appendFile, writeFile)
+import Prelude (Integral(mod))
 
 import Development.Shake
 import Development.Shake.Classes

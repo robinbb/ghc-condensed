@@ -6,6 +6,9 @@ module Data.ByteString.Lazy.Optics
   , pattern Chars
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import GHC.OverloadedLabels (fromLabel)
+
 import Data.ByteString.Lazy (ByteString)
 import qualified Data.ByteString.Lazy       as Words
 import qualified Data.ByteString.Lazy.Char8 as Char8

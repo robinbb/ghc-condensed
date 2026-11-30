@@ -4,6 +4,8 @@
 -- Instead, modify xml/purebasic.xml and 'make bootstrap'.
 module Skylighting.Syntax.Purebasic (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

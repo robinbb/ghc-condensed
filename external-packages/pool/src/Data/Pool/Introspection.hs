@@ -23,6 +23,18 @@ module Data.Pool.Introspection
   , destroyAllResources
   ) where
 
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Double, Num((-)), ($!))
+
 import Control.Concurrent.STM
 import Control.Exception
 import Control.Monad

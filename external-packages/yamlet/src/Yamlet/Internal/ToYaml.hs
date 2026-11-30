@@ -16,6 +16,23 @@ module Yamlet.Internal.ToYaml
   , scalar
   ) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
+import Data.List (map, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool, not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (id, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+import Prelude (Double, Float, Integer, Integral(div, rem, toInteger),
+                Num(abs, fromInteger, negate, (*), (+), (-)),
+                RealFrac(round), (^))
+
 import Control.Applicative
 import Data.Fixed
 import Data.Foldable

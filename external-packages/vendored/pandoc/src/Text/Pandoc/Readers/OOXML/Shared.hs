@@ -28,6 +28,20 @@ module Text.Pandoc.Readers.OOXML.Shared
   , findAttrByName
   ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (foldr)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool, (&&))
+import Data.Function (id, (.))
+import Data.Eq (Eq((==)))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Prelude (Double, Fractional((/)), Integer, Num((*)), RealFrac(round),
+                fromIntegral)
+
 import qualified Data.Map as M
 import qualified Data.Text as T
 import Data.Text (Text)

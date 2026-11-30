@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 #ifdef TRUSTWORTHY
 {-# LANGUAGE Trustworthy #-}
 #endif
@@ -17,6 +16,10 @@ module Control.Lens.Internal.Iso
   ( Exchange(..)
   , Reversing(..)
   ) where
+
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
+import qualified Prelude (reverse)
 
 import Data.Profunctor
 import Data.Profunctor.Unsafe

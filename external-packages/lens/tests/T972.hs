@@ -1,11 +1,11 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE TemplateHaskell #-}
 
 #if __GLASGOW_HASKELL__ < 806
-{-# LANGUAGE TypeInType #-}
 #endif
 module T972 where
+
+import Data.Int (Int)
 
 import Control.Lens
 import Data.Proxy

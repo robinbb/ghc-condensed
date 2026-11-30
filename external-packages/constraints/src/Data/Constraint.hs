@@ -1,17 +1,11 @@
 {-# LANGUAGE AllowAmbiguousTypes #-}
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE ConstraintKinds #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DerivingStrategies #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE FunctionalDependencies #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE QuantifiedConstraints #-}
-{-# LANGUAGE Rank2Types #-}
 {-# LANGUAGE RoleAnnotations #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE TypeFamilies #-}
@@ -30,9 +24,9 @@
 -- @ConstraintKinds@ made type classes into types of a new kind, @Constraint@.
 --
 -- @
--- 'Eq' :: * -> 'Constraint'
--- 'Ord' :: * -> 'Constraint'
--- 'Monad' :: (* -> *) -> 'Constraint'
+-- 'Eq' :: Type -> 'Constraint'
+-- 'Ord' :: Type -> 'Constraint'
+-- 'Monad' :: (Type -> Type) -> 'Constraint'
 -- @
 --
 -- The need for this extension was first publicized in the paper
@@ -73,6 +67,27 @@ module Data.Constraint
   , Class(..)
   , (:=>)(..)
   ) where
+import Prelude (fromInteger)
+import Data.Maybe (Maybe)
+import Data.Either (Either)
+import Data.Bool (Bool(True))
+import Data.Char (Char)
+import Data.Function (const, ($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, (>)), Ordering(EQ))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Enum (Enum(fromEnum, toEnum))
+import Data.Int (Int)
+import Data.Word (Word)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Read (Read)
+import Text.Show (Show(showsPrec), showParen, showString)
+import System.IO (IO)
+import Prelude (Double, Float, Floating, Fractional, Integer, Integral, Num,
+                Real, RealFloat, RealFrac, error, type (~))
+import qualified Prelude (id)
+import Data.Kind (Type)
 import Control.Applicative
 import Control.Category
 import Control.DeepSeq
@@ -108,7 +123,7 @@ import Data.Boring (Boring (..))
 --
 -- Pattern matching on the 'Dict' constructor will bring this instance into scope.
 --
-data Dict :: Constraint -> * where
+data Dict :: Constraint -> Type where
   Dict :: a => Dict a
 
 deriving stock instance (Typeable p, p) => Data (Dict p)

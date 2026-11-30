@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE PolyKinds    #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
@@ -10,6 +9,9 @@ module Barbies.Internal.FunctorT
   )
 
 where
+
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
 
 import Barbies.Generics.Functor (GFunctor(..))
 

@@ -2,6 +2,21 @@
 
 module PubKey.PSSSpec (spec) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (minimum, zipWith)
+import Data.Maybe (Maybe(Nothing))
+import Data.Either (Either(Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Num((*), (+), (-)), (^))
+
 import Crypto.Number.Basic (numBits)
 import Crypto.Number.Serialize (i2ospOf_, os2ip)
 import Crypto.PubKey.RSA

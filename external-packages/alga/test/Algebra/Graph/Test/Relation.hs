@@ -13,6 +13,10 @@ module Algebra.Graph.Test.Relation (
     testRelation
     ) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Algebra.Graph.Relation
 import Algebra.Graph.Relation.Preorder
 import Algebra.Graph.Relation.Reflexive

@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts           #-}
 {-# LANGUAGE OverloadedStrings          #-}
 {- |
 Module      : Text.Pandoc.Parsing.Citations
@@ -13,6 +12,18 @@ module Text.Pandoc.Parsing.Citations
   ( citeKey
   )
 where
+
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True), not, (||))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor (Functor((<$)), (<$>))
+import Control.Monad (Monad(return), (=<<))
+import Control.Applicative (Applicative((<*)))
+import Data.Eq (Eq((==)))
 
 import Control.Monad (guard, MonadPlus(mzero))
 import Data.Char (isAlphaNum , isSpace)

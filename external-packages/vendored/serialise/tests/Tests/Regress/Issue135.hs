@@ -4,6 +4,8 @@ module Tests.Regress.Issue135
   ( testTree -- :: TestTree
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Codec.Serialise
 
 import           Test.Tasty

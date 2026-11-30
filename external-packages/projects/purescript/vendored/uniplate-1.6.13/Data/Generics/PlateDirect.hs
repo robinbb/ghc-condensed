@@ -1,4 +1,3 @@
-{-# LANGUAGE MultiParamTypeClasses #-}
 
 {- |
     /DEPRECATED/: Use "Data.Generics.Uniplate.Direct" instead.

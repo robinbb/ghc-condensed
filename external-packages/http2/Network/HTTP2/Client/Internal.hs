@@ -12,6 +12,8 @@ module Network.HTTP2.Client.Internal (
     runIO,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Network.HTTP.Semantics.Client
 import Network.HTTP.Semantics.Client.Internal
 

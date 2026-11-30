@@ -1,8 +1,5 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeFamilies #-}
 
 {-# OPTIONS_GHC -Wall #-}
@@ -42,6 +39,24 @@ module Test.QuickCheck.Classes.Base.IsList
   , mapMaybeMProp
 #endif
   ) where
+
+import Prelude (fromInteger)
+
+import Data.List (filter, length, map, replicate, zip, (++))
+import Data.Maybe (Maybe)
+import Data.Tuple (uncurry)
+import Data.Bool (Bool(False, True))
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return), mapM)
+import Control.Applicative (Applicative(liftA2))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Data.Enum (Enum(enumFrom))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Integer, Num((+)), type (~))
 
 #if MIN_VERSION_base(4,7,0)
 import Control.Applicative

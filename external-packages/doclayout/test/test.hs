@@ -1,7 +1,8 @@
 {-# LANGUAGE CPP                 #-}
 {-# LANGUAGE OverloadedStrings   #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 import Text.DocLayout
 import Text.Emoji
 import Test.Tasty

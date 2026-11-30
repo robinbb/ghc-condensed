@@ -35,6 +35,14 @@ module Blaze.ByteString.Builder.Html.Utf8
     , fromHtmlEscapedLazyText
     ) where
 
+import Data.Bool ((||))
+import Data.Char (Char)
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>), (>=)))
+import Data.String (String)
+import Text.Show (Show(show))
+
 import Data.ByteString.Char8 ()  -- for the 'IsString' instance of bytesrings
 
 import qualified Data.Text      as TS

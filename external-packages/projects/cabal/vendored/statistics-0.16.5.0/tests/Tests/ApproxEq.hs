@@ -1,9 +1,11 @@
-{-# LANGUAGE FlexibleContexts, FlexibleInstances, TypeFamilies #-}
+{-# LANGUAGE TypeFamilies #-}
 
 module Tests.ApproxEq
     (
       ApproxEq(..)
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Complex (Complex(..), realPart)
 import Data.List (intersperse)

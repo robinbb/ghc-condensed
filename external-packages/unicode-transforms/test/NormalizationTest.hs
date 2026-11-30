@@ -11,6 +11,8 @@
 -- Portability : GHC
 --
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 import Control.Monad (when)
 import qualified Data.ByteString as B
 import Data.Char (chr, isSpace, ord, toUpper)

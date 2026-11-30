@@ -1,5 +1,5 @@
-{-# LANGUAGE GeneralizedNewtypeDeriving, DeriveDataTypeable, ScopedTypeVariables, NamedFieldPuns #-}
-{-# LANGUAGE ViewPatterns, RecordWildCards, FlexibleInstances, TypeFamilies, ConstraintKinds #-}
+{-# LANGUAGE GeneralizedNewtypeDeriving, NamedFieldPuns #-}
+{-# LANGUAGE ViewPatterns, RecordWildCards, TypeFamilies, ConstraintKinds #-}
 
 module Development.Shake.Internal.Rules.File(
     need, needHasChanged, needBS, needed, neededBS, want,

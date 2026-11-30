@@ -18,6 +18,19 @@ of a CSL JSON bibliography.
 -}
 module Text.Pandoc.Writers.CslJson ( writeCslJson )
 where
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False))
+import Data.Function (const, ($), (.))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Foldable (Foldable(foldMap))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare))
 import Data.Text (Text)
 import qualified Data.Text as T
 import qualified Text.Pandoc.UTF8 as UTF8

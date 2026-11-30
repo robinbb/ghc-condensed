@@ -11,6 +11,15 @@ module Assistant.Threads.Upgrader (
 	upgraderThread
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>)))
+import Prelude (Num((*)))
+
 import Assistant.Common
 import Assistant.Upgrade
 

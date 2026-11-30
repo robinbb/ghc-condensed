@@ -1,5 +1,7 @@
 {-# LANGUAGE OverloadedStrings #-}
 
+import Data.String (fromString)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.ByteString.Char8 (pack)
 import Data.ByteString.Lazy (fromChunks)
 import Data.Text ()

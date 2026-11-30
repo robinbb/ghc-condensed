@@ -1,9 +1,10 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE TemplateHaskell #-}
 
 module DataFamilies.Encoders (module DataFamilies.Encoders) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Prelude.Compat
 

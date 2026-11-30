@@ -1,5 +1,15 @@
 {-# LANGUAGE ViewPatterns #-}
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+import Data.List (concat, map)
+import Data.Bool (Bool(False), not, (&&))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (fromIntegral)
 import Control.Monad (replicateM)
 import Data.Bits
 import qualified Data.ByteString.Lazy as BL

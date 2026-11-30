@@ -1,6 +1,10 @@
 {-# LANGUAGE DeriveGeneric #-}
 module Macro.Types (module Macro.Types, Version(..)) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import GHC.Generics
 
 newtype InstalledPackageId = InstalledPackageId String

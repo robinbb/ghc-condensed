@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE Trustworthy #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 {-# OPTIONS_GHC -fno-warn-deprecations #-} -- Suppress warnings around Control.Monad.Trans.Error
 -- | Use lazy I\/O for consuming the contents of a source. Warning: All normal
@@ -12,6 +10,12 @@ module Data.Conduit.Lazy
     ( lazyConsume
     , MonadActive (..)
     ) where
+
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Monoid (Monoid)
+import System.IO (IO)
 
 import Data.Conduit
 import Data.Conduit.Internal (Pipe (..), ConduitT (..))

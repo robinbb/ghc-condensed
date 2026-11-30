@@ -173,17 +173,11 @@ Library
   Default-Extensions:
         RecordWildCards,
         TypeFamilies,
-        MultiParamTypeClasses,
-        FlexibleContexts,
-        FlexibleInstances,
         FunctionalDependencies,
         DeriveFunctor,
-        DeriveDataTypeable,
         OverloadedStrings,
         TupleSections,
-        ScopedTypeVariables,
-        EmptyDataDecls,
-        Rank2Types
+        EmptyDataDecls 
 
 Executable GetObjectV4
   Main-is: GetObjectV4.hs

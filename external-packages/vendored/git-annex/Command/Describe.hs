@@ -7,6 +7,14 @@
 
 module Command.Describe where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(True), not)
+import Data.Function (($), (.))
+import Data.String (String)
+
 import Command
 import qualified Remote
 import Logs.UUID

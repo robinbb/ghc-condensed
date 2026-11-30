@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP        #-}
 {-# LANGUAGE MagicHash  #-}
-{-# LANGUAGE Rank2Types #-}
 {-# LANGUAGE BangPatterns #-}
 
 -----------------------------------------------------------------------------
@@ -98,6 +97,15 @@ module Data.Serialize.Get (
     , getEitherOf
     , getNested
   ) where
+
+import Prelude (fromInteger)
+
+import Data.List (init, reverse, unlines)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Control.Monad (MonadFail(fail))
+import Text.Show (Show(show))
+import Prelude (Num((+), (-)), fromIntegral)
 
 import qualified Control.Applicative as A
 import qualified Control.Monad as M

@@ -1,4 +1,3 @@
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE RecordWildCards       #-}
 {-# LANGUAGE TupleSections         #-}
 {-# LANGUAGE TypeFamilies          #-}
@@ -6,6 +5,8 @@ module Aws.Iam.Commands.UpdateGroup
     ( UpdateGroup(..)
     , UpdateGroupResponse(..)
     ) where
+
+import Data.String (fromString)
 
 import           Aws.Core
 import           Aws.Iam.Core

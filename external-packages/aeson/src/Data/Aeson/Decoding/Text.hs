@@ -1,13 +1,14 @@
 {-# LANGUAGE BangPatterns        #-}
 {-# LANGUAGE CPP                 #-}
 {-# LANGUAGE OverloadedStrings   #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE ViewPatterns        #-}
 {-# OPTIONS_GHC -O2 #-}
 -- | Parser from strict 'Text' to 'Tokens'.
 module Data.Aeson.Decoding.Text (
     textToTokens,
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Data.Char                            (chr)
 import           Data.Integer.Conversion              (textToInteger)

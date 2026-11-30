@@ -1,11 +1,5 @@
 {-# LANGUAGE ConstraintKinds #-}
 {-# LANGUAGE AllowAmbiguousTypes   #-}
-{-# LANGUAGE DataKinds             #-}
-{-# LANGUAGE FlexibleContexts      #-}
-{-# LANGUAGE FlexibleInstances     #-}
-{-# LANGUAGE KindSignatures        #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE ScopedTypeVariables   #-}
 {-# LANGUAGE TypeApplications      #-}
 {-# LANGUAGE TypeFamilies          #-}
 {-# LANGUAGE TypeOperators         #-}
@@ -29,6 +23,9 @@ module Data.Generics.Sum.Internal.Typed
   , derived
   , GAsType (..)
   ) where
+
+import Data.Bool (Bool(False, True))
+import Data.Function ((.))
 
 import Data.Kind
 import GHC.Generics

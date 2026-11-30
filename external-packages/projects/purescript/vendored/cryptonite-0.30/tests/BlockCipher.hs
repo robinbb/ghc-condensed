@@ -12,6 +12,8 @@ module BlockCipher
     , CipherInfo
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Imports
 import           Data.Maybe
 import           Crypto.Error

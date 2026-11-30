@@ -16,6 +16,8 @@ module Crypto.Store.PKCS8.EC
     , module Data.X509.EC
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Data.ASN1.OID
 import qualified Data.ByteString as B
 import           Data.Maybe (fromMaybe)

@@ -1,9 +1,5 @@
-{-# LANGUAGE PolyKinds #-}
 {-# OPTIONS_HADDOCK hide #-}
 {-# LANGUAGE GADTs                     #-}
-{-# LANGUAGE NoMonomorphismRestriction #-}
-{-# LANGUAGE Rank2Types                #-}
-{-# LANGUAGE ScopedTypeVariables       #-}
 {-# LANGUAGE TypeFamilies              #-}
 {-# LANGUAGE TypeFamilyDependencies    #-}
 {-# LANGUAGE TypeOperators             #-}
@@ -21,6 +17,9 @@
 --
 -----------------------------------------------------------------------------
 module Data.Generics.Internal.VL.Iso where
+
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap))
 
 import Data.Coerce (coerce)
 import Data.Functor.Identity (Identity(..))

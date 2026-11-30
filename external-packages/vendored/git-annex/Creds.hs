@@ -23,6 +23,15 @@ module Creds (
 	includeCredsInfo,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool, otherwise)
+import Data.Function (($), (.))
+import Data.String (String)
+
 import Annex.Common
 import qualified Annex
 import Types.Creds

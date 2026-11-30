@@ -37,7 +37,6 @@
 -- some types which derive instances via these wrappers.
 
 {-# LANGUAGE DefaultSignatures #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE Safe #-}
 {-# LANGUAGE UndecidableInstances #-}
 
@@ -58,6 +57,9 @@ module Generics.Deriving.Default
 
     -- $other-kinds
   ) where
+
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
 
 import Control.Monad (liftM)
 

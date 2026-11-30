@@ -1,6 +1,8 @@
 
 module Uniplate.Slowdown(slowdown) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Uniplate.Type
 import Uniplate.Timer
 import Control.Exception

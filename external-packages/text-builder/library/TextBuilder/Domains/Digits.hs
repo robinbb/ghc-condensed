@@ -1,5 +1,6 @@
 module TextBuilder.Domains.Digits where
 
+
 import qualified Data.Text.Array as TextArray
 import qualified TextBuilder.Domains.Digits.Codepoints as Codepoints
 import TextBuilder.Prelude

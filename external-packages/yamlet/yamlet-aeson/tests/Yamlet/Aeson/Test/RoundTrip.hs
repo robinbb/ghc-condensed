@@ -2,6 +2,11 @@ module Yamlet.Aeson.Test.RoundTrip
   ( roundTripTests
   ) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Tasty
 import Test.Tasty.QuickCheck
 import Yamlet

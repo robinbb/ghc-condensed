@@ -11,6 +11,8 @@
 -- Compile and run as:
 --    ghc -Wall -O3 --make readInt.hs -o readInt && ./readInt
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 import Criterion.Main
 import Data.ByteString (ByteString)
 import Data.Int (Int64)

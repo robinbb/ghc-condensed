@@ -28,6 +28,19 @@ module Network.HTTP.HandleStream
        , simpleHTTP_debug -- :: FilePath -> Request DebugString -> IO (Response DebugString)
        ) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List (map, (++))
+import Data.Maybe (maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>=)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+
 -----------------------------------------------------------------
 ------------------ Imports --------------------------------------
 -----------------------------------------------------------------

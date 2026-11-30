@@ -14,6 +14,16 @@ module Crypto.Data.Padding
     , unpad
     ) where
 
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise, (||))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>)))
+import Data.Int (Int)
+import Text.Show (Show)
+import Prelude (Integral(mod), Num((-)), fromIntegral)
+
 import           Data.ByteArray (ByteArray, Bytes)
 import qualified Data.ByteArray as B
 

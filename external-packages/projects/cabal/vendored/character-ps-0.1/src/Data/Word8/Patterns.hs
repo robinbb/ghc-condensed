@@ -15,6 +15,9 @@
 --
 module Data.Word8.Patterns where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.Word (Word8)
 
 -------------------------------------------------------------------------------

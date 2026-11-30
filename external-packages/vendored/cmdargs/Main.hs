@@ -1,6 +1,8 @@
 
 module Main(main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import System.Console.CmdArgs.Test.All
 import qualified System.Console.CmdArgs.Test.Implicit.Diffy as D
 import qualified System.Console.CmdArgs.Test.Implicit.HLint as H

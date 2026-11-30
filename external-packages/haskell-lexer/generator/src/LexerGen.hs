@@ -1,5 +1,7 @@
 module LexerGen(lexerGen,OutputFun(..)) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import RegExp(Trans(..),Transducer)
 import DFA(DFA(..),renumberEdges,tokenClasses,showDFA)
 import Minimalize

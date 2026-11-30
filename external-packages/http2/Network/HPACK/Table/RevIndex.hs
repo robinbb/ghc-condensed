@@ -12,6 +12,8 @@ module Network.HPACK.Table.RevIndex (
     deleteRevIndexList,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Array (Array)
 import qualified Data.Array as A
 import Data.Array.Base (unsafeAt)

@@ -8,6 +8,10 @@
 -- argument, so this drives the @TyArgs@-applying focused codegen paths.
 module YesodCoreTest.ParamFocusSplit.Resources where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Yesod.Core
 import Yesod.Routes.TH.Types (ResourceTree)
 

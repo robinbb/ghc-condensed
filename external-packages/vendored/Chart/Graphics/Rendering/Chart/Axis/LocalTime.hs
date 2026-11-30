@@ -26,6 +26,8 @@ module Graphics.Rendering.Chart.Axis.LocalTime
     )
     where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Default.Class
 #if MIN_VERSION_time(1,5,0)
 import Data.Time hiding (months)

@@ -12,6 +12,7 @@
 -- (beta-reduction, and sometimes eta-conversion for data types, to commute
 -- "case" expressions).
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Applicative (liftA2, ZipList)
 import Data.Monoid (Endo)
 

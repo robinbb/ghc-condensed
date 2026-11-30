@@ -11,6 +11,10 @@ module Network.HTTP.Media.Encoding.Gen
   )
 where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Network.HTTP.Media.Encoding.Internal
 import Network.HTTP.Media.Gen (genDiffWith, genToken)
 import Test.QuickCheck.Gen

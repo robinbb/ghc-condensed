@@ -2,6 +2,8 @@
 
 module AudioExample where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.IORef
 import Control.Monad
 import Control.Concurrent

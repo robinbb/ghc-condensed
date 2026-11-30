@@ -1,4 +1,11 @@
 {-# LANGUAGE OverloadedStrings #-}
+import Data.Eq ((==))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+import Data.Function (($), (.))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (error)
 import Control.Monad
 import qualified Data.ByteString.Char8 as B8
 import Data.List

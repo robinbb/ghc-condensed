@@ -1,6 +1,8 @@
 -- | Common code generation utility functions
 module Language.PureScript.CodeGen.JS.Common where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Data.Char (isAlpha, isAlphaNum, isDigit, ord)

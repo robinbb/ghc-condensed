@@ -11,6 +11,10 @@
 -----------------------------------------------------------------------------
 module Main where
 
+import Control.Monad ((>>))
+
+import System.IO (IO, putStrLn)
+
 main :: IO ()
 main = do
     putStrLn "This test-suite exists only to add dependencies"

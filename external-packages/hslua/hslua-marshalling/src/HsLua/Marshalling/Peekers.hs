@@ -1,6 +1,5 @@
 {-# LANGUAGE BangPatterns        #-}
 {-# LANGUAGE OverloadedStrings   #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-|
 Module      : HsLua.Marshalling.Peekers
 Copyright   : © 2020-2026 Albert Krewinkel
@@ -48,6 +47,25 @@ module HsLua.Marshalling.Peekers
   , reportValueOnFailure
   , typeMismatchMessage
   ) where
+
+import Control.Monad (fail, (>>))
+import Prelude (fromInteger)
+
+import Data.List (filter, map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not)
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative(pure, (*>), (<*)))
+import Data.Ord (Ord)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat))
+import Text.Read (Read)
+import Text.Show (Show(show))
+import Prelude (Integral, RealFloat, fromIntegral, realToFrac, ($!))
 
 import Control.Applicative (Alternative (..))
 import Control.Monad ((<$!>), (>=>), void)

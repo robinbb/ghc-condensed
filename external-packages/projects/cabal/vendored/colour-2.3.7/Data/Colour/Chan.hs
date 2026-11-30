@@ -21,6 +21,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 -}
 module Data.Colour.Chan where
+import Prelude (fromInteger)
+import Data.List (sum)
+import Data.Eq (Eq)
+import Prelude (Fractional, Num((*), (+), (-)), Real, realToFrac)
 {- For internal use only:
    Not to be exported from the package -}
 

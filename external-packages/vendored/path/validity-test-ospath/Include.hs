@@ -1,6 +1,4 @@
 {-# LANGUAGE QuasiQuotes #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TypeApplications #-}
 
@@ -8,6 +6,8 @@
 
 -- | Test suite.
 module PLATFORM_NAME where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import OsPath.PLATFORM_NAME
 import OsPath.Internal.PLATFORM_NAME

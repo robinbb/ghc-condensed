@@ -12,6 +12,13 @@ module Git.CheckIgnore (
 	checkIgnored
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True), not)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+
 import Common
 import Git
 import Git.Command

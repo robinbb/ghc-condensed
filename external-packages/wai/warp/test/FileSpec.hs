@@ -2,6 +2,8 @@
 
 module FileSpec (main, spec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.ByteString
 import Data.String (fromString)
 import Network.HTTP.Types

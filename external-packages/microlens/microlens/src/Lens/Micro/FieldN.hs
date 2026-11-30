@@ -1,7 +1,8 @@
 {-# LANGUAGE FunctionalDependencies #-}
-{-# LANGUAGE FlexibleInstances #-}
 
 module Lens.Micro.FieldN where
+
+import Data.Functor ((<$>))
 
 import Lens.Micro.Type
 

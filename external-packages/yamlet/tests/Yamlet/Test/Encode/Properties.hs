@@ -3,6 +3,11 @@ module Yamlet.Test.Encode.Properties
   ( propertyTests
   ) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.List qualified as L
 import Data.Scientific qualified as Sci
 import Data.Text qualified as T

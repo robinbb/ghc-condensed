@@ -4,6 +4,8 @@
 -- Instead, modify xml/bash.xml and 'make bootstrap'.
 module Skylighting.Syntax.Bash (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

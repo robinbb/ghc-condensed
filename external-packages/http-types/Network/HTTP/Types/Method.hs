@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE OverloadedStrings #-}
 
@@ -32,6 +31,10 @@ module Network.HTTP.Types.Method (
     renderStdMethod,
 )
 where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import qualified Data.ByteString as B
 import Data.Data (Data)

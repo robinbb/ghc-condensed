@@ -7,6 +7,8 @@ module Route.DeepArityTypes
     , WrongDeepR (..)
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- A parameterized site (arity 1) plus two candidate nested datatypes: one whose
 -- arity matches (1) and one whose arity is wrong (0). These stand in for a
 -- deeply-nested subroute reached by the dispatch recursion.

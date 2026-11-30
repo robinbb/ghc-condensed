@@ -1,5 +1,10 @@
 module Control.Applicative.HT where
 
+import Data.Tuple (uncurry)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Applicative (Applicative(liftA2, (<*>)))
+
 import qualified Data.Tuple.HT as Tuple
 
 import Control.Applicative (Applicative, liftA2, liftA3, (<$>), (<*>), )

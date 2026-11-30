@@ -1,5 +1,7 @@
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Proxy                (Proxy (..))
 import Numeric.Natural           (Natural)
 import Test.QuickCheck

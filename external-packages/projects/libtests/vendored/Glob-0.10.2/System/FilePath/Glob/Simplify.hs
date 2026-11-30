@@ -2,6 +2,10 @@
 
 module System.FilePath.Glob.Simplify (simplify) where
 
+import Data.List (dropWhile, null, span)
+import Data.Bool (Bool(False, True))
+import Data.Function ((.))
+
 import System.FilePath.Glob.Base (Pattern(..), Token(..), liftP)
 
 -- |Simplifies a 'Pattern' object: removes redundant @\"./\"@, for instance.

@@ -1,4 +1,4 @@
-{-# LANGUAGE NoImplicitPrelude, DeriveDataTypeable, ImpredicativeTypes #-}
+{-# LANGUAGE ImpredicativeTypes #-}
 
 module Main where
 
@@ -7,6 +7,9 @@ module Main where
 --------------------------------------------------------------------------------
 
 -- from base:
+import Control.Monad (fail, (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Control.Concurrent ( ThreadId, threadDelay, throwTo, killThread )
 import Control.Exception  ( Exception, fromException
                           , AsyncException(ThreadKilled)

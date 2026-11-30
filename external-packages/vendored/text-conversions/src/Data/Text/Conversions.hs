@@ -48,6 +48,14 @@ module Data.Text.Conversions (
   , Base64(..)
   ) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq)
+import Data.String (String)
+import Text.Show (Show)
+
 import qualified Data.Text as T
 import qualified Data.Text.Encoding as T
 import qualified Data.Text.Lazy as TL

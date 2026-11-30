@@ -1,7 +1,6 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE PatternGuards #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Yesod.Default.Config
     ( DefaultEnv (..)
@@ -16,6 +15,25 @@ module Yesod.Default.Config
     , loadConfig
     , withYamlEnvironment
     ) where
+
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (lookup, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Function (const, id, ($), (.))
+import Control.Monad (Monad(return, (>>=)), MonadFail(fail))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Text.Read (Read, reads)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO, putStrLn)
+import Prelude (error)
 
 import Data.Char (toUpper)
 import Data.Text (Text)

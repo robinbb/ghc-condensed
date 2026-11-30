@@ -1,4 +1,4 @@
-{-# LANGUAGE NoImplicitPrelude, UnicodeSyntax #-}
+{-# LANGUAGE UnicodeSyntax #-}
 
 module Prelude.Unicode
     ( (¬), (∧), (∨)
@@ -22,6 +22,8 @@ module Prelude.Unicode
 -------------------------------------------------------------------------------
 
 -- from base:
+import Prelude (fromInteger)
+
 import Data.Bool ( Bool )
 import Data.Eq ( (==) )
 import Data.Ratio ( Ratio )

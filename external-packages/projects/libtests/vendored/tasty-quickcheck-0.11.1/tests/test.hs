@@ -1,5 +1,5 @@
 {-# LANGUAGE RecordWildCards #-}
-{-# LANGUAGE ScopedTypeVariables #-}
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Concurrent (threadDelay)
 import Test.Tasty
 import Test.Tasty.Options

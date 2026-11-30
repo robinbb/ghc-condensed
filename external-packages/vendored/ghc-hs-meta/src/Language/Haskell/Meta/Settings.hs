@@ -7,6 +7,8 @@
 -- | Settings needed for running the GHC Parser.
 module Language.Haskell.Meta.Settings (baseDynFlags) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 {- ORMOLU_DISABLE -}
 
 #if MIN_VERSION_ghc(9,0,0)

@@ -1,7 +1,9 @@
 {-# LANGUAGE CPP #-}
 module Common where
+import Prelude (fromInteger)
 
 #if MIN_VERSION_base(4,6,0)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Prelude hiding ( Foldable(..) )
 #else
 import Data.List ( foldl' )

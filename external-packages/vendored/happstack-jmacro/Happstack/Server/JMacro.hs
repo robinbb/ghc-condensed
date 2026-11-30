@@ -14,6 +14,14 @@
 -- the global @window@ object.
 module Happstack.Server.JMacro (jmResponse) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+
 import qualified Data.ByteString           as B
 import qualified Data.ByteString.Char8     as S
 

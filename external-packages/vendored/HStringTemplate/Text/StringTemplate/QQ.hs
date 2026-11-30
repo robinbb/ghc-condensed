@@ -1,4 +1,4 @@
-{-# LANGUAGE DeriveDataTypeable, QuasiQuotes #-}
+{-# LANGUAGE QuasiQuotes #-}
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  Text.StringTemplate.QQ
@@ -15,6 +15,8 @@
 -----------------------------------------------------------------------------
 
 module Text.StringTemplate.QQ (stmp) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import qualified Language.Haskell.TH as TH
 import Language.Haskell.TH.Quote

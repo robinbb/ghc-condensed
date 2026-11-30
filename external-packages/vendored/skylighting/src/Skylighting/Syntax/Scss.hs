@@ -4,6 +4,8 @@
 -- Instead, modify xml/scss.xml and 'make bootstrap'.
 module Skylighting.Syntax.Scss (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

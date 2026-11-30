@@ -7,9 +7,22 @@
 --
 -- X.509 Certificate types and functions
 --
-{-# LANGUAGE FlexibleContexts #-}
 
 module Data.X509.Cert (Certificate(..)) where
+
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Function (id, ($))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq)
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Integer, fromIntegral)
 
 import Data.ASN1.Types
 import Control.Applicative ((<$>), (<*>))

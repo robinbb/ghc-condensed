@@ -16,6 +16,9 @@ module Text.Atom.Feed.Link
   , showLinkAttr
   ) where
 
+
+import Data.String (fromString)
+
 import Prelude.Compat
 
 -- | Atom feeds uses typed IRI links to represent

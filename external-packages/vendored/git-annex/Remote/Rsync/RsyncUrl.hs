@@ -9,6 +9,16 @@
 
 module Remote.Rsync.RsyncUrl where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map)
+import Data.Bool (Bool, otherwise, (&&))
+import Data.Function (($))
+import Data.String (String)
+import System.IO (FilePath)
+
 import Types
 import Annex.Locations
 import Utility.Rsync

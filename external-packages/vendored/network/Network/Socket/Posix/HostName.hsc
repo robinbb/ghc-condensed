@@ -3,6 +3,13 @@ module Network.Socket.Posix.HostName (
 )
 where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import System.IO (IO)
+import Prelude (fromIntegral)
+
 #include "HsNet.h"
 
 import Foreign.C.Error

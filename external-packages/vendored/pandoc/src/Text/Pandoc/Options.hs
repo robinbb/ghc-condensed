@@ -1,6 +1,4 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric      #-}
-{-# LANGUAGE LambdaCase         #-}
 {-# LANGUAGE OverloadedStrings  #-}
 {-# LANGUAGE PatternSynonyms    #-}
 {-# LANGUAGE TemplateHaskell    #-}
@@ -39,6 +37,24 @@ module Text.Pandoc.Options ( module Text.Pandoc.Extensions
                            , defaultWebTeXURL
                            , defaultKaTeXURL
                            ) where
+import Data.Eq ((==))
+import Control.Monad ((>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (drop, map, (++))
+import Data.Maybe (Maybe(Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return), MonadFail(fail))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Read (Read)
+import Text.Show (Show(show))
+import System.IO (FilePath)
 import Control.Applicative ((<|>))
 import Data.Maybe (fromMaybe)
 import Data.Data (Data)

@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE TypeFamilies #-}
@@ -22,6 +21,13 @@
 module Data.Bytes.VarInt
   ( VarInt(..)
   ) where
+
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Bounded (Bounded)
+import Data.Enum (Enum)
+import Text.Show (Show)
+import Prelude (Integral, Num, Real)
 
 import Data.Bits
 import Data.Bytes.Signed

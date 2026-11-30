@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 -- |
 -- Module      : Crypto.Types.PubKey.RSA
 -- License     : BSD-style
@@ -15,6 +14,19 @@ module Crypto.Types.PubKey.RSA
     , toPublicKey
     , toPrivateKey
     ) where
+
+import Prelude (fromInteger)
+
+import Data.List (foldl, head, map, reverse, (++))
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>)))
+import Data.Int (Int)
+import Text.Read (Read)
+import Text.Show (Show(show))
+import Prelude (Integer, Num(abs, (*), (+)), fromIntegral, (^))
 
 import Data.Data
 import Data.ASN1.Types
@@ -169,7 +181,8 @@ toPositive int
   where uintOfBytes = foldl (\acc n -> (acc `shiftL` 8) + fromIntegral n) 0
         bytesOfInt :: Integer -> [Word8]
         bytesOfInt n = if testBit (head nints) 7 then nints else 0xff : nints
-          where nints = reverse $ plusOne $ reverse $ map complement $ bytesOfUInt (abs n)
+          where nints :: [Word8]
+                nints = reverse $ plusOne $ reverse $ map complement $ bytesOfUInt (abs n)
                 plusOne []     = [1]
                 plusOne (x:xs) = if x == 0xff then 0 : plusOne xs else (x+1) : xs
                 bytesOfUInt x = reverse (list x)

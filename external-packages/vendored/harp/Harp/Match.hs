@@ -25,6 +25,8 @@ module Harp.Match (
         , (+++)
         ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 #if MIN_VERSION_base(4,8,0)
 import Control.Monad (ap, liftM)
 #endif

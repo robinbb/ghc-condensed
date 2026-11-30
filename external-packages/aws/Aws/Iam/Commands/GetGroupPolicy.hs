@@ -1,10 +1,11 @@
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE RecordWildCards       #-}
 {-# LANGUAGE TypeFamilies          #-}
 module Aws.Iam.Commands.GetGroupPolicy
     ( GetGroupPolicy(..)
     , GetGroupPolicyResponse(..)
     ) where
+
+import Data.String (fromString)
 
 import           Aws.Core
 import           Aws.Iam.Core

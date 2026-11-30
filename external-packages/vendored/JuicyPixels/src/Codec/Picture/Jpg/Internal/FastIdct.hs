@@ -1,4 +1,4 @@
-{-# LANGUAGE FlexibleContexts #-}
+
 {-# LANGUAGE TypeFamilies #-}
 -- | Module providing a 'fast' implementation of IDCT
 --
@@ -18,6 +18,17 @@ module Codec.Picture.Jpg.Internal.FastIdct( MutableMacroBlock
                                  , mutableLevelShift
                                  , createEmptyMutableMacroBlock
                                  ) where
+
+import Data.Eq ((==))
+import Control.Monad ((>>=))
+import Prelude (fromInteger, negate)
+
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>)))
+import Data.Ord (Ord((<), (>)))
+import Data.Int (Int)
+import Prelude (Num((*), (+), (-)), fromIntegral)
 
 import qualified Data.Vector.Storable as V
 import Control.Monad.ST( ST )

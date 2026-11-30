@@ -1,7 +1,7 @@
-{-# LANGUAGE DeriveDataTypeable #-}
-{-# LANGUAGE RankNTypes         #-}
 
 module GMapQAssoc (tests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 {-
 

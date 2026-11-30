@@ -3,9 +3,7 @@
 --     PLATFORM_PATH = PosixPath | WindowsPath
 --     PLATFORM_STRING = PosixString | WindowsString
 
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE QuasiQuotes #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE TemplateHaskell #-}
 
 -- | Test functions that are common to Posix and Windows
@@ -15,6 +13,8 @@ module Common.PLATFORM_NAME
   ,parseSucceeds
   ,parserTest
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Applicative ((<|>))
 import Control.Monad (forM_, void)

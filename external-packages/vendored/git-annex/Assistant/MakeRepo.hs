@@ -9,6 +9,15 @@
 
 module Assistant.MakeRepo where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($), (.))
+import Data.String (String)
+
 import Assistant.WebApp.Common
 import Annex.Init
 import qualified Git.Construct

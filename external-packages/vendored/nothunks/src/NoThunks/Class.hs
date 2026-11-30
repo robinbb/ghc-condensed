@@ -1,13 +1,8 @@
 {-# LANGUAGE BangPatterns          #-}
 {-# LANGUAGE CPP                   #-}
-{-# LANGUAGE DataKinds             #-}
 {-# LANGUAGE DefaultSignatures     #-}
 {-# LANGUAGE DerivingVia           #-}
-{-# LANGUAGE FlexibleContexts      #-}
-{-# LANGUAGE FlexibleInstances     #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE NamedFieldPuns        #-}
-{-# LANGUAGE ScopedTypeVariables   #-}
 {-# LANGUAGE StandaloneDeriving    #-}
 {-# LANGUAGE TypeApplications      #-}
 {-# LANGUAGE TypeFamilies          #-}
@@ -37,6 +32,22 @@ module NoThunks.Class (
   , GWNoThunks(..)
   ) where
 
+import Data.List (concatMap, map, null, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either)
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ordering(EQ))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Double, Float, Integer, error)
+
+import Data.Kind (Type)
 import Data.Proxy
 import Data.Typeable
 import System.IO.Unsafe (unsafePerformIO)
@@ -552,16 +563,16 @@ deriving via OnlyCheckWhnf Word64 instance NoThunks Word64
   Semigroups
 -------------------------------------------------------------------------------}
 
-deriving via a instance NoThunks a => NoThunks (Semigroup.Min a)
-deriving via a instance NoThunks a => NoThunks (Semigroup.Max a)
-deriving via a instance NoThunks a => NoThunks (Semigroup.First a)
-deriving via a instance NoThunks a => NoThunks (Semigroup.Last a)
-deriving via a instance NoThunks a => NoThunks (Semigroup.Dual a)
+deriving via (a :: Type) instance NoThunks a => NoThunks (Semigroup.Min a)
+deriving via (a :: Type) instance NoThunks a => NoThunks (Semigroup.Max a)
+deriving via (a :: Type) instance NoThunks a => NoThunks (Semigroup.First a)
+deriving via (a :: Type) instance NoThunks a => NoThunks (Semigroup.Last a)
+deriving via (a :: Type) instance NoThunks a => NoThunks (Semigroup.Dual a)
 deriving via Bool instance NoThunks Semigroup.All
 deriving via Bool instance NoThunks Semigroup.Any
-deriving via a instance NoThunks a => NoThunks (Semigroup.Sum a)
-deriving via a instance NoThunks a => NoThunks (Semigroup.Product a)
-deriving via a instance NoThunks a => NoThunks (Semigroup.WrappedMonoid a)
+deriving via (a :: Type) instance NoThunks a => NoThunks (Semigroup.Sum a)
+deriving via (a :: Type) instance NoThunks a => NoThunks (Semigroup.Product a)
+deriving via (a :: Type) instance NoThunks a => NoThunks (Semigroup.WrappedMonoid a)
 instance (NoThunks a, NoThunks b) => NoThunks (Semigroup.Arg a b)
 
 {-------------------------------------------------------------------------------
@@ -570,8 +581,8 @@ instance (NoThunks a, NoThunks b) => NoThunks (Semigroup.Arg a b)
 
 deriving via (Maybe a) instance NoThunks a => NoThunks (Monoid.First a)
 deriving via (Maybe a) instance NoThunks a => NoThunks (Monoid.Last a)
-deriving via (f a) instance NoThunks (f a) => NoThunks (Monoid.Alt f a)
-deriving via (f a) instance NoThunks (f a) => NoThunks (Monoid.Ap f a)
+deriving via (f a :: Type) instance NoThunks (f a) => NoThunks (Monoid.Alt f a)
+deriving via (f a :: Type) instance NoThunks (f a) => NoThunks (Monoid.Ap f a)
 
 {-------------------------------------------------------------------------------
   Solo

@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE MultiWayIf #-}
 
 -- |
@@ -52,7 +51,6 @@ import System.Exit
 import System.FilePath
 import System.Process
 
-import Prelude ()
 import Prelude.Compat
 
 -- | Run git with the given arguments and no stdin, returning the

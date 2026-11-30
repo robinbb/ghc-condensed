@@ -7,8 +7,6 @@
 --
 -- Password-Based Cryptography, aka PKCS #5.
 {-# LANGUAGE RecordWildCards #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE TypeFamilies #-}
 module Crypto.Store.PKCS5
     ( ProtectionPassword
@@ -56,6 +54,8 @@ module Crypto.Store.PKCS5
     , pbDecrypt
     , pbMac
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Data.ASN1.Types
 import           Data.ByteString (ByteString)

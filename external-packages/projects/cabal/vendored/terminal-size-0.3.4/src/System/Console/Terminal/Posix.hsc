@@ -4,6 +4,9 @@ module System.Console.Terminal.Posix
   ( size, fdSize, hSize
   ) where
 
+import Control.Monad (return, (>>=), (>>))
+import Prelude (fromInteger)
+
 import System.Console.Terminal.Common
 import Control.Exception (catch)
 import Data.Typeable (cast)
@@ -15,6 +18,12 @@ import GHC.IO.Handle.Internals (withHandle_)
 import GHC.IO.Handle.Types (Handle, Handle__(Handle__, haDevice))
 #if defined(__GLASGOW_HASKELL__) && (__GLASGOW_HASKELL__ < 706)
 import Prelude hiding (catch)
+#else
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import System.IO (IO)
+import Prelude (IOError, Integral, fromIntegral)
 #endif
 import System.Posix.Types (Fd(Fd))
 

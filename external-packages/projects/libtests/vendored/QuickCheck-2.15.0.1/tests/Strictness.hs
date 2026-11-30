@@ -1,6 +1,7 @@
 -- Strictness tests.
 
 {-# LANGUAGE CPP, TemplateHaskell #-}
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.QuickCheck
 
 import Control.Exception (Exception (..), throw)

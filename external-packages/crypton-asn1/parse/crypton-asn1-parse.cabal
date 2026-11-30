@@ -36,8 +36,6 @@ library
       Data.ASN1.Types
   hs-source-dirs:
       src
-  other-extensions:
-      LambdaCase
   ghc-options: -Wall
   build-depends:
       base >=4.13 && <5

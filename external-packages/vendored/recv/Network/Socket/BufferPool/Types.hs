@@ -1,5 +1,8 @@
 module Network.Socket.BufferPool.Types where
 
+import Data.Int (Int)
+import System.IO (IO)
+
 import Data.ByteString (ByteString)
 import Data.IORef
 import Data.Word (Word8)

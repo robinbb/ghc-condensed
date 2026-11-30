@@ -15,6 +15,25 @@ module Happstack.Server.FastCGI
     ) 
     where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List (drop, filter, length, map, null, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Right), either)
+import Data.Tuple (fst)
+import Data.Bool (not)
+import Data.Char (Char)
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor)
+import Control.Monad (Monad(return, (>>=)), mapM, mapM_)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (error)
+
 import Control.Applicative
 import Data.Char (toLower)
 import Data.List (isPrefixOf)

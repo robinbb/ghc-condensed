@@ -1,10 +1,6 @@
 {-# LANGUAGE EmptyCase #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE Rank2Types #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE PolyKinds #-}
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  GHC.Generics.Lens
@@ -49,6 +45,13 @@ module GHC.Generics.Lens
   , _UInt
   , _UWord
   ) where
+
+import Data.Either (Either(Left, Right))
+import Data.Char (Char)
+import Data.Function (const)
+import Data.Int (Int)
+import Data.Word (Word)
+import Prelude (Double, Float)
 
 import           Control.Lens
 import           GHC.Exts (Char(..), Double(..), Float(..),

@@ -16,6 +16,12 @@ module Control.Concurrent.SSem( SSem,new
                               , withSemN,waitN,signalN,tryWaitN
                               , getValue) where
 
+import Data.Maybe (Maybe)
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
+import Data.Int (Int)
+import System.IO (IO)
+
 import Control.Concurrent.STM.SSemInternals(SSem(SSem))
 import qualified Control.Concurrent.STM.SSem as S(wait,signal,tryWait,waitN,signalN,tryWaitN,getValue)
 import Control.Concurrent.STM.TVar(newTVarIO)

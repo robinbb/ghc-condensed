@@ -9,6 +9,15 @@
 
 module Command.VAdd where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+
 import Command
 import qualified Annex
 import Annex.View

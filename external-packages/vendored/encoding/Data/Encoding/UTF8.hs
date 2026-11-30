@@ -1,8 +1,19 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {- | This module implements UTF-8 encoding and decoding as in RFC 3629.
      See <http://en.wikipedia.org/wiki/UTF-8> for more information.
  -}
 module Data.Encoding.UTF8 where
+
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.Bool (otherwise, (&&))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=)))
+import Data.Int (Int)
+import Text.Show (Show)
+import Prelude (fromIntegral)
 
 import Control.Throws
 import Data.Char
@@ -69,6 +80,7 @@ instance Encoding UTF8 where
                              v2 = w2 .&. 0x3F
                              v3 = w3 .&. 0x3F
                              v4 = w4 .&. 0x3F
+                             v :: Int
                              v  = ((fromIntegral v1) `shiftL` 18)
                                     .|. ((fromIntegral v2) `shiftL` 12)
                                     .|. ((fromIntegral v3) `shiftL` 6)
@@ -111,6 +123,7 @@ instance Encoding UTF8 where
                              v2 = w2 .&. 0x3F
                              v3 = w3 .&. 0x3F
                              v4 = w4 .&. 0x3F
+                             v :: Int
                              v = ((fromIntegral v1) `shiftL` 18)
                                     .|. ((fromIntegral v2) `shiftL` 12)
                                     .|. ((fromIntegral v3) `shiftL` 6)

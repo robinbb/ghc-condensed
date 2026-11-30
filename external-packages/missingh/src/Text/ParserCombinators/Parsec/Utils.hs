@@ -29,6 +29,18 @@ module Text.ParserCombinators.Parsec.Utils(-- * Generalized Utilities
                        notMatching
                       ) where
 
+import Control.Monad ((>>=))
+
+import Data.List (elem)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(True), not)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+
 import safe Text.ParserCombinators.Parsec
     ( (<?>),
       (<|>),

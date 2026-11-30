@@ -112,6 +112,8 @@ module Data.Swagger (
   URL(..),
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Swagger.Lens
 import Data.Swagger.Optics ()
 import Data.Swagger.Operation

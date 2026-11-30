@@ -16,6 +16,18 @@ module Crypto.Modes (
         -- , ccm
         ) where
 
+import Prelude (negate)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>), (>=)))
+import Data.Int (Int)
+import Prelude (Integer, Integral(div, toInteger),
+                Num(fromInteger, (*), (+), (-)), fromIntegral, seq)
+
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Lazy as L
 import Data.Serialize
@@ -49,10 +61,11 @@ cbcMac k pt = L.fromChunks [encode $ snd $ cbcLazy k zeroIV pt]
 {-# INLINEABLE cbcMac #-}
 
 -- |Generate cmac subkeys.
-cMacSubk :: BlockCipher k => k -> (IV k, IV k)
+cMacSubk :: forall k. BlockCipher k => k -> (IV k, IV k)
 cMacSubk k = (k1, k2) `seq` (k1, k2)
   where
        bSize = blockSizeBytes `for` k
+       k1, k2 :: IV k
        k1 = dblIV $ IV $ encryptBlock k $ B.replicate bSize 0
        k2 = dblIV $ k1
 

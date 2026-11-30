@@ -22,6 +22,23 @@ module System.Clock
   , s2ns
   ) where
 
+import Control.Monad ((>>=))
+
+import Data.Bool (Bool(True), otherwise, (||))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, (<), (>=)), Ordering(EQ))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Enum (Enum(fromEnum, pred, succ, toEnum))
+import Text.Read (Read)
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Integer,
+                Integral(div, divMod, mod, quot, quotRem, rem, toInteger),
+                Num(abs, fromInteger, negate, signum, (*), (+), (-)),
+                Real(toRational), fromIntegral, ($!), (^))
+
 import Control.Applicative ((<$>), (<*>))
 import Data.Int
 import Data.Word

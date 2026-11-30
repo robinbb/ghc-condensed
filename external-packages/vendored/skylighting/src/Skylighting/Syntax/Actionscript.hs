@@ -4,6 +4,8 @@
 -- Instead, modify xml/actionscript.xml and 'make bootstrap'.
 module Skylighting.Syntax.Actionscript (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

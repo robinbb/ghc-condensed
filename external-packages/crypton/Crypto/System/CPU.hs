@@ -45,6 +45,18 @@ module Crypto.System.CPU (
     hasGHASHAcceleration,
 ) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
+import Data.List (any, elem, (++))
+import Data.Bool (Bool)
+import Data.Functor ((<$>))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (fromIntegral)
+
 import Control.Monad (filterM)
 import Data.List (sort)
 import Data.Word (Word16)

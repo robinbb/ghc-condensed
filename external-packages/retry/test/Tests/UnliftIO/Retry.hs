@@ -2,6 +2,8 @@ module Tests.UnliftIO.Retry
     ( tests
     ) where
 
+import Data.Function (($))
+
 -------------------------------------------------------------------------------
 import           Test.Tasty
 import           Test.Tasty.HUnit            (testCase)

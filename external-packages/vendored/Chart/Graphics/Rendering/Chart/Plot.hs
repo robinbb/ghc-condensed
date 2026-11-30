@@ -23,6 +23,8 @@ module Graphics.Rendering.Chart.Plot(
     module Graphics.Rendering.Chart.Plot.Histogram,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Graphics.Rendering.Chart.Plot.Types
 import Graphics.Rendering.Chart.Plot.Lines
 import Graphics.Rendering.Chart.Plot.Vectors

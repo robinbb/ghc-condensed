@@ -13,6 +13,22 @@ module Network.HTTP.Client.Body
     , brRead
     ) where
 
+import Control.Monad ((>>), (>>=))
+import Data.String (fromString)
+import Prelude (fromInteger, negate)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(pure, (*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, (<=)), Ordering(EQ, GT, LT))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num((*), (+), (-)), fromIntegral)
+
 import Network.HTTP.Client.Connection
 import Network.HTTP.Client.Types
 import Control.Exception (assert)

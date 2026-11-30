@@ -54,6 +54,8 @@ module Data.ByteString.Builder.Prim.Binary (
 
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.ByteString.Builder.Prim.Internal
 import Data.ByteString.Builder.Prim.Internal.UncheckedShifts
 import Data.ByteString.Builder.Prim.Internal.Floating

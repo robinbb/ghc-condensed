@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 module Foreign.Marshal.Safe.Compat (
          -- | The module "Foreign.Marshal.Safe" re-exports the other modules in the
          -- @Foreign.Marshal@ hierarchy:

@@ -1,6 +1,8 @@
 -- Do not edit! Automatically created with doctest-extract from src/Data/Ix/Enum.hs
 module DocTest.Data.Ix.Enum where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Ix.Enum
 import Test.DocTest.Base
 import qualified Test.DocTest.Driver as DocTest

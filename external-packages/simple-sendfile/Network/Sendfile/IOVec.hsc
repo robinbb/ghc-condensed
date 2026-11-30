@@ -8,6 +8,8 @@ module Network.Sendfile.IOVec (
   , remainingChunks
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.ByteString (ByteString)
 import qualified Data.ByteString as BS
 import Data.ByteString.Unsafe (unsafeUseAsCStringLen)

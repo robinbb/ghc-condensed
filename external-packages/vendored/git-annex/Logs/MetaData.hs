@@ -35,6 +35,14 @@ module Logs.MetaData (
 	copyMetaData,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function (const, flip, ($))
+import Data.Eq (Eq((==)))
+import qualified Prelude (last)
+
 import Annex.Common
 import Types.MetaData
 import Types.RemoteState
@@ -118,7 +126,7 @@ addMetaDataClocked' ru getlogfile k d@(MetaData m) c
 	| otherwise = do
 		config <- Annex.getGitConfig
 		Annex.Branch.change ru (getlogfile config k) $ \b ->
-			let s = parseLog b
+			let s = parseLog b :: S.Set (LogEntry MetaData)
 			    c' = advanceVectorClock c (map changed (S.toList s))
 			    ent = LogEntry c' metadata
 			in buildLog $ simplifyLog $ S.insert ent s

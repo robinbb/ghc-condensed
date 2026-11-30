@@ -1,6 +1,6 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE RankNTypes #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Functor.Contravariant
 import Data.Functor.Contravariant.Divisible
 

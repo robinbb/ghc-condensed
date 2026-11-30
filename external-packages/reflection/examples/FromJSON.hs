@@ -4,12 +4,11 @@
 -- FromJSON constraint, but some detail about the
 -- conversion from JSON is not known until runtime.
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE Rank2Types #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE OverloadedStrings #-}
 
+import Data.String (fromString)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Aeson             -- from aeson
 import qualified Data.Aeson.Key as Key
 import Data.Aeson.Types (Parser)

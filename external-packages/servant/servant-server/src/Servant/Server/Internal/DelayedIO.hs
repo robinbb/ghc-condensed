@@ -1,7 +1,14 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE MultiParamTypeClasses      #-}
 {-# LANGUAGE TypeFamilies               #-}
 module Servant.Server.Internal.DelayedIO where
+
+import Control.Monad ((>>=))
+
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor)
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative)
+import System.IO (IO)
 
 import           Control.Monad.Base
                  (MonadBase (..))

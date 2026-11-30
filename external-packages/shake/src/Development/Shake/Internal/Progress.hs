@@ -7,6 +7,21 @@ module Development.Shake.Internal.Progress(
     ProgressEntry(..), progressReplay, writeProgressReport -- INTERNAL USE ONLY
     ) where
 
+import Prelude (fromInteger, fromRational)
+
+import Data.Bool (Bool(False), otherwise, (&&), (||))
+import Data.Function (const, flip, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+import System.IO (IO, putStr, writeFile)
+import Prelude (Double, Fractional((/)), Integral(div, divMod),
+                Num(abs, (*), (+), (-)), RealFloat(isNaN),
+                RealFrac(ceiling, floor), fromIntegral, seq, ($!))
+
 import Control.Applicative
 import Data.Tuple.Extra
 import Control.Exception.Extra

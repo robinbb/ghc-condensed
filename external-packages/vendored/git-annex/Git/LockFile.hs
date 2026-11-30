@@ -9,6 +9,14 @@
 
 module Git.LockFile where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Text.Show (Show(show))
+
 import Common
 
 #ifndef mingw32_HOST_OS

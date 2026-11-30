@@ -9,6 +9,8 @@ module Numeric.SpecFunctions.Compat (
   , expm1
   ) where
 
+import Prelude (Double)
+
 #if !defined(USE_SYSTEM_ERF) || !defined(USE_SYSTEM_EXPM1)
 import qualified Data.Vector.Unboxed as U
 #endif

@@ -384,6 +384,24 @@ module System.Console.ANSI
   , hSupportsANSIWithoutEmulation
   ) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.List (foldl, length, map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False), (&&), (||))
+import Data.Function (($))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (MonadFail(fail))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (read)
+import System.IO (IO, getChar)
+import Prelude (Num((*), (+), (-)), fromIntegral, (^))
+
 import Control.Concurrent (threadDelay)
 import Control.Exception.Base ( bracket )
 import Control.Monad ( when, void )

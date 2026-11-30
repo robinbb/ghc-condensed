@@ -3,6 +3,9 @@ module Language.PureScript.Docs.Convert.Single
   , convertComments
   ) where
 
+
+import Data.String (fromString)
+
 import Protolude hiding (moduleName)
 
 import Control.Category ((>>>))

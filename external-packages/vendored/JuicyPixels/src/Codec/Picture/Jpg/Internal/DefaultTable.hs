@@ -1,6 +1,6 @@
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE TupleSections #-}
-{-# LANGUAGE FlexibleContexts #-}
+
 -- | Module used by the jpeg decoder internally, shouldn't be used
 -- in user code.
 module Codec.Picture.Jpg.Internal.DefaultTable( DctComponent( .. )
@@ -33,6 +33,19 @@ module Codec.Picture.Jpg.Internal.DefaultTable( DctComponent( .. )
                                      , defaultDcLumaHuffmanTree
                                      , defaultDcLumaHuffmanTable
                                      ) where
+
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List (concatMap, foldl', map, zip, (++))
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(max, min, (<)))
+import Data.Int (Int)
+import Text.Show (Show)
+import Prelude (Integral(div), Num((*), (+), (-)), error, fromIntegral)
 
 import Control.DeepSeq( NFData(..) )
 import Data.Int( Int16 )

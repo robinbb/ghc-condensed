@@ -13,6 +13,14 @@ module Utility.Env.Set (
 	legalInEnvVar,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(True), (&&), (||))
+import Data.String (String)
+import System.IO (IO)
+
 #ifdef mingw32_HOST_OS
 import qualified System.SetEnv
 import Utility.Env

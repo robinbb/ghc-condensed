@@ -2,15 +2,15 @@
 
 {-# LANGUAGE BangPatterns           #-}
 {-# LANGUAGE CPP                    #-}
-{-# LANGUAGE DeriveDataTypeable     #-}
-{-# LANGUAGE FlexibleContexts       #-}
-{-# LANGUAGE FlexibleInstances      #-}
+
+
+
 {-# LANGUAGE FunctionalDependencies #-}
-{-# LANGUAGE MultiParamTypeClasses  #-}
-{-# LANGUAGE Rank2Types             #-}
-{-# LANGUAGE ScopedTypeVariables    #-}
+
+
+
 {-# LANGUAGE TypeFamilies           #-}
-{-# LANGUAGE TypeSynonymInstances   #-}
+
 {-# LANGUAGE UndecidableInstances   #-}
 -- Defined types are used to store all of those __Juicy Pixels__
 module Codec.Picture.Types( -- * Types
@@ -105,10 +105,13 @@ module Codec.Picture.Types( -- * Types
                           , unsafeWritePixelBetweenAt
                           ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 #if !MIN_VERSION_base(4,8,0)
 import Data.Monoid( Monoid, mempty )
 import Control.Applicative( Applicative, pure, (<*>), (<$>) )
 #endif
+import Data.Kind (Type)
 #if !MIN_VERSION_base(4,11,0)
 import Data.Monoid( (<>) )
 #endif
@@ -702,7 +705,7 @@ class ( Storable (PixelBaseComponent a)
     -- | Type of the pixel component, "classical" images
     -- would have Word8 type as their PixelBaseComponent,
     -- HDR image would have Float for instance
-    type PixelBaseComponent a :: *
+    type PixelBaseComponent a :: Type
 
     -- | Call the function for every component of the pixels.
     -- For example for RGB pixels mixWith is declared like this:
@@ -2260,14 +2263,15 @@ instance ColorSpaceConvertible PixelYCbCrK8 PixelCMYK8 where
 --
 -- /Note/ - 32bit precision is not supported. Make sure to adjust implementation if ever
 -- used with Word32.
-integralRGBToCMYK :: (Bounded a, Integral a)
+integralRGBToCMYK :: forall a b. (Bounded a, Integral a)
                   => (a -> a -> a -> a -> b)    -- ^ Pixel building function
                   -> (a, a, a)                  -- ^ RGB sample
                   -> b                          -- ^ Resulting sample
 integralRGBToCMYK build (r, g, b)
   | kMax == 0 = build 0 0 0 maxVal -- prevent division by zero
   | otherwise = build (fromIntegral c) (fromIntegral m) (fromIntegral y) k
-    where maxVal = maxBound
+    where maxVal :: a
+          maxVal = maxBound
           max32 = fromIntegral maxVal :: Word32
           kMax32 = fromIntegral kMax :: Word32
           kMax = max r (max g b)

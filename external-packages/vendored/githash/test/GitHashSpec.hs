@@ -3,6 +3,8 @@ module GitHashSpec
   ( spec
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GitHash
 import System.Directory (doesDirectoryExist)
 import Test.Hspec

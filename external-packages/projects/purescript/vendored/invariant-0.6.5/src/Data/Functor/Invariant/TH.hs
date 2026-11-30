@@ -33,6 +33,25 @@ module Data.Functor.Invariant.TH (
     , defaultOptions
     ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (all, any, concat, concatMap, drop, elem, length, map,
+                  null, or, splitAt, take, unzip, zip, zip3, zipWith, (++))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>)), MonadFail(fail), mapM)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(min, (<), (>=)))
+import Data.Enum (Enum(fromEnum, toEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show, showChar, showParen, showString)
+import Prelude (Num((-)))
+
 import           Control.Monad (unless, when)
 
 import           Data.Functor.Invariant.TH.Internal

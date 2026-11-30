@@ -13,7 +13,6 @@
 -- > ParseOK "est" ("xx", 116)
 --
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE Rank2Types #-}
 {-# LANGUAGE OverloadedStrings #-}
 module Data.ByteArray.Parse
     ( Parser
@@ -34,6 +33,8 @@ module Data.ByteArray.Parse
     , skipAll
     , takeStorable
     ) where
+
+import Data.String (fromString)
 
 import           Control.Monad
 import qualified Control.Monad.Fail as Fail

@@ -4,6 +4,8 @@
 -- Instead, modify xml/rhtml.xml and 'make bootstrap'.
 module Skylighting.Syntax.Rhtml (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

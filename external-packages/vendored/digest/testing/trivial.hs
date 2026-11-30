@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Digest.Adler32
 import Data.Digest.CRC32
 import Data.Digest.CRC32C

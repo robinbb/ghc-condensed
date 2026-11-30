@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {- |
    Module      : Text.Pandoc.Writers.Ipynb
    Copyright   : Copyright (C) 2019-2024 John MacFarlane
@@ -14,6 +13,21 @@ Ipynb (Jupyter notebook JSON format) writer for pandoc.
 -}
 module Text.Pandoc.Writers.Ipynb ( writeIpynb )
 where
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (break, drop, elem, lookup)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), not, (&&), (||))
+import Data.Function (($), (.))
+import Data.Functor (Functor((<$)), (<$>))
+import Control.Monad (Monad(return, (>>=)), mapM)
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, (<=), (>=)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
 import Control.Monad (foldM)
 import Control.Monad.State ( StateT(runStateT), modify )
 import qualified Data.Map as M

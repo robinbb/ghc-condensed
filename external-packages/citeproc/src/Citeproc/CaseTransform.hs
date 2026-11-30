@@ -1,5 +1,4 @@
 {-# LANGUAGE StrictData #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE OverloadedStrings #-}
 -- | Provides functions that facilitate defining textcase transformations.
 -- To see how these can be used used, see the definitions of @addTextCase@
@@ -15,6 +14,17 @@ module Citeproc.CaseTransform
   , withTitleCase
   )
 where
+
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ordering(GT))
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show)
 
 import Data.Ord ()
 import Data.Char (isUpper, isLower, isLetter)

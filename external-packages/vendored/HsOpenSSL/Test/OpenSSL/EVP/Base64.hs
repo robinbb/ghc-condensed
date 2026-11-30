@@ -2,6 +2,9 @@
 {-# LANGUAGE OverloadedStrings #-}
 -- | Unittest for Base64 [en|de]coding.
 module Main (main) where
+import Control.Monad ((>>))
+import Data.String (fromString)
+import System.IO (IO)
 #if !MIN_VERSION_bytestring(0,9,1)
 import Data.Char (ord)
 import Data.String

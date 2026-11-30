@@ -37,12 +37,28 @@ module Data.BinPacking (BinPacker,
 
 where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (break, drop, head, length, (++))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>)))
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show(show))
+import Prelude (Num((+)))
+
 import Data.List (sortOn)
 
 {- | Potential errors returned as Left values by 'BinPacker' functions.
 Calling 'show' on this value will produce a nice error message suitable for
 display. -}
-data (Num size, Ord size, Show size, Show obj) => BinPackerError size obj =
+data BinPackerError size obj =
     BPTooFewBins [(size, obj)]                -- ^ Ran out of bins; attached value is the list of objects that do not fit
     | BPSizeTooLarge size (size, obj)   -- ^ Bin size1 exceeded by at least the given object and size
     | BPOther String                    -- ^ Other error

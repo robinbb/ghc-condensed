@@ -26,6 +26,9 @@ module Data.Generics.Product.Typed
     HasType (..)
   ) where
 
+import Data.Function (flip, id)
+import Prelude (undefined)
+
 import "this" Data.Generics.Internal.VL.Lens as VL
 
 import qualified "generic-lens-core" Data.Generics.Product.Internal.Typed as Core

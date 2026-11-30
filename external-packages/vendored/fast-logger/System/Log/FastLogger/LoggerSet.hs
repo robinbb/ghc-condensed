@@ -28,6 +28,14 @@ module System.Log.FastLogger.LoggerSet (
     replaceLoggerSet,
 ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Bool ((&&))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import System.IO (FilePath, IO)
+
 import Control.Concurrent (getNumCapabilities)
 import Control.Debounce (debounceAction, defaultDebounceSettings, mkDebounce, debounceThreadName)
 

@@ -6,6 +6,19 @@ module Typst.Module.Math
   )
 where
 
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import GHC.IsList (fromListN)
+
+import Data.List (map, null, span, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+
 import qualified Data.Map as M
 import qualified Data.Sequence as Seq
 import qualified Data.Vector as V

@@ -10,6 +10,8 @@ module Network.HTTP2.Frame.Encode (
     encodeInfo,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.ByteString as BS
 import Data.ByteString.Internal (unsafeCreate)
 import Foreign.Ptr (Ptr, plusPtr)

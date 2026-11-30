@@ -12,6 +12,17 @@ Tests for the Markdown reader.
 -}
 module Tests.Readers.Markdown (tests) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (drop, foldr, map, zip, zipWith)
+import Data.Function (($), (.))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Data.Monoid (Monoid(mconcat, mempty))
+
 import Data.Text (Text, unpack)
 import qualified Data.Text as T
 import Test.Tasty

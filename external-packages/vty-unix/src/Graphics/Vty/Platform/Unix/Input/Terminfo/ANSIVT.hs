@@ -11,6 +11,15 @@ module Graphics.Vty.Platform.Unix.Input.Terminfo.ANSIVT
   )
 where
 
+import Prelude (fromInteger)
+
+import Data.List (concat, head, zipWith, (++))
+import Data.Function (($))
+import Data.Eq (Eq((/=)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Num((+), (-)))
+
 import Graphics.Vty.Input.Events
 
 -- | Encoding for navigation keys.

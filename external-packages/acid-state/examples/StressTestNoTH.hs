@@ -3,6 +3,17 @@
 
 module StressTestNoTH (main) where
 
+
+import Data.Eq ((==))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (replicate, (++))
+import Data.Function (($))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Num((+)))
+
 import           Data.Acid
 import           Data.Acid.Advanced
 

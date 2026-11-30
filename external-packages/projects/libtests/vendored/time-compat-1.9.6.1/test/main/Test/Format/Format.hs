@@ -2,6 +2,8 @@ module Test.Format.Format
     ( testFormat
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Proxy
 import Data.Time.Compat
 import Test.Tasty

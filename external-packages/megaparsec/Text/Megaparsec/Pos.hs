@@ -1,5 +1,4 @@
 {-# LANGUAGE DeriveAnyClass #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE Safe #-}
 
@@ -32,6 +31,23 @@ module Text.Megaparsec.Pos
     sourcePosPretty,
   )
 where
+
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
+
+import Data.List (null)
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import Data.Ord (Ord((<=), (>)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Read (Read(readsPrec), lex, readParen)
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (Num((+)))
 
 import Control.DeepSeq
 import Control.Exception

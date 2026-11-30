@@ -1,4 +1,4 @@
-{-# LANGUAGE DeriveDataTypeable, DeriveFunctor, FlexibleInstances, FlexibleContexts, MultiParamTypeClasses, TypeOperators, GeneralizedNewtypeDeriving, Trustworthy #-}
+{-# LANGUAGE DeriveFunctor, TypeOperators, GeneralizedNewtypeDeriving, Trustworthy #-}
 module System.Console.Wizard.Haskeline 
         ( UnexpectedEOF (..)
         , Haskeline
@@ -6,6 +6,12 @@ module System.Console.Wizard.Haskeline
         , withSettings
         , WithSettings(..)
         ) where
+import Data.Maybe (maybe)
+import Data.Function (id, ($))
+import Data.Functor (Functor)
+import Control.Monad (Monad((>>), (>>=)))
+import Text.Show (Show)
+import System.IO (IO)
 import System.Console.Wizard
 import System.Console.Wizard.Internal
 import System.Console.Haskeline    

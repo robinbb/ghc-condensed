@@ -5,6 +5,8 @@ module Main (main) where
 
 
 
+import Data.String (fromString)
+
 import Prelude hiding (words)
 
 import qualified Data.List                             as L

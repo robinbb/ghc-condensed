@@ -1,6 +1,4 @@
-{-# LANGUAGE LambdaCase           #-}
 {-# LANGUAGE OverloadedStrings    #-}
-{-# LANGUAGE ScopedTypeVariables  #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 {- |
    Module      : Text.Pandoc.Lua.Marshaling.WriterOptions
@@ -16,6 +14,18 @@ module Text.Pandoc.Lua.Marshal.WriterOptions
   ( peekWriterOptions
   , pushWriterOptions
   ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (maybe)
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>=)), (=<<))
+import Control.Applicative (Applicative((*>)))
+import Text.Show (Show(show))
 
 import Control.Applicative (optional)
 import Data.Default (def)

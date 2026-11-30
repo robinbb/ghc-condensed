@@ -11,6 +11,16 @@
 
 module Assistant.Install.Menu where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Data.String (String)
+import System.IO (FilePath)
+
 import Common
 import Utility.FreeDesktop
 import qualified Utility.FileIO as F

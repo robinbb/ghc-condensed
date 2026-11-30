@@ -1,6 +1,7 @@
 > {-# LANGUAGE ViewPatterns #-}
 > module Cabbage where
 
+> import Prelude  -- prelude-imports: no dump; list the names by hand
 > import Control.Monad
 > import Control.Monad.State
 > import Control.Monad.Trans.Iter

@@ -19,6 +19,10 @@ module Optics.State.Operators (
   PermeableOptic (..),
   ) where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad.State (MonadState)
 import qualified Control.Monad.State as State
 

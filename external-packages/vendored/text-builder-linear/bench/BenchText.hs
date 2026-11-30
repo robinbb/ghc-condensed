@@ -5,6 +5,8 @@
 
 module BenchText (benchText) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Builder as B
 import qualified Data.Text as T

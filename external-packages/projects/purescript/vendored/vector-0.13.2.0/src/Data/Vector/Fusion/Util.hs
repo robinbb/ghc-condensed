@@ -19,6 +19,12 @@ module Data.Vector.Fusion.Util (
   delay_inline, delayed_min
 ) where
 
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Ord (Ord(min))
+import Data.Int (Int)
+
 import Data.Stream.Monadic (Box(..), liftBox)
 
 -- | Identity monad

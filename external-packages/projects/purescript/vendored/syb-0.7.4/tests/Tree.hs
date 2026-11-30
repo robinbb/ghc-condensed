@@ -1,8 +1,17 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 
 {-# OPTIONS_GHC -Wno-unrecognised-warning-flags -Wno-x-partial #-}
 
 module Tree (tests) where
+
+import Control.Monad ((>>))
+import Prelude (fromRational)
+
+import Data.List (head, length, tail)
+import Data.Tuple (snd)
+import Data.Bool (Bool(True))
+import Data.Function (const, (.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
 
 {-
 
@@ -30,7 +39,7 @@ data2tree = gdefault `extQ` atString
 
 
 -- De-trealise Tree to Data
-tree2data :: Data a => Tree String -> Maybe a
+tree2data :: forall a. Data a => Tree String -> Maybe a
 tree2data = gdefault `extR` atString
   where
     atString (Node x []) = Just x
@@ -38,6 +47,7 @@ tree2data = gdefault `extR` atString
       where
 
         -- a helper for type capture
+        res :: Maybe a
         res  = maybe Nothing (kids . fromConstr) con
 
         -- the type to constructed

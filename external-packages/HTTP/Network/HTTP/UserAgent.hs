@@ -1,5 +1,7 @@
 module Network.HTTP.UserAgent where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.ByteString.Lazy.Char8 ( ByteString )
 import qualified Data.ByteString.Lazy.Char8 as BS
 

@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 -- | Helpers for testing
 module Tests.Helpers (
     -- * helpers
@@ -18,6 +17,8 @@ module Tests.Helpers (
   , unsquare
   , shrinkFixedList
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Typeable
 import Numeric.MathFunctions.Constants (m_tiny)

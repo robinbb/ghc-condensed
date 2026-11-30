@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase           #-}
 {-# LANGUAGE OverloadedStrings    #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 {-|
@@ -9,6 +8,7 @@ Maintainer  : Albert Krewinkel <tarleb@hslua.org>
 
 Tests for type specifiers.
 -}
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Monad (when)
 import Data.String (fromString)
 import HsLua.Core

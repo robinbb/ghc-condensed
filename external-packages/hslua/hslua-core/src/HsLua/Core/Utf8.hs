@@ -15,6 +15,9 @@ module HsLua.Core.Utf8
   , fromText
   ) where
 
+import Data.Function ((.))
+import Data.String (String)
+
 import Data.ByteString (ByteString)
 import Data.Text (Text)
 

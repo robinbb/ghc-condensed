@@ -1,6 +1,11 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 
 module Where (tests) where
+
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Int (Int)
 
 {-
 

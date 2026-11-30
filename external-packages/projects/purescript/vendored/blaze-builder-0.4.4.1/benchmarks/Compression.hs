@@ -17,6 +17,8 @@
 --
 module Compression where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Int
 import Data.Monoid (mconcat, mappend)
 

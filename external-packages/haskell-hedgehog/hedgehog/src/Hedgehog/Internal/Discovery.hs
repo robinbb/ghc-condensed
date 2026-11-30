@@ -1,7 +1,5 @@
 {-# OPTIONS_HADDOCK not-home #-}
 {-# LANGUAGE DeriveFunctor #-}
-{-# LANGUAGE LambdaCase #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE CPP #-}
 module Hedgehog.Internal.Discovery (
     PropertySource(..)
@@ -12,6 +10,8 @@ module Hedgehog.Internal.Discovery (
   , Pos(..)
   , Position(..)
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Control.Exception (IOException, handle)
 import           Control.Monad.IO.Class (MonadIO(..))

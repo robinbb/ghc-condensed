@@ -25,6 +25,8 @@ module Data.Generics.Product.HList
   ( IsList (..)
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import "this" Data.Generics.Internal.Optics
 
 import "generic-lens-core" Data.Generics.Internal.Profunctor.Iso (repIso)

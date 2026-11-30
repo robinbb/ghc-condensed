@@ -15,6 +15,8 @@
 
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad (when)
 import System.Environment (getArgs, getProgName)
 import System.Console.GetOpt (getOpt, usageInfo,

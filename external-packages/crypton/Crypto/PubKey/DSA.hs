@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 
 -- |
 -- Module      : Crypto.PubKey.DSA
@@ -53,6 +52,19 @@ module Crypto.PubKey.DSA (
     toPublicKey,
     toPrivateKey,
 ) where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(False), otherwise, (||))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>), (>=)))
+import Text.Read (Read)
+import Text.Show (Show(showsPrec), showChar, showParen, showString, shows)
+import Prelude (Integer, Integral(mod), Num((*), (+)), seq)
 
 import Crypto.Debug (DebugShow (..))
 import Data.Data

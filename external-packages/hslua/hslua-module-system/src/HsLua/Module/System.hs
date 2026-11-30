@@ -46,6 +46,25 @@ module HsLua.Module.System (
   )
 where
 
+import Control.Monad ((>>), (>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst, snd, uncurry)
+import Data.Bool (Bool(False, True), (&&))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return), (=<<))
+import Control.Applicative (Applicative(pure, (*>), (<*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<)))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat))
+import System.IO (FilePath)
+
 import Control.Monad ((>=>), forM_)
 import Control.Monad.Catch (bracket)
 import Data.Maybe (fromMaybe)

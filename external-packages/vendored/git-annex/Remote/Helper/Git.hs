@@ -9,6 +9,17 @@
 
 module Remote.Helper.Git where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(True), not, otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (realToFrac)
+
 import Annex.Common
 import qualified Git
 import qualified Git.GCrypt

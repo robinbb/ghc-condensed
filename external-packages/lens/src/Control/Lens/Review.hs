@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE Rank2Types #-}
 {-# LANGUAGE Trustworthy #-}
 
 {-# OPTIONS_GHC -Wno-redundant-constraints -Wno-trustworthy-safe #-}
@@ -31,6 +30,9 @@ module Control.Lens.Review
   , Reviewable
   , reviewing
   ) where
+
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
 
 import Control.Monad.Reader as Reader
 import Control.Monad.State as State

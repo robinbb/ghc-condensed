@@ -6,6 +6,20 @@ module Data.Aeson.Internal.UnescapeFromText
   ( unescapeFromText
   ) where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Nothing))
+import Data.Either (Either)
+import Data.Bool (otherwise, (||))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num((+), (-)), fromIntegral)
+
 import           Control.Exception           (throwIO, try)
 import           Data.Bits                   (shiftL, shiftR, (.&.), (.|.))
 import           Data.Text.Encoding.Error    (UnicodeException (..))

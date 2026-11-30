@@ -6,6 +6,8 @@
 
 module Language.Haskell.Meta.Translate (toExp) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 #if MIN_VERSION_ghc(9,2,0)
 import GHC.Hs.Type (HsWildCardBndrs (..), HsType (..), HsSigType(HsSig), sig_body)
 #elif MIN_VERSION_ghc(9,0,0)

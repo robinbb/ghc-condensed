@@ -6,6 +6,10 @@ module Web.Browser.OS
   ( openBrowser
   ) where
 
+import Data.Bool (Bool)
+import Data.String (String)
+import System.IO (IO)
+
 openBrowser ::
      String
      -- ^ URL

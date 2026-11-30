@@ -24,6 +24,23 @@ module Annex.Ssh (
 	runSshAskPass
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Function (id, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=), (>)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (reads)
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (Integer, Num((+)))
+
 import Annex.Common
 import Annex.LockFile
 import qualified BuildInfo
@@ -390,6 +407,7 @@ valid_unix_socket_path f n =
 sshReadPort :: [String] -> (Maybe Integer, [String])
 sshReadPort params = (port, reverse args)
   where
+	port :: Maybe Integer
 	(port,args) = aux (Nothing, []) params
 	aux (p,ps) [] = (p,ps)
 	aux (_,ps) ("-p":p:rest) = aux (readPort p, ps) rest

@@ -3,6 +3,9 @@
 
 module CSVImport.Integration (tests) where
 
+import Data.String (fromString)
+import GHC.IsList (fromListN)
+
 import Control.Concurrent.STM
 import qualified Data.Map.Strict as Map
 import qualified Data.Text.IO as T

@@ -1,5 +1,5 @@
-{-# LANGUAGE FlexibleInstances, MultiParamTypeClasses #-}
 module Text.StringTemplate.Renderf ((|=), SEType(..)) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Text.StringTemplate.Base
 
 class Stringable b => SEType b a where

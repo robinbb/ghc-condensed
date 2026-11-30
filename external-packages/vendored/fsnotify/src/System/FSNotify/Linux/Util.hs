@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE ViewPatterns #-}
 
@@ -19,6 +18,8 @@ module System.FSNotify.Linux.Util (
   , rawToHinotifyPath
   , rawFromHinotifyPath
   ) where
+
+import Data.String (fromString)
 
 import Control.Exception.Safe as E
 import Control.Monad

@@ -45,5 +45,7 @@ module System.Console.Docopt
   )
   where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import System.Console.Docopt.QQ
 import System.Console.Docopt.Public

@@ -28,6 +28,8 @@
 
 module BenchThroughput (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Throughput.BinaryBuilder as BinaryBuilder
 import qualified Throughput.BinaryPut     as BinaryPut
 import qualified Throughput.BinaryBuilderDeclarative as BinaryBuilderDecl

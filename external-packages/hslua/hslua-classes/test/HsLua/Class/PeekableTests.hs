@@ -13,6 +13,10 @@ Test for the conversion of lua values to haskell values.
 -}
 module HsLua.Class.PeekableTests (tests) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.ByteString (ByteString)
 import HsLua.Class.Peekable
 import HsLua.Core as Lua

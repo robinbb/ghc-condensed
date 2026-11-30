@@ -8,7 +8,6 @@
 -- renamed "type" to "type_" in the *.json files, to avoid overlap
 -- with a Haskell reserved keyword.
 
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
 
 module Twitter
@@ -18,6 +17,8 @@ module Twitter
     , Story(..)
     , Result(..)
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.DeepSeq
 import Data.Data (Data)

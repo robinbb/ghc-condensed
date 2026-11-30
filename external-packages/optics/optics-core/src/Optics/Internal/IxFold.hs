@@ -6,6 +6,10 @@
 -- in subsequent releases.
 module Optics.Internal.IxFold where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Functor
 import Data.Foldable
 

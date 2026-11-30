@@ -1,9 +1,10 @@
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE StandaloneDeriving #-}
 -- {-# OPTIONS_GHC -Wno-orphans #-}
 
 module Main where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Criterion.Main
 import Control.DeepSeq

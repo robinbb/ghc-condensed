@@ -6,6 +6,8 @@ module System.FileLock.Internal.Flock
 #else
   (Lock, lock, tryLock, unlock) where
 
+import Prelude (fromInteger)
+
 #include <sys/file.h>
 
 import Control.Applicative

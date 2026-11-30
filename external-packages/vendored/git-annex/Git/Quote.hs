@@ -6,7 +6,7 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE OverloadedStrings, TypeSynonymInstances #-}
+{-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE CPP #-}
 
 module Git.Quote (
@@ -18,6 +18,16 @@ module Git.Quote (
 	quotedPaths,
 	prop_quote_unquote_roundtrip,
 ) where
+
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True), otherwise, (||))
+import Data.Function (id, (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Semigroup (Semigroup)
+import Text.Show (Show)
+import Prelude (fromIntegral)
 
 import Common
 import Utility.Format (decode_c, encode_c, encode_c', isUtf8Byte)

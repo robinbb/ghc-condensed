@@ -1,5 +1,7 @@
 module Bench.Vector.Algo.Rootfix where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Vector.Unboxed as V
 
 rootfix :: (V.Vector Int, V.Vector Int) -> V.Vector Int

@@ -18,8 +18,6 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 -}
 {-# LANGUAGE TemplateHaskell #-}
-{-# LANGUAGE NoMonomorphismRestriction #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE MultiWayIf #-}
 module ShellCheck.Parser (parseScript, runTests) where
 
@@ -1747,24 +1745,24 @@ readDollarVariable = do
     pos <- getPosition
 
     let singleCharred p = do
-        value <- wrapString ((:[]) <$> p)
-        id <- endSpan start
-        return $ (T_DollarBraced id False value)
+          value <- wrapString ((:[]) <$> p)
+          id <- endSpan start
+          return $ (T_DollarBraced id False value)
 
     let positional = do
-        value <- singleCharred digit
-        return value `attempting` do
-            lookAhead digit
-            parseNoteAt pos ErrorC 1037 "Braces are required for positionals over 9, e.g. ${10}."
+          value <- singleCharred digit
+          return value `attempting` do
+              lookAhead digit
+              parseNoteAt pos ErrorC 1037 "Braces are required for positionals over 9, e.g. ${10}."
 
     let special = singleCharred specialVariable
 
     let regular = do
-        value <- wrapString readVariableName
-        id <- endSpan start
-        return (T_DollarBraced id False value) `attempting` do
-            lookAhead $ char '['
-            parseNoteAt pos ErrorC 1087 "Use braces when expanding arrays, e.g. ${array[idx]} (or ${var}[.. to quiet)."
+          value <- wrapString readVariableName
+          id <- endSpan start
+          return (T_DollarBraced id False value) `attempting` do
+              lookAhead $ char '['
+              parseNoteAt pos ErrorC 1087 "Use braces when expanding arrays, e.g. ${array[idx]} (or ${var}[.. to quiet)."
 
     try $ char '$' >> (positional <|> special <|> regular)
 
@@ -2215,10 +2213,10 @@ readSource t@(T_Redirecting _ _ (T_SimpleCommand cmdId _ (cmd:args'))) = do
     let file = getFile args'
     override <- getSourceOverride
     let literalFile = do
-        name <- override `mplus` (getLiteralString =<< file) `mplus` (stripDynamicPrefix =<< file)
-        -- Hack to avoid 'source ~/foo' trying to read from literal tilde
-        guard . not $ "~/" `isPrefixOf` name
-        return name
+          name <- override `mplus` (getLiteralString =<< file) `mplus` (stripDynamicPrefix =<< file)
+          -- Hack to avoid 'source ~/foo' trying to read from literal tilde
+          guard . not $ "~/" `isPrefixOf` name
+          return name
     let fileId = fromMaybe (getId cmd) (getId <$> file)
     case literalFile of
         Nothing -> do
@@ -2256,13 +2254,13 @@ readSource t@(T_Redirecting _ _ (T_SimpleCommand cmdId _ (cmd:args'))) = do
                         id2 <- getNewIdFor cmdId
 
                         let included = do
-                            src <- subRead resolvedFile script
-                            return $ T_SourceCommand id1 t (T_Include id2 src)
+                              src <- subRead resolvedFile script
+                              return $ T_SourceCommand id1 t (T_Include id2 src)
 
                         let failed = do
-                            parseNoteAtId fileId WarningC 1094
-                                "Parsing of sourced file failed. Ignoring it."
-                            return t
+                              parseNoteAtId fileId WarningC 1094
+                                  "Parsing of sourced file failed. Ignoring it."
+                              return t
 
                         included <|> failed
   where
@@ -2385,8 +2383,8 @@ readPipeSequence = do
     sepBy1WithSeparators p s = do
         let elems = (\x -> ([x], [])) <$> p
         let seps = do
-            separator <- s
-            return $ \(a,b) (c,d) -> (a++c, b ++ d ++ [separator])
+              separator <- s
+              return $ \(a,b) (c,d) -> (a++c, b ++ d ++ [separator])
         elems `chainl1` seps
 
 readPipe = do

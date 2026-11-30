@@ -1,6 +1,16 @@
 
 module Test.Tup(main) where
 
+import Prelude (fromInteger)
+
+import Data.List (drop, map, words, (++))
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Prelude (error)
+
 import Development.Shake
 import Development.Shake.Config
 import Development.Shake.FilePath

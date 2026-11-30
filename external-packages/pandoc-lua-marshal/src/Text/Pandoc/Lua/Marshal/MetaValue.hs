@@ -1,6 +1,4 @@
-{-# LANGUAGE LambdaCase           #-}
 {-# LANGUAGE OverloadedStrings    #-}
-{-# LANGUAGE ScopedTypeVariables  #-}
 {-# LANGUAGE TypeApplications     #-}
 {- |
 Copyright               : © 2021-2026 Albert Krewinkel
@@ -14,6 +12,19 @@ module Text.Pandoc.Lua.Marshal.MetaValue
   , pushMetaValue
   , metaValueConstructors
   ) where
+
+import Data.Eq ((==))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad((>>=)))
+import Data.Ord (Ord((<=)))
+import Text.Show (Show(show))
+import Prelude (Double, Integer)
 
 import Control.Applicative ((<|>), optional)
 import Control.Monad ((<$!>))

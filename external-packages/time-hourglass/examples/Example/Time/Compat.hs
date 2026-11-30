@@ -14,6 +14,8 @@ module Example.Time.Compat
   ( transpose
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           "time-hourglass" Data.Hourglass as H
 import           "time-hourglass" Time.Compat as C
 import           Data.Time as T

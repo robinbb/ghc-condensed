@@ -14,6 +14,9 @@ module Network.Wai.Handler.Warp.Imports (
     isAsyncException,
 ) where
 
+import Data.Bool (Bool(False, True), otherwise)
+import System.IO (IO)
+
 import Control.Applicative
 import Control.Exception
 import Control.Monad

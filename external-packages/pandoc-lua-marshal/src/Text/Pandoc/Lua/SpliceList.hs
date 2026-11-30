@@ -1,8 +1,5 @@
 {-# LANGUAGE DeriveTraversable     #-}
 {-# LANGUAGE DerivingStrategies    #-}
-{-# LANGUAGE FlexibleContexts      #-}
-{-# LANGUAGE FlexibleInstances     #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {- |
 Module      : Text.Pandoc.Lua.Walk
 Copyright   : © 2012-2021 John MacFarlane,
@@ -16,6 +13,14 @@ module Text.Pandoc.Lua.SpliceList
   ( SpliceList (..)
   )
 where
+
+import Data.List (map)
+import Data.Function ((.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad, mapM)
+import Data.Foldable (Foldable)
+import Data.Traversable (Traversable)
+import Data.Monoid (Monoid(mappend, mconcat))
 
 import Control.Monad ((<=<))
 import Text.Pandoc.Definition

@@ -12,6 +12,13 @@ module Utility.Touch (
 	touch
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool, otherwise)
+import System.IO (IO)
+
 #if ! defined(mingw32_HOST_OS)
 
 import System.Posix.Files.ByteString

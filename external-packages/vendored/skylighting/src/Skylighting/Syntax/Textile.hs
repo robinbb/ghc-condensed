@@ -4,6 +4,8 @@
 -- Instead, modify xml/textile.xml and 'make bootstrap'.
 module Skylighting.Syntax.Textile (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

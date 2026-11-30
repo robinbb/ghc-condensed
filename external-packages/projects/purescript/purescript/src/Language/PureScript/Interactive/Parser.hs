@@ -6,6 +6,8 @@ module Language.PureScript.Interactive.Parser
   , parseCommand
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Control.Monad (join)

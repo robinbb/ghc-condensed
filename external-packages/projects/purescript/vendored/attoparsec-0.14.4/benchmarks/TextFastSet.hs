@@ -30,6 +30,8 @@ module TextFastSet
     , charClass
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Bits ((.|.), (.&.), shiftR)
 import Data.Function (on)
 import Data.List (sort, sortBy)

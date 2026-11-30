@@ -9,6 +9,17 @@
 
 module Command.Sim where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Bool (not, (&&))
+import Data.Function (($), (.))
+import System.IO (FilePath)
+
 import Command
 import Annex.Sim
 import Annex.Sim.File

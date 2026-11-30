@@ -2,6 +2,8 @@
 
 module DeriveTypeable where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data
 import Data.Typeable
 import Data.Generics.PlateTypeable

@@ -3,6 +3,8 @@ module Test.Hedgehog.Seed (
     tests
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Data.Foldable (for_)
 
 import           Hedgehog

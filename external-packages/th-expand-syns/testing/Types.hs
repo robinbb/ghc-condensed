@@ -1,9 +1,13 @@
-{-# LANGUAGE RankNTypes      #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TypeFamilies    #-}
-{-# LANGUAGE KindSignatures #-}
 module Types where
 
+import Data.Either (Either)
+import Control.Monad (sequence)
+import Data.Int (Int)
+import Prelude (Integer)
+
+import qualified Data.Kind as Kind
 import Language.Haskell.TH.Lib
 import Language.Haskell.TH.Syntax
 import Util
@@ -11,7 +15,7 @@ import Util
 -- type A = forall a. B a; type B a = Maybe a; expand [t|B A|]
 
 type ListOf x = [x]
-type ForAll f = forall x. f x
+type ForAll f = forall (x :: Kind.Type). f x
 type ApplyToInteger f = f Integer
 type Int' = Int
 type Either' = Either

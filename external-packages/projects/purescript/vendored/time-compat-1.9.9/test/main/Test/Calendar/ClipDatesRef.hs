@@ -1,5 +1,7 @@
 module Test.Calendar.ClipDatesRef where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 clipDatesYearAndDayRef :: [String]
 clipDatesYearAndDayRef =
   [ "1968--4 = 1968-001",

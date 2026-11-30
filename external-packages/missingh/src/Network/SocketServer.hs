@@ -46,6 +46,19 @@ module Network.SocketServer(-- * Generic Options and Types
                                      handleHandler
                                     )
 where
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+import Data.List (repeat, (++))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Control.Monad (Monad(return), sequence_)
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (fromIntegral)
 import Control.Concurrent ( forkIO )
 import Data.Functor (void)
 import Network.BSD

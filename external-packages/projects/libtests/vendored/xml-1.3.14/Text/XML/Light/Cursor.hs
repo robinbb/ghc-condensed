@@ -69,6 +69,8 @@ module Text.XML.Light.Cursor
 
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Text.XML.Light.Types
 import Data.Maybe(isNothing)
 import Control.Monad(mplus)

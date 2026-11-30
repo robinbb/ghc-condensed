@@ -12,6 +12,10 @@
 -- | Tests using the OverloadedStrings language extension.
 module OverloadedStrings (test) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 --------------------------------------------------------------------------------
 
 import qualified Data.DList as DList

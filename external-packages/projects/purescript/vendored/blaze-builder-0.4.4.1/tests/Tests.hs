@@ -6,6 +6,10 @@
 --
 module Main where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.Text as T
 import qualified Data.ByteString.Lazy as LB
 import Test.Framework

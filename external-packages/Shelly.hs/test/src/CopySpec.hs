@@ -1,6 +1,12 @@
 {-# Language CPP #-}
 module CopySpec ( copySpec ) where
 
+import Control.Monad ((>>), (>>=))
+import Data.String (fromString)
+
+import Data.Bool (Bool(True))
+import Data.Function (($))
+
 import TestInit
 
 import Control.Monad (forM_)

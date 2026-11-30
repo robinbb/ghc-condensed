@@ -1,5 +1,4 @@
 {-# LANGUAGE ConstraintKinds #-}
-{-# LANGUAGE ExplicitForAll #-}
 {-# LANGUAGE TypeOperators #-}
 
 module Database.Persist.Class.PersistStore
@@ -23,7 +22,23 @@ module Database.Persist.Class.PersistStore
     , withCompatibleBackend
     ) where
 
+import Data.String (fromString)
+
+import Data.List (filter, zip)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Tuple (uncurry)
+import Data.Function (($))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), mapM, mapM_)
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Text.Read (Read)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (error, type (~))
+
 import Control.Exception (throwIO)
+import Data.Kind (Type)
 import Control.Monad.IO.Class (MonadIO, liftIO)
 import Control.Monad.Reader (MonadReader (ask), runReaderT)
 import Control.Monad.Trans.Reader (ReaderT, withReaderT)
@@ -156,7 +171,7 @@ class
     toBackendKey :: Key record -> BackendKey backend
     fromBackendKey :: BackendKey backend -> Key record
 
-class PersistCore backend where
+class PersistCore (backend :: Type) where
     data BackendKey backend
 
 class

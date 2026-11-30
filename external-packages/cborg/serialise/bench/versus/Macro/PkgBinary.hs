@@ -1,6 +1,10 @@
 {-# OPTIONS_GHC -fno-warn-orphans -fsimpl-tick-factor=500 #-}
 module Macro.PkgBinary where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Macro.Types
 import Data.Binary as Binary
 import Data.Binary.Get as Binary

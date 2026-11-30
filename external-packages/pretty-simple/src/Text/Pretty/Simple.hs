@@ -1,8 +1,5 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 {-|
 Module      : Text.Pretty.Simple
@@ -107,6 +104,15 @@ module Text.Pretty.Simple
   -- * Examples
   -- $examples
   ) where
+
+import Control.Monad ((>>), (>>=))
+import Data.String (fromString)
+
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Applicative (Applicative(pure))
+import Data.String (String)
+import Text.Show (Show(show))
 
 #if __GLASGOW_HASKELL__ < 710
 -- We don't need this import for GHC 7.10 as it exports all required functions

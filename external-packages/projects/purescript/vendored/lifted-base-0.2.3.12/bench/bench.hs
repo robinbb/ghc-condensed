@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable, RankNTypes #-}
 
 module Main where
 

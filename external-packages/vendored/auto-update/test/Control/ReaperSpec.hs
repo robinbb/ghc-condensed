@@ -1,5 +1,7 @@
 module Control.ReaperSpec (spec) where
 
+import Control.Monad (Monad(return))
+
 -- import Control.Concurrent
 -- import Control.Reaper
 -- import Data.IORef

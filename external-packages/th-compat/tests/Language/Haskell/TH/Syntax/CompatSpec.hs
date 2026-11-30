@@ -4,6 +4,8 @@
 -- | Regression tests for "Language.Haskell.TH.Syntax.Compat".
 module Language.Haskell.TH.Syntax.CompatSpec (main, spec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Exception (evaluate)
 import Control.Monad.State
 

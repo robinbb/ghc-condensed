@@ -2,6 +2,19 @@
 
 module BlockCipher.AESSpec (spec) where
 
+import Data.String (fromString)
+import Prelude (fromInteger, negate)
+
+import Data.List (lookup, map, (++))
+import Data.Either (Either(Left), either)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), (&&), (||))
+import Data.Function (const, ($))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Num((+), (-)), asTypeOf, error, undefined)
+
 import BlockCipher
 import Control.Exception (evaluate)
 import qualified Crypto.Cipher.AES as AES

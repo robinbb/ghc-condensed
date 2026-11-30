@@ -22,9 +22,23 @@
 
 module Remote.Tahoe (remote) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False, True), otherwise, (||))
+import Data.Function (const, flip, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=)))
+import Data.Enum (Enum(pred))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Num((-)))
+
 import qualified Data.Map as M
 import Utility.Aeson
-import Data.ByteString.Lazy.UTF8 (fromString)
+import qualified Data.ByteString.Lazy.UTF8 as BU
 import Control.Concurrent.STM
 
 import Annex.Common
@@ -339,7 +353,7 @@ parsePut s = case lines s of
  - that's true or false.
  -}
 parseCheck :: String -> Either String Bool
-parseCheck s = maybe parseerror (Right . healthy . results) (decode $ fromString s)
+parseCheck s = maybe parseerror (Right . healthy . results) (decode $ BU.fromString s)
   where
 	parseerror
 		| null s = Left "tahoe check failed to run"

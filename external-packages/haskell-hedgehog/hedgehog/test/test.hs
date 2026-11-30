@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import           Hedgehog.Main (defaultMain)
 
 import qualified Test.Hedgehog.Applicative

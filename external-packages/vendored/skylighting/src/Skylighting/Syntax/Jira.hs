@@ -4,6 +4,8 @@
 -- Instead, modify xml/jira.xml and 'make bootstrap'.
 module Skylighting.Syntax.Jira (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

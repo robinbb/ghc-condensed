@@ -27,6 +27,16 @@ module Data.Graph.Inductive.Query.MaxFlow(
 ) where
 
 
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord)
+import Prelude (Num(negate, (+), (-)), error)
+
 import Data.List
 
 import Data.Graph.Inductive.Basic

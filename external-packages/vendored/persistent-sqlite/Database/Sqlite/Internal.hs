@@ -6,6 +6,8 @@
 -- change breakingly in any future version of the package.
 module Database.Sqlite.Internal where
 
+import Data.Bool (Bool)
+
 import Data.IORef (IORef)
 import Foreign.Ptr (Ptr)
 

@@ -10,6 +10,13 @@ module Data.Byteable
     , constEqBytes
     ) where
 
+import Data.List (foldl')
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import System.IO (IO)
+
 import Foreign.Ptr (Ptr, plusPtr)
 import Foreign.ForeignPtr (withForeignPtr)
 import Data.ByteString (ByteString)

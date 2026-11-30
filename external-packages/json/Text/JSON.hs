@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, TypeSynonymInstances, FlexibleInstances #-}
+{-# LANGUAGE CPP #-}
 -- | Serialising Haskell values to and from JSON values.
 module Text.JSON (
     -- * JSON Types
@@ -39,6 +39,8 @@ module Text.JSON (
   , JSKey(..), encJSDict, decJSDict
   
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Text.JSON.Types
 import Text.JSON.String

@@ -1,4 +1,4 @@
-{-# LANGUAGE Rank2Types, TypeOperators #-}
+{-# LANGUAGE TypeOperators #-}
 
 -- ---------------------------------------------------------------------------
 -- |

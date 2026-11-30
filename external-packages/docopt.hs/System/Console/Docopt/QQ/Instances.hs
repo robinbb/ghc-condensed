@@ -1,12 +1,13 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE DeriveLift#-}
 {-# LANGUAGE StandaloneDeriving #-}
-{-# LANGUAGE FlexibleInstances #-}
 
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 {-# OPTIONS_HADDOCK hide, prune #-}
 
 module System.Console.Docopt.QQ.Instances where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import System.Console.Docopt.Types
 import Language.Haskell.TH.Syntax (Lift)

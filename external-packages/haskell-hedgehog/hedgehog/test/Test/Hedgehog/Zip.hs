@@ -1,7 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE FlexibleContexts #-}
 module Test.Hedgehog.Zip where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Control.Monad.Zip (mzip)
 

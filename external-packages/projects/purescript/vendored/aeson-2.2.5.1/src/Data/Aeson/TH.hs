@@ -1,7 +1,6 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE EmptyCase #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE NamedFieldPuns #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE TemplateHaskellQuotes #-}
@@ -109,6 +108,28 @@ module Data.Aeson.TH
     , mkLiftParseJSON
     , mkLiftParseJSON2
     ) where
+
+import Prelude (fromInteger)
+
+import Data.List (all, any, concat, concatMap, cycle, drop, elem, foldl,
+                  foldr, foldr1, length, map, null, splitAt, take, unzip,
+                  zip, zip3, zipWith, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (snd, uncurry)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail), mapM)
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(min, (<), (>=)))
+import Data.Enum (Enum(fromEnum, toEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show), showChar, showParen, showString, shows)
+import Prelude (Integer, Num((-)), error, fromIntegral)
 
 -- We don't have MonadFail Q, so we should use `fail` from real `Prelude`
 

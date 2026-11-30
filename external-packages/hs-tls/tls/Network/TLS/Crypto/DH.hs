@@ -19,6 +19,18 @@ module Network.TLS.Crypto.DH (
     dhUnwrapPublic,
 ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Tuple (snd)
+import Data.Bool (Bool, (&&))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Prelude (Integer, Num((-)))
+
 import Crypto.Number.Basic (numBits)
 import qualified Crypto.PubKey.DH as DH
 import Data.ByteArray (ScrubbedBytes)

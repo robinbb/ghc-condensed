@@ -1,4 +1,3 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE PackageImports #-}
 -- |
@@ -14,6 +13,9 @@
 -- Expected encodings come from an independent implementation, including for
 -- typed decoding: matching mistakes in our encoder and decoder cannot cancel.
 module Simd (tests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 
 import Control.Monad (forM_)
 import "base64" Data.Base64.Types (assertBase64, extractBase64)

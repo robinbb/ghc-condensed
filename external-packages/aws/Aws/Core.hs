@@ -95,6 +95,8 @@ module Aws.Core
 )
 where
 
+import Data.String (fromString)
+
 import           Aws.Ec2.InstanceMetadata
 import           Aws.Network
 import qualified Blaze.ByteString.Builder as Blaze

@@ -1,8 +1,6 @@
 {-# LANGUAGE EmptyDataDecls     #-}
-{-# LANGUAGE FlexibleInstances  #-}
 {-# LANGUAGE GADTs              #-}
 {-# LANGUAGE OverloadedStrings  #-}
-{-# LANGUAGE RankNTypes         #-}
 {-# LANGUAGE RecordWildCards    #-}
 {-# LANGUAGE StandaloneDeriving #-}
 
@@ -74,6 +72,8 @@ module Web.JWT
     -- * Deprecated
     , rsaKeySecret
     ) where
+
+import Data.String (fromString)
 
 import           Data.Bifunctor             (first)
 import qualified Data.ByteString.Char8      as C8

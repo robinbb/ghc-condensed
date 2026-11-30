@@ -1,8 +1,11 @@
-{-# LANGUAGE RankNTypes #-}
 -- | Adapter module to work with the <https://hackage.haskell.org/package/foldl foldl> package.
 --
 -- @since 1.1.16
 module Data.Conduit.Foldl where
+
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad, (=<<))
 
 import Data.Conduit
 import Control.Monad.Trans.Class (lift)

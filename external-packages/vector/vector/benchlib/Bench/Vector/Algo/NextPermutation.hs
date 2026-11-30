@@ -1,6 +1,18 @@
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE FlexibleContexts #-}
 module Bench.Vector.Algo.NextPermutation (generatePermTests) where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Function (id, ($))
+import Control.Monad (Monad(return, (>>)))
+import Data.Ord (Ord(max, (<=), (>)))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO)
+import Prelude (Num((*), (+), (-)))
 
 import qualified Data.Vector.Unboxed as V
 import qualified Data.Vector.Unboxed.Mutable as M

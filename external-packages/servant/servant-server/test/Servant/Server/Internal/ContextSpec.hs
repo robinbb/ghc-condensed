@@ -1,6 +1,10 @@
-{-# LANGUAGE DataKinds #-}
 {-# OPTIONS_GHC -fdefer-type-errors -Wwarn -Wno-deferred-type-errors #-}
 module Servant.Server.Internal.ContextSpec (spec) where
+
+import Data.String (fromString)
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Data.Proxy
                  (Proxy (..))

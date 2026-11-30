@@ -13,6 +13,10 @@ module Algebra.Graph.Test.AdjacencyIntMap (
     testAdjacencyIntMap
     ) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Algebra.Graph.AdjacencyIntMap
 import Algebra.Graph.Test
 import Algebra.Graph.Test.API (Mono (..), adjacencyIntMapAPI)

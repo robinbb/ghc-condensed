@@ -3,12 +3,11 @@
     DeriveGeneric,
     DerivingVia,
     DerivingStrategies,
-    FlexibleInstances,
-    ScopedTypeVariables,
     StandaloneDeriving,
     TypeApplications
   #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Semigroup (Sum(..))
 import Text.Show (showParen, showString)
 

@@ -2,6 +2,19 @@
 
 module StreamCipher.ChaChaSpec (spec) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(min))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Num((+), (-)), fromIntegral)
+
 import qualified Crypto.Cipher.ChaCha as ChaCha
 import Crypto.Hash (Digest, SHA256, hash)
 import qualified Data.ByteArray as BA
@@ -507,7 +520,7 @@ spec = do
         loop 0 _ _ = []
         loop n (x : xs) chacha =
             let len = min x n
-                (c, next) = ChaCha.generate chacha len
+                (c, next) = ChaCha.generate chacha len :: (B.ByteString, ChaCha.State)
              in c : loop (n - len) xs next
 
     chachaGenerateCombine :: ChunkingLen0_127 -> Vector -> Int0_2901 -> Bool
@@ -519,7 +532,7 @@ spec = do
         loop 0 _ _ = True
         loop n (x : xs) chacha =
             let len = min x n
-                (c1, next) = ChaCha.generate chacha len
+                (c1, next) = ChaCha.generate chacha len :: (B.ByteString, ChaCha.State)
                 (c2, _) = ChaCha.combine chacha (B.replicate len 0)
              in if c1 == c2 then loop (n - len) xs next else False
 

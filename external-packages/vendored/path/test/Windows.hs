@@ -1,11 +1,11 @@
-{-# LANGUAGE LambdaCase          #-}
 {-# LANGUAGE QuasiQuotes         #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TemplateHaskell     #-}
 
 -- | Test suite.
 
 module Windows (spec) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Aeson
 import qualified Data.ByteString.Lazy.Char8 as LBS

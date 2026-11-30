@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP                       #-}
-{-# LANGUAGE NoMonomorphismRestriction #-}
 {-# LANGUAGE PatternSynonyms           #-}
-{-# LANGUAGE ScopedTypeVariables       #-}
 
 {-# OPTIONS_GHC -fno-warn-orphans            #-} -- because of Arbitrary (HashMap k v)
 {-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-} -- https://github.com/nick8325/quickcheck/issues/344
@@ -17,6 +15,8 @@
 #endif
 
 module MODULE_NAME (tests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Applicative         (Const (..))
 import Data.Bifoldable

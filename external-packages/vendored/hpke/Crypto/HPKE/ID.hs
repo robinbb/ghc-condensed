@@ -22,6 +22,17 @@ module Crypto.HPKE.ID (
     suiteKEM,
 ) where
 
+import Data.Eq ((==))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Function (($))
+import Data.Eq (Eq)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import Prelude (fromIntegral)
+
 import Crypto.Cipher.AES (AES128, AES256)
 import Crypto.Cipher.ChaChaPoly1305 (ChaCha20Poly1305)
 

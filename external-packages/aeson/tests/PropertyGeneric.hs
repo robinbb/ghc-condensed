@@ -1,7 +1,7 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 module PropertyGeneric ( genericTests ) where
+
 
 import Prelude.Compat
 

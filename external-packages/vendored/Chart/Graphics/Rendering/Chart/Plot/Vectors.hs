@@ -23,6 +23,8 @@ module Graphics.Rendering.Chart.Plot.Vectors(
     vector_head_style,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Lens
 import Control.Monad
 #if !MIN_VERSION_base(4,8,0)

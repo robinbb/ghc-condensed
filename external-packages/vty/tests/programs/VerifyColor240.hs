@@ -1,5 +1,7 @@
 module VerifyColor240 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Word(Word8)
 import Verify
 

@@ -97,6 +97,10 @@ module Network.HTTP.Semantics.Token (
     tokenXXssProtection,
 ) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.ByteString as B
 import Data.ByteString.Internal (ByteString (..), memcmp)
 import Data.CaseInsensitive (CI (..), mk, original)

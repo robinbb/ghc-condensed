@@ -1,6 +1,5 @@
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# OPTIONS_GHC -fno-warn-missing-fields #-}
 -- | A Shakespearean module for general text processing, introducing type-safe,
 -- compile-time variable interpolation.
@@ -43,6 +42,18 @@ module Text.Shakespeare.Text
     , codegenFile
     , codegenFileReload
     ) where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (drop, filter, map, reverse)
+import Data.Bool (Bool(True))
+import Data.Char (Char)
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=)))
+import Data.Int (Int)
+import System.IO (FilePath)
 
 import Language.Haskell.TH.Quote (QuasiQuoter (..))
 import Language.Haskell.TH.Syntax

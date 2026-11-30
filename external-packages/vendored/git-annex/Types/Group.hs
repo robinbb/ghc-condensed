@@ -14,6 +14,17 @@ module Types.Group (
 	groupUUIDs
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function ((.))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show)
+
 import Types.UUID
 import Utility.FileSystemEncoding
 import Annex.Balanced

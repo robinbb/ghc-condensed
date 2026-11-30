@@ -3,6 +3,8 @@ module Spec.Traversable ( laws )
 
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Clothes (F, G, H, FG(..), GH(..), NatTransf(..))
 
 import Data.Functor.Barbie (TraversableB(..))

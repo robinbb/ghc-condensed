@@ -5,9 +5,17 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE DeriveDataTypeable #-}
 
 module Assistant.Types.TransferSlots where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (IO)
 
 import qualified Control.Exception as E
 import qualified Control.Concurrent.MSemN as MSemN

@@ -1,6 +1,20 @@
 -- | Support for validating server output on-the-fly. Validators can be configured on a per content-type basis.
 module Happstack.Server.Validation where
 
+import Prelude (fromInteger)
+
+import Data.List (concatMap, cycle, drop, elem, length, take, takeWhile,
+                  unlines, zipWith, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False), otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+import Prelude (Integer)
+
 import Control.Concurrent                        (forkIO)
 import Control.Exception                         (evaluate)
 import Control.Monad

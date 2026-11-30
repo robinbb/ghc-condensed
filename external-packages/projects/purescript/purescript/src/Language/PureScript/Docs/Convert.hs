@@ -5,6 +5,9 @@ module Language.PureScript.Docs.Convert
   ( convertModule
   ) where
 
+
+import Data.String (fromString)
+
 import Protolude hiding (check)
 
 import Control.Category ((>>>))

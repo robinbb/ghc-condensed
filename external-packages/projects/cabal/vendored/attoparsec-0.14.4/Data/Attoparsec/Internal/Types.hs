@@ -1,5 +1,5 @@
 {-# LANGUAGE CPP, BangPatterns, GeneralizedNewtypeDeriving, OverloadedStrings,
-    Rank2Types, RecordWildCards, TypeFamilies #-}
+    RecordWildCards, TypeFamilies #-}
 -- |
 -- Module      :  Data.Attoparsec.Internal.Types
 -- Copyright   :  Bryan O'Sullivan 2007-2015
@@ -24,6 +24,8 @@ module Data.Attoparsec.Internal.Types
     , (<>)
     , Chunk(..)
     ) where
+
+import Data.String (fromString)
 
 import Control.Applicative as App (Applicative(..), (<$>))
 import Control.Applicative (Alternative(..))

@@ -40,6 +40,12 @@ module Data.Generics.Labels
   , Constructor'
   ) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Functor (Functor)
+import Control.Applicative (Applicative)
+import Data.Ord (Ordering(GT, LT))
+import Prelude (type (~))
+
 import "this" Data.Generics.Product
 import "this" Data.Generics.Sum
 

@@ -52,6 +52,7 @@ module Data.Memory.Internal.CompatPrim64
 
 
 #if WORD_SIZE_IN_BITS == 64
+
 import GHC.Prim hiding (Word64#, Int64#)
 
 #if __GLASGOW_HASKELL__ >= 708

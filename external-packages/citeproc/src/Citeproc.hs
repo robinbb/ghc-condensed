@@ -9,6 +9,14 @@ module Citeproc
        , citeproc
        , Result(..)
        ) where
+import Data.String (fromString)
+import Data.List (map, zipWith, (++))
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False, True))
+import Data.Function (id, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
 import Data.Bifunctor (second)
 import qualified Data.Text as T
 import qualified Data.Set as Set

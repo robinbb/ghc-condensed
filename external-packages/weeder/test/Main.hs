@@ -1,5 +1,17 @@
 module Main (main) where
 
+import Data.Eq ((==))
+
+import Data.List (filter, map, unlines, zipWith, (++))
+import Data.Either (either)
+import Data.Tuple (fst, snd, uncurry)
+import Data.Bool (Bool(False))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad((>>), (>>=)))
+import Control.Applicative (Applicative(pure))
+import System.IO (IO, writeFile)
+
 import qualified Weeder.Main
 import qualified Weeder.Run
 import qualified Weeder

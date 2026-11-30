@@ -1,8 +1,8 @@
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE ScopedTypeVariables #-}
+
+
+
 {-# LANGUAGE TypeFamilies #-}
-{-# LANGUAGE RankNTypes #-}
+
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE TupleSections #-}
 {-# LANGUAGE CPP #-}
@@ -15,6 +15,26 @@ module Codec.Picture.Tga( decodeTga
                         , encodeTga
                         , writeTga
                         )  where
+
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>=)), MonadFail(fail))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Ord (Ord(min, (<=), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+import Prelude (Integral(div), Num((*), (+), (-)), fromIntegral, undefined)
 
 #if !MIN_VERSION_base(4,8,0)
 import Data.Monoid( mempty )

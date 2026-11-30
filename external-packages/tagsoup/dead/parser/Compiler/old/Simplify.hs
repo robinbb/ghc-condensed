@@ -1,6 +1,8 @@
 
 module Compiler.Simplify where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Generics.PlateData
 import Compiler.Type
 import Data.List

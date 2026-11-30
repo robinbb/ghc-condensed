@@ -11,6 +11,11 @@
 module Linear.Epsilon
   ( Epsilon(..)
   ) where
+import Prelude (fromRational)
+import Data.Bool (Bool)
+import Data.Function ((.))
+import Data.Ord (Ord((<=)))
+import Prelude (Double, Float, Num(abs), RealFloat)
 import Data.Complex (Complex, magnitude)
 import Foreign.C.Types (CFloat, CDouble)
 

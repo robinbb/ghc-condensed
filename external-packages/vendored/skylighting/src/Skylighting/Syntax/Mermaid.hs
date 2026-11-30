@@ -4,6 +4,8 @@
 -- Instead, modify xml/mermaid.xml and 'make bootstrap'.
 module Skylighting.Syntax.Mermaid (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

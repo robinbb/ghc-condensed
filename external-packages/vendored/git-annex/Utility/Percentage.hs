@@ -11,6 +11,17 @@ module Utility.Percentage (
 	showPercentage
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, negate)
+
+import Data.List ((++))
+import Data.Function (($))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Double, Fractional(fromRational), Integer, Num((*)))
+
 import Data.Ratio
 
 import Utility.HumanNumber

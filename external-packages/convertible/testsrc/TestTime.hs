@@ -7,6 +7,7 @@ For license and copyright information, see the file LICENSE
 -}
 
 module TestTime where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Convertible
 import Test.QuickCheck ((===), Arbitrary, Property, Testable, arbitrary, choose, quickCheck, sized)
 import qualified System.Time as ST

@@ -27,6 +27,15 @@ module System.INotify.Masks
     , Mask
     ) where
 
+import Prelude (fromInteger)
+
+import Data.List (foldr, lookup, map)
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Data.Eq (Eq)
+import Data.Ord (Ord((>)))
+import Text.Show (Show(show))
+
 import Data.Bits
 import Data.Maybe
 import Foreign.C.Types

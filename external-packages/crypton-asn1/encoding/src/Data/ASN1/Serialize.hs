@@ -13,6 +13,20 @@ module Data.ASN1.Serialize
   , putHeader
   ) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.List (length)
+import Data.Bool (Bool, otherwise, (||))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (MonadFail(fail))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>)))
+import Data.Enum (Enum(fromEnum, toEnum))
+import Prelude (Num((+)), error, fromIntegral)
+
 import           Control.Monad ( when )
 import           Data.ASN1.Get ( Get, getBytes, getWord8 )
 import           Data.ASN1.Internal ( bytesOfUInt, putVarEncodingIntegral )

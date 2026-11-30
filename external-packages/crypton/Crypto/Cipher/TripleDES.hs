@@ -10,6 +10,14 @@ module Crypto.Cipher.TripleDES (
     DES_EDE2,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.Tuple (uncurry)
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+
 import Crypto.Cipher.DES.Primitive
 import Crypto.Cipher.Types
 import Crypto.Error

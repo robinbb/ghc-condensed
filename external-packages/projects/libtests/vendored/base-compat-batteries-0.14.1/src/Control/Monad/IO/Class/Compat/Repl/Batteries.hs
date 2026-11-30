@@ -5,4 +5,5 @@
 module Control.Monad.IO.Class.Compat.Repl.Batteries (
   module Control.Monad.IO.Class.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" Control.Monad.IO.Class.Compat

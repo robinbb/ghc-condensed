@@ -21,6 +21,8 @@ module Data.Memory.Internal.CompatPrim
     , booleanPrim
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Prim
 
 -- | byteswap Word# to or from Big Endian

@@ -13,7 +13,6 @@
 -- some kind of detection.
 --
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE OverloadedStrings #-}
 module Basement.Terminal.ANSI
     (

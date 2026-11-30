@@ -1,4 +1,4 @@
-{-# LANGUAGE MultiParamTypeClasses, FlexibleInstances, UndecidableInstances #-}
+{-# LANGUAGE UndecidableInstances #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 
 {- |
@@ -31,6 +31,15 @@ module Data.Generics.PlateTypeable
     -- * The Combinators
     plate, (|+), (|-)
     ) where
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Function (($))
+import Data.Int (Int)
+import Prelude (Double, Float, Integer, asTypeOf)
 
 import Data.Generics.Biplate
 import Data.Generics.Uniplate.Internal.Utils

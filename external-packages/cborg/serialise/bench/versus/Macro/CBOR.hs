@@ -6,6 +6,10 @@
 {-# OPTIONS_GHC -fno-warn-missing-signatures #-}
 module Macro.CBOR (serialise, deserialise, deserialiseNull) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Macro.Types
 
 import Codec.Serialise.Class

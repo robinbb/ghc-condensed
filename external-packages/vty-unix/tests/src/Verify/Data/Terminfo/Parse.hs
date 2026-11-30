@@ -4,6 +4,8 @@ module Verify.Data.Terminfo.Parse
   )
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Terminfo.Parse
 import Data.Terminfo.Eval
 import Verify

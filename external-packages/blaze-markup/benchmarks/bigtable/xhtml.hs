@@ -1,5 +1,10 @@
 -- | BigTable benchmark using the XHTML package from hackage.
 --
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+import Data.Function (($))
+import System.IO (IO)
 import Text.XHtml.Strict
 import Criterion.Main
 

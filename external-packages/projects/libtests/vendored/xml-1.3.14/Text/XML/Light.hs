@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleInstances #-}
 --------------------------------------------------------------------
 -- |
 -- Module    : Text.XML.Light
@@ -31,6 +30,8 @@ module Text.XML.Light (
     module Text.XML.Light.Output
 
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Text.XML.Light.Types
 import Text.XML.Light.Proc

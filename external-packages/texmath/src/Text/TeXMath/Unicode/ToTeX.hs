@@ -49,6 +49,20 @@ module Text.TeXMath.Unicode.ToTeX ( getTeXMath
                                   , records
                                   ) where
 
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (concatMap, elem, foldr, lookup, map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (not, (&&))
+import Data.Char (Char)
+import Data.Function (flip, id, ($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Monoid (Monoid(mempty))
+import Prelude (($!))
+
 import qualified Data.Map as M
 import qualified Data.Text as T
 import Text.TeXMath.TeX

@@ -9,6 +9,19 @@
 
 module Assistant.WebApp.RepoList where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Num((+), (-)))
+
 import Assistant.WebApp.Common
 import Assistant.DaemonStatus
 import Assistant.WebApp.Notifications
@@ -125,6 +138,7 @@ repoListDisplay reposelector = do
 
 	$(widgetFile "repolist")
   where
+	ident :: Text
 	ident = "repolist"
 
 {- A list of known repositories, with actions that can be taken on them. -}

@@ -11,6 +11,10 @@ module Crypto.Cipher.Camellia
     ( Camellia128
     ) where
 
+import Prelude (fromInteger)
+
+import Data.Functor (Functor(fmap))
+
 import Crypto.Cipher.Camellia.Primitive
 import Crypto.Cipher.Types
 

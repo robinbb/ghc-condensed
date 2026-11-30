@@ -1,4 +1,3 @@
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE TupleSections         #-}
 {-# LANGUAGE TypeFamilies          #-}
 module Aws.Iam.Commands.GetUser
@@ -6,6 +5,8 @@ module Aws.Iam.Commands.GetUser
     , GetUserResponse(..)
     , User(..)
     ) where
+
+import Data.String (fromString)
 
 import           Aws.Core
 import           Aws.Iam.Core

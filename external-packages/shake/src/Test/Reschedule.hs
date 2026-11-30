@@ -1,6 +1,12 @@
 
 module Test.Reschedule(main) where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import System.IO (appendFile)
+
 import Development.Shake
 import Test.Type
 

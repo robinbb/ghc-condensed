@@ -1,6 +1,7 @@
-{-# LANGUAGE FlexibleContexts #-}
 
 module Helper where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Test.HUnit.Lang
 import           Data.CallStack

@@ -1,5 +1,25 @@
 module EncodeSpec where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (filter, length, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Right), either)
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), not, (&&))
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor((<$)))
+import Control.Monad (Monad((>>)), mapM_)
+import Data.Eq (Eq((==)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integral(div, mod), Num((*), (+)), asTypeOf, error,
+                fromIntegral)
+
 import Codec.Compression.Zlib (compress)
 import Control.Exception (bracket_, evaluate)
 import Control.Monad (forM_, void)

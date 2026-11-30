@@ -2,6 +2,10 @@
 {-# LANGUAGE QuasiQuotes #-}
 module Data.Yaml.THSpec (spec) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Test.Hspec
 import           Data.Aeson
 

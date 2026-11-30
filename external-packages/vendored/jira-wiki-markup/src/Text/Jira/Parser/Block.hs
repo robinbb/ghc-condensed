@@ -24,6 +24,21 @@ module Text.Jira.Parser.Block
   , table
   ) where
 
+import Control.Monad ((>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Maybe (maybe)
+import Data.Bool (Bool(True), not)
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap, (<$)), (<$>))
+import Control.Monad (Monad(return), (=<<))
+import Control.Applicative (Applicative((*>), (<*)))
+import Data.Int (Int)
+import Prelude (Num((+)), error)
+
 import Control.Monad (guard, void, when)
 import Data.Char (digitToInt)
 import Data.Text (pack)

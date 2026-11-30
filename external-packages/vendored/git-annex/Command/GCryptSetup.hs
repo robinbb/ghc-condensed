@@ -7,6 +7,14 @@
 
 module Command.GCryptSetup where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(True), (||))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+
 import Command
 import Annex.UUID
 import qualified Remote.GCrypt

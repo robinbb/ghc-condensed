@@ -5,6 +5,22 @@
 
 module Util.Key (Key(..), keyToInt, incKey, collisionAtHash) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger, negate)
+
+import Data.List (sum)
+import Data.Function (id, (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Bounded (Bounded)
+import Data.Enum (Enum(fromEnum))
+import Data.Int (Int)
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Num((*), (+)), fromIntegral)
+
 import Data.Bits       (bit, (.&.))
 import Data.Hashable   (Hashable (hashWithSalt))
 import Data.Word       (Word16)

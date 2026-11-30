@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE PatternGuards, ViewPatterns, TupleSections #-}
 
 module Development.Shake.Internal.FilePattern(
@@ -15,6 +14,19 @@ module Development.Shake.Internal.FilePattern(
     -- * Testing only
     internalTest, isRelativePath, isRelativePattern
     ) where
+
+import Prelude (fromInteger)
+
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (const, ($), (.))
+import Data.Functor ((<$>))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+import Prelude (Num((+)), error)
 
 import Development.Shake.Internal.Errors
 import System.FilePath(isPathSeparator)

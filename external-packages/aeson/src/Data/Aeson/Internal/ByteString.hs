@@ -10,6 +10,8 @@ module Data.Aeson.Internal.ByteString (
 #endif
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.ByteString.Internal (ByteString (..))
 import Data.Word (Word8)
 import Foreign.ForeignPtr (ForeignPtr)

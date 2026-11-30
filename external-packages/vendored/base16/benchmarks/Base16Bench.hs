@@ -3,6 +3,8 @@
 -- Copyright (c) 2020-2026 Emily Pillmore. BSD-3-Clause; see LICENSE.
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Criterion.Main
 import Data.Base16.Types (assertBase16, extractBase16)
 import qualified Data.ByteString.Short as SBS

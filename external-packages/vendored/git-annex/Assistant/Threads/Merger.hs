@@ -9,6 +9,17 @@
 
 module Assistant.Threads.Merger where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (either)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (const, id, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import qualified Prelude (last)
+
 import Assistant.Common
 import Assistant.TransferQueue
 import Assistant.BranchChange

@@ -1,6 +1,20 @@
-{-# LANGUAGE ScopedTypeVariables  #-}
 {-# LANGUAGE UndecidableInstances #-}
 module Zinza.Check (check) where
+
+import Control.Monad ((>>=), (>>))
+
+import Data.List (foldr, map)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst)
+import Data.Bool (Bool)
+import Data.Function (flip, id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (ShowS, showString)
 
 import Control.Monad             ((>=>))
 import Control.Monad.Trans.Class (lift)

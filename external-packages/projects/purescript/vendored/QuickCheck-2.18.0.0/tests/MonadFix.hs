@@ -1,4 +1,5 @@
-{-# LANGUAGE TemplateHaskell, RecursiveDo #-}
+{-# LANGUAGE TemplateHaskell #-}
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.QuickCheck
 import Control.Monad.Fix
 

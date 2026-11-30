@@ -1,3 +1,15 @@
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (replicate, (++))
+import Data.Either (Either(Right), either)
+import Data.Bool (Bool, not)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return), (=<<))
+import Data.Eq (Eq((/=), (==)))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Num((+)), error)
 import qualified Data.ByteString as B
 import Web.ClientSession
 import Data.Maybe

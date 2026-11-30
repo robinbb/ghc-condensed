@@ -11,6 +11,9 @@
 --
 module Data.ByteString.Search.Substitution ( Substitution(..)) where
 
+import Data.Bool (otherwise)
+import Data.Function (const, flip, id, (.))
+
 import qualified Data.ByteString as S
 import qualified Data.ByteString.Lazy as L
 import qualified Data.ByteString.Lazy.Internal as LI

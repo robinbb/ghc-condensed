@@ -21,6 +21,15 @@ module Utility.DirWatcher (
 	stopWatchDir,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import System.IO (IO)
+
 import Utility.DirWatcher.Types
 import Utility.OsPath
 

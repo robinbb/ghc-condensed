@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE Safe #-}
 
 {-# OPTIONS_GHC -Wno-deprecations #-}
@@ -33,6 +32,34 @@ module Data.Tagged
     -- * Proxy methods GHC dropped
     , reproxy
     ) where
+
+import Data.Eq ((==))
+
+import Data.List (map)
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), mapM, sequence)
+import Control.Applicative (Applicative(liftA2, pure, (*>), (<*>)))
+import Data.Traversable (Traversable(sequenceA, traverse))
+import Data.Eq (Eq)
+import Data.Ord (Ord((>)))
+import Data.Bounded (Bounded)
+import Data.Enum (Enum(enumFrom, enumFromThen, enumFromThenTo, enumFromTo,
+                    fromEnum, pred, succ, toEnum))
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Read (Read(readsPrec), lex, readParen)
+import Text.Show (Show(showsPrec), showParen, showString)
+import Prelude (Floating(acos, acosh, asin, asinh, atan, atanh, cos, cosh,
+                  exp, log, logBase, pi, sin, sinh, sqrt, tan, tanh, (**)),
+                Fractional(fromRational, recip, (/)),
+                Integral(div, divMod, mod, quot, quotRem, rem, toInteger),
+                Num(abs, fromInteger, negate, signum, (*), (+), (-)),
+                Real(toRational), RealFloat(atan2, decodeFloat, encodeFloat,
+                  exponent, floatDigits, floatRadix, floatRange,
+                  isDenormalized, isIEEE, isInfinite, isNaN, isNegativeZero,
+                  scaleFloat, significand),
+                RealFrac(ceiling, floor, properFraction, round, truncate),
+                asTypeOf, error, undefined)
 
 #if !(MIN_VERSION_base(4,18,0))
 import Control.Applicative (liftA2)

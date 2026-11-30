@@ -5,6 +5,9 @@ module Graphics.Vty.Input
   )
 where
 
+import Data.String (String)
+import System.IO (IO)
+
 import Graphics.Vty.Input.Events
 import Control.Concurrent.STM (TChan)
 

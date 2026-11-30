@@ -2,6 +2,16 @@
 
 module PubKey.DSASpec (spec) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (zipWith)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Text.Show (Show(show))
+import Prelude (Integer)
+
 import Crypto.Hash
 import qualified Crypto.PubKey.DSA as DSA
 import Data.Maybe (isJust)

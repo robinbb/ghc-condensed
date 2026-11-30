@@ -16,6 +16,18 @@ module Time.Timezone
   , TimezoneMinutes (..)
   ) where
 
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Bool (otherwise)
+import Data.Function ((.))
+import Data.Eq (Eq)
+import Data.Ord (Ord((<), (>)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integral(divMod), Num(abs))
+
 -- | A type class promising timezone-related functionality.
 class Timezone tz where
   -- | Offset in minutes from UTC. Valid values should be between @-12 * 60@ and

@@ -3,6 +3,7 @@
 module Test.QuickCheck.Compat where
 
 #if MIN_VERSION_base(4,16,0)
+
 import Data.Tuple
 #endif
 

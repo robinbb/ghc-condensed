@@ -4,6 +4,10 @@ module Brick.Types.TH
   )
 where
 
+import Data.List ((++))
+import Data.Function (($))
+import Data.String (String)
+
 import qualified Language.Haskell.TH.Syntax as TH
 import qualified Language.Haskell.TH.Lib as TH
 

@@ -16,6 +16,15 @@ module Annex.ChangedRefs
 	, watchChangedRefs
 	) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (const, id, ($), (.))
+import Text.Show (Show)
+
 import Annex.Common
 import Utility.DirWatcher
 import Utility.DirWatcher.Types

@@ -8,6 +8,20 @@ module System.Console.ANSI.Internal
   , hSupportsANSIColor
   ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (lookup, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool, not, (&&), (||))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import System.IO (IO, getChar)
+import Prelude (error)
+
 import Data.List ( uncons )
 import Data.Maybe ( fromMaybe, isJust, mapMaybe )
 import System.Environment ( lookupEnv )

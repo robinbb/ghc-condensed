@@ -1,6 +1,5 @@
-{-# LANGUAGE ScopedTypeVariables, OverloadedStrings,
-             FlexibleInstances, FlexibleContexts, IncoherentInstances,
-             TypeFamilies, ExistentialQuantification, RankNTypes,
+{-# LANGUAGE OverloadedStrings,
+             TypeFamilies, ExistentialQuantification,
              ImpredicativeTypes #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 
@@ -95,6 +94,19 @@ module Shelly.Lifted
          , S.find, S.findWhen, S.findFold, S.findDirFilter, S.findDirFilterWhen, S.findFoldDirFilter
          , followSymlink
          ) where
+
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either(Right))
+import Data.Bool (Bool)
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show)
+import System.IO (FilePath, IO)
+import Prelude (Double, type (~))
 
 import qualified Shelly      as S
 import qualified Shelly.Base as S

@@ -12,6 +12,14 @@ Tests parsing of org blocks.
 -}
 module Tests.Readers.Org.Block (tests) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($))
+import Data.Monoid (Monoid(mconcat, mempty))
+
 import Test.Tasty (TestTree, testGroup)
 import Tests.Helpers ((=?>))
 import Tests.Readers.Org.Shared ((=:), spcSep)

@@ -1,6 +1,5 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE RecordWildCards #-}
 
 module BinaryHeapSTM (
@@ -14,6 +13,8 @@ module BinaryHeapSTM (
     dequeue,
     delete,
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 #if __GLASGOW_HASKELL__ < 709
 import Data.Word (Word)

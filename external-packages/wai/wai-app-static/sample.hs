@@ -1,5 +1,6 @@
 {-# LANGUAGE OverloadedStrings #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Maybe (mapMaybe)
 import Data.String
 import Data.Text (pack)

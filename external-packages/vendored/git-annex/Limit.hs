@@ -9,6 +9,21 @@
 
 module Limit where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (const, flip, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=), (>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (Double, Fractional((/)), Integer, Num((*), (+), (-)), error,
+                fromIntegral, realToFrac)
+
 import Annex.Common
 import qualified Annex
 import qualified Utility.Matcher

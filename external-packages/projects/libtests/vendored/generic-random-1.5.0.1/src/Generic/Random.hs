@@ -40,7 +40,6 @@
 -- - "Generic.Random.Tutorial"
 -- - http://blog.poisson.chat/posts/2018-01-05-generic-random-tour.html
 
-{-# LANGUAGE ExplicitNamespaces #-}
 
 module Generic.Random
   (

@@ -1,5 +1,12 @@
 module Language.PureScript.Ide.StateSpec where
 
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import GHC.Records (getField)
+import Prelude (fromInteger, fromRational, negate)
+
 import Protolude
 import Control.Lens (Ixed(..), folded)
 import Language.PureScript.Ide.Types (IdeDeclarationAnn, IdeInstance(..), ModuleMap, _IdeDeclTypeClass, anyOf, idaDeclaration, ideTCInstances)

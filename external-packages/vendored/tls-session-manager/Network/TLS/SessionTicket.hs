@@ -19,6 +19,18 @@ module Network.TLS.SessionTicket (
     secretKeyInterval,
 ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(True), otherwise)
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import System.IO (IO)
+
 import Codec.Serialise
 import qualified Crypto.Token as CT
 import qualified Data.ByteString.Lazy as L

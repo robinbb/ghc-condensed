@@ -1,4 +1,5 @@
 {-# LANGUAGE DeriveGeneric #-}
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Hashable
 import Data.Hashable.Lifted
 import GHC.Generics (Generic)

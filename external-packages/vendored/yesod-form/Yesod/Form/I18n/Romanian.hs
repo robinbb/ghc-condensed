@@ -2,6 +2,13 @@
 
 module Yesod.Form.I18n.Romanian where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Monoid (Monoid(mappend))
+
 import Yesod.Form.Types (FormMessage (..))
 import Data.Text (Text)
 

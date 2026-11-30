@@ -1,8 +1,6 @@
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# OPTIONS_GHC -fno-warn-unused-binds #-}
 -- | Note - this API is designed to support a narrow (but common!) set
@@ -88,6 +86,27 @@ module Brick.Forms
   , focusedFormInputAttr
   )
 where
+
+import Control.Monad ((>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (concatMap, elem, filter, last, length, null, unzip, (!!))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (const, id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Read (Read)
+import Text.Show (Show(show))
+import Prelude (Num((+), (-)))
 
 import Graphics.Vty hiding (showCursor)
 #if !(MIN_VERSION_base(4,11,0))

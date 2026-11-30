@@ -28,6 +28,20 @@ module Data.Hash.MD5
     , WordList(..)
     ) where
 
+import Prelude (fromInteger)
+
+import Data.List (concat, foldl, foldr, init, last, length, map, replicate,
+                  reverse, splitAt, zipWith, (++), (!!))
+import Data.Bool (Bool(False, True), not, (&&))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (Integer, Integral(mod, toInteger), Num((*), (+), (-)),
+                error, fromIntegral, (^))
+
 import safe Data.Bits (Bits (complement, rotateL, shiftL, shiftR, xor, (.&.), (.|.)))
 import safe Data.Char (chr, ord)
 import safe Data.Word (Word32, Word64)

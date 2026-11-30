@@ -11,6 +11,8 @@ module Data.Hashable.LowLevel (
     hashByteArrayWithSalt,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 #include "MachDeps.h"
 
 import Data.Array.Byte (ByteArray (..))

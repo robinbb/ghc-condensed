@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase        #-}
 {-# LANGUAGE OverloadedStrings #-}
 {- |
 Copyright               : © 2021-2026 Albert Krewinkel
@@ -15,6 +14,11 @@ module Text.Pandoc.Lua.Marshal.Content
   , pushContent
   , peekDefinitionItem
   ) where
+
+import Data.String (fromString)
+
+import Data.Function (($))
+import Data.String (String)
 
 import Control.Applicative ((<|>))
 import Control.Monad ((<$!>))

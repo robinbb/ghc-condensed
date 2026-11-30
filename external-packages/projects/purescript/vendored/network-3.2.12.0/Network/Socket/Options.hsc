@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE PatternSynonyms #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE RecordWildCards #-}
 {-# LANGUAGE ViewPatterns #-}
 {-# LANGUAGE GADTs #-}
@@ -32,6 +31,17 @@ module Network.Socket.Options (
   , StructLinger (..)
   , SocketTimeout (..)
   ) where
+
+import Prelude (fromInteger, negate)
+
+import Data.Bool (Bool, otherwise)
+import Data.Function (($))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show(showsPrec))
+import System.IO (IO)
+import Prelude (Integral(divMod), Num((*), (+)), fromIntegral, undefined)
 
 import qualified Text.Read as P
 

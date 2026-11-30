@@ -2,6 +2,8 @@ module TestSuite.InMemRepository (
     newInMemRepository
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- stdlib
 import Control.Concurrent
 

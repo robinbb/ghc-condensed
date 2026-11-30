@@ -1,12 +1,7 @@
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE DeriveFunctor #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE DefaultSignatures #-}
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE TypeOperators #-}
@@ -75,6 +70,7 @@ module Data.Functor.Rep
   , WrappedRep(..)
   ) where
 
+import Data.Kind (Type)
 import Control.Applicative
 import Control.Applicative.Backwards
 import Control.Arrow ((&&&))
@@ -121,7 +117,7 @@ import Prelude hiding (lookup)
 
 class Distributive f => Representable f where
   -- | If no definition is provided, this will default to 'GRep'.
-  type Rep f :: *
+  type Rep f :: Type
   type Rep f = GRep f
 
   -- |
@@ -169,7 +165,7 @@ gindex :: (Generic1 f, GRep f ~ Rep f, GIndex (Rep1 f))
        => f a -> Rep f -> a
 gindex = gindex' . from1
 
-type family GRep' (f :: * -> *) :: *
+type family GRep' (f :: Type -> Type) :: Type
 class GTabulate f where
   gtabulate' :: (GRep' f -> a) -> f a
 class GIndex f where

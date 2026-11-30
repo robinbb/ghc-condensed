@@ -1,6 +1,4 @@
 {-# LANGUAGE UndecidableInstances #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE FunctionalDependencies #-}
 {-# LANGUAGE Trustworthy #-}
 -----------------------------------------------------------------------------
@@ -17,6 +15,9 @@ module Data.Profunctor.Sieve
   ( Sieve(..)
   , Cosieve(..)
   ) where
+
+import Data.Function ((.))
+import Control.Monad (Monad)
 
 import Control.Applicative
 import Control.Arrow

@@ -1,9 +1,7 @@
 {-# LANGUAGE ConstraintKinds       #-}
 {-# LANGUAGE CPP                   #-}
-{-# LANGUAGE FlexibleInstances     #-}
 {-# LANGUAGE DefaultSignatures     #-}
 {-# LANGUAGE MagicHash             #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE TypeOperators         #-}
 -- |
 -- Module      : Basement.Cast

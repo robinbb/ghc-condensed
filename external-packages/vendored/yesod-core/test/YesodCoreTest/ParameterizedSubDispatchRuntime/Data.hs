@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE QuasiQuotes #-}
 {-# LANGUAGE TemplateHaskell #-}
@@ -10,6 +9,10 @@
 -- the 'mkYesodSubDispatch' splices there can refer to the @resources*@ values
 -- generated here (TH stage restriction).
 module YesodCoreTest.ParameterizedSubDispatchRuntime.Data where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Yesod.Core
 import Data.Text (Text)

@@ -127,6 +127,8 @@ module Network.HTTP2.Frame (
     FrameTypeId,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.ByteString as BS
 import Network.Control (WindowSize)
 

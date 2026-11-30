@@ -1,7 +1,7 @@
 -- File created: 2008-11-11 11:24:30
 
-{-# LANGUAGE CPP, MultiParamTypeClasses, FlexibleInstances
-           , FlexibleContexts, UndecidableInstances #-}
+{-# LANGUAGE CPP
+, UndecidableInstances #-}
 
 #include "exports.h"
 

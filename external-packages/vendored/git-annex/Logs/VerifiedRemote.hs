@@ -25,6 +25,17 @@ module Logs.VerifiedRemote (
 	removeVerifyingLog
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(True), otherwise)
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord)
+import Data.Enum (Enum(succ))
+import Data.String (String)
+import Prelude (Integer)
+
 import Annex.Common
 import qualified Annex
 import Types.Remote

@@ -1,10 +1,5 @@
-{-# LANGUAGE DeriveDataTypeable #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE InstanceSigs #-}
 {-# LANGUAGE OverloadedLists #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Typst.Types
   ( RE,
@@ -52,6 +47,33 @@ module Typst.Types
     Attempt (..),
   )
 where
+
+import GHC.IsList (fromListN, toList)
+import Prelude (fromInteger)
+
+import Data.List (concat, concatMap, drop, init, last, length, map, null,
+                  replicate, unzip, zip, (++), (!!))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (either)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail), mapM)
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Foldable (Foldable(foldMap))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, (<), (>), (>=)), Ordering(EQ, GT, LT))
+import Data.Int (Int)
+import Data.Ratio (Rational)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (Double, Fractional(fromRational, (/)), Integer,
+                Integral(div, mod), Num(negate, (*), (+), (-)),
+                Real(toRational), RealFrac(floor), fromIntegral, realToFrac,
+                undefined)
 
 import Control.Monad (MonadPlus (..))
 import Data.Aeson (FromJSON, parseJSON)

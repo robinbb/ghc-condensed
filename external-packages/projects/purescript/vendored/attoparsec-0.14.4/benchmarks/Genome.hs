@@ -5,6 +5,10 @@ module Genome
       genome
     ) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Applicative
 import Test.Tasty.Bench
 import Data.ByteString (ByteString)

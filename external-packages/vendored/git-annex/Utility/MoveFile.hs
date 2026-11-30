@@ -6,12 +6,20 @@
  -}
 
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE LambdaCase #-}
 {-# OPTIONS_GHC -fno-warn-tabs #-}
 
 module Utility.MoveFile (
 	moveFile,
 ) where
+
+import Data.Eq ((==))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False), otherwise)
+import Data.Function (($))
+import System.IO (IO)
+import Prelude (Num((-)))
 
 import Control.Monad
 import System.IO.Error

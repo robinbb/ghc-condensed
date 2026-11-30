@@ -10,6 +10,10 @@
 
 module Main where
 
+import GHC.IsList (fromList, fromListN, toList)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad (unless)
 import qualified Data.ByteString as B
 import Data.Word

@@ -1,4 +1,5 @@
 {-# LANGUAGE QuasiQuotes #-}
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import System.Environment (getArgs)
 import System.Console.Docopt
 

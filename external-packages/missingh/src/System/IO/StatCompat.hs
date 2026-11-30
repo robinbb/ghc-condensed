@@ -23,6 +23,9 @@ useful with HVFS and on Windows.  See also "System.IO.WindowsCompat".
 
 module System.IO.StatCompat where
 
+import Data.Bool (Bool)
+import Data.Eq (Eq((==)))
+
 import safe System.Posix.Consts
     ( blockSpecialMode,
       characterSpecialMode,

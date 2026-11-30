@@ -1,8 +1,9 @@
-{-# LANGUAGE FlexibleInstances #-}
 
 -- | Tests of almost everything related to "Test.ChasingBottoms".
 
 module Main (main) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import qualified Test.ChasingBottoms.Approx.Tests              as Approx
 import qualified Test.ChasingBottoms.ApproxShow.Tests          as ApproxShow

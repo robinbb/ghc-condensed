@@ -5,6 +5,8 @@
 
 module Util.Key (Key(..), keyToInt, incKey, collisionAtHash) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Bits       (bit, (.&.))
 import Data.Hashable   (Hashable (hashWithSalt))
 import Data.Word       (Word16)

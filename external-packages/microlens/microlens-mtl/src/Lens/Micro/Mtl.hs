@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE FunctionalDependencies #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE Trustworthy #-}
@@ -45,6 +43,11 @@ module Lens.Micro.Mtl
 )
 where
 
+
+import Data.Maybe (Maybe(Just))
+import Data.Function (const, (.))
+import Control.Monad (Monad((>>=)))
+import Prelude (Fractional((/)), Num((*), (+)), subtract)
 
 import Control.Applicative
 import Data.Monoid

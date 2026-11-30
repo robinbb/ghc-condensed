@@ -6,9 +6,7 @@
 
 {-# LANGUAGE BangPatterns        #-}
 {-# LANGUAGE DeriveGeneric       #-}
-{-# LANGUAGE DeriveDataTypeable  #-}
 {-# LANGUAGE QuasiQuotes         #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TemplateHaskell     #-}
 
 -- | Internal types and functions.
@@ -44,6 +42,9 @@ module OsPath.Internal.PLATFORM_NAME
   )
   where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
+import Data.Kind (Type)
 import Control.DeepSeq (NFData (..))
 import GHC.Generics (Generic)
 import Data.Data
@@ -69,7 +70,7 @@ import qualified System.OsString.Compat.PLATFORM_NAME as OsString
 --
 -- All directories end in a trailing separator. There are no duplicate
 -- path separators @\/\/@, no @..@, no @.\/@, no @~\/@, etc.
-newtype Path b t = Path PLATFORM_PATH
+newtype Path (b :: Type) (t :: Type) = Path PLATFORM_PATH
   deriving (Data, Typeable, Generic)
 
 -- | String equality.

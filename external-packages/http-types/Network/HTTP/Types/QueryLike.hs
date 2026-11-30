@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleInstances #-}
 
 -- | Some type classes to make more general functions when handling query strings.
 module Network.HTTP.Types.QueryLike (
@@ -7,6 +6,8 @@ module Network.HTTP.Types.QueryLike (
     QueryValueLike (..),
 )
 where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Arrow ((***))
 import Data.ByteString as B (ByteString, concat)

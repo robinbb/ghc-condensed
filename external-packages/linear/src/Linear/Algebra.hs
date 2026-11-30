@@ -1,7 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 -----------------------------------------------------------------------------
 -- |
 -- License     :  BSD-style (see the file LICENSE)
@@ -16,6 +13,11 @@ module Linear.Algebra
   , multRep, unitalRep
   , comultRep, counitalRep
   ) where
+
+import Prelude (fromInteger)
+
+import Data.Function (($), (.))
+import Prelude (Num((*), (+), (-)))
 
 import Control.Lens hiding (index)
 import Data.Functor.Rep

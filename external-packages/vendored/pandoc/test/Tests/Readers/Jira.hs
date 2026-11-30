@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings   #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {- |
    Module      : Tests.Readers.Jira
    Copyright   : © 2019-2024 Albert Krewinel
@@ -12,6 +11,8 @@
 Tests for the RST reader.
 -}
 module Tests.Readers.Jira (tests) where
+
+import Data.String (fromString)
 
 import Prelude hiding (unlines)
 import Data.Text (Text, unlines)

@@ -1,5 +1,9 @@
 module Tests.GeneralisedUTF8 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import GHC.Exts
 import qualified Data.Text as T
 import qualified Data.Text.Encoding as T

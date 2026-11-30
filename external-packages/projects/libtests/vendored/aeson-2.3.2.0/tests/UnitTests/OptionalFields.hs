@@ -3,6 +3,9 @@
 
 module UnitTests.OptionalFields (optionalFields) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import GHC.Generics (Generic)
 import Data.Maybe (isNothing)
 import UnitTests.OptionalFields.Common

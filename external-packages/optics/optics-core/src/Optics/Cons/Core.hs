@@ -27,6 +27,9 @@ module Optics.Cons.Core
   , pattern (:>)
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import GHC.OverloadedLabels (fromLabel)
+
 import Control.Applicative (ZipList(..))
 import Data.Coerce
 import Data.Sequence hiding ((<|), (|>), (:<), (:>))

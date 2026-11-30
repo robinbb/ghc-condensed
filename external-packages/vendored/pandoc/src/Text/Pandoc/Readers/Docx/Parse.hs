@@ -1,5 +1,4 @@
 {-# LANGUAGE TupleSections     #-}
-{-# LANGUAGE LambdaCase        #-}
 {-# LANGUAGE OverloadedStrings #-}
 {- |
  Module : Text.Pandoc.Readers.Docx.Parse
@@ -60,6 +59,25 @@ module Text.Pandoc.Readers.Docx.Parse ( Docx(..)
                                       , rowsToRowspans
                                       , extractTarget
                                       ) where
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (flip, id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Read (reads)
+import Text.Show (Show)
+import Prelude (Double, Fractional((/)), Integer, Num((*), (+), (-)),
+                fromIntegral)
 import Text.Pandoc.Readers.Docx.Parse.Styles
 import Codec.Archive.Zip
 import Control.Applicative ((<|>))

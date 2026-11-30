@@ -54,6 +54,10 @@ module Optics.ReversedPrism
   -- | <<diagrams/ReversedPrism.png ReversedPrism in the optics hierarchy>>
   ) where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Optics.Internal.Optic
 
 -- | Type synonym for a type-modifying reversed prism.

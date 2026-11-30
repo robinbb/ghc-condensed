@@ -1,6 +1,8 @@
 {-# OPTIONS_GHC -fno-warn-orphans -fsimpl-tick-factor=500 #-}
 module Micro.PkgBinary (serialise, deserialise) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Micro.Types
 import Data.Binary as Binary
 import Data.ByteString.Lazy as BS

@@ -1,15 +1,13 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DataKinds #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TypeFamilies #-}
 
 #if __GLASGOW_HASKELL__ < 806
-{-# LANGUAGE TypeInType #-}
 #endif
 
 module TypeInTypeSpec (main, spec) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Proxy (Proxy(..))
 import Generics.Deriving.TH

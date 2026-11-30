@@ -1,7 +1,7 @@
 -- Thomas' misc utils (things that are missing in the standard libraries)
 module MUtils where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.List(groupBy,sortBy,sort)
-
 
 swap :: (a,b) -> (b,a)
 swap (x,y) = (y,x)

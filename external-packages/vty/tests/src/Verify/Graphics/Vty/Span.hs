@@ -1,9 +1,10 @@
-{-# LANGUAGE FlexibleInstances #-}
 module Verify.Graphics.Vty.Span
   ( module Verify.Graphics.Vty.Span
   , module Graphics.Vty.Span
   )
 where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Graphics.Vty.Debug
 import Graphics.Vty.Span

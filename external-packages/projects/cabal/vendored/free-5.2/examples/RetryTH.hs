@@ -1,8 +1,8 @@
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE KindSignatures #-}
 {-# LANGUAGE TemplateHaskell #-}
-{-# LANGUAGE FlexibleContexts #-}
 module Main where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Monad
 import Control.Monad.Fail as Fail

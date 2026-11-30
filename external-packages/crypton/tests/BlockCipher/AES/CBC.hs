@@ -2,6 +2,8 @@
 
 module BlockCipher.AES.CBC where
 
+import Data.String (fromString)
+
 import qualified Data.ByteString as B
 import Data.ByteString.Char8 ()
 

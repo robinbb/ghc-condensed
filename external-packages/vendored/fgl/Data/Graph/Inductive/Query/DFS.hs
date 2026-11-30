@@ -45,6 +45,16 @@ module Data.Graph.Inductive.Query.DFS (
 
 ) where
 
+import Prelude (fromInteger)
+
+import Data.List (any, concatMap, length, map, reverse, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst)
+import Data.Bool (Bool, (&&))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+
 import Data.Graph.Inductive.Basic
 import Data.Graph.Inductive.Graph
 import Data.Tree

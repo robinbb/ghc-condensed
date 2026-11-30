@@ -14,6 +14,26 @@ Conversion of Pod to 'Pandoc' documents
 -}
 module Text.Pandoc.Readers.Pod (readPod) where
 
+import Control.Monad (fail, (>>=))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (elem, length, replicate, reverse)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (not, (||))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>)))
+import Control.Applicative (Applicative((*>), (<*)))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show)
+import Prelude (Integer)
+
 import Control.Monad (void)
 import Control.Monad.Except (throwError)
 import Data.Char (isAlphaNum, isAsciiUpper, isDigit, isLetter, digitToInt)
@@ -283,7 +303,8 @@ link = do
     expandedLinkArg = do
       openLen <- length <$> many1 (char '<')
       let closeStr = textStr (T.pack $ replicate openLen '>')
-      let close = skipMany1 spaceChar *> closeStr
+      let close :: PandocMonad m => PodParser m T.Text
+          close = skipMany1 spaceChar *> closeStr
       let sp = try $ many1 spaceChar *> notFollowedBy closeStr $> B.space
       many1 spaceChar
       name <- linkName sp ""

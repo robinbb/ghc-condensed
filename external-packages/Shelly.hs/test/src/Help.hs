@@ -3,6 +3,11 @@ module Help (
   (@==)
 ) where
 
+import Data.Function (($))
+import Control.Monad (Monad((>>)))
+import Data.Eq (Eq)
+import Text.Show (Show)
+
 import Shelly
 import Test.HUnit
 import Control.Monad.Trans ( MonadIO )

@@ -7,6 +7,19 @@
 
 module Utility.Hash.Incremental where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import System.IO (IO)
+import Prelude (Integer)
+
 import Utility.Hash.Types
 
 import qualified Data.ByteString as S

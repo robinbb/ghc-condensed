@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 
 {- |
 Module      :  Example.Data
@@ -19,6 +18,8 @@ only used in the benchmark.
 -}
 
 module Example.Data where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Data (Data)
 import Data.Typeable (Typeable)

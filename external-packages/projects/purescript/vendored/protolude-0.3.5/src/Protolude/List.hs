@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE Safe #-}
 
 module Protolude.List
@@ -11,6 +10,8 @@ module Protolude.List
     groupBy,
   )
 where
+
+import Prelude (fromInteger)
 
 import Control.Applicative (pure)
 import Data.Foldable (Foldable, foldl', foldr)

@@ -1,7 +1,7 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE TypeApplications #-}
 
 module PropertyKeys ( keysTests ) where
+
 
 import Prelude.Compat
 

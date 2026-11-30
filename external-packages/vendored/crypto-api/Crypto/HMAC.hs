@@ -10,6 +10,15 @@ module Crypto.HMAC
         , MacKey(..)
         ) where
 
+import Prelude (fromInteger)
+
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))
+import Text.Show (Show)
+import Prelude (Integral(div), Num((-)))
+
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Lazy as L
 import Crypto.Classes
@@ -22,9 +31,10 @@ newtype MacKey c d = MacKey B.ByteString deriving (Eq, Ord, Show)
 
 -- |Message authentication code calculation for lazy bytestrings.
 -- @hmac k msg@ will compute an authentication code for @msg@ using key @k@
-hmac :: (Hash c d) => MacKey c d -> L.ByteString -> d
+hmac :: forall c d. (Hash c d) => MacKey c d -> L.ByteString -> d
 hmac (MacKey k) msg = res
   where
+  res :: d
   res = hash' . B.append ko . encode  . f . L.append ki $ msg
   f = hashFunc res
   keylen = B.length k

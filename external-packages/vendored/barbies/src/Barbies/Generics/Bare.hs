@@ -1,10 +1,12 @@
-{-# LANGUAGE PolyKinds    #-}
 {-# LANGUAGE TypeFamilies #-}
 module Barbies.Generics.Bare
   ( GBare(..)
   )
 
 where
+
+import Data.Function (id, (.))
+import Prelude (undefined, type (~))
 
 import Data.Functor.Identity (Identity(..))
 

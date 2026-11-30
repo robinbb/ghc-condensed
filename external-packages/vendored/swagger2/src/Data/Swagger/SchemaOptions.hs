@@ -7,6 +7,8 @@
 -- Generic deriving options for @'ToParamSchema'@ and @'ToSchema'@.
 module Data.Swagger.SchemaOptions where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.Aeson.Types as Aeson
 
 -- | Options that specify how to encode your type to Swagger schema.

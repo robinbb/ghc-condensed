@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, ScopedTypeVariables, ConstraintKinds, GeneralizedNewtypeDeriving #-}
+{-# LANGUAGE CPP, ConstraintKinds, GeneralizedNewtypeDeriving #-}
 {-# OPTIONS_GHC -Wno-x-partial -Wno-unrecognised-warning-flags #-}
 
 module General.Extra(
@@ -25,6 +25,22 @@ module General.Extra(
     QTypeRep(..),
     NoShow(..)
     ) where
+
+import Prelude (fromInteger)
+
+import Data.Either (Either(Right), either)
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Function (const, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, max, (<), (>=)), Ordering(GT))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (reads)
+import Text.Show (Show(show))
+import Prelude (Num((-)), RealFrac(round), error, fromIntegral, undefined,
+                ($!))
 
 import Control.Exception.Extra
 import Data.Char

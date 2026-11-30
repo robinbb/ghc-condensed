@@ -10,6 +10,29 @@ module Graphics.Vty.Platform.Unix.Output.TerminfoBased
   )
 where
 
+import Control.Monad ((>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (any, concat, filter, map, unlines, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return), MonadFail(fail))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Foldable (Foldable(foldMap))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<)))
+import Data.Enum (Enum(fromEnum, toEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integral(divMod), Num((+), (-)), error, fromIntegral)
+
 import Control.Monad (when)
 import Data.Bits (shiftL, (.&.))
 import qualified Data.ByteString as BS

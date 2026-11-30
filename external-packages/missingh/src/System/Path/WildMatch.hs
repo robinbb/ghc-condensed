@@ -56,6 +56,12 @@ module System.Path.WildMatch (-- * Wildcard matching
                                 wildToRegex)
     where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Data.String (String)
+
 import Data.String.Utils ( escapeRe )
 import Text.Regex ( matchRegex, mkRegex )
 

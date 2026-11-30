@@ -17,6 +17,27 @@ _ parse templates(?) and built-in magic words
 -}
 module Text.Pandoc.Readers.MediaWiki ( readMediaWiki ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (concat, concatMap, elem, filter, length, lookup, map,
+                  notElem, null, replicate, reverse, sum, unzip, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), not, (&&), (||))
+import Data.Char (Char)
+import Data.Function (const, id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure, (*>), (<*)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<=), (>)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show)
+import Prelude (Double, Fractional((/)), Num((*), (+), (-)), fromIntegral)
+
 import Control.Monad
 import Control.Monad.Except (throwError)
 import Data.Char (isDigit, isLetter, isSpace)

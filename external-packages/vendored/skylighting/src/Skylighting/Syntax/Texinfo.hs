@@ -4,6 +4,8 @@
 -- Instead, modify xml/texinfo.xml and 'make bootstrap'.
 module Skylighting.Syntax.Texinfo (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

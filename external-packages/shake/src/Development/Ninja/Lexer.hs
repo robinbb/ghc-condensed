@@ -5,6 +5,20 @@
 -- | Lexing is a slow point, the code below is optimised
 module Development.Ninja.Lexer(Lexeme(..), lexerFile) where
 
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (not, otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<=)))
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+import Prelude (error, ($!))
+
 import Data.Tuple.Extra
 import Data.Char
 import qualified Data.ByteString.Char8 as BS

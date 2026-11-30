@@ -1,6 +1,5 @@
 {-# LANGUAGE NamedFieldPuns #-}
 {-# LANGUAGE TupleSections #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE RecordWildCards #-}
 {-# LANGUAGE TemplateHaskell #-}
 
@@ -8,6 +7,25 @@ module Hledger.Cli.Commands.Check (
   checkmode
  ,check
 ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map, unwords, (++))
+import Data.Maybe (Maybe(Just), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Enum (Enum)
+import Data.String (String)
+import Text.Read (Read, read)
+import Text.Show (Show(show))
+import System.IO (IO)
 
 import Data.Char (toLower)
 import Data.Either (partitionEithers)

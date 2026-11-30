@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, FlexibleInstances #-}
+{-# LANGUAGE CPP #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 module QC.Common
     (
@@ -14,6 +14,21 @@ module QC.Common
     , repackT_
     , liftOp
     ) where
+
+import Prelude (fromInteger)
+
+import Data.List (cycle, map, (++))
+import Data.Maybe (Maybe)
+import Data.Bool (otherwise)
+import Data.Function ((.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (error)
 
 #if !MIN_VERSION_base(4,8,0)
 import Control.Applicative ((<*>), (<$>))

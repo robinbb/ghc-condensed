@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts, ScopedTypeVariables #-}
 
 {- |
    Module      : TestSuite
@@ -11,6 +10,8 @@
 
  -}
 module Main where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Graph.Inductive.Arbitrary        ()
 import Data.Graph.Inductive.Graph

@@ -1,6 +1,8 @@
 {-# OPTIONS_GHC -Wno-missing-methods #-}
 module Spec.NumInstanceLiteral.NumInstanceLiteral where
 
+import Prelude (Num(fromInteger))
+
 data Modulo1 = Zero
 
 -- $fNumModulo1 should not be detected as unused

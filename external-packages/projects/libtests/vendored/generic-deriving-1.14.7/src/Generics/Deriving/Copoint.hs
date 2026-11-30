@@ -1,7 +1,4 @@
 {-# LANGUAGE DefaultSignatures #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE Safe #-}
 {-# LANGUAGE TypeOperators #-}
 
@@ -16,6 +13,10 @@ module Generics.Deriving.Copoint (
   , GCopoint'(..)
 
   ) where
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($), (.))
+import Prelude (error)
 
 import           Control.Applicative (WrappedMonad)
 

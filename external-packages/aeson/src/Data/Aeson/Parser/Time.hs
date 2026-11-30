@@ -10,6 +10,8 @@ module Data.Aeson.Parser.Time (
     FT.parseZonedTime,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Text (Text)
 
 import qualified Data.Aeson.Types.Internal as Aeson

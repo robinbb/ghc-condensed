@@ -40,6 +40,7 @@ module System.Win32.CodePage (
     ) where
 
 #ifdef WINDOWS
+
 import Data.IORef
 import Data.List
 

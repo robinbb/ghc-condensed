@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 -- | 
 -- Module      :  Control.Concurrent.MSemN2
 -- Copyright   :  (c) Chris Kuklewicz 2011
@@ -34,6 +33,10 @@ module Control.Concurrent.MSemN2
     ,signalF
     ,peekAvail
     ) where
+
+import Data.Eq ((==))
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 
 import Prelude( Integral,Eq,IO,Int,Integer,Maybe(Just,Nothing),Num((+),(-)),Bool(False,True)
               , return,const,fmap,snd,seq

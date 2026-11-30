@@ -14,6 +14,22 @@ module System.FilePath.Glob.Utils
    , catchIO
    ) where
 
+import Prelude (fromInteger)
+
+import Data.List (dropWhile, map, null)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left))
+import Data.Bool (Bool(False, True), otherwise, (&&), (||))
+import Data.Function (flip, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)), mapM)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>=)))
+import Data.Enum (Enum(pred, succ))
+import Data.String (String)
+import System.IO (FilePath, IO)
+import Prelude (error)
+
 import Control.Monad    (foldM)
 import qualified Control.Exception as E
 import Data.List        ((\\))

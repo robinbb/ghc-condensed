@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, MultiParamTypeClasses #-}
+{-# LANGUAGE CPP #-}
 
 -- (c) 2002 by Martin Erwig [see file COPYRIGHT]
 -- | Monadic Graph Algorithms
@@ -21,6 +21,15 @@ module Data.Graph.Inductive.Query.Monad(
     dfsGT, dfsM, dfsM', dffM, graphDff, graphDff',
 ) where
 
+
+import Data.List (map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False), (||))
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative(pure, (<*>)))
 
 -- Why all this?
 --

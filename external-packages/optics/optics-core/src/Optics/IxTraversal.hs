@@ -98,6 +98,10 @@ module Optics.IxTraversal
   , TraversableWithIndex(..)
   ) where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Applicative.Backwards
 import Control.Monad.Trans.State
 import Data.Functor.Identity

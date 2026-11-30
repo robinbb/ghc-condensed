@@ -7,7 +7,6 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE RankNTypes, FlexibleContexts #-}
 
 module Utility.Yesod 
 	( module Y
@@ -15,6 +14,14 @@ module Utility.Yesod
 	, widgetFile
 	, hamletTemplate
 	) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($))
+import Data.String (String)
+import System.IO (FilePath)
 
 import Yesod as Y
 import Yesod.Form.Bootstrap3 as Y hiding (bfs)

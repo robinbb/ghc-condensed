@@ -1,6 +1,9 @@
 {-# LANGUAGE DerivingVia, GADTs, GeneralizedNewtypeDeriving, OverloadedStrings #-}
 module UnitTests.FromJSONKey (fromJSONKeyTests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Test.Tasty (TestTree, testGroup)
 import Test.Tasty.HUnit (testCase, Assertion, assertFailure, (@?=))
 import Data.Map.Strict (Map)

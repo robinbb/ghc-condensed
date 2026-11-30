@@ -1,15 +1,11 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE FunctionalDependencies #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE QuasiQuotes #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE RecordWildCards #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TypeFamilies #-}
-{-# LANGUAGE TypeSynonymInstances #-}
 {-# LANGUAGE ViewPatterns#-}
 
 -- | Entry point ('main') for the @test-routes@ suite — the pure-routing tests
@@ -18,6 +14,8 @@
 -- lookups, ...) and the @Hierarchy@ fixture, then adds inline RenderRoute /
 -- route-parsing / overlap-checking / @parseRouteType@ checks below.
 
+import Data.String (fromString)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Hspec
 import Test.HUnit ((@?=))
 import Data.Text (Text)

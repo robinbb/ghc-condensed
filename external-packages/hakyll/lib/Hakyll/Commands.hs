@@ -14,6 +14,21 @@ module Hakyll.Commands
     ) where
 
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List ((++))
+import Data.Tuple (fst)
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>)), mapM_)
+import Control.Applicative (Applicative((*>)))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO, putStrLn)
+
 --------------------------------------------------------------------------------
 import           Control.Concurrent
 import           System.Exit                (ExitCode)

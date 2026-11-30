@@ -1,4 +1,4 @@
-{-# LANGUAGE BangPatterns, MagicHash, OverloadedStrings, ScopedTypeVariables #-}
+{-# LANGUAGE BangPatterns, MagicHash, OverloadedStrings #-}
 -- | HTTP/1.1 chunked transfer encoding as defined
 -- in [RFC 7230 Section 4.1](https://tools.ietf.org/html/rfc7230#section-4.1)
 
@@ -6,6 +6,19 @@ module Data.ByteString.Builder.HTTP.Chunked (
     chunkedTransferEncoding
   , chunkedTransferTerminator
   ) where
+
+import Control.Monad ((>>), (>>=))
+import Data.String (fromString)
+import Prelude (fromInteger, negate)
+
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>=)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num((+), (-)), fromIntegral, ($!))
 
 import           Control.Monad                         (void, when)
 import           Foreign                               (Ptr, Word8, Word32, (.&.))

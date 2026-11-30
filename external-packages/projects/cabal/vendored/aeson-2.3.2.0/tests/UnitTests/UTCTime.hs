@@ -1,6 +1,9 @@
 {-# LANGUAGE OverloadedStrings #-}
 module UnitTests.UTCTime (utcTimeTests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Test.Tasty (TestTree, testGroup)
 import Test.Tasty.HUnit (testCase, testCaseSteps, Assertion, assertEqual, assertFailure)
 import Data.Maybe (fromMaybe)

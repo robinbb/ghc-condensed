@@ -3,6 +3,11 @@ module Yamlet.Test.Render.Attachment
   ( attachmentTests
   ) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Text qualified as T
 import Test.Tasty
 import Test.Tasty.HUnit

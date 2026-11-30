@@ -2,6 +2,10 @@
 
 module BufferSpec (main, spec) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.ByteString as S
 import qualified Data.ByteString.Builder as BLD
 import Data.IORef as I

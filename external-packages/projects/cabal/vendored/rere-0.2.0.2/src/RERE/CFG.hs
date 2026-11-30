@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP                 #-}
-{-# LANGUAGE DataKinds           #-}
 {-# LANGUAGE GADTs               #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE Trustworthy         #-}
 -- | Context free grammars, where
 -- each production is a regular-expression.
@@ -12,6 +10,15 @@ module RERE.CFG (
     -- * Conversion to recursive regular expressions
     cfgToRE,
     ) where
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (otherwise)
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
 
 import Data.Fin      (Fin (..))
 import Data.Nat      (Nat (..))

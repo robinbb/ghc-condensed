@@ -12,6 +12,9 @@ and check your console output.
 -}
 module EventWatch where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import SDL
 
 import Control.Monad (void)

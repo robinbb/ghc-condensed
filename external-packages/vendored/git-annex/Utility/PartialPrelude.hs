@@ -18,6 +18,16 @@ module Utility.PartialPrelude (
 	Utility.PartialPrelude.end,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Data.String (String)
+import Text.Read (Read, reads)
+import qualified Prelude (init, last, read)
+
 import qualified Data.Maybe
 
 {- read should be avoided, as it throws an error

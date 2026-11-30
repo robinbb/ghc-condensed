@@ -2,6 +2,8 @@
 
 module UnliftIO.ExceptionSpec (spec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Control.Exception
 import Control.Monad (void, (<=<))
 import Data.Bifunctor (first)

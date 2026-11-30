@@ -1,12 +1,33 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE OverloadedLists #-}
 {-# LANGUAGE Strict #-}
-{-# LANGUAGE BinaryLiterals #-}
 module Djot.Inlines
   ( parseInlines
   , parseTableCells
   )
 where
+
+import Control.Monad ((>>))
+import Data.String (fromString)
+import GHC.IsList (fromListN)
+import Prelude (fromInteger)
+
+import Data.List (map, replicate)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad((>>=)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show(show))
+import Prelude (Integral(div, mod), Num((+), (-)))
 
 import Data.Char (isAscii, isAlphaNum, isSymbol, isPunctuation)
 import Control.Monad (guard, when, mzero)

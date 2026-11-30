@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 #if __GLASGOW_HASKELL__ >= 702
 {-# LANGUAGE Trustworthy #-}
 #endif
@@ -10,6 +10,7 @@ module Numeric.Natural.Compat (
 ) where
 
 #if MIN_VERSION_base(4,8,0)
+
 import Numeric.Natural as Base
 
 # if !(MIN_VERSION_base(4,18,0))

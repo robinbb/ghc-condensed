@@ -18,6 +18,9 @@ module Language.PureScript.Ide
        ( handleCommand
        ) where
 
+
+import Data.String (fromString)
+
 import Protolude hiding (moduleName)
 
 import "monad-logger" Control.Monad.Logger (MonadLogger, logWarnN)

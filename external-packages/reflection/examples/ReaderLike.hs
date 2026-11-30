@@ -1,12 +1,13 @@
 -- The UndecidableInstances here is benign, just for the "advanced"
 -- example at the end.
-{-# LANGUAGE FlexibleContexts, ScopedTypeVariables, UndecidableInstances #-}
+{-# LANGUAGE UndecidableInstances #-}
 
 -- I don't demonstrate the advantages over implicit parameters here,
 -- like multiple reifications of the same thing coexisting in
 -- different, statically-checked contexts, etc.; this is intended as a
 -- comparison to Reader(T).
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Proxy
 import Data.Reflection
 import System.IO

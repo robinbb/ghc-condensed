@@ -1,10 +1,5 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE KindSignatures #-}
-{-# LANGUAGE LambdaCase #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 
 module SDL.Hint (
   -- * Getting and setting hints
@@ -41,6 +36,22 @@ module SDL.Hint (
   -- ** 'HintVideoWinD3DCompiler'
   VideoWinD3DCompilerOptions(..)
   ) where
+
+import Control.Monad ((>>=))
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool)
+import Data.Function (($))
+import Control.Monad (Monad(return), (=<<))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Bounded (Bounded)
+import Data.Enum (Enum)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (($!))
 
 import Control.Exception
 import Control.Monad (void)

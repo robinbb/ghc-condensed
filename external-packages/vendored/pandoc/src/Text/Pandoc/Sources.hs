@@ -1,7 +1,4 @@
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE OverloadedStrings #-}
 {- |
@@ -43,6 +40,23 @@ module Text.Pandoc.Sources
   , alphaNum
   )
 where
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (dropWhile, elem, filter, map, notElem, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (snd)
+import Data.Bool (Bool(True), otherwise, (||))
+import Data.Char (Char)
+import Data.Function (const, id, ($), (.))
+import Control.Monad (Monad(return), mapM)
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (Integral(mod), Num((-)))
 import qualified Text.Parsec as P
 import Text.Parsec (Stream(..), ParsecT)
 import Text.Parsec.Prim (mkPT, Consumed(..), Reply(..), State(..))

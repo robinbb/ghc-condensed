@@ -2,6 +2,8 @@ module Language.Haskell.HsColour.Anchors
   ( insertAnchors
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Language.Haskell.HsColour.Classify
 import Language.Haskell.HsColour.General
 import Data.List

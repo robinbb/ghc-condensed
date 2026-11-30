@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 
 -- | A bit like 'Fence', but not thread safe and optimised for avoiding taking the fence
 module General.Thread(
@@ -7,6 +6,13 @@ module General.Thread(
     allocateThread,
     Thread, newThreadFinally, stopThreads
     ) where
+
+import Data.Either (Either(Right), either)
+import Data.Bool (Bool(False, True))
+import Data.Function (flip, ($))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import System.IO (IO)
 
 import General.Cleanup
 import Data.Hashable

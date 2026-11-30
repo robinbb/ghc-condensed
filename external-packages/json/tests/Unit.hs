@@ -1,4 +1,5 @@
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Text.JSON
 import Network.RPC.JSON
 import System.Exit

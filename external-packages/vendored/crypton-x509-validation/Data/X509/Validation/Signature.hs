@@ -13,6 +13,18 @@ module Data.X509.Validation.Signature (
     SignatureFailure (..),
 ) where
 
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (const, id, ($))
+import Control.Monad (Monad((>>=)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>)))
+import Text.Show (Show)
+import Prelude (seq)
+
 import Crypto.Error (CryptoFailable (..))
 import Crypto.Hash
 import Crypto.Number.Basic (numBits)

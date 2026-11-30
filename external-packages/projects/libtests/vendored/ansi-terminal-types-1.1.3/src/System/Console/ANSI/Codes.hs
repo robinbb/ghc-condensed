@@ -81,6 +81,19 @@ module System.Console.ANSI.Codes
   , sgrToCode'
   ) where
 
+import Prelude (fromInteger)
+
+import Data.List (concatMap, filter, map, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Num((+)), fromIntegral)
+
 import Data.Char (isPrint)
 import Data.List (intercalate)
 

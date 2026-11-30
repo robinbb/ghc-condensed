@@ -1,6 +1,7 @@
-{-# LANGUAGE CPP, NoImplicitPrelude, PackageImports #-}
+{-# LANGUAGE CPP, PackageImports #-}
 module System.Environment.Compat (
   module Base
 ) where
+
 
 import "base-compat" System.Environment.Compat as Base

@@ -11,6 +11,10 @@ Tests for bindings to unsafe functions.
 -}
 module HsLua.Core.UnsafeTests (tests) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import HsLua.Core
 import Test.Tasty (TestTree, testGroup)
 import Test.Tasty.HsLua ((=:), pushLuaExpr, shouldBeResultOf)

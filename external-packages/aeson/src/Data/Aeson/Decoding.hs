@@ -1,5 +1,3 @@
-{-# LANGUAGE RankNTypes          #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 -- | Conversion to and from @aeson@ 'A.Value'.
 -- 
 module Data.Aeson.Decoding (
@@ -15,6 +13,8 @@ module Data.Aeson.Decoding (
     toEitherValue,
     unescapeText,
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Control.Monad.Catch                 (MonadThrow (..))
 import           Data.Aeson.Types.Internal           (AesonException (..), formatError)

@@ -1,7 +1,7 @@
-{-# LANGUAGE DeriveDataTypeable  #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module GZip (tests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 {-
 

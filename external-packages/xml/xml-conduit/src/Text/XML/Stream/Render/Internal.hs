@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP  #-}
-{-# LANGUAGE FlexibleContexts  #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RankNTypes        #-}
 -- | 'Enumeratee's to render XML 'Event's. Unlike libxml-enumerator and
 -- expat-enumerator, this module does not provide IO and ST variants, since the
 -- underlying rendering operations are pure functions.
@@ -29,6 +27,22 @@ module Text.XML.Stream.Render.Internal
     , attr
     , optionalAttr
     ) where
+
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (elem, foldl', foldr, length, lookup, unzip, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function (const, id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), mapM_)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Prelude (Num((*), (+), (-)), error)
 
 import           Control.Applicative          ((<$>))
 import           Control.Monad.Trans.Resource (MonadThrow)

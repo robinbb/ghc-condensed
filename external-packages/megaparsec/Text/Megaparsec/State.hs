@@ -1,6 +1,4 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE Safe #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE UndecidableInstances #-}
@@ -26,6 +24,14 @@ module Text.Megaparsec.State
     initialPosState,
   )
 where
+
+import Prelude (fromInteger)
+
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (FilePath)
 
 import Control.DeepSeq (NFData)
 import Data.Data (Data)

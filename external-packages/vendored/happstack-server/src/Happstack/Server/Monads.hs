@@ -1,4 +1,4 @@
-{-# LANGUAGE FlexibleContexts, CPP #-}
+{-# LANGUAGE CPP #-}
 -- | This module provides four classes and some related functions
 -- which provide 'ServerPartT' with much of its web-centric behavior.
 --
@@ -38,6 +38,15 @@ module Happstack.Server.Monads
     -- * escapeHTTP
     , escapeHTTP
     ) where
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($), (.))
+import Data.Functor (Functor)
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative)
+import Data.String (String)
+import Data.Monoid (Monoid)
+import System.IO (IO)
 
 import Control.Applicative               (Alternative, Applicative)
 import Control.Monad                     (MonadPlus(mzero))

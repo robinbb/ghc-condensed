@@ -1,4 +1,4 @@
-{-# LANGUAGE FlexibleInstances, DeriveDataTypeable, CPP #-}
+{-# LANGUAGE CPP #-}
 #if __GLASGOW_HASKELL__ > 720
 {-# LANGUAGE Safe #-}
 #endif
@@ -63,6 +63,8 @@ module System.Console.ParseArgs (
   baseName, parseError, usageError,
   System.IO.IOMode(ReadMode, WriteMode, AppendMode))
 where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Exception
 import Control.Monad

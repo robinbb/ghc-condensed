@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE PackageImports #-}
 -- |
@@ -14,6 +13,8 @@
 -- Build once with -f-simd and once with -fsimd to compare the same cases.
 -- Sizes describe raw input bytes; sliced inputs also apply to decode buffers.
 module Main (main) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Criterion.Main
 import "base64" Data.Base64.Types (Alphabet(StdPadded), assertBase64)

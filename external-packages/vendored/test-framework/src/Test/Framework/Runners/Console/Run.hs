@@ -2,6 +2,22 @@ module Test.Framework.Runners.Console.Run (
         showRunTestsTop
     ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (id, ($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Num((+)))
+
 import Test.Framework.Core
 import Test.Framework.Improving
 import Test.Framework.Runners.Console.Colors

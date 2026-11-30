@@ -1,5 +1,4 @@
 {-# LANGUAGE TemplateHaskell #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 -- | A simple Turtle-graphics demonstration for modeling the location of a turtle.
 --
 -- This is based on the code presented by Seth Tisue at the Boston Area Scala
@@ -9,6 +8,8 @@
 --
 -- > def & forward 10 & down & color .~ red % turn (pi/2) & forward 5
 module Turtle where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Lens
 import Data.Default.Class

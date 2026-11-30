@@ -1,9 +1,15 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveFunctor      #-}
 {-# LANGUAGE DeriveGeneric      #-}
 {-# LANGUAGE Safe               #-}
 
 module Data.Tuple.Only where
+
+import Data.Function ((.))
+import Data.Functor (Functor)
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Text.Read (Read)
+import Text.Show (Show)
 
 import           Control.DeepSeq (NFData (rnf))
 import           Data.Data       (Data)

@@ -17,6 +17,9 @@ module Control.Monad.Combinators.Expr
   )
 where
 
+import Data.List (foldl, foldr)
+import Data.Function (id, ($), (.))
+
 import Control.Monad
 import Control.Monad.Combinators
 

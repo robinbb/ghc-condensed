@@ -1,6 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE Rank2Types #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE Trustworthy #-}
 
 -----------------------------------------------------------------------------
@@ -20,6 +18,12 @@ module Control.Lens.Level
   , levels
   , ilevels
   ) where
+
+import Prelude (fromInteger)
+
+import Data.Function (($), (.))
+import Data.Int (Int)
+import Prelude (Num((+)), error, seq, ($!))
 
 import Control.Applicative
 import Control.Lens.Internal.Bazaar

@@ -1,6 +1,8 @@
 
 module Translate(translate) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad
 import Data.List
 import Data.Generics.PlateData
@@ -37,7 +39,7 @@ showMode [pos,warn,merge] = f pos "Pos" ++ f warn "Warn" ++ f merge "Merge"
 {-
 optimise :: Module -> String
 optimise (Module x1 x2 x3 x4 x5 x6 x7) = unlines $
-    ["{-# LANGUAGE RecordWildCards, PatternGuards, ScopedTypeVariables #-}"
+    ["{-# LANGUAGE RecordWildCards, PatternGuards #-}"
     ,"module Text.HTML.TagSoup.Generated(parseTagsOptions) where"
     ,"import qualified Text.HTML.TagSoup.Manual as Manual"
     ,"import Data.Typeable"

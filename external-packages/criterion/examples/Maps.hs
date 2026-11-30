@@ -1,7 +1,7 @@
 -- Benchmark the cost of creating various types of map.
 
-{-# LANGUAGE FlexibleContexts, ScopedTypeVariables #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Criterion.Main
 import Data.ByteString (ByteString, pack)
 import Data.Hashable (Hashable)

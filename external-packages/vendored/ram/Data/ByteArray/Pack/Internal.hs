@@ -14,6 +14,8 @@ module Data.ByteArray.Pack.Internal
     , actionPackerWithRemain
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Foreign.Ptr (Ptr)
 import           Data.ByteArray.MemView
 import           Data.Memory.Internal.Imports

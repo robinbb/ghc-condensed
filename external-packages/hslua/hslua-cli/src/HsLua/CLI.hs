@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP               #-}
-{-# LANGUAGE LambdaCase        #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE PatternSynonyms   #-}
 {- |
@@ -16,6 +15,24 @@ module HsLua.CLI
   , Settings (..)
   , EnvBehavior (..)
   ) where
+
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger, negate)
+
+import Data.List (break, concat, foldl', length, null, reverse, splitAt,
+                  unlines, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), not, (||))
+import Data.Function (flip, ($), (.))
+import Control.Monad (Monad(return, (>>=)), mapM_)
+import Control.Applicative (Applicative(pure, (*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show)
+import System.IO (FilePath, IO)
+import Prelude (Num((-)), fromIntegral, ioError, userError)
 
 import Control.Monad (unless, void, when, zipWithM_)
 import Data.Bifunctor (first)

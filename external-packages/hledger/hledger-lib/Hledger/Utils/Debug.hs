@@ -213,6 +213,24 @@ module Hledger.Utils.Debug (
   )
 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (drop, dropWhile, filter, length, lines, map, replicate,
+                  reverse, take, (++))
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (const, id, ($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord(max, (<), (>)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show)
+import System.IO (FilePath, IO, appendFile)
+import Prelude (Num((-)))
+
 import Control.DeepSeq (force)
 import Control.Exception (evaluate)
 import Control.Monad.IO.Class (MonadIO, liftIO)

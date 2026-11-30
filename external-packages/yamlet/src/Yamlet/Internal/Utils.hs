@@ -28,6 +28,20 @@ module Yamlet.Internal.Utils
   , firstOfResult
   ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (concatMap, length, replicate, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool, not, otherwise, (&&), (||))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(max, (<), (<=), (>=)))
+import Data.Bounded (Bounded(maxBound))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Integer, Integral(quotRem), Num((*), (+), (-)), (^))
+
 import Data.Char
 import Data.Fixed
 import Data.Proxy

@@ -5,6 +5,8 @@ License     :  MIT
 
 Tests for Aeson–Lua glue.
 -}
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 import Control.Monad (when)
 import Data.Aeson (ToJSON, object, (.=))
 import Data.Scientific (Scientific, fromFloatDigits, toRealFloat)

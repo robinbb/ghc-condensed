@@ -1,10 +1,14 @@
-{-# LANGUAGE Rank2Types, MagicHash, UnboxedTuples, ExistentialQuantification #-}
+{-# LANGUAGE MagicHash, UnboxedTuples, ExistentialQuantification #-}
 {-# OPTIONS_GHC -fno-warn-unused-binds #-} -- SPEC2
 
 -- | Internal module, do not import or use.
 module Data.Generics.Uniplate.Internal.Utils(
     unsafeCoerce, builder, unsafePerformIO, inlinePerformIO, concatCont, SPEC(SPEC)
     ) where
+
+import Data.List (foldr)
+import Data.Function (($))
+import System.IO (IO)
 
 import System.IO.Unsafe(unsafePerformIO)
 import Unsafe.Coerce(unsafeCoerce)

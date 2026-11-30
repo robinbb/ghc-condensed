@@ -1,5 +1,12 @@
 module BlockCipher.TwofishSpec (spec) where
 
+import Prelude (fromInteger)
+
+import Data.List (map, replicate)
+import Data.Function (($))
+import Data.Int (Int)
+import Prelude (fromIntegral, undefined)
+
 import BlockCipher
 import Imports
 

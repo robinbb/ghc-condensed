@@ -7,6 +7,17 @@ For license and copyright information, see the file LICENSE
 -}
 
 module Listtest(tests) where
+import Control.Monad ((>>))
+import Prelude (fromInteger, negate)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Double)
 import           Data.List
 import           Data.List.Utils
 import           Test.HUnit

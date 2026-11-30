@@ -32,6 +32,8 @@ module Language.PureScript.Docs.RenderedCode.Types
  , aliasName
  ) where
 
+import Data.String (fromString)
+
 import Prelude
 import GHC.Generics (Generic)
 

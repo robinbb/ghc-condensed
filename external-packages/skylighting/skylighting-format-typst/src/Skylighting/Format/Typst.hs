@@ -1,11 +1,21 @@
 {-# LANGUAGE CPP                 #-}
 {-# LANGUAGE OverloadedStrings   #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 module Skylighting.Format.Typst (
          formatTypstInline
        , formatTypstBlock
        , styleToTypst
        ) where
+
+import Data.String (fromString)
+
+import Data.List (map)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Function (($), (.))
+import Data.Enum (Enum(enumFromTo))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat))
+import Text.Show (Show(show))
 
 import Control.Monad (mplus)
 import Data.List (sort)

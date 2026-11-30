@@ -6,6 +6,8 @@ module Network.Socket.Win32.WSABuf
     , withWSABuf
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 #include "HsNet.h"
 
 import Foreign.Marshal.Array (allocaArray)

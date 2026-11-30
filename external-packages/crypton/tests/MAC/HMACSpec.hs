@@ -2,6 +2,18 @@
 
 module MAC.HMACSpec (spec) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (zip, (++))
+import Data.Maybe (maybe)
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (error)
+
 import Crypto.Hash (
     HashAlgorithm,
     Keccak_224 (..),

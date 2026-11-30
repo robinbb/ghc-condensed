@@ -1,4 +1,4 @@
-{-# LANGUAGE EmptyCase, PolyKinds, UndecidableInstances #-}
+{-# LANGUAGE EmptyCase, UndecidableInstances #-}
 {-# OPTIONS_GHC -fno-warn-unticked-promoted-constructors #-}
 -- | Derive @generics-sop@ boilerplate instances from GHC's 'GHC.Generic'.
 --
@@ -18,6 +18,10 @@ module Generics.SOP.GGP
   , gto
   , gdatatypeInfo
   ) where
+
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False, True))
+import Data.Function (id, (.))
 
 import Data.Proxy (Proxy (..))
 import Data.Kind (Type)

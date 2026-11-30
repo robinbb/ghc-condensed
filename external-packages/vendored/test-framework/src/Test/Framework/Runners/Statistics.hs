@@ -5,6 +5,17 @@ module Test.Framework.Runners.Statistics (
         totalRunTestsList, gatherStatistics
   ) where
 
+import Prelude (fromInteger)
+
+import Data.List (map, sum)
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Prelude (Num((+), (-)))
+
 import Test.Framework.Core (TestTypeName)
 import Test.Framework.Runners.Core
 

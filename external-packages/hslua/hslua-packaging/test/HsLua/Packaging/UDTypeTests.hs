@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TypeApplications #-}
 {-|
@@ -10,6 +9,10 @@ Maintainer  : Albert Krewinkel <tarleb@hslua.org>
 Tests for calling exposed Haskell functions.
 -}
 module HsLua.Packaging.UDTypeTests (tests) where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import HsLua.Core
 import HsLua.Packaging.Function

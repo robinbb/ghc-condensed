@@ -13,6 +13,8 @@
 
 module Text.XML.Light.Input (parseXML,parseXMLDoc) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Text.XML.Light.Lexer
 import Text.XML.Light.Types
 import Text.XML.Light.Proc

@@ -13,6 +13,8 @@ module Graphics.Rendering.Chart.Axis.Int(
     autoScaledIntAxis
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.List(genericLength)
 import Data.Int (Int8, Int16, Int32, Int64)
 import Data.Word (Word8, Word16, Word32, Word64)

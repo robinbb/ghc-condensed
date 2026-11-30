@@ -8,8 +8,10 @@
     For a detailed explanation, see also
     http://apfelmus.nfshost.com/articles/operational-monad.html#monadic-parser-combinators
 ------------------------------------------------------------------------------}
-{-# LANGUAGE GADTs, Rank2Types, TypeSynonymInstances #-}
+{-# LANGUAGE GADTs #-}
 module BreadthFirstParsing where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Monad
 import Control.Monad.Operational

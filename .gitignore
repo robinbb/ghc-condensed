@@ -279,6 +279,12 @@ dist-newstyle/
 /external-packages/HUnit/HUnitTest.tmp
 /external-packages/acid-state/test-state/
 /external-packages/Shelly.hs/test/data/dir/symlinked_dir
+/external-packages/vendored/clientsession/client_session_key.aes
+/external-packages/vendored/conduit/tmp
+/external-packages/vendored/conduit-extra/tmp
+/external-packages/vendored/conduit-extra/tmp2
+/external-packages/vendored/git-annex/Build/SysConfig
+/external-packages/vendored/git-annex/Build/Version
 # Written into the tree by test runs of the corpus harnesses: hpc-bin's
 # markup tests (libtests) and cabal-install's haddock-project test (cabal).
 /utils/hpc/test/Markup/input/Recip/*.html

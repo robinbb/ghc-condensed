@@ -12,6 +12,8 @@
  -}
 module Data.Graph.Inductive.Graph.Properties where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Graph.Inductive
 import Data.Graph.Inductive.Arbitrary
 import Data.Graph.Inductive.Proxy

@@ -1,5 +1,7 @@
 module Main(main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Codec.Utils
 import Data.Digest.SHA1(hash,Word160(Word160))
 import Codec.Encryption.RSA.MGF

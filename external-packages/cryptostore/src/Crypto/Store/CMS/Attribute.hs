@@ -6,8 +6,6 @@
 -- Portability : unknown
 --
 -- CMS attributes
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE RecordWildCards #-}
 module Crypto.Store.CMS.Attribute
     ( Attribute(..)
@@ -29,6 +27,8 @@ module Crypto.Store.CMS.Attribute
     , setSigningTimeAttr
     , setSigningTimeAttrCurrent
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Monad.IO.Class
 

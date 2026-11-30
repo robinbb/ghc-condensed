@@ -6,13 +6,24 @@
  - License: BSD-2-clause
  -}
 
-{-# LANGUAGE TypeSynonymInstances, FlexibleInstances, CPP #-}
+{-# LANGUAGE CPP #-}
 {-# OPTIONS_GHC -fno-warn-tabs #-}
 
 module Utility.SafeOutput (
 	safeOutput,
 	safeOutputChar,
 ) where
+
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (filter)
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.String (String)
+import Prelude (fromIntegral)
 
 import Data.Char
 import qualified Data.ByteString as S

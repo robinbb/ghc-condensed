@@ -1,17 +1,28 @@
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RecursiveDo #-}
 {-# LANGUAGE ExtendedDefaultRules #-}
 
 -- | Test suite for Lucid.
 
 module Main where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (elem, (++))
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Num((+)))
+
 import Lucid
 import Lucid.Base
 import Lucid.Bootstrap
 
 import Control.Monad
+import Control.Monad.Fix
 import Control.Applicative
 import Control.Monad.State.Strict
 
@@ -234,6 +245,7 @@ testCommuteHtmlT =
       put (x + 1)
       li_ $ toHtml $ show x
 
+    expected :: Html ()
     expected = ul_ $ do
       li_ "1"
       li_ "2"
@@ -243,22 +255,25 @@ testCommuteHtmlT =
 
 testMonadFix :: Spec
 testMonadFix =
-  do it "mdo" (renderText example == renderText expected)
+  do it "mfix" (renderText example == renderText expected)
   where
    toSectionId i = T.pack $ "section_" ++ show i
 
    toSectionTitle i = T.pack $ "Section " ++ show i
 
-   example = mdo
-     forM_ sections $ \(sectionName, sectionId) ->
-       a_ [href_ sectionId] $ toHtml sectionName
-     sections <- forM [1 .. 2] $ \sectionNum -> do
-       let sectionId = toSectionId sectionNum
-           sectionTitle = toSectionTitle sectionNum
-       h1_ [id_ sectionId] $ toHtml sectionTitle
-       return (sectionTitle, sectionId)
+   example :: Html ()
+   example = do
+     _ <- mfix $ \sections -> do
+       forM_ sections $ \(sectionName, sectionId) ->
+         a_ [href_ sectionId] $ toHtml sectionName
+       forM [1 .. 2] $ \sectionNum -> do
+         let sectionId = toSectionId sectionNum
+             sectionTitle = toSectionTitle sectionNum
+         h1_ [id_ sectionId] $ toHtml sectionTitle
+         return (sectionTitle, sectionId)
      return ()
 
+   expected :: Html ()
    expected = do
      forM_ [1 .. 2] $ \sectionNum ->
        a_ [href_ $ toSectionId sectionNum] $ toHtml $ toSectionTitle sectionNum

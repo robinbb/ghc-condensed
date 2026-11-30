@@ -14,6 +14,9 @@ Tests for different convenience functions to run Lua operations.
 -}
 module HsLua.Core.RunTests (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Data.Either (isLeft, isRight)
 import HsLua.Core as Lua
 import Test.Tasty.HsLua ((=:), shouldHoldForResultOf)

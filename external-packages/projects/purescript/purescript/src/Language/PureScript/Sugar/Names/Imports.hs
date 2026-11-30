@@ -5,6 +5,8 @@ module Language.PureScript.Sugar.Names.Imports
   , findImports
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Control.Monad (foldM, when, unless)

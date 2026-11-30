@@ -1,8 +1,4 @@
 {-# LANGUAGE ConstraintKinds     #-}
-{-# LANGUAGE DataKinds           #-}
-{-# LANGUAGE FlexibleContexts    #-}
-{-# LANGUAGE RankNTypes          #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeFamilies        #-}
 {-# LANGUAGE TypeOperators       #-}
 {-# LANGUAGE PatternSynonyms     #-}
@@ -119,6 +115,8 @@ module Servant.Server
   , module Servant.Server.UVerb
 
   ) where
+
+import Data.Function (id, ($), (.))
 
 import           Data.Proxy
                  (Proxy (..))

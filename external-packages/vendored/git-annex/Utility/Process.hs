@@ -7,7 +7,7 @@
  - License: BSD-2-clause
  -}
 
-{-# LANGUAGE CPP, Rank2Types, LambdaCase #-}
+{-# LANGUAGE CPP #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# OPTIONS_GHC -fno-warn-tabs #-}
 
@@ -36,6 +36,21 @@ module Utility.Process (
 	showCmd,
 	devNull,
 ) where
+
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (null, reverse, unwords, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (const, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (error)
 
 import qualified Utility.Process.Shim
 import Utility.Process.Shim as X (CreateProcess(..), ProcessHandle, StdStream(..), CmdSpec(..), proc, getPid, getProcessExitCode, shell, terminateProcess, interruptProcessGroupOf, Pid)

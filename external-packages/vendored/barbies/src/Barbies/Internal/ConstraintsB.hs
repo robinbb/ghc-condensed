@@ -1,6 +1,5 @@
 {-# LANGUAGE AllowAmbiguousTypes  #-}
 {-# LANGUAGE TypeFamilies         #-}
-{-# LANGUAGE PolyKinds            #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE UndecidableSuperClasses #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
@@ -28,6 +27,12 @@ module Barbies.Internal.ConstraintsB
   )
 
 where
+
+import Data.Function (($), (.))
+import Data.Functor (Functor, (<$>))
+import Control.Applicative (Applicative)
+import Data.Monoid (Monoid(mempty))
+import Prelude (type (~))
 
 import Barbies.Generics.Constraints
   ( GConstraints(..)

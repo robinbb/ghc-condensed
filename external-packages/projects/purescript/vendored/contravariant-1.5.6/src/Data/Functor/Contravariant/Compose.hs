@@ -17,6 +17,11 @@ module Data.Functor.Contravariant.Compose
   , ComposeCF(..)
   ) where
 
+import Data.Tuple (fst, snd)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Applicative (Applicative(pure, (<*>)))
+
 import Control.Arrow
 
 import Data.Functor.Contravariant

@@ -10,6 +10,16 @@
 
 module Assistant.Threads.NetWatcher where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+
 import Assistant.Common
 import Assistant.Sync
 import Utility.ThreadScheduler

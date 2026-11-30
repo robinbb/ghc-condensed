@@ -11,6 +11,19 @@ module Generics.SOP.TH
   , deriveMetadataType
   ) where
 
+import Control.Monad ((>>))
+
+import Data.List (foldl', head, length, map, null, zipWith, (++))
+import Data.Maybe (Maybe(Nothing))
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>=)), MonadFail(fail), sequence)
+import Control.Applicative (Applicative((<*>)))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (error, fromIntegral, seq)
+
 import Control.Monad (join, replicateM, unless)
 import Data.List (foldl')
 import Data.Maybe (fromMaybe)

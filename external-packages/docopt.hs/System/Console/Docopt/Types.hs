@@ -2,6 +2,8 @@
 module System.Console.Docopt.Types
     where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Data.Char (isUpper)
 import           Data.List (nub)
 import           Data.Map (Map)

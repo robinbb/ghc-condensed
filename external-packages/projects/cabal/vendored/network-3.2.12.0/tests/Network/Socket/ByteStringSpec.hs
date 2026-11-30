@@ -2,6 +2,10 @@
 
 module Network.Socket.ByteStringSpec (main, spec) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Concurrent (forkIO, threadDelay)
 import Control.Concurrent.MVar (newEmptyMVar, putMVar, takeMVar, tryReadMVar)
 import Control.Concurrent.STM (STM, check, readTVar, registerDelay, retry)

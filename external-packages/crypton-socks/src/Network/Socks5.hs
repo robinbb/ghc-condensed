@@ -39,6 +39,15 @@ module Network.Socks5
   , socksConnectName
   ) where
 
+import Control.Monad ((>>=), (>>))
+
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import System.IO (IO)
+import Prelude (error)
+
 import           Control.Exception ( bracketOnError )
 import           Control.Monad ( when )
 import           Data.ByteString.Char8  ( pack )

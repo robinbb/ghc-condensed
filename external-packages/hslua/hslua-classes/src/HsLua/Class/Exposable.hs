@@ -1,7 +1,4 @@
-{-# LANGUAGE FlexibleInstances     #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings     #-}
-{-# LANGUAGE ScopedTypeVariables   #-}
 {-|
 Module      : HsLua.Class.Exposable
 Copyright   : © 2007–2012 Gracjan Polak,
@@ -18,6 +15,16 @@ module HsLua.Class.Exposable
   , pushAsHaskellFunction
   , registerHaskellFunction
   ) where
+
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Function (($), (.))
+import Data.Functor (Functor((<$)))
+import Control.Monad (Monad((>>=)))
+import Text.Show (Show(show))
+import Prelude (Num((+)))
 
 import Data.String (fromString)
 import HsLua.Core as Lua

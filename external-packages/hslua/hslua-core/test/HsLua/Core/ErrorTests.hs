@@ -1,9 +1,11 @@
-{-# LANGUAGE DeriveDataTypeable   #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TypeApplications     #-}
 {-| Tests for error handling.
 -}
 module HsLua.Core.ErrorTests (tests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 
 import Control.Applicative ((<|>), empty)
 import Control.Exception

@@ -42,6 +42,8 @@ module System.Console.Docopt.Public
   )
   where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import System.Exit
 
 #if !MIN_VERSION_base(4,13,0)

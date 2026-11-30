@@ -1,20 +1,11 @@
 {-# OPTIONS_HADDOCK not-home #-}
-{-# LANGUAGE ApplicativeDo #-}
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveFoldable #-}
 {-# LANGUAGE DeriveFunctor #-}
 {-# LANGUAGE DeriveTraversable #-}
 {-# LANGUAGE DoAndIfThenElse #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE LambdaCase #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE NoImplicitPrelude #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TupleSections #-}
 {-# LANGUAGE TypeFamilies #-}
@@ -174,8 +165,13 @@ module Hedgehog.Internal.Gen (
   , Nat(..)
   , subtermMVec
   ) where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 
 #if !MIN_VERSION_base(4,18,0)
+
 import           Control.Applicative (liftA2)
 #endif
 import           Control.Applicative (Alternative(..))
@@ -1197,9 +1193,8 @@ element :: (HasCallStack, Foldable f, MonadGen m) => f a -> m a
 element fa = withFrozenCallStack $ case toList fa of
   [] ->
     error "Hedgehog.Gen.element: used with empty Foldable"
-  xs -> do
-    n <- integral $ Range.constant 0 (length xs - 1)
-    pure $ xs !! n
+  xs ->
+    (xs !!) <$> integral (Range.constant 0 (length xs - 1))
 
 -- | Randomly selects one of the elements in the list.
 --
@@ -1211,9 +1206,8 @@ element_ :: (HasCallStack, MonadGen m) => [a] -> m a
 element_ l = withFrozenCallStack $ case l of
   [] ->
     error "Hedgehog.Gen.element: used with empty list"
-  xs -> do
-    n <- integral_ $ Range.constant 0 (length xs - 1)
-    pure $ xs !! n
+  xs ->
+    (xs !!) <$> integral_ (Range.constant 0 (length xs - 1))
 
 -- | Randomly selects one of the generators in the list.
 --

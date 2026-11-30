@@ -1,5 +1,22 @@
 module Zinza.Parser (parseTemplate) where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
+import Data.List (foldl, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False, True), (&&), (||))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor (Functor((<$)), (<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(pure, (*>), (<*), (<*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath)
+
 import Control.Applicative (many, optional, some, (<|>))
 import Control.Monad       (void)
 import Data.Char           (isAlphaNum, isLower)

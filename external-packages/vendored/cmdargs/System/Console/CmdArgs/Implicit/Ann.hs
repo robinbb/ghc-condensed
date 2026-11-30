@@ -1,6 +1,11 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 
 module System.Console.CmdArgs.Implicit.Ann where
+
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
 
 import Data.Data
 

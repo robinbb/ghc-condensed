@@ -1,11 +1,10 @@
-{-# LANGUAGE RankNTypes #-}
 
 -- | HTTP\/2 client library.
 --
 --  Example:
 --
 -- > {-# LANGUAGE OverloadedStrings #-}
--- > {-# LANGUAGE RankNTypes #-}
+-- > 
 -- >
 -- > module Main where
 -- >
@@ -113,6 +112,8 @@ module Network.HTTP2.Client (
         HTTP11Required
     ),
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Network.HTTP.Semantics.Client
 

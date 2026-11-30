@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedStrings #-}
 module Run (
   main
@@ -7,6 +6,8 @@ module Run (
 , dumpModuleApi
 #endif
 ) where
+
+import Data.String (fromString)
 
 import           Prelude hiding (writeFile)
 import qualified Prelude

@@ -6,7 +6,6 @@ The @run@ command allows you to run multiple commands via REPL or from the suppl
 
 {-# LANGUAGE MultiWayIf #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TemplateHaskell #-}
 
 module Hledger.Cli.Commands.Run (
@@ -16,6 +15,25 @@ module Hledger.Cli.Commands.Run (
  ,repl
  ,runOrReplStub
 ) where
+
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (any, elem, lines, map, takeWhile, unwords, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (either)
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (flip, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)), mapM)
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (IOError)
 
 import Data.List.NonEmpty qualified as NE
 import Data.Map.Strict qualified as Map

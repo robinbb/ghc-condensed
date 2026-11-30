@@ -15,6 +15,29 @@ module Servant.Server.Internal
   , module Servant.Server.Internal.ServerError
   ) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List (filter, lookup, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), otherwise, (&&), (||))
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>=)), MonadFail(fail), (=<<))
+import Control.Applicative (Applicative(pure, (<*)))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((==)))
+import Data.Bounded (Bounded)
+import Data.Enum (Enum)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (error, type (~))
+
 import           Control.Monad
                  (join, when, unless)
 import           Control.Monad.Trans

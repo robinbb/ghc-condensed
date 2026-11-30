@@ -15,6 +15,18 @@ module HsLua.Module.SystemUtils
   )
 where
 
+import Control.Monad ((>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+import Prelude (Num((-)))
+
 import Control.Exception (IOException, try)
 import HsLua.Core hiding (try)
 import HsLua.Marshalling

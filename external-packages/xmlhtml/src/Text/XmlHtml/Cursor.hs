@@ -64,6 +64,16 @@ module Text.XmlHtml.Cursor (
     removeGoUp
     ) where
 
+import Prelude (fromInteger)
+
+import Data.List (foldl, head, length, null, reverse, splitAt, tail, (++))
+import Data.Bool (Bool(True), not, otherwise, (||))
+import Data.Function (flip, ($), (.))
+import Data.Eq (Eq)
+import Data.Ord (Ord((<), (>=)))
+import Data.Int (Int)
+import Prelude (until)
+
 import           Control.Monad
 import           Data.Maybe
 import           Data.Text (Text)

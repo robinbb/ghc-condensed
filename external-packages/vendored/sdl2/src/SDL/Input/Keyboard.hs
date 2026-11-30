@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 
 module SDL.Input.Keyboard
   ( -- * Keyboard Modifiers
@@ -31,6 +29,21 @@ module SDL.Input.Keyboard
   -- * Keycodes and Scancodes
   , module SDL.Input.Keyboard.Codes
 ) where
+
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.List (foldr)
+import Data.Bool (Bool)
+import Data.Function (($))
+import Data.Functor (Functor, (<$>))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (fromIntegral)
 
 import Control.Monad.IO.Class (MonadIO, liftIO)
 import Data.Bits

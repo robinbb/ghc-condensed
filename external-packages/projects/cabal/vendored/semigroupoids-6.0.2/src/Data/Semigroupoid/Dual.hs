@@ -1,4 +1,3 @@
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE Safe #-}
 -----------------------------------------------------------------------------
 -- |
@@ -16,7 +15,6 @@ module Data.Semigroupoid.Dual (Dual(..)) where
 
 import Data.Semigroupoid
 import Control.Category
-import Prelude ()
 
 newtype Dual k a b = Dual { getDual :: k b a }
 

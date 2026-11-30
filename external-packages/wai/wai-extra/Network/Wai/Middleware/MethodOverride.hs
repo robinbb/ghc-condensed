@@ -2,6 +2,13 @@ module Network.Wai.Middleware.MethodOverride (
     methodOverride,
 ) where
 
+import Data.Eq ((==))
+import Data.String (fromString)
+
+import Data.List (lookup)
+import Data.Maybe (Maybe(Just))
+import Data.Function (($))
+
 import Control.Monad (join)
 import Network.Wai (Middleware, queryString, requestMethod)
 

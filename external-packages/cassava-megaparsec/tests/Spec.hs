@@ -3,6 +3,9 @@
 
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Data.ByteString (ByteString)
 import Data.Csv hiding (decode, decodeWith, decodeByName, decodeByNameWith)
 import Data.Csv.Parser.Megaparsec

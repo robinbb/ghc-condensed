@@ -9,6 +9,17 @@
 
 module Command.Multicast where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True))
+import Data.Function (id, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath)
+
 import Command
 import Logs.Multicast
 import Annex.Multicast

@@ -3,6 +3,19 @@ module Test.Framework.Runners.Core (
         TestRunner(..), runTestTree
     ) where
 
+import Prelude (fromInteger)
+
+import Data.List (any, concat, map, null, unzip, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool, (||))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>), (>>=)), mapM, mapM_)
+import Data.String (String)
+import Data.Monoid (Monoid(mappend))
+import Text.Show (Show)
+import System.IO (IO)
+
 import Test.Framework.Core
 import Test.Framework.Improving
 import Test.Framework.Options

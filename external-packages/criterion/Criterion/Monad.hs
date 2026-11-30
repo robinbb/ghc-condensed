@@ -16,6 +16,13 @@ module Criterion.Monad
     , getGen
     ) where
 
+import Control.Monad ((>>), (>>=))
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import System.IO (IO)
+
 import Control.Monad.Reader (asks, runReaderT)
 import Control.Monad.Trans (liftIO)
 import Criterion.Monad.Internal (Criterion(..), Crit(..))

@@ -1,5 +1,7 @@
 module Language.PureScript.Interactive.Printer where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Data.List (intersperse)

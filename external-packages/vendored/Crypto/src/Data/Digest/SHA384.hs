@@ -15,6 +15,8 @@ module Data.Digest.SHA384 (
    -- * Function Types
    hash) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Digest.SHA2 as SHA2
 import Codec.Utils
 

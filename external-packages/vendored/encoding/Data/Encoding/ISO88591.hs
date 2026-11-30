@@ -1,7 +1,16 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {- | Implements ISO\/IEC 8859-1 alias latin-1 encoding. See <http://en.wikipedia.org/wiki/ISO/IEC_8859-1> for further information.
  -}
 module Data.Encoding.ISO88591 where
+
+import Control.Monad ((>>=))
+
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import Data.Ord (Ord((<=), (>)))
+import Text.Show (Show)
+import Prelude (fromIntegral)
 
 import Control.Throws
 import Data.Encoding.Base

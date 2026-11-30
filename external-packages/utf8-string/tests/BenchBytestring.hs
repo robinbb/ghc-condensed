@@ -1,3 +1,12 @@
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (concat, filter, map, replicate, (++))
+import Data.Bool ((||))
+import Data.Char (Char)
+import Data.Function (($))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord((>)))
 import qualified Data.ByteString      as S
 import qualified Data.ByteString.Lazy as L
 import qualified Data.String.UTF8     as UTF8

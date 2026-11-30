@@ -1,9 +1,10 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 
 {-# OPTIONS_GHC -Wall              #-}
 {-# OPTIONS_GHC -Wno-type-defaults #-}
 
 module Main(main) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import System.FilePath ()
 import Data.Colour

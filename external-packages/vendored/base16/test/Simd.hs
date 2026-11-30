@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE PackageImports #-}
@@ -16,6 +15,9 @@
 -- come from an independent codec, so matching encoder and decoder mistakes
 -- cannot cancel out as they could in roundtrip-only tests.
 module Simd (tests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 
 import Control.Concurrent (forkIO, killThread, threadDelay)
 import Control.Exception (bracket)

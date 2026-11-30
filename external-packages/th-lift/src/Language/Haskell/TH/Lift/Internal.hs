@@ -1,12 +1,13 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE PolyKinds #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 -- | Helper functions used in code that "Language.Haskell.TH.Lift" generates.
 --
 -- Note: this is an internal module, and as such, the API presented here is not
 -- guaranteed to be stable, even between minor releases of this library.
 module Language.Haskell.TH.Lift.Internal where
+
+import Data.String (String)
+import Prelude (error)
 
 #if MIN_VERSION_template_haskell(2,16,0)
 import GHC.Exts (RuntimeRep, TYPE)

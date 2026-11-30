@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP                #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE RecordWildCards    #-}
 {-| The \"markdown\" splice formats markdown content as HTML and inserts
 it into the document.
@@ -88,6 +87,10 @@ module Heist.Splices.Markdown
   , pandocBaseDir
   , pandocWrapDiv
   ) where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 ------------------------------------------------------------------------------
 import           Control.Concurrent

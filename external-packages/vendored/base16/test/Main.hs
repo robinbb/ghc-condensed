@@ -1,7 +1,6 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE PackageImports #-}
 {-# LANGUAGE AllowAmbiguousTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeApplications #-}
 -- |
 -- Module       : Main
@@ -19,6 +18,8 @@ module Main
 , tests
 ) where
 
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Monad (forM_)
 import Data.Base16.Types

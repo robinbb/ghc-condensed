@@ -26,6 +26,21 @@ module Crypto.Cipher.AESGCMSIV
     , decrypt
     ) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List (map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False), otherwise)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad((>>=)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>), (>=)))
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Integral(div, mod), Num((*), (+)), error, fromIntegral)
+
 import Data.Bits
 import Data.Word
 
@@ -102,6 +117,7 @@ deriveKeys aes iv =
     case cipherKeySize aes of
         KeySizeFixed sz | sz `mod` 8 == 0 ->
             let mak = buildKey [0 .. 1]
+                key :: ScrubbedBytes
                 key = buildKey [2 .. fromIntegral (sz `div` 8) + 1]
                 mek = throwCryptoError (cipherInit key)
              in (mak, mek)

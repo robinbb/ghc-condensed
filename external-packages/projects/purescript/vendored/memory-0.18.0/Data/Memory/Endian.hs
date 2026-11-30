@@ -16,6 +16,10 @@ module Data.Memory.Endian
     , ByteSwap
     ) where
 
+import Data.Function ((.))
+import Data.Eq (Eq)
+import Text.Show (Show)
+
 import Data.Word (Word16, Word32, Word64)
 import Foreign.Storable
 #if !defined(ARCH_IS_LITTLE_ENDIAN) && !defined(ARCH_IS_BIG_ENDIAN)

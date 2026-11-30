@@ -9,6 +9,8 @@ module Data.Lens.Light
   )
   where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Lens.Light.Core
 import Data.Lens.Light.Template
 import Data.Lens.Light.State

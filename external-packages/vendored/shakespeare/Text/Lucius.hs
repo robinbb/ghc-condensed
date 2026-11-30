@@ -1,10 +1,6 @@
-{-# LANGUAGE DataKinds #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE TemplateHaskell #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE QuasiQuotes #-}
 {-# OPTIONS_GHC -fno-warn-missing-fields #-}
 module Text.Lucius
@@ -50,6 +46,11 @@ module Text.Lucius
     , parseTopLevels
     , luciusUsedIdentifiers
     ) where
+
+import Data.Either (Either)
+import Data.Bool (Bool)
+import Data.String (String)
+import System.IO (FilePath)
 
 import Text.Internal.CssCommon
 import Text.Internal.Lucius

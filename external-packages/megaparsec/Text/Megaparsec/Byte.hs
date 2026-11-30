@@ -1,5 +1,4 @@
 {-# LANGUAGE Safe #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 
@@ -49,6 +48,16 @@ module Text.Megaparsec.Byte
     string',
   )
 where
+
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False, True), otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>=)))
+import Prelude (Num((+), (-)), fromIntegral, type (~))
 
 import Control.Applicative
 import Data.Char hiding (isSpace, toLower, toUpper)

@@ -1,6 +1,5 @@
-{-# LANGUAGE ScopedTypeVariables,
-             ExistentialQuantification, GADTs,
-             FlexibleInstances, UndecidableInstances,
+{-# LANGUAGE ExistentialQuantification, GADTs,
+             UndecidableInstances,
              TypeOperators #-}
 -- | Extensible options. They are used for provider-specific settings,
 -- ingredient-specific settings and core settings (such as the test name pattern).

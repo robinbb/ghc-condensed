@@ -1,4 +1,3 @@
-{-# LANGUAGE DataKinds #-}
 -- |
 -- Module       : Data.Text.Short.Encoding.Base64
 -- Copyright    : (c) 2019-2026 Emily Pillmore
@@ -24,6 +23,10 @@ module Data.Text.Short.Encoding.Base64
   -- * Parsing
 , parseBase64
 ) where
+
+import Data.Either (Either(Left, Right))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap, (<$)))
 
 import Data.Base64.Types
 

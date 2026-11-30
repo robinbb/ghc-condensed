@@ -7,6 +7,19 @@
 
 module Utility.HumanNumber (showImprecise) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (dropWhile, length, replicate, reverse, (++))
+import Data.Bool (otherwise, (||))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integer, Num((*), (+), (-)),
+                RealFrac(properFraction, round), (^))
+
 {- Displays a fractional value as a string with a limited number
  - of decimal digits. -}
 showImprecise :: RealFrac a => Int -> a -> String

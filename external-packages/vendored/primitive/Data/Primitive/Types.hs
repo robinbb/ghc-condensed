@@ -4,11 +4,9 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE StandaloneDeriving #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeApplications #-}
 
 #if __GLASGOW_HASKELL__ < 906
-{-# LANGUAGE TypeInType #-}
 #endif
 
 #include "HsBaseConfig.h"
@@ -29,6 +27,10 @@ module Data.Primitive.Types
   , PrimStorable(..)
   , Ptr(..)
   ) where
+
+import Data.Function (($))
+import System.IO (IO)
+import Prelude (errorWithoutStackTrace, fromIntegral, undefined)
 
 import Control.Monad.Primitive
 import Data.Primitive.MachDeps

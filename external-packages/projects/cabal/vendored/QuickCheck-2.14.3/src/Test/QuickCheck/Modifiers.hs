@@ -3,13 +3,11 @@
 {-# LANGUAGE Trustworthy #-}
 #endif
 #ifndef NO_MULTI_PARAM_TYPE_CLASSES
-{-# LANGUAGE MultiParamTypeClasses #-}
 #endif
 #ifndef NO_NEWTYPE_DERIVING
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 #endif
 #ifndef NO_TYPEABLE
-{-# LANGUAGE DeriveDataTypeable #-}
 #endif
 -- | Modifiers for test data.
 --
@@ -71,6 +69,24 @@ module Test.QuickCheck.Modifiers
   , PrintableString(..)
   )
  where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (drop, map, null, take, zip, (++))
+import Data.Bool (not)
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(max, (<), (<=), (>), (>=)))
+import Data.Bounded (Bounded)
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show(show, showsPrec))
+import Prelude (Integral, Num(abs, (-)), Real, (^))
 
 --------------------------------------------------------------------------
 -- imports

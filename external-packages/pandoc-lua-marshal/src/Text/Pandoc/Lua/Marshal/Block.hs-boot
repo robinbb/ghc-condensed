@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts     #-}
 module Text.Pandoc.Lua.Marshal.Block
   ( -- * Single Block elements
     peekBlock

@@ -18,6 +18,11 @@ module Unicode.Char.General.Compat
     , isSpace
     ) where
 
+import Data.Bool (Bool(True), (&&), (||))
+import Data.Char (Char)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=)))
+
 import Data.Char (ord)
 import qualified Unicode.Internal.Char.UnicodeData.GeneralCategory as UC
 

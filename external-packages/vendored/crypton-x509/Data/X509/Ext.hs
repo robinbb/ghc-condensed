@@ -1,5 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 -- |
 -- Module      : Data.X509.Ext
@@ -36,6 +34,22 @@ module Data.X509.Ext (
     extensionEncode,
     recognizedOIDs,
 ) where
+
+import Prelude (fromInteger, negate)
+
+import Data.List (concatMap, foldl, lookup, map, minimum, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor ((<$>))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>), (>=)))
+import Data.Enum (Enum(fromEnum, toEnum))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integer, Num((*), (+), (-)), error, fromIntegral, undefined)
 
 import Control.Monad
 import Data.ASN1.BinaryEncoding

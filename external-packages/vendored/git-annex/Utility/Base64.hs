@@ -7,6 +7,13 @@
 
 module Utility.Base64 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (either)
+import Data.Function (const, (.))
+
 import Utility.Exception
 
 import Codec.Binary.Base64 as B64

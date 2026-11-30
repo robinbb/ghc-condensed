@@ -13,6 +13,15 @@ module Utility.FileMode (
 	FileMode,
 ) where
 
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (foldl)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool)
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+
 import System.IO
 import Control.Monad
 import System.PosixCompat.Types

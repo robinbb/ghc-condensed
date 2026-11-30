@@ -4,6 +4,18 @@ module Hakyll.Core.Util.String.Tests
     ) where
 
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (concat)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (const, ($), (.))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (read)
+import Text.Show (Show(show))
+
 --------------------------------------------------------------------------------
 import           Test.Tasty              (TestTree, testGroup)
 import           Test.Tasty.HUnit        ((@=?))

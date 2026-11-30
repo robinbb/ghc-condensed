@@ -1,4 +1,3 @@
-{-# LANGUAGE MultiParamTypeClasses      #-}
 {-# LANGUAGE BangPatterns               #-}
 {- |
    Module      : Text.Pandoc.Parsing
@@ -41,6 +40,18 @@ module Text.Pandoc.Parsing.Capabilities
   , guardDisabled
   )
 where
+
+import Control.Monad (fail, (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool, not)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)), mapM_)
+import Data.Eq (Eq((/=), (==)))
+import Text.Show (Show)
+import qualified Prelude (MonadFail(fail))
 
 import Control.Monad (guard, when)
 import Data.Text (Text)

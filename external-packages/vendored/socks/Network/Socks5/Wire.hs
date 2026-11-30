@@ -1,5 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 -- |
 -- Module      : Network.Socks5.Wire
 -- License     : BSD-style
@@ -13,7 +11,9 @@ module Network.Socks5.Wire
     , SocksResponse(..)
     ) where
 
-import Basement.Compat.Base
+import Prelude (fromInteger)
+
+import Basement.Compat.Base hiding (fromInteger, fromRational, negate)
 import Control.Monad
 import qualified Data.ByteString as B
 import Data.Serialize

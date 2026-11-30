@@ -7,9 +7,6 @@
 --
 -- CMS content information.
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 module Crypto.Store.CMS.Info
     ( ContentInfo(..)
     , getContentType
@@ -21,6 +18,8 @@ module Crypto.Store.CMS.Info
     , fromDetached
     , toDetachedCI
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 #if !(MIN_VERSION_base(4,13,0))
 import Control.Monad.Fail (MonadFail)

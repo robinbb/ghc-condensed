@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Proxy (Proxy(..))
 import Test.Tasty (askOption)
 import Test.Tasty.Bench (bgroup, benchIngredients)

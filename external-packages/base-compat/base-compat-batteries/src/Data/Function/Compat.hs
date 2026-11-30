@@ -1,6 +1,7 @@
-{-# LANGUAGE CPP, NoImplicitPrelude, PackageImports #-}
+{-# LANGUAGE CPP, PackageImports #-}
 module Data.Function.Compat (
   module Base
 ) where
+
 
 import "base-compat" Data.Function.Compat as Base

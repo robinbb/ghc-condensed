@@ -13,6 +13,20 @@ module Hledger.Flow.Import.ImportHelpersTurtle
   )
 where
 
+import Control.Monad ((>>), (>>=))
+import Data.String (fromString)
+
+import Data.List (all, filter, length, map, takeWhile, (++))
+import Data.Tuple (fst)
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return), mapM, mapM_)
+import Data.Eq (Eq((/=), (==)))
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+import Prelude (ioError, userError)
+
 import Control.Concurrent.STM (TChan)
 import Control.Monad (unless)
 import qualified Data.List as List (isPrefixOf, nub, sort)

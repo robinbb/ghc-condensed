@@ -4,6 +4,8 @@
 
 module Tests.Instances (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- Monoid is re-exported from Prelude as of 4.8.0.0
 #if !MIN_VERSION_base(4,8,0)
 import Data.Monoid (mempty, mappend)

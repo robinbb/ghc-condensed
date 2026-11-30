@@ -10,8 +10,6 @@
 --------------------------------------------------------------------
 
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE Safe #-}
 
 module Test.SmallCheck.Drivers (
@@ -20,6 +18,9 @@ module Test.SmallCheck.Drivers (
   ppFailure,
   PropertyFailure(..), PropertySuccess(..), Argument, Reason, TestQuality(..)
   ) where
+
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 
 import Control.Monad (when, return)
 import Data.Function (($), (.), const)

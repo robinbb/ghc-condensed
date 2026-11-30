@@ -1,4 +1,4 @@
-{-# LANGUAGE PolyKinds, UndecidableInstances #-}
+{-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE UndecidableSuperClasses #-}
 {-# OPTIONS_GHC -fno-warn-orphans -fno-warn-deprecations #-}
 -- | Constraints for indexed datatypes.
@@ -11,6 +11,9 @@ module Data.SOP.Constraint
   ( module Data.SOP.Constraint
   , Constraint
   ) where
+
+import Data.Function (const)
+import Prelude (type (~))
 
 import Data.Coerce
 import Data.Kind (Type, Constraint)

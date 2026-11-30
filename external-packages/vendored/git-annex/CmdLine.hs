@@ -14,6 +14,18 @@ module CmdLine (
 	prepRunCommand,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Tuple (uncurry)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import System.IO (FilePath)
+
 import qualified Options.Applicative as O
 import qualified Options.Applicative.Help as H
 import qualified Data.List.NonEmpty as NE

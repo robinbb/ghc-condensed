@@ -48,6 +48,10 @@ module UnliftIO.Process (
 #endif
   ) where
 
+import Data.Maybe (Maybe)
+import Data.Function ((.))
+import Data.String (String)
+
 import Control.Monad.IO.Unlift
 import System.Exit
 import System.IO

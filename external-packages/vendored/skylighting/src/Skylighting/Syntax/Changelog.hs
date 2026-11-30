@@ -4,6 +4,8 @@
 -- Instead, modify xml/changelog.xml and 'make bootstrap'.
 module Skylighting.Syntax.Changelog (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

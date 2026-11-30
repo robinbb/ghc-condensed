@@ -2,6 +2,8 @@
 
 module Test71 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Generics
 import Optics.Core
 import Data.Generics.Product

@@ -12,6 +12,8 @@ Test marshaling/unmarshaling from and to the Lua stack.
 -}
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Tasty (TestTree, defaultMain, testGroup)
 
 import qualified HsLua.ObjectOrientationTests

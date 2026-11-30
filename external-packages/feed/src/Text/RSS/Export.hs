@@ -31,6 +31,9 @@ module Text.RSS.Export
   , mb
   ) where
 
+
+import Data.String (fromString)
+
 import Prelude.Compat
 
 import qualified Data.Text.Util as U

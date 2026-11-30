@@ -33,6 +33,16 @@ module Data.ByteString.Search.DFA ( -- * Overview
                                   , splitKeepFront
                                   ) where
 
+import Prelude (fromInteger)
+
+import Data.List (repeat)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (const, flip, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Enum (Enum(enumFromTo))
+import Data.Int (Int)
+import Prelude (Num((+), (-)), fromIntegral)
+
 import Data.ByteString.Search.Internal.Utils (automaton)
 import Data.ByteString.Search.Substitution
 

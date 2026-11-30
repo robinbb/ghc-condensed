@@ -1,9 +1,5 @@
 {-# LANGUAGE ConstraintKinds #-}
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE EmptyCase #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE Safe #-}
 
@@ -18,6 +14,15 @@
 -- export it from an external module.
 
 module Generic.Data.Internal.Show where
+
+import Prelude (fromInteger)
+
+import Data.List (foldl', (++))
+import Data.Tuple (curry, uncurry)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (flip, (.))
+import Data.Int (Int)
+import Data.String (String)
 
 import Data.Foldable (foldl')
 import Data.Functor.Classes (Show1(..))

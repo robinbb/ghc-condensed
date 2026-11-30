@@ -1,4 +1,4 @@
-{-# LANGUAGE DeriveDataTypeable, CPP, BangPatterns, RankNTypes,
+{-# LANGUAGE CPP, BangPatterns,
              ForeignFunctionInterface, MagicHash, UnboxedTuples,
              UnliftedFFITypes #-}
 {-# OPTIONS_GHC -fno-warn-name-shadowing #-}
@@ -35,6 +35,10 @@ module Data.ByteString.Short.Internal (
     -- * Low level operations
     createFromPtr, copyToPtr
   ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 
 import Data.ByteString.Internal (ByteString(..), inlinePerformIO)
 

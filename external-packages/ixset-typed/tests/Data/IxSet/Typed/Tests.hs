@@ -1,4 +1,4 @@
-{-# LANGUAGE DeriveAnyClass, DeriveDataTypeable, DeriveGeneric, DerivingStrategies, FlexibleContexts, TemplateHaskell, UndecidableInstances, TemplateHaskell, DataKinds, FlexibleInstances, MultiParamTypeClasses, TypeOperators, KindSignatures #-}
+{-# LANGUAGE DeriveAnyClass, DeriveGeneric, DerivingStrategies, TemplateHaskell, UndecidableInstances, TemplateHaskell, TypeOperators #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 
 module Data.IxSet.Typed.Tests

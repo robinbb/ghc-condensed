@@ -10,6 +10,10 @@ module Data.Vector.Optics
   , ordinals
   ) where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Vector (Vector)
 import Optics.Core
 import qualified Data.Vector.Generic.Optics as G

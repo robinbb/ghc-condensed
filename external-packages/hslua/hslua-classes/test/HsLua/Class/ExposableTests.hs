@@ -10,6 +10,10 @@ Tests that Haskell functions can be exposed to and called from Lua.
 -}
 module HsLua.Class.ExposableTests (tests) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import HsLua.Core (Lua)
 import HsLua.Class.Exposable as Lua
 import HsLua.Class.Peekable as Lua

@@ -3,6 +3,8 @@
 -- Tests for quantile
 module Tests.Quantile (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Exception
 import qualified Data.Vector.Unboxed as U
 import Test.Tasty

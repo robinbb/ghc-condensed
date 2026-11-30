@@ -18,6 +18,9 @@ module Text.Feed.Translate
   , withRSS1Item -- :: (RSS1.Item -> RSS1.Item) -> Item -> Item
   ) where
 
+
+import Data.String (fromString)
+
 import Prelude.Compat
 
 import Control.Arrow ((&&&))

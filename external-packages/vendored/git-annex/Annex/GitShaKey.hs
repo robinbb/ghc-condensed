@@ -9,6 +9,14 @@
 
 module Annex.GitShaKey where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool, otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+
 import Types
 import Types.Key
 import qualified Git

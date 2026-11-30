@@ -2,6 +2,15 @@
 
 module StreamCipher.XSalsaSpec (spec) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (zipWith)
+import Data.Tuple (fst)
+import Data.Function (($))
+import Data.Int (Int)
+import Text.Show (Show(show))
+
 import qualified Crypto.Cipher.XSalsa as XSalsa
 import qualified Data.ByteString as B
 

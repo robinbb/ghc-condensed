@@ -1,4 +1,5 @@
-{-# LANGUAGE TemplateHaskell, GeneralizedNewtypeDeriving, Rank2Types, NoMonomorphismRestriction #-}
+{-# LANGUAGE TemplateHaskell, GeneralizedNewtypeDeriving #-}
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.QuickCheck
 import Test.QuickCheck.Gen.Unsafe
 import Data.List (inits, sort, nub)

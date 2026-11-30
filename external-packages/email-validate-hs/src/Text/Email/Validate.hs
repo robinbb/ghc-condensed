@@ -13,6 +13,14 @@ module Text.Email.Validate
     )
 where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either, either)
+import Data.Bool (Bool(False, True))
+import Data.Function (const, (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Data.String (String)
+
 import Data.Attoparsec.ByteString (endOfInput, parseOnly)
 import Data.ByteString (ByteString)
 

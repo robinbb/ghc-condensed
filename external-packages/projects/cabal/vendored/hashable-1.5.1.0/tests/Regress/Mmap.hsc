@@ -2,6 +2,8 @@
 
 module Regress.Mmap (regressions) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 #include <sys/mman.h>
 
 import Control.Exception (bracket, evaluate)

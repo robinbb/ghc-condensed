@@ -1,5 +1,11 @@
 --------------------------------------------------------------------------------
 {-# LANGUAGE OverloadedStrings #-}
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+import Data.Function (($))
+import System.IO (IO)
 import           Control.Monad    (filterM, forM_)
 import           Data.List        (sortBy)
 import           Data.Ord         (comparing)

@@ -1,6 +1,5 @@
 {-# LANGUAGE BangPatterns        #-}
 {-# LANGUAGE MultiWayIf          #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 -- {-# OPTIONS_GHC -ddump-simpl -dsuppress-all -ddump-to-file #-}
 -- |
 --
@@ -51,6 +50,22 @@ module Data.Time.FromText (
     parseQuarter,
     parseQuarterOfYear,
 ) where
+
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False), otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (id, ($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(min, (<), (<=), (>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integer, Integral(toInteger), Num(negate, (*), (+), (-)),
+                fromIntegral, seq, (^))
 
 import           Data.Bits                         ((.&.))
 import           Data.Char                         (ord, chr)

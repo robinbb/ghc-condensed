@@ -1,10 +1,10 @@
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE FlexibleContexts  #-}
 {-# LANGUAGE ViewPatterns      #-}
 module Tests.Transform
     (
       tests
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Bits ((.&.), shiftL)
 import Data.Complex (Complex((:+)))

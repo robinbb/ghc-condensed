@@ -8,6 +8,17 @@ module Hledger.Cli.Commands.Prices (
 )
 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True), otherwise)
+import Data.Function (($), (.))
+import Control.Monad (mapM_)
+import Text.Show (Show(show))
+
 import Data.List
 import Data.Text qualified as T
 import Data.Text.IO qualified as T

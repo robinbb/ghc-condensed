@@ -1,6 +1,5 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE UnboxedTuples #-}
 module Data.ByteString.Base16.Internal.Utils
 ( aix
@@ -10,6 +9,8 @@ module Data.ByteString.Base16.Internal.Utils
 , runDecodeST'
 ) where
 
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.ByteString (ByteString)
 import qualified Data.ByteString as B

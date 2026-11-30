@@ -12,6 +12,10 @@ Test call functions that produce traces on error.
 -}
 module HsLua.Core.TraceTests (tests) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.ByteString (isInfixOf)
 import HsLua.Core as Lua
 import Test.Tasty.HsLua ( (=:), shouldBeResultOf, shouldHoldForResultOf

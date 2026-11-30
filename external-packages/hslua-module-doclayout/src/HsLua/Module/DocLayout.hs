@@ -1,7 +1,4 @@
-{-# LANGUAGE FlexibleInstances    #-}
-{-# LANGUAGE LambdaCase           #-}
 {-# LANGUAGE OverloadedStrings    #-}
-{-# LANGUAGE ScopedTypeVariables  #-}
 {-# LANGUAGE TypeApplications     #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 {-|
@@ -76,6 +73,8 @@ module HsLua.Module.DocLayout (
   , pushDoc
   )
 where
+
+import Data.String (fromString)
 
 import Prelude hiding (concat)
 import Data.List (intersperse)

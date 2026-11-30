@@ -11,6 +11,10 @@ module Data.ByteString.Base16.Internal.W16.ShortLoop
 ) where
 
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad.ST
 
 import Data.Bits

@@ -1,10 +1,16 @@
-{-# LANGUAGE PolyKinds #-}
 module Barbies.Internal.Trivial
   ( Void
   , Unit (..)
   )
 
 where
+
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Read (Read)
+import Text.Show (Show(showsPrec))
 
 import Barbies.Internal.ApplicativeB(ApplicativeB(..))
 import Barbies.Internal.ConstraintsB(ConstraintsB(..))

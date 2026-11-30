@@ -2,6 +2,8 @@
 
 module Paths_js_flot where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Version
 import System.Directory
 import System.FilePath

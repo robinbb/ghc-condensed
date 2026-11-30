@@ -5,4 +5,5 @@
 module Data.Type.Coercion.Compat.Repl (
   module Data.Type.Coercion.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" Data.Type.Coercion.Compat

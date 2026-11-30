@@ -1,5 +1,7 @@
 module Data.Strictness.HT where
 
+import Prelude (($!))
+
 {-# INLINE arguments1 #-}
 arguments1 :: (a -> x) -> a -> x
 arguments1 f a = f $! a

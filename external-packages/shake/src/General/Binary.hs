@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleInstances, ScopedTypeVariables, Rank2Types #-}
 
 module General.Binary(
     BinaryOp(..), binaryOpMap,
@@ -56,9 +55,10 @@ binarySplit3 bs | BS.length bs < sizeOf (undefined :: a) + sizeOf (undefined :: 
                 | (a,bs) <- unsafeBinarySplit bs, (b,bs) <- unsafeBinarySplit bs, (c,bs) <- unsafeBinarySplit bs = (a,b,c,bs)
 
 
-unsafeBinarySplit :: Storable a => BS.ByteString -> (a, BS.ByteString)
+unsafeBinarySplit :: forall a. Storable a => BS.ByteString -> (a, BS.ByteString)
 unsafeBinarySplit bs = (v, BS.unsafeDrop (sizeOf v) bs)
-    where v = unsafePerformIO $ BS.unsafeUseAsCString bs $ \ptr -> peek (castPtr ptr)
+    where v :: a
+          v = unsafePerformIO $ BS.unsafeUseAsCString bs $ \ptr -> peek (castPtr ptr)
 
 
 -- forM for zipWith
@@ -144,7 +144,7 @@ instance BinaryEx [String] where
 
 instance BinaryEx (String, [String]) where
     putEx (a,bs) = putEx $ a:bs
-    getEx x = let a:bs = getEx x in (a,bs)
+    getEx x = let a:bs = getEx x :: [String] in (a,bs)
 
 instance BinaryEx Bool where
     putEx False = Builder 1 $ \ptr i -> pokeByteOff ptr i (0 :: Word8)

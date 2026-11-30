@@ -85,6 +85,7 @@ We import the Prelude hiding some functions, to avoid clashes: `head`, `id` and
 functions in our program, we will just hide them instead of qualifying either
 the Prelude or our modules.
 
+> import Data.String (fromString)
 > import Prelude hiding (head, id, div)
 
 There are different HTML standards. For example,

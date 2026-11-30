@@ -2,8 +2,6 @@
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE DefaultSignatures #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE FunctionalDependencies #-}
@@ -28,8 +26,6 @@ module Control.Lens.Each
   -- * Each
     Each(..)
   ) where
-
-import Prelude ()
 
 import Control.Lens.Traversal
 import Control.Lens.Internal.ByteString

@@ -7,11 +7,8 @@
 --
 -- Elliptic Curve Cryptography
 --
-{-# LANGUAGE DeriveDataTypeable #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE TypeFamilies #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 module Crypto.ECC
     ( Curve_P256R1(..)
     , Curve_P384R1(..)
@@ -26,6 +23,19 @@ module Crypto.ECC
     , KeyPair(..)
     , SharedSecret(..)
     ) where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Text.Show (Show)
+import Prelude (Integer, Integral(div, mod), Num((*), (+)), error)
 
 import qualified Crypto.PubKey.ECC.P256 as P256
 import qualified Crypto.ECC.Edwards25519 as Edwards25519

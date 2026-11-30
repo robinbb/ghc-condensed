@@ -115,8 +115,5 @@ library
 
   other-extensions:
     CPP
-    RankNTypes
-    MultiParamTypeClasses
     FunctionalDependencies
-    FlexibleInstances
     UndecidableInstances

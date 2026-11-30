@@ -20,6 +20,15 @@ module Prettyprinter.Render.Tutorials.StackMachineTutorial
     {-# DEPRECATED "Writing your own stack machine is probably more efficient and customizable; also consider using »renderSimplyDecorated(A)« instead" #-}
     where
 
+import Control.Monad ((>>), (>>=))
+import Data.String (fromString)
+
+import Data.List (length, null)
+import Data.Tuple (fst, snd)
+import Control.Applicative (Applicative(pure))
+import Text.Show (Show(show))
+import Prelude (error)
+
 import qualified Data.Text.Lazy         as TL
 import qualified Data.Text.Lazy.Builder as TLB
 

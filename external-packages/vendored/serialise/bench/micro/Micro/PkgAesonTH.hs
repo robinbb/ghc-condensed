@@ -2,6 +2,8 @@
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 module Micro.PkgAesonTH where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Micro.Types
 import Data.Aeson as Aeson
 import Data.Aeson.TH as Aeson

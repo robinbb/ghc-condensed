@@ -2,6 +2,14 @@ module Test.Framework.Runners.Console.ProgressBar (
         Progress(..), progressBar
     ) where
 
+import Prelude (fromInteger)
+
+import Data.List (repeat, replicate, reverse, take)
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Prelude (Double, Fractional((/)), Num((*), (-)), RealFrac(round),
+                fromIntegral)
+
 import Text.PrettyPrint.ANSI.Leijen ( (<>), char, text, Doc )
 
 

@@ -39,6 +39,25 @@ module System.FileArchive.GZip (
                                  )
     where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.List (drop, head, length, map, reverse, splitAt, tail,
+                  takeWhile, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(True), (&&))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Num((*), (+)), fromIntegral, seq)
+
 import Control.Monad.Except     (MonadError(..))
 import Data.Bits                ((.&.))
 import Data.Bits.Utils          (fromBytes)

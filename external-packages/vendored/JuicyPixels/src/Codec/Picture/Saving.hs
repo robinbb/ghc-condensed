@@ -11,6 +11,17 @@ module Codec.Picture.Saving( imageToJpg
                            , imageToTga
                            ) where
 
+import Prelude (fromInteger, fromRational)
+
+import Data.Either (Either(Right))
+import Data.Function (($), (.))
+import Data.Ord (Ord(max, min))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
+import Prelude (Float, Fractional((/)), Num((*)), RealFrac(truncate),
+                fromIntegral, type (~))
+
 #if !MIN_VERSION_base(4,8,0)
 import Data.Monoid( mempty )
 #endif

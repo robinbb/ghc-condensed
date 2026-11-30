@@ -1,3 +1,5 @@
+import Data.String (fromString)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified Aws
 import qualified Aws.SimpleDb      as Sdb
 import qualified Data.Text         as T

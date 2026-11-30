@@ -51,6 +51,24 @@ module Network.HTTP.Client.MultipartFormData
     ,renderPart
     ) where
 
+import Data.String (fromString)
+
+import Data.Maybe (Maybe(Just))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Foldable (Foldable(foldMap))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Text.Show (Show(showsPrec), showParen, showString)
+import Prelude (Num(fromInteger), fromIntegral)
+import qualified Prelude (concat, filter)
+
 import Network.HTTP.Client hiding (streamFile)
 import Network.Mime
 import Network.HTTP.Types (hContentType, methodPost, Header())

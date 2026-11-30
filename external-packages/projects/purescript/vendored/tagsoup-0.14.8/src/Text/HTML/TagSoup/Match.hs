@@ -9,6 +9,14 @@
 -- use the tag identification functions in "Text.HTML.TagSoup#tag-identification".
 module Text.HTML.TagSoup.Match where
 
+import Prelude (fromInteger)
+
+import Data.List (any, drop, filter, head, init, takeWhile)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, (&&))
+import Data.Function (const, (.))
+import Data.Eq (Eq((==)))
+
 import Text.HTML.TagSoup.Type (Tag(..), Attribute)
 import Data.List (tails)
 

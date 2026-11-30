@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TypeApplications #-}
 {-|
@@ -12,6 +11,8 @@ Portability : Requires GHC 8 or later.
 Tests for HsLua.
 -}
 module HsLuaTests (tests) where
+
+import Data.String (fromString)
 
 import Prelude hiding (concat)
 

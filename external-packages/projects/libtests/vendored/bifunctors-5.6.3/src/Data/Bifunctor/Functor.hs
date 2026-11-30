@@ -1,5 +1,3 @@
-{-# LANGUAGE PolyKinds #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE Safe #-}
 {-# LANGUAGE TypeOperators #-}
 
@@ -11,6 +9,8 @@ module Data.Bifunctor.Functor
   , BifunctorComonad(..)
   , biliftW
   ) where
+
+import Data.Function (id, (.))
 
 -- | Using parametricity as an approximation of a natural transformation in two arguments.
 type (:->) p q = forall a b. p a b -> q a b

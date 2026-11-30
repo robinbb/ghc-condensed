@@ -2,13 +2,9 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE DefaultSignatures #-}
 {-# LANGUAGE EmptyCase #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE TypeSynonymInstances #-}
 
 module Generics.Deriving.Show (
   -- * Generic show class
@@ -21,6 +17,20 @@ module Generics.Deriving.Show (
   , GShow'(..)
 
   ) where
+
+import Prelude (fromInteger)
+
+import Data.List (foldr, map)
+import Data.Maybe (Maybe)
+import Data.Either (Either)
+import Data.Bool (not, otherwise, (&&))
+import Data.Function (id, (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.String (String)
+import Text.Show (Show(show, showList, showsPrec), ShowS, showChar,
+                  showParen, showString)
+import Prelude (IOError, Integer, Num((+)), error)
 
 import           Control.Applicative (Const, ZipList)
 

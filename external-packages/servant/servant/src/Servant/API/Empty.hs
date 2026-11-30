@@ -1,6 +1,10 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# OPTIONS_HADDOCK not-home    #-}
 module Servant.API.Empty(EmptyAPI(..)) where
+
+import Data.Eq (Eq)
+import Data.Bounded (Bounded)
+import Data.Enum (Enum)
+import Text.Show (Show)
 
 import           Data.Typeable (Typeable)
 

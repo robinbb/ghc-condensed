@@ -1,6 +1,5 @@
 {-# OPTIONS_HADDOCK not-home #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE LambdaCase #-}
 module Hedgehog.Internal.Queue (
     TaskIndex(..)
   , TasksRemaining(..)
@@ -13,6 +12,8 @@ module Hedgehog.Internal.Queue (
 
   , updateNumCapabilities
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Control.Concurrent (rtsSupportsBoundThreads)
 import           Control.Concurrent.Async (forConcurrently)

@@ -1,9 +1,5 @@
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE TypeSynonymInstances #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE UndecidableInstances #-}
 ----------------------------------------------------------------------
 -- |
@@ -33,6 +29,11 @@ module Control.Monad.Representable.State
    , liftCallCC'
    , MonadState(..)
    ) where
+
+import Data.Tuple (fst, snd)
+import Data.Function (($), (.))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Prelude (type (~))
 
 import Control.Monad
 import Data.Functor.Bind

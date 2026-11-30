@@ -7,6 +7,18 @@
 
 module Data.Generics.Str where
 
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), (&&))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Foldable (Foldable(foldMap))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((==)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Show (Show)
+import Prelude (error)
+
 import Data.Generics.Uniplate.Internal.Utils
 
 -- * The Data Type

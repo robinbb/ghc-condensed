@@ -31,8 +31,6 @@
 
 {-# LANGUAGE CPP                       #-}
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE FlexibleContexts          #-}
-{-# LANGUAGE RankNTypes                #-}
 {-# LANGUAGE TupleSections             #-}
 
 module Control.Scanl (

@@ -9,7 +9,6 @@
 -- See pages 323 - 324 in "Computational Number Theory and Modern Cryptography" by Song Y. Yan.
 -- Also inspired by https://github.com/vanilala/vncrypt/blob/master/vncrypt/vnrw_gmp.c.
 -- 
-{-# LANGUAGE DeriveDataTypeable #-}
 module Crypto.PubKey.Rabin.RW
     ( PublicKey(..)
     , PrivateKey(..)
@@ -20,6 +19,21 @@ module Crypto.PubKey.Rabin.RW
     , sign
     , verify
     ) where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger, negate)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Integer, Integral(div, mod), Num((*), (+), (-)))
 
 import           Data.ByteString
 import           Data.Data

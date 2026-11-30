@@ -1,6 +1,8 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 
 module FreeNames (tests) where
+
+import Data.Function (const, ($), (.))
+import Data.String (String)
 
 {-
 

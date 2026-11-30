@@ -15,6 +15,16 @@ module Data.Acid.Memory
     ( openMemoryState
     ) where
 
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import System.IO (IO)
+
 import Data.Acid.Core
 import Data.Acid.Common
 import Data.Acid.Abstract

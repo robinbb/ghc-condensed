@@ -14,6 +14,15 @@ Runs a roundtrip conversion of an AST trough the XML format:
 -}
 module Tests.XML (tests) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool)
+import Data.Eq (Eq((==)))
+import Data.Monoid (Monoid(mempty))
+
 import Control.Monad ((>=>))
 import Test.Tasty (TestTree)
 import Test.Tasty.QuickCheck

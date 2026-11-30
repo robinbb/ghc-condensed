@@ -13,6 +13,8 @@ module Control.Seq.Lens
   ( seqOf
   ) where
 
+import Data.Function ((.))
+
 import Control.Lens
 import Control.Seq
 import Data.Monoid

@@ -1,5 +1,7 @@
 module Properties.List (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.HashMap.Internal.List
 import Data.List                  (nub, sort, sortBy)
 import Data.Ord                   (comparing)

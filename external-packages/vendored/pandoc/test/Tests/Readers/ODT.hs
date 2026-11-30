@@ -13,6 +13,24 @@ Tests for the ODT reader.
 -}
 module Tests.Readers.ODT (tests) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (otherwise)
+import Data.Function (id, ($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show)
+import System.IO (FilePath, IO)
+import Prelude (error)
+
 import Control.Monad (liftM)
 import qualified Data.ByteString as BS
 import qualified Data.ByteString.Lazy as B

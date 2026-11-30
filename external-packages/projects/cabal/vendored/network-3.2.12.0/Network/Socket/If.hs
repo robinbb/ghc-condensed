@@ -7,6 +7,14 @@ module Network.Socket.If (
   , ifIndexToName
   ) where
 
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import System.IO (IO)
+import Prelude (fromIntegral)
+
 import Foreign.Marshal.Alloc (allocaBytes)
 
 import Network.Socket.Imports

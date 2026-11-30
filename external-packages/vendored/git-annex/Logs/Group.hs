@@ -16,6 +16,15 @@ module Logs.Group (
 	inUnwantedGroup
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool)
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((/=)))
+import Prelude (error)
+
 import qualified Data.Map as M
 import qualified Data.Set as S
 import qualified Data.Attoparsec.ByteString as A

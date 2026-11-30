@@ -1,12 +1,7 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE LambdaCase #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE PatternGuards #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TupleSections #-}
@@ -58,6 +53,28 @@ module Database.Persist.Sqlite
     , withRawSqlitePoolInfo
     , withRawSqlitePoolInfo_
     ) where
+
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (any, concatMap, elem, filter, map, null, repeat,
+                  replicate, take, (++))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor (Functor(fmap, (<$)), (<$>))
+import Control.Monad (Monad(return, (>>)), mapM_)
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Num((*)), error, undefined)
 
 import Control.Concurrent (threadDelay)
 import qualified Control.Exception as E
@@ -186,9 +203,9 @@ openWith f connInfo logFunc = do
 -- === __Example usage__
 --
 -- > {-# LANGUAGE GADTs #-}
--- > {-# LANGUAGE ScopedTypeVariables #-}
+-- > 
 -- > {-# LANGUAGE OverloadedStrings #-}
--- > {-# LANGUAGE MultiParamTypeClasses #-}
+-- > 
 -- > {-# LANGUAGE TypeFamilies #-}
 -- > {-# LANGUAGE TemplateHaskell #-}
 -- > {-# LANGUAGE QuasiQuotes #-}

@@ -41,11 +41,7 @@ library
 
   other-extensions:
     CPP
-    MultiParamTypeClasses
     GADTs
-    Rank2Types,
-    FlexibleInstances
-    FlexibleContexts
     UndecidableInstances
     TypeFamilies
 

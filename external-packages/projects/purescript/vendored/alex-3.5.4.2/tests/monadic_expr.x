@@ -1,5 +1,10 @@
 {
 module Main (main) where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>))
+import GHC.IsList (fromList, fromListN, toList)
+import Prelude (fromInteger, fromRational, negate)
+import Control.Monad (Monad((>>=)))
 import {- "containers" -} Data.Set (Set)
 import {- "containers" -} qualified Data.Set as Set
 import {- "text" -} Data.Text (Text)

@@ -3,6 +3,17 @@
 
 module RemoteCommon where
 
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 import           Control.Monad.Reader
 import           Control.Monad.State
 import           Data.Acid

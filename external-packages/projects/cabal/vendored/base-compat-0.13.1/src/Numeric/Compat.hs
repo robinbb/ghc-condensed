@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 module Numeric.Compat (
   module Base
 , showBin
@@ -19,6 +19,7 @@ import Data.Char (intToDigit)
 import Prelude
 import Text.ParserCombinators.ReadP (readP_to_S)
 import qualified Text.Read.Lex.Compat as L
+#else
 #endif
 
 #if !(MIN_VERSION_base(4,7,0))

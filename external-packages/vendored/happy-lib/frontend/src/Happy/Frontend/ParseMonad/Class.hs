@@ -1,5 +1,10 @@
 module Happy.Frontend.ParseMonad.Class where
 
+import Data.Either (Either)
+import Control.Monad (Monad)
+import Data.Int (Int)
+import Data.String (String)
+
 type Pfunc a = String -> Int -> ParseResult a
 
 class HasLexer token where

@@ -1,12 +1,6 @@
 {-# LANGUAGE ConstraintKinds #-}
-{-# LANGUAGE DataKinds #-}
 
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE PolyKinds #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UndecidableInstances #-}
@@ -58,6 +52,13 @@ module Servant.API.UVerb.Union
 , matchUnion
 )
 where
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
+import Data.Int (Int)
+import Prelude (type (~))
 
 import Data.Kind (Type)
 import Data.Proxy (Proxy)

@@ -2,10 +2,25 @@
 {-# LANGUAGE Safe #-}
 #ifndef NO_GENERICS
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE FlexibleInstances, FlexibleContexts #-}
 {-# LANGUAGE DefaultSignatures #-}
 #endif
 module Text.Show.PrettyVal ( PrettyVal(prettyVal) ) where
+
+import Prelude (fromInteger)
+
+import Data.List (all, map, null, repeat, span, zip, (++))
+import Data.Maybe (Maybe)
+import Data.Either (Either)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Char (Char)
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>=)), Ordering)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Double, Float, Integer, Integral, Num(negate))
 
 import Text.Show.Value
 import Data.Text(Text)

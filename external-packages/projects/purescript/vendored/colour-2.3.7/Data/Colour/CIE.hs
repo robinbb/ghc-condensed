@@ -37,6 +37,16 @@ module Data.Colour.CIE
  )
 where
 
+import Prelude (fromInteger)
+
+import Data.List (map, sum)
+import Data.Tuple (fst)
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Ord (Ord((<), (>)))
+import Prelude (Floating((**)), Fractional(fromRational, (/)),
+                Num((*), (+), (-)), (^))
+
 import Data.List (foldl1')
 import Data.Colour
 import Data.Colour.RGB

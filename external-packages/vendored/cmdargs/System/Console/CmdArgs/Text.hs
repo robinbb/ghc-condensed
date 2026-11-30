@@ -40,6 +40,17 @@
 -- >     who get their recipes off the internet.
 module System.Console.CmdArgs.Text(TextFormat(..), defaultWrap, Text(..), showText) where
 
+import Prelude (fromInteger)
+
+import Data.Tuple (fst, snd)
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, (<)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show(show, showList), showString)
+import Prelude (Num((+), (-)))
+
 import Data.Char
 import Data.Function
 import Data.List

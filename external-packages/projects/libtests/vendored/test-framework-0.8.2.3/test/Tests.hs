@@ -1,5 +1,7 @@
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Test.Framework.Tests.Runners.ThreadPool as TP
 import qualified Test.Framework.Tests.Runners.XMLTests as XT
 

@@ -1,6 +1,8 @@
 {-# OPTIONS -fno-warn-orphans #-}
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.DeepSeq   (NFData (..))
 import Control.Exception (evaluate)
 import Criterion.Main    (bench, bgroup, defaultMain, nf)

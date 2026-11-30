@@ -1,5 +1,13 @@
 module Data.Map.Static where
 
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (snd)
+import Data.Function (($))
+import Data.Ord (Ord(compare, (>)))
+import Prelude (Num((*), (+)))
+
 import Data.Static
 import Data.Array.Static
 

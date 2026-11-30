@@ -10,7 +10,6 @@
 -- can create or regenerate all other screens.
 -- Drawing and event-handling code is elsewhere, in per-screen modules.
 
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE NamedFieldPuns #-}
 
@@ -38,6 +37,21 @@ module Hledger.UI.UIScreens
 ,tsUpdate
 )
 where
+
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (either)
+import Data.Bool (Bool(True), not, (||))
+import Data.Function (const, id, ($), (.))
+import Data.Functor ((<$>))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, (<)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
+import Prelude (Num(abs, (-)))
 
 import Brick.Widgets.List (listMoveTo, listSelectedElement, list, listSelectedL, GenericList)
 import Data.List

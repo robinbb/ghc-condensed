@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP                  #-}
-{-# LANGUAGE FlexibleInstances    #-}
 {-# LANGUAGE OverloadedStrings    #-}
-{-# LANGUAGE TypeSynonymInstances #-}
 -- | BlazeMarkup is a markup combinator library. It provides a way to embed
 -- markup languages like HTML and SVG in Haskell in an efficient and convenient
 -- way, with a light-weight syntax.
@@ -87,6 +85,17 @@ module Text.Blaze
       -- * Modifying Markup trees
     , contents
     ) where
+
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Function (id, (.))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import Data.Word (Word)
+import Data.String (String)
+import Data.Monoid (Monoid(mconcat))
+import Text.Show (Show(show))
+import Prelude (Double, Float, Integer)
 
 import           Data.Int               (Int32, Int64)
 import           Data.Monoid            (mconcat)

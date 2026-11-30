@@ -1,5 +1,7 @@
 module Language.PureScript.CoreFn.Desugar (moduleToCoreFn) where
 
+import Data.String (fromString)
+
 import Prelude
 import Protolude (ordNub, orEmpty)
 

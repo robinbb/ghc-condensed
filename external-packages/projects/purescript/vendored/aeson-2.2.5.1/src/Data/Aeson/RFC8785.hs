@@ -4,6 +4,17 @@ module Data.Aeson.RFC8785 (
     encodeCanonical,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.List (foldr, replicate, splitAt)
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, (<), (<=), (>=)), Ordering(EQ, GT, LT))
+import Data.Int (Int)
+import Prelude (Integer, Integral(toInteger), Num(abs, negate, (+), (-)),
+                fromIntegral)
+
 import Data.List (sortBy)
 import Data.Ord (comparing)
 import GHC.Integer (quotRemInteger)

@@ -1,5 +1,7 @@
 module Test.Types(CheckInstances) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Data
 import Data.Time.Compat
 import Data.Time.Clock.System.Compat

@@ -1,9 +1,7 @@
 {-# LANGUAGE CPP                 #-}
-{-# LANGUAGE DeriveDataTypeable  #-}
 {-# LANGUAGE DeriveGeneric       #-}
 {-# LANGUAGE OverloadedStrings   #-}
 {-# LANGUAGE PatternSynonyms #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Skylighting.Regex (
                 Regex(..)
@@ -16,6 +14,21 @@ module Skylighting.Regex (
               , testRegex
               , isWordChar
               ) where
+
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Either (Either, either)
+import Data.Bool (Bool(False))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, (>)))
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show(showsPrec), showParen, showString)
 
 import Data.Aeson
 import Data.Binary (Binary(..))

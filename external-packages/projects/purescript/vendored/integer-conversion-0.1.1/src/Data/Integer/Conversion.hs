@@ -1,5 +1,4 @@
 {-# LANGUAGE BangPatterns        #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# OPTIONS_GHC -ddump-simpl -dsuppress-all -ddump-to-file #-}
 -- | The naive left fold to convert digits to integer is quadratic
 -- as multiplying (big) 'Integer's is not a constant time operation.
@@ -20,6 +19,21 @@ module Data.Integer.Conversion (
     stringToInteger,
     stringToIntegerWithLen,
 ) where
+
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.List (length)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
+import Data.Char (Char)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Ord (Ord((<), (<=), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Integer, Integral(div, toInteger), Num((*), (+), (-)), even,
+                fromIntegral, ($!))
 
 import Control.Monad.ST     (ST, runST)
 import Data.ByteString      (ByteString)

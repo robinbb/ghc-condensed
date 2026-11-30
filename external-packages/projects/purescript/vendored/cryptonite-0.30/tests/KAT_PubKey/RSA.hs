@@ -1,6 +1,10 @@
 {-# LANGUAGE OverloadedStrings #-}
 module KAT_PubKey.RSA (rsaTests) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Crypto.PubKey.RSA        as RSA
 import qualified Crypto.PubKey.RSA.PKCS15 as RSA
 import           Crypto.Hash

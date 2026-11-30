@@ -1,6 +1,11 @@
 {-# LANGUAGE OverloadedStrings #-}
 module SshSpec ( sshSpec ) where
 
+import Control.Monad ((>>))
+import Data.String (fromString)
+
+import Data.Function (($))
+
 import TestInit
 import qualified Data.Text as T
 

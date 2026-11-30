@@ -22,6 +22,8 @@ by default.
 
 module System.Posix.Consts where
 
+import Prelude (fromInteger)
+
 import safe System.Posix.Types ( FileMode )
 
 blockSpecialMode :: FileMode

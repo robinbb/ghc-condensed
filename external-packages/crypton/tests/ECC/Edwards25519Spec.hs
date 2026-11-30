@@ -2,6 +2,15 @@
 
 module ECC.Edwards25519Spec (spec) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (map)
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Text.Show (Show)
+
 import Crypto.ECC.Edwards25519
 import Crypto.Error
 import qualified Data.ByteString as B

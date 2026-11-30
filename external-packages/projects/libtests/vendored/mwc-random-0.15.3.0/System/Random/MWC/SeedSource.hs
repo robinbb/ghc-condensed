@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP                      #-}
 {-# LANGUAGE ForeignFunctionInterface #-}
-{-# LANGUAGE ScopedTypeVariables      #-}
 -- |
 -- Low level source of random values for seeds. It should work on both
 -- unices and windows
@@ -9,6 +8,18 @@ module System.Random.MWC.SeedSource (
   , acquireSeedTime
   , randomSourceName
   ) where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO)
+import Prelude (Integral(div), Num((*)), Real(toRational), fromIntegral,
+                undefined)
 
 import Data.Word               (Word32,Word64)
 import Data.Bits               (shiftR)

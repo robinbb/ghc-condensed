@@ -1,7 +1,6 @@
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 module Test.QuickCheck.Instances.These () where
 
-import Prelude ()
 import Test.QuickCheck.Instances.CustomPrelude
 
 import Test.QuickCheck

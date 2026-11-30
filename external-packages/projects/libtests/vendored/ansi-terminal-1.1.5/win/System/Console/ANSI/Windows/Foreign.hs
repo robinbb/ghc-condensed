@@ -1,5 +1,5 @@
-{-# LANGUAGE DeriveDataTypeable #-}
-{-# LANGUAGE RankNTypes         #-}
+
+
 {-# LANGUAGE Trustworthy        #-}
 
 module System.Console.ANSI.Windows.Foreign
@@ -17,6 +17,8 @@ module System.Console.ANSI.Windows.Foreign
   , getConsoleMode
   , setConsoleMode
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Exception ( Exception )
 import Data.Char ( chr )

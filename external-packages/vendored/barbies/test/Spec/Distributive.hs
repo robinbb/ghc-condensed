@@ -4,6 +4,8 @@ module Spec.Distributive ( laws )
 
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Clothes (F, G, H, GH(..), NatTransf(..))
 
 import Data.Functor.Identity (Identity(..))

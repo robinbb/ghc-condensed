@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, DeriveDataTypeable #-}
+{-# LANGUAGE CPP #-}
 
 -- http://tools.ietf.org/html/rfc2109
 module Happstack.Server.Internal.Cookie
@@ -16,6 +16,24 @@ module Happstack.Server.Internal.Cookie
     , cookiesParser
     )
     where
+
+import Prelude (fromInteger)
+
+import Data.List (concat, elem, filter, head, map, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False), otherwise)
+import Data.Char (Char)
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(max))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (RealFrac(round), fromIntegral)
 
 import Control.Monad
 import Control.Monad.Fail (MonadFail)
@@ -153,7 +171,7 @@ parseCookies :: String -> Either String [Cookie]
 parseCookies str = either (Left . show) Right $ parse cookiesParser str str
 
 -- | not a supported api.  A parser for RFC 2109 cookies
-cookiesParser :: GenParser Char st [Cookie]
+cookiesParser :: forall st. GenParser Char st [Cookie]
 cookiesParser = cookies
     where -- Parsers based on RFC 2109
           cookies = do
@@ -177,6 +195,7 @@ cookiesParser = cookies
             void $ string s
             cookieEq
             value
+          cookieSep, cookieEq, ws :: GenParser Char st ()
           cookieSep = ws >> oneOf ",;" >> ws
           cookieEq = ws >> char '=' >> ws
           ws = spaces
@@ -191,6 +210,7 @@ cookiesParser = cookies
             return r
 
           -- Custom parsers, incompatible with RFC 2068, but more forgiving ;)
+          incomp_token, name_parser :: GenParser Char st String
           incomp_token  = many1 $ oneOf ((chars \\ ctl) \\ " \t\";")
           name_parser   = many1 $ oneOf ((chars \\ ctl) \\ "= ;,")
 
@@ -200,6 +220,7 @@ cookiesParser = cookies
           octet         = map chr [0..255]
           text          = octet \\ ctl
           qdtext        = text \\ "\""
+          quotedPair :: GenParser Char st Char
           quotedPair    = char '\\' >> anyChar
 
 -- | Get all cookies from the HTTP request. The cookies are ordered per RFC from

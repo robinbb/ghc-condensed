@@ -44,6 +44,7 @@ module Codec.Serialise.Tutorial
   ) where
 
 -- These are necessary for haddock to properly hyperlink
+
 import Codec.Serialise
 import Codec.Serialise.Decoding
 import Codec.Serialise.Class

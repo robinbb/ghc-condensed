@@ -2,6 +2,9 @@
 
 module SecretSpec where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Crypto.Debug (debugShow)
 import Crypto.HPKE
 import Data.List (isInfixOf)

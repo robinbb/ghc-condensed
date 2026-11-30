@@ -1,5 +1,15 @@
 module Language.Haskell.Lexer.Layout (layoutPre,PosToken) where
 
+import Prelude (fromInteger)
+
+import Data.List (elem)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True))
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+
 import Language.Haskell.Lexer.Tokens
 import Language.Haskell.Lexer.Position
 

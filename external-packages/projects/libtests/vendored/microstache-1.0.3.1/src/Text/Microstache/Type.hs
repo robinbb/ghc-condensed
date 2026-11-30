@@ -11,7 +11,6 @@
 -- because "Text.Microstache" re-exports everything you may need, import that
 -- module instead.
 
-{-# LANGUAGE DeriveDataTypeable         #-}
 {-# LANGUAGE DeriveGeneric              #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE OverloadedStrings          #-}
@@ -28,6 +27,14 @@ module Text.Microstache.Type
   , displayMustacheWarning
   )
 where
+
+import Data.List ((++))
+import Data.Maybe (Maybe)
+import Data.Function ((.))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.String (String)
+import Text.Show (Show(show))
 
 import Control.DeepSeq   (NFData (..))
 import Control.Exception (Exception (..))

@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE LambdaCase #-}
 -- | This module provides routines to load syntax definitions from disk
 -- files.
 module Skylighting.Loader ( loadSyntaxFromFile
@@ -7,6 +6,19 @@ module Skylighting.Loader ( loadSyntaxFromFile
                           , loadValidSyntaxesFromDir
                           )
                           where
+
+import Data.List (filter)
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)), (=<<))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
 
 import Control.Monad (filterM, foldM)
 import Control.Monad.Trans.Except (ExceptT(ExceptT), runExceptT)

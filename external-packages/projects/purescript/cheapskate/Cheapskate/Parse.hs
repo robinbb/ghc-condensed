@@ -2,6 +2,7 @@
 module Cheapskate.Parse (
          markdown
        ) where
+import Data.String (fromString)
 import Cheapskate.ParserCombinators
 import Cheapskate.Util
 import Cheapskate.Inlines

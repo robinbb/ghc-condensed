@@ -23,6 +23,8 @@ module Data.ByteString.Short.Base16
 ) where
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Base16.Types
 import Data.ByteString.Short
 import Data.ByteString.Base16.Internal.Head

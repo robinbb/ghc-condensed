@@ -1,10 +1,6 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE RoleAnnotations #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 -- |
 -- Module      : Data.Vector.Storable.Mutable
 -- Copyright   : (c) Roman Leshchinskiy 2009-2010
@@ -76,6 +72,10 @@ module Data.Vector.Storable.Mutable(
   Storable, PrimMonad, PrimState, RealWorld
 ) where
 
+import Data.Eq ((==))
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
 import Control.DeepSeq ( NFData(rnf)
 #if MIN_VERSION_deepseq(1,4,3)
                        , NFData1(liftRnf)
@@ -85,6 +85,7 @@ import Control.DeepSeq ( NFData(rnf)
 import qualified Data.Vector.Generic.Mutable as G
 import Data.Vector.Storable.Internal
 
+import Data.Kind (Type)
 import Foreign.Storable
 import Foreign.ForeignPtr
 
@@ -129,7 +130,7 @@ unsafeCoerceMVector :: Coercible a b => MVector s a -> MVector s b
 unsafeCoerceMVector = unsafeCoerce
 
 -- | Mutable 'Storable'-based vectors.
-data MVector s a = MVector {-# UNPACK #-} !Int
+data MVector (s :: Type) a = MVector {-# UNPACK #-} !Int
                            {-# UNPACK #-} !(ForeignPtr a)
         deriving ( Typeable )
 

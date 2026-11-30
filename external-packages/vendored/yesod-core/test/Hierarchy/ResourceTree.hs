@@ -9,6 +9,8 @@
 -- without tripping the TH stage restriction. Used by the @test-routes@ suite.
 module Hierarchy.ResourceTree where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Yesod.Routes.Parse
 import Language.Haskell.TH (Type)
 import Yesod.Routes.TH

@@ -13,6 +13,17 @@ module Data.X509.CertificateChain (
     encodeCertificateChain,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.List (map)
+import Data.Either (Either(Left, Right), either)
+import Data.Function (($), (.))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (Num((+)))
+
 import Data.ByteString (ByteString)
 import Data.X509.Cert (Certificate)
 import Data.X509.Signed (SignedExact, decodeSignedObject, encodeSignedObject)

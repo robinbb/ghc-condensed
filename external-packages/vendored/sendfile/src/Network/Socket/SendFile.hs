@@ -23,6 +23,9 @@ module Network.Socket.SendFile (
     -- * Utility functions
     sendFileMode
     ) where
+import Data.String (String)
+import System.IO (FilePath, IO)
+import Prelude (Integer)
 import qualified Network.Socket.SendFile.Internal (sendFile, sendFileIterWith, sendFile', sendFileIterWith', 
                                                    unsafeSendFile, unsafeSendFileIterWith, unsafeSendFile', unsafeSendFileIterWith', 
                                                    sendFileMode)

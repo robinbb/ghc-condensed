@@ -1,5 +1,7 @@
 module Command.Compile (command) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Control.Applicative (Alternative(..))

@@ -22,6 +22,15 @@ module Logs.Export (
 	getExportExcluded,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False), otherwise)
+import Data.Function (flip, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Prelude (fromIntegral)
+
 import Annex.Common
 import qualified Annex.Branch
 import qualified Git

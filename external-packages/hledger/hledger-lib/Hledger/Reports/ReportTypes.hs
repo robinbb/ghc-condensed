@@ -4,7 +4,6 @@ New common report types, used by the BudgetReport for now, perhaps all reports l
 {-# LANGUAGE DeriveAnyClass #-}
 {-# LANGUAGE DeriveFunctor  #-}
 {-# LANGUAGE DeriveGeneric  #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE NamedFieldPuns #-}
 
 module Hledger.Reports.ReportTypes
@@ -34,6 +33,22 @@ module Hledger.Reports.ReportTypes
 , prrIndent
 , prrAdd
 ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (last, map, unwords)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show)
 
 import Data.Aeson (ToJSON(..))
 import Data.Bifunctor (Bifunctor(..))

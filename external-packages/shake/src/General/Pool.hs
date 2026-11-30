@@ -18,6 +18,21 @@ module General.Pool(
     increasePool, keepAlivePool
     ) where
 
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), not)
+import Data.Function (flip, ($), (.))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, (<)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Double, Num((+), (-)))
+
 import Control.Concurrent.Extra
 import System.Time.Extra
 import Control.Exception

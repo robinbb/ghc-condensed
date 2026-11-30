@@ -14,6 +14,10 @@ module Heist.Tutorial.Imports
   , ExceptT(..)
   ) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Blaze.ByteString.Builder
 import           Control.Monad
 import           Control.Monad.Trans

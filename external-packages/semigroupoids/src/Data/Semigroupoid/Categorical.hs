@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
@@ -26,7 +25,6 @@ import Data.Semigroupoid (Semigroupoid (o))
 #if __GLASGOW_HASKELL__ >= 904
 import Data.Type.Equality (type (~))
 #endif
-import Prelude ()
 
 -- | Attaches an identity.
 --

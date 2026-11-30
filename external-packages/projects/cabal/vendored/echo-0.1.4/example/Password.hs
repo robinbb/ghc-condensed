@@ -11,6 +11,8 @@ leaking your password onto the screen as you type it).
 -}
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import System.IO (hFlush, stdout)
 import System.IO.Echo (withoutInputEcho)
 

@@ -7,6 +7,10 @@
 
 module Types.RemoteState where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Types.UUID
 
 {- When there is per-remote state, remotes are identified by UUID.

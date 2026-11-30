@@ -4,6 +4,17 @@ module Yesod.Routes.Overlap
     , Overlap (..)
     ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (concatMap, filter, map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+
 import Yesod.Routes.TH.Types
 import Data.List (intercalate)
 

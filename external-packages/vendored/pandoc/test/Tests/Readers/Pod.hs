@@ -13,6 +13,16 @@ Tests for the Pod reader.
 
 module Tests.Readers.Pod (tests) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
+
 import Data.Text (Text, pack)
 import Test.Tasty
 import Test.Tasty.HUnit (HasCallStack)

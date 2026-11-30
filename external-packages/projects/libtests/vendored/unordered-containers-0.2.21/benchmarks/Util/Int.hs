@@ -2,6 +2,8 @@
 -- random integers.
 module Util.Int where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import System.Random (mkStdGen, randomRs)
 
 -- | Generate a number of uniform random integers in the interval

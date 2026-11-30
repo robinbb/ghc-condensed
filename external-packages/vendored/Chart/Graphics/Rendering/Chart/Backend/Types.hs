@@ -9,6 +9,8 @@
 
 module Graphics.Rendering.Chart.Backend.Types where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Default.Class
 import Data.Colour
 import Data.Colour.Names

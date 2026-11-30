@@ -6,6 +6,8 @@
 -- | QuickCheck's internal state. Internal QuickCheck module.
 module Test.QuickCheck.State where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.QuickCheck.Text
 import Test.QuickCheck.Random
 import Data.Map(Map)

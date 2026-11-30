@@ -1,11 +1,14 @@
 {-# LANGUAGE OverloadedStrings    #-}
 {-# LANGUAGE TypeFamilies         #-}
-{-# LANGUAGE TypeSynonymInstances #-}
 
 -- | Basic Authentication for clients
 module Servant.Client.Core.BasicAuth (
     basicAuthReq,
     ) where
+
+import Data.String (fromString)
+
+import Data.Semigroup (Semigroup((<>)))
 
 import           Data.ByteString.Base64
                  (encode)

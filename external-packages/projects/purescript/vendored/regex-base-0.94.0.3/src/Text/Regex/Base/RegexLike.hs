@@ -37,6 +37,8 @@ module Text.Regex.Base.RegexLike (
   AllSubmatches(..),AllTextSubmatches(..),AllMatches(..),AllTextMatches(..)
   ) where
 
+import Prelude (fromInteger)
+
 import Prelude
   (Int, Bool, String
   , (.), (+)

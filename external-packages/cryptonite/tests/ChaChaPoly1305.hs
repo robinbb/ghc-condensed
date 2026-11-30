@@ -1,6 +1,10 @@
 {-# LANGUAGE OverloadedStrings #-}
 module ChaChaPoly1305 where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Crypto.Cipher.ChaChaPoly1305 as AEAD
 import Imports
 import Crypto.Error

@@ -9,6 +9,9 @@ Tests that any data type can be pushed to Lua as userdata.
 -}
 module HsLua.Marshalling.UserdataTests (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Control.Monad (when)
 import HsLua.Marshalling.Userdata
 import Test.Tasty.HsLua ( (=:), shouldBeResultOf )

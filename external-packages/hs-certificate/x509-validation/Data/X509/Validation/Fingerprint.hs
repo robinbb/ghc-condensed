@@ -11,6 +11,8 @@ module Data.X509.Validation.Fingerprint
     , getFingerprint
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Crypto.Hash
 import Data.X509
 import Data.ASN1.Types

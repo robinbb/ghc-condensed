@@ -2,6 +2,7 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE DeriveGeneric #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Default
 import Data.Int
 import Data.Word

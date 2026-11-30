@@ -58,6 +58,8 @@ module Data.ByteString.Builder.Extra
     ) where
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.ByteString.Builder.Internal
          ( Builder, toLazyByteStringWith
          , AllocationStrategy, safeStrategy, untrimmedStrategy

@@ -4,6 +4,9 @@ module Network.Wai.Handler.Warp.Windows (
     windowsThreadBlockHack,
 ) where
 
+import Data.Function (id)
+import System.IO (IO)
+
 #if WINDOWS
 import Control.Concurrent.MVar
 import Control.Concurrent

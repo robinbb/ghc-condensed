@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleContexts #-}
 -- | Your intended one-stop-shop for conduit functionality.
 -- This re-exports functions from many commonly used modules.
 -- When there is a conflict with standard functions, functions

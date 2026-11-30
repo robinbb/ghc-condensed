@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 {-|
 Module      : HsLua.Class.Util
 Copyright   : © 2007–2012 Gracjan Polak;
@@ -18,6 +17,14 @@ module HsLua.Class.Util
   , peekEither
   , popValue
   ) where
+
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either)
+import Data.Function (($), (.))
+import Data.Functor (Functor((<$)), (<$>))
 
 import Control.Applicative ((<|>))
 import HsLua.Core (LuaE, LuaError, NumResults, StackIndex, top)

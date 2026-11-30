@@ -1,6 +1,4 @@
-{-# LANGUAGE DeriveDataTypeable         #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE NumericUnderscores         #-}
 
 {- |
 Module      : Time.Epoch
@@ -23,6 +21,16 @@ module Time.Epoch
   , WindowsEpoch (..)
   , MJDEpoch (..)
   ) where
+
+import Data.Eq ((==))
+
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Num(abs, fromInteger, negate, signum, (*), (+), (-)),
+                Real(toRational), fromIntegral, seq, undefined)
 
 import           Control.DeepSeq ( NFData (..) )
 import           Data.Data ( Data )

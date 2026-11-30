@@ -39,6 +39,8 @@ module Data.Generics.Product.Fields
   , setField
   ) where
 
+import Prelude (undefined)
+
 import "this" Data.Generics.Internal.VL.Lens as VL
 
 import "generic-lens-core" Data.Generics.Internal.Void

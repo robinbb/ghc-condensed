@@ -3,6 +3,9 @@
 module Test24 where
 
 -- Test case from #24, comments preserved
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Optics.Core
 import Data.Generics.Product.Fields
 import Data.Generics.Product.Positions

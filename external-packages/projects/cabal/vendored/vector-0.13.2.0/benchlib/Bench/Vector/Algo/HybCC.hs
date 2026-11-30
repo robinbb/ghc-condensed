@@ -1,5 +1,7 @@
 module Bench.Vector.Algo.HybCC (hybcc) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Vector.Unboxed as V
 
 hybcc :: (Int, Vector Int, Vector Int) -> Vector Int
@@ -18,11 +20,11 @@ hybcc (n, e1, e2) = concomp (V.zip e1 e2) n
           ins = V.update_ p i
               $ V.backpermute i r
 
-      enumerate bs = V.prescanl' (+) 0 $ V.map (\b -> if b then 1 else 0) bs
+      enumerate bs = V.prescanl' (+) (0 :: Int) $ V.map (\b -> if b then 1 else 0) bs
 
       pack_index bs = V.map fst
                     . V.filter snd
-                    $ V.zip (V.enumFromTo 0 (V.length bs - 1)) bs
+                    $ V.zip (V.enumFromTo (0 :: Int) (V.length bs - 1)) bs
 
       shortcut_all p | p == pp   = pp
                      | otherwise = shortcut_all pp

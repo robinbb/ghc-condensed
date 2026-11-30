@@ -6,6 +6,14 @@ module Development.Shake.Util(
     shakeArgsAccumulate, shakeArgsPrune, shakeArgsPruneWith,
     ) where
 
+import Data.List (concatMap, foldl', lines, map, null)
+import Data.Either (Either(Right))
+import Data.Bool (Bool(False, True))
+import Data.Function (flip, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.String (String)
+
 import Development.Shake
 import Development.Shake.Internal.Rules.File
 import qualified Data.ByteString.Char8 as BS

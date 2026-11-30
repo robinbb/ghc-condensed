@@ -17,6 +17,18 @@ module Text.Pandoc.Writers.BibTeX
   )
 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (either)
+import Data.Function (const, ($))
+import Control.Monad (Monad(return))
+import Data.Monoid (Monoid(mempty))
+
 import Text.Pandoc.Options
 import Text.Pandoc.Definition
 import Data.Text (Text)

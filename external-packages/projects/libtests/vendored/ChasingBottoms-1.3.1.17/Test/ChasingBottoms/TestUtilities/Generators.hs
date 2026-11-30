@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, RankNTypes, DeriveDataTypeable #-}
+{-# LANGUAGE CPP #-}
 
 -- | Generators that are part of the testing framework.
 
@@ -42,6 +42,8 @@ module Test.ChasingBottoms.TestUtilities.Generators
     -- * Tests of the generators
   , tests
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Test.ChasingBottoms.IsBottom
 import Test.ChasingBottoms.SemanticOrd

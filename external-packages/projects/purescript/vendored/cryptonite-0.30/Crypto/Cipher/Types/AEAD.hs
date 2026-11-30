@@ -8,8 +8,13 @@
 -- AEAD cipher basic types
 --
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE Rank2Types #-}
 module Crypto.Cipher.Types.AEAD where
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
 
 import           Crypto.Cipher.Types.Base
 import           Crypto.Internal.ByteArray (ByteArrayAccess, ByteArray)

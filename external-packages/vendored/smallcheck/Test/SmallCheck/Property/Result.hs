@@ -1,6 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE Safe #-}
 
 module Test.SmallCheck.Property.Result
@@ -10,6 +8,8 @@ module Test.SmallCheck.Property.Result
   , Reason
   , Argument
   ) where
+
+import Prelude (fromInteger)
 
 import Data.Bool (Bool (False, True))
 import Data.Eq (Eq)

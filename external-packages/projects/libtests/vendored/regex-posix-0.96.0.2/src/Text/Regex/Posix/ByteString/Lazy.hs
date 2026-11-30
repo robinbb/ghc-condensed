@@ -51,6 +51,10 @@ module Text.Regex.Posix.ByteString.Lazy(
   execNotEOL       -- not at end of line
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
+
 import Prelude
   ( Int, fromIntegral
   , Either(Left, Right), either

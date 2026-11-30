@@ -1,10 +1,17 @@
-{-# LANGUAGE FlexibleContexts #-}
 
 module Network.TLS.IO.Decode (
     decodePacket12,
     decodePacket13,
     checkChangeCipherSpec,
 ) where
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(True), otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Num((-)))
 
 import Control.Concurrent.MVar
 import Control.Monad.State.Strict

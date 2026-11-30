@@ -54,6 +54,7 @@ module Text.StringTemplate (
   directoryGroupRecursiveExt, directoryGroupRecursiveLazyExt,
   directoryGroupLazy, directoryGroupLazyExt, nullGroup
   ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Text.StringTemplate.Base
 import Text.StringTemplate.Group
 import Text.StringTemplate.Renderf

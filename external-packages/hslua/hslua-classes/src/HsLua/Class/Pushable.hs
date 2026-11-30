@@ -1,5 +1,3 @@
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-|
 Module      : HsLua.Class.Pushable
 Copyright   : © 2007–2012 Gracjan Polak;
@@ -16,6 +14,15 @@ module HsLua.Class.Pushable
   ( Pushable (..)
   , pushList
   ) where
+
+import Control.Monad ((>>))
+import Prelude (fromInteger, negate)
+
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Function (const)
+import Data.Int (Int)
+import Prelude (Double, Float, Integer)
 
 import Data.ByteString (ByteString)
 import Data.Map (Map)

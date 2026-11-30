@@ -19,6 +19,11 @@ Written by John Goerzen, jgoerzen\@complete.org
 module System.Log.Handler(-- * Basic Types
                                 LogHandler(..)
                                ) where
+import Control.Monad ((>>=))
+import Control.Monad (Monad(return))
+import Data.Ord (Ord((>=)))
+import Data.String (String)
+import System.IO (IO)
 import System.Log
 import System.Log.Formatter
 

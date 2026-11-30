@@ -3,6 +3,9 @@ module SDL.Raw.Power (
   getPowerInfo
 ) where
 
+import Data.Function (($))
+import System.IO (IO)
+
 import Control.Monad.IO.Class
 import Foreign.C.Types
 import Foreign.Ptr

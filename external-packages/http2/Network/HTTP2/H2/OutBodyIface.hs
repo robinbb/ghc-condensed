@@ -1,12 +1,13 @@
 {-# LANGUAGE DeriveAnyClass #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE NamedFieldPuns #-}
-{-# LANGUAGE RankNTypes #-}
 
 module Network.HTTP2.H2.OutBodyIface (
     StreamTerminated (..),
     withOutBodyIface,
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Concurrent.STM
 import Control.Exception

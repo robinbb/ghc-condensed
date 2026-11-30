@@ -1,5 +1,9 @@
 module Data.String.HT where
 
+import Data.List (dropWhile)
+import Data.Function ((.))
+import Data.String (String)
+
 import qualified Data.List.Reverse.StrictSpine as Rev
 import Data.Char (isSpace, )
 

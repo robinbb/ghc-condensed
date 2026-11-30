@@ -1,7 +1,8 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 module Web.Authenticate.Internal
     ( AuthenticateException (..)
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Typeable (Typeable)
 import Control.Exception (Exception)

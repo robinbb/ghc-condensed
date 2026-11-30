@@ -6,6 +6,18 @@
 
 module SlowCheckpoint (main) where
 
+
+import Data.Eq ((==))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (last, (++))
+import Data.Function (($))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Num((+)), error, (^))
+
 import           Data.Acid
 
 import           Control.Concurrent

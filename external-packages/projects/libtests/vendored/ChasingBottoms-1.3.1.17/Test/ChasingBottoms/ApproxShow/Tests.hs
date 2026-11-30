@@ -1,8 +1,9 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 
 -- | Tests of the functions in "Test.ChasingBottoms.ApproxShow".
 
 module Test.ChasingBottoms.ApproxShow.Tests (tests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Test.ChasingBottoms.ApproxShow
 import Test.ChasingBottoms.IsBottom

@@ -2,7 +2,6 @@
 -- hledger's report item fields. The formats are used by
 -- report-specific renderers like renderBalanceReportItem.
 
-{-# LANGUAGE FlexibleContexts  #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TypeFamilies      #-}
 
@@ -15,6 +14,24 @@ module Hledger.Data.StringFormat (
         , defaultBalanceLineFormat
         , tests_StringFormat
         ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), (&&))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>)))
+import Control.Applicative (Applicative((<*)))
+import Data.Eq (Eq((/=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (read)
+import Text.Show (Show(show))
 
 import Numeric (readDec)
 import Data.Char (isPrint)

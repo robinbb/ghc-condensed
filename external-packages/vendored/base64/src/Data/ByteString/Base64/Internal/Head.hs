@@ -20,6 +20,17 @@ module Data.ByteString.Base64.Internal.Head
 , decodeBase64Lenient_
 ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Either (Either)
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Monoid (Monoid(mempty))
+import System.IO (IO)
+import Prelude (Integral(div, quot), Num((*), (+)))
+
 import Data.Base64.Types.Internal
 import Data.ByteString.Base64.Internal.Tail
 import Data.ByteString.Base64.Internal.Utils

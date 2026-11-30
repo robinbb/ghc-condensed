@@ -1,5 +1,4 @@
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE BangPatterns, ScopedTypeVariables #-}
+{-# LANGUAGE BangPatterns #-}
 -- |
 -- Module    : Statistics.Distribution
 -- Copyright : (c) 2009 Bryan O'Sullivan

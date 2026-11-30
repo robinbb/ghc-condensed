@@ -10,6 +10,7 @@ import Test.Hspec
 
 import Prelude hiding (reverse)
 import Text.Shakespeare.Text
+import GHC.Records (getField)
 import Data.List (intercalate)
 import qualified Data.Text as T
 import qualified Data.Text.Lazy as TL

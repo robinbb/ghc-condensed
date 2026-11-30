@@ -1,5 +1,12 @@
 module Happy.Backend.LALR where
 
+import Data.List (concat, head, tail, unlines, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool, otherwise)
+import Data.Function (id)
+import Data.String (String)
+import System.IO (IO)
+
 import Paths_happy_lib
 import Data.Char
 
@@ -35,7 +42,7 @@ importsToInject debug = concat ["\n", import_array, import_bits, import_glaexts,
                            "import Control.Monad (ap)\n"
 
 langExtsToInject :: [String]
-langExtsToInject = ["MagicHash", "BangPatterns", "TypeSynonymInstances", "FlexibleInstances", "PatternGuards", "NoStrictData"]
+langExtsToInject = ["MagicHash", "BangPatterns", "PatternGuards", "NoStrictData"]
 
 defines :: Bool -> Bool -> String
 defines debug coerce = unlines [ "#define " ++ d ++ " 1" | d <- vars_to_define ]

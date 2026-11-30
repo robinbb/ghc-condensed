@@ -1,5 +1,7 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Main where
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 import Network.Wai.Handler.CGI
 import Network.Wai
 import Control.Applicative ((<$>))

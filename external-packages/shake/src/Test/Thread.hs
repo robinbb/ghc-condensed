@@ -1,6 +1,17 @@
-{-# LANGUAGE ScopedTypeVariables, TupleSections #-}
+{-# LANGUAGE TupleSections #-}
 
 module Test.Thread(main) where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger, fromRational)
+
+import Data.Maybe (Maybe(Just))
+import Data.Function (($))
+import Control.Monad (Monad((>>)))
+import Control.Applicative (Applicative(pure))
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+import Prelude (Num((+)))
 
 import General.Cleanup
 import General.Thread

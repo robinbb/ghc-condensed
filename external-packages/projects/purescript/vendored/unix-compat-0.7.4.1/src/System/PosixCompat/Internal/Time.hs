@@ -9,6 +9,8 @@ module System.PosixCompat.Internal.Time (
     , clockTimeToEpochTime
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import System.Posix.Types (EpochTime)
 import Data.Time.Clock.POSIX (POSIXTime, getPOSIXTime)
 

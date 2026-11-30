@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 
 -- | Decimal numbers are represented as @m*10^(-e)@ where
 -- @m@ and @e@ are integers.  The exponent @e@ is an unsigned Word8.  Hence
@@ -48,6 +47,33 @@ module Data.Decimal (
    normalizeDecimal
 ) where
 
+
+import Control.Monad ((>>=), (>>))
+
+import Data.List (concat, foldl, iterate, length, map, replicate, scanl,
+                  splitAt, sum, tail, takeWhile, zipWith, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Bool (otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, max, min, (<), (<=), (>)),
+                 Ordering(EQ, GT, LT))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Enum (Enum(enumFrom, enumFromThen, enumFromThenTo, enumFromTo,
+                    fromEnum, pred, succ, toEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read(readsPrec))
+import Text.Show (Show(show, showsPrec))
+import Prelude (Fractional(fromRational, (/)), Integer,
+                Integral(div, divMod, quotRem),
+                Num(abs, fromInteger, negate, signum, (*), (+), (-)),
+                Real(toRational), RealFrac(properFraction, round), error,
+                fromIntegral, odd, subtract, (^))
 
 import Control.DeepSeq
 import Data.Char
@@ -122,12 +148,14 @@ unsafeDecimalConvert (Decimal e n) = Decimal e $ fromIntegral n
 
 -- | Convert a @DecimalRaw@ from one base to another. Returns @Nothing@ if
 -- this would cause arithmetic overflow.
-decimalConvert :: (Integral a, Integral b, Bounded b) =>
+decimalConvert :: forall a b. (Integral a, Integral b, Bounded b) =>
    DecimalRaw a -> Maybe (DecimalRaw b)
 decimalConvert (Decimal e n) =
    let n1 :: Integer
        n1 = fromIntegral n
+       n2 :: b
        n2 = fromIntegral n   -- Of type b.
+       ub, lb :: Integer
        ub = fromIntegral $ max maxBound n2  -- Can't say "maxBound :: b", so do this instead.
        lb = fromIntegral $ min minBound n2
    in if lb <= n1 && n1 <= ub then Just $ Decimal e n2 else Nothing

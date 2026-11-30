@@ -5,4 +5,5 @@
 module Data.Tuple.Compat.Repl (
   module Data.Tuple.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" Data.Tuple.Compat

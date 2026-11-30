@@ -1,6 +1,8 @@
 {-# OPTIONS_GHC -fno-warn-orphans -fsimpl-tick-factor=500 #-}
 module Micro.PkgCereal (serialise, deserialise) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Micro.Types
 import Data.Serialize as Cereal
 import Data.ByteString.Lazy as BS

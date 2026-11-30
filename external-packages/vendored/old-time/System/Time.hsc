@@ -289,6 +289,7 @@ addToClockTime (TimeDiff year mon day hour minute sec psec)
           new_mon  = fromEnum (ctMonth cal) + r_mon
           month' = fst tmp
           yr_diff = snd tmp
+          tmp :: (Month, Int)
           tmp
             | new_mon < 0  = (toEnum (12 + new_mon), (-1))
             | new_mon > 11 = (toEnum (new_mon `mod` 12), 1)

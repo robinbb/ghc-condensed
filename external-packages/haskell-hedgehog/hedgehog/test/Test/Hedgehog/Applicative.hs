@@ -1,9 +1,8 @@
-{-# LANGUAGE ApplicativeDo #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TypeOperators #-}
 module Test.Hedgehog.Applicative where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Control.Monad.Morph (hoist)
 import           Control.Monad.State.Class (MonadState(..), modify)
@@ -48,15 +47,12 @@ genCommand =
 
 genCommands :: (MonadState Int m, MonadGen m) => m [Var :<- Command]
 genCommands =
-  Gen.list (Range.constant 0 3) $ do
-    var <- genVar
-    cmd <- genCommand
-    pure $
-      var :<- cmd
+  Gen.list (Range.constant 0 3) $
+    (:<-) <$> genVar <*> genCommand
 
 -- | Uncomment to observe invalid Applicative behaviour
 --
---   /This actually also works, if you comment out the ApplicativeDo above./
+--   /This actually also works, if you write genCommands with >>= instead of <*>./
 --
 xprop_StateT_inside :: Property
 xprop_StateT_inside =

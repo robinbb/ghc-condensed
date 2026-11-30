@@ -1,5 +1,4 @@
-{-# LANGUAGE MultiParamTypeClasses, FunctionalDependencies #-}
-{-# LANGUAGE ParallelListComp #-}
+{-# LANGUAGE FunctionalDependencies #-}
 {-|
  Maintainer: Thomas.DuBuisson@gmail.com
  Stability: beta
@@ -43,6 +42,25 @@ module Crypto.Classes
         , module Crypto.Util
         , module Crypto.Types
         ) where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (drop, foldl', head, iterate, length, map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool, otherwise)
+import Data.Function (const, flip, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return), MonadFail(fail))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO)
+import Prelude (Integral(div, rem), Num((+), (-)), asTypeOf, fromIntegral,
+                undefined)
 
 import Data.Data
 import Data.Typeable
@@ -93,6 +111,7 @@ class (Serialize d, Eq d, Ord d)
   hash :: (Hash ctx d) => L.ByteString -> d
   hash msg = res
     where
+    res :: d
     res = finalize ctx end
     ctx = foldl' updateCtx initialCtx blks
     (blks,end) = makeBlocks msg blockLen
@@ -102,6 +121,7 @@ class (Serialize d, Eq d, Ord d)
   hash' :: (Hash ctx d) => B.ByteString -> d
   hash' msg = res
     where
+    res :: d
     res = finalize (updateCtx initialCtx top) end
     (top, end) = B.splitAt remlen msg
     remlen = B.length msg - (B.length msg `rem` bLen)
@@ -307,9 +327,10 @@ modeUnCfb k (IV v) msg =
 {-# INLINEABLE modeUnCfb #-}
 
 -- |Obtain an `IV` using the provided CryptoRandomGenerator.
-getIV :: (BlockCipher k, CryptoRandomGen g) => g -> Either GenError (IV k, g)
+getIV :: forall k g. (BlockCipher k, CryptoRandomGen g) => g -> Either GenError (IV k, g)
 getIV g =
-        let bytes = ivBlockSizeBytes iv
+        let iv :: IV k
+            bytes = ivBlockSizeBytes iv
             gen = genBytes bytes g
             fromRight (Right x) = x
             iv  = IV (fst  . fromRight $ gen)
@@ -467,7 +488,7 @@ buildKeyIO = buildKeyM getEntropy fail
 buildKeyGen :: (BlockCipher k, CryptoRandomGen g) => g -> Either GenError (k, g)
 buildKeyGen = runStateT (buildKeyM (StateT . genBytes) (lift . Left . GenErrorOther))
 
-buildKeyM :: (BlockCipher k, Monad m) => (Int -> m B.ByteString) -> (String -> m k) -> m k
+buildKeyM :: forall k m. (BlockCipher k, Monad m) => (Int -> m B.ByteString) -> (String -> m k) -> m k
 buildKeyM getMore err = go (0::Int)
   where
   go 1000 = err "Tried 1000 times to generate a key from the system entropy.\
@@ -475,7 +496,7 @@ buildKeyM getMore err = go (0::Int)
                 \ or perhaps the BlockCipher instance being used has a non-flat\
                 \ keyspace."
   go i = do
-    let bs = keyLength
+    let bs = keyLength :: Tagged k BitLength
     kd <- getMore ((7 + untag bs) `div` 8)
     case buildKey kd of
         Nothing -> go (i+1)
@@ -519,7 +540,7 @@ buildStreamKeyIO = buildStreamKeyM getEntropy fail
 buildStreamKeyGen :: (StreamCipher k iv, CryptoRandomGen g) => g -> Either GenError (k, g)
 buildStreamKeyGen = runStateT (buildStreamKeyM (StateT . genBytes) (lift . Left . GenErrorOther))
 
-buildStreamKeyM :: (Monad m, StreamCipher k iv) => (Int -> m B.ByteString) -> (String -> m k) -> m k
+buildStreamKeyM :: forall m k iv. (Monad m, StreamCipher k iv) => (Int -> m B.ByteString) -> (String -> m k) -> m k
 buildStreamKeyM getMore err = go (0::Int)
   where
   go 1000 = err "Tried 1000 times to generate a stream key from the system entropy.\
@@ -527,7 +548,7 @@ buildStreamKeyM getMore err = go (0::Int)
                 \ or perhaps the BlockCipher instance being used has a non-flat\
                 \ keyspace."
   go i = do
-    let k = streamKeyLength
+    let k = streamKeyLength :: Tagged k BitLength
     kd <- getMore ((untag k + 7) `div` 8)
     case buildStreamKey kd of
         Nothing -> go (i+1)
@@ -673,14 +694,16 @@ incIV (IV b) = IV $ snd $ B.mapAccumR (incw) 1 b
        incw i w = let nw=i+(fromIntegral w) in (shiftR nw 8, fromIntegral nw)
 
 -- |Obtain an `IV` made only of zeroes
-zeroIV :: (BlockCipher k) => IV k
+zeroIV :: forall k. (BlockCipher k) => IV k
 zeroIV = iv
-  where bytes = ivBlockSizeBytes iv
+  where iv :: IV k
+        bytes = ivBlockSizeBytes iv
         iv  = IV $ B.replicate  bytes 0
 
-zeroIVcwc :: BlockCipher k => IV k
+zeroIVcwc :: forall k. BlockCipher k => IV k
 zeroIVcwc = iv
-  where bytes = ivBlockSizeBytes iv - 5  -- a constant of cwc (4 bytes for ctr mode, 1 for a sort of header on the iv)
+  where iv :: IV k
+        bytes = ivBlockSizeBytes iv - 5  -- a constant of cwc (4 bytes for ctr mode, 1 for a sort of header on the iv)
         iv    = IV $ B.replicate bytes 0
 
 -- Break a bytestring into block size chunks.

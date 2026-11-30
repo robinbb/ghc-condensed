@@ -1,6 +1,8 @@
 {-# LANGUAGE DeriveGeneric #-}
 module CabalInstall where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Generics    (Generic (..))
 import Test.QuickCheck (Arbitrary (..), genericShrink)
 

@@ -1,11 +1,6 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE PolyKinds #-}
-{-# LANGUAGE InstanceSigs #-}
 #if __GLASGOW_HASKELL__ >= 810
-{-# LANGUAGE StandaloneKindSignatures #-}
 #endif
 -- | This module exports 'Generically' and 'Generically' newtypes
 -- meant to be used with "GHC.Generics" and @DerivingVia@.
@@ -19,6 +14,7 @@ module GHC.Generics.Generically (
 ) where
 
 #if MIN_VERSION_base(4,17,0)
+
 import GHC.Generics
 #if !MIN_VERSION_base(4,18,0)
 import Data.Orphans () -- To bring Eq/Ord instances for Generically1 into scope

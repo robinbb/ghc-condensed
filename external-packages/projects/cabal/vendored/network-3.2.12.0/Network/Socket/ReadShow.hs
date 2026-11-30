@@ -1,10 +1,24 @@
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE PatternGuards #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE RecordWildCards #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Network.Socket.ReadShow where
+
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.List (filter, null)
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool, otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>), (>=)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(showsPrec), ShowS, showChar, showParen, showString)
+import Prelude (Integer, Integral, Num((+)), fromIntegral)
 
 import Control.Monad (mzero)
 import Text.Read ((<++))

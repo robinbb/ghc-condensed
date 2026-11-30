@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE NumericUnderscores #-}
 {-# LANGUAGE RecordWildCards #-}
 
 -- | Timeout manager. Since @v0.3.0@, timeout manager is a wrapper of
@@ -48,6 +47,22 @@ module System.TimeManager (
     -- ** Exceptions
     TimeoutThread (..),
 ) where
+
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($), (.))
+import Control.Monad (Monad((>>=)), (=<<))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, min, (>=)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integral(div), Num((*), (-)), error, fromIntegral)
 
 import Control.Concurrent (forkIO, mkWeakThreadId, myThreadId, newMVar)
 import qualified Control.Exception as E

@@ -4,6 +4,16 @@
 {-# LANGUAGE TupleSections     #-}
 {-# OPTIONS_GHC -fno-warn-incomplete-patterns #-}
 module Data.Conduit.AttoparsecSpec (spec) where
+import Data.String (fromString)
+import Prelude (fromInteger)
+import Data.List (length, map, zip)
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False))
+import Data.Function (($))
+import Control.Applicative (Applicative((<*)))
+import Data.Eq (Eq((==)))
+import Prelude (Num((*), (+), (-)))
 import           Control.Exception                (fromException)
 import           Test.Hspec
 

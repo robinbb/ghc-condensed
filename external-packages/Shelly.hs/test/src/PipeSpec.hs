@@ -1,5 +1,11 @@
 module PipeSpec ( pipeSpec ) where
 
+import Control.Monad ((>>=), (>>))
+import Data.String (fromString)
+
+import Data.Bool (Bool(True))
+import Data.Function (($))
+
 import TestInit
 
 import Data.Text (Text)

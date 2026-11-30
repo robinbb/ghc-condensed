@@ -1,6 +1,8 @@
 {-# OPTIONS_GHC -Wno-missing-methods #-}
 module Spec.NumInstance.NumInstance where
 
+import Prelude (Num((+)))
+
 data Modulo2 = Zero | One
 
 instance Num Modulo2 where

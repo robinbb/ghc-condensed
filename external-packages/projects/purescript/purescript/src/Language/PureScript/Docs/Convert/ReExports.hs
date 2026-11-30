@@ -2,6 +2,8 @@ module Language.PureScript.Docs.Convert.ReExports
   ( updateReExports
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Control.Arrow ((&&&), first, second)

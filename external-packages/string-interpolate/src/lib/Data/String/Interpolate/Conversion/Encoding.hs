@@ -5,6 +5,8 @@ module Data.String.Interpolate.Conversion.Encoding
   ( bsToTextBuilder, lbsToTextBuilder, encodeCharUTF8 )
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.ByteString         as B
 import qualified Data.ByteString.Builder as LB
 import qualified Data.ByteString.Lazy    as LB

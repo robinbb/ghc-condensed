@@ -1,5 +1,6 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 module Main (main) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Exception (displayException, throwIO)
 import Test.Tasty        (TestName, TestTree, defaultMain, testGroup)

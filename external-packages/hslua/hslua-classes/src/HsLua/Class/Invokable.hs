@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings     #-}
-{-# LANGUAGE RankNTypes            #-}
 {-|
 Module      : HsLua.Class.Invokable
 Copyright   : © 2007–2012 Gracjan Polak,
@@ -16,6 +15,15 @@ module HsLua.Class.Invokable
   ( Invokable (..)
   , invoke
   ) where
+
+import Control.Monad ((>>), (>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative((*>)))
+import Prelude (Num((+)))
 
 import Data.ByteString (append)
 import HsLua.Core as Lua

@@ -9,6 +9,10 @@ module Tests.Regress.Issue67
   ( testTree -- :: TestTree
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import           Data.Int
 import           Data.Monoid                ((<>))
 import           Data.Word

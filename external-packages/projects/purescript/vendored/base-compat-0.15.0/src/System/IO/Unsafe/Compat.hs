@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 module System.IO.Unsafe.Compat (
   module Base
 , unsafeFixIO

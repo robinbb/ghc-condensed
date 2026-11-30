@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 -- | This is a middle-level wrapper around the zlib C API. It allows you to
 -- work fully with bytestrings and not touch the FFI at all, but is still
 -- low-level enough to allow you to implement high-level abstractions such as
@@ -43,6 +42,20 @@ module Data.Streaming.Zlib
     , Popper
     , PopperRes (..)
     ) where
+
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger, negate)
+
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(False, True), (&&), (||))
+import Data.Function (const, id, ($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Num((-)), fromIntegral)
 
 import Data.Streaming.Zlib.Lowlevel
 import Foreign.ForeignPtr

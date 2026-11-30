@@ -7,6 +7,11 @@ module Commonmark.ReferenceMap
   , insertReference
   , lookupReference
   ) where
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (flip, (.))
+import Text.Show (Show)
+import Prelude (($!))
 import Data.Text (Text)
 import qualified Data.Text as T
 import qualified Data.Map.Strict as M

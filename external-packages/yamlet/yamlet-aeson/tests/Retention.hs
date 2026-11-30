@@ -11,6 +11,11 @@
 -- referred to it.
 module Main (main) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Exception
 import Control.Monad
 import Data.Aeson qualified as A

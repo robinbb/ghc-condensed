@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE PatternSynonyms #-}
 
 #if MIN_VERSION_base(4,11,0)
@@ -510,6 +508,12 @@ module SDL.Input.Keyboard.Codes
         pattern KeycodeSleep)
 
        where
+
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Bounded (Bounded)
+import Text.Read (Read)
+import Text.Show (Show)
 
 import GHC.Generics (Generic)
 import Data.Data (Data)

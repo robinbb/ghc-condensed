@@ -1,6 +1,4 @@
-{-# LANGUAGE FlexibleContexts    #-}
 
-{-# LANGUAGE ScopedTypeVariables #-}
 {- |
    Module      : Text.Pandoc.Readers.CSV
    Copyright   : Copyright (C) 2006-2024 John MacFarlane
@@ -16,6 +14,16 @@ module Text.Pandoc.Readers.CSV (
   readCSV,
   readTSV
 ) where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (length, map, null, replicate, zip)
+import Data.Maybe (Maybe(Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False), not)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.Monoid (Monoid(mconcat, mempty))
 import qualified Data.Text as T
 import Text.Pandoc.CSV (parseCSV, defaultCSVOptions, CSVOptions(..))
 import Text.Pandoc.Definition

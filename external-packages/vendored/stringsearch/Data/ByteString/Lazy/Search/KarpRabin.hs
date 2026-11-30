@@ -22,6 +22,17 @@ module Data.ByteString.Lazy.Search.KarpRabin ( -- * Overview
                                                indicesOfAny
                                              ) where
 
+import Prelude (fromInteger)
+
+import Data.List (filter, foldl', length, map, minimum, null, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False), not, otherwise, (&&))
+import Data.Function (const, flip, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Prelude (Integral(quot), Num((*), (+), (-)), fromIntegral, seq)
+
 import qualified Data.ByteString as S
 import qualified Data.ByteString.Lazy as L
 import Data.ByteString.Unsafe (unsafeIndex)

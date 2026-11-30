@@ -1,6 +1,5 @@
 {-# LANGUAGE AllowAmbiguousTypes  #-}
 {-# LANGUAGE TypeFamilies         #-}
-{-# LANGUAGE PolyKinds            #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 module Barbies.Internal.ConstraintsT
@@ -25,6 +24,11 @@ module Barbies.Internal.ConstraintsT
   )
 
 where
+
+import Data.Function (($), (.))
+import Control.Applicative (Applicative)
+import Data.Monoid (Monoid(mempty))
+import Prelude (type (~))
 
 import Barbies.Internal.ApplicativeT(ApplicativeT (..))
 import Barbies.Generics.Constraints
@@ -76,6 +80,7 @@ import Data.Generics.GenericN
 -- derive instance 'Generic' (T f a)
 -- instance 'ConstraintsT' T
 -- @
+type ConstraintsT :: ((kl -> Type) -> (kr -> Type)) -> Constraint
 class FunctorT t => ConstraintsT (t :: (kl -> Type) -> (kr -> Type)) where
   -- | @'AllT' c t@ should contain a constraint @c a@ for each
   --   @a@ occurring under an @f@ in @t f@.

@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.DocTest (doctest)
 
 -- Doctests are weirdly fragile. For example running tests for module

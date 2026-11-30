@@ -33,6 +33,8 @@ You can find a list of these instances at 'Data.Convertible.Base.Convertible'.
 module Data.Convertible.Instances(
                                  ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Convertible.Instances.C()
 import Data.Convertible.Instances.Map()
 import Data.Convertible.Instances.Num()

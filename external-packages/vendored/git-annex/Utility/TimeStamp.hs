@@ -12,6 +12,21 @@ module Utility.TimeStamp (
 	truncateResolution,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger, negate)
+
+import Data.Maybe (Maybe)
+import Data.Either (either)
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return), MonadFail(fail))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Fractional(fromRational, (/)), Integer, Num((*), (+), (-)),
+                RealFrac(truncate), fromIntegral, (^))
+
 import Utility.Data
 
 import Data.Time.Clock.POSIX

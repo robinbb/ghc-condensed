@@ -10,6 +10,19 @@
 
 module Utility.Path.Max (fileNameLengthLimit) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (minimum)
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import System.IO (FilePath, IO)
+import Prelude (fromIntegral)
+
 #ifndef mingw32_HOST_OS
 import Utility.Exception
 import System.Posix.Files

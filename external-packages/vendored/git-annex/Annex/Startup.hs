@@ -9,6 +9,15 @@
 
 module Annex.Startup where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool ((&&))
+import Data.Function (($))
+import Data.Eq (Eq((/=)))
+import Prelude (fromIntegral)
+
 import Annex.Common
 import qualified Annex
 import Logs.Cluster

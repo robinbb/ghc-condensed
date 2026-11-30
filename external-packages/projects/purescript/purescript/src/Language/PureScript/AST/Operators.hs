@@ -3,6 +3,8 @@
 --
 module Language.PureScript.AST.Operators where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Codec.Serialise (Serialise)

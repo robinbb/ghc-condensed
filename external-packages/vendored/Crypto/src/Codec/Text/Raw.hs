@@ -14,6 +14,8 @@ module Codec.Text.Raw(
    hexdumpBy,
    ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.List
 import Codec.Utils
 import Numeric

@@ -9,6 +9,21 @@ Print a bar chart of posting activity per day, or other report interval.
 module Hledger.Cli.Commands.Activity
 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (concatMap, filter, length, map, replicate)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (snd)
+import Data.Bool ((&&))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Ord (Ord((<=), (>=)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, putStr)
+
 import Data.List (sortOn)
 import Text.Printf (printf)
 import Lens.Micro ((^.), set)

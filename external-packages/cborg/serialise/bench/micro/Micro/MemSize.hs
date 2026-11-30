@@ -1,6 +1,10 @@
 {-# LANGUAGE BangPatterns #-}
 module Micro.MemSize where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Micro.Types
 
 class MemSize a where

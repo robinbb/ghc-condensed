@@ -1,9 +1,10 @@
-{-# LANGUAGE DisambiguateRecordFields #-}
 module Verify.Graphics.Vty.Picture
   ( module Verify.Graphics.Vty.Picture
   , module Graphics.Vty.Picture
   )
 where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Verify.Graphics.Vty.Prelude
 

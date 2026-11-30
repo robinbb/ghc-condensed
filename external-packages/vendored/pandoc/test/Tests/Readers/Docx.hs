@@ -12,6 +12,21 @@ Tests for the word docx reader.
 -}
 module Tests.Readers.Docx (tests) where
 
+import Control.Monad (fail)
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (and, unlines, (++))
+import Data.Bool (Bool(True))
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), mapM)
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
+import System.IO (FilePath, IO)
+import Prelude (error)
+
 import Codec.Archive.Zip
 import qualified Data.ByteString as BS
 import qualified Data.ByteString.Lazy as B
@@ -25,7 +40,7 @@ import Tests.Helpers
 import Text.Pandoc
 import qualified Text.Pandoc.Class as P
 import qualified Text.Pandoc.MediaBag as MB
-import Text.Pandoc.UTF8 as UTF8
+import qualified Text.Pandoc.UTF8 as UTF8
 
 defopts :: ReaderOptions
 defopts = def{ readerExtensions = getDefaultExtensions "docx" }

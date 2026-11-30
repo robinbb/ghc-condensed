@@ -1,6 +1,10 @@
 
 module Test.Manual(main) where
 
+import Control.Monad ((>>), (>>=))
+
+import Data.Function (($))
+
 import Development.Shake
 import Development.Shake.FilePath
 import Test.Type

@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, ForeignFunctionInterface, BangPatterns, ScopedTypeVariables #-}
+{-# LANGUAGE CPP, ForeignFunctionInterface, BangPatterns #-}
 {-|
  Maintainer: Thomas.DuBuisson@gmail.com
  Stability: beta
@@ -15,6 +15,21 @@ module System.EntropyNix
         , closeHandle
         , hardwareRandom
         ) where
+
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool)
+import Data.Function (flip, ($))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return), MonadFail(fail))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import System.IO (FilePath, IO)
+import Prelude (Num((-)), error, fromIntegral)
 
 import Control.Exception
 import Control.Monad (liftM, when)

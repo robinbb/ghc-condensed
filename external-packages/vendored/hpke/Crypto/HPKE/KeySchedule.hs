@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Crypto.HPKE.KeySchedule (
     -- * Types
@@ -8,6 +7,18 @@ module Crypto.HPKE.KeySchedule (
     -- * Key schedule
     keySchedule,
 ) where
+
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Function (($))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show)
 
 import Crypto.KDF.HKDF (toPRK)
 import qualified Data.ByteString as BS

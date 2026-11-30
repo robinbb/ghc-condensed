@@ -16,6 +16,8 @@ module Data.Memory.Endian
     , ByteSwap
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Word (Word16, Word32, Word64)
 import Foreign.Storable
 #if !defined(ARCH_IS_LITTLE_ENDIAN) && !defined(ARCH_IS_BIG_ENDIAN)

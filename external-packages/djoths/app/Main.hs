@@ -1,6 +1,7 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE Strict #-}
 module Main where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import qualified Data.ByteString as B
 import Data.ByteString.Builder (hPutBuilder)

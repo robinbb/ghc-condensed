@@ -2,6 +2,8 @@
 
 module Control.Applicative.CombinatorsSpec (spec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Applicative.Combinators
 import Data.Char (isDigit, isLetter)
 import Data.List (intersperse)

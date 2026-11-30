@@ -14,6 +14,8 @@ module Math.NumberTheory.LogarithmsTests
   ( testSuite
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Tasty
 import Numeric.Natural
 

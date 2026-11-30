@@ -7,6 +7,11 @@ import Alex
 
 "pp_lx"/"pp_acts":-
 
+ import Control.Monad (Monad((>>=)))
+ import Data.Eq ((==))
+ import Control.Monad (fail, (>>=), (>>))
+ import GHC.IsList (fromList, fromListN, toList)
+ import Prelude (fromInteger, fromRational, negate)
 { ^s = ^w#^n                }		-- spaces and tabs, etc.
 { ^f = [A-Za-z0-9`~%-_.,/'] }		-- file name character
 

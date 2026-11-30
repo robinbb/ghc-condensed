@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Database.Persist.Sql.Util
     ( parseEntityValues
@@ -20,6 +19,24 @@ module Database.Persist.Sql.Util
     , mkInsertPlaceholders
     , parseExistsResult
     ) where
+
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (elem, filter, length, map, zip, zipWith, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True))
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import Prelude (Num((+)), RealFrac(truncate), error)
 
 import Data.ByteString.Char8 (readInteger)
 import Data.Int (Int64)

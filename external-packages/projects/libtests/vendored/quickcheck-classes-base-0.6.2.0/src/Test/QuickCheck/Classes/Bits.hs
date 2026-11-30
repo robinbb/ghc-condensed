@@ -1,6 +1,5 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 {-# OPTIONS_GHC -Wall #-}
 
@@ -10,6 +9,18 @@ module Test.QuickCheck.Classes.Bits
   bitsLaws
 #endif
   ) where
+
+import Prelude (fromInteger)
+
+import Data.List (map, (++))
+import Data.Bool (Bool(False, True), not)
+import Data.Function (const)
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Integral(div), Num((-)), undefined)
 
 import Data.Bits
 import Data.Proxy (Proxy)

@@ -41,6 +41,10 @@ module Optics.At.Core
   , Contains(..)
   ) where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.Array.IArray as Array
 import Data.Array.Unboxed (UArray)
 import Data.Complex (Complex (..))

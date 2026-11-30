@@ -13,6 +13,17 @@ module SDL.Internal.Exception
   , throwIfNull
   ) where
 
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe)
+import Data.Bool (Bool)
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<)))
+import Text.Show (Show(show))
+import Prelude (Num)
+
 import Control.Exception
 import Data.Maybe (fromMaybe)
 import Control.Monad

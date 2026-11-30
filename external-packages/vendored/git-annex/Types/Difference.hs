@@ -20,6 +20,25 @@ module Types.Difference (
 	mkDifferences,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (all, filter, map)
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), (||))
+import Data.Function (flip, ($), (.))
+import Control.Monad ((=<<))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Enum (Enum)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Read (Read)
+import Text.Show (Show(show))
+
 import Utility.PartialPrelude
 import qualified Git
 import qualified Git.Config

@@ -15,6 +15,13 @@ module Logs.Cluster (
 	recordCluster,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (id, ($), (.))
+
 import qualified Annex
 import Annex.Common
 import Types.Cluster

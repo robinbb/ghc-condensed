@@ -1,6 +1,8 @@
 -- | PKCS #12 tests.
 module PKCS12.Tests (pkcs12Tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad (forM_)
 
 import Data.PEM (pemContent)

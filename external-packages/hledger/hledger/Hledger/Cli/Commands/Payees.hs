@@ -6,13 +6,24 @@ The @payees@ command lists all unique payees (description part before a |) seen 
 
 {-# LANGUAGE MultiWayIf          #-}
 {-# LANGUAGE OverloadedStrings   #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TemplateHaskell     #-}
 
 module Hledger.Cli.Commands.Payees (
   payeesmode
  ,payees
 ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (filter, map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Control.Monad (mapM_)
+import Data.Semigroup (Semigroup((<>)))
+import System.IO (IO)
 
 import Data.Text.IO qualified as T
 import System.Console.CmdArgs.Explicit

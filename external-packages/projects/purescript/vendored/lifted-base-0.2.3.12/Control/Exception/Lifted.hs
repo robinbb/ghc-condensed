@@ -1,10 +1,9 @@
 {-# LANGUAGE CPP
-           , NoImplicitPrelude
            , ExistentialQuantification
-           , FlexibleContexts #-}
+ #-}
 
 #if MIN_VERSION_base(4,3,0)
-{-# LANGUAGE RankNTypes #-} -- for mask
+ -- for mask
 #endif
 
 #if __GLASGOW_HASKELL__ >= 702
@@ -74,6 +73,7 @@ module Control.Exception.Lifted
 --------------------------------------------------------------------------------
 
 -- from base:
+
 import Prelude         ( (.) )
 import Data.Function   ( ($) )
 import Data.Either     ( Either(Left, Right), either )

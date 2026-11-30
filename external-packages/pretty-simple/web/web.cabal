@@ -38,12 +38,9 @@ executable web
         BlockArguments
         DeriveGeneric
         EmptyCase
-        FlexibleContexts
         GADTs
-        LambdaCase
         OverloadedLabels
         OverloadedStrings
-        RankNTypes
         RecordWildCards
         TupleSections
         TypeApplications

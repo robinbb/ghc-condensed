@@ -1,6 +1,9 @@
 module Macro
   ( benchmarks -- :: [Benchmark]
   ) where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 import           Data.Int
 
 import           Criterion.Main

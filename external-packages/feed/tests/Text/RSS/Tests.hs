@@ -2,6 +2,12 @@ module Text.RSS.Tests
   ( rssTests
   ) where
 
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
 import Prelude.Compat
 
 import Data.Maybe (isJust)

@@ -5,6 +5,14 @@ module Text.Pandoc.Writers.LaTeX.Types
   , PdfStandard (..)
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+
 import Control.Monad.State.Strict (StateT)
 import Data.Text (Text)
 import Text.DocLayout (Doc)

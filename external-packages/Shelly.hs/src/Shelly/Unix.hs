@@ -5,6 +5,12 @@ module Shelly.Unix
   ( kill
   ) where
 
+import Data.String (fromString)
+
+import Data.Function (($))
+import Data.Int (Int)
+import Text.Show (Show(show))
+
 import Shelly
 import qualified Data.Text as T
 

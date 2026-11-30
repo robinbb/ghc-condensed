@@ -54,6 +54,9 @@ module Text.Feed.Constructor
   , withItemRights -- :: ItemSetter Text
   ) where
 
+
+import Data.String (fromString)
+
 import Prelude.Compat
 
 import Text.Feed.Types as Feed.Types

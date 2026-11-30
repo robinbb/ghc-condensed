@@ -19,6 +19,18 @@ module Data.Text.Builder.Linear.Dec.Bounded (
   digits,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($))
+import Control.Monad (Monad((>>), (>>=)))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>), (>=)))
+import Data.Int (Int)
+import Data.Word (Word)
+import Prelude (Integral(quot), Num(abs, (*), (+), (-)), fromIntegral)
+
 #include "MachDeps.h"
 
 import Data.Bits (Bits (..), FiniteBits (..))
@@ -72,12 +84,12 @@ exactDecLen n
   where
     go ∷ (Integral a, FiniteBits a) ⇒ Int → a → Int
     go acc k
-      | finiteBitSize k >= if isSigned k then 31 else 30, k >= 1e9 = go (acc + 9) (quotBillion k)
+      | finiteBitSize k >= if isSigned k then 31 else 30, k >= 1_000_000_000 = go (acc + 9) (quotBillion k)
       | otherwise = acc + exactIntDecLen (fromIntegral k)
 
     exactIntDecLen ∷ Int → Int
     exactIntDecLen l@(I# l#)
-      | l >= 1e5 = 5 + I# (l# >=# 100_000_000#) + I# (l# >=# 10_000_000#) + I# (l# >=# 1_000_000#)
+      | l >= 100_000 = 5 + I# (l# >=# 100_000_000#) + I# (l# >=# 10_000_000#) + I# (l# >=# 1_000_000#)
       | otherwise = I# (l# >=# 10_000#) + I# (l# >=# 1_000#) + I# (l# >=# 100#) + I# (l# >=# 10#)
 {-# INLINEABLE exactDecLen #-}
 
@@ -161,18 +173,18 @@ quot100 a = case (finiteBitSize a, isSigned a) of
 
 quotBillion ∷ (Integral a, FiniteBits a) ⇒ a → a
 #ifdef aarch64_HOST_ARCH
-quotBillion a = a `quot` 1e9
+quotBillion a = a `quot` 1_000_000_000
 #else
 quotBillion a = case (finiteBitSize a, isSigned a) of
   (64, True)
     | finiteBitSize (0 :: Int) == 64
-    → cast $$(quoteAST $ assumeNonNegArg $ astQuot (1e9 :: Int))
+    → cast $$(quoteAST $ assumeNonNegArg $ astQuot (1_000_000_000 :: Int))
   (64, False)
     | finiteBitSize (0 :: Word) == 64
-    → cast $$(quoteQuot (1e9 :: Word))
-  (32, True)  → cast $$(quoteAST $ assumeNonNegArg $ astQuot (1e9 :: Int32))
-  (32, False) → cast $$(quoteQuot (1e9 :: Word32))
-  _ → a `quot` 1e9
+    → cast $$(quoteQuot (1_000_000_000 :: Word))
+  (32, True)  → cast $$(quoteAST $ assumeNonNegArg $ astQuot (1_000_000_000 :: Int32))
+  (32, False) → cast $$(quoteQuot (1_000_000_000 :: Word32))
+  _ → a `quot` 1_000_000_000
   where
     cast :: (Integral a, Integral b) => (b → b) → a
     cast f = fromIntegral (f (fromIntegral a))

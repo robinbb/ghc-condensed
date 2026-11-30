@@ -1,6 +1,6 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE PatternGuards     #-}
-{-# LANGUAGE DeriveDataTypeable, DeriveGeneric #-}
+{-# LANGUAGE DeriveGeneric #-}
 -- |
 -- Module    : Statistics.Distribution.Binomial
 -- Copyright : (c) 2009 Bryan O'Sullivan
@@ -25,6 +25,23 @@ module Statistics.Distribution.Binomial
     , bdTrials
     , bdProbability
     ) where
+
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (dropWhile, sum, takeWhile, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (not, otherwise, (&&), (||))
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return, (>>)), MonadFail(fail))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Double, Floating(exp, log), Fractional((/)),
+                Num(negate, (*), (+), (-)), RealFloat(isInfinite, isNaN),
+                RealFrac(floor), error, fromIntegral, (^))
 
 import Control.Applicative
 import Data.Aeson            (FromJSON(..), ToJSON, Value(..), (.:))

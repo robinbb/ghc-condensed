@@ -10,6 +10,8 @@ Decode TOML into JSON for use with <https://github.com/BurntSushi/toml-test>
 -}
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Text.IO qualified as Text
 import Prettyprinter.Render.Terminal
 import Toml

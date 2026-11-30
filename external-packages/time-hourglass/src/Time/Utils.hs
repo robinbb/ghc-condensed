@@ -15,6 +15,16 @@ module Time.Utils
   , padN
   ) where
 
+import Prelude (fromInteger)
+
+import Data.List (length, replicate, (++))
+import Data.Bool (otherwise)
+import Data.Ord (Ord((<), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integral(mod), Num((-)), undefined)
+
 -- | Pad a non-negative integer modulo 100 to 2 digits.
 pad2 :: (Show a, Ord a, Num a, Integral a) => a -> String
 pad2 v

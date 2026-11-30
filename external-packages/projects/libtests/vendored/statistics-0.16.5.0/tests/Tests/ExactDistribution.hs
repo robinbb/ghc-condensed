@@ -1,7 +1,4 @@
 {-# LANGUAGE BangPatterns        #-}
-{-# LANGUAGE FlexibleContexts    #-}
-{-# LANGUAGE FlexibleInstances   #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeApplications    #-}
 {-# LANGUAGE TypeFamilies        #-}
 -- |
@@ -77,6 +74,8 @@ module Tests.ExactDistribution (
     , distTests
     , exactDistributionTests
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 ----------------------------------------------------------------
 

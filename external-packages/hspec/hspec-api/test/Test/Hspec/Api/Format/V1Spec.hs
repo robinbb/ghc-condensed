@@ -1,5 +1,7 @@
 module Test.Hspec.Api.Format.V1Spec (spec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Test.Hspec
 import           Test.Hspec.Runner
 

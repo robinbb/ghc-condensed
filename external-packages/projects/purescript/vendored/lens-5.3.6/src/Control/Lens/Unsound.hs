@@ -1,10 +1,7 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE TypeFamilies #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE Trustworthy #-}
-{-# LANGUAGE RankNTypes #-}
 
 {-# OPTIONS_GHC -Wno-warnings-deprecations #-}
 
@@ -32,7 +29,6 @@ module Control.Lens.Unsound
 
 import Control.Lens
 import Control.Lens.Internal.Prelude
-import Prelude ()
 
 -- $setup
 -- >>> :set -XNoOverloadedStrings

@@ -36,9 +36,10 @@
     4.532ns per iteration / 220663.09 per second.
 -}
 
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Main (main) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Control.DeepSeq
 import           Data.Graph.Inductive.Graph

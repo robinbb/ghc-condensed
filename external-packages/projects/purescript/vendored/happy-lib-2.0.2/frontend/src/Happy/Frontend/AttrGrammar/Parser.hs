@@ -1,10 +1,17 @@
 {-# OPTIONS_GHC -w #-}
-{-# OPTIONS -XMagicHash -XBangPatterns -XTypeSynonymInstances -XFlexibleInstances -cpp #-}
+{-# OPTIONS -XMagicHash -XBangPatterns -cpp #-}
 #if __GLASGOW_HASKELL__ >= 710
 {-# OPTIONS_GHC -XPartialTypeSignatures #-}
 #endif
 {-# OPTIONS_GHC -w #-}
 module Happy.Frontend.AttrGrammar.Parser (agParser) where
+import Prelude (fromInteger)
+import Data.List ((++))
+import Data.Function (($))
+import Text.Show (Show(show))
+import Prelude (Integral(mod), Num((*), (+), (-)), error, seq)
+import qualified Prelude (Bool(..), Int, Monad(return, (>>=)), String,
+                          concatMap, map, otherwise, zip, (!!))
 import Happy.Frontend.ParseMonad.Class
 import Happy.Frontend.ParseMonad
 import Happy.Frontend.AttrGrammar

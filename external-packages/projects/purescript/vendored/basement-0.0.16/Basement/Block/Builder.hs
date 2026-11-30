@@ -5,7 +5,6 @@
 --
 -- Block builder
 
-{-# LANGUAGE Rank2Types #-}
 {-# LANGUAGE TypeOperators #-}
 
 module Basement.Block.Builder

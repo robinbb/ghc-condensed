@@ -9,6 +9,15 @@
 
 module Assistant.Restart where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+
 import Assistant.Common
 import Assistant.Threads.Watcher
 import Assistant.DaemonStatus

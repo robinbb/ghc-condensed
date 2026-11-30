@@ -60,6 +60,25 @@ module GitHash
   , tGitInfoCwdTry
   ) where
 
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (concat, null, takeWhile)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool, not, otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)), mapM_)
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+
 import Control.Exception
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Char8 as B8

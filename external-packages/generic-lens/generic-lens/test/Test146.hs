@@ -3,6 +3,8 @@
 
 module Test146 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad.Except
 import Data.Generics.Sum
 import GHC.Generics

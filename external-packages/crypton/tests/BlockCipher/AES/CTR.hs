@@ -9,6 +9,8 @@
 -- block-at-a-time tail after it are covered.
 module BlockCipher.AES.CTR where
 
+import Data.String (fromString)
+
 import qualified Data.ByteString as B
 import Data.ByteString.Char8 ()
 

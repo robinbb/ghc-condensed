@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE Safe #-}
 
 
@@ -21,6 +20,9 @@ module Lens.Micro.Type
 )
 where
 
+
+import Data.Functor (Functor)
+import Data.Monoid (Monoid)
 
 import Control.Applicative
 import Data.Functor.Identity

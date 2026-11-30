@@ -12,6 +12,7 @@ module Data.Time.Calendar.Quarter.Compat (
 ) where
 
 #if MIN_VERSION_time(1,11,0)
+
 import Data.Time.Calendar (Year)
 import Data.Time.Calendar.Quarter
 

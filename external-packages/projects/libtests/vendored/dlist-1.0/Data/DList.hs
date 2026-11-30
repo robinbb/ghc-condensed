@@ -91,4 +91,3 @@ Some names conflict with 'Prelude', so we hide all imports from 'Prelude'.
 
 -}
 {- ORMOLU_ENABLE -}
-import Prelude ()

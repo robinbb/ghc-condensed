@@ -14,6 +14,8 @@ module Utility.LockPool.Windows (
 	waitToLock,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Utility.LockFile.Windows as F
 import qualified Utility.LockPool.STM as P
 import Utility.LockPool.LockHandle

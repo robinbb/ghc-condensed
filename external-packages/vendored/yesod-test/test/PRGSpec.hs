@@ -1,5 +1,3 @@
-{-# LANGUAGE FlexibleContexts      #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings     #-}
 {-# LANGUAGE QuasiQuotes           #-}
 {-# LANGUAGE TemplateHaskell       #-}
@@ -13,6 +11,10 @@
 -- dependency cycle that Stackage's build planner rejects, see
 -- <https://github.com/yesodweb/yesod/issues/1928>.
 module PRGSpec (spec) where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import qualified Data.ByteString.Lazy as BL
 import Data.Text (Text)

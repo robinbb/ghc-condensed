@@ -43,6 +43,10 @@ module Codec.Crypto.RSA.Exceptions(
        )
  where
 
+import Data.Either (Either)
+import Data.Bool (Bool)
+import Prelude (Integer, Integral)
+
 import qualified Codec.Crypto.RSA.Pure as Pure
 import Codec.Crypto.RSA.Pure(HashInfo,RSAError)
 import Crypto.Random

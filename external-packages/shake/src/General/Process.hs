@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE RecordWildCards #-}
 
 -- | A wrapping of createProcess to provide a more flexible interface.
@@ -6,6 +5,19 @@ module General.Process(
     Buffer, newBuffer, readBuffer,
     process, ProcessOpts(..), Source(..), Destination(..)
     ) where
+
+import Prelude (fromInteger)
+
+import Data.Either (either)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, (&&), (||))
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare))
+import Data.String (String)
+import Prelude (Double)
 
 import Control.Concurrent.Extra
 import Control.DeepSeq

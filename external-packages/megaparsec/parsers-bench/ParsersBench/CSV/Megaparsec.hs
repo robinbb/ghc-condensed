@@ -5,6 +5,10 @@ module ParsersBench.CSV.Megaparsec
   )
 where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad
 import Data.ByteString (ByteString)
 import qualified Data.ByteString as B

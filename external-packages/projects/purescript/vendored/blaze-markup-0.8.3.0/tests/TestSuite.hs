@@ -2,6 +2,9 @@
 --
 module Main where
 
+import Data.Function (($))
+import System.IO (IO)
+
 import qualified Test.Tasty as Tasty
 
 import qualified Text.Blaze.Tests

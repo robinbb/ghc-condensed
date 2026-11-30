@@ -18,14 +18,10 @@
 -- the directory which contains the first component of a relative path.
 
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE EmptyDataDecls #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE PatternGuards #-}
 {-# LANGUAGE QuasiQuotes #-}
-{-# LANGUAGE RankNTypes #-}
 
 module OsPath.PLATFORM_NAME
   (-- * Types
@@ -101,6 +97,8 @@ module OsPath.PLATFORM_NAME
   ,(-<.>)
   )
   where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Control.Applicative (Alternative(..))
 import           Control.DeepSeq (NFData (..))

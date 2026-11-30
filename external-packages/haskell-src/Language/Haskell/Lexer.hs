@@ -18,6 +18,8 @@
 
 module Language.Haskell.Lexer (Token(..), lexer) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Language.Haskell.ParseMonad
 
 import           Data.Char                   (chr, digitToInt, isAlpha, isDigit,

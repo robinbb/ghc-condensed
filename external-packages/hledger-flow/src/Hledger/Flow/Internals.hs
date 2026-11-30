@@ -2,6 +2,15 @@
 
 module Hledger.Flow.Internals where
 
+import Control.Monad ((>>=))
+
+import Data.List ((++))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO)
+
 import qualified Data.Text as T
 import Data.Version (Version, showVersion)
 import Development.GitRev

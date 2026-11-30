@@ -11,6 +11,10 @@ module Network.TLS.Struct13 (
     Handshake13R,
 ) where
 
+import Data.Bool (Bool(False, True))
+import Data.Eq (Eq)
+import Text.Show (Show(show))
+
 import Network.TLS.Imports
 import Network.TLS.Struct
 import Network.TLS.Types

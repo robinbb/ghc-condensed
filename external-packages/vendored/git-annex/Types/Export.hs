@@ -18,6 +18,16 @@ module Types.Export (
 	exportDirectories,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map, reverse)
+import Data.Function (($), (.))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Text.Show (Show)
+
 import Git.FilePath
 import Utility.Split
 import Utility.OsPath

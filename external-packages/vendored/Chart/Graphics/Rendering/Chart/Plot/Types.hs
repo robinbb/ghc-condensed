@@ -22,6 +22,8 @@ module Graphics.Rendering.Chart.Plot.Types(
 
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Graphics.Rendering.Chart.Geometry
 import Graphics.Rendering.Chart.Drawing
 import Control.Lens

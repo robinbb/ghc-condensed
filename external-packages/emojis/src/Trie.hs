@@ -11,6 +11,23 @@ module Trie
   )
   where
 
+import Prelude (fromInteger)
+
+import Data.List (concatMap, foldr, map, reverse)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (uncurry)
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad((>>=)))
+import Data.Foldable (Foldable)
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Show (Show)
+import Prelude (Num((+)))
+
 import Control.Monad (foldM)
 import qualified Data.IntMap as M
 import Data.Bifunctor (first)

@@ -1,4 +1,3 @@
-{-# LANGUAGE RankNTypes #-}
 module Data.Conduit.Network.UDP
     ( -- * UDP message representation
       SN.Message (..)
@@ -11,6 +10,12 @@ module Data.Conduit.Network.UDP
       -- * Helper Utilities
     , SN.HostPreference
     ) where
+
+import Data.Maybe (maybe)
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Data.Int (Int)
+import System.IO (IO)
 
 import Data.Conduit
 import Network.Socket (Socket)

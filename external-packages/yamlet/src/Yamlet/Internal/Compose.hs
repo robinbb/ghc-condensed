@@ -13,6 +13,25 @@ module Yamlet.Internal.Compose
   , noMergeKeys
   ) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+import Prelude (fromInteger)
+
+import Data.List (drop, map, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative((*>), (<*), (<*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(max, (>)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Num((+), (-)))
+
 import Control.Monad
 import Data.Foldable
 import Data.IntMap.Strict qualified as IM

@@ -6,9 +6,6 @@
 -- Portability : unknown
 --
 --
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE RecordWildCards #-}
 module Crypto.Store.CMS.Encrypted
     ( EncryptedContent
@@ -17,6 +14,8 @@ module Crypto.Store.CMS.Encrypted
     , encryptedContentInfoASN1S
     , parseEncryptedContentInfo
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Applicative
 import Control.Monad

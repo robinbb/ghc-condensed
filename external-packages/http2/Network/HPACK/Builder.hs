@@ -1,5 +1,7 @@
 module Network.HPACK.Builder where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 newtype Builder a = Builder ([a] -> [a])
 
 (<<) :: Builder a -> a -> Builder a

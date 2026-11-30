@@ -9,6 +9,20 @@
 
 module Annex.View where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (fst, snd, uncurry)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(max, (>)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath)
+
 import Annex.Common
 import Annex.View.ViewedFile
 import Types.View

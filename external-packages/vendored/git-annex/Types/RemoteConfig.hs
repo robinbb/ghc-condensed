@@ -9,6 +9,19 @@
 
 module Types.RemoteConfig where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (filter, map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either)
+import Data.Bool (Bool, not)
+import Control.Monad (Monad)
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq)
+import Data.String (String)
+
 import qualified Data.Map as M
 import qualified Data.Set as S
 import Data.Typeable

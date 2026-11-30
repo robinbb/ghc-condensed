@@ -1,6 +1,8 @@
 
 module Aws.Sqs.Commands.Queue where
 
+import Data.String (fromString)
+
 import           Aws.Core
 import           Aws.Sqs.Core
 import           Control.Applicative

@@ -1,5 +1,4 @@
-{-# LANGUAGE FlexibleInstances, MultiParamTypeClasses, DeriveDataTypeable,
-    GeneralizedNewtypeDeriving, CPP, StandaloneDeriving, DeriveGeneric,
+{-# LANGUAGE GeneralizedNewtypeDeriving, CPP, StandaloneDeriving, DeriveGeneric,
     DeriveTraversable, OverloadedStrings, PatternGuards #-}
 
 {-
@@ -184,6 +183,22 @@ module Text.Pandoc.Builder ( module Text.Pandoc.Definition
                            , clipRows
                            )
 where
+import Prelude (fromInteger)
+import Data.List (length, map, maximum, null, repeat, replicate, zipWith)
+import Data.Maybe (Maybe(Nothing))
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor)
+import Data.Foldable (Foldable)
+import Data.Traversable (Traversable)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, min, (<), (>)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Num((+), (-)))
 import Text.Pandoc.Definition
 import Data.String
 import qualified Data.Map as M

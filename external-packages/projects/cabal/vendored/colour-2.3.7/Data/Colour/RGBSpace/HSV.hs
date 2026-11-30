@@ -29,6 +29,13 @@ module Data.Colour.RGBSpace.HSV
  )
 where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
+import Data.Ord (Ord)
+import Prelude (Fractional((/)), Integral(mod), Num((*), (-)),
+                RealFrac(floor))
+
 import Data.Colour.RGB
 
 -- |Returns the HSV (hue-saturation-value) coordinates of an 'RGB' triple.

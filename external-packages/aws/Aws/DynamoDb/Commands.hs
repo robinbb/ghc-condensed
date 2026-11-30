@@ -11,6 +11,7 @@ module Aws.DynamoDb.Commands
     ) where
 
 -------------------------------------------------------------------------------
+
 import           Aws.DynamoDb.Commands.BatchGetItem
 import           Aws.DynamoDb.Commands.BatchWriteItem
 import           Aws.DynamoDb.Commands.DeleteItem

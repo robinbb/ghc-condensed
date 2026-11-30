@@ -12,6 +12,16 @@ module Annex.RepoSize (
 	getLiveRepoSizes,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (const, flip, ($), (.))
+import Data.Eq (Eq((==)))
+import Prelude (Num((+), (-)))
+
 import Annex.Common
 import qualified Annex
 import Annex.Branch (UnmergedBranches(..), getBranch)

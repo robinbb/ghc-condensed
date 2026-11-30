@@ -11,6 +11,18 @@
 -- as used [in the blog post](#).
 module RERE.Examples where
 
+import Data.String (fromString)
+
+import Data.Either (Either(Left))
+import Data.Bool ((&&))
+import Data.Function (($))
+import Control.Monad (Monad((>>)))
+import Control.Applicative (Applicative((*>)))
+import Data.Ord (Ord((<=), (>=)))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import System.IO (IO)
+
 import Control.Applicative (some, (<|>))
 import Control.Monad       (void)
 import Data.Void           (Void)

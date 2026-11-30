@@ -2,6 +2,8 @@
 
 module Examples.SYB where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Generics
 import Data.Generics.PlaySYB
 

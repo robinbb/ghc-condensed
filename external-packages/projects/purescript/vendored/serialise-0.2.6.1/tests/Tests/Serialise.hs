@@ -1,13 +1,15 @@
 {-# LANGUAGE CPP                  #-}
 {-# LANGUAGE ConstraintKinds     #-}
-{-# LANGUAGE DeriveDataTypeable  #-}
 {-# LANGUAGE DeriveGeneric       #-}
 {-# LANGUAGE OverloadedStrings   #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 module Tests.Serialise
   ( testTree     -- :: TestTree
   , testGenerics -- :: TestTree
   ) where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 #if MIN_VERSION_base(4,8,0)
 import           Data.Functor.Identity

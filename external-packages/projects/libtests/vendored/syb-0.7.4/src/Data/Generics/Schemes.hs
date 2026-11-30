@@ -1,4 +1,4 @@
-{-# LANGUAGE RankNTypes, ScopedTypeVariables, CPP #-}
+{-# LANGUAGE CPP #-}
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  Data.Generics.Schemes
@@ -37,11 +37,20 @@ module Data.Generics.Schemes (
         gfindtype
 
  ) where
+import Prelude (fromInteger)
 
 ------------------------------------------------------------------------------
 
 #ifdef __HADDOCK__
 import Prelude
+#else
+import Data.List (foldl, foldr, length, sum, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (const, (.))
+import Data.Ord (Ord(max))
+import Data.Int (Int)
+import Prelude (Num((+)))
 #endif
 import Data.Data
 import Data.Generics.Aliases

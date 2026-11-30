@@ -1,6 +1,13 @@
-{-# LANGUAGE ScopedTypeVariables       #-}
 
 module Text.XmlHtml.TestCommon where
+
+import Data.Either (Either, either)
+import Data.Bool (Bool(False, True), not)
+import Data.Function (const, ($), (.))
+import Control.Monad (Monad(return, (>>)))
+import Data.Eq (Eq)
+import Data.String (String)
+import Text.Show (Show)
 
 import           Control.Exception as E
 import           System.IO.Unsafe

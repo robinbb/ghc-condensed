@@ -24,6 +24,8 @@ module Data.ByteString.Builder.Prim.Internal.Base16 (
   , encode8_as_16h
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.ByteString          as S
 import qualified Data.ByteString.Internal as S
 

@@ -4,6 +4,8 @@ module Naive (
     stringToInteger,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Char (ord)
 
 import qualified Data.ByteString as BS

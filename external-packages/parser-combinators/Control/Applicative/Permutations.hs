@@ -55,6 +55,12 @@ module Control.Applicative.Permutations
   )
 where
 
+import Data.List (foldr)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Function (flip, id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Semigroup (Semigroup((<>)))
+
 import Control.Applicative
 import Data.Function ((&))
 

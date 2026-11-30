@@ -2,6 +2,10 @@
 
 module A1Spec where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Crypto.HPKE
 import Crypto.HPKE.Internal
 import Data.ByteString ()

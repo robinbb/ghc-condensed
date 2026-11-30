@@ -8,8 +8,6 @@
 -- ℤ/nℤ is a finite field and is defined as the set of natural number:
 -- {0, 1, ..., n − 1}.
 --
-{-# LANGUAGE DataKinds #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE TypeOperators #-}
 module Basement.Bounded

@@ -1,12 +1,7 @@
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedLists #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 {- |
    Module      : Text.Pandoc.Readers.Typst
@@ -23,6 +18,30 @@ module Text.Pandoc.Readers.Typst
   ( readTypst
   )
 where
+
+import Data.String (fromString)
+import GHC.IsList (fromList, fromListN, toList)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (all, foldr, length, map, null, repeat, replicate, reverse,
+                  splitAt, sum, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap, (<$)), (<$>))
+import Control.Monad (Monad((>>), (>>=)), MonadFail(fail), mapM)
+import Control.Applicative (Applicative(pure, (*>), (<*>)))
+import Data.Foldable (Foldable(foldMap))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=), (>), (>=)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Text.Show (Show(show))
+import Prelude (Fractional((/)), Integer, Num((*), (+), (-)),
+                Real(toRational), RealFrac(floor), error, fromIntegral)
 
 import Text.Pandoc.Class
 import Text.Pandoc.Sources

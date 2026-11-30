@@ -1,7 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE Unsafe #-}
 
 -- |
@@ -21,6 +17,21 @@ module Text.Megaparsec.Debug
     dbg',
   )
 where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (lines, null, splitAt, unlines, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst)
+import Data.Function (flip, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid)
+import Text.Show (Show(show))
+import Prelude (Num((-)))
 
 import Control.Monad.Identity (IdentityT, mapIdentityT)
 import qualified Control.Monad.Trans.RWS.Lazy as L
@@ -219,8 +230,11 @@ instance
   (VisualStream s, ShowErrorComponent e) =>
   MonadParsecDbg e s (ParsecT e s m)
   where
+  dbg :: forall a. Show a => String -> ParsecT e s m a -> ParsecT e s m a
   dbg lbl p = ParsecT $ \s cok cerr eok eerr ->
-    let l = dbgLog lbl
+    let l :: DbgItem s e a -> String
+        l = dbgLog lbl
+        unfold :: s -> [Token s]
         unfold = streamTake 40
         cok' x s' hs =
           flip trace (cok x s' hs) $

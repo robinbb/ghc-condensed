@@ -4,6 +4,12 @@ module Happstack.Server.Internal.LogFormat
   , formatRequestCombined
   ) where
 
+import Data.List (unwords, (++))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integer)
+
 import Data.Time.Format (FormatTime(..), formatTime, defaultTimeLocale)
 
 -- | Format the time as describe in the Apache combined log format.

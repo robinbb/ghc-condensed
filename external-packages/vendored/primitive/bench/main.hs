@@ -1,10 +1,26 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE KindSignatures #-}
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (length, map, zipWith, (++))
+import Data.Tuple (uncurry)
+import Data.Bool ((&&))
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>)), MonadFail(fail), sequence_)
+import Control.Applicative (Applicative((*>), (<*)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, max, min, (<), (<=), (>)))
+import Data.Enum (Enum(enumFromTo))
+import Data.Word (Word)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mconcat))
+import Text.Show (Show(show))
+import Prelude (Num((*), (+), (-)), error, ($!))
 import Test.Tasty.Bench
 import Control.Monad.ST
 import Data.Primitive

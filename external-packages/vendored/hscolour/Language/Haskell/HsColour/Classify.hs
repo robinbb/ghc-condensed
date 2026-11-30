@@ -3,6 +3,8 @@ module Language.Haskell.HsColour.Classify
   , tokenise
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Char (isSpace, isUpper, isLower, isDigit)
 import Data.List
 

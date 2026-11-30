@@ -27,6 +27,19 @@ module Unicode.Char.Numeric
     , intToDigit
     ) where
 
+import Control.Monad ((>>=))
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool, otherwise, (&&))
+import Data.Char (Char)
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.Ratio (Rational)
+import Text.Show (Show(show))
+import Prelude (Integer, Integral, Num(fromInteger), errorWithoutStackTrace)
+
 import Data.Char (digitToInt, intToDigit, isDigit, isHexDigit, isOctDigit)
 import Data.Int (Int64)
 import Data.Maybe (isJust)

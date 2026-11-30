@@ -13,6 +13,10 @@ Test for the interoperability between haskell and lua.
 -}
 module HsLua.Class.PushableTests (tests) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.ByteString (ByteString)
 import HsLua.Class.Pushable (Pushable (push))
 import HsLua.Core (gettop, equal, nth)

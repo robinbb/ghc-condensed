@@ -9,6 +9,14 @@
 
 module Command.SendKey where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool, otherwise)
+import Data.Function (const, id, ($), (.))
+import Data.Eq (Eq((==)))
+
 import Command
 import Annex.Content
 import Annex

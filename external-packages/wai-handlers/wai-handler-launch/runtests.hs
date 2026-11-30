@@ -1,4 +1,6 @@
 {-# LANGUAGE OverloadedStrings #-}
+import Data.String (fromString)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Network.Wai.Handler.Launch (insideHead)
 import Test.Hspec
 import Test.Hspec.HUnit

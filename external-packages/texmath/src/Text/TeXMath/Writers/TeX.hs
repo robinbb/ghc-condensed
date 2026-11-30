@@ -20,6 +20,25 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
 module Text.TeXMath.Writers.TeX (writeTeX, writeTeXWith, addLaTeXEnvironment) where
 
+import Data.String (fromString)
+import Prelude (fromInteger, negate)
+
+import Data.List (all, elem, filter, map, null, replicate, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (flip, id, ($), (.))
+import Data.Functor (Functor, (<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), mapM_, (=<<))
+import Control.Applicative (Applicative)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Data.Ratio (Rational)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import Prelude (Num((*)), RealFrac(floor), error)
+
 import Text.TeXMath.Types
 import Text.TeXMath.Unicode.ToTeX (getTeXMath)
 import Text.TeXMath.Unicode.ToUnicode (fromUnicode)

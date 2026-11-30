@@ -13,6 +13,14 @@ module Logs.Trust.Basic (
 	trustMapLoad',
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($), (.))
+import Data.Ord (Ord(min))
+import Prelude (error)
+
 import Annex.Common
 import Types.TrustLevel
 import qualified Annex.Branch

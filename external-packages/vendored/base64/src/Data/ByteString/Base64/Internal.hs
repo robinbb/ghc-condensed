@@ -16,6 +16,14 @@ module Data.ByteString.Base64.Internal
 ) where
 
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Either (Either(Left))
+import Data.Bool (otherwise)
+import Data.Eq (Eq((==)))
+import System.IO (IO)
+
 import qualified Data.ByteString as BS
 import Data.ByteString.Internal
 import Data.Text (Text)

@@ -12,6 +12,15 @@
 --
 module Data.Acid.Common where
 
+
+import Data.Eq ((==))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map)
+import Data.Function (($), (.))
+import Control.Applicative (Applicative(pure, (<*>)))
+
 import Data.Acid.Core
 
 import Control.Monad

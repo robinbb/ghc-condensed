@@ -1,5 +1,10 @@
 module QC.Text.FastSet where
 
+import Data.List (all, elem, (++))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+
 import Test.Tasty (TestTree)
 import Test.Tasty.QuickCheck (testProperty)
 import Test.QuickCheck

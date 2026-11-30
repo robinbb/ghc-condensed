@@ -78,13 +78,10 @@ library
   default-language:
       Haskell2010
   default-extensions:
-      NoImplicitPrelude
-      MultiParamTypeClasses
       FunctionalDependencies
       ForeignFunctionInterface
       GeneralizedNewtypeDeriving
-      FlexibleContexts
-      FlexibleInstances
+
 
   build-depends:
         regex-base == 0.94.*

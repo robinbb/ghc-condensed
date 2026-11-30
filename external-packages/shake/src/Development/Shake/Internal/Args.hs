@@ -7,6 +7,23 @@ module Development.Shake.Internal.Args(
     shakeArgs, shakeArgsWith, shakeArgsOptionsWith
     ) where
 
+import Prelude (fromInteger)
+
+import Data.Bool (Bool(False, True), not, (||))
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(max, min, (<), (>=)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Enum (Enum(fromEnum, pred, succ, toEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (read, reads)
+import Text.Show (Show(show))
+import System.IO (IO, appendFile, readFile)
+import Prelude (asTypeOf)
+
 import Development.Shake.Internal.Paths
 import Development.Shake.Internal.Options
 import Development.Shake.Internal.Core.Rules

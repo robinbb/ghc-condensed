@@ -2,6 +2,15 @@
 
 module CSVImport.ImportHelperTurtleTests where
 
+import Control.Monad ((>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (init)
+import Data.Either (Either(Right))
+import Data.Function (($), (.))
+import Data.Semigroup (Semigroup((<>)))
+
 import Control.Concurrent.STM (newTChanIO)
 import Data.Either (lefts)
 import qualified Data.Map.Strict as Map

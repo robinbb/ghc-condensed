@@ -46,6 +46,9 @@ module Text.RSS1.Utils
   , removeKnownAttrs
   ) where
 
+
+import Data.String (fromString)
+
 import Prelude.Compat
 
 import Data.XML.Compat

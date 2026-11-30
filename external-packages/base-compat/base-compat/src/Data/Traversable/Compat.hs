@@ -1,7 +1,6 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 {-# LANGUAGE Trustworthy #-}
 #if !(MIN_VERSION_base(4,18,0))
-{-# LANGUAGE ScopedTypeVariables #-}
 #endif
 module Data.Traversable.Compat (
   module Base

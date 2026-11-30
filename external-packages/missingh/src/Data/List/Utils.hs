@@ -50,6 +50,24 @@ module Data.List.Utils(-- * Merging
                      -- sub,
                     ) where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger, negate)
+
+import Data.List (drop, elem, filter, length, lines, lookup, map, reverse,
+                  splitAt, unlines, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, (<=)), Ordering(EQ))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read, read, reads)
+import Text.Show (Show(show))
+import Prelude (error, seq)
+
 import           Control.Monad.State (State, get, put)
 import           Data.List           (elemIndices, findIndex, intercalate,
                                       isInfixOf, isPrefixOf, isSuffixOf, nub,

@@ -5,13 +5,20 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE RankNTypes #-}
 
 module Messages.Serialized (
 	relaySerializedOutput,
 	outputSerialized,
 	waitOutputSerializedResponse,
 ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False))
+import Data.Function (const, id, ($))
 
 import Common
 import Annex

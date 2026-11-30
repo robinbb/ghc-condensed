@@ -2,6 +2,22 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Data.Conduit.ProcessSpec (spec, main) where
 
+import Data.Eq ((==))
+import Control.Monad ((>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (mapM_)
+import Data.Enum (Enum(pred))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO)
+import Prelude (Num((+)), error)
+
 import Test.Hspec
 import Test.Hspec.QuickCheck (prop)
 import Data.Conduit

@@ -5,4 +5,5 @@
 module Data.Either.Compat.Repl (
   module Data.Either.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" Data.Either.Compat

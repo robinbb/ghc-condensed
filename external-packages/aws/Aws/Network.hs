@@ -1,5 +1,17 @@
 module Aws.Network where
 
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (head)
+import Data.Bool (Bool(False))
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)))
+import Data.String (String)
+import System.IO (IO)
+
 import Data.Maybe
 import Control.Exception
 import Network.BSD (getProtocolNumber)

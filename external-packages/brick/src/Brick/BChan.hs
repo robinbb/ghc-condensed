@@ -8,6 +8,17 @@ module Brick.BChan
   )
 where
 
+import Control.Monad ((>>=))
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (fromIntegral)
+
 import Control.Concurrent.STM.TBQueue
 import Control.Monad.STM (atomically, orElse)
 

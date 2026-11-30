@@ -52,6 +52,15 @@ module Unicode.Char.Normalization
     )
 where
 
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe)
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (Num((+), (-)))
+
 import Control.Exception (assert)
 import Data.Char (ord)
 import GHC.Base (unsafeChr)

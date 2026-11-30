@@ -18,6 +18,9 @@ module Language.Haskell.TH.Optics.Internal
   , TyVarBndrSpec
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import GHC.OverloadedLabels (fromLabel)
+
 import Data.Map as Map hiding (map, toList)
 import Data.Maybe (fromMaybe)
 import Data.Foldable (traverse_)

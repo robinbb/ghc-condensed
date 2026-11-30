@@ -9,6 +9,8 @@ module Language.Haskell.Lexer
   , module Language.Haskell.Lexer.Position
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Language.Haskell.Lexer.Lex(haskellLex)
 import Language.Haskell.Lexer.Utils
 import Language.Haskell.Lexer.Layout(layoutPre,PosToken)

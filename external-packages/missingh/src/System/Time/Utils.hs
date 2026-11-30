@@ -31,6 +31,17 @@ module System.Time.Utils(
                      renderSecs, renderTD
                     )
 where
+import Control.Monad ((>>=))
+import Data.List (concat, dropWhile, map, take, zip, (++))
+import Data.Bool (Bool(False))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integer, Num(fromInteger, (*), (+), (-)), Real(toRational),
+                RealFrac(floor), fromIntegral, (^))
 import safe Data.Ratio ( (%) )
 import safe System.Time
     ( diffClockTimes,

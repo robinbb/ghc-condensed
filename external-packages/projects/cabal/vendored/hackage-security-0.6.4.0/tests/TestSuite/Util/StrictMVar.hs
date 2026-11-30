@@ -7,6 +7,8 @@ module TestSuite.Util.StrictMVar (
   , CC.readMVar
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Concurrent (MVar)
 import Control.Exception
 import qualified Control.Concurrent as CC

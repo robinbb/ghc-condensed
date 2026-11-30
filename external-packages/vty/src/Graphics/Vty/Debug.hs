@@ -11,6 +11,14 @@ module Graphics.Vty.Debug
   )
 where
 
+import Data.List (all, filter, length, null)
+import Data.Bool (Bool(False, True), not)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Enum (Enum(toEnum))
+import Data.Int (Int)
+import Text.Show (Show)
+
 import Graphics.Vty.Attributes
 import Graphics.Vty.Image (DisplayRegion)
 import Graphics.Vty.Span

@@ -14,6 +14,16 @@ module Hledger.Cli.Anon
     )
 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map)
+import Data.Function (flip, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Data.Int (Int)
+import Prelude (fromIntegral)
+
 import Control.Arrow (first)
 import Data.Hashable (hash)
 import Data.Word (Word32)

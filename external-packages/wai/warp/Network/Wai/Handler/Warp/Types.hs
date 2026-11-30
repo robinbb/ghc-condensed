@@ -3,6 +3,17 @@
 
 module Network.Wai.Handler.Warp.Types where
 
+import Data.String (fromString)
+
+import Data.List ((++))
+import Data.Bool (Bool(False, True))
+import Data.Function ((.))
+import Data.Eq (Eq)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+import Prelude (Integer, ($!))
+
 import Control.Concurrent.STM (TVar)
 import qualified Control.Exception as E
 import qualified Data.ByteString as S

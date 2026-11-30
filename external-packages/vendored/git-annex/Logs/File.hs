@@ -24,6 +24,15 @@ module Logs.File (
 	fileLines',
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=)))
+import Data.String (String)
+
 import Annex.Common
 import Annex.Perms
 import Annex.LockFile

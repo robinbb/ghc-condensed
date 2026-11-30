@@ -12,6 +12,11 @@ Tests of the org reader.
 -}
 module Tests.Readers.Org (tests) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
 import Test.Tasty (TestTree, testGroup)
 import qualified Tests.Readers.Org.Block as Block
 import qualified Tests.Readers.Org.Directive as Directive

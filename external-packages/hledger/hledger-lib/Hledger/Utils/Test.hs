@@ -1,6 +1,4 @@
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Hledger.Utils.Test (
    module Test.Tasty
@@ -19,6 +17,21 @@ module Hledger.Utils.Test (
   ,assertParseStateOn
 )
 where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List ((++))
+import Data.Either (Either(Left, Right), either)
+import Data.Function (const, id, ($), (.))
+import Control.Monad (Monad(return), (=<<))
+import Control.Applicative (Applicative((<*)))
+import Data.Eq (Eq)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
 
 import Control.Monad (unless)
 import Control.Monad.Except (ExceptT(..), liftEither, runExceptT, withExceptT)

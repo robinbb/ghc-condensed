@@ -6,6 +6,8 @@ module Hledger.Flow.Reports
   )
 where
 
+import Data.String (fromString)
+
 import Control.Concurrent.STM
 import Control.Monad (unless, when)
 import Data.Char (toLower)

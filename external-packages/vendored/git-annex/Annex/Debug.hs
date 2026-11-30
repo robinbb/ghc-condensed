@@ -16,6 +16,13 @@ module Annex.Debug (
 	parseDebugSelector,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (id, ($))
+import Data.String (String)
+
 import Common
 import qualified Annex
 import Utility.Debug hiding (fastDebug)

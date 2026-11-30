@@ -1,5 +1,14 @@
 module WriteSpec ( writeSpec ) where
 
+import Control.Monad ((>>=))
+import Data.String (fromString)
+
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>)), (=<<))
+import Data.Eq (Eq((==)))
+import System.IO (IO)
+import Prelude (error)
+
 import TestInit
 
 import Data.Text (Text)

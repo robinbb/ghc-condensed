@@ -2,6 +2,22 @@
 
 module QC.Combinator where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (elem, length, map, replicate)
+import Data.Maybe (Maybe(Just), maybe)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False), (&&))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative((*>), (<*), (<*>)))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Num((+)))
+
 #if !MIN_VERSION_base(4,8,0)
 import Control.Applicative ((<*>), (<$>), (<*), (*>))
 #endif

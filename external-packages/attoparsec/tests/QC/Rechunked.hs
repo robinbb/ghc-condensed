@@ -5,6 +5,21 @@ module QC.Rechunked (
     , rechunkT
     ) where
 
+import Data.Eq ((==))
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.List (map, repeat, reverse)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (uncurry)
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return), (=<<))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import Prelude (Num((-)), error)
+
 import Control.Monad (forM, forM_)
 import Control.Monad.ST (ST, runST)
 import Data.List (unfoldr)

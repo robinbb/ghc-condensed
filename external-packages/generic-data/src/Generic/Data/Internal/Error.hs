@@ -1,8 +1,4 @@
 {-# LANGUAGE ConstraintKinds #-}
-{-# LANGUAGE DataKinds #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UndecidableInstances #-}
@@ -18,6 +14,9 @@
 -- export it from an external module.
 
 module Generic.Data.Internal.Error where
+
+import Data.Bool (Bool(False, True))
+import Prelude (type (~))
 
 import Data.Kind
 import Data.Type.Bool

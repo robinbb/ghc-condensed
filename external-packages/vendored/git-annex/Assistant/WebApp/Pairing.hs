@@ -7,6 +7,19 @@
 
 module Assistant.WebApp.Pairing where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool)
+import Data.Function (($))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (error)
+
 import Assistant.Common
 import qualified Utility.MagicWormhole as Wormhole
 import Command.P2P (wormholePairing, PairingResult(..))

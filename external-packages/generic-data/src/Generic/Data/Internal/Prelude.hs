@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
 
 -- | Generic deriving for standard classes in base
 --
@@ -11,6 +10,17 @@
 -- export it from an external module.
 
 module Generic.Data.Internal.Prelude where
+
+import Data.List (foldr)
+import Data.Bool (Bool)
+import Data.Function ((.))
+import Data.Functor (Functor(fmap, (<$)))
+import Control.Applicative (Applicative(liftA2, pure, (<*>)))
+import Data.Foldable (Foldable(foldMap))
+import Data.Traversable (Traversable(sequenceA, traverse))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare), Ordering)
+import Data.Monoid (Monoid(mappend, mempty))
 
 import Control.Applicative (liftA2, Alternative(..))
 import Data.Function (on)

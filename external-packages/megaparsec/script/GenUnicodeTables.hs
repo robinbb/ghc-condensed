@@ -10,6 +10,8 @@
 -- The script only needs the packages that come with GHC.
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad (forM, unless, when)
 import Data.Char (isHexDigit, isSpace, ord)
 import Data.List (foldl', intercalate, sort)

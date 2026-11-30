@@ -3,6 +3,9 @@ module Language.PureScript.Docs.Collect
   ( collectDocs
   ) where
 
+
+import Data.String (fromString)
+
 import Protolude hiding (check)
 
 import Control.Arrow ((&&&))

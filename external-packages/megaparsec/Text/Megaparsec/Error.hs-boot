@@ -6,6 +6,8 @@ module Text.Megaparsec.Error
   )
 where
 
+import Data.Kind (Type)
+
 type role ParseError nominal nominal
 
-data ParseError s e
+data ParseError (s :: Type) (e :: Type)

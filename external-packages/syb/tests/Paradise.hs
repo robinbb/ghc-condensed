@@ -1,5 +1,9 @@
 module Paradise (tests) where
 
+import Prelude (fromInteger, fromRational)
+
+import Prelude (Double, Num((*), (+)))
+
 {-
 
 This test runs the infamous PARADISE benchmark,

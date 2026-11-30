@@ -15,6 +15,7 @@
 module Generic.Data.Orphans where
 
 #if __GLASGOW_HASKELL__ < 912 && !MIN_VERSION_base_orphans(0,9,3)
+
 import Data.Functor.Classes
 import Data.Orphans ()
 import Data.Semigroup

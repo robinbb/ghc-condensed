@@ -23,6 +23,24 @@ module Text.Pandoc.Readers.Org.BlockStarts
   , endOfBlock
   ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (length, notElem)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor (Functor((<$)), (<$>))
+import Control.Monad (Monad(return), (=<<))
+import Control.Applicative (Applicative(pure, (*>), (<*), (<*>)))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend))
+import Prelude (Num((+)))
+
 import Control.Monad (void, guard)
 import Data.Char (isAlphaNum, isDigit)
 import Data.Text (Text)

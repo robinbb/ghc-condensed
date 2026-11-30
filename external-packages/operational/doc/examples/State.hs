@@ -5,8 +5,10 @@
     State monad and monad transformer
     
 ------------------------------------------------------------------------------}
-{-# LANGUAGE GADTs, Rank2Types, FlexibleInstances #-}
+{-# LANGUAGE GADTs #-}
 module State where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Monad
 import Control.Monad.Operational

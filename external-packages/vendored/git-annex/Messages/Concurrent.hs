@@ -10,6 +10,16 @@
 
 module Messages.Concurrent where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($), (.))
+import Data.String (String)
+import Text.Show (Show(show))
+
 import Types
 import Types.Messages
 import qualified Annex

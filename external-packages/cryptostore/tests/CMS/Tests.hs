@@ -2,6 +2,8 @@
 {-# OPTIONS_GHC -Wno-incomplete-uni-patterns -Wno-deprecations #-}
 module CMS.Tests (cmsTests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad
 
 import qualified Data.ByteString as B

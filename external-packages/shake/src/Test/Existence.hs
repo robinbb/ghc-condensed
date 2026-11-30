@@ -1,5 +1,13 @@
 module Test.Existence(main) where
 
+import Control.Monad (fail, (>>=), (>>))
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False))
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+import System.IO (IO)
+
 import Development.Shake
 import Development.Shake.Internal.FileInfo
 import Development.Shake.Internal.FileName

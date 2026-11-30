@@ -1,5 +1,4 @@
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE FlexibleInstances #-}
 
 -- | This module gives you a way to mount applications under sub-URIs.
 -- For example:
@@ -23,6 +22,18 @@ module Network.Wai.UrlMap (
     mountRoot,
     mapUrls,
 ) where
+
+import Data.String (fromString)
+
+import Data.List (foldl, foldr, map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (snd)
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Foldable (Foldable)
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq)
 
 import Control.Applicative
 import qualified Data.ByteString as B

@@ -39,18 +39,11 @@ common language
                         DeriveGeneric
                         DeriveTraversable
                         EmptyCase
-                        FlexibleContexts
-                        FlexibleInstances
                         FunctionalDependencies
                         GADTs
                         GeneralizedNewtypeDeriving
-                        InstanceSigs
-                        KindSignatures
-                        LambdaCase
                         OverloadedLabels
                         PatternSynonyms
-                        RankNTypes
-                        ScopedTypeVariables
                         TupleSections
                         TypeApplications
                         TypeFamilies

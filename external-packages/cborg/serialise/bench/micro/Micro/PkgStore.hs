@@ -1,6 +1,10 @@
 {-# OPTIONS_GHC -fno-warn-orphans -fsimpl-tick-factor=500 #-}
 module Micro.PkgStore (serialise, deserialise) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Micro.Types
 import Data.Store as Store
 import Data.ByteString as BS

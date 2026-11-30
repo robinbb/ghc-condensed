@@ -21,6 +21,15 @@ module Crypto.Cipher.RC4 (
     State,
 ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (fromIntegral, ($!))
+
 import Crypto.Internal.ByteArray (
     ByteArray,
     ByteArrayAccess,

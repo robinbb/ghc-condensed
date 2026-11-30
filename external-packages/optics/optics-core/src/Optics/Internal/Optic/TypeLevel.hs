@@ -6,6 +6,10 @@
 -- warning in subsequent releases.
 module Optics.Internal.Optic.TypeLevel where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind
 import GHC.TypeLits
 

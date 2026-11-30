@@ -1,5 +1,13 @@
 module Yesod.Core.Types.Content where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe)
+import Data.Int (Int)
+import System.IO (FilePath, IO)
+
 import qualified Data.ByteString.Builder as BB
 import Control.Monad.Trans.Resource (ResourceT)
 import Data.Conduit (Flush, ConduitT)

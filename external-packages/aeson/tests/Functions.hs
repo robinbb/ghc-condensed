@@ -1,10 +1,10 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 
 module Functions
     (
       approxEq
     , approxEqWith
     ) where
+
 
 import Prelude.Compat
 

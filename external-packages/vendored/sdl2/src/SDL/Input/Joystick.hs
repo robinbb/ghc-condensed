@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE PatternSynonyms #-}
 
@@ -27,6 +25,21 @@ module SDL.Input.Joystick
   , numHats
   , JoyDeviceConnection(..)
   ) where
+
+import Control.Monad ((>>), (>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Bool (Bool)
+import Data.Function (($))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Num((-)))
 
 import Control.Monad.IO.Class (MonadIO, liftIO)
 import Data.Data (Data)

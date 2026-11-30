@@ -1,7 +1,7 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE NamedFieldPuns #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Aeson           (encode, Value)
 import qualified Data.ByteString      as S (getContents)
 import qualified Data.ByteString.Lazy as L (putStr, writeFile)

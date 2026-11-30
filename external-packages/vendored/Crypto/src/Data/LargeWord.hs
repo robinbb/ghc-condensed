@@ -15,6 +15,8 @@
 module Data.LargeWord
    (LargeKey,Word96,Word128,Word160,Word192,Word224,Word256) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Word
 import Data.Bits
 import Numeric

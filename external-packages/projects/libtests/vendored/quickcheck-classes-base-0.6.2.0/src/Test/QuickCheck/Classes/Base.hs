@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE KindSignatures #-}
 
 {-# OPTIONS_GHC -Wall #-}
 
@@ -73,11 +72,21 @@ module Test.QuickCheck.Classes.Base
   , Proxy2(..)
   ) where
 
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Function (flip, ($), (.))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import System.IO (IO, putStr, putStrLn)
+import Prelude (Num((+)))
+
 --
 -- re-exports
 --
 
 -- Ground Types
+import Data.Kind (Type)
 import Test.QuickCheck.Classes.Bits
 import Test.QuickCheck.Classes.Enum
 import Test.QuickCheck.Classes.Eq
@@ -255,11 +264,11 @@ instance Monoid Status where
 
 -- | In older versions of GHC, Proxy is not poly-kinded,
 --   so we provide Proxy1.
-data Proxy1 (f :: * -> *) = Proxy1
+data Proxy1 (f :: Type -> Type) = Proxy1
 
 -- | In older versions of GHC, Proxy is not poly-kinded,
 --   so we provide Proxy2.
-data Proxy2 (f :: * -> * -> *) = Proxy2
+data Proxy2 (f :: Type -> Type -> Type) = Proxy2
 
 -- This is used internally to work around a missing Monoid
 -- instance for IO on older GHCs.

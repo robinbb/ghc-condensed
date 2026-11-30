@@ -1,6 +1,7 @@
 -- Miscellaneous tests.
 
 {-# LANGUAGE TemplateHaskell #-}
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.QuickCheck
 import Test.QuickCheck.Random
 import Data.Map

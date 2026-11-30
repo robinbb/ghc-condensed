@@ -7,6 +7,19 @@ module Hledger.Cli.Anchor (
     headerDateSpanCell,
     ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (all, filter, map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (snd)
+import Data.Bool (not, (||))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+
 import Data.Text qualified as Text
 import Data.Text (Text)
 import Data.Time (Day)

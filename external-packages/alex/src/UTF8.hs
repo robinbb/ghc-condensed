@@ -1,7 +1,16 @@
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE OverloadedLists  #-}
 
 module UTF8 where
+
+import GHC.IsList (fromListN)
+import Prelude (fromInteger)
+
+import Data.Bool (otherwise)
+import Data.Char (Char)
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
+import Data.Ord (Ord((<=)))
+import Prelude (Num((+)), fromIntegral)
 
 import Data.Word ( Word8 )
 import Data.Bits ( (.&.), shiftR )

@@ -29,6 +29,18 @@ module Toml.Syntax.Token (
     offsetDateTimePatterns,
     ) where
 
+import Prelude (fromInteger, negate)
+
+import Data.List (filter, head)
+import Data.Tuple (fst)
+import Data.Bool (Bool, (||))
+import Data.Char (Char)
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Text.Read (Read, ReadS, read)
+import Text.Show (Show)
+import Prelude (Double, Fractional((/)), Integer, Num, error)
+
 import Data.Char (digitToInt)
 import Data.Time (Day, LocalTime, TimeOfDay, ZonedTime)
 import Data.Text (Text)

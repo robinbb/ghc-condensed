@@ -1,5 +1,16 @@
 module Hledger.Interest.Rate ( Rate, perAnno, perAnnoSchedule, constant, bgb288, ingDiba, db24 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (dropWhile, head, last, takeWhile)
+import Data.Tuple (fst)
+import Data.Function (($))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Prelude (Fractional((/)), Integer, Num((+)))
+
 import Data.Time.Calendar
 import Data.Time.Calendar.OrdinalDate
 import Data.Decimal

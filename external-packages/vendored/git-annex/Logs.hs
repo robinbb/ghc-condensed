@@ -9,6 +9,16 @@
 
 module Logs where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool, otherwise, (||))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import Text.Show (Show)
+import Prelude (Num((+), (-)))
+
 import Annex.Common
 import Annex.DirHashes
 import qualified Utility.OsString as OS

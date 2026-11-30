@@ -18,6 +18,8 @@ module Harness
   , equateCxt
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Control.Monad
 import qualified Data.Map as Map
 import           Data.Map (Map)

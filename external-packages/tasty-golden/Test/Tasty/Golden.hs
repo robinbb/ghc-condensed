@@ -89,6 +89,19 @@ module Test.Tasty.Golden
   )
   where
 
+import Data.String (fromString)
+
+import Data.List (concat, elem, filter, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True), not)
+import Data.Function (flip, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=)))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import Prelude (seq)
+
 import Test.Tasty
 import Test.Tasty.Golden.Advanced
 import Test.Tasty.Golden.Internal

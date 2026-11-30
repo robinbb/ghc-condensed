@@ -1,3 +1,21 @@
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (concatMap, drop, elem, filter, map, replicate, take,
+                  unlines, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False, True))
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return), MonadFail(fail), mapM, mapM_)
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (error, ($!))
 import Criterion.Main
 import Criterion.Types (Config (..))
 import qualified Data.Map as Map

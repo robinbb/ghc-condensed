@@ -7,6 +7,13 @@ module Development.Shake.Internal.History.Server(
     serverUpload
     ) where
 
+import Control.Monad ((>>=))
+
+import Data.Function (($))
+import Control.Monad (MonadFail(fail))
+import Control.Applicative (Applicative(pure))
+import System.IO (FilePath, IO, print)
+
 import Development.Shake.Internal.History.Bloom
 import Development.Shake.Internal.History.Serialise
 import Development.Shake.Internal.Value

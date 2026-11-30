@@ -2,6 +2,14 @@
 
 module Data.Generics.Any.Prelude where
 
+import Prelude (fromInteger)
+
+import Data.List ((!!))
+import Data.Bool (Bool, (||))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Prelude (error)
+
 import Data.Generics.Any
 import Data.Maybe
 

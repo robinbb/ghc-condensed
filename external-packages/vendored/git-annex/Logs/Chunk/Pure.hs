@@ -14,6 +14,14 @@ module Logs.Chunk.Pure
 	, buildLog
 	) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Text.Show (Show)
+import Prelude (Integer)
+
 import Annex.Common
 import Logs.MapLog
 import Data.Int

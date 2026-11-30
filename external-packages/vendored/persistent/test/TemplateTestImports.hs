@@ -7,6 +7,13 @@ module TemplateTestImports
     , module X
     ) where
 
+import Data.Eq ((==))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Eq (Eq)
+import Text.Show (Show)
+
 import Data.Aeson.TH
 import Test.QuickCheck
 

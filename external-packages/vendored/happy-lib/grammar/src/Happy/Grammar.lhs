@@ -25,6 +25,17 @@ The Grammar data type.
 >       eofName, epsilonTok,
 >       ) where
 
+> import Prelude (fromInteger)
+> import Data.Maybe (Maybe)
+> import Data.Bool (Bool(False, True))
+> import Data.Function ((.))
+> import Data.Eq (Eq((==)))
+> import Data.Ord (Ord)
+> import Data.Enum (Enum)
+> import Data.Int (Int)
+> import Data.String (String)
+> import Text.Read (Read)
+> import Text.Show (Show(showsPrec), showString, shows)
 > import Data.Array
 > import Happy.Grammar.ExpressionWithHole (ExpressionWithHole)
 

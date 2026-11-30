@@ -6,6 +6,20 @@
 
 module PubKey.ECDSASpec (spec) where
 
+import Control.Monad ((>>), (>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (sequence_)
+import Control.Applicative (Applicative(pure))
+import Data.Ord (Ord((<=)))
+import Text.Show (Show(show))
+import Prelude (Integer, Integral(div), Num((-)))
+
 import Crypto.Hash
 import Crypto.Number.Serialize
 import Crypto.PubKey.ECC.ECDSA (

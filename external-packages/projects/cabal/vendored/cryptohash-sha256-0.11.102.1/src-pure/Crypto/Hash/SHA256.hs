@@ -89,5 +89,7 @@ module Crypto.Hash.SHA256
     , hkdf
     ) where
 
+import Prelude (fromInteger)
+
 import Prelude ()
 import Crypto.Hash.SHA256.Legacy

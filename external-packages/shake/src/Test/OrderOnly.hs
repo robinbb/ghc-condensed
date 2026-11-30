@@ -1,6 +1,12 @@
 
 module Test.OrderOnly(main) where
 
+import Control.Monad ((>>))
+
+import Data.Function (($))
+import Control.Monad ((=<<))
+import System.IO (appendFile, readFile, writeFile)
+
 import Development.Shake
 import Test.Type
 import System.Directory(removeFile)

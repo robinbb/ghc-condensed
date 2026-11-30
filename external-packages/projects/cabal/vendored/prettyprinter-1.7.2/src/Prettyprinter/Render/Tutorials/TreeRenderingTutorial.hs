@@ -15,6 +15,12 @@
 -- source form.
 module Prettyprinter.Render.Tutorials.TreeRenderingTutorial where
 
+import Data.String (fromString)
+
+import Data.Function ((.))
+import Data.Foldable (Foldable(foldMap))
+import Data.Monoid (Monoid(mempty))
+
 import qualified Data.Text.Lazy         as TL
 import qualified Data.Text.Lazy.Builder as TLB
 

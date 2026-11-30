@@ -17,6 +17,14 @@ module Annex.Magic (
 	getMagicMimeEncoding,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (fst, snd)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+
 import Common
 import Types.Mime
 import Control.Monad.IO.Class

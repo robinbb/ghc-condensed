@@ -3,6 +3,8 @@ module Tests.UTF8
   ( testTree -- :: TestTree
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Control.DeepSeq
 import qualified Data.ByteString as BS
 import qualified Data.ByteString.Lazy as BSL

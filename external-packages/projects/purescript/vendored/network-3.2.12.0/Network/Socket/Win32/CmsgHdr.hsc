@@ -8,6 +8,8 @@ module Network.Socket.Win32.CmsgHdr (
   , parseCmsgs
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Foreign.Marshal.Alloc (allocaBytes)
 import Foreign.ForeignPtr
 import qualified Data.ByteString as B

@@ -1,8 +1,22 @@
 {-# OPTIONS_GHC -fno-warn-orphans #-}
-{-# LANGUAGE FlexibleInstances, ScopedTypeVariables, OverloadedStrings #-}
+{-# LANGUAGE OverloadedStrings #-}
 -- provides Arbitrary instance for Pandoc types
 module Text.Pandoc.Arbitrary ()
 where
+import Data.Eq ((==))
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational)
+import Data.List (concat, concatMap, filter, null, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), not)
+import Data.Function (const, flip, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Prelude (Fractional((/)), Integral(div, mod), Num((-)), error)
 import Test.QuickCheck
 import Control.Monad (forM)
 import Data.Text (Text)

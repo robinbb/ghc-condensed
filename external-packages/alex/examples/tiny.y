@@ -1,5 +1,10 @@
 -- An example demonstrating how to connect a Happy parser to an Alex lexer.
 {
+import Data.Eq ((==))
+import Control.Monad (fail, (>>))
+import GHC.IsList (fromList, fromListN, toList)
+import Prelude (fromInteger, fromRational, negate)
+import Control.Monad (Monad((>>=)))
 import Tokens_posn
 }
 

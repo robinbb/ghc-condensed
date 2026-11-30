@@ -1,7 +1,8 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-} -- In the test suite, so OK
 
 module Main(main) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Safe
 import Safe.Exact

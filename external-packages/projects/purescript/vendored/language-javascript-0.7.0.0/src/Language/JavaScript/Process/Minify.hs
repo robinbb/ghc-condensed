@@ -1,9 +1,16 @@
-{-# LANGUAGE CPP, FlexibleInstances #-}
+{-# LANGUAGE CPP #-}
 
 module Language.JavaScript.Process.Minify
     ( -- * Minify
       minifyJS
     ) where
+
+import Data.List (filter, init, map, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(False, True), not)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Data.String (String)
 
 import Control.Applicative ((<$>))
 

@@ -17,6 +17,10 @@ module Data.Vector.Generic.Optics
   , vectorTraverse
   ) where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Vector.Fusion.Bundle (Bundle)
 import Data.Vector.Generic (Vector)
 import qualified Data.Vector.Generic as V

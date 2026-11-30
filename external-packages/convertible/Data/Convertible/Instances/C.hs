@@ -19,6 +19,8 @@ For license and copyright information, see the file LICENSE
 module Data.Convertible.Instances.C()
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Convertible.Base
 import Data.Convertible.Utils
 import Data.Convertible.Instances.Num()

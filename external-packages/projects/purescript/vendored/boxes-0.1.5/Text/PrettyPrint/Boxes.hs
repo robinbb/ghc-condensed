@@ -77,6 +77,7 @@ module Text.PrettyPrint.Boxes
     , printBox
 
     ) where
+import Prelude (fromInteger)
 
 #if MIN_VERSION_base(4,11,0)
 import Prelude hiding ( (<>), Word )

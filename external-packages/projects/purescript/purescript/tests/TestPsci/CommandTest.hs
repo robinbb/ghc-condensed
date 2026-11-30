@@ -1,5 +1,8 @@
 module TestPsci.CommandTest where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
 import Prelude
 
 import Control.Monad.IO.Class (liftIO)

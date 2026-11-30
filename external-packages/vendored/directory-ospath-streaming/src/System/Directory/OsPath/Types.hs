@@ -17,6 +17,8 @@ module System.Directory.OsPath.Types
   , Relative(..)
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.DeepSeq (NFData)
 import GHC.Generics (Generic, Generic1)
 

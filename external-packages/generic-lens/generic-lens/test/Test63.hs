@@ -1,5 +1,6 @@
 {-# LANGUAGE DataKinds, DeriveGeneric, TypeApplications #-}
 module Test63 (example) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Generics.Product (types)
 import Data.Generics.Internal.VL.Lens (over)
 import Data.Word (Word32)

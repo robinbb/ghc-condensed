@@ -29,6 +29,13 @@ module Data.Colour.RGBSpace.HSL
  )
 where
 
+import Prelude (fromInteger, fromRational)
+
+import Data.Bool (otherwise)
+import Data.Functor (Functor(fmap))
+import Data.Ord (Ord((<)))
+import Prelude (Fractional((/)), Num((*), (+), (-)), RealFrac)
+
 import Data.Colour.RGB
 
 -- |Returns the HSL (hue-saturation-lightness) coordinates of an 'RGB' triple.

@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP                        #-}
-{-# LANGUAGE DeriveDataTypeable         #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE OverloadedStrings          #-}
 
@@ -12,6 +11,8 @@ module Turtle.Line
   , unsafeTextToLine
   , NewlineForbidden(..)
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Text (Text)
 import qualified Data.Text as Text

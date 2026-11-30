@@ -7,6 +7,16 @@
 
 module Command.RmUrl where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), otherwise, (||))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.String (String)
+
 import Command
 import Logs.Web
 import Annex.WorkTree

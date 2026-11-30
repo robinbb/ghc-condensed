@@ -9,6 +9,9 @@
 --
 module Text.Blaze.Renderer.XmlHtml (renderHtml, renderHtmlNodes) where
 
+import Data.Maybe (Maybe(Nothing))
+import Data.Function (flip, id, (.))
+
 import           Data.Text (Text)
 import qualified Data.Text           as T
 import qualified Data.Text.Encoding  as T

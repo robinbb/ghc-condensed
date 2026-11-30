@@ -1,10 +1,15 @@
-{-# LANGUAGE DataKinds                   #-}
 {-# LANGUAGE TypeOperators               #-}
 {-# OPTIONS_GHC -freduction-depth=100    #-}
 {-# OPTIONS_GHC -fno-warn-orphans        #-}
 {-# OPTIONS_GHC -fno-warn-name-shadowing #-}
 
 module Servant.BrokenSpec (spec) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import GHC.OverloadedLabels (fromLabel)
+import Prelude (fromInteger, fromRational, negate)
 
 import           Prelude ()
 import           Prelude.Compat

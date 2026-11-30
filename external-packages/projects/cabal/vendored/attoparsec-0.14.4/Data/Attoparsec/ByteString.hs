@@ -98,6 +98,15 @@ module Data.Attoparsec.ByteString
     , I.atEnd
     ) where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return), (=<<))
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO, print)
+
 import Data.Attoparsec.Combinator
 import Data.List (intercalate)
 import qualified Data.Attoparsec.ByteString.Internal as I

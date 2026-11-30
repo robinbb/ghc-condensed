@@ -1,7 +1,14 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE PatternSynonyms #-}
 
 module Network.TLS.Error where
+
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
+import Data.Bool (Bool)
+import Data.Eq (Eq)
+import Data.String (String)
+import Text.Show (Show(show))
 
 import qualified Control.Exception as E
 

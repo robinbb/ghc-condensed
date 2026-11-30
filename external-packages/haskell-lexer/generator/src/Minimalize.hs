@@ -1,4 +1,5 @@
 module Minimalize where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import DFA
 import MUtils(usort,mapSnd,collectBySnd)
 -- import qualified OrdMap as OM

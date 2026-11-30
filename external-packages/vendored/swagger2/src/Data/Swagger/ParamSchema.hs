@@ -22,5 +22,7 @@ module Data.Swagger.ParamSchema (
   defaultSchemaOptions,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Swagger.Internal.ParamSchema
 import Data.Swagger.SchemaOptions

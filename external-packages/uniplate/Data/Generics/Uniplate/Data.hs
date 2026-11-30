@@ -1,5 +1,5 @@
-{-# LANGUAGE ScopedTypeVariables, ExistentialQuantification, Rank2Types, CPP,
-    MultiParamTypeClasses, FlexibleInstances, UndecidableInstances #-}
+{-# LANGUAGE ExistentialQuantification, CPP,
+    UndecidableInstances #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 
 {- |
@@ -39,6 +39,9 @@ module Data.Generics.Uniplate.Data(
     module Data.Generics.Uniplate.Operations,
     transformBis, Transformer, transformer
     ) where
+
+import Data.Function (($))
+import Prelude (undefined)
 
 import Data.Generics.Uniplate.Operations
 

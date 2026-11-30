@@ -35,6 +35,16 @@
 
 module Database.RawFilePath where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (const, ($), (.))
+import Control.Monad (Monad(return))
+import Data.Monoid (Monoid(mempty))
+import System.IO (IO)
+
 import Database.Persist.Sqlite
 import qualified Database.Sqlite as Sqlite
 import Utility.RawFilePath (RawFilePath)

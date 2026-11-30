@@ -43,7 +43,7 @@ library
         Numeric.Half
         Numeric.Half.Internal
     hs-source-dirs: src
-    other-extensions: BangPatterns CPP DeriveDataTypeable DeriveGeneric
+    other-extensions: BangPatterns CPP DeriveGeneric
                       DeriveLift ForeignFunctionInterface PatternSynonyms
                       StandaloneDeriving
     ghc-options: -Wall -Wtabs -O2 -Wno-missing-pattern-synonym-signatures

@@ -4,6 +4,8 @@
 -- Instead, modify xml/gleam.xml and 'make bootstrap'.
 module Skylighting.Syntax.Gleam (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

@@ -67,6 +67,15 @@ module Text.CSV (CSV
                  , printCSV
                  ) where
 
+import Control.Monad ((>>=))
+
+import Data.List (concat, concatMap, map, (++))
+import Data.Either (Either)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>)))
+import Data.String (String)
+import System.IO (FilePath, IO)
+
 import Text.ParserCombinators.Parsec
 import Data.List (intersperse)
 

@@ -17,4 +17,8 @@ module Codec.Serialise.IO
   , hPutSerialise
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Codec.Serialise

@@ -1,4 +1,3 @@
-{-# LANGUAGE NumericUnderscores #-}
 
 -- | A timer for Windows which does not depend on the I\/O manager.
 --
@@ -14,6 +13,8 @@ module System.TimeManager.Windows (
     unregisterTimeout,
     updateTimeout,
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Concurrent (ThreadId, forkIO, killThread, threadDelay)
 import Data.IORef (IORef, newIORef, readIORef, writeIORef)

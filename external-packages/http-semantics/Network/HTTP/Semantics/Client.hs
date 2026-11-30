@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RankNTypes #-}
 
 module Network.HTTP.Semantics.Client (
     -- * HTTP client
@@ -54,6 +53,10 @@ module Network.HTTP.Semantics.Client (
     module Network.HTTP.Semantics.ReadN,
     module Network.HTTP.Semantics.File,
 ) where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.ByteString (ByteString)
 import Data.ByteString.Builder (Builder)

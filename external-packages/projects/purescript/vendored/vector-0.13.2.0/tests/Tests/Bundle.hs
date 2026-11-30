@@ -2,6 +2,8 @@
 {-# LANGUAGE TypeOperators #-}
 module Tests.Bundle ( tests ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Boilerplater
 import Utilities hiding (limitUnfolds)
 

@@ -1,10 +1,6 @@
-{-# LANGUAGE DataKinds            #-}
-{-# LANGUAGE DeriveDataTypeable   #-}
 {-# LANGUAGE EmptyCase            #-}
 {-# LANGUAGE GADTs                #-}
-{-# LANGUAGE KindSignatures       #-}
 {-# LANGUAGE Safe                 #-}
-{-# LANGUAGE ScopedTypeVariables  #-}
 {-# LANGUAGE StandaloneDeriving   #-}
 {-# LANGUAGE TypeOperators        #-}
 {-# LANGUAGE UndecidableInstances #-}
@@ -50,6 +46,26 @@ module Data.Fin (
     -- * Aliases
     fin0, fin1, fin2, fin3, fin4, fin5, fin6, fin7, fin8, fin9,
     ) where
+
+import Data.Eq ((==))
+
+import Data.List (map)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import Data.Ord (Ord(compare, (<), (>)), Ordering(EQ, GT, LT))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Enum (Enum(fromEnum, succ, toEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(showsPrec), ShowS, showParen, showString)
+import Prelude (Integer, Integral(div, mod, quot, quotRem, toInteger),
+                Num(abs, fromInteger, negate, signum, (*), (+), (-)),
+                Real(toRational), type (~))
 
 import Control.DeepSeq    (NFData (..))
 import Data.Bifunctor     (bimap)

@@ -10,6 +10,8 @@ module Language.PureScript.CST.Errors
   , prettyPrintWarningMessage
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Control.DeepSeq (NFData)

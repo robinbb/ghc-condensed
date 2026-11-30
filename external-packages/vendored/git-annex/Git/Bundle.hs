@@ -9,6 +9,17 @@
 
 module Git.Bundle where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool, not)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Text.Show (Show)
+import System.IO (FilePath)
+import Prelude (fromIntegral)
+
 import Common
 import Git
 import Git.Command

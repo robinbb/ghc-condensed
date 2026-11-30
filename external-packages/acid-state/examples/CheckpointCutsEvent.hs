@@ -19,7 +19,19 @@ files should contain 10 checkpoints each.
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 module CheckpointCutsEvent (main) where
 
+
 -- import           Control.Concurrent
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List ((++))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Enum (Enum(succ))
+import Text.Show (Show(show))
+import System.IO (FilePath, IO, print, putStrLn, readFile)
+import Prelude (Integer, error)
+
 import           Control.Applicative
 import           Control.Monad
 import           Control.Monad.State  ( get, put )

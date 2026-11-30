@@ -1,4 +1,3 @@
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE RecordWildCards       #-}
 {-# LANGUAGE TupleSections         #-}
 {-# LANGUAGE TypeFamilies          #-}
@@ -7,6 +6,8 @@ module Aws.Iam.Commands.ListUsers
     , ListUsersResponse(..)
     , User(..)
     ) where
+
+import Data.String (fromString)
 
 import           Aws.Core
 import           Aws.Iam.Core

@@ -1,6 +1,15 @@
-{-# LANGUAGE FlexibleContexts #-}
 
 module Yesod.Form.Option where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map)
+import Data.Function (flip, ($))
+import Control.Applicative (Applicative(pure))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Enum (Enum)
 
 import Yesod.Core
 import Yesod.Form.Fields

@@ -1,10 +1,24 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE OverloadedStrings #-}
 
 module OTPSpec (
     spec,
 )
 where
+
+import Data.String (fromString)
+import Prelude (negate)
+
+import Data.List (all, any, concatMap, map, zip, zip3, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool, not, (&&))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Integer, Integral(toInteger), Num(fromInteger, (*), (+)),
+                error)
 
 import Control.Exception (evaluate)
 import Crypto.Hash.Algorithms (

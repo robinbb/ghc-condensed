@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings   #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeApplications    #-}
 {-|
 Module      : Main
@@ -10,6 +9,8 @@ Maintainer  : Albert Krewinkel <albert+hslua@zeitkraut.de>
 Tests for the pandoc types handling in Lua.
 -}
 module Main (main) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Monad (forM_, when)
 import Data.Data (Data, dataTypeConstrs, dataTypeOf, showConstr)

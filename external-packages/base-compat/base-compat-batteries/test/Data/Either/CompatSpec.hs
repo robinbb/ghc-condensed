@@ -1,5 +1,12 @@
 module Data.Either.CompatSpec (main, spec) where
 
+import Control.Monad ((>>))
+
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Data.String (String)
+import System.IO (IO)
+
 import           Test.Hspec
 
 import           Data.Either.Compat

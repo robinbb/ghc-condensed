@@ -5,6 +5,22 @@ module Graphics.Vty.UnicodeWidthTable.Query
   )
 where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (filter, reverse)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), (&&))
+import Data.Char (Char)
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Enum (Enum(fromEnum))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num((+)), fromIntegral)
+
 import Control.Monad (forM)
 import Data.Char (generalCategory, GeneralCategory(..))
 

@@ -2,6 +2,8 @@ module Throughput.BinaryBuilderDeclarative (
   serialize
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Monoid
 import Data.Word
 import qualified Data.ByteString.Lazy as L

@@ -1,4 +1,3 @@
-{-# Language LambdaCase #-}
 -- Copyright (C) 2009-2012 John Millikin <john@john-millikin.com>
 --
 -- Licensed under the Apache License, Version 2.0 (the "License");
@@ -14,6 +13,26 @@
 -- limitations under the License.
 
 module DBus.Internal.Address where
+
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List (all, concat, concatMap, elem, foldl, map, null, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool, not, (&&))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(showsPrec), showParen, showString, shows)
+import System.IO (IO)
+import Prelude (Num((*), (+)))
 
 import           Data.Char (digitToInt, ord, chr)
 import           Data.Maybe (listToMaybe, fromMaybe)

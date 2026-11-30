@@ -23,6 +23,23 @@ module Run (
     byeBye,
 ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (length, map, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (const, id, ($), (.))
+import Data.Functor ((<$>))
+import Data.Eq (Eq)
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Num((-)))
+
 import Control.Concurrent
 import Control.Concurrent.Async
 import qualified Control.Exception as E

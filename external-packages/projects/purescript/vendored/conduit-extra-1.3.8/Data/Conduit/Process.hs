@@ -1,6 +1,4 @@
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE TypeFamilies #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE CPP #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 -- | A full tutorial for this module is available at:
@@ -27,6 +25,17 @@ module Data.Conduit.Process
       -- * Reexport
     , module Data.Streaming.Process
     ) where
+
+import Control.Monad ((>>=))
+
+import Data.Maybe (Maybe(Just))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>)))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Prelude (IOError, type (~))
 
 import Data.Streaming.Process
 import Data.Streaming.Process.Internal

@@ -24,6 +24,10 @@
 
 module ShellCheck.Checks.ControlFlow (checker, optionalChecks, ShellCheck.Checks.ControlFlow.runTests) where
 
+import Prelude (fromInteger)
+
+import Data.Function (const, ($))
+
 import ShellCheck.AST
 import ShellCheck.ASTLib
 import ShellCheck.CFG hiding (cfgAnalysis)

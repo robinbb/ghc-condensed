@@ -21,6 +21,8 @@ module Data.Tuple.HT (
    triple,
    ) where
 
+import Data.Ord (Ord(max, min, (<=)))
+
 import Data.Tuple.Lazy
 
 

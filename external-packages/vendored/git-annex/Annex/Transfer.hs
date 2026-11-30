@@ -21,6 +21,18 @@ module Annex.Transfer (
 	pickRemote,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (const, id, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Enum (Enum(succ))
+import Text.Show (Show(show))
+import Prelude (Integer, Num((*), (+), (-)), (^))
+
 import Annex.Common
 import qualified Annex
 import Logs.Transfer as X

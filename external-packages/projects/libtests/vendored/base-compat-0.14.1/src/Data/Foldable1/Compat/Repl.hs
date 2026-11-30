@@ -5,4 +5,5 @@
 module Data.Foldable1.Compat.Repl (
   module Data.Foldable1.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" Data.Foldable1.Compat

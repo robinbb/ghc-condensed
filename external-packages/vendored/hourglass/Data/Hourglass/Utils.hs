@@ -9,6 +9,16 @@
 --
 module Data.Hourglass.Utils where
 
+import Prelude (fromInteger)
+
+import Data.List (length, replicate, (++))
+import Data.Bool (otherwise)
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integral(mod), Num((-)))
+
 -- | pad a number to 2 digits
 pad2 :: (Show a, Ord a, Num a, Integral a) => a -> String
 pad2 v | v >= 100   = pad2 (v `mod` 100)

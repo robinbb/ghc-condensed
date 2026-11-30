@@ -2,6 +2,7 @@
 module Data.SrcLoc (SrcLoc(..)) where
 
 #if MIN_VERSION_base(4,9,0)
+
 import           GHC.Stack (SrcLoc(..))
 #elif MIN_VERSION_base(4,8,1)
 import           GHC.SrcLoc (SrcLoc(..))

@@ -1,7 +1,8 @@
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE ViewPatterns     #-}
 -- Tests for Statistics.Test.NonParametric
 module Tests.NonParametric (tests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Statistics.Distribution.Normal (standard)
 import Statistics.Test.KolmogorovSmirnov

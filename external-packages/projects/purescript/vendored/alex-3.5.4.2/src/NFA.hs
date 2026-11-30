@@ -16,6 +16,23 @@
 
 module NFA where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List (elem, length, map, null, replicate, zip)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (snd)
+import Data.Bool (otherwise, (||))
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)), mapM_, sequence)
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=)))
+import Data.Int (Int)
+import Text.Show (Show(showsPrec), shows)
+import Prelude (Num((+), (-)), seq, undefined)
+
 import Control.Monad ( forM_, zipWithM, zipWithM_, when, liftM, ap )
 import Data.Array    ( Array, (!), array, listArray, assocs, bounds )
 import Data.Map      ( Map )

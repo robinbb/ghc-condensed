@@ -12,6 +12,14 @@ module Network.TLS.Backend (
     Backend (..),
 ) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
+import Data.Function (id)
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num((-)))
+
 import qualified Data.ByteString as B
 import qualified Network.Socket as Network
 import qualified Network.Socket.ByteString as Network

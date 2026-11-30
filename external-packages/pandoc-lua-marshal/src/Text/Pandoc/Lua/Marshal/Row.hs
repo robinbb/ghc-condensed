@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings    #-}
-{-# LANGUAGE LambdaCase           #-}
 {- |
 Copyright               : © 2021-2026 Albert Krewinkel
 SPDX-License-Identifier : MIT
@@ -14,6 +13,17 @@ module Text.Pandoc.Lua.Marshal.Row
   , typeRow
   , mkRow
   ) where
+
+import Data.String (fromString)
+
+import Data.Tuple (uncurry)
+import Data.Bool (Bool(False))
+import Data.Function (flip, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)), (=<<))
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
 
 import Control.Applicative (optional)
 import Control.Monad ((<$!>))

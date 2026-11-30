@@ -1,6 +1,7 @@
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE FlexibleContexts #-}
 module Bench.Vector.Algo.NextPermutation (generatePermTests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import qualified Data.Vector.Unboxed as V
 import qualified Data.Vector.Unboxed.Mutable as M

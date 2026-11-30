@@ -8,6 +8,22 @@ module Graphics.Vty.Platform.Unix.Output.XTermColor
   )
 where
 
+import Control.Monad ((>>=), (>>))
+
+import Data.List (concatMap, filter, map, null, (++))
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function (const, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return), mapM)
+import Control.Applicative (Applicative)
+import Data.Foldable (Foldable(foldMap))
+import Data.Eq (Eq((/=), (==)))
+import Data.Enum (Enum(fromEnum, toEnum))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import System.IO (IO)
+import Prelude (fromIntegral)
+
 import Graphics.Vty.Output
 import Graphics.Vty.Platform.Unix.Input.Mouse
 import Graphics.Vty.Platform.Unix.Input.Focus

@@ -1,5 +1,4 @@
 -- | Basic types used by this library.
-{-# LANGUAGE RankNTypes #-}
 module Brick.Types
   ( -- * The Widget type
     Widget(..)
@@ -96,6 +95,13 @@ module Brick.Types
   , zoom
   )
 where
+
+import Control.Monad ((>>=), (>>))
+
+import Data.Tuple (fst)
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
 
 import Lens.Micro (to, (^.))
 import Lens.Micro.Type (Getting)

@@ -2,6 +2,10 @@
 
 module Models where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Monoid
 import qualified Data.Text as Text
 import Language.Haskell.TH

@@ -1,6 +1,8 @@
 {-# LANGUAGE BangPatterns #-}
 module Micro.MemSize where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Micro.Types
 
 class MemSize a where

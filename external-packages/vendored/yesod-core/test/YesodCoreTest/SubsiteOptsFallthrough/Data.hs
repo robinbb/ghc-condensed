@@ -20,6 +20,10 @@
 -- the same module (GHC stage restriction).
 module YesodCoreTest.SubsiteOptsFallthrough.Data where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Yesod.Core
 
 data OptsOnSub = OptsOnSub

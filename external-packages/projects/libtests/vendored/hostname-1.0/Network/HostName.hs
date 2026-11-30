@@ -2,6 +2,8 @@ module Network.HostName (
     HostName, getHostName
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Foreign.C.Error
 import Foreign.C.String
 import Foreign.C.Types

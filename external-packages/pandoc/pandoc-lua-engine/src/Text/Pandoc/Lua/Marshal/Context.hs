@@ -1,5 +1,3 @@
-{-# LANGUAGE FlexibleInstances    #-}
-{-# LANGUAGE LambdaCase           #-}
 {-# LANGUAGE OverloadedStrings    #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 {- |
@@ -17,6 +15,17 @@ module Text.Pandoc.Lua.Marshal.Context
   ( peekContext
   , pushContext
   ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>=)), (=<<))
+import Control.Applicative (Applicative(pure))
+import Data.Ord (Ord((<=)))
+import Data.Semigroup (Semigroup((<>)))
 
 import Control.Monad (when, (<$!>))
 import Data.Text (Text)

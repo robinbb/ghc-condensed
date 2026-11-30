@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 #if __GLASGOW_HASKELL__ >= 701
 {-# LANGUAGE Trustworthy #-}
 #endif
@@ -21,6 +20,8 @@ module Data.ByteString.Builder.Prim.Internal.Floating
     encodeFloatViaWord32F
   , encodeDoubleViaWord64F
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Foreign
 import Data.ByteString.Builder.Prim.Internal

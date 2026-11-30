@@ -17,6 +17,9 @@ module Language.PureScript.Ide.Error
        , prettyPrintTypeSingleLine
        ) where
 
+
+import Data.String (fromString)
+
 import Data.Aeson (KeyValue(..), ToJSON(..), Value, object)
 import Data.Aeson.Types qualified as Aeson
 import Data.Aeson.KeyMap qualified as KM

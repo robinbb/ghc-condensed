@@ -1,6 +1,4 @@
-{-# LANGUAGE LambdaCase          #-}
 {-# LANGUAGE OverloadedStrings   #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeApplications    #-}
 {- |
    Module      : Text.Pandoc.Lua.Module.Utils
@@ -16,6 +14,26 @@ module Text.Pandoc.Lua.Module.Utils
   ( documentedModule
   , sha1
   ) where
+
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map, null, zipWith)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), not)
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor(fmap, (<$)), (<$>))
+import Control.Monad (Monad(return, (>>=)), MonadFail(fail), (=<<))
+import Control.Applicative (Applicative(pure, (<*)))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show(show))
+import Prelude (Double)
 
 import Control.Applicative ((<|>))
 import Control.Monad ((<$!>))

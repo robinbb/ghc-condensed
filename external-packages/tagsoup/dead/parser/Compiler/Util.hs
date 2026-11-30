@@ -7,6 +7,8 @@ module Compiler.Util(
     equating, comparing
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Arrow
 import Data.List
 import Data.Maybe

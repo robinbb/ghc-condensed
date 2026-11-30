@@ -1,6 +1,12 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 -- |Type aliases used throughout the crypto-api modules.
 module Crypto.Types where
+
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show)
 
 import qualified Control.Exception      as X
 import           Data.Data

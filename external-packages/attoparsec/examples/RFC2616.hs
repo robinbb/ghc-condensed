@@ -9,6 +9,9 @@ module RFC2616
     , response
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Control.Applicative
 import Data.Attoparsec.ByteString as P
 import Data.Attoparsec.ByteString.Char8 (char8, endOfLine, isDigit_w8)

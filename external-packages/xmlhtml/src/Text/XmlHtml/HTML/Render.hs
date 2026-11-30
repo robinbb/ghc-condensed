@@ -4,6 +4,19 @@
 
 module Text.XmlHtml.HTML.Render where
 
+import Data.String (fromString)
+
+import Data.List (all, elem, head, map, null, tail, (++))
+import Data.Either (either)
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Char (Char)
+import Data.Function (const, ($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Prelude (error)
+
 import           Blaze.ByteString.Builder
 import           Control.Applicative
 import qualified Data.HashMap.Strict as M

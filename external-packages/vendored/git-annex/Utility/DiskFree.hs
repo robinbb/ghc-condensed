@@ -13,6 +13,16 @@ module Utility.DiskFree (
 	getDiskSize
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe)
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
+import System.IO (FilePath, IO)
+import Prelude (Integer)
+
 import System.DiskSpace
 import Utility.Applicative
 import Utility.Exception

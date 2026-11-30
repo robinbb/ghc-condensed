@@ -18,6 +18,14 @@ module Brick.Keybindings.KeyEvents
   )
 where
 
+import Data.List (length)
+import Data.Maybe (Maybe)
+import Data.Function (($))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord)
+import Text.Show (Show)
+import Prelude (error)
+
 import qualified Data.Bimap as B
 import qualified Data.Text as T
 

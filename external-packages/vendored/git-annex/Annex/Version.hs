@@ -10,6 +10,15 @@
 
 module Annex.Version where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True))
+import Data.Ord (Ord((>=)))
+import Text.Show (Show(show))
+
 import Annex.Common
 import Config
 import Git.Types

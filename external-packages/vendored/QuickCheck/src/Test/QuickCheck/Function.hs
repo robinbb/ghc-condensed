@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeOperators, GADTs, CPP, Rank2Types #-}
+{-# LANGUAGE TypeOperators, GADTs, CPP #-}
 #ifndef NO_SAFE_HASKELL
 {-# LANGUAGE Trustworthy #-}
 #endif
@@ -7,11 +7,10 @@
 #endif
 
 #ifndef NO_GENERICS
-{-# LANGUAGE DefaultSignatures, FlexibleContexts #-}
+{-# LANGUAGE DefaultSignatures #-}
 #endif
 
 #ifndef NO_POLYKINDS
-{-# LANGUAGE PolyKinds #-}
 #endif
 
 -- | Generation of random shrinkable, showable functions.
@@ -61,6 +60,8 @@ module Test.QuickCheck.Function
 #endif
   )
  where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 --------------------------------------------------------------------------
 -- imports

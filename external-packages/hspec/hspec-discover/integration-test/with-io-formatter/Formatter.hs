@@ -1,5 +1,10 @@
 module Formatter (count) where
 
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import           Data.IORef
 import           Control.Monad.IO.Class
 import           Test.Hspec.Api.Formatters.V1

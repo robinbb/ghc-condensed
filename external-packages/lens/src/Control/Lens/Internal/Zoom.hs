@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE TypeFamilies #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE Trustworthy #-}
 
@@ -29,8 +28,6 @@ module Control.Lens.Internal.Zoom
   , Effect(..)
   , EffectRWS(..)
   ) where
-
-import Prelude ()
 
 import Control.Lens.Internal.Prelude
 import Control.Monad

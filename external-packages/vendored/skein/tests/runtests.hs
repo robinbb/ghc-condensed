@@ -1,4 +1,5 @@
 -- from base
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Applicative ((<$>))
 import Control.Monad (forM_, unless)
 import Data.Char (isNumber)

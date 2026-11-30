@@ -13,6 +13,16 @@ module Graphics.Vty.Platform.Unix.Input.Classify.Parse
   )
 where
 
+import Control.Monad ((>>=))
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Char (Char)
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>)), MonadFail(fail))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Read (ReadS, reads)
+
 import Graphics.Vty.Input.Events
 import Graphics.Vty.Platform.Unix.Input.Classify.Types
 

@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase           #-}
 {- |
 Copyright  : © 2021-2026 Albert Krewinkel
 License    : MIT
@@ -11,6 +10,14 @@ module HsLua.List
   , pushListModule
   , newListMetatable
   ) where
+
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Control.Monad (Monad((>>=)))
+import Control.Applicative (Applicative(pure))
+import System.IO (IO)
 
 import Data.ByteString (useAsCString)
 import Foreign.C

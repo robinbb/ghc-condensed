@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE OverloadedStrings #-}
 
@@ -125,6 +124,10 @@ module Network.HTTP.Types.Status (
     statusIsClientError,
     statusIsServerError,
 ) where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.ByteString as B (ByteString, empty)
 import Data.Data (Data)

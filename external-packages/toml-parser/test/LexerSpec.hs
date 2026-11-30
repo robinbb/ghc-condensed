@@ -1,6 +1,10 @@
 {-# Language OverloadedStrings #-}
 module LexerSpec (spec) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Text (Text)
 import Test.Hspec (it, shouldBe, Spec)
 import Toml

@@ -16,6 +16,16 @@ module Network.TLS.Handshake.Signature (
     decryptError,
 ) where
 
+import Data.String (fromString)
+
+import Data.Bool (Bool(False, True), otherwise, (&&), (||))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (error)
+
 import Control.Monad.State.Strict
 
 import Network.TLS.Context.Internal

@@ -1,5 +1,6 @@
 {
 -- only list imports here
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Char
 import Tree 
 }

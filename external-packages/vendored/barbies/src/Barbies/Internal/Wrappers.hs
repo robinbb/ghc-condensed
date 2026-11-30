@@ -1,10 +1,14 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE PolyKinds                  #-}
 {-# LANGUAGE TypeFamilies               #-}
 {-# LANGUAGE UndecidableInstances       #-}
 module Barbies.Internal.Wrappers
   ( Barbie(..)
   ) where
+
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
 
 import Barbies.Internal.ApplicativeB
 import Barbies.Internal.ConstraintsB

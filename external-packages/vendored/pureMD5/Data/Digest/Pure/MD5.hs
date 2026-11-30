@@ -1,6 +1,5 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 -----------------------------------------------------------------------------
 --
 -- Module      : Data.Digest.Pure.MD5
@@ -35,6 +34,8 @@ module Data.Digest.Pure.MD5
         -- * Crypto-API interface
         , Hash(..)
         ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Lazy as L

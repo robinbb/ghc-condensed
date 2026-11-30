@@ -5,6 +5,10 @@
 -- {-# OPTIONS_GHC -ddump-splices #-}
 module Main where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Functor.Const
 import Data.Kind (Type)
 import Data.Tagged

@@ -1,12 +1,23 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE ViewPatterns #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 -- | This module defines a 'CiteprocOutput' instance for pandoc 'Inlines'.
 module Citeproc.Pandoc
   ()
 where
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+import Data.List (elem, filter, init, last, map, null, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap, (<$)), (<$>))
+import Control.Monad (Monad(return, (>>)), mapM)
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Data.Monoid (Monoid(mconcat, mempty))
 import Text.Pandoc.Definition
 import Text.Pandoc.Builder as B
 import Text.Pandoc.Walk

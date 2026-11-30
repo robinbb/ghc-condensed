@@ -1,4 +1,4 @@
-{-# LANGUAGE TemplateHaskell, FlexibleInstances #-}
+{-# LANGUAGE TemplateHaskell #-}
 
 module Graphics.Rendering.Chart.Plot.Histogram
   ( -- * Histograms
@@ -19,6 +19,8 @@ module Graphics.Rendering.Chart.Plot.Histogram
   , plot_hist_fill_style
   , plot_hist_norm_func
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Monad (when)
 import Data.Maybe (fromMaybe)

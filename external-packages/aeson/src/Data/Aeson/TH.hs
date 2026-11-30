@@ -1,7 +1,6 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE EmptyCase #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE NamedFieldPuns #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE TemplateHaskellQuotes #-}
@@ -109,6 +108,8 @@ module Data.Aeson.TH
     , mkLiftParseJSON
     , mkLiftParseJSON2
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 -- We don't have MonadFail Q, so we should use `fail` from real `Prelude`
 

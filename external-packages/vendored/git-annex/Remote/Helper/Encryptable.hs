@@ -5,7 +5,7 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE FlexibleContexts, ScopedTypeVariables, PackageImports #-}
+{-# LANGUAGE PackageImports #-}
 
 module Remote.Helper.Encryptable (
 	EncryptionIsSetup(..),
@@ -27,6 +27,16 @@ module Remote.Helper.Encryptable (
 	encryptionField,
 	highRandomQualityField
 ) where
+
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
 
 import qualified Data.Map as M
 import qualified Data.Set as S

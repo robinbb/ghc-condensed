@@ -4,6 +4,8 @@
 -- Instead, modify xml/zig.xml and 'make bootstrap'.
 module Skylighting.Syntax.Zig (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

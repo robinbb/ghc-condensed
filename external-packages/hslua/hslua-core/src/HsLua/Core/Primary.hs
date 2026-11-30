@@ -17,6 +17,8 @@ wrapped such that the error is converted into an exception.
 -}
 module HsLua.Core.Primary where
 
+import Data.String (fromString)
+
 import Prelude hiding (EQ, LT, compare, concat, error)
 
 import Control.Monad

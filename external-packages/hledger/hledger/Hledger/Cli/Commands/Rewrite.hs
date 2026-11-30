@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP               #-}
 {-# LANGUAGE DeriveTraversable #-}
-{-# LANGUAGE LambdaCase        #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TemplateHaskell   #-}
 {-# LANGUAGE ViewPatterns      #-}
@@ -10,6 +9,29 @@ module Hledger.Cli.Commands.Rewrite (
  ,rewrite
 )
 where
+
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (concatMap, drop, foldl', init, last, lookup, map, null,
+                  take, unwords, zip)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Right), either)
+import Data.Tuple (fst, uncurry)
+import Data.Bool (otherwise)
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor (Functor)
+import Control.Applicative (Applicative((<*)))
+import Data.Foldable (Foldable(foldMap))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Num((+), (-)))
 
 import Data.Functor.Identity
 import Data.List (sortOn)
@@ -110,7 +132,7 @@ renderPatch = go Nothing . sortOn fst where
     go (Just (fp, offs)) ((SourcePos _ lineno _, diffs):cs) = chunkHeader <> chnk <> go (Just (fp, offs + adds - dels)) cs
         where
             chunkHeader = T.pack $ printf "@@ -%d,%d +%d,%d @@\n" (unPos lineno) dels (unPos lineno+offs) adds
-            (dels, adds) = foldl' countDiff (0, 0) diffs
+            (dels, adds) = foldl' countDiff (0, 0) diffs :: (Int, Int)
             chnk = foldMap renderLine diffs
     fileHeader fp = "--- " <> T.pack fp <> "\n+++ " <> T.pack fp <> "\n"
 

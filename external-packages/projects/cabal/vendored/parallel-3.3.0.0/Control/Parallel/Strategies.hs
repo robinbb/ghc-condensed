@@ -1,6 +1,5 @@
 {-# LANGUAGE BangPatterns, CPP, MagicHash, UnboxedTuples #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE RecursiveDo #-}
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  Control.Parallel.Strategies
@@ -145,6 +144,21 @@ module Control.Parallel.Strategies (
     -- | So that users of 'rdeepseq' aren't required to import @Control.DeepSeq@:
     NFData
   ) where
+
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List (drop, foldr, map, splitAt, (++))
+import Data.Bool (otherwise)
+import Data.Function (flip, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Traversable (Traversable(traverse))
+import Data.Ord (Ord((<=)))
+import System.IO (IO)
+import Prelude (Num((-)), seq)
 
 #if defined(__MHS__) || !MIN_VERSION_base(4,8,0)
 import Data.Traversable
@@ -625,13 +639,15 @@ parListChunk n strat
   | otherwise = go
   where
     go [] = pure []
-    go as = mdo
+    go as = do
       -- Calculate the first chunk in parallel, passing it the result
-      -- of calculating the rest
-      bs <- rpar $ runEval $ evalChunk strat more n as
+      -- of calculating the rest, which mfix feeds back in
+      (bs, _) <- mfix $ \ ~(_, more) -> do
+        bs <- rpar $ runEval $ evalChunk strat more n as
 
-      -- Calculate the rest
-      more <- go (drop n as)
+        -- Calculate the rest
+        more <- go (drop n as)
+        return (bs, more)
       return bs
 
 -- | @evalChunk strat end n as@ uses @strat@ to evaluate the first @n@

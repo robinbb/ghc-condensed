@@ -1,5 +1,17 @@
 module Properties.List (tests) where
 
+import Prelude (fromInteger)
+
+import Data.List (length, map, maximum, zip, (++))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))
+import Data.Int (Int)
+import Prelude (Num((+)))
+
 import Data.HashMap.Internal.List
 import Data.List                  (nub, sort, sortBy)
 import Data.Ord                   (comparing)

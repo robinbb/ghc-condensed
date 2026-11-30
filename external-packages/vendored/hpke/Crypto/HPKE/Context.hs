@@ -14,6 +14,18 @@ module Crypto.HPKE.Context (
     exportR,
 ) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Integer, Num((*), (+), (-)), (^))
+
 import Control.Concurrent.MVar (MVar, modifyMVar, newMVar)
 import qualified Control.Exception as E
 import Data.ByteArray (xor)

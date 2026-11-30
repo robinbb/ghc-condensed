@@ -4,6 +4,8 @@
 -- instance of a certain shape does not trigger -Wunused-matches warnings.
 module T89Spec where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Bifunctor.TH
 import Test.Hspec
 

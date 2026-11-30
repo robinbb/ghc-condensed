@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE BangPatterns, TypeFamilies, ScopedTypeVariables #-}
-{-# LANGUAGE FlexibleContexts #-}
+{-# LANGUAGE BangPatterns, TypeFamilies #-}
 {-# LANGUAGE DefaultSignatures #-}
 {-# LANGUAGE Safe #-}
 -- | Bottoms are ignored for this entire module:
@@ -9,6 +8,21 @@ module Data.Universe.Class
   ( Universe(..)
   , Finite(..)
   ) where
+
+import Prelude (fromInteger, negate)
+
+import Data.List (map, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (sequence)
+import Data.Ord (Ord, Ordering)
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Enum (Enum(succ))
+import Prelude (Integer, Integral, Num((*), (+), (-)), fromIntegral, (^))
 
 import Data.Universe.Helpers
 
@@ -248,7 +262,8 @@ instance (Finite a, Ord a, Universe b) => Universe (a -> b) where
   universe = map tableToFunction tables where
     tables          = choices [universe | _ <- monoUniverse]
     tableToFunction = (!) . fromList . zip monoUniverse
-    monoUniverse    = universeF
+    -- annotated: without the monomorphism restriction it generalises
+    monoUniverse    = universeF :: [a]
 
 instance Finite ()       where cardinality = 1
 instance Finite Bool     where cardinality = 2
@@ -333,7 +348,7 @@ instance (Ord a, Finite a, Finite b) => Finite (a -> b) where
   universeF = map tableToFunction tables where
     tables          = sequence [universeF | _ <- monoUniverse]
     tableToFunction = (!) . fromList . zip monoUniverse
-    monoUniverse    = universeF
+    monoUniverse    = universeF :: [a]
   cardinality = liftM2 (^)
     (retag (cardinality :: Tagged b Natural))
     (retag (cardinality :: Tagged a Natural))
@@ -400,14 +415,14 @@ instance (Ord k, Finite k, Universe v) => Universe (Map.Map k v) where
   universe = map tableToFunction tables where
     tables          = choices [universe | _ <- monoUniverse]
     tableToFunction = fromList' . zip monoUniverse
-    monoUniverse    = universeF
+    monoUniverse    = universeF :: [k]
     fromList' xs = fromList [ (k,v) | (k, Just v) <- xs ]
 
 instance (Ord k, Finite k, Finite v) => Finite (Map.Map k v) where
   universeF = map tableToFunction tables where
     tables          = sequence [universeF | _ <- monoUniverse]
     tableToFunction = fromList' . zip monoUniverse
-    monoUniverse    = universeF
+    monoUniverse    = universeF :: [k]
     fromList' xs = fromList [ (k,v) | (k, Just v) <- xs ]
 
   cardinality = liftM2 (\b a -> (1 + b) ^ a)

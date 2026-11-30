@@ -1,5 +1,7 @@
 module Main where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Command.Bundle qualified as Bundle

@@ -15,6 +15,17 @@ module Utility.Tense (
 	tenseWords,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map, reverse)
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Text.Show (Show)
+
 import qualified Data.Text as T
 import Data.Text (Text)
 import GHC.Exts( IsString(..) )

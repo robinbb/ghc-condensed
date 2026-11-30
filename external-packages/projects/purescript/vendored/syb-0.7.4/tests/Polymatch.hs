@@ -1,8 +1,16 @@
-{-# LANGUAGE DeriveDataTypeable        #-}
 {-# LANGUAGE ExistentialQuantification #-}
 
 module Polymatch () where
 
+
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Function (id, ($), (.))
+import Data.Eq (Eq)
+import Data.String (String)
+import Text.Read (Read, read)
+import Text.Show (Show(show))
+import Prelude (error, undefined)
 
 import Data.Typeable
 import Data.Generics
@@ -58,9 +66,10 @@ deep_rebuild = read . show
 
 
 -- For the record: it's possible.
-shallow_rebuild :: (Data a, Data b) => a -> Maybe b
+shallow_rebuild :: forall a b. (Data a, Data b) => a -> Maybe b
 shallow_rebuild a = b
  where
+  b :: Maybe b
   b      = fromConstrL (kids a) constr
   constr = indexConstr (dataTypeOf b) (constrIndex (toConstr a))
 

@@ -21,6 +21,11 @@ module Hledger.Write.Html.Attribute (
     vpad,
     ) where
 
+import Data.String (fromString)
+
+import Data.Function (($))
+import Data.Semigroup (Semigroup((<>)))
+
 import Data.Text qualified as Text
 import Data.Text (Text)
 

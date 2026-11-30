@@ -3,6 +3,8 @@ module HSE(
     module Language.Haskell.Exts,
     module HSE) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Language.Haskell.Exts hiding (app, alt, paren, var, pvar, tuple, binds, EVar)
 
 

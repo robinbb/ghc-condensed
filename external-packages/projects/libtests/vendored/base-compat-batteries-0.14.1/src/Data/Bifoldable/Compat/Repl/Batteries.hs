@@ -5,4 +5,5 @@
 module Data.Bifoldable.Compat.Repl.Batteries (
   module Data.Bifoldable.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" Data.Bifoldable.Compat

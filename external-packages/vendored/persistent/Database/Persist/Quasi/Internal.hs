@@ -1,6 +1,5 @@
 {-# LANGUAGE DeriveLift #-}
 {-# LANGUAGE PatternGuards #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE RecordWildCards #-}
 {-# LANGUAGE StrictData #-}
 {-# LANGUAGE UndecidableInstances #-}
@@ -46,6 +45,8 @@ module Database.Persist.Quasi.Internal
     , isHaskellUnboundField
     , FieldTypeLit (..)
     ) where
+
+import Data.String (fromString)
 
 import Prelude hiding (lines)
 

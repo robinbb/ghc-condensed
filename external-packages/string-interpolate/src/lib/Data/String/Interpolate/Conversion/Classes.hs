@@ -1,8 +1,5 @@
-{-# LANGUAGE DataKinds             #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE TypeFamilies          #-}
 {-# LANGUAGE TypeOperators         #-}
-{-# LANGUAGE ScopedTypeVariables   #-}
 {-# LANGUAGE TypeApplications      #-}
 
 module Data.String.Interpolate.Conversion.Classes
@@ -10,6 +7,8 @@ module Data.String.Interpolate.Conversion.Classes
   , IsCustomSink, InterpSink(..), Interpolatable(..), proxyWrapper
   )
 where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Kind  ( Type )
 import Data.Proxy

@@ -17,6 +17,12 @@ module Network.TLS.Compression (
     compressionIntersectID,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+
 import Control.Arrow (first)
 
 import Network.TLS.Imports

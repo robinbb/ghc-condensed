@@ -1,16 +1,9 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE Rank2Types #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE Trustworthy #-}
 
 #if __GLASGOW_HASKELL__ >= 806
-{-# LANGUAGE PolyKinds #-}
 #else
-{-# LANGUAGE TypeInType #-}
 #endif
 
 #include "lens-common.h"
@@ -128,8 +121,6 @@ module Control.Lens.Lens
   -- * Lens fusion
   , fusing
   ) where
-
-import Prelude ()
 
 import Control.Arrow
 import Control.Comonad

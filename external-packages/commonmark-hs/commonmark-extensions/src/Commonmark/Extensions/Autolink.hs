@@ -1,8 +1,23 @@
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE OverloadedStrings #-}
 module Commonmark.Extensions.Autolink
   ( autolinkSpec )
 where
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+import Data.List (elem, reverse)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), (||))
+import Data.Char (Char)
+import Data.Function (const, ($), (.))
+import Control.Monad (Monad(return, (>>)))
+import Control.Applicative (Applicative(pure, (*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Prelude (Num((+), (-)), ($!))
 import Commonmark.Types
 import Commonmark.Tokens
 import Commonmark.Syntax

@@ -4,6 +4,8 @@
 -- Instead, modify xml/ninja.xml and 'make bootstrap'.
 module Skylighting.Syntax.Ninja (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

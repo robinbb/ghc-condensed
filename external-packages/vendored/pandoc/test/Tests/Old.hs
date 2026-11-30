@@ -11,6 +11,24 @@
 -}
 module Tests.Old (tests) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (all, drop, filter, lines, map, replicate, unlines,
+                  unwords, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst, snd, uncurry)
+import Data.Bool (not)
+import Data.Function (id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return), MonadFail(fail))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+import Prelude (seq, ($!))
+
 import Data.Algorithm.Diff
 import System.Exit
 import System.FilePath ((<.>), (</>))

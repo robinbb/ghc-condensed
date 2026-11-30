@@ -18,6 +18,8 @@ module Documentation.Haddock.Parser.Util (
   skipHorizontalSpace,
 ) where
 
+import Data.String (fromString)
+
 import qualified Text.Parsec as Parsec
 
 import qualified Data.Text as T

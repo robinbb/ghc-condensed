@@ -2,6 +2,8 @@
 
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.List.NonEmpty (nonEmpty)
 import Language.Haskell.Meta.Parse
 import qualified Language.Haskell.TH as TH

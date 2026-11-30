@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 
 {-# OPTIONS_GHC -Wall #-}
 
@@ -9,6 +8,14 @@
 module Test.QuickCheck.Classes.ShowRead
   ( showReadLaws
   ) where
+
+import Data.List (elem, (++))
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False, True))
+import Data.Function (const, ($))
+import Data.Eq (Eq)
+import Text.Read (Read(readList, readsPrec))
+import Text.Show (Show(show, showList, showsPrec), shows)
 
 import Data.Proxy (Proxy)
 import Test.QuickCheck

@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 
 -- | In some cases, 'Data' instances for abstract types are incorrect,
 --   and fail to work correctly with Uniplate. This module defines three helper
@@ -60,6 +59,17 @@ module Data.Generics.Uniplate.Data.Instances(
     IntMap, fromIntMap, toIntMap,
     IntSet, fromIntSet, toIntSet
     ) where
+
+import Data.List (unzip, zip, (++))
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare))
+import Data.Int (Int)
+import Text.Read (Read)
+import Text.Show (Show(show))
+import Prelude (asTypeOf, error)
 
 import Data.Data
 import qualified Data.Map as Map

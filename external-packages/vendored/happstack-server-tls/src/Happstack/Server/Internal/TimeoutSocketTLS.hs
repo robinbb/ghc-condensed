@@ -1,4 +1,4 @@
-{-# LANGUAGE BangPatterns, ScopedTypeVariables #-}
+{-# LANGUAGE BangPatterns #-}
 {- |
 -- borrowed from snap-server. Check there periodically for updates.
 -}

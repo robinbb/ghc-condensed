@@ -7,6 +7,13 @@
 
 {-# LANGUAGE CPP #-}
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Control.Monad ((=<<))
+import System.IO (IO)
 import System.Environment (getArgs, getProgName)
 import System.FilePath
 import Network.Socket (withSocketsDo)

@@ -3,6 +3,8 @@ module TestSuite.HttpMem (
     httpMem
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- stdlib
 import Network.URI (URI)
 import qualified Data.ByteString.Lazy as BS.L

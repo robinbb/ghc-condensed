@@ -1,5 +1,10 @@
 module Data.Streaming.FileReadSpec (spec) where
 
+import Control.Monad ((>>=))
+
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return))
+
 import Test.Hspec
 import qualified Data.ByteString as S
 import qualified Data.Streaming.FileRead as F

@@ -6,6 +6,19 @@ module Hakyll.Web.Template.Tests
     ) where
 
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (concat, map, reverse, unwords, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Right))
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>=)))
+import Data.String (String)
+import Data.Monoid (Monoid(mconcat))
+
 --------------------------------------------------------------------------------
 import           Test.Tasty                   (TestTree, testGroup)
 import           Test.Tasty.HUnit             (Assertion, assertBool, testCase,

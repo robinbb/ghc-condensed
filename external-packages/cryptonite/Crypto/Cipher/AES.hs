@@ -12,6 +12,12 @@ module Crypto.Cipher.AES
     , AES256
     ) where
 
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import Control.Monad ((=<<))
+import Prelude (undefined)
+
 import Crypto.Error
 import Crypto.Cipher.Types
 import Crypto.Cipher.Utils

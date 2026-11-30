@@ -1,8 +1,6 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE TemplateHaskellQuotes #-}
-{-# LANGUAGE TypeSynonymInstances #-}
 
 {-# OPTIONS_GHC -Wno-orphans #-}
 
@@ -15,6 +13,22 @@ module Language.Haskell.TH.Lift
   , makeLift'
   , Lift(..)
   ) where
+
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.List (concatMap, filter, foldl, foldr, map, notElem, zip,
+                  zipWith, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (uncurry)
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return), MonadFail(fail), mapM, (=<<))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Show (Show(show), showString)
+import Prelude (Integral(toInteger), Real(toRational), fromIntegral)
 
 import Control.Monad ((<=<), zipWithM)
 

@@ -2,8 +2,6 @@
 {-# LANGUAGE CPP                 #-}
 {-# LANGUAGE DeriveFunctor       #-}
 {-# LANGUAGE MagicHash           #-}
-{-# LANGUAGE RankNTypes          #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE PatternSynonyms     #-}
 
 #include "cbor.h"
@@ -28,6 +26,19 @@ module Codec.CBOR.Write
   , toLazyByteString   -- :: Encoding -> L.ByteString
   , toStrictByteString -- :: Encoding -> S.ByteString
   ) where
+
+import Prelude (fromInteger, negate)
+
+import Data.Tuple (snd)
+import Data.Bool (otherwise)
+import Data.Function (const, ($), (.))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Ord (Ord((<=), (>=)))
+import Data.Bounded (Bounded(maxBound))
+import Data.Semigroup (Semigroup((<>)))
+import System.IO (IO)
+import Prelude (Integer, Num((+), (-)), RealFloat(isNaN), error,
+                fromIntegral, undefined)
 
 import           Data.Bits
 import           Data.Int

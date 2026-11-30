@@ -7,6 +7,8 @@
 
 module Utility.DirWatcher.FSEvents (watchDir) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Common
 import Utility.DirWatcher.Types
 import qualified Utility.RawFilePath as R

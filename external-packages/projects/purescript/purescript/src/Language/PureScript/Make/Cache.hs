@@ -8,6 +8,8 @@ module Language.PureScript.Make.Cache
   , normaliseForCache
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Control.Category ((>>>))

@@ -7,6 +7,8 @@ module Network.HPACK.HeaderBlock.Encode (
     encodeS,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Control.Exception as E
 import qualified Data.ByteString as BS
 import Data.ByteString.Internal (create)

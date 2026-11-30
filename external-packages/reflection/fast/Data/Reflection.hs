@@ -1,15 +1,7 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE EmptyDataDecls #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE FunctionalDependencies #-}
-{-# LANGUAGE KindSignatures #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE PatternGuards #-}
-{-# LANGUAGE PolyKinds #-}
-{-# LANGUAGE Rank2Types #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeOperators #-}
 #ifdef MIN_VERSION_template_haskell
 -- TH-subset that works with stage1 & unregisterised GHCs
@@ -93,6 +85,25 @@ module Data.Reflection
     , sequenceBy
     ) where
 
+import Control.Monad (fmap, (>>=))
+
+import Data.Bool (otherwise)
+import Data.Function (const, ($), (.))
+import Control.Monad (Monad(return))
+import Data.Foldable (Foldable(foldMap))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
+import System.IO (IO)
+import Prelude (Fractional(fromRational, recip, (/)), Integer,
+                Integral(quotRem),
+                Num(abs, fromInteger, negate, signum, (*), (+), (-)), error,
+                fromIntegral, type (~))
+
+import qualified Data.Kind as K
 import Control.Applicative
 import Control.Exception
 
@@ -154,10 +165,10 @@ class Reifies s a | s -> a where
   -- reified type.
   reflect :: proxy s -> a
 
-newtype Magic a r = Magic (forall (s :: *). Reifies s a => Proxy s -> r)
+newtype Magic a r = Magic (forall (s :: K.Type). Reifies s a => Proxy s -> r)
 
 -- | Reify a value at the type level, to be recovered with 'reflect'.
-reify :: forall a r. a -> (forall (s :: *). Reifies s a => Proxy s -> r) -> r
+reify :: forall a r. a -> (forall (s :: K.Type). Reifies s a => Proxy s -> r) -> r
 reify a k = unsafeCoerce (Magic k :: Magic a r) (const a) Proxy
 {-# INLINE_UNSAFE_COERCE reify #-}
 
@@ -269,11 +280,11 @@ give a k = unsafeCoerce (Gift k :: Gift a r) a
 -- | 0
 data Z
 -- | 2/n/
-data D  (n :: *)
+data D  (n :: K.Type)
 -- | 2/n/ + 1
-data SD (n :: *)
+data SD (n :: K.Type)
 -- | 2/n/ - 1
-data PD (n :: *)
+data PD (n :: K.Type)
 
 instance Reifies Z Int where
   reflect _ = 0
@@ -441,7 +452,7 @@ BYTES(GO)
 impossible :: a
 impossible = error "Data.Reflection.reifyByte: impossible"
 
-reifyByte :: Word8 -> (forall (s :: *). B s => Proxy s -> r) -> r
+reifyByte :: Word8 -> (forall (s :: K.Type). B s => Proxy s -> r) -> r
 reifyByte w k = case w of {
 #define GO(Tn,n) n -> k (Proxy :: Proxy Tn);
 BYTES(GO)
@@ -449,9 +460,9 @@ BYTES(GO)
 _ -> impossible
 }
 
-newtype W (b0 :: *) (b1 :: *) (b2 :: *) (b3 :: *) = W (W b0 b1 b2 b3)
-newtype StableBox (w0 :: *) (w1 :: *) (a :: *) = StableBox (StableBox w0 w1 a)
-newtype Stable (w0 :: *) (w1 :: *) (a :: *) = Stable (Stable w0 w1 a)
+newtype W (b0 :: K.Type) (b1 :: K.Type) (b2 :: K.Type) (b3 :: K.Type) = W (W b0 b1 b2 b3)
+newtype StableBox (w0 :: K.Type) (w1 :: K.Type) (a :: K.Type) = StableBox (StableBox w0 w1 a)
+newtype Stable (w0 :: K.Type) (w1 :: K.Type) (a :: K.Type) = Stable (Stable w0 w1 a)
 
 data Box a = Box a
 
@@ -503,6 +514,7 @@ instance (B b0, B b1, B b2, B b3, B b4, B b5, B b6, B b7, w0 ~ W b0 b1 b2 b3, w1
     => Reifies (StableBox w0 w1 a) (Box a) where
   reflect = r where
       r = unsafePerformIO $ const <$> deRefStablePtr p <* freeStablePtr p
+      s :: Proxy (StableBox w0 w1 a)
       s = argument r
       p = intPtrToStablePtr $
         reflectByte (byte0 s) .|.
@@ -536,7 +548,7 @@ withStableBox k p = do
 -- | Reify a value at the type level in a 'Typeable'-compatible fashion, to be recovered with 'reflect'.
 --
 -- This can be necessary to work around the changes to @Data.Typeable@ in GHC HEAD.
-reifyTypeable :: Typeable a => a -> (forall (s :: *). (Typeable s, Reifies s a) => Proxy s -> r) -> r
+reifyTypeable :: Typeable a => a -> (forall (s :: K.Type). (Typeable s, Reifies s a) => Proxy s -> r) -> r
 reifyTypeable a k = unsafeDupablePerformIO $ do
   p <- newStablePtr (Box a)
   let n = stablePtrToIntPtr p
@@ -569,7 +581,7 @@ newtype ReflectedMonoid a s = ReflectedMonoid a
 unreflectedMonoid :: ReflectedMonoid a s -> proxy s -> a
 unreflectedMonoid (ReflectedMonoid a) _ = a
 
-reifyMonoid :: (a -> a -> a) -> a -> (forall (s :: *). Reifies s (ReifiedMonoid a) => t -> ReflectedMonoid a s) -> t -> a
+reifyMonoid :: (a -> a -> a) -> a -> (forall (s :: K.Type). Reifies s (ReifiedMonoid a) => t -> ReflectedMonoid a s) -> t -> a
 reifyMonoid f z m xs = reify (ReifiedMonoid f z) (unreflectedMonoid (m xs))
 
 -- | Fold a value using its 'Foldable' instance using
@@ -615,7 +627,7 @@ reflectResult1 f = f (reflect (Proxy :: Proxy s))
 unreflectedApplicative :: ReflectedApplicative f s a -> proxy s -> f a
 unreflectedApplicative (ReflectedApplicative a) _ = a
 
-reifyApplicative :: (forall x. x -> f x) -> (forall x y. f (x -> y) -> f x -> f y) -> (forall (s :: *). Reifies s (ReifiedApplicative f) => t -> ReflectedApplicative f s a) -> t -> f a
+reifyApplicative :: (forall x. x -> f x) -> (forall x y. f (x -> y) -> f x -> f y) -> (forall (s :: K.Type). Reifies s (ReifiedApplicative f) => t -> ReflectedApplicative f s a) -> t -> f a
 reifyApplicative f g m xs = reify (ReifiedApplicative f g) (unreflectedApplicative (m xs))
 
 -- | Traverse a container using its 'Traversable' instance using

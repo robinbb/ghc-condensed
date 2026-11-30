@@ -42,6 +42,21 @@ module Algebra.Graph.Labelled (
     Context (..), context
     ) where
 
+import Data.Eq ((==))
+
+import Data.List (foldr, map)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(False, True), otherwise, (&&), (||))
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord(compare))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup)
+import Text.Show (Show)
+import Prelude (Num(abs, fromInteger, negate, signum, (*), (+)), seq)
+
 import Data.Bifunctor
 import Data.Monoid
 import Data.String

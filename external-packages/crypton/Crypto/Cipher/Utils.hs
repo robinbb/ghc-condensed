@@ -2,6 +2,11 @@ module Crypto.Cipher.Utils (
     validateKeySize,
 ) where
 
+import Data.List (elem)
+import Data.Bool ((&&))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>=)))
+
 import Crypto.Cipher.Types
 import Crypto.Error
 

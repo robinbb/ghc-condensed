@@ -1,5 +1,5 @@
 {-# LANGUAGE OverloadedStrings, GeneralizedNewtypeDeriving, TupleSections #-}
-{-# LANGUAGE DeriveFunctor, LambdaCase, ViewPatterns #-}
+{-# LANGUAGE DeriveFunctor, ViewPatterns #-}
 
 module DateParser
        ( DateFormat
@@ -17,6 +17,25 @@ module DateParser
        -- * Utilities
        , weekDay
        ) where
+
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational)
+
+import Data.Either (Either(Left, Right))
+import Data.Tuple (snd)
+import Data.Bool (otherwise)
+import Data.Function (flip, id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>)), MonadFail(fail))
+import Control.Applicative (Applicative(pure, (*>), (<*), (<*>)))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integral(mod, toInteger), Num(negate, (*), (+), (-)))
 
 import           Control.Applicative hiding (many, some)
 import           Data.List

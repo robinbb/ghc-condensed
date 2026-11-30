@@ -12,6 +12,14 @@ module Lua.LPeg
   , lpeg_searcher
   ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import Data.Functor (Functor((<$)))
+import Data.Eq (Eq((==)))
+import Prelude (fromIntegral)
+
 import Foreign.C
 import Foreign.Ptr (nullPtr)
 import Foreign.Storable (peek)

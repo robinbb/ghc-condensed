@@ -2,6 +2,7 @@
 -- WARNING: this script is a SECURITY RISK and only for
 -- demo purposes. Do not put it on a public web server.
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Maybe (fromJust)
 
 import qualified Data.ByteString.Lazy as BS (writeFile)

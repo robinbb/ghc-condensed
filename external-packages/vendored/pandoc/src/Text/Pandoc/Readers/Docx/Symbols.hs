@@ -14,6 +14,17 @@ module Text.Pandoc.Readers.Docx.Symbols ( Font(..),
                                           textToFont,
                                           symbolMap ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Text.Show (Show)
+
 import Data.Text (Text)
 import qualified Data.Map as M
 

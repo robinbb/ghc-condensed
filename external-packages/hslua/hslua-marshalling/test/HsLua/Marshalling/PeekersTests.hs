@@ -10,6 +10,9 @@ Tests for Haskell-value retriever functions.
 -}
 module HsLua.Marshalling.PeekersTests (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Control.Monad (forM_, zipWithM_)
 import HsLua.Marshalling.Peek
 import HsLua.Marshalling.Peekers

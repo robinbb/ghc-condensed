@@ -5,6 +5,8 @@ module System.Console.CmdArgs.Test.Implicit.Util(
     Complete(..)
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import System.Console.CmdArgs.Implicit
 import System.Console.CmdArgs.Explicit
 import System.Console.CmdArgs.Test.Util

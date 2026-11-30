@@ -7,6 +7,17 @@ module Network.Wai.Middleware.ForceSSL (
     forceSSL,
 ) where
 
+import Control.Monad ((>>=))
+import Data.String (fromString)
+
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False), otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+
 #if __GLASGOW_HASKELL__ < 710
 import Control.Applicative ((<$>))
 import Data.Monoid (mempty)

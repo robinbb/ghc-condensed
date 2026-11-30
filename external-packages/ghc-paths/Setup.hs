@@ -6,6 +6,7 @@
 #define MIN_VERSION_Cabal(x,y,z) 0
 #endif
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Distribution.Simple
 import Distribution.Simple.Setup
 import Distribution.PackageDescription

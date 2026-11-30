@@ -1,6 +1,4 @@
-{-# LANGUAGE FlexibleContexts    #-}
 {-# LANGUAGE OverloadedStrings   #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE ViewPatterns        #-}
 {- |
    Module      : Text.Pandoc.Readers.RST
@@ -14,6 +12,31 @@
 Conversion from reStructuredText to 'Pandoc' document.
 -}
 module Text.Pandoc.Readers.RST ( readRST ) where
+import Control.Monad (fail)
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (all, any, break, concatMap, drop, dropWhile, elem, filter,
+                  foldr, init, length, lookup, map, null, repeat, replicate,
+                  reverse, scanl, sum, takeWhile, unzip, zip, zip3,
+                  zipWith3, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor(fmap, (<$)), (<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), mapM, (=<<))
+import Control.Applicative (Applicative(pure, (*>), (<*), (<*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(max, (>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show)
+import Prelude (Double, Fractional((/)), Num((+), (-)), fromIntegral)
+import qualified Prelude (MonadFail(fail))
 import Control.Arrow (second)
 import Control.Monad (forM_, guard, liftM, mplus, mzero, when, unless, void)
 import Control.Monad.Except (throwError)

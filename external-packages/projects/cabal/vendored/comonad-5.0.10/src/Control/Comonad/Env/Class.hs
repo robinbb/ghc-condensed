@@ -1,6 +1,4 @@
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE FunctionalDependencies #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE Safe #-}
 -----------------------------------------------------------------------------
@@ -17,6 +15,10 @@ module Control.Comonad.Env.Class
   ( ComonadEnv(..)
   , asks
   ) where
+
+import Data.Tuple (fst)
+import Data.Function ((.))
+import Data.Monoid (Monoid)
 
 import Control.Comonad
 import Control.Comonad.Trans.Class

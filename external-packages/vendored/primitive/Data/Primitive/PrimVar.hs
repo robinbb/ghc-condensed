@@ -36,6 +36,13 @@ module Data.Primitive.PrimVar
   , atomicWriteInt
   ) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+
 import Control.Monad.Primitive
 import Data.Primitive
 import GHC.Exts

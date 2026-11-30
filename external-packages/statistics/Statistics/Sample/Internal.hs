@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
 
 -- |
 -- Module    : Statistics.Sample.Internal

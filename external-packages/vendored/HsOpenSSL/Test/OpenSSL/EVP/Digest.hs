@@ -1,5 +1,14 @@
 module Main (main) where
 
+import Control.Monad (fail, (>>=), (>>))
+
+import Data.List (concatMap, (++))
+import Data.Maybe (Maybe(Just))
+import Data.Function (($), (.))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (error)
+
 import qualified Data.ByteString.Char8 as B
 import qualified Data.ByteString.Lazy.Char8 as BL
 import Data.Char

@@ -146,7 +146,6 @@ library
 
   other-extensions:
     CPP
-    FlexibleContexts
     GADTs
     TypeOperators
 

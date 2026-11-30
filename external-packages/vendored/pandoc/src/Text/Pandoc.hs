@@ -1,6 +1,4 @@
-{-# LANGUAGE FlexibleInstances   #-}
 {-# LANGUAGE GADTs               #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {- |
    Module      : Text.Pandoc
    Copyright   : Copyright (C) 2006-2024 John MacFarlane
@@ -64,6 +62,10 @@ module Text.Pandoc
                , pandocVersion
                , pandocVersionText
              ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 
 import Text.Pandoc.Class
 import Text.Pandoc.Definition

@@ -1,4 +1,7 @@
 -- example code 2 for socketserver
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 import MissingH.Network.SocketServer
 import MissingH.IO
 import MissingH.Logging.Logger

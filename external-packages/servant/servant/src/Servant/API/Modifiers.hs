@@ -1,7 +1,4 @@
-{-# LANGUAGE DataKinds           #-}
-{-# LANGUAGE FlexibleContexts    #-}
 
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeFamilies        #-}
 {-# LANGUAGE TypeOperators       #-}
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
@@ -19,6 +16,12 @@ module Servant.API.Modifiers (
     RequestArgument,
     unfoldRequestArgument,
     ) where
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either, either)
+import Data.Bool (Bool(False, True))
+import Data.Function ((.))
+import Control.Monad (Monad(return))
 
 import           Data.Kind
                  (Type)

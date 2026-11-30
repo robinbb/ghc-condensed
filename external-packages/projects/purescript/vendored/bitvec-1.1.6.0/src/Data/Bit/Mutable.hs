@@ -1,9 +1,6 @@
 {-# LANGUAGE BangPatterns        #-}
 {-# LANGUAGE CPP                 #-}
-{-# LANGUAGE FlexibleContexts    #-}
 {-# LANGUAGE MagicHash           #-}
-{-# LANGUAGE RankNTypes          #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {- HLINT ignore "Unused LANGUAGE pragma" -}
 
 #ifndef BITVEC_THREADSAFE
@@ -26,6 +23,8 @@ module Data.Bit.MutableTS
 
   , reverseInPlace
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 #include "MachDeps.h"
 

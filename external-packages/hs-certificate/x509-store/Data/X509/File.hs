@@ -4,6 +4,8 @@ module Data.X509.File
     , PEMError (..)
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Applicative
 import Control.Exception (Exception (..), throw)
 import Data.ASN1.Types

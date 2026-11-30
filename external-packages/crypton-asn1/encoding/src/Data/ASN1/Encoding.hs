@@ -17,6 +17,9 @@ module Data.ASN1.Encoding
   , encodeASN1'
   ) where
 
+import Data.Either (Either)
+import Data.Function (($), (.))
+
 import           Data.ASN1.Error ( ASN1Error )
 import           Data.ASN1.Stream ( ASN1Repr )
 import           Data.ASN1.Types ( ASN1 )

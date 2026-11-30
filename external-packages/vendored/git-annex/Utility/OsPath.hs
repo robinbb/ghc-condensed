@@ -7,7 +7,6 @@
 
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE PackageImports #-}
-{-# LANGUAGE TypeSynonymInstances, FlexibleInstances #-}
 {-# OPTIONS_GHC -fno-warn-tabs #-}
 
 module Utility.OsPath (
@@ -21,6 +20,8 @@ module Utility.OsPath (
 	getSearchPath,
 	unsafeFromChar,
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Utility.FileSystemEncoding
 import Data.ByteString.Short (ShortByteString)

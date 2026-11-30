@@ -4,6 +4,8 @@ module Aws.Ses.Commands.ListIdentities
     , IdentityType(..)
     ) where
 
+import Data.String (fromString)
+
 import Data.Text (Text)
 import  qualified Data.ByteString.Char8 as BS
 import Data.Maybe (catMaybes)

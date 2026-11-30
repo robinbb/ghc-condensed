@@ -13,6 +13,14 @@ module Annex.HashObject (
 	withHashObjectHandle,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Data.Int (Int)
+
 import Annex.Common
 import qualified Git.HashObject
 import qualified Annex

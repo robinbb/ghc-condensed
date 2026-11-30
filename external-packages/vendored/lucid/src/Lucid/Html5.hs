@@ -1,10 +1,14 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE NoMonomorphismRestriction #-}
 {-# OPTIONS -fno-warn-type-defaults #-}
 
 -- | Html5 terms.
 
 module Lucid.Html5 where
+
+import Data.String (fromString)
+
+import Data.Function (const, (.))
+import Control.Applicative (Applicative(pure, (*>)))
 
 import           Lucid.Base
 

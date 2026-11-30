@@ -1,12 +1,6 @@
 {-# LANGUAGE ConstraintKinds #-}
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DataKinds #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE InstanceSigs #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE Trustworthy #-}
 
@@ -21,6 +15,20 @@
 -- export it from an external module.
 
 module Generic.Data.Internal.Read where
+
+import Control.Monad ((>>), (>>=))
+
+import Data.List (reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Char (Char)
+import Data.Function (id, ($))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (mapM_)
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.String (String)
+import Text.Read (Read(readList, readsPrec))
+import Prelude (error, undefined)
 
 import Data.Coerce
 import Data.Functor.Classes (Read1(..))

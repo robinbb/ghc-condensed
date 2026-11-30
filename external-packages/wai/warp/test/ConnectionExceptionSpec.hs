@@ -2,6 +2,9 @@
 
 module ConnectionExceptionSpec (spec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Control.Concurrent (Chan, newChan, readChan, writeChan, newEmptyMVar, putMVar, takeMVar, tryPutMVar)
 import Control.Concurrent.Async (link, withAsync)
 import Control.Exception (Exception, SomeException, bracket, finally, fromException, throwIO, toException)

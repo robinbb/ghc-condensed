@@ -1,5 +1,7 @@
 module Main where
 
+import Data.String (fromString)
+
 import Data.Proxy
 import qualified Data.Text as Text
 import qualified Features

@@ -7,6 +7,15 @@
 
 module Git.Status where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.String (String)
+import System.IO (FilePath)
+
 import Common
 import Git
 import Git.Command

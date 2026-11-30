@@ -5,7 +5,7 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE GeneralizedNewtypeDeriving, MultiParamTypeClasses #-}
+{-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE PackageImports #-}
 
 module Assistant.Monad (
@@ -24,6 +24,13 @@ module Assistant.Monad (
 	ThreadName,
 	debug,
 ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (id, ($), (.))
+import Data.String (String)
 
 import "mtl" Control.Monad.Reader
 import qualified Control.Monad.Fail as Fail

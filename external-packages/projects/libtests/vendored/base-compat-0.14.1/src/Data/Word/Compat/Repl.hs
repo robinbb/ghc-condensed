@@ -5,4 +5,5 @@
 module Data.Word.Compat.Repl (
   module Data.Word.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" Data.Word.Compat

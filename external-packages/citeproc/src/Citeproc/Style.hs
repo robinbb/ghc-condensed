@@ -1,11 +1,23 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE TupleSections #-}
 module Citeproc.Style
   ( parseStyle
   , mergeLocales
   )
 where
+import Data.String (fromString)
+import Prelude (fromInteger)
+import Data.List (any, concatMap, foldr, map, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False, True), (||))
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor((<$)), (<$>))
+import Control.Monad (Monad(return, (>>=)), mapM)
+import Data.Eq (Eq((/=), (==)))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show(show))
 import Citeproc.Types
 import Citeproc.Locale
 import Citeproc.Element

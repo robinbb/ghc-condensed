@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 module Data.Functor.Compose.Compat (
 #if MIN_VERSION_base(4,9,0)
   module Base
@@ -6,5 +6,6 @@ module Data.Functor.Compose.Compat (
 ) where
 
 #if MIN_VERSION_base(4,9,0)
+
 import Data.Functor.Compose as Base
 #endif

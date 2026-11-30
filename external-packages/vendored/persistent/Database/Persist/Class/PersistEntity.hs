@@ -1,14 +1,9 @@
 {-# LANGUAGE AllowAmbiguousTypes #-}
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE FunctionalDependencies #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE KindSignatures #-}
 {-# LANGUAGE PatternSynonyms #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE TypeOperators #-}
@@ -45,6 +40,27 @@ module Database.Persist.Class.PersistEntity
     , SafeToInsert
     , SafeToInsertErrorMessage
     ) where
+
+import Data.String (fromString)
+
+import Data.List (break, map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Bool ((&&))
+import Data.Function (($), (.))
+import Data.Functor (Functor, (<$>))
+import Control.Monad (Monad((>>=)), MonadFail(fail), mapM)
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>=)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Enum (Enum(fromEnum, toEnum))
+import Data.Int (Int)
+import Data.Monoid (Monoid(mappend))
+import Text.Read (Read)
+import Text.Show (Show(show))
+import Prelude (asTypeOf, error)
 
 import Data.Functor.Apply (Apply)
 import Data.Functor.Constant

@@ -21,6 +21,22 @@ module Hledger.Data.JournalChecks (
 )
 where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (mapM_)
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import Prelude (Integer, Num((+), (-)))
+
 import Data.Char (isSpace)
 import Data.List.Extra
 import Data.Maybe
@@ -261,6 +277,7 @@ transactionCheckPairedConversionPostings conversionaccts t =
 
 -- | The number of days allowed between an account's latest balance assertion 
 -- and latest posting (7).
+maxlag :: Integer
 maxlag = 7
 
 -- | Check that accounts with balance assertions have no posting more

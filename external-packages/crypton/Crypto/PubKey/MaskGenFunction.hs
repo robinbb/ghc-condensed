@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 
 -- |
 -- Module      : Crypto.PubKey.MaskGenFunction
@@ -10,6 +9,15 @@ module Crypto.PubKey.MaskGenFunction (
     MaskGenAlgorithm,
     mgf1,
 ) where
+
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Ord (Ord(min, (<=)))
+import Data.Int (Int)
+import Prelude (Integral(div), Num((*), (+), (-)), fromIntegral)
 
 import Control.Monad (forM_)
 import Crypto.Hash (Context, Digest)

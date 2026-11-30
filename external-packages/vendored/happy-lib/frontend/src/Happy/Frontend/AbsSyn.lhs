@@ -18,6 +18,19 @@ Here is the abstract syntax of the language we parse.
 >       TokenSpec(..) -- reexport
 >  ) where
 
+> import Prelude (fromInteger)
+> import Data.List (concat, elem, length, reverse, (++))
+> import Data.Maybe (Maybe(Just, Nothing))
+> import Data.Bool (Bool(False, True), otherwise)
+> import Data.Char (Char)
+> import Data.Function (($))
+> import Data.Eq (Eq)
+> import Data.Ord (Ord((>)))
+> import Data.Int (Int)
+> import Data.String (String)
+> import Text.Read (reads)
+> import Text.Show (Show(show))
+> import Prelude (error)
 > import Data.Char (isAlphaNum)
 > import Happy.Grammar
 > import Happy.Grammar.ExpressionWithHole

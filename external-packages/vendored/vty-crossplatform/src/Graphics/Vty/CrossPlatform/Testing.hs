@@ -4,6 +4,9 @@ module Graphics.Vty.CrossPlatform.Testing
   )
 where
 
+import Control.Monad (Monad((>>=)))
+import System.IO (IO)
+
 import Graphics.Vty (Output)
 
 import Graphics.Vty.Config (defaultConfig)

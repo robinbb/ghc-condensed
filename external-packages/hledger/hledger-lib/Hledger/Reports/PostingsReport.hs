@@ -4,10 +4,8 @@ Postings report, used by the register command.
 
 -}
 
-{-# LANGUAGE FlexibleInstances   #-}
 {-# LANGUAGE OverloadedStrings   #-}
 {-# LANGUAGE RecordWildCards     #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TupleSections       #-}
 
 module Hledger.Reports.PostingsReport (
@@ -22,6 +20,19 @@ module Hledger.Reports.PostingsReport (
   tests_PostingsReport
 )
 where
+
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (concatMap, filter, length, map, null, span)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import Prelude (Num(abs, (+)), fromIntegral)
 
 import Data.List (nub, sortBy, sortOn)
 import Data.List.Extra (nubSort)

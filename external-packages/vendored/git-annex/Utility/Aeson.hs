@@ -7,7 +7,6 @@
  - License: BSD-2-clause
  -}
 
-{-# LANGUAGE FlexibleInstances, TypeSynonymInstances #-}
 {-# LANGUAGE CPP #-}
 
 module Utility.Aeson (
@@ -18,6 +17,18 @@ module Utility.Aeson (
 	packByteString,
 	textKey,
 ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Data.String (String)
+import Prelude (Integer)
 
 import Data.Aeson as X (decode, eitherDecode, parseJSON, FromJSON, Object, object, Value(..), (.=), (.:), (.:?))
 import Data.Aeson hiding (encode)

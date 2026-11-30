@@ -1,7 +1,4 @@
 {-# LANGUAGE DefaultSignatures #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE KindSignatures #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE Safe #-}
 {-# LANGUAGE TypeOperators #-}
 
@@ -58,6 +55,10 @@ module Generics.Deriving.Monoid.Internal (
   module Data.Monoid,
 
   ) where
+
+import Data.List (foldr)
+import Data.Ord (Ordering)
+import Prelude (Num)
 
 --------------------------------------------------------------------------------
 

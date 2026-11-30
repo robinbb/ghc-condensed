@@ -3,6 +3,8 @@
 
 module DocTest.Data.List.Reverse.StrictSpine where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.List.Reverse.StrictSpine
 import qualified Test.DocTest.Driver as DocTest
 

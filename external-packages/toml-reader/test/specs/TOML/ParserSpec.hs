@@ -2,6 +2,10 @@
 
 module TOML.ParserSpec (spec) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Map.Strict qualified as Map
 import Skeletest
 

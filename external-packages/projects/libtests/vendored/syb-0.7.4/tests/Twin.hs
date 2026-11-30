@@ -1,7 +1,8 @@
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE RankNTypes                #-}
 
 module Twin (tests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 {-
 

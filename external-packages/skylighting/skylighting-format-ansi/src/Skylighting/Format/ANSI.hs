@@ -1,13 +1,26 @@
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 {-# LANGUAGE CPP               #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 module Skylighting.Format.ANSI (
          formatANSI
        ) where
+import Data.String (fromString)
+import Prelude (fromInteger)
+import Data.Maybe (Maybe)
+import Data.Tuple (fst, snd, uncurry)
+import Data.Bool (Bool(False), (&&))
+import Data.Function (flip, id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq)
+import Data.Bounded (Bounded)
+import Data.Enum (Enum)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat))
+import Text.Read (Read)
+import Text.Show (Show(show))
+import Prelude (Num(abs, (+), (-)), fromIntegral)
 import Data.Data
 import GHC.Generics
 import Data.Int

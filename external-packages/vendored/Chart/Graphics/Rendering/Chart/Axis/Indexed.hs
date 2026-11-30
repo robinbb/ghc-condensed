@@ -16,6 +16,8 @@ module Graphics.Rendering.Chart.Axis.Indexed(
     addIndexes,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Default.Class
 
 import Graphics.Rendering.Chart.Axis.Types

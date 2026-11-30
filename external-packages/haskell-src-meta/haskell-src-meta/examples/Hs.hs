@@ -4,6 +4,12 @@
 
 module Hs (hs, pat) where
 
+import Data.List ((++))
+import Data.Either (Either(Left, Right), either)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return), MonadFail(fail))
+import Data.String (String)
+
 import Language.Haskell.Meta       (parseExp, parsePat)
 import Language.Haskell.Meta.Utils (pretty)
 import Language.Haskell.TH.Lib

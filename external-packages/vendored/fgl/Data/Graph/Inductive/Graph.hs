@@ -64,6 +64,25 @@ module Data.Graph.Inductive.Graph (
     OrdGr(..)
 ) where
 
+import Prelude (fromInteger)
+
+import Data.List (elem, filter, foldl', foldr, head, length, map, maximum,
+                  minimum, null, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (flip, id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare), Ordering(EQ))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mappend))
+import Text.Read (Read)
+import Text.Show (Show(show), showString, shows)
+import System.IO (IO, putStr)
+import Prelude (Num((+), (-)), error)
+
 import           Control.Arrow (first)
 import           Data.Function (on)
 import qualified Data.IntSet   as IntSet

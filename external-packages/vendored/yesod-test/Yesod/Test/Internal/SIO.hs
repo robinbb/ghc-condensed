@@ -1,8 +1,5 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE InstanceSigs #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 
 -- | The 'SIO' type is used by "Yesod.Test" to provide exception-safe
 -- environment between requests and assertions.
@@ -12,6 +9,19 @@
 --
 -- @since 1.6.13
 module Yesod.Test.Internal.SIO where
+
+import Data.Eq ((==))
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (fst, snd)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad, MonadFail(fail))
+import Control.Applicative (Applicative(pure))
+import Data.String (String)
+import System.IO (IO)
+import Prelude (error, ($!))
 
 import Control.Monad.Trans.Reader (ReaderT (..))
 import Conduit (MonadThrow)

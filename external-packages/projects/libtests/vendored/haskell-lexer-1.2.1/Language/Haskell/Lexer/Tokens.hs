@@ -1,5 +1,10 @@
 module Language.Haskell.Lexer.Tokens where
 
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Text.Show (Show)
+
 -- | Haskell token classifications:
 data Token
   = Varid       -- ^ Variable

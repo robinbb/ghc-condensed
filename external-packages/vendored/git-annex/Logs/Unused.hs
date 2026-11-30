@@ -28,6 +28,15 @@ module Logs.Unused (
 	setUnusedKeys,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (flip, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+
 import qualified Data.Map as M
 import qualified Data.Set as S
 import Data.Time.Clock.POSIX

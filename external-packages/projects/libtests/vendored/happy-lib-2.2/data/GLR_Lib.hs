@@ -21,6 +21,9 @@
 -}
 
         -- probable, but might want to parametrise
+           import Data.Eq ((==))
+           import Control.Monad (fail, (>>=), (>>))
+           import Prelude (fromInteger, fromRational, negate)
            , doParse
            , TreeDecode(..), decode     -- only for tree decode
            , LabelDecode(..)            -- only for label decode

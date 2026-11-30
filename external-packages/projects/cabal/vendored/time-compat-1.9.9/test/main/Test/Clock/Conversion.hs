@@ -3,6 +3,8 @@ module Test.Clock.Conversion
   )
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Time.Clock.Compat
 import Data.Time.Clock.System.Compat
 import Test.Tasty

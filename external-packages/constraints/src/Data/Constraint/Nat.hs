@@ -1,17 +1,12 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE PolyKinds #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE ConstraintKinds #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE AllowAmbiguousTypes #-}
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# LANGUAGE NoStarIsType #-}
 -- | Utilities for working with 'KnownNat' constraints.
 --
 -- This module is only available on GHC 8.0 or later.
@@ -44,6 +39,11 @@ module Data.Constraint.Nat
   , leZero, zeroLe
   , plusMinusInverse1, plusMinusInverse2, plusMinusInverse3
   ) where
+
+import Data.Function (($))
+import Data.Ord (Ord(max, min))
+import Prelude (Integral(div, mod), Num((*), (+), (-)), fromIntegral, gcd,
+                lcm, type (~), (^))
 
 import Data.Constraint
 import Data.Constraint.Unsafe

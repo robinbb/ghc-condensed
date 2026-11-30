@@ -5,7 +5,7 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE OverloadedStrings, ScopedTypeVariables, BangPatterns, CPP #-}
+{-# LANGUAGE OverloadedStrings, BangPatterns, CPP #-}
 
 module Messages (
 	showStartMessage,
@@ -57,6 +57,18 @@ module Messages (
 	countdownToMessage,
 	enableNormalOutput,
 ) where
+
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (const, id, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Data.Enum (Enum(pred))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup)
+import Text.Show (Show(show))
 
 import Control.Concurrent
 import Control.Monad.IO.Class
@@ -339,7 +351,7 @@ prompt a = do
 	p a
 
 {- Like prompt, but for a non-annex action that prompts. -}
-mkPrompter :: (MonadMask m, MonadIO m) => Annex (m a -> m a)
+mkPrompter :: forall m a. (MonadMask m, MonadIO m) => Annex (m a -> m a)
 mkPrompter = getConcurrency >>= \case
 	NonConcurrent -> return id
 	(Concurrent _) -> goconcurrent
@@ -347,7 +359,9 @@ mkPrompter = getConcurrency >>= \case
   where
 	goconcurrent = withMessageState $ \s -> do
 		let l = promptLock s
-		let (run, cleanup) = case outputType s of
+		let run :: m a -> m a
+		    cleanup :: IO ()
+		    (run, cleanup) = case outputType s of
 			SerializedOutput h hr ->
 				( \a -> do
 					liftIO $ outputSerialized h BeginPrompt

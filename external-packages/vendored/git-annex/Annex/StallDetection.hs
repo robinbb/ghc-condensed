@@ -11,6 +11,16 @@ module Annex.StallDetection (
 	StallDetection,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Ord (Ord(max, min, (<), (>)))
+import Prelude (Double, Fractional((/)), Integer, Integral(div),
+                Num((*), (-)), RealFrac(ceiling, floor), fromIntegral)
+
 import Annex.Common
 import Types.StallDetection
 import Types.Direction

@@ -5,6 +5,10 @@ module UnliftIO.Timeout
   ( timeout
   ) where
 
+import Data.Maybe (Maybe)
+import Data.Function (($))
+import Data.Int (Int)
+
 import qualified System.Timeout as S
 import Control.Monad.IO.Unlift
 

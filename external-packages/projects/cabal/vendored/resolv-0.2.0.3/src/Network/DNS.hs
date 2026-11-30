@@ -81,6 +81,8 @@ module Network.DNS
     )
     where
 
+import Data.String (fromString)
+
 import           Control.Exception
 import           Data.Bits             (unsafeShiftR, (.&.))
 import           Foreign.C

@@ -1,8 +1,18 @@
 {-# LANGUAGE BangPatterns        #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 module Data.Aeson.Internal.Scientific (
     scanScientific,
 ) where
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise, (||))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integer, Num(fromInteger, negate, (*), (+), (-)), (^))
 
 import           Data.Integer.Conversion (textToInteger)
 import           Data.Scientific         (Scientific)

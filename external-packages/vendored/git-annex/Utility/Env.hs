@@ -17,6 +17,19 @@ module Utility.Env (
 	delEntry,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (foldr, map, reverse)
+import Data.Maybe (Maybe)
+import Data.Tuple (uncurry)
+import Data.Bool (otherwise)
+import Data.Function (id, (.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import System.IO (IO)
+import Prelude (($!))
+
 #ifdef mingw32_HOST_OS
 import Utility.Exception
 import Data.Maybe

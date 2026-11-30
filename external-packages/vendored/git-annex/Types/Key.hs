@@ -29,6 +29,25 @@ module Types.Key (
 	parseKeyVariety,
 ) where
 
+import Control.Monad ((>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (($), (.))
+import Control.Monad (MonadFail(fail))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, (<=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Read (Read)
+import Text.Show (Show(show))
+import Prelude (Integer, fromIntegral)
+
 import Utility.OsPath
 
 import qualified Data.ByteString as S

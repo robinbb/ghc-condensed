@@ -6,6 +6,8 @@ module Language.PureScript.Docs.Prim
   , primModules
   ) where
 
+import Data.String (fromString)
+
 import Prelude hiding (fail)
 import Data.Functor (($>))
 import Data.Text (Text)

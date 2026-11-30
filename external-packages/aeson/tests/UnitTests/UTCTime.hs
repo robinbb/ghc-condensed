@@ -1,6 +1,20 @@
 {-# LANGUAGE OverloadedStrings #-}
 module UnitTests.UTCTime (utcTimeTests) where
 
+import Control.Monad ((>>=), (>>))
+import Data.String (fromString)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (either)
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return), MonadFail(fail))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (error)
+
 import Test.Tasty (TestTree, testGroup)
 import Test.Tasty.HUnit (testCase, testCaseSteps, Assertion, assertEqual, assertFailure)
 import Data.Maybe (fromMaybe)

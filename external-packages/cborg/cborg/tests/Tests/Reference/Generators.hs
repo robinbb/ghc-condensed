@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP                        #-}
 {-# LANGUAGE RecordWildCards            #-}
-{-# LANGUAGE ScopedTypeVariables        #-}
-{-# LANGUAGE FlexibleContexts           #-}
 {-# LANGUAGE TypeFamilies               #-}
 {-# LANGUAGE DeriveFunctor              #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
@@ -26,6 +24,8 @@ module Tests.Reference.Generators (
   , wordToFloat
   , wordToDouble
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Data.Word
 import           Numeric (showHex)

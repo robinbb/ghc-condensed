@@ -6,7 +6,6 @@
  -}
 
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# OPTIONS_GHC -fno-warn-tabs #-}
 
@@ -17,6 +16,15 @@ module Utility.Directory.Stream (
 	readDirectory,
 	isDirectoryPopulated,
 ) where
+
+import Data.Eq ((==))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (elem)
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function (const, ($))
+import System.IO (IO)
 
 import Control.Monad
 import Control.Concurrent

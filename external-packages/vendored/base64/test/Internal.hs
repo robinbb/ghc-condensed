@@ -1,6 +1,4 @@
 {-# LANGUAGE PackageImports #-}
-{-# LANGUAGE DataKinds #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE TypeApplications #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 -- |
@@ -28,6 +26,8 @@ module Internal
 , tts64
 ) where
 
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import "base64" Data.Base64.Types
 import qualified Data.ByteString as BS

@@ -59,13 +59,10 @@ library
   hs-source-dirs:      src
   build-depends:       containers           >= 0.5.9  && < 0.9
                      , text                 >= 1.2    && < 2.2
-  default-extensions:  LambdaCase
-                     , StrictData
+  default-extensions: StrictData
   other-extensions:    AllowAmbiguousTypes
                      , CPP
-                     , FlexibleInstances
-                     , MultiParamTypeClasses
-                     , ScopedTypeVariables
+
   includes:            hslobj.h
   install-includes:    hslobj.h
   include-dirs:        cbits

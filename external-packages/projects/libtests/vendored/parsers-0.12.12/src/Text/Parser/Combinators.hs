@@ -47,6 +47,17 @@ module Text.Parser.Combinators
   , Parsing(..)
   ) where
 
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True))
+import Data.Function (const, flip, id, ($), (.))
+import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+import Prelude (type (~))
+
 import Control.Applicative
 import Control.Monad (MonadPlus(..), replicateM, void)
 import Control.Monad.Trans.Class

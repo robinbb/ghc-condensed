@@ -5,6 +5,7 @@ module Basement.Compat.Natural
     , integerToNatural
     , naturalToInteger
     ) where
+import Prelude (fromInteger)
 
 #if MIN_VERSION_base(4,8,0)
 

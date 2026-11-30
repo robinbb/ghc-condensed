@@ -1,5 +1,7 @@
-{-# LANGUAGE OverloadedStrings, QuasiQuotes, FlexibleContexts, CPP #-}
+{-# LANGUAGE OverloadedStrings, QuasiQuotes, CPP #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 import Text.Pandoc.Arbitrary ()
 import Text.Pandoc.Definition
 import Text.Pandoc.Walk

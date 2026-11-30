@@ -10,6 +10,14 @@
 
 module Command.List where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+
 import qualified Data.Set as S
 import qualified Data.Map as M
 import Data.Function

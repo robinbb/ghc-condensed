@@ -5,7 +5,6 @@
 {-# OPTIONS_GHC -fno-warn-missing-signatures #-}
 
 {-# LANGUAGE CPP                #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE PatternGuards      #-}
 {-# LANGUAGE TemplateHaskell    #-}
 
@@ -17,6 +16,23 @@ module SKI
   , obrackP
   , cbrackP
   ) where
+
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
+import Data.List (last, length, reverse, (++))
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst)
+import Data.Bool (otherwise)
+import Data.Function (const, (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail), (=<<))
+import Data.Eq (Eq)
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(showsPrec), showParen, showString)
+import Prelude (Num((+), (-)))
 
 import qualified Control.Monad.Fail           as Fail
 import           Data.Generics                (Data)

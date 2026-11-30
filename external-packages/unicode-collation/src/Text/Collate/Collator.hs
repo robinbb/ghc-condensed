@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TemplateHaskell #-}
 module Text.Collate.Collator
@@ -20,6 +19,22 @@ module Text.Collate.Collator
   , mkCollator
   )
 where
+
+import Prelude (fromInteger)
+
+import Data.List (dropWhile, filter, lookup, map, null, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad((>>=)), MonadFail(fail))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord, Ordering(EQ))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import Prelude (fromIntegral, undefined)
 
 import Text.Collate.Lang
 import Text.Collate.Tailorings

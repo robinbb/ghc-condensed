@@ -1,6 +1,8 @@
 
 module Compiler.CodeGen where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Compiler.Lp as Lp
 import Compiler.Lp(Rule(..),Choice(..),Seq(..),Bind(..),Pat(..))
 import Compiler.Hs

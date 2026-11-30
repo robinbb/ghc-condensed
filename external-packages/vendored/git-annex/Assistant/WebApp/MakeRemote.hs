@@ -10,6 +10,12 @@ module Assistant.WebApp.MakeRemote (
 	module Assistant.WebApp.MakeRemote
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($), (.))
+
 import Assistant.Common
 import Assistant.WebApp.Types
 import Assistant.Sync
@@ -29,9 +35,10 @@ import Utility.Yesod
  -
  - This includes displaying the connectionNeeded nudge if appropariate.
  -}
-setupCloudRemote :: StandardGroup -> Maybe Cost -> Annex RemoteName -> Handler a
+setupCloudRemote :: forall a. StandardGroup -> Maybe Cost -> Annex RemoteName -> Handler a
 setupCloudRemote = setupRemote postsetup . Just
   where
+	postsetup :: Remote -> Handler a
 	postsetup = redirect . EditNewCloudRepositoryR . Remote.uuid
 
 setupRemote :: (Remote -> Handler a) -> Maybe StandardGroup -> Maybe Cost -> Annex RemoteName -> Handler a

@@ -4,7 +4,6 @@
 --     PLATFORM_CHAR = PosixChar | WindowsChar
 --     IS_WINDOWS = 0 | 1
 
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE StandaloneDeriving #-}
 
 {-# OPTIONS_GHC -Wno-deprecations #-}

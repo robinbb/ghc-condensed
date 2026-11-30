@@ -8,6 +8,16 @@ module OpenSSL.EVP.Seal
     , sealLBS
     )
     where
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+import Data.List (length, map, zip)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>)), MonadFail(fail), mapM, mapM_)
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import System.IO (IO)
+import Prelude (fromIntegral)
 import qualified Data.ByteString.Char8 as B8
 import qualified Data.ByteString.Lazy.Char8 as L8
 import           Foreign

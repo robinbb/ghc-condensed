@@ -4,6 +4,8 @@
 -- exported by "Prelude"
 module Data.Generics.Traversable.Instances () where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Generics.Traversable.Core
 import Data.Generics.Traversable.TH
 import Data.Ratio

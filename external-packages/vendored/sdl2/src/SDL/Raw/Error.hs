@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 module SDL.Raw.Error (
   -- * Error Handling
   SDLError(..),
@@ -9,6 +8,12 @@ module SDL.Raw.Error (
   getError,
   setError
 ) where
+
+import Data.Function (($), (.))
+import Control.Monad (Monad((>>=)))
+import Data.Eq (Eq)
+import Text.Show (Show)
+import System.IO (IO)
 
 import Control.Exception
 import Control.Monad.Catch

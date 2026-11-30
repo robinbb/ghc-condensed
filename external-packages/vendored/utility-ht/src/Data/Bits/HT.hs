@@ -1,5 +1,7 @@
 module Data.Bits.HT where
 
+import Data.Int (Int)
+
 import Data.Bits (Bits, shiftL, shiftR)
 
 

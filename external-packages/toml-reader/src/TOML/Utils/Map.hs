@@ -5,6 +5,14 @@ module TOML.Utils.Map (
   getPath,
 ) where
 
+import Data.Maybe (Maybe)
+import Data.Tuple (fst)
+import Data.Function (id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad((>>=)))
+import Control.Applicative (Applicative(pure))
+import Data.Ord (Ord)
+
 import Data.Foldable (foldlM)
 import Data.List.NonEmpty (NonEmpty ((:|)))
 import Data.Map.Strict (Map)

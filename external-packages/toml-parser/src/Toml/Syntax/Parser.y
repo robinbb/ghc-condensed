@@ -21,6 +21,17 @@ module Toml.Syntax.Parser (
   parseRawToml,
   ) where
 
+import Prelude (fromInteger, negate)
+
+import Data.List (concat, reverse)
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either)
+import Data.Tuple (uncurry)
+import Data.Function ((.))
+import Control.Applicative (Applicative(liftA2, pure, (*>), (<*), (<*>)))
+import Data.Traversable (Traversable(traverse))
+import Data.String (String)
+
 import Data.List.NonEmpty (NonEmpty)
 import Data.List.NonEmpty qualified as NonEmpty
 import Data.Text (Text)

@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE TupleSections #-}
 {-# LANGUAGE NoStrict #-}
@@ -9,6 +8,8 @@ module Data.IP.Builder (
     ipv4Builder,
     ipv6Builder,
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import qualified Data.ByteString.Builder as B
 import Data.ByteString.Builder.Prim ((>$<), (>*<))

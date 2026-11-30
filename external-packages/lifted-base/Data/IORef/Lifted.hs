@@ -1,6 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE NoImplicitPrelude #-}
-{-# LANGUAGE FlexibleContexts #-}
 
 #if __GLASGOW_HASKELL__ >= 704
 {-# LANGUAGE Safe #-}
@@ -40,6 +38,7 @@ module Data.IORef.Lifted
 --------------------------------------------------------------------------------
 
 -- from base:
+
 import Data.IORef ( IORef )
 import qualified Data.IORef as R
 import System.IO ( IO )

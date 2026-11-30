@@ -19,6 +19,9 @@ module Text.DublinCore.Types
   , dc_element_names
   ) where
 
+
+import Data.String (fromString)
+
 import Prelude.Compat
 
 import Data.Text

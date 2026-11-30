@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, DeriveDataTypeable, FlexibleInstances, DeriveFunctor #-}
+{-# LANGUAGE CPP, DeriveFunctor #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 
 -----------------------------------------------------------------------------
@@ -44,6 +44,15 @@ module Language.Haskell.Exts.Parser
     , PragmasAndModuleHead(..)
     , ModuleHeadAndImports(..)
     ) where
+
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.String (String)
+import Text.Show (Show)
 
 import Data.Data hiding (Fixity)
 import Language.Haskell.Exts.Fixity

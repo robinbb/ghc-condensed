@@ -11,6 +11,15 @@ module Codec.Picture.Metadata.Exif ( ExifTag( .. )
                                    , isInIFD0
                                    ) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
+import Data.List (elem)
+import Data.Bool (Bool, (||))
+import Data.Eq (Eq)
+import Data.Ord (Ord((<=)))
+import Text.Show (Show)
+
 import Control.DeepSeq( NFData( .. ) )
 import Data.Int( Int32 )
 import Data.Word( Word16, Word32 )

@@ -1,6 +1,3 @@
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE Safe #-}
 {-# LANGUAGE UndecidableInstances #-}
 
@@ -43,6 +40,15 @@ module Control.Monad.Trans.Free.Church
   , MonadFree(..)
   , liftF
   ) where
+
+import Data.List (foldl', foldr)
+import Data.Maybe (Maybe)
+import Data.Function (flip, id, ($), (.))
+import Data.Foldable (Foldable)
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare))
+import Prelude (Integer, ($!))
 
 import Control.Applicative
 import Control.Category ((<<<), (>>>))

@@ -80,6 +80,10 @@ module Data.ByteString.Short (
     empty, null, length, index,
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.ByteString.Short.Internal
 import Prelude ()
 

@@ -1,9 +1,6 @@
 {-# LANGUAGE GADTs                    #-}
-{-# LANGUAGE PolyKinds                #-}
-{-# LANGUAGE RankNTypes               #-}
 {-# LANGUAGE RoleAnnotations          #-}
 {-# LANGUAGE Safe                     #-}
-{-# LANGUAGE StandaloneKindSignatures #-}
 module Data.Some.GADT (
     Some(Some),
     mkSome,
@@ -13,6 +10,17 @@ module Data.Some.GADT (
     foldSome,
     traverseSome,
     ) where
+
+import Prelude (fromInteger)
+
+import Data.Bool ((||))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad((>>=)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, (>)))
+import Text.Read (Read(readsPrec), lex, readParen)
+import Text.Show (Show(showsPrec), showParen, showString)
 
 import Control.Applicative (Applicative (..))
 import Control.DeepSeq     (NFData (..))

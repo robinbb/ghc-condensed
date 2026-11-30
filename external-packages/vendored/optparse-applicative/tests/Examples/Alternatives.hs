@@ -1,5 +1,9 @@
 module Examples.Alternatives where
 
+import Data.Function (($))
+import Data.Eq (Eq)
+import Text.Show (Show)
+
 import Options.Applicative
 
 data Value = A | B

@@ -127,7 +127,7 @@ append (Buf fp0 off0 len0 cap0 gen0) !fp1 !off1 !len1 =
           fp <- mallocPlainForeignPtrBytes (newcap + genSize)
           withForeignPtr fp $ \ptr_ -> do
             let ptr    = ptr_ `plusPtr` genSize
-                newgen = 1
+                newgen = 1 :: Int
             poke (castPtr ptr_) newgen
             memcpy ptr (ptr0 `plusPtr` off0) (fromIntegral len0)
             memcpy (ptr `plusPtr` len0) (ptr1 `plusPtr` off1)

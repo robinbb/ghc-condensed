@@ -9,6 +9,14 @@
 
 module Command.Forget where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+
 import Command
 import qualified Annex.Branch as Branch
 import Logs.Transitions

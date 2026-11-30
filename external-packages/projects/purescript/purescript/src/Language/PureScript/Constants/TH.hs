@@ -67,6 +67,9 @@ module Language.PureScript.Constants.TH
   , asString
   ) where
 
+
+import Data.String (fromString)
+
 import Protolude hiding (Type, mod)
 
 import Control.Lens (over, _head)

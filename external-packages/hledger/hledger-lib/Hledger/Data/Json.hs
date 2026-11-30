@@ -3,8 +3,6 @@ JSON instances. Should they be in Types.hs ?
 -}
 
 {-# LANGUAGE CPP               #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE LambdaCase        #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE RecordWildCards   #-}
 
@@ -15,6 +13,24 @@ module Hledger.Data.Json (
   ,writeJsonFile
   ,readJsonFile
 ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative((<*>)))
+import Data.Ord (Ord(compare, (<=)))
+import Data.Monoid (Monoid(mconcat))
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+import Prelude (Double, Integer, Integral, realToFrac)
 
 import           Data.Aeson
 import           Data.Aeson.Encode.Pretty (Config(..), Indent(..), NumberFormat(..),

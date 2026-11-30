@@ -3,6 +3,8 @@
 
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Time.Clock.Compat
 import qualified Language.Haskell.TH.Syntax as TH
 import Test.Tasty

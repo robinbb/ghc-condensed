@@ -7,6 +7,8 @@ module Spec.Range
   , uniformRangeWithinExcludedD
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import System.Random.Stateful
 import Data.Proxy
 

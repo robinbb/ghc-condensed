@@ -1,6 +1,8 @@
 {-# LANGUAGE CPP #-}
 module GHC.Fingerprint.OrphansSpec (main, spec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Hspec
 
 #if MIN_VERSION_base(4,4,0)

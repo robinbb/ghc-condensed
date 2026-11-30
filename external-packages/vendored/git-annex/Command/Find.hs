@@ -7,6 +7,15 @@
 
 module Command.Find where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True))
+import Data.Function (const, id, ($), (.))
+import Data.String (String)
+import Text.Show (Show(show))
+
 import Data.Default
 import qualified Data.Map as M
 import qualified Data.ByteString as S

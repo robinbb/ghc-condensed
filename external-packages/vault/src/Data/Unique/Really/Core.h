@@ -3,6 +3,7 @@ module MODULE_NAME (
     Unique, newUnique, hashUnique,
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import           Data.Hashable
 
 #if BACKEND_GHC

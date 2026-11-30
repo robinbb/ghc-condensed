@@ -3,6 +3,8 @@
 
 module Command.REPL (command) where
 
+import Data.String (fromString)
+
 import Prelude
 import Control.Applicative (many, (<|>))
 import Control.Monad (unless, when)

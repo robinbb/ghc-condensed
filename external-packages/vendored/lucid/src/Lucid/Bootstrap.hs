@@ -29,6 +29,8 @@ module Lucid.Bootstrap
    ,span12_)
   where
 
+import Data.String (fromString)
+
 import Lucid.Base
 import Lucid.Html5
 

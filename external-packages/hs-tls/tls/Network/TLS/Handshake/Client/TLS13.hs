@@ -7,6 +7,15 @@ module Network.TLS.Handshake.Client.TLS13 (
     postHandshakeAuthClientWith,
 ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Bool (Bool(False, True), not, (&&))
+import Data.Function (id, ($), (.))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+import System.IO (IO)
+
 import qualified Control.Exception as E
 import Control.Monad.State.Strict
 import qualified Data.ByteArray as BA

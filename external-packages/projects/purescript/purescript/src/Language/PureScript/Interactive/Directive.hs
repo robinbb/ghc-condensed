@@ -3,6 +3,8 @@
 --
 module Language.PureScript.Interactive.Directive where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Data.Maybe (fromJust)

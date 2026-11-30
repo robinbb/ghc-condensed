@@ -2,6 +2,8 @@
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 module Micro.CBOR (serialise, deserialise) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Micro.Types
 
 import Codec.Serialise.Class

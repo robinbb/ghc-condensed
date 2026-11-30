@@ -9,6 +9,19 @@
 
 module Assistant.WebApp.Configurators.AWS where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False), not)
+import Data.Function (($), (.))
+import Data.Eq (Eq)
+import Data.Bounded (Bounded)
+import Data.Enum (Enum)
+import Text.Show (Show(show))
+
 import Assistant.WebApp.Common
 import Assistant.WebApp.MakeRemote
 import qualified Remote.S3 as S3

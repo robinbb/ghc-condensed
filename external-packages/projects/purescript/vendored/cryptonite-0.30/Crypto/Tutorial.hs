@@ -93,7 +93,7 @@ module Crypto.Tutorial
 -- $symmetric_block_ciphers
 --
 -- > {-# LANGUAGE OverloadedStrings #-}
--- > {-# LANGUAGE ScopedTypeVariables #-}
+-- > 
 -- > {-# LANGUAGE GADTs #-}
 -- >
 -- > import           Crypto.Cipher.AES (AES256)
@@ -193,3 +193,4 @@ module Crypto.Tutorial
 -- >     (rs, state2) = XSalsa.generate state1 32
 -- >     (content, _) = XSalsa.combine state2 c
 -- >     tag          = Poly1305.auth (rs :: ByteString) c
+

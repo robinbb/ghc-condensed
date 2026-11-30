@@ -9,6 +9,17 @@
 
 module Assistant.Unused where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True), not, (||))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>), (>=)))
+import Text.Show (Show(show))
+import Prelude (Integral(div), Num((+), (-)))
+
 import qualified Data.Map as M
 
 import Assistant.Common

@@ -6,6 +6,8 @@ module Graphics.Rendering.Chart.Utils(
     whenJust,
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- | Checks if the given value is and actual numeric value and not
 --   a concept like NaN or infinity.
 isValidNumber :: (RealFloat a) => a -> Bool

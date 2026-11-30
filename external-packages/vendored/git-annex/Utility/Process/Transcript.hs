@@ -14,6 +14,14 @@ module Utility.Process.Transcript (
 	processTranscript'',
 ) where
 
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (null, reverse, unlines)
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+
 import Utility.Process
 
 import System.IO

@@ -4,6 +4,8 @@
 -- Instead, modify xml/terraform.xml and 'make bootstrap'.
 module Skylighting.Syntax.Terraform (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

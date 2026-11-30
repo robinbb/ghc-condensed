@@ -2,6 +2,9 @@
 
 module Main (main) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
 import Prelude
 
 import Test.Hspec

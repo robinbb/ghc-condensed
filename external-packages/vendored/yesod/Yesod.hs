@@ -6,6 +6,10 @@ module Yesod
     , module Yesod.Persist
     ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Yesod.Core
 import Yesod.Form
 import Yesod.Persist

@@ -3,10 +3,7 @@
 -- ------------------------------------------------------ --
 
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE TypeOperators #-}
 
 -- |
@@ -22,6 +19,8 @@
 module Main
 ( main
 ) where
+
+import Data.String (fromString)
 
 import Aws
 import Aws.Core

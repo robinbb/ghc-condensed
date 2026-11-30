@@ -1,4 +1,4 @@
-{-# LANGUAGE BangPatterns, Rank2Types, ScopedTypeVariables, TypeOperators #-}
+{-# LANGUAGE BangPatterns, TypeOperators #-}
 
 -- |
 -- Module: Data.BloomFilter

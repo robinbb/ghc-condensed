@@ -1,6 +1,4 @@
-{-# LANGUAGE LambdaCase           #-}
 {-# LANGUAGE OverloadedStrings    #-}
-{-# LANGUAGE ScopedTypeVariables  #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 {- |
    Module      : Text.Pandoc.Lua.Marshaling.ReaderOptions
@@ -16,6 +14,16 @@ Marshal citeproc 'Reference' values.
 module Text.Pandoc.Lua.Marshal.Reference
   ( pushReference
   ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Data.Monoid (Monoid(mempty))
 
 import Citeproc.Types
   ( Date (..), DateParts (..), ItemId (..), Name (..), Reference (..)

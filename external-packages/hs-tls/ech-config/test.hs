@@ -2,6 +2,10 @@
 
 module Test where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.ByteString
 import Network.ByteOrder
 import Network.TLS.ECH.Config

@@ -3,6 +3,8 @@
 
 module Main(main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Data.Digest.SHA2
 import           Test.HUnit       (runTestTTAndExit, test, (~:), (~?=))
 

@@ -6,7 +6,7 @@
 --
 -- License: MIT
 
-{-# LANGUAGE ScopedTypeVariables, DeriveDataTypeable, LambdaCase, PatternGuards #-}
+{-# LANGUAGE PatternGuards #-}
 
 module Network.HTTP.Client.Restricted (
 	Restriction,

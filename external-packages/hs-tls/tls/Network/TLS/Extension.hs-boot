@@ -12,6 +12,9 @@
 -- pretty-printing, so the cyclic imports happen.
 module Network.TLS.Extension where
 
+import Data.Eq (Eq)
+import Text.Show (Show)
+
 import Data.ByteString
 import Data.Word
 

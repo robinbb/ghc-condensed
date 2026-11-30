@@ -97,6 +97,8 @@ module Test.Hspec.Api.Formatters.V2 (
 , modifyConfig
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Test.Hspec.Core.Format (FormatConfig, Format)
 import           Test.Hspec.Core.Formatters.V1 (FailureRecord(..))
 import           Test.Hspec.Api.Format.V1.Internal

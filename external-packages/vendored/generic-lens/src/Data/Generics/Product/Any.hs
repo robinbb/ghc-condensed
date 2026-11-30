@@ -1,11 +1,7 @@
 {-# LANGUAGE PackageImports #-}
 {-# LANGUAGE AllowAmbiguousTypes    #-}
-{-# LANGUAGE FlexibleInstances      #-}
 {-# LANGUAGE FunctionalDependencies #-}
 {-# LANGUAGE MonoLocalBinds         #-}
-{-# LANGUAGE MultiParamTypeClasses  #-}
-{-# LANGUAGE PolyKinds              #-}
-{-# LANGUAGE ScopedTypeVariables    #-}
 {-# LANGUAGE TypeApplications       #-}
 {-# LANGUAGE TypeFamilies           #-}
 {-# LANGUAGE UndecidableInstances   #-}
@@ -29,6 +25,8 @@ module Data.Generics.Product.Any
     -- $setup
     HasAny (..)
   ) where
+
+import Prelude (type (~))
 
 import "this" Data.Generics.Internal.VL.Lens
 import "this" Data.Generics.Product.Fields

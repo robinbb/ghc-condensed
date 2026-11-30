@@ -9,6 +9,10 @@
 -- against at compile time.
 module Hierarchy.Nest2.NestInner where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Yesod.Routes.TH
 import Hierarchy.ResourceTree
 import Language.Haskell.TH

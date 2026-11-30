@@ -8,6 +8,16 @@ module Text.WideString (
   wbFromText
   ) where
 
+import Prelude (fromInteger)
+
+import Data.Function ((.))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show)
+import Prelude (Num((+)))
+
 import Data.Text (Text)
 import Data.Text.Lazy qualified as TL
 import Data.Text.Lazy.Builder qualified as TB

@@ -1,9 +1,23 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# OPTIONS_GHC -fsimpl-tick-factor=140 #-}
 
 module Typst.Show (applyShowRules) where
+
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (filter, map, null)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), not, (&&))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad((>>=)))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Foldable (Foldable(foldMap))
+import Data.Eq (Eq((/=), (==)))
+import Data.Semigroup (Semigroup((<>)))
+import Prelude (Num((+), (-)), seq)
 
 import Data.Array ((!))
 import qualified Data.Map as M

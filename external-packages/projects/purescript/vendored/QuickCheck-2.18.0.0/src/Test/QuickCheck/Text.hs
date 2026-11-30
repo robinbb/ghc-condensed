@@ -31,6 +31,26 @@ module Test.QuickCheck.Text
   )
  where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger, fromRational)
+
+import Data.List (concat, drop, filter, length, map, maximum, notElem, null,
+                  replicate, take, unwords, words, zipWith, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool, not, otherwise, (&&))
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, (<), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show), ShowS, showString)
+import System.IO (IO)
+import Prelude (Double, Floating(logBase), Fractional((/)), Integer,
+                Integral(div), Num((*), (+), (-)), RealFrac(ceiling),
+                fromIntegral, seq)
+
 --------------------------------------------------------------------------
 -- imports
 

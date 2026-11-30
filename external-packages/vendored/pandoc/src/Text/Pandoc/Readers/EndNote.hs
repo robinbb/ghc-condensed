@@ -21,6 +21,21 @@ module Text.Pandoc.Readers.EndNote
   )
 where
 
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map, null, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (either)
+import Data.Bool (Bool(False), not)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)), mapM)
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((==)))
+import Data.Monoid (Monoid(mconcat, mempty))
+
 import Text.Pandoc.Options
 import Text.Pandoc.Definition
 import Citeproc (Reference(..), ItemId(..), Val(..), Date(..), DateParts(..))

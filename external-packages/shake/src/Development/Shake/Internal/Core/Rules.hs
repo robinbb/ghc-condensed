@@ -1,8 +1,7 @@
-{-# LANGUAGE RecordWildCards, ScopedTypeVariables #-}
+{-# LANGUAGE RecordWildCards #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving, ConstraintKinds, NamedFieldPuns #-}
-{-# LANGUAGE ExistentialQuantification, RankNTypes #-}
-{-# LANGUAGE TypeFamilies, TypeOperators, DeriveDataTypeable #-}
-{-# LANGUAGE FlexibleInstances #-}
+{-# LANGUAGE ExistentialQuantification #-}
+{-# LANGUAGE TypeFamilies, TypeOperators #-}
 
 module Development.Shake.Internal.Core.Rules(
     Rules, SRules(..), runRules,

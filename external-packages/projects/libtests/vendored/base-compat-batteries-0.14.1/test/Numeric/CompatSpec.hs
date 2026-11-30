@@ -1,5 +1,7 @@
 module Numeric.CompatSpec (main, spec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Hspec
 import Numeric.Compat
 

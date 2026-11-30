@@ -1,12 +1,8 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE DeriveTraversable #-}
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 -- |
 -- Module:      Data.HashMap.Strict.InsOrd.Compat
 -- Maintainer:  Nickolay Kudasov <nickolay@getshoptv.com>
@@ -135,6 +131,9 @@ module Data.HashMap.Strict.InsOrd.Compat (
   -- * Debugging
   valid,
   ) where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 
 #if !MIN_VERSION_insert_ordered_containers(0,3,0)
 import Data.HashMap.Strict.InsOrd

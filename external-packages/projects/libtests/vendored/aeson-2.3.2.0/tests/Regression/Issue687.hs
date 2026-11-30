@@ -1,5 +1,9 @@
-{-# LANGUAGE DeriveGeneric, TypeApplications, OverloadedStrings, TemplateHaskell, DuplicateRecordFields #-}
+{-# LANGUAGE DeriveGeneric, TypeApplications, OverloadedStrings, TemplateHaskell #-}
 module Regression.Issue687 where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import GHC.Generics (Generic1)
 import Data.Aeson

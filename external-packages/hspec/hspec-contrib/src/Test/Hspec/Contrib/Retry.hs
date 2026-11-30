@@ -3,6 +3,15 @@
 -- maintainer: Junji Hashimoto <junji.hashimoto@gree.net>
 module Test.Hspec.Contrib.Retry (retryWith) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Bool (otherwise)
+import Control.Monad (Monad(return))
+import Data.Ord (Ord((>)))
+import Data.Enum (Enum(pred))
+import Data.Int (Int)
+
 import           Test.Hspec.Core.Spec
 
 data Retry a = Retry Int a

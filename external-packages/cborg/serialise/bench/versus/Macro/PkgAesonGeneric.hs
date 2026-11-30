@@ -1,6 +1,10 @@
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 module Macro.PkgAesonGeneric where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Macro.Types
 import Data.Aeson as Aeson
 import Data.ByteString.Lazy as BS

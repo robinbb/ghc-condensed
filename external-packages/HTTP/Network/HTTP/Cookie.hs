@@ -21,6 +21,17 @@ module Network.HTTP.Cookie
        , processCookieHeaders -- :: String -> [Header] -> ([String], [Cookie])
        ) where
 
+import Control.Monad ((>>=))
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(True), not, (&&), (||))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>)))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show)
+
 import Network.HTTP.Headers
 
 import Data.Char

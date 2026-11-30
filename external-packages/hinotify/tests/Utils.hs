@@ -1,6 +1,8 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Utils where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Concurrent.Chan
 import Control.Exception
 

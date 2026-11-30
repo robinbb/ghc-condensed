@@ -38,7 +38,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #define HAVE_GHC_GENERICS (__GLASGOW_HASKELL__ >= 704)
 
 #if HAVE_GHC_GENERICS
-{-# LANGUAGE DefaultSignatures, TypeOperators, FlexibleContexts #-}
+{-# LANGUAGE DefaultSignatures, TypeOperators #-}
 #endif
 
 {-|
@@ -58,6 +58,15 @@ It also defines 'Default' instances for the types 'Int', 'Int8',
 module Data.Default.Class (
     Default(..)
 ) where
+
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Nothing))
+import Data.Function (const)
+import Control.Monad (Monad(return))
+import Data.Ord (Ordering)
+import System.IO (IO)
+import Prelude (Double, Float, Integer, Integral, Num, RealFloat)
 
 import Data.Int
 import Data.Word

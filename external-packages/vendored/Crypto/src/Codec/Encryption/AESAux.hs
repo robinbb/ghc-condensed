@@ -8,6 +8,8 @@ module Codec.Encryption.AESAux(
         aes256Decrypt,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Bits
 import Data.Int(Int)
 import Data.Word(Word32)

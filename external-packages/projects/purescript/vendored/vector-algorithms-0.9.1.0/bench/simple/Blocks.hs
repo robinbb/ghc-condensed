@@ -1,6 +1,7 @@
-{-# LANGUAGE Rank2Types #-}
 
 module Blocks where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Monad
 import Control.Monad.ST

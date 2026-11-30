@@ -4,6 +4,11 @@ module Yamlet.Test.Decode.Scalars
   ( scalarTests
   ) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad
 import Data.Bifunctor
 import Data.List.NonEmpty qualified as NE

@@ -18,6 +18,14 @@ module Logs.Trust (
 	trustMapLoad,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (snd)
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+
 import Annex.Common
 import Types.TrustLevel
 import Logs

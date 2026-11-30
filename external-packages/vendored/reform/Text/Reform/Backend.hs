@@ -1,4 +1,4 @@
-{-# LANGUAGE MultiParamTypeClasses, TypeFamilies #-}
+{-# LANGUAGE TypeFamilies #-}
 {- |
 This module contains two classes. 'FormInput' is a class which is parameterized over the @input@ type used to represent form data in different web frameworks. There should be one instance for each framework, such as Happstack, Snap, WAI, etc.
 
@@ -6,6 +6,8 @@ The 'FormError' class is used to map error messages into an application specific
 
 -}
 module Text.Reform.Backend where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Maybe            (listToMaybe)
 import           Data.Text   (Text)

@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, MultiParamTypeClasses #-}
+{-# LANGUAGE CPP #-}
 {- |
 Definitions of 'Uniplate' and 'Biplate' classes, along with all the standard operations.
 
@@ -15,5 +15,13 @@ To illustate, I have used the @Expr@ type as below:
 -}
 
 module Data.Generics.Uniplate.Operations where
+
+import Data.List (map, (++))
+import Data.Maybe (Maybe, maybe)
+import Data.Tuple (fst, uncurry)
+import Data.Function (id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)), (=<<))
+import Control.Applicative (Applicative)
 
 #include "Internal/OperationsInc.hs"

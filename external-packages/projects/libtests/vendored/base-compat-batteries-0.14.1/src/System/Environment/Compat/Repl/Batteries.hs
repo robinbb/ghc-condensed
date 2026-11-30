@@ -5,4 +5,5 @@
 module System.Environment.Compat.Repl.Batteries (
   module System.Environment.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" System.Environment.Compat

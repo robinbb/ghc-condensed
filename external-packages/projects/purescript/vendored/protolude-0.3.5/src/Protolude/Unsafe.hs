@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE Unsafe #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 module Protolude.Unsafe (
   unsafeHead,
@@ -12,6 +11,7 @@ module Protolude.Unsafe (
   unsafeThrow,
   unsafeRead,
 ) where
+
 
 import Protolude.Base (Int)
 

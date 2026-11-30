@@ -2,6 +2,8 @@ module Database.Persist.SqlBackend.Internal.SqlPoolHooks
     ( SqlPoolHooks (..)
     ) where
 
+import Data.Maybe (Maybe)
+
 import Control.Exception (SomeException)
 import Database.Persist.SqlBackend.Internal.IsolationLevel
 

@@ -18,6 +18,19 @@ module Annex.View.ViewedFile (
 	prop_viewedFile_roundtrips,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(True), otherwise, (||))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Num((+)))
+
 import Annex.Common
 import Utility.QuickCheck
 import Backend.Utilities (maxExtensions)

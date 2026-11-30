@@ -4,6 +4,8 @@
 {-# OPTIONS_GHC -Wno-orphans #-}
 module UnitTests.NoThunks where
 
+import Data.String (fromString)
+
 import           Test.Tasty            (TestTree, testGroup)
 
 #if __GLASGOW_HASKELL__ >=902 && __GLASGOW_HASKELL__ <907

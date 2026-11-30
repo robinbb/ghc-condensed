@@ -1,9 +1,24 @@
 {- Package version determination. -}
 
-{-# LANGUAGE LambdaCase, OverloadedStrings #-}
+{-# LANGUAGE OverloadedStrings #-}
 {-# OPTIONS_GHC -fno-warn-tabs #-}
 
 module Build.Version where
+
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (concat, drop, init, null, takeWhile, unlines, words, (++),
+                  (!!))
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import System.IO (IO)
 
 import System.Environment
 import Data.Char

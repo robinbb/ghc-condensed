@@ -6,6 +6,15 @@ module Hakyll.Core.UnixFilter.Tests
     ) where
 
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (lines, map, reverse, (++))
+import Data.Function (($), (.))
+import Control.Monad (Monad((>>=)))
+
 --------------------------------------------------------------------------------
 import           Test.Tasty             (TestTree, testGroup)
 import           Test.Tasty.HUnit       (testCase)

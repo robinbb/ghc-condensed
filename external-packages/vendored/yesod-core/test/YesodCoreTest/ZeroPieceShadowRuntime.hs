@@ -15,6 +15,10 @@ module YesodCoreTest.ZeroPieceShadowRuntime
     ( specs
     ) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Hspec
 import Data.ByteString.Lazy (ByteString)
 import Data.Text (Text)

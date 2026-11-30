@@ -14,12 +14,15 @@
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE Rank2Types #-}
 module Data.Memory.Encoding.Base16
     ( showHexadecimal
     , toHexadecimal
     , fromHexadecimal
     ) where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Data.Memory.Internal.Compat
 import           Data.Word

@@ -8,6 +8,8 @@ module Data.Aeson.Decoding.Tokens (
     TkRecord (..),
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Data.Aeson.Key            (Key)
 import           Data.Bifoldable           (Bifoldable (..))
 import           Data.Bifunctor            (Bifunctor (..))

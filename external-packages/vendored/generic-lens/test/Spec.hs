@@ -5,17 +5,17 @@
 
 {-# LANGUAGE AllowAmbiguousTypes             #-}
 {-# LANGUAGE CPP                             #-}
-{-# LANGUAGE DataKinds                       #-}
 {-# LANGUAGE DeriveGeneric                   #-}
-{-# LANGUAGE DuplicateRecordFields           #-}
 {-# LANGUAGE ExistentialQuantification       #-}
-{-# LANGUAGE RankNTypes                      #-}
-{-# LANGUAGE ScopedTypeVariables             #-}
 {-# LANGUAGE TypeApplications                #-}
 {-# LANGUAGE TemplateHaskell                 #-}
 {-# LANGUAGE OverloadedLabels                #-}
 
 module Main where
+
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import GHC.Generics
 import Data.Generics.Product

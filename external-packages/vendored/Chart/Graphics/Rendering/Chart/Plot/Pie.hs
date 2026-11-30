@@ -47,6 +47,8 @@ module Graphics.Rendering.Chart.Plot.Pie(
 
 -- see ../Drawing.hs for why we do not use hiding (moveTo) for
 -- lens < 4
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Lens
 import Data.Colour
 import Data.Colour.Names (white)

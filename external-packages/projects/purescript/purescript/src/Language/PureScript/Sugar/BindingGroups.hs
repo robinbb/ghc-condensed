@@ -8,6 +8,8 @@ module Language.PureScript.Sugar.BindingGroups
   , collapseBindingGroups
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 import Protolude (ordNub, swap)
 

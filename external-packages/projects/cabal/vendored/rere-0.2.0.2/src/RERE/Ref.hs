@@ -12,6 +12,28 @@ module RERE.Ref (
     matchR, matchDebugR,
     ) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List (unlines, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap, (<$)), (<$>))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.Enum (Enum(succ))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show, showsPrec), ShowS, showChar, showParen,
+                  showString)
+import System.IO (IO, putStr)
+import Prelude (Num((+)), ($!))
+
 import Control.Monad.Fix         (mfix)
 import Control.Monad.Trans.Class (lift)
 import Control.Monad.Trans.State

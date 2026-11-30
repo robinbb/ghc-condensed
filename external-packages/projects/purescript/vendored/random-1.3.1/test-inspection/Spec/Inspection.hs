@@ -8,6 +8,8 @@
 
 module Spec.Inspection (inspectionTests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Int
 import Data.Void
 import Data.Word

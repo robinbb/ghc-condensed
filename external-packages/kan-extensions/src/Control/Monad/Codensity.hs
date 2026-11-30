@@ -1,15 +1,9 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 #if __GLASGOW_HASKELL__ < 806
-{-# LANGUAGE TypeInType #-}
 #endif
 
 -----------------------------------------------------------------------------
@@ -35,6 +29,9 @@ module Control.Monad.Codensity
   , reset
   , shift
   ) where
+
+import Data.Function (const, ($), (.))
+import Control.Monad (Monad(return, (>>=)), MonadFail(fail))
 
 import Control.Applicative
 import Control.Monad (MonadPlus(..))

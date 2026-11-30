@@ -10,6 +10,8 @@ module Twitter.Generic
     , Result(..)
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Twitter
 import Twitter.Options
 

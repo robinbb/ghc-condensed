@@ -25,6 +25,8 @@ module Data.Generics.Product.HList
   ( IsList (..)
   ) where
 
+import Data.Function ((.))
+
 import "this" Data.Generics.Internal.VL.Iso (Iso, iso2isovl)
 
 import "generic-lens-core" Data.Generics.Internal.Profunctor.Iso (repIso)

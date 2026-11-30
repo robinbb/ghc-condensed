@@ -3,6 +3,18 @@
 
 module ChangeState (main, test) where
 
+
+import Data.Eq ((==))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List ((++))
+import Data.Function (($))
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO, putStrLn)
+import Prelude (error)
+
 import           Data.Acid
 
 import           Control.Exception

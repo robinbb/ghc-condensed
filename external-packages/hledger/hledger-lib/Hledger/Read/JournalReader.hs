@@ -26,12 +26,10 @@ Hledger.Read.Common, to avoid import cycles.
 
 --- ** language
 
-{-# LANGUAGE FlexibleContexts    #-}
 {-# LANGUAGE NamedFieldPuns      #-}
 {-# LANGUAGE NoMonoLocalBinds    #-}
 {-# LANGUAGE OverloadedStrings   #-}
 {-# LANGUAGE PackageImports      #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE MultiWayIf #-}
 
 --- ** exports
@@ -70,6 +68,23 @@ module Hledger.Read.JournalReader (
   ,tests_JournalReader
 )
 where
+
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst, snd, uncurry)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap, (<$)), (<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail), mapM,
+                      mapM_, sequence_, (=<<))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Num((+)))
 
 --- ** imports
 import Control.Exception qualified as C
@@ -441,7 +456,7 @@ includedirectivep iopts = do
 
     -- Parse the given included file (and any deeper includes, recursively) as if it was inlined in the current (parent) file.
     -- The offset of the start of the include directive in the parent file is provided for error messages.
-    parseIncludedFile :: MonadIO m => InputOpts -> Int -> PrefixedFilePath -> ErroringJournalParser m ()
+    parseIncludedFile :: forall m. MonadIO m => InputOpts -> Int -> PrefixedFilePath -> ErroringJournalParser m ()
     parseIncludedFile iopts1 off prefixedpath = do
       let (_mprefix,filepath) = splitReaderPrefix prefixedpath
 
@@ -453,7 +468,8 @@ includedirectivep iopts = do
 
       -- Choose a reader based on the file path prefix or file extension,
       -- defaulting to JournalReader. Duplicating readJournal a bit here.
-      let r = fromMaybe reader $ findReader Nothing (Just prefixedpath)
+      let r :: Reader m
+          r = fromMaybe reader $ findReader Nothing (Just prefixedpath)
           parser = (rParser r) iopts1
       dbg7IO "parseIncludedFile: trying reader" (rFormat r)
 

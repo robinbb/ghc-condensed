@@ -1,6 +1,5 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE Rank2Types #-}
 
 -- | Buffers for 'Builder's.  This is a partial copy of blaze-builder-0.3.3.4's
 -- "Blaze.ByteString.Builder.Internal.Buffer" module, which was removed in
@@ -37,6 +36,18 @@ module Data.Streaming.ByteString.Builder.Buffer
     , reuseBufferStrategy
     , defaultStrategy
     ) where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Ord (Ord(max, (<=), (>=)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (($!))
 
 import Data.ByteString.Lazy.Internal (defaultChunkSize)
 

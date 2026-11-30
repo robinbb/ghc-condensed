@@ -57,6 +57,22 @@ module Utility.DataUnits (
 	readSize
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromRational)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (curry)
+import Data.Bool (Bool, otherwise, (||))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, (<), (>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (reads)
+import Text.Show (Show(show))
+import Prelude (Double, Fractional((/)), Integer, Integral(div),
+                Num(fromInteger, negate, (*), (+), (-)), RealFrac(round),
+                fromIntegral, (^))
+
 import Data.List
 import Data.Char
 import Data.Function

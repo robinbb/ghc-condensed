@@ -1,7 +1,7 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE TypeApplications #-}
 
 module PropertyRoundTrip ( roundTripTests ) where
+
 
 import Prelude.Compat
 

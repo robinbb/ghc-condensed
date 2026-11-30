@@ -1,7 +1,6 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE PatternGuards #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE Unsafe #-}
 -----------------------------------------------------------------------------
 -- |
@@ -54,6 +53,24 @@ module Data.Bifunctor.TH (
   , Options(..)
   , defaultOptions
   ) where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (all, any, concat, drop, elem, foldr, foldr1, length, map,
+                  null, or, splitAt, take, unzip, zip, zipWith, (++))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>)), MonadFail(fail), mapM, sequence)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(min, (<)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show(show), showChar, showParen, showString)
+import Prelude (Num((-)), error)
 
 import           Control.Monad (guard, unless, when)
 

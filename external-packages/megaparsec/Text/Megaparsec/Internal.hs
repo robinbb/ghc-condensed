@@ -1,11 +1,5 @@
 {-# LANGUAGE DeriveFunctor #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE LambdaCase #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE Safe #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TupleSections #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
@@ -43,6 +37,21 @@ module Text.Megaparsec.Internal
     withParsecT,
   )
 where
+
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Bool (Bool, (&&))
+import Data.Function (const, id, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, max, (>)), Ordering(EQ, GT, LT))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Prelude (Num((+)), error, type (~))
 
 import Control.Applicative
 import Control.Monad

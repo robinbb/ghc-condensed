@@ -13,6 +13,16 @@ Tests for the HTML reader.
 -}
 module Tests.Readers.HTML (tests) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (filter)
+import Data.Bool (Bool, not)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Monoid (Monoid(mempty))
+
 import Data.Text (Text)
 import qualified Data.Text as T
 import Test.Tasty

@@ -26,6 +26,21 @@ module Criterion.IO
     , writeJSONReports
     ) where
 
+import Control.Monad ((>>=), (>>))
+import Data.String (fromString)
+
+import Data.List (map, (++))
+import Data.Either (Either(Left, Right))
+import Data.Bool (otherwise, (&&))
+import Data.Function (flip, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return), MonadFail(fail), mapM_, (=<<))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+import Prelude (fromIntegral)
+
 import qualified Data.Aeson as Aeson
 import Data.Binary (Binary(..), encode)
 import Data.Binary.Get (runGetOrFail)
@@ -97,7 +112,7 @@ type ReportFileContents = (String,String,[Report])
 readJSONReports :: FilePath -> IO (Either String ReportFileContents)
 readJSONReports path =
   do bstr <- L.readFile path
-     let res = Aeson.eitherDecode bstr
+     let res = Aeson.eitherDecode bstr :: Either String ReportFileContents
      case res of
        Left _ -> return res
        Right (tg,vers,_)

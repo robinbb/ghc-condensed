@@ -23,6 +23,13 @@ module Logs.Presence (
 	parseLogInfo,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+
 import Logs.Presence.Pure as X
 import Annex.Common
 import Annex.VectorClock

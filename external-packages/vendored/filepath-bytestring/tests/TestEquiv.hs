@@ -1,5 +1,6 @@
 -- GENERATED CODE: See ../Generate.hs
 module TestEquiv(equivtests) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import TestUtil
 import qualified System.FilePath.Windows.ByteString as OurWindows
 import qualified System.FilePath.Windows as TheirWindows

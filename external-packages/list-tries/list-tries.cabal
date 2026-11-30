@@ -75,12 +75,7 @@ Library
    Default-language: Haskell2010
 
    Other-Extensions: CPP
-                     FlexibleContexts
-                     FlexibleInstances
                      FunctionalDependencies
-                     MultiParamTypeClasses
-                     Rank2Types
-                     ScopedTypeVariables
                      UndecidableInstances
 
 Test-Suite list-tries-tests
@@ -113,10 +108,6 @@ Test-Suite list-tries-tests
 
    Other-Extensions: CPP
                      EmptyDataDecls
-                     FlexibleContexts
-                     FlexibleInstances
                      FunctionalDependencies
-                     MultiParamTypeClasses
-                     NoMonomorphismRestriction
                      PatternGuards
                      TemplateHaskell

@@ -33,6 +33,8 @@ module Data.Generics.Product.Param
   , Param (..)
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Generics.Internal.Optics
 
 import qualified "generic-lens-core" Data.Generics.Internal.VL.Traversal as VL

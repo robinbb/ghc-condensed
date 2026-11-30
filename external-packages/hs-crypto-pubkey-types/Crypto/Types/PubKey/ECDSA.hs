@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 -- |
 -- Module      : Crypto.Types.PubKey.ECDSA
 -- License     : BSD-style
@@ -20,6 +19,11 @@ module Crypto.Types.PubKey.ECDSA
     , toPublicKey
     , toPrivateKey
     ) where
+
+import Data.Eq (Eq)
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Integer)
 
 import Crypto.Types.PubKey.ECC
 import Data.Data

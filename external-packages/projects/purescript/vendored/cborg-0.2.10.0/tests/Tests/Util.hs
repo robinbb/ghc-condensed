@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP                 #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 module Tests.Util
   ( splits2
   , splits3
@@ -7,6 +6,8 @@ module Tests.Util
   , Length(..)
   , mkLengthPrefix
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Data.Bits
 import qualified Data.ByteString as BS

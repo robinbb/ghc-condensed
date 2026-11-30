@@ -1,5 +1,4 @@
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE RankNTypes                #-}
 -----------------------------------------------------------------------------
 -- |
 -- Copyright   :  (C) 2018 Brian Mckenna
@@ -25,6 +24,9 @@ module Data.Functor.Invariant.Day
   , trans1, trans2
   , toContravariant, toCovariant
   ) where
+
+import Data.Tuple (fst, snd)
+import Data.Function (const, flip, id, (.))
 
 import qualified Data.Functor.Contravariant.Day as Contravariant
 import qualified Data.Functor.Day               as Covariant

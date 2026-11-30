@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 -- | Test utilities.
 module Util
     ( assertLeft
@@ -9,6 +8,8 @@ module Util
     , TestKey(..)
     , TestIV, unIV
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Monad (when)
 

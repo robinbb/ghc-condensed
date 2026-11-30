@@ -12,7 +12,7 @@
 -- Stability   :  experimental
 -- Portability :  portable
 --
-{-# LANGUAGE MultiParamTypeClasses, UndecidableInstances #-}
+{-# LANGUAGE UndecidableInstances #-}
 module Data.String.UTF8
   ( -- * Representation
     UTF8

@@ -2,6 +2,8 @@
 
 module Util.ExtraInstances where
 
+import Data.String (fromString)
+
 import qualified Data.Text.Lazy.Builder as TextLazyBuilder
 import Test.QuickCheck
 import Test.QuickCheck.Instances ()

@@ -104,6 +104,8 @@ module Test.Hspec.Api.Formatters.V3 (
 , modifyConfig
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Test.Hspec.Core.Formatters.V2 hiding (FormatConfig(..), getConfig, getConfigValue)
 import qualified Test.Hspec.Core.Formatters.V2 as Core
 import           Test.Hspec.Core.Runner (Config(..))

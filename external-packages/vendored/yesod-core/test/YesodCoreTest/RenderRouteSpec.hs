@@ -12,6 +12,10 @@
 -- reuses the generated instance from a compile-time splice.
 module YesodCoreTest.RenderRouteSpec where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Yesod.Routes.TH.Types
 import Language.Haskell.TH
 import Yesod.Routes.TH.RenderRoute

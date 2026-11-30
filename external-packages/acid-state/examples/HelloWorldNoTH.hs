@@ -3,6 +3,17 @@
 
 module HelloWorldNoTH (main) where
 
+
+import Data.Eq ((==))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (null, unwords, (++))
+import Data.Function (($))
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO, putStrLn)
+
 import           Data.Acid
 import           Data.Acid.Advanced
 

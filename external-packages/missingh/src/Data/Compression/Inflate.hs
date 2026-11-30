@@ -32,6 +32,27 @@ module Data.Compression.Inflate (inflate_string,
                                      inflate, Output, Bit,
                                     bits_to_word32) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List (concat, concatMap, cycle, filter, foldr, lookup, map,
+                  replicate, splitAt, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst, snd, uncurry)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Char (Char)
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)), mapM_)
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show, showList), showString)
+import Prelude (Integral(mod), Num((*), (+), (-)), error, fromIntegral,
+                undefined, (^))
+
 import safe Control.Monad ( ap, unless )
 import safe Data.Array ( Array, array, (!), (//) )
 import qualified Data.Char

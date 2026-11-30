@@ -1,10 +1,12 @@
-{-# LANGUAGE PolyKinds    #-}
 {-# LANGUAGE TypeFamilies #-}
 module Barbies.Generics.Distributive
   ( GDistributive(..)
   )
 
 where
+
+import Data.Function (const, id, (.))
+import Data.Functor (Functor(fmap), (<$>))
 
 import Data.Generics.GenericN
 import Data.Proxy (Proxy (..))

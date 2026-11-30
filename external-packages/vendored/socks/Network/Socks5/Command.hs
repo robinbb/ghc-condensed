@@ -1,6 +1,4 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE ViewPatterns #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE CPP #-}
 -- |
 -- Module      : Network.Socks5.Command
@@ -23,7 +21,11 @@ module Network.Socks5.Command
     , waitSerialized
     ) where
 
-import Basement.Compat.Base
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Basement.Compat.Base hiding (fromInteger, fromRational, negate)
 import Data.ByteString (ByteString)
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Char8 as BC

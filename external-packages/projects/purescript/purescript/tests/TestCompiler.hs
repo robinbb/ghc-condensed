@@ -22,6 +22,9 @@ module TestCompiler where
 -- missing, and can be updated by setting the "HSPEC_ACCEPT" environment
 -- variable, e.g. by running `HSPEC_ACCEPT=true stack test`.
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
 import Prelude
 
 import Language.PureScript qualified as P

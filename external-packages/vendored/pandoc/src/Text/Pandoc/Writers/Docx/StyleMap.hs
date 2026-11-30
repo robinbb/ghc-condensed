@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts  #-}
 {- |
    Module : Text.Pandoc.Writers.Docx.StyleMap
    Copyright   : © 2014-2020 Jesse Rosenthal <jrosenthal@jhu.edu>,
@@ -23,6 +22,15 @@ module Text.Pandoc.Writers.Docx.StyleMap ( StyleMaps(..)
                                          , fromStyleId
                                          , fromStyleName
                                          ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (maybe)
+import Data.Bool (Bool, not)
+import Data.Function ((.))
+import Data.Ord (Ord)
 
 import Text.Pandoc.Readers.Docx.Parse.Styles
 import Codec.Archive.Zip
@@ -49,5 +57,5 @@ hasStyleName styleName = M.member styleName
 
 getStyleMaps :: Archive -> StyleMaps
 getStyleMaps arch =
-  let (s1, s2, s3) = archiveToStyles' getStyleName getStyleName getStyleName arch
+  let (s1, s2, s3) = archiveToStyles' getStyleName getStyleName getStyleName arch :: (CharStyleNameMap, ParaStyleNameMap, TableStyleNameMap)
   in  StyleMaps s1 s2 s3

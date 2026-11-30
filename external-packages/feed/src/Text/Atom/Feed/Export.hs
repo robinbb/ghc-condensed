@@ -54,6 +54,9 @@ module Text.Atom.Feed.Export
   , mb
   ) where
 
+
+import Data.String (fromString)
+
 import Prelude.Compat
 
 import Data.Text (Text, pack)

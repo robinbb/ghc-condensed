@@ -34,7 +34,29 @@ module Text.Regex.TDFA.CorePattern(Q(..),P(..),WhichTest(..),Wanted(..)
                                   ,TestInfo,OP(..),SetTestInfo(..),NullView
                                   ,patternToQ,cleanNullView,cannotAccept,mustAccept) where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
+import Data.List (any, concatMap, filter, foldl1, foldr, foldr1, length,
+                  lines, map, minimum, replicate, unlines, unzip, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(max))
+import Data.Enum (Enum(pred, succ))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Show (Show(show))
+import Prelude (Num((+)), error, ($!))
+
 import Control.Monad (liftM2, forM, replicateM)
+import Control.Monad.Fix (mfix)
 import Control.Monad.RWS (RWS, runRWS, ask, local, listens, tell, get, put)
 
 import Data.Array.IArray(Array,(!),accumArray,listArray)
@@ -252,7 +274,7 @@ cannotAccept q = maybe False (0==) $ snd . takes $ q
 -- created top down and passed to children.  Thus information flows up
 -- from the dfs of the children and simultaneously down in the form of
 -- pre and post HandleTag data.  This bidirectional flow is handled
--- declaratively by using the MonadFix (i.e. mdo).
+-- declaratively by using the MonadFix (i.e. mfix).
 --
 -- Invariant: A tag should exist in Q in exactly one place (and will
 -- be in a preTag,postTag, or getOrbit field).  This is partly because
@@ -389,27 +411,27 @@ patternToQ compOpt (pOrig,(maxGroupIndex,_)) = (tnfa,aTags,aGroups) where
           front'end | rightAssoc compOpt = liftM2 (,)
                     | otherwise = flip (liftM2 (flip (,)))
           combineSeq :: HHQ -> HHQ -> HHQ
-          combineSeq pFront pEnd = (\ m1 m2 -> mdo
-            let bothVary = varies qFront && varies qEnd
+          combineSeq pFront pEnd = (\ m1 m2 -> fmap snd $ mfix $ \ ~((qFront',qEnd'),_) -> do
+            let bothVary = varies qFront' && varies qEnd'
             a <- if noTag m1 && bothVary then uniq "combineSeq start" else return m1
             b <- if noTag m2 && bothVary then uniq "combineSeq stop" else return m2
-            mid <- case (noTag a,canAccept qFront,noTag b,canAccept qEnd) of
+            mid <- case (noTag a,canAccept qFront',noTag b,canAccept qEnd') of
                      (False,False,_,_) -> return (toAdvice a)
                      (_,_,False,False) -> return (toAdvice b)
-                     _ -> if tagged qFront || tagged qEnd then uniq "combineSeq mid" else return NoTag
+                     _ -> if tagged qFront' || tagged qEnd' then uniq "combineSeq mid" else return NoTag
       --      qFront <- pFront a mid
       --      qEnd <- pEnd (toAdvice mid) b
             (qFront,qEnd) <- front'end (pFront a mid) (pEnd (toAdvice mid) b)
             -- XXX: Perhaps a "produces" should be created to compliment "wants",
             -- then "produces qEnd" could be compared to "wants qFront"
             let wanted = if WantsEither == wants qEnd then wants qFront else wants qEnd
-            return $ Q { nullQ = mergeNullViews (nullQ qFront) (nullQ qEnd)
+            return ((qFront,qEnd), Q { nullQ = mergeNullViews (nullQ qFront) (nullQ qEnd)
                              , takes = seqTake (takes qFront) (takes qEnd)
                              , preReset = [], postSet = [], preTag = Nothing, postTag = Nothing
                              , tagged = bothVary
                              , childGroups = childGroups qFront || childGroups qEnd
                              , wants = wanted
-                             , unQ = Seq qFront qEnd }
+                             , unQ = Seq qFront qEnd })
                                    )
   go :: Pattern -> HHQ
   go pIn m1 m2 =
@@ -434,7 +456,7 @@ patternToQ compOpt (pOrig,(maxGroupIndex,_)) = (tnfa,aTags,aGroups) where
          PEmpty -> nil
          POr [] -> nil
          POr [branch] -> go branch m1 m2
-         POr branches -> mdo
+         POr branches -> mfix $ \ans' -> do
            -- 2009 : The PNonEmpty p as POr [PEmpty,p] takes no branch tracking tag.
            --        I claim this is because only accepting branches need tags,
            --        and the last accepting branch does not need a tag.
@@ -443,10 +465,10 @@ patternToQ compOpt (pOrig,(maxGroupIndex,_)) = (tnfa,aTags,aGroups) where
            --    Does the above require changes in POr handling in TNFA?  Yes.
            --    Have to always use nullQ instead of "recapitulating" it.
            --    Could also create a constant-writing tag instead of many index tags.
-           -- Exasperation: This POr recursive mdo is very easy to make loop and lockup the program
+           -- Exasperation: This POr recursive knot is very easy to make loop and lockup the program
            -- if needTags is False then there is no way to disambiguate branches so fewer tags are needed
-           let needUniqTags = childGroups ans
-           let needTags = varies ans || childGroups ans -- childGroups detects that "abc|a(b)c" needs tags
+           let needUniqTags = childGroups ans'
+           let needTags = varies ans' || childGroups ans' -- childGroups detects that "abc|a(b)c" needs tags
            a <- if noTag m1 && needTags then uniq "POr start" else return m1 -- whole POr
            b <- if noTag m2 && needTags then uniq "POr stop" else return m2 -- whole POr
            let aAdvice = toAdvice a -- all branches share 'aAdvice'
@@ -482,11 +504,11 @@ patternToQ compOpt (pOrig,(maxGroupIndex,_)) = (tnfa,aTags,aGroups) where
            return ans
          PConcat [] -> nil -- fatal to pass [] to combineConcat
          PConcat ps -> combineConcat ps m1 m2
-         PStar mayFirstBeNull p -> mdo
-           let accepts    = canAccept q
+         PStar mayFirstBeNull p -> fmap snd $ mfix $ \ ~(q',_) -> do
+           let accepts    = canAccept q'
                -- if needsOrbit is False then there is no need to disambiguate captures on each orbit
                -- Both checks are useful because (varies q) of True does not imply (childGroups q) of True when under PNonCapture
-               needsOrbit = varies q && childGroups q
+               needsOrbit = varies q' && childGroups q'
                -- if needsOrbit then must check start/stop before the Orbit tag
                -- if accepts then must check start/stop of whole pattern
                needsTags  = needsOrbit || accepts       -- important that needsOrbit implies needsTags
@@ -500,7 +522,7 @@ patternToQ compOpt (pOrig,(maxGroupIndex,_)) = (tnfa,aTags,aGroups) where
                         | otherwise = skipView
                  where childViews = tagWrapNullView a b . orbitWrapNullView mOrbit resetOrbitTags $ nullQ q
                        skipView = makeEmptyNullView a b
-           return $ Q { nullQ = nullView
+           return (q, Q { nullQ = nullView
                       , takes = (0,if accepts then Nothing else (Just 0))
                       , preReset = [], postSet = []
                       , preTag = apply a, postTag = apply b
@@ -510,7 +532,7 @@ patternToQ compOpt (pOrig,(maxGroupIndex,_)) = (tnfa,aTags,aGroups) where
                       , unQ =Star { getOrbit = mOrbit
                                   , resetOrbits = resetOrbitTags
                                   , firstNull = mayFirstBeNull
-                                  , unStar = q } }
+                                  , unStar = q } })
          PCarat dopa -> test (Test_BOL,dopa)
          PDollar dopa -> test (Test_EOL,dopa)
          PChar {} -> one

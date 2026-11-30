@@ -1,7 +1,8 @@
 {-# LANGUAGE GADTs         #-}
-{-# LANGUAGE RankNTypes    #-}
 {-# LANGUAGE TypeOperators #-}
 module Main where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Applicative as A
 import Data.Monoid as Mon

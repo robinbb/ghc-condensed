@@ -1,5 +1,7 @@
 module Utils where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad (when)
 import Data.List (intercalate)
 import System.Directory (doesDirectoryExist)

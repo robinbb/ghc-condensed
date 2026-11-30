@@ -121,6 +121,17 @@ module Network.TLS.Struct (
     HandshakeR,
 ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Bool (Bool, otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integer)
+
 import Data.X509 (
     CertificateChain (..),
     DistinguishedName,

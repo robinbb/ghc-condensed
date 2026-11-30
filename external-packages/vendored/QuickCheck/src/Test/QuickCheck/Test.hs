@@ -2,12 +2,13 @@
 -- | The main test loop.
 {-# LANGUAGE CPP #-}
 #ifndef NO_TYPEABLE
-{-# LANGUAGE DeriveDataTypeable #-}
 #endif
 #ifndef NO_SAFE_HASKELL
 {-# LANGUAGE Trustworthy #-}
 #endif
 module Test.QuickCheck.Test where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 --------------------------------------------------------------------------
 -- imports

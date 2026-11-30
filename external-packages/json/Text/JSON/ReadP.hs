@@ -13,6 +13,8 @@ module Text.JSON.ReadP
   , module Text.ParserCombinators.ReadP
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Text.JSON.Types
 import Text.ParserCombinators.ReadP
 import Control.Monad

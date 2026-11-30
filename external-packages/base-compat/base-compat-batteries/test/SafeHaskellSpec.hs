@@ -1,6 +1,6 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE Safe #-}
 module SafeHaskellSpec (main, spec) where
+
 
 import TestHspecTrustworthy
 

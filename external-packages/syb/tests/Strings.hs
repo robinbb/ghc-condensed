@@ -1,5 +1,7 @@
 module Strings (tests) where
 
+import Data.Bool (Bool(False, True))
+
 {-
 
 This test exercices GENERIC read, show, and eq for the company

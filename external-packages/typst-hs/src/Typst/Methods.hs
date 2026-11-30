@@ -1,8 +1,5 @@
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE OverloadedLists #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TupleSections #-}
 
 module Typst.Methods
@@ -11,6 +8,34 @@ module Typst.Methods
     applyPureFunction
   )
 where
+
+import Control.Monad ((>>))
+import Data.String (fromString)
+import GHC.IsList (fromList, fromListN, toList)
+import Prelude (fromInteger)
+
+import Data.List (any, concatMap, cycle, drop, foldr, init, last, length,
+                  lookup, map, takeWhile, (++), (!!))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Function (const, id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad((>>=)), MonadFail(fail), mapM)
+import Control.Applicative (Applicative(pure, (<*)))
+import Data.Foldable (Foldable(foldMap))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>=)))
+import Data.Enum (Enum(fromEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Ratio (Rational)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+import Prelude (Double, Integer, Integral(div, mod), Num((*), (+), (-)),
+                RealFrac(floor), fromIntegral, realToFrac)
 
 import Control.Monad (MonadPlus (mplus), filterM, foldM, void)
 import Control.Monad.Reader (MonadReader (ask), MonadTrans (lift))
@@ -222,7 +247,7 @@ getMethod updateVal val fld = do
              in VInteger (fromIntegral off)
         "match" -> pure $ makeFunction $ do
           (patt :: RE) <- nthArg 1
-          let (pre, whole, (_post :: Text), subs) = match patt t
+          let ((pre, whole, _post, subs) :: (Text, Text, Text, [Text])) = match patt t
           if T.null whole
             then pure VNone
             else

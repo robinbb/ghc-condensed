@@ -18,6 +18,7 @@ module Codec.CBOR
  ) where
 
 -- used by Haddocks
+
 import Codec.CBOR.Decoding (Decoder)
 import Codec.CBOR.Encoding (Encoding)
 import Codec.CBOR.FlatTerm (FlatTerm)

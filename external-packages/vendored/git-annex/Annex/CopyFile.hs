@@ -9,6 +9,15 @@
 
 module Annex.CopyFile where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), (||))
+import Data.Function (const, flip, ($), (.))
+import Data.Eq (Eq((==)))
+import Prelude (Num((*), (-)), fromIntegral)
+
 import Annex.Common
 import qualified Annex
 import Utility.Metered

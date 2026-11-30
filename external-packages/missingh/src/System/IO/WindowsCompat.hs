@@ -47,6 +47,10 @@ module System.IO.WindowsCompat
 #if !(defined(mingw32_HOST_OS) || defined(mingw32_TARGET_OS) || defined(__MINGW32__))
 where
 #else
+       import Data.Eq ((==))
+       import Control.Monad (fail, (>>=), (>>))
+       import Prelude (fromInteger, fromRational, negate)
+
        (module System.IO.StatCompat, module System.IO.WindowsCompat)
 where
 

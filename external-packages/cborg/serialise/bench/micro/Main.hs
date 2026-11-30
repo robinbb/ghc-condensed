@@ -4,6 +4,10 @@ module Main
   ( main -- :: IO ()
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import           Criterion.Main (defaultMain, bgroup)
 
 import qualified Micro        as Micro

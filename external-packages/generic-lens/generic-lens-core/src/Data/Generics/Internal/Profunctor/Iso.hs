@@ -1,9 +1,6 @@
 {-# OPTIONS_HADDOCK hide #-}
 {-# LANGUAGE TupleSections #-}
 {-# LANGUAGE GADTs                     #-}
-{-# LANGUAGE NoMonomorphismRestriction #-}
-{-# LANGUAGE Rank2Types                #-}
-{-# LANGUAGE ScopedTypeVariables       #-}
 {-# LANGUAGE TypeFamilies              #-}
 {-# LANGUAGE TypeFamilyDependencies    #-}
 {-# LANGUAGE TypeOperators             #-}
@@ -21,6 +18,9 @@
 --
 -----------------------------------------------------------------------------
 module Data.Generics.Internal.Profunctor.Iso where
+
+import Data.Either (Either(Left, Right))
+import Data.Function (id, ($), (.))
 
 import Data.Profunctor.Indexed
 import GHC.Generics           ((:*:)(..), (:+:)(..), Generic(..), M1(..), K1(..), Rep)

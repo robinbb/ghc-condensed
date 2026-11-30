@@ -12,6 +12,17 @@ module Assistant.WebApp.Configurators.Preferences (
 	postPreferencesR
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False), otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+
 import Assistant.WebApp.Common
 import qualified Annex
 import qualified Git

@@ -5,6 +5,18 @@
 
 module Example where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Bool (Bool)
+import Control.Monad (Monad(return))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Num((+)))
+
 import Test.HUnit
 
 

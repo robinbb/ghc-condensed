@@ -7,6 +7,17 @@ module Network.Wai.Middleware.Vhost (
     redirectToLogged,
 ) where
 
+import Control.Monad ((>>))
+import Data.String (fromString)
+
+import Data.List (filter, lookup)
+import Data.Maybe (maybe)
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.Monoid (Monoid(mappend))
+import System.IO (IO)
+
 import qualified Data.ByteString as BS
 #if __GLASGOW_HASKELL__ < 710
 import Data.Monoid (mappend)

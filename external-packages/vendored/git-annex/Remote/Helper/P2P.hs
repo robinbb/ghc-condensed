@@ -5,9 +5,19 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE RankNTypes #-}
 
 module Remote.Helper.P2P where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Data.Eq (Eq((/=)))
+import Data.String (String)
+import Prelude (Num((+)), fromIntegral)
 
 import Annex.Common
 import qualified P2P.Protocol as P2P

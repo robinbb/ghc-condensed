@@ -15,6 +15,12 @@ module Crypto.ConstructHash.MiyaguchiPreneel (
     MiyaguchiPreneel,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+
 import qualified Data.List as L
 
 import Crypto.Cipher.Types

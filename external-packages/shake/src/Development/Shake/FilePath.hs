@@ -12,6 +12,19 @@ module Development.Shake.FilePath(
     exe
     ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Num((+), (-)), error)
+
 import System.Directory (canonicalizePath)
 import System.Info.Extra
 import Data.List.Extra

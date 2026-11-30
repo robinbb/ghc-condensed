@@ -12,6 +12,15 @@ module Crypto.Random.ChaChaDRG (
     initializeWords,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.Tuple (uncurry)
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Control.Monad (mapM_)
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+
 import Crypto.Internal.ByteArray (
     ByteArray,
     ByteArrayAccess,
@@ -48,9 +57,10 @@ initializeWords (a, b, c, d, e) = initialize (B.allocAndFreeze 40 fill :: Scrubb
   where
     fill s = mapM_ (uncurry (pokeElemOff s)) [(0, a), (1, b), (2, c), (3, d), (4, e)]
 
-generate :: ByteArray output => Int -> ChaChaDRG -> (output, ChaChaDRG)
+generate :: forall output. ByteArray output => Int -> ChaChaDRG -> (output, ChaChaDRG)
 generate nbBytes st@(ChaChaDRG prevSt)
     | nbBytes <= 0 = (B.empty, st)
     | otherwise =
-        let (output, newSt) = C.generateSimple prevSt nbBytes
+        let output :: output
+            (output, newSt) = C.generateSimple prevSt nbBytes
          in (output, ChaChaDRG newSt)

@@ -1,6 +1,4 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE Trustworthy #-}
 -----------------------------------------------------------------------------
 -- |
@@ -18,6 +16,8 @@ module Data.Distributive.Generic
   , genericCollect
   , genericDistribute
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Distributive
 import GHC.Generics

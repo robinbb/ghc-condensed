@@ -1,4 +1,3 @@
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE QuasiQuotes #-}
 {-# LANGUAGE TemplateHaskell #-}
@@ -10,6 +9,10 @@ module YesodCoreTest.Header
   , Widget
   , resourcesApp
   ) where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Text (Text)
 import Network.HTTP.Types (decodePathSegments)

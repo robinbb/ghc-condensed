@@ -7,6 +7,8 @@ module Yesod.Test.CssQuery
     , parseQuery
     ) where
 
+import Data.String (fromString)
+
 import Prelude hiding (takeWhile)
 import Data.Text (Text)
 import Data.Attoparsec.Text

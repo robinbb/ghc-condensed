@@ -9,6 +9,16 @@
 
 module Build.Mans where
 
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False), not, otherwise, (||))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import System.IO (IO)
+import Prelude (error)
+
 import Utility.Process
 import System.Directory
 import System.FilePath

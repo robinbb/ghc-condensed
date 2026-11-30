@@ -14,6 +14,13 @@ module Crypto.ConstructHash.MiyaguchiPreneel
        , MiyaguchiPreneel
        ) where
 
+import Prelude (fromInteger)
+
+import Data.List (foldl')
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+
 import           Data.List (foldl')
 
 import           Crypto.Data.Padding (pad, Format (ZERO))

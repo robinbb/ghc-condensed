@@ -4,6 +4,13 @@
 
 module SourceMap.Types where
 
+import Data.Maybe (Maybe)
+import Data.Eq (Eq)
+import Data.Ord (Ord(compare))
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show)
+import System.IO (FilePath)
+
 import Data.Int
 #if !MIN_VERSION_base(4,11,0)
 import Data.Monoid ((<>))

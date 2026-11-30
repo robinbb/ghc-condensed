@@ -7,6 +7,12 @@
 
 module Types.Creds where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.String (String)
+
 type Creds = String -- can be any data that contains credentials
 
 type CredPair = (Login, Password)

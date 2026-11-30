@@ -15,6 +15,15 @@ module Data.PEM.Writer
   ) where
 
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (concatMap, map, null, (++))
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Ord (Ord((>)))
+import Data.String (String)
+
 #if MIN_VERSION_base64(1,0,0)
 import           Data.Base64.Types ( extractBase64 )
 #endif

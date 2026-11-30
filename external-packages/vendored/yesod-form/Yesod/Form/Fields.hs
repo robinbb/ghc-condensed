@@ -1,10 +1,8 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE ConstraintKinds #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE QuasiQuotes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 
@@ -70,6 +68,32 @@ module Yesod.Form.Fields
     , colorField
     , datetimeLocalField
     ) where
+
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromRational, negate)
+
+import Data.List (all, concatMap, drop, dropWhile, elem, filter, foldl,
+                  length, map, notElem, zip, zipWith, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Function (flip, id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>)), MonadFail(fail), mapM)
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=), (>), (>=)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
+import Text.Read (Read, read, reads)
+import Text.Show (Show(show))
+import Prelude (Double, Integer, Integral, Num(fromInteger, (+)),
+                RealFrac(floor), fromIntegral, type (~))
+import qualified Prelude (Foldable(null))
 
 import Yesod.Form.Types
 import Yesod.Form.I18n.English

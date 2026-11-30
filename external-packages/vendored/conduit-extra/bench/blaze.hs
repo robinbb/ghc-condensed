@@ -1,4 +1,6 @@
 {-# LANGUAGE OverloadedStrings #-}
+import Data.String (fromString)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Conduit
 import qualified Data.Conduit.List as CL
 import Data.Conduit.ByteString.Builder

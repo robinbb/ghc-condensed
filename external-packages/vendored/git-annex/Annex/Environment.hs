@@ -13,6 +13,15 @@ module Annex.Environment (
 	ensureCommit,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (either)
+import Data.Bool (Bool(False), (||))
+import Data.Function (const, id, ($))
+import Data.Eq (Eq((==)))
+
 import Annex.Common
 import Utility.UserInfo
 import qualified Git.Config

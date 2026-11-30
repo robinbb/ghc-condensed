@@ -1,5 +1,4 @@
-{-# LANGUAGE ScopedTypeVariables,
-             FlexibleInstances, UndecidableInstances #-}
+{-# LANGUAGE UndecidableInstances #-}
 
 -- |
 -- Module      :  Test.ChasingBottoms.ApproxShow
@@ -17,6 +16,18 @@ module Test.ChasingBottoms.ApproxShow
   ( Prec
   , ApproxShow(..)
   ) where
+
+import Prelude (fromInteger)
+
+import Data.List (foldr, null)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (id, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.Enum (Enum(pred, succ))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (ShowS, showChar, showParen, showString)
 
 import Data.Generics
 import Test.ChasingBottoms.IsBottom

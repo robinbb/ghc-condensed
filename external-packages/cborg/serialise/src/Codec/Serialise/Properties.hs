@@ -48,6 +48,10 @@ module Codec.Serialise.Properties
   , hasValidFlatTerm  -- ::  Serialise a        => a -> Bool
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import           Codec.CBOR.FlatTerm
 import           Codec.Serialise       (deserialise, serialise)
 import           Codec.Serialise.Class

@@ -1,7 +1,5 @@
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedLists #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RankNTypes #-}
 
 module Typst.Util
   ( TypeSpec (..),
@@ -17,6 +15,26 @@ module Typst.Util
     allArgs
   )
 where
+
+import Data.String (fromString)
+import GHC.IsList (fromListN, toList)
+import Prelude (fromInteger)
+
+import Data.List (break, filter, length, map, minimum, span, (++), (!!))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(True), otherwise, (||))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad((>>=)), MonadFail)
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show)
+import Prelude (Num((-)))
 
 import Control.Monad (foldM)
 import Control.Monad.Reader (ReaderT (runReaderT), asks)

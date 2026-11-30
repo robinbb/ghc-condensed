@@ -73,13 +73,9 @@ library
       Haskell2010
 
   default-extensions:
-      NoImplicitPrelude
       Safe
-      MultiParamTypeClasses
       FunctionalDependencies
-      TypeSynonymInstances
-      FlexibleInstances
-      FlexibleContexts
+
 
   build-depends:
         base        >= 4.9   && < 5

@@ -9,6 +9,15 @@ module OpenSSL.EVP.Sign
     , signLBS
     )
     where
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+import Data.Function (($))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return), (=<<))
+import Data.Eq (Eq((/=)))
+import Data.String (String)
+import System.IO (IO)
+import Prelude (fromIntegral)
 import qualified Data.ByteString.Char8 as B8
 import qualified Data.ByteString.Internal as B8
 import qualified Data.ByteString.Lazy.Char8 as L8

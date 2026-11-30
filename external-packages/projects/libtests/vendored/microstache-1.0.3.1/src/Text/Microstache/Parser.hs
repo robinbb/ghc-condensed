@@ -15,6 +15,23 @@ module Text.Microstache.Parser
   ( parseMustache )
 where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either)
+import Data.Bool (not, (&&))
+import Data.Char (Char)
+import Data.Function (const, flip, ($), (.))
+import Data.Functor (Functor(fmap, (<$)), (<$>))
+import Control.Monad (Monad(return, (>>)))
+import Control.Applicative (Applicative((*>), (<*), (<*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import System.IO (FilePath)
+import Prelude (fromIntegral)
+
 import Control.Applicative   (Alternative (..), (<$), (<$>))
 import Control.Monad         (unless, void)
 import Data.Char             (isAlphaNum, isSpace)

@@ -9,6 +9,11 @@ module Yamlet.Bench.Derive.Manual
   , mkF
   ) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.DeepSeq
 import Data.Text qualified as T
 

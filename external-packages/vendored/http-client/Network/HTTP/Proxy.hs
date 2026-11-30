@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP               #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE FlexibleContexts  #-}
 
 {-
 Copyright (c) 2002, Warrick Gray
@@ -56,6 +55,21 @@ module Network.HTTP.Proxy(  ProxyProtocol(..), EnvHelper(..),
                             systemProxyHelper, envHelper,
                             httpProtocol,
                             ProxySettings ) where
+
+import Control.Monad ((>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (any, lookup, map, null, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Right))
+import Data.Tuple (uncurry)
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Function (const, id, ($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+import System.IO (IO)
 
 import qualified Control.Applicative         as A
 import           Control.Arrow               (first)

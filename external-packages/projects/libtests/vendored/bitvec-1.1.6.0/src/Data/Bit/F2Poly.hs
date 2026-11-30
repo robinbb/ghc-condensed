@@ -4,7 +4,6 @@
 {-# LANGUAGE DeriveGeneric              #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash                  #-}
-{-# LANGUAGE RankNTypes                 #-}
 
 #ifndef BITVEC_THREADSAFE
 module Data.Bit.F2Poly
@@ -16,6 +15,18 @@ module Data.Bit.F2PolyTS
   , toF2Poly
   , gcdExt
   ) where
+
+import Data.Bool (otherwise, (||))
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, min, (<), (<=), (>=)))
+import Data.Enum (Enum(fromEnum, toEnum))
+import Text.Show (Show(show))
+import Prelude (Integral(divMod, mod, quotRem, rem, toInteger),
+                Num(abs, fromInteger, negate, signum, (*), (+), (-)),
+                Real(toRational), fromIntegral)
 
 import Control.DeepSeq
 import Control.Exception

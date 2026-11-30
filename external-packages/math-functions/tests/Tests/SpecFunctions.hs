@@ -6,6 +6,25 @@ module Tests.SpecFunctions (
   tests
   ) where
 
+import Prelude (fromRational, negate)
+
+import Data.Tuple (snd, uncurry)
+import Data.Bool (Bool(False), not, otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(max, min, (<), (<=), (>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Ratio (Rational)
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO, readFile)
+import Prelude (Double, Floating(exp, log, pi, sqrt), Fractional((/)),
+                Integer, Integral(div),
+                Num(abs, fromInteger, (*), (+), (-)), RealFloat(isInfinite),
+                RealFrac(ceiling, properFraction, round), fromIntegral,
+                realToFrac)
+
 import Control.Monad
 import Data.List
 import Data.Maybe

@@ -29,6 +29,10 @@ module SDL.Raw.Filesystem (
   writeLE64
 ) where
 
+import Data.Bool (Bool)
+import Data.Function (($))
+import System.IO (IO)
+
 import Control.Monad.IO.Class
 import Data.Int
 import Data.Word

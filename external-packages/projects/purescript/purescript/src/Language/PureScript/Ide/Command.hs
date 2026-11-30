@@ -14,6 +14,10 @@
 
 module Language.PureScript.Ide.Command where
 
+
+import Control.Monad (fail)
+import Data.String (fromString)
+
 import Protolude
 
 import Control.Monad.Fail (fail)

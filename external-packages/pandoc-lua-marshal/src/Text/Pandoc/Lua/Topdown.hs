@@ -1,7 +1,3 @@
-{-# LANGUAGE FlexibleContexts      #-}
-{-# LANGUAGE FlexibleInstances     #-}
-{-# LANGUAGE LambdaCase           #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {- |
 Module      : Text.Pandoc.Lua.Topdown
 Copyright   : © 2012-2021 John MacFarlane,
@@ -18,6 +14,15 @@ module Text.Pandoc.Lua.Topdown
   , TraversalControl (..)
   )
 where
+
+import Data.List (map, (++))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Data.Traversable (Traversable(traverse))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat))
+import Prelude (error)
 
 import Control.Monad ((>=>))
 import Text.Pandoc.Definition

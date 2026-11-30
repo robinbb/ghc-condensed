@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts     #-}
 module Text.Pandoc.Lua.Marshal.Inline
   ( -- * Single Inline elements
     peekInline

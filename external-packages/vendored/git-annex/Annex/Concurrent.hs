@@ -10,6 +10,15 @@ module Annex.Concurrent (
 	module Annex.Concurrent.Utility
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (uncurry)
+import Data.Bool (otherwise)
+import Data.Function (id, ($))
+import Data.Eq (Eq((==)))
+import Prelude (Num((+)))
+
 import Annex
 import Annex.Common
 import Annex.Concurrent.Utility

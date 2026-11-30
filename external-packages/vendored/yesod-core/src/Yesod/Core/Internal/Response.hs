@@ -2,6 +2,21 @@
 
 module Yesod.Core.Internal.Response where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map, (++))
+import Data.Maybe (Maybe(Just), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (fromIntegral, seq)
+
 import           Data.ByteString              (ByteString)
 import qualified Data.ByteString              as S
 import qualified Data.ByteString.Char8        as S8

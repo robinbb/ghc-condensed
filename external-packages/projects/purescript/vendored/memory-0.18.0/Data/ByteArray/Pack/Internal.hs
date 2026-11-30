@@ -14,6 +14,16 @@ module Data.ByteArray.Pack.Internal
     , actionPackerWithRemain
     ) where
 
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Ord (Ord(compare, (>)), Ordering(LT))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Num((+)))
+
 import           Foreign.Ptr (Ptr)
 import           Data.ByteArray.MemView
 import           Data.Memory.Internal.Imports

@@ -448,10 +448,10 @@ putMQ ws (MQ {mq_earliest=earliest,mq_list=list}) = do
   if start <= startE
     then writeSTRef earliest start >> writeSTRef list [mqa]
     else do
-  old <- readSTRef list
-  let !rest = dropWhile (\ m -> start <= mqa_start m) old
-      !new = mqa : rest
-  writeSTRef list new
+    old <- readSTRef list
+    let !rest = dropWhile (\ m -> start <= mqa_start m) old
+        !new = mqa : rest
+    writeSTRef list new
 
 getMQ :: Position -> MQ s -> ST s [WScratch s]
 getMQ pos (MQ {mq_earliest=earliest,mq_list=list}) = do
@@ -658,15 +658,15 @@ tagsToGroupsST aGroups (WScratch {w_pos=pos})= do
         flagVal <- pos !! flagtag
         if (-1) == flagVal then act this_index gs
           else do
-        startPos <- pos !! start
-        stopPos <- pos !! stop
-        (startParent,lengthParent) <- ma !! parent
-        let ok = (0 <= startParent &&
-                  0 <= lengthParent &&
-                  startParent <= startPos &&
-                  stopPos <= startPos + lengthParent)
-        if not ok then act this_index gs
-          else set ma this_index (startPos,stopPos-startPos)
+          startPos <- pos !! start
+          stopPos <- pos !! stop
+          (startParent,lengthParent) <- ma !! parent
+          let ok = (0 <= startParent &&
+                    0 <= lengthParent &&
+                    startParent <= startPos &&
+                    stopPos <= startPos + lengthParent)
+          if not ok then act this_index gs
+            else set ma this_index (startPos,stopPos-startPos)
   forM_ (range (1,b_max)) $ (\i -> act i (aGroups!i))
   unsafeFreeze ma
 

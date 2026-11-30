@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings  #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 module Text.DocLayout.ANSIFont
   ( Font(..)
   , baseFont
@@ -15,6 +14,19 @@ module Text.DocLayout.ANSIFont
   , renderFont
   , renderOSC8
   ) where
+
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Data.Enum (Enum(fromEnum))
+import Data.Semigroup (Semigroup((<>)))
+import Text.Read (Read)
+import Text.Show (Show(show))
+import Prelude (Num((+)))
 
 import Data.Data (Data)
 import Data.String

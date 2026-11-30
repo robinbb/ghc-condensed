@@ -39,6 +39,9 @@ module Text.RSS.Syntax
   , nullTextInput
   ) where
 
+
+import Data.String (fromString)
+
 import Prelude.Compat
 
 import Data.Text (Text)

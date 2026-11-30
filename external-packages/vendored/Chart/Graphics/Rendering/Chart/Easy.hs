@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables, FlexibleInstances #-}
 ----------------------------------------------------------------------------
 -- |
 -- Module      :  Graphics.Rendering.Chart.Easy
@@ -44,6 +43,8 @@ module Graphics.Rendering.Chart.Easy(
   setColors,
   setShapes
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Lens
 import Control.Monad(unless)

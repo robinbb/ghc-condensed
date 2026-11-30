@@ -17,6 +17,14 @@ module Logs.UUID (
 	uuidDescMapRaw,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (const, flip, ($), (.))
+import Prelude (fromIntegral)
+
 import Types.UUID
 import Annex.Common
 import Annex.VectorClock

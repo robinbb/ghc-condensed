@@ -1,6 +1,7 @@
 -- Duncan Coutts 2006-2007
 -- Requires gtk2hs 0.9.11
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified Data.Map as Map
 import System.Directory
 import System.Environment

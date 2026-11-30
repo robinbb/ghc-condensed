@@ -5,6 +5,14 @@ module Hakyll.Web.Feed.Tests
     ) where
 
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($))
+import Data.Monoid (Monoid(mappend))
+
 --------------------------------------------------------------------------------
 import           Test.Tasty       (TestTree, testGroup)
 import           Test.Tasty.HUnit (Assertion, testCase)

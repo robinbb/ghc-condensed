@@ -10,6 +10,22 @@ module WaiAppStatic.Storage.Embedded.TH (
     mkSettings,
 ) where
 
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (elem, map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False), otherwise, (||))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import System.IO (IO)
+import Prelude (Integral(toInteger), fromIntegral, seq)
+
 import Codec.Compression.GZip (compress)
 import qualified Data.ByteString as B
 import Data.ByteString.Builder.Extra (byteStringInsert)

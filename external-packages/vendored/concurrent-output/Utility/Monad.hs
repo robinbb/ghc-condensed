@@ -9,6 +9,11 @@
 
 module Utility.Monad where
 
+import Control.Monad ((>>=))
+
+import Data.Bool (Bool)
+import Control.Monad (Monad(return))
+
 {- if with a monadic conditional. -}
 ifM :: Monad m => m Bool -> (m a, m a) -> m a
 ifM cond (thenclause, elseclause) = do

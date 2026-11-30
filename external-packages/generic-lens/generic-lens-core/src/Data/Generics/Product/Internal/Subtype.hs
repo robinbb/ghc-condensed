@@ -1,14 +1,5 @@
 {-# LANGUAGE ConstraintKinds #-}
-{-# LANGUAGE TypeInType #-}
 {-# LANGUAGE AllowAmbiguousTypes       #-}
-{-# LANGUAGE DataKinds                 #-}
-{-# LANGUAGE FlexibleContexts          #-}
-{-# LANGUAGE FlexibleInstances         #-}
-{-# LANGUAGE MultiParamTypeClasses     #-}
-{-# LANGUAGE NoMonomorphismRestriction #-}
-{-# LANGUAGE PolyKinds                 #-}
-{-# LANGUAGE Rank2Types                #-}
-{-# LANGUAGE ScopedTypeVariables       #-}
 {-# LANGUAGE TypeApplications          #-}
 {-# LANGUAGE TypeFamilies              #-}
 {-# LANGUAGE TypeOperators             #-}
@@ -32,6 +23,10 @@ module Data.Generics.Product.Internal.Subtype
   , GSmash (..)
   , GUpcast (..)
   ) where
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (id, (.))
+import Prelude (type (~))
 
 import Data.Generics.Internal.Families
 import Data.Generics.Product.Internal.GLens

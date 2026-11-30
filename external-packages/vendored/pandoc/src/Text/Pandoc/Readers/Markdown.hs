@@ -1,6 +1,4 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE BangPatterns        #-}
-{-# LANGUAGE FlexibleContexts    #-}
 {-# LANGUAGE TupleSections       #-}
 {-# LANGUAGE OverloadedStrings   #-}
 {-# LANGUAGE ViewPatterns        #-}
@@ -19,6 +17,29 @@ module Text.Pandoc.Readers.Markdown (
   readMarkdown,
   yamlToMeta,
   yamlToRefs ) where
+
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (all, concat, drop, elem, filter, foldr, init, length,
+                  lookup, map, notElem, null, repeat, replicate, reverse,
+                  scanl, sum, take, unzip, zipWith, (++))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure, (*>), (<*), (<*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>), (>=)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show)
+import System.IO (FilePath)
+import Prelude (Fractional((/)), Num((+), (-)), fromIntegral, ($!))
+import qualified Prelude (MonadFail(fail))
 
 import Control.Monad
 import Control.Monad.Except (throwError)

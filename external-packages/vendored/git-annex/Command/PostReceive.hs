@@ -9,6 +9,15 @@
 
 module Command.PostReceive where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+
 import Common
 import Command
 import qualified Annex

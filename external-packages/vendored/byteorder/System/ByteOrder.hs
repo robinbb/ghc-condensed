@@ -12,6 +12,19 @@ Maintainer : Antoine Latter <aslatter@gmail.com>
 
 module System.ByteOrder(byteOrder, ByteOrder(..)) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Text.Read (Read)
+import Text.Show (Show)
+import System.IO (IO)
+
 import Foreign.Marshal.Alloc (alloca)
 import Foreign.Marshal.Array (peekArray)
 import Foreign.Ptr (castPtr)

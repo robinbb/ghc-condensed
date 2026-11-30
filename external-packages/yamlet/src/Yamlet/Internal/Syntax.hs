@@ -46,6 +46,24 @@ module Yamlet.Internal.Syntax
   , copyComments
   ) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+import Prelude (fromInteger, negate)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False), (||))
+import Data.Function (($), (.))
+import Data.Functor (Functor)
+import Data.Foldable (Foldable)
+import Data.Traversable (Traversable)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.Bounded (Bounded)
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Text.Show (Show(showsPrec), showChar, showParen, showString)
+import Prelude (($!))
+
 import Control.DeepSeq
 import Data.Text qualified as T
 import GHC.Generics

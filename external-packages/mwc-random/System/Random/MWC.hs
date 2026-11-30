@@ -1,6 +1,6 @@
-{-# LANGUAGE BangPatterns, CPP, DataKinds, DeriveDataTypeable, FlexibleContexts,
-    FlexibleInstances, MultiParamTypeClasses, MagicHash, Rank2Types,
-    ScopedTypeVariables, TypeFamilies, UnboxedTuples, TypeOperators
+{-# LANGUAGE BangPatterns, CPP,
+    MagicHash,
+    TypeFamilies, UnboxedTuples, TypeOperators
     #-}
 -- |
 -- Module    : System.Random.MWC
@@ -153,6 +153,23 @@ module System.Random.MWC
     -- * References
     -- $references
     ) where
+
+import Prelude (fromInteger, fromRational)
+
+import Data.List ((++))
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor((<$)), (<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), (=<<))
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>=)))
+import Data.Bounded (Bounded(maxBound))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Double, Float, Integral(div, mod), Num((*), (+), (-)),
+                error, even, fromIntegral, odd, type (~), ($!))
 
 #if defined(__GLASGOW_HASKELL__) && !defined(__HADDOCK__)
 #include "MachDeps.h"
@@ -816,7 +833,7 @@ defaultSeed = I.fromList [
 -- should execute in.  The \"fix\" of adding explicit type annotations
 -- is not pretty:
 --
--- > {-# LANGUAGE ScopedTypeVariables #-}
+-- > 
 -- >
 -- > import Control.Monad.ST
 -- >

@@ -10,6 +10,8 @@
 
 module Unicode.Internal.Char.Version (unicodeVersion) where
 
+import Prelude (fromInteger)
+
 import Data.Version (Version, makeVersion)
 
 -- | Version of the Unicode standard used by this package:

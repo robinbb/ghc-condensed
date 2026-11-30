@@ -3,6 +3,8 @@
 
 module DocTest.Data.List.Reverse.StrictElement where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.List.Reverse.StrictElement
 import qualified Test.DocTest.Driver as DocTest
 

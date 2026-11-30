@@ -21,6 +21,20 @@ module Git.Repair (
 	isTrackingBranch,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (Num((-)), seq)
+
 import Common
 import Git
 import Git.Command

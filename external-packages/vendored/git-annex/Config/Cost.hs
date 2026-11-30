@@ -7,6 +7,17 @@
 
 module Config.Cost where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (length, notElem, splitAt, (++), (!!))
+import Data.Bool (Bool(False), otherwise)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>)))
+import Data.Int (Int)
+import Prelude (Float, Fractional((/)), Num((+), (-)), RealFrac(floor),
+                error, fromIntegral)
+
 {- We use a float for a cost to ensure that there is a cost in
  - between any two other costs. -}
 type Cost = Float

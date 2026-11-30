@@ -1,7 +1,6 @@
 {-# LANGUAGE BangPatterns   #-}
 {-# LANGUAGE CPP            #-}
 {-# LANGUAGE EmptyDataDecls #-}
-{-# LANGUAGE ExplicitForAll #-}
 
 -- | This module provides wrappers in 'IO' around the functions from
 -- "Data.HashTable.Class".

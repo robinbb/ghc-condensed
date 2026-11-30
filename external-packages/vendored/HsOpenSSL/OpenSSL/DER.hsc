@@ -9,6 +9,16 @@ module OpenSSL.DER
     )
     where
 
+import Control.Monad ((>>=))
+
+import Data.Maybe (Maybe(Nothing))
+import Data.Function (flip, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>)))
+import Data.Eq (Eq((==)))
+import System.IO (IO)
+import Prelude (fromIntegral)
+
 #if !MIN_VERSION_base(4,8,0)
 import Control.Applicative ((<$>))
 #endif

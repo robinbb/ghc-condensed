@@ -12,6 +12,23 @@ Generation of LALR parsing tables.
 >        ActionTable, GotoTable, Goto(..))
 >       where
 
+> import Control.Monad ((>>=), (>>))
+> import Prelude (fromInteger)
+> import Control.Monad (return)
+> import Data.List (concat, drop, filter, foldl', foldr, head, last, length,
+>                   lookup, map, null, repeat, reverse, unzip, zip, zipWith,
+>                   (++), (!!))
+> import Data.Maybe (Maybe(Just, Nothing), maybe)
+> import Data.Tuple (fst, snd)
+> import Data.Bool (Bool, not, otherwise, (&&), (||))
+> import Data.Function (id, ($), (.))
+> import Control.Monad (Monad(return), mapM_)
+> import Data.Eq (Eq((==)))
+> import Data.Ord (Ord(compare, (<), (>), (>=)), Ordering(EQ, GT, LT))
+> import Data.Int (Int)
+> import Data.String (String)
+> import Text.Show (Show)
+> import Prelude (Num((+), (-)), error, seq)
 > import Happy.Tabular.First ( mkClosure )
 > import Happy.Tabular.NameSet ( NameSet )
 > import qualified Happy.Tabular.NameSet as NameSet

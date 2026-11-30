@@ -1,4 +1,3 @@
-{-# LANGUAGE ExplicitNamespaces #-}
 
 -- | Simple operations on generic representations:
 -- modify 'GHC.Generics.Generic' instances to tweak the behavior of generic
@@ -78,7 +77,7 @@ module Generic.Data.Microsurgery
     --
     -- @
     -- {-# LANGUAGE
-    --     DataKinds,
+    --     
     --     TypeApplications #-}
     --
     -- -- Rename all fields to \"foo\"

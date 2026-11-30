@@ -12,6 +12,8 @@ module Test.Hspec.Expectations.Contrib (
 , annotate
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Exception
 import Test.HUnit.Lang (HUnitFailure(..), FailureReason(..))
 

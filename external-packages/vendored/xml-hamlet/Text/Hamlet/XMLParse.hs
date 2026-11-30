@@ -1,5 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE CPP #-}
 module Text.Hamlet.XMLParse
     ( Result (..)
@@ -11,6 +9,23 @@ module Text.Hamlet.XMLParse
     , Module (..)
     )
     where
+
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (concat, filter, foldr, map, null, span, sum, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), not, (&&))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show(show))
+import Prelude (error)
 
 import Text.Shakespeare.Base
 import Control.Applicative ((<$>), Applicative (..))

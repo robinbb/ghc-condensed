@@ -1,5 +1,5 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Criterion.Main (bench, bgroup, env, whnf)
 import System.Environment (getEnv, withArgs)
 import System.Timeout (timeout)

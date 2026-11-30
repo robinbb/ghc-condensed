@@ -1,5 +1,7 @@
 module Language.PureScript.Interactive.Message where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Data.List (intercalate)

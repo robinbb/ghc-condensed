@@ -50,9 +50,6 @@ custom-setup
 
 library
   exposed-modules:    Example
-  default-extensions:
-    RankNTypes
-    ScopedTypeVariables
 
   build-depends:      base >=4.3 && <5
   hs-source-dirs:     src

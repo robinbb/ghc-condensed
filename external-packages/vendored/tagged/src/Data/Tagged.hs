@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE Safe #-}
 
 {-# OPTIONS_GHC -Wno-deprecations #-}
@@ -33,6 +32,8 @@ module Data.Tagged
     -- * Proxy methods GHC dropped
     , reproxy
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 #if !(MIN_VERSION_base(4,18,0))
 import Control.Applicative (liftA2)

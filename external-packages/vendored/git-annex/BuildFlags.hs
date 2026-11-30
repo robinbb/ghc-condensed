@@ -9,6 +9,15 @@
 
 module BuildFlags where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (fst)
+import Data.Bool (not)
+import Data.Function (($), (.))
+import Data.String (String)
+
 import Data.List
 import Data.Ord
 import qualified Data.CaseInsensitive as CI

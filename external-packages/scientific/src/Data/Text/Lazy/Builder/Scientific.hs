@@ -6,12 +6,26 @@ module Data.Text.Lazy.Builder.Scientific
     , FPFormat(..)
     ) where
 
+import Data.Eq ((==))
+import Data.String (fromString)
+import Prelude (fromInteger, negate)
+
+import Data.List (init, map, null, replicate, reverse, splitAt, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise, (||))
+import Data.Function (($))
+import Data.Ord (Ord(max, (<), (<=), (>), (>=)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Prelude (Num((+), (-)), error)
+
 import           Data.Scientific   (Scientific)
 import qualified Data.Scientific as Scientific
 
 import Data.Text.Lazy.Builder.RealFloat (FPFormat(..))
 
-import Data.Text.Lazy.Builder       (Builder, fromString, singleton, fromText)
+import Data.Text.Lazy.Builder       (Builder, singleton, fromText)
 import Data.Text.Lazy.Builder.Int   (decimal)
 import qualified Data.Text as T     (replicate)
 import Utils (roundTo, i2d)

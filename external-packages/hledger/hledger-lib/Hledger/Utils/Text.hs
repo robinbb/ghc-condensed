@@ -50,6 +50,24 @@ module Hledger.Utils.Text
   )
 where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (any, elem, length, map, reverse, takeWhile, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Tuple (uncurry)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (id, ($), (.))
+import Data.Functor ((<$>))
+import Data.Foldable (Foldable(foldMap))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(max, (<), (<=), (>), (>=)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Prelude (Integer, Integral(toInteger), Num((*), (+), (-)))
+
 import Data.Char (digitToInt)
 import Data.Default (def)
 import Data.Maybe (catMaybes)

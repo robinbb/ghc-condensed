@@ -2,6 +2,24 @@
 
 module Text.XmlHtml.OASISTest (testsOASIS) where
 
+import Control.Monad ((>>=), (>>))
+import Data.String (fromString)
+
+import Data.List (concat, filter, (++))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), otherwise, (||))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Data.Monoid (Monoid(mconcat))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (error)
+
 import           Control.Applicative ((<*>))
 import           Data.ByteString.Builder
 import qualified Data.ByteString.Lazy as BSL

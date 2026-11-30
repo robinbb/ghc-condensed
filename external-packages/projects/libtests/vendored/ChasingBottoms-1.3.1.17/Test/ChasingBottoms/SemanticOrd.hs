@@ -1,5 +1,4 @@
-{-# LANGUAGE ScopedTypeVariables, RankNTypes,
-             FlexibleInstances, UndecidableInstances,
+{-# LANGUAGE UndecidableInstances,
              MonoLocalBinds #-}
 
 -- |
@@ -30,6 +29,8 @@ module Test.ChasingBottoms.SemanticOrd
   , SemanticEq(..)
   , SemanticOrd(..)
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Generics
 import Test.ChasingBottoms.IsBottom

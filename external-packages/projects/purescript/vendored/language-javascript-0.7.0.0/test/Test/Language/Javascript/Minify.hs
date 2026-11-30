@@ -5,6 +5,8 @@ module Test.Language.Javascript.Minify
     , testMinifyModule
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad (forM_)
 import Test.Hspec
 

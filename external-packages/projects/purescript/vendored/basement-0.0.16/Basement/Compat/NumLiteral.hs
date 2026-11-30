@@ -5,8 +5,6 @@
 -- Maintainer  : Foundation
 --
 -- Literal support for Integral and Fractional
-{-# LANGUAGE TypeSynonymInstances #-}
-{-# LANGUAGE FlexibleInstances #-}
 module Basement.Compat.NumLiteral
     ( Integral(..)
     , Fractional(..)

@@ -1,6 +1,9 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 
 module GShow2 (tests) where
+
+import Data.List (concat, (++))
+import Data.Function ((.))
+import Data.String (String)
 
 {-
 

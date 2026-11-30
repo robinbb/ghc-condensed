@@ -1,6 +1,9 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Regression.Issue351 (issue351) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Test.Tasty (TestTree, testGroup)
 import Test.Tasty.HUnit (testCase, assertEqual)
 import Data.Maybe (fromMaybe)

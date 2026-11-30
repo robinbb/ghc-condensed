@@ -49,6 +49,25 @@ module Algebra.Graph (
     Context (..), context
     ) where
 
+import Data.Eq ((==))
+
+import Data.List (filter, init, last, map, null, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (uncurry)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), mapM)
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord(compare), Ordering)
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show)
+import Prelude (Num(abs, fromInteger, negate, signum, (*), (+), (-)), seq)
+
 import Control.Applicative (Alternative)
 import Control.DeepSeq
 import Control.Monad (MonadPlus (..))

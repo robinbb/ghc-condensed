@@ -15,6 +15,16 @@ module Shelly.Find
   )
 where
 
+import Control.Monad ((>>=), (>>))
+import Data.String (fromString)
+
+import Data.List (zip, (++))
+import Data.Bool (Bool(True), not, (&&), (||))
+import Data.Function (const, ($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Monoid (Monoid(mappend))
+
 import           Shelly.Base
 import           Control.Monad                  ( foldM )
 #if !MIN_VERSION_base(4,13,0)

@@ -1,6 +1,6 @@
 -- | Running tests
-{-# LANGUAGE ScopedTypeVariables, ExistentialQuantification, RankNTypes,
-             FlexibleContexts, CPP, LambdaCase,
+{-# LANGUAGE ExistentialQuantification,
+             CPP,
              RecordWildCards, NamedFieldPuns #-}
 module Test.Tasty.Run
   ( Status(..)
@@ -9,6 +9,27 @@ module Test.Tasty.Run
   , applyTopLevelPlusTestOptions
   , DependencyException(..)
   ) where
+
+import Control.Monad ((>>=), (>>))
+
+import Data.List (any, concatMap, foldr, map, sum, zip, (++))
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Function (const, flip, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return), sequence)
+import Control.Applicative (Applicative(pure, (<*)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, min))
+import Data.Bounded (Bounded(maxBound))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integral(toInteger), Num(fromInteger, (-)), fromIntegral,
+                seq, (^))
 
 import qualified Data.IntMap.Strict as IntMap
 import qualified Data.Sequence as Seq

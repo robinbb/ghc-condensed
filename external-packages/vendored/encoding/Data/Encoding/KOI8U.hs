@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {- | This module implements KOI8-U encoding which covers the ukrainian alphabet.
      See <http://en.wikipedia.org/wiki/KOI8-U> for more information.
  -}

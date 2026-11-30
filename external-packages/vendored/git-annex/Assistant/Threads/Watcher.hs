@@ -5,7 +5,7 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE DeriveDataTypeable, OverloadedStrings, CPP #-}
+{-# LANGUAGE OverloadedStrings, CPP #-}
 
 module Assistant.Threads.Watcher (
 	watchThread,
@@ -15,6 +15,17 @@ module Assistant.Threads.Watcher (
 	onAddSymlink,
 	runHandler,
 ) where
+
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Function (flip, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
 
 import Assistant.Common
 import Assistant.DaemonStatus

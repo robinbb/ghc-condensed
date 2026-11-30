@@ -57,6 +57,20 @@ module Hakyll.Core.Identifier.Pattern
     ) where
 
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (break, drop, filter, length, repeat, reverse, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (uncurry)
+import Data.Bool (Bool(True), not, otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Data.Monoid (Monoid(mappend, mempty))
+import Prelude (error)
+
 --------------------------------------------------------------------------------
 import           Control.Arrow                           ((&&&), (>>>))
 import           Control.Monad                           (msum)

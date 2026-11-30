@@ -1,6 +1,13 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 module ReifyNatSpec where
+
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import System.IO (IO)
+import Prelude (Integer, Integral(toInteger), Num((-)), (^))
 
 import Data.Reflection
 import Test.Hspec.QuickCheck

@@ -1,5 +1,4 @@
 {-# LANGUAGE DerivingStrategies #-}
-{-# LANGUAGE FlexibleContexts   #-}
 {- |
 Module      : Text.GridTable
 Copyright   : © 2022-2023 Posit Software, PBC
@@ -13,6 +12,8 @@ module Text.GridTable.Parse
   ( gridTable
   , tableLine
   ) where
+
+import Data.String (fromString)
 
 import Prelude hiding (lines)
 import Data.Text (Text)

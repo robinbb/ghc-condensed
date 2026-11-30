@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 module Data.String.Compat (
   module Base
 , String
@@ -7,5 +6,6 @@ module Data.String.Compat (
 , unlines
 , unwords
 ) where
+
 
 import Data.String as Base

@@ -1,6 +1,13 @@
 {-# LANGUAGE CPP #-}
 module Examples.Commands where
 
+import Data.Function (($))
+import Control.Monad (Monad((>>=)))
+import Data.Eq (Eq)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO, putStrLn)
+
 import Data.List
 import Data.Monoid
 import Options.Applicative

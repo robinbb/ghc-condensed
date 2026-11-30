@@ -77,4 +77,3 @@ all imports from 'Prelude'.
 
 -}
 {- ORMOLU_ENABLE -}
-import Prelude ()

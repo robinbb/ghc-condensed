@@ -1,6 +1,7 @@
-{-# LANGUAGE RankNTypes #-}
 
 module Database.Persist.SqlBackend.Internal.Statement where
+
+import System.IO (IO)
 
 import Conduit
 import Data.Acquire

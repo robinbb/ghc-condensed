@@ -1,8 +1,8 @@
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE RankNTypes  #-}
-{-# LANGUAGE FlexibleContexts #-}
 
 module Main where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import qualified Data.HashTable.Class                 as C
 import           Data.HashTable.IO

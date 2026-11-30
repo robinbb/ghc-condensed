@@ -1,6 +1,8 @@
 {-# LANGUAGE CPP #-}
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Inspect
 #if MIN_VERSION_base(4,12,0)
 import qualified Inspect.DerivingVia

@@ -7,6 +7,13 @@
 
 module Assistant.Threads.Transferrer where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (uncurry)
+import Data.Function (($), (.))
+
 import Assistant.Common
 import Assistant.TransferQueue
 import Assistant.TransferSlots

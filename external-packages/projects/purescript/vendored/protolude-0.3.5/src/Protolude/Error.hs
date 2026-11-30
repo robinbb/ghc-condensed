@@ -1,10 +1,8 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE ImplicitParams #-}
 {-# LANGUAGE ExistentialQuantification #-}
 #if ( __GLASGOW_HASKELL__ >= 800 )
-{-# LANGUAGE TypeInType #-}
 #endif
 
 #if MIN_VERSION_base(4,9,0)
@@ -14,6 +12,7 @@
 module Protolude.Error
 ( error
 ) where
+
 
 import Data.Text (Text, unpack)
 

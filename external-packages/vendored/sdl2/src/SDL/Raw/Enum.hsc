@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE PatternSynonyms #-}
 
 #if MIN_VERSION_base(4,11,0)
@@ -962,6 +961,9 @@ module SDL.Raw.Enum (
 ) where
 
 #include "SDL.h"
+
+import Data.Eq ((==))
+import Prelude (fromInteger, negate)
 
 import Data.Int
 import Data.Word

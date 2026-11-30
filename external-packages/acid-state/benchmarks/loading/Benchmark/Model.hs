@@ -1,5 +1,11 @@
 module Benchmark.Model where
 
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
 import Benchmark.Prelude hiding (insert)
 import qualified Data.Acid as Acid
 

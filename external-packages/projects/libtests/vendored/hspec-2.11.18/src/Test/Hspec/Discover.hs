@@ -1,6 +1,5 @@
 {-# OPTIONS_GHC -fno-warn-deprecations #-}
 {-# OPTIONS_HADDOCK hide #-}
-{-# LANGUAGE FlexibleInstances #-}
 module Test.Hspec.Discover {-# WARNING
   "This module is used by @hspec-discover@.  It is not part of the public API and may change at any time."
   #-} (
@@ -11,8 +10,12 @@ module Test.Hspec.Discover {-# WARNING
 , postProcessSpec
 , describe
 , module Prelude
+, fromString
 ) where
 
+import Prelude  -- re-exported whole
+
+import Data.String (fromString)
 import           Test.Hspec.Core.Spec
 import           Test.Hspec.Core.Runner
 import           Test.Hspec.Core.Formatters.V1

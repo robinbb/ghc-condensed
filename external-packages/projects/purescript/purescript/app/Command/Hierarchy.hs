@@ -15,6 +15,8 @@
 
 module Command.Hierarchy (command) where
 
+import Data.String (fromString)
+
 import Prelude
 import Protolude (catMaybes)
 

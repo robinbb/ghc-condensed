@@ -3,6 +3,8 @@
 
 module QuickCheckUtils () where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.Text as T
 import Data.Text.Normalize (NormalizationMode(NFD, NFKD, NFC, NFKC))
 import Test.QuickCheck (Arbitrary(arbitrary, shrink), elements)

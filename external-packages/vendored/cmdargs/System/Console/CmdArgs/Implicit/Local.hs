@@ -9,6 +9,19 @@ module System.Console.CmdArgs.Implicit.Local(
     progHelpOutput, progVersionOutput, progNumericVersionOutput
     ) where
 
+import Prelude (fromInteger)
+
+import Data.Either (Either(Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (flip, id, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (error)
+
 import System.Console.CmdArgs.Implicit.Ann
 import System.Console.CmdArgs.Implicit.Type
 import System.Console.CmdArgs.Implicit.Reader

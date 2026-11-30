@@ -1,6 +1,7 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 
 module Options (module Options) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Prelude.Compat
 

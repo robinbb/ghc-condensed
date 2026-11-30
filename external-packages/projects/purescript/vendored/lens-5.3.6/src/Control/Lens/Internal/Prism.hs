@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  Control.Lens.Internal.Prism
@@ -13,8 +12,6 @@ module Control.Lens.Internal.Prism
   ( Market(..)
   , Market'
   ) where
-
-import Prelude ()
 
 import Control.Lens.Internal.Prelude
 

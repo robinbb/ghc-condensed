@@ -12,6 +12,15 @@ module Utility.Data (
 	eitherToMaybe,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (dropWhile)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either, either)
+import Data.Function (const)
+import Data.Eq (Eq((==)))
+
 {- First item in the list that is not Nothing. -}
 firstJust :: Eq a => [Maybe a] -> Maybe a
 firstJust ms = case dropWhile (== Nothing) ms of

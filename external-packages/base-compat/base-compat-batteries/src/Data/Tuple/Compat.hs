@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude, PackageImports #-}
+{-# LANGUAGE CPP, PackageImports #-}
 {-# LANGUAGE PatternSynonyms #-}
 -- | This uses the @OneTuple@ compatibility library to backport 'Solo' to old
 -- versions of GHC.
@@ -20,7 +20,9 @@ module Data.Tuple.Compat
   , swap
   ) where
 
+
 #if MIN_VERSION_ghc_prim(0,10,0)
+
 import "base-compat" Data.Tuple.Compat
 #elif MIN_VERSION_ghc_prim(0,8,0)
 import "base-compat" Data.Tuple.Compat

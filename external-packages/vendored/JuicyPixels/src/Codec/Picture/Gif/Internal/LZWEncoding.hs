@@ -1,6 +1,20 @@
 {-# LANGUAGE BangPatterns, CPP #-}
 module Codec.Picture.Gif.Internal.LZWEncoding( lzwEncode ) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger, negate)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import Data.Monoid (Monoid(mempty))
+import Prelude (Num((+), (-)), fromIntegral, (^))
+
 #if !MIN_VERSION_base(4,8,0)
 import Control.Applicative( (<$>) )
 import Data.Monoid( mempty )

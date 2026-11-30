@@ -1,6 +1,10 @@
 {-# LANGUAGE OverloadedStrings #-}
 module XSalsa (tests) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.ByteString as B
 import qualified Crypto.Cipher.XSalsa as XSalsa
 

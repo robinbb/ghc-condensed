@@ -5,6 +5,8 @@ module QC.Rechunked (
     , rechunkT
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad (forM, forM_)
 import Control.Monad.ST (ST, runST)
 import Data.List (unfoldr)

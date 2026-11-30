@@ -1,5 +1,7 @@
 module System.Console.Terminal.Windows(size, hSize) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import System.Console.Terminal.Common
 
 import System.Exit

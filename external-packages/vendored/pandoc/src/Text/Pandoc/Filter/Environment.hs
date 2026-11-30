@@ -13,6 +13,10 @@ module Text.Pandoc.Filter.Environment
   ( Environment (..)
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Default (Default (def))
 import Text.Pandoc.Options (ReaderOptions, WriterOptions)
 

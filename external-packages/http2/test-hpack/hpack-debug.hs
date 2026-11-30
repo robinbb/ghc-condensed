@@ -1,5 +1,7 @@
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Aeson (eitherDecode)
 import qualified Data.ByteString.Lazy as BL
 

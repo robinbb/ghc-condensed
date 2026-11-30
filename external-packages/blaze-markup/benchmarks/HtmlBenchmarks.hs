@@ -4,6 +4,8 @@
 {-# OPTIONS_GHC -fno-warn-unused-do-bind #-}
 module HtmlBenchmarks where
 
+import Data.String (fromString)
+
 import Data.Monoid (Monoid, mempty, mconcat, mappend)
 import Prelude hiding (div, id)
 import qualified Prelude as P

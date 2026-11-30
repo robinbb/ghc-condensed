@@ -9,6 +9,16 @@
 
 module Assistant.NamedThread where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (id, ($), (.))
+import Text.Show (Show(show))
+
 import Annex.Common
 import Assistant.Types.NamedThread
 import Assistant.Types.ThreadName

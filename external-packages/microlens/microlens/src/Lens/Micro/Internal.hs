@@ -1,12 +1,6 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE KindSignatures #-}
 {-# LANGUAGE TypeFamilies #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE FunctionalDependencies #-}
 {-# LANGUAGE ConstraintKinds #-}
 {-# LANGUAGE ImplicitParams #-}
@@ -59,6 +53,21 @@ module Lens.Micro.Internal
 )
 where
 
+
+import Prelude (fromInteger)
+
+import Data.List (init, last, (++))
+import Data.Maybe (Maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (uncurry)
+import Data.Bool (otherwise)
+import Data.Function (flip, (.))
+import Data.Functor (Functor(fmap))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Prelude (Num((-)), type (~), ($!))
 
 import Lens.Micro.Type
 
@@ -122,7 +131,7 @@ folded :: Foldable f => SimpleFold (f a) a
 folded = foldring F.foldr
 {-# INLINE folded #-}
 
-foldring :: Monoid r => ((a -> Const r a -> Const r a) -> Const r a -> s -> Const r a) -> (a -> Const r b) -> s -> Const r t
+foldring :: forall r a s (b :: Type) (t :: Type). Monoid r => ((a -> Const r a -> Const r a) -> Const r a -> s -> Const r a) -> (a -> Const r b) -> s -> Const r t
 foldring fr f = phantom . fr (\a fa -> f a *> fa) noEffect
 {-# INLINE foldring #-}
 

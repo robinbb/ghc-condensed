@@ -4,6 +4,8 @@
 -- Instead, modify xml/powershell.xml and 'make bootstrap'.
 module Skylighting.Syntax.Powershell (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

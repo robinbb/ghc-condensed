@@ -1,6 +1,6 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 
 module Properties (module Properties) where
+
 
 import Prelude.Compat
 

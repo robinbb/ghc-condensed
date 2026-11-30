@@ -2,6 +2,8 @@
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 module Orphans () where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Numeric.Natural (Natural)
 import Test.QuickCheck (Arbitrary (..))
 

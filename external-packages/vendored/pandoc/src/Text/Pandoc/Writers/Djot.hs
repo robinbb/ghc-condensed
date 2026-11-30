@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings   #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {- |
    Module      : Text.Pandoc.Writers.Djot
    Copyright   : Copyright (C) 2024 John MacFarlane
@@ -14,6 +13,21 @@ Conversion of 'Pandoc' format into Djot markup (<https://djot.net>).
 module Text.Pandoc.Writers.Djot (
     writeDjot
   ) where
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (concat, filter, lookup, map, notElem, null, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return), mapM, mapM_)
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=), (==)))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Prelude (Num((+)))
 import Text.Pandoc.Definition
 import Text.Pandoc.Logging
 import Text.Pandoc.Class ( PandocMonad , report )

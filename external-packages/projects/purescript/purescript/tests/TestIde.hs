@@ -1,5 +1,8 @@
 module TestIde where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
 import Prelude
 
 import Control.Monad (unless)

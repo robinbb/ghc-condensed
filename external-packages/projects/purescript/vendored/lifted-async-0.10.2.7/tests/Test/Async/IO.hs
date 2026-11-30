@@ -3,6 +3,7 @@
 module Test.Async.IO
   ( ioTestGroup
   ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Monad (when, void)
 import Data.Maybe (isJust, isNothing)
 

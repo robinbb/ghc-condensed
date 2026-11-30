@@ -16,6 +16,8 @@ module Language.PureScript.CST.Parser
   , PartialResult(..)
   ) where
 
+import Data.String (fromString)
+
 import Prelude hiding (lex)
 
 import Control.Monad ((<=<), when)

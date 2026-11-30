@@ -20,6 +20,8 @@ module Control.Monad.Combinators.NonEmpty
   )
 where
 
+import Data.Functor ((<$>))
+
 import Control.Monad
 import qualified Control.Monad.Combinators as C
 import Data.List.NonEmpty (NonEmpty (..))

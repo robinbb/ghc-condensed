@@ -7,6 +7,14 @@
 
 module Annex.Tmp where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($), (.))
+import Data.Ord (Ord((<=)))
+import Prelude (Num((*), (-)), realToFrac)
+
 import Annex.Common
 import qualified Annex
 import Annex.LockFile

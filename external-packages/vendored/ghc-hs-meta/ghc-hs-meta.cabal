@@ -36,7 +36,6 @@ library
     src
 
   default-extensions:
-    LambdaCase
     TemplateHaskell
 
   ghc-options: -Wall

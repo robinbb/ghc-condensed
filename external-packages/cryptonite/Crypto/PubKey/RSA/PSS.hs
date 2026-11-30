@@ -20,6 +20,19 @@ module Crypto.PubKey.RSA.PSS
     , verifyDigest
     ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False), otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>)))
+import Data.Int (Int)
+import Prelude (Num((+), (-)))
+
 import           Crypto.Random.Types
 import           Crypto.PubKey.RSA.Types
 import           Crypto.PubKey.RSA.Prim

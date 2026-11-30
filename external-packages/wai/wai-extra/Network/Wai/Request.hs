@@ -6,6 +6,22 @@ module Network.Wai.Request (
     requestSizeCheck,
 ) where
 
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (any, lookup, take)
+import Data.Maybe (maybe)
+import Data.Tuple (uncurry)
+import Data.Bool (Bool(False), (||))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Text.Show (Show(showsPrec), showString)
+import System.IO (IO)
+import Prelude (Num((+)), fromIntegral)
+
 import Control.Exception (Exception, throwIO)
 import Data.ByteString (ByteString)
 import qualified Data.ByteString as S

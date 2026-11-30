@@ -10,6 +10,15 @@
 
 module Info (infoDFA) where
 
+import Prelude (fromInteger)
+
+import Data.List (foldr, length, map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (id, (.))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show), ShowS, shows)
+
 import AbsSyn
 import qualified Data.Map as Map
 import qualified Data.IntMap as IntMap

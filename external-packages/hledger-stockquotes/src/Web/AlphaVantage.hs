@@ -2,7 +2,6 @@
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE RecordWildCards #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 {- | A minimal client for the AlphaVantage API.
 
@@ -16,6 +15,27 @@ module Web.AlphaVantage
     , getDailyPrices
     , getDailyCryptoPrices
     ) where
+
+import Data.Eq ((==))
+import Control.Monad ((>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (dropWhile, takeWhile, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst)
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return), MonadFail(fail), mapM)
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq)
+import Data.Ord (Ord((<), (<=)))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Read (Read)
+import Text.Show (Show)
+import System.IO (IO)
 
 import Control.Applicative
     ( (<|>)

@@ -9,6 +9,20 @@
 
 module Upgrade.V1 where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False), not, otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (Integer, Num((-)), error)
+
 import System.Posix.Types
 import Data.Char
 import Data.Default

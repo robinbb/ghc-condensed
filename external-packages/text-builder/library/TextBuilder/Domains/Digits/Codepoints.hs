@@ -1,5 +1,6 @@
 module TextBuilder.Domains.Digits.Codepoints where
 
+
 import TextBuilder.Prelude
 
 {-# INLINE octalDigit #-}

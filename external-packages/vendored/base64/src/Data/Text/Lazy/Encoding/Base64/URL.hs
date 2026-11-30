@@ -1,4 +1,3 @@
-{-# LANGUAGE DataKinds #-}
 -- |
 -- Module       : Data.Text.Lazy.Encoding.Base64.URL
 -- Copyright    : (c) 2019-2026 Emily Pillmore
@@ -32,6 +31,10 @@ module Data.Text.Lazy.Encoding.Base64.URL
 , parseBase64Padded
 , parseBase64Unpadded
 ) where
+
+import Data.Either (Either(Left, Right))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap, (<$)))
 
 import Data.Base64.Types
 

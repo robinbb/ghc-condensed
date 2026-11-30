@@ -1,12 +1,9 @@
 {-# LANGUAGE
-    DataKinds,
     DeriveGeneric,
-    FlexibleContexts,
-    FlexibleInstances,
-    LambdaCase,
     TypeFamilies,
     UndecidableInstances #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Monad (replicateM)
 import Control.DeepSeq (NFData, force)
 import GHC.Generics (Generic)

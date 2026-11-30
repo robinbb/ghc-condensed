@@ -19,6 +19,25 @@ module Data.X509.PrivateKey (
     privkeyToAlg,
 ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (map, unwords, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Bool (otherwise, (&&))
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>), (>=)))
+import Data.Int (Int)
+import Data.Word (Word)
+import Data.String (String)
+import Text.Show (Show(show, showsPrec), ShowS, showChar, showParen,
+                  showString, shows)
+import Prelude (Integer, Num((*), (+), (-)), error, fromIntegral, (^))
+
 import Data.Maybe (fromMaybe)
 import Data.Proxy (Proxy (..))
 

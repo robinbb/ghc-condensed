@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleInstances #-}
 
 {- |
 Module      : Time.Format
@@ -30,6 +29,28 @@ module Time.Format
   , localTimeParse
   , localTimeParseE
   ) where
+
+import Prelude (fromInteger)
+
+import Data.List (all, break, concatMap, foldl, length, span, splitAt, take,
+                  (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Char (Char)
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad((>>=)), (=<<))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>), (>=)))
+import Data.Enum (Enum(fromEnum, toEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import Prelude (Integral(div, divMod, mod), Num(abs, negate, (*), (+), (-)),
+                error, fromIntegral, (^))
 
 import           Data.Char ( isDigit, isSpace, ord )
 import           Data.Int ( Int64 )

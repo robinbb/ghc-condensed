@@ -2,6 +2,19 @@
 
 module Network.Wai.TestSpec (main, spec) where
 
+import Control.Monad ((>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (filter, map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst, snd)
+import Data.Function (flip, ($), (.))
+import Data.Functor ((<$>))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+import System.IO (IO)
+
 import Control.Monad (void)
 import Data.ByteString (ByteString)
 import Data.ByteString.Builder (Builder, toLazyByteString)

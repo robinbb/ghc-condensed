@@ -3,6 +3,19 @@
 
 module Network.Wai.ParseSpec (main, spec) where
 
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (length, lookup, map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>=)), mapM_)
+import Data.Eq (Eq((==)))
+import Data.Semigroup (Semigroup((<>)))
+import System.IO (IO)
+
 #if __GLASGOW_HASKELL__ < 804
 import Data.Monoid
 #endif

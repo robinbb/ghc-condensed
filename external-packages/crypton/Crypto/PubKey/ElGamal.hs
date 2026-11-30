@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 
 -- |
@@ -65,6 +64,20 @@ module Crypto.PubKey.ElGamal (
     verify,
     verifyDigest,
 ) where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (or)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False), not, otherwise, (&&), (||))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>), (>=)))
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Integer, Integral(mod), Num((*), (-)), seq)
 
 import Crypto.Error
 import Crypto.Hash

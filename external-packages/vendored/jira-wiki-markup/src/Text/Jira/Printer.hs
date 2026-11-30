@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE LambdaCase #-}
 {-|
 Module      : Text.Jira.Parser
 Copyright   : © 2019–2023 Albert Krewinkel
@@ -22,6 +21,19 @@ module Text.Jira.Printer
   , startState
   , withDefault
   ) where
+
+import Data.String (fromString)
+
+import Data.List (all, elem, map, notElem)
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False, True), not, (&&), (||))
+import Data.Char (Char)
+import Data.Function (flip, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>=)), mapM)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
 
 import Data.Char (isAlphaNum)
 #if !MIN_VERSION_base(4,11,0)

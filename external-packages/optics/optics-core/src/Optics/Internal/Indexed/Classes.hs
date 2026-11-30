@@ -12,6 +12,10 @@ module Optics.Internal.Indexed.Classes (
    module Data.Traversable.WithIndex,
 ) where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Functor.WithIndex
 import Data.Foldable.WithIndex
 import Data.Traversable.WithIndex

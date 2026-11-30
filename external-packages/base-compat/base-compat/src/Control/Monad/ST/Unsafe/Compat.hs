@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 module Control.Monad.ST.Unsafe.Compat (
   -- * Unsafe operations
   unsafeInterleaveST

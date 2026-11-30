@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE TypeFamilies #-}
 -- |
 -- Module      : Data.Vector.Unboxed
@@ -218,6 +217,9 @@ module Data.Vector.Unboxed (
   DoNotUnboxStrict(..),
   DoNotUnboxNormalForm(..)
 ) where
+
+import Data.Eq ((==))
+import Prelude (fromInteger)
 
 import Data.Vector.Unboxed.Base
 import qualified Data.Vector.Generic as G

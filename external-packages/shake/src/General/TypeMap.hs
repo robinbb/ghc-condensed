@@ -1,4 +1,4 @@
-{-# LANGUAGE ExistentialQuantification, ConstraintKinds, KindSignatures, GADTs, ScopedTypeVariables, Rank2Types #-}
+{-# LANGUAGE ExistentialQuantification, ConstraintKinds, GADTs #-}
 
 module General.TypeMap(
     Map, empty, singleton, insert, map, lookup, unionWith, toList, size

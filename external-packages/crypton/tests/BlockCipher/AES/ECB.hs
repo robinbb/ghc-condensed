@@ -1,5 +1,7 @@
 module BlockCipher.AES.ECB where
 
+import Prelude (fromInteger)
+
 import qualified Data.ByteString as B
 
 vectors_aes128_enc =

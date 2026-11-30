@@ -9,6 +9,10 @@ module Network.Socket.Name (
   , socketPortSafe
   ) where
 
+import Data.Function (($))
+import System.IO (IO)
+import Prelude (fromIntegral, ioError, userError)
+
 import Foreign.Marshal.Utils (with)
 
 import Network.Socket.Imports

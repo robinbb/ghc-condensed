@@ -9,6 +9,8 @@
 
 module Language.PureScript.Docs.Render where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Data.Maybe (maybeToList)

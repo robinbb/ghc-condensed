@@ -1,10 +1,10 @@
 {-# LANGUAGE TupleSections #-}
 {-# LANGUAGE TypeFamilies #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE InstanceSigs #-}
+
+
+
+
+
 {-# LANGUAGE CPP #-}
 -- | Module implementing TIFF decoding.
 --
@@ -34,10 +34,34 @@ module Codec.Picture.Tiff( decodeTiff
                          , writeTiff
                          ) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List (all, concat, map, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left))
+import Data.Tuple (fst)
+import Data.Bool (otherwise, (&&), (||))
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>=)), MonadFail(fail), mapM)
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(min, (<), (<=), (>), (>=)))
+import Data.Bounded (Bounded(maxBound))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+import Prelude (Float, Integral(div, divMod), Num(negate, (*), (+), (-)),
+                error, fromIntegral, undefined, type (~))
+
 #if !MIN_VERSION_base(4,8,0)
 import Control.Applicative( (<$>), (<*>), pure )
 import Data.Monoid( mempty )
 #endif
+import Data.Kind (Type)
 
 import Control.Arrow( first )
 import Control.Monad( when, foldM_, unless, forM_ )
@@ -209,7 +233,7 @@ uncompressAt CompressionLZW =  \str outVec _stride writeIndex (offset, size) -> 
 uncompressAt _ = error "Unhandled compression"
 
 class Unpackable a where
-    type StorageType a :: *
+    type StorageType a :: Type
 
     outAlloc :: a -> Int -> ST s (M.STVector s (StorageType a))
 

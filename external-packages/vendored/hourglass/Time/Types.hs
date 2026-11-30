@@ -1,5 +1,4 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 -- |
 -- Module      : Time.Types
 -- License     : BSD-style
@@ -39,6 +38,20 @@ module Time.Types
     , TimeOfDay(..)
     , DateTime(..)
     ) where
+
+import Data.Eq ((==))
+
+import Data.List (concat)
+import Data.Function (id, ($))
+import Data.Eq (Eq)
+import Data.Ord (Ord((<)))
+import Data.Bounded (Bounded)
+import Data.Enum (Enum)
+import Text.Read (Read)
+import Text.Show (Show(show), shows)
+import Prelude (Integral(div, divMod),
+                Num(abs, fromInteger, negate, signum, (*), (+), (-)),
+                Real(toRational), fromIntegral, seq)
 
 import Data.Int
 import Data.Data

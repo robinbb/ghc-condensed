@@ -30,6 +30,22 @@ module Yesod.Form.Bootstrap3
   , BootstrapSubmit(..)
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), not)
+import Data.Function ((.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Num((+)), error, type (~))
+
 import Control.Arrow (second)
 import Control.Monad (liftM)
 import Data.Text (Text)

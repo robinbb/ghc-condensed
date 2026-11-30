@@ -5,6 +5,18 @@
 
 module PubKey.ECCSpec (spec) where
 
+import Data.String (fromString)
+import Prelude (fromInteger, negate)
+
+import Data.List (iterate, sum, take, (++), (!!))
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Integer, Integral(mod), Num((*), (+), (-)), error, (^))
+
 import Crypto.Error (CryptoError (..), CryptoFailable (..))
 import Crypto.Number.Basic (numBits)
 import Crypto.Number.F2m (squareF2m)

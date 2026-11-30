@@ -3,6 +3,8 @@
 -- All these declarations should show up in the output
 module Spec.TypesUnused.TypesUnused where
 
+import Prelude (Double)
+
 data Modulo1 = Zero
 
 type Number = Double

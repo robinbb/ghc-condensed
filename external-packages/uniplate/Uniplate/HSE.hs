@@ -1,7 +1,8 @@
-{-# LANGUAGE FlexibleContexts #-}
 {-# OPTIONS_GHC -Wno-simplifiable-class-constraints #-}
 
 module Uniplate.HSE(hse) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Uniplate.Timer
 import Control.Exception

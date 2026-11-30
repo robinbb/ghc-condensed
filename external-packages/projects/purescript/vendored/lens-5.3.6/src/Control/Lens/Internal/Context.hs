@@ -1,8 +1,5 @@
-{-# LANGUAGE Rank2Types #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE FunctionalDependencies #-}
 {-# LANGUAGE RoleAnnotations #-}
 
@@ -25,8 +22,6 @@ module Control.Lens.Internal.Context
   , Pretext(..), Pretext'
   , PretextT(..), PretextT'
   ) where
-
-import Prelude ()
 
 import Control.Arrow
 import qualified Control.Category as C

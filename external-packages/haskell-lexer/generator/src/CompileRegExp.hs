@@ -2,6 +2,7 @@
 Compiling regular expressions, the new way.
 -}
 module CompileRegExp where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import RegExpOps
 import Data.Maybe(fromJust)
 import qualified Data.Map as Map

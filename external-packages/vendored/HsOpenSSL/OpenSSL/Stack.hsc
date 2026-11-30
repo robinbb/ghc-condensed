@@ -8,6 +8,14 @@ module OpenSSL.Stack
     , withForeignStack
     )
     where
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+import Data.List (map, take)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)), mapM, mapM_)
+import System.IO (IO)
+import Prelude (fromIntegral)
 #include "HsOpenSSL.h"
 import           Control.Exception
 import           Foreign

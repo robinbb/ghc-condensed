@@ -8,6 +8,22 @@ module Hledger.Cli.Commands.Tags (
 )
 where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (concatMap, drop, elem, filter, map, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (either)
+import Data.Tuple (fst)
+import Data.Bool (Bool(True), not, (&&))
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return), mapM, mapM_)
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Semigroup (Semigroup((<>)))
+import System.IO (IO)
+
 import Control.Monad.Fail qualified as Fail
 import Data.List.Extra (nubSort)
 import Data.Text qualified as T

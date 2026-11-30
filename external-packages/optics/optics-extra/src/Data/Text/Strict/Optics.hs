@@ -19,6 +19,10 @@ module Data.Text.Strict.Optics
   , pattern Text
   ) where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.ByteString (ByteString)
 import Data.Text (Text)
 import qualified Data.Text as Strict

@@ -11,6 +11,13 @@ module Utility.ThreadLock (
 	withLock,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (const, (.))
+import System.IO (IO)
+
 import Control.Concurrent.MVar
 
 type Lock = MVar ()

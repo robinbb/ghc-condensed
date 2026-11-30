@@ -39,6 +39,8 @@ module Crypto.Store.ASN1.Parse
     , withAnnotations
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.ASN1.Types
 #if !(MIN_VERSION_base(4,11,0))
 import Data.Monoid ( (<>) )

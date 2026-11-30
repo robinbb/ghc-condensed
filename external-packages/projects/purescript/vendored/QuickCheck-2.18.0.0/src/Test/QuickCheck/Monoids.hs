@@ -7,6 +7,11 @@ module Test.QuickCheck.Monoids
   , Some (..)
   ) where
 
+import Data.Bool (Bool(False, True))
+import Data.Function ((.))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mconcat, mempty))
+
 #ifndef NO_SEMIGROUP
 import Data.List.NonEmpty as NonEmpty
 import Data.Semigroup (Semigroup (..))

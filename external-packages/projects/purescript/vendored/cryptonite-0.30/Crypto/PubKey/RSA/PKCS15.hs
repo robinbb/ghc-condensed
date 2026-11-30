@@ -23,6 +23,21 @@ module Crypto.PubKey.RSA.PKCS15
     , HashAlgorithmASN1
     ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (filter, replicate, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False), otherwise)
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>), (>=)))
+import Data.Int (Int)
+import Prelude (Num((+), (-)))
+
 import           Crypto.Random.Types
 import           Crypto.PubKey.Internal (and')
 import           Crypto.PubKey.RSA.Types
@@ -98,10 +113,11 @@ pad len m
 
   where
     -- get random non-null bytes
-    getNonNullRandom :: (ByteArray bytearray, MonadRandom m) => Int -> m bytearray
+    getNonNullRandom :: forall bytearray m. (ByteArray bytearray, MonadRandom m) => Int -> m bytearray
     getNonNullRandom n = do
         bs0 <- getRandomBytes n
-        let bytes = B.pack $ filter (/= 0) $ B.unpack (bs0 :: Bytes)
+        let bytes :: bytearray
+            bytes = B.pack $ filter (/= 0) $ B.unpack (bs0 :: Bytes)
             left  = n - B.length bytes
         if left == 0
             then return bytes

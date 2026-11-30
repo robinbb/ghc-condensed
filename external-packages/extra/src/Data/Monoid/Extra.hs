@@ -6,6 +6,8 @@ module Data.Monoid.Extra(
     mwhen
     ) where
 
+import Data.Bool (Bool)
+
 import Data.Monoid
 
 -- | Like 'Control.Monad.when', but operating on a 'Monoid'. If the first argument

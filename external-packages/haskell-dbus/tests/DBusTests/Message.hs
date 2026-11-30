@@ -14,6 +14,11 @@
 
 module DBusTests.Message (test_Message) where
 
+import Control.Monad ((>>))
+
+import Data.Bool (Bool(True))
+import Data.Function (($))
+
 import Test.Tasty
 import Test.Tasty.HUnit
 

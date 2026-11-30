@@ -7,6 +7,16 @@
 
 module Types.Transferrer where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True), (||))
+import Data.Function (($), (.))
+import Data.Eq (Eq)
+import Text.Show (Show)
+import Prelude (fromIntegral)
+
 import Annex.Common
 import Types.Messages
 import qualified Utility.SimpleProtocol as Proto

@@ -4,6 +4,18 @@ module Control.AutoUpdate.Thread (
     mkAutoUpdateWithModify,
 ) where
 
+import Control.Monad ((>>), (>>=))
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative((<*>)))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (error)
+
 import Control.Concurrent (forkIO, threadDelay)
 import Control.Concurrent.MVar (
     newEmptyMVar,

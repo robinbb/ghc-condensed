@@ -7,6 +7,10 @@ module Prettyprinter.Render.Util.Panic (
     panicPoppedEmpty,
 ) where
 
+import Data.List ((++))
+import Data.String (String)
+import Prelude (error)
+
 -- | Raise a hard 'error' if there is a 'Prettyprinter.SFail' in a
 -- 'Prettyprinter.SimpleDocStream'.
 panicUncaughtFail :: void

@@ -9,6 +9,8 @@ module Language.PureScript.Sugar.Names
   , Exports(..)
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 import Protolude (sortOn, swap, foldl')
 

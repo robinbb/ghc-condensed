@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE Rank2Types #-}
 #if __GLASGOW_HASKELL__ > 704
 {-# LANGUAGE Safe #-}
 #elif __GLASGOW_HASKELL__ > 702
@@ -16,6 +15,10 @@ module Network.URI.Lens
   , uriQueryLens
   , uriFragmentLens
   ) where
+
+import Data.Maybe (Maybe)
+import Data.Functor (Functor, (<$>))
+import Data.String (String)
 
 #if __GLASGOW_HASKELL__ < 710
 import           Control.Applicative

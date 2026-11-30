@@ -4,6 +4,16 @@
 
 module Network.Socket.Syscall where
 
+import Prelude (fromInteger, negate)
+
+import Data.Either (Either(Right))
+import Data.Bool (Bool(False, True), (&&))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (fromIntegral)
+
 import Data.Either (isRight)
 import Foreign.Marshal.Utils (with)
 import qualified Control.Exception as E

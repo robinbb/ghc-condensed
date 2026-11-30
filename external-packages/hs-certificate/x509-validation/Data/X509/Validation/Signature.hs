@@ -14,6 +14,8 @@ module Data.X509.Validation.Signature
     , SignatureFailure(..)
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Crypto.Error (CryptoFailable(..))
 import qualified Crypto.PubKey.RSA.PKCS15 as RSA
 import qualified Crypto.PubKey.RSA.PSS as PSS

@@ -13,6 +13,8 @@
 
 module Text.XML.Light.Proc where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Text.XML.Light.Types
 
 import Data.Maybe(listToMaybe)

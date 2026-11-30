@@ -23,6 +23,17 @@ Written by John Goerzen, jgoerzen\@complete.org
 module Data.Bits.Utils(getBytes, fromBytes,
                      c2w8, s2w8, w82c, w82s)
 where
+import Prelude (fromInteger)
+import Data.List (map, reverse)
+import Data.Maybe (Maybe(Just))
+import Data.Bool (otherwise)
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Bounded (Bounded)
+import Data.Enum (Enum(fromEnum, toEnum))
+import Data.String (String)
+import Prelude (Integral(div, mod), Num((-)), error, fromIntegral)
 import safe Data.Bits
     ( Bits((.|.), (.&.), shiftR, bitSizeMaybe, shiftL) )
 import safe Data.Word ( Word8 )

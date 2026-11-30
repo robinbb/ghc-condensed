@@ -1,5 +1,7 @@
 module Language.PureScript.CST.Utils where
 
+import Data.String (fromString)
+
 import Prelude
 import Protolude (headDef)
 

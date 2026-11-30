@@ -7,6 +7,27 @@ module Hakyll.Check
     ) where
 
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (all, break, elem, map, takeWhile, words, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (const, flip, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Show (Show(show))
+import System.IO (FilePath, IO, readFile)
+import Prelude (Num((+)), error)
+
 --------------------------------------------------------------------------------
 import           Control.Concurrent.MVar      (MVar, newEmptyMVar, putMVar,
                                                readMVar)

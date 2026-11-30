@@ -13,6 +13,8 @@
 module BuilderBufferRange where
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Foreign
 import Data.Monoid
 import Control.Monad (unless)

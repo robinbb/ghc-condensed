@@ -9,6 +9,15 @@
 
 module Git.Command where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool, not, otherwise)
+import Data.Function (id, ($), (.))
+import Text.Show (Show(show))
+import Prelude (error)
+
 import Common
 import Git
 import Git.Types

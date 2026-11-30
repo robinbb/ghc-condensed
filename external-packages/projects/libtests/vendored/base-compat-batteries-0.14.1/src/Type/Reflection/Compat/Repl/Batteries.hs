@@ -5,4 +5,5 @@
 module Type.Reflection.Compat.Repl.Batteries (
   module Type.Reflection.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" Type.Reflection.Compat

@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP,ScopedTypeVariables,DeriveDataTypeable #-}
+{-# LANGUAGE CPP #-}
 module Main where
 
 import Test.Framework (defaultMain, testGroup)

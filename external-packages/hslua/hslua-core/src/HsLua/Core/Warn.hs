@@ -12,6 +12,14 @@ module HsLua.Core.Warn
   ( setwarnf'
   ) where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Data.Functor (Functor((<$)))
+import Control.Applicative (Applicative(pure))
+
 import Data.ByteString (ByteString)
 import HsLua.Core.Closures (pushHaskellFunction)
 import HsLua.Core.Error (LuaError)

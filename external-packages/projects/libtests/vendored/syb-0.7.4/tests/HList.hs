@@ -2,6 +2,8 @@
 
 module HList (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 {-
 
 This module illustrates heterogeneously typed lists.

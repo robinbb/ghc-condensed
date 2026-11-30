@@ -11,6 +11,9 @@ Tests for jira wiki block parsers.
 -}
 module Text.Jira.Parser.BlockTests (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Data.Either (isLeft)
 import Data.Text ()
 import Text.Jira.Markup

@@ -7,6 +7,15 @@ module Network.Wai.Handler.Warp.ResponseHeader (
     composeHeaderLength,
 ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import System.IO (IO)
+import Prelude (Integral(divMod, mod), Num((+)), fromIntegral, ($!))
+
 import qualified Data.ByteString as S
 import Data.ByteString.Internal (create)
 import qualified Data.CaseInsensitive as CI

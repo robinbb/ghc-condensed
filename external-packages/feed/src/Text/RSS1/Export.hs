@@ -15,6 +15,9 @@ module Text.RSS1.Export
   , textFeed
   ) where
 
+
+import Data.String (fromString)
+
 import Prelude.Compat
 
 import qualified Data.Text.Util as U

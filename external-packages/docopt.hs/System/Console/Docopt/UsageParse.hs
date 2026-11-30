@@ -3,6 +3,8 @@
 module System.Console.Docopt.UsageParse
   where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.Map as M
 import           Data.Ord (comparing)
 import           GHC.Exts (Down(..))

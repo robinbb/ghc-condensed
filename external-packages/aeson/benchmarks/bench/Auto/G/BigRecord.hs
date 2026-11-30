@@ -2,6 +2,8 @@
 
 module Auto.G.BigRecord where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.DeepSeq
 import Data.Aeson
 import GHC.Generics (Generic)

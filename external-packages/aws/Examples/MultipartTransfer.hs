@@ -3,6 +3,8 @@
 {- This example demonstrates an ability to stream in constant space content from a remote resource into an S3 object accessible publicly -}
 
 
+import Data.String (fromString)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified Aws
 import           Aws.Aws              (Configuration (..))
 import qualified Aws.S3               as S3

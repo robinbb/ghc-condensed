@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import System.IO.Silently (silence)
 import System.IO (withFile, IOMode(..))
 import System.Directory (removeFile)

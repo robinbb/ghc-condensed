@@ -36,8 +36,6 @@
 --
 -- The 'tagsRules' function lets you generate such a page for each tag in the
 -- 'Rules' monad.
-{-# LANGUAGE Arrows                     #-}
-{-# LANGUAGE DeriveDataTypeable         #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE OverloadedStrings          #-}
 module Hakyll.Web.Tags
@@ -63,6 +61,27 @@ module Hakyll.Web.Tags
     , caseInsensitiveTags
     ) where
 
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (length, map, maximum, minimum, null, repeat, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst, snd)
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Data.Ord (Ordering)
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mconcat))
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (Double, Fractional((/)), Num((*), (+), (-)),
+                RealFrac(floor), fromIntegral)
 
 --------------------------------------------------------------------------------
 import           Control.Arrow                   ((&&&))

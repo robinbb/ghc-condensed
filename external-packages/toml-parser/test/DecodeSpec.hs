@@ -1,4 +1,4 @@
-{-# Language DuplicateRecordFields, OverloadedStrings #-}
+{-# Language OverloadedStrings #-}
 {-|
 Module      : DecodeSpec
 Description : Show that decoding TOML works using the various provided classes
@@ -8,6 +8,9 @@ Maintainer  : emertens@gmail.com
 
 -}
 module DecodeSpec (spec) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 
 import Data.Maybe (fromMaybe)
 import GHC.Generics (Generic)

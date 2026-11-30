@@ -64,7 +64,7 @@ library
         , CPP
         , OverloadedStrings
         , DefaultSignatures
-        , ScopedTypeVariables
+
 
     build-depends:
           base >= 4.9 && < 5

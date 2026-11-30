@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase        #-}
 {-# LANGUAGE OverloadedStrings #-}
 {- |
 Module      : Tests.Lua.Writer
@@ -9,6 +8,9 @@ Maintainer  : Albert Krewinkel <albert+pandoc@tarleb.com>
 Tests for custom Lua writers.
 -}
 module Tests.Lua.Writer (tests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 
 import Data.Default (Default (def))
 import Data.Maybe (fromMaybe)

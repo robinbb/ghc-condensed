@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase           #-}
 {-# LANGUAGE OverloadedStrings    #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 {- |
@@ -15,9 +14,19 @@ module Text.Pandoc.Lua.Marshal.Template
   , typeTemplate
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Function ((.))
+import Control.Monad (Monad((>>=)))
+import Control.Applicative (Applicative(pure))
+
 import Data.Text (Text)
 import HsLua as Lua
-import HsLua.Core.Utf8 as Lua
+import qualified HsLua.Core.Utf8 as Lua
 import Text.Pandoc.Error (PandocError)
 import Text.Pandoc.Lua.PandocLua (unPandocLua)
 import Text.Pandoc.Templates (Template, compileTemplate, runWithDefaultPartials)

@@ -1,6 +1,10 @@
 {-# LANGUAGE OverloadedStrings #-}
 module KAT_Curve448 ( tests ) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Crypto.Error
 import qualified Crypto.PubKey.Curve448 as Curve448
 import           Data.ByteArray as B

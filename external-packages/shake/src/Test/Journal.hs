@@ -1,6 +1,13 @@
 
 module Test.Journal(main) where
 
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (writeFile)
+import Prelude (Num((+), (-)))
+
 import Control.Monad
 import Data.IORef
 import Development.Shake

@@ -3,6 +3,8 @@ module Test.Framework.Tests.Runners.XMLTests (
     test, property
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Framework.Runners.Core ( RunTest(..), FinishedTest )
 import Test.Framework.Runners.XML.JUnitWriter ( RunDescription(..), morphFlatTestCase, serialize )
 

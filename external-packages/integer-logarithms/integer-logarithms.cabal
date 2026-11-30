@@ -102,10 +102,7 @@ test-suite spec
   main-is:          Test.hs
   default-language: Haskell2010
   other-extensions:
-    FlexibleContexts
-    FlexibleInstances
     GeneralizedNewtypeDeriving
-    MultiParamTypeClasses
     StandaloneDeriving
 
   build-depends:

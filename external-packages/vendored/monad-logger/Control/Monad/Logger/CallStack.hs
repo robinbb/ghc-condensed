@@ -15,6 +15,9 @@ module Control.Monad.Logger.CallStack (
   , logOtherSH
   ) where
 
+import Data.Function ((.))
+import Text.Show (Show(show))
+
 import           Control.Monad.Logger as Log hiding (logDebug, logDebugSH,
                                               logError, logErrorSH, logInfo,
                                               logInfoSH, logOther, logOtherSH,

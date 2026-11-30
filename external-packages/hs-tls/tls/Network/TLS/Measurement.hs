@@ -7,6 +7,13 @@ module Network.TLS.Measurement (
     incrementNbHandshakes,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Text.Show (Show)
+import Prelude (Num((+)), fromIntegral)
+
 import Network.TLS.Imports
 
 -- | record some data about this connection.

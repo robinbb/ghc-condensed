@@ -1,8 +1,8 @@
 {-# LANGUAGE DeriveFunctor #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 -- Test for isomorphism
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Alternative.Free
 import Control.Monad
 import Test.QuickCheck

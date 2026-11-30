@@ -6,6 +6,10 @@ module Tests.Regress.Issue13
   ( testTree -- :: TestTree
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import           Data.Monoid                         ((<>))
 #if !MIN_VERSION_base(4,8,0)
 import           Control.Applicative                 ((<$>), (<*>))

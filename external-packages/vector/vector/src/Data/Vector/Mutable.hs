@@ -1,8 +1,5 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE RoleAnnotations #-}
 {-# LANGUAGE TypeFamilies #-}
 -- |
@@ -70,6 +67,10 @@ module Data.Vector.Mutable (
   -- * Re-exports
   PrimMonad, PrimState, RealWorld
 ) where
+
+import Data.Eq ((==))
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
 
 import           Control.Monad (when, liftM)
 import qualified Data.Vector.Generic.Mutable as G

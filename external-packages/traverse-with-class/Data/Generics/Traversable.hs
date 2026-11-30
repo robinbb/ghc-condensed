@@ -42,6 +42,8 @@ module Data.Generics.Traversable
   )
   where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Exts (Constraint)
 
 import Control.Applicative

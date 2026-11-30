@@ -45,6 +45,19 @@ module Types.MetaData (
 	prop_metadata_serialize
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare))
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show)
+
 import Common
 import Utility.Base64
 import Utility.QuickCheck

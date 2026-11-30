@@ -1,14 +1,24 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE RankNTypes #-}
 module Data.Yaml.Include (
   decodeFile
 , decodeFileEither
 , decodeFileWithWarnings
 ) where
 
+import Control.Monad ((>>))
+import Control.Monad (guard)
+
+import Data.List (elem, notElem)
+import Data.Maybe (Maybe(Nothing))
+import Data.Either (Either, either)
+import Data.Tuple (snd)
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>=)))
+import System.IO (IO)
+
 #if !MIN_VERSION_directory(1, 2, 3)
 import Control.Exception (handleJust)
-import Control.Monad (guard)
 import System.IO.Error (ioeGetFileName, ioeGetLocation, isDoesNotExistError)
 #endif
 

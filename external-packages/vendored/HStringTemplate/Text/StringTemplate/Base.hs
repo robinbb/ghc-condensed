@@ -1,4 +1,3 @@
-{-# LANGUAGE RelaxedPolyRec, DeriveDataTypeable #-}
 {-# OPTIONS_HADDOCK not-home #-}
 
 module Text.StringTemplate.Base
@@ -13,6 +12,7 @@ module Text.StringTemplate.Base
      checkTemplate, checkTemplateDeep,
      parseSTMPNames
     ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Arrow
 import Control.Applicative hiding ((<|>),many,optional)
 import Control.Monad

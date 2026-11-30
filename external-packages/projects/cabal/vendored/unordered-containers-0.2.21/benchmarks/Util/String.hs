@@ -2,6 +2,8 @@
 -- random strings.
 module Util.String where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import System.Random (mkStdGen, randomRs)
 
 -- | Generate a number of fixed length strings where the content of

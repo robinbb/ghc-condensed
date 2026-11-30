@@ -1,5 +1,16 @@
 module Language.Haskell.Lexer.Position where
 
+import Prelude (fromInteger)
+
+import Data.List (foldl)
+import Data.Char (Char)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (Integral(mod), Num((+), (-)))
+
 -- | The posisiotn within a file.
 data Pos = Pos { char, line, column :: !Int } deriving (Show)
 

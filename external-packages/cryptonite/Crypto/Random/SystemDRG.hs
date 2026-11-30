@@ -11,6 +11,18 @@ module Crypto.Random.SystemDRG
     , getSystemDRG
     ) where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return), sequence)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(min))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num((+), (-)), error, ($!))
+
 import           Crypto.Random.Types
 import           Crypto.Random.Entropy.Unsafe
 import           Crypto.Internal.Compat

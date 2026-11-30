@@ -7,6 +7,11 @@ For license and copyright information, see the file LICENSE
 -}
 
 module HVFStest(tests) where
+import Control.Monad ((>>), (>>=))
+import Data.List (map)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Text.Show (Show)
 import Test.HUnit
 import System.IO.HVIO
 import System.IO.HVFS

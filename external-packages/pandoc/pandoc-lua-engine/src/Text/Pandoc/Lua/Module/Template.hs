@@ -11,6 +11,17 @@ module Text.Pandoc.Lua.Module.Template
   ( documentedModule
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (either)
+import Data.Function (($), (.))
+import Control.Applicative (Applicative(pure))
+import Data.Semigroup (Semigroup((<>)))
+
 import Data.Version (makeVersion)
 import HsLua
 import HsLua.Module.DocLayout (peekDoc, pushDoc)

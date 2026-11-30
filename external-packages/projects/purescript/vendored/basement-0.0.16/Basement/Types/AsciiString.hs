@@ -12,7 +12,6 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash                  #-}
 {-# LANGUAGE TypeFamilies               #-}
-{-# LANGUAGE FlexibleContexts           #-}
 module Basement.Types.AsciiString
     ( AsciiString(..)
     , MutableAsciiString(..)

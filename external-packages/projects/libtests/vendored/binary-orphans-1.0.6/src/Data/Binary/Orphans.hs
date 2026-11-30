@@ -1,12 +1,10 @@
 {-# LANGUAGE CPP                 #-}
-{-# LANGUAGE FlexibleContexts    #-}
-{-# LANGUAGE FlexibleInstances   #-}
 {-# LANGUAGE MagicHash           #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE UnboxedTuples       #-}
-{-# LANGUAGE PolyKinds           #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 module Data.Binary.Orphans () where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Binary
 

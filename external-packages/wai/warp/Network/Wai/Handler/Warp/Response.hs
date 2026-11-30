@@ -1,8 +1,6 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Network.Wai.Handler.Warp.Response (
     sendResponse,
@@ -15,6 +13,18 @@ module Network.Wai.Handler.Warp.Response (
     addServer, -- testing
     addAltSvc,
 ) where
+
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (any, filter, map)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import System.IO (FilePath, IO)
+import Prelude (Integer, Num((+), (-)), fromIntegral)
 
 import qualified Control.Exception as E
 import qualified Data.ByteString as S

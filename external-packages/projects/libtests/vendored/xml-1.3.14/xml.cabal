@@ -24,7 +24,6 @@ library
                    Text.XML.Light.Lexer,
                    Text.XML.Light.Proc
                    Text.XML.Light.Cursor
-  Extensions:      FlexibleInstances
 
 source-repository head
   type:       git

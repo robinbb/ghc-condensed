@@ -2,6 +2,8 @@ module Test.Calendar.ClipDates
     ( clipDates
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Time.Calendar
 import Data.Time.Calendar.OrdinalDate
 import Data.Time.Calendar.WeekDate

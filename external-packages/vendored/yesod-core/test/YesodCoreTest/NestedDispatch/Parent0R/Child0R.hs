@@ -1,4 +1,3 @@
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE QuasiQuotes #-}
 {-# LANGUAGE TemplateHaskell #-}
@@ -11,6 +10,10 @@
 -- by the focused @Parent0R@ splice (one level up), since focusing on a parent
 -- also generates its descendants' nested instances.
 module YesodCoreTest.NestedDispatch.Parent0R.Child0R where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Text (Text)
 import qualified Data.Text as Text

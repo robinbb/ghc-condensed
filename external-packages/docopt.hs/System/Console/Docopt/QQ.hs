@@ -7,6 +7,8 @@ module System.Console.Docopt.QQ
     , docoptFile
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.Map as M
 
 import System.Console.Docopt.Types

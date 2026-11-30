@@ -5,9 +5,9 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE TypeFamilies, QuasiQuotes, MultiParamTypeClasses #-}
-{-# LANGUAGE TemplateHaskell, OverloadedStrings, RankNTypes #-}
-{-# LANGUAGE FlexibleInstances, FlexibleContexts, ViewPatterns #-}
+{-# LANGUAGE TypeFamilies, QuasiQuotes #-}
+{-# LANGUAGE TemplateHaskell, OverloadedStrings #-}
+{-# LANGUAGE ViewPatterns #-}
 {-# LANGUAGE CPP #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 
@@ -15,6 +15,22 @@ module Assistant.WebApp.Types (
 	module Assistant.WebApp.Types,
 	Route
 ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(True))
+import Data.Function (flip, ($), (.))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (Integer, error)
 
 import Assistant.Common
 import Assistant.Ssh

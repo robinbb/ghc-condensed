@@ -138,6 +138,7 @@ options = [
     ]
 getUsageInfo = usageInfo usageHeader options
 
+printErr :: String -> ExceptT Status IO ()
 printErr = lift . hPutStrLn stderr
 
 parseArguments :: [String] -> ExceptT Status IO ([Flag], [FilePath])

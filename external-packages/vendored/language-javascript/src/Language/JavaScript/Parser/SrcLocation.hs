@@ -1,8 +1,14 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 module Language.JavaScript.Parser.SrcLocation (
   TokenPosn(..)
   , tokenPosnEmpty
   ) where
+
+import Prelude (fromInteger)
+
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Text.Read (Read)
+import Text.Show (Show)
 
 import Data.Data
 

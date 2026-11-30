@@ -4,6 +4,10 @@ module Instances.Float
   ( benchmarks -- :: [Benchmark]
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import           Criterion.Main
 import           Codec.Serialise
 import           Control.DeepSeq (force)

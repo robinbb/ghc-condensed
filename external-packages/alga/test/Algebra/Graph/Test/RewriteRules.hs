@@ -11,6 +11,10 @@
 -----------------------------------------------------------------------------
 module Algebra.Graph.Test.RewriteRules where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Maybe (fromMaybe)
 
 import qualified Algebra.Graph.AdjacencyMap as AM

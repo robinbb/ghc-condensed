@@ -13,6 +13,19 @@ module Data.X509.PublicKey (
     pubkeyToAlg,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.List (foldl, head, map, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=)))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integer, Num(abs, (+)), error, fromIntegral)
+
 import Data.ASN1.BinaryEncoding
 import Data.ASN1.BitArray
 import Data.ASN1.Encoding
@@ -345,6 +358,7 @@ toPositive int
     bytesOfInt :: Integer -> [Word8]
     bytesOfInt n = if testBit (head nints) 7 then nints else 0xff : nints
       where
+        nints :: [Word8]
         nints = reverse $ plusOne $ reverse $ map complement $ bytesOfUInt (abs n)
         plusOne [] = [1]
         plusOne (x : xs) = if x == 0xff then 0 : plusOne xs else (x + 1) : xs

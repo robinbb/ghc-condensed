@@ -1,11 +1,31 @@
 {-# LANGUAGE OverloadedLists #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Text.Pandoc.Readers.Typst.Math
   ( pMathMany
   )
 where
+
+import Control.Monad ((>>))
+import Data.String (fromString)
+import GHC.IsList (fromList, fromListN, toList)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (any, cycle, init, length, map, maximum, null, replicate,
+                  reverse, take)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad((>>=)), MonadFail(fail), mapM)
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq((==)))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+import Prelude (Fractional((/)), Real(toRational), fromIntegral)
 
 import Control.Monad (MonadPlus (mplus))
 import Data.Char (isAlphaNum, isDigit)

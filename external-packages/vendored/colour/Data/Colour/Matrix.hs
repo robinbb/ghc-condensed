@@ -22,6 +22,13 @@ THE SOFTWARE.
 -}
 module Data.Colour.Matrix where
 
+import Prelude (negate)
+
+import Data.List (map, sum, zipWith)
+import Data.Function ((.))
+import Data.Ratio (Rational)
+import Prelude (Fractional((/)), Num((*), (+), (-)))
+
 import Data.List (transpose)
 
 default (Rational)

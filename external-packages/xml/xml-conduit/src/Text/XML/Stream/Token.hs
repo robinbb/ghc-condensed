@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE FlexibleContexts #-}
 module Text.XML.Stream.Token
     ( tokenToBuilder
     , TName (..)
@@ -7,6 +6,20 @@ module Text.XML.Stream.Token
     , TAttribute
     , NSLevel (..)
     ) where
+
+import Prelude (fromInteger)
+
+import Data.List (foldl', map, replicate)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), otherwise, (||))
+import Data.Function (const, id, ($), (.))
+import Data.Foldable (Foldable(foldMap))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show)
 
 import Data.XML.Types (Instruction (..), Content (..), ExternalID (..))
 import qualified Data.Text as T

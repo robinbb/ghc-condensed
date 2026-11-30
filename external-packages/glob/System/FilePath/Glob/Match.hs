@@ -4,6 +4,22 @@
 
 module System.FilePath.Glob.Match (match, matchWith) where
 
+import Prelude (fromInteger)
+
+import Data.List (all, any, dropWhile, head, map, null, span, splitAt, tail,
+                  take, takeWhile, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (either)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, (&&), (||))
+import Data.Function (id, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))
+import Data.String (String)
+import Data.Monoid (Monoid(mappend))
+import System.IO (FilePath)
+import Prelude (error)
+
 import Control.Exception (assert)
 import Data.Char         (isDigit, toLower, toUpper)
 import Data.List         (findIndex)

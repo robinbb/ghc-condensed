@@ -5,6 +5,11 @@ module Happstack.Server.SimpleHTTPS
      , simpleHTTPS'
      ) where
 
+import Data.Function (id)
+import Data.Functor (Functor)
+import Control.Monad (Monad(return), (=<<))
+import System.IO (IO)
+
 import Data.Maybe                    (fromMaybe)
 import Happstack.Server              (ToMessage(..), UnWebT, ServerPartT, simpleHTTP'', mapServerPartT, runValidator)
 import Happstack.Server.Internal.TLS (TLSConf(..), nullTLSConf, listenTLS)

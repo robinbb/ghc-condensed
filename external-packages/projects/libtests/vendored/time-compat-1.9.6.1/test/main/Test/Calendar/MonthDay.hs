@@ -2,6 +2,8 @@ module Test.Calendar.MonthDay
     ( testMonthDay
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Time.Calendar.MonthDay
 import Test.Calendar.MonthDayRef
 import Test.Tasty

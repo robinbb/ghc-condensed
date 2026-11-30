@@ -26,6 +26,19 @@ module Data.ASN1.Parse
     , getMany
     ) where
 
+import Prelude (fromInteger)
+
+import Data.List (null, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool, not, otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+
 import Data.ASN1.Types
 import Data.ASN1.Stream
 import Control.Applicative

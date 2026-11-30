@@ -7,6 +7,18 @@
 
 module Remote.Helper.Chunked.Legacy where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (either)
+import Data.Bool (Bool, otherwise)
+import Data.Function (($))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (Integer)
+
 import Annex.Common
 import Remote.Helper.Chunked
 import Utility.Metered

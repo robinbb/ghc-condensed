@@ -5,9 +5,20 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE RankNTypes #-}
 
 module Command.Vicfg where
+
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, uncurry)
+import Data.Bool (Bool(False), otherwise, (||))
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.String (String)
+import Text.Show (Show(show))
 
 import qualified Data.Map as M
 import qualified Data.Set as S

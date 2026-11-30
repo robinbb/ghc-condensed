@@ -17,6 +17,15 @@ module Text.Pandoc.MIME (
   getCharset,
   extensionFromMimeType,
   mediaCategory ) where
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise, (&&))
+import Data.Function (($), (.))
+import Control.Monad (Monad((>>=)))
+import Data.Eq (Eq((/=), (==)))
 import Data.List (isPrefixOf, isSuffixOf)
 import qualified Data.Map as M
 import qualified Data.Text as T

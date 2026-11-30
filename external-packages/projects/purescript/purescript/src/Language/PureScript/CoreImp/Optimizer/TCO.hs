@@ -1,6 +1,8 @@
 -- | This module implements tail call elimination.
 module Language.PureScript.CoreImp.Optimizer.TCO (tco) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Control.Applicative (empty)

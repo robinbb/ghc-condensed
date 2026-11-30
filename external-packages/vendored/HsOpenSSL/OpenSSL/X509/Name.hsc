@@ -9,6 +9,15 @@ module OpenSSL.X509.Name
     , peekX509Name
     )
     where
+import Prelude (fromInteger, negate)
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>), (>>=)), mapM, mapM_, (=<<))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord((<)))
+import Data.String (String)
+import System.IO (IO)
+import Prelude (Num((-)), fromIntegral)
 #include "HsOpenSSL.h"
 import           Control.Exception
 import           Foreign

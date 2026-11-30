@@ -5,4 +5,5 @@
 module Control.Monad.ST.Unsafe.Compat.Repl (
   module Control.Monad.ST.Unsafe.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" Control.Monad.ST.Unsafe.Compat

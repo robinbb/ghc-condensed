@@ -14,6 +14,8 @@
 ----------------------------------------------------------------------
 module GenericsSpec (main, spec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Data.Distributive (Distributive(..))
 import           Data.Functor.Rep (Representable(..), WrappedRep(..))
 

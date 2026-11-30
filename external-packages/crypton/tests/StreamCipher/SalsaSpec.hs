@@ -2,6 +2,19 @@
 
 module StreamCipher.SalsaSpec (spec) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (map, zipWith)
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(min, (<)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Num((+), (-)), error)
+
 import qualified Crypto.Cipher.Salsa as Salsa
 import qualified Data.ByteString as B
 
@@ -85,7 +98,7 @@ spec = do
             let (_, salsaNext) = Salsa.generate salsa (ofs - current) :: (ByteString, Salsa.State)
              in salsaLoop ofs salsaNext (r : rs)
         | current == ofs =
-            let (e, salsaNext) = Salsa.generate salsa (B.length expectBs)
+            let (e, salsaNext) = Salsa.generate salsa (B.length expectBs) :: (ByteString, Salsa.State)
              in e : salsaLoop (current + B.length expectBs) salsaNext rs
         | otherwise = error "internal error in salsaLoop"
 
@@ -98,7 +111,7 @@ spec = do
         loop 0 _ _ = True
         loop n (x : xs) salsa =
             let len = min x n
-                (c1, next) = Salsa.generate salsa len
+                (c1, next) = Salsa.generate salsa len :: (ByteString, Salsa.State)
                 (c2, _) = Salsa.combine salsa (B.replicate len 0)
              in if c1 == c2 then loop (n - len) xs next else False
 
@@ -114,7 +127,7 @@ spec = do
         loop 0 _ _ = []
         loop n (x : xs) salsa =
             let len = min x n
-                (c, next) = Salsa.generate salsa len
+                (c, next) = Salsa.generate salsa len :: (ByteString, Salsa.State)
              in c : loop (n - len) xs next
 
     salsaCombineChunks :: ChunkingLen -> RandomVector -> ArbitraryBS0_2901 -> Bool

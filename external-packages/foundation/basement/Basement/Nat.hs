@@ -1,15 +1,11 @@
 {-# LANGUAGE CPP                       #-}
-{-# LANGUAGE KindSignatures            #-}
-{-# LANGUAGE DataKinds                 #-}
 {-# LANGUAGE GADTs                     #-}
 {-# LANGUAGE TypeOperators             #-}
 {-# LANGUAGE TypeFamilies              #-}
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE ScopedTypeVariables       #-}
 {-# LANGUAGE UndecidableInstances      #-}
 {-# LANGUAGE ConstraintKinds           #-}
 #if __GLASGOW_HASKELL__ >= 806
-{-# LANGUAGE NoStarIsType              #-}
 #endif
 module Basement.Nat
     ( Nat

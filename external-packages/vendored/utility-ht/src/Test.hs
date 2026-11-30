@@ -1,6 +1,8 @@
 -- Do not edit! Automatically created with doctest-extract.
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified DocTest.Data.List.Reverse.StrictElement
 import qualified DocTest.Data.List.Reverse.StrictSpine
 import qualified DocTest.Data.List.Reverse.Private

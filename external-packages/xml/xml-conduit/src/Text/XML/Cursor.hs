@@ -58,6 +58,13 @@ module Text.XML.Cursor
     , forceM
     ) where
 
+import Data.List (null)
+import Data.Maybe (Maybe(Just), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), not)
+import Data.Function (const, id, ($), (.))
+import Data.Eq (Eq((==)))
+
 import           Control.Exception            (Exception)
 import           Control.Monad
 import           Control.Monad.Trans.Resource (MonadThrow, throwM)

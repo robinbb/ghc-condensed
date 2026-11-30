@@ -91,7 +91,6 @@ common defaults
   default-extensions:
     BangPatterns
     ConstraintKinds
-    DataKinds
     DefaultSignatures
     DeriveFunctor
     DeriveFoldable
@@ -100,22 +99,14 @@ common defaults
     DerivingStrategies
     DerivingVia
     EmptyDataDecls
-    FlexibleContexts
-    FlexibleInstances
     GeneralizedNewtypeDeriving
     ImportQualifiedPost
-    KindSignatures
-    LambdaCase
-    MultiParamTypeClasses
     NamedFieldPuns
-    NoImplicitPrelude
     PatternGuards
     PatternSynonyms
-    RankNTypes
     RecordWildCards
     OverloadedRecordDot
     OverloadedStrings
-    ScopedTypeVariables
     TupleSections
     TypeFamilies
     ViewPatterns

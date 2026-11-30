@@ -10,6 +10,8 @@ module Hedgehog.Internal.Shrink (
   ) where
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- | Shrink an integral number by edging towards a destination.
 --
 --   >>> towards 0 100

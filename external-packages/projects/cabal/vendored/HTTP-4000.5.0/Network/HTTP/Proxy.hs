@@ -19,6 +19,19 @@ module Network.HTTP.Proxy
        , parseProxy  -- :: String -> Maybe Proxy
        ) where
 
+import Control.Monad ((>>), (>>=))
+
+import Data.List (lookup, unlines, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+
 {-
 #if !defined(WIN32) && defined(mingw32_HOST_OS)
 #define WIN32 1

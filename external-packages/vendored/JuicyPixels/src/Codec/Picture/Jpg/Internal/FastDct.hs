@@ -2,6 +2,18 @@
 {-# LANGUAGE TypeFamilies #-}
 module Codec.Picture.Jpg.Internal.FastDct( referenceDct, fastDctLibJpeg ) where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger, negate)
+
+import Data.List (sum)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (Float, Floating(cos, pi, sqrt), Fractional((/)),
+                Num((*), (+), (-)), RealFrac(truncate), fromIntegral)
+
 #if !MIN_VERSION_base(4,8,0)
 import Control.Applicative( (<$>) )
 #endif

@@ -5,9 +5,21 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE TypeSynonymInstances, FlexibleInstances, OverloadedStrings #-}
+{-# LANGUAGE OverloadedStrings #-}
 
 module CmdLine.GitAnnex.Options where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=)))
+import Data.String (String)
+import Prelude (Num((+)))
 
 import Control.Monad.Fail as Fail (MonadFail(..))
 import Options.Applicative

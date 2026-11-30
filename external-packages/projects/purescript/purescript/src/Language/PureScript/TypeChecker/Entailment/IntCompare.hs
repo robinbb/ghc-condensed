@@ -4,6 +4,7 @@
 --
 module Language.PureScript.TypeChecker.Entailment.IntCompare where
 
+
 import Protolude
 
 import Data.Graph qualified as G

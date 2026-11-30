@@ -1,6 +1,17 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE TemplateHaskell #-}
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+import Data.Maybe (Maybe(Just))
+import Data.Char (Char)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord(compare), Ordering(EQ, GT))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num((*)))
 import Control.Exception (evaluate)
 import Language.Haskell.TH
 import Language.Haskell.TH.Instances

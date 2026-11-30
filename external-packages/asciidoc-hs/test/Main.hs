@@ -1,5 +1,6 @@
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedStrings #-}
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 import Test.Tasty
 import Test.Tasty.Golden
 import Test.Tasty.HUnit

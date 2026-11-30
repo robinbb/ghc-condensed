@@ -1,5 +1,7 @@
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad (unless)
 import Data.Word (Word8, Word16)
 import qualified Data.Char.Patterns as C

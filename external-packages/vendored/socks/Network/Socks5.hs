@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE ViewPatterns #-}
 -- |
 -- Module      : Network.Socks5
@@ -35,6 +34,14 @@ module Network.Socks5
     -- * Variants
     , socksConnectName
     ) where
+
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import System.IO (IO)
+import Prelude (error)
 
 import Control.Monad
 import Control.Exception

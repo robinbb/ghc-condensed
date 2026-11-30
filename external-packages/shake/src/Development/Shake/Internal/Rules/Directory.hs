@@ -1,4 +1,4 @@
-{-# LANGUAGE GeneralizedNewtypeDeriving, ScopedTypeVariables, DeriveDataTypeable #-}
+{-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE TypeFamilies, TypeOperators, ConstraintKinds #-}
 
 -- | Both System.Directory and System.Environment wrappers
@@ -10,6 +10,14 @@ module Development.Shake.Internal.Rules.Directory(
     getDirectoryFilesIO,
     defaultRuleDirectory
     ) where
+
+import Data.Bool (Bool, not)
+import Data.Function (flip, id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.String (String)
+import System.IO (IO)
+import Prelude (error, type (~))
 
 import Control.Exception.Extra
 import Control.Monad.Extra

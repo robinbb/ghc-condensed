@@ -1,5 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# OPTIONS_GHC -fenable-rewrite-rules #-}
@@ -24,6 +22,7 @@ module Data.Functor.Contravariant.Rep
   , contramapRep
   ) where
 
+import Data.Kind (Type)
 import Data.Functor.Contravariant
 import Data.Functor.Product
 import Data.Profunctor
@@ -38,7 +37,7 @@ import Prelude hiding (lookup)
 -- 'index' . 'tabulate' ≡ id
 -- @
 class Contravariant f => Representable f where
-  type Rep f :: *
+  type Rep f :: Type
   -- |
   -- @
   -- 'contramap' f ('tabulate' g) = 'tabulate' (g . f)

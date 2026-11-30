@@ -2,6 +2,11 @@ module Yamlet.Test.Decode.Errors
   ( errorTests
   ) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad
 import Data.Bifunctor
 import Data.ByteString qualified as BS

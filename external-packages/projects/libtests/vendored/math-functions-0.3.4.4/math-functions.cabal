@@ -60,10 +60,6 @@ library
   other-extensions:
     BangPatterns
     CPP
-    DeriveDataTypeable
-    FlexibleContexts
-    MultiParamTypeClasses
-    ScopedTypeVariables
     TypeFamilies
     DeriveGeneric
 
@@ -133,10 +129,6 @@ benchmark math-functions-bench
   other-extensions:
     BangPatterns
     CPP
-    DeriveDataTypeable
-    FlexibleContexts
-    MultiParamTypeClasses
-    ScopedTypeVariables
     TemplateHaskell
     TypeFamilies
     DeriveGeneric

@@ -17,6 +17,15 @@ module Utility.Path.Tests (
 	prop_dirContains_regressionTest,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool, not, otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import System.IO (FilePath)
+
 import Common
 import Utility.QuickCheck
 import qualified Utility.OsString as OS
@@ -26,6 +35,7 @@ prop_upFrom_basics tdir
 	| dir == "/" = p == Nothing
 	| otherwise = p /= Just dir
   where
+	p :: Maybe FilePath
 	p = fromOsPath <$> upFrom (toOsPath dir)
 	dir = fromTestableFilePath tdir
 

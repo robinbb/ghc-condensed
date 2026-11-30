@@ -3,6 +3,8 @@ module Tests.NonParametric.Table (
     , tableKS2D
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- Table for Kolmogorov-Smirnov statistics for standard normal
 -- distribution. Generated using R.
 --

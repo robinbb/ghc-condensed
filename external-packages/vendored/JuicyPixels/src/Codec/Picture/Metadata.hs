@@ -4,7 +4,7 @@
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE FlexibleInstances #-}
+
 -- | This module expose a common "metadata" storage for various image
 -- type. Different format can generate different metadatas, and write
 -- only a part of them.

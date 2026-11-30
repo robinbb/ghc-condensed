@@ -1,8 +1,8 @@
 -- | This module is based off the QQ implementation from string-qq
 -- (https://github.com/audreyt/string-qq).
 {-# LANGUAGE TemplateHaskellQuotes #-}
-{-# LANGUAGE RankNTypes #-}
 module Data.String.QQ (s) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.String (IsString(..))
 import Language.Haskell.TH.Quote (QuasiQuoter(..))
 

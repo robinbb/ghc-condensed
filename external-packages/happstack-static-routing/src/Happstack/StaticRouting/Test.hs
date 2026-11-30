@@ -1,8 +1,8 @@
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 
 module Happstack.StaticRouting.Test where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Happstack.Server
   ( FilterMonad, Response, ServerPartT, nullConf, simpleHTTP

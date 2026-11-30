@@ -138,6 +138,19 @@ module Hledger.Read.TimeclockReader (
 )
 where
 
+import Data.Eq ((==))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (reverse)
+import Data.Maybe (maybe)
+import Data.Bool (Bool(False, True))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.String (String)
+import Text.Read (read)
+import System.IO (FilePath, IO)
+
 --- ** imports
 import           Control.Monad
 import           Control.Monad.Except (ExceptT, liftEither)

@@ -1,5 +1,10 @@
 module Data.Maybe.HT where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Function (flip, (.))
+import Data.Functor (Functor(fmap))
+
 import Data.Maybe (fromMaybe, )
 import Control.Monad (msum, )
 

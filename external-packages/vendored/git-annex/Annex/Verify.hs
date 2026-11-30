@@ -27,6 +27,18 @@ module Annex.Verify (
 	tailVerify,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>)))
+import Prelude (Integer, Num((-)), fromIntegral)
+
 import Annex.Common
 import qualified Annex
 import qualified Types.Remote

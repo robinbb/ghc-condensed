@@ -1,15 +1,8 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# LANGUAGE OverlappingInstances #-}
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE TypeSynonymInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE PatternGuards #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE FunctionalDependencies #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 {-# OPTIONS -fno-warn-orphans #-}
 -----------------------------------------------------------------------------
@@ -67,6 +60,17 @@ module Happstack.Server.SimpleHTTP
 --    , module Happstack.Server.Internal.Monads
 
     ) where
+
+import Prelude (fromInteger)
+
+import Data.List (foldr, (++))
+import Data.Maybe (Maybe(Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False, True))
+import Data.Function (id, ($), (.))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO)
 
 -- re-exports
 

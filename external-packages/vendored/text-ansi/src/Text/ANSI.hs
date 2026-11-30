@@ -52,6 +52,8 @@ module Text.ANSI
   )
 where
 
+import Data.Function ((.))
+
 import Data.Text (Text)
 import Data.Text.Builder.Linear (Builder)
 import qualified Data.Text.Builder.Linear as Builder

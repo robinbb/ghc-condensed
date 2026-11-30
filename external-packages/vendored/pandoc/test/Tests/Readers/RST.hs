@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings   #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {- |
    Module      : Tests.Readers.RST
    Copyright   : © 2006-2024 John MacFarlane
@@ -12,6 +11,16 @@
 Tests for the RST reader.
 -}
 module Tests.Readers.RST (tests) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
 
 import Data.Text (Text)
 import qualified Data.Text as T

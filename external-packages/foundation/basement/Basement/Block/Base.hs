@@ -1,5 +1,4 @@
 {-# LANGUAGE MagicHash           #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE UnboxedTuples       #-}
 module Basement.Block.Base
     ( Block(..)
@@ -53,7 +52,7 @@ import           Basement.Numerical.Additive
 import           Basement.PrimType
 
 -- | A block of memory containing unpacked bytes representing values of type 'ty'
-data Block ty = Block ByteArray#
+data Block (ty :: Type) = Block ByteArray#
     deriving (Typeable)
 
 unsafeBlockPtr :: Block ty -> Ptr ty

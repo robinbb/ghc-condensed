@@ -1,4 +1,3 @@
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE Safe #-}
 
 -----------------------------------------------------------------------------
@@ -29,6 +28,9 @@ module Control.Applicative.Free.Final
   -- * Examples
   -- $examples
   ) where
+
+import Data.Function (id, (.))
+import Data.Monoid (Monoid)
 
 import Control.Applicative
 import Data.Functor.Apply

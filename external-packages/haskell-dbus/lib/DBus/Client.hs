@@ -1,14 +1,7 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE IncoherentInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TupleSections #-}
 
@@ -1154,11 +1147,11 @@ instance IsValue a => AutoMethod (DBusR a) where
     apply io [] = ReplyReturn . handleTopLevelReturn <$> io
     apply _ _ = returnInvalidParameters
 
-instance IsValue a => AutoMethod (IO (Either Reply a)) where
+instance {-# OVERLAPPING #-} IsValue a => AutoMethod (IO (Either Reply a)) where
   funTypes io = funTypes (lift io :: DBusR (Either Reply a))
   apply io = apply (lift io :: DBusR (Either Reply a))
 
-instance IsValue a => AutoMethod (DBusR (Either Reply a)) where
+instance {-# OVERLAPPING #-} IsValue a => AutoMethod (DBusR (Either Reply a)) where
     funTypes _ = ([], outTypes) where
       aType :: Type
       aType = typeOf' (Proxy :: Proxy a)

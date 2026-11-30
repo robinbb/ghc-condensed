@@ -1,4 +1,4 @@
-{-# LANGUAGE Rank2Types, CPP #-}
+{-# LANGUAGE CPP #-}
 #if __GLASGOW_HASKELL__ >= 800
 {-# LANGUAGE TemplateHaskellQuotes #-}
 #else
@@ -25,6 +25,8 @@ module Test.QuickCheck.All(
   polyQuickCheck,
   polyVerboseCheck,
   monomorphic) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Language.Haskell.TH
 import Test.QuickCheck.Property hiding (Result)

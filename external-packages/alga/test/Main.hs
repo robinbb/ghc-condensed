@@ -1,3 +1,5 @@
+import Data.String (fromString)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Algebra.Graph.Test.Acyclic.AdjacencyMap
 import Algebra.Graph.Test.AdjacencyIntMap
 import Algebra.Graph.Test.AdjacencyMap

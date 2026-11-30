@@ -3,6 +3,11 @@
 -- | Various constants which refer to things in Prim
 module Language.PureScript.Constants.Prim where
 
+
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Data.String (fromString)
+
 import Language.PureScript.Names (ModuleName)
 import Language.PureScript.Constants.TH qualified as TH
 

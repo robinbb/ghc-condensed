@@ -2,6 +2,9 @@
 {-# LANGUAGE DeriveGeneric #-}
 module Spec.DeriveGeneric.DeriveGeneric where
 
+import Data.Bool (Bool(True))
+import Data.Function (($))
+
 import GHC.Generics
 import Data.Aeson
 

@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE RecordWildCards #-}
 
@@ -9,6 +8,17 @@ module Network.TLS.Packet13 (
     decodeHandshakes13,
     encodeCertificate13,
 ) where
+
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Either (Either(Left, Right))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Num((+)), error, fromIntegral)
 
 import Codec.Compression.Zlib
 import qualified Control.Exception as E

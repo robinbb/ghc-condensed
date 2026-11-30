@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE ImplicitParams #-}
 -- | Please see the README.md file in the safe-exceptions repo for
 -- information on how to use this module. Relevant links:
@@ -86,6 +84,20 @@ module Control.Exception.Safe
     , displayException
 #endif
     ) where
+
+import Control.Monad ((>>=))
+
+import Data.List (concat, foldr, map)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not)
+import Data.Function (const, flip, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(pure))
+import Data.String (String)
+import Text.Show (Show(show))
 
 import Control.Concurrent (ThreadId)
 import Control.DeepSeq (($!!), NFData)

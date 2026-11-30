@@ -1,5 +1,17 @@
 module Test.Framework.Utilities where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (drop, length, replicate, reverse, (++))
+import Data.Maybe (Maybe)
+import Data.Function (flip, (.))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mappend))
+import Prelude (Num((*), (-)))
+
 import Control.Arrow (first, second)
 
 import Data.Function (on)

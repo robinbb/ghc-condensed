@@ -7,6 +7,14 @@
 
 module Backend.VURL.Utilities where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool, otherwise, (&&))
+import Data.Function (const, ($))
+import Data.Eq (Eq((==)))
+import Prelude (error)
+
 import Annex.Common
 import Types.Key
 import Types.Backend

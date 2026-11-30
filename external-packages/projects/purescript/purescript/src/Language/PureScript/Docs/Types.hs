@@ -4,6 +4,8 @@ module Language.PureScript.Docs.Types
   )
   where
 
+import Data.String (fromString)
+
 import Protolude hiding (to, from, unlines)
 import Prelude (String, unlines, lookup)
 

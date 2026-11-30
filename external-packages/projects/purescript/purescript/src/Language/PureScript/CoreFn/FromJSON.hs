@@ -7,6 +7,8 @@ module Language.PureScript.CoreFn.FromJSON
   , parseVersion'
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Control.Applicative ((<|>))

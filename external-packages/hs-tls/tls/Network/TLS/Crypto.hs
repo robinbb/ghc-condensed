@@ -1,5 +1,4 @@
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE RankNTypes #-}
 {-# OPTIONS_HADDOCK hide #-}
 
 module Network.TLS.Crypto (
@@ -43,6 +42,18 @@ module Network.TLS.Crypto (
     RSAEncoding (..),
 ) where
 
+import Prelude (fromInteger)
+
+import Data.Either (Either(Left, Right))
+import Data.Tuple (uncurry)
+import Data.Bool (Bool(False, True))
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integer, Num((*), (+)), error, fromIntegral)
+
 import qualified Crypto.ECC as ECDSA
 import Crypto.Error
 import qualified Crypto.Hash as H
@@ -66,6 +77,7 @@ import Data.ByteArray (ByteArray, ByteArrayAccess, ScrubbedBytes, convert)
 import qualified Data.ByteArray as BA
 import qualified Data.ByteString as B
 import Data.Proxy
+import Data.Kind (Type)
 import Data.X509 (
     PrivKey (..),
     PrivKeyEC (..),
@@ -496,7 +508,7 @@ kxSupportedPrivKeyEC privkey =
 -- available, otherwise fallback to the classic ECC implementation.
 withPubKeyEC
     :: PubKeyEC
-    -> ( forall curve
+    -> ( forall (curve :: Type)
           . ECDSA.EllipticCurveECDSA curve
          => Proxy curve
          -> ECDSA.PublicKey curve
@@ -526,7 +538,7 @@ withPubKeyEC pubkey withProxy withClassic whenUnknown =
 -- kxSupportedEcPrivKey.
 withPrivKeyEC
     :: PrivKeyEC
-    -> ( forall curve
+    -> ( forall (curve :: Type)
           . ECDSA.EllipticCurveECDSA curve
          => Proxy curve
          -> ECDSA.PrivateKey curve

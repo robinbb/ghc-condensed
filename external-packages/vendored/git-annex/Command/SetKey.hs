@@ -7,6 +7,15 @@
 
 module Command.SetKey where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=)))
+import Data.String (String)
+
 import Command
 import Logs.Location
 import Annex.Content

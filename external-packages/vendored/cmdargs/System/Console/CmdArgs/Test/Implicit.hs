@@ -1,6 +1,8 @@
 
 module System.Console.CmdArgs.Test.Implicit(test, demo) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import System.Console.CmdArgs.Test.Implicit.Util
 import qualified System.Console.CmdArgs.Test.Implicit.Diffy as Diffy
 import qualified System.Console.CmdArgs.Test.Implicit.HLint as HLint

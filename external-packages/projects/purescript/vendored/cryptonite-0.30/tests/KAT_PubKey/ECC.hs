@@ -1,6 +1,10 @@
 {-# LANGUAGE OverloadedStrings #-}
 module KAT_PubKey.ECC (eccTests, eccKatTests) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Arrow (second)
 
 import qualified Crypto.PubKey.ECC.Types as ECC

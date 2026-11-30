@@ -9,6 +9,15 @@
 
 module Assistant.WebApp.Notifications where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($), (.))
+import Data.Int (Int)
+import Text.Show (Show(show))
+
 import Assistant.Common
 import Assistant.WebApp
 import Assistant.WebApp.Types

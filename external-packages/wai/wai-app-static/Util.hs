@@ -9,6 +9,15 @@ module Util (
     dropLastIfNull,
 ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (drop, map)
+import Data.Tuple (fst)
+import Data.Bool (otherwise, (||))
+import Data.Function (const, ($))
+import Data.Eq (Eq((/=), (==)))
+
 import Data.ByteString (ByteString)
 import qualified Data.ByteString.Char8 as S8
 import qualified Data.Text as T

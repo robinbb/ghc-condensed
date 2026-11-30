@@ -1,8 +1,7 @@
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE TypeSynonymInstances #-}
-{-# LANGUAGE FlexibleInstances #-}
 
 module Data.Map.Syntax.Util where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 ------------------------------------------------------------------------------
 import qualified Data.Map                       as M

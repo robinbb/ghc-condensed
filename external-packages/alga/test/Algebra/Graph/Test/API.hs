@@ -19,6 +19,10 @@ module Algebra.Graph.Test.API (
     symmetricRelationAPI, labelledGraphAPI, labelledAdjacencyMapAPI
     ) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Coerce
 import Data.List.NonEmpty (NonEmpty)
 import Data.Monoid (Any)

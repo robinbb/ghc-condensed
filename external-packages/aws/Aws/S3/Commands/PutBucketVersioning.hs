@@ -1,5 +1,12 @@
 module Aws.S3.Commands.PutBucketVersioning where
 
+import Data.String (fromString)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Text.Show (Show)
+
 import           Aws.Core
 import           Aws.S3.Core
 import           Network.HTTP.Types (toQuery)

@@ -18,6 +18,8 @@ module Codec.Encryption.DES (
    -- * Function Types 
    encrypt, decrypt) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Codec.Encryption.DESAux
 import Data.Word
 

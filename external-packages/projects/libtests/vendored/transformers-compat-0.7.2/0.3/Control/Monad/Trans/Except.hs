@@ -12,8 +12,6 @@
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 # ifdef MTL
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE UndecidableInstances #-}
 #  if __GLASGOW_HASKELL__ >= 704
 {-# LANGUAGE Safe #-}
@@ -66,6 +64,8 @@ module Control.Monad.Trans.Except (
     liftListen,
     liftPass,
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Applicative
 import Control.Monad

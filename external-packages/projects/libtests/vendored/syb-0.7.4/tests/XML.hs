@@ -1,7 +1,7 @@
-{-# LANGUAGE DeriveDataTypeable  #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module XML (tests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 {-
 
@@ -74,6 +74,7 @@ content2data = result
  where
 
   -- Case-discriminating worker
+  result :: ReadX a
   result =         element
            `ext1R` list
            `extR`  string

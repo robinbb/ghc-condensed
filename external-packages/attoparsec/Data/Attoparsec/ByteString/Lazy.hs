@@ -40,6 +40,16 @@ module Data.Attoparsec.ByteString.Lazy
     , eitherResult
     ) where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, print)
+import Prelude (seq)
+
 import Control.DeepSeq (NFData(rnf))
 import Data.ByteString.Lazy.Internal (ByteString(..), chunk)
 import Data.List (intercalate)

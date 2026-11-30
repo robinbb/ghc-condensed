@@ -1,8 +1,22 @@
 {-# LANGUAGE OverloadedStrings     #-}
-{-# LANGUAGE FlexibleInstances     #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 
 module Text.XmlHtml.Common where
+
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (concatMap, filter, lookup, map, (++))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), (||))
+import Data.Char (Char)
+import Data.Function (flip, ($), (.))
+import Control.Monad (Monad(return), MonadFail(fail))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((>)))
+import Data.Enum (Enum(fromEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
 
 import           Data.ByteString (ByteString)
 import           Blaze.ByteString.Builder

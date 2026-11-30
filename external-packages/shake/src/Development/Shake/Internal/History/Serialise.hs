@@ -1,4 +1,4 @@
-{-# LANGUAGE FlexibleInstances, DeriveTraversable #-}
+{-# LANGUAGE DeriveTraversable #-}
 
 -- | The endpoints on the cloud server
 module Development.Shake.Internal.History.Serialise(

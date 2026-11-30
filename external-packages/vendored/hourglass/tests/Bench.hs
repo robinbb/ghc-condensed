@@ -2,6 +2,8 @@
 {-# LANGUAGE BangPatterns #-}
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Gauge.Main
 import Data.Hourglass
 import System.Hourglass

@@ -1,8 +1,6 @@
 {-# LANGUAGE CPP        #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE Safe       #-}
 #if __GLASGOW_HASKELL__ >= 706
-{-# LANGUAGE PolyKinds  #-}
 #endif
 
 {-| A monad morphism is a natural transformation:
@@ -76,6 +74,15 @@ module Control.Monad.Morph (
     -- ** Embedding transformers
     -- $embed
     ) where
+
+import Control.Monad ((>>=))
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Monoid (Monoid(mappend))
 
 import Control.Monad.Trans.Class (MonadTrans(lift))
 import qualified Control.Monad.Trans.Accum         as A

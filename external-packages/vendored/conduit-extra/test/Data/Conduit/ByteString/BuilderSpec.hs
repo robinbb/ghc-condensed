@@ -1,6 +1,20 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Data.Conduit.ByteString.BuilderSpec (spec) where
 
+import Control.Monad ((>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (concat, concatMap, filter, map, null, replicate)
+import Data.Bool (not)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Monoid (Monoid(mappend, mconcat))
+import Text.Show (Show(show))
+import Prelude (error)
+
 import Test.Hspec
 import Test.Hspec.QuickCheck (prop)
 

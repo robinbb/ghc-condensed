@@ -20,6 +20,13 @@
 -}
 module ShellCheck.Formatter.JSON (format) where
 
+import Control.Monad ((>>=))
+
+import Data.List ((++))
+import Data.Function (($))
+import Control.Monad (Monad(return), mapM_)
+import Data.String (String)
+
 import ShellCheck.Interface
 import ShellCheck.Formatter.Format
 

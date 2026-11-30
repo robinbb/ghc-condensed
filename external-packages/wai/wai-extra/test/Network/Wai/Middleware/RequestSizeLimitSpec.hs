@@ -2,6 +2,23 @@
 
 module Network.Wai.Middleware.RequestSizeLimitSpec (main, spec) where
 
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (map)
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False))
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>)))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (fromIntegral)
+
 import Control.Monad (replicateM)
 import Data.Aeson (encode, object, (.=))
 import Data.ByteString (ByteString)

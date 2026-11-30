@@ -9,6 +9,18 @@ module Commonmark.Tag
   , Enders
   , defaultEnders )
 where
+import Control.Monad ((>>=), (>>))
+import Data.String (fromString)
+import Data.List (concat, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(True), not, (&&))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return), sequence)
+import Control.Applicative (Applicative((<*), (<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Text.Show (Show)
 import           Commonmark.Tokens
 import           Commonmark.TokParsers
 import           Control.Monad     (liftM2, guard)

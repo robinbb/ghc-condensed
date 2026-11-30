@@ -1,8 +1,17 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveTraversable  #-}
 {-# LANGUAGE CPP      #-}
 {-# OPTIONS_HADDOCK not-home    #-}
 module Servant.API.Alternative ((:<|>)(..)) where
+
+import Data.Functor (Functor)
+import Control.Applicative (Applicative(liftA2))
+import Data.Foldable (Foldable)
+import Data.Traversable (Traversable)
+import Data.Eq (Eq)
+import Data.Bounded (Bounded)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Show (Show)
 
 #if !MIN_VERSION_base(4,18,0)
 import Control.Applicative (liftA2)

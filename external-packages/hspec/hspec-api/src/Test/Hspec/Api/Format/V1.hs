@@ -1,5 +1,4 @@
 {-# LANGUAGE ViewPatterns #-}
-{-# LANGUAGE LambdaCase #-}
 -- |
 -- Stability: stable
 module Test.Hspec.Api.Format.V1 (
@@ -25,6 +24,8 @@ module Test.Hspec.Api.Format.V1 (
 , Config
 , modifyConfig
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import qualified Test.Hspec.Core.Format as Latest
 import qualified Test.Hspec.Api.Format.V2 as V2

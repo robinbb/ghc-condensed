@@ -20,6 +20,14 @@ module Unicode.Char.General.Blocks
 
 where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Char (Char)
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+
 import GHC.Exts (Char (..), Int (..), dataToTag#, tagToEnum#)
 
 import Unicode.Internal.Bits (unpackCString#)

@@ -1,5 +1,7 @@
 module Data.Aeson.Decoding.Internal where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Aeson.Decoding.Tokens
 
 -- | Helper type-class for constructing errors.

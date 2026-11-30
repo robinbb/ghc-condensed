@@ -1,4 +1,5 @@
 -- Generates samples of value for display with visual.R
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Monad
 
 import System.Directory  (createDirectoryIfMissing,setCurrentDirectory)

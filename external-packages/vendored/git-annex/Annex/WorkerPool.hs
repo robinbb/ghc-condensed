@@ -7,6 +7,14 @@
 
 module Annex.WorkerPool where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (otherwise)
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+
 import Annex
 import Annex.Common
 import Types.WorkerPool

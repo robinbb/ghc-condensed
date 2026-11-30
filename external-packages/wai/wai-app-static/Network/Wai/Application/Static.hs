@@ -2,7 +2,6 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE PatternGuards #-}
 {-# LANGUAGE RecordWildCards #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TemplateHaskell #-}
 
 -- | Static file serving for WAI.
@@ -28,6 +27,8 @@ module Network.Wai.Application.Static (
     ssAddTrailingSlash,
     ss404Handler,
 ) where
+
+import Data.String (fromString)
 
 import Control.Monad.IO.Class (liftIO)
 import Data.ByteString (ByteString)

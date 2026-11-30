@@ -6,6 +6,20 @@
 
 module ParameterisedState (main) where
 
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO, putStrLn)
+
 import Control.Monad.State.Strict
 
 import Data.Acid

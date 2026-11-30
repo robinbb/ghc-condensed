@@ -9,6 +9,11 @@ module Yamlet.Test.Helpers
   , Thirds
   ) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Fixed
 import Data.List.NonEmpty qualified as NE
 import Test.Tasty

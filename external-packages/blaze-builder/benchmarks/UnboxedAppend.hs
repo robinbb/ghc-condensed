@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, BangPatterns, Rank2Types, MagicHash #-}
+{-# LANGUAGE CPP, BangPatterns, MagicHash #-}
 -- |
 -- Module      : UnboxedAppend
 -- Copyright   : (c) 2010 Simon Meier
@@ -12,6 +12,8 @@
 -- appends go faster.
 --
 module UnboxedAppend where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Foreign
 import Foreign.UPtr

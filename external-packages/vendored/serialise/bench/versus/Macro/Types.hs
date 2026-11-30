@@ -1,6 +1,8 @@
 {-# LANGUAGE DeriveGeneric #-}
 module Macro.Types (module Macro.Types, Version(..)) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Generics
 
 newtype InstalledPackageId = InstalledPackageId String

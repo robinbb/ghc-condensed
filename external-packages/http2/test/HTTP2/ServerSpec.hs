@@ -2,7 +2,6 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE NamedFieldPuns #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE RecordWildCards #-}
 -- GHC 9.12 and later (still on master), with -O, compile 'responseInfinite'
 -- to a response with no body: 'OutBodyNone' instead of 'OutBodyStreaming'.
@@ -15,6 +14,28 @@
 {-# OPTIONS_GHC -fno-full-laziness #-}
 
 module HTTP2.ServerSpec (spec) where
+
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (foldr, foldr1, lookup, map, replicate, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure, (*>), (<*)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(max, (<), (>), (>=)))
+import Data.Enum (Enum(pred, succ))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Text.Read (read)
+import Text.Show (Show(show))
+import Prelude (Integral(div), Num((*), (+), (-)), error, even, userError)
 
 import Control.Concurrent
 import Control.Concurrent.Async

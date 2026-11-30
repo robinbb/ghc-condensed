@@ -39,6 +39,9 @@ module Text.RSS.Import
   , readBool
   ) where
 
+
+import Data.String (fromString)
+
 import Prelude.Compat
 
 import Data.XML.Compat

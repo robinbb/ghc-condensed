@@ -43,6 +43,15 @@ module Hakyll.Web.Meta.OpenGraph
   ( openGraphField
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad((>>=)))
+import Data.String (String)
+
 import Hakyll.Core.Compiler
 import Hakyll.Core.Item
 import Hakyll.Web.Template

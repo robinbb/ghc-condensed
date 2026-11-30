@@ -4,6 +4,8 @@
 -- {-# OPTIONS_GHC -ddump-simpl -ddump-to-file #-}
 module Regression.Issue967 (issue967) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Tasty (TestTree)
 import Test.Tasty.HUnit (testCase, assertEqual)
 

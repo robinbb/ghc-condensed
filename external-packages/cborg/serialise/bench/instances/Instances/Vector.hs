@@ -4,6 +4,10 @@ module Instances.Vector
   ( benchmarks -- :: [Benchmark]
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import           Data.Proxy
 import           Criterion.Main
 import qualified Data.Vector.Generic as VG

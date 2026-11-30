@@ -7,6 +7,16 @@
 
 module Annex.Concurrent.Utility where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Data.Ord (Ord(min))
+import Data.Int (Int)
+import System.IO (IO)
+
 import Annex
 import Types.Concurrency
 

@@ -4,6 +4,8 @@ module Unicode.Char.General.BlocksBench
     ( benchmarks
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.DeepSeq (NFData (..))
 import Test.Tasty.Bench (Benchmark, bgroup)
 

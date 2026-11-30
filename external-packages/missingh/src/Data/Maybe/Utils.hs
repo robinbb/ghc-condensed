@@ -23,6 +23,11 @@ module Data.Maybe.Utils
      forceMaybe, forceMaybeMsg
 ) where
 
+import Data.Maybe (Maybe, maybe)
+import Data.Function (id)
+import Data.String (String)
+import Prelude (error)
+
 import Data.Maybe (fromJust)
 
 {- | Pulls a 'Just' value out of a 'Maybe' value.  If the 'Maybe' value is

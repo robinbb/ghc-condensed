@@ -1,6 +1,13 @@
 {-# LANGUAGE CPP #-}
 module Test.CloseFileHandles(main) where
 
+import Data.List (unlines)
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Text.Show (Show(show))
+
 import Test.Type
 
 #ifdef mingw32_HOST_OS

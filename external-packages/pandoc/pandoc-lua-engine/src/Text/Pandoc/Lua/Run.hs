@@ -1,6 +1,4 @@
-{-# LANGUAGE LambdaCase        #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RankNTypes        #-}
 {- |
    Module      : Text.Pandoc.Lua.Run
    Copyright   : Copyright © 2017-2024 Albert Krewinkel
@@ -14,6 +12,17 @@ module Text.Pandoc.Lua.Run
   , runLuaNoEnv
   , runLuaWith
   ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either)
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import System.IO (IO)
 
 import Control.Monad.Catch (try)
 import Control.Monad.Trans (MonadIO (..))

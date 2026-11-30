@@ -1,6 +1,8 @@
 -- Do not edit! Automatically created with doctest-extract from src/Data/Bool/HT/Private.hs
 module DocTest.Data.Bool.HT.Private where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Bool.HT.Private
 import Test.DocTest.Base
 import qualified Test.DocTest.Driver as DocTest

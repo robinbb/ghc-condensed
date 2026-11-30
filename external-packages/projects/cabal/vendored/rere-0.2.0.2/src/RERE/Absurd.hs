@@ -7,6 +7,8 @@
 -- | Absurd i.e. not inhabited types.
 module RERE.Absurd (Absurd (..), vacuous) where
 
+import Data.Functor (Functor(fmap))
+
 import qualified Data.Void as Void
 
 -- | A vendored 'Absurd' from https://hackage.haskell.org/package/boring

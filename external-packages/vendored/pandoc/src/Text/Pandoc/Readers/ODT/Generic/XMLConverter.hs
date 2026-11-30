@@ -49,6 +49,21 @@ module Text.Pandoc.Readers.ODT.Generic.XMLConverter
 , matchContent
 ) where
 
+import Control.Monad (fail)
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (elem, lookup)
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), mapM)
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq((==)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Read (Read)
+
 import Control.Applicative ( Alternative(..), optional )
 import Control.Monad ( filterM, foldM )
 import Control.Monad.Except ( ExceptT, runExceptT, throwError, catchError )

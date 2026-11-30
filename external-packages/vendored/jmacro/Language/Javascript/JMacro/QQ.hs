@@ -1,4 +1,4 @@
-{-# LANGUAGE FlexibleInstances, UndecidableInstances, OverlappingInstances, TypeFamilies, TemplateHaskell, QuasiQuotes, RankNTypes, GADTs #-}
+{-# LANGUAGE UndecidableInstances, TypeFamilies, TemplateHaskell, QuasiQuotes, GADTs #-}
 
 -----------------------------------------------------------------------------
 {- |

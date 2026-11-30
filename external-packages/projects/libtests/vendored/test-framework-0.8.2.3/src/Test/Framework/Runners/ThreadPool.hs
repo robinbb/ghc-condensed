@@ -2,6 +2,21 @@ module Test.Framework.Runners.ThreadPool (
         executeOnPool
     ) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List (replicate, zipWith, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad((>>=)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num((+), (-)))
+
 import Control.Concurrent
     ( getChanContents,
       newChan,

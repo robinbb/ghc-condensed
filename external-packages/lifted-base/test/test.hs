@@ -1,8 +1,13 @@
-{-# LANGUAGE CPP, DeriveDataTypeable, FlexibleContexts #-}
+{-# LANGUAGE CPP #-}
 
 -- from base:
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 #if !MIN_VERSION_base(4,6,0)
 import Prelude hiding (catch)
+#else
+import Prelude  -- prelude-imports: no dump; list the names by hand
 #endif
 import Data.IORef
 import Data.Maybe

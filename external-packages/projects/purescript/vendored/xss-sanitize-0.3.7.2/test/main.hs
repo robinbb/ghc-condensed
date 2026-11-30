@@ -1,4 +1,6 @@
 {-# LANGUAGE OverloadedStrings #-}
+import Data.String (fromString)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Text.HTML.SanitizeXSS
 import Text.HTML.SanitizeXSS.Css
 import Data.Text (Text)

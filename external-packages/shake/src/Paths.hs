@@ -2,6 +2,8 @@
 
 module Paths_shake(getDataDir, version) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Version.Extra
 
 -- If Shake can't find files in the data directory it tries relative to the executable

@@ -27,6 +27,17 @@ module Network.TLS.Crypto.IES (
     dhGroupGetPubShared,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.Either (Either(Left, Right))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False), not, otherwise, (&&))
+import Data.Function (id, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Integral(div), Num((+), (-)), error)
+
 import Control.Arrow
 import Crypto.ECC as ECC
 import Crypto.Error

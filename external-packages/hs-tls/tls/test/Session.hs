@@ -10,6 +10,15 @@ module Session (
     oneSessionTicket,
 ) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq((==)))
+import System.IO (IO)
+
 import Codec.Serialise
 import Control.Monad
 import qualified Data.ByteString.Lazy as L

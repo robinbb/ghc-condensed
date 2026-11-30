@@ -1,5 +1,7 @@
-{-# LANGUAGE CPP, Rank2Types, FlexibleContexts, UndecidableInstances #-}
+{-# LANGUAGE CPP, UndecidableInstances #-}
 module Monoid where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Proxy      -- from tagged
 import Data.Reflection -- from reflection

@@ -22,6 +22,16 @@ module Data.X509.Validation.Cache (
     tofuValidationCache,
 ) where
 
+import Data.List (lookup, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+
 import Control.Concurrent
 import Data.Default
 import Data.X509

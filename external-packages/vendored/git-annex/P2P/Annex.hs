@@ -5,7 +5,6 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE RankNTypes, FlexibleContexts #-}
 
 module P2P.Annex
 	( RunState(..)
@@ -13,6 +12,16 @@ module P2P.Annex
 	, P2PConnection(..)
 	, runFullProto
 	) where
+
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<)))
+import Prelude (Integral(toInteger), Num((+)))
 
 import Annex.Common
 import Annex.Content

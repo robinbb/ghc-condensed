@@ -12,11 +12,24 @@
 -- the recovery of the key (merge), and allow greater way to permanently
 -- destroy a key stored on disk.
 --
-{-# LANGUAGE ScopedTypeVariables #-}
 module Crypto.Data.AFIS
     ( split
     , merge
     ) where
+
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
+import Data.List (map)
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return), mapM_)
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Integral(mod, quotRem), Num((*), (+), (-)), error,
+                fromIntegral, ($!))
 
 import           Crypto.Hash
 import           Crypto.Random.Types

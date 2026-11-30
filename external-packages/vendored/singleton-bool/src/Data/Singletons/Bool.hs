@@ -1,10 +1,5 @@
-{-# LANGUAGE DataKinds           #-}
 {-# LANGUAGE EmptyCase           #-}
-{-# LANGUAGE FlexibleContexts    #-}
 {-# LANGUAGE GADTs               #-}
-{-# LANGUAGE PolyKinds           #-}
-{-# LANGUAGE RankNTypes          #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeOperators       #-}
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
 -- | Additions to "Data.Type.Bool".
@@ -24,6 +19,15 @@ module Data.Singletons.Bool (
     eqToRefl, eqCast, sboolEqRefl,
     trivialRefl,
     ) where
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))
+import Text.Read (lex)
+import Text.Show (Show(showsPrec), showString)
 
 import Control.DeepSeq    (NFData (..))
 import Data.Boring        (Boring (..))

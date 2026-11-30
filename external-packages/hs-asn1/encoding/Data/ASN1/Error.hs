@@ -5,13 +5,16 @@
 -- Stability   : experimental
 -- Portability : unknown
 --
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE BangPatterns #-}
 module Data.ASN1.Error
     (
     -- * Errors types
       ASN1Error(..)
     ) where
+
+import Data.Eq (Eq)
+import Data.String (String)
+import Text.Show (Show)
 
 import Control.Exception (Exception)
 import Data.Typeable

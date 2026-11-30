@@ -26,6 +26,19 @@ module Codec.Binary.UTF8.String (
     , utf8Encode
   ) where
 
+import Prelude (fromInteger)
+
+import Data.List (concatMap, map)
+import Data.Bool (Bool(False, True), otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=), (>), (>=)))
+import Data.Enum (Enum(fromEnum, toEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Num((+), (-)), fromIntegral)
+
 import Data.Word        (Word8,Word32)
 import Data.Bits        ((.|.),(.&.),shiftL,shiftR)
 import Data.Char        (chr,ord)

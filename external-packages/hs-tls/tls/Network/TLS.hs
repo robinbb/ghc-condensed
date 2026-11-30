@@ -329,6 +329,8 @@ module Network.TLS (
     clientUseMaxFragmentLength,
 ) where
 
+import System.IO (IO)
+
 import Data.X509 (ExtKeyUsagePurpose (..), PrivKey (..), PubKey (..))
 import Data.X509.Validation hiding (HostName, defaultHooks)
 

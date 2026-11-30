@@ -11,6 +11,9 @@ module Network.Wai.Handler.Warp.ReadInt (
   , readInt64
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 -- This function lives in its own file because the MagicHash pragma interacts
 -- poorly with the CPP pragma.
 

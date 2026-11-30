@@ -1,11 +1,8 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE FunctionalDependencies #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE Trustworthy #-}
 
 #if !MIN_VERSION_transformers(0,6,0)
@@ -30,8 +27,6 @@ module Control.Lens.Zoom
   , Zoom(..)
   , Zoomed
   ) where
-
-import Prelude ()
 
 import Control.Lens.Getter
 import Control.Lens.Internal.Prelude

@@ -4,11 +4,9 @@
 {-# LANGUAGE EmptyCase #-}
 {-# LANGUAGE EmptyDataDecls #-}
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE RoleAnnotations #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TemplateHaskell #-}
@@ -32,6 +30,26 @@ Portability: Template Haskell
 -}
 module BifunctorSpec where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List (length, map, replicate, reverse, (++))
+import Data.Maybe (Maybe)
+import Data.Either (Either)
+import Data.Bool (Bool(True))
+import Data.Char (Char)
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Foldable (Foldable(foldMap))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Num(abs, (*), (+)), type (~))
+
 import Data.Bifunctor
 import Data.Bifunctor.TH
 import Data.Bifoldable
@@ -41,6 +59,7 @@ import Data.Char (chr)
 import Data.Functor.Classes (Eq1, Show1)
 import Data.Functor.Compose (Compose(..))
 import Data.Functor.Identity (Identity(..))
+import Data.Kind (Type)
 import Data.Monoid
 
 import GHC.Exts (Int#)
@@ -93,7 +112,8 @@ data NotPrimitivelyRecursive a b
     | S3 b
   deriving (Functor, Foldable, Traversable)
 
-newtype OneTwoCompose f g a b = OneTwoCompose (f (g a b))
+newtype OneTwoCompose (f :: Type -> Type) (g :: Type -> Type -> Type) a b
+  = OneTwoCompose (f (g a b))
   deriving (Arbitrary, Eq, Foldable, Functor, Show, Traversable)
 
 newtype ComplexConstraint f g a b = ComplexConstraint (f Int Int (g a,a,b))
@@ -168,7 +188,7 @@ instance Functor (TyCon81 a) where
   fmap f (TyCon81a g) = TyCon81a g
   fmap f (TyCon81b g) = TyCon81b (\x y -> f (g x y))
 
-type family F :: * -> * -> *
+type family F :: Type -> Type -> Type
 type instance F = Either
 
 data TyCon82 a b = TyCon82 (F a b)
@@ -216,13 +236,13 @@ data instance NotPrimitivelyRecursiveFam a b
     | S3Fam b
   deriving (Functor, Foldable, Traversable)
 
-data family      OneTwoComposeFam (j :: * -> *) (k :: * -> * -> *) x y
+data family      OneTwoComposeFam (j :: Type -> Type) (k :: Type -> Type -> Type) x y
 newtype instance OneTwoComposeFam f g a b = OneTwoComposeFam (f (g a b))
   deriving ( Arbitrary, Eq, Show
            , Functor, Foldable, Traversable
            )
 
-data family      ComplexConstraintFam (j :: * -> * -> * -> *) (k :: * -> *) x y
+data family      ComplexConstraintFam (j :: Type -> Type -> Type -> Type) (k :: Type -> Type) x y
 newtype instance ComplexConstraintFam f g a b = ComplexConstraintFam (f Int Int (g a,a,b))
 instance (Bifunctor (f Int), Functor g) =>
     Functor (ComplexConstraintFam f g a) where

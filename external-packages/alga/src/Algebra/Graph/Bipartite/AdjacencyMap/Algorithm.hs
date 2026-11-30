@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase #-}
 ----------------------------------------------------------------------------
 -- |
 -- Module     : Algebra.Graph.Bipartite.AdjacencyMap.Algorithm
@@ -31,6 +30,22 @@ module Algebra.Graph.Bipartite.AdjacencyMap.Algorithm (
     -- * Miscellaneous
     augmentingPath, consistentMatching
     ) where
+
+import Data.Eq ((==))
+
+import Data.List (and, dropWhile, foldl', init, last, or)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (uncurry)
+import Data.Bool (Bool(False, True), not, (&&), (||))
+import Data.Function (flip, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), mapM, mapM_)
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord(compare))
+import Data.Int (Int)
+import Text.Show (Show(showList, showsPrec), showString)
+import Prelude (Num(fromInteger, (+)), error)
 
 import Algebra.Graph.Bipartite.AdjacencyMap
 

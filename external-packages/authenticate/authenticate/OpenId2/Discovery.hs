@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE CPP #-}
 
@@ -18,6 +17,9 @@ module OpenId2.Discovery (
     discover
   , Discovery (..)
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 
 -- Friends
 import OpenId2.Types

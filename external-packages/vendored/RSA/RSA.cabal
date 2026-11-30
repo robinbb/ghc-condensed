@@ -32,7 +32,7 @@ Library
                    Codec.Crypto.RSA.Exceptions,
                    Codec.Crypto.RSA.Pure
   GHC-Options:     -Wall -fno-warn-orphans
-  extensions:      DeriveDataTypeable, MultiWayIf
+  extensions:      MultiWayIf
 
 test-suite test-rsa
   type:           exitcode-stdio-1.0
@@ -50,7 +50,7 @@ test-suite test-rsa
                   test-framework-quickcheck2 >= 0.3.0.2 && < 0.5,
                   SHA                        >= 1.6.4.1 && < 2.0
   GHC-Options:    -Wall -fno-warn-orphans
-  extensions:     DeriveDataTypeable, MultiWayIf, ScopedTypeVariables
+  extensions:     MultiWayIf
 
 source-repository head
   type: git

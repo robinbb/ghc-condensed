@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE OverloadedStrings   #-}
 {- |
    Module      : Text.Pandoc.Writers.RTF
@@ -13,6 +12,22 @@ Conversion of 'Pandoc' documents to RTF (rich text format).
 -}
 module Text.Pandoc.Writers.RTF ( writeRTF
                                ) where
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational)
+import Data.List (all, concat, drop, elem, length, lookup, map, null,
+                  replicate, reverse, scanl)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (flip, id, ($), (.))
+import Data.Functor ((<$>))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<=), (>)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import Prelude (Double, Fractional((/)), Integer, Integral(divMod, mod),
+                Num(negate, (*), (+), (-)), RealFrac(floor), fromIntegral)
 import Control.Monad.Except (catchError, throwError)
 import Control.Monad
 import Control.Monad.Reader (ReaderT, runReaderT, asks)

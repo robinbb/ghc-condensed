@@ -19,6 +19,19 @@
 -}
 module ShellCheck.Formatter.TTY (format) where
 
+import Prelude (fromInteger)
+
+import Data.Either (either)
+import Data.Bool (Bool(True), (&&), (||))
+import Data.Char (Char)
+import Data.Function (const, id, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integer, Num((+), (-)), fromIntegral, ($!))
+
 import ShellCheck.Fixer
 import ShellCheck.Interface
 import ShellCheck.Formatter.Format
@@ -146,6 +159,7 @@ sliceFile :: Fix -> Array Int String -> (Fix, Array Int String)
 sliceFile fix lines =
     (mapPositions adjust fix, sliceLines lines)
   where
+    minLine, maxLine :: Int
     (minLine, maxLine) =
         foldl (\(mm, mx) pos -> ((min mm $ fromIntegral $ posLine pos), (max mx $ fromIntegral $ posLine pos)))
                 (maxBound, minBound) $

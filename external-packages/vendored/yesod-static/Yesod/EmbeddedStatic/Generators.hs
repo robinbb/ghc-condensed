@@ -1,5 +1,4 @@
 {-# LANGUAGE QuasiQuotes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TemplateHaskell #-}
 
 -- | A generator is executed at compile time to load a list of entries
@@ -32,6 +31,24 @@ module Yesod.EmbeddedStatic.Generators (
 
   -- $example
 ) where
+
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (concat, filter, map, notElem, null, (++))
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (uncurry)
+import Data.Bool (otherwise, (&&))
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail), mapM)
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO, putStrLn)
+import Prelude (error)
 
 import Control.Exception (try, SomeException)
 import Control.Monad (forM, when)

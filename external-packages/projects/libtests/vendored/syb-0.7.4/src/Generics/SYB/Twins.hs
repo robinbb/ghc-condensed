@@ -14,4 +14,6 @@
 
 module Generics.SYB.Twins (module Data.Generics.Twins) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Generics.Twins

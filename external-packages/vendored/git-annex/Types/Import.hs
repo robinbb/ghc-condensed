@@ -10,6 +10,18 @@
 
 module Types.Import where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (all)
+import Data.Maybe (Maybe)
+import Data.Function (($), (.))
+import Data.Functor (Functor, (<$>))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Text.Show (Show)
+
 import qualified Data.ByteString as S
 import Data.Char
 import Control.DeepSeq

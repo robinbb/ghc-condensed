@@ -10,6 +10,14 @@ module Citeproc.Unicode
     comp
   )
 where
+import Data.Eq ((==))
+import Data.String (fromString)
+import Data.List (lookup)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad((>>=)))
+import Data.Ord (Ordering)
 import Text.Collate.Lang (Lang(..), parseLang, renderLang, lookupLang)
 #ifdef MIN_VERSION_text_icu
 import qualified Data.Text.ICU as ICU

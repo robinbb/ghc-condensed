@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 
 -- |
 -- Module      :  Test.ChasingBottoms.Nat
@@ -14,6 +13,21 @@
 -- number; in other words, 'succ' is strict.
 
 module Test.ChasingBottoms.Nat(Nat, isSucc, fromSucc, natrec, foldN) where
+
+import Control.Monad ((>>=))
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (curry, snd)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Data.Enum (Enum(fromEnum, pred, succ, toEnum))
+import Text.Show (Show(show, showsPrec), showString)
+import Prelude (Integer, Integral(divMod, quotRem, toInteger),
+                Num(abs, fromInteger, negate, signum, (*), (+), (-)),
+                Real(toRational), error, subtract)
 
 import Test.QuickCheck
 import Test.QuickCheck.Arbitrary (CoArbitrary(..))

@@ -3,6 +3,8 @@
 
 module DocTest.Data.List.Match.Private where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.List.Match.Private
 import Test.DocTest.Base
 import qualified Test.DocTest.Driver as DocTest

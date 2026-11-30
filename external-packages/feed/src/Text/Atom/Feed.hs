@@ -37,6 +37,9 @@ module Text.Atom.Feed
   , nullPerson
   ) where
 
+
+import Data.String (fromString)
+
 import Prelude.Compat
 
 import Data.Text (Text, unpack)

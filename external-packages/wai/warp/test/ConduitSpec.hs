@@ -2,6 +2,9 @@
 
 module ConduitSpec (main, spec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Control.Monad (replicateM)
 import qualified Data.ByteString as S
 import Data.IORef as I

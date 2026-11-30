@@ -5,6 +5,12 @@ module Network.Socks5.Lowlevel
     , module Network.Socks5.Command
     ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import System.IO (IO)
+
 import Network.Socket
 import Network.Socks5.Command
 import Network.Socks5.Wire

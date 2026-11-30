@@ -10,6 +10,8 @@ module Data.Memory.Internal.Imports
     ( module X
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Word                    as X
 import Control.Applicative          as X
 import Control.Monad                as X (forM, forM_, void, when)

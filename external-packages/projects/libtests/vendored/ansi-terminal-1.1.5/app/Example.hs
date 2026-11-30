@@ -3,6 +3,8 @@ module Main
     main
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Concurrent (threadDelay)
 import Control.Monad (forM_, replicateM_)
 import System.IO (hFlush, stdout)

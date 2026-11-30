@@ -30,8 +30,12 @@ module Utility.RawFilePath (
 	createNamedPipe,
 	fileAccess,
 ) where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 
 #ifndef mingw32_HOST_OS
+
 import Utility.FileSystemEncoding (RawFilePath)
 import System.Posix.Files.ByteString
 

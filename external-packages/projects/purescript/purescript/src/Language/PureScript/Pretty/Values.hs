@@ -7,6 +7,8 @@ module Language.PureScript.Pretty.Values
   , prettyPrintBinderAtom
   ) where
 
+import Data.String (fromString)
+
 import Prelude hiding ((<>))
 
 import Control.Arrow (second)

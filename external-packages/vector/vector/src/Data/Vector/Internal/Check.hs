@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE MagicHash #-}
 {-# OPTIONS_HADDOCK hide #-}
 
@@ -25,6 +24,8 @@ module Data.Vector.Internal.Check (
   check, checkIndex, checkLength, checkSlice,
   inRange
 ) where
+
+import Prelude (fromInteger)
 
 import GHC.Exts (Int(..), Int#)
 import Prelude

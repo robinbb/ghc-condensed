@@ -1,5 +1,7 @@
 {-# LANGUAGE OverloadedStrings #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 import Control.Concurrent (forkIO)
 import Control.Exception (bracket)
 import Control.Monad (forever)

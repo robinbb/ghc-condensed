@@ -10,6 +10,8 @@ module Data.ByteArray.MemView
     , memViewPlus
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Foreign.Ptr
 import           Data.ByteArray.Types
 import           Data.Memory.Internal.Imports

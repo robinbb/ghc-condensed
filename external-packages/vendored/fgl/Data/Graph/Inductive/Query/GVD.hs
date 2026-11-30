@@ -11,6 +11,16 @@ module Data.Graph.Inductive.Query.GVD (
 --    vdO,nnO,nsO
 ) where
 
+import Prelude (fromInteger)
+
+import Data.List (concat, filter, head, last, map, repeat, zip)
+import Data.Maybe (Maybe)
+import Data.Tuple (fst, snd)
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((==)))
+import Prelude (Real)
+
 import Data.List  (nub)
 import Data.Maybe (listToMaybe)
 

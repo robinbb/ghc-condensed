@@ -2,6 +2,8 @@
 --   (see http:\/\/irssi.org\/documentation\/formats)
 module Language.Haskell.HsColour.MIRC (hscolour) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Language.Haskell.HsColour.Classify as Classify
 import Language.Haskell.HsColour.Colourise
 

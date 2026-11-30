@@ -2,6 +2,7 @@
 
 -- NB: This code deliberately avoids relying on non-standard packages
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Monad
 import Data.List
 import Data.Version

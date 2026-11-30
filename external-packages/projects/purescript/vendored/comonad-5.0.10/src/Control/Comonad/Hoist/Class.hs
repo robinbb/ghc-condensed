@@ -1,4 +1,3 @@
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE Safe #-}
 -----------------------------------------------------------------------------
 -- |
@@ -13,6 +12,8 @@
 module Control.Comonad.Hoist.Class
   ( ComonadHoist(cohoist)
   ) where
+
+import Data.Function ((.))
 
 import Control.Comonad
 import Control.Monad.Trans.Identity

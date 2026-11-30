@@ -13,6 +13,12 @@ module Data.ASN1.Stream
   , getConstructedEndRepr
   ) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
+import Data.Int (Int)
+import Prelude (Num((+), (-)))
+
 import           Data.ASN1.Types ( ASN1 (..) )
 import           Data.ASN1.Types.Lowlevel ( ASN1Event )
 

@@ -1,8 +1,6 @@
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE PatternGuards #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE UnicodeSyntax #-}
 
 -- |
@@ -78,6 +76,26 @@ module Network.Wai.Middleware.Cors
 , simpleContentTypes
 , simpleMethods
 ) where
+
+import Prelude (fromInteger)
+
+import Data.List (concat, elem, lookup, map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Char (Char)
+import Data.Function (const, ($))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>=)), sequence)
+import Control.Applicative (Applicative(pure, (*>), (<*)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Data.Enum (Enum(toEnum))
+import Data.Int (Int)
+import Data.Monoid (Monoid(mempty))
+import Text.Read (Read)
+import Text.Show (Show(show))
 
 import Control.Monad.Error.Class
 import Control.Monad.Trans.Except

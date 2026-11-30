@@ -1,4 +1,3 @@
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE QuasiQuotes #-}
 {-# LANGUAGE TemplateHaskell #-}
@@ -11,6 +10,10 @@
 -- main @App@ module reaches these only by delegation. Exercises a dynamic
 -- parent piece (@\/parent\/#Int@) feeding its captured arg to the children.
 module YesodCoreTest.NestedDispatch.ParentR where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Text (Text)
 import qualified Data.Text as Text

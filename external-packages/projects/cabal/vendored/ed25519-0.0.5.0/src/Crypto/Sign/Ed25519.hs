@@ -92,6 +92,19 @@ module Crypto.Sign.Ed25519
          -- ** Prehashing and large input messages
          -- $prehashing
        ) where
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool, otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Num((+), (-)), error, fromIntegral, ($!))
 import           Foreign.C.Types
 import           Foreign.ForeignPtr       (withForeignPtr)
 import           Foreign.Marshal.Alloc    (alloca)

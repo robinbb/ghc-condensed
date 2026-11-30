@@ -5,6 +5,8 @@ module Unicode.CharSpec
   ( spec
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Bits (Bits(..))
 import qualified Data.Char as Char
 import Data.Foldable (traverse_)

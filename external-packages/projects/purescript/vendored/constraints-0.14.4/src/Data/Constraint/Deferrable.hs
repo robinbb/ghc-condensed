@@ -1,9 +1,6 @@
 {-# LANGUAGE AllowAmbiguousTypes #-}
 {-# LANGUAGE ConstraintKinds #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE PolyKinds #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE TypeOperators #-}
 
@@ -24,6 +21,14 @@ module Data.Constraint.Deferrable
   , (:~~:)(HRefl)
   , (:~:)(Refl)
   ) where
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Function (id, ($), (.))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (type (~))
 
 import Control.Exception
 import Control.Monad

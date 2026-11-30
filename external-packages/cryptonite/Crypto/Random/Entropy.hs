@@ -9,6 +9,13 @@ module Crypto.Random.Entropy
     ( getEntropy
     ) where
 
+import Control.Monad ((>>=))
+
+import Data.Functor (Functor(fmap))
+import Control.Monad (sequence)
+import Data.Int (Int)
+import System.IO (IO)
+
 import           Data.Maybe (catMaybes)
 import           Crypto.Internal.ByteArray (ByteArray)
 import qualified Crypto.Internal.ByteArray as B

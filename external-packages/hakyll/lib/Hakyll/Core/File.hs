@@ -1,7 +1,6 @@
 --------------------------------------------------------------------------------
 -- | Exports simple compilers to just copy files
 {-# LANGUAGE CPP                        #-}
-{-# LANGUAGE DeriveDataTypeable         #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 module Hakyll.Core.File
     ( CopyFile (..)
@@ -10,6 +9,22 @@ module Hakyll.Core.File
     , newTmpFile
     ) where
 
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List ((++))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (error)
 
 --------------------------------------------------------------------------------
 import           Data.Binary                   (Binary (..))

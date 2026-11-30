@@ -32,31 +32,17 @@ common extensions
   default-extensions:
     AllowAmbiguousTypes
     ConstraintKinds
-    DataKinds
     DeriveAnyClass
-    DeriveDataTypeable
     DeriveFunctor
     DeriveGeneric
     DerivingStrategies
     DerivingVia
-    DuplicateRecordFields
-    ExplicitNamespaces
-    FlexibleContexts
-    FlexibleInstances
     FunctionalDependencies
     GADTs
-    InstanceSigs
-    KindSignatures
-    LambdaCase
-    MultiParamTypeClasses
-    NoStarIsType
     OverloadedLabels
     OverloadedStrings
     PackageImports
-    PolyKinds
-    RankNTypes
     RecordWildCards
-    ScopedTypeVariables
     TupleSections
     TypeApplications
     TypeFamilies

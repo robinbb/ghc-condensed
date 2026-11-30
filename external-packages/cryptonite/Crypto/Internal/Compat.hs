@@ -15,6 +15,8 @@ module Crypto.Internal.Compat
     , byteSwap64
     ) where
 
+import System.IO (IO)
+
 import System.IO.Unsafe
 import Data.Word
 import Data.Bits

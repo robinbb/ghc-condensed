@@ -1,10 +1,7 @@
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 module Spec.Stateful where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Concurrent.STM
 import Control.Monad

@@ -18,6 +18,7 @@ a literate Haskell file, feel free to skip the imports.
 > {-# LANGUAGE OverloadedStrings #-}
 > module BenchmarkServer where
 
+> import Data.String (fromString)
 > import Prelude hiding (putStrLn)
 
 > import Control.Concurrent (forkIO)

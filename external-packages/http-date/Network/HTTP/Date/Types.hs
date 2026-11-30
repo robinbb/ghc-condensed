@@ -10,6 +10,13 @@ module Network.HTTP.Date.Types (
     defaultHTTPDate,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Text.Show (Show)
+
 -- |
 --   Data structure for HTTP Date. This value should be specified
 --   with 'defaultHTTPDate' and its field labels.

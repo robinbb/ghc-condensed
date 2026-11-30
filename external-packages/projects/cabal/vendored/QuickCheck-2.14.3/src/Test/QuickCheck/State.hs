@@ -6,6 +6,13 @@
 -- | QuickCheck's internal state. Internal QuickCheck module.
 module Test.QuickCheck.State where
 
+import Data.Maybe (Maybe)
+import Data.Bool (Bool)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (Double, Integer)
+
 import Test.QuickCheck.Text
 import Test.QuickCheck.Random
 import Data.Map(Map)

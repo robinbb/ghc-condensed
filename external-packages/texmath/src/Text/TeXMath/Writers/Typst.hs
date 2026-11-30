@@ -20,6 +20,23 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
 module Text.TeXMath.Writers.Typst (writeTypst) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (all, any, break, elem, length, map, null)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (id, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show(show))
+import Prelude (Double, Fractional(fromRational), Num((*)), RealFrac(floor))
+
 import Data.List (transpose)
 import qualified Data.Map as M
 import qualified Data.Text as T

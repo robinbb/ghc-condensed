@@ -67,6 +67,8 @@ module Tests.Reference.Implementation (
     ) where
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Control.Monad.Fail as Fail
 import           Data.Bits
 import           Data.Word

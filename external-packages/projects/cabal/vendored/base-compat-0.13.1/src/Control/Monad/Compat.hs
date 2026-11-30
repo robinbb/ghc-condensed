@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 module Control.Monad.Compat (
   module Base
 , Monad
@@ -35,6 +35,7 @@ module Control.Monad.Compat (
 ) where
 
 #if MIN_VERSION_base(4,9,0)
+
 import Control.Monad as Base hiding (fail)
 import Control.Monad.Fail as Base
 #else

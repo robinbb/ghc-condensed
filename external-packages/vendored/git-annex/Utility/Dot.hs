@@ -19,6 +19,16 @@ module Utility.Dot (
 	quote,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (filter, map, unlines, (++))
+import Data.Maybe (Maybe, maybe)
+import Data.Function (($))
+import Data.Eq (Eq((/=)))
+import Data.String (String)
+
 {- generates a graph description from a list of lines -}
 graph :: [String] -> String
 graph s = unlines $ [header] ++ map indent s ++ [footer]

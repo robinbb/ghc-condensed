@@ -1,5 +1,7 @@
 module UnitTests ( unitTests ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Network.HTTP.Base
 import Network.HTTP.Headers
 import Network.URI

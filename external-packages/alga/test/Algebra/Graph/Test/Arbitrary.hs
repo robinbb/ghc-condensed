@@ -14,6 +14,10 @@ module Algebra.Graph.Test.Arbitrary (
     arbitraryGraph, arbitraryRelation, arbitraryAdjacencyMap,
     ) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.List.NonEmpty (NonEmpty (..), toList)
 import Data.Maybe (catMaybes)
 import Test.QuickCheck

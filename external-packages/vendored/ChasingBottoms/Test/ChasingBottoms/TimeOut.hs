@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables, DeriveDataTypeable #-}
 
 -- |
 -- Module      :  Test.ChasingBottoms.TimeOut
@@ -24,6 +23,18 @@ module Test.ChasingBottoms.TimeOut
   , timeOutMicro
   , timeOutMicro'
   ) where
+
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List (reverse)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (IO, print)
+import Prelude (Num((*)), (^))
 
 import Control.Concurrent
 import Data.Dynamic

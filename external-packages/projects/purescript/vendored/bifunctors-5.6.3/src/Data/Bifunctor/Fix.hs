@@ -1,6 +1,4 @@
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE Safe #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE UndecidableInstances #-}
@@ -19,6 +17,20 @@
 module Data.Bifunctor.Fix
   ( Fix(..)
   ) where
+
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
+
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Foldable (Foldable(foldMap))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq)
+import Data.Ord (Ord((>)))
+import Text.Read (Read, lex, readParen)
+import Text.Show (Show, showChar, showParen, showString)
 
 import Data.Biapplicative
 import Data.Bifoldable

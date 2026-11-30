@@ -1,6 +1,7 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE CPP #-}
 module UnliftIO.AsyncSpec (spec) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Test.Hspec
 import Test.Hspec.QuickCheck

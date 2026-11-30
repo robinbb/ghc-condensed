@@ -1,8 +1,6 @@
 {-# LANGUAGE CPP                    #-}
 {-# LANGUAGE DefaultSignatures      #-}
-{-# LANGUAGE FlexibleInstances      #-}
 {-# LANGUAGE FunctionalDependencies #-}
-{-# LANGUAGE MultiParamTypeClasses  #-}
 {-# LANGUAGE TypeFamilies           #-}
 
 {-# OPTIONS_GHC -Wno-unused-imports #-}
@@ -37,6 +35,12 @@ module Control.Newtype
     , underF
     , overF
     ) where
+
+import Data.Maybe (Maybe)
+import Data.Bool (Bool)
+import Data.Function (id, (.))
+import Data.Functor (Functor(fmap))
+import Prelude (Integer)
 
 import           Control.Applicative
 import           Control.Arrow

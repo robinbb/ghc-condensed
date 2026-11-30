@@ -2,6 +2,18 @@
 
 module System.EasyFile.Missing where
 
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import System.IO (FilePath, IO)
+import Prelude (fromIntegral, realToFrac)
+
 ----------------------------------------------------------------
 
 import Data.Time

@@ -1,6 +1,8 @@
 -- | Password tests.
 module Password (pwdTests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.ByteString as B
 import           Data.String (fromString)
 

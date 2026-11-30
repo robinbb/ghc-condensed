@@ -93,6 +93,7 @@ module Data.Optional (
     , pure
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Applicative (Applicative(..), Alternative(..), liftA2)
 import Control.Monad (MonadPlus(..))
 import Data.Foldable (Foldable)

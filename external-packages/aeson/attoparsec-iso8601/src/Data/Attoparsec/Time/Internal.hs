@@ -16,6 +16,8 @@ module Data.Attoparsec.Time.Internal
     ) where
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Fixed (Fixed(MkFixed), Pico)
 import Data.Int (Int64)
 import Data.Time (TimeOfDay(..))

@@ -1,14 +1,10 @@
 {-# LANGUAGE BangPatterns       #-}
 {-# LANGUAGE CPP                #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveFoldable     #-}
 {-# LANGUAGE DeriveFunctor      #-}
 {-# LANGUAGE DeriveGeneric      #-}
 {-# LANGUAGE DeriveTraversable  #-}
-{-# LANGUAGE FlexibleInstances  #-}
-{-# LANGUAGE LambdaCase         #-}
 {-# LANGUAGE MultiWayIf         #-}
-{-# LANGUAGE NoImplicitPrelude  #-}
 {-# LANGUAGE OverloadedStrings  #-}
 {- |
    Module      : Text.DocLayout
@@ -327,9 +323,10 @@ data RenderState a = RenderState{
        , linkTarget      :: Maybe Text -- ^ Current link target
        }
 
-setPrefix :: HasChars a => Text -> RenderState a -> RenderState a
+setPrefix :: forall a. HasChars a => Text -> RenderState a -> RenderState a
 setPrefix p st =
-  let pa = fromString $ T.unpack p
+  let pa :: a
+      pa = fromString $ T.unpack p
   in st{ prefix = p
        , prefixA = pa
        , prefixTrimmedA = fromString $ T.unpack $ T.dropWhileEnd isSpace p

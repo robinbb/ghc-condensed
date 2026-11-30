@@ -32,6 +32,8 @@ module Data.X509.Validation
     , module Data.X509.Validation.Signature
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Applicative
 import Control.Monad (when)
 import Data.Default.Class

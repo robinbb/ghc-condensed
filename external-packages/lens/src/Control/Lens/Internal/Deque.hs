@@ -1,8 +1,6 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE PatternGuards #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 
 #include "lens-common.h"
 -----------------------------------------------------------------------------
@@ -23,8 +21,6 @@ module Control.Lens.Internal.Deque
   , null
   , singleton
   ) where
-
-import Prelude ()
 
 import Control.Lens.Cons
 import Control.Lens.Fold

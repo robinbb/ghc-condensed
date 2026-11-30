@@ -237,7 +237,6 @@ Currently, empty cells show 0.
 {-# LANGUAGE OverloadedStrings    #-}
 {-# LANGUAGE NamedFieldPuns       #-}
 {-# LANGUAGE RecordWildCards      #-}
-{-# LANGUAGE ScopedTypeVariables  #-}
 {-# LANGUAGE TemplateHaskell      #-}
 
 module Hledger.Cli.Commands.Balance (
@@ -272,8 +271,36 @@ module Hledger.Cli.Commands.Balance (
  ,tests_Balance
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Control.Monad (fmap, guard)
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (all, concat, concatMap, drop, foldl', length, map,
+                  maximum, notElem, null, repeat, replicate, sum, take,
+                  unlines, unzip, unzip3, zip, zip3, zipWith, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Right))
+import Data.Tuple (curry, fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad((>>)))
+import Control.Applicative (Applicative(pure))
+import Data.Foldable (Foldable(foldMap))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(min))
+import Data.Bounded (Bounded)
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Fractional((/)), Num((*), (+), (-)))
+
 import Control.Arrow (second, (***))
-import Control.Monad (guard)
 import Data.Decimal (roundTo)
 import Data.Default (def)
 import Data.Function (on)

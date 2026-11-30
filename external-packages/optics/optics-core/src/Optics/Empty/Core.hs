@@ -21,6 +21,9 @@ module Optics.Empty.Core
   , pattern Empty
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import GHC.OverloadedLabels (fromLabel)
+
 import Control.Applicative (ZipList(..))
 import Data.Maybe (isNothing)
 import Data.Monoid (Any (..), All (..), Product (..), Sum (..), Last (..), First (..), Dual (..))

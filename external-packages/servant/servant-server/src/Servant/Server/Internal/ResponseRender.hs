@@ -2,6 +2,15 @@
 
 module Servant.Server.Internal.ResponseRender where
 
+import Data.List (map)
+import Data.Maybe (Maybe)
+import Data.Tuple (uncurry)
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Applicative (Applicative(pure, (*>)))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+
 import Data.ByteString (ByteString)
 import Data.Kind (Type)
 import Data.Typeable

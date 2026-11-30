@@ -1,4 +1,3 @@
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE StandaloneDeriving #-}
 -- | Explicit dictionaries.
 --
@@ -15,6 +14,9 @@
 -- has to be imported explicitly.
 --
 module Data.SOP.Dict where
+
+import Data.Function (id, (.))
+import Text.Show (Show)
 
 import Data.Proxy
 import Data.SOP.Classes

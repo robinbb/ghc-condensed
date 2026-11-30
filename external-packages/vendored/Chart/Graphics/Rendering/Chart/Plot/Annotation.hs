@@ -20,6 +20,8 @@ module Graphics.Rendering.Chart.Plot.Annotation(
     plot_annotation_values
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Lens
 import Data.Default.Class
 import Graphics.Rendering.Chart.Geometry

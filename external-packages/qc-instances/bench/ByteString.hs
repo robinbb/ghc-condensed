@@ -1,5 +1,7 @@
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.ByteString                      as BS
 import           System.IO                            (hPutStrLn, stderr)
 import qualified Test.QuickCheck                      as QC

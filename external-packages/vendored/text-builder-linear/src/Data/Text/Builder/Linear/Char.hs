@@ -17,6 +17,18 @@ module Data.Text.Builder.Linear.Char (
   center,
 ) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.Bool (otherwise)
+import Data.Char (Char)
+import Control.Applicative (Applicative(pure, (*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import Data.Word (Word)
+import Prelude (Integral(quot), Num((*), (-)), fromIntegral)
+
 import Data.Char (isAscii)
 import Data.Text.Array qualified as A
 import Data.Text.Internal.Encoding.Utf8 (ord2, ord3, ord4, utf8Length)

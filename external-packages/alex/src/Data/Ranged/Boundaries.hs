@@ -19,6 +19,22 @@ module Data.Ranged.Boundaries (
    (/>/)
 ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), (&&))
+import Data.Char (Char)
+import Data.Function (const, flip, ($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, (<), (>), (>=)), Ordering(EQ, GT, LT))
+import Data.Bounded (Bounded(minBound))
+import Data.Enum (Enum(pred, succ))
+import Data.Int (Int)
+import Text.Show (Show)
+import Prelude (Double, Float, Integer, Integral, Num((+), (-)))
+
 import           Data.Ratio
 import           Data.Word
 

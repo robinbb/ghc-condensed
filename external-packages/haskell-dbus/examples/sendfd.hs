@@ -1,7 +1,13 @@
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedStrings #-}
 
 module Main (main) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import System.IO (IO)
 
 import DBus
 import DBus.Client (call_, clientSocketOptions, connectWith, defaultClientOptions)

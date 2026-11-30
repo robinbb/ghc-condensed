@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE TypeFamilies #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE Trustworthy #-}
 
@@ -44,6 +42,20 @@ module Lens.Micro.Platform
 )
 where
 
+
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Tuple (uncurry)
+import Data.Bool (otherwise, (&&))
+import Data.Char (Char)
+import Data.Function (const, (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq)
+import Data.Ord (Ord((<), (<=)))
+import Data.String (String)
+import Prelude (type (~))
 
 import Lens.Micro.Internal
 import Lens.Micro

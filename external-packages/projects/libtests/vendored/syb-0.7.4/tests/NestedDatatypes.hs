@@ -1,9 +1,9 @@
-{-# LANGUAGE DeriveDataTypeable   #-}
-{-# LANGUAGE FlexibleContexts     #-}
 {-# LANGUAGE MonoLocalBinds       #-}
 {-# LANGUAGE UndecidableInstances #-}
 
 module NestedDatatypes () where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 {-
 

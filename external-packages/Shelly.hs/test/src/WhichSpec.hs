@@ -1,5 +1,12 @@
 module WhichSpec (whichSpec) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True))
+import Data.Function (($))
+
 import TestInit
 
 whichSpec :: Spec

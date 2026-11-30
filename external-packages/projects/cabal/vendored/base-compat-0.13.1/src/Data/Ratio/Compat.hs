@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 module Data.Ratio.Compat (
   module Base
 #if MIN_VERSION_base(4,4,0) && !(MIN_VERSION_base(4,9,0))
@@ -8,6 +8,7 @@ module Data.Ratio.Compat (
 ) where
 
 #if !(MIN_VERSION_base(4,4,0)) || MIN_VERSION_base(4,9,0)
+
 import Data.Ratio as Base
 #else
 import Data.Ratio as Base hiding (

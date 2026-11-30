@@ -1,5 +1,6 @@
 -- Check that the terminal output works correctly.
 {-# LANGUAGE TemplateHaskell, DeriveGeneric #-}
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.QuickCheck
 import Test.QuickCheck.Text
 import System.Process

@@ -27,6 +27,18 @@ module Data.HashMap.Internal.Debug
     , SubHashPath
     ) where
 
+import Prelude (fromInteger)
+
+import Data.Bool (Bool, otherwise, (||))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>=)))
+import Data.Int (Int)
+import Data.Word (Word)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Show (Show)
+import Prelude (Num((+)), fromIntegral)
+
 import Data.Bits             (complement, countTrailingZeros, popCount, shiftL,
                               unsafeShiftL, (.&.), (.|.))
 import Data.Hashable         (Hashable)

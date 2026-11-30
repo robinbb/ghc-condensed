@@ -1,6 +1,8 @@
 
 module Uniplate.Benchmark(benchmark) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Uniplate.SYB as SYB
 import qualified Uniplate.Raw as Raw
 import qualified Uniplate.Direct as Direct

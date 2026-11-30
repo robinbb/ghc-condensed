@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE Rank2Types #-}
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE OverloadedStrings #-}
 -- |
@@ -34,6 +33,8 @@ module Network.Socks5.Parse
     , skipAll
     , takeStorable
     ) where
+
+import Data.String (fromString)
 
 import Control.Applicative
 import Control.Monad

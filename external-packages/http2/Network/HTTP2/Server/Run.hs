@@ -3,6 +3,8 @@
 
 module Network.HTTP2.Server.Run where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Concurrent.Async
 import Control.Concurrent.STM
 import Imports

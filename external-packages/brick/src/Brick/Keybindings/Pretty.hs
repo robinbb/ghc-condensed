@@ -23,6 +23,21 @@ module Brick.Keybindings.Pretty
   )
 where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (null)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (not)
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import Prelude (Num((-)))
+
 import Brick
 import Data.List (sort, intersperse)
 #if !(MIN_VERSION_base(4,11,0))

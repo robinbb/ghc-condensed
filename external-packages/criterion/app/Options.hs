@@ -1,4 +1,4 @@
-{-# LANGUAGE DeriveDataTypeable, DeriveGeneric, RecordWildCards #-}
+{-# LANGUAGE DeriveGeneric, RecordWildCards #-}
 module Options
     (
       CommandLine(..)
@@ -11,7 +11,6 @@ import Data.Data (Data)
 import Data.Version (showVersion)
 import GHC.Generics (Generic)
 import Paths_criterion (version)
-import Prelude ()
 import Prelude.Compat
 import Options.Applicative
 

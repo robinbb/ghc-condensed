@@ -1,7 +1,4 @@
 {-# LANGUAGE DerivingStrategies         #-}
-{-# LANGUAGE FlexibleContexts           #-}
-{-# LANGUAGE LambdaCase                 #-}
-{-# LANGUAGE RankNTypes                 #-}
 {- |
 Module      : Text.GridTable
 Copyright   : © 2022-2023 Posit Software, PBC

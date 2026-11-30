@@ -19,6 +19,8 @@ module Data.Hashable.FFI (
     unsafe_xxh3_64bit_update_u32,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Word       (Word32, Word64, Word8)
 import Foreign.C.Types (CSize (..))
 import Foreign.Ptr     (Ptr)

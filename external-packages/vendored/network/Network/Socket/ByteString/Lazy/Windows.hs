@@ -6,6 +6,10 @@ module Network.Socket.ByteString.Lazy.Windows (
     sendAll,
 ) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.ByteString as S
 import qualified Data.ByteString.Lazy as L
 import qualified Network.Socket.ByteString as Socket

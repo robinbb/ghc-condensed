@@ -5,4 +5,5 @@
 module System.Exit.Compat.Repl.Batteries (
   module System.Exit.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" System.Exit.Compat

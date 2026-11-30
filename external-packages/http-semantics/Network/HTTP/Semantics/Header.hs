@@ -16,6 +16,8 @@ module Network.HTTP.Semantics.Header (
     getHeaderValue,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Array (Array)
 import Data.Array.Base (unsafeAt)
 

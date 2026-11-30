@@ -1,6 +1,21 @@
-{-# LANGUAGE TypeFamilies, GeneralizedNewtypeDeriving, DeriveDataTypeable, ScopedTypeVariables #-}
+{-# LANGUAGE TypeFamilies, GeneralizedNewtypeDeriving #-}
 
 module Test.Errors(main) where
+
+import Prelude (fromInteger, fromRational)
+
+import Data.Bool (not, (&&))
+import Data.Function (flip, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Ord (Ord((<)))
+import Data.Bounded (Bounded)
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (read)
+import System.IO (appendFile, print, putStrLn, readFile, writeFile)
+import Prelude (Num((+), (-)), error)
 
 import Development.Shake
 import Development.Shake.Classes

@@ -1,4 +1,4 @@
-{-# LANGUAGE ViewPatterns, ScopedTypeVariables, OverloadedStrings,
+{-# LANGUAGE ViewPatterns, OverloadedStrings,
    TupleSections #-}
 {-
 Copyright (C) 2009 John MacFarlane <jgm@berkeley.edu>
@@ -23,6 +23,23 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
 module Text.TeXMath.Writers.MathML (writeMathML)
 where
+
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (elem, map, repeat, zipWith, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (either)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Ratio (Rational)
+import Data.Semigroup (Semigroup((<>)))
+import Prelude (Double, Fractional(fromRational, (/)), Num((*)),
+                RealFrac(round))
 
 import Text.XML.Light
 import Text.TeXMath.Types

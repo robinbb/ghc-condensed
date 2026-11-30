@@ -15,8 +15,12 @@
 {-# LANGUAGE CPP #-}
 
 module Utility.LockFile (module X) where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 
 #ifndef mingw32_HOST_OS
+
 import Utility.LockFile.Posix as X
 #else
 import Utility.LockFile.Windows as X

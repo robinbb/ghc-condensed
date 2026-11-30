@@ -1,6 +1,14 @@
 
 module Test.Digest(main) where
 
+import Prelude (fromInteger)
+
+import Data.List (replicate, (++))
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=)))
+import System.IO (appendFile, writeFile)
+
 import Control.Monad
 import Development.Shake
 import Test.Type

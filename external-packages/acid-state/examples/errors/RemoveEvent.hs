@@ -3,6 +3,8 @@
 
 module RemoveEvent (main, test) where
 
+import Data.String (fromString)
+
 import           Data.Acid
 
 import           Control.Monad

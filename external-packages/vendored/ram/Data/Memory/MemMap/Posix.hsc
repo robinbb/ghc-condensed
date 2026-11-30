@@ -39,6 +39,8 @@ module Data.Memory.MemMap.Posix
     , sysconfPageSize
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import System.Posix.Types
 import Foreign.Ptr
 import Foreign.C.Types

@@ -5,6 +5,8 @@ module Text.Megaparsec.Internal
   )
 where
 
+import Data.Kind (Type)
+
 type role Reply nominal nominal representational
 
-data Reply e s a
+data Reply (e :: Type) (s :: Type) (a :: Type)

@@ -4,6 +4,16 @@ module Network.Wai.Handler.Warp.RequestHeader (
     parseHeaderLines,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.List (elem, map)
+import Data.Bool (Bool, not, otherwise, (&&), (||))
+import Data.Function (($))
+import Data.Eq (Eq((/=), (==)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import System.IO (IO)
+import Prelude (fromIntegral)
+
 import Control.Exception (throwIO)
 import qualified Data.ByteString as S
 import qualified Data.ByteString.Char8 as C8 (unpack)

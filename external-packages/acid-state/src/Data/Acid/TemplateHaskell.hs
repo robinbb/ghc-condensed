@@ -3,6 +3,21 @@
 {- Holy crap this code is messy. -}
 module Data.Acid.TemplateHaskell where
 
+
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (concat, filter, foldl, length, lookup, map, unlines, zip,
+                  zipWith, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), (&&))
+import Data.Function (($), (.))
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import Prelude (error)
+
 import Language.Haskell.TH
 import Language.Haskell.TH.Ppr
 import Language.Haskell.TH.ExpandSyns

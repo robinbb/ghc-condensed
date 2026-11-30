@@ -1,6 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE Rank2Types #-}
-{-# LANGUAGE FlexibleContexts #-}
 #ifdef TRUSTWORTHY
 {-# LANGUAGE Trustworthy #-}
 #endif
@@ -35,8 +33,6 @@ module Data.Vector.Generic.Lens
   , vectorIx
   , vectorTraverse
   ) where
-
-import Prelude ()
 
 import Control.Lens.Type
 import Control.Lens.Lens

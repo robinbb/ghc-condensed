@@ -1,7 +1,8 @@
 {-# LANGUAGE TupleSections       #-}
 {-# LANGUAGE OverloadedStrings   #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
+import Data.String (fromString)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Tasty
 import Test.Tasty.QuickCheck
 import Test.Tasty.HUnit

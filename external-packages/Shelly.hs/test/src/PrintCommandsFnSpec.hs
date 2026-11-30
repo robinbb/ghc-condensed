@@ -1,5 +1,11 @@
 module PrintCommandsFnSpec (printCommandsFnSpec) where
 
+import Control.Monad ((>>=))
+import Data.String (fromString)
+
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+
 import TestInit
 import Data.IORef
 

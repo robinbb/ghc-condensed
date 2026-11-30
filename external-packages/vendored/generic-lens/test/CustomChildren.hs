@@ -1,8 +1,4 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE KindSignatures #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UndecidableInstances #-}
@@ -10,6 +6,8 @@
 module CustomChildren
  ( customTypesTest
  ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import GHC.Generics
 import Data.Generics.Product

@@ -15,6 +15,17 @@ module Control.Concurrent.STM.SSem(SSem, new, wait, signal, tryWait
                                   , waitN, signalN, tryWaitN
                                   , getValue) where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (flip, (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import Prelude (Num((+), (-)), ($!))
+
 import Control.Monad.STM(STM,retry)
 import Control.Concurrent.STM.TVar(newTVar,readTVar,writeTVar)
 import Control.Concurrent.STM.SSemInternals(SSem(SSem))

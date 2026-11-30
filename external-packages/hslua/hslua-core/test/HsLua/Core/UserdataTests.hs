@@ -10,6 +10,10 @@ Tests that any data type can be pushed to Lua.
 -}
 module HsLua.Core.UserdataTests (tests) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import HsLua.Core (getfield, pushboolean, setmetatable, tostring)
 import HsLua.Core.Userdata
   (fromuserdata, newhsuserdatauv, newudmetatable, putuserdata)

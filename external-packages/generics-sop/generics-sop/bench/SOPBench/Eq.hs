@@ -1,6 +1,7 @@
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE MonoLocalBinds #-}
 module SOPBench.Eq where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Generics.SOP
 

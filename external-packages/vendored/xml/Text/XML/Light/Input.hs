@@ -13,6 +13,13 @@
 
 module Text.XML.Light.Input (parseXML,parseXMLDoc) where
 
+import Data.List (break, foldr, lookup, map, null, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (otherwise)
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+
 import Text.XML.Light.Lexer
 import Text.XML.Light.Types
 import Text.XML.Light.Proc

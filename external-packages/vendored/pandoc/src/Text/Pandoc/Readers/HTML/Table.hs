@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase        #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE ViewPatterns      #-}
 {- |
@@ -14,6 +13,32 @@
 HTML table parser.
 -}
 module Text.Pandoc.Readers.HTML.Table (pTable) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Control.Monad (guard)
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (all, concatMap, elem, filter, foldr, length, lookup, map,
+                  maximum, notElem, null, repeat, replicate, sum, take,
+                  takeWhile, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (not, (&&), (||))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)), MonadFail(fail), (=<<))
+import Control.Applicative (Applicative((<*)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Prelude (Double, Fractional((/)), Num((*), (+), (-)), fromIntegral)
 
 import qualified Data.Vector as V
 import Control.Applicative ((<|>))
@@ -35,7 +60,6 @@ import Text.Pandoc.Readers.HTML.Types (TagParser)
 import Text.Pandoc.Shared (onlySimpleTableCells, safeRead)
 import qualified Data.Text as T
 import qualified Text.Pandoc.Builder as B
-import Control.Monad (guard)
 
 -- | Parses a @<col>@ element, returning the column's width.
 -- An Either value is used:  Left i means a "relative length" with

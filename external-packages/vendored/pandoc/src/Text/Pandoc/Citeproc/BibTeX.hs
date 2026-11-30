@@ -1,8 +1,5 @@
 {-# LANGUAGE ViewPatterns      #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# OPTIONS_GHC -fno-warn-unused-do-bind #-}
 -----------------------------------------------------------------------------
 -- |
@@ -22,6 +19,27 @@ module Text.Pandoc.Citeproc.BibTeX
     , writeBibtexString
     )
     where
+
+import Control.Monad (fail)
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (any, elem, filter, foldr, lookup, map, null, takeWhile,
+                  (++))
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>), (>>=)), mapM)
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show(show))
+import qualified Prelude (MonadFail(fail))
 
 import Text.Pandoc.Definition
 import Text.Pandoc.Builder as B

@@ -19,6 +19,10 @@ module Test.Tasty.HsLua
   , (?:)
   ) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.ByteString (ByteString, append)
 import HsLua.Core
   (Lua, LuaE, LuaError, run, runEither, loadstring, call, multret)

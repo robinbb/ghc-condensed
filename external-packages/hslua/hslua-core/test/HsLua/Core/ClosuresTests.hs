@@ -13,6 +13,9 @@ Test exposing Haskell functions to Lua.
 -}
 module HsLua.Core.ClosuresTests (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Control.Monad (forM_, void)
 import Data.Maybe (fromMaybe)
 import HsLua.Core as Lua

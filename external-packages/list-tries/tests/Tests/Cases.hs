@@ -4,6 +4,8 @@
 
 module Tests.Cases (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad                  (join)
 import Test.Framework                 (testGroup)
 import Test.Framework.Providers.HUnit (testCase)

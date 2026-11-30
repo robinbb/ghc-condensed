@@ -10,6 +10,15 @@ For license and copyright information, see the file LICENSE
 
 module Eithertest(tests) where
 
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+
 import           Control.Exception
 #if !MIN_VERSION_base(4,7,0)
 import           Control.Exception.ErrorCall.EqInstance

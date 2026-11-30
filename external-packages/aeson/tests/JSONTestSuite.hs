@@ -1,5 +1,19 @@
 module JSONTestSuite (tests) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.List (concat, filter, map, take, unlines, (++))
+import Data.Either (Either(Left, Right))
+import Data.Bool (otherwise)
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return), MonadFail(fail))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+
 import Test.Tasty (TestTree, testGroup)
 import Data.Either.Compat (isLeft, isRight)
 import Test.Tasty.HUnit ( testCase, assertBool )

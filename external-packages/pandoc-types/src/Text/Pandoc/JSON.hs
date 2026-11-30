@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleInstances, FlexibleContexts, MultiParamTypeClasses #-}
 {-
 Copyright (c) 2013-2023, John MacFarlane
 
@@ -72,6 +71,14 @@ module Text.Pandoc.JSON ( module Text.Pandoc.Definition
                         , ToJSONFilter(..)
                         )
 where
+import Data.List (concat, concatMap)
+import Data.Maybe (Maybe)
+import Data.Either (either)
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad((>>=)), mapM)
+import Data.String (String)
+import Prelude (error)
 import Text.Pandoc.Definition
 import Text.Pandoc.Walk
 import Control.Monad.IO.Class(MonadIO(liftIO))

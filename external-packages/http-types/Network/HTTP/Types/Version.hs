@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
 
 -- | Types and constants to describe the HTTP version.
@@ -10,6 +9,8 @@ module Network.HTTP.Types.Version (
     http20,
     http30,
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Data (Data)
 import GHC.Generics (Generic)

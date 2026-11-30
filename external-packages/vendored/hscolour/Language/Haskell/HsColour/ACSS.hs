@@ -8,6 +8,8 @@ module Language.Haskell.HsColour.ACSS (
   , srcModuleName 
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Language.Haskell.HsColour.Anchors
 import Language.Haskell.HsColour.Classify as Classify
 import Language.Haskell.HsColour.HTML (renderAnchors, renderComment,

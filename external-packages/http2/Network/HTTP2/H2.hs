@@ -14,6 +14,8 @@ module Network.HTTP2.H2 (
     module Network.HTTP2.H2.Window,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Network.HTTP2.H2.Config
 import Network.HTTP2.H2.Context
 import Network.HTTP2.H2.EncodeFrame

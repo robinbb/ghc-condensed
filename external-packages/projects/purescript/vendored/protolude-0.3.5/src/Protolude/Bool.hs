@@ -1,5 +1,4 @@
 {-# LANGUAGE Safe #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 module Protolude.Bool (
   whenM
@@ -12,6 +11,9 @@ module Protolude.Bool (
 , (<&&>)
 , (<||>)
 ) where
+
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative(liftA2))
 
 import Data.Bool (Bool(True, False), (&&), (||))
 import Data.Function (flip)

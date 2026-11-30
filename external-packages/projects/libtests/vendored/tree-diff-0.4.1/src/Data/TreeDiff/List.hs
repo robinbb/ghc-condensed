@@ -1,10 +1,22 @@
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 -- | A list diff.
 module Data.TreeDiff.List (
     diffBy,
     Edit (..),
 ) where
+
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.List (length, map, reverse)
+import Data.Bool (Bool, otherwise)
+import Data.Function (id, ($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import Data.Ord (Ord((<), (<=)))
+import Data.Int (Int)
+import Text.Show (Show)
+import Prelude (Num((+), (-)), seq)
 
 import Control.DeepSeq (NFData (..))
 import Control.Monad.ST (ST, runST)

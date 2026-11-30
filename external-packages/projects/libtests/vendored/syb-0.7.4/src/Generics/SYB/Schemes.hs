@@ -14,4 +14,6 @@
 
 module Generics.SYB.Schemes (module Data.Generics.Schemes) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Generics.Schemes

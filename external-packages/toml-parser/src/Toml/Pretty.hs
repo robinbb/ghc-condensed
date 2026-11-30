@@ -38,6 +38,23 @@ module Toml.Pretty (
     prettyPosition,
     ) where
 
+import Prelude (fromInteger, negate)
+
+import Data.List (all, elem, null, (++))
+import Data.Maybe (Maybe(Just))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Char (Char)
+import Data.Function (id, (.))
+import Data.Functor (Functor(fmap))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>)))
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Num((-)), RealFloat(isInfinite, isNaN), error)
+
 import Data.Char (ord, isAsciiLower, isAsciiUpper, isDigit, isPrint)
 import Data.Foldable (fold)
 import Data.List (partition, sortOn)

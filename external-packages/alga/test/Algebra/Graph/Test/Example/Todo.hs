@@ -4,6 +4,10 @@ module Algebra.Graph.Test.Example.Todo (
     testTodo
     ) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Algebra.Graph.Class
 import Algebra.Graph.Test
 import Algebra.Graph.Example.Todo

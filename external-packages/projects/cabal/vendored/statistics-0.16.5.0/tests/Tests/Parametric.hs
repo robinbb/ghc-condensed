@@ -1,5 +1,7 @@
 module Tests.Parametric (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Maybe (fromJust)
 import Statistics.Test.StudentT
 import Statistics.Types

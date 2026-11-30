@@ -4,6 +4,10 @@
 #endif
 module Data.Version.OrphansSpec (main, spec) where
 
+import GHC.IsList (fromList, fromListN, toList)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Hspec
 
 import Data.Data

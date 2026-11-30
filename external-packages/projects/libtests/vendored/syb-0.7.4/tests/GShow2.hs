@@ -1,6 +1,7 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 
 module GShow2 (tests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 {-
 

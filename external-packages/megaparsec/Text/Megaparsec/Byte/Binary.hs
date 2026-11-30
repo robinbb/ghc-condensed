@@ -1,7 +1,5 @@
 {-# LANGUAGE AllowAmbiguousTypes #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE Safe #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE TypeFamilies #-}
 
@@ -42,6 +40,13 @@ module Text.Megaparsec.Byte.Binary
     int64be,
   )
 where
+
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just))
+import Data.Functor ((<$>))
+import Data.String (String)
+import Prelude (Integral(div), Num((+), (-)), fromIntegral, undefined)
 
 import Data.Bits
 import qualified Data.ByteString as B

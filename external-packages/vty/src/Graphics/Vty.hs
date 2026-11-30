@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 -- | Vty provides interfaces for both terminal input and terminal
 -- output.
@@ -51,6 +50,22 @@ module Graphics.Vty
   , module Graphics.Vty.Attributes
   )
 where
+
+import Control.Monad ((>>=), (>>))
+
+import Data.List (lookup)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (uncurry)
+import Data.Bool (Bool(False, True), not)
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=)))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (FilePath, IO, appendFile)
 
 import Graphics.Vty.Config
 import Graphics.Vty.Input

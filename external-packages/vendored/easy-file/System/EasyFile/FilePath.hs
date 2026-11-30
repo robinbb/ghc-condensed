@@ -79,6 +79,21 @@ module System.EasyFile.FilePath (
 )
 where
 
+import Prelude (fromInteger)
+
+import Data.List (all, any, break, drop, dropWhile, elem, foldr, head, init,
+                  last, length, map, null, reverse, span, tail, take,
+                  takeWhile, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<=), (>=)))
+import Data.String (String)
+import System.IO (FilePath)
+
 import Data.Char (toLower, toUpper)
 import Data.Maybe (fromJust, isJust)
 

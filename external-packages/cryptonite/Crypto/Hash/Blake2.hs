@@ -27,10 +27,6 @@
 --     ---------------+--------+-----------+-------------+
 --
 {-# LANGUAGE ForeignFunctionInterface #-}
-{-# LANGUAGE DeriveDataTypeable #-}
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE KindSignatures #-}
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE TypeFamilies #-}
 module Crypto.Hash.Blake2
     ( Blake2s(..)
@@ -38,6 +34,11 @@ module Crypto.Hash.Blake2
     , Blake2b(..)
     , Blake2bp(..)
     ) where
+
+import Prelude (fromInteger)
+
+import Text.Show (Show)
+import System.IO (IO)
 
 import           Crypto.Hash.Types
 import           Foreign.Ptr (Ptr)

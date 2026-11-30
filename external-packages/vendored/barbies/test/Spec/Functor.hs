@@ -3,6 +3,8 @@ module Spec.Functor ( laws )
 
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Clothes (F, H, FG(..), GH(..), NatTransf(..))
 
 import Data.Functor.Barbie (FunctorB(..))

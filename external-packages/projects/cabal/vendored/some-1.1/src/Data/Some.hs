@@ -14,6 +14,7 @@ traverseSome,
 ) where
 
 #ifdef SOME_NEWTYPE
+
 import Data.Some.Newtype
 #else
 import Data.Some.GADT

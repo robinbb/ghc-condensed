@@ -1,4 +1,4 @@
-{-# LANGUAGE BangPatterns, CPP, DeriveFunctor, ScopedTypeVariables #-}
+{-# LANGUAGE BangPatterns, CPP, DeriveFunctor #-}
 
 -- | This module allows for incremental decoding and encoding of CSV
 -- data. This is useful if you e.g. want to interleave I\/O with
@@ -80,6 +80,23 @@ module Data.Csv.Incremental
     , encodeNamedRecord
     , NamedBuilder
     ) where
+
+import Prelude (fromInteger)
+
+import Data.List (null, reverse, (++))
+import Data.Either (Either)
+import Data.Bool (Bool, otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Functor (Functor)
+import Control.Applicative (Applicative((<*)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Show (Show(showsPrec), showParen, showString)
+import Prelude (Num((+)), error, undefined)
 
 import Control.Applicative ((<|>))
 import qualified Data.Attoparsec.ByteString as A

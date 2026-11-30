@@ -9,6 +9,16 @@
 
 module Assistant.WebApp.Configurators.Unused where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True), not, (||))
+import Data.Function (($), (.))
+import Data.Ord (Ord((<)))
+import Prelude (Integer)
+
 import Assistant.WebApp.Common
 import qualified Annex
 import Utility.HumanTime

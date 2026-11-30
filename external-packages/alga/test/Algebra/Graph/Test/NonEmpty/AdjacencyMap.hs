@@ -14,6 +14,11 @@ module Algebra.Graph.Test.NonEmpty.AdjacencyMap (
     testNonEmptyAdjacencyMap
     ) where
 
+import Data.String (fromString)
+import GHC.IsList (fromList, fromListN, toList)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad
 import Data.Tree
 import Data.Tuple

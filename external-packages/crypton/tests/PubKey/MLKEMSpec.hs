@@ -1,5 +1,3 @@
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 -- | ML-KEM against NIST's ACVP vectors, and against itself.
 --
@@ -8,10 +6,26 @@
 -- wrong in the same way.
 module PubKey.MLKEMSpec (spec) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.List (map, (++))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (mapM_)
+import Data.Eq (Eq((==)))
+import Data.Enum (Enum(fromEnum))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (error, fromIntegral)
+
 import qualified Data.ByteArray as B
 import Data.ByteArray.Encoding (Base (Base16), convertFromBase)
 import qualified Data.ByteString as BS
 import Data.Word (Word8)
+import Data.Kind (Type)
 import Data.Proxy (Proxy (..))
 import Test.Hspec
 import Test.Hspec.QuickCheck (prop)
@@ -32,7 +46,7 @@ hex s = case convertFromBase Base16 (BS.pack (map (fromIntegral . fromEnum) s)) 
 -- turns the name back into one.
 withSet
     :: String
-    -> (forall p. MLKEM p => Proxy p -> r)
+    -> (forall (p :: Type). MLKEM p => Proxy p -> r)
     -> r
 withSet "ML-KEM-512" k = k (Proxy :: Proxy MLKEM512)
 withSet "ML-KEM-768" k = k (Proxy :: Proxy MLKEM768)
@@ -105,7 +119,7 @@ decapCase v =
 -- first and fail the second.
 checkCase
     :: String
-    -> (forall p. MLKEM p => Proxy p -> BS.ByteString -> Bool)
+    -> (forall (p :: Type). MLKEM p => Proxy p -> BS.ByteString -> Bool)
     -> KeyCheckVector
     -> Spec
 checkCase what accepts v =

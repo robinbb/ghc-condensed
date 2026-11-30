@@ -1,9 +1,18 @@
 
-{-# LANGUAGE DeriveDataTypeable  #-}
-{-# LANGUAGE RankNTypes          #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Reify (tests) where
+
+import Prelude (fromInteger, fromRational)
+
+import Data.List (concat, foldr, foldr1, map, null, or, zip)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True))
+import Data.Function (const, id, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Double, Num((+)), error, undefined)
 
 {-
 

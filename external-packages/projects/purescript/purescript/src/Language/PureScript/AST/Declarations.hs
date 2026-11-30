@@ -6,6 +6,8 @@
 --
 module Language.PureScript.AST.Declarations where
 
+import Data.String (fromString)
+
 import Prelude
 import Protolude.Exceptions (hush)
 

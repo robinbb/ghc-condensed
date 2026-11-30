@@ -12,7 +12,10 @@ module Tests.Helpers (
   , testEquality
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Complex
+import Data.Kind (Type)
 import Data.Typeable
 
 import Test.Tasty
@@ -27,7 +30,7 @@ import Numeric.MathFunctions.Comparison
 ----------------------------------------------------------------
 
 -- | Phantom typed value used to select right instance in QC tests
-data T a = T
+data T (a :: Type) = T
 
 -- | String representation of type name
 typeName :: Typeable a => T a -> String

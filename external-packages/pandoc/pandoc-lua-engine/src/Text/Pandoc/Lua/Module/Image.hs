@@ -17,6 +17,8 @@ module Text.Pandoc.Lua.Module.Image (
   )
 where
 
+import Data.String (fromString)
+
 import Prelude hiding (null)
 import Data.Default (Default (def))
 import Data.Maybe (fromMaybe)

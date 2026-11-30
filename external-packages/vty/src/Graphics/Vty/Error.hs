@@ -3,6 +3,8 @@ module Graphics.Vty.Error
   )
 where
 
+import Data.String (String)
+
 -- | The type of exceptions specific to vty.
 --
 -- These have fully qualified names by default since, IMO, exception

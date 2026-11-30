@@ -16,6 +16,8 @@ module Data.Text.Encoding.Base16.Error
 ) where
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.DeepSeq (NFData(..))
 import Control.Exception (Exception(..))
 

@@ -23,6 +23,8 @@ module Data.Memory.PtrMethods
     , memCompare
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Data.Memory.Internal.Imports
 import           Foreign.Ptr              (Ptr, plusPtr)
 import           Foreign.Storable         (peek, poke, peekByteOff)

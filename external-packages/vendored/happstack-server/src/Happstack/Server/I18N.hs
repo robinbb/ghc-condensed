@@ -3,6 +3,21 @@ module Happstack.Server.I18N
      , bestLanguage
      ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (concatMap, filter, map, reverse)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool ((&&))
+import Data.Function (flip, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord(compare, (>)))
+import Prelude (Double)
+
 import Control.Arrow ((>>>), first, second)
 import Data.Function (on)
 import qualified Data.ByteString.Char8 as C

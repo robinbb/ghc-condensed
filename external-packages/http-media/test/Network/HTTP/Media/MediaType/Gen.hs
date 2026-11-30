@@ -26,6 +26,8 @@ module Network.HTTP.Media.MediaType.Gen
   )
 where
 
+import Data.String (fromString)
+
 import Control.Monad (filterM, liftM2)
 import Data.ByteString (ByteString)
 import Data.CaseInsensitive (CI, original)

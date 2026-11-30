@@ -37,6 +37,28 @@ module Text.Pandoc.Readers.ODT.StyleReader
 , readStylesAt
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map, (++))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function (($))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq)
+import Data.Ord (Ord((<), (>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Read (Read(readsPrec), lex, reads)
+import Text.Show (Show(show))
+import Prelude (Double, Fractional((/)), Num((*)), RealFrac(round))
+
 import Control.Applicative ((<|>), optional)
 
 import Data.Default

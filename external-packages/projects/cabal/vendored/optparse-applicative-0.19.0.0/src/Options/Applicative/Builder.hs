@@ -108,6 +108,23 @@ module Options.Applicative.Builder (
   HasMetavar
   ) where
 
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left), either)
+import Data.Bool (Bool(False, True))
+import Data.Char (Char)
+import Data.Function (const, id, ($), (.))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Ord (Ord(min))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup)
+import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Text.Read (Read, reads)
+import Text.Show (Show(show))
+
 import Control.Applicative
 #if __GLASGOW_HASKELL__ < 804
 import Data.Semigroup hiding (Option, option)

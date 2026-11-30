@@ -1,9 +1,7 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveTraversable #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RankNTypes #-}
 module Network.HTTP.Client.Types
     ( BodyReader
     , Connection (..)
@@ -42,6 +40,30 @@ module Network.HTTP.Client.Types
     , MaxHeaderLength (..)
     , MaxNumberHeaders (..)
     ) where
+
+import Control.Monad ((>>), (>>=))
+
+import Data.List (and, unlines, zipWith, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool, otherwise, (&&))
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor)
+import Control.Monad (Monad(return))
+import Data.Foldable (Foldable)
+import Data.Traversable (Traversable)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>)), Ordering(GT, LT))
+import Data.Bounded (Bounded)
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Text.Read (Read)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Num((+)), error, fromIntegral)
 
 import qualified Data.Typeable as T (Typeable)
 import Network.HTTP.Types

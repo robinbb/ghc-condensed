@@ -19,6 +19,8 @@ module Data.String.Interpolate.Parse
   )
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           "base" Data.Bifunctor
 import           Data.Char
 import qualified "base" Numeric        as N

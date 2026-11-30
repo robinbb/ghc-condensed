@@ -14,6 +14,20 @@ module Utility.UserInfo (
 	myUserGecos,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List ((++))
+import Data.Maybe (Maybe, maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Function (const, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return), (=<<))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+
 import Utility.Env.Basic
 import Utility.Exception
 #ifndef mingw32_HOST_OS

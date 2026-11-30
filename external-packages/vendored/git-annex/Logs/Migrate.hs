@@ -43,6 +43,18 @@ module Logs.Migrate (
 	streamNewDistributedMigrations,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool, not, otherwise)
+import Data.Function (flip, ($), (.))
+import Data.Ord (Ord((>)))
+import Data.Enum (Enum(succ))
+import Text.Show (Show(show))
+import Prelude (Integer, error)
+
 import Annex.Common
 import qualified Git
 import qualified Annex

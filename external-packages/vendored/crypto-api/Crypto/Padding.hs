@@ -26,6 +26,17 @@ module Crypto.Padding
         , putPadESPBlockSize, putPadESP
         ) where
 
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (not, otherwise, (||), (&&))
+import Data.Function (($), (.))
+import Control.Monad (Monad((>>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Prelude (Integral(rem), Num((+), (-)), fromIntegral)
+
 import Data.Serialize.Put
 import Crypto.Classes
 import Crypto.Types

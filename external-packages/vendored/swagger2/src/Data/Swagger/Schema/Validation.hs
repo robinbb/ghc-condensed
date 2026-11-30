@@ -29,6 +29,8 @@ module Data.Swagger.Schema.Validation (
   validateJSONWithPatternChecker,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Swagger.Internal.Schema.Validation
 
 -- $setup

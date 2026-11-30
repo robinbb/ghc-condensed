@@ -1,6 +1,5 @@
 {-# LANGUAGE OverloadedStrings     #-}
 {-# LANGUAGE PatternGuards         #-}
-{-# LANGUAGE ScopedTypeVariables   #-}
 {-# LANGUAGE ViewPatterns          #-}
 {- |
    Module      : Text.Pandoc.Readers.LaTeX
@@ -20,6 +19,28 @@ module Text.Pandoc.Readers.LaTeX ( readLaTeX,
                                    rawLaTeXBlock,
                                    inlineCommand
                                  ) where
+
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (break, concatMap, drop, dropWhile, elem, filter, length,
+                  lookup, map, minimum, null, reverse, span, take, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure, (*>), (<*), (<*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Read (reads)
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (Double, Num((*), (+), (-)))
 
 import Control.Applicative (many, optional, (<|>))
 import Control.Monad

@@ -1,6 +1,12 @@
 -- |
 module Tests.RootFinding ( tests ) where
 
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Prelude (Floating(cos, pi, sin), Fractional((/)), Num((*), (-)))
+
 import Data.Default.Class
 import Test.Tasty
 import Test.Tasty.HUnit

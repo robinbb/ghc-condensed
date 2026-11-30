@@ -2,6 +2,16 @@ module Test.Framework.Runners.Console.Statistics (
         showFinalTestStatistics
     ) where
 
+import Prelude (fromInteger)
+
+import Data.List (map, (++))
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+
 import Test.Framework.Runners.Statistics
 import Test.Framework.Runners.Console.Colors
 import Test.Framework.Runners.Console.Table

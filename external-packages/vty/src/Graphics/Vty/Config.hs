@@ -1,8 +1,5 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE FlexibleContexts #-}
 -- | Vty supports a configuration file format and provides a
 -- corresponding 'VtyUserConfig' data type. The 'VtyUserConfig' can be
 -- provided to platform packages' @mkVty@ functions to customize the

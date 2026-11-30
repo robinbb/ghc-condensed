@@ -3,6 +3,8 @@
 -- exercised it indirectly through generated code.
 module Route.DiscoveryModeSpec (spec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Hspec
 import Yesod.Routes.TH.RenderRoute
     ( defaultOpts

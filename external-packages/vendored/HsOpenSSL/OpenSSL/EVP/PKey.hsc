@@ -1,8 +1,6 @@
-{-# LANGUAGE DeriveDataTypeable        #-}
 {-# LANGUAGE ExistentialQuantification #-}
 {-# LANGUAGE ForeignFunctionInterface  #-}
 {-# LANGUAGE CApiFFI                   #-}
-{-# LANGUAGE Rank2Types                #-}
 {-# OPTIONS_GHC -fno-warn-orphans      #-}
 -- |An interface to asymmetric cipher keypair.
 module OpenSSL.EVP.PKey
@@ -12,6 +10,14 @@ module OpenSSL.EVP.PKey
     , SomeKeyPair
     )
     where
+import Prelude (fromInteger)
+import Data.List ((++))
+import Data.Bool (Bool(False))
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return, (>>=)), MonadFail(fail), (=<<))
+import Data.Eq (Eq((/=), (==)))
+import Text.Show (Show(show))
+import System.IO (IO)
 #include "HsOpenSSL.h"
 import Data.Typeable
 import Data.Maybe

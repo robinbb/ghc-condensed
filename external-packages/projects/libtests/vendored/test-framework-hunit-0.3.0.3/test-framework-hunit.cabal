@@ -34,7 +34,7 @@ Tested-With:
 Library
     Default-Language:       Haskell2010
     Default-Extensions:     TypeOperators
-                            MultiParamTypeClasses
+
 
     Exposed-Modules:        Test.Framework.Providers.HUnit
 

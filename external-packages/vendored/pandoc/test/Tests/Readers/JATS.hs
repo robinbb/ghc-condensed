@@ -12,6 +12,14 @@ Tests for the JATS reader.
 -}
 module Tests.Readers.JATS (tests) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($))
+import Data.Monoid (Monoid(mempty))
+
 import Data.Text (Text)
 import Test.Tasty
 import Tests.Helpers

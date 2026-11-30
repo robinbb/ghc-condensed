@@ -24,6 +24,9 @@ module Language.PureScript.Ide.Imports
        )
        where
 
+
+import Data.String (fromString)
+
 import Protolude hiding (moduleName)
 
 import Control.Lens ((^.), (%~), ix)

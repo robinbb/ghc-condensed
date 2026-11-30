@@ -20,6 +20,18 @@ module Hakyll.Web.Html.RelativizeUrls
     ) where
 
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (not, (&&))
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.String (String)
+
 --------------------------------------------------------------------------------
 import           Data.List            (isPrefixOf)
 

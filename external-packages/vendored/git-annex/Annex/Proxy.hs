@@ -10,6 +10,20 @@
 
 module Annex.Proxy where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, min, (>), (>=)))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Num((-)), fromIntegral)
+
 import Annex.Common
 import qualified Annex
 import qualified Remote

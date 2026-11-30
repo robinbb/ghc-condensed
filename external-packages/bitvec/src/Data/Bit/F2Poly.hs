@@ -4,7 +4,6 @@
 {-# LANGUAGE DeriveGeneric              #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash                  #-}
-{-# LANGUAGE RankNTypes                 #-}
 
 #ifndef BITVEC_THREADSAFE
 module Data.Bit.F2Poly
@@ -16,6 +15,8 @@ module Data.Bit.F2PolyTS
   , toF2Poly
   , gcdExt
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.DeepSeq
 import Control.Exception

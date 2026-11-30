@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
 module Data.Encoding
     (module Data.Encoding.Exception
     ,module Data.Encoding.ByteSource
@@ -23,12 +22,22 @@ module Data.Encoding
     )
     where
 
+import Data.List (map, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (snd)
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return, (>>=)))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (error)
+
 import Data.Encoding.Base
 import Data.Encoding.ByteSource
 import Data.Encoding.ByteSink
 import Data.Encoding.Exception
 
-import Data.Sequence
+import Data.Sequence hiding (toList) -- containers 0.8 exports its own
 import Data.Foldable(toList)
 import Data.Char
 

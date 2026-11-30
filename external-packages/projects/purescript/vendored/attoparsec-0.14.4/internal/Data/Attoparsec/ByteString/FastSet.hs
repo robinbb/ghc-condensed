@@ -32,6 +32,22 @@ module Data.Attoparsec.ByteString.FastSet
     , charClass
     ) where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, (<)), Ordering(GT, LT))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integral(quot), Num((+), (-)), fromIntegral)
+
 import Data.Bits ((.&.), (.|.), unsafeShiftL)
 import Foreign.Storable (peekByteOff, pokeByteOff)
 import GHC.Exts (Int(I#), iShiftRA#)

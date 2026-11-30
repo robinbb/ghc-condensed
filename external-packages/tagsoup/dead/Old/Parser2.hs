@@ -33,6 +33,19 @@ Move Char to CharT, and do it with bitfields and fast lookup
 -}
 
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (head, length, lookup, map, maximum, replicate, unlines,
+                  unwords, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Function (($), (.))
+import Control.Monad (Monad((>>)))
+import Data.String (String)
+import System.IO (IO, print, putStr, putStrLn)
+import Prelude (Num((+), (-)))
 class Str string where
     nullStr :: string -> Bool
     appendStr :: string -> string -> string

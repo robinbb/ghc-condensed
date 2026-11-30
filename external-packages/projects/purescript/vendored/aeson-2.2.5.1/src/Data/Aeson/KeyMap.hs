@@ -1,8 +1,6 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveFunctor #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE TemplateHaskellQuotes #-}
 {-# LANGUAGE TypeFamilies #-}
 
@@ -96,6 +94,9 @@ module Data.Aeson.KeyMap (
 ) where
 
 -- Import stuff from Prelude explicitly
+import Control.Monad (fail)
+import Prelude (fromInteger)
+
 import Prelude (Eq(..), Ord((>)), Int, Bool(..), Maybe(..))
 import Prelude ((.), ($))
 import Prelude (Functor(fmap), Monad(..))

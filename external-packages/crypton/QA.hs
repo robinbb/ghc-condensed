@@ -1,6 +1,14 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Main where
+
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False, True), (&&))
+import Data.Function (($))
+import Data.Eq (Eq((/=), (==)))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
 
 import Control.Applicative ((<$>), (<*>))
 import Control.Arrow

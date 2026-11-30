@@ -1,4 +1,4 @@
-{-# LANGUAGE BangPatterns, ScopedTypeVariables #-}
+{-# LANGUAGE BangPatterns #-}
 {-# OPTIONS_HADDOCK hide #-}
 -- |
 -- Module    : Numeric.SpecFunctions.Internal
@@ -15,6 +15,26 @@ module Numeric.SpecFunctions.Internal
     , Compat.log1p
     , Compat.expm1
     ) where
+
+import Prelude (fromInteger, fromRational)
+
+import Data.List ((++))
+import Data.Bool (otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(max, min, (<), (<=), (>), (>=)))
+import Data.Bounded (Bounded(maxBound))
+import Data.Int (Int)
+import Data.Word (Word)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Double, Floating(exp, log, pi, sin, sqrt, tan, (**)),
+                Fractional(recip, (/)), Integral,
+                Num(abs, negate, signum, (*), (+), (-)),
+                RealFloat(isInfinite, isNaN),
+                RealFrac(properFraction, round, truncate), error,
+                fromIntegral)
 
 import Data.Bits          ((.&.), (.|.), shiftR)
 import Data.Int           (Int64)

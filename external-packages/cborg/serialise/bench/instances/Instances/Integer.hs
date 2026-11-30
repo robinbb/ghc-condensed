@@ -4,6 +4,10 @@ module Instances.Integer
   ( benchmarks -- :: [Benchmark]
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import           Criterion.Main
 import qualified Data.ByteString.Lazy   as BS
 import qualified Data.Vector            as Vector

@@ -1,15 +1,28 @@
 {-# LANGUAGE FunctionalDependencies #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 module Commonmark.Extensions.Footnote
   ( footnoteSpec
   , HasFootnote(..)
   )
 where
+import Data.String (fromString)
+import Prelude (fromInteger)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), (&&))
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap, (<$)), (<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), sequence)
+import Control.Applicative (Applicative((<*)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show(show))
+import Prelude (Num((+)), ($!))
 import Commonmark.Tokens
 import Commonmark.Types
 import Commonmark.Html
@@ -100,7 +113,7 @@ footnoteBlockSpec = BlockSpec
              return $! (pos, n)
      , blockConstructor    = fmap mconcat . renderChildren . reverseSubforests
      , blockFinalize       = \(Node root children) parent -> do
-         let (num, lab') = fromDyn (blockData root) (1, mempty)
+         let (num, lab') = fromDyn (blockData root) (1 :: Int, mempty :: Text)
          st <- getState
          let mkNoteContents refmap =
                runParserT

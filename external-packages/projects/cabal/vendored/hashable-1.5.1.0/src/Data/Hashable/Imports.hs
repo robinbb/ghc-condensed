@@ -11,4 +11,3 @@ module Data.Hashable.Imports (
 import Data.Bits (shiftL, shiftR, unsafeShiftL, unsafeShiftR, xor, (.&.))
 import Data.Int  (Int32, Int64)
 import Data.Word (Word32, Word64)
-import Prelude ()

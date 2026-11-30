@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Gauge.Main
 import qualified Data.Text as T
 import qualified Data.Text.Lazy as TL

@@ -1,5 +1,7 @@
 module Test.Framework.Tests.Runners.ThreadPool (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Framework.Runners.ThreadPool
 
 import Test.HUnit ( (@=?), Test(TestCase, TestLabel), Assertion )

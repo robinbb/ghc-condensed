@@ -1,4 +1,4 @@
-{-# LANGUAGE RankNTypes, ViewPatterns #-}
+{-# LANGUAGE ViewPatterns #-}
 -- | @since 1.0
 module Test.Tasty.Patterns.Eval (Path, eval, withFields, asB) where
 

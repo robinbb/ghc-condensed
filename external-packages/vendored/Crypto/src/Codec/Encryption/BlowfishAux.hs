@@ -23,6 +23,8 @@ module Codec.Encryption.BlowfishAux
     bfEnc,
     bfDec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Array
 import Data.Bits
 import Data.Word

@@ -1,8 +1,12 @@
-{-# LANGUAGE FlexibleInstances, TypeFamilies, OverloadedStrings #-}
+{-# LANGUAGE TypeFamilies, OverloadedStrings #-}
 {- |
 Support for using Reform with the Haskell Web Framework Happstack. <http://happstack.com/>
 -}
 module Text.Reform.Happstack where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Applicative                 (Applicative((<*>)), Alternative, (<$>), (<|>), (*>), optional)
 import Control.Monad                       (msum, mplus)

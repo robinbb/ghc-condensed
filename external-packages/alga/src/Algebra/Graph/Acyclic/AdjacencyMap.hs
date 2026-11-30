@@ -52,6 +52,17 @@ module Algebra.Graph.Acyclic.AdjacencyMap (
     consistent
     ) where
 
+import Data.List (null)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool, otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Eq (Eq)
+import Data.Ord (Ord((<), (>)))
+import Data.Int (Int)
+import Text.Show (Show(showsPrec), showParen, showString, shows)
+import Prelude (Num(fromInteger), error)
+
 import Data.Set (Set)
 import Data.Coerce (coerce)
 

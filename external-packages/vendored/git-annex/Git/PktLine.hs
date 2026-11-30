@@ -24,6 +24,26 @@ module Git.PktLine (
 	discardUntilFlushPkt,
 ) where
 
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (length, reverse)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool, not, otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative((<*)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show)
+import Prelude (Num((+), (-)))
+
 import System.IO
 import qualified Data.ByteString as B
 import qualified Data.Attoparsec.ByteString.Char8 as A8

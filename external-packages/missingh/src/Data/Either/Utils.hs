@@ -27,6 +27,15 @@ module Data.Either.Utils
      fromLeft, fromRight, fromEither
 ) where
 
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (error)
+
 import Control.Monad.Except ( MonadError(..) )
 
 {- | Converts a Maybe value to an Either value, using the supplied parameter

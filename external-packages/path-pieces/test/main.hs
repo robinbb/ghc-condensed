@@ -1,6 +1,7 @@
-{-# Language ScopedTypeVariables #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 module Main where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Test.Hspec
 import Test.Hspec.QuickCheck(prop)

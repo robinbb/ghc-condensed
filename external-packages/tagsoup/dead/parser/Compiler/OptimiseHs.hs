@@ -1,6 +1,8 @@
 
 module Compiler.OptimiseHs(optimiseHs) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Compiler.Hs
 import Compiler.Util
 

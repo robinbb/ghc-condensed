@@ -12,6 +12,8 @@ module Network.HTTP.Media.Gen
   )
 where
 
+import Data.String (fromString)
+
 import Control.Monad (join, liftM2)
 import Data.ByteString (ByteString)
 import qualified Data.ByteString.Char8 as BS

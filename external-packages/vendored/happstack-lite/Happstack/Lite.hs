@@ -81,6 +81,17 @@ module Happstack.Lite
      , msum
      ) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe)
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (FilePath, IO)
+import Prelude (Integral(div), Num((*)), (^))
+
 import Control.Monad              (MonadPlus(..), msum)
 import Control.Monad.Trans        (liftIO)
 import qualified Data.ByteString  as B

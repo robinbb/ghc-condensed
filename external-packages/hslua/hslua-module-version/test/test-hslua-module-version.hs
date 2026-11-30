@@ -10,6 +10,9 @@ Tests for the `version` Lua module.
 -}
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Control.Monad (void)
 import HsLua.Core (Lua, top)
 import HsLua.Packaging.Module

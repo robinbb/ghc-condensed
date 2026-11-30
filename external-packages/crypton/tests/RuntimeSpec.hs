@@ -9,6 +9,18 @@
 -- looked at.
 module RuntimeSpec (spec) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List (any, elem, filter, length, take, (++))
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+
 import Data.List (nub, sort)
 import Test.Hspec
 

@@ -30,6 +30,8 @@ module Network.Run.Core (
     report,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Arrow hiding (loop)
 import Control.Concurrent
 import Control.Concurrent.STM

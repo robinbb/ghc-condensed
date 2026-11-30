@@ -5,6 +5,11 @@ module Yamlet.Test.Decode.Limits
   ( limitTests
   ) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Either
 import Data.List qualified as L
 import Data.List.NonEmpty qualified as NE

@@ -16,6 +16,10 @@ module ApNormalize.Aps
   , apsToApDList
   ) where
 
+import Data.Function (id, (.))
+import Data.Functor (Functor(fmap))
+import Control.Applicative (Applicative(liftA2, pure, (<*>)))
+
 import Control.Applicative (liftA2, liftA3)
 import ApNormalize.DList
 

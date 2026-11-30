@@ -2,6 +2,8 @@ module Unicode.Char.NumericBench
     ( benchmarks
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Int (Int64)
 import Test.Tasty.Bench (Benchmark, bgroup)
 

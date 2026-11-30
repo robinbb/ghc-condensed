@@ -4,6 +4,8 @@
 -- Instead, modify xml/bibtex.xml and 'make bootstrap'.
 module Skylighting.Syntax.Bibtex (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

@@ -20,6 +20,18 @@ module Crypto.KDF.PBKDF2
     , fastPBKDF2_SHA512
     ) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num((+), (-)), fromIntegral)
+
 import           Data.Word
 import           Data.Bits
 import           Foreign.Marshal.Alloc

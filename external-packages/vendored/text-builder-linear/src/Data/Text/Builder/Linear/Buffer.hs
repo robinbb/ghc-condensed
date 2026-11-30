@@ -71,6 +71,12 @@ module Data.Text.Builder.Linear.Buffer (
   (%<|),
 ) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
+import Data.Word (Word)
+import Prelude (fromIntegral)
+
 import Data.Text.Array qualified as A
 import Data.Text.Internal (Text (..))
 import GHC.Exts (Addr#, Int (..), Ptr (..), cstringLength#, setByteArray#)

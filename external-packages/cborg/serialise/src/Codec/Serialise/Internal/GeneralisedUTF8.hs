@@ -9,6 +9,10 @@ module Codec.Serialise.Internal.GeneralisedUTF8
     , isValid
     ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Control.Monad.ST
 import Data.Bits
 import Data.Char

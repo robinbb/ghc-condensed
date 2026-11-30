@@ -4,6 +4,11 @@
 -- so an instance with a type error compiles, and using it throws the error.
 module Yamlet.Test.TypeError (typeErrorTests) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Exception
 import Data.List qualified as L
 import Data.Text qualified as T

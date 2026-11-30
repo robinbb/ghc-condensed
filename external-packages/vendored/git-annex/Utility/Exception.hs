@@ -5,7 +5,6 @@
  - License: BSD-2-clause
  -}
 
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# OPTIONS_GHC -fno-warn-tabs #-}
 
 module Utility.Exception (
@@ -26,6 +25,19 @@ module Utility.Exception (
 	IOErrorType(..),
 	catchPermissionDenied,
 ) where
+
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False), otherwise)
+import Data.Char (Char)
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (errorWithoutStackTrace)
 
 import Control.Monad.Catch as X hiding (Handler)
 import qualified Control.Monad.Catch as M

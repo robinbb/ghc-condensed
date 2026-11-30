@@ -9,6 +9,15 @@ module Network.Wai.EventSource.EventStream (
     eventToBuilder,
 ) where
 
+import Data.String (fromString)
+
+import Data.List (map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (id, ($), (.))
+import Data.Int (Int)
+import Data.Monoid (Monoid(mappend, mconcat))
+import Text.Show (Show(show))
+
 import Data.ByteString.Builder
 #if __GLASGOW_HASKELL__ < 710
 import Data.Monoid

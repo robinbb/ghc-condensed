@@ -1,5 +1,5 @@
-{-# LANGUAGE DeriveDataTypeable, DeriveGeneric, FlexibleContexts,
-    FlexibleInstances, UndecidableInstances #-}
+{-# LANGUAGE DeriveGeneric,
+    UndecidableInstances #-}
 -- |
 -- Module    : Statistics.Distribution.Transform
 -- Copyright : (c) 2013 John McDonnell;
@@ -16,6 +16,19 @@ module Statistics.Distribution.Transform
     , linTransFixedPoint
     , scaleAround
     ) where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>)))
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq)
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Double, Floating(log), Fractional((/)), Num((*), (+), (-)),
+                ($!))
 
 import Data.Aeson (FromJSON, ToJSON)
 import Data.Binary (Binary)

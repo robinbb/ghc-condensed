@@ -8,6 +8,11 @@ module Network.HTTP.Media.RenderHeader
   )
 where
 
+import Data.String (fromString)
+
+import Data.List (map)
+import Data.Function (id, (.))
+
 import Data.ByteString (ByteString, intercalate)
 
 -- | A class for header values, so they may be rendered to their 'ByteString'

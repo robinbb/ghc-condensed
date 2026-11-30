@@ -4,6 +4,15 @@ module Crypto.PubKey.ECIES.Conduit
   , decrypt
   ) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad((>>=)))
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+
 import           Control.Monad.Catch                  (MonadThrow, throwM)
 import           Control.Monad.Trans.Class            (lift)
 import qualified Crypto.Cipher.ChaCha                 as ChaCha
@@ -26,6 +35,7 @@ import           System.IO.Unsafe                     (unsafePerformIO)
 getNonceKey :: ECC.SharedSecret -> (ByteString, ByteString)
 getNonceKey shared =
   let state1 = ChaCha.initializeSimple $ B.take 40 $ BA.convert $ hashWith SHA512 shared
+      nonce :: ByteString
       (nonce, state2) = ChaCha.generateSimple state1 12
       (key, _) = ChaCha.generateSimple state2 32
    in (nonce, key)

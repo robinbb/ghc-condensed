@@ -20,6 +20,7 @@ module Text.Atom.Pub
   , Accept(..)
   ) where
 
+
 import Prelude.Compat
 
 import Data.Text (Text)

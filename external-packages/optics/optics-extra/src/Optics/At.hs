@@ -43,6 +43,9 @@ module Optics.At
   , Contains(..)
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import GHC.OverloadedLabels (fromLabel)
+
 import qualified Data.ByteString as StrictB
 import qualified Data.ByteString.Lazy as LazyB
 import Data.HashMap.Lazy (HashMap)

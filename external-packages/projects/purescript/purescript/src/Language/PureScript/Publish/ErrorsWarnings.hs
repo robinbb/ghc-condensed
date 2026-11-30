@@ -12,6 +12,8 @@ module Language.PureScript.Publish.ErrorsWarnings
   , renderWarnings
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Control.Exception (IOException)

@@ -5,7 +5,6 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE RankNTypes #-}
 
 module Remote.Helper.Chunked (
 	ChunkSize,
@@ -20,6 +19,21 @@ module Remote.Helper.Chunked (
 	checkPresentChunks,
 	chunkField,
 ) where
+
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, (<=), (>), (>=)))
+import Data.Enum (Enum(pred))
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (Integer, Integral(div, divMod, toInteger),
+                Num(fromInteger, (+)), error, fromIntegral)
 
 import Annex.Common
 import qualified Annex

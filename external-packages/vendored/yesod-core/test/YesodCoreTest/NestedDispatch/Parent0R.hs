@@ -1,4 +1,3 @@
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE QuasiQuotes #-}
 {-# LANGUAGE TemplateHaskell #-}
@@ -14,6 +13,10 @@
 -- the grandchild's leaf /handlers/ live in
 -- "YesodCoreTest.NestedDispatch.Parent0R.Child0R".
 module YesodCoreTest.NestedDispatch.Parent0R where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Text (Text)
 import qualified Data.Text as Text

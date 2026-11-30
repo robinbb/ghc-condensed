@@ -6,6 +6,19 @@ module Data.X509.File (
     PEMError (..),
 ) where
 
+import Control.Monad ((>>=))
+
+import Data.List (foldl)
+import Data.Either (Either(Right), either)
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (FilePath, IO)
+
 #ifndef MIN_VERSION_unix
 #define MIN_VERSION_unix(x, y, z) 0
 #endif

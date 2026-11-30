@@ -12,6 +12,16 @@ Tests for the LaTeX reader.
 -}
 module Tests.Readers.LaTeX (tests) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map, repeat, replicate, zip, (++))
+import Data.Function (($), (.))
+import Data.String (String)
+import Data.Monoid (Monoid(mconcat))
+
 import Data.Text (Text)
 import qualified Data.Text as T
 import Test.Tasty

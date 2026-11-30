@@ -2,14 +2,16 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE TypeSynonymInstances #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE PatternGuards #-}
 {-# LANGUAGE NoStrictData #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE PartialTypeSignatures #-}
 {-# OPTIONS_GHC -w #-}
 module Happy.Frontend.AttrGrammar.Parser (agParser) where
+import Prelude (fromInteger, negate)
+import Data.List ((++))
+import Data.Function (($))
+import Text.Show (Show(show))
 import Happy.Frontend.ParseMonad.Class
 import Happy.Frontend.ParseMonad
 import Happy.Frontend.AttrGrammar

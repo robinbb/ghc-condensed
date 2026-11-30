@@ -1,8 +1,5 @@
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedLists #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Typst.Module.Standard
   ( standardModule,
@@ -14,6 +11,32 @@ module Typst.Module.Standard
     strokeConstructor
   )
 where
+
+import Control.Monad ((>>))
+import Data.String (fromString)
+import GHC.IsList (fromListN, toList)
+import Prelude (fromInteger)
+
+import Data.List (cycle, map, take, unlines, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad((>>=)), MonadFail(fail))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<)), Ordering(EQ))
+import Data.Enum (Enum(enumFromThenTo))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Ratio (Rational)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (Double, Fractional(fromRational), Num((*), (+), (-)),
+                fromIntegral)
 
 import Control.Applicative ((<|>))
 import Control.Monad (mplus, unless)

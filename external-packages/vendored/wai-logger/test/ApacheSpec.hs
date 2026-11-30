@@ -2,6 +2,16 @@
 
 module ApacheSpec (spec) where
 
+import Control.Monad ((>>), (>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Semigroup (Semigroup((<>)))
+import System.IO (IO)
+
 import qualified Data.ByteString.Char8 as BS
 import Data.IORef
 import Network.HTTP.Types (status200)

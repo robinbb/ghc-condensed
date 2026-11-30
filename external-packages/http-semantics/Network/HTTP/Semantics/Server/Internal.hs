@@ -4,6 +4,8 @@ module Network.HTTP.Semantics.Server.Internal (
     Aux (..),
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Network.HTTP.Types as H
 import Network.Socket (SockAddr)
 import qualified System.TimeManager as T

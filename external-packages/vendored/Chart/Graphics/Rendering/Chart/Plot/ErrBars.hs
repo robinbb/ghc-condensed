@@ -24,6 +24,8 @@ module Graphics.Rendering.Chart.Plot.ErrBars(
     plot_errbars_values,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Lens
 
 import Graphics.Rendering.Chart.Geometry

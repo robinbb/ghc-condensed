@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE OverloadedStrings #-}
 
 {- |
@@ -14,6 +13,8 @@ Exposes wasm functions to convert documents and get information
 from pandoc.
 -}
 module PandocWasm where
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 import qualified Data.Map as M
 import qualified Control.Exception as E
 import Data.List (sort)

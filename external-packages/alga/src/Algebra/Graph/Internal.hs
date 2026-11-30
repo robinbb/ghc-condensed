@@ -27,6 +27,21 @@ module Algebra.Graph.Internal (
     coerce21
     ) where
 
+import Data.Eq ((==))
+
+import Data.List (map)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(False), (||))
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq)
+import Data.Ord (Ord(compare))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+
 import Data.Coerce
 import Data.Foldable
 import Data.Semigroup (Endo (..))

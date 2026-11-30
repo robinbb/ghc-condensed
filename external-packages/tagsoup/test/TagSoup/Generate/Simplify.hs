@@ -2,6 +2,8 @@
 
 module Simplify(reduceArity, simplifyProg, simplifyExpr, forwarding) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Type
 import Data.Generics.PlateData
 import Data.List

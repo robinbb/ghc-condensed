@@ -1,6 +1,15 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 module Network.HTTP.Client.HeadersSpec where
+
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Monoid (Monoid(mempty))
+import System.IO (IO)
 
 import           Control.Concurrent.MVar
 import qualified Data.Sequence as Seq

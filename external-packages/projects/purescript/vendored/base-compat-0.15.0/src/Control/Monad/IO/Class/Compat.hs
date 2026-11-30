@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 module Control.Monad.IO.Class.Compat (
   module Base
 ) where

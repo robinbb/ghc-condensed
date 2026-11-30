@@ -1,4 +1,4 @@
-{-# LANGUAGE FlexibleContexts, TypeOperators, Trustworthy #-}
+{-# LANGUAGE TypeOperators, Trustworthy #-}
 -- Necessary for MonadIO instance.
 {-# LANGUAGE UndecidableInstances #-}
 module System.Console.Wizard 
@@ -40,6 +40,15 @@ module System.Console.Wizard
     , ensure
     , readP
     ) where
+
+import Data.List (null)
+import Data.Tuple (fst)
+import Data.Bool (Bool, not, otherwise, (&&))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Ord (Ord((<=)))
+import Data.String (String)
+import Text.Read (Read, reads)
 
 import System.Console.Wizard.Internal
 

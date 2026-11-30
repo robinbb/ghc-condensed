@@ -1,9 +1,7 @@
 {-# LANGUAGE BangPatterns        #-}
 {-# LANGUAGE CPP                 #-}
 {-# LANGUAGE MagicHash           #-}
-{-# LANGUAGE RankNTypes          #-}
 {-# LANGUAGE UnboxedTuples       #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 -- |
 -- Module      : Codec.CBOR.ByteArray.Internal
@@ -25,6 +23,15 @@ module Codec.CBOR.ByteArray.Internal
   , isByteArrayPinned
   , touch
   ) where
+
+import Prelude (fromInteger)
+
+import Data.List (repeat, take, (++))
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Ord (Ord((>=)))
+import System.IO (IO)
+import Prelude (Num((+), (-)))
 
 import Control.Monad.ST
 import Control.Monad

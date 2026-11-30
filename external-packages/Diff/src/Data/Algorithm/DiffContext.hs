@@ -26,6 +26,22 @@ module Data.Algorithm.DiffContext
     , unNumberContextDiff
     ) where
 
+import Prelude (fromInteger)
+
+import Data.List (concatMap, drop, length, map, reverse, take, zip)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (uncurry)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, (<=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import Prelude (Num((*), (-)))
+
 import Data.Algorithm.Diff (PolyDiff(..), Diff, getGroupedDiff)
 import Data.Algorithm.Diff.Refinement (noStuttering, noFFSS, headIsFirst, headIsSecond)
 import Data.Bifunctor

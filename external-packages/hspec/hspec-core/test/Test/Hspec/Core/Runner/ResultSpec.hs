@@ -1,6 +1,10 @@
 {-# LANGUAGE RecordWildCards #-}
 module Test.Hspec.Core.Runner.ResultSpec (spec) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import           Prelude ()
 import           Helper
 

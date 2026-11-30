@@ -24,6 +24,10 @@ THE SOFTWARE.
 -- Illumination (CIE).
 module Data.Colour.CIE.Illuminant where
 
+import Prelude (fromInteger, fromRational)
+
+import Prelude (Fractional((/)))
+
 import Data.Colour.CIE.Chromaticity
 
 -- |Incandescent \/ Tungsten

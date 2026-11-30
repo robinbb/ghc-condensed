@@ -6,7 +6,6 @@
  -}
 
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RankNTypes #-}
 
 module Remote.GCrypt (
 	remote,
@@ -17,6 +16,18 @@ module Remote.GCrypt (
 	accessShellConfig,
 	setGcryptEncryption,
 ) where
+
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (either)
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Function (const, id, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Text.Show (Show(show))
 
 import qualified Data.Map as M
 import qualified Data.ByteString as S

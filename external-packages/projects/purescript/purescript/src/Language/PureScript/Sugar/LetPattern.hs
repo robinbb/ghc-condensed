@@ -4,6 +4,8 @@
 --
 module Language.PureScript.Sugar.LetPattern (desugarLetPatternModule) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Data.List (groupBy)

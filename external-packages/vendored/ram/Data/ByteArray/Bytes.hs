@@ -10,10 +10,11 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 module Data.ByteArray.Bytes
     ( Bytes
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Control.DeepSeq(NFData(..))
 import           GHC.Exts (unsafeCoerce#)

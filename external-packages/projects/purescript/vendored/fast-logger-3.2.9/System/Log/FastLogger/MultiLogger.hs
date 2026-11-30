@@ -5,6 +5,14 @@ module System.Log.FastLogger.MultiLogger (
     newMultiLogger,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.Tuple (snd)
+import Data.Bool (otherwise)
+import Data.Function (($))
+import System.IO (IO)
+import Prelude (Integral(mod), Num((+), (-)))
+
 import Control.Concurrent (
     MVar,
     myThreadId,

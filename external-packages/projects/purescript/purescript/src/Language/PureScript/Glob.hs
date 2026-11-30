@@ -1,5 +1,7 @@
 module Language.PureScript.Glob where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Control.Monad (when)

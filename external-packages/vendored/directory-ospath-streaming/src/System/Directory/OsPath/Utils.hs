@@ -11,6 +11,8 @@ module System.Directory.OsPath.Utils
   ( touch
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Exts (touch#)
 import GHC.IO (IO(..))
 

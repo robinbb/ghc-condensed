@@ -14,6 +14,8 @@ module Text.JSON.Parsec
   , module Text.ParserCombinators.Parsec
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Text.JSON.Types
 import Text.ParserCombinators.Parsec
 import Control.Monad

@@ -1,5 +1,4 @@
-{-# LANGUAGE ScopedTypeVariables, RankNTypes,
-             FlexibleInstances, UndecidableInstances,
+{-# LANGUAGE UndecidableInstances,
              MonoLocalBinds #-}
 
 -- |
@@ -30,6 +29,16 @@ module Test.ChasingBottoms.SemanticOrd
   , SemanticEq(..)
   , SemanticOrd(..)
   ) where
+
+import Data.List (and)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (flip, id)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord, Ordering(EQ, LT))
+import Data.Int (Int)
+import Text.Show (Show)
+import qualified Prelude (Ordering(GT))
 
 import Data.Generics
 import Test.ChasingBottoms.IsBottom

@@ -8,6 +8,11 @@ module Network.Wai.Middleware.RequestLogger.Internal (
     logToByteString,
 ) where
 
+import Control.Monad ((>>=))
+
+import Control.Monad (Monad(return))
+import System.IO (IO)
+
 #if !MIN_VERSION_wai_logger(2, 2, 0)
 import Control.Concurrent (forkIO, threadDelay)
 import Control.Monad (forever)

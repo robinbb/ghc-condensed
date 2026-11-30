@@ -1,4 +1,4 @@
-{-# LANGUAGE DeriveDataTypeable, StandaloneDeriving, CPP #-}
+{-# LANGUAGE StandaloneDeriving, CPP #-}
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  Data.Generics.Instances
@@ -22,6 +22,10 @@
 
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 module Data.Generics.Instances () where
+
+import Data.String (String)
+import System.IO (IO)
+import Prelude (error)
 
 ------------------------------------------------------------------------------
 

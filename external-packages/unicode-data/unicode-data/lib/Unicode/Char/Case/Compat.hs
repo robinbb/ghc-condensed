@@ -21,6 +21,10 @@ module Unicode.Char.Case.Compat
     , toTitle
     ) where
 
+import Data.Bool (Bool(False, True), (&&))
+import Data.Char (Char)
+import Data.Ord (Ord((<=)))
+
 import Data.Char (ord)
 import qualified Unicode.Internal.Char.UnicodeData.GeneralCategory as UC
 import qualified Unicode.Internal.Char.UnicodeData.SimpleLowerCaseMapping as C

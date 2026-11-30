@@ -2,6 +2,8 @@
 module Data.Vector.Algorithms.Shuffle
   ( shuffle ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Control.Monad.ST.Unsafe      (unsafeIOToST)
 import           Data.Vector                  (Vector)
 import qualified Data.Vector                  as V

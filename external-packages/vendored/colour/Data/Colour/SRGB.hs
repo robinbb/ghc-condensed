@@ -33,6 +33,22 @@ module Data.Colour.SRGB
  )
 where
 
+import Prelude (fromInteger, fromRational)
+
+import Data.List (splitAt, (++))
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=)))
+import Data.Bounded (Bounded(maxBound))
+import Data.String (String)
+import Text.Read (ReadS)
+import Text.Show (ShowS)
+import Prelude (Floating((**)), Fractional(recip, (/)), Integral,
+                Num((*), (+), (-)), RealFrac, asTypeOf, error, fromIntegral,
+                undefined)
+
 import Data.Word (Word8)
 import Numeric (readHex, showHex)
 import Data.Colour.Internal (quantize)
@@ -81,11 +97,13 @@ toSRGB c = fmap transferFunction (toRGB c)
 -- |Return the approximate sRGB colour components in the range
 -- [0..'maxBound'].
 -- Out of range values are clamped.
-toSRGBBounded :: (RealFrac b, Floating b, Integral a, Bounded a) =>
+toSRGBBounded :: forall b a. (RealFrac b, Floating b, Integral a, Bounded a) =>
                  Colour b -> RGB a
 toSRGBBounded c = fmap f (toSRGB c)
  where
+  f :: b -> a
   f x' = quantize (m*x')
+  m :: b
   m = fromIntegral $ maxBound `asTypeOf` (f undefined)
 
 -- |Return the approximate 24-bit sRGB colour components as three 8-bit

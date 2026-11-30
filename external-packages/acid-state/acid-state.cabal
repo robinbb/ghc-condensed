@@ -214,20 +214,11 @@ benchmark loading-benchmark
   default-extensions:
     -- keep this list alphabetically sorted!
     ConstraintKinds
-    DataKinds
     DefaultSignatures
-    DeriveDataTypeable
     EmptyDataDecls
-    FlexibleContexts
-    FlexibleInstances
     GADTs
-    MultiParamTypeClasses
-    NoImplicitPrelude
-    NoMonomorphismRestriction
     OverloadedStrings
     PatternGuards
-    RankNTypes
-    ScopedTypeVariables
     StandaloneDeriving
     TemplateHaskell
     TupleSections

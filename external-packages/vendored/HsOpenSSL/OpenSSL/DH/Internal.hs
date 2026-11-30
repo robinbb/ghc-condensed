@@ -16,6 +16,9 @@ module OpenSSL.DH.Internal (
     asDHP
   ) where
 
+import Data.Functor ((<$>))
+import System.IO (IO)
+
 import Foreign.Ptr (Ptr)
 import Foreign.ForeignPtr (ForeignPtr, withForeignPtr)
 import qualified Foreign.Concurrent as FC

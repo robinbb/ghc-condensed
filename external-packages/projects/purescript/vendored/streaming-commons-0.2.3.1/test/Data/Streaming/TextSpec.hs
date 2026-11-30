@@ -1,6 +1,19 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Data.Streaming.TextSpec (spec) where
 
+import Data.Eq ((==))
+import Control.Monad ((>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (map)
+import Data.Either (Either(Left, Right))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (error)
+
 import Test.Hspec
 import Test.Hspec.QuickCheck
 import qualified Data.Streaming.Text as SD

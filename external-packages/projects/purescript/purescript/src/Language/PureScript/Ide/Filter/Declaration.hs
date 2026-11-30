@@ -2,6 +2,10 @@ module Language.PureScript.Ide.Filter.Declaration
        ( DeclarationType(..)
        ) where
 
+
+import Control.Monad (fail)
+import Data.String (fromString)
+
 import Protolude                     hiding (isPrefixOf)
 
 import Control.Monad.Fail (fail)

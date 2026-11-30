@@ -9,6 +9,17 @@ module Crypto.Random.Entropy.Unsafe (
     module Crypto.Random.Entropy.Backend,
 ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num((+), (-)))
+
 import Control.Exception (throwIO)
 
 import Crypto.Random.Entropy.Backend

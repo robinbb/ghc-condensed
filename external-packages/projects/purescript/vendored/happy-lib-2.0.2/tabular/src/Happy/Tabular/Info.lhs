@@ -6,6 +6,16 @@ Generating info files.
 
 > module Happy.Tabular.Info (genInfoFile) where
 
+> import Prelude (fromInteger)
+> import Data.List (filter, foldr, foldr1, length, map, null, replicate,
+>                   splitAt, take, zipWith, (++))
+> import Data.Function (id, (.))
+> import Data.Eq (Eq((/=), (==)))
+> import Data.Ord (Ord(max))
+> import Data.Int (Int)
+> import Data.String (String)
+> import Text.Show (showString, shows)
+> import Prelude (Num((-)), error)
 > import Data.Set ( Set )
 > import qualified Data.Set as Set hiding ( Set )
 > import Happy.Grammar

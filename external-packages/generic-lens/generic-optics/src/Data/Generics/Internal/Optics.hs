@@ -7,6 +7,8 @@ module Data.Generics.Internal.Optics
   , normaliseIso
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Optics.Core
 import Optics.Internal.Optic
 

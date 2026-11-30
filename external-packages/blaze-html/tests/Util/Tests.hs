@@ -2,6 +2,8 @@ module Util.Tests
     ( tests
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Framework
 import Test.Framework.Providers.HUnit
 import Test.HUnit hiding (Test)

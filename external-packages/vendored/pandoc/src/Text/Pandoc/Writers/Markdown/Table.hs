@@ -12,6 +12,22 @@ module Text.Pandoc.Writers.Markdown.Table
   , pandocTable
   ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (all, length, map, maximum, replicate, sum, zipWith,
+                  zipWith3)
+import Data.Maybe (maybe)
+import Data.Bool (Bool, not, otherwise, (&&))
+import Data.Function (const, ($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, (<), (<=), (>)))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat))
+import Prelude (Double, Num((*), (+), (-)), RealFrac(floor), fromIntegral)
+
 import Control.Monad.Reader (asks)
 import Data.List (intersperse, transpose)
 import Data.List.NonEmpty (nonEmpty)

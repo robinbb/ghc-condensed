@@ -1,8 +1,9 @@
 {-# Language OverloadedStrings #-}
 {-# Language ExtendedDefaultRules #-}
-{-# Language ScopedTypeVariables #-}
 {-# OPTIONS_GHC -fno-warn-type-defaults #-}
 
+import Data.String (fromString)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Shelly
 import Shelly.Background
 import Data.Text (Text, stripEnd)

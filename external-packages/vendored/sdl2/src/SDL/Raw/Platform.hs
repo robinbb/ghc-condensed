@@ -3,6 +3,8 @@ module SDL.Raw.Platform (
   getPlatform
 ) where
 
+import System.IO (IO)
+
 import Control.Monad.IO.Class
 import Foreign.C.String
 

@@ -1,14 +1,11 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 #if __GLASGOW_HASKELL__ >= 702
 {-# LANGUAGE Trustworthy #-}
 #endif
 #if MIN_VERSION_base(4,10,0) && !(MIN_VERSION_base(4,12,0))
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE TypeInType #-}
 #endif
 #if MIN_VERSION_base(4,17,0) && !(MIN_VERSION_base(4,18,0))
-{-# LANGUAGE ExplicitNamespaces #-}
 #endif
 module Prelude.Compat (
 #if MIN_VERSION_base(4,18,0)

@@ -1,5 +1,4 @@
 {-# LANGUAGE PatternSynonyms     #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 {-# OPTIONS_GHC -fno-warn-orphans            #-} -- because of the Arbitrary instances
 {-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-} -- https://github.com/nick8325/quickcheck/issues/344
@@ -9,6 +8,8 @@
 -- /model/ for @HashSet@.
 
 module Properties.HashSet (tests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Hashable         (Hashable (hashWithSalt))
 import Data.HashMap.Lazy     (HashMap)

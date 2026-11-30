@@ -1,6 +1,8 @@
 module Main
     where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- do a quick test for Darcs:
 
 import System.Directory.Tree

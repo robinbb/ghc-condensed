@@ -15,6 +15,10 @@ regression later.
 -}
 module DerivingViaSpec (spec) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Generics (Generic)
 import Test.Hspec (it, shouldBe, Spec)
 import Toml.Schema

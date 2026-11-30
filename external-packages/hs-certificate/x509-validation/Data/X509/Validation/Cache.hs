@@ -21,6 +21,8 @@ module Data.X509.Validation.Cache
     , tofuValidationCache
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Concurrent
 import Data.Default.Class
 import Data.X509

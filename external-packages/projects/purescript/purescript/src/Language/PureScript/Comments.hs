@@ -5,6 +5,8 @@
 --
 module Language.PureScript.Comments where
 
+import Data.String (fromString)
+
 import Prelude
 import Codec.Serialise (Serialise)
 import Control.DeepSeq (NFData)

@@ -1,7 +1,5 @@
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE MultiWayIf #-}
 {-# LANGUAGE Safe #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 
@@ -65,6 +63,18 @@ module Text.Megaparsec.Char.Lexer
     signed,
   )
 where
+
+import Data.List (foldl', head, length)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False), otherwise, (||))
+import Data.Char (Char)
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, (<=)), Ordering(EQ, GT))
+import Data.Int (Int)
+import Prelude (Integer, Num(fromInteger, negate, (*), (+), (-)), RealFloat,
+                fromIntegral, type (~))
 
 import Control.Applicative
 import Control.Monad (void)

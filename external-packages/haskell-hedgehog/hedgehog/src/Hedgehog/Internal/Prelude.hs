@@ -1,6 +1,5 @@
 {-# OPTIONS_GHC -fno-warn-duplicate-exports #-}
 {-# OPTIONS_GHC -fno-warn-unused-imports #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 -- | Mostly for compatibility across different base Prelude changes.
 --

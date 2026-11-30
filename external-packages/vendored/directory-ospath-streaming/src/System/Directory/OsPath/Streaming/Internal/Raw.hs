@@ -13,7 +13,6 @@
 {-# LANGUAGE CPP                 #-}
 {-# LANGUAGE MagicHash           #-}
 {-# LANGUAGE QuasiQuotes         #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TupleSections       #-}
 {-# LANGUAGE UnboxedTuples       #-}
 
@@ -23,6 +22,8 @@ module System.Directory.OsPath.Streaming.Internal.Raw
   , readRawDirStream
   , closeRawDirStream
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import System.OsPath (osp, addTrailingPathSeparator)
 

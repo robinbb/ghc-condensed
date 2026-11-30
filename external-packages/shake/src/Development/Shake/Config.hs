@@ -1,4 +1,4 @@
-{-# LANGUAGE DeriveDataTypeable, GeneralizedNewtypeDeriving, TypeFamilies #-}
+{-# LANGUAGE GeneralizedNewtypeDeriving, TypeFamilies #-}
 
 -- | A module for parsing and using config files in a Shake build system. Config files
 --   consist of variable bindings, for example:
@@ -24,6 +24,16 @@ module Development.Shake.Config(
     usingConfigFile, usingConfig,
     getConfig, getConfigKeys
     ) where
+
+import Control.Monad ((>>), (>>=))
+
+import Data.Maybe (Maybe)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (mapM_)
+import Control.Applicative (Applicative(pure))
+import Data.String (String)
+import System.IO (FilePath, IO)
 
 import Development.Shake
 import Development.Shake.Classes

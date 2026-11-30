@@ -2,6 +2,9 @@ module Language.PureScript.TypeChecker.TypeSearch
   ( typeSearch
   ) where
 
+
+import Data.String (fromString)
+
 import Protolude
 
 import Control.Monad.Writer (WriterT, runWriterT)

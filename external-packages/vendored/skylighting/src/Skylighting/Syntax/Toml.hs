@@ -4,6 +4,8 @@
 -- Instead, modify xml/toml.xml and 'make bootstrap'.
 module Skylighting.Syntax.Toml (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

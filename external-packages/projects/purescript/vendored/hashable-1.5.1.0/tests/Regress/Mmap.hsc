@@ -2,6 +2,16 @@
 
 module Regress.Mmap (regressions) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger, negate)
+
+import Data.Function (flip, ($))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num((*), (-)), fromIntegral)
+
 #include <sys/mman.h>
 
 import Control.Exception (bracket, evaluate)

@@ -1,9 +1,6 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE NoImplicitPrelude #-}
-{-# LANGUAGE ExplicitNamespaces #-}
 {-# OPTIONS_GHC -fno-warn-unused-imports #-}
 
 module Protolude (
@@ -142,7 +139,9 @@ module Protolude (
   module Foreign,
 ) where
 
+
 -- Protolude module exports.
+
 import Protolude.Debug as Debug
 import Protolude.List as List
 import Protolude.Show as Show

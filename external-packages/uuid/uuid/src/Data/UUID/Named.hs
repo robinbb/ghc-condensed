@@ -26,6 +26,12 @@ module Data.UUID.Named
     ,namespaceX500
     ) where
 
+import Data.List ((++))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative((<*>)))
+import Data.String (String)
+
 import Data.UUID.Types.Internal
 
 import Control.Applicative ((<*>),(<$>))

@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE ConstraintKinds #-}
 module Test.Hspec.QuickCheck (
 -- * Params
@@ -13,6 +12,8 @@ module Test.Hspec.QuickCheck (
 , xprop
 , fprop
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Test.Hspec
 import           Test.QuickCheck

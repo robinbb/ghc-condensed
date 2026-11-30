@@ -8,6 +8,24 @@
 -- implements a simple key-value store.
 module Data.Acid.KeyValueStateMachine (tests) where
 
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (head, reverse)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool)
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO)
+
 import           Control.DeepSeq
 import           Control.Exception
 import           Control.Monad.IO.Class ( MonadIO(..) )

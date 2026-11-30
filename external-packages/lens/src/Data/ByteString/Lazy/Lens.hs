@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE ViewPatterns #-}
 {-# LANGUAGE PatternSynonyms #-}
 
@@ -20,6 +19,9 @@ module Data.ByteString.Lazy.Lens
   , pattern Bytes
   , pattern Chars
   ) where
+
+import Data.Char (Char)
+import Data.String (String)
 
 import Control.Lens
 import Control.Lens.Internal.ByteString

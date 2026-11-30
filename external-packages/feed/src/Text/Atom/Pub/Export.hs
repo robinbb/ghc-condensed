@@ -27,6 +27,9 @@ module Text.Atom.Pub.Export
   , xmlAccept
   ) where
 
+
+import Data.String (fromString)
+
 import Prelude.Compat
 
 import Data.Text (Text)

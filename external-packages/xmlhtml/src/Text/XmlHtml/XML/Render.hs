@@ -4,6 +4,16 @@
 
 module Text.XmlHtml.XML.Render where
 
+import Data.String (fromString)
+
+import Data.List (elem, head, map, null, tail)
+import Data.Bool (not, otherwise, (&&))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Text.Show (Show(show))
+import Prelude (error)
+
 import           Blaze.ByteString.Builder
 import           Data.Char
 import           Data.Maybe

@@ -21,6 +21,25 @@ module Codec.Archive.Tar.Write
   , writeTrailer
   ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (length, map, reverse, (++))
+import Data.Bool (otherwise, (&&))
+import Data.Char (Char)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>=)))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Integral(mod), Num(negate, (*), (+), (-)), error,
+                fromIntegral)
+
 import Codec.Archive.Tar.PackAscii
 import Codec.Archive.Tar.Types
 import Codec.Archive.Tar.Pack (defaultRead)

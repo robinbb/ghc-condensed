@@ -1,4 +1,4 @@
-{-# LANGUAGE BangPatterns, CPP, MagicHash, RankNTypes, RecordWildCards,
+{-# LANGUAGE BangPatterns, CPP, MagicHash, RecordWildCards,
     UnboxedTuples #-}
 
 -- |

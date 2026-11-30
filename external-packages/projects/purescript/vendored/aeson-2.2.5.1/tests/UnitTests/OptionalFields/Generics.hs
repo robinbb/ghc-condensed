@@ -3,6 +3,8 @@
 
 module UnitTests.OptionalFields.Generics (omitGenerics) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import UnitTests.OptionalFields.Common
 
 -------------------------------------------------------------------------------

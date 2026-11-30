@@ -5,6 +5,7 @@
   found in the "LICENSE" file at the root of this distribution.
 ---------------------------------------------------------------------------- -}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import System.Console.Isocline
 import Data.List (isPrefixOf)
 import Data.Char 

@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude, FlexibleContexts, RankNTypes #-}
+{-# LANGUAGE CPP #-}
 
 #if __GLASGOW_HASKELL__ >= 702
 {-# LANGUAGE Safe #-}
@@ -86,6 +86,8 @@ module Control.Concurrent.Lifted
 --------------------------------------------------------------------------------
 
 -- from base:
+import Control.Monad ((>>=))
+
 import Prelude            ( (.) )
 import Data.Bool          ( Bool )
 import Data.Int           ( Int )

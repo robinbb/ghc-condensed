@@ -1,8 +1,8 @@
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE QuasiQuotes #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TypeFamilies #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Yesod.Static
 import Yesod.Core
 import Network.Wai.Handler.Warp (run)

@@ -2,6 +2,8 @@ module Test.Language.Javascript.ExpressionParser
     ( testExpressionParser
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Hspec
 
 import Language.JavaScript.Parser

@@ -1,5 +1,7 @@
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.IO.Encoding (setLocaleEncoding, utf8)
 import Test.Tasty      (defaultMain, testGroup)
 

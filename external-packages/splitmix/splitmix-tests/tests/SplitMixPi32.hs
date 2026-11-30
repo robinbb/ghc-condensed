@@ -1,5 +1,7 @@
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.List (unfoldr, foldl')
 import System.Random.SplitMix32
 

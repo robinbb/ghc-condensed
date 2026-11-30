@@ -17,6 +17,8 @@ module Crypto.Store.Util
     , mapAsWord64LE
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Data.Bits
 import           Data.ByteArray (ByteArray, ByteArrayAccess)
 import qualified Data.ByteArray as B

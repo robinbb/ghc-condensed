@@ -1,5 +1,7 @@
 {-# LANGUAGE OverloadedStrings #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 import Turtle
 import System.IO.Temp (withSystemTempDirectory)
 import qualified Control.Monad.Fail as Fail

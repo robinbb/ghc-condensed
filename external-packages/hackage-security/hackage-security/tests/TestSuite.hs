@@ -1,6 +1,8 @@
 {-# LANGUAGE CPP, RecordWildCards, GADTs #-}
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- stdlib
 import Control.Exception ( handleJust )
 import Control.Monad ( unless )

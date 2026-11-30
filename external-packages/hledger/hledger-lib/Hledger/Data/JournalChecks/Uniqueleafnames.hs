@@ -5,6 +5,21 @@ module Hledger.Data.JournalChecks.Uniqueleafnames (
 )
 where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (elem, filter, length, map, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, (>)))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Num((+), (-)))
+
 import Data.Function (on)
 import Data.List (groupBy, sortBy)
 import Data.Text (Text)

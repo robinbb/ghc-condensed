@@ -5,6 +5,10 @@
 
 module Language.PureScript.Ide.Types where
 
+
+import Control.Monad (fail)
+import Data.String (fromString)
+
 import Protolude hiding (moduleName)
 
 import Control.Concurrent.STM (TVar)

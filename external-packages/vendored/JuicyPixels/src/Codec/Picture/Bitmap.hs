@@ -1,8 +1,8 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE TypeSynonymInstances #-}
+
+
+
+
 {-# LANGUAGE TypeFamilies #-}
 -- | Modules used for Bitmap file (.bmp) file loading and writing
 module Codec.Picture.Bitmap( -- * Functions
@@ -18,6 +18,27 @@ module Codec.Picture.Bitmap( -- * Functions
                              -- * Accepted format in output
                            , BmpEncodable( )
                            ) where
+
+import Prelude (fromInteger)
+
+import Data.List (concat, length, replicate, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), otherwise, (&&), (||))
+import Data.Function (flip, ($), (.))
+import Data.Functor (Functor(fmap, (<$)), (<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail), mapM_)
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(min, (<), (<=), (>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+import Prelude (Float, Fractional((/)), Integral(div, mod),
+                Num(abs, (*), (+), (-)), RealFrac(round), fromIntegral, odd,
+                undefined, (^))
 
 #if !MIN_VERSION_base(4,8,0)
 import Data.Monoid( mempty )

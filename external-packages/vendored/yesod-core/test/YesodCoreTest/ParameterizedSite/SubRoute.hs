@@ -1,11 +1,15 @@
 {-# LANGUAGE
-    TypeFamilies, QuasiQuotes, TemplateHaskell, MultiParamTypeClasses
-  , OverloadedStrings, StandaloneDeriving, FlexibleInstances, FlexibleContexts
+    TypeFamilies, QuasiQuotes, TemplateHaskell
+  , OverloadedStrings, StandaloneDeriving
   , ViewPatterns, UndecidableInstances, ConstraintKinds
   #-}
 
 
 module YesodCoreTest.ParameterizedSite.SubRoute where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Yesod.Core
 import Data.Kind (Type)

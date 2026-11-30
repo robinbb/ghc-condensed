@@ -4,6 +4,11 @@ module Spec.TypeAliasGADT.TypeAliasGADT where
 
 -- This is a false positive when the GADT language extension 
 -- is enabled and we do not consider type signatures
+
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
+
 type Secret = String
 
 data A = MkA String Int

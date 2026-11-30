@@ -4,6 +4,8 @@
 -- License: BSD3
 module Data.Conduit.Codec.Xx where
 
+import Control.Monad (Monad)
+
 import qualified Codec.Binary.Xx as Xx
 import qualified Data.Conduit.Codec.Util as U
 

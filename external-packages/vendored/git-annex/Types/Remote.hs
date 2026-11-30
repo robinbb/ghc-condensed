@@ -7,7 +7,6 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE RankNTypes #-}
 
 module Types.Remote
 	( module Types.RemoteConfig
@@ -35,6 +34,16 @@ module Types.Remote
 	, SafeDropProof
 	)
 	where
+
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
 
 import Data.Ord
 

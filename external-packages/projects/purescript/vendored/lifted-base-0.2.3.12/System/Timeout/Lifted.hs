@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude, FlexibleContexts #-}
+{-# LANGUAGE CPP #-}
 
 #if __GLASGOW_HASKELL__ >= 702
 {-# LANGUAGE Safe #-}
@@ -22,6 +22,7 @@
 module System.Timeout.Lifted ( timeout ) where
 
 -- from base:
+
 import Prelude                       ( (.) )
 import           Data.Int            ( Int )
 import           Data.Maybe          ( Maybe(Nothing, Just), maybe )

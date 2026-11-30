@@ -3,6 +3,9 @@
 
 module Main (main) where
 
+import Data.Function (($))
+import System.IO (IO)
+
 import Properties (properties)
 import Regress (regressions)
 import Test.Tasty (defaultMain, testGroup)

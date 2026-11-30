@@ -3,6 +3,8 @@ module Development.Shake.Internal.Rules.Default(
     defaultRules
     ) where
 
+import Control.Monad ((>>))
+
 import Development.Shake.Internal.Core.Rules
 import Development.Shake.Internal.Rules.Directory
 import Development.Shake.Internal.Rules.File

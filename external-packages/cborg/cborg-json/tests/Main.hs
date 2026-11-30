@@ -2,6 +2,11 @@
 
 module Main (main) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
 import           Codec.CBOR.JSON
 import           Codec.CBOR.Read
 import           Data.Aeson (Value (String))

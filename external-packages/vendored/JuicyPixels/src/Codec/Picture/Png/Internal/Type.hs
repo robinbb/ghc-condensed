@@ -35,6 +35,23 @@ module Codec.Picture.Png.Internal.Type( PngIHdr( .. )
                              , mkRawChunk
                              ) where
 
+import Prelude (fromInteger)
+
+import Data.List (foldl', (++))
+import Data.Either (Either(Left))
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail), mapM_)
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Enum (Enum(fromEnum, toEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Double, Fractional((/)), Integral(div, mod), Num((*)),
+                RealFrac(ceiling), fromIntegral)
+
 #if !MIN_VERSION_base(4,8,0)
 import Control.Applicative( (<$>), (<*>), pure )
 #endif

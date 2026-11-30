@@ -60,8 +60,6 @@ library
       Paths_yaml
   hs-source-dirs:
       src
-  other-extensions:
-      LambdaCase
   ghc-options: -Wall -Wcompat
   build-depends:
       aeson >=0.11
@@ -159,7 +157,6 @@ executable yaml2json
       exe
   other-extensions:
       CPP
-      LambdaCase
       NamedFieldPuns
   ghc-options: -Wall -Wcompat
   build-depends:

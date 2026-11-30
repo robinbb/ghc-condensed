@@ -1,5 +1,8 @@
 -- Example given in Text.Regex.Base
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 import Text.Regex.Base
 import Text.Regex.Posix ((=~),(=~~))
 

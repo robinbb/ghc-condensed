@@ -1,5 +1,7 @@
 module Text.Megaparsec.PosSpec (spec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Exception (evaluate)
 import Data.Function (on)
 import Data.List (isInfixOf)

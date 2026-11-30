@@ -31,6 +31,18 @@ module Annex.FileMatcher (
 	module Types.FileMatcher
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function (const, flip, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>)))
+import Data.String (String)
+import Text.Show (Show(show))
+
 import qualified Data.Map as M
 
 import Annex.Common

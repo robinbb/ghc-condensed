@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 -- |
 -- Module: Data.Conduit.Codec.Util
 -- Copyright: (c) 2014 Magnus Therning
@@ -11,6 +10,14 @@ module Data.Conduit.Codec.Util
     , decodeII
     , encodeII
     ) where
+
+import Control.Monad ((>>), (>>=))
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Text.Show (Show)
 
 import Data.Typeable (Typeable)
 import Control.Exception (Exception)

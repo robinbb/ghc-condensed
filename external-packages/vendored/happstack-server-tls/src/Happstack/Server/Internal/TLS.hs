@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, ScopedTypeVariables #-}
+{-# LANGUAGE CPP #-}
 {- | core functions and types for HTTPS support
 -}
 module Happstack.Server.Internal.TLS where

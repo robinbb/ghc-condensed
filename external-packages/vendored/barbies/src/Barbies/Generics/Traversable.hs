@@ -1,9 +1,14 @@
-{-# LANGUAGE PolyKinds #-}
 module Barbies.Generics.Traversable
   ( GTraversable(..)
   )
 
 where
+
+import Data.Function ((.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Traversable (Traversable(traverse))
+import Prelude (undefined)
 
 import Data.Generics.GenericN
 import Data.Proxy (Proxy (..))

@@ -4,6 +4,10 @@
 {-# OPTIONS_GHC -fno-warn-orphans #-}  -- instance Serialise Value
 module Aeson where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import           Data.Aeson                          ( Value(..) )
 import           Data.Scientific
 import qualified Data.Vector                         as V

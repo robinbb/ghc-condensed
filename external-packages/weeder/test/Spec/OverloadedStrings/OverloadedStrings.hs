@@ -2,6 +2,8 @@
 {-# OPTIONS_GHC -Wno-missing-signatures #-}
 module Spec.OverloadedStrings.OverloadedStrings where
 
+import Data.String (String)
+
 import Data.String ( IsString(fromString) )
 
 newtype BetterString = BetterString String

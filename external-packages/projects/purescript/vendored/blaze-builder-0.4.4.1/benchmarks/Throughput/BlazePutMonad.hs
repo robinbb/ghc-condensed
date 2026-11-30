@@ -51,6 +51,8 @@ module Throughput.BlazePutMonad (
 
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Monoid
 import Blaze.ByteString.Builder (Builder, toLazyByteString)
 import qualified Blaze.ByteString.Builder as B

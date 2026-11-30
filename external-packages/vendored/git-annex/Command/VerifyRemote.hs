@@ -9,6 +9,17 @@
 
 module Command.VerifyRemote where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (flip, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare))
+import Data.String (String)
+import Text.Show (Show(show))
+
 import Command
 import qualified Logs.Remote
 import qualified Logs.VerifiedRemote

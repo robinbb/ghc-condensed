@@ -1,4 +1,3 @@
-{-# LANGUAGE Rank2Types #-}
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  Data.Array.Lens
@@ -14,6 +13,8 @@ module Data.Array.Lens
   -- * Setters
     ixmapped
   ) where
+
+import Data.Function (($))
 
 import Control.Lens
 import Data.Array.IArray hiding (index)

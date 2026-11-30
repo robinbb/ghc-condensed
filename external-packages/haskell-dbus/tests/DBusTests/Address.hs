@@ -14,6 +14,17 @@
 
 module DBusTests.Address (test_Address) where
 
+import Control.Monad ((>>=), (>>))
+
+import Data.List (and, concat, filter, length, map, notElem, null, unzip,
+                  zip, (++))
+import Data.Bool (Bool(False))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+
 import Data.Char (ord)
 import Data.List (intercalate)
 import Data.Map (Map)

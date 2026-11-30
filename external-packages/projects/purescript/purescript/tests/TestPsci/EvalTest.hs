@@ -1,5 +1,8 @@
 module TestPsci.EvalTest where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
 import Prelude
 
 import Control.Monad (forM_, foldM_)

@@ -1,6 +1,18 @@
 
 module Test.FilePath(main) where
 
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(True), not, (&&), (||))
+import Data.Function (id, ($))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (writeFile)
+import Prelude (error)
+
 import Development.Shake.FilePath
 import Development.Shake
 import qualified System.FilePath as Native

@@ -1,7 +1,14 @@
-{-# LANGUAGE RankNTypes          #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Main where
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either, either)
+import Data.Function (const, id, ($), (.))
+import Control.Monad (Monad(return, (>>=)), MonadFail(fail))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (error)
 
 import qualified Control.Monad.Fail                     as Fail
 import           Data.Data                              (Data, cast, gfoldl)

@@ -1,4 +1,3 @@
-{-# LANGUAGE DataKinds #-}
 
 -- | The "System.Process.Typed" module from @typed-process@, but with
 -- added conduit helpers.
@@ -12,6 +11,12 @@ module Data.Conduit.Process.Typed
     -- * Reexports
   , module System.Process.Typed
   ) where
+
+import Control.Monad ((>>=))
+
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>)))
 
 import System.Process.Typed
 import qualified System.Process.Typed as P

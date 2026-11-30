@@ -43,6 +43,17 @@ module Brick.AttrMap
   )
 where
 
+import Data.List (foldl, foldr)
+import Data.Tuple (uncurry)
+import Data.Function (($), (.))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Read (Read)
+import Text.Show (Show)
+
 import qualified Data.Semigroup as Sem
 
 import Control.DeepSeq

@@ -5,4 +5,5 @@
 module Foreign.ForeignPtr.Compat.Repl (
   module Foreign.ForeignPtr.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" Foreign.ForeignPtr.Compat

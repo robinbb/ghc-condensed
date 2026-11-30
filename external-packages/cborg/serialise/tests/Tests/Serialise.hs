@@ -8,6 +8,10 @@ module Tests.Serialise
   ( testTree     -- :: TestTree
   , testGenerics -- :: TestTree
   ) where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
 
 #if MIN_VERSION_base(4,8,0)
 import           Data.Functor.Identity

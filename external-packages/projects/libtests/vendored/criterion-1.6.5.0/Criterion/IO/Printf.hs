@@ -10,7 +10,6 @@
 --
 -- Input and output actions.
 
-{-# LANGUAGE FlexibleInstances, Rank2Types, TypeSynonymInstances #-}
 module Criterion.IO.Printf
     (
       CritHPrintfType
@@ -19,6 +18,17 @@ module Criterion.IO.Printf
     , prolix
     , writeCsv
     ) where
+
+import Control.Monad ((>>=))
+
+import Data.Bool (Bool(True))
+import Data.Function (const, ($), (.))
+import Control.Monad (Monad(return, (>>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.String (String)
+import System.IO (IO)
+import Prelude (undefined)
 
 import Control.Monad (when)
 import Control.Monad.Reader (ask, asks)

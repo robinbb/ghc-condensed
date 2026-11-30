@@ -15,6 +15,8 @@ module Language.PureScript.CST.Convert
   , comments
   ) where
 
+import Data.String (fromString)
+
 import Prelude hiding (take)
 import Protolude (headDef)
 

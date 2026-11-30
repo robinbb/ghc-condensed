@@ -4,6 +4,9 @@ module QC.Text.Regressions (
       tests
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Data.Text (Text)
 import qualified Data.Text as T
 import Data.List (foldl')

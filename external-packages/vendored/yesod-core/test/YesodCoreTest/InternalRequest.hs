@@ -2,6 +2,9 @@
 
 module YesodCoreTest.InternalRequest (internalRequestTest) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Data.List (nub)
 import Network.Wai as W
 import Yesod.Core.Internal (randomString, parseWaiRequest)

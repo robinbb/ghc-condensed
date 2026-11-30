@@ -56,6 +56,22 @@ module Hakyll.Core.Rules
     ) where
 
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (filter, map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>)))
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
+import System.IO (IO)
+
 --------------------------------------------------------------------------------
 import           Control.Monad.Reader           (ask, local)
 import           Control.Monad.State            (get, modify, put)

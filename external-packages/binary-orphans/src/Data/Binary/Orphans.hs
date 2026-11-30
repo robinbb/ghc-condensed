@@ -1,12 +1,19 @@
 {-# LANGUAGE CPP                 #-}
-{-# LANGUAGE FlexibleContexts    #-}
-{-# LANGUAGE FlexibleInstances   #-}
 {-# LANGUAGE MagicHash           #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE UnboxedTuples       #-}
-{-# LANGUAGE PolyKinds           #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 module Data.Binary.Orphans () where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Prelude (Num((+)))
 
 import Data.Binary
 

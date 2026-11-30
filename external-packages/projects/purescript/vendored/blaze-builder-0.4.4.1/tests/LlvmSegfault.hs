@@ -5,6 +5,8 @@
 --
 module LlvmSegfault where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Word
 import Data.Monoid
 import qualified Data.ByteString.Lazy as L

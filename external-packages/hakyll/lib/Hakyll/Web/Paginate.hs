@@ -10,6 +10,24 @@ module Hakyll.Web.Paginate
     ) where
 
 
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (splitAt, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst)
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>=)), MonadFail(fail), mapM)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mappend, mconcat))
+import Text.Show (Show(show))
+import Prelude (Num((+), (-)))
+
 --------------------------------------------------------------------------------
 import           Control.Applicative            (empty)
 import           Control.Monad                  (forM_, forM)

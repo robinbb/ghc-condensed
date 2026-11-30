@@ -15,6 +15,8 @@ module Text.JSON.Generic
     , fromJSON_generic
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad.State
 import Text.JSON
 import Text.JSON.String ( runGetJSON )

@@ -92,13 +92,10 @@ library
   if !flag(slow) && (impl(ghc) || impl(hugs))
     hs-source-dirs: fast
   else
-    other-extensions: ScopedTypeVariables, FlexibleInstances
     hs-source-dirs: slow
 
   other-extensions:
-    MultiParamTypeClasses,
     FunctionalDependencies,
-    Rank2Types,
     CPP
 
   exposed-modules: Data.Reflection

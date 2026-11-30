@@ -1,7 +1,6 @@
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 module Test.QuickCheck.Instances.ByteString () where
 
-import Prelude ()
 import Test.QuickCheck.Instances.CustomPrelude
 
 import Data.Word              (Word8)

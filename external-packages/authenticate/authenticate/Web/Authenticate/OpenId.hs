@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE OverloadedStrings #-}
 module Web.Authenticate.OpenId
     ( -- * Functions
@@ -14,6 +13,9 @@ module Web.Authenticate.OpenId
     , oirParams
     , oirClaimed
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 
 import Control.Monad.IO.Class
 import OpenId2.Normalization (normalize)

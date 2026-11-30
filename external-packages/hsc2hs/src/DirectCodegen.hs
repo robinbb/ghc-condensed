@@ -1,5 +1,6 @@
 {-# LANGUAGE CPP #-}
 module DirectCodegen where
+import Prelude (fromInteger)
 
 {-
 The standard mode for hsc2hs: generates a C file which is
@@ -7,6 +8,7 @@ compiled and run; the output of that program is the .hs file.
 -}
 
 #if MIN_VERSION_base(4,6,0)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Prelude hiding ( Foldable(..) )
 #else
 import Data.List ( foldl' )

@@ -1,4 +1,3 @@
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE QuasiQuotes #-}
 {-# LANGUAGE TemplateHaskell #-}
@@ -11,6 +10,10 @@
 -- uses @parseRoutesNoCheck@ (the compile-time overlap check would otherwise
 -- reject the shared prefix that the fallthrough behaviour exists to handle).
 module YesodCoreTest.FallthroughDispatch.Resources where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Yesod.Core
 import Yesod.Routes.TH.Types

@@ -7,12 +7,12 @@
 --
 --
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE RecordWildCards #-}
 module Crypto.Store.CMS.Digested
     ( DigestedData(..)
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Monad
 

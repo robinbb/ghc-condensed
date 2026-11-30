@@ -15,6 +15,17 @@
 
 module DFA (scanner2dfa) where
 
+import Prelude (fromInteger)
+
+import Data.List (foldr, length, map, null, zip, (++))
+import Data.Maybe (Maybe(Nothing))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool, not, otherwise)
+import Data.Function (flip, ($), (.))
+import Data.Ord (Ord(compare))
+import Data.Int (Int)
+import Prelude (Num((-)), fromIntegral)
+
 import Data.Array    ( (!) )
 import Data.Function ( on )
 import Data.Maybe    ( fromJust )

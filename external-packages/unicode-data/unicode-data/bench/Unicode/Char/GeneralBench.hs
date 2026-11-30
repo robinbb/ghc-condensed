@@ -2,6 +2,8 @@ module Unicode.Char.GeneralBench
     ( benchmarks
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.Char as Char
 import Test.Tasty.Bench (Benchmark)
 

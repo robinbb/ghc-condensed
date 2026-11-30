@@ -1,6 +1,7 @@
 module Main
   ( main -- :: IO ()
   ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import           Test.Tasty (defaultMain, testGroup)
 
 import qualified Tests.IO        as IO

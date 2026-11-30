@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleInstances #-}
 {- |
    Module      : Text.Pandoc.XML.Light.Proc
    Copyright   : Copyright (C) 2007 Galois, Inc., 2021-2024 John MacFarlane
@@ -34,6 +33,14 @@ module Text.Pandoc.XML.Light.Proc
   , lookupAttrBy
   , findAttrBy
   ) where
+
+import Data.List (concatMap, filter, map)
+import Data.Maybe (Maybe)
+import Data.Bool (Bool, otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((==)))
+import Data.Monoid (Monoid(mconcat))
 
 import Data.Text (Text)
 import Data.Maybe (listToMaybe)

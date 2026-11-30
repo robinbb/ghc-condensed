@@ -1,10 +1,17 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 
 {-# OPTIONS_GHC -Wall #-}
 
 module Test.QuickCheck.Classes.Integral
   ( integralLaws
   ) where
+
+import Data.List ((++))
+import Data.Bool (Bool(False, True))
+import Data.Function (const)
+import Data.Eq (Eq((/=)))
+import Text.Show (Show(show))
+import Prelude (Integral(div, divMod, mod, quot, quotRem, rem, toInteger),
+                Num(fromInteger, (*), (+)))
 
 import Data.Proxy (Proxy)
 import Test.QuickCheck hiding ((.&.))

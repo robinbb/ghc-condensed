@@ -5,8 +5,7 @@
  - License: BSD-2-clause
  -}
 
-{-# LANGUAGE OverloadedStrings, FlexibleInstances, TypeSynonymInstances #-}
-{-# LANGUAGE LambdaCase #-}
+{-# LANGUAGE OverloadedStrings #-}
 {-# OPTIONS_GHC -fno-warn-tabs -w #-}
 
 module Utility.Debug (
@@ -17,6 +16,21 @@ module Utility.Debug (
 	debug,
 	fastDebug
 ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (snd)
+import Data.Bool (Bool, otherwise, (||))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)), (=<<))
+import Data.Eq (Eq)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show)
+import System.IO (IO)
 
 import qualified Data.ByteString as S
 import Data.IORef

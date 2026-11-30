@@ -5,7 +5,6 @@
 -- Stability   : experimental
 -- Portability : unknown
 --
-{-# LANGUAGE DeriveDataTypeable #-}
 module Data.ASN1.BitArray
     ( BitArray(..)
     , BitArrayOutOfBound(..)
@@ -17,6 +16,16 @@ module Data.ASN1.BitArray
     , bitArrayGetData
     , toBitArray
     ) where
+
+import Prelude (fromInteger)
+
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (flip, ($))
+import Data.Eq (Eq)
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import Text.Show (Show)
+import Prelude (Integral(divMod), Num((*), (-)), fromIntegral)
 
 import Data.Bits
 import Data.Word

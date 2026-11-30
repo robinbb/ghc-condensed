@@ -19,6 +19,19 @@ module Text.Regex.TDFA.String(
  ,regexec
  ) where
 
+import Prelude (fromInteger)
+
+import Data.List (drop, length, map, take, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst)
+import Data.Bool (Bool(False))
+import Data.Function (($))
+import Control.Monad (Monad(return), MonadFail(fail))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Num((+), (-)), seq, undefined)
+
 import Text.Regex.Base.Impl(polymatch,polymatchM)
 import Text.Regex.Base.RegexLike(RegexMaker(..),RegexLike(..),RegexContext(..),MatchOffset,MatchLength,MatchArray)
 import Text.Regex.TDFA.Common(common_error,Regex(..),CompOption,ExecOption(captureGroups))

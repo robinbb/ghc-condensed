@@ -1,6 +1,5 @@
 {-# LANGUAGE BangPatterns        #-}
 {-# LANGUAGE MultiWayIf          #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 -- {-# OPTIONS_GHC -ddump-simpl -dsuppress-all -ddump-to-file #-}
 -- |
 --
@@ -51,6 +50,8 @@ module Data.Time.FromText (
     parseQuarter,
     parseQuarterOfYear,
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Data.Bits                         ((.&.))
 import           Data.Char                         (ord, chr)

@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP                  #-}
-{-# LANGUAGE ScopedTypeVariables  #-}
 {-# LANGUAGE TypeFamilies         #-}
-{-# LANGUAGE FlexibleContexts     #-}
 {-# LANGUAGE DefaultSignatures    #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 

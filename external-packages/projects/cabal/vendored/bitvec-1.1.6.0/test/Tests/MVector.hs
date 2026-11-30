@@ -1,11 +1,13 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 
 #ifndef BITVEC_THREADSAFE
 module Tests.MVector (mvectorTests) where
 #else
 module Tests.MVectorTS (mvectorTests) where
+import Data.Eq ((==))
+import Prelude (fromInteger, fromRational, negate)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 #endif
 
 import Support

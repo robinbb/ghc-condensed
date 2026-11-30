@@ -28,6 +28,20 @@ module System.Console.ANSI.Types
   , xtermSystem
   ) where
 
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Bool (Bool, otherwise, (&&))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>=)))
+import Data.Bounded (Bounded)
+import Data.Enum (Enum(fromEnum))
+import Data.Int (Int)
+import Text.Read (Read)
+import Text.Show (Show(show))
+import Prelude (Float, Num((*), (+)), error, fromIntegral)
+
 import Data.Ix (Ix)
 import Data.Word (Word8)
 

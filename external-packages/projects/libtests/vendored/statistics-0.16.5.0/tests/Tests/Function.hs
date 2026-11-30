@@ -1,5 +1,7 @@
 module Tests.Function ( tests ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Statistics.Function
 import Test.Tasty
 import Test.Tasty.QuickCheck

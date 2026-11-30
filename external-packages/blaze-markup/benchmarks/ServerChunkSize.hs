@@ -4,6 +4,8 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Main where
 
+import Data.String (fromString)
+
 import Control.Concurrent (forkIO)
 import Control.Monad (forever)
 import Data.Monoid (mappend)

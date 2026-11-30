@@ -6,6 +6,23 @@ module Graphics.Vty.UnicodeWidthTable.IO
   )
 where
 
+import Data.Eq ((==))
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.List (length)
+import Data.Either (Either(Left, Right))
+import Data.Bool (not)
+import Data.Function (const, ($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return), MonadFail(fail), mapM_)
+import Data.Eq (Eq((/=)))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+import Prelude (fromIntegral)
+
 import Control.Monad (when, forM)
 import Data.Binary
 import Data.Binary.Get

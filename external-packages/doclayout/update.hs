@@ -3,6 +3,8 @@
 build-depends: base, megaparsec, bytestring, pretty-show, pretty, text
 -}
 {-# LANGUAGE OverloadedStrings #-}
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 import qualified Data.ByteString.Lazy as B
 import Data.Char (chr)
 import Data.Maybe (fromMaybe)

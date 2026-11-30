@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleContexts #-}
 
 #if __GLASGOW_HASKELL__ >= 704
 {-# LANGUAGE ConstraintKinds #-}
@@ -44,6 +43,23 @@ module Test.HUnit.Base
   ReportStart, ReportProblem,
   performTest
 ) where
+
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List (concat, map, null, sum, zip)
+import Data.Maybe (Maybe)
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show(showList, showsPrec), showChar, showString)
+import System.IO (IO)
+import Prelude (Num((+)), error)
 
 import Control.Monad (unless, foldM)
 import Data.CallStack

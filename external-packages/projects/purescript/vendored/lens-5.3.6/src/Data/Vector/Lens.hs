@@ -1,7 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE Rank2Types #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 #ifdef TRUSTWORTHY
 {-# LANGUAGE Trustworthy #-}
 #endif
@@ -27,8 +24,6 @@ module Data.Vector.Lens
   -- * Traversal of individual indices
   , ordinals
   ) where
-
-import Prelude ()
 
 import Control.Lens
 import Control.Lens.Internal.List (ordinalNub)

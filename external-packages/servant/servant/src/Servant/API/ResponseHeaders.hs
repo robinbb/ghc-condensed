@@ -24,6 +24,14 @@ module Servant.API.ResponseHeaders
     , HList(..)
     ) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Function (($), (.))
+import Data.Functor (Functor)
+import Data.Eq (Eq((==)))
+import Text.Show (Show)
+import Prelude (seq, type (~))
+
 import           Control.DeepSeq
                  (NFData (..))
 import           Data.ByteString.Char8     as BS

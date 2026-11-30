@@ -104,19 +104,12 @@ common flag-Wall
 Library
   import:           flag-Wall
   Default-Language: Haskell2010
-  Other-Extensions:
+  Other-Extensions: 
         BangPatterns
         CPP
-        DeriveDataTypeable
         ExistentialQuantification
-        FlexibleContexts
-        FlexibleInstances
         GADTs
-        KindSignatures
         MagicHash
-        MultiParamTypeClasses
-        RankNTypes
-        ScopedTypeVariables
         StandaloneDeriving
         TypeFamilies
 
@@ -209,13 +202,8 @@ common tests-common
     Tests.Vector.UnitTests
     Utilities
 
-  default-extensions:
-              ScopedTypeVariables,
+  default-extensions: 
               PatternGuards,
-              MultiParamTypeClasses,
-              FlexibleContexts,
-              RankNTypes,
-              TypeSynonymInstances,
               TypeFamilies,
               TemplateHaskell
 

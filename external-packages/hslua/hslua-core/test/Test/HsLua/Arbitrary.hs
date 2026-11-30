@@ -13,6 +13,10 @@ Instances for QuickCheck's Arbitrary.
 -}
 module Test.HsLua.Arbitrary () where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import HsLua.Core (Type)
 import Test.QuickCheck (Arbitrary(arbitrary))
 import qualified HsLua.Core as Lua

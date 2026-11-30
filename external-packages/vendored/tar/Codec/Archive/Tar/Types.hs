@@ -3,8 +3,6 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE PackageImports #-}
 {-# LANGUAGE QuasiQuotes #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# OPTIONS_HADDOCK hide #-}
 
 -----------------------------------------------------------------------------
@@ -75,6 +73,28 @@ module Codec.Archive.Tar.Types (
   unfoldEntries,
   unfoldEntriesM,
   ) where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (init, length, map, reverse, take, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool, not, otherwise, (&&))
+import Data.Char (Char)
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad)
+import Control.Applicative (Applicative(pure))
+import Data.Foldable (Foldable)
+import Data.Traversable (Traversable)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (Num((+)), fromIntegral, seq, ($!))
 
 import Data.Bifunctor (Bifunctor, bimap)
 import Data.Int      (Int64)

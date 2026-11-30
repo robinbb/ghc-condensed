@@ -2,6 +2,17 @@ module Test.Framework.Runners.TestPattern (
         TestPattern, parseTestPattern, testPatternMatches
     ) where
 
+import Prelude (fromInteger)
+
+import Data.List (any, concat, elem, length, map, splitAt, (++))
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Char (Char)
+import Data.Function (id, ($))
+import Data.Eq (Eq)
+import Data.String (String)
+import Text.Read (Read(readsPrec))
+import Prelude (Num((-)))
+
 import Test.Framework.Utilities
 
 import Text.Regex.Posix.Wrap ( (=~) )

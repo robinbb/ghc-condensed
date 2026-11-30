@@ -1,8 +1,12 @@
 {-# LANGUAGE GADTs               #-}
 {-# LANGUAGE OverloadedLists     #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Data.Swagger.Schema.Generator where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import GHC.IsList (fromList, fromListN, toList)
+import Prelude (fromInteger, fromRational, negate)
 
 import           Prelude                                 ()
 import           Prelude.Compat

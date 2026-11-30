@@ -1,6 +1,5 @@
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE EmptyDataDecls #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE Safe #-}
 {-# LANGUAGE TypeFamilies #-}
 
@@ -19,6 +18,22 @@
 module Data.Bifunctor.Joker
   ( Joker(..)
   ) where
+
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
+
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Foldable (Foldable(foldMap))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq)
+import Data.Ord (Ord((>)), Ordering)
+import Data.Int (Int)
+import Text.Read (Read, ReadS, lex, readParen)
+import Text.Show (Show, ShowS, showChar, showParen, showString)
 
 import Data.Biapplicative
 import Data.Bifoldable

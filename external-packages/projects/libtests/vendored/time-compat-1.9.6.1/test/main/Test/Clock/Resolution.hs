@@ -3,6 +3,8 @@ module Test.Clock.Resolution
     ( testResolutions
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Concurrent
 import Data.Fixed
 import Data.Time.Clock.Compat

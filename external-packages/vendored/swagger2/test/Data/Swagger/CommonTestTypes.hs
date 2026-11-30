@@ -1,8 +1,11 @@
 {-# LANGUAGE DeriveGeneric       #-}
 {-# LANGUAGE QuasiQuotes         #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Data.Swagger.CommonTestTypes where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 
 import           Prelude               ()
 import           Prelude.Compat

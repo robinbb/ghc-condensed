@@ -1,8 +1,9 @@
 {-# LANGUAGE
-  FlexibleInstances,
   TemplateHaskell #-}
 
 module Inspection.Boilerplate where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Applicative (liftA2)
 import Language.Haskell.TH

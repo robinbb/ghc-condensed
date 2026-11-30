@@ -40,6 +40,8 @@ module Graphics.Rendering.Chart.Renderable(
     rect_cornerStyle,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad
 import Control.Lens
 import Data.Default.Class

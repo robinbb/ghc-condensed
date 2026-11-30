@@ -2,6 +2,18 @@
 
 module Data.Generics.Any where
 
+import Control.Monad ((>>))
+
+import Data.Either (Either, either)
+import Data.Bool (Bool(False), otherwise, (&&))
+import Data.Function (const, ($), (.))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (asTypeOf, error)
+
 import Control.Exception
 import Control.Monad.Trans.State
 import qualified Data.Data as D
@@ -94,7 +106,7 @@ compose0 (Any x) c = Any $ fromConstrB err y `asTypeOf` x
 recompose :: Any -> [Any] -> Any
 recompose (Any x) cs | null s = Any $ res `asTypeOf` x
                      | otherwise = err
-    where (res,s) = runState (fromConstrM field $ D.toConstr x) cs
+    where (res,s) = runState (fromConstrM field (D.toConstr x) >>= \r -> return (r `asTypeOf` x)) cs
 
           field :: Data d => State [Any] d
           field = do cs <- get

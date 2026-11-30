@@ -9,6 +9,10 @@ module Data.Set.Optics
   , setOf
   ) where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Set (Set)
 import qualified Data.Set as Set
 

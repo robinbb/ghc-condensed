@@ -1,9 +1,13 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE LambdaCase #-}
+
 {-# LANGUAGE MultiWayIf #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE PatternSynonyms #-}
 module Lazyfoo.Lesson13 (main) where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Monad
 import Data.Monoid

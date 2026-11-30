@@ -3,6 +3,12 @@
 
 module Test.Tasty.Patterns.Types where
 
+import Data.Maybe (Maybe)
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+
 import GHC.Generics
 
 -- | @since 1.0

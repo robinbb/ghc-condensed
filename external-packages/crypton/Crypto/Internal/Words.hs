@@ -12,6 +12,10 @@ module Crypto.Internal.Words (
     w32to64,
 ) where
 
+import Prelude (fromInteger)
+
+import Prelude (fromIntegral)
+
 import Data.Bits
 import Data.Memory.ExtendedWords
 import Data.Word

@@ -10,6 +10,14 @@ module Annex.GitOverlay (
 	AltIndexFile(..),
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (either)
+import Data.Bool (Bool(True))
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((==)))
+
 import qualified Control.Exception as E
 
 import Annex.Common

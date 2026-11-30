@@ -3,6 +3,8 @@ module Test.Calendar.MonthOfYear
   )
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Foldable
 import Data.Time.Calendar.Compat
 import Test.Tasty

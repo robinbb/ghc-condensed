@@ -106,16 +106,9 @@ Library
   Other-Extensions:
         BangPatterns
         CPP
-        DeriveDataTypeable
         ExistentialQuantification
-        FlexibleContexts
-        FlexibleInstances
         GADTs
-        KindSignatures
         MagicHash
-        MultiParamTypeClasses
-        RankNTypes
-        ScopedTypeVariables
         StandaloneDeriving
         TypeFamilies
 
@@ -209,12 +202,7 @@ common tests-common
     Utilities
 
   default-extensions:
-              ScopedTypeVariables,
               PatternGuards,
-              MultiParamTypeClasses,
-              FlexibleContexts,
-              RankNTypes,
-              TypeSynonymInstances,
               TypeFamilies,
               TemplateHaskell
 

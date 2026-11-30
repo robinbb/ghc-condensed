@@ -1,6 +1,7 @@
 {-# LANGUAGE BangPatterns, CPP, OverloadedStrings #-}
 {-# OPTIONS_GHC -fno-warn-warnings-deprecations #-}
 module QC.Text (tests) where
+import Data.String (fromString)
 
 #if !MIN_VERSION_base(4,8,0)
 import Control.Applicative ((<*>), (<$>))

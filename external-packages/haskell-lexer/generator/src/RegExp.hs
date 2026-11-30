@@ -1,5 +1,7 @@
 module RegExp where
 --import List
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import MUtils(usort)
 
 infixl 2 !,-!,:!,:-!

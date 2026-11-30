@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UndecidableInstances #-}
 module Brick.Types.EventM
@@ -9,6 +7,12 @@ module Brick.Types.EventM
   , getVtyContext
   )
 where
+
+import Data.Function (($), (.))
+import Data.Functor (Functor)
+import Control.Monad (Monad)
+import Control.Applicative (Applicative)
+import System.IO (IO)
 
 import Control.Monad.Catch (MonadThrow, MonadCatch, MonadMask)
 #if !MIN_VERSION_base(4,13,0)

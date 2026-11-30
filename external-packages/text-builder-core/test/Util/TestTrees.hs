@@ -1,5 +1,7 @@
 module Util.TestTrees where
 
+import Data.String (fromString)
+
 import Data.List.NonEmpty (NonEmpty (..))
 import Data.Monoid
 import Data.Semigroup

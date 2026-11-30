@@ -1,8 +1,6 @@
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE TypeFamilies #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE Trustworthy #-}
 
 -----------------------------------------------------------------------------
@@ -23,6 +21,8 @@ module Data.Functor.Contravariant.Coyoneda
   , lowerCoyoneda
   , hoistCoyoneda
   ) where
+
+import Data.Function (id, (.))
 
 import Control.Arrow
 import Data.Functor.Contravariant

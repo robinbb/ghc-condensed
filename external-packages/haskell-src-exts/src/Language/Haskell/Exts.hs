@@ -39,6 +39,19 @@ module Language.Haskell.Exts (
     , readExtensions
     ) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False), otherwise, (&&))
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.String (String)
+import Prelude (error, seq)
+
 import Language.Haskell.Exts.Build
 import Language.Haskell.Exts.Comments
 import Language.Haskell.Exts.Parser

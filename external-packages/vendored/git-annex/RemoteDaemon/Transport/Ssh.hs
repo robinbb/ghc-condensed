@@ -7,6 +7,15 @@
 
 module RemoteDaemon.Transport.Ssh (transport, transportUsingCmd) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Right), either)
+import Data.Function (id, ($))
+import System.IO (FilePath)
+import Prelude (error)
+
 import Annex.Common
 import Annex.Ssh
 import RemoteDaemon.Types

@@ -1,5 +1,7 @@
 module Test.Calendar.MonthDayRef where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 testMonthDayRef :: String
 testMonthDayRef =
   unlines

@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase           #-}
 {-# LANGUAGE OverloadedStrings    #-}
 {- |
    Module      : Text.Pandoc.Lua.Marshal.Chunks
@@ -14,6 +13,19 @@ module Text.Pandoc.Lua.Marshal.Chunks
   , peekChunkedDoc
   , pushChunkedDoc
   ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Control.Monad (Monad((>>=)))
+import Control.Applicative (Applicative(pure))
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
 
 import Control.Monad ((<$!>))
 import Data.Tree (Tree (..))

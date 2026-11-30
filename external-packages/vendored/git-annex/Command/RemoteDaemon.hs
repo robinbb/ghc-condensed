@@ -9,6 +9,13 @@
 
 module Command.RemoteDaemon where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (const, ($))
+
 import Command
 import RemoteDaemon.Core
 import Utility.Daemon

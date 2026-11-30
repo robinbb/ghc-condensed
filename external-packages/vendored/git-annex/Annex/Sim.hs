@@ -9,6 +9,23 @@
 
 module Annex.Sim where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational)
+
+import Data.Either (Either(Left, Right))
+import Data.Tuple (uncurry)
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Function (const, flip, id, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>), (>=)))
+import Data.Enum (Enum(pred, succ))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (Num(negate, (+), (-)), error)
+
 import Annex.Common hiding (RemoteName)
 import Utility.DataUnits
 import Types.NumCopies
@@ -700,7 +717,8 @@ getSimActionComponents (ActionWhile a b) st =
 	mingle [] subbs st' c = (st', reverse c ++ subbs)
 	mingle subas [] st' c = (st', reverse c ++ subas)
 	mingle (suba:subas) (subb:subbs) st' c = 
-		let (coinflip, st'') = simRandom st' random id
+		let coinflip :: Bool
+		    (coinflip, st'') = simRandom st' random id
 		in if coinflip
 			then mingle subas (subb:subbs) st'' (suba:c)
 			else mingle (suba:subas) subbs st'' (subb:c)
@@ -916,6 +934,7 @@ randomPreferredContentExpression' terms rng =
 	go c n rng' = 
 		let (idx, rng'') = randomR (0, nterms - 1) rng'
 		    term = terms !! idx
+		    notted, combineand :: Bool
 		    (notted, rng''') = random rng''
 		    (combineand, rng'''') = random rng'''
 		    combiner = if null c
@@ -930,10 +949,11 @@ randomPreferredContentExpression' terms rng =
 randomWords :: Int -> StdGen -> ([Word8], StdGen)
 randomWords = go []
   where
+	go :: [Word8] -> Int -> StdGen -> ([Word8], StdGen)
 	go c n g
 		| n < 1 = (c, g)
 		| otherwise = 
-			let (w, g') = random g
+			let (w, g') = random g :: (Word8, StdGen)
 			in go (w:c) (pred n) g'
 
 genSimKey :: ByteSize -> SimState t -> (Key, SimState t)

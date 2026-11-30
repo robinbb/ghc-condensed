@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, FlexibleContexts, ScopedTypeVariables, TypeFamilies #-}
+{-# LANGUAGE CPP, TypeFamilies #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 {- |
    Module      : Data.Graph.Inductive.Arbitrary
@@ -45,6 +45,8 @@ module Data.Graph.Inductive.Arbitrary
        , arbitraryEdges
        , GraphNodesEdges(..)
        ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Data.Graph.Inductive.Graph        (DynGraph, Graph, LEdge,
                                                     LNode, Node, delNode,

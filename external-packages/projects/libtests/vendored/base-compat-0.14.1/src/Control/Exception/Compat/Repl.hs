@@ -5,4 +5,5 @@
 module Control.Exception.Compat.Repl (
   module Control.Exception.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" Control.Exception.Compat

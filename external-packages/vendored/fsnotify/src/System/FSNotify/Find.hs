@@ -3,6 +3,11 @@
 
 module System.FSNotify.Find where
 
+import Data.List (map, zip)
+import Data.Bool (Bool, not, (&&), (||))
+import Data.Function (($))
+import System.IO (IO)
+
 import Control.Monad
 import Control.Monad.IO.Class
 import System.Directory (doesDirectoryExist, listDirectory, pathIsSymbolicLink)

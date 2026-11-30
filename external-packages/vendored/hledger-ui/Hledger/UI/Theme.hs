@@ -17,6 +17,17 @@ module Hledger.UI.Theme (
 )
 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map)
+import Data.Tuple (fst, snd)
+import Data.Function (($))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+
 import Data.Map qualified as M
 import Data.Maybe
 import Graphics.Vty

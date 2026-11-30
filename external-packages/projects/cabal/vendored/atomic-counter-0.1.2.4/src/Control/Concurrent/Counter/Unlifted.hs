@@ -18,7 +18,6 @@
 
 {-# LANGUAGE CPP                  #-}
 {-# LANGUAGE GHCForeignImportPrim #-}
-{-# LANGUAGE KindSignatures       #-}
 {-# LANGUAGE MagicHash            #-}
 {-# LANGUAGE UnboxedTuples        #-}
 {-# LANGUAGE UnliftedFFITypes     #-}

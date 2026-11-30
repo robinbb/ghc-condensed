@@ -4,6 +4,10 @@
 
 module EmbedTestGenerator (testGen) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Default
 import Network.Mime (MimeType)
 import Yesod.EmbeddedStatic.Types

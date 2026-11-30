@@ -1,4 +1,4 @@
-{-# LANGUAGE Rank2Types, CPP #-}
+{-# LANGUAGE CPP #-}
 #if __GLASGOW_HASKELL__ >= 800
 {-# LANGUAGE TemplateHaskellQuotes #-}
 #else
@@ -24,6 +24,20 @@ module Test.QuickCheck.All(
   polyQuickCheck,
   polyVerboseCheck,
   monomorphic) where
+
+import Prelude (fromInteger)
+
+import Data.List (and, concat, dropWhile, elem, filter, lines, map,
+                  takeWhile, zip, (++))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), not, (||))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+import Prelude (Integer, error)
 
 import Language.Haskell.TH
 import Test.QuickCheck.Property hiding (Result)

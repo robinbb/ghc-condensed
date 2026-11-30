@@ -1,7 +1,7 @@
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module AutoCompare (benchmark, sanityCheck) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.DeepSeq
 import Control.Monad

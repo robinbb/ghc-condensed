@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP              #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-|
 Module      : Statistics.Test.Levene
 Description : Levene's test for homogeneity of variances.
@@ -25,6 +24,21 @@ module Statistics.Test.Levene (
     Center(..),
     levenesTest
 ) where
+
+import Prelude (fromInteger, fromRational)
+
+import Data.List (length, sum)
+import Data.Either (Either(Left, Right))
+import Data.Bool (otherwise, (||))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Data.Eq (Eq)
+import Data.Ord (Ord((<), (<=), (>=)))
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (Double, Fractional((/)), Num(abs, (*), (-)),
+                RealFloat(isInfinite, isNaN), RealFrac(ceiling), error,
+                fromIntegral, subtract)
 
 import Control.Monad
 import qualified Data.Vector           as V

@@ -3,6 +3,14 @@ module Language.Haskell.Lexer.Utils
   , Token(..)
   ) where
 
+import Prelude (fromInteger)
+
+import Data.List (null, reverse)
+import Data.Char (Char)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (Num((+), (-)))
+
 import Language.Haskell.Lexer.Tokens
 
 gotEOF :: [a] -> [(Token,[a])]

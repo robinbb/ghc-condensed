@@ -53,6 +53,10 @@ module Optics.AffineFold
   -- | <<diagrams/AffineFold.png AffineFold in the optics hierarchy>>
   ) where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Maybe
 
 import Data.Profunctor.Indexed

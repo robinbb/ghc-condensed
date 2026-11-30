@@ -1,8 +1,6 @@
 {-# LANGUAGE CPP                       #-}
-{-# LANGUAGE DeriveDataTypeable        #-}
 {-# LANGUAGE DeriveGeneric             #-}
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE RankNTypes                #-}
 {-# LANGUAGE Trustworthy               #-}
 
 -- needed for Data instance
@@ -87,6 +85,9 @@ module Data.Fix (
 
 -- Explicit imports help dodge unused imports warnings,
 -- as we say what we want from Prelude
+import Control.Monad (fail)
+import Prelude (fromInteger)
+
 import Data.Traversable (Traversable (..))
 import Prelude (Eq (..), Functor (..), Monad (..), Ord (..), Read (..), Show (..), showParen, showString, ($), (.), (=<<))
 

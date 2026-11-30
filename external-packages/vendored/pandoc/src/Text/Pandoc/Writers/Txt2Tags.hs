@@ -14,6 +14,19 @@ Txt2Tags:  <https://www.txt2tags.org/>
 -}
 
 module Text.Pandoc.Writers.Txt2Tags ( writeTxt2Tags ) where
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (all, map, maximum, null, zip, zipWith)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(False, True), otherwise, (||))
+import Data.Function (flip, ($), (.))
+import Data.Functor (Functor(fmap, (<$)), (<$>))
+import Control.Monad (Monad(return), mapM)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.Semigroup (Semigroup((<>)))
+import Prelude (Integral(div), Num((-)))
 import Control.Monad (zipWithM)
 import Control.Monad.Reader (ReaderT, asks, local, runReaderT)
 import Data.Default (Default (..))

@@ -11,6 +11,13 @@ module Data.ASN1.Stream
     , getConstructedEndRepr
     ) where
 
+import Prelude (fromInteger)
+
+import Data.Bool (otherwise)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (Num((+), (-)))
+
 import Data.ASN1.Types
 import Data.ASN1.Types.Lowlevel
 

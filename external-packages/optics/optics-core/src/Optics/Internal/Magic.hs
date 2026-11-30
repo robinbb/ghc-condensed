@@ -5,6 +5,10 @@
 -- warning in subsequent releases.
 module Optics.Internal.Magic where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- | How about a magic trick? I'm gonna make the coverage condition disappear.
 class Dysfunctional field k s t a b | field s -> k t a b
                                     , field t -> k s a b

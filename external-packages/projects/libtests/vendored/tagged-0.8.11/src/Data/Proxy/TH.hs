@@ -14,6 +14,15 @@ module Data.Proxy.TH
   , pr1
   ) where
 
+import Data.List (break, dropWhile, foldr, map, takeWhile)
+import Data.Bool (not, otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (mapM)
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Prelude (error, undefined)
+
 import Data.Char
 import Data.Proxy (Proxy(..))
 import Language.Haskell.TH

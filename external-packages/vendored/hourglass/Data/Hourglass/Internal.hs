@@ -17,6 +17,7 @@ module Data.Hourglass.Internal
     ) where
 
 #ifdef WINDOWS
+
 import Data.Hourglass.Internal.Win
 #else
 import Data.Hourglass.Internal.Unix

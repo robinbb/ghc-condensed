@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, NondecreasingIndentation, DeriveDataTypeable, BangPatterns #-}
+{-# LANGUAGE CPP, BangPatterns #-}
 
 -----------------------------------------------------------------------------
 -- |
@@ -109,6 +109,20 @@ module Network.BSD
 
     ) where
 
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>), (>>=)), mapM)
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (error, fromIntegral, undefined)
+
 import qualified Network.Socket as N
 
 import Control.Concurrent (MVar, newMVar, withMVar)
@@ -199,10 +213,10 @@ getServiceByName :: N.ServiceName         -- Service Name
                  -> IO ServiceEntry     -- Service Entry
 getServiceByName name proto = withLock $ do
  withCString name  $ \ cstr_name  -> do
- withCString proto $ \ cstr_proto -> do
- throwNoSuchThingIfNull "Network.BSD.getServiceByName" "no such service entry"
-   $ c_getservbyname cstr_name cstr_proto
- >>= peek
+   withCString proto $ \ cstr_proto -> do
+     throwNoSuchThingIfNull "Network.BSD.getServiceByName" "no such service entry"
+       $ c_getservbyname cstr_name cstr_proto
+    >>= peek
 
 foreign import CALLCONV unsafe "getservbyname"
   c_getservbyname :: CString -> CString -> IO (Ptr ServiceEntry)
@@ -211,9 +225,9 @@ foreign import CALLCONV unsafe "getservbyname"
 getServiceByPort :: N.PortNumber -> ProtocolName -> IO ServiceEntry
 getServiceByPort port proto = withLock $ do
  withCString proto $ \ cstr_proto -> do
- throwNoSuchThingIfNull "Network.BSD.getServiceByPort" "no such service entry"
-   $ c_getservbyport (fromIntegral port) cstr_proto
- >>= peek
+   throwNoSuchThingIfNull "Network.BSD.getServiceByPort" "no such service entry"
+     $ c_getservbyport (fromIntegral port) cstr_proto
+  >>= peek
 
 foreign import CALLCONV unsafe "getservbyport"
   c_getservbyport :: CInt -> CString -> IO (Ptr ServiceEntry)
@@ -316,9 +330,9 @@ instance Storable ProtocolEntry where
 getProtocolByName :: ProtocolName -> IO ProtocolEntry
 getProtocolByName name = withLock $ do
  withCString name $ \ name_cstr -> do
- throwNoSuchThingIfNull "Network.BSD.getProtocolByName" ("no such protocol name: " ++ name)
-   $ c_getprotobyname name_cstr
- >>= peek
+   throwNoSuchThingIfNull "Network.BSD.getProtocolByName" ("no such protocol name: " ++ name)
+     $ c_getprotobyname name_cstr
+  >>= peek
 
 foreign import  CALLCONV unsafe  "getprotobyname"
    c_getprotobyname :: CString -> IO (Ptr ProtocolEntry)
@@ -450,9 +464,9 @@ foreign import CALLCONV safe "gethostbyname"
 getHostByAddr :: N.Family -> N.HostAddress -> IO HostEntry
 getHostByAddr family addr = do
  with addr $ \ ptr_addr -> withLock $ do
- throwNoSuchThingIfNull "Network.BSD.getHostByAddr" "no such host entry"
-   $ c_gethostbyaddr ptr_addr (fromIntegral (sizeOf addr)) (N.packFamily family)
- >>= peek
+   throwNoSuchThingIfNull "Network.BSD.getHostByAddr" "no such host entry"
+     $ c_gethostbyaddr ptr_addr (fromIntegral (sizeOf addr)) (N.packFamily family)
+  >>= peek
 
 foreign import CALLCONV safe "gethostbyaddr"
    c_gethostbyaddr :: Ptr N.HostAddress -> CInt -> CInt -> IO (Ptr HostEntry)

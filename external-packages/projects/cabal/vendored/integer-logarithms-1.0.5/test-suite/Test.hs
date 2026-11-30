@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Tasty
 
 import qualified Math.NumberTheory.LogarithmsTests as Logarithms

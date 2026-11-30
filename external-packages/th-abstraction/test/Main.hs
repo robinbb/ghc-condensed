@@ -1,11 +1,9 @@
-{-# Language CPP, FlexibleContexts, TypeFamilies, KindSignatures, TemplateHaskell, GADTs, RankNTypes, MagicHash, ConstraintKinds, PolyKinds #-}
+{-# Language CPP, TypeFamilies, TemplateHaskell, GADTs, MagicHash, ConstraintKinds #-}
 
 #if __GLASGOW_HASKELL__ < 806
-{-# Language TypeInType #-}
 #endif
 
 #if __GLASGOW_HASKELL__ >= 807
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE TypeApplications #-}
 #endif
 
@@ -33,6 +31,23 @@ the versions of GHC supported by this package.
 
 -}
 module Main (main) where
+
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.List (length, map, null, unlines, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either, either)
+import Data.Bool (Bool(True))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return), MonadFail(fail), mapM, mapM_, sequence)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Read (Read)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Double, undefined)
 
 import           Control.Monad (unless, when, zipWithM_)
 import qualified Data.Map as Map
@@ -884,7 +899,7 @@ t61Test =
 
 t66Test :: IO ()
 t66Test =
-  $(do [dec] <- [d| data Foo a b :: (* -> *) -> * -> * where
+  $(do [dec] <- [d| data Foo a b :: (Type -> Type) -> Type -> Type where
                       MkFoo :: a -> b -> f x -> Foo a b f x |]
        info <- normalizeDec dec
        let [a,b,f,x] = map mkName ["a","b","f","x"]

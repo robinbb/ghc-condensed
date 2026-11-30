@@ -3,6 +3,22 @@
 -- | Note: this module is re-exported as a whole from "Test.Tasty.Runners"
 module Test.Tasty.Runners.Utils where
 
+import Data.Eq ((==))
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (foldr)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Num((-)), seq)
+
 import Control.Exception
 import Text.Printf
 import Foreign.C (CInt)

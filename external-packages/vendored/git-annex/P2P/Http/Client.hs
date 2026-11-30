@@ -8,8 +8,7 @@
  -}
 
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE DataKinds, TypeApplications #-}
-{-# LANGUAGE ScopedTypeVariables #-}
+{-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE CPP #-}
 
 module P2P.Http.Client (
@@ -17,6 +16,18 @@ module P2P.Http.Client (
 	module P2P.Http.Types,
 	Validity(..),
 ) where
+
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (const, flip, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((>=)))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Num((+), (-)), error, fromIntegral)
 
 import Types
 import P2P.Http.Types

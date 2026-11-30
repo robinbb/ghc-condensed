@@ -1,6 +1,8 @@
 -- | Bundles compiled PureScript modules for the browser.
 module Command.Bundle (command) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import System.Exit (exitFailure)

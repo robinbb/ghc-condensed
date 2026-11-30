@@ -1,12 +1,11 @@
 {-# OPTIONS_HADDOCK not-home #-}
-{-# LANGUAGE InstanceSigs #-}
-{-# LANGUAGE LambdaCase #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE TypeFamilies #-}
 module Hedgehog.Internal.Distributive (
     MonadTransDistributive(..)
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Control.Monad (join)
 import           Control.Monad.Morph (MFunctor(..))

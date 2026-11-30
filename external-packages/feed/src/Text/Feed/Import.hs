@@ -1,5 +1,3 @@
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE TypeSynonymInstances #-}
 {-# LANGUAGE CPP #-}
 
 --------------------------------------------------------------------
@@ -25,6 +23,7 @@ module Text.Feed.Import
   , readRSS1 -- :: XML.Element -> Maybe Feed
   , readAtom -- :: XML.Element -> Maybe Feed
   ) where
+
 
 import Prelude.Compat
 

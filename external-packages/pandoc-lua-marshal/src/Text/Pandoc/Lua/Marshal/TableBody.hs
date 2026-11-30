@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings    #-}
-{-# LANGUAGE LambdaCase           #-}
 {- |
 Copyright               : © 2021-2026 Albert Krewinkel,
                           © 2025-2026 Sean Soon
@@ -15,6 +14,19 @@ module Text.Pandoc.Lua.Marshal.TableBody
   , typeTableBody
   , mkTableBody
   ) where
+
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Maybe (maybe)
+import Data.Bool (Bool(False))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>=)), (=<<))
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+import Prelude (($!))
 
 import Control.Applicative (optional)
 import Data.Aeson (encode)

@@ -1,5 +1,10 @@
 module Data.Conduit.FilesystemSpec (spec) where
 
+import Control.Monad ((>>), (>>=))
+
+import Data.Bool (Bool(False, True), not)
+import Data.Function (($), (.))
+
 import Test.Hspec
 import Data.Conduit
 import qualified Data.Conduit.List as CL

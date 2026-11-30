@@ -32,6 +32,9 @@ module SDL.Raw.Haptic (
   numHaptics
 ) where
 
+import Data.Function (($))
+import System.IO (IO)
+
 import Control.Monad.IO.Class
 import Data.Word
 import Foreign.C.String

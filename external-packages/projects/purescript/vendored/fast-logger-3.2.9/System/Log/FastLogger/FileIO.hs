@@ -20,6 +20,14 @@ module System.Log.FastLogger.FileIO (
     isFDValid,
 ) where
 
+import Prelude (fromInteger, negate)
+
+import Data.Tuple (fst)
+import Data.Bool (Bool(False))
+import Data.Eq (Eq((/=)))
+import System.IO (FilePath, IO)
+import Prelude (fromIntegral)
+
 import Foreign.Ptr (Ptr)
 import GHC.IO.Device (close)
 import GHC.IO.FD (openFile, stderr, stdout, writeRawBufferPtr)

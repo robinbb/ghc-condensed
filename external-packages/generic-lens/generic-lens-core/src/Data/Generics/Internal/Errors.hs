@@ -1,10 +1,6 @@
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE TypeFamilies #-}
-{-# LANGUAGE KindSignatures #-}
-{-# LANGUAGE PolyKinds #-}
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE KindSignatures #-}
 
 -------------------------------------------------------------------------------
 ---- |
@@ -47,7 +43,7 @@ type family Defined (break :: Type -> Type) (err :: Constraint) (a :: k) :: k wh
   Defined Void1 _ _ = Any
   Defined _ _     k = k
 
-type family Defined_list (break :: [*]) (err :: Constraint) (a :: k) :: k where
+type family Defined_list (break :: [Type]) (err :: Constraint) (a :: k) :: k where
   Defined_list '[Void] _ _ = Any
   Defined_list _ _        k = k
 

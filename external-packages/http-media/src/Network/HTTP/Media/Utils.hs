@@ -10,6 +10,18 @@ module Network.HTTP.Media.Utils
   )
 where
 
+import Data.String (fromString)
+
+import Data.List (elem, filter, notElem, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst)
+import Data.Bool (Bool, not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function ((.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq((==)))
+
 import Data.ByteString (ByteString)
 import qualified Data.ByteString.Char8 as BS
 import Data.Char (isControl)

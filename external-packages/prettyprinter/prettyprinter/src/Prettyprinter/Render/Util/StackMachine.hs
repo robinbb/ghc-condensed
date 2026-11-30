@@ -31,6 +31,12 @@ module Prettyprinter.Render.Util.StackMachine (
 
 
 
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad((>>=)))
+import Control.Applicative (Applicative(liftA2, pure, (<*>)))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+
 import           Data.Text           (Text)
 import qualified Data.Text           as T
 

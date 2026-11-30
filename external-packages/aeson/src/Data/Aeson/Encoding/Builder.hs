@@ -37,6 +37,8 @@ module Data.Aeson.Encoding.Builder
     , ascii5
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Aeson.Internal.Prelude
 
 import Data.Aeson.Types.Internal (Value (..), Key)

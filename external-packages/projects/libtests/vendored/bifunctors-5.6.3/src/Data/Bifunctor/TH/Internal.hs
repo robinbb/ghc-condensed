@@ -12,6 +12,26 @@ Template Haskell-related utilities.
 -}
 module Data.Bifunctor.TH.Internal where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (all, any, elem, foldr, length, map, reverse, take, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return), mapM)
+import Data.Foldable (Foldable(foldMap))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Show (Show(show))
+import Prelude (Num((-)), error, seq)
+
 import           Control.Applicative
 import           Data.Bifunctor (Bifunctor(..))
 import           Data.Bifoldable (Bifoldable(..))

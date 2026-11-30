@@ -51,6 +51,18 @@ module OpenSSL.BN
     )
     where
 
+import Control.Monad (fmap, (>>))
+import Prelude (fromInteger)
+
+import Data.Bool (Bool(True))
+import Data.Function (const, ($), (.))
+import Control.Monad (Monad(return, (>>=)), MonadFail(fail))
+import Data.Eq (Eq((/=), (==)))
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integer, fromIntegral)
+
 import           Control.Exception hiding (try)
 import qualified Data.ByteString as BS
 import           Foreign.Marshal

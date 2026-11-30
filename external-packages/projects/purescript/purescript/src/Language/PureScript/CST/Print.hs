@@ -10,6 +10,8 @@ module Language.PureScript.CST.Print
   , printTrailingComment
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Data.DList qualified as DList

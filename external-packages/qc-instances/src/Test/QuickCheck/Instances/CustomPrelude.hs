@@ -8,6 +8,8 @@ module Test.QuickCheck.Instances.CustomPrelude (
     module Export,
 ) where
 
+import Control.Monad ((>>=))
+
 import Control.Applicative as Export (Applicative (pure, (<*>)), (<$>))
 import Data.Traversable    as Export (Traversable (..))
 import Prelude             as Export

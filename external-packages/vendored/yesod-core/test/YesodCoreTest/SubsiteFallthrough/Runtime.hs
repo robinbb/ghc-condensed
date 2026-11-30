@@ -1,5 +1,3 @@
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE QuasiQuotes #-}
 {-# LANGUAGE TemplateHaskell #-}
@@ -14,6 +12,10 @@
 -- when the subsite was generated with fallthrough on. See
 -- "YesodCoreTest.SubsiteFallthrough.Data" for the subsite definitions.
 module YesodCoreTest.SubsiteFallthrough.Runtime (specs) where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Test.Hspec
 import Yesod.Core

@@ -1,5 +1,7 @@
-{-# LANGUAGE QuasiQuotes, ScopedTypeVariables, FlexibleContexts, FlexibleInstances, MultiParamTypeClasses, UndecidableInstances #-}
+{-# LANGUAGE QuasiQuotes, UndecidableInstances #-}
 module Main where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Monad.Trans(MonadIO(liftIO))
 import Data.Text (pack)

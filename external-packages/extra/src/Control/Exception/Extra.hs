@@ -1,4 +1,4 @@
-{-# LANGUAGE ScopedTypeVariables, CPP, ConstraintKinds #-}
+{-# LANGUAGE CPP, ConstraintKinds #-}
 {-# OPTIONS_GHC -fno-warn-duplicate-exports #-}
 
 -- | Extra functions for "Control.Exception".

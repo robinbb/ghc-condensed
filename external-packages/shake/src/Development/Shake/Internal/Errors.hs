@@ -1,4 +1,4 @@
-{-# LANGUAGE DeriveDataTypeable, PatternGuards, RecordWildCards, ConstraintKinds #-}
+{-# LANGUAGE PatternGuards, RecordWildCards, ConstraintKinds #-}
 
 -- | Errors seen by the user
 module Development.Shake.Internal.Errors(
@@ -10,6 +10,17 @@ module Development.Shake.Internal.Errors(
     errorMultipleRulesMatch, errorRuleRecursion, errorComplexRecursion, errorNoApply,
     errorDirectoryNotFile, errorNoHash
     ) where
+
+import Prelude (fromInteger)
+
+import Data.Bool (Bool)
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (Num((+), (-)))
 
 import Data.Tuple.Extra
 import Control.Exception.Extra

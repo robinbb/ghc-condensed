@@ -5,6 +5,13 @@ module Text.Jasmine
     , minifyFile
     ) where
 
+import Data.Either (Either(Left, Right))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+
 import           Data.ByteString.Builder (Builder)
 import qualified Data.ByteString.Builder as Builder
 import qualified Data.ByteString.Lazy.Char8 as LBS

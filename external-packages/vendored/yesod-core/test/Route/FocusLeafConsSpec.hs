@@ -20,6 +20,8 @@
 -- constructors @FocusIndexR@ and @FocusShowR Int@.
 module Route.FocusLeafConsSpec (spec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Hspec
 import Language.Haskell.TH
 import Yesod.Routes.TH.Types

@@ -1,5 +1,10 @@
 -- | BigTable benchmark using the html-minimalist package from hackage.
 --
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+import Data.Function (($))
+import System.IO (IO)
 import Text.HTML.Light hiding (map)
 import Criterion.Main
 

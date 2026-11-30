@@ -6,8 +6,6 @@
  -}
 
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE BangPatterns #-}
 
 module Utility.Url (
@@ -43,6 +41,21 @@ module Utility.Url (
 	conduitUrlSchemes,
 	extendUrlWithPath,
 ) where
+
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (const, id, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (Integer)
 
 import Common
 import Utility.Debug
@@ -311,7 +324,7 @@ getUrlInfo url uo = case parseURIRelaxed url of
 	existscurl u curlparams = do
 		output <- catchDefaultIO "" $
 			readProcess "curl" $ toCommand curlparams
-		let len = extractlencurl output
+		let len = extractlencurl output :: Maybe Integer
 		let good = found len Nothing
 		let isftp = or
 			[ "ftp" `isInfixOf` uriScheme u

@@ -1,9 +1,9 @@
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE RankNTypes #-}
 module Data.Aeson.Internal.TH (
     letrecE,
     autoletE,
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.IORef              (IORef, atomicModifyIORef, newIORef, readIORef)
 import Control.Concurrent.MVar (newEmptyMVar, putMVar, takeMVar)

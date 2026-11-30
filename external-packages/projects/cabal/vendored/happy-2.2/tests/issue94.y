@@ -16,6 +16,7 @@ prod
   : IDENT { () }
 
 {
+import Prelude  -- prelude-imports: no dump; list the names by hand
 data Token = EOF | Identifier String
 
 type P a = String -> (a, String)

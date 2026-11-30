@@ -19,6 +19,17 @@ module Git.LsTree (
 	formatLsTree,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (FilePath)
+import Prelude (fromIntegral)
+
 import Common
 import Git
 import Git.Command

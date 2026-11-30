@@ -1,8 +1,9 @@
-{-# LANGUAGE DataKinds, KindSignatures, 
-            FunctionalDependencies, FlexibleInstances,
-            OverloadedLabels, ScopedTypeVariables #-}
+{-# LANGUAGE FunctionalDependencies,
+            OverloadedLabels #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 module Spec.OverloadedLabels.OverloadedLabels where
+import Data.Int (Int)
+import Prelude (Num(fromInteger))
 import GHC.OverloadedLabels (IsLabel(..))
 import GHC.TypeLits (Symbol)
 

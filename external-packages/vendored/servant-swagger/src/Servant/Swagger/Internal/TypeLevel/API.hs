@@ -1,11 +1,11 @@
 {-# LANGUAGE ConstraintKinds #-}
-{-# LANGUAGE DataKinds #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UndecidableInstances #-}
 
 module Servant.Swagger.Internal.TypeLevel.API where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Kind (Type)
 import GHC.Exts (Constraint)

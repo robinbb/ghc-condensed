@@ -14,4 +14,6 @@
 
 module Generics.SYB.Text (module Data.Generics.Text) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Generics.Text

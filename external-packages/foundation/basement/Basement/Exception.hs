@@ -7,7 +7,6 @@
 --
 -- Common part for vectors
 --
-{-# LANGUAGE DeriveDataTypeable #-}
 module Basement.Exception
     ( OutOfBound(..)
     , OutOfBoundOperation(..)

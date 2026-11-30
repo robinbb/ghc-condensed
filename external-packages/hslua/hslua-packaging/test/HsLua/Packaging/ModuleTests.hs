@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase        #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TypeApplications #-}
 {-|
@@ -12,6 +11,10 @@ Portability : Requires GHC 8 or later.
 Tests creating and loading of modules with Haskell.
 -}
 module HsLua.Packaging.ModuleTests (tests) where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import HsLua.Core
 import HsLua.Marshalling

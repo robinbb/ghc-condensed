@@ -15,6 +15,7 @@ module Data.Memory.Internal.DeepSeq
     ) where
 
 #ifdef WITH_DEEPSEQ_SUPPORT
+
 import Control.DeepSeq
 #else
 import Data.Word

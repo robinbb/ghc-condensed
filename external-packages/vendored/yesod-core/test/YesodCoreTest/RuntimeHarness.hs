@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE OverloadedStrings #-}
 
 -- | A single WAI round-trip helper shared by the parameterized / nested
@@ -14,6 +13,10 @@ module YesodCoreTest.RuntimeHarness
     , assertGet
     , assertRequestRaw
     ) where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.ByteString.Lazy (ByteString)
 import Data.Text (Text)

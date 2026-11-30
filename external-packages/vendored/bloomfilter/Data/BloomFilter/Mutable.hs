@@ -1,5 +1,5 @@
-{-# LANGUAGE BangPatterns, CPP, Rank2Types,
-    TypeOperators,FlexibleContexts #-}
+{-# LANGUAGE BangPatterns, CPP,
+    TypeOperators #-}
 
 -- |
 -- Module: Data.BloomFilter.Mutable

@@ -1,6 +1,5 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 {-# LANGUAGE OverloadedStrings        #-}
-{-# LANGUAGE ScopedTypeVariables      #-}
 {-|
 Module      : HsLua.ObjectOrientation.Generic
 Copyright   : © 2021-2026 Albert Krewinkel
@@ -46,6 +45,24 @@ module HsLua.ObjectOrientation.Generic
   , Alias
   , AliasIndex (..)
   ) where
+
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List (map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (uncurry)
+import Data.Bool (not)
+import Data.Function (flip, ($), (.))
+import Data.Functor (Functor((<$)))
+import Control.Monad (Monad(return, (>>=)), MonadFail(fail))
+import Control.Applicative (Applicative((*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import System.IO (IO)
+import Prelude (Num((+)))
 
 import Control.Monad (forM_, void, when)
 import Data.Maybe (mapMaybe)

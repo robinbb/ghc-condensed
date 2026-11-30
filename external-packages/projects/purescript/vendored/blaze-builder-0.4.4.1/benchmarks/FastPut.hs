@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, BangPatterns, Rank2Types #-}
+{-# LANGUAGE CPP, BangPatterns #-}
 -- |
 -- Module      : FastPut
 -- Copyright   : (c) 2010 Simon Meier
@@ -12,6 +12,8 @@
 -- like the 'Builder' monoid.
 --
 module FastPut where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Foreign
 import Data.Monoid

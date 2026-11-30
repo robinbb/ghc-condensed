@@ -9,6 +9,9 @@ For license and copyright information, see the file LICENSE
 
 
 module WildMatchtest(tests) where
+import Data.List ((++))
+import Data.Bool (not)
+import Data.Function (($))
 import Test.HUnit
 import System.Path.WildMatch
 import TestUtils

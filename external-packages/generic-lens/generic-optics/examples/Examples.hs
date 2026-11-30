@@ -16,6 +16,10 @@
 
 module Examples where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Function ((&))
 import Optics.Core
 import Data.Generics.Product

@@ -1,8 +1,8 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE Safe #-}
 
 module Test.SmallCheck.SeriesMonad where
+
 
 import Control.Applicative (Applicative, Alternative, (<$>), pure, (<*>), empty, (<|>))
 import Control.Arrow (second)

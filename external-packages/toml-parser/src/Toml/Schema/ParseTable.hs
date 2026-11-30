@@ -29,6 +29,18 @@ module Toml.Schema.ParseTable (
     getTable,
     ) where
 
+import Control.Monad ((>>=), (>>))
+
+import Data.List (foldr, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function ((.))
+import Data.Functor (Functor)
+import Control.Monad (Monad, MonadFail(fail))
+import Control.Applicative (Applicative(pure))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (($!))
+
 import Control.Applicative (Alternative, empty)
 import Control.Monad (MonadPlus)
 import Control.Monad.Trans.Class (lift)

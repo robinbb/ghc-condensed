@@ -13,6 +13,14 @@ module Test.Tasty.Ingredients
   , composeReporters
   ) where
 
+import Data.List (map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (uncurry)
+import Data.Bool (Bool, (&&))
+import Data.Function (($), (.))
+import System.IO (IO)
+import Prelude (error)
+
 import Control.Monad
 import Data.Proxy
 import qualified Data.Foldable as F

@@ -6,9 +6,21 @@ manipulation and let binding goop
 (c) 1993-2001 Andy Gill, Simon Marlow
 -----------------------------------------------------------------------------
 
-> {-# LANGUAGE ScopedTypeVariables #-}
 > module Happy.Frontend.AttrGrammar.Mangler (rewriteAttributeGrammar) where
 
+> import Prelude (fromInteger)
+> import Data.List (concat, elem, foldr, head, length, lookup, map, tail,
+>                   (++))
+> import Data.Either (Either(Left, Right))
+> import Data.Tuple (fst, snd)
+> import Data.Bool (otherwise)
+> import Data.Function (($), (.))
+> import Data.Eq (Eq((==)))
+> import Data.Ord (Ord(compare, (>)))
+> import Data.Int (Int)
+> import Data.String (String)
+> import Text.Show (Show(show))
+> import Prelude (Num((+)), error)
 > import Happy.Grammar
 > import Happy.Frontend.ParseMonad.Class
 > import Happy.Frontend.AttrGrammar

@@ -36,6 +36,13 @@ module Math.NumberTheory.Logarithms
     , wordLog2'
     ) where
 
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Prelude (Integer, Integral(quot, toInteger),
+                Num(fromInteger, (*), (+), (-)), error, fromIntegral, (^))
+
 import GHC.Exts
 
 import Data.Bits

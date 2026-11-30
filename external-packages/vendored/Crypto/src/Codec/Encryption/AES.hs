@@ -1,5 +1,3 @@
-{-# LANGUAGE FlexibleInstances    #-}
-{-# LANGUAGE TypeSynonymInstances #-}
 
 -----------------------------------------------------------------------------
 -- |
@@ -18,6 +16,8 @@
 module Codec.Encryption.AES (
    -- * Function Types
    encrypt, decrypt, AESKey) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Codec.Encryption.AESAux
 import           Codec.Utils

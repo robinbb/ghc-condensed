@@ -1,7 +1,8 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE NamedFieldPuns #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 module VerifyEvalTerminfoCaps where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Blaze.ByteString.Builder.Internal.Write (runWrite, getBound)
 import Data.Terminfo.Eval

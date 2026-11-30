@@ -12,6 +12,17 @@ module Utility.Lsof (
 	query,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(True), otherwise)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (error)
+
 import Common
 import BuildInfo
 import Utility.Env.Set

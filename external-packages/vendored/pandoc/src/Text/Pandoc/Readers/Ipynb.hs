@@ -1,7 +1,4 @@
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE FlexibleContexts  #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {- |
    Module      : Text.Pandoc.Readers.Ipynb
    Copyright   : Copyright (C) 2019-2024 John MacFarlane
@@ -15,6 +12,21 @@ Ipynb (Jupyter notebook JSON format) reader for pandoc.
 -}
 module Text.Pandoc.Readers.Ipynb ( readIpynb )
 where
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (lookup, map)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Bool (not, otherwise, (||))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return), mapM, mapM_)
+import Data.Eq (Eq((/=), (==)))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show(show))
+import Prelude (Integer, RealFrac(floor))
 import Crypto.Hash (hashWith, SHA1(SHA1))
 import Data.Char (isDigit)
 import Data.Maybe (fromMaybe)
@@ -28,7 +40,7 @@ import Data.Ipynb as Ipynb
 import Text.Pandoc.Class.PandocMonad
 import Text.Pandoc.MIME (extensionFromMimeType)
 import Text.Pandoc.Shared (tshow)
-import Text.Pandoc.UTF8
+import Text.Pandoc.UTF8 hiding (fromString)
 import Text.Pandoc.Walk (walk)
 import Text.Pandoc.Error
 import Data.Text (Text)

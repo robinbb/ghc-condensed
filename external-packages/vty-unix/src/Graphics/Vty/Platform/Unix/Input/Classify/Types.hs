@@ -9,6 +9,9 @@ module Graphics.Vty.Platform.Unix.Input.Classify.Types
   )
 where
 
+import Data.Eq (Eq)
+import Text.Show (Show)
+
 import Graphics.Vty.Input.Events
 
 import Data.ByteString.Char8 (ByteString)

@@ -1,9 +1,6 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE QuasiQuotes #-}
 {-# LANGUAGE StandaloneDeriving #-}
@@ -17,6 +14,22 @@ module Database.Persist.TH.CommentSpec
     ( CommentModel (..)
     , spec
     ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map)
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(True))
+import Data.Function (id, ($))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq)
+import Data.String (String)
+import Data.Monoid (Monoid(mconcat))
+import Text.Show (Show)
+import System.IO (IO)
 
 import TemplateTestImports
 

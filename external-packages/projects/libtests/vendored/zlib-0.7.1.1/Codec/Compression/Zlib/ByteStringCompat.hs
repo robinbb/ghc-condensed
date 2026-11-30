@@ -6,6 +6,8 @@
 {-# LANGUAGE MagicHash #-}
 module Codec.Compression.Zlib.ByteStringCompat (mkBS, withBS) where
 
+import Data.Int (Int)
+
 import Data.ByteString.Internal (ByteString (..))
 import Data.Word (Word8)
 import Foreign.ForeignPtr (ForeignPtr)

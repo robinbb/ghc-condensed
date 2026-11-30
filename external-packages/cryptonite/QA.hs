@@ -1,5 +1,6 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 module Main where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Language.Haskell.Exts      hiding (ModuleName)
 import qualified Language.Haskell.Exts as E

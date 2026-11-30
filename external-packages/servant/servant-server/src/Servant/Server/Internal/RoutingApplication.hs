@@ -1,5 +1,8 @@
 module Servant.Server.Internal.RoutingApplication where
 
+import Data.Function (($))
+import System.IO (IO)
+
 import           Network.Wai
                  (Application, Request, Response, ResponseReceived)
 import           Servant.Server.Internal.RouteResult

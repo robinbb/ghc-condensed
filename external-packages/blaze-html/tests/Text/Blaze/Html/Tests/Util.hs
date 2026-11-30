@@ -6,6 +6,8 @@ module Text.Blaze.Html.Tests.Util
     , renderUsingUtf8
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Blaze.ByteString.Builder as B (toLazyByteString)
 import Blaze.ByteString.Builder.Char.Utf8 as B (fromString)
 import Data.Text.Lazy.Encoding (encodeUtf8)

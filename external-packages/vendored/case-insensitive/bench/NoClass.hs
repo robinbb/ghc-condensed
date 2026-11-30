@@ -1,5 +1,7 @@
 module NoClass ( CI, mk ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Control.DeepSeq            ( NFData, rnf, deepseq )
 import           Data.ByteString            ( ByteString )
 import qualified Data.ByteString      as B  ( map )

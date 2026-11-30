@@ -17,9 +17,6 @@
     DeriveFoldable
   , DeriveFunctor
   , DeriveTraversable
-  , FlexibleContexts
-  , LambdaCase
-  , NoImplicitPrelude
   , OverloadedStrings
   , PackageImports
   , RecordWildCards
@@ -45,6 +42,13 @@
 --
 
 module Main (main) where
+
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import GHC.Records (getField)
+import Prelude (fromInteger, fromRational, negate)
 
 import Protolude hiding (intercalate, readFile, writeFile)
 import qualified Protolude

@@ -13,6 +13,8 @@ module Data.ByteArray.Encoding
     , Base(..)
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Data.ByteArray.Types
 import qualified Data.ByteArray.Types        as B
 import qualified Data.ByteArray.Methods      as B

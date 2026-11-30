@@ -12,6 +12,20 @@ module Test.HUnit.Text
 )
 where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, negate)
+
+import Data.List (elem, foldl1, length, map, null, replicate, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), (&&), (||))
+import Data.Function (id)
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show), ShowS)
+import System.IO (IO)
+
 import Test.HUnit.Base
 
 import Data.CallStack

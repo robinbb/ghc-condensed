@@ -5,6 +5,16 @@ module Network.Wai.Middleware.Timeout (
     timeoutAs,
 ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Maybe (maybe)
+import Data.Function (($))
+import Control.Monad ((=<<))
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+import Prelude (Num((*)))
+
 import Network.HTTP.Types (Status, status503)
 import Network.Wai
 import qualified System.Timeout as Timeout

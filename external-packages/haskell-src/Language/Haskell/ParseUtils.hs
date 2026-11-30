@@ -29,6 +29,8 @@ module Language.Haskell.ParseUtils (
         , checkRevDecls         -- [HsDecl] -> P [HsDecl]
  ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Language.Haskell.ParseMonad
 import           Language.Haskell.Pretty
 import           Language.Haskell.Syntax

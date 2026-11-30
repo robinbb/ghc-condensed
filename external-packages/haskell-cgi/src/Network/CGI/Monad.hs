@@ -1,4 +1,3 @@
-{-# LANGUAGE MultiParamTypeClasses #-}
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  Network.CGI.Monad

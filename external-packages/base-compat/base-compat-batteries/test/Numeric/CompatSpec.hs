@@ -1,5 +1,17 @@
 module Numeric.CompatSpec (main, spec) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List (map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Data.Int (Int)
+import Text.Read (ReadS)
+import Text.Show (ShowS)
+import System.IO (IO)
+import Prelude (Double, Integer)
+
 import Test.Hspec
 import Numeric.Compat
 

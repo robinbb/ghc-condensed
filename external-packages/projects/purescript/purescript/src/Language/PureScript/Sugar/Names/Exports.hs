@@ -3,6 +3,8 @@ module Language.PureScript.Sugar.Names.Exports
   , resolveExports
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 import Protolude (headDef)
 

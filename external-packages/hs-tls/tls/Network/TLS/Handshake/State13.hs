@@ -22,6 +22,13 @@ module Network.TLS.Handshake.State13 (
     popPendingRecvAction,
 ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import System.IO (IO)
+import Prelude (Num((+)))
+
 import Control.Concurrent.MVar
 import Data.IORef
 

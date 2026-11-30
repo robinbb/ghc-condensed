@@ -8,6 +8,11 @@ module Text.CSS.Render
     , renderAttr
     ) where
 
+import Data.List (map)
+import Data.Function ((.))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+
 import Data.Text (Text)
 import Data.Text.Lazy.Builder (Builder, fromText, singleton)
 import Data.Monoid (mempty, mconcat)

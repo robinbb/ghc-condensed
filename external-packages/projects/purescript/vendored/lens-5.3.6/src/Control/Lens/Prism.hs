@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE Rank2Types #-}
 
 #ifdef TRUSTWORTHY
 {-# LANGUAGE Trustworthy #-}
@@ -49,8 +48,6 @@ module Control.Lens.Prism
   -- * Prismatic profunctors
   , Choice(..)
   ) where
-
-import Prelude ()
 
 import Control.Applicative
 import qualified Control.Lens.Internal.List as List

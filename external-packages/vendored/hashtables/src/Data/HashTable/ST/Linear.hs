@@ -1,7 +1,6 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE CPP          #-}
 {-# LANGUAGE MagicHash    #-}
-{-# LANGUAGE RankNTypes   #-}
 
 {-| An implementation of linear hash tables. (See
 <http://en.wikipedia.org/wiki/Linear_hashing>). Use this hash table if you...
@@ -345,7 +344,7 @@ delete' buckets h0 k = do
 
 
 ------------------------------------------------------------------------------
-split :: (Hashable k) =>
+split :: forall s k v. (Hashable k) =>
          (HashTable_ s k v)
       -> ST s (HashTable_ s k v)
 split ht@(HashTable lvl splitptr buckets) = do
@@ -391,7 +390,8 @@ split ht@(HashTable lvl splitptr buckets) = do
 
     -- rehash old bucket
     debug $ "split: rehashing bucket"
-    let f = uncurry $ primitiveInsert ht'
+    let f :: (k, v) -> ST s Int
+        f = uncurry $ primitiveInsert ht'
     forceSameType f (uncurry $ primitiveInsert ht)
 
     Bucket.mapM_ f oldBucket

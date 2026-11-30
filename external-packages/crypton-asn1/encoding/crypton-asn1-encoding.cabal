@@ -50,7 +50,6 @@ library
       src
   other-extensions:
       CPP
-      RankNTypes
       ViewPatterns
   ghc-options: -Wall
   build-depends:
@@ -79,7 +78,6 @@ test-suite tests-asn1-encoding
       src
   other-extensions:
       CPP
-      RankNTypes
       ViewPatterns
   ghc-options: -Wall
   build-depends:

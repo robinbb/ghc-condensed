@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE OverloadedStrings #-}
 module Text.Emoji
 ( emojis
@@ -9,6 +8,8 @@ module Text.Emoji
 , baseEmojis
 , zwjEmojis
 ) where
+
+import Data.String (fromString)
 
 import Prelude
 import Data.Char (chr, ord)

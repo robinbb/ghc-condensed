@@ -17,6 +17,14 @@
 -- | QuickCheck utilities for testing.
 module QuickCheckUtil where
 
+import Data.List (map)
+import Data.Tuple (uncurry)
+import Data.Bool (Bool)
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import System.IO (IO)
+
 --------------------------------------------------------------------------------
 
 -- CPP: GHC >= 8 for NonEmpty
@@ -55,6 +63,8 @@ version, thus simplifying dlist.cabal and reducing the maintenance effort.
 
 -}
 
+-- QuickCheck 2.19 provides these instances itself.
+#if !MIN_VERSION_QuickCheck(2,19,0)
 instance Arbitrary1 NonEmpty where
   liftArbitrary arb = liftA2 (:|) arb (liftArbitrary arb)
   liftShrink shr (x :| xs) = mapMaybe nonEmpty . liftShrink shr $ x : xs
@@ -64,5 +74,6 @@ instance Arbitrary a => Arbitrary (NonEmpty a) where
   arbitrary = arbitrary1
   {-# INLINABLE shrink #-}
   shrink = shrink1
+#endif
 
 #endif

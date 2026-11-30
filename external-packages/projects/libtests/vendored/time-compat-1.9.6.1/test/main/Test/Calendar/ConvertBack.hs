@@ -2,6 +2,8 @@ module Test.Calendar.ConvertBack
     ( convertBack
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Time.Calendar
 import Data.Time.Calendar.Julian
 import Data.Time.Calendar.OrdinalDate

@@ -3,6 +3,8 @@ module Test.LocalTime.TimeOfDay
   )
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Time.LocalTime.Compat
 import Test.Arbitrary ()
 import Test.Tasty

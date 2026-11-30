@@ -90,6 +90,10 @@ module Optics.Iso
   )
   where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Tuple
 import Data.Bifunctor
 import Data.Coerce

@@ -5,6 +5,9 @@ module Network.HTTP.Semantics.Status (
     setStatus,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Data.ByteString (ByteString)
 import qualified Data.ByteString.Char8 as C8
 import Data.ByteString.Internal (unsafeCreate)

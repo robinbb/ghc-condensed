@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 
 -- | Module for accessing minified chart code (<http://www.chartjs.org/>).
 --   As an example:
@@ -30,6 +29,8 @@ module Language.Javascript.Chart
     file,
   )
 where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Char
 import Data.Data

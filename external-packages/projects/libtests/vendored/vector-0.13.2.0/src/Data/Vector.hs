@@ -1,9 +1,5 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE TypeFamilies #-}
 
 -- |
@@ -175,6 +171,11 @@ module Data.Vector (
   freeze, thaw, copy, unsafeFreeze, unsafeThaw, unsafeCopy
 ) where
 
+import Data.Eq ((==))
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+import Control.Monad (fail)
+
 import Data.Vector.Mutable  ( MVector(..) )
 import Data.Primitive.Array
 import qualified Data.Vector.Fusion.Bundle as Bundle
@@ -188,7 +189,6 @@ import Control.DeepSeq ( NFData(rnf)
 
 import Control.Monad ( MonadPlus(..), liftM, ap )
 #if !MIN_VERSION_base(4,13,0)
-import Control.Monad (fail)
 #endif
 import Control.Monad.ST ( ST, runST )
 import Control.Monad.Primitive

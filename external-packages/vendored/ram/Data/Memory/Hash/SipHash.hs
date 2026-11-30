@@ -9,13 +9,14 @@
 -- reference: <http://131002.net/siphash/siphash.pdf>
 --
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 module Data.Memory.Hash.SipHash
     ( SipKey(..)
     , SipHash(..)
     , hash
     , hashWith
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Data.Memory.Endian
 import           Data.Memory.Internal.Compat

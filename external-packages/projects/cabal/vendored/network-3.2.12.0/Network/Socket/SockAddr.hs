@@ -17,6 +17,12 @@ module Network.Socket.SockAddr (
     recvBufMsgWith,
 ) where
 
+import Data.Either (Either(Left, Right))
+import Data.Bool (not, otherwise)
+import Data.Function (($))
+import System.IO (IO)
+import Prelude (IOError)
+
 import Control.Concurrent.STM (STM)
 import Control.Exception (IOException, throwIO, try)
 import System.Directory (removeFile)

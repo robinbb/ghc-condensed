@@ -2,6 +2,11 @@
 
 module Main (main) where
 
+import Data.String (fromString)
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Miso hiding (go, set)
 
 #ifndef __GHCJS__

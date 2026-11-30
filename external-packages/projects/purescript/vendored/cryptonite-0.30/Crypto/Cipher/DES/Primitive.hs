@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleInstances #-}
 
 -----------------------------------------------------------------------------
 -- |
@@ -16,6 +15,16 @@ module Crypto.Cipher.DES.Primitive
     , decrypt
     , Block(..)
     ) where
+
+import Prelude (fromInteger)
+
+import Data.List (concat, drop, foldl, iterate, length, map, sum, tail,
+                  take, zipWith, (++), (!!))
+import Data.Bool (Bool)
+import Data.Function (flip, ($))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import Prelude (Integral(mod), Num((+), (-)), error, (^))
 
 import Data.Word
 import Data.Bits

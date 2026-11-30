@@ -58,6 +58,20 @@ module Text.Pandoc.Readers.Docx.Combine ( combineBlocks
                                         )
        where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (any, elem, filter, length, null, reverse, splitAt)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (uncurry)
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Data.Eq (Eq((==)))
+import Data.Monoid (Monoid(mempty))
+import Prelude (Num((-)))
+
 import qualified Data.List as L
 import Data.Bifunctor
 import Data.Sequence ( ViewL (..), ViewR (..), viewl, viewr, spanr, spanl

@@ -1,7 +1,5 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE Rank2Types #-}
 
 -- | the State module contains calls related to state
 -- initialization/manipulation which is use by the Receiving module
@@ -70,6 +68,15 @@ module Network.TLS.State (
     genRandom,
     withRNG,
 ) where
+
+import Data.String (fromString)
+
+import Data.Either (Either)
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (error)
 
 import Control.Monad.State.Strict
 import Crypto.Random

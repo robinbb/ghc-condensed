@@ -1,5 +1,7 @@
 module Properties (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Tasty (TestTree, testGroup)
 
 import qualified Properties.HashMapLazy

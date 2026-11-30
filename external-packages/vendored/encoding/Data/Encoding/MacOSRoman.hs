@@ -1,5 +1,5 @@
 {- This file has been auto-generated. Do not edit it. -}
-{-# LANGUAGE MagicHash,DeriveDataTypeable #-}
+{-# LANGUAGE MagicHash #-}
 {- |  /Notes on Mac OS Roman:/
      
         This is a legacy Mac OS encoding; in the Mac OS X Carbon and Cocoa

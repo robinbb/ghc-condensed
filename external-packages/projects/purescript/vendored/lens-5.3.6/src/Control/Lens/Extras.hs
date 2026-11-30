@@ -15,6 +15,9 @@ module Control.Lens.Extras
   , module Data.Data.Lens
   ) where
 
+import Data.Bool (Bool, not)
+import Data.Function ((.))
+
 import Control.Lens
 import Data.Data.Lens
 

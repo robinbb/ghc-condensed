@@ -17,6 +17,10 @@
 
 module Main where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Generics
 import Data.Generics.Product
 import Data.Generics.Sum

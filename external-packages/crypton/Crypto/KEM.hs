@@ -37,6 +37,11 @@ module Crypto.KEM (
     SharedSecret (..),
 ) where
 
+import Data.Eq (Eq)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+
 import Data.Kind (Type)
 
 import Crypto.Error (CryptoFailable)

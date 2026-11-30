@@ -19,6 +19,8 @@ module Crypto.Store.KeyWrap.AES
     , unwrapPad
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Data.Bits
 import           Data.ByteArray (ByteArray, ByteArrayAccess, Bytes)
 import qualified Data.ByteArray as B

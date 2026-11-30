@@ -8,6 +8,18 @@ module Hakyll.Web.Pandoc.FileType
     ) where
 
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (uncurry)
+import Data.Function (($), (.))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Text.Read (Read)
+import Text.Show (Show)
+import System.IO (FilePath)
+
 --------------------------------------------------------------------------------
 import           System.FilePath        (splitExtension)
 

@@ -1,5 +1,14 @@
 module InvariantSpec (main, spec) where
 
+import Control.Monad ((>>))
+
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Data.Eq (Eq)
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Integer)
+
 import Data.Functor.Invariant
 import Test.Hspec
 import Test.Hspec.QuickCheck (prop)

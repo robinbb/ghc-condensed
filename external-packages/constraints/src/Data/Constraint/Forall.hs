@@ -1,16 +1,11 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE FunctionalDependencies #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE ConstraintKinds #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE TypeFamilies #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE UndecidableSuperClasses #-}
 {-# LANGUAGE Trustworthy #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE QuantifiedConstraints #-}
 {-# LANGUAGE GADTs #-}
 
@@ -35,6 +30,10 @@ module Data.Constraint.Forall
   , forall_
   ) where
 
+import Data.Function (($))
+import Prelude (type (~))
+
+import Data.Kind (Type)
 import Data.Constraint
 import Unsafe.Coerce (unsafeCoerce)
 
@@ -88,7 +87,7 @@ instT = Sub $
 type Forall1 p = Forall p
 -- | Instantiate a quantified constraint on kind @* -> *@.
 -- This is now redundant since @'inst'@ became polykinded.
-inst1 :: forall (p :: (* -> *) -> Constraint) (f :: * -> *). Forall p :- p f
+inst1 :: forall (p :: (Type -> Type) -> Constraint) (f :: Type -> Type). Forall p :- p f
 inst1 = inst
 
 -- | A representation of the quantified constraint

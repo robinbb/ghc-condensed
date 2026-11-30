@@ -1,7 +1,5 @@
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  Control.Lens.Internal.Getter
@@ -17,8 +15,6 @@ module Control.Lens.Internal.Getter
   , AlongsideLeft(..)
   , AlongsideRight(..)
   ) where
-
-import Prelude ()
 
 import Control.Lens.Internal.Prelude
 import Data.Bifoldable

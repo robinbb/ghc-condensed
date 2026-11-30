@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 
@@ -20,6 +19,17 @@ module Crypto.PubKey.RSA.Types (
     private_n,
     private_e,
 ) where
+
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Function (($), (.))
+import Data.Eq (Eq)
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Text.Read (Read)
+import Text.Show (Show(showsPrec), showChar, showParen, showString, shows)
+import Prelude (Integer, seq)
 
 import Crypto.Debug (DebugShow (..))
 import Crypto.Internal.Imports

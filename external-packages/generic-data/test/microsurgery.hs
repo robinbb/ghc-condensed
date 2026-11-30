@@ -1,18 +1,17 @@
 {-# LANGUAGE
     CPP,
     DeriveGeneric,
-    DataKinds,
     TypeApplications #-}
 
 #if __GLASGOW_HASKELL__ >= 806
 {-# LANGUAGE
     DerivingVia,
-    ExplicitNamespaces,
     TypeOperators #-}
 #endif
 
 -- @DataKinds@ and @TypeApplications@ for @renameFields@ and @renameConstrs@
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.Tasty
 import Test.Tasty.HUnit
 

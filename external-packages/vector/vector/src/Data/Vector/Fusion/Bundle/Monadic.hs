@@ -1,12 +1,7 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE KindSignatures #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 -- |
 -- Module      : Data.Vector.Fusion.Bundle.Monadic
 -- Copyright   : (c) Roman Leshchinskiy 2008-2010
@@ -86,6 +81,10 @@ module Data.Vector.Fusion.Bundle.Monadic (
   fromVector, reVector, fromVectors, concatVectors,
   fromStream, chunks, elements
 ) where
+
+import Data.Eq ((==))
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
 
 import Data.Vector.Generic.Base
 import qualified Data.Vector.Generic.Mutable.Base as M

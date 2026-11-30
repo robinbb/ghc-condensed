@@ -1,7 +1,7 @@
-{-# LANGUAGE DeriveDataTypeable #-}
-{-# LANGUAGE RankNTypes         #-}
 
 module LocalQuantors () where
+
+import Prelude (error)
 
 -- A datatype with a locally quantified component
 -- Seems to be too polymorphic to descend into structure!

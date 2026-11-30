@@ -11,6 +11,11 @@ module Network.Socket.SendFile.Handle (
   sendFileIterWith'
   ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import System.IO (IO)
+
 import System.IO (Handle, hFileSize)
 
 import qualified Network.Socket.SendFile.Internal as Internal

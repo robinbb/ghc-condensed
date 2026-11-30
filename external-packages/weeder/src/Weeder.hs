@@ -1,11 +1,7 @@
-{-# language ApplicativeDo #-}
 {-# language BlockArguments #-}
 {-# language DeriveGeneric #-}
 {-# language DeriveAnyClass #-}
-{-# language FlexibleContexts #-}
-{-# language LambdaCase #-}
 {-# language NamedFieldPuns #-}
-{-# language NoImplicitPrelude #-}
 {-# language OverloadedLabels #-}
 {-# language OverloadedStrings #-}
 {-# language TupleSections #-}
@@ -30,6 +26,9 @@ module Weeder
    where
 
 -- algebraic-graphs
+import Data.String (fromString)
+import GHC.OverloadedLabels (fromLabel)
+
 import Algebra.Graph ( Graph, edge, empty, overlay, vertex, stars, star, overlays, vertexSet )
 import Algebra.Graph.ToGraph ( dfs )
 

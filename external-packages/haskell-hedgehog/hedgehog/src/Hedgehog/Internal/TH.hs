@@ -1,12 +1,13 @@
 {-# OPTIONS_HADDOCK not-home #-}
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE TemplateHaskell #-}
 module Hedgehog.Internal.TH (
     TExpQ
   , discover
   , discoverPrefix
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import qualified Data.List as List
 import qualified Data.Map as Map

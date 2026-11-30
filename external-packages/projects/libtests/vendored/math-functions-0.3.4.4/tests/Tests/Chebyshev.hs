@@ -2,6 +2,8 @@
 
 module Tests.Chebyshev ( tests ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Vector.Unboxed                  (fromList)
 import Test.Tasty
 import Test.Tasty.QuickCheck                (testProperty)

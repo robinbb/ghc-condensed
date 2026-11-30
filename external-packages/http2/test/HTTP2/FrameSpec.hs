@@ -2,6 +2,14 @@
 
 module HTTP2.FrameSpec where
 
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Prelude (error)
+
 import Test.Hspec
 
 import qualified Data.ByteString as BS

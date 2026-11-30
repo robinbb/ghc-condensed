@@ -1,5 +1,5 @@
 {- This file has been auto-generated. Do not edit it. -}
-{-# LANGUAGE MagicHash,DeriveDataTypeable #-}
+{-# LANGUAGE MagicHash #-}
 {- |
 
 0	 = &#0; (0)

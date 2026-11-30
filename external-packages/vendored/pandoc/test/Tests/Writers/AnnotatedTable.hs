@@ -15,6 +15,8 @@ module Tests.Writers.AnnotatedTable
   )
 where
 
+import Data.String (fromString)
+
 import           Prelude
 import qualified Data.Foldable                 as F
 import qualified Data.List.NonEmpty            as NonEmpty

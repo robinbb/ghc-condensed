@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE RankNTypes #-}
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  Data.Generics.Text
@@ -25,11 +24,22 @@ module Data.Generics.Text (
     gread
 
  ) where
+import Data.Eq ((==))
 
 ------------------------------------------------------------------------------
 
 #ifdef __HADDOCK__
 import Prelude
+#else
+import Data.List (foldr, (++))
+import Data.Maybe (maybe)
+import Data.Bool (not)
+import Data.Function (id, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Read (reads)
+import Text.Show (ShowS, showChar, showString, shows)
+import Prelude (undefined)
 #endif
 import Control.Monad
 import Data.Data
@@ -84,7 +94,7 @@ gread = readP_to_S gread'
  where
 
   -- Helper for recursive read
-  gread' :: Data a' => ReadP a'
+  gread' :: forall a'. Data a' => ReadP a'
   gread' = allButString `extR` stringCase
 
    where
@@ -100,6 +110,7 @@ gread = readP_to_S gread'
       getArg = undefined
 
     -- The generic default for gread
+    allButString :: ReadP a'
     allButString =
       do
                 -- Drop "  (  "

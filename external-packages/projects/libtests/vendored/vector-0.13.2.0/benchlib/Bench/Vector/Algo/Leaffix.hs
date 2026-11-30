@@ -1,5 +1,7 @@
 module Bench.Vector.Algo.Leaffix where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Vector.Unboxed as V
 
 leaffix :: (Vector Int, Vector Int) -> Vector Int

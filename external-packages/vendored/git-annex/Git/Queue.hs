@@ -21,6 +21,18 @@ module Git.Queue (
 	merge,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True), not)
+import Data.Function (const, ($))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(max, (>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (FilePath)
+import Prelude (Num((*), (+), (-)), error)
+
 import Utility.SafeCommand
 import Common
 import Git

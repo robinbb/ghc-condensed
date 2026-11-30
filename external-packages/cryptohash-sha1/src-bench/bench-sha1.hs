@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import           Criterion.Main
 import qualified Crypto.Hash.SHA1     as SHA1
 import qualified Data.ByteString      as B

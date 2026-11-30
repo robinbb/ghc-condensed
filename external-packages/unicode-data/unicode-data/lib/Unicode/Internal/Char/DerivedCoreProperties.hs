@@ -20,6 +20,14 @@ module Unicode.Internal.Char.DerivedCoreProperties
     , isAlphabetic
     ) where
 
+import Prelude (fromInteger)
+
+import Data.Bool (Bool(False), otherwise, (&&))
+import Data.Char (Char)
+import Data.Ord (Ord((<), (<=), (>=)))
+import Data.Int (Int)
+import Prelude (Num((+), (-)))
+
 import Data.Bits (Bits(..))
 import Data.Char (ord)
 import Data.Int (Int8)

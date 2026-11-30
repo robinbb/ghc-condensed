@@ -9,6 +9,8 @@ module PKCS12.Instances
     , arbitraryPKCS12
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.ByteArray as B
 import           Data.ByteString (ByteString)
 #if !(MIN_VERSION_base(4,11,0))

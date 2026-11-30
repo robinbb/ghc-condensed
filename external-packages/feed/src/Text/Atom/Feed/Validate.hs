@@ -44,6 +44,9 @@ module Text.Atom.Feed.Validate
   , checkUri
   ) where
 
+
+import Data.String (fromString)
+
 import Prelude.Compat
 
 import Data.XML.Types

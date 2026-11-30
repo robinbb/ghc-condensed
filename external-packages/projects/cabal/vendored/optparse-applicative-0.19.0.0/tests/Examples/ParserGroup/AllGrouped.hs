@@ -2,6 +2,8 @@
 
 module Examples.ParserGroup.AllGrouped (opts, main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Semigroup ((<>))
 import Options.Applicative
 

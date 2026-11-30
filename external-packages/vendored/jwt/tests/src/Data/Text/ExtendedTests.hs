@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings   #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TemplateHaskell     #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 module Data.Text.ExtendedTests
@@ -7,6 +6,8 @@ module Data.Text.ExtendedTests
     main
   , defaultTestGroup
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Data.String           (fromString)
 import qualified Data.Text.Extended    as T

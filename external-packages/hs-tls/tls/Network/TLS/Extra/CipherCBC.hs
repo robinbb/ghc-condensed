@@ -12,6 +12,12 @@ module Network.TLS.Extra.CipherCBC (
     cipher_ECDHE_ECDSA_AES128CBC_SHA256,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.Function ((.))
+import Data.Int (Int)
+import Prelude (Num((-)), error)
+
 import Crypto.Cipher.AES
 import Crypto.Cipher.Types hiding (Cipher, cipherName)
 import Crypto.Error

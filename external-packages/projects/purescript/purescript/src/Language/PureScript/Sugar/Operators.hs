@@ -13,6 +13,8 @@ module Language.PureScript.Sugar.Operators
   , checkFixityExports
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Language.PureScript.AST

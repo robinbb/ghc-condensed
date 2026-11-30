@@ -1,6 +1,8 @@
 
 module Text.HTML.TagSoup2.Str(module Text.StringLike) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Text.StringLike
 
 

@@ -1,6 +1,8 @@
 
 module System.Console.CmdArgs.Test.All(test,demo,Demo,runDemo) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import System.Console.CmdArgs.Explicit
 import System.Console.CmdArgs.Test.Util
 import qualified System.Console.CmdArgs.Test.Explicit as Explicit

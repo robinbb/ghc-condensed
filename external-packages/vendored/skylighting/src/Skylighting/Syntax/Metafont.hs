@@ -4,6 +4,8 @@
 -- Instead, modify xml/metafont.xml and 'make bootstrap'.
 module Skylighting.Syntax.Metafont (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

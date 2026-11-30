@@ -1,10 +1,6 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE MonoLocalBinds #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE FunctionalDependencies #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE Rank2Types #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# OPTIONS_GHC -fno-cse #-}
 {-# OPTIONS_GHC -fno-full-laziness #-}
@@ -47,6 +43,24 @@ module Data.Reflection
       Reifies(..)
     , reify
     ) where
+
+import Control.Monad (fmap, (>>=))
+
+import Data.Bool (otherwise)
+import Data.Function (const, ($), (.))
+import Control.Monad (Monad(return))
+import Data.Foldable (Foldable(foldMap))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
+import System.IO (IO)
+import Prelude (Fractional(fromRational, recip, (/)), Integer,
+                Integral(quotRem),
+                Num(abs, fromInteger, negate, signum, (*), (+), (-)), error,
+                fromIntegral, type (~))
 
 import Foreign.Ptr
 import Foreign.StablePtr

@@ -15,6 +15,21 @@
 
 module DBusTests.Introspection (test_Introspection) where
 
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(min))
+import Data.String (String)
+
 import Control.Monad (liftM, liftM2)
 import Test.QuickCheck
 import Test.Tasty

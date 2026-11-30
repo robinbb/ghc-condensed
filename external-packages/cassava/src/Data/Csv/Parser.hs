@@ -24,6 +24,23 @@ module Data.Csv.Parser
     , field
     ) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.List (filter, map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False), not, (&&))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return), MonadFail(fail))
+import Control.Applicative (Applicative(pure, (*>), (<*)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Show (Show)
+import Prelude (($!))
+
 import Data.ByteString.Builder (byteString, toLazyByteString, charUtf8)
 import Control.Applicative (optional)
 import Data.Attoparsec.ByteString.Char8 (char, endOfInput)

@@ -22,6 +22,11 @@ module Text.Megaparsec.Unicode.Tables
   )
 where
 
+import Prelude (fromInteger)
+
+import Data.Int (Int)
+import Data.String (String)
+
 import Data.Array (Array, listArray)
 
 -- | The version of the Unicode Character Database that the tables in

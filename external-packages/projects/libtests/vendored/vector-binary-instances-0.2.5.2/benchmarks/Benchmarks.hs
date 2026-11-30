@@ -1,5 +1,6 @@
 {-# LANGUAGE CPP #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Binary
 import Data.Binary.Get
 import Data.Binary.Put

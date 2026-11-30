@@ -39,6 +39,23 @@ module Web.Cookie
     , parseCookieExpires
     ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (all, drop, foldr1, lookup, map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad((>>=)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>=)))
+import Data.String (String)
+import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Text.Read (read)
+import Text.Show (Show(show))
+import Prelude (Integral(div), Num((+)), Real(toRational), seq)
+
 import qualified Data.ByteString as S
 import qualified Data.ByteString.Char8 as S8
 import qualified Data.ByteString.Lazy as L

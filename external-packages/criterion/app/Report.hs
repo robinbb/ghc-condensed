@@ -1,6 +1,16 @@
 {-# LANGUAGE RecordWildCards #-}
 module Main (main) where
 
+import Control.Monad ((>>=))
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either(Left, Right))
+import Data.Function (($))
+import Control.Monad (Monad((>>)))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+
 import System.Exit (exitSuccess, exitFailure)
 import System.IO (hPutStrLn, stderr)
 

@@ -12,4 +12,6 @@ module Servant.Swagger.TypeLevel
   )
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Servant.Swagger.Internal.TypeLevel

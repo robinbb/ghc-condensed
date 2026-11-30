@@ -1,5 +1,7 @@
 module Main(main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Codec.Utils
 import Codec.Encryption.Blowfish as Blowfish
 import Codec.Encryption.Modes

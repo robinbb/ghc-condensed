@@ -16,6 +16,20 @@
 
 module Annex.Link where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Char (Char)
+import Data.Function (const, flip, id, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<=), (>)))
+import Data.Int (Int)
+import Prelude (Integer, Integral(div), Num((+)), fromIntegral)
+
 import Annex.Common
 import qualified Annex
 import qualified Annex.Queue

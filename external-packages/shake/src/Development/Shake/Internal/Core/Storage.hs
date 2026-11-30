@@ -1,4 +1,4 @@
-{-# LANGUAGE ScopedTypeVariables, RecordWildCards, FlexibleInstances #-}
+{-# LANGUAGE RecordWildCards #-}
 {-# LANGUAGE BangPatterns, GeneralizedNewtypeDeriving #-}
 {-
 This module stores the meta-data so its very important its always accurate

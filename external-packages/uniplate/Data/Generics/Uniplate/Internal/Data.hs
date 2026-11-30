@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, Rank2Types, MagicHash, UnboxedTuples, ExistentialQuantification, ScopedTypeVariables #-}
+{-# LANGUAGE CPP, MagicHash, UnboxedTuples, ExistentialQuantification #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 
 {- |
@@ -6,6 +6,21 @@
 -}
 
 module Data.Generics.Uniplate.Internal.Data where
+
+import Prelude (fromInteger)
+
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (const, id, ($), (.))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>=)))
+import Data.Int (Int)
+import Data.Ratio (Rational)
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+import Prelude (Integer, Num((+)), asTypeOf, error, undefined, ($!))
 
 import Data.Generics.Str
 import Data.Generics.Uniplate.Internal.Utils

@@ -1,6 +1,19 @@
 {-# LANGUAGE ExistentialQuantification #-}
 module Data.Encoding.Base where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False))
+import Data.Function (flip, ($))
+import Control.Monad (Monad(return, (>>)), mapM_)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+
 import Data.Encoding.Exception
 import Data.Encoding.ByteSource
 import Data.Encoding.ByteSink

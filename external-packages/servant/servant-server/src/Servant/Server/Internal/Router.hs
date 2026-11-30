@@ -4,6 +4,21 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Servant.Server.Internal.Router where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (concat, length, map, replicate, (++))
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import Prelude (Num((-)))
+
 import           Data.Function
                  (on)
 import           Data.List

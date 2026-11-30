@@ -7,6 +7,16 @@ module Network.Wai.Handler.Warp.FileInfoCache (
     getInfo, -- test purpose only
 ) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
+import Data.Bool (not, (&&))
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((/=)))
+import Text.Show (Show)
+import System.IO (FilePath, IO)
+import Prelude (Integer, fromIntegral, userError)
+
 import Control.Exception (bracket, onException, throwIO)
 import Control.Reaper
 import Network.HTTP.Date

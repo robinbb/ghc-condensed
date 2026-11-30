@@ -1,5 +1,7 @@
 module Data.Map.Static.Builder where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Static
 import Data.Array.Static.Builder
 

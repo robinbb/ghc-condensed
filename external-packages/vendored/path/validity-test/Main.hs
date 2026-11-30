@@ -1,11 +1,11 @@
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TypeApplications #-}
 {-# OPTIONS_GHC -fno-warn-name-shadowing #-}
 
 -- | Test suite.
 module Main (main) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Path
 import Path.Internal

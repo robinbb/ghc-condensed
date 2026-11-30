@@ -1,6 +1,4 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE PatternGuards #-}
 {-# LANGUAGE Trustworthy #-}
@@ -93,6 +91,36 @@ module Data.Scientific
       -- * Normalization
     , normalize
     ) where
+
+import Data.List (init, length, map, null, repeat, replicate, reverse,
+                  splitAt, take, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Control.Applicative (Applicative((*>), (<*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, max, (<), (<=), (>), (>=)),
+                 Ordering(EQ, GT, LT))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Int (Int)
+import Data.Word (Word)
+import Data.String (String)
+import Data.Ratio (Rational)
+import Text.Read (Read, read)
+import Text.Show (Show(show, showsPrec), ShowS, showChar, showParen,
+                  showString)
+import Prelude (Double, Float, Floating(logBase),
+                Fractional(fromRational, recip, (/)), Integer,
+                Integral(quotRem, rem, toInteger),
+                Num(abs, fromInteger, negate, signum, (*), (+), (-)),
+                Real(toRational),
+                RealFloat(floatDigits, floatRadix, floatRange),
+                RealFrac(ceiling, floor, properFraction, round, truncate),
+                error, even, fromIntegral, realToFrac, undefined)
 
 ----------------------------------------------------------------------
 -- Imports

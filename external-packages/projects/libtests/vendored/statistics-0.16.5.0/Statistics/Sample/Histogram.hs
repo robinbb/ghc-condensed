@@ -1,4 +1,4 @@
-{-# LANGUAGE FlexibleContexts, BangPatterns, ScopedTypeVariables #-}
+{-# LANGUAGE BangPatterns #-}
 
 -- |
 -- Module    : Statistics.Sample.Histogram
@@ -18,6 +18,18 @@ module Statistics.Sample.Histogram
     , histogram_
     , range
     ) where
+
+import Control.Monad ((>>))
+import Prelude (fromInteger, negate)
+
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>=)), (=<<))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>=)))
+import Data.Int (Int)
+import Prelude (Double, Fractional((/)), Num(abs, (*), (+), (-)),
+                RealFrac(truncate), error, fromIntegral, realToFrac)
 
 import Control.Monad.ST
 import Numeric.MathFunctions.Constants (m_epsilon,m_tiny)

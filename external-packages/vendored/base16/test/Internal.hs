@@ -1,7 +1,5 @@
 {-# LANGUAGE AllowAmbiguousTypes #-}
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE FunctionalDependencies #-}
-{-# LANGUAGE KindSignatures #-}
 {-# LANGUAGE PackageImports #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 -- |
@@ -17,6 +15,8 @@
 --
 module Internal where
 
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Base16.Types
 import qualified Data.ByteString as BS

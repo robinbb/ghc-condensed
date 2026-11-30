@@ -20,9 +20,6 @@
 --
 -- Functions related to public keys, certificates and CRLs are available from
 -- "Crypto.Store.X509".
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE RecordWildCards #-}
 {-# LANGUAGE UndecidableInstances #-}
 module Crypto.Store.PKCS8
@@ -57,6 +54,8 @@ module Crypto.Store.PKCS8
     , readPEMs
     , writePEMs
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Applicative
 import Control.Monad (void, when)

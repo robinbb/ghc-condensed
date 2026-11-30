@@ -2,6 +2,10 @@
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 module Macro.ReadShow where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Macro.Types
 import Data.ByteString.Lazy.Char8 as BS
 

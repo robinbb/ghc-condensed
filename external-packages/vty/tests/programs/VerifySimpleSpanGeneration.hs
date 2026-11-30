@@ -1,6 +1,7 @@
-{-# LANGUAGE DisambiguateRecordFields #-}
 {-# LANGUAGE NamedFieldPuns #-}
 module VerifySimpleSpanGeneration where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Verify.Graphics.Vty.Prelude
 

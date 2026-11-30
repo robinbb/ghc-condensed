@@ -9,10 +9,7 @@ This also reads a rules file to help interpret the CSV data.
 -}
 
 --- ** language
-{-# LANGUAGE FlexibleContexts     #-}
-{-# LANGUAGE FlexibleInstances    #-}
 {-# LANGUAGE OverloadedStrings    #-}
-{-# LANGUAGE ScopedTypeVariables  #-}
 {-# LANGUAGE TypeFamilies         #-}
 
 --- ** exports
@@ -25,6 +22,8 @@ module Hledger.Read.CsvReader (
 where
 
 --- ** imports
+import Data.String (fromString)
+
 import Prelude hiding (Applicative(..))
 import Control.Monad.Except       (ExceptT(..), liftEither)
 import Control.Monad.IO.Class     (MonadIO)

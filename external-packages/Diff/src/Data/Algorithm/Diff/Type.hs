@@ -1,6 +1,10 @@
 -- | Basic diff type and instances.
 module Data.Algorithm.Diff.Type where
 
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq)
+import Text.Show (Show)
+
 import Data.Bifunctor
 
 -- | A value tagged with which of two input sequences it came from.

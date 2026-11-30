@@ -1,5 +1,7 @@
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Build_doctests (Component (..), components)
 import Data.Foldable (for_)
 import System.Environment.Compat (unsetEnv)

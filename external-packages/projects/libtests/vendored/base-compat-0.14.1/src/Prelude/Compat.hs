@@ -1,12 +1,9 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 {-# LANGUAGE Trustworthy #-}
 #if MIN_VERSION_base(4,10,0) && !(MIN_VERSION_base(4,12,0))
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE TypeInType #-}
 #endif
 #if MIN_VERSION_base(4,17,0) && !(MIN_VERSION_base(4,20,0))
-{-# LANGUAGE ExplicitNamespaces #-}
 #endif
 module Prelude.Compat (
 #if MIN_VERSION_base(4,20,0)
@@ -276,6 +273,8 @@ module Prelude.Compat (
 #endif
 ) where
 
+
+import Control.Monad (fail)
 
 import Prelude as Base hiding (
 #if !(MIN_VERSION_base(4,13,0))

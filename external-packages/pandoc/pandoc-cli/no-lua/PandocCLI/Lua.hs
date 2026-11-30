@@ -9,6 +9,16 @@ for the Lua scripting engine.
 -}
 module PandocCLI.Lua (runLuaInterpreter, getEngine) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($), (.))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import System.IO (IO)
+
 import Control.Monad.IO.Class (MonadIO)
 import Text.Pandoc.Error (PandocError (PandocNoScriptingEngine), handleError)
 import Text.Pandoc.Scripting (ScriptingEngine, noEngine)

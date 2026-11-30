@@ -27,6 +27,8 @@ Run this test in the top-level directory with the following command:
 
 module ImportUnsafe (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -----------------------------------------------------------------------------
 
 -- CPP: GHC >= 7.8 for Safe Haskell

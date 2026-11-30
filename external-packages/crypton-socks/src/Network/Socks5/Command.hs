@@ -23,6 +23,22 @@ module Network.Socks5.Command
   , waitSerialized
   ) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (not, otherwise)
+import Data.Function (id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (error, fromIntegral)
+
 import           Control.Exception ( throwIO )
 import           Data.ByteString ( ByteString )
 import qualified Data.ByteString as B

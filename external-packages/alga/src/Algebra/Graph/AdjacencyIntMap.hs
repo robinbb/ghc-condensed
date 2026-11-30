@@ -45,6 +45,23 @@ module Algebra.Graph.AdjacencyIntMap (
     consistent
     ) where
 
+import Data.Eq ((==))
+
+import Data.List (concat, filter, foldr, map, null, reverse, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False), not, otherwise)
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Foldable (Foldable(foldMap))
+import Data.Eq (Eq)
+import Data.Ord (Ord(compare, (>)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show(showsPrec), showParen, showString)
+import Prelude (Num(abs, fromInteger, negate, signum, (*), (+)))
+
 import Control.DeepSeq
 import Data.IntMap.Strict (IntMap)
 import Data.IntSet (IntSet)

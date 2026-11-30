@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Text.Pandoc.XMLFormat
   ( decodeAttrName,
@@ -42,6 +41,18 @@ module Text.Pandoc.XMLFormat
     tgNameShortCaption,
   )
 where
+
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (all, concat, length, map, replicate, take, (++))
+import Data.Bool (Bool, not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>=)))
+import Prelude (Num((*), (+), (-)))
 
 import Data.Char (chr, digitToInt, isAsciiLower, isAsciiUpper, isDigit, isHexDigit, ord, toUpper)
 import Data.Text (Text)

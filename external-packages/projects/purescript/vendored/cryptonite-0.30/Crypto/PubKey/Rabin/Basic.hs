@@ -7,7 +7,6 @@
 --
 -- Rabin cryptosystem for public-key cryptography and digital signature.
 --
-{-# LANGUAGE DeriveDataTypeable #-}
 module Crypto.PubKey.Rabin.Basic
     ( PublicKey(..)
     , PrivateKey(..)
@@ -20,6 +19,22 @@ module Crypto.PubKey.Rabin.Basic
     , signWith
     , verify
     ) where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger, negate)
+
+import Data.List (head, length)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Integer, Integral(div, mod), Num((*), (+), (-)))
 
 import           Data.ByteString (ByteString)
 import qualified Data.ByteString as B

@@ -1,9 +1,5 @@
 {-# LANGUAGE AllowAmbiguousTypes #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE TypeOperators #-}
@@ -19,6 +15,20 @@
 -- export it from an external module.
 
 module Generic.Data.Internal.Enum where
+
+import Prelude (fromInteger)
+
+import Data.List (map, (++))
+import Data.Bool (Bool(True), otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Ord (Ord((<), (<=), (>=)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Enum (Enum(fromEnum, toEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integral(quotRem), Num((*), (+), (-)), error,
+                errorWithoutStackTrace, fromIntegral)
 
 import GHC.Generics
 import Data.Ix

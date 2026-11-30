@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE ViewPatterns #-}
 module Format (
   format
@@ -11,6 +10,8 @@ module Format (
 , formatSum
 #endif
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Char
 import Data.List

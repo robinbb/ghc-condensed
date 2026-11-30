@@ -26,6 +26,8 @@ module Crypto.Store.ASN1.Generate
     , encodeASN1S
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Data.ASN1.BinaryEncoding
 import           Data.ASN1.BinaryEncoding.Raw
 import           Data.ASN1.BitArray

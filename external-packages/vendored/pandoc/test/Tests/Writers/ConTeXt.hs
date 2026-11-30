@@ -1,6 +1,18 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Tests.Writers.ConTeXt (tests) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (elem, map, notElem, null, unlines)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False), (||))
+import Data.Function (($), (.))
+import Control.Monad (Monad((>>=)))
+import Data.String (String)
+
 import Data.Text (unpack, pack)
 import Test.Tasty
 import Test.Tasty.HUnit (HasCallStack)

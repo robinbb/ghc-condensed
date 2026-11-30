@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE ViewPatterns #-}
 {-# LANGUAGE PatternSynonyms #-}
 
@@ -28,8 +27,6 @@ module Data.Complex.Lens
   , pattern Imaginary
   , pattern Conjugate
   ) where
-
-import Prelude ()
 
 import Control.Lens
 import Control.Lens.Internal.Prelude

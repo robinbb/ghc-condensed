@@ -1,5 +1,14 @@
-{-# LANGUAGE MagicHash,FlexibleInstances,BangPatterns,CPP #-}
+{-# LANGUAGE MagicHash,BangPatterns,CPP #-}
 module Data.Static where
+
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Data.Ord (Ord((>)))
+import Text.Show (Show(show))
+import Prelude (error, fromIntegral)
 
 import GHC.Exts
 import GHC.Word

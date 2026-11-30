@@ -12,6 +12,15 @@ module Utility.Env.Basic (
 	getEnvDefault,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function ((.))
+import Data.Functor ((<$>))
+import Data.String (String)
+import System.IO (IO)
+
 import Utility.Exception
 import Data.Maybe
 import qualified System.Environment as E

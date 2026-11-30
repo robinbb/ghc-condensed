@@ -1,9 +1,10 @@
-{-# LANGUAGE FlexibleInstances #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 -- | Orphan instances.
 module PKCS8.Instances
     ( arbitraryPassword
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.X509
 

@@ -4,6 +4,8 @@
 -- Instead, modify xml/objectivec.xml and 'make bootstrap'.
 module Skylighting.Syntax.Objectivec (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

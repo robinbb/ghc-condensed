@@ -1,8 +1,9 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 
 {-# OPTIONS_GHC -Wno-unrecognised-warning-flags -Wno-x-partial #-}
 
 module Tree (tests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 {-
 
@@ -30,7 +31,7 @@ data2tree = gdefault `extQ` atString
 
 
 -- De-trealise Tree to Data
-tree2data :: Data a => Tree String -> Maybe a
+tree2data :: forall a. Data a => Tree String -> Maybe a
 tree2data = gdefault `extR` atString
   where
     atString (Node x []) = Just x
@@ -38,6 +39,7 @@ tree2data = gdefault `extR` atString
       where
 
         -- a helper for type capture
+        res :: Maybe a
         res  = maybe Nothing (kids . fromConstr) con
 
         -- the type to constructed

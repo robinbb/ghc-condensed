@@ -1,5 +1,12 @@
 module Bench.Vector.TestData.ParenTree where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
+import Data.List (length, reverse)
+import Data.Int (Int)
+import Prelude (Integral(div), Num((*), (+), (-)), even)
+
 import qualified Data.Vector.Unboxed as V
 
 parenTree :: Int -> (V.Vector Int, V.Vector Int)

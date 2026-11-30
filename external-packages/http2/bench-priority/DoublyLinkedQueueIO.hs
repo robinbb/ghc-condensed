@@ -11,6 +11,8 @@ module DoublyLinkedQueueIO (
     delete,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.IORef
 
 data Queue a = Queue

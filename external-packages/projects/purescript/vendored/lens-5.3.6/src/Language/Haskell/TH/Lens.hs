@@ -1,9 +1,7 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleInstances #-}
 #if defined(__GLASGOW_HASKELL__)
 {-# LANGUAGE Trustworthy #-}
 #endif
-{-# LANGUAGE Rank2Types #-}
 
 #include "lens-common.h"
 
@@ -267,7 +265,6 @@ module Language.Haskell.TH.Lens
   , _LabelE
 #endif
 #if MIN_VERSION_template_haskell(2,15,0)
-  , _MDoE
   , _ImplicitParamVarE
 #endif
 #if MIN_VERSION_template_haskell(2,18,0)
@@ -300,9 +297,6 @@ module Language.Haskell.TH.Lens
   , _LetS
   , _NoBindS
   , _ParS
-#if MIN_VERSION_template_haskell(2,15,0)
-  , _RecS
-#endif
   -- ** Range Prisms
   , _FromR
   , _FromThenR
@@ -1977,7 +1971,7 @@ _CaseE
 -- _DoE :: 'Prism'' 'Exp' ('Maybe' 'ModName', ['Stmt']) -- template-haskell-2.17+
 -- _DoE :: 'Prism'' 'Exp' ['Stmt']                  -- Earlier versions
 -- @
-# if MIN_VERSION_template_haskell(2,17,0)
+# if MIN_VERSION_template_haskell(2,17,0) && !MIN_VERSION_template_haskell(2,25,0)
 _DoE :: Prism' Exp (Maybe ModName, [Stmt])
 _DoE
   = prism' reviewer remitter
@@ -2070,29 +2064,6 @@ _LabelE
 #endif
 
 #if MIN_VERSION_template_haskell(2,15,0)
--- |
--- @
--- _MDoE :: 'Prism'' 'Exp' ('Maybe' 'ModName', ['Stmt']) -- template-haskell-2.17+
--- _MDoE :: 'Prism'' 'Exp' ['Stmt']                  -- Earlier versions
--- @
-# if MIN_VERSION_template_haskell(2,17,0)
-_MDoE :: Prism' Exp (Maybe ModName, [Stmt])
-_MDoE
-  = prism' reviewer remitter
-  where
-      reviewer (x, y) = MDoE x y
-      remitter (MDoE x y) = Just (x, y)
-      remitter _ = Nothing
-# else
-_MDoE :: Prism' Exp [Stmt]
-_MDoE
-  = prism' reviewer remitter
-  where
-      reviewer = MDoE
-      remitter (MDoE x) = Just x
-      remitter _ = Nothing
-# endif
-
 _ImplicitParamVarE :: Prism' Exp String
 _ImplicitParamVarE
   = prism' reviewer remitter
@@ -2247,16 +2218,6 @@ _ParS
       reviewer = ParS
       remitter (ParS x) = Just x
       remitter _ = Nothing
-
-#if MIN_VERSION_template_haskell(2,15,0)
-_RecS :: Prism' Stmt [Stmt]
-_RecS
-  = prism' reviewer remitter
-  where
-      reviewer = RecS
-      remitter (RecS x) = Just x
-      remitter _ = Nothing
-#endif
 
 _FromR :: Prism' Range Exp
 _FromR

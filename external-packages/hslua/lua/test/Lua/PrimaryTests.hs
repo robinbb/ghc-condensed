@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase             #-}
 {-# OPTIONS_GHC -Wno-unused-do-bind #-}
 {-|
 Module      : Lua.PrimaryTests
@@ -9,6 +8,22 @@ Maintainer  : Albert Krewinkel <tarleb@hslua.org>
 Tests for bindings to primary API functions.
 -}
 module Lua.PrimaryTests (tests) where
+
+import Control.Monad ((>>))
+import Prelude (fromInteger, negate)
+
+import Data.Tuple (uncurry)
+import Data.Bool (Bool, (&&))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)), (=<<))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq)
+import Data.Ord (Ord((<), (>)))
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Num((*), (+)))
 
 import Foreign.C (CInt (..), CString, peekCString, withCString)
 import Foreign.Ptr (Ptr, nullPtr)

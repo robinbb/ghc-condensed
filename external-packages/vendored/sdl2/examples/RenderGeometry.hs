@@ -2,6 +2,9 @@
 
 module RenderGeometry where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Control.Monad
 import Data.Word (Word8)
 import Foreign (castPtr, plusPtr, sizeOf)

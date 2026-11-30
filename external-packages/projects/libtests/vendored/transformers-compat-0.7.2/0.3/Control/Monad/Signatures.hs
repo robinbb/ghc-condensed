@@ -7,7 +7,6 @@
 {-# LANGUAGE Trustworthy #-}
 # endif
 # if __GLASGOW_HASKELL__ >= 706
-{-# LANGUAGE PolyKinds #-}
 # endif
 #endif
 -----------------------------------------------------------------------------
@@ -27,6 +26,8 @@
 module Control.Monad.Signatures (
     CallCC, Catch, Listen, Pass
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 -- | Signature of the @callCC@ operation,
 -- introduced in "Control.Monad.Trans.Cont".

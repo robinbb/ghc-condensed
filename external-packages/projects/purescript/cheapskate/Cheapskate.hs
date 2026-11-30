@@ -6,6 +6,11 @@ module Cheapskate (markdown,
                    walkM,
                    module Cheapskate.Types
                    ) where
+import Control.Monad (Monad)
+import Control.Monad (Monad)
+import Control.Monad (Monad)
+import Control.Monad (Monad)
+import Control.Monad (Monad)
 import Cheapskate.Types
 import Cheapskate.Parse
 import Cheapskate.Html

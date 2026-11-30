@@ -5,6 +5,7 @@
 
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Applicative
 import Control.Lens           (transformOn, transformOnOf)
 import Control.Lens.Traversal (Traversal')

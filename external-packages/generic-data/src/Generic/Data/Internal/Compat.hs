@@ -1,6 +1,5 @@
 {-# LANGUAGE
     CPP,
-    DataKinds,
     TypeFamilies,
     TypeOperators,
     UndecidableInstances #-}

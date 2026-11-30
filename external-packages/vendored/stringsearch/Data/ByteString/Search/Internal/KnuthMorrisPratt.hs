@@ -39,6 +39,15 @@ module Data.ByteString.Search.Internal.KnuthMorrisPratt ( -- * Overview
                                                           , matchSS
                                                           ) where
 
+import Prelude (fromInteger, negate)
+
+import Data.List ((++))
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (Integral, Num((+), (-)), fromIntegral)
+
 import Data.ByteString.Search.Internal.Utils (kmpBorders, strictify)
 
 import qualified Data.ByteString as S

@@ -24,6 +24,15 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
 module Text.TeXMath.Writers.Pandoc (writePandoc)
 where
+import Data.Eq ((==))
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Data.List (concat, map, notElem, null, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (either)
+import Data.Bool (not, otherwise)
+import Data.Function (id, ($))
+import Control.Monad (Monad(return), mapM)
 import Text.Pandoc.Definition
 import qualified Data.Text as T
 import Text.TeXMath.Unicode.ToUnicode

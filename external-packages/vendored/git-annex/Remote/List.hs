@@ -7,6 +7,13 @@
 
 module Remote.List where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False), otherwise, (||))
+import Data.Function (id, ($))
+
 import qualified Data.Map as M
 
 import Annex.Common

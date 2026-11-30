@@ -7,6 +7,14 @@
 
 module Remote.Rclone (remote) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False))
+import Data.Function (const, ($))
+
 import Types
 import Types.Remote
 import Remote.Helper.Special

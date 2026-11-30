@@ -2,18 +2,19 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE Unsafe #-}
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE NoImplicitPrelude #-}
-{-# LANGUAGE ExplicitNamespaces #-}
 
 module Protolude.Base (
   module Base,
   ($!),
 ) where
+import Prelude (fromInteger, fromRational, negate)
+
 
 -- Glorious Glasgow Haskell Compiler
 #if defined(__GLASGOW_HASKELL__) && ( __GLASGOW_HASKELL__ >= 600 )
 
 -- Base GHC types
+
 import GHC.Num as Base (
     Num(
       (+),

@@ -12,6 +12,10 @@ module Data.Graph.Inductive
   , version
   ) where
 
+import Data.List ((++))
+import Data.Function (($))
+import System.IO (IO, putStrLn)
+
 import Data.Graph.Inductive.Basic         as I
 import Data.Graph.Inductive.Graph         as I
 import Data.Graph.Inductive.Monad         as I

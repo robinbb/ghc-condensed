@@ -11,6 +11,27 @@ module Database.Persist.PersistValue
     , LiteralType (..)
     ) where
 
+import Data.String (fromString)
+
+import Data.List (map, replicate, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst)
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return), MonadFail(fail), mapM)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Data.Ratio (Rational)
+import Text.Read (Read, reads)
+import Text.Show (Show(show), ShowS, showChar, showString)
+import Prelude (Double, Floating(logBase), Fractional(fromRational),
+                Integer, Integral, Num(fromInteger, (*), (+), (-)),
+                Real(toRational), RealFrac(floor, truncate), error,
+                fromIntegral, seq)
+
 import Control.DeepSeq
 import qualified Data.Aeson as A
 import Data.Bits (shiftL, shiftR)

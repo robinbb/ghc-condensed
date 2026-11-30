@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 
 -- The code below intentionally triggers some GHC warnings, so these
 -- warnings are turned off.
@@ -10,6 +9,8 @@
 -- intentional. See the internal comments for more information.
 
 module Test.ChasingBottoms.IsBottom.Tests (tests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Test.ChasingBottoms.IsBottom
 import System.IO.Unsafe

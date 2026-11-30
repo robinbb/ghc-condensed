@@ -1,8 +1,9 @@
 {-# LANGUAGE BangPatterns        #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 module Data.Aeson.Internal.Scientific (
     scanScientific,
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Data.Integer.Conversion (textToInteger)
 import           Data.Scientific         (Scientific)

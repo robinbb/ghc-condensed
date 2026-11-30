@@ -4,6 +4,8 @@ module Aws.Ses.Commands.SetIdentityNotificationTopic
     , NotificationType(..)
     ) where
 
+import Data.String (fromString)
+
 import Data.Text (Text)
 import Control.Applicative
 import Data.Maybe (maybeToList)

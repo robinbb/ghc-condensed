@@ -1,5 +1,7 @@
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Applicative.Free
 import Control.Monad.IO.Class (MonadIO(..))
 import Control.Monad.Trans.State

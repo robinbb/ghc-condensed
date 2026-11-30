@@ -1,6 +1,8 @@
 {-# LANGUAGE CPP #-}
 module DerpConv where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Void (Void, vacuous)
 import qualified Text.Derp as D
 

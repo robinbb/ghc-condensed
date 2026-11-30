@@ -1,5 +1,7 @@
 module Language.PureScript.Graph (graph) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Data.Aeson qualified as Json

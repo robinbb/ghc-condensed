@@ -8,8 +8,10 @@
     http://www.informatik.uni-freiburg.de/~thiemann/WASH/draft.pdf
 
 ------------------------------------------------------------------------------}
-{-# LANGUAGE GADTs, Rank2Types #-}
+{-# LANGUAGE GADTs #-}
 module WebSessionState where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Monad
 import Control.Monad.Operational

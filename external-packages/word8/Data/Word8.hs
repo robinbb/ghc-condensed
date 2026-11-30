@@ -167,6 +167,13 @@ module Data.Word8 (
     _ydieresis,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.Bool (Bool(False, True), otherwise, (&&), (||))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<=)))
+import Prelude (Num((+), (-)), fromIntegral)
+
 import Data.Bits (unsafeShiftR, (.&.))
 import Data.Word (Word64, Word8)
 

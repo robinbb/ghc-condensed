@@ -1,5 +1,7 @@
 module JSONTestSuite (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Tasty (TestTree, testGroup)
 import Data.Either.Compat (isLeft, isRight)
 import Test.Tasty.HUnit ( testCase, assertBool )

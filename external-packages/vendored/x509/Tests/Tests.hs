@@ -1,5 +1,16 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 module Main where
+
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(True), otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Enum (Enum(enumFrom))
+import Text.Show (Show(show))
+import Prelude (Num((*), (-)), error, (^))
 
 import Test.Tasty
 import Test.Tasty.QuickCheck

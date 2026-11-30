@@ -1,6 +1,6 @@
 {-# LANGUAGE CPP, GADTs, TypeFamilies,
-             FlexibleContexts, BangPatterns,
-             DefaultSignatures, ScopedTypeVariables #-}
+             BangPatterns,
+             DefaultSignatures #-}
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  Data.Acid.Core
@@ -45,6 +45,24 @@ module Data.Acid.Core
     , encodeResult
     , decodeResult
     ) where
+
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (error, undefined)
 
 import Control.Concurrent                 ( MVar, newMVar, withMVar
                                           , modifyMVar, modifyMVar_ )

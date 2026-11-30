@@ -1,14 +1,6 @@
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE TypeInType #-}
 {-# LANGUAGE AllowAmbiguousTypes    #-}
 {-# LANGUAGE ConstraintKinds        #-}
-{-# LANGUAGE DataKinds              #-}
-{-# LANGUAGE FlexibleInstances      #-}
 {-# LANGUAGE FunctionalDependencies #-}
-{-# LANGUAGE KindSignatures         #-}
-{-# LANGUAGE MultiParamTypeClasses  #-}
-{-# LANGUAGE Rank2Types             #-}
-{-# LANGUAGE ScopedTypeVariables    #-}
 {-# LANGUAGE TypeApplications       #-}
 {-# LANGUAGE TypeFamilies           #-}
 {-# LANGUAGE TypeOperators          #-}
@@ -33,6 +25,9 @@ module Data.Generics.Product.Internal.GLens
   , TyFun
   , Eval
   ) where
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function ((.))
 
 import Data.Generics.Internal.Profunctor.Lens (Lens, choosing, first, second)
 import Data.Generics.Internal.Profunctor.Iso (kIso, sumIso, mIso)

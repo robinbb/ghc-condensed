@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase         #-}
 {-# LANGUAGE OverloadedStrings  #-}
 {- |
    Module      : Text.Pandoc.Lua
@@ -14,6 +13,17 @@ module Text.Pandoc.Lua.Global
   ( Global (..)
   , setGlobals
   ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (maybe)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>=)), mapM_, (=<<))
+import Text.Show (Show(show))
+import System.IO (FilePath)
 
 import HsLua as Lua
 import HsLua.Module.Version (pushVersion)

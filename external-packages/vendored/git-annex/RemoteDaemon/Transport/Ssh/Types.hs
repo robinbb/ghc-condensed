@@ -5,7 +5,6 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE TypeSynonymInstances, FlexibleInstances #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 
 module RemoteDaemon.Transport.Ssh.Types (
@@ -14,6 +13,10 @@ module RemoteDaemon.Transport.Ssh.Types (
 	Proto.deserialize,
 	Proto.formatMessage,
 ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 
 import qualified Utility.SimpleProtocol as Proto
 import Annex.ChangedRefs (ChangedRefs)

@@ -2,6 +2,8 @@
 module Aws.S3.Commands.RestoreObject
 where
 
+import Data.String (fromString)
+
 import           Aws.Core
 import           Aws.S3.Core
 import qualified Data.ByteString.Lazy.Char8 as B8

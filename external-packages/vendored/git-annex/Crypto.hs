@@ -7,9 +7,7 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE Rank2Types #-}
 
 module Crypto (
 	EncryptionMethod(..),
@@ -34,6 +32,16 @@ module Crypto (
 
 	prop_HmacSha1WithCipher_sane
 ) where
+
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True))
+import Data.Function (flip, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
 
 import qualified Data.ByteString as S
 import qualified Data.ByteString.Lazy as L

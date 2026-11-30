@@ -17,6 +17,15 @@ module Utility.Su (
 	mkSuCommand,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False), not)
+import Data.Function (($))
+import Data.String (String)
+import Text.Show (Show)
+
 import Common
 
 #ifndef mingw32_HOST_OS

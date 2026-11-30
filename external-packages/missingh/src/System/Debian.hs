@@ -27,6 +27,16 @@ module System.Debian (-- * Control or Similar File Utilities
                        )
     where
 
+import Control.Monad ((>>=))
+
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))
+import Data.String (String)
+import System.IO (IO)
+
 import System.Exit ( ExitCode(ExitFailure, ExitSuccess) )
 import System.IO.Unsafe (unsafePerformIO)
 import System.Process ( rawSystem )

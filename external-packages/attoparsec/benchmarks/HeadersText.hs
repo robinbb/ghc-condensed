@@ -2,6 +2,9 @@
 {-# OPTIONS_GHC -fno-warn-missing-signatures #-}
 module HeadersText (headers) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Common (pathTo, rechunkT)
 import Control.Applicative
 import Test.Tasty.Bench (Benchmark, bench, bgroup, nf)

@@ -34,6 +34,8 @@ module Network.HPACK.Table (
     fromHIndexToIndex,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Network.HPACK.Table.Dynamic
 import Network.HPACK.Table.Entry
 import Network.HPACK.Table.RevIndex

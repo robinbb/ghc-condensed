@@ -9,6 +9,14 @@
 
 module RemoteDaemon.Types where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True))
+import Data.String (String)
+import Text.Show (Show(show))
+
 import Common
 import qualified Annex
 import qualified Git.Types as Git

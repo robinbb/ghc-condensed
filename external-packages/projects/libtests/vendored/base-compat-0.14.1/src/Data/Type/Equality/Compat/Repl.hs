@@ -5,4 +5,5 @@
 module Data.Type.Equality.Compat.Repl (
   module Data.Type.Equality.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" Data.Type.Equality.Compat

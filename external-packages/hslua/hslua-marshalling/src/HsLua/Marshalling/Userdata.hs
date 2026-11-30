@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings   #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeApplications    #-}
 {-|
 Module      : HsLua.Marshalling.Userdata
@@ -16,6 +15,17 @@ Convenience functions to use Haskell values as Lua userdata.
 module HsLua.Marshalling.Userdata
   ( pushIterator
   ) where
+
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (not)
+import Data.Functor (Functor((<$)))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative((*>)))
 
 import Control.Monad (void)
 import HsLua.Core as Lua

@@ -3,6 +3,9 @@
 
 module Examples.ParserGroup.DuplicateCommandGroups (opts, main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Data.Semigroup ((<>))
 import Options.Applicative
 

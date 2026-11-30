@@ -37,6 +37,7 @@ module Text.Pandoc.UTF8 ( readFile
 
 where
 
+
 import qualified Data.ByteString.Char8 as B
 import qualified Data.ByteString.Lazy.Char8 as BL
 import Data.Text (Text)
@@ -98,7 +99,7 @@ hGetContents = fmap toText . B.hGetContents
 toText :: B.ByteString -> Text
 toText = T.decodeUtf8 . filterCRs . dropBOM
   where dropBOM bs =
-         if "\xEF\xBB\xBF" `B.isPrefixOf` bs
+         if B.pack ['\xEF', '\xBB', '\xBF'] `B.isPrefixOf` bs
             then B.drop 3 bs
             else bs
         -- Only allocate a filtered copy if a CR is actually present;
@@ -117,7 +118,7 @@ toString = T.unpack . toText
 toTextLazy :: BL.ByteString -> TL.Text
 toTextLazy = TL.decodeUtf8 . filterCRs . dropBOM
   where dropBOM bs =
-         if "\xEF\xBB\xBF" `BL.isPrefixOf` bs
+         if BL.pack ['\xEF', '\xBB', '\xBF'] `BL.isPrefixOf` bs
             then BL.drop 3 bs
             else bs
         -- Work chunk-wise (rather than using BL.elem on the whole

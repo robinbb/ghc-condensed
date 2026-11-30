@@ -7,6 +7,8 @@ module Test.QuickCheck.Monoids
   , Some (..)
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 #ifndef NO_SEMIGROUP
 import Data.List.NonEmpty as NonEmpty
 import Data.Semigroup (Semigroup (..))

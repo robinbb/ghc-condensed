@@ -10,7 +10,7 @@
 --
 -- Example usage:
 --
--- >{-# LANGUAGE FlexibleInstances, DeriveGeneric #-}
+-- >{-# LANGUAGE DeriveGeneric #-}
 -- >import Data.Maybe (isJust)
 -- >
 -- >data MyConfig = MyConfig
@@ -35,16 +35,16 @@
 -- 'Rec1' will cause a type error.
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 # if MIN_VERSION_GLASGOW_HASKELL(8, 6, 1, 0)
 {-# LANGUAGE QuantifiedConstraints #-}
 # else
-{-# LANGUAGE DataKinds #-}
 # endif
 
 {-# OPTIONS_GHC -Wno-orphans #-}
 module Data.Generics.Traversable.Generic where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Generics.Traversable
 import GHC.Generics

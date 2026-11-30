@@ -1,5 +1,8 @@
 module Data.Function.CompatSpec (main, spec) where
 
+import Data.Bool (Bool(False, True), not)
+import System.IO (IO)
+
 import           Test.Hspec
 import           Data.Function.Compat
 

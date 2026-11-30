@@ -9,6 +9,9 @@ module Language.PureScript.Ide.Completion
        , applyCompletionOptions
        ) where
 
+
+import Data.String (fromString)
+
 import Protolude hiding ((<&>), moduleName)
 
 import Control.Lens ((.~), (<&>), (^.))

@@ -8,6 +8,21 @@ module Yamlet.Internal.Input
   ( decodeInput
   ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (map)
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Bool (otherwise, (&&))
+import Data.Function (($))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<=), (>)))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Num((+)), fromIntegral)
+
 import Data.Bits
 import Data.ByteString qualified as BS
 import Data.ByteString.Unsafe qualified as BS

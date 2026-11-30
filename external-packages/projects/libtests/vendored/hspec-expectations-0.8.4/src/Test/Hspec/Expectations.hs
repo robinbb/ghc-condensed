@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE ConstraintKinds #-}
-{-# LANGUAGE KindSignatures #-}
 {-# LANGUAGE ImplicitParams #-}
 -- |
 -- Introductory documentation: <https://github.com/hspec/hspec-expectations#readme>
@@ -50,6 +49,17 @@ module Test.Hspec.Expectations (
 -- * Re-exports
 , HasCallStack
 ) where
+
+import Data.Maybe (maybe)
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(True), not)
+import Data.Function (const, ($), (.))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (error)
 
 import qualified Test.HUnit
 import           Test.HUnit ((@?=))

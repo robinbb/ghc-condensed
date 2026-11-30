@@ -192,6 +192,18 @@ logger hierarchy. -}
                                saveGlobalLogger,
                                updateGlobalLogger
                                ) where
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+import Data.List (concat, concatMap, drop, head, length, map, reverse, tail,
+                  (++))
+import Data.Bool (Bool, not)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>=)), mapM_, sequence_)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>=)))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (undefined)
 import System.Log
 import System.Log.Handler(LogHandler, close)
 import System.Log.Formatter(LogFormatter) -- for Haddock

@@ -12,6 +12,18 @@ module Data.Graph.Inductive.Query.Dominators (
     iDom
 ) where
 
+import Prelude (fromInteger, negate)
+
+import Data.List (concatMap, filter, foldl1, map, repeat, tail, zip, (++))
+import Data.Tuple (snd)
+import Data.Bool (otherwise)
+import Data.Function (const, ($))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))
+import Data.Int (Int)
+import Prelude (Num((+), (-)), error)
+
 import           Data.Array
 import           Data.Graph.Inductive.Graph
 import           Data.Graph.Inductive.Query.DFS

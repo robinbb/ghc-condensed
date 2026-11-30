@@ -1,8 +1,6 @@
-{-# LANGUAGE DeriveDataTypeable         #-}
 {-# LANGUAGE FunctionalDependencies     #-}
 {-# LANGUAGE OverloadedStrings          #-}
 {-# LANGUAGE MonoLocalBinds             #-}
-{-# LANGUAGE FlexibleInstances          #-}
 {-# LANGUAGE UndecidableInstances       #-}
 
 module Commonmark.Types
@@ -24,6 +22,20 @@ module Commonmark.Types
   , module Text.Parsec.Pos
   )
 where
+import Data.String (fromString)
+import Data.List (init, last, null, (++))
+import Data.Char (Char)
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Applicative (Applicative(pure))
+import Data.Traversable (Traversable(sequenceA))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Show (Show(show))
 import           Data.Data            (Data)
 import           Data.Text            (Text)
 import qualified Data.Text            as T

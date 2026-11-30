@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 module Data.Functor.Sum.Compat (
   module Base
 ) where

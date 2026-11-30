@@ -4,6 +4,8 @@ module Aws.Ses.Commands.GetIdentityDkimAttributes
     , IdentityDkimAttributes(..)
     ) where
 
+import Data.String (fromString)
+
 import qualified Data.ByteString.Char8 as BS
 import           Data.Text             (Text)
 import           Data.Text             as T (toCaseFold)

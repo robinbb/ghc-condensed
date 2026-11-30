@@ -3,6 +3,8 @@
 -- | Generate Haskell-syntax output complete with hyperlinks to Haddock docs
 module Code(code) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Char
 import Control.Monad.Extra
 import System.Directory

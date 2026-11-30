@@ -5,6 +5,8 @@ module Text.Blaze.Html.Tests
     ( tests
     ) where
 
+import Data.String (fromString)
+
 import Prelude hiding (div, id)
 import Control.Monad (forM_)
 import Data.Monoid (mempty, mappend, mconcat)

@@ -71,7 +71,7 @@ library
         UTF8
 
     default-language: Haskell2010
-    other-extensions: CPP ExistentialQuantification DeriveDataTypeable
+    other-extensions: CPP ExistentialQuantification
 
     build-depends:
       -- Lower bounds are at least the ones from LTS 7.24 (GHC 8.0.1)

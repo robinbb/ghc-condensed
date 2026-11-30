@@ -25,6 +25,19 @@ module System.IO.HVFS.Combinators ( -- * Restrictions
                                     HVFSChroot, newHVFSChroot)
     where
 
+import Control.Monad ((>>=), (>>))
+
+import Data.List (drop, head, length, take, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Char (Char)
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=)))
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (FilePath, IO)
+
 import System.IO ( IOMode(ReadMode) )
 import System.IO.Error
     ( doesNotExistErrorType, permissionErrorType )
@@ -51,7 +64,7 @@ read-only.  Any write-type operations will cause an error.
 No constructor is required; just say @HVFSReadOnly fs@ to make a
 new read-only wrapper around the 'HVFS' instance @fs@.
 -}
-data HVFS a => HVFSReadOnly a = HVFSReadOnly a
+data HVFSReadOnly a = HVFSReadOnly a
                               deriving (Eq, Show)
 withro :: HVFS a => (a -> b) -> HVFSReadOnly a -> b
 withro f (HVFSReadOnly x) = f x
@@ -90,7 +103,7 @@ instance HVFSOpenable a => HVFSOpenable (HVFSReadOnly a) where
 ----------------------------------------------------------------------
 {- | Access a subdirectory of a real filesystem as if it was the root
 of that filesystem. -}
-data HVFS a => HVFSChroot a = HVFSChroot String a
+data HVFSChroot a = HVFSChroot String a
                             deriving (Eq, Show)
 
 {- | Create a new 'HVFSChroot' object. -}

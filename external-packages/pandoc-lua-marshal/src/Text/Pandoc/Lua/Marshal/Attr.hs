@@ -1,7 +1,5 @@
 {-# LANGUAGE BangPatterns         #-}
-{-# LANGUAGE LambdaCase           #-}
 {-# LANGUAGE OverloadedStrings    #-}
-{-# LANGUAGE ScopedTypeVariables  #-}
 {-# LANGUAGE TupleSections        #-}
 {-# LANGUAGE TypeApplications     #-}
 {- |
@@ -24,6 +22,23 @@ module Text.Pandoc.Lua.Marshal.Attr
   , mkAttr
   , mkAttributeList
   ) where
+
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (break, filter, length, lookup, notElem, splitAt, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True))
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor((<$)), (<$>))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative(pure, (<*), (<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Num((-)), seq)
 
 import Control.Applicative ((<|>), optional)
 import Control.Monad ((<$!>))

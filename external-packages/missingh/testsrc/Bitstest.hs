@@ -8,6 +8,8 @@ For license and copyright information, see the file LICENSE
 
 
 module Bitstest(tests) where
+import Prelude (fromInteger)
+import Data.Function (($))
 import Test.HUnit
 import Data.Bits.Utils
 import Data.Word

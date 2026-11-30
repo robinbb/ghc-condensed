@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, FlexibleContexts #-}
+{-# LANGUAGE CPP #-}
 
 {- |
    Module      : Data.Graph.Inductive.Query.Properties
@@ -13,6 +13,8 @@ properties and tests into one module.
 
  -}
 module Data.Graph.Inductive.Query.Properties where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Graph.Inductive.Arbitrary
 import Data.Graph.Inductive.Example      (clr595, vor)

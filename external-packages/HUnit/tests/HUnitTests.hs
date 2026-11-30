@@ -4,6 +4,13 @@
 
 module Main (main) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Eq (Eq((==)))
+import System.IO (IO)
+import Prelude (Num((+)))
+
 import System.Exit
 
 import Test.HUnit

@@ -1,9 +1,6 @@
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE Rank2Types #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# LANGUAGE KindSignatures #-}
 -----------------------------------------------------------------------------
 -- |
 -- Copyright   :  (C) 2013-2016 Edward Kmett, Gershom Bazerman and Derek Elkins
@@ -30,6 +27,11 @@ module Data.Functor.Contravariant.Day
   , diag
   , trans1, trans2
   ) where
+
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Function (id, ($), (.))
+import Data.Functor ((<$>))
 
 import Control.Arrow ((***))
 import Data.Functor.Contravariant

@@ -1,7 +1,4 @@
 {-# LANGUAGE OverloadedStrings          #-}
-{-# LANGUAGE MultiParamTypeClasses      #-}
-{-# LANGUAGE FlexibleInstances          #-}
-{-# LANGUAGE FlexibleContexts           #-}
 {-# LANGUAGE UndecidableInstances       #-}
 {-# LANGUAGE MonoLocalBinds             #-}
 module Commonmark.Html
@@ -17,6 +14,22 @@ module Commonmark.Html
   )
 where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (elem, filter, foldr, lookup, map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (id, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<)))
+import Data.Enum (Enum(fromEnum, toEnum))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Text.Show (Show(show))
+import Prelude (Integral(divMod), Num((+), (-)))
+
 import           Commonmark.Types
 import           Commonmark.Entity (lookupEntity)
 import           Data.Text (Text)
@@ -30,12 +43,13 @@ import qualified Data.Set as Set
 import           Unicode.Char         (ord, isAlphaNum, isAscii)
 import           Unicode.Char.General.Compat (isSpace)
 import           Data.Maybe           (fromMaybe)
+import           Data.Kind            (Type)
 
 data ElementType =
     InlineElement
   | BlockElement
 
-data Html a =
+data Html (a :: Type) =
     HtmlElement !ElementType {-# UNPACK #-} !Text [Attribute] (Maybe (Html a))
   | HtmlText {-# UNPACK #-} !Text
   | HtmlRaw {-# UNPACK #-} !Text

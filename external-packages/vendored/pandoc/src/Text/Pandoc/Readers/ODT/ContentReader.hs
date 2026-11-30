@@ -21,6 +21,30 @@ module Text.Pandoc.Readers.ODT.ContentReader
 , read_body
 ) where
 
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (any, concat, concatMap, elem, filter, foldr, length, map,
+                  maximum, replicate, sum, (++))
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>=)), mapM, mapM_, (=<<))
+import Control.Applicative (Applicative((<*>)))
+import Data.Foldable (Foldable)
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(max, min, (<=), (>)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup)
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (Integral(div), Num((+)))
+
 import Control.Applicative ((<|>))
 import Control.Monad ((<=<))
 

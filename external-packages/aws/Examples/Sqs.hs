@@ -1,5 +1,6 @@
 {-# LANGUAGE OverloadedStrings #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified Aws
 import qualified Aws.Core
 import qualified Aws.Sqs as Sqs

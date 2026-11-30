@@ -11,6 +11,17 @@ module PipeChan (
     writePipeS,
 ) where
 
+import Control.Monad ((>>))
+
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative((<*>)))
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num((-)))
+
 import Control.Concurrent
 import Control.Monad (forever)
 import Data.ByteString (ByteString)

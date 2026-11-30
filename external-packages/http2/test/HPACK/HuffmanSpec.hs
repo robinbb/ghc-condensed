@@ -3,6 +3,16 @@
 
 module HPACK.HuffmanSpec where
 
+import Control.Monad ((>>), (>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (mapM_)
+import Data.Eq (Eq((==)))
+import System.IO (IO)
+
 #if __GLASGOW_HASKELL__ < 709
 import Control.Applicative ((<$>))
 #endif

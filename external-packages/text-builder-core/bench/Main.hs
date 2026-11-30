@@ -1,5 +1,7 @@
 module Main where
 
+import Data.String (fromString)
+
 import Data.Function
 import qualified Data.Text.Builder.Linear
 import qualified Data.Text.Encoding as D

@@ -1,6 +1,5 @@
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE MultiWayIf #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# OPTIONS_GHC -fno-warn-unused-top-binds #-}
 -- | This module provides a menu widget that is similar to the ones
@@ -159,6 +158,26 @@ module Brick.Widgets.Menu
   , menuEntryKeybindingAttr
   )
 where
+
+import Control.Monad ((>>), (>>=))
+import Data.String (fromString)
+import Prelude (fromInteger, negate)
+
+import Data.List (maximum, zip)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Char (Char)
+import Data.Function (const, id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show)
+import Prelude (Num((*), (+), (-)))
 
 import Control.Monad (when)
 

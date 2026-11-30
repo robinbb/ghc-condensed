@@ -1,5 +1,7 @@
 module UserEvents where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Concurrent (myThreadId)
 import Control.Monad (void)
 import Data.Maybe (Maybe(Nothing))

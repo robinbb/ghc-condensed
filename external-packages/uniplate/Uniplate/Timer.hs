@@ -1,6 +1,8 @@
 
 module Uniplate.Timer(getTime, timer, dp2) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Time.Clock.POSIX(getPOSIXTime)
 import Numeric
 

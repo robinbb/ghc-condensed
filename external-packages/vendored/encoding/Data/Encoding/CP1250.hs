@@ -1,5 +1,5 @@
 {- This file has been auto-generated. Do not edit it. -}
-{-# LANGUAGE MagicHash,DeriveDataTypeable #-}
+{-# LANGUAGE MagicHash #-}
 {- | Implements the Windows-1250 encoding.
      For details, refer to <http://en.wikipedia.org/wiki/Windows-1250>.
 

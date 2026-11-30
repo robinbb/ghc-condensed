@@ -14,6 +14,20 @@
 
 module DBusTests.Client (test_Client) where
 
+import Prelude (fromInteger)
+
+import Data.List (head, length)
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Data.Ord (Ord(max))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (undefined)
+
 import Control.Concurrent
 import Control.Exception (try)
 import Data.Word

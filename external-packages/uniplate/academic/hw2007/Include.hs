@@ -34,6 +34,7 @@
 -- instance PlateAll Expr Expr
 -- instance PlateAll Stmt Stmt
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.List
 import Data.Maybe
 import Control.Monad.State

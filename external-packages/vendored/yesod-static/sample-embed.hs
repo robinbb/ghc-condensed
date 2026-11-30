@@ -13,6 +13,8 @@
 -- file does not even need to be present during runtime.
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Yesod.Core
 import Yesod.EmbeddedStatic
 

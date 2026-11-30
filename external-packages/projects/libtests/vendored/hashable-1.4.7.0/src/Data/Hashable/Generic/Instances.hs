@@ -1,6 +1,6 @@
-{-# LANGUAGE BangPatterns, FlexibleInstances, KindSignatures,
-             ScopedTypeVariables, TypeOperators,
-             MultiParamTypeClasses, GADTs, FlexibleContexts #-}
+{-# LANGUAGE BangPatterns,
+             TypeOperators,
+             GADTs #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 {-# LANGUAGE Trustworthy #-}
 
@@ -16,6 +16,8 @@
 -- Internal module defining orphan instances for "GHC.Generics"
 --
 module Data.Hashable.Generic.Instances () where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Hashable.Class
 import GHC.Generics

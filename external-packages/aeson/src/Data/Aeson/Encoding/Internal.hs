@@ -1,6 +1,5 @@
 {-# LANGUAGE EmptyDataDecls #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RankNTypes #-}
 
 module Data.Aeson.Encoding.Internal
     (
@@ -60,10 +59,13 @@ module Data.Aeson.Encoding.Internal
     , comma, colon, openBracket, closeBracket, openCurly, closeCurly
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Aeson.Internal.Prelude hiding (empty)
 
 import Data.Aeson.Types.Internal (Value, Key)
 import Data.ByteString.Builder (Builder, char7, toLazyByteString)
+import Data.Kind (Type)
 import Data.ByteString.Short (ShortByteString)
 import qualified Data.Aeson.Key as Key
 import Data.Time (Day, LocalTime, TimeOfDay, ZonedTime)
@@ -79,7 +81,7 @@ import qualified Data.Text.Short as ST
 --
 -- @tag@ represents which kind of JSON the Encoding is encoding to,
 -- we reuse 'Text' and 'Value' as tags here.
-newtype Encoding' tag = Encoding {
+newtype Encoding' (tag :: Type) = Encoding {
       fromEncoding :: Builder
       -- ^ Acquire the underlying bytestring builder.
     }

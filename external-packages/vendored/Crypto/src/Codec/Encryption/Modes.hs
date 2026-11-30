@@ -17,6 +17,8 @@ module Codec.Encryption.Modes (
    cbc, unCbc
               ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Word
 import Data.Bits
 

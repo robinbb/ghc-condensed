@@ -35,6 +35,13 @@ module Database.Persist.SqlBackend
       -- ** SqlBackendHooks
     ) where
 
+import Control.Monad ((>>=))
+
+import Data.Maybe (Maybe(Just))
+import Data.Function (($), (.))
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+
 import Control.Monad.Reader
 import Data.List.NonEmpty (NonEmpty)
 import Data.Text (Text)

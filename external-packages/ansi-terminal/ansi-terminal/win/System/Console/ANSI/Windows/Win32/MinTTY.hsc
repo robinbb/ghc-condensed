@@ -1,5 +1,4 @@
 {-# LANGUAGE Safe                #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 {-| This module is based on the corresponding code in the mintty package and the
 Win32 package, in order to avoid a dependency on those packages.
@@ -7,6 +6,8 @@ Win32 package, in order to avoid a dependency on those packages.
 module System.Console.ANSI.Windows.Win32.MinTTY
   ( isMinTTYHandle
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Exception ( catch )
 import Data.Int ( Int32 )

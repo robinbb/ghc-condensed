@@ -1,5 +1,7 @@
 module Builders (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Tasty.HUnit
 
 import Data.Generics.Builders

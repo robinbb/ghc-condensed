@@ -6,6 +6,8 @@
 
 module Test40 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Generics.Product
 import GHC.Generics
 

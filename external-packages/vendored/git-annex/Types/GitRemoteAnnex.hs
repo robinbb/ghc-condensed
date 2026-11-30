@@ -12,6 +12,15 @@ module Types.GitRemoteAnnex
 	, outManifest
 	) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (notElem)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show)
+
 import Types.Key
 
 import qualified Data.Set as S

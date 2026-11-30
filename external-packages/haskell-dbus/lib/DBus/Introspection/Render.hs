@@ -1,6 +1,5 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE RecordWildCards #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeFamilies #-}
@@ -8,6 +7,22 @@
 module DBus.Introspection.Render
     ( formatXML
     ) where
+
+import Control.Monad ((>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (drop, length, (++))
+import Data.Maybe (Maybe(Nothing))
+import Data.Bool (not, otherwise)
+import Data.Function (($))
+import Data.Functor (Functor, (<$>))
+import Control.Monad (Monad, mapM_)
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Prelude (Num((+)), userError)
 
 import Conduit
 import Control.Monad.ST

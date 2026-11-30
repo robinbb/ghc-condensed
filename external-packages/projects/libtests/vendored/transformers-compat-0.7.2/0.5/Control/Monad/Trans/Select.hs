@@ -1,15 +1,11 @@
 {-# LANGUAGE CPP #-}
 
 # ifndef HASKELL98
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeFamilies #-}
 # if __GLASGOW_HASKELL__ >= 706
-{-# LANGUAGE PolyKinds #-}
 # endif
 # if __GLASGOW_HASKELL__ >= 708
-{-# LANGUAGE AutoDeriveTypeable #-}
-{-# LANGUAGE DataKinds #-}
 # endif
 # if __GLASGOW_HASKELL__ >= 710
 {-# LANGUAGE DeriveGeneric #-}
@@ -52,6 +48,8 @@ module Control.Monad.Trans.Select (
     -- * Monad transformation
     selectToContT,
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Monad.IO.Class
 import Control.Monad.Trans.Class

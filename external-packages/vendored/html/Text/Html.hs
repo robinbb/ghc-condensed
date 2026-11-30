@@ -16,6 +16,21 @@ module Text.Html (
       module Text.Html,
       ) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
+import Data.List (concat, concatMap, elem, filter, foldr, foldr1, head,
+                  lines, map, null, replicate, scanr, unlines, unwords,
+                  zipWith, (++))
+import Data.Bool (Bool(False, True), (&&))
+import Data.Char (Char)
+import Data.Function (id, ($), (.))
+import Data.Eq (Eq((/=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show, showList, showsPrec), ShowS, showString, shows)
+import Prelude (Integral(div, mod), Num((+)), error)
+
 import qualified Text.Html.BlockTable as BT
 
 infixr 3 </>  -- combining table cells 

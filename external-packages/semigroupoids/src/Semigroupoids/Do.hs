@@ -10,8 +10,6 @@ but not an 'Applicative' with @ApplicativeDo@), either using the
 @QualifiedDo@ extension or the more traditional @RebindableSyntax@.
 
 @
-{-# LANGUAGE ApplicativeDo #-}
-{-# LANGUAGE QualifiedDo #-}
 
 foo :: Apply f => f a -> f b -> f (a, b)
 foo as bs = Semi.do

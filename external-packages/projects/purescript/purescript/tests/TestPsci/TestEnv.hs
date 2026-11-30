@@ -1,5 +1,8 @@
 module TestPsci.TestEnv where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
 import Prelude
 
 import Control.Exception.Lifted (bracket_)

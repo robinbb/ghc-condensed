@@ -1,6 +1,8 @@
 
 module Text.HTML.TagSoup.Generated.Parser where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.List
 import Data.Char
 import Text.HTML.TagSoup.Type

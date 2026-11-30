@@ -5,6 +5,8 @@ module Array.Traverse.Unsafe
   , traverseMono
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad.ST
 import Control.Monad.Trans.State.Strict
 import Control.Monad.Primitive

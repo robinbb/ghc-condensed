@@ -1,6 +1,10 @@
 {-# LANGUAGE OverloadedStrings #-}
 module LogWithSpec ( logWithSpec ) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import TestInit
 
 import Control.Concurrent (newEmptyMVar, takeMVar, putMVar)

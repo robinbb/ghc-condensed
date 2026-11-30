@@ -1,5 +1,7 @@
 module Network.HTTP2.H2.Settings where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Network.Control
 
 import Imports

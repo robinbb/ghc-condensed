@@ -19,6 +19,8 @@ module Data.Memory.Internal.Compat
     , byteSwap16
     ) where
 
+import System.IO (IO)
+
 import System.IO.Unsafe
 import Data.Word
 import Data.Bits

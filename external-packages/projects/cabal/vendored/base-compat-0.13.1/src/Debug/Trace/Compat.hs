@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 module Debug.Trace.Compat (
   module Base
 , traceId
@@ -13,6 +13,7 @@ module Debug.Trace.Compat (
 ) where
 
 #if !(MIN_VERSION_base(4,7,0)) || MIN_VERSION_base(4,9,0)
+
 import Debug.Trace as Base
 #else
 import Debug.Trace as Base hiding (

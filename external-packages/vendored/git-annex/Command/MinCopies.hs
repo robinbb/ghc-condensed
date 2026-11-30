@@ -7,6 +7,16 @@
 
 module Command.MinCopies where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+
 import Command
 import Annex.NumCopies
 import qualified Command.NumCopies

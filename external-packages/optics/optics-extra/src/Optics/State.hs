@@ -15,6 +15,10 @@ module Optics.State
   , preuse
   ) where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad.State (MonadState, gets, modify, modify') 
 
 import Optics.Core

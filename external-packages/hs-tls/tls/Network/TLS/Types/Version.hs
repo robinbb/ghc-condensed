@@ -5,6 +5,12 @@ module Network.TLS.Types.Version (
     Version (Version, SSL2, SSL3, TLS10, TLS11, TLS12, TLS13),
 ) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
+import Data.Eq (Eq)
+import Text.Show (Show(show))
+
 import Codec.Serialise
 import GHC.Generics
 

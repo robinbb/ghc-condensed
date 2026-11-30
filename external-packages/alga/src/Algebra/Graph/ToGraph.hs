@@ -1,4 +1,3 @@
-{-# LANGUAGE ConstrainedClassMethods #-}
 -----------------------------------------------------------------------------
 -- |
 -- Module     : Algebra.Graph.ToGraph
@@ -48,6 +47,18 @@ module Algebra.Graph.ToGraph (
     -- * Derived functions
     adjacencyMap, adjacencyIntMap, adjacencyMapTranspose, adjacencyIntMapTranspose
     ) where
+
+import Data.Eq ((==))
+
+import Data.List (map)
+import Data.Either (Either)
+import Data.Bool (Bool(False, True), (&&), (||))
+import Data.Function (const, flip, id, (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Prelude (type (~))
 
 import Data.IntMap (IntMap)
 import Data.IntSet (IntSet)

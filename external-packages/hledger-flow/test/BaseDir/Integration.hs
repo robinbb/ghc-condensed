@@ -4,6 +4,9 @@
 
 module BaseDir.Integration (tests) where
 
+import Data.String (fromString)
+import GHC.IsList (fromListN, toList)
+
 import Control.Exception (try)
 import qualified Data.Text as T
 import qualified Data.Text.IO as T

@@ -1,6 +1,8 @@
 
 module Uniplate.Generate where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import System.Process
 import System.Directory
 import Data.List

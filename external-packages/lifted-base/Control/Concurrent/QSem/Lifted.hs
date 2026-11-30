@@ -1,7 +1,5 @@
 {-# OPTIONS_GHC -fno-warn-deprecations #-}
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE NoImplicitPrelude #-}
-{-# LANGUAGE FlexibleContexts #-}
 
 #if __GLASGOW_HASKELL__ >= 702
 {-# LANGUAGE Safe #-}
@@ -31,6 +29,7 @@ module Control.Concurrent.QSem.Lifted
 --------------------------------------------------------------------------------
 
 -- from base:
+
 import Control.Concurrent.QSem ( QSem )
 import qualified Control.Concurrent.QSem as QSem
 import Data.Int ( Int )

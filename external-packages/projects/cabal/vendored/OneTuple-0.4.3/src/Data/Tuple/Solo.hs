@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE Safe #-}
@@ -27,6 +26,7 @@ module Data.Tuple.Solo (
 ) where
 
 #ifdef MIN_VERSION_base_orphans
+
 import Data.Orphans ()
 #endif
 

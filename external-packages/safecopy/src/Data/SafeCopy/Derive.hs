@@ -2,6 +2,23 @@
 
 module Data.SafeCopy.Derive where
 
+import Prelude (fromInteger)
+
+import Data.List (any, concat, foldl, length, lookup, map, reverse, unwords,
+                  zip, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Function (const, flip, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integer, error, fromIntegral)
+
 import Data.Serialize (getWord8, putWord8, label)
 import Data.SafeCopy.SafeCopy
 

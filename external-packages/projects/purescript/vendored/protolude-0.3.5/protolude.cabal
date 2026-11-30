@@ -62,9 +62,6 @@ library
     Protolude.Unsafe
 
   default-extensions:
-    NoImplicitPrelude
-    FlexibleContexts
-    MultiParamTypeClasses
     OverloadedStrings
 
   ghc-options:        -Wall -fwarn-implicit-prelude

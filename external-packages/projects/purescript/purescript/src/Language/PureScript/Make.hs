@@ -9,6 +9,8 @@ module Language.PureScript.Make
   , module Actions
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Control.Concurrent.Lifted as C

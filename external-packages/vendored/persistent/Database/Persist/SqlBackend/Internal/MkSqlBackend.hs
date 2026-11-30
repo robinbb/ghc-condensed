@@ -1,6 +1,11 @@
-{-# LANGUAGE RankNTypes #-}
 
 module Database.Persist.SqlBackend.Internal.MkSqlBackend where
+
+import Data.Maybe (Maybe)
+import Data.Either (Either)
+import Data.Bool (Bool)
+import Data.Int (Int)
+import System.IO (IO)
 
 import Control.Monad.Logger (Loc, LogLevel, LogSource, LogStr)
 import Data.IORef (IORef)

@@ -17,6 +17,18 @@ module Network.Wai.Middleware.RequestSizeLimit (
     setOnLengthExceeded,
 ) where
 
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import Prelude (Num((*)))
+
 import Control.Exception (catch, try)
 import qualified Data.ByteString.Lazy as BSL
 import qualified Data.ByteString.Lazy.Char8 as LS8

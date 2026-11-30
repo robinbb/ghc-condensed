@@ -77,13 +77,8 @@ Library
         Default-Extensions:     CPP
                                 PatternGuards
                                 ExistentialQuantification
-                                RecursiveDo
-                                FlexibleInstances
-                                TypeSynonymInstances
                                 TypeOperators
                                 FunctionalDependencies
-                                MultiParamTypeClasses
-                                NondecreasingIndentation
                                   -- workaround https://github.com/haskell/cabal/issues/4443
 
         Ghc-Options:            -Wno-deprecations
@@ -124,13 +119,9 @@ Test-Suite test-framework-tests
         Default-Extensions:     CPP
                                 PatternGuards
                                 ExistentialQuantification
-                                RecursiveDo
-                                FlexibleInstances
-                                TypeSynonymInstances
                                 TypeOperators
                                 FunctionalDependencies
-                                MultiParamTypeClasses
-                                NondecreasingIndentation
+
 
         Cpp-Options:            -DTEST
 

@@ -2,9 +2,16 @@
 -- that hold them to their behaviour name them on purpose.
 {-# OPTIONS_GHC -Wno-deprecations #-}
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE FlexibleContexts #-}
 
 module ECDSASpec (spec) where
+
+import Prelude (fromInteger)
+
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (const, ($))
+import Data.Ord (Ord((<=)))
+import Text.Show (Show(show, showsPrec))
+import Prelude (Integer, Integral(div), Num((-)))
 
 import qualified Crypto.ECC as ECDSA
 import Crypto.Error

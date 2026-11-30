@@ -5,7 +5,7 @@
  - License: BSD-2-clause
  -}
 
-{-# LANGUAGE TypeSynonymInstances, BangPatterns #-}
+{-# LANGUAGE BangPatterns #-}
 
 module Utility.Metered (
 	MeterUpdate,
@@ -46,6 +46,22 @@ module Utility.Metered (
 	clearMeterHandle,
 	bandwidthMeter,
 ) where
+
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromRational, negate)
+
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (const, id, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(max, min, (<), (<=), (>), (>=)))
+import Data.Enum (Enum(toEnum))
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (Fractional((/)), Integer, Integral(div, toInteger),
+                Num(fromInteger, (*), (+), (-)), RealFrac(floor), error,
+                fromIntegral, ($!))
 
 import Common
 import Author

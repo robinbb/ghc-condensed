@@ -1,9 +1,10 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE MultiWayIf #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE PatternSynonyms #-}
 module Lazyfoo.Lesson19 (main) where
+
+import Data.String (fromString)
 
 import Prelude hiding (any, mapM_)
 import Control.Monad hiding (mapM_)

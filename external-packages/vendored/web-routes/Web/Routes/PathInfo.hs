@@ -1,7 +1,7 @@
-{-# LANGUAGE CPP, FlexibleContexts, FlexibleInstances, TupleSections #-}
+{-# LANGUAGE CPP, TupleSections #-}
 
 #if __GLASGOW_HASKELL__ > 702
-{-# LANGUAGE DefaultSignatures, OverloadedStrings, ScopedTypeVariables, TypeOperators #-}
+{-# LANGUAGE DefaultSignatures, OverloadedStrings, TypeOperators #-}
 #endif
 
 module Web.Routes.PathInfo
@@ -26,6 +26,25 @@ module Web.Routes.PathInfo
     , Generic
 #endif
     ) where
+
+import Control.Monad ((>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (otherwise)
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor (Functor((<$)), (<$>))
+import Control.Monad (Monad(return), MonadFail(fail))
+import Control.Applicative (Applicative(pure, (<*), (<*>)))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.Word (Word)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integer, Integral, undefined)
 
 import Blaze.ByteString.Builder (Builder, toByteString)
 import Control.Applicative ((<$>), (<*))

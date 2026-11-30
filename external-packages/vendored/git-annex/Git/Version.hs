@@ -14,6 +14,19 @@ module Git.Version (
 	GitVersion,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (drop, lines, unwords, words)
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Data.Ord (Ord((<)))
+import Data.String (String)
+import System.IO (IO)
+
 import Utility.Process
 import Utility.DottedVersion
 

@@ -8,6 +8,9 @@
 -- does not go through either: it uses 'Network.TLS.Handshake.Key.LogLabel'.
 module Network.TLS.Types.Secret where
 
+import Data.Function (($))
+import Text.Show (Show(show))
+
 import Crypto.Debug (DebugShow (..))
 import Data.ByteArray (convert)
 import Network.TLS.Imports

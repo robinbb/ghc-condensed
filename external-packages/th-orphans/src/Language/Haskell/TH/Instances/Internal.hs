@@ -5,6 +5,14 @@
 -- transformer data types.
 module Language.Haskell.TH.Instances.Internal (deriveQuasiTrans) where
 
+import Control.Monad ((>>=))
+
+import Data.List (map, (++))
+import Data.Tuple (uncurry)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return), MonadFail(fail))
+import Data.Eq (Eq((==)))
+
 import qualified Control.Monad.Trans as MTL (lift)
 import Language.Haskell.TH.Lib
 import Language.Haskell.TH.Ppr (pprint)

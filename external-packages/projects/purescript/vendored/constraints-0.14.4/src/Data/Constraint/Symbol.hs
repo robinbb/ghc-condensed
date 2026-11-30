@@ -1,12 +1,8 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE AllowAmbiguousTypes #-}
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE ConstraintKinds #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE TypeFamilies #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE DataKinds #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE CPP #-}
 -- | Utilities for working with 'KnownSymbol' constraints.
 module Data.Constraint.Symbol
@@ -34,6 +30,12 @@ module Data.Constraint.Symbol
   , dropDrop
   , takeTake
   ) where
+
+import Data.List (drop, length, take, (++))
+import Data.Function (($))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (fromIntegral, type (~))
 
 import Data.Constraint
 import Data.Constraint.Nat

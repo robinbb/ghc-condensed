@@ -5,9 +5,21 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE RankNTypes, OverloadedStrings, TupleSections #-}
+{-# LANGUAGE OverloadedStrings, TupleSections #-}
 
 module Annex.Cluster where
+
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either)
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function (const, flip, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(min))
+import Text.Show (Show(show))
+import Prelude (Num((-)))
 
 import Annex.Common
 import qualified Annex

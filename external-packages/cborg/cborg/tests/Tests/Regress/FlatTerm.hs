@@ -3,6 +3,8 @@ module Tests.Regress.FlatTerm
   ( testTree -- :: TestTree
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Data.Int
 #if !MIN_VERSION_base(4,8,0)
 import           Data.Word

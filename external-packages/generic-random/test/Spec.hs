@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Applicative
 import Data.Generics.Random.Boltzmann.GeneratingFunctions
 import Numeric.LinearAlgebra

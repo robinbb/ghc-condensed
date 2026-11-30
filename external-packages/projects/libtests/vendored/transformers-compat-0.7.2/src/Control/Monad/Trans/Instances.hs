@@ -1,10 +1,7 @@
 {-# LANGUAGE CPP #-}
 
 #ifndef HASKELL98
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE EmptyDataDecls #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE KindSignatures #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
@@ -14,11 +11,9 @@
 # endif
 
 # if __GLASGOW_HASKELL__ >= 706
-{-# LANGUAGE PolyKinds #-}
 # endif
 
 # if __GLASGOW_HASKELL__ >= 708
-{-# LANGUAGE DataKinds #-}
 # endif
 
 # if __GLASGOW_HASKELL__ >= 800
@@ -40,6 +35,8 @@
 -- @transformers-compat@.
 ----------------------------------------------------------------------------
 module Control.Monad.Trans.Instances () where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 #ifndef MIN_VERSION_base
 #define MIN_VERSION_base(a,b,c) 1

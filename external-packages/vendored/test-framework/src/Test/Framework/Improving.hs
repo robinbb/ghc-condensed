@@ -4,6 +4,18 @@ module Test.Framework.Improving (
         timeoutImprovingIO, maybeTimeoutImprovingIO
     ) where
 
+import Control.Monad ((>>))
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Function (const, ($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (error)
+
 import Control.Concurrent
     ( yield, getChanContents, newChan, writeChan, Chan )
 import Control.Monad (ap, liftM)
@@ -61,9 +73,11 @@ tunnelImprovingIO = IIO $ \chan -> return $ \iio -> unIIO iio chan
 runImprovingIO :: ImprovingIO i f f -> IO (i :~> f, IO ())
 runImprovingIO iio = do
     chan <- newChan
+    -- The block is indented one step further than its `let`: this
+    -- compiler has no NondecreasingIndentation.
     let action = do
-        result <- unIIO iio chan
-        writeChan chan (Right result)
+          result <- unIIO iio chan
+          writeChan chan (Right result)
     improving_value <- getChanContents chan
     return (reifyListToImproving improving_value, action)
 

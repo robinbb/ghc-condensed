@@ -7,6 +7,16 @@
 
 module Types.VectorClock where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool)
+import Data.Functor ((<$>))
+import Data.Eq (Eq)
+import Data.Ord (Ord((<)))
+import Text.Show (Show)
+
 import Data.Time.Clock.POSIX
 
 import Utility.QuickCheck

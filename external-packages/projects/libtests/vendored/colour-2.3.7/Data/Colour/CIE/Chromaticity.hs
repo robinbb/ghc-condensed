@@ -22,6 +22,15 @@ THE SOFTWARE.
 -}
 module Data.Colour.CIE.Chromaticity where
 
+import Prelude (fromInteger)
+
+import Data.Function ((.))
+import Data.Eq (Eq)
+import Data.Ord (Ord((>)))
+import Text.Read (Read(readsPrec), lex, readParen)
+import Text.Show (Show(showsPrec), showParen, showString)
+import Prelude (Fractional, Num((+), (-)), Real, asTypeOf, realToFrac)
+
 data Chromaticity a = Chroma !a !a deriving (Eq)
 
 -- |Constructs 'Chromaticity' from the CIE little /x/, little /y/

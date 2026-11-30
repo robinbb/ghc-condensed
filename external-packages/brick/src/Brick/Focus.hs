@@ -15,6 +15,13 @@ module Brick.Focus
   )
 where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool, otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Show (Show)
+
 import Lens.Micro ((^.))
 import Data.List (find)
 import qualified Data.CircularList as C

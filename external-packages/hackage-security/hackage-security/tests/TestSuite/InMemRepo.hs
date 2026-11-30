@@ -6,6 +6,8 @@ module TestSuite.InMemRepo (
   , inMemFileRender
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- stdlib
 import Control.Exception
 import Data.Kind (Type)

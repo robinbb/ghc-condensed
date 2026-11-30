@@ -7,6 +7,15 @@
 
 module Command.Migrate where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Prelude (error)
+
 import Command
 import Backend
 import Types.Backend (canUpgradeKey, fastMigrate)

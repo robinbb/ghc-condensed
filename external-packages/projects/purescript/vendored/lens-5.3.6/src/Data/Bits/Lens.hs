@@ -1,5 +1,3 @@
-{-# LANGUAGE Rank2Types #-}
-{-# LANGUAGE FlexibleContexts #-}
 
 -----------------------------------------------------------------------------
 -- |
@@ -19,8 +17,6 @@ module Data.Bits.Lens
   , byteAt
   , bytewise
   ) where
-
-import Prelude ()
 
 import Control.Lens
 import Control.Lens.Internal.Prelude

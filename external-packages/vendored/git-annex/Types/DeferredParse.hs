@@ -5,9 +5,18 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE FlexibleInstances #-}
 
 module Types.DeferredParse where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (id, (.))
+import Control.Monad (Monad(return, (>>)), mapM)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
 
 import Annex
 

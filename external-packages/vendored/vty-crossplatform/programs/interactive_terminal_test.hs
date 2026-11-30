@@ -1,6 +1,7 @@
 {-# LANGUAGE QuasiQuotes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 module Main where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Graphics.Vty
 import Graphics.Vty.CrossPlatform (mkVty)

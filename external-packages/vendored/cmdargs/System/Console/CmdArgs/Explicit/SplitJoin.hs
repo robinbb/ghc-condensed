@@ -1,6 +1,13 @@
 {-# LANGUAGE RecordWildCards #-}
 module System.Console.CmdArgs.Explicit.SplitJoin(splitArgs, joinArgs) where
 
+import Prelude (fromInteger)
+
+import Data.List (any, break, drop, map, null, unwords, (++))
+import Data.Bool ((||))
+import Data.Function ((.))
+import Data.String (String)
+
 import Data.Char
 import Data.Maybe
 

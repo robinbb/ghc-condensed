@@ -82,8 +82,5 @@ library
   other-extensions:
     CPP
     GADTs
-    FlexibleContexts
-    FlexibleInstances
-    InstanceSigs
     UndecidableInstances
     TypeFamilies

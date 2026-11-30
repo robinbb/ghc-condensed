@@ -23,6 +23,15 @@ module Git.UpdateIndex (
 	refreshIndex,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($), (.))
+import System.IO (FilePath)
+import Prelude (error)
+
 import Common
 import Git
 import Git.Types

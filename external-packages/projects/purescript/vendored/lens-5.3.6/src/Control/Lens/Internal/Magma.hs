@@ -1,12 +1,8 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE Rank2Types #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE RoleAnnotations #-}
 -----------------------------------------------------------------------------
 -- |
@@ -32,8 +28,6 @@ module Control.Lens.Internal.Magma
   , TakingWhile(..)
   , runTakingWhile
   ) where
-
-import Prelude ()
 
 import Control.Comonad
 import Control.Lens.Internal.Bazaar

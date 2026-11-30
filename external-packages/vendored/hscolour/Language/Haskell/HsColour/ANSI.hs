@@ -15,6 +15,8 @@ module Language.Haskell.HsColour.ANSI
   , TerminalType(..)
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Language.Haskell.HsColour.ColourHighlight
 import Language.Haskell.HsColour.Output(TerminalType(..))
 

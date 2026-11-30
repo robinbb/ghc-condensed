@@ -4,6 +4,10 @@ module YesodCoreTest.ParameterizedSite
     ( parameterizedSiteTest
     ) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.ByteString.Lazy (ByteString)
 import Network.Wai.Test (runSession, request, defaultRequest, assertBodyContains, setPath)
 import Test.Hspec (Spec, describe, it)

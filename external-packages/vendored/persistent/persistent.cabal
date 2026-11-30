@@ -58,8 +58,6 @@ library
     , vector
 
   default-extensions:
-    FlexibleContexts
-    MultiParamTypeClasses
     OverloadedStrings
     TypeFamilies
 
@@ -170,8 +168,6 @@ test-suite test
   -- testsuite and if they crash they will just fail the test.
   ghc-options:        -Wall -Wno-incomplete-uni-patterns
   default-extensions:
-    FlexibleContexts
-    MultiParamTypeClasses
     OverloadedStrings
     TypeFamilies
     TypeOperators

@@ -24,6 +24,8 @@ module Data.Generics.Sum
   , module Data.Generics.Sum.Typed
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import "this" Data.Generics.Sum.Any
 import "this" Data.Generics.Sum.Constructors
 import "this" Data.Generics.Sum.Subtype

@@ -29,6 +29,9 @@ module Language.PureScript.Ide.Util
   , module Language.PureScript.Ide.Logging
   ) where
 
+
+import Data.String (fromString)
+
 import Protolude                           hiding (decodeUtf8,
                                                       encodeUtf8, to)
 

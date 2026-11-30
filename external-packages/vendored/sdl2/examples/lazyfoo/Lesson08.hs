@@ -1,6 +1,9 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Lazyfoo.Lesson08 (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Control.Monad
 import Data.Foldable (for_)
 import Foreign.C.Types

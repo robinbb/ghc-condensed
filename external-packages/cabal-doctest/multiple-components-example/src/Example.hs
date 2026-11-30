@@ -1,5 +1,7 @@
 module Example where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 type CBool = forall a. a -> a -> a
 
 t :: CBool

@@ -11,6 +11,8 @@ module Data.Memory.ExtendedWords
     ( Word128(..)
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Word (Word64)
 
 -- | A simple Extended Word128 composed of 2 Word64

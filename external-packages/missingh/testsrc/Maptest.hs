@@ -8,6 +8,9 @@ For license and copyright information, see the file LICENSE
 
 
 module Maptest(tests) where
+import Data.Char (Char)
+import Data.Function (($))
+import Data.Int (Int)
 import Test.HUnit
 import Data.Map.Utils
 import Data.Map as M

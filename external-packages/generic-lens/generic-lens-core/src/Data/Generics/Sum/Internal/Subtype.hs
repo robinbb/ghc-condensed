@@ -1,16 +1,8 @@
 {-# LANGUAGE MonoLocalBinds #-}
 {-# LANGUAGE ConstraintKinds #-}
 {-# LANGUAGE AllowAmbiguousTypes   #-}
-{-# LANGUAGE DataKinds             #-}
-{-# LANGUAGE FlexibleContexts      #-}
-{-# LANGUAGE FlexibleInstances     #-}
-{-# LANGUAGE KindSignatures        #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE PolyKinds             #-}
-{-# LANGUAGE ScopedTypeVariables   #-}
 {-# LANGUAGE TypeApplications      #-}
 {-# LANGUAGE TypeOperators         #-}
-{-# LANGUAGE TypeSynonymInstances  #-}
 {-# LANGUAGE UndecidableInstances  #-}
 
 -----------------------------------------------------------------------------
@@ -30,6 +22,10 @@ module Data.Generics.Sum.Internal.Subtype
   ( Context
   , derived
   ) where
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True))
+import Data.Function ((.))
 
 import Data.Generics.Product.Internal.HList
 import Data.Generics.Sum.Internal.Typed (GAsType (..))

@@ -11,6 +11,13 @@ module Network.TLS.Record.Encrypt (
     encryptRecord,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Prelude (Integral(mod), Num((+), (-)), fromIntegral)
+
 import Control.Monad.State.Strict
 import Crypto.Cipher.Types (AuthTag (..))
 import Data.ByteArray (convert)

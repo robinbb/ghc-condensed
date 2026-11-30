@@ -1,6 +1,4 @@
 {-# LANGUAGE Trustworthy #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE TypeSynonymInstances #-}
 
 -- | An alternative to 'Protolude.ConvertText' that includes
 -- partial conversions. Not re-exported by 'Protolude'.
@@ -11,6 +9,7 @@ module Protolude.Conv (
 , toSL
 , Leniency (Lenient, Strict)
 ) where
+
 
 import Data.ByteString.Char8      as B
 import Data.ByteString.Lazy.Char8 as LB

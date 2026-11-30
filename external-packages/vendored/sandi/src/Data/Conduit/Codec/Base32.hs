@@ -4,6 +4,8 @@
 -- License: BSD3
 module Data.Conduit.Codec.Base32 where
 
+import Control.Monad (Monad)
+
 import qualified Codec.Binary.Base32 as B32
 import qualified Data.Conduit.Codec.Util as U
 

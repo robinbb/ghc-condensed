@@ -3,6 +3,8 @@ module Prettyprinter.Render.String (
     renderShowS,
 ) where
 
+import Data.String (String)
+
 import Prettyprinter.Internal (SimpleDocStream, renderShowS)
 
 -- | Render a 'SimpleDocStream' to a 'String'.

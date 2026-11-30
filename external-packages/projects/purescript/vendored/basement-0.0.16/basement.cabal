@@ -146,11 +146,9 @@ library
       build-depends:   Win32
 
   default-language:    Haskell2010
-  default-extensions: NoImplicitPrelude
-                      RebindableSyntax
-                      TypeFamilies
+  default-extensions: TypeFamilies
                       BangPatterns
-                      DeriveDataTypeable
+
   if (arch(i386) || arch(x86_64))
     cpp-options: -DARCH_IS_LITTLE_ENDIAN
   else

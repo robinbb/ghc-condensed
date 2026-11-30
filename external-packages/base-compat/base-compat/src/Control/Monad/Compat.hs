@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 module Control.Monad.Compat (
   module Base
 , Monad

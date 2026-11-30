@@ -1,6 +1,5 @@
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE DeriveDataTypeable, DeriveGeneric #-}
+{-# LANGUAGE DeriveGeneric #-}
 -- |
 -- Module    : Statistics.Distribution.Lognormal
 -- Copyright : (c) 2020 Ximin Luo
@@ -23,6 +22,22 @@ module Statistics.Distribution.Weibull
     , weibullStandard
     , weibullDistrApproxMeanStddevErr
     ) where
+
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (otherwise, (&&), (||))
+import Data.Function (const, id, ($), (.))
+import Control.Monad (Monad(return, (>>)), MonadFail(fail))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>)))
+import Data.String (String)
+import Prelude (Double, Floating(exp, log, sqrt, (**)), Fractional((/)),
+                Num((*), (+), (-)), error)
 
 import Control.Applicative
 import Data.Aeson            (FromJSON(..), ToJSON, Value(..), (.:))

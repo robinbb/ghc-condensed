@@ -6,6 +6,8 @@ module Tests.Regress.Issue13
   ( testTree -- :: TestTree
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Data.Monoid                         ((<>))
 #if !MIN_VERSION_base(4,8,0)
 import           Control.Applicative                 ((<$>), (<*>))

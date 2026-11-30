@@ -3,7 +3,6 @@
 {-# LANGUAGE DeriveGeneric              #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash                  #-}
-{-# LANGUAGE MultiParamTypeClasses      #-}
 {-# LANGUAGE TypeFamilies               #-}
 {-# LANGUAGE UnboxedTuples              #-}
 {-# LANGUAGE ViewPatterns               #-}
@@ -24,6 +23,8 @@ module Data.Bit.InternalTS
   , flipBit
   , modifyByteArray
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.DeepSeq
 import Control.Exception

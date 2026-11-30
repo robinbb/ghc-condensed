@@ -1,7 +1,6 @@
 -- The account register screen, showing transactions in an account, like hledger-web's register.
 
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleContexts  #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE RecordWildCards   #-}
 {-# OPTIONS_GHC -Wno-incomplete-record-updates #-}
@@ -15,6 +14,23 @@ module Hledger.UI.RegisterScreen
 ,rsCenterSelection
 )
 where
+
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (concat, elem, last, length, map, unlines, zipWith, (++))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (curry, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (id, ($), (.))
+import Data.Functor ((<$>))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(max, min))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import Prelude (Integer, Integral(div), Num((*), (+), (-)), RealFrac(round),
+                fromIntegral)
 
 import Control.Monad
 import Control.Monad.IO.Class (liftIO)

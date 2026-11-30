@@ -61,6 +61,8 @@ module Network.HTTP.Semantics.Server (
     module Network.HTTP.Semantics.File,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.ByteString (ByteString)
 import Data.ByteString.Builder (Builder)
 import qualified Data.ByteString.UTF8 as UTF8

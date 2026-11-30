@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
 -- |
 -- Module    : Numeric.Polynomial.Chebyshev
 -- Copyright : (c) 2009, 2011 Bryan O'Sullivan
@@ -17,6 +16,11 @@ module Numeric.Polynomial.Chebyshev (
     -- * References
     -- $references
   ) where
+
+import Prelude (fromInteger, fromRational)
+
+import Data.Function (($), (.))
+import Prelude (Double, Num((*), (+), (-)))
 
 import qualified Data.Vector.Generic as G
 

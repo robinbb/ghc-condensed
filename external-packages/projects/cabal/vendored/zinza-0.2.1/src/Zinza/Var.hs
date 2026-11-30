@@ -1,5 +1,14 @@
 module Zinza.Var where
 
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe, maybe)
+import Data.Function (($), (.))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (ShowS, showChar, showParen, showString)
+
 -- | Variable name, possibly a fieldname in the record.
 type Var = String
 

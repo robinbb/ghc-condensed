@@ -1,8 +1,5 @@
 {-# LANGUAGE ExtendedDefaultRules       #-}
-{-# LANGUAGE FlexibleContexts           #-}
-{-# LANGUAGE FlexibleInstances          #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE MultiParamTypeClasses      #-}
 {-# LANGUAGE OverloadedStrings          #-}
 {-# LANGUAGE UndecidableInstances       #-}
 {-# LANGUAGE MonoLocalBinds             #-}
@@ -13,7 +10,22 @@ module Commonmark.Pandoc
 
 where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (elem, foldr, lookup, map, null, (++))
+import Data.Maybe (Maybe(Just))
+import Data.Tuple (fst)
+import Data.Bool (Bool, not, otherwise)
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Data.Eq (Eq((==)))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+
 import Data.Maybe (fromMaybe)
+import Data.Kind (Type)
 import qualified Data.Text as T
 import Text.Pandoc.Definition
 import Text.Pandoc.Walk
@@ -36,7 +48,7 @@ import Commonmark.Extensions.Smart
 import Data.Char (isSpace)
 import Data.Coerce (coerce)
 
-newtype Cm b a = Cm { unCm :: a }
+newtype Cm (b :: Type) a = Cm { unCm :: a }
   deriving (Show, Semigroup, Monoid)
 
 instance Functor (Cm b) where

@@ -14,6 +14,21 @@ module Utility.Tmp.Dir (
 	withTmpDirIn,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List ((++))
+import Data.Bool (Bool(True))
+import Data.Function (const, ($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import Prelude (Num((+)))
+
 import Control.Monad.IfElse
 import Control.Monad.IO.Class
 #ifndef mingw32_HOST_OS

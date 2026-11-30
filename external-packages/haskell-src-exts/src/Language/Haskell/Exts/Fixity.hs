@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, DeriveDataTypeable, Safe #-}
+{-# LANGUAGE CPP, Safe #-}
 
 -----------------------------------------------------------------------------
 -- |

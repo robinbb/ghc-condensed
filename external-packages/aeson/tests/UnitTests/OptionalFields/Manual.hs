@@ -6,6 +6,12 @@
 
 module UnitTests.OptionalFields.Manual (omitManual) where
 
+import Data.String (fromString)
+
+import Data.Function (($))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Semigroup (Semigroup((<>)))
+
 #if !MIN_VERSION_base(4,11,0)
 import Data.Semigroup ((<>))
 #endif

@@ -1,5 +1,5 @@
 {-# OPTIONS_HADDOCK not-home #-}
-{-# LANGUAGE CPP, DeriveDataTypeable, DeriveFunctor,
+{-# LANGUAGE CPP, DeriveFunctor,
              DeriveFoldable, DeriveTraversable #-}
 
 -- | This module provides access to all the internals use by the LRU

@@ -1,7 +1,18 @@
-{-# LANGUAGE DeriveDataTypeable  #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module XML (tests) where
+
+import Prelude (fromRational)
+
+import Data.List (concat, foldr, map)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(True), (&&))
+import Data.Function (const, ($), (.))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Read (read)
+import Text.Show (Show(show))
+import Prelude (Double, undefined)
 
 {-
 
@@ -74,6 +85,7 @@ content2data = result
  where
 
   -- Case-discriminating worker
+  result :: ReadX a
   result =         element
            `ext1R` list
            `extR`  string

@@ -85,5 +85,7 @@ module Criterion.Collection.Types
   , setupDataIO
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 ------------------------------------------------------------------------------
 import           Criterion.Collection.Internal.Types

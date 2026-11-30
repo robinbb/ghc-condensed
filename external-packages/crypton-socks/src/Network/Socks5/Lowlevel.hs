@@ -15,6 +15,10 @@ module Network.Socks5.Lowlevel
   , module Network.Socks5.Command
   ) where
 
+import Control.Monad ((>>))
+
+import System.IO (IO)
+
 import           Data.Functor ( void )
 import           Network.Socket ( Socket )
 import           Network.Socks5.Command

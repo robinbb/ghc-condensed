@@ -1,5 +1,4 @@
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 -- |
 -- Module      : Crypto.Hash
@@ -46,6 +45,17 @@ module Crypto.Hash (
     -- * Hash algorithms
     module Crypto.Hash.Algorithms,
 ) where
+
+import Control.Monad ((>>=), (>>))
+
+import Data.List (filter, null)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (not, otherwise)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return), mapM_)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Prelude (fromIntegral, undefined)
 
 import Crypto.Hash.Algorithms
 import Crypto.Hash.Types

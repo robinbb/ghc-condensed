@@ -4,6 +4,8 @@ module Hedgehog.Internal.Exception (
   , tryEvaluate
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Control.Exception (Exception(..), AsyncException, SomeException(..), evaluate)
 import           Control.Exception.Safe (MonadCatch, catch, throwM)
 

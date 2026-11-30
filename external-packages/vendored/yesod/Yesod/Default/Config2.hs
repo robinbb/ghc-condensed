@@ -27,6 +27,20 @@ module Yesod.Default.Config2
     ) where
 
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (lookup, (++))
+import Data.Maybe (Maybe(Nothing))
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (FilePath, IO, putStrLn)
+import Prelude (($!))
+
 import Data.Yaml.Config
 
 import Data.Aeson

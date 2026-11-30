@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 -- |
 -- License: GPL-2.0-or-later AND BSD-3-Clause
 --
@@ -206,7 +205,18 @@ module Zinza (
     Var, Selector,
     ) where
 
+import Control.Monad ((>>=))
+
+import Data.List ((++))
+import Data.Either (Either(Left, Right), either)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO, readFile)
+
 import Control.Exception (throwIO)
+import Data.Kind         (Type)
 import Data.Typeable     (Typeable, typeRep)
 
 import Zinza.Check
@@ -265,7 +275,8 @@ parseAndCompileModuleIO mc name = do
 -- | Simple configuration to use with 'parseAndCompileModule' or
 -- 'parseAndCompileModuleIO'.
 simpleConfig
-    :: forall a. Typeable a
+    -- the kind is fixed: PolyKinds is always on in this compiler
+    :: forall (a :: Type). Typeable a
     => String    -- ^ module name
     -> [String]  -- ^ imports
     -> ModuleConfig a

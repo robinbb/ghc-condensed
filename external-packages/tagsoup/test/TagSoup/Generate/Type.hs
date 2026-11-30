@@ -1,6 +1,8 @@
-{-# LANGUAGE DeriveDataTypeable, PatternGuards #-}
+{-# LANGUAGE PatternGuards #-}
 
 module Type(module Type, Literal(..)) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Language.Haskell.Exts(Literal(..))
 

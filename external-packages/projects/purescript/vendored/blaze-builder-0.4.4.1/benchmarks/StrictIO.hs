@@ -6,6 +6,8 @@ module StrictIO where
 
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 loop :: Int -> Int -> IO ()
 loop !i !c
     | i == 1    = print c

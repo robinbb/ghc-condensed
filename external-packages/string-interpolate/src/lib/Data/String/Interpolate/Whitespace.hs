@@ -1,5 +1,7 @@
 module Data.String.Interpolate.Whitespace where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.List ( intercalate )
 
 import Data.String.Interpolate.Types

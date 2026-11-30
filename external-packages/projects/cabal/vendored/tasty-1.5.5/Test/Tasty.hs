@@ -67,6 +67,9 @@ module Test.Tasty
   )
   where
 
+import Data.Function (($), (.))
+import System.IO (IO)
+
 import Test.Tasty.Core
 import Test.Tasty.Runners
 import Test.Tasty.Options

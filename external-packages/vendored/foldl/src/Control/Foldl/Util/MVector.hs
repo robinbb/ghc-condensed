@@ -2,6 +2,12 @@
 module Control.Foldl.Util.MVector
 where
 
+import Control.Monad ((>>))
+
+import Control.Monad (Monad(return))
+import Data.Enum (Enum(pred))
+import Data.Int (Int)
+
 import Data.Vector.Generic.Mutable
 import Control.Monad.ST
 

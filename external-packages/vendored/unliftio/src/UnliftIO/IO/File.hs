@@ -85,6 +85,9 @@ module UnliftIO.IO.File
   )
   where
 
+import Data.Function (($), (.))
+import System.IO (FilePath)
+
 import Data.ByteString as B (ByteString, writeFile)
 import Control.Monad.IO.Unlift
 import UnliftIO.IO (Handle, IOMode(..), withBinaryFile)

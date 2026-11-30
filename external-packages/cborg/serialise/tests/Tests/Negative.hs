@@ -2,6 +2,9 @@
 module Tests.Negative
   ( testTree -- :: TestTree
   ) where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 
 #if ! MIN_VERSION_base(4,11,0)
 import           Data.Monoid

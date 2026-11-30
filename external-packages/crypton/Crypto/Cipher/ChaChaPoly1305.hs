@@ -60,6 +60,17 @@ module Crypto.Cipher.ChaChaPoly1305 (
     finalize,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.Either (either)
+import Data.Bool (otherwise)
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Integral(mod), Num((+), (-)), error, fromIntegral)
+
 import Control.Monad (when)
 import qualified Crypto.Cipher.ChaCha as ChaCha
 import Crypto.Cipher.Types
@@ -201,6 +212,7 @@ initialize' k nonce = initFromRootState (ChaCha.initialize 20 k nonce)
 initFromRootState :: ChaCha.State -> State
 initFromRootState rootState = State encState polyState 0 0
   where
+    polyKey :: ScrubbedBytes
     (polyKey, encState) = ChaCha.generate rootState 64
     -- 64 bytes are generated so the ChaCha state advances a whole block, and
     -- the first 32 of them are the key, so there is no length left to check

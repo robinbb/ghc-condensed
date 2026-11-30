@@ -1,6 +1,10 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Language.PureScript.Docs.Css where
 
+
+import Data.String (fromString)
+import Prelude (fromInteger)
+
 import Data.ByteString (ByteString)
 import Data.Text (Text)
 import Data.Text.Encoding (decodeUtf8)

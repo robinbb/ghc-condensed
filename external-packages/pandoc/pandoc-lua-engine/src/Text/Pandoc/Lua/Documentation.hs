@@ -1,6 +1,4 @@
-{-# LANGUAGE LambdaCase        #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RankNTypes        #-}
 {- |
    Module      : Text.Pandoc.Lua.Documentation
    Copyright   : Copyright © 2026 Albert Krewinkel
@@ -12,6 +10,21 @@ Render Lua documentation
 module Text.Pandoc.Lua.Documentation
   ( renderDocumentation
   ) where
+
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (break, length, map, null, reverse)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (either)
+import Data.Function (flip, id, ($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Prelude (Num((+)))
 
 import Data.Default (def)
 import Data.List (intersperse)

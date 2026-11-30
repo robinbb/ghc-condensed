@@ -1,5 +1,12 @@
 module Network.Socket.SendFile.Iter where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
+import Control.Monad (Monad(return))
+import System.IO (IO)
+import Prelude (Num((+)), seq)
+
 import Control.Concurrent (threadWaitWrite)
 import Data.Int           (Int64)
 import System.Posix.Types (Fd)

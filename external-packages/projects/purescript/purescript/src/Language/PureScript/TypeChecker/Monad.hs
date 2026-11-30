@@ -6,6 +6,8 @@
 --
 module Language.PureScript.TypeChecker.Monad where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Control.Arrow (second)

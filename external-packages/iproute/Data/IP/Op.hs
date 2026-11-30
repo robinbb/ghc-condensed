@@ -1,5 +1,7 @@
 module Data.IP.Op where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.IP.Addr
 import Data.IP.Mask
 import Data.IP.Range

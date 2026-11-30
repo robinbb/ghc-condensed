@@ -1,5 +1,7 @@
 module Language.Haskell.Lexer.Position where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- | The posisiotn within a file.
 data Pos = Pos { char, line, column :: !Int } deriving (Show)
 

@@ -1,5 +1,7 @@
 module Tests.SpecFunctions.Tables where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 tableIncompleteBeta :: [(Double,Double,Double,Double)]
 tableIncompleteBeta =
   [(2.000000000000000, 3.000000000000000, 0.030000000000000, 0.0051864299999999988189)

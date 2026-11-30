@@ -1,5 +1,16 @@
 module ConstructHash.MiyaguchiPreneelSpec (spec) where
 
+import Prelude (fromInteger)
+
+import Data.List (filter, map, zipWith, (++))
+import Data.Either (either)
+import Data.Function (flip, id, ($), (.))
+import Data.Eq (Eq((/=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (error)
+
 import Crypto.Cipher.AES (AES128)
 import Crypto.ConstructHash.MiyaguchiPreneel as MiyaguchiPreneel
 

@@ -17,6 +17,15 @@ module Crypto.KDF.HKDF
     , expand
     ) where
 
+import Prelude (fromInteger)
+
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Eq (Eq)
+import Data.Ord (Ord((<=), (>=)))
+import Data.Int (Int)
+import Prelude (Num((+), (-)))
+
 import           Data.Word
 import           Crypto.Hash
 import           Crypto.MAC.HMAC
@@ -77,6 +86,7 @@ expand prkAt infoAt outputLength =
         | n <= 0    = []
         | otherwise =
             let input   = B.concat [tim1,info,B.singleton i] :: ScrubbedBytes
+                ti :: ScrubbedBytes
                 ti      = B.convert $ hF input
                 hashLen = B.length ti
                 r       = n - hashLen

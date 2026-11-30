@@ -1,10 +1,6 @@
 {-# LANGUAGE TemplateHaskell #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE FunctionalDependencies #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE TypeFamilies #-}
-{-# LANGUAGE Rank2Types #-}
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE CPP #-}
@@ -24,8 +20,18 @@
 -----------------------------------------------------------------------------
 module Main where
 
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO, putStrLn)
+import Prelude (Double)
+
 import Lens.Micro
 import Lens.Micro.TH
+import Data.Kind (Type)
 import T799 ()
 import T917 ()
 import T972 ()
@@ -465,7 +471,7 @@ data UserTable = UserTable
 data OtherTable = OtherTable
 
 class CRUDTable a where
-  data TableRow a :: *
+  data TableRow a :: Type
 
 instance CRUDTable UserTable where
   data TableRow UserTable =

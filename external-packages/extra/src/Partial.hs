@@ -1,5 +1,4 @@
 {-# LANGUAGE ConstraintKinds #-}
-{-# LANGUAGE KindSignatures  #-}
 {-# LANGUAGE CPP             #-}
 
 -- | ConstraintKind synonym for marking partial functions
@@ -15,6 +14,7 @@ module Partial(Partial) where
 -- extension
 
 #if __GLASGOW_HASKELL__ >= 800
+
 import GHC.Stack
 #else
 import GHC.Exts

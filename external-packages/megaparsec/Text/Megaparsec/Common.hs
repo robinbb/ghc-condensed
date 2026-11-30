@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE Safe #-}
 
 -- |
@@ -19,6 +18,8 @@ module Text.Megaparsec.Common
     string',
   )
 where
+
+import Data.Eq (Eq((==)))
 
 import qualified Data.CaseInsensitive as CI
 import Data.Function (on)

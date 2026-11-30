@@ -1,9 +1,6 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE UndecidableInstances #-}
 ----------------------------------------------------------------------
 -- |
@@ -29,6 +26,12 @@ module Control.Comonad.Representable.Store
    , runStoreT
    , ComonadStore(..)
    ) where
+
+import Data.Function ((.))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Prelude (type (~))
 
 import Control.Comonad
 import Control.Comonad.Cofree.Class

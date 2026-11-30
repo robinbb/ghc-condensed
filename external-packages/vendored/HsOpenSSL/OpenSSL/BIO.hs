@@ -74,6 +74,17 @@ module OpenSSL.BIO
     )
     where
 
+import Prelude (fromInteger, negate)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool, otherwise)
+import Data.Function (flip, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<)))
+import Data.String (String)
+import System.IO (IO)
+import Prelude (fromIntegral)
+
 import           Control.Monad
 import           Data.ByteString.Internal (createAndTrim, toForeignPtr)
 import           Data.ByteString.Unsafe (unsafeUseAsCStringLen)

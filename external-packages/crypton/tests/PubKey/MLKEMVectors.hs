@@ -17,6 +17,12 @@ module PubKey.MLKEMVectors (
     dkCheckVectors,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+import Data.String (String)
+
 -- | The two seed halves in, the key pair out.
 data KeyGenVector = KeyGenVector
     { kgSet :: String

@@ -1,6 +1,8 @@
 
 module Main(main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Paths_js_flot
 import qualified Language.Javascript.Flot as Flot
 import Data.Version

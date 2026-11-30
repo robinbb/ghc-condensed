@@ -1,6 +1,5 @@
 {-# LANGUAGE DerivingStrategies   #-}
 {-# LANGUAGE OverloadedStrings    #-}
-{-# LANGUAGE ScopedTypeVariables  #-}
 {- |
 Copyright   : © 2021-2026 Albert Krewinkel
 License     : MIT
@@ -16,6 +15,16 @@ module Text.Pandoc.Lua.Marshal.SimpleTable
   , mkSimpleTable
   )
   where
+
+import Data.String (fromString)
+
+import Data.Bool (Bool(False))
+import Data.Function (const, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+import Prelude (Double)
 
 import Control.Applicative (optional)
 import Data.Maybe (fromMaybe)

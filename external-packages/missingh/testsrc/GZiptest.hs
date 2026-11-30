@@ -7,6 +7,11 @@ For license and copyright information, see the file LICENSE
 -}
 
 module GZiptest(tests) where
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst, snd)
+import Data.Function (($), (.))
 import Test.HUnit
 import System.FileArchive.GZip
 import System.FilePath

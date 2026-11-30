@@ -5,4 +5,5 @@
 module Data.Functor.Product.Compat.Repl (
   module Data.Functor.Product.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" Data.Functor.Product.Compat

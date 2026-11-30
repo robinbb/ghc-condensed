@@ -4,6 +4,8 @@
 
 module Codec.Binary.XxTest where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Codec.TestUtils
 import qualified Codec.Binary.Xx as Xx
 

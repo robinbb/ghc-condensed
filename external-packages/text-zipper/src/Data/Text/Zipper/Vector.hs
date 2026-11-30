@@ -3,6 +3,10 @@ module Data.Text.Zipper.Vector
     )
 where
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
+import Data.Char (Char)
+
 import qualified Data.Vector as V
 
 vecLines :: V.Vector Char -> [V.Vector Char]

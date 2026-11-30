@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 {-# LANGUAGE BangPatterns, PatternGuards #-}
 module Data.Bits.Compat (
   module Base
@@ -18,6 +18,7 @@ import Data.Bits as Base
 
 #if !(MIN_VERSION_base(4,17,0))
 import Prelude
+#else
 #endif
 
 #if !(MIN_VERSION_base(4,17,0))

@@ -23,6 +23,10 @@ module Language.PureScript.Ide.Filter
        , applyFilters
        ) where
 
+
+import Control.Monad (fail)
+import Data.String (fromString)
+
 import Protolude                     hiding (isPrefixOf, Prefix)
 
 import Control.Monad.Fail (fail)

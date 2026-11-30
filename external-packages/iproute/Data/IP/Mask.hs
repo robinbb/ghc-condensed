@@ -1,5 +1,7 @@
 module Data.IP.Mask where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Bits
 import Data.IP.Addr
 import Data.Word

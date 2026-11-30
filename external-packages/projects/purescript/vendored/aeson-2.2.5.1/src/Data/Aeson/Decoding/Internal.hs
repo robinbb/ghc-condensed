@@ -1,5 +1,7 @@
 module Data.Aeson.Decoding.Internal where
 
+import Prelude (Num(negate))
+
 import Data.Aeson.Decoding.Tokens
 
 -- | Helper type-class for constructing errors.

@@ -1,5 +1,21 @@
 module C where
 
+import Prelude (fromInteger)
+
+import Data.List (break, concat, concatMap, dropWhile, length, lines, null,
+                  span, takeWhile, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (const, flip, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<=), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show), ShowS, showString)
+import System.IO (FilePath)
+import Prelude (Integral(mod, quot), Num((+)))
+
 {-
 The standard mode for hsc2hs: generates a C file which is
 compiled and run; the output of that program is the .hs file.

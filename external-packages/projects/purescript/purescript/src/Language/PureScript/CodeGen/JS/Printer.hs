@@ -4,6 +4,8 @@ module Language.PureScript.CodeGen.JS.Printer
   , prettyPrintJSWithSourceMaps
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Control.Arrow ((<+>))

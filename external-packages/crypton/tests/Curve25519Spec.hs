@@ -2,6 +2,10 @@
 
 module Curve25519Spec (spec) where
 
+import Data.String (fromString)
+
+import Data.Function (($))
+
 import Crypto.Error
 import qualified Crypto.PubKey.Curve25519 as Curve25519
 import Data.ByteArray as B

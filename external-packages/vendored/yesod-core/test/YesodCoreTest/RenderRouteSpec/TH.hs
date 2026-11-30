@@ -11,6 +11,10 @@
 -- generating module so the instance is in scope when these top-level splices run.
 module YesodCoreTest.RenderRouteSpec.TH where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Yesod.Routes.Class
 import YesodCoreTest.RenderRouteSpec
 

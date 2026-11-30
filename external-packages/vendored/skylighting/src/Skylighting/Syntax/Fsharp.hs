@@ -4,6 +4,8 @@
 -- Instead, modify xml/fsharp.xml and 'make bootstrap'.
 module Skylighting.Syntax.Fsharp (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

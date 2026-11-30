@@ -2,6 +2,7 @@
 -- Utilities for construction of Unicode codepoints.
 module TextBuilderCore.Utf16View.Unicode where
 
+
 import TextBuilderCore.Prelude
 
 {-# INLINE utf8CodeUnits3 #-}

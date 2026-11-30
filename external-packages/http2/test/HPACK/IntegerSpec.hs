@@ -1,5 +1,17 @@
 module HPACK.IntegerSpec where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List (replicate, (++))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad((>>=)))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num(abs, (+)), error)
+
 import qualified Data.ByteString as BS
 import Data.Maybe (fromMaybe)
 import Data.Word (Word8)

@@ -10,6 +10,27 @@ module Yamlet.Internal.Render
   , renderSyntax
   ) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+import Prelude (fromInteger)
+
+import Data.List (all, any, break, concatMap, dropWhile, elem, filter,
+                  foldr, map, notElem, null, reverse, span, take, zipWith,
+                  (++))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad((>>=)))
+import Data.Foldable (Foldable(foldMap))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(max, (<), (<=), (>), (>=)), Ordering(GT))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show(show))
+import Prelude (Integral(div), Num((+), (-)))
+
 import Control.Applicative
 import Data.Bifunctor
 import Data.List qualified as L

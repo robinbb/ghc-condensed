@@ -17,6 +17,11 @@ module Blaze.ByteString.Builder.HTTP (
   , chunkedTransferTerminator
   ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger, negate)
+
+import Prelude (Integral, Num((+), (-)), fromIntegral)
+
 #if defined(__GLASGOW_HASKELL__) && !defined(__HADDOCK__)
 #include "MachDeps.h"
 #endif

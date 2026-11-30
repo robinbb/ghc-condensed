@@ -9,6 +9,7 @@ Stability   :  experimental
 {-# LANGUAGE QuasiQuotes #-}
 
 module Language.Javascript.JMacro.Prelude where
+import Prelude (fromInteger, fromRational)
 import Language.Javascript.JMacro.Base
 import Language.Javascript.JMacro.QQ
 

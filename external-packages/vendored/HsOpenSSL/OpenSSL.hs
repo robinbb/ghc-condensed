@@ -45,6 +45,9 @@ module OpenSSL
     ( withOpenSSL
     )
     where
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import System.IO (IO)
 import Control.Concurrent.MVar
 import Control.Monad
 import System.IO.Unsafe

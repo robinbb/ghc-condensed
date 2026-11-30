@@ -12,6 +12,14 @@ Test parsing of org lists.
 -}
 module Tests.Readers.Org.Block.List (tests) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($))
+import Data.Monoid (Monoid(mconcat))
+
 import Data.Text (Text)
 import Test.Tasty (TestTree)
 import Tests.Helpers ((=?>), purely, test)

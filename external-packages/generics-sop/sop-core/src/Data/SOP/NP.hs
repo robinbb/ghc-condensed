@@ -1,4 +1,3 @@
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE UndecidableInstances #-}
 -- | n-ary products (and products of products)
@@ -88,6 +87,21 @@ module Data.SOP.NP
   , toI_NP
   , toI_POP
   ) where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Nothing))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(pure, (*>), (<*>)))
+import Data.Eq (Eq)
+import Data.Ord (Ord((>)))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(showsPrec), showParen, showString)
+import Prelude (Num((+)), seq, type (~))
 
 import Data.Coerce
 import Data.Kind (Type)

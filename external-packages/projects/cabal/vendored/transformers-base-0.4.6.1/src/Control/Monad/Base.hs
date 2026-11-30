@@ -1,8 +1,6 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE UnicodeSyntax #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE FunctionalDependencies #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE UndecidableInstances #-}
 
 #if MIN_VERSION_base(4,4,0)
@@ -18,6 +16,14 @@ module Control.Monad.Base
   ( MonadBase(..)
   , liftBaseDefault
   ) where
+
+import Data.Maybe (Maybe)
+import Data.Either (Either)
+import Data.Function (id, (.))
+import Control.Monad (Monad)
+import Control.Applicative (Applicative)
+import Data.Monoid (Monoid)
+import System.IO (IO)
 
 import Data.Functor.Identity
 import Control.Monad.Trans.Class

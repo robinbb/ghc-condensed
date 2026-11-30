@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 #if HAVE_QUANTIFIED_CONSTRAINTS
 {-# LANGUAGE QuantifiedConstraints #-}
@@ -16,6 +15,7 @@ module Test.QuickCheck.Classes.MonadFail
 
 #if HAVE_UNARY_LAWS
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Applicative
 import Test.QuickCheck hiding ((.&.))
 import Control.Monad (ap)
@@ -53,4 +53,5 @@ monadFailLeftZero _ = property $ \(k' :: LinearEquationM f) (s :: String) ->
   let k = runLinearEquationM k'
   in eq1 (fail s >>= k) (fail s)
 
+#else
 #endif

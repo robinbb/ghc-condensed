@@ -1,5 +1,8 @@
 module Common (module X) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger, fromRational, negate)
+
 import Control.Monad as X
 import Control.Monad.IfElse as X
 import Control.Applicative as X

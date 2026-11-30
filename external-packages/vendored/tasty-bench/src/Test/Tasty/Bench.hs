@@ -652,13 +652,9 @@ command-line options. Here is an example:
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE CApiFFI #-}
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveFunctor #-}
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TupleSections #-}
 
 {- HLINT ignore "Unused LANGUAGE pragma" -}
@@ -2068,8 +2064,10 @@ svgRenderItem i iMax xMax name est@(Estimate m stdev) =
     scale w       = word64ToDouble w * (svgCanvasWidth - 2 * svgCanvasMargin) / xMax
     boxWidth      = scale (measTime m)
     whiskerWidth  = scale (2 * stdev)
-    boxHeight     = 22
-    whiskerMargin = 5
+    -- Annotated: without the monomorphism restriction these would
+    -- generalise and the printf arguments become ambiguous.
+    boxHeight     = 22 :: Word64
+    whiskerMargin = 5 :: Word64
 
     box = printf boxTemplate
       (prettyEstimate est)

@@ -105,6 +105,10 @@ module Optics.Traversal
   )
   where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Applicative
 import Control.Applicative.Backwards
 import Control.Monad.Trans.State

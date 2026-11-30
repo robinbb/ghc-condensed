@@ -42,6 +42,21 @@ module Algebra.Graph.Relation (
     consistent
     ) where
 
+import Data.Eq ((==))
+
+import Data.List (concatMap, filter, foldr, map, null, span, unzip, zip,
+                  (++))
+import Data.Maybe (Maybe(Nothing))
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (const, id, ($), (.))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord(compare, (>)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show(showsPrec), showParen, showString)
+import Prelude (Num(abs, fromInteger, negate, signum, (*), (+)), seq)
+
 import Control.DeepSeq
 import Data.Bifunctor
 import Data.Set (Set, union)

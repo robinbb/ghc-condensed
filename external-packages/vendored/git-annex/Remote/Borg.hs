@@ -9,6 +9,15 @@
 
 module Remote.Borg (remote) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (const, id, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+
 import Annex.Common
 import Types.Remote
 import Types.Creds

@@ -1,7 +1,19 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 module Zinza.Class (
     Zinza (..),
     ) where
+
+import Data.List (map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either, either)
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative((<*>)))
+import Data.Traversable (Traversable(traverse))
+import Data.Ord (Ord)
+import Data.Monoid (Monoid(mempty))
 
 import Control.Exception (throw)
 import Data.Foldable     (toList)

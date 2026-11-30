@@ -23,6 +23,8 @@ module Data.ByteString.Base16.Internal.SIMD
 , decodeByteArrayPrefix
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad.ST (ST)
 import Control.Monad.ST.Unsafe (unsafeIOToST)
 import Data.Primitive.ByteArray (ByteArray(..), MutableByteArray(..))

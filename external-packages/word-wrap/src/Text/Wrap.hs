@@ -9,6 +9,21 @@ module Text.Wrap
   )
 where
 
+import Prelude (fromInteger)
+
+import Data.List (concat, map, null)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), not, (&&))
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Num((+), (-)))
+
 import Data.Monoid ((<>))
 import Data.Char (isSpace)
 import qualified Data.Text as T

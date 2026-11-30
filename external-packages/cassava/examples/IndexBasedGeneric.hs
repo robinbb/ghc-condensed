@@ -1,5 +1,6 @@
-{-# LANGUAGE ScopedTypeVariables, DeriveGeneric #-}
+{-# LANGUAGE DeriveGeneric #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified Data.ByteString.Lazy as BL
 import Data.Csv
 import qualified Data.Vector as V

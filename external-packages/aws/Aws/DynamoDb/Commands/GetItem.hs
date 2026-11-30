@@ -15,6 +15,8 @@
 module Aws.DynamoDb.Commands.GetItem where
 
 -------------------------------------------------------------------------------
+import Data.String (fromString)
+
 import           Control.Applicative
 import           Data.Aeson
 import           Data.Default

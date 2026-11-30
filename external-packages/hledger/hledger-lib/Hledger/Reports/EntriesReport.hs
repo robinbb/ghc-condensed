@@ -1,6 +1,4 @@
-{-# LANGUAGE FlexibleInstances   #-}
 {-# LANGUAGE OverloadedStrings   #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-|
 
 Journal entries report, used by the print command.
@@ -15,6 +13,16 @@ module Hledger.Reports.EntriesReport (
   tests_EntriesReport
 )
 where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (length, map)
+import Data.Maybe (Maybe(Just))
+import Data.Bool (not)
+import Data.Function (id, ($), (.))
 
 import Data.List (sortBy)
 import Data.Ord (comparing)

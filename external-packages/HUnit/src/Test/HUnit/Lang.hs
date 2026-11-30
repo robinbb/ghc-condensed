@@ -1,6 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
-{-# LANGUAGE FlexibleContexts #-}
 
 #if __GLASGOW_HASKELL__ >= 704
 {-# LANGUAGE ConstraintKinds #-}
@@ -24,6 +22,8 @@ module Test.HUnit.Lang (
   FailureReason (..),
   formatFailureReason
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Control.DeepSeq
 import           Control.Exception as E

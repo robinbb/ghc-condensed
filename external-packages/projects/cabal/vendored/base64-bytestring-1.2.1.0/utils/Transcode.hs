@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified Data.ByteString as B
 import System.Environment
 import Data.ByteString.Base64

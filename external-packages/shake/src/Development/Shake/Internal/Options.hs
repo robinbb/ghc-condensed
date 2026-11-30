@@ -1,4 +1,4 @@
-{-# LANGUAGE DeriveDataTypeable, PatternGuards #-}
+{-# LANGUAGE PatternGuards #-}
 
 -- | Types exposed to the user
 module Development.Shake.Internal.Options(

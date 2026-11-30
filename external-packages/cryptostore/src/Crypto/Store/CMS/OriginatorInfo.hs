@@ -7,8 +7,6 @@
 --
 --
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE RecordWildCards #-}
 module Crypto.Store.CMS.OriginatorInfo
     ( OriginatorInfo(..)
@@ -20,6 +18,8 @@ module Crypto.Store.CMS.OriginatorInfo
     , parseOriginatorInfo
     , hasChoiceOther
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Applicative
 

@@ -22,6 +22,7 @@ $ stack test hledger-lib:test:doctest --test-arguments="--verbose --slow [CIFILE
 
 {-# LANGUAGE PackageImports #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Monad
 import Data.Char
 import Data.List

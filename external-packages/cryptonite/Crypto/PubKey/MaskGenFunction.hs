@@ -11,6 +11,14 @@ module Crypto.PubKey.MaskGenFunction
     , mgf1
     ) where
 
+import Prelude (fromInteger)
+
+import Data.List (map)
+import Data.Function (($))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Prelude (Integer, Integral(divMod), Num((+), (-)), fromIntegral)
+
 import           Crypto.Number.Serialize (i2ospOf_)
 import           Crypto.Hash
 import           Crypto.Internal.ByteArray (ByteArrayAccess, ByteArray, Bytes)

@@ -28,6 +28,8 @@ without knowing the encoding of the ByteString.
 module Data.Convertible.Instances.Text()
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Convertible.Base
 import qualified Data.Text as TS
 import qualified Data.Text.Encoding as TE

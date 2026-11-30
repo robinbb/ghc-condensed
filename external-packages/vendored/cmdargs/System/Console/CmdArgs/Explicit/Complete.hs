@@ -6,6 +6,18 @@ module System.Console.CmdArgs.Explicit.Complete(
     completeBash, completeZsh
     ) where
 
+import Prelude (fromInteger)
+
+import Data.Bool (otherwise)
+import Data.Function (id, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show, showList), showString)
+import System.IO (FilePath)
+import Prelude (Num((+)))
+
 import System.Console.CmdArgs.Explicit.Type
 import Control.Monad
 import Data.List

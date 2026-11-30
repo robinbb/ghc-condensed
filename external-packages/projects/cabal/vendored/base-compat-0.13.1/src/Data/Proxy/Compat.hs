@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 module Data.Proxy.Compat (
 #if MIN_VERSION_base(4,7,0)
   module Base,
@@ -8,6 +8,7 @@ module Data.Proxy.Compat (
 
 #if MIN_VERSION_base(4,7,0)
 # if MIN_VERSION_base(4,10,0)
+
 import Data.Proxy as Base
 # else
 import Data.Proxy as Base hiding (asProxyTypeOf)
@@ -24,4 +25,5 @@ import Prelude (const)
 asProxyTypeOf :: a -> proxy a -> a
 asProxyTypeOf = const
 {-# INLINE asProxyTypeOf #-}
+#else
 #endif

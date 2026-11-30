@@ -60,7 +60,6 @@ library
   other-extensions:
     CPP
     DefaultSignatures
-    FlexibleContexts
     GADTs
     Trustworthy
     TypeOperators

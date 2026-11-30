@@ -20,6 +20,8 @@ module Graphics.Rendering.Chart.Plot.Lines(
     plot_lines_limit_values,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Lens
 import Graphics.Rendering.Chart.Geometry
 import Graphics.Rendering.Chart.Drawing

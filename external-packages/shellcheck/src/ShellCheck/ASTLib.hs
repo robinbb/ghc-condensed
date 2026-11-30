@@ -20,6 +20,18 @@
 {-# LANGUAGE TemplateHaskell #-}
 module ShellCheck.ASTLib where
 
+import Prelude (fromInteger)
+
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, (&&), (||))
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (Integral(mod), Num((*), (+), (-)), error)
+
 import ShellCheck.AST
 import ShellCheck.Prelude
 import ShellCheck.Regex

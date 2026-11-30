@@ -1,7 +1,7 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 module DataFamilies.Properties (tests) where
+
 
 import Prelude.Compat
 

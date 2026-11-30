@@ -20,6 +20,21 @@ module Cheapskate.Util (
   , upToCountChars
   ) where
 
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(..))
+import Data.Bool (Bool(..), otherwise, (&&), (||))
+import Data.Function ((.))
+import Data.Functor (Functor((<$)), (<$>))
+import Control.Monad (Monad(return, (>>)))
+import Control.Applicative (Applicative((*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>=)))
+import Data.Int (Int)
+import Prelude (Integral(mod), Num((+), (-)))
+
 import Data.Text (Text)
 import qualified Data.Text as T
 import Data.Char

@@ -15,6 +15,9 @@ module Text.Feed.Util
   , toFeedDateStringUTC
   ) where
 
+
+import Data.String (fromString)
+
 import Prelude.Compat
 
 import Data.Time (UTCTime, formatTime)

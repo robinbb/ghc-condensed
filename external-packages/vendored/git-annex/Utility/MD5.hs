@@ -6,6 +6,14 @@
 
 module Utility.MD5 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map, take, (++), (!!))
+import Data.Function (($), (.))
+import Prelude (Num((*)), fromIntegral)
+
 import Data.Bits
 import Data.Word
 import Data.Char

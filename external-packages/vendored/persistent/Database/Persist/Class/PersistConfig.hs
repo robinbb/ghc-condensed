@@ -5,6 +5,15 @@ module Database.Persist.Class.PersistConfig
     ( PersistConfig (..)
     ) where
 
+import Data.String (fromString)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return), MonadFail(fail))
+import System.IO (IO)
+import Prelude (type (~))
+
 import Control.Monad.IO.Unlift (MonadUnliftIO)
 import Data.Aeson (Value (Object))
 import Data.Aeson.Types (Parser)

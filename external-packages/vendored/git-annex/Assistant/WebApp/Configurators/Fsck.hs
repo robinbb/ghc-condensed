@@ -9,6 +9,16 @@
 
 module Assistant.WebApp.Configurators.Fsck where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+import Prelude (Integral(quot), Num((*)))
+
 import qualified Data.Map as M
 import qualified Data.Set as S
 import qualified Data.Text as T

@@ -23,6 +23,8 @@ module Documentation.Haddock.Parser (
   Identifier
 ) where
 
+import Data.String (fromString)
+
 import           Control.Applicative
 import           Control.Arrow (first)
 import           Control.Monad
@@ -678,6 +680,7 @@ dropFrontOfPara sp = do
   return (currentParagraph ++ followingParagraphs)
   where
     nextPar = (++) <$> nlList <*> dropFrontOfPara sp
+    nlList :: Parser [Text]
     nlList = "\n" *> return ["\n"]
 
 nonSpace :: Text -> Parser Text

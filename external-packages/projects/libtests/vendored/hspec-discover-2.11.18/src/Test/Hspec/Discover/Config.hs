@@ -8,6 +8,8 @@ module Test.Hspec.Discover.Config (
 , usage
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Data.Maybe
 import           System.Console.GetOpt
 

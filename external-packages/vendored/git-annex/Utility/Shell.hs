@@ -13,6 +13,15 @@ module Utility.Shell (
 	findShellCommand,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List ((++))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import System.IO (FilePath, IO)
+
 import Utility.OsPath
 import Utility.SafeCommand
 #ifdef mingw32_HOST_OS

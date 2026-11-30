@@ -162,7 +162,7 @@ import Data.Csv.Types
 --
 -- > {-# LANGUAGE BangPatterns      #-}
 -- > {-# LANGUAGE DeriveGeneric     #-}
--- > {-# LANGUAGE LambdaCase        #-}
+-- > 
 -- > {-# LANGUAGE OverloadedStrings #-}
 -- >
 -- > -- from base

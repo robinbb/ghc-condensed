@@ -6,6 +6,21 @@ module WaiAppStatic.Storage.Embedded.Runtime (
     embeddedSettings,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.List (break, drop, filter, head, map, null, tail)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (not)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import System.IO (IO)
+import Prelude (error, fromIntegral)
+import qualified Prelude (FilePath)
+
 import Control.Arrow (second, (&&&))
 import Data.ByteString (ByteString)
 import qualified Data.ByteString as S

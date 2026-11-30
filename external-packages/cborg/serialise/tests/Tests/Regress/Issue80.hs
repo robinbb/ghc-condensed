@@ -1,5 +1,9 @@
 module Tests.Regress.Issue80 ( testTree ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import qualified Data.Vector.Storable       as S
 import qualified Data.ByteString            as BS
 import qualified Data.ByteString.Lazy       as BL

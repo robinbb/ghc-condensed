@@ -1,5 +1,7 @@
 module Command.Publish (command) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Control.Monad.IO.Class (liftIO)

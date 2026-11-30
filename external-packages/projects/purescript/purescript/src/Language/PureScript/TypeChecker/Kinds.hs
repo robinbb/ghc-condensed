@@ -25,6 +25,8 @@ module Language.PureScript.TypeChecker.Kinds
   , freshKindWithKind
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 import Protolude (headDef)
 

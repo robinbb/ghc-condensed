@@ -29,6 +29,18 @@ module Utility.FreeDesktop (
 	userDesktopDir
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(True), otherwise)
+import Data.Function (($), (.))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (Float)
+
 import Common
 import Utility.UserInfo
 

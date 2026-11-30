@@ -4,6 +4,7 @@ This module provides a type-indexed / parameterized version of the 'Functor' and
 -}
 module Control.Applicative.Indexed where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Applicative (Applicative(pure, (<*>)))
 
 ------------------------------------------------------------------------------

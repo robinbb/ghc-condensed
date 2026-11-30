@@ -13,6 +13,20 @@ module Text.Pandoc.Writers.LaTeX.Citation
     citationsToBiblatex
   ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (all, dropWhile, map, null, reverse)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (either)
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return), mapM)
+import Data.Eq (Eq((/=), (==)))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+
 import Data.Text (Text)
 import Data.Char (isPunctuation)
 import Control.Monad.State (gets)

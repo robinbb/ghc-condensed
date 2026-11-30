@@ -1,8 +1,5 @@
 {-# LANGUAGE TypeFamilies #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  Control.Lens.Internal.Review
@@ -20,6 +17,8 @@ module Control.Lens.Internal.Review
   -- * Reviews
   , retagged
   ) where
+
+import Data.Function ((.))
 
 import Data.Bifunctor
 import Data.Profunctor

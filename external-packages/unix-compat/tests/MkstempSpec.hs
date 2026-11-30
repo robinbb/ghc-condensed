@@ -1,4 +1,5 @@
 module MkstempSpec(mkstempSpec) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Monad.Parallel
 import System.Directory
 import System.IO

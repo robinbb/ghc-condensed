@@ -6,6 +6,8 @@
 #endif
 module Test.QuickCheck.Random where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import System.Random
 #ifndef NO_SPLITMIX
 import System.Random.SplitMix

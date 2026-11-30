@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeApplications    #-}
 {-|
 Module      : HsLua.Module.Zip
@@ -34,6 +32,8 @@ module HsLua.Module.Zip (
   , peekZipOptions
   )
 where
+
+import Data.String (fromString)
 
 import Prelude hiding (zip)
 import Control.Applicative (optional)

@@ -5,6 +5,18 @@
 -- identical to one this process has already made durable.
 module Data.Acid.CheckpointSpec where
 
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($))
+import Control.Monad (Monad(return), sequence)
+import Data.Int (Int)
+import System.IO (FilePath, IO)
+import Prelude (Num((+), (-)))
+
 import Test.Hspec
 
 import Control.Exception (bracket_)

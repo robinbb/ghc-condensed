@@ -25,6 +25,9 @@ module Data.ByteArray.Hash
     , fnv1a_64Hash
     ) where
 
+import Data.Function (($))
+import Data.Int (Int)
+
 import           Data.Memory.Internal.Compat
 import           Data.Memory.Hash.SipHash
 import           Data.Memory.Hash.FNV

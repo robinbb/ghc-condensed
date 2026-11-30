@@ -1,12 +1,14 @@
-{-# LANGUAGE NoImplicitPrelude, UnicodeSyntax #-}
+{-# LANGUAGE UnicodeSyntax #-}
 
 module Control.Applicative.Unicode ( (⊛), (∅) ) where
+
 
 -------------------------------------------------------------------------------
 -- Imports
 -------------------------------------------------------------------------------
 
 -- from base:
+
 import Control.Applicative ( Applicative, Alternative, (<*>), empty )
 
 

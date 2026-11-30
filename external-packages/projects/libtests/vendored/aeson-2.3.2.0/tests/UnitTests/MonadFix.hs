@@ -1,9 +1,14 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RecursiveDo #-}
 module UnitTests.MonadFix (monadFixTests) where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Test.Tasty (TestTree, testGroup)
 import Test.Tasty.HUnit (testCase, Assertion, (@?=))
+
+import Control.Monad.Fix (mfix)
 
 import qualified Data.Map as Map -- Lazy
 
@@ -57,43 +62,46 @@ monadFixDecoding4 p =
 
 -- Parser with explicit references
 monadFixParserA :: Value -> Data.Aeson.Types.Parser [Char]
-monadFixParserA = withObject "Rec" $ \obj -> mdo
-    let p'' :: Value -> Data.Aeson.Types.Parser String
-        p'' "foo" = return foo
-        p'' "bar" = return bar
-        p'' "quu" = return quu
-        p'' _     = fail "Invalid reference"
+monadFixParserA = withObject "Rec" $ \obj -> do
+    (foo, _, _) <- mfix $ \ ~(foo', bar', quu') -> do
+        let p'' :: Value -> Data.Aeson.Types.Parser String
+            p'' "foo" = return foo'
+            p'' "bar" = return bar'
+            p'' "quu" = return quu'
+            p'' _     = fail "Invalid reference"
 
-    let p' :: Value -> Data.Aeson.Types.Parser [Char]
-        p' v = do
-            (c, cs) <- liftParseJSON Nothing p'' (listParser p'') v
-            return (c : cs)
+        let p' :: Value -> Data.Aeson.Types.Parser [Char]
+            p' v = do
+                (c, cs) <- liftParseJSON Nothing p'' (listParser p'') v
+                return (c : cs)
 
-    foo <- explicitParseField p' obj "foo"
-    bar <- explicitParseField p' obj "bar"
-    quu <- explicitParseField p' obj "quu"
+        foo <- explicitParseField p' obj "foo"
+        bar <- explicitParseField p' obj "bar"
+        quu <- explicitParseField p' obj "quu"
+        return (foo, bar, quu)
     return foo
 
 -- Parser with arbitrary references!
 monadFixParserB :: Value -> Data.Aeson.Types.Parser [Char]
-monadFixParserB = withObject "Rec" $ \obj -> mdo
-    let p'' :: Value -> Data.Aeson.Types.Parser String
-        p'' key' = do
-            key <- parseJSON key'
-            -- this is ugly: we look whether key is in original obj
-            -- but then query from refs.
-            --
-            -- This way we are lazier. Map.traverse isn't lazy enough.
-            case KM.lookup key obj of
-                Just _  -> return (refs Map.! key)
-                Nothing -> fail "Invalid reference"
+monadFixParserB = withObject "Rec" $ \obj -> do
+    refs <- mfix $ \refs' -> do
+        let p'' :: Value -> Data.Aeson.Types.Parser String
+            p'' key' = do
+                key <- parseJSON key'
+                -- this is ugly: we look whether key is in original obj
+                -- but then query from refs.
+                --
+                -- This way we are lazier. Map.traverse isn't lazy enough.
+                case KM.lookup key obj of
+                    Just _  -> return (refs' Map.! key)
+                    Nothing -> fail "Invalid reference"
 
-    let p' :: Value -> Data.Aeson.Types.Parser [Char]
-        p' v = do
-            (c, cs) <- liftParseJSON Nothing p'' (listParser p'') v
-            return (c : cs)
+        let p' :: Value -> Data.Aeson.Types.Parser [Char]
+            p' v = do
+                (c, cs) <- liftParseJSON Nothing p'' (listParser p'') v
+                return (c : cs)
 
-    refs <- traverse p' (KM.toMap obj)
+        traverse p' (KM.toMap obj)
     case Map.lookup "foo" refs of
         Nothing   -> fail "No foo node"
         Just root -> return root

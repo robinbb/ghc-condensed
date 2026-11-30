@@ -22,6 +22,20 @@ THE SOFTWARE.
 -}
 module Data.Colour.Internal where
 
+import Prelude (fromInteger)
+
+import Data.List (map, sum, unzip3)
+import Data.Tuple (fst)
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Eq (Eq)
+import Data.Ord (Ord((<=)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Prelude (Fractional(recip), Integral, Num((-)), Real,
+                RealFrac(round), fromIntegral)
+
 import Data.List (foldl1')
 import qualified Data.Colour.Chan as Chan
 import Data.Colour.Chan (Chan(Chan))
@@ -187,11 +201,12 @@ atop (RGBA c0 (Chan a0)) (RGBA c1 (Chan a1)) =
   RGBA (darken a1 c0 `mappend` darken (1-a0) c1) (Chan a1)
 
 -- |'round's and then clamps @x@ between 0 and 'maxBound'.
-quantize :: (RealFrac a1, Integral a, Bounded a) => a1 -> a
+quantize :: forall a1 a. (RealFrac a1, Integral a, Bounded a) => a1 -> a
 quantize x | x <= fromIntegral l = l
            | fromIntegral h <= x = h
            | otherwise           = round x
  where
+  l, h :: a
   l = minBound
   h = maxBound
 

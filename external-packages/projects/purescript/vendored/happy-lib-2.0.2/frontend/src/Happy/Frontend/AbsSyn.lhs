@@ -16,6 +16,13 @@ Here is the abstract syntax of the language we parse.
 >       Rule(..), Prod(..), Term(..), Prec(..)
 >  ) where
 
+> import Data.List (concat)
+> import Data.Maybe (Maybe(Just, Nothing))
+> import Data.Bool (Bool(False, True))
+> import Data.Int (Int)
+> import Data.String (String)
+> import Text.Show (Show)
+> import Prelude (error)
 > import Happy.Grammar (ErrorHandlerType(..))
 
 > data BookendedAbsSyn

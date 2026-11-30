@@ -14,6 +14,8 @@ Tests for Lua C API-like functions.
 -}
 module HsLua.CoreTests (tests) where
 
+import Data.String (fromString)
+
 import Prelude hiding (compare)
 
 import Data.ByteString (append)

@@ -11,9 +11,6 @@
 -- provides support for public-key files and allows to write objects.
 --
 -- Functions related to private keys are available from "Crypto.Store.PKCS8".
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 module Crypto.Store.X509
     ( SignedObject()
     -- * Public keys
@@ -33,6 +30,8 @@ module Crypto.Store.X509
     , readPEMs
     , writePEMs
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.ASN1.Types
 import Data.ASN1.BinaryEncoding

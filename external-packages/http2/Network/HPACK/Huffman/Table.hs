@@ -1,5 +1,7 @@
 module Network.HPACK.Huffman.Table where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Imports
 import Network.HPACK.Huffman.Bit
 

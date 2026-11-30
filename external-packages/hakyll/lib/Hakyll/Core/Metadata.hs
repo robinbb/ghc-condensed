@@ -14,6 +14,17 @@ module Hakyll.Core.Metadata
     ) where
 
 
+import Data.Eq ((==))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail), mapM)
+import Data.String (String)
+import Text.Show (Show(show))
+
 --------------------------------------------------------------------------------
 import           Control.Monad                  (forM)
 #if !MIN_VERSION_base(4,13,0)

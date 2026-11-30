@@ -1,10 +1,6 @@
 {-# LANGUAGE BangPatterns         #-}
-{-# LANGUAGE BinaryLiterals       #-}
 {-# LANGUAGE CPP                  #-}
-{-# LANGUAGE FlexibleContexts     #-}
 {-# LANGUAGE MagicHash            #-}
-{-# LANGUAGE RankNTypes           #-}
-{-# LANGUAGE FlexibleInstances    #-}
 {-# LANGUAGE UndecidableInstances #-}
 
 {-# OPTIONS_GHC -Wno-orphans #-}
@@ -38,6 +34,21 @@ module Data.Bit.ImmutableTS
   , countBits
   , listBits
   ) where
+
+import Prelude (fromInteger, negate)
+
+import Data.List (filter, map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False, True), otherwise, (||))
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor ((<$>))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, min, (<), (<=), (>), (>=)),
+                 Ordering(EQ, GT, LT))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Integral(mod), Num((+), (-)), error)
 
 #include "MachDeps.h"
 
@@ -735,6 +746,7 @@ nthInWords (Bit True) !k !off !len !arr = go off k
       then go (n + 1) (l - c)
       else Right (mulWordSize (n - off) + unsafeNthTrueInWord l w)
    where
+    w :: Word
     w = indexByteArray arr n
     c = popCount w
 nthInWords (Bit False) !k !off !len !arr = go off k
@@ -745,6 +757,7 @@ nthInWords (Bit False) !k !off !len !arr = go off k
       then go (n + 1) (l - c)
       else Right (mulWordSize (n - off) + unsafeNthTrueInWord l w)
    where
+    w :: Word
     w = complement (indexByteArray arr n)
     c = popCount w
 

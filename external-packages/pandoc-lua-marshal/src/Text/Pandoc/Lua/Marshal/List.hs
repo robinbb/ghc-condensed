@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase        #-}
 {-# LANGUAGE OverloadedStrings #-}
 {- |
 Copyright  : © 2021-2026 Albert Krewinkel
@@ -11,6 +10,12 @@ module Text.Pandoc.Lua.Marshal.List
   ( module HsLua.List
   , pushPandocList
   ) where
+
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Control.Monad (Monad((>>=)))
 
 import HsLua
 import HsLua.List

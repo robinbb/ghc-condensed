@@ -1,5 +1,3 @@
-{-# LANGUAGE FlexibleContexts      #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE TupleSections         #-}
 module Aws.Iam.Internal
     ( iamAction
@@ -10,6 +8,8 @@ module Aws.Iam.Internal
     -- * Re-exports
     , (<>)
     ) where
+
+import Data.String (fromString)
 
 import           Aws.Core
 import           Aws.Iam.Core

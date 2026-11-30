@@ -16,6 +16,10 @@ module Math.NumberTheory.Powers.Integer
     , integerWordPower
     ) where
 
+import Data.Int (Int)
+import Data.Word (Word)
+import Prelude (Integer, (^))
+
 -- | Power of an 'Integer' by the left-to-right repeated squaring algorithm.
 --   This needs two multiplications in each step while the right-to-left
 --   algorithm needs only one multiplication for 0-bits, but here the

@@ -1,4 +1,6 @@
 {-# Language OverloadedStrings #-}
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 import Conduit
 import qualified Crypto.Cipher.ChaChaPoly1305.Conduit as ChaCha
 import qualified Crypto.ECC as ECC

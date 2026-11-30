@@ -32,6 +32,14 @@ module Annex.UUID (
 	bitTorrentUUID,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool, (&&))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Text.Show (Show(show))
+
 import Annex.Common
 import qualified Annex
 import qualified Git

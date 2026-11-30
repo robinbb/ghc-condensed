@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE MultiWayIf #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE PatternSynonyms #-}
@@ -85,6 +83,24 @@ module SDL.Event
   , MouseButton(..)
   , convertRaw
   ) where
+
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap, (<$)), (<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), mapM, (=<<))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord)
+import Data.Bounded (Bounded(maxBound))
+import Data.Enum (Enum)
+import Text.Read (Read)
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (error, fromIntegral)
 
 import Control.Monad.IO.Class (MonadIO, liftIO)
 import Data.Data (Data)

@@ -23,6 +23,12 @@ module Linear.Projection
   , ortho, inverseOrtho
   ) where
 
+import Prelude (fromInteger, fromRational)
+
+import Data.Function (($))
+import Prelude (Floating(tan), Fractional(recip, (/)),
+                Num(negate, (*), (+), (-)))
+
 import Control.Lens hiding (index)
 import Linear.V3
 import Linear.V4

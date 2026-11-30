@@ -31,6 +31,8 @@ module Text.HTML.TagSoup.Development.Parser(
     ParseOptions(..), parseOptions
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Text.HTML.TagSoup.Type
 import Text.HTML.TagSoup.Entity
 import Text.HTML.TagSoup.Development.ParserUtils

@@ -1,7 +1,5 @@
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedLists #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Text.Pandoc.Readers.Typst.Parsing
   ( P,
@@ -14,6 +12,20 @@ module Text.Pandoc.Readers.Typst.Parsing
     chunks,
   )
 where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import GHC.IsList (fromList, fromListN, toList)
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (drop, reverse, take)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Control.Monad (MonadFail)
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
 import Control.Monad (MonadPlus)
 import Control.Monad.Reader (lift)
 import Data.Default (def)

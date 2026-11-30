@@ -1,5 +1,20 @@
 module Data.Time.Calendar.Private where
 
+import Data.List (length, replicate, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True))
+import Data.Char (Char)
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>)))
+import Data.Bounded (Bounded(minBound))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Fractional((/)), Integer, Integral(div, mod),
+                Num(fromInteger, negate, (*), (-)), Real(toRational),
+                RealFrac(truncate), fromIntegral)
+
 import Data.Time.Orphans ()
 import Data.Fixed
 

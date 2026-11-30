@@ -16,6 +16,11 @@ module Yamlet.Test.Inspection.Obligations
   , ghcVersion
   ) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Generics qualified as G
 import Language.Haskell.TH
 import Test.Inspection

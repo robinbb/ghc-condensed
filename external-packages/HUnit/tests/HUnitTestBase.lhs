@@ -3,6 +3,19 @@ HUnitTestBase.lhs  --  test support and basic tests (Haskell 98 compliant)
 > {-# LANGUAGE CPP #-}
 > module HUnitTestBase where
 
+> import Control.Monad ((>>))
+> import Prelude (fromInteger, fromRational)
+> import Data.Bool (Bool(False, True), not, (&&))
+> import Data.Char (Char)
+> import Data.Function (const, ($), (.))
+> import Control.Monad (Monad(return, (>>=)))
+> import Data.Eq (Eq((==)))
+> import Data.Int (Int)
+> import Data.String (String)
+> import Text.Read (Read)
+> import Text.Show (Show(show))
+> import System.IO (IO, readFile)
+> import Prelude (Double, Integer, Num((-)), ioError, undefined, userError)
 > import Data.List
 > import Test.HUnit
 > import Test.HUnit.Terminal (terminalAppearance)

@@ -1,6 +1,3 @@
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE QuasiQuotes #-}
 {-# LANGUAGE TemplateHaskell #-}
@@ -17,6 +14,10 @@
 -- specs here pin exactly which parent serves each path. Route table in
 -- ".FallthroughDispatch.Resources".
 module YesodCoreTest.FallthroughDispatch.Runtime where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import YesodCoreTest.FallthroughDispatch.Resources
 import YesodCoreTest.RuntimeHarness (assertGet)

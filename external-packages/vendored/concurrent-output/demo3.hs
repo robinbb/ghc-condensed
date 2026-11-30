@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Concurrent.Async
 import System.Console.Concurrent
 import System.Process

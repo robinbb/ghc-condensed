@@ -5,6 +5,8 @@
 {-# LANGUAGE OverloadedStrings #-}
 module BenchmarkServer where
 
+import Data.String (fromString)
+
 import Prelude hiding (putStrLn)
 
 import Data.Char   (ord)

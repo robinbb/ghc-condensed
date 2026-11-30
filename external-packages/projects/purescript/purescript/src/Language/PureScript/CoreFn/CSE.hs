@@ -2,6 +2,9 @@
 -- | This module performs limited common subexpression elimination
 module Language.PureScript.CoreFn.CSE (optimizeCommonSubexpressions) where
 
+
+import Data.String (fromString)
+
 import Protolude hiding (pass)
 
 import Control.Lens (At(..), makeLenses, non, view, (%~), (.=), (.~), (<>~), (^.))

@@ -31,6 +31,18 @@ module Data.Ranged.Ranges (
    rangeDifference,
 ) where
 
+import Control.Monad ((>>=))
+
+import Data.List (filter, map, or, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool, not, otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, max, min, (<), (<=)), Ordering(EQ, GT, LT))
+import Text.Show (Show(show))
+import Prelude (error)
+
 import           Data.Ranged.Boundaries
 
 -- | A Range has upper and lower boundaries.

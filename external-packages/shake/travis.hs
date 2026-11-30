@@ -1,5 +1,6 @@
 {-# OPTIONS_GHC -fno-warn-unused-binds -fno-warn-unused-imports #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Char
 import Data.Function
 import System.Directory.Extra
@@ -12,7 +13,6 @@ import Data.Maybe
 import Control.Exception.Extra
 import Control.Monad
 import System.Process.Extra
-
 
 -- fclabels doesn't support GHC 8.10 yet
 requiresShake ghcver =

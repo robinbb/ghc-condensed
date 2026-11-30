@@ -6,6 +6,14 @@ module OpenSSL.Objects
     , getObjNames
     )
     where
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+import Data.List ((++))
+import Data.Bool (Bool)
+import Data.Function (($))
+import Control.Monad (Monad((>>=)))
+import Data.String (String)
+import System.IO (IO)
 #include "HsOpenSSL.h"
 import           Data.IORef
 import           Foreign

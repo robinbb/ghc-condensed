@@ -3,6 +3,18 @@
 -- from <http://www.ietf.org/rfc/rfc6070.txt>
 module KDF.PBKDF2Spec (spec) where
 
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger, negate)
+
+import Data.List (zipWith)
+import Data.Function (($))
+import Control.Monad (sequence_)
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Num((+)), (^))
+
 import Control.Exception (evaluate)
 import Crypto.Error
 import Crypto.Hash (SHA1 (..), SHA256 (..), SHA512 (..))

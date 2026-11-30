@@ -2,6 +2,19 @@
 
 module Network.Socket.ByteStringSpec (main, spec) where
 
+import Data.Eq ((==))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False, True), not)
+import Data.Function (const, ($))
+import Data.Functor ((<$>))
+import Data.Int (Int)
+import Data.Monoid (Monoid(mempty))
+import System.IO (IO)
+import Prelude (Num((*), (-)))
+
 import Control.Concurrent (forkIO, threadDelay)
 import Control.Concurrent.MVar (newEmptyMVar, putMVar, takeMVar, tryReadMVar)
 import Control.Concurrent.STM (STM, check, readTVar, registerDelay, retry)

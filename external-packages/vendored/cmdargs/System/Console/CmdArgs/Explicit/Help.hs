@@ -45,6 +45,21 @@ programname [build] [OPTIONS] [FILES}
 
 module System.Console.CmdArgs.Explicit.Help(HelpFormat(..), helpText) where
 
+import Prelude (fromInteger)
+
+import Data.Tuple (uncurry)
+import Data.Bool (Bool(False), not, (&&), (||))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>)))
+import Data.Bounded (Bounded)
+import Data.Enum (Enum)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show(show))
+
 import System.Console.CmdArgs.Explicit.Type
 import System.Console.CmdArgs.Explicit.Complete
 import System.Console.CmdArgs.Text

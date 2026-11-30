@@ -1,6 +1,4 @@
 {-# LANGUAGE CPP                  #-}
-{-# LANGUAGE ScopedTypeVariables  #-}
-{-# LANGUAGE RankNTypes           #-}
 
 module Tests.Canonical (testTree) where
 

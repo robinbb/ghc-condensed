@@ -26,6 +26,14 @@ module Data.ByteString.Base64.URL
   , decodeLenient
   ) where
 
+import Prelude (fromInteger)
+
+import Data.List (replicate, (++))
+import Data.Either (Either)
+import Data.Function (($))
+import Data.String (String)
+import Prelude (Integral)
+
 import Data.ByteString.Base64.Internal
 import qualified Data.ByteString as B
 import Data.ByteString.Internal (ByteString(..))

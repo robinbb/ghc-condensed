@@ -1,4 +1,4 @@
-{-# LANGUAGE MagicHash, UnboxedTuples, DeriveDataTypeable, CPP #-}
+{-# LANGUAGE MagicHash, UnboxedTuples, CPP #-}
 
 -- |
 -- Module      : Data.Primitive.MutVar
@@ -30,6 +30,13 @@ module Data.Primitive.MutVar (
   mutVarFromSTRef,
   mutVarToSTRef
 ) where
+
+import Control.Monad ((>>=))
+
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Prelude (seq)
 
 import Control.Monad.Primitive ( PrimMonad(..), primitive_ )
 import GHC.IORef (IORef(IORef))

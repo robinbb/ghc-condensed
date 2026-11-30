@@ -19,6 +19,8 @@
 -}
 module ShellCheck.Analyzer (analyzeScript, ShellCheck.Analyzer.optionalChecks) where
 
+import Data.Function (($), (.))
+
 import ShellCheck.Analytics
 import ShellCheck.AnalyzerLib
 import ShellCheck.Interface

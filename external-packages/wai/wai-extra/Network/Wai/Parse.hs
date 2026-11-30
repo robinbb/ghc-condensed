@@ -1,8 +1,6 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE PatternGuards #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE TypeFamilies #-}
 -- NOTE: All the 'writeIORef's don't need to be "atomic", because their usage
 -- is on 'IORef's that are created inside 'parsePiecesEx' and don't get forked.
@@ -52,6 +50,8 @@ module Network.Wai.Parse (
     takeLine,
 #endif
 ) where
+
+import Data.String (fromString)
 
 import Prelude hiding (lines)
 

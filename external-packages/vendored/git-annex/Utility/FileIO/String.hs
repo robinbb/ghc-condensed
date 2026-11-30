@@ -20,8 +20,10 @@ module Utility.FileIO.String
 	appendFileString,
 #endif
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 #ifdef WITH_OSPATH
+
 import qualified Utility.FileIO.CloseOnExec as I
 import Utility.OsPath (OsPath)
 import Prelude (String, IO, (>>=))
@@ -35,4 +37,5 @@ writeFileString f txt = I.withFile f WriteMode (\hdl -> hPutStr hdl txt)
 
 appendFileString :: OsPath -> String -> IO ()
 appendFileString f txt = I.withFile f AppendMode (\hdl -> hPutStr hdl txt)
+#else
 #endif

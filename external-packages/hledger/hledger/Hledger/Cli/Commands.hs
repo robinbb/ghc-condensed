@@ -9,7 +9,6 @@ the export list, the import list, builtinCommands, commandsList.
 -- Note: commands list rendering is intensely sensitive to change,
 -- very easy to break in ways that tests currently do not catch.
 
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE QuasiQuotes #-}
 {-# LANGUAGE TemplateHaskell #-}
@@ -54,6 +53,22 @@ module Hledger.Cli.Commands (
   ,module Hledger.Cli.Commands.Tags
 ) 
 where
+
+import Control.Monad (fail, (>>=))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function (const, id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>)))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import System.IO (IO)
+import Prelude (Num((+)), seq)
 
 import Data.Char (isAlphaNum, isSpace, toLower)
 import Data.Either (isRight)

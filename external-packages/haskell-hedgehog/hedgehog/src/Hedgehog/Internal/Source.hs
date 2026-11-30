@@ -1,8 +1,6 @@
 {-# OPTIONS_HADDOCK not-home #-}
 {-# LANGUAGE ConstraintKinds #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE KindSignatures #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE TypeFamilies #-}
 module Hedgehog.Internal.Source (
     LineNo(..)
@@ -16,6 +14,8 @@ module Hedgehog.Internal.Source (
   , callStack
   , withFrozenCallStack
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import GHC.Stack (CallStack, HasCallStack, SrcLoc(..))
 import GHC.Stack (callStack, getCallStack, withFrozenCallStack)

@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 module System.IO.Unsafe.Compat (
   module Base
 , unsafeFixIO

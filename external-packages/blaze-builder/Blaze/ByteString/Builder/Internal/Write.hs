@@ -47,6 +47,19 @@ module Blaze.ByteString.Builder.Internal.Write (
 
   ) where
 
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Bool (Bool, otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, max, (<=)), Ordering(EQ, GT, LT))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import System.IO (IO)
+import Prelude (Num((+)), error, ($!))
+
 import Foreign
 
 import qualified Data.Foldable as F

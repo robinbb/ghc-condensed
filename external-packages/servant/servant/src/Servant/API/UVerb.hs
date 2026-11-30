@@ -1,12 +1,6 @@
 {-# LANGUAGE AllowAmbiguousTypes #-}
 {-# LANGUAGE ConstraintKinds #-}
-{-# LANGUAGE DataKinds #-}
 
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UndecidableInstances #-}
@@ -32,6 +26,11 @@ module Servant.API.UVerb
     module Servant.API.UVerb.Union,
   )
 where
+
+import Data.Function (const)
+import Data.Functor ((<$>))
+import Data.Eq (Eq)
+import Text.Show (Show)
 
 import Data.Kind (Type)
 import Data.Proxy (Proxy (Proxy))

@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 
 -- |
 -- Module      : Crypto.Random.Entropy.Unix
@@ -10,6 +9,16 @@ module Crypto.Random.Entropy.Unix (
     DevRandom,
     DevURandom,
 ) where
+
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (fromIntegral)
 
 import qualified Control.Exception as E
 import Crypto.Random.Entropy.Source

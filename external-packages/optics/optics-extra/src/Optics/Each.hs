@@ -13,6 +13,9 @@ module Optics.Each
     Each(..)
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import GHC.OverloadedLabels (fromLabel)
+
 import qualified Data.ByteString as SB
 import qualified Data.ByteString.Lazy as LB
 import Data.HashMap.Lazy (HashMap)

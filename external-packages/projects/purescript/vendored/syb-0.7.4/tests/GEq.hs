@@ -1,6 +1,7 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 
 module GEq (tests) where
+
+import Data.Bool (Bool(False, True))
 
 {-
 

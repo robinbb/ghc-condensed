@@ -1,4 +1,4 @@
-{-# LANGUAGE BangPatterns, FlexibleContexts #-}
+{-# LANGUAGE BangPatterns #-}
 -- |
 -- Module      : Statistics.Correlation.Kendall
 --
@@ -20,6 +20,19 @@ module Statistics.Correlation.Kendall
     -- * References
     -- $references
     ) where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool, otherwise)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, (<=), (>=)), Ordering(GT, LT))
+import Data.Int (Int)
+import Prelude (Double, Floating(sqrt), Fractional((/)), Integer,
+                Num((*), (+), (-)), fromIntegral)
 
 import Control.Monad.ST (ST, runST)
 import Data.Bits (shiftR)

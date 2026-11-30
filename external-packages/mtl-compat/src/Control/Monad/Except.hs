@@ -54,6 +54,8 @@ module Control.Monad.Except
     -- $ExceptTExample
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad.Error.Class
 import Control.Monad.Trans
 import Control.Monad.Trans.Except

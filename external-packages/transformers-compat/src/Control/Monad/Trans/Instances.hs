@@ -1,13 +1,8 @@
 {-# LANGUAGE CPP #-}
 
 #ifndef HASKELL98
-{-# LANGUAGE DataKinds #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE EmptyDataDecls #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE KindSignatures #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE TypeFamilies #-}
@@ -28,6 +23,8 @@
 -- @transformers-compat@.
 ----------------------------------------------------------------------------
 module Control.Monad.Trans.Instances () where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 #ifndef MIN_VERSION_base
 #define MIN_VERSION_base(a,b,c) 1

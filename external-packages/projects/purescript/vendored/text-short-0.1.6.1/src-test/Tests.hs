@@ -10,6 +10,11 @@
 
 module Main(main) where
 
+import Data.String (fromString)
+import GHC.IsList (fromList, fromListN, toList)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Data.Binary
 import           Data.Char
 import           Data.Maybe

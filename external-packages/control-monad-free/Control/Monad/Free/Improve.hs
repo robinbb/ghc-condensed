@@ -8,13 +8,12 @@
   similar to what is done in difference lists to solve the problem on quadratic append
   for lists.
 -}
-{-# LANGUAGE Rank2Types #-}
-{-# LANGUAGE FlexibleContexts, FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 
 module Control.Monad.Free.Improve (
    C(..), rep, improve
   ) where
+
+import Data.Function ((.))
 
 import Control.Applicative
 import Control.Monad

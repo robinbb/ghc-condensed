@@ -5,6 +5,8 @@ module Network.HTTP.Semantics.IO (
     module Network.HTTP.Semantics.Trailer,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Network.HTTP.Semantics.File
 import Network.HTTP.Semantics.FillBuf
 import Network.HTTP.Semantics.ReadN

@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase #-}
 -----------------------------------------------------------------------------
 -- |
 -- Module     : Algebra.Graph.AdjacencyIntMap.Algorithm
@@ -29,6 +28,18 @@ module Algebra.Graph.AdjacencyIntMap.Algorithm (
     -- * Type synonyms
     Cycle
     ) where
+
+import Data.Eq ((==))
+
+import Data.List (and, concat, concatMap, map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (flip, id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative((<*>)))
+import Data.Int (Int)
+import Prelude (error)
 
 import Control.Monad
 import Control.Monad.Trans.Cont

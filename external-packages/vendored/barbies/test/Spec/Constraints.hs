@@ -5,6 +5,8 @@ module Spec.Constraints
 
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Clothes(F)
 import Barbies.Constraints(ClassF, Dict)
 import Data.Functor.Barbie(bmap, ConstraintsB(..), AllBF)

@@ -37,6 +37,21 @@ module Brick.Keybindings.KeyConfig
   )
 where
 
+import Control.Monad ((>>=))
+
+import Data.List (filter, foldl, lookup, notElem)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst, snd)
+import Data.Char (Char)
+import Data.Function (flip, id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show)
+
 import Data.List (nub)
 import qualified Data.Map.Strict as M
 #if !(MIN_VERSION_base(4,11,0))

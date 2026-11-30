@@ -11,6 +11,10 @@
 -----------------------------------------------------------------------------
 module Algebra.Graph.Test.Acyclic.AdjacencyMap (testAcyclicAdjacencyMap) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Algebra.Graph.Acyclic.AdjacencyMap
 import Algebra.Graph.Test hiding (shrink)
 

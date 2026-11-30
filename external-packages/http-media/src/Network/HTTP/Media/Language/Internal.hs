@@ -5,6 +5,21 @@ module Network.HTTP.Media.Language.Internal
   )
 where
 
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List (length, map, null, (++))
+import Data.Maybe (Maybe(Just))
+import Data.Bool (not, (&&))
+import Data.Function (flip, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return), mapM)
+import Data.Eq (Eq)
+import Data.Ord (Ord((<=), (>), (>=)))
+import Text.Show (Show(show))
+import Prelude (error)
+
 import Control.Monad (guard)
 import Data.ByteString (ByteString)
 import qualified Data.ByteString.Char8 as BS

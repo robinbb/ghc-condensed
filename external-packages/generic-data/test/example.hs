@@ -7,6 +7,7 @@
     DerivingVia #-}
 #endif
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Semigroup (Semigroup(..))
 import Generic.Data (Generic, gmappend, Generically(..))
 import Generic.Data.Orphans ()

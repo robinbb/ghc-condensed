@@ -1,8 +1,12 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 
 module CompareWithJSON (benchmark) where
+
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 
 import Prelude.Compat
 import Bench

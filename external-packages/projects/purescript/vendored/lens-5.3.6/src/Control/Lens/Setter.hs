@@ -1,8 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE Rank2Types #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE Trustworthy #-}
 
 -----------------------------------------------------------------------------
@@ -75,8 +71,6 @@ module Control.Lens.Setter
   -- * Deprecated
   , mapOf
   ) where
-
-import Prelude ()
 
 import Control.Arrow
 import Control.Comonad

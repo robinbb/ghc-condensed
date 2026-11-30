@@ -1,5 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable  #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 {-
 
@@ -26,6 +24,13 @@ distinctions' as well.
 -}
 
 module FoldTree (tests) where
+
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Bool (Bool(False, True))
+import Data.Int (Int)
+import Text.Show (Show(show))
 
 import Test.Tasty.HUnit
 

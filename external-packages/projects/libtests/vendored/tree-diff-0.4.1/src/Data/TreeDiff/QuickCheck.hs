@@ -3,6 +3,11 @@ module Data.TreeDiff.QuickCheck (
     ediffEq,
     ) where
 
+import Data.List ((++))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+
 import Data.TreeDiff
 import System.Console.ANSI (SGR (Reset), setSGRCode)
 import Test.QuickCheck     (Property, counterexample)

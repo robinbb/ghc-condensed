@@ -1,8 +1,5 @@
-{-# LANGUAGE DataKinds #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE RoleAnnotations #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeFamilies #-}
 
 -- |
@@ -20,6 +17,23 @@ module Crypto.Hash.Types (
     Digest (..),
     updateBlocks,
 ) where
+
+import Data.Eq ((==))
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
+import Data.Bool (not, otherwise)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import Data.Ord (Ord(min, (<=)))
+import Data.Bounded (Bounded(maxBound))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read(readsPrec))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Num((*), (+), (-)), fromIntegral, undefined)
 
 import Control.DeepSeq (deepseq)
 import Control.Monad.Primitive (PrimMonad (..))

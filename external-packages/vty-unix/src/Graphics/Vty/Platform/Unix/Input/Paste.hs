@@ -11,6 +11,9 @@ module Graphics.Vty.Platform.Unix.Input.Paste
   )
 where
 
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+
 import qualified Data.ByteString.Char8 as BS8
 import Data.ByteString.Char8 (ByteString)
 

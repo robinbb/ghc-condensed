@@ -1,6 +1,12 @@
 
 module Text.HTML.TagSoup.Options where
 
+import Data.List (map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+
 import Text.StringLike
 import Text.HTML.TagSoup.Type
 import Text.HTML.TagSoup.Entity

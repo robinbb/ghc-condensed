@@ -15,6 +15,8 @@ module Route.PureQ
     , runPureQ
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad.State.Strict (State, evalState, state)
 import Language.Haskell.TH.Syntax (Name, mkName)
 import Language.Haskell.TH.Syntax.Compat (Quote(..))

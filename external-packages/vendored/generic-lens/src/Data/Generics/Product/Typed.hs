@@ -1,9 +1,5 @@
 {-# LANGUAGE PackageImports #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeApplications #-}
 
 -----------------------------------------------------------------------------
@@ -25,6 +21,9 @@ module Data.Generics.Product.Typed
     -- $setup
     HasType (..)
   ) where
+
+import Data.Function (flip, id)
+import Prelude (undefined)
 
 import "this" Data.Generics.Internal.VL.Lens as VL
 

@@ -1,6 +1,8 @@
 {-# LANGUAGE CPP #-}
 module Data.Encoding.Preprocessor.Mapping where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Distribution.Simple.PreProcess
 import Distribution.Simple.Utils
 import System.IO
@@ -122,7 +124,7 @@ preprocessMapping tp src trg mods name = do
                                                       Just rc -> Just (rc,fromIntegral i::Word16)) trans)-}
   writeFile trg $ unlines $
                 ["{- This file has been auto-generated. Do not edit it. -}"
-                ,"{-# LANGUAGE MagicHash,DeriveDataTypeable #-}"
+                ,"{-# LANGUAGE MagicHash #-}"
                 ]++(case doc of
                       [] -> ["{- |"]
                       _ -> ("{- | "++head doc):(map (\ln -> "     "++ln) (tail doc)))

@@ -5,7 +5,6 @@
  - License: BSD-2-clause
  -}
 
-{-# LANGUAGE BinaryLiterals #-}
 {-# LANGUAGE PackageImports #-}
 
 -- Note that some extensions are necessary for reasons outlined in
@@ -17,6 +16,20 @@ module Utility.IPAddress (
 	isPrivateAddress,
 	makeAddressMatcher,
 ) where
+
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>=)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integer, Num((*), (+)), fromIntegral, (^))
 
 import Utility.Exception
 

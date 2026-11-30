@@ -1,9 +1,11 @@
-{-# LANGUAGE BangPatterns, ScopedTypeVariables #-}
+{-# LANGUAGE BangPatterns #-}
 module SimulatedAnnealing (
     simulatedAnnealing,
     Problem (..),
     Pretty (..),
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import System.Random.SplitMix
 import Text.Printf

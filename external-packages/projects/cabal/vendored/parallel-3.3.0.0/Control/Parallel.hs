@@ -27,6 +27,7 @@ module Control.Parallel (
     ) where
 
 #ifdef __GLASGOW_HASKELL__
+
 import qualified GHC.Conc (par, pseq)
 #endif
 

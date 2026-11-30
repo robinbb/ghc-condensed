@@ -6,6 +6,8 @@ module Network.HPACK.Huffman.Encode (
     encodeHuffman,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Control.Exception as E
 import Data.Array.Base (unsafeAt)
 import Data.Array.IArray (listArray)

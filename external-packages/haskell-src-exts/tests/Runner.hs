@@ -2,6 +2,17 @@
 -- | Use "runhaskell Setup.hs test" or "cabal test" to run these tests.
 module Main where
 
+import Control.Monad ((>>))
+
+import Data.List (length, (++))
+import Data.Tuple (uncurry)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (seq)
+
 import Language.Haskell.Exts
 
 import Test.Tasty hiding (defaultMain)

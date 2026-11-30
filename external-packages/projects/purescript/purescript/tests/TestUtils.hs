@@ -1,5 +1,8 @@
 module TestUtils where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
 import Prelude
 
 import Language.PureScript qualified as P

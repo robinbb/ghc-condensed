@@ -2,6 +2,8 @@ module CustomTimeFormatFct
   ( customTimeFormatFct
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Data.Char ( isDigit, ord )
 import           Data.Hourglass
                    ( Date (..), DateTime (..), Month (..), Period (..)

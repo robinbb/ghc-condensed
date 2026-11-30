@@ -7,6 +7,8 @@
 
 module Data.Text.Lazy where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Text as T
 
 type Text = T.Text

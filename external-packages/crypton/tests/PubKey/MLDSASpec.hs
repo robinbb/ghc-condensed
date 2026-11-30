@@ -1,5 +1,3 @@
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 -- | ML-DSA against NIST's ACVP vectors, and against itself.
 --
@@ -8,9 +6,24 @@
 -- one FIPS 204 asks for, which is what a peer will check it against.
 module PubKey.MLDSASpec (spec) where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
+import Data.List (filter, map, null, (++))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (($), (.))
+import Control.Monad (mapM_)
+import Data.Ord (Ord((<=), (>=)))
+import Data.Enum (Enum(fromEnum))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integral(div), Num((+), (-)), error, fromIntegral, seq)
+
 import qualified Data.ByteArray as B
 import Data.ByteArray.Encoding (Base (Base16), convertFromBase)
 import qualified Data.ByteString as BS
+import Data.Kind (Type)
 import Data.Proxy (Proxy (..))
 import Control.Monad (forM_, when)
 import Data.List (nub)
@@ -27,7 +40,7 @@ hex s = case convertFromBase Base16 (BS.pack (map (fromIntegral . fromEnum) s)) 
     Left e -> error ("bad hex in a test vector: " ++ e)
     Right b -> b
 
-withSet :: String -> (forall p. MLDSA p => Proxy p -> r) -> r
+withSet :: String -> (forall (p :: Type). MLDSA p => Proxy p -> r) -> r
 withSet "ML-DSA-44" k = k (Proxy :: Proxy MLDSA44)
 withSet "ML-DSA-65" k = k (Proxy :: Proxy MLDSA65)
 withSet "ML-DSA-87" k = k (Proxy :: Proxy MLDSA87)

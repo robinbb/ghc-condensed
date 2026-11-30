@@ -5,6 +5,11 @@ module Yamlet.Test.Decode.Values
   ( valueTests
   ) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Exception
 import Data.Bifunctor
 import Data.IntMap.Strict qualified as IM

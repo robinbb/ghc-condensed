@@ -7,6 +7,21 @@ module Crypto.Cipher.Twofish.Primitive
     , decrypt
     ) where
 
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst, snd, uncurry)
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Bounded (Bounded)
+import Data.Enum (Enum(enumFrom))
+import Data.Int (Int)
+import Text.Show (Show)
+import Prelude (Integral(div, mod), Num((*), (+), (-)), fromIntegral)
+
 import           Crypto.Error
 import           Crypto.Internal.ByteArray (ByteArray)
 import qualified Crypto.Internal.ByteArray as B

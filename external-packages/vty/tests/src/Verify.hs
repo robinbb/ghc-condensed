@@ -1,10 +1,6 @@
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE RecordWildCards #-}
-{-# LANGUAGE TypeSynonymInstances #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE StandaloneDeriving #-}
-{-# LANGUAGE DisambiguateRecordFields #-}
 {-# LANGUAGE NamedFieldPuns #-}
 module Verify
   ( module Verify
@@ -24,6 +20,8 @@ module Verify
   , Prop.Result(..)
   )
 where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Exception ( bracket, try, SomeException(..) )
 

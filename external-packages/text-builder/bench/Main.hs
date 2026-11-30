@@ -1,5 +1,7 @@
 module Main where
 
+import Data.String (fromString)
+
 import Data.Function
 import qualified Data.Text as E
 import qualified Data.Text.Builder.Linear

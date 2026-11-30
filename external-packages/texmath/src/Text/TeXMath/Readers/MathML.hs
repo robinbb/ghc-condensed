@@ -36,6 +36,30 @@ To Improve:
 
 module Text.TeXMath.Readers.MathML (readMathML) where
 
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (and, any, break, concat, concatMap, drop, elem, filter,
+                  foldl1, init, last, length, lookup, map, maximum, null,
+                  repeat, replicate, reverse, span, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>=)), mapM, (=<<))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Ratio (Rational)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat))
+import Text.Show (Show(show))
+import Prelude (Fractional((/)), Num((+), (-)), error)
+
 import Text.XML.Light hiding (onlyText)
 import Text.TeXMath.Types
 import Text.TeXMath.Readers.MathML.MMLDict (getMathMLOperator)

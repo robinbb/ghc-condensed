@@ -1,4 +1,4 @@
-{-# Language CPP, DeriveDataTypeable, DeriveGeneric, ScopedTypeVariables, TupleSections #-}
+{-# Language CPP, DeriveGeneric, TupleSections #-}
 
 #if MIN_VERSION_template_haskell(2,12,0)
 {-# Language Safe #-}
@@ -119,6 +119,27 @@ module Language.Haskell.TH.Datatype
   , tvKind
   , datatypeType
   ) where
+
+import Prelude (fromInteger)
+
+import Data.List (any, concat, concatMap, elem, filter, foldl, foldl',
+                  foldr, length, map, null, reverse, splitAt, unzip, zip,
+                  zipWith, (++))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Foldable (Foldable(foldMap))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, (>), (>=)), Ordering(EQ, GT, LT))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Read (Read)
+import Text.Show (Show(show, showsPrec), showString)
+import Prelude (error)
 
 import           Control.Monad
 import           Data.Data (Data)
@@ -1088,6 +1109,7 @@ normalizeGadtC typename params instTys resKind tyvars context names innerType
      conSubst <- T.sequence $ Map.fromList [ (n, newName (nameBase n))
                                            | n <- conBoundNames ]
      let conSubst'     = fmap VarT conSubst
+         renamedTyvars :: [TyVarBndrUnit]
          renamedTyvars =
            map (elimTV (\n   -> plainTV  (conSubst Map.! n))
                        (\n k -> kindedTV (conSubst Map.! n)

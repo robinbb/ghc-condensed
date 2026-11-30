@@ -1,6 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 -- | Functions from "Control.Exception.Lens", but using 'MonadUnliftIO', not
 -- 'MonadCatch'

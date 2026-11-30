@@ -11,6 +11,9 @@ module Assistant.Types.UrlRenderer (
 	UrlRenderer,
 	newUrlRenderer
 ) where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 
 #ifdef WITH_WEBAPP
 

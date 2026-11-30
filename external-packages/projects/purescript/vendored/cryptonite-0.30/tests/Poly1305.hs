@@ -1,6 +1,10 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Poly1305 (tests) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Char8 as B ()
 

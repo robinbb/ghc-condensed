@@ -7,6 +7,16 @@
 
 module Assistant.Threads.TransferWatcher where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (either)
+import Data.Bool (Bool(False, True))
+import Data.Function (const, id, ($), (.))
+import Data.String (String)
+import Text.Show (Show(show))
+
 import Assistant.Common
 import Assistant.DaemonStatus
 import Assistant.TransferSlots

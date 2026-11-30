@@ -14,6 +14,20 @@
 
 module Scan (lexer, AlexPosn(..), Token(..), Tkn(..), tokPosn, multiplicity) where
 
+import Prelude (fromInteger)
+
+import Data.List (drop, dropWhile, elem, foldl1, head, map, reverse, tail,
+                  take, takeWhile, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>=)))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Num((*), (+), (-)), error, fromIntegral, seq)
+
 import Data.Char
 import ParseMonad
 -- import Debug.Trace

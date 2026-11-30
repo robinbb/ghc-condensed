@@ -14,6 +14,7 @@
 
 {-# LANGUAGE TypeOperators, TypeFamilies #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Applicative (liftA2)
 import GHC.Generics
 import Data.Coerce (coerce)

@@ -34,6 +34,23 @@ module Data.Quantity (
                      )
 
 where
+import Data.Eq ((==))
+import Prelude (fromInteger, negate)
+import Data.List (head, iterate, length, lookup, map, reverse, zip, (++),
+                  (!!))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool, otherwise)
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read, reads)
+import Text.Show (Show(show))
+import Prelude (Double, Floating((**)), Fractional(fromRational, (/)),
+                Integral, Num(abs, (*), (+), (-)), Real(toRational),
+                RealFrac(round), error, fromIntegral)
 import safe Data.Char ( toLower )
 import safe Data.List (find)
 import safe Text.Printf ( printf )

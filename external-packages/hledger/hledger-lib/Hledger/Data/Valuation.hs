@@ -5,11 +5,9 @@ looking up historical market prices (exchange rates) between commodities.
 
 -}
 
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE NamedFieldPuns #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE RecordWildCards #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE DeriveGeneric #-}
 
 module Hledger.Data.Valuation (
@@ -30,6 +28,23 @@ module Hledger.Data.Valuation (
   ,tests_Valuation
 )
 where
+
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (concatMap, last, length, map, maximum, notElem, null,
+                  product, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, (<), (>)))
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import Prelude (Fractional((/)), Num((*), (+)))
 
 import Control.Applicative ((<|>))
 import Data.Function ((&))

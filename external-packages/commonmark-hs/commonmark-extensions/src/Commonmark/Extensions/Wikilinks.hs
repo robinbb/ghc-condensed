@@ -1,14 +1,23 @@
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 module Commonmark.Extensions.Wikilinks
   ( wikilinksSpec
   , TitlePosition(..)
   , HasWikilinks(..)
   )
 where
+import Control.Monad ((>>), (>>=))
+import Data.String (fromString)
+import Data.List (break)
+import Data.Bool (Bool(False, True), not)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative((<*)))
+import Data.Eq (Eq)
+import Data.Semigroup (Semigroup)
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show)
 import Commonmark.Entity
 import Commonmark.Types
 import Commonmark.Tokens

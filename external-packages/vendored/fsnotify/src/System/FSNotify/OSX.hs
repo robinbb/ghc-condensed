@@ -5,12 +5,13 @@
 
 {-# LANGUAGE MultiWayIf #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 
 module System.FSNotify.OSX (
   FileListener(..)
   , NativeManager
   ) where
+
+import Data.String (fromString)
 
 import Control.Concurrent
 import Control.Monad

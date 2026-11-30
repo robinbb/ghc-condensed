@@ -49,7 +49,6 @@ library
   import:              common-options
   exposed-modules:     Test.Tasty.HsLua
   hs-source-dirs:      src
-  default-extensions:  LambdaCase
   other-extensions:    OverloadedStrings
   build-depends:       tasty                >= 0.11
                      , tasty-hunit          >= 0.9

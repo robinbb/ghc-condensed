@@ -1,6 +1,8 @@
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 module Micro.DeepSeq where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Micro.Types
 
 import Control.DeepSeq

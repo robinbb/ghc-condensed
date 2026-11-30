@@ -2,6 +2,8 @@
 
 module DeriveHand where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data
 import Data.Generics.Biplate
 import Data.Generics.Str

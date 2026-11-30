@@ -5,6 +5,16 @@ module Text.TeXMath.TeX (TeX(..),
                          isControlSeq,
                          escapeLaTeX)
 where
+import Data.String (fromString)
+import Prelude (fromInteger)
+import Data.List (any, dropWhile, foldr, reverse)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show)
 import Data.Char (isLetter, isAlphaNum, isAscii)
 import qualified Data.Text as T
 import qualified Data.Text.Lazy as TL

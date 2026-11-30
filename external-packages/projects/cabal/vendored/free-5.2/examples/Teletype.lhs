@@ -1,6 +1,7 @@
-> {-# LANGUAGE DeriveFunctor, TemplateHaskell, FlexibleContexts #-} --
+> {-# LANGUAGE DeriveFunctor, TemplateHaskell #-} --
 > module Main where
 
+> import Prelude  -- prelude-imports: no dump; list the names by hand
 > import qualified Control.Exception as E (catch)
 > import Control.Monad         (mfilter)
 > import Control.Monad.Loops   (unfoldM)

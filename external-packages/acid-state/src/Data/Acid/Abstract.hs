@@ -1,4 +1,4 @@
-{-# LANGUAGE RankNTypes, TypeFamilies, GADTs, CPP #-}
+{-# LANGUAGE TypeFamilies, GADTs, CPP #-}
 module Data.Acid.Abstract
     ( AcidState(..)
     , scheduleUpdate
@@ -10,6 +10,20 @@ module Data.Acid.Abstract
     , mkAnyState
     , downcast
     ) where
+
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just))
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>)), (=<<))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (error, type (~))
 
 import Data.Acid.Common
 import Data.Acid.Core

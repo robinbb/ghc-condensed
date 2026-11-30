@@ -8,6 +8,8 @@ frequently when dealing with empty attributes such as HTML's "disabled" or
 "checked".
 
 > module Heist.Tutorial.AttributeSplices where
+> import Data.String (fromString)
+> import Prelude  -- prelude-imports: no dump; list the names by hand
 > import           Heist.Tutorial.Imports
 
 Consider a page with several radio buttons.  You want the correct one to be

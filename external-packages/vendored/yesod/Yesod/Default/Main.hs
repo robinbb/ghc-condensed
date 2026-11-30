@@ -10,6 +10,19 @@ module Yesod.Default.Main
     , LogFunc
     ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail)
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (lookup, (++))
+import Data.Maybe (Maybe(Nothing))
+import Data.Function (const, ($), (.))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+
 import Yesod.Default.Config
 import Network.Wai (Application)
 import Network.Wai.Handler.Warp

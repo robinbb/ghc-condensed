@@ -1,6 +1,5 @@
 {-# LANGUAGE DerivingStrategies         #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE LambdaCase                 #-}
 {- |
 Module      : Text.GridTable.ArrayTable
 Copyright   : © 2022-2023 Posit Software, PBC
@@ -21,6 +20,18 @@ module Text.GridTable.ArrayTable
   , Alignment (..)
   , mapCells
   ) where
+
+import Control.Monad ((>>=))
+
+import Data.Maybe (Maybe)
+import Data.Function (($))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Num)
 
 import Data.Array (Array, Ix)
 import Data.Array.MArray (mapArray, thaw)

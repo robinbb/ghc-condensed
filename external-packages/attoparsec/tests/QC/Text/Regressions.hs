@@ -4,6 +4,21 @@ module QC.Text.Regressions (
       tests
     ) where
 
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (foldl', (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False), (&&))
+import Data.Char (Char)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import Data.Ord (Ord((<)))
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+
 import Data.Text (Text)
 import qualified Data.Text as T
 import Data.List (foldl')

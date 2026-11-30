@@ -7,6 +7,13 @@ For license and copyright information, see the file LICENSE
 -}
 
 module HVIOtest(tests) where
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger, negate)
+import Data.Maybe (Maybe(Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Text.Show (Show)
 import Control.Exception
 import System.IO
 import System.IO.Error

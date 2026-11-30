@@ -1,6 +1,8 @@
 
 module KAT_MiyaguchiPreneel (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Crypto.Cipher.AES (AES128)
 import           Crypto.ConstructHash.MiyaguchiPreneel as MiyaguchiPreneel
 

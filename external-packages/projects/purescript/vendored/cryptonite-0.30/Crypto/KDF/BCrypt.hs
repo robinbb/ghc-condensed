@@ -52,6 +52,21 @@ module Crypto.KDF.BCrypt
     )
 where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Either (Either(Left), either)
+import Data.Bool (Bool(False), otherwise, (&&), (||))
+import Data.Function (const, id, ($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>)))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Integral(div, mod), Num((*), (+), (-)), error, fromIntegral,
+                (^))
+
 import           Control.Monad                    (forM_, unless, when)
 import           Crypto.Cipher.Blowfish.Primitive (Context, createKeySchedule,
                                                    encrypt, expandKey,

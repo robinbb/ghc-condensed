@@ -3,7 +3,6 @@
 
 #if __GLASGOW_HASKELL__ < 912
 -- ghc-9.12: "all types now auto-derive Typeable"
-{-# LANGUAGE DeriveDataTypeable #-}
 #endif
 
 #if __GLASGOW_HASKELL__ >= 701
@@ -47,6 +46,14 @@ module Control.Concurrent.STM.TMQueue
     , isClosedTMQueue
     , isEmptyTMQueue
     ) where
+
+import Control.Monad ((>>=))
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return))
+import System.IO (IO)
 
 #if __GLASGOW_HASKELL__ < 912
 import Data.Typeable       (Typeable)

@@ -1,12 +1,13 @@
 {-# LANGUAGE CPP                      #-}
-{-# LANGUAGE PolyKinds                #-}
 {-# LANGUAGE QuantifiedConstraints    #-}
 {-# LANGUAGE Safe                     #-}
-{-# LANGUAGE StandaloneKindSignatures #-}
 {-# LANGUAGE TypeOperators            #-}
 module Data.EqP (
     EqP (..),
 ) where
+
+import Data.Bool (Bool(False, True), (&&))
+import Data.Eq (Eq((==)))
 
 import Control.Applicative   (Const (..))
 import Data.Kind             (Constraint, Type)

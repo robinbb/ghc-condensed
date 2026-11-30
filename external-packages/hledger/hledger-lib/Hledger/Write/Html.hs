@@ -23,6 +23,13 @@ module Hledger.Write.Html (
   tests_Hledger_Write_Html
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function ((.))
+
 import Data.Text qualified as T (Text)
 import Data.Text.Lazy qualified as TL (Text, toStrict)
 import Lucid qualified as L (renderText, toHtml)

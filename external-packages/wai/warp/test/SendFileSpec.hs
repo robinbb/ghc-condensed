@@ -2,6 +2,9 @@
 
 module SendFileSpec where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Control.Exception
 import Control.Monad (when)
 import Data.ByteString (ByteString)

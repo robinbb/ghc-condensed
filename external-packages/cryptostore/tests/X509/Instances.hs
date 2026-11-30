@@ -16,6 +16,8 @@ module X509.Instances
     , supportedAsEncodedPubKey
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Control.Monad (zipWithM)
 
 import           Data.ASN1.Types

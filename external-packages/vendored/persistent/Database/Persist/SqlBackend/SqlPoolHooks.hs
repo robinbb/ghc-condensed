@@ -14,6 +14,10 @@ module Database.Persist.SqlBackend.SqlPoolHooks
     )
 where
 
+import Data.Maybe (Maybe)
+import Data.Function (($))
+import Control.Applicative (Applicative(pure))
+
 import Control.Exception
 import Control.Monad.IO.Class
 import Database.Persist.Class.PersistStore

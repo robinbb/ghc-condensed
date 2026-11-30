@@ -2,6 +2,11 @@ module Yamlet.Test.Render.Properties
   ( propertyTests
   ) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.List qualified as L
 import Data.Maybe
 import Data.Text qualified as T

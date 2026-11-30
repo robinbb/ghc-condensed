@@ -1,6 +1,8 @@
 module Bench.Vector.Algo.ListRank
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Vector.Unboxed as V
 
 listRank :: Int -> Vector Int

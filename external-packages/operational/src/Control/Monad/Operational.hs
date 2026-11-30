@@ -1,5 +1,5 @@
-{-# LANGUAGE GADTSyntax, ExistentialQuantification, Rank2Types, ScopedTypeVariables #-}
-{-# LANGUAGE UndecidableInstances, MultiParamTypeClasses, FlexibleInstances #-}
+{-# LANGUAGE GADTSyntax, ExistentialQuantification #-}
+{-# LANGUAGE UndecidableInstances #-}
 -- Search for UndecidableInstances to see why this is needed
 
 module Control.Monad.Operational (
@@ -21,6 +21,8 @@ module Control.Monad.Operational (
     unviewT, interpretWithMonadT,
 
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Monad
 import Control.Monad.Identity (Identity, runIdentity)

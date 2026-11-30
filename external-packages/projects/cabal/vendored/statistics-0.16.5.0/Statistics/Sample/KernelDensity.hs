@@ -1,4 +1,4 @@
-{-# LANGUAGE BangPatterns, FlexibleContexts, UnboxedTuples #-}
+{-# LANGUAGE BangPatterns, UnboxedTuples #-}
 -- |
 -- Module    : Statistics.Sample.KernelDensity
 -- Copyright : (c) 2011 Bryan O'Sullivan
@@ -73,7 +73,7 @@ kde n0 xs = kde_ n0 (lo - range / 10) (hi + range / 10) xs
 -- * The coordinates of each mesh point.
 --
 -- * Density estimates at each mesh point.
-kde_ :: (G.Vector v CD, G.Vector v Double, G.Vector v Int)
+kde_ :: forall v. (G.Vector v CD, G.Vector v Double, G.Vector v Int)
      => Int
      -- ^ The number of mesh points to use in the uniform discretization
      -- of the interval @(min,max)@.  If this value is not a power of
@@ -96,8 +96,10 @@ kde_ n0 min max xs
     !n  = fromIntegral ni
     !ni = nextHighestPowerOfTwo n0
     !r  = max - min
+    a :: v Double
     a   = dct . G.map (/ sum h) $ h
-        where h = G.map (/ len) $ histogram_ ni min max xs
+        where h :: v Double
+              h = G.map (/ len) $ histogram_ ni min max xs
     !len    = fromIntegral (G.length xs)
     !t_star = fromRoot (0.28 * len ** (-0.4)) . ridders def{ riddersTol = AbsTol 1e-14 } (0,0.1)
             $ \x -> x - (len * (2 * sqrt pi) * go 6 (f 7 x)) ** (-0.4)

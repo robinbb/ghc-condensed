@@ -15,6 +15,21 @@ module Data.ASN1.Types.String
   , asn1CharacterToString
   ) where
 
+import Prelude (fromInteger)
+
+import Data.List (all, concatMap, elem, foldl, map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (not, otherwise, (&&))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<)))
+import Data.Enum (Enum(fromEnum, toEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integral(mod), Num((+)), error, fromIntegral, odd)
+
 import           Data.Bits ( (.&.), (.|.), shiftL, shiftR, testBit )
 import           Data.ByteString ( ByteString )
 import qualified Data.ByteString as B

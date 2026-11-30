@@ -174,6 +174,24 @@ module System.Console.Isocline(
     ) where
 
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger, negate)
+
+import Data.List (any, concat, filter, map, null, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), (||))
+import Data.Char (Char)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<=)))
+import Data.Enum (Enum(fromEnum, toEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (FilePath, IO)
+import Prelude (fromIntegral)
+
 import Data.List( intersperse, isPrefixOf )
 import Control.Monad( when, foldM )
 import Control.Exception( bracket )

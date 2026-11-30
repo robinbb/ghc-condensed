@@ -4,6 +4,18 @@ module Test.Framework.Runners.Console.Table (
         Cell(..), Column(..), renderTable
     ) where
 
+import Prelude (fromInteger)
+
+import Data.List (all, drop, length, lines, map, maximum, null, replicate,
+                  tail, zipWith, (++))
+import Data.Tuple (snd, uncurry)
+import Data.Bool (Bool(False, True), otherwise, (||))
+import Data.Function (($), (.))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (shows)
+import Prelude (Num((+)))
+
 import Test.Framework.Utilities
 
 import Text.PrettyPrint.ANSI.Leijen

@@ -3,6 +3,7 @@
 --
 module Language.PureScript.Sugar (desugar, module S) where
 
+
 import Control.Category ((>>>))
 import Control.Monad ((>=>))
 import Control.Monad.Error.Class (MonadError)

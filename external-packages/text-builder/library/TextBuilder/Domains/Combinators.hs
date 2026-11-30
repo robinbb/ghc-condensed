@@ -1,5 +1,6 @@
 module TextBuilder.Domains.Combinators where
 
+
 import TextBuilder.Prelude hiding (intercalate)
 import TextBuilderCore
 

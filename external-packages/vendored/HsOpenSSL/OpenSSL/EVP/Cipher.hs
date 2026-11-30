@@ -15,6 +15,16 @@ module OpenSSL.EVP.Cipher
     , cipherStrictLBS
     )
     where
+import Control.Monad ((>>=))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return), mapM)
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Data.Monoid (Monoid(mappend))
+import System.IO (IO)
 import qualified Data.ByteString.Char8 as B8
 import qualified Data.ByteString.Lazy.Char8 as L8
 import Foreign

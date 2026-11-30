@@ -1,5 +1,7 @@
 module Spec.Run (runsEqual) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Word (Word64)
 import System.Random.Stateful
 

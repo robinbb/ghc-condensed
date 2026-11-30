@@ -26,9 +26,41 @@ Written by John Goerzen, jgoerzen\@complete.org
 #if (defined(mingw32_HOST_OS) || defined(mingw32_TARGET_OS) || defined(__MINGW32__))
 module Network.Email.Sendmail
 where
+import Control.Monad (fail, return, (>>=))
+import Control.Monad (fail, return, (>>=))
+import Control.Monad (fail, return, (>>=))
+import Control.Monad (fail, return, (>>=))
+import Control.Monad (fail, return, (>>=))
+import Control.Monad (fail, return, (>>=))
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Control.Monad (Monad(return), MonadFail(fail))
+import Data.String (String)
+import System.IO (IO)
+import Prelude (($!))
 #else
 module Network.Email.Sendmail(sendmail)
 where
+
+import Control.Monad (fail, return, (>>=))
+
+import Control.Monad (fail, return, (>>=))
+
+import Control.Monad (fail, return, (>>=))
+
+import Control.Monad (fail, return, (>>=))
+
+import Control.Monad (fail, return, (>>=))
+import Control.Monad (fail, return, (>>=))
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Control.Monad (Monad(return), MonadFail(fail))
+import Data.String (String)
+import System.IO (IO)
+import Prelude (($!))
 
 import System.Cmd.Utils ( PipeMode(WriteToPipe), pOpen )
 import System.Directory

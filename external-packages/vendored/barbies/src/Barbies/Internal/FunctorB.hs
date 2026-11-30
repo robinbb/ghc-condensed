@@ -1,4 +1,3 @@
-{-# LANGUAGE PolyKinds    #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 module Barbies.Internal.FunctorB
@@ -8,6 +7,9 @@ module Barbies.Internal.FunctorB
   )
 
 where
+
+import Data.Function ((.))
+import Data.Functor (Functor(fmap), (<$>))
 
 import Barbies.Generics.Functor (GFunctor(..))
 

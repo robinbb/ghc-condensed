@@ -2,6 +2,10 @@
 
 module Simple where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.Yaml as Y
 
 main :: IO ()

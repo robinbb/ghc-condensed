@@ -1,5 +1,7 @@
-{-# LANGUAGE FlexibleInstances,MultiParamTypeClasses #-}
 module Control.Throws where
+
+import Data.Either (Either(Left))
+import System.IO (IO)
 
 import Control.Exception
 import Control.Monad.Identity

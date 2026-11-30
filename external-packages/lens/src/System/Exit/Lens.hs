@@ -1,6 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE ViewPatterns #-}
 
@@ -22,8 +20,6 @@ module System.Exit.Lens
   , pattern ExitFailure_
   , pattern ExitSuccess_
   ) where
-
-import Prelude ()
 
 import Control.Exception
 import Control.Exception.Lens

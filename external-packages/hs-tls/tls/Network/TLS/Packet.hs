@@ -61,6 +61,17 @@ module Network.TLS.Packet (
     getPRF,
 ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Num((+), (-)), error, fromIntegral)
+
 import Data.ByteArray (ByteArrayAccess, convert)
 import qualified Data.ByteString as B
 import Data.X509 (

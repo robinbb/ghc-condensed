@@ -1,15 +1,18 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DataKinds #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TypeFamilies #-}
 
 #if __GLASGOW_HASKELL__ < 806
-{-# LANGUAGE TypeInType #-}
 #endif
 
 module TypeInTypeSpec (main, spec) where
+
+import Control.Monad ((>>))
+
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import System.IO (IO)
+import Prelude (seq)
 
 import Data.Proxy (Proxy(..))
 import Generics.Deriving.TH

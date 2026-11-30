@@ -34,6 +34,8 @@ module Data.Generics.Product.Subtype
   ) where
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Optics.Core hiding (to)
 import Optics.Internal.Optic
 

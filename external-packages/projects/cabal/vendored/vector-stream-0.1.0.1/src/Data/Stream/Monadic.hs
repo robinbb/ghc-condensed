@@ -1,12 +1,7 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE KindSignatures #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 -- |
 -- Module      : Data.Stream.Monadic
 -- Copyright   : (c) Roman Leshchinskiy 2008-2010
@@ -84,6 +79,10 @@ module Data.Stream.Monadic (
   -- ** Conversions
   toList, fromList, fromListN
 ) where
+
+import Data.Eq ((==))
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
 
 import Data.Char      ( ord )
 import GHC.Base       ( unsafeChr )

@@ -2,13 +2,33 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE RecordWildCards #-}
-{-# LANGUAGE LambdaCase #-}
 
 module Hledger.Web.WebOptions where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (drop, dropWhile, map, null, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False), not, otherwise, (||))
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return), (=<<))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Data.Bounded (Bounded)
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (IO)
+
 import Data.ByteString (ByteString)
 import Data.ByteString.Char8 qualified as BC
-import Data.ByteString.UTF8 (fromString)
+import qualified Data.ByteString.UTF8 as UTF8
 import Data.Default (Default(def))
 import Data.Maybe (fromMaybe)
 import Data.Text (Text)
@@ -267,7 +287,7 @@ corsPolicyFromString origin =
   let
     policy = case origin of
         "*" -> simpleCorsResourcePolicy
-        url -> simplePolicyWithOrigin $ fromString url
+        url -> simplePolicyWithOrigin $ UTF8.fromString url
   in
     cors (const $ Just policy)
 

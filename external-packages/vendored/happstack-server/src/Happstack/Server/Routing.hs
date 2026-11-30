@@ -1,4 +1,4 @@
-{-# LANGUAGE FlexibleInstances, PatternGuards, ScopedTypeVariables, TypeSynonymInstances #-}
+{-# LANGUAGE PatternGuards #-}
 -- | Route an incoming 'Request' to a handler. For more in-depth documentation see this section of the Happstack Crash Course: <http://www.happstack.com/docs/crashcourse/index.html#route-filters>
 module Happstack.Server.Routing
     ( -- * Route by scheme
@@ -25,6 +25,15 @@ module Happstack.Server.Routing
       -- * Route by (Request -> Bool)
     , guardRq
     ) where
+
+import Data.List (any, foldr, last, null)
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(True), not, (||))
+import Data.Function (($), (.))
+import Control.Monad (Monad((>>), (>>=)))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import System.IO (FilePath)
 
 import           Control.Monad                    (MonadPlus(mzero), unless)
 import qualified Data.ByteString.Char8            as B

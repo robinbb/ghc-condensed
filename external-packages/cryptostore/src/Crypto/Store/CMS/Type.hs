@@ -15,6 +15,8 @@ module Crypto.Store.CMS.Type
     , fromEncap
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.ASN1.OID
 
 import Crypto.Store.CMS.Util

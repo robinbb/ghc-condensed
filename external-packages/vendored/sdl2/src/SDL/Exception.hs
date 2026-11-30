@@ -1,9 +1,14 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
 
 module SDL.Exception
   ( SDLException(..)
   ) where
+
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show)
 
 import Control.Exception
 import Data.Data (Data)

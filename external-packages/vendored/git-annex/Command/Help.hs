@@ -7,6 +7,13 @@
 
 module Command.Help where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($), (.))
+import Data.String (String)
+
 import Command
 import qualified Command.Init
 import qualified Command.Add

@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, StandaloneDeriving, DeriveDataTypeable #-}
+{-# LANGUAGE CPP, StandaloneDeriving #-}
 
 -----------------------------------------------------------------------------
 -- |
@@ -16,6 +16,9 @@
 -----------------------------------------------------------------------------
 
 module Control.Concurrent.STM.SSemInternals(SSem(SSem)) where
+
+import Data.Eq (Eq)
+import Data.Int (Int)
 
 import Control.Concurrent.STM.TVar(TVar)
 import Data.Typeable(Typeable) -- Typeable(typeOf),TyCon,mkTyCon,mkTyConApp)

@@ -17,6 +17,19 @@ module Crypto.KDF.Scrypt (
     tryGenerate,
 ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Bool (Bool, not, otherwise, (&&))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>=)))
+import Data.Bounded (Bounded(maxBound))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Integral(toInteger), Num((*), (+), (-)), fromIntegral)
+
 import Control.Monad (forM_)
 import Data.Word
 import Foreign.Marshal.Alloc

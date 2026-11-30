@@ -36,7 +36,6 @@ These checks are a necessary evil/stopgap; long term, automate/replace/remove th
 {-# LANGUAGE OverloadedStrings #-}
 -- {-# LANGUAGE NamedFieldPuns #-}
 -- {-# LANGUAGE RecordWildCards #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TemplateHaskell #-}
 
 {-# OPTIONS_GHC -Wno-name-shadowing #-}
@@ -50,6 +49,23 @@ module Hledger.Cli.Commands.Setup (
  ,setup
 )
 where
+
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (const, id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>), (>=)))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (IO, putStr, putStrLn)
+import Prelude (IOError, Num((-)))
 
 import Control.Concurrent (rtsSupportsBoundThreads)
 import Control.Exception
@@ -173,7 +189,7 @@ setupHledger = do
   let
     (failaction, failmsg) =
       -- (exitFailure , "Please install this hledger in PATH then run setup again.")
-      (return ()   , " Some of this info may not apply to that hledger version. Continuing anyway..")
+      (return () :: IO (), " Some of this info may not apply to that hledger version. Continuing anyway.." :: String)
   case pathexes of
     [] -> p N failmsg >> failaction
     exe:_ -> do

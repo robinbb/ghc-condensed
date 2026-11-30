@@ -10,6 +10,8 @@ module Bench (
     Benchmarkable,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 #ifdef MIN_VERSION_criterion
 import Criterion.Main
 #else

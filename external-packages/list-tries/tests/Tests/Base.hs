@@ -1,9 +1,10 @@
 -- File created: 2009-01-06 13:01:36
 
-{-# LANGUAGE MultiParamTypeClasses, FlexibleInstances
-           , FunctionalDependencies, FlexibleContexts #-}
+{-# LANGUAGE FunctionalDependencies #-}
 
 module Tests.Base (Str(..), alpha, unArb, getKey) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Arrow   (first)
 import Test.QuickCheck (Arbitrary(arbitrary, shrink), sized, choose)

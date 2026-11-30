@@ -18,6 +18,8 @@ module Language.PureScript.Sugar.Names.Env
   , checkImportConflicts
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Control.Monad (forM_, when, (>=>))

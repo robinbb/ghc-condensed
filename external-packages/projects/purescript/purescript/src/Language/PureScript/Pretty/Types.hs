@@ -16,6 +16,8 @@ module Language.PureScript.Pretty.Types
   , prettyPrintObjectKey
   ) where
 
+import Data.String (fromString)
+
 import Prelude hiding ((<>))
 
 import Control.Arrow ((<+>))

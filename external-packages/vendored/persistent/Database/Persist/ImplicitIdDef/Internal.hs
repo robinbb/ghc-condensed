@@ -1,7 +1,4 @@
 {-# LANGUAGE AllowAmbiguousTypes #-}
-{-# LANGUAGE PolyKinds #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE StrictData #-}
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE TypeOperators #-}
@@ -14,6 +11,16 @@
 --
 -- @since 2.13.0.0
 module Database.Persist.ImplicitIdDef.Internal where
+
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool)
+import Data.Function (($))
+import Data.Functor (Functor((<$)))
+import Data.String (String)
+import Prelude (Integer, error)
 
 import Data.Foldable (asum)
 import Data.Proxy

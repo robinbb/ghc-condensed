@@ -7,6 +7,8 @@
 #endif
 module Types (Foo(..)) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Language.Haskell.TH.Syntax hiding (newName)
 
 #if MIN_VERSION_template_haskell(2,16,0)

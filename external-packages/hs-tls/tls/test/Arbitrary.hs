@@ -1,7 +1,20 @@
-{-# LANGUAGE FlexibleInstances #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 
 module Arbitrary where
+
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord(min, (<), (<=)))
+import Data.Int (Int)
+import Text.Show (Show)
+import Prelude (Num((-)), error)
 
 import Control.Monad
 import qualified Data.ByteString as B

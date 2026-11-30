@@ -169,6 +169,8 @@
 {-# LANGUAGE DeriveAnyClass #-}
 module Language.PureScript.CST.Layout where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Control.DeepSeq (NFData)

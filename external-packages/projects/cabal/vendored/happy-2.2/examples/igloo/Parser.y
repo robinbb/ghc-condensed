@@ -2,6 +2,8 @@
 {
 module Parser (parse) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Lexer (lex_tok)
 import ParserM (Token(..), Tree(..), ParserM, run_parser, get_pos, show_pos,
                 happyError)

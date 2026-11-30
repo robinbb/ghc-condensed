@@ -1,6 +1,7 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 -- | FreeBSD system-dependent code for 'sendfile'.
 module Network.Socket.SendFile.FreeBSD (_sendFile, sendFileIter, sendfile) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Int (Int64)
 import Foreign.C.Error (eAGAIN, eINTR, getErrno, throwErrno)
 import Foreign.C.Types (CInt(..), CSize(..))

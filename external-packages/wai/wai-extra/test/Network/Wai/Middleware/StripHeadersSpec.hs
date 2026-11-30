@@ -6,6 +6,17 @@ module Network.Wai.Middleware.StripHeadersSpec (
     spec,
 ) where
 
+import Control.Monad ((>>), (>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (drop, last, map)
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False, True))
+import Data.Function (const, ($), (.))
+import Data.Semigroup (Semigroup((<>)))
+import System.IO (IO)
+
 import Control.Arrow (first)
 import Data.ByteString (ByteString)
 import qualified Data.CaseInsensitive as CI

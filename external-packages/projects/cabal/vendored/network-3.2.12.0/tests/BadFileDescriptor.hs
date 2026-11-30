@@ -6,6 +6,8 @@
 -- BadFileDescriptor.hs: threadWait: invalid argument (Bad file descriptor)
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Concurrent (forkIO)
 import Control.Monad (forever, void)
 import Network.Socket hiding (recv)

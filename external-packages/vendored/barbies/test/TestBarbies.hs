@@ -1,5 +1,4 @@
 {-# LANGUAGE DeriveAnyClass       #-}
-{-# LANGUAGE FlexibleContexts     #-}
 {-# LANGUAGE TypeFamilies         #-}
 {-# LANGUAGE UndecidableInstances #-}
 module TestBarbies
@@ -29,6 +28,8 @@ module TestBarbies
   )
 
 where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import qualified Barbies
 import Data.Functor.Barbie

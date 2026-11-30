@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleInstances #-}
 --------------------------------------------------------------------
 -- |
 -- Module    : Text.XML.Light
@@ -31,6 +30,11 @@ module Text.XML.Light (
     module Text.XML.Light.Output
 
   ) where
+
+import Data.List (map, (++))
+import Data.Char (Char)
+import Data.Function ((.))
+import Data.String (String)
 
 import Text.XML.Light.Types
 import Text.XML.Light.Proc

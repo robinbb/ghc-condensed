@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE DefaultSignatures #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# OPTIONS_GHC -fspec-constr -fspec-constr-count=8 #-}
@@ -40,6 +38,18 @@ module Text.Parser.Char
   -- * Class
   , CharParsing(..)
   ) where
+
+import Data.Bool (Bool(False, True), not, (&&))
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap, (<$)))
+import Control.Monad (Monad)
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<=), (>=)))
+import Data.Enum (Enum(fromEnum))
+import Data.String (String)
+import Data.Monoid (Monoid)
+import Text.Show (Show(show))
+import Prelude (undefined, type (~))
 
 import Control.Monad.Trans.Class
 import Control.Monad.Trans.State.Lazy as Lazy

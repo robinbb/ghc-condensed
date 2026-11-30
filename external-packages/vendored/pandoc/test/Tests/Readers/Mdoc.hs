@@ -13,6 +13,15 @@ Tests for the Mdoc reader.
 
 module Tests.Readers.Mdoc (tests) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($))
+import Data.String (String)
+import Data.Monoid (Monoid(mconcat, mempty))
+
 import Data.Text (Text)
 import qualified Data.Text as T
 import Test.Tasty

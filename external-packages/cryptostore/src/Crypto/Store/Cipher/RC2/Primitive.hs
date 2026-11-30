@@ -14,6 +14,8 @@ module Crypto.Store.Cipher.RC2.Primitive
     , decrypt
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad (forM_)
 
 import           Data.Bits

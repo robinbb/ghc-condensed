@@ -3,6 +3,24 @@ module Text.IndentToBrace
     ( i2b
     ) where
 
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (all, any, filter, length, lines, map, null, replicate,
+                  span, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function (id, ($), (.))
+import Control.Monad (mapM_)
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (Num((+)), error)
+
 import Control.Monad.Trans.Writer (execWriter, tell, Writer)
 import Data.List (isInfixOf)
 import qualified Data.Text as T

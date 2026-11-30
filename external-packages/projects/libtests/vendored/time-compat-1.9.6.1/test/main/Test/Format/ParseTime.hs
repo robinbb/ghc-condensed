@@ -5,6 +5,8 @@ module Test.Format.ParseTime
     , test_parse_format
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 #if MIN_VERSION_base(4,11,0)
 #else
 import Data.Semigroup hiding (option)

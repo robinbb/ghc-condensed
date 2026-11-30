@@ -8,6 +8,20 @@
 -- backend that forgets to loop answers a short buffer for anything larger.
 module EntropySpec (spec) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Either (Either(Left))
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (mapM_, sequence)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO)
+
 import Control.Exception (try)
 import qualified Data.ByteString as BS
 import Data.Maybe (catMaybes)

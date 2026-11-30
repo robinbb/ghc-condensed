@@ -7,6 +7,8 @@ module Network.TLS.ErrT (
     MonadError (..),
 ) where
 
+import Data.Either (Either)
+
 import Control.Monad.Except (MonadError (..))
 import Control.Monad.Trans.Except (ExceptT, runExceptT)
 

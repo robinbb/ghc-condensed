@@ -1,4 +1,4 @@
-{-# LANGUAGE GeneralizedNewtypeDeriving, MultiParamTypeClasses #-}
+{-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# OPTIONS_GHC -funbox-strict-fields #-}
 
 -- |
@@ -24,7 +24,6 @@ import Control.Monad.Trans (MonadIO)
 import Control.Monad.Trans.Instances ()
 import Criterion.Types (Config)
 import Data.IORef (IORef)
-import Prelude ()
 import Prelude.Compat
 import System.Random.MWC (GenIO)
 

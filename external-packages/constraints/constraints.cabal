@@ -44,14 +44,9 @@ library
   default-language: Haskell2010
   other-extensions:
     FunctionalDependencies,
-    ScopedTypeVariables,
     StandaloneDeriving,
-    FlexibleInstances,
-    FlexibleContexts,
     ConstraintKinds,
-    KindSignatures,
     TypeOperators,
-    Rank2Types,
     GADTs
 
   build-depends:

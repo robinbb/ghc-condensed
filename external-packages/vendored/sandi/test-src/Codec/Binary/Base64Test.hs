@@ -4,6 +4,8 @@
 
 module Codec.Binary.Base64Test where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Codec.TestUtils
 import qualified Codec.Binary.Base64 as B64
 

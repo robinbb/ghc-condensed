@@ -8,6 +8,8 @@ module ParsersBench.Json.Common
   )
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.DeepSeq
 import qualified Data.HashMap.Strict as H
 import Data.Scientific (Scientific)

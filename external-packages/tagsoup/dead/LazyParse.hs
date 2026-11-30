@@ -7,6 +7,8 @@ module Text.ParserCombinators.LazyParse
     ,takesUntil, many, one, lit
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad.State
 import Data.Maybe
 import Data.Char

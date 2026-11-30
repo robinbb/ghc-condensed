@@ -16,6 +16,19 @@
 
 module DBusTests.Transport (test_Transport) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (and, elem)
+import Data.Maybe (Maybe(Just))
+import Data.Bool ((||))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Monoid (Monoid(mempty))
+import Prelude (Num((*)))
+
 import Control.Concurrent
 import Control.Monad (void)
 import Control.Monad.Extra (unlessM)

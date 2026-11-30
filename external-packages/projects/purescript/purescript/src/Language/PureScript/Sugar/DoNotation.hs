@@ -3,6 +3,8 @@
 
 module Language.PureScript.Sugar.DoNotation (desugarDoModule) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Control.Applicative ((<|>))

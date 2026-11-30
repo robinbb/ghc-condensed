@@ -1,5 +1,12 @@
-{-# LANGUAGE ApplicativeDo #-}
 module Servant.Client.Core.MultiVerb.ResponseUnrender where
+
+import Data.String (fromString)
+
+import Data.List (lookup)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (either)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
 
 import Control.Applicative
 import Control.Monad
@@ -26,13 +33,9 @@ fromSomeClientResponse
   :: forall a m. (Alternative m, Typeable a)
   => SomeClientResponse
   -> m (ResponseF a)
-fromSomeClientResponse (SomeClientResponse Response {..}) = do
-  body <- maybe empty pure $ cast @_ @a responseBody
-  pure $
-    Response
-      { responseBody = body,
-        ..
-      }
+fromSomeClientResponse (SomeClientResponse Response {..}) =
+  (\body -> Response { responseBody = body, .. })
+    <$> maybe empty pure (cast @_ @a responseBody)
 
 class ResponseUnrender cs a where
   type ResponseBody a :: Type

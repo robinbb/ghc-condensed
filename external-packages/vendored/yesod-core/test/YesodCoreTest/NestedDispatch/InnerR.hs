@@ -1,6 +1,3 @@
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE QuasiQuotes #-}
 {-# LANGUAGE TemplateHaskell #-}
@@ -18,6 +15,10 @@
 -- (the bug) would emit @routeAttrs (InnerR x) = …@, which fails to compile
 -- because @Route App@ has no top-level @InnerR@ constructor.
 module YesodCoreTest.NestedDispatch.InnerR where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Text (Text)
 import YesodCoreTest.NestedDispatch.Resources

@@ -21,5 +21,7 @@ module Data.Hashable.Generic
     , HashArgs (..)
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Hashable.Generic.Instances ()
 import Data.Hashable.Class

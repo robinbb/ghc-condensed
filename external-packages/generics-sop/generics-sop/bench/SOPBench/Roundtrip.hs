@@ -1,5 +1,7 @@
 module SOPBench.Roundtrip where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Generics.SOP as SOP
 import qualified GHC.Generics as GHC
 

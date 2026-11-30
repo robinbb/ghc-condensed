@@ -1,6 +1,4 @@
 {-# LANGUAGE ConstraintKinds      #-}
-{-# LANGUAGE DataKinds            #-}
-{-# LANGUAGE PolyKinds            #-}
 {-# LANGUAGE TypeFamilies         #-}
 {-# LANGUAGE TypeOperators        #-}
 {-# LANGUAGE UndecidableInstances #-}
@@ -38,6 +36,7 @@ type PartialApplication (tycls :: k) (expr :: k') =
 -- The arity of a combinator, i.e. the number of required arguments.
 type Arity (ty :: k) = Arity' k
 
+type Arity' :: k -> Nat
 type family Arity' (ty :: k) :: Nat where
   Arity' (_ -> ty) = 1 + Arity' ty
   Arity' _ = 0

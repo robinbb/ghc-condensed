@@ -12,6 +12,8 @@
 --
 module RoundTrip where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Serialize
 import Data.Serialize.Get
 import Data.Serialize.Put

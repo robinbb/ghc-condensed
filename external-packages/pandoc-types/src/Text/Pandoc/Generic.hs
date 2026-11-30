@@ -119,6 +119,9 @@ linked to in a document:
 -}
 module Text.Pandoc.Generic where
 
+import Control.Monad (Monad)
+import Data.Monoid (Monoid(mappend, mempty))
+
 import Data.Generics
 
 -- | Applies a transformation on @a@s to matching elements in a @b@,

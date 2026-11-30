@@ -26,6 +26,8 @@ module Test.Hspec.Api.Format.V2 (
 , modifyConfig
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Test.Hspec.Core.Runner (Config(..))
 import           Test.Hspec.Core.Spec (modifyConfig, SpecWith)
 import           Test.Hspec.Core.Format hiding (FormatConfig(..), defaultFormatConfig)

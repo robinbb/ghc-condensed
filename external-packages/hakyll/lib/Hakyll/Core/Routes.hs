@@ -40,7 +40,6 @@ compilation result is indeed HTML (for example with the
 
 Take a look at the built-in routes here for detailed usage examples.
 -}
-{-# LANGUAGE Rank2Types #-}
 module Hakyll.Core.Routes
     ( Routes
     , UsedMetadata
@@ -55,6 +54,19 @@ module Hakyll.Core.Routes
     , composeRoutes
     ) where
 
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False), (||))
+import Data.Function (const, ($), (.))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+import System.IO (FilePath, IO)
 
 --------------------------------------------------------------------------------
 import           System.FilePath                (replaceExtension, normalise)

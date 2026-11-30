@@ -1,5 +1,5 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Gauge.Main
 import qualified Data.ByteString.Char8 as S
 import qualified Data.ByteString.Builder as BB

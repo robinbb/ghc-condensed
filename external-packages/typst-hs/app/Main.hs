@@ -1,8 +1,25 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE OverloadedLists #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Main where
+
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import GHC.IsList (fromList, fromListN, toList)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map)
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (otherwise, (||))
+import Data.Function (id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad ((=<<))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+import Prelude (error)
 
 import Control.Monad (when)
 import qualified Data.ByteString as BS

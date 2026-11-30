@@ -19,6 +19,17 @@ module Hakyll.Web.Template.List
     ) where
 
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (concat, map, reverse)
+import Data.Tuple (fst, snd)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return), MonadFail, mapM)
+import Data.Ord (Ord)
+import Data.String (String)
+
 --------------------------------------------------------------------------------
 import           Control.Monad               (liftM)
 #if !MIN_VERSION_base(4,13,0)

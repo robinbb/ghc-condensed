@@ -8,6 +8,22 @@ module Yamlet.Internal.Encoder
   ( renderDocuments
   ) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+import Prelude (fromInteger)
+
+import Data.List (all, map, null, zipWith)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Foldable (Foldable(foldMap))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Prelude (Num((+)))
+
 import Data.Maybe
 import Data.Text qualified as T
 import Data.Text.Builder.Linear qualified as B

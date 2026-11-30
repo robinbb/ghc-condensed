@@ -1,14 +1,28 @@
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 
 module Commonmark.Extensions.FancyList
   ( fancyListSpec
   )
 where
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+import Data.List (elem, length)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), (&&), (||))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor (Functor((<$)), (<$>))
+import Control.Monad (Monad(return, (>>)), MonadFail(fail))
+import Control.Applicative (Applicative((<*)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>)))
+import Data.Int (Int)
+import Data.Monoid (Monoid(mempty))
+import Prelude (Num((*), (+), (-)), ($!))
 import Commonmark.Types
 import Commonmark.Tokens
 import Commonmark.Syntax

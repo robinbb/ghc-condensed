@@ -7,6 +7,12 @@
 
 module Assistant.Types.RemoteControl where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import System.IO (IO)
+
 import qualified RemoteDaemon.Types as RemoteDaemon
 import Control.Concurrent
 

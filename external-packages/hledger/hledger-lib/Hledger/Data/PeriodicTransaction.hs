@@ -11,6 +11,20 @@ module Hledger.Data.PeriodicTransaction (
 )
 where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+import Control.Monad (mapM_)
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+
 import Data.Function ((&))
 import Data.Maybe (isNothing)
 import Data.Text qualified as T

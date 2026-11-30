@@ -1,8 +1,6 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE Rank2Types #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TemplateHaskellQuotes #-}
 
@@ -81,9 +79,12 @@ module Data.Aeson.Types.Internal
     , DotNetTime(..)
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Aeson.Internal.Prelude
 
 import Control.DeepSeq (NFData(..))
+import Data.Kind (Type)
 import Control.Exception (Exception (..))
 import Control.Monad (MonadPlus(..), ap)
 import Data.Char (isLower, isUpper, toLower, isAlpha, isAlphaNum)
@@ -276,7 +277,7 @@ type Success a f r = a -> f r
 --  "parser".  Instead you might like to think of 'Parser' as a "parse result",
 -- i.e. a parser to which the input has already been applied.
 newtype Parser a = Parser {
-      runParser :: forall f r.
+      runParser :: forall (f :: Type -> Type) (r :: Type).
                    JSONPath       -- Note: the path is accumulated in reverse: <?> cons new elements, however `fail` (and other functions) will reverse the path before calling the failure continuation.
                 -> Failure f r
                 -> Success a f r

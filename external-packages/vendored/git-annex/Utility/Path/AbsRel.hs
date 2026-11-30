@@ -17,6 +17,19 @@ module Utility.Path.AbsRel (
 	relHome,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (not, otherwise, (&&))
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative((<*>)))
+import Data.Semigroup (Semigroup((<>)))
+import System.IO (IO)
+
 import qualified Data.ByteString as B
 
 import Utility.Path

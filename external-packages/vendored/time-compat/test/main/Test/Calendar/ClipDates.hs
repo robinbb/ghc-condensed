@@ -3,6 +3,8 @@ module Test.Calendar.ClipDates
   )
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Time.Calendar.Compat
 import Data.Time.Calendar.OrdinalDate.Compat
 import Data.Time.Calendar.WeekDate.Compat

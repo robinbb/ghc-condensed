@@ -7,6 +7,8 @@ module Test.Hspec.Discover.Sort (
 , naturalSortKey
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Control.Arrow
 import           Data.Char
 import           Data.List

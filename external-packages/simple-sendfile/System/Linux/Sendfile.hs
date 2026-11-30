@@ -4,6 +4,8 @@ module System.Linux.Sendfile (
   , FileRange(..)
   ) where
 
+import System.IO (IO)
+
 import Data.ByteString (ByteString)
 import Network.Sendfile.Linux (sendfile', sendfileFd')
 import Network.Sendfile.Types (FileRange(..))

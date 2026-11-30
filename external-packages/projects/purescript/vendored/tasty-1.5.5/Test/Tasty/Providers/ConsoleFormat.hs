@@ -15,6 +15,12 @@ module Test.Tasty.Providers.ConsoleFormat
   )
 where
 
+import Data.Function (const, ($), (.))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO)
+
 import System.Console.ANSI
 
 -- | Console output format

@@ -8,7 +8,6 @@
 -- Modified-Rabin public-key digital signature algorithm.
 -- See algorithm 11.30 in "Handbook of Applied Cryptography" by Alfred J. Menezes et al.
 --
-{-# LANGUAGE DeriveDataTypeable #-}
 module Crypto.PubKey.Rabin.Modified
     ( PublicKey(..)
     , PrivateKey(..)
@@ -16,6 +15,21 @@ module Crypto.PubKey.Rabin.Modified
     , sign
     , verify
     ) where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger, negate)
+
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Integer, Integral(div, mod), Num((*), (+), (-)))
 
 import           Data.ByteString
 import           Data.Data

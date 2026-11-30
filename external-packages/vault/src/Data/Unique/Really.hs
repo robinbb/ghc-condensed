@@ -4,6 +4,7 @@ module Data.Unique.Really (
     ) where
 
 #if UseGHC
+
 import Data.Unique.Really.GHC
 #else
 import Data.Unique.Really.Any

@@ -40,6 +40,19 @@ module Annex.AdjustedBranch (
 	checkAdjustedClone,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((>), (>=)))
+import Data.Enum (Enum(pred))
+import Data.String (String)
+import Prelude (Num((+)))
+
 import Annex.Common
 import Types.AdjustedBranch
 import Types.AdjustTreeItem

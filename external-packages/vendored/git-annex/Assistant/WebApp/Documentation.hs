@@ -9,6 +9,13 @@
 
 module Assistant.WebApp.Documentation where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($))
+
 import Assistant.WebApp.Common
 import Assistant.Install (standaloneAppBase)
 import BuildInfo (packageversion)

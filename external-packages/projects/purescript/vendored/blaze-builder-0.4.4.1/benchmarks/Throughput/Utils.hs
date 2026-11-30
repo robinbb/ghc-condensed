@@ -3,6 +3,8 @@ module Throughput.Utils (
 ) where
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 data Endian
     = Big
     | Little

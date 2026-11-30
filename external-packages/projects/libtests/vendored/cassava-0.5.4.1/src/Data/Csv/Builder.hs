@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 
 -- | Low-level bytestring builders. Most users want to use the more
 -- type-safe "Data.Csv.Incremental" module instead.
@@ -15,6 +14,8 @@ module Data.Csv.Builder
     , encodeNamedRecordWith
     , encodeDefaultOrderedNamedRecordWith
     ) where
+
+import Prelude (undefined)
 
 import qualified Data.Monoid as Mon
 

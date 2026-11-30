@@ -9,6 +9,15 @@
 
 module Git.Objects where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(True), not)
+import Data.Function (flip, id, ($), (.))
+import Data.Eq (Eq((==)))
+import System.IO (FilePath)
+
 import Common
 import Git
 import Git.Sha

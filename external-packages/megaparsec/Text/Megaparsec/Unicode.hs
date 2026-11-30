@@ -20,6 +20,20 @@ module Text.Megaparsec.Unicode
   )
 where
 
+import Prelude (fromInteger)
+
+import Data.List (sum)
+import Data.Bool (Bool(False, True), otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
+import Data.Traversable (Traversable)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>=)))
+import Data.Enum (Enum(pred, succ))
+import Data.Int (Int)
+import Prelude (Integral(div), Num((+)))
+
 import Data.Array (Array, bounds, (!))
 import Data.Char (ord)
 import Text.Megaparsec.Unicode.Tables

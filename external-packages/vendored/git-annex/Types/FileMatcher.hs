@@ -9,6 +9,20 @@
 
 module Types.FileMatcher where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import Data.Semigroup (Semigroup)
+import Data.Monoid (Monoid)
+import System.IO (IO)
+
 import Types.UUID (UUID)
 import Types.Key (Key)
 import Types.Link (LinkType)

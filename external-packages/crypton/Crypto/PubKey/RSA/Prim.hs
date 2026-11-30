@@ -14,6 +14,20 @@ module Crypto.PubKey.RSA.Prim (
     ep,
 ) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.List (iterate, take)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (not, otherwise, (&&), (||))
+import Data.Function (($))
+import Control.Monad (Monad(return), mapM_)
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>)))
+import System.IO (IO)
+import Prelude (Integer, Integral(mod), Num((*), (+), (-)), error,
+                fromIntegral, lcm, odd)
+
 import Data.Memory.PtrMethods (memSet)
 import Data.Word (Word32, Word8)
 import Foreign.C.Types (CInt (..))

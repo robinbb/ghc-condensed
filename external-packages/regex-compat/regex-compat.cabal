@@ -57,9 +57,7 @@ library
   default-language:
     Haskell2010
   default-extensions:
-    NoImplicitPrelude
     Trustworthy
-    MultiParamTypeClasses
     FunctionalDependencies
 
   ghc-options:

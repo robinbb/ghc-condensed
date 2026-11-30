@@ -4,6 +4,8 @@ module Hedgehog.Internal.Opaque (
   ) where
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- | Opaque values.
 --
 --   Useful if you want to put something without a 'Show' instance inside

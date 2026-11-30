@@ -2,6 +2,8 @@ module Test.Calendar.Duration
     ( testDuration
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Time.Calendar.Compat
 import Data.Time.Calendar.Julian.Compat
 import Test.Arbitrary ()

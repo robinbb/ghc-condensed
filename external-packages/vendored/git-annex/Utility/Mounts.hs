@@ -9,6 +9,13 @@
 
 module Utility.Mounts (getMounts, Mntent(..)) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (const)
+import System.IO (IO)
+
 import qualified System.MountPoints
 import System.MountPoints (Mntent(..))
 

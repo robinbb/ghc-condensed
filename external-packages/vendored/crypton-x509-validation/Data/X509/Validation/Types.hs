@@ -11,6 +11,8 @@ module Data.X509.Validation.Types (
     HostName,
 ) where
 
+import Data.String (String)
+
 import Data.ByteString (ByteString)
 
 type HostName = String

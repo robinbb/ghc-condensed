@@ -14,6 +14,8 @@ module Control.Foldl.Internal (
     , Pair(..)
     ) where
 
+import Data.Maybe (Maybe(Just, Nothing))
+
 -- | A strict 'Maybe'
 data Maybe' a = Just' !a | Nothing'
 

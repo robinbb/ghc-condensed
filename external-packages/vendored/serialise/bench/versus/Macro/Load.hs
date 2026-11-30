@@ -2,6 +2,7 @@
 {-# OPTIONS_GHC -fno-warn-orphans -fno-warn-name-shadowing #-}
 module Macro.Load (readPkgIndex) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Macro.Types
 import Macro.ReadShow ()
 
@@ -27,6 +28,7 @@ import qualified Codec.Archive.Tar.Entry as Tar
 
 #if MIN_VERSION_base(4,11,0)
 import Prelude hiding ((<>))
+#else
 #endif
 import Data.Semigroup hiding (option)
 

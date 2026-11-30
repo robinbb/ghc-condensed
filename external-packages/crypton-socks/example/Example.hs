@@ -14,6 +14,10 @@ module Main
   ( main
   ) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Data.ByteString.Char8 ( pack )
 import           Network.BSD ( getHostByName, hostAddresses )
 import           Network.Socket

@@ -21,6 +21,23 @@ module Data.ByteString.Base64.Internal.W16.Loop
 , lenientLoop
 ) where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger, negate)
+
+import Data.List ((++))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integral(quot), Num((*), (+)), fromIntegral)
+
 import Data.Bits
 import Data.ByteString.Internal
 import Data.ByteString.Base64.Internal.Utils

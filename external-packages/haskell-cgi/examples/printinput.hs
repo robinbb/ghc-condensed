@@ -1,5 +1,6 @@
 -- Prints the values of all CGI variables and inputs.
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Network.CGI
    ( CGI, CGIResult, runCGI, output, setHeader, getMultiInput
    , serverName, serverPort, getInputFilename, requestMethod, pathInfo

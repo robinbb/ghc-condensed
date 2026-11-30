@@ -1,3 +1,9 @@
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+import Data.Function (($))
+import System.IO (IO)
 {-# Language OverloadedStrings, ExtendedDefaultRules #-}
 import Shelly
 -- This test runs, but causes this error to show up:

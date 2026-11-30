@@ -1,6 +1,18 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Network.PublicSuffixList.Lookup (effectiveTLDPlusOne, effectiveTLDPlusOne', isSuffix, isSuffix') where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (drop, length, reverse, tail)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(True), otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Prelude (Num((-)))
+
 import qualified Data.Map          as M
 import           Data.Maybe (isNothing)
 import qualified Data.Text         as T

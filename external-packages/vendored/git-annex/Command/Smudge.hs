@@ -9,6 +9,15 @@
 
 module Command.Smudge where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), not)
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((==)))
+
 import Command
 import Annex.Content
 import Annex.Link

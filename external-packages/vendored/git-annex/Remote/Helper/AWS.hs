@@ -10,6 +10,16 @@
 
 module Remote.Helper.AWS where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (snd)
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+
 import Annex.Common
 import Creds
 import Types.ProposedAccepted

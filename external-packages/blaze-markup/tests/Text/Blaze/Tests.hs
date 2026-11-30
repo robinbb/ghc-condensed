@@ -1,9 +1,11 @@
-{-# LANGUAGE OverloadedStrings, FlexibleInstances, TypeSynonymInstances #-}
+{-# LANGUAGE OverloadedStrings #-}
 {-# OPTIONS_GHC -fno-warn-orphans        #-}
 {-# OPTIONS_GHC -fno-warn-unused-do-bind #-}
 module Text.Blaze.Tests
     ( tests
     ) where
+
+import Data.String (fromString)
 
 import Prelude hiding (div, id, null)
 import Data.Monoid (mempty, mappend)

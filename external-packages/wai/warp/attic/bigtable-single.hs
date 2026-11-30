@@ -1,5 +1,7 @@
 {-# LANGUAGE OverloadedStrings #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 import Blaze.ByteString.Builder (Builder, fromByteString)
 import Blaze.ByteString.Builder.Char8 (fromShow)
 import Data.Monoid (mappend)

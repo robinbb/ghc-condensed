@@ -2,6 +2,11 @@ module Yamlet.Test.Encode.Values
   ( valueTests
   ) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Either
 import Data.Fixed
 import Data.Functor.Const

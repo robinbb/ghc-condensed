@@ -7,22 +7,15 @@
 --
 
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE FunctionalDependencies #-}
 {-# LANGUAGE UndecidableInstances #-}
 #if __GLASGOW_HASKELL__ >= 806
-{-# LANGUAGE NoStarIsType #-}
 #endif
 
 module Data.ByteArray.Sized
@@ -59,7 +52,10 @@ module Data.ByteArray.Sized
     , unsafeFromByteArrayAccess
     ) where
 
-import Basement.Imports
+
+import Prelude (fromInteger)
+
+import Basement.Imports hiding (fromInteger, fromRational, negate)
 import Basement.NormalForm
 import Basement.Nat
 import Basement.Numerical.Additive ((+))

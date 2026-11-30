@@ -1,5 +1,7 @@
 module Codec.CBOR.FlatTerm where
 
+import Text.Show (Show)
+
 import {-# SOURCE #-} Codec.CBOR.Encoding
 
 type FlatTerm = [TermToken]

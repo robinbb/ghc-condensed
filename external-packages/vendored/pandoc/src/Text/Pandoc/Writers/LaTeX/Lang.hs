@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings   #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {- |
    Module      : Text.Pandoc.Writers.LaTeX.Lang
    Copyright   : Copyright (C) 2006-2024 John MacFarlane
@@ -12,6 +11,13 @@
 module Text.Pandoc.Writers.LaTeX.Lang
   ( toBabel
   ) where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (elem)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (otherwise)
 import Data.Text (Text)
 import Text.Collate.Lang (Lang(..))
 

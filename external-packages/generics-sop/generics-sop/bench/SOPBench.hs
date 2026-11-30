@@ -1,5 +1,17 @@
-{-# LANGUAGE DataKinds #-}
 module Main where
+
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (concat, (++))
+import Data.Maybe (Maybe)
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO, print)
 
 import Criterion.Main
 import SOPBench.Type

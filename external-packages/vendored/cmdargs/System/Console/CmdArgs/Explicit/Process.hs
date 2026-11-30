@@ -1,6 +1,20 @@
 {-# LANGUAGE RecordWildCards #-}
 module System.Console.CmdArgs.Explicit.Process(process) where
 
+import Prelude (fromInteger)
+
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (id, ($), (.))
+import Control.Monad ((=<<))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Num((+)))
+
 import System.Console.CmdArgs.Explicit.Type
 import Control.Arrow
 import Data.List

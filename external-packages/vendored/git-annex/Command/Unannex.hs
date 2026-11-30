@@ -7,6 +7,14 @@
 
 module Command.Unannex where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True))
+import Data.Function (const, ($), (.))
+import Data.Ord (Ord((>)))
+
 import Command
 import qualified Annex
 import Annex.Perms

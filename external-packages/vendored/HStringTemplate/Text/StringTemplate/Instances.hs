@@ -1,8 +1,9 @@
-{-# LANGUAGE CPP, FlexibleInstances, OverlappingInstances #-}
+{-# LANGUAGE CPP #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 {-# OPTIONS_HADDOCK not-home #-}
 
 module Text.StringTemplate.Instances() where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Text.StringTemplate.Classes
 
 import qualified Data.Map as M

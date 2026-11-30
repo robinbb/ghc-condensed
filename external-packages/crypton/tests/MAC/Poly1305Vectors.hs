@@ -16,6 +16,13 @@ module MAC.Poly1305Vectors (
     vectors,
 ) where
 
+import Data.Eq ((==))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Int (Int)
+import Prelude (Num((*), (+), (-)), fromIntegral)
+
 import qualified Data.ByteString as B
 import Data.ByteString.Char8 ()
 import Data.Word (Word8)

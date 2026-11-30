@@ -19,6 +19,12 @@ module Text.Jira.Parser
   , module Text.Jira.Parser.PlainText
   ) where
 
+import Data.String (fromString)
+
+import Data.Either (Either)
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative((*>)))
+
 import Data.Text (Text)
 import Text.Jira.Markup
 import Text.Jira.Parser.Block

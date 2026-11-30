@@ -1,6 +1,11 @@
 -- | The official YAML test suite, https://github.com/yaml/yaml-test-suite.
 module Yamlet.Test.YamlTestSuite (testSuiteTests) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Applicative
 import Control.Monad
 import Data.Aeson qualified as J

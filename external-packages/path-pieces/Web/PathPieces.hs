@@ -1,4 +1,4 @@
-{-# LANGUAGE FlexibleInstances, TypeSynonymInstances, OverloadedStrings #-}
+{-# LANGUAGE OverloadedStrings #-}
 module Web.PathPieces
     ( PathPiece (..)
     , PathMultiPiece (..)
@@ -10,6 +10,26 @@ module Web.PathPieces
     , fromSinglePiece
     , fromMultiPiece
     ) where
+
+import Data.String (fromString)
+
+import Data.List (filter, map, null)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Right))
+import Data.Tuple (snd)
+import Data.Bool (Bool, (&&))
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return), mapM)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>=)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Int (Int)
+import Data.Word (Word)
+import Data.String (String)
+import Text.Read (Read, reads)
+import Text.Show (Show(show))
+import Prelude (Integer, Integral(toInteger), Num(fromInteger), asTypeOf)
 
 import Data.Int (Int8, Int16, Int32, Int64)
 import Data.Word (Word, Word8, Word16, Word32, Word64)
@@ -40,9 +60,10 @@ instance PathPiece L.Text where
     fromPathPiece = Just . L.fromChunks . return
     toPathPiece = S.concat . L.toChunks
 
-parseIntegral :: (Integral a, Bounded a, Ord a) => S.Text -> Maybe a
+parseIntegral :: forall a. (Integral a, Bounded a, Ord a) => S.Text -> Maybe a
 parseIntegral s = n
     where
+    n :: Maybe a
     n = case Data.Text.Read.signed Data.Text.Read.decimal s of
         Right (i, "") | i <= top && i >= bot -> Just (fromInteger i)
         _ -> Nothing

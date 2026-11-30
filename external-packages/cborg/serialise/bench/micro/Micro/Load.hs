@@ -1,6 +1,10 @@
 {-# LANGUAGE BangPatterns #-}
 module Micro.Load (mkBigTree, mkBigTrees) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Micro.Types
 import Micro.ReadShow ()
 

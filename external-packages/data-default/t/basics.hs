@@ -2,6 +2,22 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE DeriveGeneric #-}
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+import Data.List ((++))
+import Data.Maybe (Maybe(Nothing))
+import Data.Bool (Bool(False, True), not)
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor (Functor)
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ordering(EQ))
+import Data.Enum (Enum(succ))
+import Data.String (String)
+import Data.Ratio (Rational)
+import Text.Show (Show(show))
+import Prelude (Double, Float, Integer)
 import Data.Default
 import Data.Int
 import Data.Word

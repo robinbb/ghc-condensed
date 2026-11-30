@@ -5,6 +5,8 @@ module TestSuite.PrivateKeys (
   , privateKeysRoles
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- stdlib
 import Control.Monad
 

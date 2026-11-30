@@ -12,6 +12,9 @@ module Network.TLS.RNG (
     getRandomBytes,
 ) where
 
+import Data.Function (($))
+import Text.Show (Show(show))
+
 import Crypto.Random
 
 newtype StateRNG = StateRNG ChaChaDRG

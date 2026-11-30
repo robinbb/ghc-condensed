@@ -8,6 +8,10 @@ module Data.Either.HT (
    ) where
 
 
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Function (const, (.))
+
 mapLeft :: (a -> b) -> Either a c -> Either b c
 mapLeft f = either (Left . f) Right
 

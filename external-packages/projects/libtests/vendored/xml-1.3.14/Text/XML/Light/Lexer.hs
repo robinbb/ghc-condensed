@@ -1,6 +1,7 @@
-{-# LANGUAGE TypeSynonymInstances #-}
 
 module Text.XML.Light.Lexer where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Text.XML.Light.Types
 

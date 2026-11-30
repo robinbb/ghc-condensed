@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, MultiParamTypeClasses, FlexibleInstances #-}
+{-# LANGUAGE CPP #-}
 module Data.Lens.Light.State
   ( access
   , (~=)
@@ -9,6 +9,8 @@ module Data.Lens.Light.State
   , MonadStateT
   )
   where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Monad.State.Class
 import qualified Control.Monad.State.Strict as Strict

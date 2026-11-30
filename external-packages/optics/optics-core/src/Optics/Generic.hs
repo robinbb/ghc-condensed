@@ -40,6 +40,10 @@ module Optics.Generic
   , GPlate(..)
   ) where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Type.Bool
 import GHC.Generics (Generic, Rep)
 import GHC.TypeLits

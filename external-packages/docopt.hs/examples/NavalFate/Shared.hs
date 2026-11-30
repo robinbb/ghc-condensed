@@ -1,5 +1,7 @@
 module NavalFate.Shared where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import System.Console.Docopt
 import System.Exit
 import Control.Monad (when)

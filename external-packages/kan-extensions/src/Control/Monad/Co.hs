@@ -1,9 +1,4 @@
-{-# LANGUAGE Rank2Types #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE PolyKinds #-}
 -----------------------------------------------------------------------------
 -- |
 -- Copyright   :  (C) 2011-2016 Edward Kmett
@@ -50,6 +45,11 @@ module Control.Monad.Co
   , posW, peekW, peeksW
   , askW, asksW, traceW
   )where
+
+import Data.Function (const, ($), (.))
+import Control.Monad (Monad(return, (>>=)), MonadFail(fail), (=<<))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Prelude (error)
 
 import Control.Comonad
 import Control.Comonad.Cofree

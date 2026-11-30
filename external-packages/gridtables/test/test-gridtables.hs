@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts  #-}
 {-# LANGUAGE TupleSections     #-}
 {-|
 Module      : Main
@@ -9,6 +8,10 @@ Maintainer  : Albert Krewinkel <albert+hslua@zeitkraut.de>
 Tests for the gridtables library.
 -}
 module Main (main) where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Array (Array, listArray)
 import Data.Functor.Identity (Identity)

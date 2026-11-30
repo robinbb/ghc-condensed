@@ -1,4 +1,4 @@
-{-# LANGUAGE NoImplicitPrelude, UnicodeSyntax #-}
+{-# LANGUAGE UnicodeSyntax #-}
 
 module Data.List.Unicode
     ( (⧺)
@@ -13,6 +13,7 @@ module Data.List.Unicode
 -------------------------------------------------------------------------------
 
 -- from base:
+
 import Prelude       ( Int )
 import Data.Bool     ( Bool )
 import Data.Eq       ( Eq )

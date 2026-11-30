@@ -1,7 +1,9 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE TypeApplications #-}
 module PropertyQC  (quickcheckTests) where
+
+
+import Data.String (fromString)
 
 import Prelude.Compat
 

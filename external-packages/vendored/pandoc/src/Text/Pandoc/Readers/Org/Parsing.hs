@@ -109,6 +109,19 @@ module Text.Pandoc.Readers.Org.Parsing
   , getPosition
   ) where
 
+import Control.Monad (fail, (>>))
+import Control.Monad (guard)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (notElem)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative((*>), (<*)))
+import Data.Eq (Eq((==)))
+
 import qualified Data.Set as Set
 import Data.Text (Text)
 import Text.Pandoc.Readers.Org.ParserState
@@ -117,7 +130,6 @@ import Text.Pandoc.Parsing hiding (anyLine, blanklines, newline,
                                    parseFromString)
 import qualified Text.Pandoc.Parsing as P
 
-import Control.Monad (guard)
 import Control.Monad.Reader (ReaderT)
 
 -- | The parser used to read org files.

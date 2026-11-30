@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 #if __GLASGOW_HASKELL__ >= 702
 {-# LANGUAGE Trustworthy #-}
 #endif
@@ -21,4 +21,5 @@ modifySTRef' ref f = do
     x <- readSTRef ref
     let x' = f x
     x' `seq` writeSTRef ref x'
+#else
 #endif

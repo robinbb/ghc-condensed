@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 
 #if __GLASGOW_HASKELL__ >= 704
 {-# LANGUAGE Safe #-}
@@ -13,6 +13,8 @@ module Control.Concurrent.Thread.Delay ( delay ) where
 -------------------------------------------------------------------------------
 
 -- from base:
+import Control.Monad ((>>))
+
 import Control.Concurrent ( threadDelay )
 import Control.Monad      ( when, return )
 import Data.Eq            ( (/=) )

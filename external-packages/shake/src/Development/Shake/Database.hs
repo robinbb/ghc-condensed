@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE RecordWildCards #-}
 
 -- | Lower-level primitives to drive Shake, which are wrapped into the
@@ -25,6 +24,15 @@ module Development.Shake.Database(
     shakeErrorsDatabase,
     shakeRunAfter
     ) where
+
+import Data.List (map, unzip, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Function (id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.String (String)
+import System.IO (FilePath, IO)
 
 import Control.Concurrent.Extra
 import Control.Exception

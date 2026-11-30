@@ -12,6 +12,12 @@ Tests for utility types and functions
 -}
 module HsLua.UtilTests (tests) where
 
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just))
+
 import HsLua
 import Test.Tasty.HsLua ((=:), shouldBeResultOf)
 import Test.Tasty (TestTree, testGroup)

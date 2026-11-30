@@ -1,12 +1,7 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeApplications #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 -- |
 -- Module      : Data.Vector.Strict
@@ -174,6 +169,10 @@ module Data.Vector.Strict (
   freeze, thaw, copy, unsafeFreeze, unsafeThaw, unsafeCopy
 ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+import Control.Monad (fail)
+
 import Data.Coerce
 import Data.Vector.Strict.Mutable  ( MVector(..) )
 import Data.Primitive.Array
@@ -189,7 +188,6 @@ import Control.DeepSeq ( NFData(rnf)
 
 import Control.Monad ( MonadPlus(..), ap )
 #if !MIN_VERSION_base(4,13,0)
-import Control.Monad (fail)
 #endif
 import Control.Monad.ST ( ST, runST )
 import Control.Monad.Primitive

@@ -1,5 +1,7 @@
 module Language.Haskell.Lexer.Layout (layoutPre,PosToken) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Language.Haskell.Lexer.Tokens
 import Language.Haskell.Lexer.Position
 

@@ -3,6 +3,8 @@ Parse Jira wiki markup from stdin.
 -}
 module Main (main) where
 
+import Data.String (fromString)
+
 import Prelude hiding (interact)
 
 import Control.Exception (throw)

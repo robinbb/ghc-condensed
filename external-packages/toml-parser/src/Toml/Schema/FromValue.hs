@@ -43,6 +43,25 @@ module Toml.Schema.FromValue (
 
     ) where
 
+import Control.Monad ((>>=))
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (const, (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (sequence)
+import Control.Applicative (Applicative(pure))
+import Data.Ord (Ord((<=)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Int (Int)
+import Data.Word (Word)
+import Data.String (String)
+import Prelude (Double, Float, Integer, Integral, Num(fromInteger),
+                RealFloat(isInfinite, isNaN), fromIntegral, realToFrac,
+                type (~))
+
 import Control.Monad (zipWithM, liftM2)
 import Data.Int (Int8, Int16, Int32, Int64)
 import Data.List.NonEmpty (NonEmpty)

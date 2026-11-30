@@ -16,20 +16,20 @@
 -- The heavy lifting is actually done by the ap-normalize library.
 
 {-# LANGUAGE
-  DataKinds,
   EmptyCase,
-  FlexibleContexts,
-  FlexibleInstances,
   GADTs,
-  KindSignatures,
-  MultiParamTypeClasses,
-  ScopedTypeVariables,
   TypeApplications,
   TypeOperators,
   UndecidableInstances,
   UndecidableSuperClasses #-}
 
 module Generic.Data.Internal.Traversable where
+
+import Data.Function ((.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Applicative (Applicative(liftA2, pure))
+import Data.Foldable (Foldable(foldMap))
+import Data.Traversable (Traversable(sequenceA, traverse))
 
 import Control.Applicative (liftA2)
 import Data.Kind (Type)

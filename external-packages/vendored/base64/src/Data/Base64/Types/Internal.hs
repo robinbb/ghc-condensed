@@ -1,5 +1,3 @@
-{-# language DataKinds #-}
-{-# language RankNTypes #-}
 {-# language TypeFamilies #-}
 -- |
 -- Module       : Data.ByteString.Base64.Types.Internal
@@ -18,6 +16,12 @@ module Data.Base64.Types.Internal
 , Base64(..)
 ) where
 
+
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
 
 import Control.DeepSeq (NFData, rnf)
 

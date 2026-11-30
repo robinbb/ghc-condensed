@@ -1,8 +1,4 @@
-{-# LANGUAGE DeriveDataTypeable    #-}
-{-# LANGUAGE FlexibleInstances     #-}
 {-# LANGUAGE GADTs                 #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE ScopedTypeVariables   #-}
 {-# LANGUAGE Trustworthy           #-}
 {-# LANGUAGE TypeFamilies          #-}
 -- | 'InsOrdHashSet' is like 'HashSet', but it folds in insertion order.
@@ -41,6 +37,10 @@ module Data.HashSet.InsOrd (
     -- * Debugging
     valid,
     )where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 
 import Prelude
        (Bool, Eq ((==)), Int, Maybe (..), const, flip, fmap, fst, id,

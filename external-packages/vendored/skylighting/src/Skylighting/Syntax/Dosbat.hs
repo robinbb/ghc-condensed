@@ -4,6 +4,8 @@
 -- Instead, modify xml/dosbat.xml and 'make bootstrap'.
 module Skylighting.Syntax.Dosbat (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

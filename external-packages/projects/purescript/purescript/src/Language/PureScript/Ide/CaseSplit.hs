@@ -21,6 +21,9 @@ module Language.PureScript.Ide.CaseSplit
        , caseSplit
        ) where
 
+
+import Data.String (fromString)
+
 import Protolude                     hiding (Constructor)
 
 import Data.List.NonEmpty qualified as NE

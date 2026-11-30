@@ -4,6 +4,8 @@
 -- Instead, modify xml/coldfusion.xml and 'make bootstrap'.
 module Skylighting.Syntax.Coldfusion (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

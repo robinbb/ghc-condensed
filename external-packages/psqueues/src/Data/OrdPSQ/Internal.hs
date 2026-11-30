@@ -4,7 +4,6 @@
 {-# LANGUAGE DeriveFunctor       #-}
 {-# LANGUAGE DeriveTraversable   #-}
 {-# LANGUAGE Safe                #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 module Data.OrdPSQ.Internal
     ( -- * Type
       OrdPSQ (..)
@@ -69,6 +68,8 @@ module Data.OrdPSQ.Internal
       -- * Validity check
     , valid
     ) where
+
+import Prelude (fromInteger)
 
 import           Control.DeepSeq  (NFData (rnf))
 import           Data.Foldable    (Foldable (foldl'))

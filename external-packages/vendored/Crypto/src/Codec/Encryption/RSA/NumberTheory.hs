@@ -22,6 +22,8 @@ randomOctet
 )    where
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import System.Random(getStdRandom,randomR)
 --The following line is required for ghc optomized implementation
 --  (see comments beginning with GHC):

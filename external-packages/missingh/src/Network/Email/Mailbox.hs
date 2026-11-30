@@ -25,6 +25,15 @@ module Network.Email.Mailbox(Flag(..), Flags, Message,
                               MailboxWriter(..))
 where
 
+import Data.List (elem, filter, map)
+import Data.Tuple (fst)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO)
+
 {- | The flags which may be assigned to a message. -}
 data Flag =
            SEEN

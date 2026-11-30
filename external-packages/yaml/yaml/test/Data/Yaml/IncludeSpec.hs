@@ -3,6 +3,10 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Data.Yaml.IncludeSpec (main, spec) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Test.Hspec
 import           Data.List (isPrefixOf)
 import qualified Data.ByteString.Lazy as LB

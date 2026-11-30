@@ -18,6 +18,14 @@ module Text.Pandoc.Readers.ODT.Generic.SetMap
   , union3
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (foldr)
+import Data.Tuple (uncurry)
+import Data.Ord (Ord)
+
 import qualified Data.Map as M
 import qualified Data.Set as S
 

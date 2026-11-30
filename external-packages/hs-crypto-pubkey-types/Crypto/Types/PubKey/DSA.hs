@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 -- |
 -- Module      : Crypto.Types.PubKey.DSA
 -- License     : BSD-style
@@ -20,6 +19,15 @@ module Crypto.Types.PubKey.DSA
     , toPublicKey
     , toPrivateKey
     ) where
+
+import Prelude (fromInteger)
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (otherwise)
+import Data.Eq (Eq((==)))
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Integer)
 
 import Data.Data
 import Data.ASN1.Types

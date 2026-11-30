@@ -1,5 +1,18 @@
-{-# LANGUAGE DeriveGeneric, TypeApplications, OverloadedStrings, TemplateHaskell, DuplicateRecordFields #-}
+{-# LANGUAGE DeriveGeneric, TypeApplications, OverloadedStrings, TemplateHaskell #-}
 module Regression.Issue687 where
+
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Right))
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (IO)
 
 import GHC.Generics (Generic1)
 import Data.Aeson

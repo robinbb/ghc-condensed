@@ -1,6 +1,7 @@
-{-# LANGUAGE FlexibleInstances, ScopedTypeVariables,
-    ViewPatterns #-}
+{-# LANGUAGE ViewPatterns #-}
 module Tests.Distribution (tests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import qualified Control.Exception as E
 import Data.List (find)

@@ -1,5 +1,6 @@
 > module Tree where
 
+> import Prelude  -- prelude-imports: no dump; list the names by hand
 > data Tree a b
 >  = Plus  a a 
 >  | Times a a 

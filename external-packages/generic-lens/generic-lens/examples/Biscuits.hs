@@ -7,6 +7,8 @@
 
 module Biscuits where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Lens
 import           Data.Maybe (maybeToList)
 import Data.Generics.Product

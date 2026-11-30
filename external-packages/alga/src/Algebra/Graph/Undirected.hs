@@ -47,6 +47,21 @@ module Algebra.Graph.Undirected (
     complement
     ) where
 
+import Data.Eq ((==))
+
+import Data.Maybe (Maybe)
+import Data.Tuple (uncurry)
+import Data.Bool (Bool, (||))
+import Data.Function (const, id, ($), (.))
+import Control.Applicative (Applicative)
+import Data.Eq (Eq)
+import Data.Ord (Ord(compare), Ordering)
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+import Prelude (Num(abs, fromInteger, negate, signum, (*), (+)))
+
 import Algebra.Graph.Internal
 import Algebra.Graph.ToGraph (toGraph)
 import Control.Applicative (Alternative)

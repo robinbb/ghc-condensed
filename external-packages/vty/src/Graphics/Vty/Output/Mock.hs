@@ -1,5 +1,4 @@
 -- Copyright Corey O'Connor
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE TypeFamilies #-}
 -- | This provides a mock terminal implementation that is nice for
 -- testing. This transforms the output operations to visible characters
@@ -9,6 +8,18 @@ module Graphics.Vty.Output.Mock
   , mockTerminal
   )
 where
+
+import Control.Monad ((>>), (>>=))
+
+import Data.List ((++))
+import Data.Bool (Bool(False, True))
+import Data.Function (const, ($))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative)
+import Data.Enum (Enum(fromEnum, toEnum))
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+import Prelude (undefined)
 
 import Graphics.Vty.Image (DisplayRegion)
 import Graphics.Vty.Attributes.Color (ColorMode(ColorMode16))

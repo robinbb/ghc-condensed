@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 {-# LANGUAGE BangPatterns #-}
 #if __GLASGOW_HASKELL__ >= 702
 {-# LANGUAGE Trustworthy #-}
@@ -60,6 +60,7 @@ module Data.List.Compat (
 ) where
 
 #if MIN_VERSION_base(4,8,0)
+
 import Data.List as Base
 #else
 import Data.List as Base hiding (

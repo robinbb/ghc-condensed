@@ -1,5 +1,12 @@
 module Data.Monoid.OrphansSpec (main, spec) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (IO)
+
 import Test.Hspec
 import Data.Monoid
 import Data.Orphans ()

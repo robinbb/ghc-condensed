@@ -64,7 +64,6 @@ library
 
   default-language: Haskell2010
   other-extensions:
-    DeriveDataTypeable
     TypeFamilies
 
   ghc-options:      -Wall

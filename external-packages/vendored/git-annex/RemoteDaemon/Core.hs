@@ -7,6 +7,15 @@
 
 module RemoteDaemon.Core (runInteractive, runNonInteractive) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True))
+import Data.Function (const, ($), (.))
+import Prelude (Num((*)))
+
 import qualified Annex
 import Common
 import Types.GitConfig

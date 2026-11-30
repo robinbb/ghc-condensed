@@ -1,5 +1,20 @@
 {-# LANGUAGE RecordWildCards #-}
-{-# LANGUAGE ScopedTypeVariables #-}
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (concat, drop, dropWhile, lines, reverse, take, takeWhile)
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(True), not)
+import Data.Function (const, ($), (.))
+import Control.Monad (Monad(return, (>>)))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord((<=), (>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+import System.IO (IO)
 import Control.Concurrent (threadDelay)
 import Test.Tasty
 import Test.Tasty.Options

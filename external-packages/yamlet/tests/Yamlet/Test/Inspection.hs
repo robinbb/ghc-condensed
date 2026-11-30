@@ -7,6 +7,11 @@
 -- binding before the plugin checks it.
 module Yamlet.Test.Inspection where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Text qualified as T
 import Test.Inspection
 import Test.Tasty

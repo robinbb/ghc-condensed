@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeApplications #-}
 
 -- |
@@ -31,6 +30,9 @@ module Data.Primitive.Ptr (
   , copyPtrToMutablePrimArray
   , copyPtrToMutableByteArray
 ) where
+
+import Data.Function (($))
+import Prelude (Num((*)))
 
 import Control.Monad.Primitive
 import Data.Primitive.Types

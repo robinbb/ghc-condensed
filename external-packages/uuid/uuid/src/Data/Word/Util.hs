@@ -2,6 +2,10 @@
 -- | Internal utilites
 module Data.Word.Util where
 
+import Prelude (fromInteger)
+
+import Prelude (fromIntegral)
+
 import Data.Bits
 import Data.Word
 

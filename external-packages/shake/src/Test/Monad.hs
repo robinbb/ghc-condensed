@@ -1,6 +1,18 @@
 
 module Test.Monad(main) where
 
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just))
+import Data.Function (const, flip, id, ($), (.))
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Num((+)), error)
+
 import Test.Type
 import Development.Shake.Internal.Core.Monad
 

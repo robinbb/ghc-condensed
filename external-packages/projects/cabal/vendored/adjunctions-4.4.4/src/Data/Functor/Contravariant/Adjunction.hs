@@ -1,4 +1,4 @@
-{-# LANGUAGE Rank2Types, MultiParamTypeClasses, FunctionalDependencies, UndecidableInstances #-}
+{-# LANGUAGE FunctionalDependencies, UndecidableInstances #-}
 {-# LANGUAGE Trustworthy #-}
 -----------------------------------------------------------------------------
 -- |
@@ -17,6 +17,9 @@ module Data.Functor.Contravariant.Adjunction
   , contrarepAdjunction
   , coindexAdjunction
   ) where
+
+import Data.Function (const, flip, id, (.))
+import Data.Functor (Functor(fmap))
 
 import Data.Functor.Contravariant
 import Data.Functor.Contravariant.Rep

@@ -14,6 +14,8 @@ module Language.PureScript.TypeChecker.Unify
   , varIfUnknown
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Control.Monad (forM_, void)

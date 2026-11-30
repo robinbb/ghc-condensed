@@ -1,10 +1,6 @@
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE QuasiQuotes #-}
 {-# LANGUAGE RecordWildCards #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 
@@ -48,6 +44,21 @@ module Yesod.EmbeddedStatic (
   -- * Generators
   , module Yesod.EmbeddedStatic.Generators
 ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (concat, map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either)
+import Data.Bool (Bool)
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return), mapM, sequence)
+import Data.String (String)
+import Prelude (($!))
 
 import Data.IORef
 import Data.Maybe (catMaybes)

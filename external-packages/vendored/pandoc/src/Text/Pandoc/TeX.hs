@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleInstances #-}
 {- |
    Module      : Text.Pandoc.TeX
    Copyright   : Copyright (C) 2017-2024 John MacFarlane
@@ -19,6 +18,18 @@ module Text.Pandoc.TeX ( Tok(..)
                        , SourcePos
                        )
 where
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (map)
+import Data.Maybe (Maybe)
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.Monoid (Monoid(mconcat))
+import Text.Show (Show)
+import Prelude (error)
 import Data.Text (Text)
 import Text.Parsec (SourcePos, sourceName)
 import Text.Pandoc.Sources

@@ -3,8 +3,6 @@
 {-# LANGUAGE ForeignFunctionInterface   #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash                  #-}
-{-# LANGUAGE Rank2Types                 #-}
-{-# LANGUAGE ScopedTypeVariables        #-}
 {-# LANGUAGE UnliftedFFITypes           #-}
 
 --
@@ -46,6 +44,22 @@ module Data.Streaming.Text
     -- * Type
     , DecodeResult (..)
     ) where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (not, otherwise, (&&))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import Data.Ord (Ord((<), (>=)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Integral(div), Num((*), (+)), fromIntegral, ($!))
 
 import           Control.Monad.ST                  (ST, runST)
 import           Control.Monad.ST.Unsafe           (unsafeIOToST, unsafeSTToIO)

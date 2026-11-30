@@ -1,6 +1,7 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 
 module CompanyDatatypes where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Generics (Data, Typeable)
 

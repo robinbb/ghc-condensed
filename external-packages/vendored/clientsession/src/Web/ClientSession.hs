@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE ForeignFunctionInterface #-}
 {-# LANGUAGE NamedFieldPuns #-}
 {-# LANGUAGE TemplateHaskell #-}
@@ -57,6 +56,24 @@ module Web.ClientSession
     , encryptIO
     , decrypt
     ) where
+
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (otherwise)
+import Data.Function (const, id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), (=<<))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, (<), (<=), (>), (>=)))
+import Data.Enum (Enum(succ))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO, putStrLn)
+import Prelude (error, ($!))
 
 -- from base
 import Control.Applicative ((<$>))
@@ -345,7 +362,7 @@ chaChaRNG :: IO IV
 chaChaRNG = do
   (bs, count) <-
       I.atomicModifyIORef chaChaRef $ \(CCSt drg count) ->
-          let (bs', drg') = randomBytesGenerate 16 drg
+          let (bs', drg') = randomBytesGenerate 16 drg :: (S.ByteString, ChaChaDRG)
           in (CCSt drg' (succ count), (bs', count))
   when (count == threshold) $ void $ forkIO chaChaReseed
   return $! unsafeMkIV bs

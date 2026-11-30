@@ -1,10 +1,22 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Network.Wai.Handler.Warp.HTTP2.Response (
     fromResponse,
 ) where
+
+import Control.Monad ((>>=))
+import Data.String (fromString)
+
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Function (const, id, ($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import System.IO (FilePath, IO)
+import Prelude (error, fromIntegral)
 
 import qualified Control.Exception as E
 import qualified Data.ByteString.Builder as BB

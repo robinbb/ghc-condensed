@@ -1,5 +1,7 @@
 {-# LANGUAGE OverloadedStrings #-}
 
+import Data.String (fromString)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Blaze.ByteString.Builder (copyByteString)
 import qualified Data.Conduit as C
 import qualified Data.Conduit.List as CL

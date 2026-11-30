@@ -79,7 +79,6 @@ library
   other-extensions:  BangPatterns
                      CApiFFI
                      CPP
-                     DeriveDataTypeable
                      DeriveFoldable
                      DeriveFunctor
                      DeriveTraversable

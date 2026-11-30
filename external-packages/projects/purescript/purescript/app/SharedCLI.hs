@@ -1,5 +1,7 @@
 module SharedCLI where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Options.Applicative qualified as Opts

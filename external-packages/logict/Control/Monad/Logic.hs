@@ -20,10 +20,6 @@
 
 {-# LANGUAGE CPP                   #-}
 {-# LANGUAGE DeriveTraversable     #-}
-{-# LANGUAGE FlexibleInstances     #-}
-{-# LANGUAGE LambdaCase            #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE RankNTypes            #-}
 {-# LANGUAGE TypeFamilies          #-}
 {-# LANGUAGE Trustworthy           #-}
 {-# LANGUAGE UndecidableInstances  #-}
@@ -51,6 +47,8 @@ module Control.Monad.Logic (
     hoistLogicT,
     embedLogicT
   ) where
+
+import Prelude (fromInteger)
 
 import Prelude (error, (-))
 

@@ -16,6 +16,17 @@ module Text.Pandoc.Readers.Org.Shared
   , exportsCode
   ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (any, elem, lookup)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(True), not, otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Semigroup (Semigroup((<>)))
+
 import Control.Applicative ((<|>))
 import Data.Char (isAlphaNum)
 import Data.Text (Text)

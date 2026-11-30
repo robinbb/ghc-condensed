@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings   #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TupleSections #-}
 {- |
    Module      : Tests.Readers.DokuWiki
@@ -13,6 +12,17 @@
 Tests for DokuWiki reader.
 -}
 module Tests.Readers.DokuWiki (tests) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map)
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
 
 import Data.Text (Text)
 import qualified Data.Text as T

@@ -1,9 +1,5 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeFamilies #-}
 -- |
 -- Module      : Data.Vector.Generic
@@ -177,6 +173,10 @@ module Data.Vector.Generic (
   -- ** @Data@ and @Typeable@
   gfoldl, gunfold, dataCast, mkVecType, mkVecConstr, mkType
 ) where
+
+import Data.Eq ((==))
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 
 import           Data.Vector.Generic.Base
 

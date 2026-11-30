@@ -103,8 +103,6 @@ test-suite with-no-implicit-prelude
   build-depends:
       base ==4.*
     , hspec
-  default-extensions:
-      NoImplicitPrelude
   default-language: Haskell2010
 
 test-suite with-no-main

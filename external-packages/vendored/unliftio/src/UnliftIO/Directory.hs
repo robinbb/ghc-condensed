@@ -122,6 +122,13 @@ module UnliftIO.Directory (
 #endif
   ) where
 
+import Data.Maybe (Maybe)
+import Data.Bool (Bool)
+import Data.Function ((.))
+import Data.String (String)
+import System.IO (FilePath)
+import Prelude (Integer)
+
 import Control.Monad.IO.Unlift
 import Data.Time.Clock
 import qualified System.Directory as D

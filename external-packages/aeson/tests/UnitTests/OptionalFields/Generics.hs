@@ -3,6 +3,8 @@
 
 module UnitTests.OptionalFields.Generics (omitGenerics) where
 
+import Data.Function (($))
+
 import UnitTests.OptionalFields.Common
 
 -------------------------------------------------------------------------------

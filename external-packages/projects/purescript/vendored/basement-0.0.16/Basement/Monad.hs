@@ -28,6 +28,7 @@ module Basement.Monad
     , primTouch
     ) where
 
+import Data.Kind (Type)
 import qualified Prelude
 import           GHC.ST
 import           GHC.STRef
@@ -44,7 +45,7 @@ class (Prelude.Functor m, Applicative m, Prelude.Monad m) => PrimMonad m where
     -- | type of state token associated with the PrimMonad m
     type PrimState m
     -- | type of variable associated with the PrimMonad m
-    type PrimVar m :: * -> *
+    type PrimVar m :: Type -> Type
     -- | Unwrap the State# token to pass to a function a primitive function that returns an unboxed state and a value.
     primitive :: (State# (PrimState m) -> (# State# (PrimState m), a #)) -> m a
     -- | Throw Exception in the primitive monad

@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE RecordWildCards #-}
 
 module Network.HPACK.Table.Dynamic (
@@ -25,6 +24,8 @@ module Network.HPACK.Table.Dynamic (
     fromHIndexToIndex,
     getRevIndex,
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import qualified Control.Exception as E
 import Data.Array.Base (unsafeRead, unsafeWrite)

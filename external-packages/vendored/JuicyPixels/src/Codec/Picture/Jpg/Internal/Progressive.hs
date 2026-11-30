@@ -1,12 +1,27 @@
 {-# LANGUAGE TupleSections #-}
-{-# LANGUAGE TypeSynonymInstances #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE ScopedTypeVariables #-}
+
+
+
 {-# LANGUAGE CPP #-}
 module Codec.Picture.Jpg.Internal.Progressive
     ( JpgUnpackerParameter( .. )
     , progressiveUnpack
     ) where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger, negate)
+
+import Data.List (length, map, zip, (!!))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>)), mapM)
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(min, (<), (<=), (>), (>=)))
+import Data.Int (Int)
+import Prelude (Integral(div), Num((*), (+), (-)), error, fromIntegral)
 
 #if !MIN_VERSION_base(4,8,0)
 import Control.Applicative( pure, (<$>) )

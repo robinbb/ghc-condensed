@@ -1,5 +1,6 @@
-{-# LANGUAGE NumericUnderscores #-}
 module Main (main) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Control.Monad.ST (runST)
 import qualified Data.ByteString as BS

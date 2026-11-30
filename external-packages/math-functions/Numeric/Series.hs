@@ -26,6 +26,16 @@ module Numeric.Series (
   , evalContFractionB
   ) where
 
+import Data.Eq ((==))
+
+import Data.Maybe (Maybe(Just))
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Ord (Ord((>=)))
+import Prelude (Double, Fractional(fromRational, recip, (/)),
+                Num(abs, fromInteger, signum, (*), (+), (-)))
+
 import Control.Applicative
 import Data.List (unfoldr)
 

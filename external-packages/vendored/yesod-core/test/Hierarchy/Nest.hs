@@ -19,6 +19,10 @@
 -- that @mkYesodDataOpts@ bundles stay covered too.)
 module Hierarchy.Nest where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Yesod.Routes.TH
 import Hierarchy.ResourceTree
 import Hierarchy.Nest3 ()

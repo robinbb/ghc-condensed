@@ -5,4 +5,5 @@
 module Data.STRef.Compat.Repl (
   module Data.STRef.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" Data.STRef.Compat

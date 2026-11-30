@@ -5,6 +5,8 @@ module Text.JSON.Pretty
   , module Text.PrettyPrint.HughesPJ
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Text.JSON.Types
 import Text.PrettyPrint.HughesPJ
 import qualified Text.PrettyPrint.HughesPJ as PP

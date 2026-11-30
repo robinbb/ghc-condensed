@@ -1,9 +1,7 @@
 {-# LANGUAGE DeriveFunctor              #-}
 {-# LANGUAGE DeriveGeneric              #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE MultiParamTypeClasses      #-}
 {-# LANGUAGE OverloadedStrings          #-}
-{-# LANGUAGE ScopedTypeVariables        #-}
 {-# OPTIONS_GHC -Wno-error=unused-imports #-}
 
 -- | Server-sent events
@@ -19,6 +17,24 @@ module Servant.Client.Core.ServerSentEvents (
     JsonEventStreamT (..),
     EventMessageStreamT (..)
 ) where
+
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False), not, (&&))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad((>>)))
+import Control.Applicative (Applicative(pure, (<*)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<=)))
+import Data.Semigroup (Semigroup)
+import Data.Monoid (Monoid)
+import Text.Read (read)
+import Text.Show (Show)
 
 import           Control.Applicative        (Alternative ((<|>)))
 import           Control.Monad.IO.Class     (MonadIO)

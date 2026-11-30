@@ -8,6 +8,8 @@ module Common (
     , rechunkT
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.DeepSeq (NFData(rnf))
 import System.Directory (doesDirectoryExist)
 import System.FilePath ((</>))

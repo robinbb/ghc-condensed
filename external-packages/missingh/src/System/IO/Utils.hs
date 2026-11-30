@@ -35,6 +35,19 @@ module System.IO.Utils(-- * Entire File Handle Utilities
                        optimizeForBatch, optimizeForInteraction
                         ) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.List (drop, take)
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False, True))
+import Data.Function (id, ($))
+import Control.Monad (Monad(return), mapM_)
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (FilePath, IO)
+import Prelude (Integer, Integral, Num((+)))
+
 import           Data.List        (genericLength)
 import           System.IO        (BufferMode (BlockBuffering, LineBuffering),
                                    IOMode (ReadMode, WriteMode), hClose,

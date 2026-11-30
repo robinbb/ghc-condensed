@@ -1,5 +1,7 @@
 module Char8Spec where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.Char as C
 import Data.Char8
 import Test.Hspec

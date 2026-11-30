@@ -5,6 +5,13 @@ module Crypto.HPKE.KeyPair (
     toPublicKey,
 ) where
 
+import Data.List (lookup)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left))
+import Data.Function (($))
+import Text.Show (Show(show))
+import System.IO (IO)
+
 import qualified Control.Exception as E
 import Crypto.KEM (generateKeyPair)
 

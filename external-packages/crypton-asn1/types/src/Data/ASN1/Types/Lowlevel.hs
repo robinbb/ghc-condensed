@@ -16,6 +16,13 @@ module Data.ASN1.Types.Lowlevel
   , ASN1Event (..)
   ) where
 
+import Data.Bool (Bool)
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Text.Show (Show)
+
 import           Data.ByteString ( ByteString )
 
 -- | Element class.

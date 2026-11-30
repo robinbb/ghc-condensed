@@ -1,5 +1,7 @@
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad (unless)
 import qualified Data.ByteString as S
 import Network.Run.TCP (runTCPServer)

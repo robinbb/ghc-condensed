@@ -4,6 +4,8 @@
 -- Instead, modify xml/doxygen.xml and 'make bootstrap'.
 module Skylighting.Syntax.Doxygen (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

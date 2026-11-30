@@ -1,8 +1,6 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE Rank2Types #-}
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE PatternGuards #-}
-{-# LANGUAGE FlexibleContexts #-}
 #ifdef TRUSTWORTHY
 {-# LANGUAGE Trustworthy #-}
 #endif
@@ -26,8 +24,6 @@ module Control.Lens.Internal.ByteString
   ( traversedStrictTree, traversedStrictTree8
   , traversedLazy, traversedLazy8
   ) where
-
-import Prelude ()
 
 import Control.Lens.Type
 import Control.Lens.Getter

@@ -1,5 +1,12 @@
 module Text.Show.HT where
 
+import Data.List (foldr)
+import Data.Function (flip, ($), (.))
+import Data.Ord (Ord((>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(showsPrec), ShowS, showParen, showString)
+
 {-| Show a value using an infix operator. -}
 {-# INLINE showsInfixPrec #-}
 showsInfixPrec ::

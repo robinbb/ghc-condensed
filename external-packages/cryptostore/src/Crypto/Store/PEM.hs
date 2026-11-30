@@ -15,6 +15,8 @@ module Crypto.Store.PEM
     , module Data.PEM
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.PEM
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Lazy as L

@@ -6,6 +6,17 @@
 
 module Network.Socket.Info where
 
+import Prelude (fromInteger)
+
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Num, fromIntegral, ioError)
+
 import Control.Exception (mask, onException)
 import Data.List.NonEmpty (NonEmpty(..))
 import qualified Data.List.NonEmpty as NE

@@ -1,6 +1,16 @@
-{-# LANGUAGE GeneralizedNewtypeDeriving, DeriveDataTypeable, TypeFamilies #-}
+{-# LANGUAGE GeneralizedNewtypeDeriving, TypeFamilies #-}
 
 module Test.SelfMake(main) where
+
+import Control.Monad ((>>=), (>>))
+
+import Data.Tuple (snd)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad ((=<<))
+import Control.Applicative (Applicative(pure))
+import Data.String (String)
+import System.IO (readFile)
 
 import Development.Shake
 import Development.Shake.Classes

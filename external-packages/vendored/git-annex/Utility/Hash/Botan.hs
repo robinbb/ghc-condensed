@@ -44,6 +44,8 @@ module Utility.Hash.Botan (
 	md5s,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Botan.Low.Hash as Botan
 import Control.Monad
 import System.IO.Unsafe (unsafePerformIO)

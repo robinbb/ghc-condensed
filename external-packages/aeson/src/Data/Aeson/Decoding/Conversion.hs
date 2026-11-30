@@ -1,5 +1,4 @@
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE RankNTypes   #-}
 module Data.Aeson.Decoding.Conversion (
     bsSpace,
     lbsSpace,
@@ -9,6 +8,8 @@ module Data.Aeson.Decoding.Conversion (
     toResultValue,
     Result (..),
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Data.Aeson.Key             (Key)
 import           Data.Scientific            (Scientific)

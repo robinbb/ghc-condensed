@@ -30,6 +30,8 @@ module Graphics.Rendering.Chart.Plot.AreaSpots
   , area_spots_4d_values
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Graphics.Rendering.Chart.Geometry hiding (scale, x0, y0)
 import Graphics.Rendering.Chart.Drawing
 import Graphics.Rendering.Chart.Plot.Types

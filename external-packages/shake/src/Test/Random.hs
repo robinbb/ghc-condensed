@@ -1,7 +1,22 @@
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE PatternGuards #-}
 
 module Test.Random(main) where
+
+import Prelude (fromInteger)
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (otherwise)
+import Data.Function (const, flip, ($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read, read, reads)
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn, writeFile)
+import Prelude (Double, Fractional((/)), Num(negate, (*), (-)), error)
 
 import Development.Shake
 import Numeric.Extra

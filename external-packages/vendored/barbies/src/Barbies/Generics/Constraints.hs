@@ -1,6 +1,5 @@
 {-# LANGUAGE AllowAmbiguousTypes  #-}
 {-# LANGUAGE TypeFamilies         #-}
-{-# LANGUAGE PolyKinds            #-}
 module Barbies.Generics.Constraints
   ( GAll
   , X, Y
@@ -9,6 +8,9 @@ module Barbies.Generics.Constraints
   )
 
 where
+
+import Data.Function (id, (.))
+import Prelude (undefined)
 
 import Barbies.Internal.Dicts(Dict (..))
 

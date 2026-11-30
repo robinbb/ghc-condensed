@@ -14,6 +14,10 @@ module SDL.Raw.Timer (
 #endif
 ) where
 
+import Data.Bool (Bool)
+import Data.Function (($))
+import System.IO (IO)
+
 import Control.Monad.IO.Class
 import Data.Word
 import Foreign.C.Types

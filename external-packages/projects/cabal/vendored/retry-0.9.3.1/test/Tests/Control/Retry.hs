@@ -1,8 +1,4 @@
 {-# OPTIONS_GHC -fno-warn-orphans #-}
-{-# LANGUAGE DeriveDataTypeable  #-}
-{-# LANGUAGE LambdaCase  #-}
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE FlexibleContexts #-}
 module Tests.Control.Retry
     ( tests
 
@@ -14,6 +10,8 @@ module Tests.Control.Retry
     , testHandlers
     , testHandlersDynamic
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 -------------------------------------------------------------------------------
 import           Control.Applicative

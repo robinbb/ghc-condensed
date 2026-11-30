@@ -1,4 +1,5 @@
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import System.Process.Extra
 import Data.List
 import Control.Monad

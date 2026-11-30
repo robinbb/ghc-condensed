@@ -2,6 +2,8 @@ module Bench.GCD
   ( benchGCD
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Bit
 import qualified Data.Bit.ThreadSafe as TS
 import Data.Bits

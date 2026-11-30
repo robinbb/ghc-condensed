@@ -5,4 +5,5 @@
 module Control.Monad.Fail.Compat.Repl.Batteries (
   module Control.Monad.Fail.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" Control.Monad.Fail.Compat

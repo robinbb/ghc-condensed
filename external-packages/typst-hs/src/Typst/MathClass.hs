@@ -3,6 +3,12 @@ module Typst.MathClass
  ( MathClass(..),
    mathClassOf )
 where
+import Data.Char (Char)
+import Data.Function (($))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Bounded (Bounded)
+import Text.Show (Show)
 import qualified Data.Map as M
 import Data.Maybe (fromMaybe)
 

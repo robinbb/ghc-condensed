@@ -4,6 +4,8 @@
 -- Instead, modify xml/javascript-react.xml and 'make bootstrap'.
 module Skylighting.Syntax.JavascriptReact (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

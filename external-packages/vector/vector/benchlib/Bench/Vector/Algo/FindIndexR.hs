@@ -1,6 +1,18 @@
 module Bench.Vector.Algo.FindIndexR (findIndexR, findIndexR_naive, findIndexR_manual)
 where
 
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (uncurry)
+import Data.Bool (Bool, otherwise)
+import Data.Function (($))
+import Data.Functor (Functor(fmap), (<$>))
+import Data.Ord (Ord((<)))
+import Data.Enum (Enum(succ))
+import Data.Int (Int)
+import Prelude (Double, Num((-)))
+
 import Data.Vector.Unboxed (Vector)
 import qualified Data.Vector.Generic as V
 

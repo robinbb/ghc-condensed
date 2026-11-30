@@ -3,6 +3,16 @@
 
 module Text.XmlHtml.Tests where
 
+import Control.Monad ((>>))
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Right))
+import Data.Bool (Bool, not)
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((==)))
+import Data.Monoid (Monoid(mappend, mempty))
+
 import           Blaze.ByteString.Builder
 import           Data.ByteString (ByteString)
 import qualified Data.ByteString.Char8 as B

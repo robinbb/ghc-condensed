@@ -1,5 +1,7 @@
 module Tests.Regress.Issue106 ( testTree ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Data.Word (Word) -- needed for GHC 7.8.4
 import qualified Codec.Serialise as Serialise
 import qualified Codec.CBOR.Pretty as CBOR

@@ -4,6 +4,8 @@ module Test.Format.ISO8601
     ( testISO8601
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Ratio
 import Data.Time.Compat
 import Data.Time.Format.ISO8601.Compat

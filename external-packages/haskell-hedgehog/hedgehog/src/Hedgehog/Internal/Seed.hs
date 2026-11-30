@@ -49,6 +49,8 @@ module Hedgehog.Internal.Seed (
   , global
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Control.Monad.IO.Class (MonadIO(..))
 
 import           Data.Bifunctor (first)

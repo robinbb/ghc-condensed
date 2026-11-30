@@ -2,6 +2,17 @@
 
 module Test.Framework.Core where
 
+import Control.Monad ((>>=))
+
+import Data.List (map)
+import Data.Bool (Bool)
+import Data.Function (flip, ($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO)
+
 import Test.Framework.Improving
 import Test.Framework.Options
 

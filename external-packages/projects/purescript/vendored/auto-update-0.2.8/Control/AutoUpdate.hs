@@ -45,6 +45,11 @@ module Control.AutoUpdate (
 )
 where
 
+import Control.Monad ((>>=))
+
+import Data.Maybe (Maybe(Just, Nothing))
+import System.IO (IO)
+
 import Control.AutoUpdate.Types
 #ifdef mingw32_HOST_OS
 import Control.AutoUpdate.Thread

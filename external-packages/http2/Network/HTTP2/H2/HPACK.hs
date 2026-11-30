@@ -11,6 +11,8 @@ module Network.HTTP2.H2.HPACK (
     fixHeaders,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Control.Exception as E
 import qualified Data.ByteString as BS
 import Data.ByteString.Internal (create)

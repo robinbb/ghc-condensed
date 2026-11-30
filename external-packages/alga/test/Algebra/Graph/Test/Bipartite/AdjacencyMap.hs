@@ -15,6 +15,11 @@ module Algebra.Graph.Test.Bipartite.AdjacencyMap (
     testBipartiteAdjacencyMapAlgorithm
     ) where
 
+import Data.String (fromString)
+import GHC.IsList (fromList, fromListN, toList)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Algebra.Graph.Bipartite.AdjacencyMap
 import Algebra.Graph.Bipartite.AdjacencyMap.Algorithm
 import Algebra.Graph.Test

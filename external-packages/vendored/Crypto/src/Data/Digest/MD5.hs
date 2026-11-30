@@ -19,6 +19,8 @@ module Data.Digest.MD5 (
    -- * Function Types
    hash) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Digest.MD5Aux
 import Codec.Utils
 import Data.Char(chr)

@@ -11,6 +11,10 @@ Tests for the jira wiki parser.
 -}
 module Text.Jira.ParserTests (tests) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Text ()
 import Test.Tasty (TestTree, testGroup)
 import Test.Tasty.HUnit (testCase, (@?=))

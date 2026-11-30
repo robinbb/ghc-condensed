@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Monad
 import Data.Digest.Pure.SHA
 import qualified Data.ByteString.Lazy as BS

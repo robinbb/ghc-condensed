@@ -1,6 +1,15 @@
 -- Internal module to support UTF8
 module UTF8 (toUTF8BS) where
 
+import Prelude (fromInteger)
+
+import Data.Bool (otherwise)
+import Data.Function ((.))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (fromIntegral)
+
 import Data.Char (ord)
 import Data.Bits
 import Data.Word (Word8)

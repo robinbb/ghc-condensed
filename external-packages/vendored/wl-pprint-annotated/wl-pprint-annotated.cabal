@@ -28,7 +28,7 @@ source-repository head
 library
   hs-source-dirs:
     src
-  default-extensions: FlexibleInstances TypeSynonymInstances DeriveFunctor DeriveFoldable DeriveTraversable DeriveGeneric DefaultSignatures
+  default-extensions: DeriveFunctor DeriveFoldable DeriveTraversable DeriveGeneric DefaultSignatures
   ghc-options: -Wall
   build-depends:
     base >=4.11 && <5,
@@ -48,7 +48,7 @@ test-suite wl-pprint
     Paths_wl_pprint_annotated
   hs-source-dirs:
     test
-  default-extensions: FlexibleInstances TypeSynonymInstances DeriveFunctor DeriveFoldable DeriveTraversable DeriveGeneric DefaultSignatures
+  default-extensions: DeriveFunctor DeriveFoldable DeriveTraversable DeriveGeneric DefaultSignatures
   ghc-options: -Wall -threaded -rtsopts -with-rtsopts=-N
   build-depends:
     base >=4.11 && <5,

@@ -1,6 +1,8 @@
 
 module Convert(input,output,showProg,showFunc,showExpr) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Type
 import HSE
 import Data.List

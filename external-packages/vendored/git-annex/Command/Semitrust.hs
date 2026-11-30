@@ -7,6 +7,12 @@
 
 module Command.Semitrust where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($))
+
 import Command
 import Types.TrustLevel
 import Command.Trust (trustCommand)

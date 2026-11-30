@@ -118,6 +118,23 @@ module Servant.Links (
   , addQueryParam
 ) where
 
+import Data.String (fromString)
+
+import Data.List (map, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(False, True))
+import Data.Function (flip, id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Bounded (Bounded)
+import Data.Enum (Enum)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show, showsPrec))
+import Prelude (error, type (~))
+
 import           Data.Kind
                  (Type)
 import qualified Data.List as List

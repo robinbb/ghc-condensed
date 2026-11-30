@@ -8,6 +8,10 @@ module Data.Either.Optics
   )
   where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Optics.Prism
 
 -- | A 'Prism' that matches on the 'Left' constructor of 'Either'.

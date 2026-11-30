@@ -39,6 +39,17 @@ module HsLua.Packaging.Module
   )
 where
 
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (map)
+import Data.Function (const, ($))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(pure))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+
 import Control.Monad (forM_)
 import Data.Text (Text)
 import HsLua.Core

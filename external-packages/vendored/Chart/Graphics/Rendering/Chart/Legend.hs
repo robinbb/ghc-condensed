@@ -21,6 +21,8 @@ module Graphics.Rendering.Chart.Legend(
     legend_position
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.List (partition,intersperse)
 import Control.Lens
 import Data.Default.Class

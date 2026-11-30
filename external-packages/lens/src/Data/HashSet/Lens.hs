@@ -1,4 +1,3 @@
-{-# LANGUAGE Rank2Types #-}
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  Data.HashSet.Lens
@@ -14,6 +13,8 @@ module Data.HashSet.Lens
   , setOf
   , hashMap
   ) where
+
+import Data.Eq (Eq)
 
 import Control.Lens.Getter (Getting, views)
 import Control.Lens.Iso (iso)

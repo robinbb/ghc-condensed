@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE PolyKinds #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  Control.Comonad.Density
@@ -26,6 +24,10 @@ module Control.Comonad.Density
   , densityToAdjunction, adjunctionToDensity
   , densityToLan, lanToDensity
   ) where
+
+import Data.Tuple (fst, snd)
+import Data.Function (const, (.))
+import Control.Applicative (Applicative(liftA2, pure, (<*>)))
 
 #if !(MIN_VERSION_base(4,18,0))
 import Control.Applicative

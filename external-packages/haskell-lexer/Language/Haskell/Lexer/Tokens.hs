@@ -1,5 +1,7 @@
 module Language.Haskell.Lexer.Tokens where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- | Haskell token classifications:
 data Token
   = Varid       -- ^ Variable

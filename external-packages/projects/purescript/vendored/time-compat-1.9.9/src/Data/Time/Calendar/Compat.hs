@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP                #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE PatternSynonyms    #-}
 {-# LANGUAGE ViewPatterns       #-}
 module Data.Time.Calendar.Compat (
@@ -63,6 +62,7 @@ module Data.Time.Calendar.Compat (
 ) where
 
 #if MIN_VERSION_time(1,9,0) && !MIN_VERSION_time(1,14,0)
+
 import Data.Time.Calendar hiding (diffGregorianDurationRollOver)
 #else
 import Data.Time.Calendar

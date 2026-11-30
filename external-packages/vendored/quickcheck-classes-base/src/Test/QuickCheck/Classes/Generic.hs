@@ -1,7 +1,5 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 #if HAVE_QUANTIFIED_CONSTRAINTS
 {-# LANGUAGE QuantifiedConstraints #-}
 #endif
@@ -16,6 +14,14 @@ module Test.QuickCheck.Classes.Generic
 #endif
 #endif
   ) where
+
+import Data.List (map)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Applicative (Applicative(liftA2, pure))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(showsPrec))
+import Prelude (Integer)
 
 #if MIN_VERSION_base(4,5,0)
 import Control.Applicative

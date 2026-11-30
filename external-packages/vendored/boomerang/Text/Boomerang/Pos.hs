@@ -1,4 +1,4 @@
-{-# LANGUAGE DeriveDataTypeable, TypeFamilies #-}
+{-# LANGUAGE TypeFamilies #-}
 module Text.Boomerang.Pos
     ( Pos
     , InitialPosition(..)
@@ -7,6 +7,8 @@ module Text.Boomerang.Pos
     , incMajor, incMinor
     )
     where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Data (Data, Typeable)
 

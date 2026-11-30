@@ -1,6 +1,5 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE TypeFamilies #-}
 -- |
 -- Module       : Data.ByteString.Base64.URL
@@ -35,6 +34,17 @@ module Data.ByteString.Base64.URL
 , parseBase64Unpadded
 ) where
 
+
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (not, otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap, (<$)), (<$>))
+import Data.Eq (Eq((/=), (==)))
+import Data.Monoid (Monoid(mempty))
+import Prelude (Integral(rem))
 
 import Data.Base64.Types
 import Data.Base64.Types.Internal

@@ -1,12 +1,7 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE TypeFamilies #-}
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE Trustworthy #-}
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveLift #-}
 
 -----------------------------------------------------------------------------
@@ -50,6 +45,7 @@ import qualified Data.Traversable.WithIndex as WithIndex
 import qualified Data.Vector as V
 import Foreign.Storable (Storable(..))
 import GHC.Generics (Generic, Generic1)
+import Data.Kind (Type)
 #if defined(MIN_VERSION_template_haskell)
 import Language.Haskell.TH.Syntax (Lift)
 #endif
@@ -78,7 +74,7 @@ import Prelude hiding (sum)
 -- >>> V0 + V0
 -- V0
 --
-data V0 a = V0 deriving (Eq,Ord,Show,Read,Ix,Enum,Data
+data V0 (a :: Type) = V0 deriving (Eq,Ord,Show,Read,Ix,Enum,Data
                         ,Generic,Generic1
 #if defined(MIN_VERSION_template_haskell)
                         ,Lift

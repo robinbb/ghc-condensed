@@ -15,6 +15,10 @@ This approach would work just the same when parameterized in that same way.
 -}
 module HieDemoSpec where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Text (Text)
 import GHC.Generics ( Generic )
 import QuoteStr (quoteStr)

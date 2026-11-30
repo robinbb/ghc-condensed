@@ -12,6 +12,10 @@ specification document).
 -}
 module TomlSpec (spec) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Map qualified as Map
 import Data.Text (Text)
 import Data.Time (Day)

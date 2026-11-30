@@ -14,6 +14,16 @@ module UnliftIO.Memoize
   , memoizeMVar
   ) where
 
+import Control.Monad ((>>=), (>>))
+
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (either)
+import Data.Function (($))
+import Data.Functor (Functor)
+import Control.Monad (Monad)
+import Text.Show (Show(show))
+import System.IO (IO)
+
 import Control.Applicative as A
 import Control.Monad (join)
 import Control.Monad.IO.Unlift

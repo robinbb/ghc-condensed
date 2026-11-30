@@ -1,5 +1,7 @@
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Build_doctests (flags, module_sources, pkgs)
 import Data.Foldable (traverse_)
 import Test.DocTest

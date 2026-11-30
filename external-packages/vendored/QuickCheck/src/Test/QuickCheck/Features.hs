@@ -5,6 +5,8 @@
 {-# OPTIONS_HADDOCK hide #-}
 module Test.QuickCheck.Features where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.QuickCheck.Property hiding (Result, reason)
 import qualified Test.QuickCheck.Property as P
 import Test.QuickCheck.Test

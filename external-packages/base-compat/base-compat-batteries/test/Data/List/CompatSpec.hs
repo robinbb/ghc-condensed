@@ -1,5 +1,15 @@
 module Data.List.CompatSpec (main, spec) where
 
+import Control.Monad ((>>))
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>=)))
+import Text.Show (Show)
+import System.IO (IO)
+
 import           Test.Hspec
 import           Data.List.Compat
 

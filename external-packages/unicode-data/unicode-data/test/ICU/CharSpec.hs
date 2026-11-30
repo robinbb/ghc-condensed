@@ -4,6 +4,8 @@ module ICU.CharSpec
     ( spec
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Applicative (Alternative(..))
 import Data.Bits (Bits(..))
 import qualified Data.Char as Char

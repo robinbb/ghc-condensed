@@ -7,6 +7,13 @@
 
 module Assistant.Types.ScanRemotes where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool)
+import Prelude (Float)
+
 import Annex.Common
 
 import Control.Concurrent.STM

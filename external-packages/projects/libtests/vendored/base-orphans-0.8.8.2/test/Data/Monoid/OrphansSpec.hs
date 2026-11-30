@@ -1,5 +1,7 @@
 module Data.Monoid.OrphansSpec (main, spec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Hspec
 import Data.Monoid
 import Data.Orphans ()

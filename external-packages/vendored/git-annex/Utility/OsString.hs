@@ -8,7 +8,6 @@
 
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE PackageImports #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 {-# OPTIONS_GHC -fno-warn-tabs #-}
 
 module Utility.OsString (
@@ -18,8 +17,12 @@ module Utility.OsString (
 	toChar,
 #endif
 ) where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 
 #ifdef WITH_OSPATH
+
 import System.OsString as X hiding (length)
 import qualified System.OsString
 import qualified Data.ByteString as B

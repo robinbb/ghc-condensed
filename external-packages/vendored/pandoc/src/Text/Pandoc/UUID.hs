@@ -13,6 +13,15 @@ in RFC4122. See http://tools.ietf.org/html/rfc4122
 
 module Text.Pandoc.UUID ( UUID(..), getRandomUUID ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (take, (++))
+import Data.Functor ((<$>))
+import Text.Show (Show(show))
+import Prelude (error)
+
 import Data.Bits (clearBit, setBit)
 import Data.Word
 import System.Random (RandomGen, randoms)

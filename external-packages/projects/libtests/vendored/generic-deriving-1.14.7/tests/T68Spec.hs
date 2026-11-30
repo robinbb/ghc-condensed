@@ -1,9 +1,11 @@
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TypeFamilies #-}
 
 module T68Spec (main, spec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
+import Data.Kind (Type)
 import Generics.Deriving.TH
 import Test.Hspec
 
@@ -13,7 +15,7 @@ main = hspec spec
 spec :: Spec
 spec = return ()
 
-type family F68 :: * -> *
+type family F68 :: Type -> Type
 type instance F68 = Maybe
 data T68 a = MkT68 (F68 a)
 $(deriveAll1 ''T68)

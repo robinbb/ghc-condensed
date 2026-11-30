@@ -1,5 +1,6 @@
 {-# LANGUAGE QuasiQuotes #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Criterion.Main
 import Language.Javascript.JMacro
 import Text.PrettyPrint.Leijen.Text (renderPretty, renderCompact, displayT)

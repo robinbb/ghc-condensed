@@ -9,6 +9,8 @@ module Tests.Regress.Issue67
   ( testTree -- :: TestTree
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Data.Int
 import           Data.Monoid                ((<>))
 import           Data.Word

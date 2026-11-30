@@ -1,6 +1,8 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 import Numeric.Half
 import Numeric.Half.Internal
 import Test.QuickCheck (Arbitrary (..), Property, counterexample, (===), (==>), property, once)

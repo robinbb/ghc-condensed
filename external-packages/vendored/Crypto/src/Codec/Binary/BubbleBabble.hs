@@ -1,6 +1,8 @@
 module Codec.Binary.BubbleBabble(encode) where
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Array.Unboxed
 import Data.Bits
 import Data.Word

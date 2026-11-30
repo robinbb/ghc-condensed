@@ -7,6 +7,8 @@
 -- out of the generator (see 'generateParseRouteClause').
 module Route.NestedParseClausesSpec (spec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Hspec
 import Control.Monad.State.Strict (runStateT)
 import qualified Data.Set as Set

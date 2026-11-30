@@ -3,6 +3,13 @@
 {-# LANGUAGE Trustworthy #-}
 module Text.Show.Parser (parseValue) where
 
+import Prelude (fromInteger, negate)
+
+import Data.List (concatMap, reverse, (++))
+import Data.Maybe (Maybe(Nothing))
+import Control.Monad (Monad(return, (>>=)))
+import Data.String (String)
+
 import Text.Show.Value
 import Language.Haskell.Lexer
 import Data.List(intercalate)

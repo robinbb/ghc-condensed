@@ -36,8 +36,8 @@ Library
   Default-Language: Haskell2010
   Default-Extensions:
         TypeOperators
-  Other-Extensions:
-        BangPatterns, CPP, DeriveDataTypeable,
+  Other-Extensions: 
+        BangPatterns, CPP,
         MagicHash, TypeFamilies, UnboxedTuples, UnliftedFFITypes
 
   Exposed-Modules:

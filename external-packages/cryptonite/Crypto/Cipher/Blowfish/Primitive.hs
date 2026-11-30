@@ -25,6 +25,19 @@ module Crypto.Cipher.Blowfish.Primitive
     , cipherBlockMutable
     ) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>), (>=)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Integral(div, mod), Num((+), (-)), error, fromIntegral, seq)
+
 import           Control.Monad              (when)
 import           Data.Bits
 import           Data.Memory.Endian

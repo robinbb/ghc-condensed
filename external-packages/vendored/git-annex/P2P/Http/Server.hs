@@ -7,7 +7,6 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeApplications #-}
@@ -20,6 +19,18 @@ module P2P.Http.Server (
 	module P2P.Http.Types,
 	module P2P.Http.State,
 ) where
+
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False, True), not)
+import Data.Function (const, id, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, (>)), Ordering(EQ, GT, LT))
+import Text.Show (Show(show))
+import Prelude (Num((+), (-)), fromIntegral)
 
 import Annex.Common
 import P2P.Http

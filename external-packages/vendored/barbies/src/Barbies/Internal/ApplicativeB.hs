@@ -1,4 +1,3 @@
-{-# LANGUAGE PolyKinds    #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 module Barbies.Internal.ApplicativeB
@@ -10,6 +9,11 @@ module Barbies.Internal.ApplicativeB
   )
 
 where
+
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Monoid (Monoid(mappend, mempty))
 
 import Barbies.Generics.Applicative(GApplicative(..))
 import Barbies.Internal.FunctorB (FunctorB (..))

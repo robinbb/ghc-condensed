@@ -1,3 +1,17 @@
+> import Control.Monad ((>>))
+> import Prelude (fromInteger, fromRational, negate)
+> import Data.List (unlines, (++))
+> import Data.Maybe (Maybe(Just, Nothing))
+> import Data.Either (Either, either)
+> import Data.Bool (Bool(False, True))
+> import Data.Function (const, id, ($), (.))
+> import Control.Monad (Monad(return, (>>=)), MonadFail(fail))
+> import Data.Eq (Eq((==)))
+> import Data.Int (Int)
+> import Data.String (String)
+> import Text.Show (Show(show))
+> import System.IO (IO, print, putStr, putStrLn)
+> import Prelude (Num((+)), error, (^))
 > import Distribution.Simple
 > main :: IO ()
 > main = defaultMain

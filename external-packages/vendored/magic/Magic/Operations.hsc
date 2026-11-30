@@ -27,6 +27,14 @@ module Magic.Operations(-- * Guessing the type
                         magicSetFlags, magicCompile)
 where
 
+import Control.Monad ((>>=))
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Data.String (String)
+import System.IO (FilePath, IO)
+import Prelude (fromIntegral)
+
 import Foreign.Ptr
 import Foreign.C.String
 import Magic.Types

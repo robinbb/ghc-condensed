@@ -9,6 +9,15 @@
 
 module Assistant.WebApp.Gpg where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+
 import Assistant.WebApp.Common
 import Assistant.Gpg
 import Utility.Gpg

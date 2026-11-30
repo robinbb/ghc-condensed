@@ -39,6 +39,15 @@ module Unicode.Char.Case
     )
 where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Function ((.))
+import Data.String (String)
+import Prelude (fromIntegral)
+
 import Data.Bits (Bits(..))
 import Data.Int (Int64)
 import GHC.Base (unsafeChr)

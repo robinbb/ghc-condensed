@@ -5,6 +5,11 @@ module Yamlet.Test.YamlTestSuite.Events
   , toEvents
   ) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Text qualified as T
 
 import Yamlet.Syntax

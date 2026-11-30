@@ -1,4 +1,4 @@
-{-# language BangPatterns, RankNTypes, ScopedTypeVariables #-}
+{-# language BangPatterns #-}
 module Data.Vector.Algorithms where
 
 import Prelude hiding (length)

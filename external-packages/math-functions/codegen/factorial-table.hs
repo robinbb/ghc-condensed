@@ -1,5 +1,10 @@
 -- Generate table for double factorials
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+import Data.Function (($))
+import System.IO (IO)
 factorials :: [Integer]
 factorials = scanl (*) 1 [1..]
 

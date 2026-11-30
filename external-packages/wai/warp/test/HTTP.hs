@@ -10,6 +10,8 @@ module HTTP (
     HeaderName,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.ByteString
 import qualified Data.ByteString.Lazy as BL
 import Network.HTTP.Client

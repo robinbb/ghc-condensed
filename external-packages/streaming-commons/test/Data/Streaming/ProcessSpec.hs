@@ -1,6 +1,16 @@
 {-# LANGUAGE CPP #-}
 module Data.Streaming.ProcessSpec (spec, main) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.List (map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import System.IO (IO)
+
 import Test.Hspec
 import Test.Hspec.QuickCheck (prop)
 import Control.Concurrent.Async (concurrently)

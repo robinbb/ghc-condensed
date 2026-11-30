@@ -9,6 +9,8 @@ module Language.PureScript.Make.BuildPlan
   , needsRebuild
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Control.Concurrent.Async.Lifted as A

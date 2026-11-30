@@ -3,6 +3,8 @@
 
 module Generics.Deriving.Monoid (module Generics.Deriving.Monoid.Internal) where
 
+import Data.Maybe (Maybe(Nothing))
+
 import Data.Semigroup (WrappedMonoid)
 
 import Generics.Deriving.Monoid.Internal

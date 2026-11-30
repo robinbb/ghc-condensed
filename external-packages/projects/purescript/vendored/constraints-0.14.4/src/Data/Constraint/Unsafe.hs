@@ -1,8 +1,5 @@
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE ConstraintKinds #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE Rank2Types #-}
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE Unsafe #-}
 {-# LANGUAGE CPP #-}
@@ -33,6 +30,9 @@ module Data.Constraint.Unsafe
   , unsafeSSymbol
 #endif
   ) where
+
+import Data.Char (Char)
+import Data.String (String)
 
 import Data.Coerce
 import Data.Constraint

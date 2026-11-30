@@ -127,6 +127,18 @@ module Data.Colour
  )
 where
 
+import Prelude (fromInteger)
+
+import Data.List (dropWhile, elem, span, (++))
+import Data.Bool (otherwise, (||))
+import Data.Function ((.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import Text.Read (Read(readsPrec), lex, readParen)
+import Text.Show (Show(showsPrec), showParen, showString)
+import Prelude (Fractional, Num((+)))
+
 import Data.Char (isAlphaNum, isSpace)
 import Data.Colour.Internal
 import qualified Data.Colour.SRGB.Linear

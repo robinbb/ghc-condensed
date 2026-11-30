@@ -5,4 +5,5 @@
 module System.IO.Unsafe.Compat.Repl.Batteries (
   module System.IO.Unsafe.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" System.IO.Unsafe.Compat

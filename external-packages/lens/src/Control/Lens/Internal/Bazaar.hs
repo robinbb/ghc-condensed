@@ -1,8 +1,6 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE Rank2Types #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE FunctionalDependencies #-}
 {-# LANGUAGE RoleAnnotations #-}
 {-# OPTIONS_GHC -Wno-redundant-constraints #-}
@@ -25,8 +23,6 @@ module Control.Lens.Internal.Bazaar
   , Bazaar1(..), Bazaar1'
   , BazaarT1(..), BazaarT1'
   ) where
-
-import Prelude ()
 
 import Control.Arrow as Arrow
 import qualified Control.Category as C

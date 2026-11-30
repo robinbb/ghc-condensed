@@ -24,6 +24,20 @@ in "System.Path.WildMatch".
 module System.Path.Glob (glob, vGlob)
     where
 
+import Control.Monad ((>>=))
+
+import Data.List (concat, filter, head, init, map, (++))
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool, not, otherwise, (&&), (||))
+import Data.Function (id, ($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return), mapM)
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import System.IO (FilePath, IO)
+import Prelude (IOError)
+
 import           Control.Exception     (tryJust)
 import           Data.List             (isSuffixOf)
 import           Data.List.Utils       (hasAny)

@@ -16,6 +16,9 @@ module Data.Text.Encoding.Base64.Error
 ) where
 
 
+import Data.Eq (Eq)
+import Text.Show (Show)
+
 import Control.DeepSeq (NFData(..))
 import Control.Exception (Exception(..))
 

@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TupleSections #-}
 {-# LANGUAGE OverloadedStrings #-}
 {- |
@@ -14,6 +13,25 @@ Conversion of JATS XML to 'Pandoc' document.
 -}
 
 module Text.Pandoc.Readers.JATS ( readJATS ) where
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (break, length, map, null, replicate, reverse, sum, take,
+                  zip, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False, True), (&&), (||))
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>=)), mapM, sequence)
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(max, (>)))
+import Data.Int (Int)
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Read (read)
+import Text.Show (Show)
+import Prelude (Fractional((/)), Num((+)))
 import Control.Monad.State.Strict ( StateT(runStateT), gets, modify )
 import Control.Monad (forM_,  when, unless)
 import Control.Monad.Except (throwError)

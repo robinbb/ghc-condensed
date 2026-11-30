@@ -33,6 +33,11 @@ in MathML+LaTeX.  See http://www.w3.org/2003/entities/2007doc/#epsilon.
 
 module Text.TeXMath.Readers.MathML.EntityMap (getUnicode) where
 
+import Data.String (fromString)
+
+import Data.Maybe (Maybe)
+import Data.Function (flip)
+
 import qualified Data.Map as M
 import qualified Data.Text as T
 

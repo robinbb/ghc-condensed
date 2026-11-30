@@ -25,6 +25,8 @@ module Tests.Vector.Property
   , Random
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Boilerplater
 import Utilities as Util hiding (limitUnfolds)
 

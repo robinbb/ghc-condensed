@@ -7,6 +7,17 @@ module Hledger.Interest.DayCountConvention
   )
   where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromRational, negate)
+
+import Data.Bool ((||))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(min, (<=), (>)))
+import Data.Int (Int)
+import Prelude (Integer, Integral(toInteger),
+                Num(fromInteger, (*), (+), (-)))
+
 import Control.Exception ( assert )
 import Data.Time.Calendar
 

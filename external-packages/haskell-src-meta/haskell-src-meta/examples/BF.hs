@@ -9,6 +9,23 @@ module BF (
    bf,bf2,bfHelloWorld,eval_,parse, exec, test0
 ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger, negate)
+
+import Data.List (reverse, (++))
+import Data.Maybe (maybe)
+import Data.Either (Either(Left, Right))
+import Data.Function (id, (.))
+import Control.Monad (Monad(return, (>>)), MonadFail(fail), (=<<))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show(show))
+import System.IO (IO, getChar, putChar, readFile)
+import Prelude (Num((+), (-)), subtract)
+
 import Language.Haskell.Meta      (parsePat)
 import Language.Haskell.TH.Lib
 import Language.Haskell.TH.Quote

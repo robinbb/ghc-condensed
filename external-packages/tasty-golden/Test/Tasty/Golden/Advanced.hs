@@ -1,10 +1,15 @@
-{-# LANGUAGE RankNTypes #-}
 module Test.Tasty.Golden.Advanced
   ( -- * The main functions
     goldenTest,
     goldenTest2
   )
 where
+
+import Data.Maybe (Maybe)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import System.IO (IO)
 
 import Test.Tasty.Providers
 import Test.Tasty.Golden.Internal

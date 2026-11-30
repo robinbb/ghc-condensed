@@ -1,5 +1,7 @@
 module Examples.Alternatives where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Options.Applicative
 
 data Value = A | B

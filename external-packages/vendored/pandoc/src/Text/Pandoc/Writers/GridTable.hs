@@ -1,6 +1,4 @@
-{-# LANGUAGE FlexibleContexts           #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE LambdaCase                 #-}
 {-# LANGUAGE TupleSections              #-}
 
 {- |
@@ -28,6 +26,22 @@ module Text.Pandoc.Writers.GridTable
   , toTable
   , rowArray
   ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (length, map, sum, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($), (.))
+import Control.Monad (Monad((>>=)))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord)
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Text.Show (Show)
+import Prelude (Num((+), (-)))
 
 import Control.Monad (forM_)
 import Control.Monad.ST

@@ -27,6 +27,19 @@ module Codec.CBOR.ByteArray.Sliced
   , toBuilder
   ) where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
+import Data.List (map)
+import Data.Bool (otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, (<=), (>)))
+import Text.Show (Show(showsPrec), shows)
+import Prelude (Num((+), (-)), error, fromIntegral)
+import qualified Prelude (Foldable(length))
+
 import GHC.Exts
 import Data.Char (chr, ord)
 import Data.Word

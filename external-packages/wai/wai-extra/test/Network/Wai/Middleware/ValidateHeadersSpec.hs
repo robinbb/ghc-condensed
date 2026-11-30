@@ -2,6 +2,14 @@
 
 module Network.Wai.Middleware.ValidateHeadersSpec (spec) where
 
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import Control.Monad ((=<<))
+import System.IO (IO)
+
 import Network.HTTP.Types (ResponseHeaders, status200)
 import Network.Wai (Application, defaultRequest, responseLBS)
 import Test.Hspec (Spec, describe, it)

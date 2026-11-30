@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE RankNTypes #-}
 
 -- | Backend for Common Gateway Interface. Almost all users should use the
 -- 'run' function.
@@ -9,6 +8,26 @@ module Network.Wai.Handler.CGI (
     runGeneric,
     requestBodyFunc,
 ) where
+
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (lookup, map, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)), mapM_)
+import Data.Ord (Ord(min, (<=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Text.Read (Read, reads)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Num((-)), error, fromIntegral)
 
 import Control.Arrow ((***))
 import Control.Monad (unless, void)

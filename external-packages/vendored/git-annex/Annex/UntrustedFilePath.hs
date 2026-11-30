@@ -7,6 +7,15 @@
 
 module Annex.UntrustedFilePath where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (any, map)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function ((.))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+
 import Data.Char
 import System.FilePath
 

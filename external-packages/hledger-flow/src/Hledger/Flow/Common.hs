@@ -3,6 +3,8 @@
 
 module Hledger.Flow.Common where
 
+import Data.String (fromString)
+
 import Control.Concurrent (threadDelay)
 import Control.Monad (filterM, forM_, when)
 import Control.Monad.IO.Class (MonadIO, liftIO)

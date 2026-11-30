@@ -1,7 +1,15 @@
-{-# LANGUAGE CPP, FlexibleContexts, ForeignFunctionInterface, MagicHash,
-             Rank2Types, UnliftedFFITypes #-}
+{-# LANGUAGE CPP, ForeignFunctionInterface, MagicHash,
+             UnliftedFFITypes #-}
 
 module Data.BloomFilter.Array (newArray) where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num((-)), fromIntegral)
 
 import Control.Monad.ST (ST)
 import Control.Monad.ST.Unsafe (unsafeIOToST)

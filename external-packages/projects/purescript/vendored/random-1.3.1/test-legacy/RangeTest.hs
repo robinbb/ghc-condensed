@@ -1,5 +1,7 @@
 module RangeTest (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad
 import System.Random
 import Data.Int

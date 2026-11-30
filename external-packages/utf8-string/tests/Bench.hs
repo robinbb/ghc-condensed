@@ -16,6 +16,12 @@ Char    Optimal byteString decode
 -- space and time.
 --
 
+import Data.Eq ((==))
+import Prelude (fromInteger, fromRational, negate)
+import Data.Bool ((||))
+import Data.Function (($))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord((>)))
 import Data.ByteString (ByteString)
 import qualified Data.ByteString as P
 -- import qualified Data.ByteString as L

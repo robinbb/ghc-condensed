@@ -1,14 +1,9 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE DefaultSignatures #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE GHCForeignImportPrim #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UnboxedTuples #-}
@@ -68,6 +63,27 @@ module System.Random.Internal
   , genShortByteStringIO
   , genShortByteStringST
   ) where
+
+import Control.Monad ((>>))
+import Prelude (fromRational, negate)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst)
+import Data.Bool (otherwise, (||))
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap, (<$)), (<$>))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, max, (<), (<=), (>), (>=)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Enum (Enum(fromEnum, toEnum))
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Fractional((/)), Integer,
+                Integral(mod, quot, rem, toInteger),
+                Num(fromInteger, (*), (+), (-)), RealFloat(isInfinite),
+                fromIntegral, ($!))
 
 import Control.Arrow
 import Control.DeepSeq (NFData)

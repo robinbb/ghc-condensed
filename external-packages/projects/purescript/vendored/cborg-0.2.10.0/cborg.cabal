@@ -85,10 +85,9 @@ library
   other-modules:
     Codec.CBOR.ByteArray.Internal
 
-  other-extensions:
+  other-extensions: 
     CPP, ForeignFunctionInterface, MagicHash,
-    UnboxedTuples, BangPatterns, DeriveDataTypeable,
-    RankNTypes
+    UnboxedTuples, BangPatterns 
 
   build-depends:
     array                   >= 0.4     && < 0.6,

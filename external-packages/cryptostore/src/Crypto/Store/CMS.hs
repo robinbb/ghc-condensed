@@ -176,6 +176,8 @@ module Crypto.Store.CMS
     , ASN1ObjectExact
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.ASN1.BinaryEncoding
 import Data.ASN1.Encoding
 import Data.ByteString (ByteString)

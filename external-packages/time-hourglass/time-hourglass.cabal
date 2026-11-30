@@ -51,11 +51,9 @@ library
   hs-source-dirs:
       src
   other-extensions:
-      DeriveDataTypeable
       ExistentialQuantification
-      FlexibleInstances
       GeneralizedNewtypeDeriving
-      NumericUnderscores
+
   ghc-options: -Wall
   build-depends:
       base >=4.12 && <5
@@ -88,9 +86,7 @@ test-suite test-hourglass
       tests
   other-extensions:
       BangPatterns
-      FlexibleInstances
-      NumericUnderscores
-      ScopedTypeVariables
+
   ghc-options: -Wall
   build-depends:
       base >=4.12 && <5

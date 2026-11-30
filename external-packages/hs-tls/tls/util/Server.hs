@@ -1,7 +1,8 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Server where
+
+import Data.String (fromString)
 
 import Control.Concurrent
 import qualified Control.Exception as E

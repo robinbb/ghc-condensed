@@ -1,8 +1,12 @@
-{-# LANGUAGE FlexibleInstances, MultiParamTypeClasses, TypeOperators, GeneralizedNewtypeDeriving, Trustworthy #-}
+{-# LANGUAGE TypeOperators, GeneralizedNewtypeDeriving, Trustworthy #-}
 module System.Console.Wizard.BasicIO 
         ( BasicIO
         , basicIO
         ) where
+import Data.Function (id)
+import Data.Functor (Functor)
+import Control.Monad (Monad((>>), (>>=)))
+import System.IO (IO, getChar, getLine, putStr, putStrLn)
 import System.Console.Wizard
 import System.Console.Wizard.Internal
 import Control.Monad.Trans

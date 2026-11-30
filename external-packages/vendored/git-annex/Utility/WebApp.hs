@@ -5,7 +5,7 @@
  - License: BSD-2-clause
  -}
 
-{-# LANGUAGE OverloadedStrings, CPP, RankNTypes, PackageImports #-}
+{-# LANGUAGE OverloadedStrings, CPP, PackageImports #-}
 
 module Utility.WebApp (
 	browserProc,
@@ -15,6 +15,21 @@ module Utility.WebApp (
 	insertAuthToken,
 	writeHtmlShim,
 ) where
+
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst)
+import Data.Bool (Bool, not, otherwise)
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Enum (Enum(pred))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Num((*)))
 
 import Common
 import Utility.Tmp

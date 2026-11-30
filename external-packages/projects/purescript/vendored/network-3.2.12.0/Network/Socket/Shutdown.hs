@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 #include "HsNetDef.h"
 
@@ -9,6 +8,14 @@ module Network.Socket.Shutdown (
   , gracefulClose
   , unsafeGracefulClose
   ) where
+
+import Prelude (fromInteger)
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (not, otherwise)
+import Data.Function (($))
+import System.IO (IO)
+import Prelude (Num((*), (+)))
 
 import Control.Concurrent (rtsSupportsBoundThreads, yield)
 import Control.Concurrent.STM

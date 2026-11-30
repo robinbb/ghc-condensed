@@ -4,8 +4,6 @@
 
 {-# LANGUAGE CPP                #-}
 {-# LANGUAGE DeriveGeneric      #-}
-{-# LANGUAGE DeriveDataTypeable #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TemplateHaskell    #-}
 
 -- | Internal types and functions.
@@ -19,7 +17,10 @@ module Path.Internal.PLATFORM_NAME
   )
   where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.DeepSeq (NFData (..))
+import Data.Kind (Type)
 import Data.Aeson (ToJSON (..), ToJSONKey(..))
 import Data.Aeson.Types (toJSONKeyText)
 import qualified Data.Text as T (pack)
@@ -44,7 +45,7 @@ import qualified System.FilePath.PLATFORM_NAME as FilePath
 --
 -- All directories end in a trailing separator. There are no duplicate
 -- path separators @\/\/@, no @..@, no @.\/@, no @~\/@, etc.
-newtype Path b t = Path FilePath
+newtype Path (b :: Type) (t :: Type) = Path FilePath
   deriving (Data, Typeable, Generic)
 
 -- | String equality.

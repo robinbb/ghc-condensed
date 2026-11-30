@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE RankNTypes #-}
 
 -- | Convert a stream of bytestring @Builder@s into a stream of @ByteString@s.
 --
@@ -51,6 +49,19 @@ module Data.Streaming.ByteString.Builder
     , defaultStrategy
     )
     where
+
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (not, otherwise)
+import Data.Function (flip, ($))
+import Control.Monad (Monad(return, (>>=)), (=<<))
+import Data.Ord (Ord((>)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (($!))
 
 import Control.Monad (when,unless)
 import qualified Data.ByteString as S

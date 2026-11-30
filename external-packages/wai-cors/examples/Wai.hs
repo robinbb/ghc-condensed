@@ -12,6 +12,8 @@ module Wai
 ( main
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Network.HTTP.Types.Status
 import Network.Wai
 import Network.Wai.Middleware.Cors

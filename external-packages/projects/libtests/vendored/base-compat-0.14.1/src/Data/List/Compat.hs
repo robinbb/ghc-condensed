@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE Trustworthy #-}
 module Data.List.Compat (
@@ -27,6 +27,7 @@ module Data.List.Compat (
 , iterate'
 #endif
 ) where
+
 
 import Data.List as Base
 

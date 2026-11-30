@@ -2,6 +2,8 @@ module Test.Language.Javascript.LiteralParser
     ( testLiteralParser
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Hspec
 
 import Control.Monad (forM_)

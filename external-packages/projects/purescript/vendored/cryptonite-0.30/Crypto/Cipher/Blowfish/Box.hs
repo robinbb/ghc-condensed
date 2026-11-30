@@ -10,6 +10,15 @@ module Crypto.Cipher.Blowfish.Box
     ,   copyKeySchedule
     ) where
 
+import Data.Eq ((==))
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import System.IO (IO)
+import Prelude (Num((+)))
+
 import           Crypto.Internal.WordArray (MutableArray32,
                                             mutableArray32FromAddrBE,
                                             mutableArrayRead32,

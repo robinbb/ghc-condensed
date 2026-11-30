@@ -2,6 +2,9 @@
 module Tests.IO
   ( testTree -- :: TestTree
   ) where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 import           System.FilePath
 import           System.Directory  (removeFile)
 import           Control.Exception (bracket)

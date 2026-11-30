@@ -6,6 +6,15 @@ module Network.TLS.Handshake.Server.ServerHello13 (
     sendHRR,
 ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (($))
+import Data.Eq (Eq((/=), (==)))
+import Data.Monoid (Monoid(mappend))
+import System.IO (IO)
+
 import Control.Monad.State.Strict
 
 import Network.TLS.Cipher

@@ -3,6 +3,12 @@
 {-# LANGUAGE PackageImports    #-}
 module Data.Swagger.Schema.GeneratorSpec where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import GHC.IsList (fromList, fromListN, toList)
+import Prelude (fromInteger, fromRational, negate)
+
 import           Prelude                             ()
 import           Prelude.Compat
 

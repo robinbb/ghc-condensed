@@ -18,8 +18,6 @@ module Control.Lens.Internal.Setter
     Settable(..)
   ) where
 
-import Prelude ()
-
 import Control.Applicative.Backwards
 import Control.Lens.Internal.Prelude
 import Data.Distributive

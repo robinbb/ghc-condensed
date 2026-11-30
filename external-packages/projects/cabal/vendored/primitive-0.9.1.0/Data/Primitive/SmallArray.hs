@@ -1,10 +1,8 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE MagicHash #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE DeriveTraversable #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE TemplateHaskellQuotes #-}
@@ -66,6 +64,20 @@ module Data.Primitive.SmallArray
   , mapSmallArray'
   , traverseSmallArrayP
   ) where
+
+import Prelude (fromInteger, negate)
+
+import Data.List ((++))
+import Data.Bool (otherwise, (&&))
+import Data.Function (const, flip, ($), (.))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, max, min, (<)))
+import Data.String (String)
+import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Text.Show (Show(showList, showsPrec), ShowS)
+import System.IO (IO)
+import Prelude (Num((*), (+), (-)), error, fromIntegral, ($!))
 
 import GHC.Exts hiding (toList)
 import qualified GHC.Exts

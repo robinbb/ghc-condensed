@@ -4,6 +4,8 @@
 -- Instead, modify xml/cabal.xml and 'make bootstrap'.
 module Skylighting.Syntax.Cabal (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

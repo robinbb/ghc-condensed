@@ -18,7 +18,6 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 -}
 {-# LANGUAGE TemplateHaskell #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE DeriveAnyClass, DeriveGeneric #-}
 {-# LANGUAGE CPP #-}
 
@@ -63,6 +62,21 @@ module ShellCheck.CFGAnalysis (
     ,variableMayBeAssignedInteger
     ,ShellCheck.CFGAnalysis.runTests -- STRIP
     ) where
+
+import Prelude (fromInteger, negate)
+
+import Data.List (all, any, concat, concatMap, elem, filter, foldl, foldl',
+                  length, map, notElem, reverse, take, unzip, (++))
+import Data.Tuple (fst, snd, uncurry)
+import Data.Bool (Bool(False, True), not, (&&), (||))
+import Data.Function (const, flip, ($), (.))
+import Data.Functor ((<$>))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, (>=)), Ordering(EQ, GT, LT))
+import Data.Enum (Enum(enumFromTo))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integer, Num((+), (-)), error, undefined, ($!))
 
 import Control.DeepSeq
 import Control.Monad

@@ -1,6 +1,4 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE PatternSynonyms #-}
 module SDL.Video
@@ -72,6 +70,8 @@ module SDL.Video
   , showSimpleMessageBox
   , MessageKind(..)
   ) where
+
+import Data.String (fromString)
 
 import Prelude hiding (all, foldl, foldr, mapM_)
 

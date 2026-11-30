@@ -1,7 +1,4 @@
-{-# LANGUAGE DataKinds          #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 
-{-# LANGUAGE PolyKinds          #-}
 module Servant.API.Experimental.Auth where
 
 import           Data.Typeable

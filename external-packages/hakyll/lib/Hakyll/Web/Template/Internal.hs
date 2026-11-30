@@ -1,7 +1,6 @@
 {-# LANGUAGE DeriveAnyClass             #-}
 {-# LANGUAGE DeriveGeneric              #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE ScopedTypeVariables        #-}
 
 module Hakyll.Web.Template.Internal
     ( Template (..)
@@ -19,6 +18,21 @@ module Hakyll.Web.Template.Internal
     , module Hakyll.Web.Template.Internal.Trim
     ) where
 
+
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (concat, unwords, (++))
+import Data.Maybe (maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Function (flip, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail), mapM)
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Data.Monoid (Monoid(mappend))
+import Text.Show (Show(show))
+import System.IO (FilePath, readFile)
+import Prelude (error)
 
 --------------------------------------------------------------------------------
 import           Control.Monad.Except                 (catchError)

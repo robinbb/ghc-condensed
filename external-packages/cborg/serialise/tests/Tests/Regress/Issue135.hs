@@ -4,6 +4,10 @@ module Tests.Regress.Issue135
   ( testTree -- :: TestTree
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import           Codec.Serialise
 
 import           Test.Tasty

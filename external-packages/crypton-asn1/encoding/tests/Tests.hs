@@ -1,5 +1,6 @@
 {-# OPTIONS_GHC -Wno-orphans #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import           Control.Monad ( liftM4, replicateM )
 import           Data.ASN1.BinaryEncoding ( DER (..) )
 import           Data.ASN1.BinaryEncoding.Parse ( parseLBS )

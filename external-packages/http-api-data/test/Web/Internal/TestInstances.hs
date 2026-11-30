@@ -1,12 +1,21 @@
 {-# LANGUAGE DeriveGeneric       #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 module Web.Internal.TestInstances
    ( RandomCase(..)
    , SimpleRec(..)
    , NoEmptyKeyForm(..)
    ) where
+
+import Data.String (fromString)
+
+import Data.List (cycle, zipWith, (++))
+import Data.Bool (Bool, (&&))
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Text.Read (Read)
+import Text.Show (Show(show))
 
 import           Control.Applicative  -- for ghc < 9.6
 import           Data.Char

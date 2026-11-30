@@ -15,6 +15,18 @@ module OpenSSL.DH
     , computeDHKey
     )
     where
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+import Data.Bool (Bool)
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Integer, fromIntegral)
 import Data.Word (Word8)
 import Data.ByteString (ByteString)
 import qualified Data.ByteString.Internal as BS

@@ -1,5 +1,7 @@
 module Language.PureScript.Crash (HasCallStack, internalError) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import GHC.Stack (HasCallStack)

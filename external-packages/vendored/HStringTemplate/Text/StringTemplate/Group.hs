@@ -9,6 +9,7 @@ module Text.StringTemplate.Group
      directoryGroupRecursiveLazyExt,
      unsafeVolatileDirectoryGroup, nullGroup
     ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Applicative
 import Control.Arrow
 import qualified Control.Exception as CE

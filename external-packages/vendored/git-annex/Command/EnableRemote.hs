@@ -9,6 +9,16 @@
 
 module Command.EnableRemote where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Right), either)
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Function (id, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+
 import Command
 import qualified Annex
 import qualified Logs.Remote

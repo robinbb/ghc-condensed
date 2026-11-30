@@ -4,6 +4,8 @@
 
 module Main where
 
+import Data.String (fromString)
+
 import Parsing ( parseStartYear )
 import Path ( reldir )
 

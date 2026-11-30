@@ -5,9 +5,19 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE RankNTypes #-}
 
 module Remote.HttpAlso (remote) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True))
+import Data.Function (const, ($), (.))
+import Data.String (String)
+import Prelude (error)
 
 import Annex.Common
 import Types.Remote

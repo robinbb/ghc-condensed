@@ -1,6 +1,10 @@
 {-# LANGUAGE OverloadedStrings #-}
 module ECC.Edwards25519 ( tests ) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Crypto.Error
 import           Crypto.ECC.Edwards25519
 import qualified Data.ByteString as B

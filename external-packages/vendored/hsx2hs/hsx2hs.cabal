@@ -49,15 +49,10 @@ Library
   Exposed-Modules:      Language.Haskell.HSX.Transform
                         Language.Haskell.HSX.QQ
 
-  Default-Extensions:   MultiParamTypeClasses,
-                        FunctionalDependencies,
-                        OverlappingInstances,
+  Default-Extensions: FunctionalDependencies,
                         UndecidableInstances,
-                        FlexibleInstances,
                         GeneralizedNewtypeDeriving,
                         TypeFamilies,
-                        TypeSynonymInstances,
-                        FlexibleContexts,
                         TypeOperators,
                         CPP
 

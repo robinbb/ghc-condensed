@@ -1,4 +1,3 @@
-> {-# LANGUAGE DeriveDataTypeable #-}
 > -- |
 > -- Module      :  Control.Concurrent.MSem
 > -- Copyright   :  (c) Chris Kuklewicz 2011
@@ -50,6 +49,8 @@ The 'new', 'wait', and 'signal' operations mimic the QSem API.  The peekAvail
 query is also provided, primarily for monitoring or debugging purposes.  The
 with combinator is used to safely and conveniently bracket operations.
 
+> import Control.Monad ((>>), (>>=))
+> import Prelude (fromInteger)
 > import Prelude( Integral,Eq,IO,Int,Integer,Maybe(Just,Nothing)
 >               , seq,pred,succ,return
 >               , (.),(<),($),($!) )

@@ -1,4 +1,4 @@
-{-# LANGUAGE BangPatterns, FlexibleContexts #-}
+{-# LANGUAGE BangPatterns #-}
 -- |
 -- Module    : Statistics.Transform
 -- Copyright : (c) 2011 Bryan O'Sullivan
@@ -28,6 +28,18 @@ module Statistics.Transform
     , fft
     , ifft
     ) where
+
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool, otherwise)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>=)))
+import Data.Int (Int)
+import Prelude (Double, Floating(cos, exp, pi, sin), Fractional((/)),
+                Num((*), (+), (-)), error, even, fromIntegral)
 
 import Control.Monad (when)
 import Control.Monad.ST (ST)

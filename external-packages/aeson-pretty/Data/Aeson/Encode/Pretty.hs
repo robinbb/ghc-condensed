@@ -53,8 +53,10 @@ module Data.Aeson.Encode.Pretty (
     -- Re-exported from the Prelude and "Data.Ord"
     keyOrder
 ) where
+import Data.String (fromString)
 
 #if MIN_VERSION_aeson(2,0,0)
+
 import qualified Data.Aeson.Key as AK
 import qualified Data.Aeson.KeyMap as AKM
 #endif

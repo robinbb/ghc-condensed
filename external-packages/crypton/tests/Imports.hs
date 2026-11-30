@@ -12,6 +12,9 @@ module Imports (
     module X,
 ) where
 
+import Data.List (foldl')
+import Prelude (error)
+
 import Data.ByteString (ByteString)
 import Data.Word (Word16, Word32, Word64)
 

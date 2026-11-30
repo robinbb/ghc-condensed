@@ -1,5 +1,18 @@
 module DFAMin (minimizeDFA) where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
+import Data.List (length, map, null, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (not, otherwise, (||))
+import Data.Function (flip, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Applicative (Applicative(pure))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import Prelude (Num((+)), error)
+
 import AbsSyn
 
 import Control.Monad  (guard)

@@ -49,6 +49,17 @@ module Crypto.Cipher.ChaChaPoly1305
     , finalize
     ) where
 
+import Prelude (fromInteger)
+
+import Data.Either (either)
+import Data.Bool (otherwise)
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad((>>), (>>=)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Integral(mod), Num((+), (-)), error, fromIntegral)
+
 import           Control.Monad             (when)
 import           Crypto.Internal.ByteArray (ByteArrayAccess, ByteArray, Bytes, ScrubbedBytes)
 import qualified Crypto.Internal.ByteArray as B
@@ -150,6 +161,7 @@ initialize' key nonce
     | otherwise          = CryptoPassed $ State encState polyState 0 0
   where
     rootState           = ChaCha.initialize 20 key nonce
+    polyKey :: ScrubbedBytes
     (polyKey, encState) = ChaCha.generate rootState 64
     polyState           = throwCryptoError $ Poly1305.initialize (B.take 32 polyKey :: ScrubbedBytes)
 

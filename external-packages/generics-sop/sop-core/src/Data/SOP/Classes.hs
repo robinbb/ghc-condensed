@@ -1,4 +1,3 @@
-{-# LANGUAGE PolyKinds #-}
 -- | Classes for generalized combinators on SOP types.
 --
 -- In the SOP approach to generic programming, we're predominantly
@@ -80,6 +79,13 @@ module Data.SOP.Classes
   , hfromI
   , htoI
   ) where
+
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Applicative (Applicative)
+import Data.Int (Int)
+import Data.Monoid (Monoid)
+import Prelude (type (~))
 
 import Data.Kind (Type)
 import Data.SOP.BasicFunctors

@@ -5,7 +5,7 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE RankNTypes, FlexibleContexts, OverloadedStrings, CPP #-}
+{-# LANGUAGE OverloadedStrings, CPP #-}
 
 module P2P.IO
 	( RunProto
@@ -28,6 +28,18 @@ module P2P.IO
 	, runNet
 	, signalFullyConsumedByteString
 	) where
+
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True))
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (error, fromIntegral, seq)
 
 import Common
 import P2P.Protocol

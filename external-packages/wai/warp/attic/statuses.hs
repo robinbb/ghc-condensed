@@ -1,5 +1,7 @@
 {-# LANGUAGE OverloadedStrings #-}
 
+import Data.String (fromString)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified Data.ByteString.Char8 as S
 import Data.ByteString.Lazy.Char8 (pack)
 import Network.Wai

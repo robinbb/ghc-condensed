@@ -11,6 +11,7 @@ module System.X509 (
 ) where
 
 #if defined(WINDOWS)
+
 import System.X509.Win32
 #elif defined(MACOSX)
 import System.X509.MacOS

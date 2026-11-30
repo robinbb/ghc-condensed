@@ -10,6 +10,19 @@
 
 module Logs.Transfer where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (const, id, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>), (>=)))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integer, Integral(div), Num((*), (-)))
+
 import Types.Transfer
 import Types.ActionItem
 import Annex.Common
@@ -64,7 +77,7 @@ mkProgressUpdater t info tfile = do
 	let createtfile = void $ tryNonAsync $
 		writeTransferInfoFile info tfile
 	tvar <- liftIO $ newTVarIO Nothing
-	loggedtvar <- liftIO $ newTVarIO 0
+	loggedtvar <- liftIO $ newTVarIO (0 :: Integer)
 	return (liftIO . updater tvar loggedtvar, createtfile, tvar)
   where
 	updater tvar loggedtvar new = do

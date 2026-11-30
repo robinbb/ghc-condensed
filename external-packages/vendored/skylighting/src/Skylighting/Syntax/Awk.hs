@@ -4,6 +4,8 @@
 -- Instead, modify xml/awk.xml and 'make bootstrap'.
 module Skylighting.Syntax.Awk (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

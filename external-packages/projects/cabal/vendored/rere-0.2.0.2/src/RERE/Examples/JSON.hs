@@ -1,13 +1,14 @@
 {-# LANGUAGE CPP                 #-}
 {-# LANGUAGE GADTs               #-}
 {-# LANGUAGE OverloadedStrings   #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE Trustworthy         #-}
 #if __GLASGOW_HASKELL__ < 709
 {-# OPTIONS_GHC -fcontext-stack=50 #-}
 #endif
 -- | JSON grammar example.
 module RERE.Examples.JSON where
+
+import Data.String (fromString)
 
 import Prelude hiding (exponent)
 

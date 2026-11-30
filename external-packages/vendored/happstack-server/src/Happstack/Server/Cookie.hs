@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
 -- | Functions for creating, adding, and expiring cookies. To lookup cookie values see "Happstack.Server.RqData".
 module Happstack.Server.Cookie
     ( Cookie(..)
@@ -10,6 +9,13 @@ module Happstack.Server.Cookie
     , expireCookie
     )
     where
+
+import Control.Monad ((>>=))
+
+import Data.Tuple (uncurry)
+import Data.Function (($))
+import Control.Monad (mapM_)
+import Data.String (String)
 
 import Control.Monad.Trans              (MonadIO(..))
 import Happstack.Server.Internal.Monads (FilterMonad, composeFilter)

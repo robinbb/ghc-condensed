@@ -7,6 +7,16 @@
 
 module Messages.Internal where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Right))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (id, ($), (.))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+
 import Common
 import Annex
 import Types.Messages

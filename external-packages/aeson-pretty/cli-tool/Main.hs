@@ -1,5 +1,7 @@
-{-# LANGUAGE CPP, DeriveDataTypeable, RecordWildCards, OverloadedStrings, PackageImports #-}
+{-# LANGUAGE CPP, RecordWildCards, OverloadedStrings, PackageImports #-}
 module Main (main) where
+
+import Data.String (fromString)
 
 import Prelude hiding (interact, concat, unlines, null)
 import Data.Aeson (Value(..), encode)

@@ -1,11 +1,7 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE FunctionalDependencies #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE ConstraintKinds #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE RoleAnnotations #-}
 
 #include "lens-common.h"
@@ -26,6 +22,15 @@ module Control.Lens.Internal.Exception
   ( Handleable(..)
   , HandlingException(..)
   ) where
+
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe)
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Ord (Ord((>)))
+import Text.Show (Show(showsPrec), showParen, showString)
+import System.IO (IO)
 
 import Control.Exception as Exception
 import Control.Lens.Fold
@@ -136,7 +141,7 @@ instance Typeable m => Handleable SomeException m (Catch.Handler m) where
 handlerIO :: forall a r. Typeable a => Getting (First a) SomeException a -> (a -> IO r) -> Exception.Handler r
 handlerIO l f = reifyTypeable (preview l) $ \ (_ :: Proxy s) -> Exception.Handler (\(Handling a :: Handling a s IO) -> f a)
 
-handlerCatchIO :: forall m a r. (Typeable a, Typeable m) => Getting (First a) SomeException a -> (a -> m r) -> Catch.Handler m r
+handlerCatchIO :: forall (m :: Type -> Type) a r. (Typeable a, Typeable m) => Getting (First a) SomeException a -> (a -> m r) -> Catch.Handler m r
 handlerCatchIO l f = reifyTypeable (preview l) $ \ (_ :: Proxy s) -> Catch.Handler (\(Handling a :: Handling a s m) -> f a)
 
 ------------------------------------------------------------------------------

@@ -6,6 +6,18 @@ module Test.Tasty.Ingredients.ListTests
   , listingTests
   ) where
 
+import Control.Monad ((>>))
+
+import Data.List (concat, map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return), mapM_)
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import System.IO (putStrLn)
+
 import Data.Proxy
 import Options.Applicative
 

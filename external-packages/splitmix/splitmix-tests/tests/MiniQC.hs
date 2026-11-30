@@ -2,6 +2,8 @@
 -- | This QC doesn't shrink :(
 module MiniQC where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Monad                  (ap)
 import Data.Int                       (Int32, Int64)
 import Data.Word                      (Word32, Word64)

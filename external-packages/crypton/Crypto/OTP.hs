@@ -1,5 +1,4 @@
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 -- | One-time password implementation as defined by the
 -- <http://tools.ietf.org/html/rfc4226 HOTP> and <http://tools.ietf.org/html/rfc6238 TOTP>
@@ -41,6 +40,24 @@ module Crypto.OTP (
     mkTOTPParams,
 )
 where
+
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List (iterate, length, map, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left))
+import Data.Bool (Bool, otherwise)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=), (>), (>=)))
+import Data.Enum (Enum(fromEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integral(div, mod), Num(negate, (+), (-)), error,
+                fromIntegral)
 
 import Control.Monad (unless)
 import Crypto.Hash (HashAlgorithm, SHA1 (..), hashDigestSize)

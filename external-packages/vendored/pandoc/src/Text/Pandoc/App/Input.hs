@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase          #-}
 {-# LANGUAGE OverloadedStrings   #-}
 {-# LANGUAGE TupleSections       #-}
 {- |
@@ -13,6 +12,22 @@ module Text.Pandoc.App.Input
   ( InputParameters (..)
   , readInput
   ) where
+
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (any, elem, map, null)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False), otherwise)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)), mapM)
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import Data.Monoid (Monoid(mconcat))
+import System.IO (FilePath)
 
 import Control.Monad ((>=>), when)
 import Control.Monad.Except (throwError, catchError)

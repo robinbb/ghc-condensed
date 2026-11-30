@@ -16,6 +16,14 @@ module Test.QuickCheck.Poly
   )
  where
 
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq)
+import Data.Ord (Ord((>)))
+import Text.Show (Show(showsPrec))
+import Prelude (Integer,
+                Num(abs, fromInteger, negate, signum, (*), (+), (-)))
+
 --------------------------------------------------------------------------
 -- imports
 

@@ -5,6 +5,8 @@ module Network.HPACK.Huffman.ByteString (
     copy,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Foreign.C.Types (CSize (..))
 import Foreign.Ptr (Ptr, plusPtr)
 import Foreign.Storable (peek)

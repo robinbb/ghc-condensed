@@ -2,7 +2,6 @@
 {-# LANGUAGE DefaultSignatures #-}
 {-# LANGUAGE Safe #-}
 {-# LANGUAGE StandaloneDeriving #-}
-{-# LANGUAGE PolyKinds #-}
  -----------------------------------------------------------------------------
 -- |
 -- Module      :  Control.Comonad

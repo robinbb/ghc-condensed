@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE Safe #-}
 
 
@@ -14,6 +13,10 @@ module Lens.Micro.Platform.Internal
 )
 where
 
+
+import Data.Function (id)
+import Data.Functor ((<$>))
+import Data.String (String)
 
 import Lens.Micro
 

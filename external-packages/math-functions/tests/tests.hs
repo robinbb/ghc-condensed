@@ -1,3 +1,5 @@
+import Data.Function (($))
+import System.IO (IO)
 import Test.Tasty       (defaultMain,testGroup)
 import qualified Tests.Chebyshev
 import qualified Tests.Comparison

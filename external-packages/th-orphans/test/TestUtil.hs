@@ -4,6 +4,17 @@
 
 module TestUtil where
 
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import System.IO (IO)
+import Prelude (Num((*), (-)), fromIntegral)
+
 #if MIN_VERSION_template_haskell(2,16,0)
 
 import Language.Haskell.TH.Syntax

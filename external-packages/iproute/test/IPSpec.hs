@@ -1,8 +1,27 @@
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 
 module IPSpec where
+
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger, negate)
+
+import Data.List (map, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool, (&&))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Enum (Enum(fromEnum, pred, succ, toEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (read, reads)
+import Text.Show (Show(show))
+import Prelude (Integer, Integral(mod), Num(abs, (+)))
 
 import Control.Exception (evaluate)
 import Data.IP

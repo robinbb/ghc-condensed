@@ -14,6 +14,8 @@ module Data.Aeson.Internal.Functions
     , mapKeyO
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Hashable (Hashable)
 import qualified Data.HashMap.Strict as H
 import qualified Data.Map as M

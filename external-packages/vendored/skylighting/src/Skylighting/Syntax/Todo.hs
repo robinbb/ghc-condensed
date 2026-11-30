@@ -4,6 +4,8 @@
 -- Instead, modify xml/todo.xml and 'make bootstrap'.
 module Skylighting.Syntax.Todo (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

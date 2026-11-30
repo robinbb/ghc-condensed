@@ -116,10 +116,9 @@ Library
   if impl(ghc < 8.6)
      Default-Extensions: MonadFailDesugaring
 
-  Other-Extensions:    DeriveDataTypeable, MultiParamTypeClasses,
-                       TypeFamilies, FlexibleContexts,
-                       FlexibleInstances, UndecidableInstances,
-                       ScopedTypeVariables, TypeSynonymInstances, PatternGuards
+  Other-Extensions: TypeFamilies,
+                       UndecidableInstances,
+                       PatternGuards
                        CPP, ForeignFunctionInterface
   ghc-options:         -Wall -fwarn-tabs
   -- The policy is to support GHC versions no older than the GHC stable

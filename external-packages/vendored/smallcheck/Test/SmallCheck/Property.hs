@@ -11,11 +11,6 @@
 --------------------------------------------------------------------
 
 {-# LANGUAGE CPP                   #-}
-{-# LANGUAGE DeriveDataTypeable    #-}
-{-# LANGUAGE FlexibleInstances     #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE NoImplicitPrelude     #-}
-{-# LANGUAGE ScopedTypeVariables   #-}
 {-# LANGUAGE TypeFamilies          #-}
 {-# LANGUAGE TypeOperators         #-}
 
@@ -30,6 +25,9 @@ module Test.SmallCheck.Property (
 
   PropertySuccess(..), PropertyFailure(..), runProperty, TestQuality(..), Argument, Reason, Depth, Testable(..),
   ) where
+
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 
 import Control.Applicative (pure, (<$>), (<$))
 import Control.Arrow (first)

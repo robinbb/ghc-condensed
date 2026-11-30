@@ -3,6 +3,11 @@ module Data.Graph.Inductive.Query.BCC(
 ) where
 
 
+import Data.List (elem, map, zipWith, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (snd)
+import Prelude (error)
+
 import Data.Graph.Inductive.Graph
 import Data.Graph.Inductive.Query.ArtPoint
 import Data.Graph.Inductive.Query.DFS

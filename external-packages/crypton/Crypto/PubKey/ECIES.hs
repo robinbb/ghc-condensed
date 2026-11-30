@@ -23,6 +23,12 @@ module Crypto.PubKey.ECIES (
     deriveDecrypt,
 ) where
 
+import Control.Monad ((>>=))
+
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+
 import Crypto.ECC
 import Crypto.Error
 import Crypto.Random

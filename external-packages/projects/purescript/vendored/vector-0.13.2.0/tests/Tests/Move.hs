@@ -1,5 +1,7 @@
 module Tests.Move (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.QuickCheck
 import Test.Tasty.QuickCheck
 import Test.QuickCheck.Property (Property(..))

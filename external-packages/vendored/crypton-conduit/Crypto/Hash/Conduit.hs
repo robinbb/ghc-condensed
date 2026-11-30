@@ -1,4 +1,4 @@
-{-# LANGUAGE RankNTypes, BangPatterns #-}
+{-# LANGUAGE BangPatterns #-}
 -- |
 -- Module      : Crypto.Hash.Conduit
 -- License     : BSD-style
@@ -18,6 +18,14 @@ module Crypto.Hash.Conduit
       sinkHash
     , hashFile
     ) where
+
+import Control.Monad ((>>=))
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import System.IO (FilePath)
+import Prelude (($!))
 
 import Crypto.Hash
 import qualified Data.ByteString as B

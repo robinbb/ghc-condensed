@@ -1,7 +1,6 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 -- | Access files on the filesystem.
 module WaiAppStatic.Storage.Filesystem (
@@ -13,6 +12,20 @@ module WaiAppStatic.Storage.Filesystem (
     defaultFileServerSettings,
     webAppSettingsWithLookup,
 ) where
+
+import Data.Eq ((==))
+import Control.Monad ((>>=))
+import Data.String (fromString)
+
+import Data.List (filter, foldl', last, map, null)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import System.IO (FilePath, IO)
+import Prelude (fromIntegral)
 
 import Control.Exception (SomeException, try)
 import Control.Monad (forM)

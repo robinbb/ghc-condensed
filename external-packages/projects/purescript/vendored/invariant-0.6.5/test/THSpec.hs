@@ -2,9 +2,7 @@
 {-# LANGUAGE EmptyCase #-}
 {-# LANGUAGE EmptyDataDecls #-}
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE RoleAnnotations #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TypeFamilies #-}
@@ -15,8 +13,20 @@
 {-# OPTIONS_GHC -Wno-unused-foralls #-}
 module THSpec (main, spec) where
 
+import Control.Monad ((>>))
+
+import Data.Maybe (Maybe)
+import Data.Either (Either)
+import Data.Bool (Bool(True))
+import Data.Function (id, ($))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (IO)
+
 import Data.Functor.Invariant
 import Data.Functor.Invariant.TH
+import Data.Kind (Type)
 
 import Test.Hspec
 import Test.Hspec.QuickCheck (prop)
@@ -73,7 +83,7 @@ data TyCon19 a b
     = TyCon19a (forall c. c -> (forall d. a -> d) -> a)
     | TyCon19b (Int -> forall c. c -> b)
 
-type family F :: * -> * -> *
+type family F :: Type -> Type -> Type
 type instance F = Either
 
 data TyCon20 a b = TyCon20 (F a b)
@@ -97,11 +107,11 @@ data instance NotPrimitivelyRecursiveFam a b
     | S2Fam a
     | S3Fam b
 
-data family      ComposeFam (f :: * -> *) (g :: * -> * -> *) a b
+data family      ComposeFam (f :: Type -> Type) (g :: Type -> Type -> Type) a b
 newtype instance ComposeFam f g a b = ComposeFam (f (g a b))
   deriving (Arbitrary, Eq, Show)
 
-data family   ComplexConstraintFam (f :: * -> * -> * -> *) a b
+data family   ComplexConstraintFam (f :: Type -> Type -> Type -> Type) a b
 data instance ComplexConstraintFam f a b =
     ComplexConstraintFam (f Int Int (f Bool Bool a,a,b))
 

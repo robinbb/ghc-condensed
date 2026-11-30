@@ -1,10 +1,11 @@
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE QuasiQuotes #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TypeFamilies #-}
 
 module YesodCoreTest.Ssl ( sslOnlySpec, unsecSpec, sameSiteSpec ) where
+import Data.String (fromString)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified YesodCoreTest.StubSslOnly as Ssl
 import qualified YesodCoreTest.StubLaxSameSite as LaxSameSite
 import qualified YesodCoreTest.StubStrictSameSite as StrictSameSite

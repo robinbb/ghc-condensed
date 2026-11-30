@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE LambdaCase #-}
 
 module SDL.Video.Vulkan (
   -- * Vulkan types
@@ -12,6 +11,18 @@ module SDL.Video.Vulkan (
   -- * Querying for the drawable size
   vkGetDrawableSize
 ) where
+
+import Control.Monad ((>>=))
+import Data.String (fromString)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (not)
+import Data.Function (($), (.))
+import Data.Functor (Functor, (<$>))
+import Control.Monad (Monad((>>)))
+import Control.Applicative (Applicative((<*>)))
+import System.IO (FilePath)
+import Prelude (fromIntegral)
 
 import Control.Monad.IO.Class (MonadIO, liftIO)
 import Foreign hiding (throwIf_, throwIfNeg_)

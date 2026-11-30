@@ -7,6 +7,12 @@
 
 module Types.AdjustTreeItem where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool)
+
 import Annex.Common
 import Types.AdjustedBranch
 import Git.Tree (TreeItem(..))

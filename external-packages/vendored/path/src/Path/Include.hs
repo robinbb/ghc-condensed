@@ -17,13 +17,9 @@
 -- we represent the notion of a relative root by "@.@". The relative root denotes
 -- the directory which contains the first component of a relative path.
 
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE EmptyDataDecls #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE PatternGuards #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE TemplateHaskell #-}
 
 module Path.PLATFORM_NAME
@@ -99,6 +95,8 @@ module Path.PLATFORM_NAME
   ,(-<.>)
   )
   where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Control.Applicative (Alternative(..))
 import           Control.DeepSeq (NFData (..))

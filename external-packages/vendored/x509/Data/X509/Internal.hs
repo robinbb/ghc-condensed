@@ -14,6 +14,9 @@ module Data.X509.Internal
     , runErrT
     ) where
 
+import Data.List ((++))
+import Data.Either (Either)
+
 import Data.ASN1.Types
 import Data.ASN1.Parse
 import Control.Monad.Trans.Except

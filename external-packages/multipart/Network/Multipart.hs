@@ -32,6 +32,17 @@ module Network.Multipart
     , getContentDisposition
     ) where
 
+import Data.String (fromString)
+
+import Data.List (foldr, (++))
+import Data.Bool (Bool, otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO)
+
 import Control.Monad
 import Data.List (intersperse)
 import Data.Maybe

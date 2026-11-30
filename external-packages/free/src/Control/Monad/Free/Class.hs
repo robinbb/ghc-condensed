@@ -1,8 +1,6 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE DefaultSignatures #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE FunctionalDependencies #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE Safe #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
@@ -28,6 +26,11 @@ module Control.Monad.Free.Class
   , liftF
   , wrapT
   ) where
+
+import Data.Function (flip, ($), (.))
+import Data.Functor ((<$>))
+import Data.Monoid (Monoid)
+import Prelude (type (~))
 
 import Control.Monad
 import Control.Monad.Trans.Class

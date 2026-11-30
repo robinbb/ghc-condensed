@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TupleSections #-}
 {- |
@@ -15,6 +14,20 @@ Conversion of 'Pandoc' tables to JATS XML.
 module Text.Pandoc.Writers.JATS.Table
   ( tableToJATS
   ) where
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (all, elem, filter, map, null, zipWith)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), (||))
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return), mapM)
+import Data.Eq (Eq((==)))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Prelude (Integer, Num((*)), RealFrac(round))
 import Control.Monad.Reader (asks)
 import Data.List.NonEmpty (NonEmpty ((:|)))
 import Data.Text (Text)

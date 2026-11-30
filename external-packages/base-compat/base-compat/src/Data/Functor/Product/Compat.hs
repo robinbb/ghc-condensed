@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 module Data.Functor.Product.Compat (
   module Base
 ) where

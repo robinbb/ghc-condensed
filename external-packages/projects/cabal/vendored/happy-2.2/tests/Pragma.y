@@ -1,6 +1,7 @@
 {-# OPTIONS_HAPPY --ghc --array --coerce --strict #-}
 
 {
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Char
 }
 

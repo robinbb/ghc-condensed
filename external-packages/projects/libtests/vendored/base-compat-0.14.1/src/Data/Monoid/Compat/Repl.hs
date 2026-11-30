@@ -5,4 +5,5 @@
 module Data.Monoid.Compat.Repl (
   module Data.Monoid.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" Data.Monoid.Compat

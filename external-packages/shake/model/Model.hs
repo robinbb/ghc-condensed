@@ -2,6 +2,8 @@
 
 module Model(props) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Tuple.Extra
 import Data.List.Extra
 import Control.Monad.Extra

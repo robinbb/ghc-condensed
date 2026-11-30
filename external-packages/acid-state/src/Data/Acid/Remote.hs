@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, RankNTypes, RecordWildCards, ScopedTypeVariables #-}
+{-# LANGUAGE CPP, RecordWildCards #-}
 -----------------------------------------------------------------------------
 {- |
  Module      :  Data.Acid.Remote
@@ -94,6 +94,8 @@ module Data.Acid.Remote
     , process
     , processRemoteState
     ) where
+
+import Data.String (fromString)
 
 import Prelude                                hiding ( catch )
 import Control.Concurrent.STM                        ( atomically )

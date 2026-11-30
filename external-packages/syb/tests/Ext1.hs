@@ -1,8 +1,12 @@
 {-# LANGUAGE CPP        #-}
 {-# LANGUAGE MagicHash  #-}
-{-# LANGUAGE RankNTypes #-}
 
 module Ext1 (tests) where
+
+import Prelude (fromInteger)
+
+import Data.List (foldr, length)
+import Prelude (Num((+)))
 
 {-
 

@@ -13,6 +13,18 @@ Written by Richard M. Neswold, Jr. rich.neswold\@gmail.com
 module System.Log.Handler.Growl(addTarget, growlHandler)
     where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (concat, foldl, length, (++))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>)), mapM_)
+import Data.Enum (Enum(fromEnum))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO)
+import Prelude (Integral(divMod), Num((-)), fromIntegral)
+
 import Data.Char
 import Data.Word
 import qualified Network.Socket as S

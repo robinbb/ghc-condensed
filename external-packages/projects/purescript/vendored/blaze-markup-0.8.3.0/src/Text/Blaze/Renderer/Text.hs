@@ -12,6 +12,12 @@ module Text.Blaze.Renderer.Text
     , renderHtmlWith
     ) where
 
+import Data.String (fromString)
+
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Monoid (Monoid(mappend, mempty))
+
 import Data.Monoid (mappend, mempty)
 import Data.List (isInfixOf)
 

@@ -1,8 +1,9 @@
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedStrings #-}
 
 module Main where
+
+import Data.String (fromString)
 
 import Control.Exception (throw, throwIO)
 import Control.Monad

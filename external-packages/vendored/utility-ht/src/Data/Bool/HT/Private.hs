@@ -1,5 +1,11 @@
 module Data.Bool.HT.Private where
 
+import Data.List (foldr, lookup, zipWith3)
+import Data.Maybe (maybe)
+import Data.Tuple (fst, snd, uncurry)
+import Data.Bool (Bool(False, True), not, (||))
+import Data.Function ((.))
+
 import Data.List  as List  (find, )
 import Data.Maybe as Maybe (fromMaybe, )
 

@@ -5,6 +5,17 @@ module General.Cleanup(
     register, release, allocate, unprotect
     ) where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
+import Data.Tuple (fst, snd)
+import Data.Function (($), (.))
+import Control.Monad (mapM_)
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num(negate, (+)))
+
 import Control.Exception
 import qualified Data.HashMap.Strict as Map
 import Data.IORef

@@ -1,9 +1,10 @@
 {-# OPTIONS_HADDOCK not-home #-}
 {-# OPTIONS_GHC -fno-warn-unused-imports #-}
-{-# LANGUAGE RankNTypes #-}
 module Hedgehog.Internal.HTraversable (
     HTraversable(..)
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Hedgehog.Internal.Barbie (TraversableB)
 

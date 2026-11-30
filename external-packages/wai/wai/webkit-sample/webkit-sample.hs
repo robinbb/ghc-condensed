@@ -1,6 +1,7 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE Rank2Types #-}
 
+import Data.String (fromString)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.ByteString (ByteString)
 import Data.ByteString.Builder (lazyByteString)
 import qualified Data.ByteString.Lazy as L

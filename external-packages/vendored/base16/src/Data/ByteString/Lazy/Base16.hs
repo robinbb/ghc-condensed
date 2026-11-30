@@ -25,6 +25,8 @@ module Data.ByteString.Lazy.Base16
 
 
 
+import Data.String (fromString)
+
 import Prelude hiding (elem)
 
 import Data.Base16.Types

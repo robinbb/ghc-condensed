@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE OverloadedStrings #-}
 
 -- | Provides a high-level interface for processing YAML files.
@@ -93,7 +92,9 @@ module Data.Yaml
     , decodeFile
     , decodeEither
     ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 #if !MIN_VERSION_base(4,8,0)
+
 import Control.Applicative((<$>))
 #endif
 import Control.Exception

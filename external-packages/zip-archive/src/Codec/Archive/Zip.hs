@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE ViewPatterns #-}
 ------------------------------------------------------------------------
 -- |
@@ -78,6 +77,32 @@ module Codec.Archive.Zip
        , extractFilesFromArchive
 
        ) where
+
+import Data.String (fromString)
+
+import Data.List (concat, elem, filter, foldl, init, iterate, last, length,
+                  map, notElem, null, reverse, scanl, scanl1, sum, (++),
+                  (!!))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail), mapM,
+                      mapM_)
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=), (>), (>=)))
+import Data.Enum (Enum(fromEnum, toEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Float, Fractional((/)), Integer, Integral(div, toInteger),
+                Num(fromInteger, (*), (+), (-)), RealFrac(floor),
+                fromIntegral, ioError, odd, seq)
 
 import Data.Time.Calendar ( toGregorian, fromGregorian )
 import Data.Time.Clock ( UTCTime(..) )
@@ -877,7 +902,7 @@ putArchive archive = do
 fileHeaderSize :: Entry -> Word32
 fileHeaderSize f =
   fromIntegral $ 4 + 2 + 2 + 2 + 2 + 2 + 2 + 4 + 4 + 4 + 2 + 2 + 2 + 2 + 2 + 4 + 4 +
-    fromIntegral (B.length $ fromString $ normalizePath $ eRelativePath f) +
+    fromIntegral (B.length $ encodePath $ normalizePath $ eRelativePath f) +
     B.length (eExtraField f) + B.length (eFileComment f)
 
 -- Note: computed as Int64 (not Word32) so that putArchive can detect
@@ -885,7 +910,7 @@ fileHeaderSize f =
 localFileSize :: Entry -> Int64
 localFileSize f =
   4 + 2 + 2 + 2 + 2 + 2 + 4 + 4 + 4 + 2 + 2 +
-    B.length (fromString $ normalizePath $ eRelativePath f) +
+    B.length (encodePath $ normalizePath $ eRelativePath f) +
     B.length (eExtraField f) + B.length (eCompressedData f)
 
 -- Local file header:
@@ -967,7 +992,7 @@ putLocalFile f = do
   putWord32le $ eCRC32 f
   putWord32le $ eCompressedSize f
   putWord32le $ eUncompressedSize f
-  let encodedPath = fromString $ normalizePath $ eRelativePath f
+  let encodedPath = encodePath $ normalizePath $ eRelativePath f
   putWord16le $ fromIntegral $ B.length encodedPath
   putWord16le $ fromIntegral $ B.length $ eExtraField f
   putLazyByteString encodedPath
@@ -1073,7 +1098,7 @@ putFileHeader offset local = do
   putWord32le $ eCRC32 local
   putWord32le $ eCompressedSize local
   putWord32le $ eUncompressedSize local
-  let encodedPath = fromString $ normalizePath $ eRelativePath local
+  let encodedPath = encodePath $ normalizePath $ eRelativePath local
   putWord16le $ fromIntegral $ B.length encodedPath
   putWord16le $ fromIntegral $ B.length $ eExtraField local
   putWord16le $ fromIntegral $ B.length $ eFileComment local
@@ -1138,8 +1163,8 @@ cp437table =
   \\945\223\915\960\931\963\181\964\934\920\937\948\8734\966\949\8745\
   \\8801\177\8805\8804\8992\8993\247\8776\176\8729\183\8730\8319\178\9632\160"
 
-fromString :: String -> B.ByteString
-fromString = TL.encodeUtf8 . TL.pack
+encodePath :: String -> B.ByteString
+encodePath = TL.encodeUtf8 . TL.pack
 
 getCompressedData :: CompressionMethod -> Get B.ByteString
 getCompressedData NoCompression = do

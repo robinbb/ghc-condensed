@@ -3,12 +3,10 @@
 -- demonstrate how gsize uses the list behavior on lists and the base
 -- behavior otherwise.
 
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# OPTIONS -Wall #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Generics.SYB.WithClass.Basics (Data, gmapQ, Proxy)
 import Data.Generics.SYB.WithClass.Context (Sat(dict))
 import Data.Generics.SYB.WithClass.Instances ()

@@ -1,5 +1,6 @@
 {-# LANGUAGE TemplateHaskell, CPP #-}
 {-# OPTIONS_GHC -ddump-splices #-}
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import CollectDataTypes
 import Language.Haskell.TH
 import Test.QuickCheck.All

@@ -4,6 +4,8 @@ module Unicode.Char.CaseBench
     ( benchmarks
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Tasty.Bench (Benchmark)
 
 import Unicode.Char.Bench (

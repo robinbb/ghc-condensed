@@ -1,7 +1,6 @@
 --------------------------------------------------------------------------------
 {-# LANGUAGE CPP                        #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE Rank2Types                 #-}
 module Hakyll.Core.Rules.Internal
     ( RulesRead (..)
     , RuleSet (..)
@@ -11,6 +10,20 @@ module Hakyll.Core.Rules.Internal
     , runRules
     ) where
 
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Nothing))
+import Data.Function (const, flip, ($))
+import Data.Functor (Functor, (<$>))
+import Control.Monad (Monad(return), MonadFail)
+import Control.Applicative (Applicative)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+import System.IO (IO)
 
 --------------------------------------------------------------------------------
 #if !MIN_VERSION_base(4,13,0)

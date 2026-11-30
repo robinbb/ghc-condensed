@@ -4,7 +4,6 @@
 -------------------------------------------------------------------------------
 
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeApplications #-}
 
 -- | This module exports variants of the functions from "Network.Wait"
@@ -17,6 +16,10 @@ module Network.Wait.PostgreSQL (
     waitPostgreSqlVerboseFormat,
     waitPostgreSqlWith
 ) where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 -------------------------------------------------------------------------------
 

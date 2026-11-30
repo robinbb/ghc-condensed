@@ -3,6 +3,8 @@
 {-# OPTIONS_GHC -funbox-strict-fields #-}
 module Stats where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.HashMap.Internal (HashMap (..))
 import Data.Semigroup
 

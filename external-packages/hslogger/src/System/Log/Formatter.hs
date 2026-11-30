@@ -23,6 +23,14 @@ module System.Log.Formatter( LogFormatter
                            , tfLogFormatter
                            , varFormatter
                            ) where
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (IO)
 import Data.List
 import Control.Applicative ((<$>))
 import Control.Concurrent (myThreadId)

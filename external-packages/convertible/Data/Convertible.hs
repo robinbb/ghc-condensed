@@ -34,6 +34,7 @@ module Data.Convertible (
                          module Data.Convertible.Utils
                          )
 where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Convertible.Base
 import Data.Convertible.Utils
 import Data.Convertible.Instances ()

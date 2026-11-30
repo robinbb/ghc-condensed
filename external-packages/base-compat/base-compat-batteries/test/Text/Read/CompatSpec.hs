@@ -1,5 +1,15 @@
 module Text.Read.CompatSpec (main, spec) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Function (($))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO)
+
 import           Test.Hspec
 
 import           Text.Read.Compat

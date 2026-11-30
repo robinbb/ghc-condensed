@@ -7,6 +7,10 @@
 
 module Types.Transitions where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Utility.OsPath
 
 import qualified Data.ByteString.Lazy as L

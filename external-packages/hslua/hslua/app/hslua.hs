@@ -9,6 +9,11 @@ Maintainer  : Albert Krewinkel <tarleb@hslua.org>
 A Haskell-wrapped Lua interpreter with Haskell modules.
 -}
 module Main (main) where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+import System.IO (IO)
 import Control.Monad (when)
 import HsLua.Core  as Lua
   (Exception, openlibs, pushboolean, registryindex, run, setfield)

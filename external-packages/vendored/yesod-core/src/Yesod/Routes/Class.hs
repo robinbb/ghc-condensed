@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE StandaloneDeriving #-}
@@ -15,11 +14,18 @@ module Yesod.Routes.Class
     , WithParentArgs (..)
     ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe)
+import Data.Eq (Eq)
+
 import Data.Text (Text)
 import Data.Set (Set)
 import Data.Kind (Type)
 
-class Eq (Route a) => RenderRoute a where
+class Eq (Route a) => RenderRoute (a :: Type) where
     -- | The <http://www.yesodweb.com/book/routing-and-handlers type-safe URLs> associated with a site argument.
     data Route a
     renderRoute :: Route a

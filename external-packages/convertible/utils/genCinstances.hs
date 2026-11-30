@@ -1,3 +1,4 @@
+import Prelude  -- prelude-imports: no dump; list the names by hand
 cint = ["CChar", "CSChar", "CUChar", "CShort", "CUShort", "CInt", "CUInt", "CLong",
         "CULong", "CSize", "CWchar", "CLLong", "CULLong"]
 cfloat = ["CFloat", "CDouble", "CLDouble"]

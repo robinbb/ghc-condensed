@@ -1,10 +1,7 @@
 {-# LANGUAGE CPP               #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE FlexibleInstances #-}
 #if MIN_VERSION_Cabal(3,14,0)
-{-# LANGUAGE DataKinds #-}
 #endif
-{-# LANGUAGE MultiParamTypeClasses #-}
 
 -- | See cabal-doctest README for full-fledged recipes & caveats.
 --
@@ -48,6 +45,24 @@ module Distribution.Extra.Doctest (
     doctestsUserHooks,
     generateBuildModule,
     ) where
+
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
+import Data.List (all, concat, concatMap, elem, filter, lookup, map,
+                  unlines, words, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Char (Char)
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (mapM)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>=)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO, appendFile, writeFile)
+import Prelude (error)
 
 import Control.Monad
        (when)

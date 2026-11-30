@@ -12,6 +12,8 @@ module Crypto.Store.Keys
     , keyPairMatchesKey, keyPairMatchesCert
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Function (on)
 import Data.Maybe (fromMaybe)
 

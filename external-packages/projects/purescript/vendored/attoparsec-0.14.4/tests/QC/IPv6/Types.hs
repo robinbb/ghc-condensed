@@ -13,6 +13,9 @@
 
 module QC.IPv6.Types where
 
+import Data.Eq (Eq)
+import Text.Show (Show(show))
+
 import qualified Data.Text as T
 
 data IPv6Addr = IPv6Addr T.Text

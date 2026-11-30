@@ -12,6 +12,8 @@ module Language.PureScript.Docs.RenderedCode.RenderType
   , renderRow
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Data.Maybe (fromMaybe)

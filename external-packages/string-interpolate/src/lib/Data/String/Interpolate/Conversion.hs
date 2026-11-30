@@ -8,9 +8,6 @@
 
 {-# OPTIONS -Wno-orphans           #-}
 {-# LANGUAGE CPP                   #-}
-{-# LANGUAGE DataKinds             #-}
-{-# LANGUAGE FlexibleInstances     #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE PackageImports        #-}
 {-# LANGUAGE Strict                #-}
 {-# LANGUAGE TypeFamilies          #-}
@@ -22,6 +19,8 @@ module Data.String.Interpolate.Conversion
   , bsToTextBuilder, lbsToTextBuilder, encodeCharUTF8, proxyWrapper
   )
 where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.String ( IsString, fromString )
 

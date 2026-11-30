@@ -49,6 +49,8 @@ module Data.Functor.Classes.Generic
     -- $example
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.Functor.Classes as C ()
 import           Data.Functor.Classes.Generic.Internal
 

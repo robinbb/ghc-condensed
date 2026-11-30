@@ -3,6 +3,8 @@
 --
 module Language.PureScript.Types where
 
+import Data.String (fromString)
+
 import Prelude
 import Protolude (ordNub, fromMaybe)
 

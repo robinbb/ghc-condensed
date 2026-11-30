@@ -1,4 +1,3 @@
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE QuasiQuotes #-}
 {-# LANGUAGE TemplateHaskell #-}
@@ -13,6 +12,10 @@
 -- multi-piece dynamic parents, a multipiece (@*Texts@) leaf, and same-prefix
 -- siblings to exercise the breadth of the nested-dispatch generator.
 module YesodCoreTest.NestedDispatch.Resources where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Yesod.Core
 import Yesod.Routes.TH.Types

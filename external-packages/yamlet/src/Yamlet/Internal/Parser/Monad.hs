@@ -51,6 +51,22 @@ module Yamlet.Internal.Parser.Monad
   , toOffset
   ) where
 
+import GHC.Records (getField)
+import Prelude (fromInteger)
+
+import Data.List (reverse)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool, otherwise)
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure, (*>), (<*), (<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>)))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Num((+), (-)))
+
 import Control.Monad
 import Data.Map.Strict qualified as M
 import Data.Text qualified as T

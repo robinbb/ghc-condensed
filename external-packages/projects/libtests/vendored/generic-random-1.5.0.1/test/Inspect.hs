@@ -5,6 +5,7 @@
   #-}
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import GHC.Generics (Generic)
 import Test.QuickCheck (Arbitrary(arbitrary), Gen, choose)
 

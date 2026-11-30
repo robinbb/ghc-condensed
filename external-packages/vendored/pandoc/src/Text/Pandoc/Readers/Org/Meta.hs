@@ -1,5 +1,3 @@
-{-# LANGUAGE FlexibleContexts  #-}
-{-# LANGUAGE LambdaCase        #-}
 {-# LANGUAGE OverloadedStrings #-}
 {- |
    Module      : Text.Pandoc.Readers.Org.Meta
@@ -15,6 +13,26 @@ module Text.Pandoc.Readers.Org.Meta
   , metaKey
   , metaLine
   ) where
+
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (concatMap, drop, foldr, map, notElem, reverse, take,
+                  unzip, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True), (&&), (||))
+import Data.Char (Char)
+import Data.Function (flip, id, ($), (.))
+import Data.Functor (Functor(fmap, (<$)), (<$>))
+import Control.Monad (Monad(return, (>>=)), MonadFail(fail), sequence)
+import Control.Applicative (Applicative(pure, (*>), (<*), (<*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Prelude (Num((-)))
 
 import Text.Pandoc.Readers.Org.BlockStarts
 import Text.Pandoc.Readers.Org.ExportSettings (exportSettings)

@@ -1,7 +1,15 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE OverloadedStrings  #-}
 {-# LANGUAGE RecordWildCards    #-}
 module Servant.Server.Internal.ServerError where
+
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show)
 
 import           Control.Exception
                  (Exception)

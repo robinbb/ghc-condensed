@@ -16,6 +16,14 @@ Written by John Goerzen, jgoerzen\@complete.org
 
 module Magic.Data (module Magic.Data) where
 
+import Prelude (fromInteger)
+
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare))
+import Data.Enum (Enum(fromEnum, toEnum))
+import Data.Int (Int)
+import Text.Show (Show)
+
 #include "magic.h"
 
 

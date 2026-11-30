@@ -5,11 +5,21 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE OverloadedStrings #-}
 
 module Command.P2PHttp where
+
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Bounded (Bounded(maxBound))
+import Data.Int (Int)
+import System.IO (FilePath)
+import Prelude (Integer, fromIntegral)
 
 import Command hiding (jobsOption, cpusOption)
 import P2P.Http.Server

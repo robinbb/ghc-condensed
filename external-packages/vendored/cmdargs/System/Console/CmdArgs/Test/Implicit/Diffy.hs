@@ -1,6 +1,7 @@
-{-# LANGUAGE DeriveDataTypeable, RecordWildCards, TemplateHaskell, MagicHash #-}
+{-# LANGUAGE RecordWildCards, TemplateHaskell, MagicHash #-}
 {-# OPTIONS_GHC -fno-warn-missing-fields #-}
 module System.Console.CmdArgs.Test.Implicit.Diffy where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import System.Console.CmdArgs
 import System.Console.CmdArgs.Quote
 import System.Console.CmdArgs.Test.Implicit.Util

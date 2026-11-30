@@ -1,6 +1,10 @@
-{-# LANGUAGE DataKinds     #-}
 {-# LANGUAGE TypeOperators #-}
 module Servant.HoistSpec where
+
+import Data.String (fromString)
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Test.Hspec
                  (Spec)

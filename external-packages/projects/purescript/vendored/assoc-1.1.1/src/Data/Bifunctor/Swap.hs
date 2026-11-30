@@ -9,6 +9,8 @@ module Data.Bifunctor.Swap (
     Swap (..),
     ) where
 
+import Data.Either (Either(Left, Right))
+
 import Data.Bifunctor (Bifunctor (..))
 
 import qualified Data.Tuple

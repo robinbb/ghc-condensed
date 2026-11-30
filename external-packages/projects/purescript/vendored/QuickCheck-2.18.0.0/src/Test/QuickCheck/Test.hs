@@ -2,12 +2,30 @@
 -- | The main test loop.
 {-# LANGUAGE CPP #-}
 #ifndef NO_TYPEABLE
-{-# LANGUAGE DeriveDataTypeable #-}
 #endif
 #ifndef NO_SAFE_HASKELL
 {-# LANGUAGE Trustworthy #-}
 #endif
 module Test.QuickCheck.Test where
+
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (and, concat, dropWhile, filter, foldr, lines, map, or,
+                  reverse, sum, zip, (++))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max, min, (<), (<=), (>), (>=)))
+import Data.Bounded (Bounded(maxBound))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Double, Floating(log, sqrt), Fractional((/)), Integer,
+                Integral(div, mod), Num((*), (+), (-)), error, fromIntegral)
 
 --------------------------------------------------------------------------
 -- imports

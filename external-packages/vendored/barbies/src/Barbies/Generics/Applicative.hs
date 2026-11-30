@@ -1,4 +1,3 @@
-{-# LANGUAGE PolyKinds            #-}
 {-# LANGUAGE TypeFamilies         #-}
 module Barbies.Generics.Applicative
   ( GApplicative(..)
@@ -6,6 +5,13 @@ module Barbies.Generics.Applicative
 
 where
 
+
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Prelude (type (~))
 
 import Data.Functor.Product(Product(..))
 import Data.Kind(Type)

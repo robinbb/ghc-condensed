@@ -1,5 +1,7 @@
 module Strings (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 {-
 
 This test exercices GENERIC read, show, and eq for the company

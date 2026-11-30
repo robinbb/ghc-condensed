@@ -10,6 +10,14 @@ module Data.Graph.Inductive.Query.SP(
     , H.Heap
 ) where
 
+import Prelude (fromInteger)
+
+import Data.List (map)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool ((||))
+import Data.Function ((.))
+import Prelude (Num((+)), Real)
+
 import qualified Data.Graph.Inductive.Internal.Heap as H
 
 import Data.Graph.Inductive.Graph

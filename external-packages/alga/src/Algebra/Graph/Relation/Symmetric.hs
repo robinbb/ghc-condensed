@@ -41,6 +41,21 @@ module Algebra.Graph.Relation.Symmetric (
 
     ) where
 
+import Data.Eq ((==))
+
+import Data.List (foldr)
+import Data.Maybe (Maybe)
+import Data.Tuple (uncurry)
+import Data.Bool (Bool, (&&))
+import Data.Function (const, id, ($), (.))
+import Data.Eq (Eq)
+import Data.Ord (Ord(compare, (<=)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show(show))
+import Prelude (Num(abs, fromInteger, negate, signum, (*), (+)))
+
 import Control.DeepSeq
 import Data.Coerce
 import Data.Set (Set)

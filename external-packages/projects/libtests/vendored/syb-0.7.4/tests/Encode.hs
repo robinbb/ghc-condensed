@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE EmptyDataDecls     #-}
 
 -- A bit more test code for the 2nd boilerplate paper.
@@ -6,6 +5,8 @@
 -- We just wanted to typecheck the fragments as shown in the paper.
 
 module Encode () where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Applicative (Applicative(..))
 import Control.Monad (ap, liftM)

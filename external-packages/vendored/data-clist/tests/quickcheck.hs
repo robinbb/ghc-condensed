@@ -1,6 +1,8 @@
 {-# OPTIONS -Wall -Wno-orphans #-}
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.QuickCheck
 import Data.CircularList.Internal
 

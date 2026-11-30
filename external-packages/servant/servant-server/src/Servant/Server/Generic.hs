@@ -1,7 +1,3 @@
-{-# LANGUAGE DataKinds              #-}
-{-# LANGUAGE FlexibleContexts       #-}
-{-# LANGUAGE RankNTypes             #-}
-{-# LANGUAGE ScopedTypeVariables    #-}
 {-# LANGUAGE TypeFamilies           #-}
 {-# LANGUAGE TypeOperators          #-}
 
@@ -15,6 +11,9 @@ module Servant.Server.Generic (
     genericServer,
     genericServerT
   ) where
+
+import Data.Function (($), (.))
+import Prelude (type (~))
 
 import           Data.Kind
                  (Type)

@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP           #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE Safe #-}
 
@@ -21,6 +20,10 @@ module Data.Functor.Contravariant.Conclude (
   , concluded
   , gconcluded
   ) where
+
+import Data.Tuple (fst)
+import Data.Function (id, ($), (.))
+import Control.Applicative (Applicative(pure))
 
 import Control.Applicative.Backwards
 import Control.Monad.Trans.Identity

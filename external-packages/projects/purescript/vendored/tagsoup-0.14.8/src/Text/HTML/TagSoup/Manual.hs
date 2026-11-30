@@ -1,6 +1,8 @@
 
 module Text.HTML.TagSoup.Manual(parseTagsOptions) where
 
+import Data.Function ((.))
+
 import Text.HTML.TagSoup.Specification
 import Text.HTML.TagSoup.Implementation
 import Text.HTML.TagSoup.Type

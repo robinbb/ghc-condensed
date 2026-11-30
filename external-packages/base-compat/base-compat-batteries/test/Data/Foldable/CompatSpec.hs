@@ -1,5 +1,12 @@
 module Data.Foldable.CompatSpec (main, spec) where
 
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import Data.Ord (Ord(compare))
+import Data.Int (Int)
+import System.IO (IO)
+
 import            Test.Hspec
 import            Data.Foldable.Compat
 

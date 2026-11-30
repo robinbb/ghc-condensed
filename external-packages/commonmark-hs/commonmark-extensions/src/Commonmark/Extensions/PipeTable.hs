@@ -1,9 +1,4 @@
-{-# LANGUAGE IncoherentInstances   #-}
-{-# LANGUAGE FlexibleInstances     #-}
-{-# LANGUAGE FlexibleContexts      #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings     #-}
-{-# LANGUAGE DeriveDataTypeable    #-}
 
 module Commonmark.Extensions.PipeTable
  ( HasPipeTable(..)
@@ -11,6 +6,26 @@ module Commonmark.Extensions.PipeTable
  , pipeTableSpec
  )
 where
+
+import Control.Monad (fail, (>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (length, map, null, repeat, reverse, take, zipWith, (++))
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either(Right))
+import Data.Bool (Bool(False, True), not, (||))
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor((<$)), (<$>))
+import Control.Monad (Monad(return, (>>)), mapM, sequence)
+import Control.Applicative (Applicative((<*), (<*>)))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show)
+import Prelude (Num((*), (+), (-)), ($!))
 
 import Control.Monad (guard, void, mzero)
 import Control.Monad.Trans.Class (lift)

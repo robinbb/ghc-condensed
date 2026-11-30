@@ -20,6 +20,16 @@ module Remote.Rsync (
 	probeRsyncProtectsArgs,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Function (const, id, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+
 import Annex.Common
 import Types.Remote
 import qualified Git

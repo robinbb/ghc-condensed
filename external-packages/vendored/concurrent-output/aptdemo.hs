@@ -1,5 +1,6 @@
 -- Demo similar to apt-get's download display.
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Concurrent.Async
 import Control.Concurrent
 import System.Console.Concurrent

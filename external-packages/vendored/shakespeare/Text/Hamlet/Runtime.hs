@@ -1,7 +1,5 @@
 {-# LANGUAGE EmptyDataDecls #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE TypeSynonymInstances #-}
 -- | Module for parsing and rendering Hamlet templates at runtime, not compile
 -- time. This uses the same Hamlet parsing as compile-time Hamlet, but has some
 -- limitations, such as:
@@ -50,6 +48,17 @@ module Text.Hamlet.Runtime
     , readHamletTemplateFile
     , renderHamletTemplate
     ) where
+
+import Control.Monad ((>>=))
+
+import Data.List (map)
+import Data.Maybe (Maybe)
+import Data.Bool (Bool(True))
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import System.IO (FilePath)
+import Prelude (error, type (~))
 
 import Control.Arrow ((***))
 import Control.Monad.Catch (MonadThrow)

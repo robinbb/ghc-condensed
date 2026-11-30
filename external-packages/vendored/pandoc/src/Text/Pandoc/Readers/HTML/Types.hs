@@ -1,5 +1,3 @@
-{-# LANGUAGE FlexibleInstances     #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {- |
    Module      : Text.Pandoc.Readers.HTML.Types
    Copyright   : Copyright (C) 2006-2024 John MacFarlane
@@ -18,6 +16,16 @@ module Text.Pandoc.Readers.HTML.Types
   , HTMLLocal (..)
   )
 where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (reverse)
+import Data.Maybe (Maybe)
+import Data.Bool (Bool(False))
+import Data.Function (($), (.))
+import Data.Int (Int)
 
 import Control.Monad.Reader (ReaderT, asks, local)
 import Data.Default (Default (def))

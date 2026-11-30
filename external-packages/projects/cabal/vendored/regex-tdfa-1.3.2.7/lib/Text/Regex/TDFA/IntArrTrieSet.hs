@@ -10,6 +10,11 @@ The Trie uses the Array type internally.
 -}
 module Text.Regex.TDFA.IntArrTrieSet where
 
+import Data.List (init, last, map)
+import Data.Function (id, (.))
+import Data.Enum (Enum(succ))
+import Data.Int (Int)
+
 {- By Chris Kuklewicz, 2007. BSD License, see the LICENSE file. -}
 
 import Data.Array.IArray(Array,(!),listArray)

@@ -1,5 +1,10 @@
 module Yamlet.Test.Generic (genericTests) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Concurrent
 import Control.Exception
 import Data.Aeson qualified as A

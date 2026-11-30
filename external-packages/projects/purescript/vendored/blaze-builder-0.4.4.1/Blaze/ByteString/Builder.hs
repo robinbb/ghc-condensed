@@ -90,6 +90,15 @@ module Blaze.ByteString.Builder
 
     ) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Ord (Ord(max, (>)))
+import System.IO (IO)
+import Prelude (Num((*), (-)), fromIntegral, undefined, ($!))
+
 import Control.Monad(unless)
 
 import Foreign

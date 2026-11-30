@@ -4,6 +4,8 @@
 -- Instead, modify xml/javascript.xml and 'make bootstrap'.
 module Skylighting.Syntax.Javascript (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

@@ -8,6 +8,27 @@ module Hledger.Cli.Commands.Close (
 )
 where
 
+import Control.Monad (fail, (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational)
+
+import Data.List (break, concat, map, notElem, null, repeat, reverse, span,
+                  sum, zip, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Right))
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad((>>=)))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(max))
+import Data.Semigroup (Semigroup((<>)))
+import Text.Read (Read)
+import Text.Show (Show(show))
+import Prelude (Num(negate, (+)))
+
 import Data.Function (on)
 import Data.List (groupBy)
 import Data.Maybe (fromMaybe)

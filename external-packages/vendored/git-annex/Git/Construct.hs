@@ -27,6 +27,18 @@ module Git.Construct (
 	isBareRepo,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (error)
+
 #ifndef mingw32_HOST_OS
 import System.Posix.User
 #endif
@@ -290,6 +302,7 @@ adjustGitDirFile' loc@(Local {}) = do
 				}
 		else return Nothing
  where
+	gitdirprefix :: String
 	gitdirprefix = "gitdir: "
 adjustGitDirFile' _ = error "internal"
 

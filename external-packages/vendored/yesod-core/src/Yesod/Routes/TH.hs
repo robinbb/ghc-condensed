@@ -37,6 +37,10 @@ module Yesod.Routes.TH
     , subTopDispatch
     ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Yesod.Routes.TH.Types
 import Yesod.Routes.TH.RenderRoute
 import Yesod.Routes.TH.ParseRoute

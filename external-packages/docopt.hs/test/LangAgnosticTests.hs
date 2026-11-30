@@ -1,8 +1,8 @@
-{-# LANGUAGE FlexibleInstances #-}
 
 -- TODO: Remove orphan instances?
 {-# OPTIONS_GHC -Wno-orphans #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Monad ( (>=>) )
 import System.Exit
 import System.Console.ANSI

@@ -27,6 +27,18 @@ module Data.Ranged.RangedSet (
    rSetFull,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.List (all, and, drop, filter, null, zipWith)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False), not, otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Data.Eq (Eq)
+import Data.Ord (Ord(max, (<), (<=), (>=)))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Show (Show)
+
 import Data.Ranged.Boundaries
 import Data.Ranged.Ranges
 #if !MIN_VERSION_base(4,11,0)
@@ -41,7 +53,7 @@ infixl 5 -<=-, -<-, -?-
 
 -- | An RSet (for Ranged Set) is a list of ranges.  The ranges must be sorted
 -- and not overlap.
-newtype DiscreteOrdered v => RSet v = RSet {rSetRanges :: [Range v]}
+newtype RSet v = RSet {rSetRanges :: [Range v]}
    deriving (Eq, Show, Ord)
 
 instance DiscreteOrdered a => Semigroup (RSet a) where

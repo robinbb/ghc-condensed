@@ -9,6 +9,14 @@
 
 module Command.UpdateCluster where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(True), (&&))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+
 import Command
 import qualified Annex
 import Types.Cluster

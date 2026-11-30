@@ -14,6 +14,14 @@ module Algebra.Graph.Relation.Preorder (
     PreorderRelation, fromRelation, toRelation
     ) where
 
+import Data.Eq ((==))
+
+import Data.Function (($), (.))
+import Data.Eq (Eq)
+import Data.Ord (Ord(compare))
+import Text.Show (Show(show))
+import Prelude (Num)
+
 import Algebra.Graph.Relation
 import Control.DeepSeq
 import Data.String

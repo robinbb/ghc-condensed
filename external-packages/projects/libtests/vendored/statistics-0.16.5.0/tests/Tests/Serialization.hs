@@ -2,6 +2,8 @@
 -- Tests for data serialization instances
 module Tests.Serialization where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Binary (Binary,decode,encode)
 import Data.Aeson  (FromJSON,ToJSON,Result(..),toJSON,fromJSON)
 import Data.Typeable

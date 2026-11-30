@@ -1,7 +1,5 @@
-{-# LANGUAGE LambdaCase           #-}
 {-# LANGUAGE OverloadedStrings    #-}
 {-# LANGUAGE TypeApplications     #-}
-{-# LANGUAGE ScopedTypeVariables  #-}
 {- |
 Copyright  : © 2021-2026 Albert Krewinkel
 License    : MIT

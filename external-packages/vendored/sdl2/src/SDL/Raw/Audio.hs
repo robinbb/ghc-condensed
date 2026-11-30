@@ -31,6 +31,12 @@ module SDL.Raw.Audio (
   unlockAudioDevice
 ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import System.IO (IO)
+
 import Control.Monad.IO.Class
 import Data.Word
 import Foreign.C.String

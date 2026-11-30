@@ -1,5 +1,7 @@
-{-# LANGUAGE ParallelListComp, CPP #-}
+{-# LANGUAGE CPP #-}
 module Data.Encoding.Preprocessor.XMLMappingBuilder where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Word
 import Data.List
@@ -45,7 +47,7 @@ createModuleFromFile (sbase,sfile) (tbase,tfile) = do
                | (st,end,bfirst,blast,bmin,bmax) <- ranges xml ]
   writeFile (tbase</>tfile) $ unlines $
              ["{- This file has been auto-generated. Do not edit it. -}"
-             ,"{-# LANGUAGE MagicHash,DeriveDataTypeable #-}"]++
+             ,"{-# LANGUAGE MagicHash #-}"]++
                 (case description xml of
                    Nothing -> []
                    Just str -> ["{- | "++str++" -}"]) ++

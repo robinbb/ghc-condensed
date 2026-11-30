@@ -4,6 +4,8 @@
 -- Instead, modify xml/roff.xml and 'make bootstrap'.
 module Skylighting.Syntax.Roff (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

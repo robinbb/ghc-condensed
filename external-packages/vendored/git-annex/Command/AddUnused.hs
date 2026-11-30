@@ -9,6 +9,16 @@
 
 module Command.AddUnused where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Data.Int (Int)
+import Text.Show (Show(show))
+
 import Logs.Location
 import Command
 import Annex.Ingest

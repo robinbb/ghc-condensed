@@ -1,6 +1,21 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 
 module Bits (tests) where
+
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
+import Data.List (concat, drop, length, map, take, (++))
+import Data.Tuple (fst)
+import Data.Bool (Bool(True))
+import Data.Function ((.))
+import Control.Applicative (Applicative(liftA2, pure, (*>), (<*), (<*>)))
+import Data.Eq (Eq)
+import Data.Ord (Ord((>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import Prelude (Floating(logBase), Integral(div), Num((*), (+), (-)),
+                RealFrac(ceiling), even, fromIntegral, undefined)
 
 {-
 
@@ -173,11 +188,12 @@ readB x = ReadB (\bs -> if length bs >= x
 
 
 -- | Generically map bit streams to terms
-readBin :: Data t => ReadB t
+readBin :: forall t. Data t => ReadB t
 readBin = result
  where
 
   -- The worker, which we also use as type argument
+  result :: ReadB t
   result = if isAlgType myDataType
 
              then do bin <- readB (lengthNat (max - 1))

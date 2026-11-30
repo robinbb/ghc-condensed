@@ -1,5 +1,4 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 -- |
 -- Module      : Crypto.Types.PubKey.DH
 -- License     : BSD-style
@@ -13,6 +12,14 @@ module Crypto.Types.PubKey.DH
     , PrivateNumber(..)
     , SharedKey(..)
     ) where
+
+import Data.Either (Either(Left, Right))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Enum (Enum)
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Integer, Num, Real)
 
 import Data.Data
 import Data.ASN1.Types

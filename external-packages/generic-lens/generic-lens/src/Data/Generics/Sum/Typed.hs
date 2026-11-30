@@ -31,6 +31,11 @@ module Data.Generics.Sum.Typed
     AsType (..)
   ) where
 
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Function (const, id, (.))
+import Prelude (undefined)
+
 import "this" Data.Generics.Internal.VL.Prism
 
 import qualified "generic-lens-core" Data.Generics.Sum.Internal.Typed as Core

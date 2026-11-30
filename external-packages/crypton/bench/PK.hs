@@ -6,10 +6,9 @@
 -- Every operation is run over a list of prepared, differing inputs and every
 -- result is folded into a number that is checked before the time is printed,
 -- so nothing can be hoisted out of the loop or dropped.
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE FlexibleContexts #-}
 module Main (main) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Exception (evaluate)
 import Control.Monad (foldM, forM, replicateM)

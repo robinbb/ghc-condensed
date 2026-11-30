@@ -2,6 +2,9 @@
 
 module TestCoreFn (spec) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
 import Prelude
 
 import Data.Aeson (Result(..), Value)

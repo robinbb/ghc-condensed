@@ -2,6 +2,9 @@
 {-# LANGUAGE OverloadedStrings #-}
 module System.Process.TypedSpec (spec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import System.Process.Typed
 import System.Process.Typed.Internal
 import System.IO

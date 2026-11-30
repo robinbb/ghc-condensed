@@ -10,6 +10,20 @@
 -- | Variables, de Bruijn indices and names.
 module RERE.Var where
 
+import Prelude (fromInteger)
+
+import Data.List (null, (++))
+import Data.Bool (Bool(True), otherwise)
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor (Functor)
+import Data.Foldable (Foldable)
+import Data.Traversable (Traversable)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, (>)), Ordering(EQ))
+import Data.String (String)
+import Text.Show (Show(showsPrec), showChar, showParen, showString)
+
 import Data.String (IsString (..))
 
 #if !MIN_VERSION_base(4,8,0)

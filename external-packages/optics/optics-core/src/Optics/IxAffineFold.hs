@@ -54,6 +54,10 @@ module Optics.IxAffineFold
   , An_AffineFold
   ) where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Profunctor.Indexed
 
 import Optics.AffineFold

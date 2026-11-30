@@ -57,6 +57,21 @@ module Network.HTTP.Media
   )
 where
 
+import Control.Monad ((>>), (>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (foldl', map, null, reverse)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Tuple (fst, snd)
+import Data.Bool (not, otherwise)
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return), mapM)
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare))
+
 import Control.Applicative ((<|>))
 import Control.Monad (guard, (>=>))
 import Data.ByteString (ByteString)

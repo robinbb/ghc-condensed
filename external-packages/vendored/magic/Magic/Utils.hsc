@@ -24,6 +24,18 @@ module Magic.Utils (flaglist2int, fromMagicPtr, withMagicPtr, checkIntError,
                     throwErrorIfNull)
 where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (foldl, (++))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return), MonadFail(fail))
+import Data.Eq (Eq((/=), (==)))
+import Data.Enum (Enum(fromEnum))
+import Data.String (String)
+import System.IO (IO)
+import Prelude (fromIntegral)
+
 import Foreign
 import Foreign.C.Error
 import Foreign.C.String

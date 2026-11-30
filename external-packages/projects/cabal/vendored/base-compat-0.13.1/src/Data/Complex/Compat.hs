@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 module Data.Complex.Compat (
   module Base
 #if MIN_VERSION_base(4,4,0) && !(MIN_VERSION_base(4,8,0))

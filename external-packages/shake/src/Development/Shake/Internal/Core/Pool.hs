@@ -7,6 +7,15 @@ module Development.Shake.Internal.Core.Pool(
     actionFenceRequeueBy
     ) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (id, ($))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Applicative (Applicative(pure))
+import System.IO (IO)
+
 import Control.Exception
 import General.Pool
 import Development.Shake.Internal.Core.Types

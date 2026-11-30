@@ -26,6 +26,7 @@ module TextBuilderCore
   )
 where
 
+
 import qualified Data.Text as Text
 import qualified Data.Text.Array as TextArray
 import qualified Data.Text.Internal as TextInternal

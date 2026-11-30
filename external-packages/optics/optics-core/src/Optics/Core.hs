@@ -28,6 +28,10 @@ module Optics.Core
   )
   where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Optics.AffineFold                       as O
 import Optics.AffineTraversal                  as O
 import Optics.Fold                             as O

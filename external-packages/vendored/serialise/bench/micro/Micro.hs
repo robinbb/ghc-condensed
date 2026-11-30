@@ -4,6 +4,8 @@ module Micro
   ( benchmarks -- :: [Benchmark]
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Criterion.Main
 import           Control.DeepSeq
 import qualified Data.ByteString        as B

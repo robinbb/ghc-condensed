@@ -1,9 +1,9 @@
 {-# LANGUAGE
     CPP,
-    DataKinds,
     DeriveGeneric,
     TypeApplications #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Applicative
 import Data.Ix
 import Data.Semigroup

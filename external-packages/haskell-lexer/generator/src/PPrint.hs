@@ -1,6 +1,8 @@
 -- Simple and efficient printing combinators
 module PPrint where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 infixr 2 &,!
 infixr 1 !/
 

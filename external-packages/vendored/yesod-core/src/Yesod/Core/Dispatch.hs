@@ -1,8 +1,5 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TypeFamilies #-}
@@ -76,6 +73,8 @@ module Yesod.Core.Dispatch
     , WaiSubsite (..)
     , WaiSubsiteWithAuth (..)
     ) where
+
+import Data.String (fromString)
 
 import Prelude hiding (exp)
 import Yesod.Core.Internal.TH

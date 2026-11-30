@@ -1,6 +1,7 @@
 {-# LANGUAGE ConstraintKinds #-}
-{-# LANGUAGE FlexibleContexts #-}
 module Test.Hspec.ExpectationsSpec (spec) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Helper
 

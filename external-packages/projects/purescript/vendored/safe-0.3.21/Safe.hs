@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE ConstraintKinds  #-}
 
 {-# OPTIONS_GHC -Wno-x-partial -Wno-unrecognised-warning-flags #-}
@@ -63,6 +62,21 @@ module Safe(
     -- * Discouraged
     minimumDef, maximumDef, minimumByDef, maximumByDef
     ) where
+
+import Prelude (fromInteger)
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>=)), Ordering)
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Enum (Enum(fromEnum, pred, succ, toEnum))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read, lex, reads)
+import Text.Show (Show(show))
+import Prelude (Num((-)), asTypeOf, error)
 
 import Safe.Util
 import Data.Ix
@@ -339,9 +353,10 @@ findIndexJustNote note f x = withFrozenCallStack $ fromNote note "findIndexJustN
 
 -- From http://stackoverflow.com/questions/2743858/safe-and-polymorphic-toenum
 -- answer by C. A. McCann
-toEnumMay :: (Enum a, Bounded a) => Int -> Maybe a
+toEnumMay :: forall a. (Enum a, Bounded a) => Int -> Maybe a
 toEnumMay i =
-  let r = toEnum i
+  let r :: a
+      r = toEnum i
       max = maxBound `asTypeOf` r
       min = minBound `asTypeOf` r
   in if i >= fromEnum min && i <= fromEnum max

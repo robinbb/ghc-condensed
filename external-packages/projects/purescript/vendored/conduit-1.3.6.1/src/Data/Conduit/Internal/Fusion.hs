@@ -1,9 +1,7 @@
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE DeriveFunctor #-}
 {-# LANGUAGE Trustworthy #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 module Data.Conduit.Internal.Fusion
     ( -- ** Types
       Step (..)
@@ -21,6 +19,10 @@ module Data.Conduit.Internal.Fusion
     , streamSourcePure
     , unstream
     ) where
+
+import Data.Function (const, flip, ($), (.))
+import Data.Functor (Functor, (<$>))
+import Control.Monad (Monad(return, (>>=)))
 
 import Data.Conduit.Internal.Conduit
 import Data.Conduit.Internal.Pipe (Pipe (..))

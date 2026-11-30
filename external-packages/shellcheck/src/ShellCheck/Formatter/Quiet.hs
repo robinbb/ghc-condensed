@@ -19,6 +19,10 @@
 -}
 module ShellCheck.Formatter.Quiet (format) where
 
+import Data.List (null)
+import Data.Function (($))
+import System.IO (IO)
+
 import ShellCheck.Interface
 import ShellCheck.Formatter.Format
 

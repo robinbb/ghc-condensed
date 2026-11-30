@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase           #-}
 {-# LANGUAGE OverloadedStrings    #-}
 {- |
 Copyright               : © 2021-2026 Albert Krewinkel
@@ -27,6 +26,11 @@ module Text.Pandoc.Lua.Marshal.TableParts
   , mkTableFoot
   , mkTableHead
   ) where
+
+import Data.String (fromString)
+
+import Data.Maybe (maybe)
+import Data.Function ((.))
 
 import Control.Applicative (optional)
 import Control.Monad ((<$!>))

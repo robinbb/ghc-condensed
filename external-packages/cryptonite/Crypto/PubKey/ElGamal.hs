@@ -33,6 +33,18 @@ module Crypto.PubKey.ElGamal
     , verify
     ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (or)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False), otherwise, (||))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>), (>=)))
+import Prelude (Integer, Integral(mod), Num((*), (-)))
+
 import Data.Maybe (fromJust)
 import Crypto.Internal.Imports
 import Crypto.Internal.ByteArray (ByteArrayAccess)

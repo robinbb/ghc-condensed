@@ -29,6 +29,8 @@ module Text.Regex (
     splitRegex
   ) where
 
+import Prelude (fromInteger)
+
 import Prelude
   ( Bool
   , Maybe

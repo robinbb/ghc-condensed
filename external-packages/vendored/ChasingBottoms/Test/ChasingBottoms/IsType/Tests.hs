@@ -2,6 +2,8 @@
 
 module Test.ChasingBottoms.IsType.Tests (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.ChasingBottoms.IsType
 
 tests :: [Bool]

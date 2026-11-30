@@ -1,5 +1,5 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE DeriveDataTypeable, DeriveGeneric #-}
+{-# LANGUAGE DeriveGeneric #-}
 -- |
 -- Module    : Statistics.Distribution.StudentT
 -- Copyright : (c) 2011 Aleksey Khudyakov
@@ -19,6 +19,21 @@ module Statistics.Distribution.StudentT (
     -- * Accessors
   , studentTndf
   ) where
+
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Bool (otherwise, (&&))
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return), MonadFail(fail))
+import Data.Eq (Eq)
+import Data.Ord (Ord(min, (<), (<=), (>), (>=)))
+import Data.String (String)
+import Prelude (Double, Floating(exp, log, sqrt), Fractional((/)),
+                Num((*), (+), (-)), error, ($!))
 
 import Control.Applicative
 import Data.Aeson          (FromJSON(..), ToJSON, Value(..), (.:))

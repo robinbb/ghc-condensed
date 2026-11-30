@@ -2,6 +2,9 @@
 
 module Text.Megaparsec.ErrorSpec (spec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
+
 import Control.Exception (Exception (..))
 import qualified Data.ByteString as B
 import Data.Functor.Identity

@@ -15,6 +15,11 @@ module Language.JavaScript.Parser.ParseError
     , ParseError (..)
     ) where
 
+import Data.Char (Char)
+import Data.Eq (Eq)
+import Data.String (String)
+import Text.Show (Show)
+
 --import Language.JavaScript.Parser.Pretty
 -- import Control.Monad.Error.Class -- Control.Monad.Trans.Except
 import Language.JavaScript.Parser.Lexer

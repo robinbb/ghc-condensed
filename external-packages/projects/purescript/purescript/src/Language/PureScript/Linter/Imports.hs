@@ -4,6 +4,8 @@ module Language.PureScript.Linter.Imports
   , UsedImports()
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 import Protolude (ordNub, tailDef, headDef)
 

@@ -12,6 +12,7 @@ module CompatPrelude
     ) where
 
 #if MIN_VERSION_base(4,7,0)
+
 import           Data.Functor                ( ($>) )
 #else
 import           Data.Functor                ( (<$) )

@@ -22,6 +22,10 @@ module Optics.Coerce
   , coerceB
   ) where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Coerce
 
 import Data.Profunctor.Indexed

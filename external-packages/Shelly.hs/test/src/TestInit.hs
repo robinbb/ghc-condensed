@@ -1,5 +1,10 @@
 module TestInit (module Export, isWindows) where
 
+import Data.String (fromString)
+
+import Data.Bool (Bool)
+import Data.Eq (Eq((==)))
+
 import Test.HUnit as Export hiding (path)
 import Test.Hspec as Export
 #ifdef LIFTED

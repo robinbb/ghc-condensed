@@ -4,6 +4,8 @@
 -- Instead, modify xml/q.xml and 'make bootstrap'.
 module Skylighting.Syntax.Q (syntax) where
 
+import Data.String (fromString)
+
 import Skylighting.Types
 import Data.Binary
 

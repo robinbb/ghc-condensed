@@ -2,6 +2,8 @@
 
 module Network.HTTP.Media.Tests (tests) where
 
+import Data.String (fromString)
+
 import Control.Monad (join, replicateM, (>=>))
 import Data.Foldable (foldlM)
 import Data.Function (on)

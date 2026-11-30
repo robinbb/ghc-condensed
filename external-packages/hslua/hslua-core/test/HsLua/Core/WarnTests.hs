@@ -10,6 +10,10 @@ Check that setting hook for warning messages works.
 -}
 module HsLua.Core.WarnTests (tests) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import HsLua.Core
 import Test.Tasty.HsLua ((=:), shouldBeResultOf)
 import Test.Tasty (TestTree, testGroup)

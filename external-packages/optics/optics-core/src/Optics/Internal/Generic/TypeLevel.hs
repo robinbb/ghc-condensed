@@ -19,6 +19,10 @@ module Optics.Internal.Generic.TypeLevel
   , NoGenericError
   ) where
 
+import GHC.OverloadedLabels (fromLabel)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Kind
 import Data.Type.Bool
 import Data.Type.Equality

@@ -1,7 +1,12 @@
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE RankNTypes                #-}
 
 module Twin (tests) where
+
+import Data.List (and, reverse)
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), (&&))
+import Data.Eq (Eq((==)))
+import Prelude (error)
 
 {-
 

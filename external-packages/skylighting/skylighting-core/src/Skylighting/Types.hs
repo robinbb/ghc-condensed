@@ -1,12 +1,8 @@
 {-# LANGUAGE StrictData                 #-}
 {-# LANGUAGE BangPatterns               #-}
-{-# LANGUAGE DeriveDataTypeable         #-}
 {-# LANGUAGE DeriveGeneric              #-}
-{-# LANGUAGE FlexibleInstances          #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE OverloadedStrings          #-}
-{-# LANGUAGE ScopedTypeVariables        #-}
-{-# LANGUAGE TypeSynonymInstances       #-}
 
 -- | Basic types for Skylighting.
 module Skylighting.Types (
@@ -40,6 +36,29 @@ module Skylighting.Types (
               , FormatOptions(..)
               , defaultFormatOpts
               ) where
+
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (map, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either)
+import Data.Bool (Bool(False, True), (&&))
+import Data.Char (Char)
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return), MonadFail(fail))
+import Data.Eq (Eq)
+import Data.Ord (Ord((<=), (>=)))
+import Data.Bounded (Bounded)
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
+import Text.Read (Read, reads)
+import Text.Show (Show(show))
+import Prelude (Double, Floating, Fractional((/)), Num((*)),
+                RealFrac(floor), fromIntegral)
 
 import Control.Monad (mplus)
 import Data.Aeson

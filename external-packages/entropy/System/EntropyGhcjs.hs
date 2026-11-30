@@ -15,6 +15,8 @@ module System.EntropyGhcjs
         , hardwareRandom
         ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.ByteString as B
 import GHCJS.DOM.Crypto as Crypto
 import GHCJS.DOM.Types (ArrayBufferView (..), fromJSValUnchecked)

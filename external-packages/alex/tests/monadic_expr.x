@@ -1,5 +1,7 @@
 {
 module Main (main) where
+import GHC.IsList (fromList, fromListN, toList)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import {- "containers" -} Data.Set (Set)
 import {- "containers" -} qualified Data.Set as Set
 import {- "text" -} Data.Text (Text)

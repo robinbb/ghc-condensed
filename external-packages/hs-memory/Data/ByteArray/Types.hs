@@ -7,7 +7,6 @@
 --
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE Rank2Types    #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE TypeFamilies  #-}
 {-# LANGUAGE UndecidableInstances #-}

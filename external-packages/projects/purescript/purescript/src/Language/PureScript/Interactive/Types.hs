@@ -28,6 +28,8 @@ module Language.PureScript.Interactive.Types
   , Directive(..)
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Language.PureScript qualified as P

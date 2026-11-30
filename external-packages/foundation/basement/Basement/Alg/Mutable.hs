@@ -1,4 +1,3 @@
-{-# LANGUAGE MultiParamTypeClasses #-}
 module Basement.Alg.Mutable
     ( inplaceSortBy
     ) where

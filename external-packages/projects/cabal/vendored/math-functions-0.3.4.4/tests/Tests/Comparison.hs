@@ -2,6 +2,8 @@
 -- Tests for approximate comparison
 module Tests.Comparison (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Tasty
 import Test.Tasty.QuickCheck
 

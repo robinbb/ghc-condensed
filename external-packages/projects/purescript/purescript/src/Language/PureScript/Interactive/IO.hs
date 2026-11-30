@@ -2,6 +2,8 @@
 
 module Language.PureScript.Interactive.IO (findNodeProcess, readNodeProcessWithExitCode, getHistoryFilename) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Control.Monad (msum, void)

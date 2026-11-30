@@ -67,7 +67,6 @@ library
   other-extensions:
     RoleAnnotations,
     UnboxedTuples,
-    ScopedTypeVariables,
     MagicHash,
     BangPatterns
 

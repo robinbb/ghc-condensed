@@ -1,10 +1,11 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE ForeignFunctionInterface #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module System.X509.Win32 (
     getSystemCertificateStore,
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Word
 import Foreign.Ptr

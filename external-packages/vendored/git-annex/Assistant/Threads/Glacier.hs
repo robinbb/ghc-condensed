@@ -10,6 +10,14 @@
 
 module Assistant.Threads.Glacier where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (fst)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+
 import Assistant.Common
 import Utility.ThreadScheduler
 import qualified Types.Remote as Remote

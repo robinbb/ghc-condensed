@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 
 module SDL.Raw.Types (
   -- * Type Aliases
@@ -79,6 +78,19 @@ module SDL.Raw.Types (
   Surface(..),
   Version(..)
 ) where
+
+import Data.Eq ((==))
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Data.List (takeWhile, (++))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord((>=)))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (error, ($!))
 
 #include "SDL.h"
 

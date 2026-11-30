@@ -1,4 +1,4 @@
-{-# LANGUAGE BangPatterns, OverloadedStrings, ScopedTypeVariables #-}
+{-# LANGUAGE BangPatterns, OverloadedStrings #-}
 
 -- Module:      Data.Csv.Encoding
 -- Copyright:   (c) 2011 MailRank, Inc.
@@ -38,6 +38,8 @@ module Data.Csv.Encoding
     , encodeNamedRecord
     , recordSep
     ) where
+
+import Data.String (fromString)
 
 import Data.ByteString.Builder
 import Control.Applicative as AP (Applicative(..), (<|>))

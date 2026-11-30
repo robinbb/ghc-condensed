@@ -1,5 +1,7 @@
 -- GHCI convenience code
 
+import Data.String (fromString)
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import           Aws
 import           Aws.Ec2.InstanceMetadata
 import qualified Aws.S3 as S3

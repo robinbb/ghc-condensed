@@ -48,10 +48,9 @@ library
 
   other-extensions:
     CPP
-    DeriveDataTypeable
     DeriveTraversable
     GeneralizedNewtypeDeriving
-    MultiParamTypeClasses
+
 
   build-depends:
       aeson                 >=1.0   && <2.4

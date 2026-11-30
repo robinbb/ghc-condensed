@@ -1,11 +1,5 @@
-{-# LANGUAGE DeriveDataTypeable        #-}
-{-# LANGUAGE FlexibleContexts          #-}
-{-# LANGUAGE FlexibleInstances         #-}
-{-# LANGUAGE MultiParamTypeClasses     #-}
-{-# LANGUAGE NoMonomorphismRestriction #-}
 {-# LANGUAGE OverloadedStrings         #-}
 {-# LANGUAGE RecordWildCards           #-}
-{-# LANGUAGE ScopedTypeVariables       #-}
 {-# LANGUAGE TypeFamilies              #-}
 -----------------------------------------------------------------------------
 -- |
@@ -29,6 +23,8 @@ module Aws.DynamoDb.Commands.UpdateItem
     ) where
 
 -------------------------------------------------------------------------------
+import Data.String (fromString)
+
 import           Control.Applicative
 import           Data.Aeson
 import qualified Data.Aeson.Key      as AK

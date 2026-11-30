@@ -53,6 +53,21 @@ module Crypto.Cipher.AES.Primitive
     , ccmInit
     ) where
 
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Tuple (snd)
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>), (>>=)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Integral(quotRem), Num((*), (+), (-)), error, fromIntegral)
+
 import           Data.Word
 import           Foreign.Ptr
 import           Foreign.C.Types

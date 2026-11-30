@@ -1,7 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE PolyKinds #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 module Data.Conduit.Network.Unix
     ( -- * Basic utilities
       sourceSocket
@@ -25,6 +21,8 @@ module Data.Conduit.Network.Unix
     , SN.setPath
     , SN.setAfterBind
     ) where
+
+import System.IO (FilePath)
 
 import Data.Conduit.Network (appSource, appSink, sourceSocket, sinkSocket)
 import qualified Data.Streaming.Network as SN

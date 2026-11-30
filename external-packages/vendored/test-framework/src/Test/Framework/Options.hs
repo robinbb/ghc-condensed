@@ -1,5 +1,11 @@
 module Test.Framework.Options where
 
+import Data.Maybe (Maybe(Nothing))
+import Data.Function ((.))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+
 import Test.Framework.Seed
 import Test.Framework.Utilities
 

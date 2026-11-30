@@ -43,6 +43,8 @@ module Servant.Swagger
   )
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Servant.Swagger.Internal
 import Servant.Swagger.Internal.Orphans ()
 import Servant.Swagger.Test

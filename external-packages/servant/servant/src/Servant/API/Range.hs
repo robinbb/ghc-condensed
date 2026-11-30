@@ -2,6 +2,23 @@
 
 module Servant.API.Range (Range (unRange), unsafeRange, mkRange) where
 
+import Control.Monad ((>>=))
+import Data.String (fromString)
+
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Bool (otherwise)
+import Data.Function (const, ($), (.))
+import Control.Monad (MonadFail(fail))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import Prelude (Num(fromInteger))
+
 import           Data.Aeson
 import           Data.Aeson.Types (modifyFailure)
 import           Data.Bifunctor   (first)

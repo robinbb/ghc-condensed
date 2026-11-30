@@ -30,6 +30,20 @@ module HsLua.Packaging.Documentation
   , generateTypeDocumentation
   ) where
 
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (map)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative(pure, (<*)))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+
 import Data.Version (showVersion)
 import HsLua.Core as Lua
 import HsLua.Marshalling

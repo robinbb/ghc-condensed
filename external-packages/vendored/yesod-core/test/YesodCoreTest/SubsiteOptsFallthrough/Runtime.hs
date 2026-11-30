@@ -1,5 +1,3 @@
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE QuasiQuotes #-}
 {-# LANGUAGE TemplateHaskell #-}
@@ -20,6 +18,10 @@
 -- @SecondFooR@ sibling only when the body honours the flag. See
 -- "YesodCoreTest.SubsiteOptsFallthrough.Data" for the route data.
 module YesodCoreTest.SubsiteOptsFallthrough.Runtime (specs) where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Text (Text)
 import Test.Hspec

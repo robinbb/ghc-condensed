@@ -1,8 +1,5 @@
 {-# LANGUAGE PatternGuards       #-}
-{-# LANGUAGE RankNTypes          #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE ViewPatterns        #-}
-{-# LANGUAGE FlexibleContexts    #-}
 {-# LANGUAGE OverloadedStrings   #-}
 {- |
    Module      : Text.Pandoc.Writers.Docx
@@ -16,6 +13,27 @@
 Conversion of 'Pandoc' documents to docx.
 -}
 module Text.Pandoc.Writers.Docx ( writeDocx ) where
+import Control.Monad (fail, (>>))
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (drop, elem, filter, foldr, length, map, maximum, notElem,
+                  null, reverse, zip, zipWith, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>=)), mapM, (=<<))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((>=)))
+import Data.Enum (Enum(enumFromTo))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import Prelude (Integer, Integral(mod, quot), Num((*), (+), (-)),
+                RealFrac(floor))
 import Codec.Archive.Zip
     ( Archive(zEntries),
       addEntryToArchive,
@@ -571,7 +589,7 @@ extractRelationships refArchive distArchive = do
         case findAttr (QName "Id" Nothing Nothing) e of
           Just ident -> T.stripPrefix "rId" ident >>= safeRead
           Nothing -> Nothing
-  let relIds = mapMaybe getRelId parsedRels
+  let relIds = mapMaybe getRelId parsedRels :: [Int]
   let maxRelId = if null relIds then 0 else maximum relIds
 
   let headers = filter isHeaderNode parsedRels

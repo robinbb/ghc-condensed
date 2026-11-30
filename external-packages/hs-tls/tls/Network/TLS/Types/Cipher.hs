@@ -3,6 +3,17 @@
 
 module Network.TLS.Types.Cipher where
 
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show(show))
+import Prelude (Integral, Num, Real)
+
 import Crypto.Cipher.Types (AuthTag)
 import Data.ByteArray (ScrubbedBytes)
 import Data.IORef

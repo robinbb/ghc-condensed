@@ -1,6 +1,8 @@
 
 module Generate(generateExpr, generateStm,generatePar) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data
 import Control.Monad
 import System.Random

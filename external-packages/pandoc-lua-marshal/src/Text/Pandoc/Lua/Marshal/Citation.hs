@@ -14,6 +14,19 @@ module Text.Pandoc.Lua.Marshal.Citation
   , mkCitation
   ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Bool (Bool(False))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq((==)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+import Prelude (seq, ($!))
+
 import Control.Applicative (optional)
 import Data.Aeson (encode)
 import Data.Maybe (fromMaybe)

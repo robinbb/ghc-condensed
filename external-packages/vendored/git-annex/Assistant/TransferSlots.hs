@@ -9,6 +9,15 @@
 
 module Assistant.TransferSlots where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function (flip, id, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Text.Show (Show(show))
+
 import Control.Concurrent.STM
 
 import Assistant.Common

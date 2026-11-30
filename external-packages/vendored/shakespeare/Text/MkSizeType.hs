@@ -4,6 +4,15 @@
 -- | Internal functions to generate CSS size wrapper types.
 module Text.MkSizeType (mkSizeType) where
 
+import Control.Monad ((>>=))
+
+import Data.List (map, (++))
+import Data.Maybe (Maybe(Nothing))
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Data.String (String)
+import qualified Prelude (Functor(fmap), Show(show))
+
 #if !MIN_VERSION_template_haskell(2,12,0)
 import Language.Haskell.TH (conT)
 #endif

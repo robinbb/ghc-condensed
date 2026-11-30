@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-|
 
 Utilities for top-level modules and ghci. See also Hledger.Read and
@@ -27,6 +26,24 @@ module Hledger.Cli.Utils
      tests_Cli_Utils,
     )
 where
+
+import Control.Monad (fail, (>>=))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (either)
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), otherwise, (||))
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return, (>>)), mapM)
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Monoid (Monoid(mconcat))
+import System.IO (FilePath, IO, putStr, putStrLn, writeFile)
+import Prelude (Num((+)))
 
 import Control.Monad.Except (ExceptT)
 import Control.Monad.IO.Class (liftIO)

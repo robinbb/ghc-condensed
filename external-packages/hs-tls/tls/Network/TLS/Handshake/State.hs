@@ -1,5 +1,4 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings #-}
 
 module Network.TLS.Handshake.State (
@@ -80,6 +79,15 @@ module Network.TLS.Handshake.State (
     setCCS13Recv,
     getCCS13Recv,
 ) where
+
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Bool (Bool(False))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+import Prelude (error)
 
 import Control.Monad.State.Strict
 import Data.ByteArray (convert)

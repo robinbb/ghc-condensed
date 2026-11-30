@@ -1,5 +1,11 @@
 module HUnitTestExtended (extendedTests) where
 
+import Prelude (fromInteger)
+
+import Data.List (tail, (!!))
+import Control.Monad (Monad(return))
+import Prelude (Integer, Integral(div), error, seq)
+
 import Test.HUnit
 import HUnitTestBase
 

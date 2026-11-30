@@ -6,6 +6,10 @@ module Network.Wai.Middleware.Routed (
     hostedMiddleware,
 ) where
 
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool, otherwise)
+import Data.Eq (Eq((==)))
+
 import Data.ByteString (ByteString)
 import Data.Text (Text)
 import Network.Wai

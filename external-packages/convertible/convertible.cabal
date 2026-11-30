@@ -64,9 +64,8 @@ library
                    Data.Convertible.Instances.Time
 
   Default-Extensions:
-              ExistentialQuantification, MultiParamTypeClasses,
-              UndecidableInstances, FlexibleInstances,
-              FlexibleContexts, TypeSynonymInstances
+              ExistentialQuantification,
+              UndecidableInstances 
   Other-Extensions: CPP
 
 test-suite runtests
@@ -77,7 +76,7 @@ test-suite runtests
    Hs-Source-Dirs: testsrc
    GHC-Options: -Wall -Wno-orphans -Wcpp-undef -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wpartial-fields -Wredundant-constraints -Winvalid-haddock -Wunused-packages
    Default-Extensions:
-               ExistentialQuantification, MultiParamTypeClasses,
-               UndecidableInstances, FlexibleInstances,
-               FlexibleContexts, TypeSynonymInstances, CPP
+               ExistentialQuantification,
+               UndecidableInstances,
+               CPP
    Other-Modules: TestNum, TestTime, TestMap

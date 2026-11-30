@@ -18,6 +18,7 @@ module SDL.Vect
   ) where
 
 #if defined(nolinear)
+
 import SDL.Internal.Vect as Vect
 #else
 import Linear as Vect

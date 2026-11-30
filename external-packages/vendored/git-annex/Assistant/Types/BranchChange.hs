@@ -7,6 +7,13 @@
 
 module Assistant.Types.BranchChange where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Functor ((<$>))
+import System.IO (IO)
+
 import Control.Concurrent.MSampleVar
 
 newtype BranchChangeHandle = BranchChangeHandle (MSampleVar ())

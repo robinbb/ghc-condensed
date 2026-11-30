@@ -2,6 +2,8 @@
 
 module Language.PureScript.Errors.JSON where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Data.Aeson.TH qualified as A

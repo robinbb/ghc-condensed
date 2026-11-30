@@ -1,6 +1,14 @@
 
 module Test.Ninja(main) where
 
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either(Right))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False), otherwise, (&&), (||))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Data.Eq (Eq((==)))
+
 import Development.Shake
 import qualified Development.Shake.Config as Config
 import System.Directory(copyFile, removeFile)

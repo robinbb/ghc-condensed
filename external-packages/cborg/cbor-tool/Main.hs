@@ -5,6 +5,10 @@ module Main
   ( main -- :: IO ()
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import           Control.Monad
 import           System.FilePath
 import           System.Environment

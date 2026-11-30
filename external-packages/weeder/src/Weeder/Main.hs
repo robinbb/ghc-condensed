@@ -1,10 +1,6 @@
-{-# language ApplicativeDo #-}
-{-# language ScopedTypeVariables #-}
 {-# language BlockArguments #-}
-{-# language FlexibleContexts #-}
 {-# language NamedFieldPuns #-}
 {-# language OverloadedStrings #-}
-{-# language LambdaCase #-}
 {-# language RecordWildCards #-}
 
 -- | This module provides an entry point to the Weeder executable.
@@ -12,6 +8,25 @@
 module Weeder.Main ( main, mainWithConfig, getHieFiles ) where
 
 -- async
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Traversable (Traversable(traverse))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
+import System.IO (FilePath, IO, putStrLn, writeFile)
+import Prelude (Integer, Num(fromInteger))
+
 import Control.Concurrent.Async ( async, link, ExceptionInLinkedThread ( ExceptionInLinkedThread ) )
 
 -- base
@@ -40,8 +55,7 @@ import qualified System.FilePath.Glob as Glob
 -- ghc
 import GHC.Iface.Ext.Binary ( HieFileResult( HieFileResult, hie_file_result ), readHieFileWithVersion )
 import GHC.Iface.Ext.Types ( HieFile( hie_hs_file ), hieVersion )
-import GHC.Types.Name.Cache ( initNameCache, NameCache )
-import GHC.Builtin.Utils (knownKeyNames)
+import GHC.Types.Name.Cache ( newNameCache, NameCache )
 
 -- optparse-applicative
 import Options.Applicative
@@ -128,39 +142,38 @@ data CLIArguments = CLIArguments
 
 
 parseCLIArguments :: Parser CLIArguments
-parseCLIArguments = do
-    configPath <- strOption
+parseCLIArguments = CLIArguments
+    <$> strOption
         ( long "config"
             <> help "A file path for Weeder's configuration."
             <> value "./weeder.toml"
             <> metavar "<weeder.toml>"
         )
-    hieExt <- strOption
+    <*> strOption
         ( long "hie-extension"
             <> value ".hie"
             <> help "Extension of HIE files"
             <> showDefault
         )
-    hieDirectories <- many (
+    <*> many (
         strOption
             ( long "hie-directory"
                 <> help "A directory to look for .hie files in. Maybe specified multiple times. Default ./."
             )
         )
-    requireHsFiles <- switch
+    <*> switch
           ( long "require-hs-files"
               <> help "Skip stale .hie files with no matching .hs modules"
           )
-    writeDefaultConfig <- switch
+    <*> switch
           ( long "write-default-config"
               <> help "Write a default configuration file if the one specified by --config does not exist"
           )
-    noDefaultFields <- switch
+    <*> switch
           ( long "no-default-fields"
               <> help "Do not use default field values for missing fields in the configuration."
           )
-    capabilities <- nParser <|> jParser
-    pure CLIArguments{..}
+    <*> (nParser <|> jParser)
     where
       jParser = Just <$> option auto
           ( short 'j'
@@ -262,7 +275,7 @@ getHieFiles hieExt hieDirectories requireHsFiles = do
 
   nameCache <-
     -- See: https://gitlab.haskell.org/ghc/ghc/-/issues/26055
-    initNameCache 'r' knownKeyNames
+    newNameCache
 
   a <- async $ handleWeederException do
     readHieFiles nameCache hieFilePaths hieFileResultsChan hsFilePaths

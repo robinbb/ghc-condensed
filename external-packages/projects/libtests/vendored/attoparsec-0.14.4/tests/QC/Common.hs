@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, FlexibleInstances #-}
+{-# LANGUAGE CPP #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 module QC.Common
     (
@@ -14,6 +14,8 @@ module QC.Common
     , repackT_
     , liftOp
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 #if !MIN_VERSION_base(4,8,0)
 import Control.Applicative ((<*>), (<$>))

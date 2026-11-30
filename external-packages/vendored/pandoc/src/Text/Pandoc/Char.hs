@@ -12,6 +12,14 @@ Character functions not defined in Data.Char.
 module Text.Pandoc.Char ( isCJK )
 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool, (&&), (||))
+import Data.Char (Char)
+import Data.Ord (Ord((<=), (>=)))
+
 -- | Returns True if character is CJK. Matches anything in:
 --
 -- * CJK Unified Ideographs Basic Block: U+4E00 - U+9FFF

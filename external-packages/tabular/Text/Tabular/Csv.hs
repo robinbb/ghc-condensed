@@ -1,5 +1,9 @@
 module Text.Tabular.Csv where
 
+import Data.List (map, zipWith)
+import Data.Function (($))
+import Data.String (String)
+
 import Data.List (intersperse, transpose)
 import Text.CSV (printCSV)
 import Text.Tabular

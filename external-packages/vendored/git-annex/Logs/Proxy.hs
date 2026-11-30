@@ -13,6 +13,16 @@ module Logs.Proxy (
 	recordProxies,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord)
+import Text.Show (Show)
+
 import qualified Annex
 import Annex.Common
 import qualified Annex.Branch

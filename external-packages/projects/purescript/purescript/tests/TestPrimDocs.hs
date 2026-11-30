@@ -1,5 +1,8 @@
 module TestPrimDocs where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
 import Prelude
 
 import Data.List (sort)

@@ -20,6 +20,8 @@ module Network.HPACK.Types (
     BufferOverrun (..),
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Control.Exception as E
 import Network.ByteOrder (Buffer, BufferOverrun (..), BufferSize)
 

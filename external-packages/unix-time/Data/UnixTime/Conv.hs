@@ -14,6 +14,24 @@ module Data.UnixTime.Conv (
     toEpochTime
 ) where
 
+import Control.Monad ((>>=))
+import Data.String (fromString)
+
+import Data.List (filter, map, sum)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst)
+import Data.Bool (Bool(True), not, (&&))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord(min, (<)))
+import Data.Int (Int)
+import Text.Read (read)
+import System.IO (IO)
+import Prelude (Integral(toInteger), Num(fromInteger, (*), (+)),
+                fromIntegral, seq)
+
 import Data.ByteString.Char8 (ByteString)
 import qualified Data.ByteString.Char8 as BS
 import Data.ByteString.Internal (createAndTrim)

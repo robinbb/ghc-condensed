@@ -23,8 +23,6 @@ module Control.Lens.Empty
   , pattern Empty
   ) where
 
-import Prelude ()
-
 import Control.Lens.Iso
 import Control.Lens.Fold
 import Control.Lens.Prism

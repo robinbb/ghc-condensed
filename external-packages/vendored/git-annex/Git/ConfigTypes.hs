@@ -9,6 +9,15 @@
 
 module Git.ConfigTypes where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (fst)
+import Data.Function (($))
+import Data.Eq (Eq)
+
 import Data.Char
 import Numeric
 import qualified Data.ByteString.Char8 as S8

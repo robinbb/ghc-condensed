@@ -1,5 +1,7 @@
 module Data.Generics.Traversable.Core where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import GHC.Exts (Constraint)
 
 class GTraversable (c :: * -> Constraint) a where

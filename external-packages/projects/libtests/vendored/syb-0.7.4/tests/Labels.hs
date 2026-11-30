@@ -1,6 +1,7 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 
 module Labels (tests) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 -- This module tests availability of field labels.
 

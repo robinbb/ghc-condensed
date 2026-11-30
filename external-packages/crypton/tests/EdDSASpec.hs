@@ -7,6 +7,19 @@
 
 module EdDSASpec (spec) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just))
+import Data.Either (either)
+import Data.Bool (Bool(False, True))
+import Data.Function (id, ($), (.))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (error, type (~))
+
 import Crypto.ECC
 import Crypto.Error
 import Crypto.Hash.Algorithms

@@ -24,6 +24,9 @@ module Optics.Cons
   , pattern (:>)
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import GHC.OverloadedLabels (fromLabel)
+
 import Data.Vector (Vector)
 import Data.Vector.Primitive (Prim)
 import Data.Vector.Storable (Storable)

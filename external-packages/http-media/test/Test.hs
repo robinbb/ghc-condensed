@@ -1,5 +1,9 @@
 module Main (main) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Network.HTTP.Media.Accept.Tests as Accept
 import qualified Network.HTTP.Media.Charset.Tests as Charset
 import qualified Network.HTTP.Media.Encoding.Tests as Encoding

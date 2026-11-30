@@ -8,6 +8,8 @@ module System.Console.Docopt.NoTH
   )
   where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Map as M hiding (null)
 import System.Exit
 

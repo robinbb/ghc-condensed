@@ -1,13 +1,8 @@
 {-# OPTIONS_GHC -fno-warn-orphans #-} -- TODO
 {-# LANGUAGE CPP                  #-}
-{-# LANGUAGE DeriveDataTypeable   #-}
-{-# LANGUAGE FlexibleContexts     #-}
-{-# LANGUAGE FlexibleInstances    #-}
 {-# LANGUAGE PatternGuards        #-}
-{-# LANGUAGE RankNTypes           #-}
 {-# LANGUAGE StandaloneDeriving   #-}
 {-# LANGUAGE TemplateHaskell      #-}
-{-# LANGUAGE TypeSynonymInstances #-}
 
 -- | This module is a staging ground
 -- for to-be-organized-and-merged-nicely code.
@@ -15,6 +10,21 @@
 module Language.Haskell.Meta.Utils (
     module Language.Haskell.Meta.Utils
 ) where
+
+import Prelude (fromInteger)
+
+import Data.List (concat, elem, filter, foldl1, foldr, iterate, lookup, map,
+                  reverse, unlines, zipWith, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Char (Char)
+import Data.Function (const, id, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Num((+)), error, seq)
 
 import           Control.Monad
 import           Data.Generics                  hiding (Fixity)

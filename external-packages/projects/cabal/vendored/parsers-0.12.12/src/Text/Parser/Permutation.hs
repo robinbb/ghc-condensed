@@ -1,5 +1,4 @@
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  Text.Parser.Permutation
@@ -25,6 +24,11 @@ module Text.Parser.Permutation
     , (<||>), (<$$>)
     , (<|?>), (<$?>)
     ) where
+
+import Data.List (map, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Function (flip, id, ($), (.))
+import Data.Functor (Functor(fmap))
 
 import Control.Applicative
 import qualified Data.Foldable as F (asum)

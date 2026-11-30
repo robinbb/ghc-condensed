@@ -1,7 +1,5 @@
 {-# LANGUAGE CPP  #-}
-{-# LANGUAGE FlexibleContexts  #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE ViewPatterns #-}
 {- |
    Module      : Text.Pandoc.Readers.Mdoc
@@ -15,6 +13,26 @@
 Conversion of mdoc to 'Pandoc' document.
 -}
 module Text.Pandoc.Readers.Mdoc (readMdoc) where
+
+import Control.Monad (fail)
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (all, elem, foldl, map, null, reverse, (++))
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Either (Either, either)
+import Data.Tuple (uncurry)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (const, id, ($), (.))
+import Data.Functor (Functor(fmap, (<$)), (<$>))
+import Control.Monad (Monad(return, (>>), (>>=)), mapM)
+import Control.Applicative (Applicative(pure, (*>), (<*)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord)
+import Data.Enum (Enum)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show(show))
 
 import Data.Char (isAsciiLower, toUpper)
 import Data.Default (Default)

@@ -20,6 +20,20 @@ module Aws.DynamoDb.Commands.Scan
     , ScanResponse (..)
     ) where
 
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Bool (Bool(False))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return), MonadFail(fail))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Text.Read (Read)
+import Text.Show (Show)
+
 -------------------------------------------------------------------------------
 import           Control.Applicative
 import           Data.Aeson

@@ -1,5 +1,6 @@
 module Language.PureScript.CoreImp.Module where
 
+
 import Protolude
 import Data.List.NonEmpty qualified as NEL (NonEmpty)
 

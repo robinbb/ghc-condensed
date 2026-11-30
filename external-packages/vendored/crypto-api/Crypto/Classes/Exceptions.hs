@@ -3,7 +3,6 @@
 -- or @Maybe result@.
 --
 -- NB This module is experimental and might go away or be re-arranged.
-{-# LANGUAGE DeriveDataTypeable #-}
 module Crypto.Classes.Exceptions 
     ( -- * Classes
       C.Hash(..), C.AsymCipher, R.CryptoRandomGen, C.BlockCipher
@@ -34,6 +33,14 @@ module Crypto.Classes.Exceptions
     , C.Signing, C.signingKeyLength, C.verifyingKeyLength, C.verify
     , C.publicKeyLength, C.privateKeyLength, C.buildKeyPairIO
     ) where
+
+import Data.Maybe (Maybe, maybe)
+import Data.Either (Either, either)
+import Data.Function (id, (.))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Text.Read (Read)
+import Text.Show (Show)
 
 import qualified Crypto.Random     as R
 import           Crypto.Random     (CryptoRandomGen)

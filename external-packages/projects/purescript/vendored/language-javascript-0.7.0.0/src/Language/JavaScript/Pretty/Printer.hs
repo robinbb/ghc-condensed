@@ -1,5 +1,5 @@
 
-{-# LANGUAGE FlexibleInstances, NoOverloadedStrings, TypeSynonymInstances #-}
+{-# LANGUAGE NoOverloadedStrings #-}
 
 module Language.JavaScript.Pretty.Printer
     ( -- * Printing
@@ -7,6 +7,17 @@ module Language.JavaScript.Pretty.Printer
     , renderToString
     , renderToText
     ) where
+
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($), (.))
+import Data.Ord (Ord((<)))
+import Data.Int (Int)
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Prelude (Num((+), (-)))
 
 import Blaze.ByteString.Builder (Builder, toLazyByteString)
 import Data.List

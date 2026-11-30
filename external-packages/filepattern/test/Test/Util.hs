@@ -11,6 +11,8 @@ module Test.Util(
     FP.StepNext(..)
     ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Exception.Extra
 import Control.Monad.Extra
 import Data.List.Extra

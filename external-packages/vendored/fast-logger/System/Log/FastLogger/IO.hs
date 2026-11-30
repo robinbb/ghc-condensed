@@ -8,6 +8,13 @@
 
 module System.Log.FastLogger.IO where
 
+import Prelude (fromInteger)
+
+import Data.Bool (otherwise)
+import Data.Function (($))
+import System.IO (IO)
+import Prelude (error)
+
 import Data.ByteString.Builder.Extra (Next (..))
 import qualified Data.ByteString.Builder.Extra as BBE
 import Foreign.ForeignPtr (withForeignPtr)

@@ -1,6 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE ViewPatterns #-}
 -----------------------------------------------------------------------------
@@ -21,6 +18,15 @@ module Data.Text.Lazy.Lens
   , utf8
   , pattern Text
   ) where
+
+import Prelude (fromInteger)
+
+import Data.Tuple (snd)
+import Data.Char (Char)
+import Data.Function (const, (.))
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Num((+)), seq)
 
 import Control.Lens.Type
 import Control.Lens.Getter

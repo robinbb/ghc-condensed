@@ -1,8 +1,20 @@
-{-# LANGUAGE TypeFamilies, ConstraintKinds, ScopedTypeVariables #-}
-{-# LANGUAGE DeriveDataTypeable, TypeOperators, GeneralizedNewtypeDeriving #-}
+{-# LANGUAGE TypeFamilies, ConstraintKinds #-}
+{-# LANGUAGE TypeOperators, GeneralizedNewtypeDeriving #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 
 module Test.Oracle(main) where
+
+import Prelude (fromInteger, negate)
+
+import Data.Either (Either(Right))
+import Data.Bool (Bool(False), not)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (appendFile, writeFile)
+import Prelude (type (~))
 
 import Development.Shake
 import Development.Shake.Classes

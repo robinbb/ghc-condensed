@@ -4,6 +4,8 @@
 -- License: BSD3
 module Data.Conduit.Codec.QuotedPrintable where
 
+import Control.Monad (Monad)
+
 import qualified Codec.Binary.QuotedPrintable as Qp
 import qualified Data.Conduit.Codec.Util as U
 

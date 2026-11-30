@@ -1,10 +1,13 @@
-{-# LANGUAGE CPP, DataKinds, DeriveGeneric, OverloadedStrings, ScopedTypeVariables #-}
+{-# LANGUAGE CPP, DeriveGeneric, OverloadedStrings #-}
 
 {-# OPTIONS_GHC -Wno-orphans -Wno-unused-top-binds #-}
 
 module Main
     ( main
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 
 import Control.Applicative (Const)
 import qualified Data.ByteString as B

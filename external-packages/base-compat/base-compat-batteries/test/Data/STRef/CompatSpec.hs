@@ -1,5 +1,12 @@
 module Data.STRef.CompatSpec (main, spec) where
 
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num((+)))
+
 import           Test.Hspec
 
 import           Control.Monad

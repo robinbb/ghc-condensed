@@ -9,4 +9,8 @@
 
 module Upgrade.V3 (upgrade) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Upgrade.V4 (upgrade)

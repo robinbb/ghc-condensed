@@ -2,6 +2,12 @@
 -- | Tree diffing working on @containers@ 'Tree'.
 module Data.TreeDiff.Tree (treeDiff, EditTree (..), Edit (..)) where
 
+import Data.List (map)
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Text.Show (Show)
+
 import Data.Tree          (Tree (..))
 import Data.TreeDiff.List
 

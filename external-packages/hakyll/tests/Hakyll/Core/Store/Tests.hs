@@ -5,6 +5,18 @@ module Hakyll.Core.Store.Tests
     ) where
 
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO)
+import Prelude (undefined)
+
 --------------------------------------------------------------------------------
 import           Data.Typeable           (typeOf)
 import qualified Test.QuickCheck         as Q

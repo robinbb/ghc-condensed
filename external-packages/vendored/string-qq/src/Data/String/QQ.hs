@@ -21,6 +21,7 @@
 -- (For GHC versions 6, write "[$s||]" instead of "[s||]".)
 --
 module Data.String.QQ (s) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import GHC.Exts (IsString(..))
 import qualified Language.Haskell.TH as TH
 import Language.Haskell.TH.Quote

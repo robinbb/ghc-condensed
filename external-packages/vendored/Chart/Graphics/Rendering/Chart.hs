@@ -51,6 +51,8 @@ module Graphics.Rendering.Chart(
 
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Graphics.Rendering.Chart.Geometry
 import Graphics.Rendering.Chart.Drawing
 import Graphics.Rendering.Chart.Renderable

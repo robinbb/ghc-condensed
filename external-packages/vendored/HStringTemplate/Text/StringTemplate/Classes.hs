@@ -1,9 +1,10 @@
-{-# LANGUAGE ExistentialQuantification, FlexibleInstances, StandaloneDeriving, GeneralizedNewtypeDeriving, TypeSynonymInstances #-}
+{-# LANGUAGE ExistentialQuantification, StandaloneDeriving, GeneralizedNewtypeDeriving #-}
 {-# OPTIONS_HADDOCK not-home #-}
 module Text.StringTemplate.Classes
     (SElem(..), StringTemplateShows(..), ToSElem(..), SMap, STShow(..),
      StFirst(..), Stringable(..), stShowsToSE
     ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified Data.Map as M
 import Data.List
 import Data.Monoid

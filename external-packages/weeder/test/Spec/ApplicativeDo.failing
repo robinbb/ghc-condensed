@@ -1,2 +1,1 @@
-main: test/Spec/ApplicativeDo/ApplicativeDo.hs:6:1: (Instance) :: Functor Foo
-main: test/Spec/ApplicativeDo/ApplicativeDo.hs:9:1: (Instance) :: Applicative Foo
+main: test/Spec/ApplicativeDo/ApplicativeDo.hs:24:1: (Instance) :: Monad Foo

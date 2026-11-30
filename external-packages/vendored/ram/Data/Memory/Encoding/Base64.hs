@@ -14,7 +14,6 @@
 {-# LANGUAGE UnboxedTuples     #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE BangPatterns      #-}
-{-# LANGUAGE Rank2Types        #-}
 module Data.Memory.Encoding.Base64
     ( toBase64
     , toBase64URL
@@ -25,6 +24,8 @@ module Data.Memory.Encoding.Base64
     , fromBase64URLUnpadded
     , fromBase64OpenBSD
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import           Data.Memory.Internal.Compat
 import           Data.Memory.Internal.Imports

@@ -1,10 +1,8 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE KindSignatures #-}
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TypeApplications #-}
 
@@ -14,9 +12,22 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DerivingVia #-}
-{-# LANGUAGE TypeInType #-}
 #endif
 
+import Prelude (fromInteger)
+import Data.List (length, map, zipWith, (++))
+import Data.Tuple (uncurry)
+import Data.Bool ((&&))
+import Data.Function (($))
+import Control.Applicative (Applicative((*>), (<*)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, max, min, (<), (<=), (>)))
+import Data.Enum (Enum(enumFromTo))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mconcat))
+import Text.Show (Show(show))
+import Prelude (Num((*), (+), (-)), error, ($!))
 import Control.Monad
 import Control.Monad.ST
 import Data.Complex
@@ -189,6 +200,8 @@ main = do
       ]
     ]
 
+-- QuickCheck 2.19 provides these instances itself.
+#if !MIN_VERSION_QuickCheck(2,19,0)
 deriving instance Arbitrary a => Arbitrary (Down a)
 -- Const, Dual, Sum, Product: all have Arbitrary instances defined
 -- in QuickCheck itself
@@ -196,6 +209,7 @@ deriving instance Arbitrary a => Arbitrary (Semigroup.First a)
 deriving instance Arbitrary a => Arbitrary (Semigroup.Last a)
 deriving instance Arbitrary a => Arbitrary (Semigroup.Min a)
 deriving instance Arbitrary a => Arbitrary (Semigroup.Max a)
+#endif
 
 word8 :: Proxy Word8
 word8 = Proxy
@@ -383,6 +397,8 @@ instance Arbitrary1 SmallArray where
 instance Arbitrary a => Arbitrary (SmallArray a) where
   arbitrary = fmap smallArrayFromList QC.arbitrary
 
+-- QuickCheck 2.19 provides this instance itself.
+#if !MIN_VERSION_QuickCheck(2,19,0)
 instance Arbitrary ByteArray where
   arbitrary = do
     xs <- QC.arbitrary :: Gen [Word8]
@@ -391,6 +407,7 @@ instance Arbitrary ByteArray where
       iforM_ xs $ \ix x -> do
         writeByteArray a ix x
       unsafeFreezeByteArray a
+#endif
 
 instance (Arbitrary a, Prim a) => Arbitrary (PrimArray a) where
   arbitrary = do

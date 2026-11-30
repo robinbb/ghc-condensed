@@ -7,6 +7,12 @@
 
 module Types.Mime where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.String (String)
+
 type MimeType = String
 
 type MimeEncoding = String

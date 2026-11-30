@@ -133,6 +133,8 @@ module System.FilePath.MODULE_NAME.ByteString
     )
     where
 
+import Data.String (fromString)
+
 import Data.ByteString (ByteString)
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Char8 as B8

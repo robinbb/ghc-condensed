@@ -1,7 +1,7 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 {-# LANGUAGE TypeApplications #-}
 
 module PropertyRTFunctors ( roundTripFunctorsTests ) where
+
 
 import Prelude.Compat
 

@@ -9,6 +9,8 @@ Maintainer  : Albert Krewinkel <tarleb@hslua.org>
 A simple Lua REPL.
 -}
 module Main (main) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 import Control.Monad (void)
 import HsLua.Core  as Lua (Exception, openlibs, run)
 import HsLua.REPL (Config (..), defaultConfig, repl, setup)

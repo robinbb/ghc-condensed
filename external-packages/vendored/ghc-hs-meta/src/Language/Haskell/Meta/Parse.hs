@@ -4,6 +4,8 @@
 -- | This module is here to parse Haskell expression using the GHC Api
 module Language.Haskell.Meta.Parse (parseExp, parseExpWithExts, parseExpWithFlags, parseHsExpr) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 #if MIN_VERSION_ghc(9,4,0)
 import GHC.Parser.Errors.Ppr ()
 import GHC.Parser.Annotation (LocatedA)

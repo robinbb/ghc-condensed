@@ -2,6 +2,7 @@
 build-depends: base, criterion
 -}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Criterion.Main
 
 -- The function we're benchmarking.

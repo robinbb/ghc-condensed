@@ -25,6 +25,15 @@ module Data.ByteString.Base64.Lazy
     , decodeLenient
     ) where
 
+import Prelude (fromInteger)
+
+import Data.List (map)
+import Data.Either (Either(Left, Right))
+import Data.Bool ((||))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+
 import Data.ByteString.Base64.Internal
 import qualified Data.ByteString.Base64     as B64
 import qualified Data.ByteString            as S

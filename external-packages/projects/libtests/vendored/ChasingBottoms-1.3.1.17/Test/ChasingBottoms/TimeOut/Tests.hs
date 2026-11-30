@@ -2,6 +2,8 @@
 
 module Test.ChasingBottoms.TimeOut.Tests (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- The "Micro" variants are not tested directly, but they are used
 -- internally by the functions below.
 

@@ -59,6 +59,25 @@ module Yamlet.Internal.FromYaml
   , nullNode
   ) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
+import Data.List (any, concatMap, drop, elem, length, lookup, map, minimum,
+                  null, reverse, scanl, zip, zip3, (++))
+import Data.Either (Either(Left, Right), either)
+import Data.Tuple (fst, snd, uncurry)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Char (Char)
+import Data.Function (const, flip, id, ($), (.))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((==)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Double, Float, Integer,
+                Num(abs, fromInteger, negate, (*), (+), (-)), RealFloat,
+                errorWithoutStackTrace, ($!))
+
 import Control.Applicative
 import Control.Monad
 import Data.Containers.ListUtils

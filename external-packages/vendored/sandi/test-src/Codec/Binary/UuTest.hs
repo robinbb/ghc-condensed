@@ -4,6 +4,8 @@
 
 module Codec.Binary.UuTest where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Codec.TestUtils
 import qualified Codec.Binary.Uu as Uu
 

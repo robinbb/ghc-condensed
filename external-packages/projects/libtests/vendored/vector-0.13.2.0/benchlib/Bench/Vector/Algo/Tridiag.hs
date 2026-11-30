@@ -1,5 +1,7 @@
 module Bench.Vector.Algo.Tridiag ( tridiag ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Vector.Unboxed as V
 
 tridiag :: (Vector Double, Vector Double, Vector Double, Vector Double)

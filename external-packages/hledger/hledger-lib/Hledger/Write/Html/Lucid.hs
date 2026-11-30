@@ -11,6 +11,18 @@ module Hledger.Write.Html.Lucid (
     formatCell,
     ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (filter, map, (++))
+import Data.Bool (not)
+import Data.Function (id, ($), (.))
+import Control.Applicative (Applicative(pure))
+import Data.Ord (Ord((>)))
+import Text.Show (Show(show))
+
 import           Data.Foldable (traverse_)
 import Data.Text qualified as Text
 import Lucid.Base qualified as L

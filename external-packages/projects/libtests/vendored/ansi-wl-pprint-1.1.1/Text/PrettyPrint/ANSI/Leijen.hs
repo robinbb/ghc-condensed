@@ -161,7 +161,6 @@ module Text.PrettyPrint.ANSI.Leijen
    column, columns, nesting, width
    ) where
 
-import Prelude ()
 import "prettyprinter-compat-ansi-wl-pprint"  Text.PrettyPrint.ANSI.Leijen
 
 -- $DocumentAlgebra

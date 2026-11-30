@@ -1,5 +1,4 @@
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE DeriveFunctor #-}
 {-# LANGUAGE Safe #-}
 -----------------------------------------------------------------------------
@@ -22,6 +21,11 @@ module Data.Profunctor.Mapping
   , traverseMapping
   , closedMapping
   ) where
+
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad)
+import Control.Applicative (Applicative)
 
 import Control.Arrow (Kleisli(..))
 import Data.Bifunctor.Tannen

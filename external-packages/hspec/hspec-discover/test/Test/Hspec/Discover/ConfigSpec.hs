@@ -1,5 +1,7 @@
 module Test.Hspec.Discover.ConfigSpec (main, spec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Helper
 
 import           Test.Hspec.Discover.Config

@@ -17,6 +17,8 @@ module Criterion.EmbeddedData
   , chartContents
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.ByteString (ByteString)
 import Data.FileEmbed (embedDir, embedFile)
 import Language.Haskell.TH.Syntax (runIO)

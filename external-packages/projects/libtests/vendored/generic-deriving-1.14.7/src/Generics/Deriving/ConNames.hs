@@ -1,10 +1,5 @@
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE Safe #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE TypeSynonymInstances #-}
 
 {- |
 Module      :  Generics.Deriving.ConNames
@@ -25,6 +20,10 @@ module Generics.Deriving.ConNames (
     ConNames(..), conNames, conNameOf
 
   ) where
+
+import Data.List ((++))
+import Data.String (String)
+import Prelude (asTypeOf, undefined)
 
 import Generics.Deriving.Base
 

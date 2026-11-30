@@ -31,6 +31,15 @@ module Logs.UUIDBased (
 	simpleMap,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (either)
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((/=)))
+
 import qualified Data.Map as M
 
 import Common

@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase           #-}
 {-# LANGUAGE OverloadedStrings    #-}
 {- |
    Module      : Text.Pandoc.Lua.Marshal.ImageSize
@@ -12,6 +11,15 @@ module Text.Pandoc.Lua.Marshal.ImageSize
   ( pushImageType
   , pushImageSize
   ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (map)
+import Data.Function ((.))
+import Text.Show (Show(show))
 
 import Data.Char (toLower)
 import HsLua

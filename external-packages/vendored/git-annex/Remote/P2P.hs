@@ -12,6 +12,16 @@ module Remote.P2P (
 	chainGen
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (const, ($))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+
 import Annex.Common
 import qualified Annex
 import qualified P2P.Protocol as P2P

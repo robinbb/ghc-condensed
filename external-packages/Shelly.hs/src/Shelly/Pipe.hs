@@ -1,5 +1,4 @@
-{-# LANGUAGE FlexibleInstances, TypeSynonymInstances,
-             TypeFamilies, ExistentialQuantification #-}
+{-# LANGUAGE TypeFamilies, ExistentialQuantification #-}
 
 -- | This module is a wrapper for the module "Shelly".
 -- The only difference is a main type 'Sh'. In this module
@@ -92,6 +91,17 @@ module Shelly.Pipe
          , findDirFilter, findDirFilterWhen, findFoldDirFilter
          , followSymlink
          ) where
+
+import Data.List (and, concat, (++))
+import Data.Maybe (Maybe)
+import Data.Bool (Bool)
+import Data.Function (flip, ($), (.))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (FilePath, IO)
+import Prelude (Double, type (~))
+import qualified Prelude (concatMap)
 
 import qualified Shelly as S
 

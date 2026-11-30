@@ -128,6 +128,15 @@ module SDL.Raw.Event (
   eventBufferSize
 ) where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
+import Data.Bool (Bool)
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.Ord (Ord((>)))
+import System.IO (IO)
+
 import Control.Monad.IO.Class
 import Data.Int
 import Data.Word

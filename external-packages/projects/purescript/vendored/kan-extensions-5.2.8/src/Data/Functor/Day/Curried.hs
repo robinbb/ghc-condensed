@@ -1,4 +1,3 @@
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE TypeOperators #-}
 -------------------------------------------------------------------------------------------
@@ -26,6 +25,10 @@ module Data.Functor.Day.Curried
   , composedAdjointToCurried, curriedToComposedAdjoint
   , liftCurried, lowerCurried, rap
   ) where
+
+import Data.Function (id, ($), (.))
+import Control.Applicative (Applicative(liftA2, pure, (<*>)))
+import Prelude (type (~))
 
 import qualified Control.Applicative as App
 import Data.Functor.Adjunction

@@ -1,4 +1,10 @@
 module Data.MemoUgly(memoIO, memo) where
+import Control.Monad ((>>), (>>=))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function ((.))
+import Control.Monad (Monad(return))
+import Data.Ord (Ord)
+import System.IO (IO)
 import Control.Concurrent.MVar
 import qualified Data.Map as M
 import System.IO.Unsafe(unsafePerformIO)

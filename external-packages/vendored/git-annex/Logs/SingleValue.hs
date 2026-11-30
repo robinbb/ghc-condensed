@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 
 {- git-annex single-value log
  -
@@ -19,6 +18,14 @@ module Logs.SingleValue (
 	getLog,
 	setLog,
 ) where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($))
+import Data.Ord (Ord)
+import Prelude (asTypeOf)
 
 import Annex.Common
 import qualified Annex.Branch

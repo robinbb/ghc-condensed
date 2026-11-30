@@ -1,8 +1,11 @@
-{-# LANGUAGE BangPatterns, CPP, FlexibleInstances, OverloadedStrings,
-             RecordWildCards, TypeSynonymInstances #-}
+{-# LANGUAGE BangPatterns, CPP, OverloadedStrings,
+             RecordWildCards #-}
 {-# OPTIONS_GHC -funbox-strict-fields #-}
 
 module Main ( main ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 
 import Control.Applicative as AP
 import Control.Exception (evaluate)

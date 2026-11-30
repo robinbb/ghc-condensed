@@ -32,7 +32,6 @@ common common-options
                      , scientific           >= 0.3    && < 0.4
                      , vector               >= 0.7    && < 0.14
   default-extensions:  BangPatterns
-                     , LambdaCase
                      , OverloadedStrings
                      , TypeApplications
   ghc-options:         -Wall

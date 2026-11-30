@@ -1,5 +1,8 @@
 module TestDocs where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
 import Prelude
 import Protolude (tailDef)
 

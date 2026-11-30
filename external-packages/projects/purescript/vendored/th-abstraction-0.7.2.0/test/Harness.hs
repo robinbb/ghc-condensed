@@ -18,6 +18,14 @@ module Harness
   , equateCxt
   ) where
 
+import Data.List (length, map, zip, (++))
+import Data.Either (Either(Left, Right), either)
+import Data.Bool (otherwise)
+import Data.Function (id, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+
 import           Control.Monad
 import qualified Data.Map as Map
 import           Data.Map (Map)

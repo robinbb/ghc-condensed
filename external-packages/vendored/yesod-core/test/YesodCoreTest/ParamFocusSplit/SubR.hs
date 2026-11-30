@@ -1,6 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE QuasiQuotes #-}
 {-# LANGUAGE StandaloneDeriving #-}
@@ -18,6 +15,10 @@
 -- (the @RouteAttrsNested (SubR a)@ instance head in particular, which used to
 -- be built from a bare constructor without the site's type argument).
 module YesodCoreTest.ParamFocusSplit.SubR where
+
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Text (Text)
 import Yesod.Core

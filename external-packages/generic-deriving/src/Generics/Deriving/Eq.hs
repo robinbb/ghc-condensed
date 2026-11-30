@@ -1,13 +1,8 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE DefaultSignatures #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE KindSignatures #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE TypeSynonymInstances #-}
 {-# LANGUAGE MagicHash #-}
 
 #include "HsBaseConfig.h"
@@ -23,6 +18,12 @@ module Generics.Deriving.Eq (
   , GEq'(..)
 
   ) where
+
+import Data.Maybe (Maybe)
+import Data.Either (Either)
+import Data.Bool ((&&))
+import Data.Eq (Eq((==)))
+import Prelude (IOError, Integer)
 
 import           Control.Applicative (Const, ZipList)
 

@@ -5,4 +5,5 @@
 module Foreign.Marshal.Compat.Repl.Batteries (
   module Foreign.Marshal.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" Foreign.Marshal.Compat

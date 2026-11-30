@@ -1,14 +1,11 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE Rank2Types #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE Trustworthy #-}
 
 #if __GLASGOW_HASKELL__ >= 806
-{-# LANGUAGE PolyKinds #-}
 #else
-{-# LANGUAGE TypeInType #-}
 #endif
 
 -----------------------------------------------------------------------------
@@ -46,6 +43,9 @@ module Control.Lens.Equality
   -- * Implementation Details
   , Identical(..)
   ) where
+
+import Data.Function (id)
+import Prelude (type (~))
 
 import Control.Lens.Type
 import Data.Proxy (Proxy)

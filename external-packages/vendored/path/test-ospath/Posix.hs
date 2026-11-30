@@ -1,11 +1,11 @@
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE TemplateHaskell #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE QuasiQuotes #-}
 
 -- | Test suite.
 
 module Posix (spec) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Test.Hspec
 

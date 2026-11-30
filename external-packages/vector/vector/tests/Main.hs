@@ -1,5 +1,7 @@
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Tests.Vector.UnitTests
 import qualified Tests.Vector.Boxed
 import qualified Tests.Vector.Primitive

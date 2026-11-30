@@ -7,6 +7,11 @@ module Yamlet.Aeson.Bench.Libraries
   ( libraryBenchmarks
   ) where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.DeepSeq
 import Data.Aeson qualified as J
 import Data.ByteString qualified as BS

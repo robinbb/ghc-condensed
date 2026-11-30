@@ -1,6 +1,19 @@
-{-# LANGUAGE RecordWildCards, PatternGuards, ScopedTypeVariables #-}
+{-# LANGUAGE RecordWildCards, PatternGuards #-}
 
 module Text.HTML.TagSoup.Implementation where
+
+import Data.List (concatMap, drop, filter, head, null, reverse, tail, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst)
+import Data.Bool (Bool(False, True), not, otherwise, (||))
+import Data.Char (Char)
+import Data.Function (id, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.String (String)
+import Text.Read (read)
+import Text.Show (Show(show))
+import Prelude (Integral(toInteger), Num(fromInteger), seq)
 
 import Text.HTML.TagSoup.Type
 import Text.HTML.TagSoup.Options
@@ -114,6 +127,7 @@ output ParseOptions{..} x = (if optTagTextMerge then tagTextMerge else id) $ go 
 
         -- chars
         chars x = charss False x
+        charsStr, charsEntsStr :: ((Position,[Tag str]),[Out]) -> ( ((Position,[Tag str]),[Out]) , str)
         charsStr x = (id *** fromString) $ chars x
         charsEntsStr x = (id *** fromString) $ charss True x
 

@@ -22,6 +22,9 @@
 -----------------------------------------------------------------------------
 module Data.Generics.Internal.VL.Iso where
 
+import Data.Function (id, ($), (.))
+import Data.Functor (Functor(fmap))
+
 import Data.Coerce (coerce)
 import Data.Functor.Identity (Identity(..))
 import Data.Profunctor

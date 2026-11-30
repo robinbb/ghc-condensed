@@ -22,6 +22,22 @@ THE SOFTWARE.
 -}
 module Data.Colour.RGB where
 
+import Prelude (fromInteger, fromRational)
+
+import Data.List (dropWhile, map, maximum, minimum, take, zipWith)
+import Data.Maybe (Maybe(Just))
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (<=), (>)))
+import Data.Ratio (Rational)
+import Text.Read (Read(readsPrec), lex, readParen)
+import Text.Show (Show(showsPrec), showParen, showString)
+import Prelude (Fractional((/)), Num((*), (+), (-)),
+                RealFrac(properFraction), fromIntegral)
+
 import Data.List (elemIndex, transpose)
 import Data.Colour.Matrix
 import Data.Colour.CIE.Chromaticity

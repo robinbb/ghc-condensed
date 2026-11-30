@@ -2,6 +2,15 @@
 
 module Main where
 
+import Data.String (fromString)
+
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Text.Show (Show)
+import System.IO (IO)
+
 import Control.Applicative
 import Data.Either.Validation
 import Data.Monoid (Sum(..))

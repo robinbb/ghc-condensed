@@ -12,6 +12,15 @@ Utility functions for splitting documents into slides for slide
 show formats (dzslides, revealjs, s5, slidy, slideous, beamer).
 -}
 module Text.Pandoc.Slides ( getSlideLevel, prepSlides ) where
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (reverse, (++))
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function ((.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(min, (<), (<=)))
+import Data.Int (Int)
 import Text.Pandoc.Definition
 
 -- | Find level of header that starts slides (defined as the least header

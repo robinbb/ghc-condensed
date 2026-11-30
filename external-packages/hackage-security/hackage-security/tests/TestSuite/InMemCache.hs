@@ -3,6 +3,8 @@ module TestSuite.InMemCache (
   , newInMemCache
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 -- base
 import Control.Exception
 import qualified Codec.Compression.GZip as GZip

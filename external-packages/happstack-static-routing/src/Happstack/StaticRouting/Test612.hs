@@ -1,8 +1,8 @@
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 
 module Happstack.StaticRouting.Test612 where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 -- Backport of Happstack.StaticRouting.Test to GHC 6.12.3
 

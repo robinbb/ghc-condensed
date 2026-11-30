@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# OPTIONS_GHC -fno-warn-missing-signatures #-}
 
@@ -57,6 +56,15 @@ module Crypto.ECC.Simple.Types (
     SEC_t571k1 (..),
     SEC_t571r1 (..),
 ) where
+
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Integer, Integral(div), Num((+), (-)), seq)
 
 import Crypto.Internal.Imports
 import Crypto.Number.Basic (numBits)

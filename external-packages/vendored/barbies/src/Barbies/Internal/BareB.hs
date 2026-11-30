@@ -1,4 +1,3 @@
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 module Barbies.Internal.BareB
@@ -14,6 +13,9 @@ module Barbies.Internal.BareB
   )
 
 where
+
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
 
 import Barbies.Generics.Bare(GBare(..))
 import Barbies.Internal.FunctorB (FunctorB(..))

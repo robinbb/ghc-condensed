@@ -1,6 +1,7 @@
-{-# LANGUAGE CPP, FlexibleInstances, FlexibleContexts, UndecidableInstances, MultiParamTypeClasses #-}
+{-# LANGUAGE CPP, UndecidableInstances #-}
 {-# OPTIONS_GHC -Wno-orphans -Wno-simplifiable-class-constraints #-}
 module Uniplate.Typeable where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Generics.Uniplate.Typeable
 #include "CommonInc.hs"
 

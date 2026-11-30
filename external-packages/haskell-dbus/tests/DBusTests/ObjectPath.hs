@@ -14,6 +14,17 @@
 
 module DBusTests.ObjectPath (test_ObjectPath) where
 
+import Control.Monad ((>>=), (>>))
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False))
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+
 import Data.List (intercalate)
 import Test.QuickCheck
 import Test.Tasty

@@ -1,5 +1,4 @@
 {-# LANGUAGE GADTs                   #-}
-{-# LANGUAGE PolyKinds               #-}
 {-# LANGUAGE TypeFamilies            #-}
 {-# LANGUAGE UndecidableInstances    #-}
 {-# LANGUAGE UndecidableSuperClasses #-}
@@ -12,6 +11,10 @@ module Barbies.Internal.Dicts
   )
 
 where
+
+import Data.Bool (Bool(True))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(showsPrec), showString)
 
 import Data.Functor.Classes (Show1(..))
 

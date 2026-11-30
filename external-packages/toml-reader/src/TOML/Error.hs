@@ -1,4 +1,3 @@
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE RecordWildCards #-}
 
@@ -10,6 +9,15 @@ module TOML.Error (
   DecodeError (..),
   renderTOMLError,
 ) where
+
+import Data.String (fromString)
+
+import Data.List (map)
+import Data.Function ((.))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
 
 import Control.Exception (Exception (..))
 import Data.List.NonEmpty (NonEmpty)

@@ -9,6 +9,17 @@
 
 module Git.Ref where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False), not, otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<)))
+import Data.String (String)
+import Prelude (Num((-)), fromIntegral)
+
 import Common
 import Git
 import Git.Command

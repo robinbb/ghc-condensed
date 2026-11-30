@@ -1,9 +1,21 @@
-{-# LANGUAGE FlexibleInstances #-}
 
 module Happstack.Server.Internal.MessageWrap (
         module Happstack.Server.Internal.MessageWrap
         ,defaultInputIter
    ) where
+
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
+import Data.List (break, drop, lookup, map, null, tail, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), not, (||))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return), (=<<))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
 
 import Control.Concurrent.MVar (tryTakeMVar, tryPutMVar, putMVar)
 import Control.Monad.Trans (MonadIO(liftIO))

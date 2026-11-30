@@ -21,6 +21,8 @@ module Data.Memory.Internal.CompatPrim
     , booleanPrim
     ) where
 
+import Data.Bool (Bool)
+
 import GHC.Prim
 
 -- | byteswap Word# to or from Big Endian

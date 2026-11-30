@@ -3,6 +3,8 @@ module Data.Digest.MD5Aux
     MD5(..), ABCD(..),
     Zord64, Str(..), BoolList(..), WordList(..)) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Char
 import Data.Bits
 import Data.Word

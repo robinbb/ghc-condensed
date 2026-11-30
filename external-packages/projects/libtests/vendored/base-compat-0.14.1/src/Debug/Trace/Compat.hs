@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 module Debug.Trace.Compat (
   module Base
 , traceId
@@ -9,6 +9,7 @@ module Debug.Trace.Compat (
 , traceShowWith
 , traceEventWith
 ) where
+
 
 import Debug.Trace as Base
 

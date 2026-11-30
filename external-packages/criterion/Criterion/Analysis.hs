@@ -1,5 +1,5 @@
 {-# LANGUAGE Trustworthy #-}
-{-# LANGUAGE BangPatterns, DeriveDataTypeable, RecordWildCards #-}
+{-# LANGUAGE BangPatterns, RecordWildCards #-}
 
 -- |
 -- Module      : Criterion.Analysis
@@ -42,7 +42,6 @@ import Criterion.Types
 import Data.Int (Int64)
 import Data.List.NonEmpty (NonEmpty(..))
 import Data.Maybe (fromJust)
-import Prelude ()
 import Prelude.Compat
 import Statistics.Function (sort)
 import Statistics.Quantile (weightedAvg)

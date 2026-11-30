@@ -14,6 +14,23 @@ module ParseMonad (
         setStartCode, getStartCode, getInput, setInput,
  ) where
 
+import Prelude (fromInteger)
+
+import Data.List (reverse, unwords, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Char (Char)
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Integral(div), Num((*), (+)), seq, undefined)
+
 import Control.Monad       ( liftM, ap, when )
 import Data.Map            ( Map )
 import Data.List.NonEmpty  ( pattern (:|) )

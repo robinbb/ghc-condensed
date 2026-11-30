@@ -1,12 +1,8 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE DefaultSignatures #-}
 {-# LANGUAGE EmptyCase #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE Safe #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE TypeSynonymInstances #-}
 
 module Generics.Deriving.Traversable (
   -- * Generic Traversable class
@@ -19,6 +15,13 @@ module Generics.Deriving.Traversable (
   , GTraversable'(..)
 
   ) where
+
+import Data.Maybe (Maybe)
+import Data.Either (Either)
+import Data.Function (id, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad)
+import Control.Applicative (Applicative(pure, (<*>)))
 
 import           Control.Applicative (Const, WrappedMonad(..), ZipList)
 

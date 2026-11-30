@@ -2,6 +2,13 @@
 {-# OPTIONS_HADDOCK hide #-}
 module Language.Haskell.Exts.ParseSyntax where
 
+import Data.Maybe (Maybe)
+import Data.Functor (Functor)
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+
 import Language.Haskell.Exts.Syntax hiding ( Type(..), Asst(..), Exp(..), FieldUpdate(..), XAttr(..), Context(..) )
 import qualified Language.Haskell.Exts.Syntax as S ( Type(..), Promoted(..) )
 

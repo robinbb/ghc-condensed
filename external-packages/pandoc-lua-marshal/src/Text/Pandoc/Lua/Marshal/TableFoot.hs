@@ -13,6 +13,16 @@ module Text.Pandoc.Lua.Marshal.TableFoot
   , mkTableFoot
   ) where
 
+import Data.String (fromString)
+
+import Data.Bool (Bool(False))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative((<*>)))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+
 import Control.Applicative (optional)
 import Data.Aeson (encode)
 import Data.Maybe (fromMaybe)

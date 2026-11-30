@@ -1,8 +1,5 @@
 {-# LANGUAGE CPP, MagicHash, UnliftedFFITypes, UnboxedTuples #-}
-{-# LANGUAGE RankNTypes, KindSignatures, ScopedTypeVariables #-} 
-{-# LANGUAGE DataKinds #-}
 #if __GLASGOW_HASKELL__ < 806
-{-# LANGUAGE TypeInType #-}
 #endif
 
 -- |
@@ -38,6 +35,8 @@ module Data.Primitive.Internal.Operations (
   , mutableByteArrayContentsShim
   , UnliftedType
 ) where
+
+import System.IO (IO)
 
 import Data.Primitive.MachDeps (Word64_#, Int64_#)
 import Foreign.C.Types

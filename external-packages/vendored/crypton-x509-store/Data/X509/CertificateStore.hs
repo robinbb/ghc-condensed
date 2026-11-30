@@ -12,6 +12,22 @@ module Data.X509.CertificateStore (
     listCertificates,
 ) where
 
+import Prelude (fromInteger)
+
+import Data.List (all, concat, concatMap, filter, foldl, foldl', length,
+                  map, take, (++), (!!))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (either)
+import Data.Tuple (snd)
+import Data.Bool (Bool(False, True), not, (&&))
+import Data.Function (const, ($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return, (>>=)), mapM)
+import Data.Eq (Eq((==)))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import System.IO (FilePath, IO)
+
 import Data.Char (isDigit, isHexDigit)
 import Data.Either (rights)
 import Data.List (foldl', isPrefixOf)

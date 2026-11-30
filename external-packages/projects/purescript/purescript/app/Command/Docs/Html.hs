@@ -5,6 +5,8 @@ module Command.Docs.Html
   , writeHtmlModules
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Control.Applicative (Alternative(..))

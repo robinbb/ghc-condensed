@@ -1,17 +1,24 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE ConstraintKinds #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE PolyKinds #-}
 
 module Data.Constraint.Lifting
   ( Lifting(..)
   , Lifting2(..)
   ) where
+
+import Data.Maybe (Maybe)
+import Data.Either (Either)
+import Data.Foldable (Foldable)
+import Data.Traversable (Traversable)
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Bounded (Bounded)
+import Data.Semigroup (Semigroup)
+import Data.Monoid (Monoid)
+import Text.Read (Read)
+import Text.Show (Show)
 
 import Control.Applicative
 import Control.Applicative.Backwards

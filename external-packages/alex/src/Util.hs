@@ -22,6 +22,17 @@ module Util
   , hline
   ) where
 
+import Prelude (fromInteger)
+
+import Data.List (foldr1, length, replicate, (++))
+import Data.Char (Char)
+import Data.Function (id, (.))
+import Data.Ord (Ord(max))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (showString)
+import Prelude (Integral(div), Num((-)))
+
 -- Pretty-printing utilities
 
 str :: String -> String -> String

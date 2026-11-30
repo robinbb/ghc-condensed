@@ -1,4 +1,3 @@
-{-# LANGUAGE RankNTypes #-}
 -- | Allow monad transformers to be run\/eval\/exec in a section of conduit
 -- rather then needing to run across the whole conduit.  The circumvents many
 -- of the problems with breaking the monad transformer laws.  For more
@@ -58,6 +57,16 @@ module Data.Conduit.Lift (
     evalRWSC,
     execRWSC
     ) where
+
+import Control.Monad ((>>=), (>>))
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Monoid (Monoid(mappend, mconcat, mempty))
 
 import Data.Conduit
 import Data.Conduit.Internal (ConduitT (..), Pipe (..))

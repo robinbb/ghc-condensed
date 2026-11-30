@@ -14,12 +14,23 @@
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE BangPatterns #-}
-{-# LANGUAGE Rank2Types #-}
 module Data.Memory.Encoding.Base32
     ( toBase32
     , unBase32Length
     , fromBase32
     ) where
+
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<), (>=)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Integral(div, mod), Num((*), (+), (-)))
 
 import           Data.Memory.Internal.Compat
 import           Data.Word

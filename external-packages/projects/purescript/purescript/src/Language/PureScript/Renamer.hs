@@ -3,6 +3,8 @@
 --
 module Language.PureScript.Renamer (renameInModule) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Control.Monad.State (MonadState(..), State, gets, modify, runState)

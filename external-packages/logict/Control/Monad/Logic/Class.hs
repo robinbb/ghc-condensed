@@ -26,8 +26,6 @@
 
 module Control.Monad.Logic.Class (MonadLogic(..), reflect) where
 
-import Prelude ()
-
 import Control.Applicative (Alternative(..), Applicative(..))
 import Control.Exception (Exception, evaluate, catch, throw)
 import Control.Monad (MonadPlus, Monad(..))

@@ -1,5 +1,7 @@
 module Test.Calendar.LongWeekYearsRef where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 longWeekYearsRef :: String
 longWeekYearsRef =
     unlines

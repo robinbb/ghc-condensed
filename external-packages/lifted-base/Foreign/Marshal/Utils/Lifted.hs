@@ -1,6 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE NoImplicitPrelude #-}
-{-# LANGUAGE FlexibleContexts #-}
 
 #if __GLASGOW_HASKELL__ >= 710
 {-# LANGUAGE Safe #-}
@@ -26,6 +24,7 @@ module Foreign.Marshal.Utils.Lifted
   ) where
 
 -- from base:
+
 import qualified Foreign as F
 import System.IO     ( IO )
 import Prelude ( (.) )

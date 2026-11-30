@@ -5,9 +5,6 @@
 #endif
 
 {-# LANGUAGE DefaultSignatures #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE TypeFamilies #-}
 
 {-|
@@ -45,6 +42,22 @@ module Data.Functor.Invariant
   , invmap2Profunctor
   , WrappedProfunctor(..)
   ) where
+
+import Data.List (elem, foldl, foldl', foldl1, foldr, foldr1, length,
+                  maximum, minimum, null, product, sum)
+import Data.Maybe (Maybe)
+import Data.Either (Either)
+import Data.Function (const, flip, id, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad((>>=)), mapM, sequence)
+import Data.Foldable (Foldable(foldMap))
+import Data.Traversable (Traversable(sequenceA, traverse))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Text.Read (Read)
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (error, seq)
 
 -- base
 import           Control.Applicative as App

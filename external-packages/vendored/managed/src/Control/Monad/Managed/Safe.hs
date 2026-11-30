@@ -1,4 +1,3 @@
-{-# LANGUAGE RankNTypes #-}
 
 {-| This module is a safer subset of "Control.Monad.Managed" that only lets you
     unwrap the `Managed` type using `runManaged`.  This enforces that you never
@@ -27,6 +26,8 @@ module Control.Monad.Managed.Safe (
     -- $reexports
     module Control.Monad.IO.Class
     ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Monad.IO.Class (MonadIO(liftIO))
 import Control.Monad.Managed

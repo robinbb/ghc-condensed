@@ -2,6 +2,8 @@ module Tests.PreEncoded (
     testTree
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Data.Monoid (Monoid(mconcat))
 
 import           Codec.CBOR.Term     (Term, encodeTerm)

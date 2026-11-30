@@ -1,4 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 -- |
 -- Module      : Crypto.PubKey.ECC.Types
 -- License     : BSD-style
@@ -25,6 +24,18 @@ module Crypto.PubKey.ECC.Types
     , CurveName(..)
     , getCurveByName
     ) where
+
+import Prelude (fromInteger)
+
+import Data.Function (($))
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Bounded (Bounded)
+import Data.Enum (Enum)
+import Data.Int (Int)
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (Integer, Num((-)), seq)
 
 import           Data.Data
 import           Crypto.Internal.Imports

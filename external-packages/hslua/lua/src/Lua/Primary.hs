@@ -106,6 +106,8 @@ module Lua.Primary
   )
 where
 
+import System.IO (IO)
+
 import Foreign.C
 import Lua.Ersatz.Auxiliary
 import Lua.Ersatz.Functions

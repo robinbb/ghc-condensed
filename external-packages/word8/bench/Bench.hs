@@ -1,5 +1,7 @@
 module Main where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Criterion.Main
 import qualified Data.ByteString as S
 import qualified Data.ByteString.Char8 as S8

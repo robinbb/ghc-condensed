@@ -2,7 +2,6 @@ module Control.Lens.Internal.Profunctor
   ( WrappedPafb (..)
   ) where
 
-import Prelude ()
 import Control.Lens.Internal.Prelude
 
 newtype WrappedPafb f p a b = WrapPafb { unwrapPafb :: p a (f b) }

@@ -24,6 +24,26 @@ module Text.Tabular.AsciiWide
 , concatTables
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (concatMap, length, map, replicate, unzip, zip, zipWith,
+                  (++))
+import Data.Either (either)
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Char (Char)
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Data.Foldable (Foldable(foldMap))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show)
+import Prelude (Num((-)))
+
 import Data.Bifunctor (bimap)
 import Data.Maybe (fromMaybe)
 import Data.Default (Default(..))
@@ -32,7 +52,7 @@ import Data.Semigroup (stimesMonoid)
 import Data.Text (Text)
 import Data.Text qualified as T
 import Data.Text.Lazy qualified as TL
-import Data.Text.Lazy.Builder (Builder, fromString, fromText, singleton, toLazyText)
+import Data.Text.Lazy.Builder (Builder, fromText, singleton, toLazyText)
 import Safe (maximumMay)
 import Text.Tabular
 import Text.WideString (WideBuilder(..), wbFromText)

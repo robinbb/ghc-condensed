@@ -3,20 +3,15 @@
 -- __Note__: the contents of this module are re-exported by
 -- "Test.QuickCheck". You do not need to import it directly.
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleContexts #-}
 #ifndef NO_GENERICS
-{-# LANGUAGE DefaultSignatures, FlexibleContexts, TypeOperators #-}
-{-# LANGUAGE FlexibleInstances, KindSignatures, ScopedTypeVariables #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
+{-# LANGUAGE DefaultSignatures, TypeOperators #-}
 #if __GLASGOW_HASKELL__ >= 710
 #define OVERLAPPING_ {-# OVERLAPPING #-}
 #else
-{-# LANGUAGE OverlappingInstances  #-}
 #define OVERLAPPING_
 #endif
 #endif
 #ifndef NO_POLYKINDS
-{-# LANGUAGE PolyKinds #-}
 #endif
 #ifndef NO_SAFE_HASKELL
 {-# LANGUAGE Trustworthy #-}
@@ -83,6 +78,8 @@ module Test.QuickCheck.Arbitrary
   , infiniteList -- :: Arbitrary a => Gen [a]
   )
  where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 --------------------------------------------------------------------------
 -- imports

@@ -17,6 +17,17 @@ module Text.Pandoc.Parsing.Future
   )
 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Function (($), (.))
+import Data.Functor (Functor)
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(liftA2))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+
 import Control.Monad.Reader
   ( asks, runReader, MonadReader(ask), Reader )
 

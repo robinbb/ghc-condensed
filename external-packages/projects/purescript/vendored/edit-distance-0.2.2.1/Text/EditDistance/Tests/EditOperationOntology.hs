@@ -1,6 +1,8 @@
 {-# LANGUAGE PatternGuards #-}
 module Text.EditDistance.Tests.EditOperationOntology where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Text.EditDistance.EditCosts
 
 import Test.QuickCheck

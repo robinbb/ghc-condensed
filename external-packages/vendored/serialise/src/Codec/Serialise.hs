@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP                #-}
-{-# LANGUAGE RankNTypes         #-}
 
 -- |
 -- Module      : Codec.Serialise
@@ -46,6 +45,12 @@ module Codec.Serialise
     -- ** @'Handle'@ API
   , hPutSerialise
   ) where
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>=)), (=<<))
+import System.IO (FilePath, IO)
 
 import           Control.Monad.ST
 import           System.IO                        (Handle, IOMode (..), withFile)

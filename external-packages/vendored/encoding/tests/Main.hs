@@ -1,3 +1,6 @@
+import Data.List ((++))
+import Data.Function (($))
+import System.IO (print, putStrLn)
 import Control.Monad
 import Test.HUnit
 import Test.Tests

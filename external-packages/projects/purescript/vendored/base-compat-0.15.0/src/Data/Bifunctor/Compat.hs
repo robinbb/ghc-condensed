@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 module Data.Bifunctor.Compat (
   module Base
 ) where

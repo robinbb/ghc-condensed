@@ -17,11 +17,12 @@
 {-# LANGUAGE DeriveFunctor #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingVia #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE StandaloneDeriving #-}
 #endif
 
 module DefaultSpec where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Test.Hspec
 

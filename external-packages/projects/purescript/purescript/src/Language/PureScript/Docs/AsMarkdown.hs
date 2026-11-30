@@ -5,6 +5,8 @@ module Language.PureScript.Docs.AsMarkdown
   , codeToString
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Control.Monad (unless, zipWithM_)

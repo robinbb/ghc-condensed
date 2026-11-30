@@ -1,6 +1,7 @@
 {-# OPTIONS -O2 -fglasgow-exts #-}
 
 module Properties where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Text.Printf
 import Control.Monad
 import Control.Arrow

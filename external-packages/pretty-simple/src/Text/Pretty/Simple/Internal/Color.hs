@@ -1,12 +1,7 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE RecordWildCards #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 {-|
 Module      : Text.Pretty.Simple.Internal.Color
@@ -19,6 +14,14 @@ Portability : POSIX
 -}
 module Text.Pretty.Simple.Internal.Color
   where
+
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Tuple (uncurry)
+import Data.Bool (Bool(False, True))
+import Data.Function (flip, ($))
+import Data.Eq (Eq)
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show)
 
 #if __GLASGOW_HASKELL__ < 710
 -- We don't need this import for GHC 7.10 as it exports all required functions

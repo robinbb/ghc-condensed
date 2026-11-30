@@ -1,9 +1,5 @@
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE OverloadedStrings #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TypeFamilies #-}
 
@@ -52,6 +48,8 @@ module Yesod.Core.Internal.TH
     , setNestedRouteFallthrough
     )
  where
+
+import Data.String (fromString)
 
 import Prelude hiding (exp)
 import Yesod.Core.Handler

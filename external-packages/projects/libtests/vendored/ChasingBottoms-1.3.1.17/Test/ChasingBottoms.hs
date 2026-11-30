@@ -19,6 +19,8 @@ module Test.ChasingBottoms
   , module Test.ChasingBottoms.TimeOut
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.ChasingBottoms.Approx
 import Test.ChasingBottoms.ApproxShow
 import Test.ChasingBottoms.ContinuousFunctions

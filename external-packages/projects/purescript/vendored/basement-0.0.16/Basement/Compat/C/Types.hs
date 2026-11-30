@@ -5,8 +5,8 @@
 -- Maintainer  : Foundation
 --
 -- Literal support for Integral and Fractional
--- {-# LANGUAGE TypeSynonymInstances #-}
--- {-# LANGUAGE FlexibleInstances #-}
+-- 
+-- 
 module Basement.Compat.C.Types
     ( CChar(..), CSChar(..), CUChar(..)
     , CShort(..), CUShort(..), CInt(..), CUInt(..), CLong(..), CULong(..)

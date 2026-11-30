@@ -13,6 +13,8 @@ module Data.Csv.Types
     , HasHeader(..)
     ) where
 
+import Data.Function (($), (.))
+
 import qualified Data.ByteString as S
 import qualified Data.HashMap.Strict as HM
 import Data.Vector (Vector)

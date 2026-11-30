@@ -1,9 +1,7 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE DefaultSignatures #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE UndecidableInstances #-}
 --------------------------------------------------------------------
 -- |
@@ -25,6 +23,12 @@ module Data.Bytes.Put
   , runPutL
   , runPutS
   ) where
+
+import Data.Function ((.))
+import Control.Monad (Monad)
+import Control.Applicative (Applicative)
+import Data.Monoid (Monoid)
+import Prelude (type (~))
 
 import Control.Monad.Trans.Class (MonadTrans(..))
 import Control.Monad.Trans.Except as Except

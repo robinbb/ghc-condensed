@@ -1,5 +1,13 @@
 module Database.Persist.SqlBackend.Internal.IsolationLevel where
 
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Bounded (Bounded)
+import Data.Enum (Enum)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid)
+import Text.Show (Show)
+
 import Data.String (IsString (..))
 
 -- | Please refer to the documentation for the database in question for a full

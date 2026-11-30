@@ -33,6 +33,11 @@ module Crypto.Cipher.AES (
     AES256,
 ) where
 
+import Prelude (fromInteger)
+
+import Control.Monad ((=<<))
+import Prelude (undefined)
+
 import Crypto.Cipher.AES.Primitive
 import Crypto.Cipher.Types
 import Crypto.Cipher.Types.Block

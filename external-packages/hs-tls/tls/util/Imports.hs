@@ -8,6 +8,8 @@ module Imports (
     module Data.Word,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Applicative
 import Control.Monad
 import Data.ByteString (ByteString)

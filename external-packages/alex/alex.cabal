@@ -109,6 +109,7 @@ source-repository head
 executable alex
   hs-source-dirs: src
   main-is: Main.hs
+  build-tool-depends: happy:happy
 
   build-depends:
       base >= 4.9 && < 5
@@ -122,13 +123,10 @@ executable alex
   default-extensions:
     DeriveFunctor
     PatternSynonyms
-    ScopedTypeVariables
     TupleSections
   other-extensions:
     CPP
-    FlexibleContexts
     MagicHash
-    NondecreasingIndentation
     OverloadedLists
   ghc-options: -Wall -Wcompat -rtsopts
 

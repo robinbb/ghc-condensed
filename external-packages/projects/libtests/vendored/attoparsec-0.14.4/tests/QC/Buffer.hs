@@ -1,7 +1,19 @@
-{-# LANGUAGE BangPatterns, CPP, FlexibleInstances, OverloadedStrings,
-    TypeSynonymInstances #-}
+{-# LANGUAGE BangPatterns, CPP, OverloadedStrings #-}
 
 module QC.Buffer (tests) where
+
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (map)
+import Data.Function (($))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import Data.Monoid (Monoid(mconcat))
+import Text.Show (Show)
+import Prelude (Num((-)), ($!))
 
 #if !MIN_VERSION_base(4,8,0)
 import Control.Applicative ((<$>))

@@ -1,2 +1,2 @@
-main: test/Spec/InstanceTypeclass/InstanceTypeclass.hs:4:1: Foo
-main: test/Spec/InstanceTypeclass/InstanceTypeclass.hs:10:1: (Instance) :: Foo Char
+main: test/Spec/InstanceTypeclass/InstanceTypeclass.hs:7:1: Foo
+main: test/Spec/InstanceTypeclass/InstanceTypeclass.hs:13:1: (Instance) :: Foo Char

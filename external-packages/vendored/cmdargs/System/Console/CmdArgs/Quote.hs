@@ -4,7 +4,7 @@
 --   arguments in the impure style, but have them translated into the pure style,
 --   as per "System.Console.CmdArgs.Implicit". An example:
 --
--- > {-# LANGUAGE TemplateHaskell, DeriveDataTypeable, MagicHash #-}
+-- > {-# LANGUAGE TemplateHaskell, MagicHash #-}
 -- > import System.Console.CmdArgs.Implicit
 -- > import System.Console.CmdArgs.Quote
 -- >
@@ -57,6 +57,18 @@ module System.Console.CmdArgs.Quote(
     -- * Stub versions of the impure annotations
     (&=#), modes#, cmdArgsMode#, cmdArgs#, enum#
     ) where
+
+import Prelude (fromInteger)
+
+import Data.List (concat, concatMap, length, lookup, map, notElem, null,
+                  unzip, zip, (++))
+import Data.Either (Either(Left, Right))
+import Data.Bool (otherwise)
+import Data.Function (($), (.))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (error)
 
 import Language.Haskell.TH
 import Control.Arrow

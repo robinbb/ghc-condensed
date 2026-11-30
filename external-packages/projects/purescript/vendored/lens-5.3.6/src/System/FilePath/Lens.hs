@@ -17,8 +17,6 @@ module System.FilePath.Lens
   , basename, directory, extension, filename
   ) where
 
-import Prelude ()
-
 import Control.Monad.State as State
 import System.FilePath
   ( (</>), (<.>), splitExtension

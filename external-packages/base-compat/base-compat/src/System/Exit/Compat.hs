@@ -1,4 +1,3 @@
-{-# LANGUAGE NoImplicitPrelude #-}
 module System.Exit.Compat (
   module Base
 , die

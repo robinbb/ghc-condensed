@@ -1,5 +1,14 @@
 module Brick.Widgets.List.Utils where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (snd)
+import Data.Function (flip, ($), (.))
+import Control.Monad ((=<<))
+import Data.Eq (Eq)
+
 import           Brick.Widgets.List
 import           Data.Maybe
 import qualified Data.Vector as V

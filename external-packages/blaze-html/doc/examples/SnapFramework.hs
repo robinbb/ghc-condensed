@@ -4,6 +4,10 @@
 {-# LANGUAGE OverloadedStrings #-}
 module SnapFramework where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Snap.Http.Server
 import Snap.Types
 

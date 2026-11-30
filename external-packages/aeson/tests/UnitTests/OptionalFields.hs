@@ -3,6 +3,17 @@
 
 module UnitTests.OptionalFields (optionalFields) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Control.Monad (MonadFail(fail))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Text.Show (Show)
+
 import GHC.Generics (Generic)
 import Data.Maybe (isNothing)
 import UnitTests.OptionalFields.Common

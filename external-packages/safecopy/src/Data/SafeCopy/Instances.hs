@@ -1,10 +1,28 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 
 module Data.SafeCopy.Instances where
+
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
+import Data.List (length, reverse)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative((<*>)))
+import Data.Ord (Ord, Ordering)
+import Data.Enum (Enum(fromEnum, toEnum))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Double, Float, Fractional(fromRational), Integer, Integral,
+                Num((-)), Real(toRational),
+                RealFloat(decodeFloat, encodeFloat), seq, undefined)
 
 import Data.SafeCopy.SafeCopy
 
@@ -17,6 +35,7 @@ import qualified Data.ByteString.Char8 as B
 import qualified Data.Foldable as Foldable
 import           Data.Fixed (HasResolution, Fixed)
 import           Data.Int
+import           Data.Kind (Type)
 import qualified Data.IntMap as IntMap
 import qualified Data.IntSet as IntSet
 import           Data.Ix
@@ -245,7 +264,7 @@ instance (Integral a, SafeCopy a) => SafeCopy (Ratio a) where
     putCopy r = contain $ do safePut (numerator   r)
                              safePut (denominator r)
     errorTypeName = typeName1
-instance (HasResolution a, Fractional (Fixed a), Typeable a) => SafeCopy (Fixed a) where
+instance (HasResolution a, Fractional (Fixed a), Typeable a) => SafeCopy (Fixed (a :: Type)) where
     getCopy   = contain $ fromRational <$> safeGet
     putCopy   = contain . safePut . toRational
     errorTypeName = typeName1
@@ -427,12 +446,12 @@ instance SafeCopy CalendarTime where
                              put     (ctTZ t)
                              put     (ctIsDST t)
 
-typeName :: Typeable a => Proxy a -> String
+typeName :: Typeable a => Proxy (a :: Type) -> String
 typeName proxy = show (typeOf (undefined `asProxyType` proxy))
 
 #if MIN_VERSION_base(4,10,0)
-typeName1 :: (Typeable c) => Proxy (c a) -> String
-typeName2 :: (Typeable c) => Proxy (c a b) -> String
+typeName1 :: (Typeable c) => Proxy ((c :: Type -> Type) a) -> String
+typeName2 :: (Typeable c) => Proxy ((c :: Type -> Type -> Type) a b) -> String
 #else
 typeName1 :: (Typeable1 c) => Proxy (c a) -> String
 typeName2 :: (Typeable2 c) => Proxy (c a b) -> String

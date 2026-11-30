@@ -4,6 +4,9 @@
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE DeriveDataTypeable #-}
 module Tests.Serialise.Canonical where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 
 #if !MIN_VERSION_base(4,8,0)
 import Control.Applicative

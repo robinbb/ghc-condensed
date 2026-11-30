@@ -32,6 +32,17 @@ module Network.Stream
    , failMisc  -- :: String -> Result a
    ) where
 
+import Control.Monad ((>>=))
+
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool)
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (IO)
+
 data ConnError
  = ErrorReset
  | ErrorClosed

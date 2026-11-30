@@ -1,5 +1,13 @@
 module Main where
 
+import Data.List (filter, null, (++))
+import Data.Tuple (fst, snd)
+import Data.Bool (not)
+import Data.Function ((.))
+import Data.Functor ((<$>))
+import Data.Traversable (Traversable(sequenceA))
+import System.IO (putStrLn)
+
 import Control.Monad
 import System.Exit
 import qualified ShellCheck.Analytics

@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeSynonymInstances, FlexibleInstances, PatternGuards #-}
+{-# LANGUAGE PatternGuards #-}
 
 {-|
     This module is for working with HTML/XML. It deals with both well-formed XML and
@@ -37,6 +37,16 @@ module Text.HTML.TagSoup(
     -- * Combinators
     TagRep(..), (~==),(~/=)
     ) where
+
+import Data.List (all, dropWhile, elem, filter, head, init, map, (++))
+import Data.Maybe (Maybe(Just))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False), not, (&&), (||))
+import Data.Function (const, ($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Prelude (error)
 
 import Text.HTML.TagSoup.Type
 import Text.HTML.TagSoup.Parser

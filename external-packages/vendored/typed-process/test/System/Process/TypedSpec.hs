@@ -2,6 +2,18 @@
 {-# LANGUAGE OverloadedStrings #-}
 module System.Process.TypedSpec (spec) where
 
+import Control.Monad ((>>), (>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Bool (Bool(False, True))
+import Data.Function (const, ($))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(pure, (*>)))
+import Data.Eq (Eq((/=)))
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+
 import System.Process.Typed
 import System.Process.Typed.Internal
 import System.IO

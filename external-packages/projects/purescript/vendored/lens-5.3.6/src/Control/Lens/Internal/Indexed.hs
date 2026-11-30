@@ -1,11 +1,6 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE Rank2Types #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE Trustworthy #-}
 
 -----------------------------------------------------------------------------
@@ -36,8 +31,6 @@ module Control.Lens.Internal.Indexed
   , withIndex
   , asIndex
   ) where
-
-import Prelude ()
 
 import Control.Arrow as Arrow
 import qualified Control.Category as C

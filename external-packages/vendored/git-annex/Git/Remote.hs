@@ -10,6 +10,19 @@
 
 module Git.Remote where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare))
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (FilePath)
+import Prelude (Num((-)))
+
 import Common
 import Git
 import Git.Types

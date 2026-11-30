@@ -1,5 +1,6 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 {-# LANGUAGE TemplateHaskell #-}
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Monad (when, void)
 import Data.Function (fix)
 import Data.IORef

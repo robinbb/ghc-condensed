@@ -1,5 +1,10 @@
-{-# LANGUAGE DeriveDataTypeable #-}
 module Data.Encoding.Exception where
+
+import Data.Char (Char)
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Text.Read (Read)
+import Text.Show (Show)
 
 import Control.Exception
 import Data.Word

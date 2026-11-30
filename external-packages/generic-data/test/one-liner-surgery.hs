@@ -1,10 +1,5 @@
 {-# LANGUAGE
-    DataKinds,
     DeriveGeneric,
-    FlexibleInstances,
-    LambdaCase,
-    MultiParamTypeClasses,
-    ScopedTypeVariables,
     TypeApplications,
     TypeFamilies,
     TypeOperators #-}
@@ -14,6 +9,7 @@
 -- Example using one-liner and generic-lens
 -- on a synthetic type obtained by surgery.
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Applicative ((<|>))
 import Data.Coerce (coerce)
 import Data.Functor.Identity (Identity(..))

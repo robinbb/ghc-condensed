@@ -11,7 +11,6 @@
 
 {-# OPTIONS_GHC -fno-warn-tabs #-}
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE NoImplicitPrelude #-}
 
 module Utility.FileIO.CloseOnExec
 (
@@ -30,6 +29,9 @@ module Utility.FileIO.CloseOnExec
 	openTempFile,
 #endif
 ) where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 
 #ifdef WITH_OSPATH
 

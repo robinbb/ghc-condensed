@@ -1,5 +1,14 @@
 module Main (main) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List ((++))
+import Data.Function (($))
+import Control.Monad (Monad((>>=)))
+import System.IO (print, putStrLn)
+
 import Data.Encoding.Preprocessor.Mapping 
 import Data.Encoding.Preprocessor.XMLMappingBuilder
 import Data.List (intercalate)

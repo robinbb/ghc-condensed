@@ -2,7 +2,7 @@
 {-# LANGUAGE Safe #-}
 {-# LANGUAGE StandaloneDeriving #-}
 #ifdef MIN_VERSION_indexed_traversable
-{-# LANGUAGE MultiParamTypeClasses, UndecidableInstances #-}
+{-# LANGUAGE UndecidableInstances #-}
 #endif
 -----------------------------------------------------------------------------
 -- |
@@ -35,6 +35,10 @@ module Control.Comonad.Trans.Traced
   , listens
   , censor
   ) where
+
+import Data.Function (const, ($), (.))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Monoid (Monoid(mappend, mempty))
 
 import Control.Monad (ap)
 import Control.Comonad

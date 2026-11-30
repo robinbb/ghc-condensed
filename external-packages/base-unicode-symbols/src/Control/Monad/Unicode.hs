@@ -1,12 +1,14 @@
-{-# LANGUAGE NoImplicitPrelude, UnicodeSyntax #-}
+{-# LANGUAGE UnicodeSyntax #-}
 
 module Control.Monad.Unicode ( (≫=), (≫), (=≪), (↣), (↢) ) where
+
 
 -------------------------------------------------------------------------------
 -- Imports
 -------------------------------------------------------------------------------
 
 -- from base:
+
 import Control.Monad ( Monad, (>>=), (>>), (=<<), (>=>), (<=<) )
 
 

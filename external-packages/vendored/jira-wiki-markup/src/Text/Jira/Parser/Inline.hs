@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE TupleSections #-}
 {-|
 Module      : Text.Jira.Parser.Inline
@@ -34,6 +33,26 @@ module Text.Jira.Parser.Inline
   , specialChars
   ) where
 
+import Control.Monad ((>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (elem, filter, map, notElem, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), not, (&&), (||))
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor (Functor((<$)), (<$>))
+import Control.Monad (Monad(return), MonadFail(fail), (=<<))
+import Control.Applicative (Applicative(pure, (*>), (<*), (<*>)))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord((<=), (>)))
+import Data.String (String)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show)
+import Prelude (error)
+
 import Control.Monad (guard, void)
 import Data.Char (isAlphaNum, isAscii, isPunctuation, isSpace, ord)
 #if !MIN_VERSION_base(4,13,0)
@@ -67,6 +86,7 @@ inline = notFollowedBy' blockEnd *> choice
   , specialChar
   ] <?> "inline"
   where
+    blockEnd :: JiraParser String
     blockEnd = char '{' *> choice (map string blockNames) <* char '}'
 
 -- | Characters which, depending on context, can have a special meaning.

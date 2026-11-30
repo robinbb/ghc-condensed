@@ -1,10 +1,8 @@
 {-# LANGUAGE BangPatterns       #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveFoldable     #-}
 {-# LANGUAGE DeriveFunctor      #-}
 {-# LANGUAGE DeriveGeneric      #-}
 {-# LANGUAGE DeriveTraversable  #-}
-{-# LANGUAGE FlexibleContexts   #-}
 {-# LANGUAGE TypeFamilies       #-}
 
 -- |
@@ -37,6 +35,25 @@ module Statistics.Resampling
       -- * Helper functions
     , splitGen
     ) where
+
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List (map, repeat, replicate, scanl, tail, zip, zip3, zipWith,
+                  (++))
+import Data.Bool (otherwise)
+import Data.Function (const, flip, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>)), mapM, mapM_, (=<<))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<=), (>=)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show)
+import System.IO (IO)
+import Prelude (Double, Floating(sqrt), Fractional((/)), Integral(quotRem),
+                Num((*), (+), (-)), error, fromIntegral, subtract, ($!))
 
 import Data.Aeson (FromJSON, ToJSON)
 import Control.Concurrent.Async (forConcurrently_)

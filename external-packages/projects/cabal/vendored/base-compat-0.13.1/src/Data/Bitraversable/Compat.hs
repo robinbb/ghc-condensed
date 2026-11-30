@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 module Data.Bitraversable.Compat (
 #if MIN_VERSION_base(4,10,0)
   module Base
@@ -6,5 +6,6 @@ module Data.Bitraversable.Compat (
 ) where
 
 #if MIN_VERSION_base(4,10,0)
+
 import Data.Bitraversable as Base
 #endif

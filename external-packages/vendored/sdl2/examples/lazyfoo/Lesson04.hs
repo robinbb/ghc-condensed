@@ -1,8 +1,9 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE PatternSynonyms #-}
 module Lazyfoo.Lesson04 (main) where
+
+import Data.String (fromString)
 
 import Prelude hiding (any, mapM_)
 import Control.Monad hiding (mapM_)

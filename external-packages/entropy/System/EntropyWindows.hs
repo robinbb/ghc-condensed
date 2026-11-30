@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, ForeignFunctionInterface, BangPatterns, ScopedTypeVariables #-}
+{-# LANGUAGE CPP, ForeignFunctionInterface, BangPatterns #-}
 {-|
  Maintainer: Thomas.DuBuisson@gmail.com
  Stability: beta
@@ -14,6 +14,8 @@ module System.EntropyWindows
         , closeHandle
         , hardwareRandom
         ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Monad (liftM, when)
 import System.IO.Error (mkIOError, eofErrorType, ioeSetErrorString)

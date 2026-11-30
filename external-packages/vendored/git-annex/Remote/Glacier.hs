@@ -5,9 +5,19 @@
  - Licensed under the GNU AGPL version 3 or higher.
  -}
 
-{-# LANGUAGE RankNTypes #-}
 
 module Remote.Glacier (remote, jobList, checkSaneGlacierCommand) where
+
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Either (either)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Function (const, flip, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import System.IO (FilePath)
+import Prelude (error)
 
 import qualified Data.Map as M
 import qualified Data.Text as T

@@ -5,9 +5,10 @@
 #if __GLASGOW_HASKELL__ >= 800
 {-# OPTIONS_GHC -Wno-orphans #-}
 #endif
-{-# LANGUAGE FlexibleInstances #-}
 
 module Main (main) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 #ifndef NO_SEMIGROUP_CLASS
 import Data.List.NonEmpty

@@ -53,6 +53,9 @@ module Data.ByteString.Lazy.Search( -- * Overview
                                   , strictify
                                   ) where
 
+import Data.Bool (Bool)
+import Data.Function ((.))
+
 import qualified Data.ByteString.Lazy.Search.Internal.BoyerMoore as BM
 import Data.ByteString.Search.Substitution
 import qualified Data.ByteString as S

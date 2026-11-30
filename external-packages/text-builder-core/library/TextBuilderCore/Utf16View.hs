@@ -1,5 +1,6 @@
 module TextBuilderCore.Utf16View where
 
+
 import TextBuilderCore.Prelude
 import qualified TextBuilderCore.Utf16View.Unicode as Unicode
 

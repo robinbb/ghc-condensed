@@ -1,6 +1,7 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 -- | Win32 system-dependent code for 'TransmitFile'.
 module Network.Socket.SendFile.Win32 (_sendFile, sendFileIter) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Bits ((.|.))
 import Data.Int
 import Foreign.C.Error (throwErrnoIf)

@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE Safe #-}
 -----------------------------------------------------------------------------
 -- |
@@ -21,6 +20,10 @@ module Data.Semigroup.Traversable
   -- * Default superclass instance helpers
   , foldMap1Default
   ) where
+
+import Data.Function ((.))
+import Data.Functor (Functor(fmap))
+import Data.Semigroup (Semigroup)
 
 import Control.Applicative
 #if !(MIN_VERSION_base(4,11,0))

@@ -1,7 +1,13 @@
-{-# LANGUAGE DataKinds #-}
-{-# LANGUAGE LambdaCase #-}
 
 module Database.Persist.TH.KindEntitiesSpecImports where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Functor ((<$>))
+import Data.Ratio (Rational)
 
 import Data.Proxy
 import qualified Data.Text as T

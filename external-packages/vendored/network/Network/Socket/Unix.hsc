@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 #include "HsNet.h"
 ##include "HsNetDef.h"
@@ -13,6 +12,15 @@ module Network.Socket.Unix (
   , getPeerCred
   , getPeerEid
   ) where
+
+import Prelude (fromInteger, negate)
+
+import Data.Bool (Bool(True))
+import Data.Function (($))
+import Data.Eq (Eq((==)))
+import Data.Bounded (Bounded(maxBound))
+import System.IO (IO)
+import Prelude (Num((*)))
 
 import Foreign.Marshal.Alloc (allocaBytes)
 import Network.Socket.Buffer

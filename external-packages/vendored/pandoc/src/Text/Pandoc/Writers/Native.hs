@@ -18,6 +18,22 @@ old implementation (with @ribbonsPerLine = 1.2@).
 -}
 module Text.Pandoc.Writers.Native ( writeNative )
 where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+import Data.List (foldl, map, null, repeat, zipWith, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return))
+import Data.Ord (Ord((<=)))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mconcat, mempty))
+import Text.Show (Show(show))
+import Prelude (Float, Fractional((/)), Num((+), (-)), RealFrac(round),
+                fromIntegral)
 import Data.List (intersperse)
 import qualified Data.Map as M
 import Data.Text (Text)

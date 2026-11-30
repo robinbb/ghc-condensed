@@ -9,6 +9,8 @@ A 'Proof' does three things:
 -}
 module Text.Reform.Proof where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Applicative.Indexed (IndexedFunctor(imap))
 import Control.Monad.Trans   (lift)
 import Numeric               (readDec, readFloat, readSigned)

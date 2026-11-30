@@ -3,6 +3,8 @@
 module Tests.Correlation
     ( tests ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Arrow (Arrow(..))
 import qualified Data.Vector as V
 import Data.Maybe

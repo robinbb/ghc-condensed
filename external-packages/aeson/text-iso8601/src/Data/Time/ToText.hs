@@ -13,6 +13,8 @@ module Data.Time.ToText (
     buildQuarterOfYear,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import           Data.Char                         (chr)
 import           Data.Fixed                        (Fixed (..))
 import           Data.Int                          (Int64)

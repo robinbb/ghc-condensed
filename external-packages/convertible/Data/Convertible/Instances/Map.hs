@@ -20,6 +20,8 @@ For license and copyright information, see the file LICENSE
 module Data.Convertible.Instances.Map()
 where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Convertible.Base
 
 import qualified Data.Map as Map

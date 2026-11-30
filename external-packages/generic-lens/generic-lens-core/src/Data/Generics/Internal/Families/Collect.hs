@@ -1,5 +1,3 @@
-{-# LANGUAGE DataKinds            #-}
-{-# LANGUAGE PolyKinds            #-}
 {-# LANGUAGE TypeFamilies         #-}
 {-# LANGUAGE TypeOperators        #-}
 {-# LANGUAGE UndecidableInstances #-}
@@ -23,9 +21,13 @@ module Data.Generics.Internal.Families.Collect
   , type (\\)
   ) where
 
+import Data.Maybe (Maybe(Just))
+import Data.Ord (Ordering(EQ, GT, LT))
+
 import Data.Type.Bool     (If)
 import Data.Type.Equality (type (==))
 import GHC.Generics
+import Data.Kind          (Type)
 import GHC.TypeLits       (Symbol, CmpSymbol)
 
 import Data.Generics.Product.Internal.HList (type (++))
@@ -102,7 +104,7 @@ type family (a :: Count) <&> (b :: Count) :: Count where
   a <&> a = a
   _ <&> _ = 'Multiple
 
-type family CollectFieldsOrdered (r :: * -> *) :: [Symbol] where
+type family CollectFieldsOrdered (r :: Type -> Type) :: [Symbol] where
   CollectFieldsOrdered (l :*: r)
     = Merge (CollectFieldsOrdered l) (CollectFieldsOrdered r)
   CollectFieldsOrdered (S1 ('MetaSel ('Just name) _ _ _) _)

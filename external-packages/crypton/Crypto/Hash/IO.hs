@@ -1,5 +1,4 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 -- |
 -- Module      : Crypto.Hash.IO
@@ -18,6 +17,15 @@ module Crypto.Hash.IO (
     hashMutableFinalize,
     hashMutableReset,
 ) where
+
+import Control.Monad ((>>=))
+
+import Data.Function (($))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (undefined)
 
 import Crypto.Hash.Types
 import Crypto.Internal.ByteArray (allocAndFreezePrimIO)

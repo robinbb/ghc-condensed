@@ -5,4 +5,5 @@
 module Data.Functor.Contravariant.Compat.Repl.Batteries (
   module Data.Functor.Contravariant.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" Data.Functor.Contravariant.Compat

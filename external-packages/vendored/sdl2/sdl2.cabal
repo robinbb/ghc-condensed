@@ -159,7 +159,6 @@ library
       linear >= 1.10.1.2 && < 1.24
 
   if impl(ghc >= 8.6)
-    default-extensions: NoStarIsType
 
   default-language:
     Haskell2010

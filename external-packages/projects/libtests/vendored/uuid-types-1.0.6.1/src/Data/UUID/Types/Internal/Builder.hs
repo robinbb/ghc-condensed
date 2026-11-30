@@ -40,6 +40,11 @@ module Data.UUID.Types.Internal.Builder
     ,Takes4Bytes
     ) where
 
+import Prelude (fromInteger)
+
+import Data.Int (Int)
+import Prelude (fromIntegral)
+
 import Data.Bits
 import Data.Word
 

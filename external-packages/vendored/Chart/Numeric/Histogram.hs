@@ -7,6 +7,8 @@ module Numeric.Histogram ( Range
                          , histWithBins
                          ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Data.Vector as V
 import qualified Data.Vector.Mutable as MV
 import Control.Monad.ST

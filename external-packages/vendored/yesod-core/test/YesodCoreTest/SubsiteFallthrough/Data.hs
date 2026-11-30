@@ -17,6 +17,10 @@
 -- stage restriction) — the same split "YesodCoreTest.SplitSubsite.Runtime" uses.
 module YesodCoreTest.SubsiteFallthrough.Data where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Yesod.Core
 
 data FallOnSub = FallOnSub

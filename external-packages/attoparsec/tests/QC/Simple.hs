@@ -5,6 +5,15 @@ module QC.Simple (
       tests
     ) where
 
+import Data.String (fromString)
+
+import Data.List (foldl', (++))
+import Data.Bool (Bool(False))
+import Data.Function (($))
+import Control.Monad (Monad((>>)))
+import Data.Eq (Eq)
+import Text.Show (Show(show))
+
 import Control.Applicative ((<|>))
 import Data.ByteString (ByteString)
 import Data.List (foldl')

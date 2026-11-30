@@ -2,6 +2,11 @@
 {-# OPTIONS_GHC -Wno-type-defaults #-}
 module Spec.Monads.Monads where
 
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Prelude (Integer, Num(fromInteger))
+
 newtype Identity a = Identity { runIdentity :: a }
 
 instance Functor Identity where

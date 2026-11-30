@@ -1,9 +1,5 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE Rank2Types #-}
 {-# LANGUAGE Safe #-}
 {-# LANGUAGE StandaloneDeriving #-}
 
@@ -68,6 +64,23 @@ module Control.Monad.Trans.Iter
   -- * Examples
   -- $examples
   ) where
+
+import Prelude (fromInteger)
+
+import Data.List (map, null)
+import Data.Maybe (Maybe(Just, Nothing), maybe)
+import Data.Function (const, flip, id, ($), (.))
+import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail), mapM,
+                      (=<<))
+import Data.Foldable (Foldable(foldMap))
+import Data.Traversable (Traversable(traverse))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, (<=)))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Text.Read (Read(readsPrec))
+import Text.Show (Show(showsPrec))
+import Prelude (Integer, Num((-)), error)
 
 import Control.Applicative
 import Control.Monad.Catch (MonadCatch(..), MonadThrow(..))

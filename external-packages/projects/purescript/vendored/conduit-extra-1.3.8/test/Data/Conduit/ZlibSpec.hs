@@ -1,8 +1,21 @@
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE OverloadedStrings #-}
 module Data.Conduit.ZlibSpec (spec) where
+
+import Control.Monad ((>>), (>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (concat, concatMap, filter, map, null, replicate, (++))
+import Data.Bool (not)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return), mapM_)
+import Data.Enum (Enum(fromEnum))
+import Data.Int (Int)
+import Data.Monoid (Monoid(mconcat))
+import Text.Show (Show(show))
+import Prelude (fromIntegral)
 
 import Test.Hspec
 import Test.Hspec.QuickCheck (prop)

@@ -136,21 +136,12 @@ library
   hs-source-dirs:      src
   default-language:    Haskell2010
   default-extensions:  DefaultSignatures
-                       DeriveDataTypeable
                        DeriveFunctor
-                       FlexibleContexts
-                       FlexibleInstances
                        GADTs
                        GeneralizedNewtypeDeriving
-                       KindSignatures
-                       MultiParamTypeClasses
                        NamedFieldPuns
-                       NoImplicitPrelude
-                       NoMonomorphismRestriction
                        PatternSynonyms
-                       RankNTypes
                        RecordWildCards
-                       ScopedTypeVariables
                        StandaloneDeriving
                        TupleSections
                        TypeFamilies
@@ -161,7 +152,6 @@ library
                        BangPatterns
                        CPP
                        DeriveLift
-                       OverlappingInstances
                        PackageImports
                        RoleAnnotations
                        StaticPointers
@@ -212,10 +202,7 @@ test-suite TestSuite
 
   hs-source-dirs:      tests
   default-language:    Haskell2010
-  default-extensions:  FlexibleContexts
-                       GADTs
-                       KindSignatures
-                       RankNTypes
+  default-extensions: GADTs
                        RecordWildCards
-                       ScopedTypeVariables
+
   ghc-options:         -Wall

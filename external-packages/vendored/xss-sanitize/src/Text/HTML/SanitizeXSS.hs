@@ -23,6 +23,17 @@ module Text.HTML.SanitizeXSS
     , sanitaryURI
     ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (filter, init, map, null, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False), otherwise, (&&), (||))
+import Data.Function (const, id, ($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Prelude (Num((+), (-)))
+
 import Text.HTML.SanitizeXSS.Css
 
 import Text.HTML.TagSoup

@@ -4,6 +4,10 @@
 {-# OPTIONS_GHC -fno-warn-unused-matches #-}
 module KAT_Camellia (tests) where
 
+import Data.String (fromString)
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Imports ()
 import BlockCipher
 

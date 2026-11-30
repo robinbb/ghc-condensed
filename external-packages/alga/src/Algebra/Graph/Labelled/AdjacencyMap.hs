@@ -41,6 +41,22 @@ module Algebra.Graph.Labelled.AdjacencyMap (
     consistent
     ) where
 
+import Data.Eq ((==))
+
+import Data.List (and, concat, foldr, map, null)
+import Data.Tuple (snd)
+import Data.Bool (Bool(False), otherwise, (&&))
+import Data.Function (const, id, ($), (.))
+import Control.Monad (Monad((>>=)))
+import Data.Foldable (Foldable(foldMap))
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord(compare, (>)), Ordering(EQ, LT))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Text.Show (Show(showsPrec), showParen, showString)
+import Prelude (Num(abs, fromInteger, negate, signum, (*), (+)))
+
 import Control.DeepSeq
 import Data.Maybe
 import Data.Map (Map)

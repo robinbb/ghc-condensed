@@ -1,13 +1,22 @@
 {-# LANGUAGE AllowAmbiguousTypes #-}
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE RecordWildCards #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeApplications #-}
 
 module Network.Socket.Posix.Cmsg where
+
+import Prelude (fromInteger, negate)
+
+import Data.Tuple (uncurry)
+import Data.Bool (otherwise)
+import Data.Function (($))
+import Data.Eq (Eq((/=), (==)))
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show(show, showsPrec))
+import Prelude (Integral(div), Num((*)), fromIntegral, undefined)
 
 #include "HsNet.h"
 

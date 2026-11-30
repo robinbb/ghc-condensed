@@ -1,10 +1,6 @@
 {-# LANGUAGE CPP, MagicHash, UnboxedTuples, TypeFamilies #-}
-{-# LANGUAGE FlexibleContexts, FlexibleInstances, UndecidableInstances #-}
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
-{-# LANGUAGE DataKinds #-}
+{-# LANGUAGE UndecidableInstances #-}
 #if __GLASGOW_HASKELL__ < 806
-{-# LANGUAGE TypeInType #-}
 #endif
 {-# OPTIONS_GHC -fno-warn-deprecations #-}
 
@@ -30,6 +26,12 @@ module Control.Monad.Primitive (
   keepAlive, keepAliveUnlifted,
   evalPrim, unsafeInterleave, unsafeDupableInterleave, noDuplicate
 ) where
+
+import Data.Function (($), (.))
+import Control.Monad (Monad((>>)))
+import Data.Monoid (Monoid)
+import System.IO (IO)
+import Prelude (type (~))
 
 import Data.Kind (Type)
 

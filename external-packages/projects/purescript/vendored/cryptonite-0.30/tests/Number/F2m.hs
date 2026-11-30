@@ -1,5 +1,7 @@
 module Number.F2m (tests) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Imports hiding ((.&.))
 import Data.Bits
 import Data.Maybe

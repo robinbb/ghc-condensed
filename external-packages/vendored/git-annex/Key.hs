@@ -30,6 +30,17 @@ module Key (
 	prop_isomorphic_key_encode
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromRational, negate)
+
+import Data.Bool (Bool, otherwise, (&&))
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((==)))
+import Data.Enum (Enum(pred, succ))
+import Data.String (String)
+import Prelude (Integer, Num(abs, fromInteger, (*)))
+
 import qualified Data.Text as T
 import qualified Data.ByteString as S
 import Data.ByteString.Short (ShortByteString, toShort, fromShort)

@@ -1,4 +1,4 @@
-{-# LANGUAGE OverloadedStrings, ScopedTypeVariables, ExistentialQuantification #-}
+{-# LANGUAGE OverloadedStrings, ExistentialQuantification #-}
 -- | A futures implementation that integrates with shelly
 --
 -- > jobs 5 (\job -> background job (sleep 2) >> background job (sleep 1))
@@ -10,6 +10,9 @@ module Shelly.Background (
    -- * Running external commands asynchronously.
    jobs, background, killAllJobs
 ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import Data.String (fromString)
 
 import Shelly
 import qualified Control.Concurrent.MSemN as Sem

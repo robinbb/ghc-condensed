@@ -1,6 +1,8 @@
 
 module Text.HTML.TagSoup2.Out(Out(..), output) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Text.HTML.TagSoup.Type
 
 data Out str

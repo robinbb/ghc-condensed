@@ -1,5 +1,10 @@
 module Main (main) where
 
+import Control.Monad ((>>))
+
+import Data.Function (($))
+import System.IO (IO)
+
 import GHC.IO.Encoding (setLocaleEncoding, utf8)
 import Test.Tasty      (defaultMain, testGroup)
 

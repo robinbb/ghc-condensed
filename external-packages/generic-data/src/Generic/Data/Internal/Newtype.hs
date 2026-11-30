@@ -1,7 +1,4 @@
 {-# LANGUAGE ConstraintKinds #-}
-{-# LANGUAGE DataKinds #-}
-{-# LANGUAGE FlexibleContexts #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UndecidableInstances #-}
@@ -18,6 +15,8 @@
 -- export it from an external module.
 
 module Generic.Data.Internal.Newtype where
+
+import Data.Bool (Bool(False, True))
 
 import Data.Coerce (Coercible, coerce)
 import Data.Kind (Constraint, Type)

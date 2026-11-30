@@ -23,6 +23,8 @@
 -- expectation would fail loudly rather than silently.
 module Route.InstanceProbeSpec (spec) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Test.Hspec
 import Language.Haskell.TH (recover, isInstance, Type (ConT, AppT))
 import Yesod.Routes.TH.Internal (nestedInstanceExists, resolveRouteCon)

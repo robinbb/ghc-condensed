@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE TypeSynonymInstances #-}
 module Data.Time.Calendar.DayPeriod (
     DayPeriod (..),
     periodAllDays,
@@ -11,6 +10,7 @@ module Data.Time.Calendar.DayPeriod (
 ) where
 
 #if MIN_VERSION_time(1,15,0)
+
 import Data.Time.Calendar
 
 #elif MIN_VERSION_time(1,12,1)

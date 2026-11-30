@@ -6,6 +6,11 @@ module Text.Collate.TH
   , genCJKOverrides
   )
 where
+import Control.Monad ((>>=), (>>))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import System.IO (FilePath)
 import Language.Haskell.TH
 import Language.Haskell.TH.Syntax (qAddDependentFile)
 import qualified Data.ByteString.Char8 as B

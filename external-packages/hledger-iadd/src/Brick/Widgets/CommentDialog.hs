@@ -10,6 +10,24 @@ module Brick.Widgets.CommentDialog
   , handleCommentEvent
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (last, length)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(True))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq)
+import Data.Ord (Ord(min))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid)
+import Text.Show (Show)
+import Prelude (Num((+), (-)))
+
 import           Brick
 import           Brick.Widgets.Dialog
 import           Brick.Widgets.Center

@@ -1,5 +1,3 @@
-{-# LANGUAGE DeriveDataTypeable #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE Trustworthy #-}
 -----------------------------------------------------------------------------
 -- |
@@ -36,6 +34,17 @@ module Text.Parser.Token.Style
   -- * Operator Styles
   , emptyOps, haskellOps, haskell98Ops
   ) where
+
+import Data.List (null, (++))
+import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Function (($))
+import Data.Functor (Functor)
+import Data.Eq (Eq((/=)))
+import Data.Ord (Ord)
+import Data.String (String)
+import Data.Monoid (Monoid(mempty))
+import Text.Read (Read)
+import Text.Show (Show)
 
 import Control.Applicative
 import Control.Monad (void)

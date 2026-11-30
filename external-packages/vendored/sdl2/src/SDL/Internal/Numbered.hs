@@ -4,6 +4,8 @@ module SDL.Internal.Numbered
   , ToNumber(..)
   ) where
 
+import Prelude (Integral)
+
 class (Integral b) => FromNumber a b | a -> b where
   fromNumber :: b -> a
 

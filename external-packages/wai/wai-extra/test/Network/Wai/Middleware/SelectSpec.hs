@@ -7,6 +7,15 @@ module Network.Wai.Middleware.SelectSpec (
 )
 where
 
+import Control.Monad ((>>))
+import Data.String (fromString)
+
+import Data.Function (const, ($))
+import Data.Functor (Functor(fmap))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import System.IO (IO)
+
 import Data.ByteString (ByteString)
 #if __GLASGOW_HASKELL__ < 804
 import Data.Monoid ((<>))

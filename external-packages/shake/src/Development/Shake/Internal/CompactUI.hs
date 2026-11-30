@@ -4,6 +4,20 @@ module Development.Shake.Internal.CompactUI(
     compactUI
     ) where
 
+import Prelude (fromInteger, fromRational)
+
+import Data.List (length, map, unlines, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False), otherwise, (&&))
+import Data.Function (($), (.))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (>)))
+import Data.Int (Int)
+import Data.String (String)
+import System.IO (IO, putStr, putStrLn)
+import Prelude (Num((-)))
+
 import Development.Shake.Internal.CmdOption
 import Development.Shake.Internal.Options
 import Development.Shake.Internal.Progress

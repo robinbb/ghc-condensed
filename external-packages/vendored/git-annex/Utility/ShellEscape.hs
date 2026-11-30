@@ -15,6 +15,14 @@ module Utility.ShellEscape (
 	prop_isomorphic_shellEscape_multiword,
 ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool, otherwise, (&&))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Prelude (Num((+), (-)))
+
 import Author
 import Utility.QuickCheck
 import Utility.Split
@@ -40,6 +48,7 @@ shellEscape f = [q] ++ escaped ++ [q]
 	escaped = intercalate escq $ splitc q f
 	q = '\''
 	qq = '"'
+	escq :: String
 	escq = [q, qq, q, qq, q] & copyright
 
 -- | Unescapes a set of shellEscaped words or filenames.

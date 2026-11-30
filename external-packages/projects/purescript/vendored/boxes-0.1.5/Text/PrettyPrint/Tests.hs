@@ -1,3 +1,5 @@
+import Data.Eq ((==))
+import Prelude (fromInteger, fromRational, negate)
 import Test.QuickCheck
 import Text.PrettyPrint.Boxes
 
@@ -9,6 +11,8 @@ import System.Exit (exitFailure, exitSuccess)
 
 #if MIN_VERSION_base(4,11,0)
 import Prelude hiding ((<>))
+#else
+import Prelude  -- prelude-imports: no dump; list the names by hand
 #endif
 
 instance Arbitrary Alignment where

@@ -63,5 +63,7 @@ module Graphics.Rendering.Chart.Backend
   , bitmapAlignmentFns
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Graphics.Rendering.Chart.Backend.Types
 import Graphics.Rendering.Chart.Backend.Impl

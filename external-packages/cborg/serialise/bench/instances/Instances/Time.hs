@@ -4,6 +4,10 @@ module Instances.Time
   ( benchmarks -- :: [Benchmark]
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import           Criterion.Main
 import           Data.Time.Clock (UTCTime(..))
 import           Data.Time.Calendar (Day(..))

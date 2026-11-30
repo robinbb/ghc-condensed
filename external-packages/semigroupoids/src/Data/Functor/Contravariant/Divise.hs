@@ -1,7 +1,6 @@
 {-# LANGUAGE BangPatterns  #-}
 {-# LANGUAGE CPP           #-}
 {-# LANGUAGE EmptyCase     #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE Safe #-}
 {-# LANGUAGE TypeOperators #-}
 
@@ -24,6 +23,12 @@ module Data.Functor.Contravariant.Divise (
   , gdivised
   , WrappedDivisible(..)
   ) where
+
+import Data.Tuple (fst, snd)
+import Data.Bool ((&&))
+import Data.Function (id, ($), (.))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend))
 
 import Control.Applicative
 import Control.Applicative.Backwards

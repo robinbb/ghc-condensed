@@ -1,5 +1,6 @@
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Exception (evaluate)
 import qualified Data.Text.IO
 import Data.Time (diffUTCTime, getCurrentTime)

@@ -1,14 +1,11 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE FunctionalDependencies #-}
 {-# LANGUAGE GADTs #-}
-{-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 
 #if __GLASGOW_HASKELL__ < 806
-{-# LANGUAGE TypeInType #-}
 #endif
 module T917 where
 
@@ -32,10 +29,12 @@ data family   T917DataFam (a :: k)
 data instance T917DataFam (a :: Type) = MkT917DataFam { _unT917DataFam :: Proxy a }
 $(makeLenses 'MkT917DataFam)
 
+type T917GadtOne :: k -> Type
 data T917GadtOne (a :: k) where
   MkT917GadtOne :: T917GadtOne (a :: Type)
 $(makePrisms ''T917GadtOne)
 
+type T917GadtTwo :: k -> Type
 data T917GadtTwo (a :: k) where
   MkT917GadtTwo :: T917GadtTwo (a :: Type)
 $(makePrisms ''T917GadtTwo)

@@ -118,6 +118,17 @@ module Graphics.Vty.Platform.Unix.Input
   )
 where
 
+import Control.Monad ((>>=))
+
+import Data.List (foldl)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool ((||))
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>)))
+import Data.Eq (Eq((==)))
+import Data.Monoid (Monoid(mappend))
+import System.IO (IO)
+
 import Control.Concurrent.STM
 #if !MIN_VERSION_base(4,11,0)
 import Data.Monoid ((<>))

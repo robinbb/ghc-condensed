@@ -16,6 +16,14 @@ module Numeric.SpecFunctions.Extra (
   , logGammaCorrection
   ) where
 
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (otherwise, (||))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((<), (<=), (>), (>=)))
+import Prelude (Double, Floating(log), Fractional((/)),
+                Num(abs, (*), (+), (-)), RealFloat(isInfinite))
+
 import Numeric.MathFunctions.Constants (m_NaN,m_pos_inf)
 import Numeric.SpecFunctions.Internal  (chooseExact,logChooseFast,logGammaCorrection)
 

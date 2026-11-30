@@ -2,6 +2,8 @@
 
 module RingOfQueuesSpec where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.List (group, sort)
 import Test.Hspec
 

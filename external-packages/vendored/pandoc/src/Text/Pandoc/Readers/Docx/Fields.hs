@@ -16,6 +16,25 @@ module Text.Pandoc.Readers.Docx.Fields ( FieldInfo(..)
                                        , parseFieldInfo
                                        ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (any, lookup)
+import Data.Maybe (Maybe)
+import Data.Either (Either)
+import Data.Tuple (fst)
+import Data.Bool (Bool)
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative((*>)))
+import Data.Eq (Eq((==)))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show)
+
 import Data.Functor (($>), void)
 import qualified Data.Text as T
 import Text.Pandoc.Parsing

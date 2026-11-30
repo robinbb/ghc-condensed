@@ -16,6 +16,18 @@ module Crypto.Number.Basic (
     asPowerOf2AndOdd,
 ) where
 
+import Prelude (fromInteger, negate)
+
+import Data.List (and, length, map)
+import Data.Bool (Bool, otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Ord (Ord(compare, (<), (>=)), Ordering(EQ, GT, LT))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import Prelude (Integer, Integral(div, divMod, mod),
+                Num(abs, (*), (+), (-)), error, even, odd, (^))
+
 import Data.Bits
 
 import Crypto.Number.Compat

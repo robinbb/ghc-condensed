@@ -1,5 +1,7 @@
 module Language.PureScript.Sugar.Operators.Expr where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Control.Monad.Except (MonadError)

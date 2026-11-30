@@ -58,7 +58,7 @@ readFailureReport config = case configFailureReport config of
     if exists
       then do
         r <- readFile file
-        let report = readMaybe r
+        let report = readMaybe r :: Maybe FailureReport
         when (report == Nothing) $ do
           hPutStrLn stderr ("WARNING: Could not read failure report from file " ++ show file ++ "!")
         return report

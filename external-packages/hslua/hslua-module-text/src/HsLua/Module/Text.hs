@@ -24,6 +24,8 @@ module HsLua.Module.Text
   , upper
   ) where
 
+import Data.String (fromString)
+
 import Prelude hiding (reverse)
 import Data.Text (Text)
 import Data.Maybe (fromMaybe)

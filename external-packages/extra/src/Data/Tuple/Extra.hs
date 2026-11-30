@@ -17,6 +17,8 @@ module Data.Tuple.Extra(
     curry3, uncurry3
     ) where
 
+import Data.Functor (Functor, (<$>))
+
 import Data.Tuple
 import qualified Control.Arrow as Arrow
 

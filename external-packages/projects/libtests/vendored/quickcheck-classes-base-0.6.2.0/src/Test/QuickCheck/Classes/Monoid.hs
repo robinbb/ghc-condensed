@@ -1,4 +1,3 @@
-{-# LANGUAGE ScopedTypeVariables #-}
 
 {-# OPTIONS_GHC -Wall #-}
 
@@ -7,6 +6,12 @@ module Test.QuickCheck.Classes.Monoid
   , commutativeMonoidLaws
   , semigroupMonoidLaws
   ) where
+
+import Data.List (foldr, (++))
+import Data.Bool (Bool(False, True))
+import Data.Function (const)
+import Data.Eq (Eq)
+import Text.Show (Show(show))
 
 import Data.Semigroup
 import Data.Monoid

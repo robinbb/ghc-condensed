@@ -15,7 +15,6 @@ extra-source-files:  README.md
 
 library
   exposed-modules:     Network.HTTP.Client.TLS
-  other-extensions:    ScopedTypeVariables
   build-depends:       base >= 4.10 && < 5
                      , base16 >= 1.0
                      , cryptohash-md5

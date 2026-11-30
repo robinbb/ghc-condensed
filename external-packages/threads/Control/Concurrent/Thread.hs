@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude, RankNTypes, ImpredicativeTypes #-}
+{-# LANGUAGE CPP, ImpredicativeTypes #-}
 
 #if __GLASGOW_HASKELL__ >= 701
 {-# LANGUAGE Trustworthy #-}
@@ -51,11 +51,13 @@ module Control.Concurrent.Thread
   ) where
 
 
+
 --------------------------------------------------------------------------------
 -- Imports
 --------------------------------------------------------------------------------
 
 -- from base:
+
 import qualified Control.Concurrent ( forkOS
                                     , forkIOWithUnmask
                                     , forkOnWithUnmask

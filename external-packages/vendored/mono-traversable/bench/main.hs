@@ -1,5 +1,6 @@
 {-# LANGUAGE CPP #-}
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
 #if MIN_VERSION_gauge(0,2,0)
 import Gauge
 #else

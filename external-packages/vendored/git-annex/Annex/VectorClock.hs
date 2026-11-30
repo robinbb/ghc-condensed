@@ -15,6 +15,17 @@ module Annex.VectorClock (
 	module Types.VectorClock,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (otherwise)
+import Data.Function (const, ($), (.))
+import Data.Ord (Ord((>=)))
+import Data.String (String)
+import Text.Show (Show(show))
+import Prelude (Num((+)))
+
 import Types.VectorClock
 import Annex.Common
 import qualified Annex

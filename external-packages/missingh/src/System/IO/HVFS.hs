@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP                  #-}
-{-# LANGUAGE TypeSynonymInstances #-}
 {- arch-tag: HVFS main file
 Copyright (c) 2004-2011 John Goerzen <jgoerzen@complete.org>
 
@@ -51,6 +50,21 @@ module System.IO.HVFS(-- * Implementation Classes \/ Types
                         IOMode
                     )
 where
+
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Nothing))
+import Data.Bool (Bool(False, True))
+import Data.Function (($), (.))
+import Control.Monad (Monad(return, (>>=)))
+import Data.Eq (Eq)
+import Data.Enum (Enum(fromEnum, toEnum))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (FilePath, IO)
+import Prelude (ioError)
 
 import qualified Control.Exception (catch, IOException)
 import System.IO.HVIO ( HVIO(vGetContents, vPutStr, vClose) )

@@ -1,4 +1,4 @@
-{-# LANGUAGE FlexibleInstances, UndecidableInstances, ScopedTypeVariables, InstanceSigs #-}
+{-# LANGUAGE UndecidableInstances #-}
 {-|
 Module      : Toml.Schema.Generic
 Description : Integration with DerivingVia extension

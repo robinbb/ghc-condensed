@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE OverloadedStrings #-}
 {- |
    Module      : Text.Pandoc.XML.Light
@@ -40,6 +39,20 @@ module Text.Pandoc.XML.Light
   , parseXMLElementWithEntities
   , parseXMLContentsWithEntities
   ) where
+
+import Data.String (fromString)
+
+import Data.List (filter, null, reverse, span)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Bool (Bool(False, True), not, otherwise)
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Monad (Monad((>>=)), mapM)
+import Data.Eq (Eq((==)))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(show))
 
 import qualified Control.Exception as E
 import qualified Text.XML.Stream.Parse as P

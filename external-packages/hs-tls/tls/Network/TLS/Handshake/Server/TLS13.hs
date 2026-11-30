@@ -1,6 +1,5 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE RecordWildCards #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module Network.TLS.Handshake.Server.TLS13 (
     recvClientSecondFlight13,
@@ -12,6 +11,18 @@ module Network.TLS.Handshake.Server.TLS13 (
     updateKey,
     KeyUpdateRequest (..),
 ) where
+
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Either (Either(Left), either)
+import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=), (==)))
+import Data.Int (Int)
+import Text.Show (Show(show))
+import System.IO (IO)
+import Prelude (Num((+), (-)), fromIntegral, (^))
 
 import Control.Concurrent.MVar
 import qualified Control.Exception as E

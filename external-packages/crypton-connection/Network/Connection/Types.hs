@@ -9,6 +9,11 @@
 module Network.Connection.Types
 where
 
+import Data.Maybe (Maybe)
+import Data.Bool (Bool(False))
+import Data.String (String)
+import Text.Show (Show)
+
 import Control.Concurrent.MVar (MVar)
 
 import Data.ByteString (ByteString)

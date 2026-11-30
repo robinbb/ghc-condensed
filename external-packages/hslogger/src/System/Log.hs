@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
 
 {- |
@@ -28,6 +27,15 @@ module System.Log(-- * Types
 )
 
     where
+
+import Data.Eq (Eq)
+import Data.Ord (Ord)
+import Data.Bounded (Bounded)
+import Data.Enum (Enum)
+import Data.String (String)
+import Text.Read (Read)
+import Text.Show (Show)
+import Prelude (seq)
 
 import Control.DeepSeq (NFData(rnf))
 import Data.Data (Data, Typeable)

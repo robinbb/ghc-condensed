@@ -1,8 +1,6 @@
 {-# LANGUAGE CPP
-           , DeriveDataTypeable
-           , NoImplicitPrelude
            , ImpredicativeTypes
-           , RankNTypes #-}
+ #-}
 
 #if __GLASGOW_HASKELL__ >= 701
 {-# LANGUAGE Trustworthy #-}
@@ -51,6 +49,9 @@ module Control.Concurrent.Thread.Group
 --------------------------------------------------------------------------------
 
 -- from base:
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import qualified Control.Concurrent     ( forkOS
                                         , forkIOWithUnmask
                                         , forkOnWithUnmask

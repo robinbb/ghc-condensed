@@ -1,8 +1,18 @@
 {-# LANGUAGE ExistentialQuantification #-}
-{-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE OverloadedStrings #-}
 
 module ECCSpec (spec) where
+
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (all, zipWith)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Bool (Bool(False, True), (&&))
+import Data.Function (const, ($), (.))
+import Data.Eq (Eq((==)))
+import Text.Show (Show(show, showsPrec))
+import Prelude (Integral(div), Num((-)), error)
 
 import Data.Either
 

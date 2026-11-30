@@ -7,6 +7,17 @@
 
 module Assistant.Alert.Utility where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Bool (Bool(True), not, otherwise, (||))
+import Data.Function (id, ($))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord(compare, (>)), Ordering)
+import Data.Int (Int)
+import Data.String (String)
+import Prelude (Num((*), (-)))
+
 import Annex.Common
 import Assistant.Types.Alert
 import Utility.Tense

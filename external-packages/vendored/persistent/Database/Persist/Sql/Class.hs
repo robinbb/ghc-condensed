@@ -1,10 +1,6 @@
 {-# LANGUAGE CPP #-}
-{-# LANGUAGE DataKinds #-}
-{-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE PatternGuards #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeOperators #-}
-{-# LANGUAGE TypeSynonymInstances #-}
 {-# LANGUAGE UndecidableInstances #-}
 
 module Database.Persist.Sql.Class
@@ -13,6 +9,30 @@ module Database.Persist.Sql.Class
     , EntityWithPrefix (..)
     , unPrefix
     ) where
+
+import Data.Eq ((==))
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (all, length, splitAt, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), otherwise)
+import Data.Char (Char)
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap), (<$>))
+import Control.Monad (Monad(return))
+import Control.Applicative (Applicative(pure, (<*>)))
+import Data.Ord (Ord((<=)))
+import Data.String (String)
+import Data.Ratio (Rational)
+import Data.Semigroup (Semigroup((<>)))
+import Text.Show (Show(show))
+import Prelude (Double, Floating(log), Fractional((/)), Num((+)),
+                RealFrac(round), asTypeOf, error, fromIntegral, seq,
+                type (~))
 
 import Data.Bits (bitSizeMaybe)
 import Data.ByteString (ByteString)
@@ -233,10 +253,12 @@ instance (RawSql a, RawSql b) => RawSql (a, b) where
             ++ rawSqlColCountReason (snd x)
     rawSqlProcessRow =
         let
+            x :: (a, b)
             x = getType processRow
             getType :: (z -> Either y x) -> x
             getType = error "RawSql.getType"
 
+            colCountFst :: Int
             colCountFst = fst $ rawSqlCols (error "RawSql.getType2") (fst x)
             processRow row =
                 let
@@ -15248,6 +15270,7 @@ instance (HasResolution a) => PersistFieldSql (Fixed a) where
       where
         prec = round $ (log $ fromIntegral $ resolution n) / (log 10 :: Double) --  FIXME: May lead to problems with big numbers
         long = prec + 10 --  FIXME: Is this enough ?
+        n :: Fixed a
         n = 0
         _mn = return n `asTypeOf` a
 

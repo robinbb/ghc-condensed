@@ -3,6 +3,18 @@
 {-# OPTIONS_GHC -Wwarn #-}
 module Language.Preprocessor.Unlit (unlit) where
 
+import Prelude (fromInteger)
+
+import Data.List (all, map, unlines, unwords, words, (++))
+import Data.Function (id, (.))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import Data.String (String)
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (FilePath)
+import Prelude (Num((+)), error)
+
 import Data.Char
 import Data.List (isPrefixOf)
 

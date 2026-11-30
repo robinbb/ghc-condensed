@@ -1,6 +1,16 @@
 
 module Test.Files(main) where
 
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($), (.))
+import Data.Eq (Eq((/=)))
+import Text.Read (read)
+import Text.Show (Show(show))
+import System.IO (writeFile)
+import Prelude (even)
+
 import Development.Shake
 import Development.Shake.FilePath
 import System.Directory

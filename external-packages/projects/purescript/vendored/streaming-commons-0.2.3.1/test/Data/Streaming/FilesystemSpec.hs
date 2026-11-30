@@ -1,6 +1,15 @@
 {-# LANGUAGE CPP #-}
 module Data.Streaming.FilesystemSpec (spec) where
 
+import Control.Monad (fail, (>>))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just))
+import Data.Either (Either(Left, Right))
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>=)))
+import System.IO (IO)
+
 import Test.Hspec
 import Data.Streaming.Filesystem
 import Control.Exception (bracket)

@@ -1,15 +1,11 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 {-# LANGUAGE Trustworthy #-}
 #if MIN_VERSION_base(4,10,0)
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE PatternSynonyms #-}
-{-# LANGUAGE PolyKinds #-}
-{-# LANGUAGE RankNTypes #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE ViewPatterns #-}
 # if !(MIN_VERSION_base(4,11,0))
-{-# LANGUAGE TypeInType #-}
 # endif
 #endif
 module Type.Reflection.Compat (
@@ -22,6 +18,7 @@ module Type.Reflection.Compat (
 ) where
 
 #if MIN_VERSION_base(4,11,0)
+
 import Type.Reflection as Base
 #elif MIN_VERSION_base(4,10,0)
 import Type.Reflection as Base hiding (withTypeable)

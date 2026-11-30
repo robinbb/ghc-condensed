@@ -5,4 +5,5 @@
 module Data.Proxy.Compat.Repl.Batteries (
   module Data.Proxy.Compat
 ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" Data.Proxy.Compat

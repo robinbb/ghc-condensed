@@ -18,6 +18,18 @@
 -- draws is the same block -- they would agree exactly, which is the fault.
 module Main (main) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.List ((++))
+import Data.Maybe (Maybe(Just))
+import Data.Bool (Bool(False, True), (&&))
+import Data.Function (($))
+import Control.Monad (Monad(return, (>>)))
+import Data.Eq (Eq((/=), (==)))
+import Text.Show (Show(show))
+import System.IO (IO, putStrLn)
+
 import Control.Concurrent (getNumCapabilities, rtsSupportsBoundThreads)
 import Control.Monad (when)
 import qualified Data.ByteString as B

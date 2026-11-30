@@ -1,4 +1,3 @@
-{-# LANGUAGE FlexibleContexts #-}
 
 
 -----------------------------------------------------------------------------
@@ -16,8 +15,6 @@ module Data.Tree.Lens
   ( root
   , branches
   ) where
-
-import Prelude ()
 
 import Control.Lens.Internal.Prelude
 import Control.Lens

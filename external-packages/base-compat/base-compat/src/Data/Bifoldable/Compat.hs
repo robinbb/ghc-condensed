@@ -1,4 +1,4 @@
-{-# LANGUAGE CPP, NoImplicitPrelude #-}
+{-# LANGUAGE CPP #-}
 module Data.Bifoldable.Compat (
 #if MIN_VERSION_base(4,10,0)
   module Base
@@ -6,5 +6,6 @@ module Data.Bifoldable.Compat (
 ) where
 
 #if MIN_VERSION_base(4,10,0)
+
 import Data.Bifoldable as Base
 #endif

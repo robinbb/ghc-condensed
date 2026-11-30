@@ -21,6 +21,8 @@ module Text.Appar.String (
   , module Text.Appar.Parser
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Text.Appar.Parser
 
 {-|

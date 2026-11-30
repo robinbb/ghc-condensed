@@ -1,5 +1,6 @@
 {-# LANGUAGE BangPatterns, CPP, OverloadedStrings #-}
 module QC.ByteString (tests) where
+import Data.String (fromString)
 
 #if !MIN_VERSION_base(4,8,0)
 import Control.Applicative ((<*>), (<$>))

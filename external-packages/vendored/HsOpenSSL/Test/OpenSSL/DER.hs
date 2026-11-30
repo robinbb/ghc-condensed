@@ -1,5 +1,11 @@
 module Main (main) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import System.IO (IO)
+
 import OpenSSL.RSA
 import OpenSSL.DER
 import TestUtils

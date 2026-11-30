@@ -7,6 +7,15 @@
 
 module Assistant.ScanRemotes where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Tuple (snd)
+import Data.Bool (Bool, (||))
+import Data.Ord (Ord(compare, max))
+import Prelude (Num((*)))
+
 import Assistant.Common
 import Assistant.Types.ScanRemotes
 import qualified Types.Remote as Remote

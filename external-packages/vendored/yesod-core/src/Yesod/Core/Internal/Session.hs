@@ -7,11 +7,23 @@ module Yesod.Core.Internal.Session
     , SessionBackend(..)
     ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Control.Monad (guard)
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Either (Either(Left, Right), either)
+import Data.Function (const, ($))
+import Control.Monad (Monad(return))
+import Data.Eq (Eq((==)))
+import Data.Ord (Ord((>)))
+import System.IO (IO)
+import Prelude (($!))
+
 import qualified Web.ClientSession as CS
 import Data.Serialize
 import Data.Time
 import Data.ByteString (ByteString)
-import Control.Monad (guard)
 import Yesod.Core.Types
 import Yesod.Core.Internal.Util
 import Control.AutoUpdate

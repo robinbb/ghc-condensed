@@ -69,6 +69,9 @@ module Data.List.Optics
   , suffixed
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+import GHC.OverloadedLabels (fromLabel)
+
 import Control.Monad (guard)
 import qualified Data.List as L
 

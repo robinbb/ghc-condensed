@@ -1,6 +1,15 @@
 {-# LANGUAGE CPP             #-}
 {-# LANGUAGE TemplateHaskell #-}
 module Util where
+import Control.Monad ((>>), (>>=))
+import Data.List ((++))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap))
+import Data.Eq (Eq((==)))
+import Data.String (String)
+import Text.Show (Show(show))
+import System.IO (putStrLn)
+import Prelude (error)
 import           Language.Haskell.TH
 import           Language.Haskell.TH.Datatype.TyVarBndr
 import           Language.Haskell.TH.ExpandSyns

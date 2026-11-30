@@ -1,5 +1,7 @@
 module Happstack.Tests where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Happstack.Util.Tests       as Util
 import qualified Happstack.Data.Tests       as Data
 import qualified Happstack.Data.IxSet.Tests as IxSet

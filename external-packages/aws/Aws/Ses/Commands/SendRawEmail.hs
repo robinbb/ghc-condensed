@@ -3,6 +3,8 @@ module Aws.Ses.Commands.SendRawEmail
     , SendRawEmailResponse(..)
     ) where
 
+import Data.String (fromString)
+
 import Data.Text (Text)
 import Data.Typeable
 import Control.Applicative

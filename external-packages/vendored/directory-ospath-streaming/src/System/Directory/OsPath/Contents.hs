@@ -5,9 +5,6 @@
 -- Maintainer: serg.foo@gmail.com
 
 {-# LANGUAGE BangPatterns        #-}
-{-# LANGUAGE FlexibleContexts    #-}
-{-# LANGUAGE RankNTypes          #-}
-{-# LANGUAGE ScopedTypeVariables #-}
 
 module System.Directory.OsPath.Contents
   ( getDirectoryContentsRecursive
@@ -15,6 +12,8 @@ module System.Directory.OsPath.Contents
 
   , listContentsRecFold
   ) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Control.Exception (onException)
 import Data.Coerce (coerce, Coercible)

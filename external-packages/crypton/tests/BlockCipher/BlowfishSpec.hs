@@ -2,6 +2,10 @@
 
 module BlockCipher.BlowfishSpec where
 
+import Data.String (fromString)
+
+import Prelude (undefined)
+
 import BlockCipher
 import Crypto.Cipher.Blowfish
 import Imports ()

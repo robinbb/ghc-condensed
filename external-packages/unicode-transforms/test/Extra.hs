@@ -1,5 +1,7 @@
 module Main (main) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Data.Text.Normalize (NormalizationMode(NFD))
 import QuickCheckUtils ()
 import Test.QuickCheck (quickCheck)

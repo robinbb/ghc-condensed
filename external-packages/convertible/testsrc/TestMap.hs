@@ -7,6 +7,7 @@ For license and copyright information, see the file LICENSE
 -}
 
 module TestMap where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Convertible
 import Test.QuickCheck ((===), Property, Testable, quickCheck)
 import qualified Data.Map as Map

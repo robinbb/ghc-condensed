@@ -1,5 +1,7 @@
 module Language.PureScript.Sugar.Operators.Common where
 
+import Data.String (fromString)
+
 import Prelude
 
 import Control.Monad (guard, join)

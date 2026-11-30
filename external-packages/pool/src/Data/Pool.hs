@@ -25,6 +25,17 @@ module Data.Pool
   , createPool
   ) where
 
+import Prelude (fromInteger)
+
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($), (.))
+import Data.Functor ((<$>))
+import Control.Applicative (Applicative(pure))
+import Data.Eq (Eq((==)))
+import Data.Int (Int)
+import System.IO (IO)
+import Prelude (Num((*), (-)), realToFrac, ($!))
+
 import Control.Concurrent.STM
 import Control.Exception
 import Control.Monad

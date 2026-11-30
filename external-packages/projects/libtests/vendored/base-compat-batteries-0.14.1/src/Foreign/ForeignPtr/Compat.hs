@@ -1,6 +1,7 @@
-{-# LANGUAGE CPP, NoImplicitPrelude, PackageImports #-}
+{-# LANGUAGE CPP, PackageImports #-}
 module Foreign.ForeignPtr.Compat (
   module Base
 ) where
+
 
 import "base-compat" Foreign.ForeignPtr.Compat as Base

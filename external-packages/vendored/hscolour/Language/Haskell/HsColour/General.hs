@@ -4,6 +4,8 @@ module Language.Haskell.HsColour.General(
     ) where
 
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 dropLast :: Eq a => a -> [a] -> [a]
 dropLast x [y] | x == y = []
 dropLast x (y:ys) = y : dropLast x ys

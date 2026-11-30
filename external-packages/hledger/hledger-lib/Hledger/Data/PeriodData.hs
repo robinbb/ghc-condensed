@@ -21,6 +21,23 @@ module Hledger.Data.PeriodData
 , tests_PeriodData
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
+import Data.List (foldl, foldl', foldr, length)
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Function (($), (.))
+import Data.Functor (Functor(fmap, (<$)))
+import Control.Applicative (Applicative(liftA2))
+import Data.Foldable (Foldable)
+import Data.Traversable (Traversable(traverse))
+import Data.Ord (Ord((>)))
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mempty))
+import Text.Show (Show(showsPrec), showChar, showParen, showString, shows)
+import Prelude (seq)
+
 #if MIN_VERSION_base(4,18,0)
 import Data.Foldable1 (Foldable1(..))
 #else

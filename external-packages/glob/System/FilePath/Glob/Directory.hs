@@ -6,6 +6,22 @@ module System.FilePath.Glob.Directory
    , commonDirectory
    ) where
 
+import Prelude (fromInteger)
+
+import Data.List (elem, foldr, head, length, map, null, replicate, span,
+                  take, unzip, (++))
+import Data.Maybe (Maybe(Just, Nothing))
+import Data.Tuple (fst, snd)
+import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
+import Data.Function (const, flip, ($), (.))
+import Data.Functor (Functor(fmap))
+import Control.Monad (Monad(return, (>>=)), mapM)
+import Data.Int (Int)
+import Data.String (String)
+import Text.Show (Show)
+import System.IO (FilePath, IO)
+import Prelude (Num((+), (-)), error)
+
 import Control.Arrow    (first, second)
 import Control.Monad    (forM)
 import qualified Data.DList as DL

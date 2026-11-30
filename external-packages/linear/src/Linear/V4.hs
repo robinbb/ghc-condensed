@@ -1,13 +1,7 @@
-{-# LANGUAGE DeriveDataTypeable #-}
-{-# LANGUAGE ScopedTypeVariables #-}
-{-# LANGUAGE FlexibleInstances #-}
-{-# LANGUAGE RankNTypes #-}
 {-# LANGUAGE TypeFamilies #-}
-{-# LANGUAGE MultiParamTypeClasses #-}
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE Trustworthy #-}
 {-# LANGUAGE DeriveGeneric #-}
-{-# LANGUAGE DataKinds #-}
 {-# LANGUAGE DeriveLift #-}
 
 -----------------------------------------------------------------------------
@@ -39,6 +33,26 @@ module Linear.V4
   , _wyzx, _wzxy, _wzyx
   , ex, ey, ez, ew
   ) where
+
+import Control.Monad ((>>))
+
+import Data.Bool (Bool(False), (&&))
+import Data.Function (id, ($), (.))
+import Control.Monad (Monad(return, (>>=)))
+import Control.Applicative (Applicative(liftA2, pure, (<*>)))
+import Data.Eq (Eq)
+import Data.Ord (Ord((>)))
+import Data.Bounded (Bounded(maxBound, minBound))
+import Data.Int (Int)
+import Data.Semigroup (Semigroup((<>)))
+import Data.Monoid (Monoid(mappend, mempty))
+import Text.Read (Read, lex, readParen)
+import Text.Show (Show, showChar, showParen, showString)
+import Prelude (Floating(acos, acosh, asin, asinh, atan, atanh, cos, cosh,
+                  exp, log, logBase, pi, sin, sinh, sqrt, tan, tanh, (**)),
+                Fractional(fromRational, recip, (/)),
+                Num(abs, fromInteger, negate, signum, (*), (+), (-)), seq,
+                undefined)
 
 #if !MIN_VERSION_base(4,18,0)
 import Control.Applicative

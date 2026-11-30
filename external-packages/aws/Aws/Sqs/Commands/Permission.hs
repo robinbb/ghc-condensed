@@ -1,6 +1,17 @@
 
 module Aws.Sqs.Commands.Permission where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.List (concat, zipWith, (++))
+import Data.Maybe (Maybe(Just))
+import Data.Tuple (fst, snd)
+import Data.Function (($))
+import Control.Monad (Monad(return))
+import Text.Show (Show(show))
+import Prelude (Integer)
+
 import           Aws.Core
 import           Aws.Sqs.Core
 import qualified Data.ByteString.Char8 as B

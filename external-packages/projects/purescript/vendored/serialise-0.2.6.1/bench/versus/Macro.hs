@@ -1,6 +1,7 @@
 module Macro
   ( benchmarks -- :: [Benchmark]
   ) where
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import           Data.Int
 
 import           Criterion.Main

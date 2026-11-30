@@ -2,6 +2,11 @@
 
 module BlockCipher.AES.GCM where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
+import Data.Int (Int)
+
 import qualified Data.ByteString as B
 import Data.ByteString.Char8 ()
 

@@ -26,6 +26,8 @@ module Network.Run.TCP (
     openClientSocketWithOpts,
 ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified Control.Exception as E
 import Control.Monad (when)
 import Data.List.NonEmpty (NonEmpty)

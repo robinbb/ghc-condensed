@@ -77,7 +77,6 @@ library
 
   other-extensions:
     BangPatterns
-    DeriveDataTypeable
     Trustworthy
 
   ghc-options:      -Wall

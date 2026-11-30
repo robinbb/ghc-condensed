@@ -7,6 +7,8 @@ module System.Info.Extra(
     isMac,
     ) where
 
+import Data.Bool (Bool(False))
+
 import System.Info
 
 ---------------------------------------------------------------------

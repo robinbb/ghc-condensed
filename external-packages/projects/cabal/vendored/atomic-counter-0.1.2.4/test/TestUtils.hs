@@ -21,6 +21,8 @@ module TestUtils
   , spawnAndCall
   ) where
 
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import Control.Concurrent
 import Control.Concurrent.Async
 import Control.Monad
