@@ -1,5 +1,5 @@
 
-T9605.hs:11:6: error: [GHC-83865]
+T9605.hs:15:6: error: [GHC-83865]
     • Couldn't match type ‘Bool’ with ‘m Bool’
       Expected: t0 -> m Bool
         Actual: t0 -> Bool
@@ -7,4 +7,4 @@ T9605.hs:11:6: error: [GHC-83865]
         but its type ‘Monad m => m Bool’ has none
       In the expression: f1 undefined
       In an equation for ‘f2’: f2 = f1 undefined
-    • Relevant bindings include f2 :: m Bool (bound at T9605.hs:11:1)
+    • Relevant bindings include f2 :: m Bool (bound at T9605.hs:15:1)

@@ -27,6 +27,10 @@ module Main where
 -- Using modular method for linear system solving
 -- ----------------------------------------------------------------------------
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import System.Environment(getArgs)
 
 -- @include ModArithm.hs

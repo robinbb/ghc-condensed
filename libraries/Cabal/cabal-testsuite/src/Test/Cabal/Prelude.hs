@@ -18,6 +18,8 @@ module Test.Cabal.Prelude (
     module Distribution.Simple.Program,
 ) where
 
+import Prelude (fromInteger)
+
 import Data.List (all, any, concatMap, elem, filter, length, lines, map,
                   null, replicate, takeWhile, unlines, words, (++))
 import Data.Maybe (Maybe(Just, Nothing))

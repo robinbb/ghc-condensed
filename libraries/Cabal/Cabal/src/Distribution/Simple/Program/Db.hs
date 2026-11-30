@@ -68,7 +68,6 @@ module Distribution.Simple.Program.Db
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Simple.Program.Builtin
 import Distribution.Simple.Program.Find

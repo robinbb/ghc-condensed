@@ -3,6 +3,8 @@
 
 module T18170a where
 
+import Prelude (fromInteger)
+
 import Data.Function (id)
 
 import Language.Haskell.TH.Lib

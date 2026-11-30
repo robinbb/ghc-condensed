@@ -1,5 +1,7 @@
 {-# LANGUAGE OverloadedRecordDot #-}
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Data.Function (($))
 import System.IO (print)
 import Prelude (Double, Num((+)))

@@ -1,6 +1,10 @@
 {-# LANGUAGE GADTs #-}
 module T23298 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Maybe (Maybe)
 import Data.Bool (Bool(True))
 

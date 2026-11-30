@@ -15,7 +15,6 @@ import Distribution.Pretty (Pretty (..), showFreeText, showFreeTextV3)
 import Distribution.Utils.Generic (toUTF8BS)
 import Text.PrettyPrint (Doc)
 import qualified Text.PrettyPrint as PP
-import Prelude ()
 
 import Distribution.FieldGrammar.Class
 

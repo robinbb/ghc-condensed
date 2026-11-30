@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T10796a where
 
+import Prelude (fromInteger)
+
 import Data.Char (Char)
 import Data.Int (Int)
 

@@ -1,3 +1,4 @@
+import Prelude (fromInteger, negate)
 import Data.List (foldr, length, map)
 import Data.Bool (otherwise, (&&))
 import Data.Function (($), (.))

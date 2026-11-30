@@ -75,6 +75,9 @@ module Data.ByteString.Builder.Prim.ASCII
 
     ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.Char (Char)
 import Data.Function (($), (.))
 import Prelude (Double, Float, Integral, Num((*)), fromIntegral, undefined)

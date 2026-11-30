@@ -41,7 +41,6 @@ module Distribution.Client.Init.FlagExtractors
   ) where
 
 import Distribution.Client.Compat.Prelude hiding (getLine, last, putStr, putStrLn)
-import Prelude ()
 
 import qualified Data.List.NonEmpty as NEL
 

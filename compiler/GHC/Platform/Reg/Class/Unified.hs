@@ -9,6 +9,9 @@ module GHC.Platform.Reg.Class.Unified
 
 where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import GHC.Utils.Outputable ( SDoc, text )
 import GHC.Platform.Reg.Class ( RegClass(..) )
 

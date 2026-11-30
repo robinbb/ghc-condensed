@@ -2,6 +2,7 @@
 -- !! pattern-matching failure on functions that return Int#
 
 --import PrelBase --ghc1.3
+import Prelude (fromInteger)
 import Text.Show (shows)
 import System.IO (putStr)
 import GHC.Base

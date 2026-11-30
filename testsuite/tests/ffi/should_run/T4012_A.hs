@@ -3,6 +3,9 @@
 
 module T4012_A where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger, fromRational)
+
 import Data.Function (($))
 import System.IO (IO)
 

@@ -1,6 +1,8 @@
 {-# LANGUAGE Safe #-}
 module C (a, C(), D(..)) where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 a :: Int

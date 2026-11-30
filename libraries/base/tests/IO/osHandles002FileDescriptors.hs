@@ -1,3 +1,5 @@
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
 import Data.Function (($))
 import Data.String (String)
 import System.IO (IO)

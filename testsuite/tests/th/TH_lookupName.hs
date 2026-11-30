@@ -1,5 +1,6 @@
 -- test 'lookupTypeName' and 'lookupValueName'
 
+import Control.Monad (fail, (>>=))
 import Data.Maybe (Maybe(Just, Nothing))
 import Control.Monad (Monad(return), mapM_)
 import Data.String (String)

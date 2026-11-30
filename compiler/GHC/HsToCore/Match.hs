@@ -20,6 +20,8 @@ module GHC.HsToCore.Match
    )
 where
 
+import GHC.IsList (fromListN, toList)
+
 import GHC.Prelude
 import GHC.Platform
 

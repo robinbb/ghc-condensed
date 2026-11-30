@@ -2,6 +2,8 @@
 
 module NegativeLiterals where
 
+import Prelude (fromInteger, fromRational)
+
 import Data.Bool ((||))
 import Prelude (Integer, Num((-)), RealFrac(floor), even)
 

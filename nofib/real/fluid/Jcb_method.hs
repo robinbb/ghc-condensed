@@ -12,6 +12,8 @@
 
 module Jcb_method ( jcb_method ) where
 
+import Prelude (fromInteger, negate)
+
 import Data.List (map, sum, (++))
 import Data.Tuple (fst, snd)
 import Data.Bool (Bool(True), (&&), (||))

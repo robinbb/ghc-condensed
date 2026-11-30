@@ -2,6 +2,8 @@
 {-# OPTIONS_GHC -fdefer-type-errors #-}
 module Main where
 
+import Control.Monad ((>>))
+
 import System.IO (print)
 import Prelude (error, seq, undefined)
 

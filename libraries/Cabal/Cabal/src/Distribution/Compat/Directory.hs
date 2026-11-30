@@ -7,6 +7,7 @@ module Distribution.Compat.Directory
   ) where
 
 #if MIN_VERSION_directory(1,2,7)
+
 import System.Directory as Dir hiding (doesPathExist)
 import System.Directory (doesPathExist)
 #else

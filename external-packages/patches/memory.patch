@@ -1,0 +1,11 @@
+--- a/external-packages/hs-memory/Data/ByteArray/Sized.hs
++++ b/external-packages/hs-memory/Data/ByteArray/Sized.hs
+@@ -52,7 +52,7 @@ module Data.ByteArray.Sized
+     , unsafeFromByteArrayAccess
+     ) where
+ 
+-import Basement.Imports
++import Basement.Imports hiding (fromInteger, fromRational, negate)
+ import Basement.NormalForm
+ import Basement.Nat
+ import Basement.Numerical.Additive ((+))

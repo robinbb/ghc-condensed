@@ -1,5 +1,8 @@
 module Stm065 (main) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
 import Data.List (null)
 import Data.Function (($))
 import Control.Monad (Monad(return), MonadFail(fail))

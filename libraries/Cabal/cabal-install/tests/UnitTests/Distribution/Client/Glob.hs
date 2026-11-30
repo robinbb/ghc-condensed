@@ -3,7 +3,6 @@
 module UnitTests.Distribution.Client.Glob (tests) where
 
 import Distribution.Client.Compat.Prelude hiding (last)
-import Prelude ()
 
 import Distribution.Client.Glob
 import Distribution.Utils.Structured (structureHash)

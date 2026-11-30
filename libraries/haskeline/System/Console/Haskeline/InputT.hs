@@ -1,6 +1,8 @@
 module System.Console.Haskeline.InputT where
 
 
+import Control.Monad ((>>=))
+
 import Data.Maybe (Maybe)
 import Data.Bool (Bool)
 import Data.Function (flip, ($), (.))

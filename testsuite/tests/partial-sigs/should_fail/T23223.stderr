@@ -1,9 +1,9 @@
 
-T23223.hs:9:10: error: [GHC-39999]
+T23223.hs:13:10: error: [GHC-39999]
     • Could not deduce ‘Ord a’ arising from a use of ‘>’
       from the context: Show a
         bound by the inferred type of f :: Show a => a -> w -> Bool
-        at T23223.hs:9:1-11
+        at T23223.hs:13:1-11
       Possible fix:
         add (Ord a) to the context of
           the inferred type of f :: Show a => a -> w -> Bool

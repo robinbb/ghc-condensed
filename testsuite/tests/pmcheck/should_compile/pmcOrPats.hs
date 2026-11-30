@@ -3,6 +3,9 @@
 
 module PmcOrPats where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(False, True))
 import Data.Ord (Ordering(EQ, GT, LT))
 import Data.Int (Int)

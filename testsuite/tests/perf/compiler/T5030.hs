@@ -3,6 +3,8 @@
 
 module SlowComp where
 
+import Prelude (fromInteger)
+
 import Data.Either (Either(Left))
 import Data.Tuple (fst)
 import Data.Function (($))

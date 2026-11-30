@@ -1,5 +1,7 @@
 module Main where
 
+import Control.Monad ((>>=))
+
 import Data.List (lines)
 import Data.Function ((.))
 import Data.Int (Int)

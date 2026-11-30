@@ -21,6 +21,9 @@ module Haddock.Backends.Xhtml.Decl
   , ppOrphanInstances
   ) where
 
+import Control.Monad (fail)
+import Prelude (fromInteger)
+
 import Data.List (any, concat, filter, foldr, foldr1, lookup, map, null,
                   repeat, replicate, zip, zipWith, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

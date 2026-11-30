@@ -16,7 +16,6 @@ module Distribution.Simple.Test.Log
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Package
 import qualified Distribution.PackageDescription as PD

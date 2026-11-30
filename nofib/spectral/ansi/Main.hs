@@ -4,6 +4,8 @@
 -- People are often quite surprised the first time they see a program like
 -- this written in a functional language.
 
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
 import Data.List (concat, foldr, length, repeat, reverse, tail, take, (++))
 import Data.Bool (otherwise)
 import Data.Char (Char)

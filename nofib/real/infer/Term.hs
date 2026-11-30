@@ -2,6 +2,8 @@ module Term
   (VarId, Term (Var, Abs, App, Let), readsId)
 where
 
+import Prelude (fromInteger)
+
 import Data.List (foldl, foldr)
 import Data.Bool ((&&))
 import Data.Function ((.))

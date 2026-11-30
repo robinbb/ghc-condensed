@@ -1,11 +1,11 @@
 
-T7748a.hs:17:24: error: [GHC-25897]
+T7748a.hs:21:24: error: [GHC-25897]
     • Couldn't match expected type ‘a’
                   with actual type ‘Maybe (Maybe (r -> ()))’
       ‘a’ is a rigid type variable bound by
         the type signature for:
           test :: forall a r. a -> r -> ()
-        at T7748a.hs:14:1-20
+        at T7748a.hs:18:1-20
     • In the pattern: Nothing
       In a case alternative: Nothing -> const ()
       In the expression:
@@ -14,7 +14,7 @@ T7748a.hs:17:24: error: [GHC-25897]
           Just Nothing -> const ()
           Just (Just p) -> p
     • Relevant bindings include
-        g :: r -> () (bound at T7748a.hs:16:16)
-        f :: r -> () (bound at T7748a.hs:16:8)
-        zd :: a (bound at T7748a.hs:15:6)
-        test :: a -> r -> () (bound at T7748a.hs:15:1)
+        g :: r -> () (bound at T7748a.hs:20:16)
+        f :: r -> () (bound at T7748a.hs:20:8)
+        zd :: a (bound at T7748a.hs:19:6)
+        test :: a -> r -> () (bound at T7748a.hs:19:1)

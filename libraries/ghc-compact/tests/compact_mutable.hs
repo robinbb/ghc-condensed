@@ -1,3 +1,4 @@
+import Control.Monad ((>>=))
 import Control.Concurrent
 import Control.Exception
 import GHC.Compact

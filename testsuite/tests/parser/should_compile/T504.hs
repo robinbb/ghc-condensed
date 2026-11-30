@@ -5,7 +5,11 @@ module Bug where
 -- the pragma start and end sequences can both start in column 1
 -- without parse error
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 {-# RULES
   "foo" foo 1 = 1
 #-}
+
 foo 1 = 1

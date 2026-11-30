@@ -1,6 +1,8 @@
 -- re-exporting m2 outside of C(..)
 module Mod118_A( C(m1), m2) where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(True))
 import Data.Int (Int)
 

@@ -10,6 +10,10 @@
 
 module Misc where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 takeuntil :: (a ->Bool) -> [a] -> [a]
 
     {- A variant of takewhile and dropwhile. -}

@@ -5,6 +5,9 @@
 
 module Haddock.Backends.Hyperlinker.Renderer (render) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
 import Data.List (any, concatMap, length, null, span, unlines, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right), either)

@@ -1,5 +1,6 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 
+import Control.Monad ((>>))
 import System.IO
 
 -- Test that the startEventLog interface works as expected.

@@ -6,7 +6,6 @@ module Distribution.Verbosity.Internal
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 data VerbosityLevel = Silent | Normal | Verbose | Deafening
   deriving (Generic, Show, Read, Eq, Ord, Enum, Bounded)

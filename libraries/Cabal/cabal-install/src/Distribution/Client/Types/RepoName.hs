@@ -5,7 +5,6 @@ module Distribution.Client.Types.RepoName
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import qualified Distribution.Compat.CharParsing as P
 import qualified Text.PrettyPrint as Disp

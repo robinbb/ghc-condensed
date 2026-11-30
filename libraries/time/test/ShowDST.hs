@@ -1,5 +1,9 @@
 module Main where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List ((++))
 import Data.Either (Either(Left, Right))
 import Data.Bool (Bool(False, True))

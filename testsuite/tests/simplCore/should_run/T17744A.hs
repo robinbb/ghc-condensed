@@ -2,6 +2,8 @@
 
 module T17744A where
 
+import Prelude (fromInteger)
+
 import Data.Function (($), (.))
 import Data.Functor (Functor(fmap))
 import Control.Monad (Monad((>>=)))

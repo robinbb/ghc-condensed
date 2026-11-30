@@ -1,5 +1,7 @@
 module T15012 where
 
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import System.IO (IO, print)
 

@@ -47,7 +47,6 @@ module Distribution.Solver.Types.PackageIndex (
   allPackagesByName,
   ) where
 
-import Prelude ()
 import Distribution.Solver.Compat.Prelude hiding (lookup)
 
 import qualified Data.Map as Map

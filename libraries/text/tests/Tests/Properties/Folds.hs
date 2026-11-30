@@ -14,6 +14,10 @@ module Tests.Properties.Folds
     ( testFolds
     ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Control.Arrow (second)
 import Control.Exception (ErrorCall, evaluate, try)
 import Data.Functor.Identity (Identity(..))

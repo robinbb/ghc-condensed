@@ -56,6 +56,11 @@ module Numeric
      Floating(..)
      ) where
 
+import GHC.Internal.Control.Monad ((>>=))
+import GHC.Internal.Control.Monad.Fail (fail)
+import GHC.Internal.Num (fromInteger, negate)
+import Control.Monad (return)
+
 import GHC.Internal.Numeric
 
 #if __GLASGOW_HASKELL__ >= 1001
@@ -92,7 +97,6 @@ import GHC.Float
            showFloat
        )
 import GHC.Read (lexDigits)
-import Control.Monad (return)
 import Data.Eq (Eq, (==))
 import Data.Ord ((<))
 import Data.Function (($), (.))

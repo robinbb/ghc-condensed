@@ -2,6 +2,7 @@
 
 {-# OPTIONS_GHC -Wall -Werror #-}
 
+import Control.Monad (fail, (>>=), (>>))
 import Data.List (map, null, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True))

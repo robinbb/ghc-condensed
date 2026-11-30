@@ -10,6 +10,8 @@
 
 module Basics(showrj,showlj, azip, module Data.Array) where
 
+import Prelude (fromInteger)
+
 import Data.List (dropWhile, length, (++))
 import Data.Bool (otherwise)
 import Data.Char (Char)

@@ -17,7 +17,6 @@ module Distribution.Client.CmdRun
   ) where
 
 import Distribution.Client.Compat.Prelude hiding (toList)
-import Prelude ()
 
 import Data.List (group)
 import qualified Data.Set as Set

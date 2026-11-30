@@ -6,6 +6,8 @@ module UnitTests.Options
   )
 where
 
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Maybe (Maybe(Nothing))
 import Data.Bool (Bool(False, True))

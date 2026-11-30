@@ -48,7 +48,7 @@ class HasField x r a | x r -> a where
 
 setField :: forall {k} (x::k) (r :: Type) (a :: Type). a -> r -> r
 -- This setField is never used
---   -XRebindableSyntax is required if -XOverloadedRecordUpdate is enabled
+--   -XOverloadedRecordUpdate finds the setField in scope (rebindable syntax)
 -- But we still want to export setField from GHC.Essentials, so that
 --   * We can have a known-key for setField (see uses of setFieldClassOpKey)
 --   * The assertion check that GHC.Essentials exports every known-key

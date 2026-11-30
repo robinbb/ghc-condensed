@@ -1,5 +1,9 @@
 module Delay (delay,delaya) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 delay_time :: Int
 
 #ifdef mc68020

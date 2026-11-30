@@ -50,7 +50,6 @@ import Distribution.Simple.Utils
   , writeFileAtomic
   )
 import Distribution.Types.SourceRepo (RepoKind (..))
-import Prelude ()
 
 import Distribution.Client.Dependency
 import Distribution.Client.FetchUtils

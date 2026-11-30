@@ -3,6 +3,10 @@
 
 {-# LANGUAGE OverloadedStrings #-}
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
 import qualified Data.Set as S
 import qualified Data.Text as T
 import System.Process

@@ -1,6 +1,8 @@
 {-# LANGUAGE DerivingVia #-}
 module T23952a where
 
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import Data.Eq (Eq)
 import Data.Ord (Ord)

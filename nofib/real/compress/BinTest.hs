@@ -1,5 +1,9 @@
 module BinTest (main) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 main = putStr (show (result 1000))
 
 result 0 = []

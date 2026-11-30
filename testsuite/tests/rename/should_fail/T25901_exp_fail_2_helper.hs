@@ -4,6 +4,8 @@ module T25901_exp_fail_2_helper
     ( type ..     -- exports C, D, T, K, K1
     ) where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 class C a where

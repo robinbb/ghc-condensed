@@ -1,8 +1,8 @@
 Collecting type info for 1 module(s) ... 
-T15369.hs:(4,1)-(4,1): GHC.Internal.Types.Int
-T15369.hs:(4,5)-(4,5): GHC.Internal.Types.Int
-T15369.hs:(4,1)-(4,1): GHC.Internal.Types.Int
-T15369.hs:(4,5)-(4,5): GHC.Internal.Types.Int
+T15369.hs:(5,1)-(5,1): GHC.Internal.Types.Int
+T15369.hs:(5,5)-(5,5): GHC.Internal.Types.Int
+T15369.hs:(5,1)-(5,1): GHC.Internal.Types.Int
+T15369.hs:(5,5)-(5,5): GHC.Internal.Types.Int
 Collecting type info for 1 module(s) ... 
-T15369.hs:(4,1)-(4,1): GHC.Internal.Types.Double
-T15369.hs:(4,5)-(4,5): GHC.Internal.Types.Double
+T15369.hs:(5,1)-(5,1): GHC.Internal.Types.Double
+T15369.hs:(5,5)-(5,5): GHC.Internal.Types.Double

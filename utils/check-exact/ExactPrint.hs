@@ -34,6 +34,10 @@ module ExactPrint
   , deltaOptions
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (break, filter, map, replicate, reverse, splitAt, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right), either)

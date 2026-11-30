@@ -1,3 +1,4 @@
+import Control.Monad ((>>))
 import Control.Monad (Monad((>>=)))
 import Data.String (String)
 import System.IO (IO, putStrLn)

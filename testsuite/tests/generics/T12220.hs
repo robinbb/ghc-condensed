@@ -3,6 +3,8 @@
 {-# LANGUAGE DefaultSignatures #-}
 module T12220 where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 import Prelude (Num((*)))
 

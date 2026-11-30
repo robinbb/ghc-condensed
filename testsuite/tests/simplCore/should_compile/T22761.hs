@@ -1,5 +1,8 @@
 module T22761 where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(False, True))
 import Prelude (Integer, Num((*)))
 

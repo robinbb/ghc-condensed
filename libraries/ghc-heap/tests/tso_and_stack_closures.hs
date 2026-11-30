@@ -4,6 +4,8 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 import Data.List (elem, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (($), (.))
@@ -53,7 +55,7 @@ main = do
                     Just myCostCentre -> do
                         assertEqual (cc_label myCostCentre) "MyCostCentre"
                         assertEqual (cc_module myCostCentre) "Main"
-                        assertEqual (cc_srcloc myCostCentre) (Just "tso_and_stack_closures.hs:31:48-80")
+                        assertEqual (cc_srcloc myCostCentre) (Just "tso_and_stack_closures.hs:33:48-80")
                         assertEqual (cc_is_caf myCostCentre) False
                     Nothing -> error "MyCostCentre not found"
                       -- Don't print all of 'linkedCostCentres costCentre',

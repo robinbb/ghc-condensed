@@ -2,6 +2,8 @@
 -- nursery-chunks1: internal error: ASSERTION FAILED: file rts/sm/Sanity.c, line 903
 module Main (main) where
 
+import Prelude (fromInteger)
+
 import Data.List (sum)
 import Data.Function (($))
 import Data.Functor ((<$>))

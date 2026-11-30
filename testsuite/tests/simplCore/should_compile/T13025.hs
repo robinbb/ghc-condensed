@@ -1,4 +1,5 @@
 module T13025 where
+import Prelude (fromInteger)
 import Data.Function ((.))
 import Data.Int (Int)
 import System.IO (IO, print)

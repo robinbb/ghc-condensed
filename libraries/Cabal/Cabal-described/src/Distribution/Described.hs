@@ -35,6 +35,8 @@ module Distribution.Described (
     testDescribed,
     ) where
 
+import Prelude (fromInteger)
+
 import Prelude
        ( Bool (..), Char, Either (..), Enum (..), Eq (..), Ord (..), Show (..), String
        , elem, fmap, foldr, id, map, maybe, otherwise, return, reverse, undefined

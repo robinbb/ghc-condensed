@@ -7,7 +7,6 @@ module Distribution.Types.BuildInfo.Lens
 
 import Distribution.Compat.Lens
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Compiler (PerCompilerFlavor)
 import Distribution.ModuleName (ModuleName)

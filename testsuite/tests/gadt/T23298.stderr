@@ -1,4 +1,4 @@
- T23298.hs:17:16: error: [GHC-25897]
+ T23298.hs:21:16: error: [GHC-25897]
     • Couldn't match type ‘x’ with ‘Maybe x’
       Expected: HList x -> t
         Actual: HList a -> t
@@ -6,7 +6,7 @@
         a pattern with constructor:
           HCons :: forall x. HList x -> HList (Maybe x),
         in an equation for ‘go’
-        at T23298.hs:17:5-11
+        at T23298.hs:21:5-11
     • In the expression: go x
       In an equation for ‘go’: go (HCons x) = go x
-    • Relevant bindings include x :: HList x (bound at T23298.hs:17:11)
+    • Relevant bindings include x :: HList x (bound at T23298.hs:21:11)

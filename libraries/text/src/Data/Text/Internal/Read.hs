@@ -18,6 +18,8 @@ module Data.Text.Internal.Read
     , perhaps
     ) where
 
+import Prelude (fromInteger)
+
 import Data.Either (Either(Left, Right))
 import Data.Bool (otherwise)
 import Data.Char (Char)

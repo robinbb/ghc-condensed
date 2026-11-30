@@ -1,12 +1,12 @@
-annfail09.hs:7:16: error: [GHC-28914]
+annfail09.hs:8:16: error: [GHC-28914]
     • Level error: ‘g’ is used at level -1 but it is bound at level 0
     • In the annotation: {-# ANN module g #-}
 
-annfail09.hs:9:18: error: [GHC-28914]
+annfail09.hs:10:18: error: [GHC-28914]
     • Level error: ‘g’ is used at level -1 but it is bound at level 0
     • In the annotation: {-# ANN type Foo g #-}
 
-annfail09.hs:12:11: error: [GHC-28914]
+annfail09.hs:13:11: error: [GHC-28914]
     • Level error: ‘g’ is used at level -1 but it is bound at level 0
     • In the annotation: {-# ANN f g #-}
 

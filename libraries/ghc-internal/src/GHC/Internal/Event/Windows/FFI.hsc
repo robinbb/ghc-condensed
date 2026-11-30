@@ -69,6 +69,12 @@ module GHC.Internal.Event.Windows.FFI (
 #include <windows.h>
 #include "winio_structs.h"
 
+import GHC.Internal.Classes ((==))
+import GHC.Internal.Control.Monad ((>>=), (>>))
+import GHC.Internal.Control.Monad.Fail (fail)
+import GHC.Internal.Num (fromInteger, negate)
+import GHC.Internal.Real (fromRational)
+
 import GHC.Internal.Data.Maybe
 import GHC.Internal.Base (String, fmap, return, ($), (.), (++), (>>=))
 import qualified GHC.Internal.Base as Rebindable

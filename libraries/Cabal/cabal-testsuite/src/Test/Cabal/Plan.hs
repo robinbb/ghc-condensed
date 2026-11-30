@@ -8,6 +8,8 @@ module Test.Cabal.Plan (
     buildInfoFile,
 ) where
 
+import Data.String (fromString)
+
 import Data.List (concatMap, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(True))

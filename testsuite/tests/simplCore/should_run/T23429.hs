@@ -1,5 +1,6 @@
 {-# OPTIONS_GHC -fno-specialise-incoherents #-}
 {-# LANGUAGE MonoLocalBinds #-}
+import Control.Monad ((>>))
 import Data.Maybe (Maybe(Just))
 import Data.Function (($))
 import Data.String (String)

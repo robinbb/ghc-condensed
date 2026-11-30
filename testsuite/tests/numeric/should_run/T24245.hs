@@ -1,5 +1,7 @@
 module Main where
 
+import Control.Monad ((>>))
+
 import Data.Bool (otherwise)
 import Control.Monad (Monad(return), MonadFail(fail))
 import Data.Eq (Eq((==)))

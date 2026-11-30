@@ -1,6 +1,7 @@
 {-# LANGUAGE ImplicitParams #-}
 {-# OPTIONS_GHC -dcore-lint #-}
 
+import Prelude (fromInteger)
 import Data.Function (($))
 import System.IO (IO, putStrLn)
 import GHC.Stack

@@ -33,6 +33,9 @@ application of that function may be rewritten.
 
 module Main (main) where
 
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
+
 import Data.List (all, elem, map, repeat, take)
 import Data.Bool (Bool(False, True), otherwise, (&&))
 import Data.Function (const, ($))

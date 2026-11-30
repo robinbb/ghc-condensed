@@ -33,7 +33,6 @@ module Distribution.Client.Install
 
 import Distribution.Client.Compat.Prelude
 import Distribution.Utils.Generic (safeLast)
-import Prelude ()
 
 import Control.Exception as Exception
   ( Handler (Handler)

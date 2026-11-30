@@ -76,6 +76,10 @@ module System.Win32.Console (
 ##include "windows_cconv.h"
 #include "wincon_compat.h"
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Char (chr)
 import System.Win32.Types
 import System.Win32.String

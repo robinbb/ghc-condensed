@@ -2,6 +2,8 @@
 {-# LANGUAGE TypeOperators #-}
 module Identifiers where
 
+import GHC.Records (getField)
+
 import Prelude
 
 import Data.List (elem, (++))

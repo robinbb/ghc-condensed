@@ -5,6 +5,8 @@
 
 module Main (main) where
 
+import Prelude (fromInteger, negate)
+
 import Data.List (sum)
 import Data.Bool (Bool(False, True))
 import Data.Function (($))

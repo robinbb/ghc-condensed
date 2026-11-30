@@ -3,6 +3,8 @@
 
 module T14380 where
 
+import GHC.IsList (fromListN, toList)
+
 import Data.Int (Int)
 
 data Foo = Foo [Int]

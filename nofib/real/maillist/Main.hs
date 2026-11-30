@@ -87,6 +87,8 @@ Desired enhancements:
 
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.List (all, break, dropWhile, length, lines, repeat, take, (++))
 import Data.Bool ((||))
 import Control.Monad (Monad(return, (>>), (>>=)))

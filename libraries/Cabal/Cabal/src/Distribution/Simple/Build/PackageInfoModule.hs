@@ -16,7 +16,6 @@ module Distribution.Simple.Build.PackageInfoModule
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Package
 import Distribution.PackageDescription
@@ -24,6 +23,7 @@ import Distribution.Simple.Compiler
 import Distribution.Simple.LocalBuildInfo
 import Distribution.Utils.ShortText
 import Distribution.Version
+import Language.Haskell.Extension
 
 import qualified Distribution.Simple.Build.PackageInfoModule.Z as Z
 
@@ -45,7 +45,10 @@ generatePackageInfoModule pkg_descr lbi =
       , Z.zSupportsNoRebindableSyntax = supports_rebindable_syntax
       }
   where
-    supports_rebindable_syntax = ghc_newer_than (mkVersion [7, 0, 1])
+    -- The compiler must know the extension: GHC forks that have deleted it
+    -- reject the pragma.
+    supports_rebindable_syntax =
+      any ((== EnableExtension RebindableSyntax) . fst) (compilerExtensions (compiler lbi))
 
     ghc_newer_than minVersion =
       case compilerCompatVersion GHC (compiler lbi) of

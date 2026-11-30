@@ -1,5 +1,9 @@
 module T13311 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Maybe (Maybe)
 import Data.Monoid (Monoid(mempty))
 import System.IO (IO, putChar)

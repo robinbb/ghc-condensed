@@ -3,6 +3,8 @@
 
 module T7895 where
 
+import Prelude (fromInteger)
+
 import Data.Int
 import Data.Word
 

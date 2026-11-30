@@ -2,6 +2,8 @@
 
 module StaticPointers02 where
 
+import Prelude (fromInteger)
+
 import Data.Char (Char)
 import Data.Function (const, id, (.))
 import Control.Monad (Monad(return, (>>)))

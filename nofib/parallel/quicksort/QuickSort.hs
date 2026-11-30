@@ -5,6 +5,9 @@
 
 module Main
 where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 import System.Time
 import System.Random
 import Control.Parallel

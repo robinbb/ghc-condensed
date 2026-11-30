@@ -7,6 +7,7 @@
 -- which is wrong because of the shadowing of v
 
 module Main where
+import Prelude (fromInteger)
 import Data.Function (($))
 import Data.Int (Int)
 import System.IO (print)

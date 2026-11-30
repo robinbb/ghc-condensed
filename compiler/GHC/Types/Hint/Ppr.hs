@@ -7,6 +7,8 @@ module GHC.Types.Hint.Ppr (
   -- also, and more interesting: instance Outputable GhcHint
   ) where
 
+import Data.String (fromString)
+
 import GHC.Prelude
 
 import GHC.Parser.Errors.Basic

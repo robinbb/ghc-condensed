@@ -25,6 +25,10 @@ module System.Win32.Automation.Input
   , module System.Win32.Automation.Input.Mouse
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Bits                 ( (.|.) )
 import Foreign.Ptr               ( Ptr )
 import Foreign.Storable          ( Storable(..) )

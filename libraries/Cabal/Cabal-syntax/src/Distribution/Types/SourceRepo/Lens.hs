@@ -5,7 +5,6 @@ module Distribution.Types.SourceRepo.Lens
 
 import Distribution.Compat.Lens
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Types.SourceRepo (RepoKind, RepoType, SourceRepo)
 import qualified Distribution.Types.SourceRepo as T

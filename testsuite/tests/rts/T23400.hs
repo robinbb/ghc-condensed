@@ -3,6 +3,8 @@
 
 module Main (main) where
 
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import Data.Semigroup (Semigroup((<>)))
 import Text.Show (Show(show))

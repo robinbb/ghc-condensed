@@ -6,6 +6,8 @@
 
 module Expr1 where
 
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Bool (Bool(True))
 import Data.Int (Int)

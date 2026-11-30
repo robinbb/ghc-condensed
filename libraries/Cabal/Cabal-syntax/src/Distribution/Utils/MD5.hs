@@ -11,6 +11,8 @@ module Distribution.Utils.MD5
   , binaryGetMD5
   ) where
 
+import Control.Monad ((>>=), (>>))
+
 import Data.List (length, replicate, (++))
 import Data.Function (($))
 import Control.Monad (Monad(return))

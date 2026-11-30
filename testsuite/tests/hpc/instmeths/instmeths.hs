@@ -1,3 +1,5 @@
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger)
 import Data.Either (Either(Left))
 import Data.Bool (Bool, otherwise, (||))
 import Data.Function (const, ($), (.))

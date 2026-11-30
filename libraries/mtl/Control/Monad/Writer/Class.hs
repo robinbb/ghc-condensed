@@ -28,6 +28,8 @@ module Control.Monad.Writer.Class (
     censor,
   ) where
 
+import Control.Monad ((>>=), (>>))
+
 import Data.Function (($), (.))
 import Control.Monad (Monad(return))
 import Data.Monoid (Monoid)

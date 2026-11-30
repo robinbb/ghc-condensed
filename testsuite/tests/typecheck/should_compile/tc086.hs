@@ -26,16 +26,20 @@ module ShouldSucceed( Group, Ring ) where
 
 import qualified Prelude( Ord(..), Eq(..), Num(..) )
 import Prelude hiding( Ord(..), Eq(..), Num(..) )
+-- The class method below was called fromInteger: with the syntax rebindable
+-- it would capture the module's own literals, so the Prelude's is imported
+-- and the method renamed.
+import Prelude ( fromInteger )
 
 class Group a where
   compare     :: a -> a -> Prelude.Ordering
-  fromInteger :: Integer -> a
+  fromInt :: Integer -> a
   (+) :: a -> a -> a
   (-) :: a -> a -> a
   zero :: a
   one  :: a
-  zero = fromInteger 0
-  one  = fromInteger 1
+  zero = fromInt 0
+  one  = fromInt 1
 
 -- class (Group a) => Ring a where
 -- (*) :: a -> a -> a

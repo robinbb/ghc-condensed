@@ -1,4 +1,5 @@
 {-# LANGUAGE MagicHash, ExtendedLiterals #-}
+import Control.Monad ((>>))
 import System.IO (print)
 import GHC.Word
 import GHC.Int

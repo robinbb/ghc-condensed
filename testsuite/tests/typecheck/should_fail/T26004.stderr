@@ -1,17 +1,17 @@
 
-T26004.hs:15:21: error: [GHC-25897]
+T26004.hs:19:21: error: [GHC-25897]
     • Could not deduce ‘p ~ Bool’
       from the context: a ~ Bool
         bound by a pattern with constructor: T1 :: T Bool,
                  in a case alternative
-        at T26004.hs:15:3-4
+        at T26004.hs:19:3-4
       ‘p’ is a rigid type variable bound by
         the inferred type of f :: p -> T a -> Bool
-        at T26004.hs:(14,1)-(16,12)
+        at T26004.hs:(18,1)-(20,12)
     • In the first argument of ‘not’, namely ‘w’
       In the expression: not w
       In an equation for ‘y’: y = not w
     • Relevant bindings include
-        w :: p (bound at T26004.hs:14:3)
-        f :: p -> T a -> Bool (bound at T26004.hs:14:1)
+        w :: p (bound at T26004.hs:18:3)
+        f :: p -> T a -> Bool (bound at T26004.hs:18:1)
     Suggested fix: Consider giving ‘f’ a type signature

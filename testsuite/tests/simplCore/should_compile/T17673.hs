@@ -1,5 +1,8 @@
 module T17673 where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.Bool (otherwise)
 import Control.Monad (Monad(return))
 import Data.Ord (Ord((<)))

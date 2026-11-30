@@ -1,3 +1,4 @@
+import Prelude (fromInteger)
 import Data.List (concat, drop, foldr, lines, map, take, unlines)
 import Data.Char (Char)
 import Data.Function ((.))

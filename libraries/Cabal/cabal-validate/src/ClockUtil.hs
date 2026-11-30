@@ -7,6 +7,9 @@ module ClockUtil
   , formatDiffTime
   ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
 import Data.Functor ((<$>))
 import Data.Ord (Ord((>=)))
 import Data.String (String)

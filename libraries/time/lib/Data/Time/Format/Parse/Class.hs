@@ -9,6 +9,8 @@ module Data.Time.Format.Parse.Class (
     durationParseTimeSpecifier,
 ) where
 
+import Prelude (fromInteger)
+
 import Data.List (dropWhile, map, span, (++))
 import Data.Tuple (fst, snd)
 import Data.Bool (Bool(False, True))

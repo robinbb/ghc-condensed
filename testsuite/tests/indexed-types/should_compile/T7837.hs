@@ -2,6 +2,8 @@
 
 module T7837 where
 
+import Prelude (fromInteger)
+
 import Prelude (Double, Fractional((/)), Num(abs, signum), type (~))
 
 type family Scalar a

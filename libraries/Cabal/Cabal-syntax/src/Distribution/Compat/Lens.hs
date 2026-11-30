@@ -64,7 +64,6 @@ module Distribution.Compat.Lens
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Control.Monad.State.Class (MonadState (..), gets, modify)
 

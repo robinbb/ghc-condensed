@@ -5,6 +5,7 @@
 -- ==========================================================--
 
 module BarakiConc3 where
+import Prelude (fromInteger)
 import Data.List (all, foldl1, map, take)
 import Data.Bool (Bool, not, (&&), (||))
 import Data.Function ((.))

@@ -10,6 +10,7 @@ module Main(main) where
 \end{code}
 %%%%%%%%%%%%%%%%%% I M P O R T S  /  T Y P E   D E F S %%%%%%%%%%%%%%
 \begin{code}
+import Prelude (fromInteger, negate)
 import Data.List (foldr, length, map, take, zip, zipWith, (++))
 import Data.Bool (Bool(True), otherwise, (&&))
 import Data.Function (($), (.))

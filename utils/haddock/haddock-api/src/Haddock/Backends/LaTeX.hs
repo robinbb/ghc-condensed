@@ -19,6 +19,8 @@ module Haddock.Backends.LaTeX
   ( ppLaTeX
   ) where
 
+import Data.String (fromString)
+
 import Control.Monad
 import Data.Char
 import Data.Foldable (toList)

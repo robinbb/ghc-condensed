@@ -1,4 +1,4 @@
-T3613.hs:18:20: error: [GHC-83865]
+T3613.hs:22:20: error: [GHC-83865]
     • Couldn't match type ‘IO’ with ‘Maybe’
       Expected: Maybe ()
         Actual: IO ()
@@ -6,7 +6,7 @@ T3613.hs:18:20: error: [GHC-83865]
       In the first argument of ‘fooThen’, namely ‘(bar >> undefined)’
       In the expression: fooThen (bar >> undefined)
 
-T3613.hs:21:24: error: [GHC-83865]
+T3613.hs:25:24: error: [GHC-83865]
     • Couldn't match type ‘IO’ with ‘Maybe’
       Expected: Maybe ()
         Actual: IO ()

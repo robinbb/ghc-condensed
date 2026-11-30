@@ -176,7 +176,15 @@ haddock-library 1.11.0 for pandoc while the tree ships 1.12.0).
 - `cabal.project`, `cabal.project.tier2`, `cabal.project.tier3`:
   generated from the manifest by `check.rb`; committed so that plain
   `cabal` commands work in this directory too. Do not edit by hand.
-- `check.rb`: the driver described above.
+- `check.rb`: the driver described above. It hands cabal the compiler
+  through a wrapper written by `lib/ghcwrap.rb` into `dist/<digest>/bin/`:
+  stock cabal-install writes `{-# LANGUAGE NoRebindableSyntax #-}` into
+  every generated `Paths_<pkg>` and `PackageInfo_<pkg>` module, which this
+  compiler rejects, and the wrapper rewrites the generated modules in the
+  autogen directories a compilation names before running the compiler: the
+  pragma becomes `-Wno-unused-imports` and `import Data.String (fromString)`
+  follows the Prelude import, since the module's literals rebind to what is
+  in scope (the in-tree Cabal writes them that way itself).
 - `add.rb`: adds packages. `lib/hackage.rb` reads the local Hackage
   index (cached in `dist/hackage-index.cache`); `lib/manifest.rb` reads
   and writes the manifest.

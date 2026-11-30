@@ -27,6 +27,8 @@ module Data.Text.Internal.Validate
   , isValidUtf8ByteArrayPinned
   ) where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool, otherwise)
 import Data.Ord (Ord((>=)))
 import Data.Int (Int)

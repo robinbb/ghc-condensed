@@ -4,6 +4,7 @@
 module GHC.Internal.Event.TimerManager () where
 
 -- See W1 of Note [Tracking dependencies on primitives] in GHC.Internal.Base
+
 import GHC.Internal.Types ()
 
 
@@ -45,6 +46,10 @@ module GHC.Internal.Event.TimerManager
 
 ------------------------------------------------------------------------
 -- Imports
+
+import GHC.Internal.Num (fromInteger, negate)
+import GHC.Internal.Base ((>>=), (>>))
+import GHC.Internal.Num (fromInteger, negate)
 
 import GHC.Internal.Base
 import GHC.Internal.Control.Exception (finally)

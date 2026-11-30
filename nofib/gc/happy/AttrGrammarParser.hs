@@ -1,4 +1,6 @@
 module AttrGrammarParser (agParser) where
+import Data.Eq ((==))
+import Prelude (fromInteger)
 import Data.List ((++))
 import Control.Monad (Monad(return, (>>=)), MonadFail(fail))
 import Data.Int (Int)

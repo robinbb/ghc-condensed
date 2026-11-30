@@ -7,6 +7,9 @@
 
 module ShouldCompile where
 
+import Control.Monad (return, (>>=))
+import Control.Monad.Zip (mzip)
+
 import Data.Char (Char)
 
 t :: [(Char,Char)]

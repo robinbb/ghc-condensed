@@ -1,6 +1,8 @@
 module RealM (RealT, evalReal, int2Real, addReal, subReal, mulReal,
               divReal, sqrtReal) where
 
+import Prelude (negate)
+
 import Data.Bool ((&&))
 import Data.Function ((.))
 import Data.Eq (Eq((==)))

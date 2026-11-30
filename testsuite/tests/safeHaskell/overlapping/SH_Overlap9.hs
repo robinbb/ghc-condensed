@@ -5,6 +5,8 @@
 -- unsafe due to overlapping instances at call site `f`.
 module SH_Overlap9 where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 import Data.String (String)
 

@@ -1,5 +1,7 @@
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.List (foldr, map)
 import Data.Bool (Bool(True))
 import Data.Function (($))

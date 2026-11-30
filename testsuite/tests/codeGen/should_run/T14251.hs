@@ -1,6 +1,8 @@
 {-# LANGUAGE MagicHash, BangPatterns #-}
 module Main where
 
+import Control.Monad ((>>))
+
 import Data.List (last, length, (++))
 import Data.String (String)
 import Text.Show (Show(show))

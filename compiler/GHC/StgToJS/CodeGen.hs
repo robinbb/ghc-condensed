@@ -8,6 +8,8 @@ module GHC.StgToJS.CodeGen
   )
 where
 
+import Data.String (fromString)
+
 import GHC.Prelude
 
 import GHC.Driver.Flags (DumpFlag (Opt_D_dump_js, Opt_D_dump_stg_from_js_sinker))

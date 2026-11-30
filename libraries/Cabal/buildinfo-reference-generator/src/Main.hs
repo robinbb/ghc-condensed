@@ -2,6 +2,8 @@
 {-# LANGUAGE DeriveGeneric         #-}
 module Main (main) where
 
+import Control.Monad ((>>), (>>=))
+
 import Data.List (null, unwords)
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Bool (Bool, not)

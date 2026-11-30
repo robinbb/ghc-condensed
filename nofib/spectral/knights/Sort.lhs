@@ -18,6 +18,9 @@ module Sort(insertSort,mergeSort,quickSort,lazySort)  where
 The following piece of code is taken from the Gofer manual.
 %
 \begin{code}
+
+import Prelude (fromInteger, fromRational)
+
 import Data.List (drop, foldr, length, map, take, (++))
 import Data.Bool (Bool, otherwise, (&&))
 import Data.Ord (Ord((<), (<=), (>=)))

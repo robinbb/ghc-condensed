@@ -2,6 +2,8 @@
 {-# LANGUAGE UnboxedSums #-}
 module T12478_5 where
 
+import Prelude (fromInteger)
+
 import Language.Haskell.TH
 
 foo :: $(conT (unboxedSumTypeName 2) `appT` conT ''() `appT` conT ''())

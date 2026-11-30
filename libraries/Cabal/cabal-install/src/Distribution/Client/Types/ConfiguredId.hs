@@ -8,7 +8,6 @@ module Distribution.Client.Types.ConfiguredId
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.InstalledPackageInfo (InstalledPackageInfo, installedComponentId, sourceComponentName)
 import Distribution.Package (Package (..))

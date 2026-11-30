@@ -19,6 +19,8 @@ module System.Posix.Temp (
         mkstemp, mkstemps, mkdtemp
     ) where
 
+import Control.Monad ((>>=))
+
 import Data.List (length, (++))
 import Data.Function (($))
 import Control.Monad (Monad(return))

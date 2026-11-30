@@ -25,6 +25,8 @@ module GHC.StgToJS.Profiling
   )
 where
 
+import Data.String (fromString)
+
 import GHC.Prelude
 
 import GHC.JS.Syntax

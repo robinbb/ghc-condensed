@@ -1,5 +1,10 @@
 {-# LANGUAGE TypeApplications #-}
 
+import GHC.Internal.Classes ((==))
+import GHC.Internal.Base ((>>=), (>>))
+import GHC.Internal.Control.Monad.Fail (fail)
+import GHC.Internal.Num (fromInteger, negate)
+import GHC.Internal.Real (fromRational)
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))

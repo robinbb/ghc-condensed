@@ -4,7 +4,6 @@
 module Distribution.Client.Security.HTTP (HttpLib, transportAdapter) where
 
 import Distribution.Solver.Compat.Prelude
-import Prelude ()
 
 -- stdlibs
 

@@ -1,3 +1,4 @@
 module T22044 where
+import Prelude (fromInteger)
 
 bazoo = BAZOO

@@ -1,5 +1,7 @@
 module Main (main) where
 
+import Control.Monad ((>>), (>>=))
+
 import Control.Applicative (Applicative(pure))
 import System.IO (IO)
 

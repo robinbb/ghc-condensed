@@ -78,6 +78,9 @@ module CabalDoctestSetup (
     generateBuildModule,
     ) where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
 import Data.List (all, concat, concatMap, elem, filter, lookup, map,
                   unlines, words, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

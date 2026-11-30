@@ -2,6 +2,7 @@
 
 -- This test is adapted from setnumcapabilities001.
 
+import Prelude (fromInteger)
 import Data.List (concat, cycle, iterate, length, map, zip, (++), (!!))
 import Data.Tuple (snd)
 import Data.Bool (otherwise, (&&))

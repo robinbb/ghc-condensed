@@ -46,6 +46,8 @@ module Densematrix(Matrix,Vector,
         minverse,
         veclist, matlist ) where
 
+import Prelude (fromInteger)
+
 import Data.List (concat, drop, foldl1, head, length, map, sum, tail, take,
                   (++), (!!))
 import Data.Tuple (fst, snd)

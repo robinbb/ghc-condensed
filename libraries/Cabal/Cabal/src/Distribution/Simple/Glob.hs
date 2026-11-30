@@ -37,7 +37,6 @@ module Distribution.Simple.Glob
 where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.CabalSpecVersion
   ( CabalSpecVersion (..)

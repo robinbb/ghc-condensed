@@ -3,6 +3,10 @@ module TestUtils (
     simpleMatch
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List ((++))
 import Data.Function (($))
 import Data.Eq (Eq((/=)))

@@ -1,5 +1,6 @@
 -- !!! simple overloading example
 
+import Prelude (fromInteger)
 import Data.Bool (Bool(False, True))
 import Data.Eq (Eq((/=)))
 import Data.Ord (Ord((<)))

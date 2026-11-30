@@ -43,7 +43,7 @@ module PreludeImports
     # `import`, then any of `safe`, `qualified` and `{-# SOURCE #-}`, an
     # optional package, the module, an optional `as`, a postpositive
     # `qualified`, and the list.
-    IMPORT = /\Aimport\s+((?:(?:safe|qualified|\{-# (?:SOURCE|source) #-\})\s+)*)(?:"[^"]*"\s+)?([A-Z][\w'.]*)(?:\s+(qualified))?(?:\s+as\s+([A-Z][\w'.]*))?(?:\s+(qualified))?\s*(?:\((.*)\))?\s*\z/m
+    IMPORT = /\Aimport\s+((?:(?:safe|qualified|\{-#\s*(?:SOURCE|source)\s*#-\})\s+)*)(?:"[^"]*"\s+)?([A-Z][\w'.]*)(?:\s+(qualified))?(?:\s+as\s+([A-Z][\w'.]*))?(?:\s+(qualified))?\s*(?:\((.*)\))?\s*\z/m
 
     def parse(s)
       m = s.match(IMPORT)
@@ -51,7 +51,7 @@ module PreludeImports
 
       prefix = m[1].split
       items = m[6] ? split_items(m[6]) : nil
-      Entry.new(m[2], prefix.include?('qualified') || !m[3].nil? || !m[5].nil?, m[4], prefix.include?('{-#'), items)
+      Entry.new(m[2], prefix.include?('qualified') || !m[3].nil? || !m[5].nil?, m[4], prefix.any? { |p| p.start_with?('{-#') }, items)
     end
 
     # Splits an import list on its top-level commas.
@@ -86,7 +86,7 @@ module PreludeImports
     def self.split_item(item)
       # -dppr-debug adds a unique and a namespace to every name.
       item = item.gsub(/\{\([a-z]\) [a-z]+ \w+\}/, '')
-      m = item.match(/\A(?:(type|pattern)\s+)?(\([^()]*\)|\[\]|[\w'.]+)\s*(?:\((.*)\))?\z/m)
+      m = item.match(/\A(?:(type|pattern)\s+)?(\([^()]*\)|\[\]|[\w'.#]+)\s*(?:\((.*)\))?\z/m)
       raise "cannot parse import item: #{item.inspect}" unless m
 
       name = bare(m[2])

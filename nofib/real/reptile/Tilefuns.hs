@@ -5,6 +5,8 @@ module Tilefuns(
 alistind, initalist, mark, unmark, sqid, sqas, btlocate, newas,
        pam, put, ineights, tpatformat, rot, inv, turn, squas, inbox) where
 
+import Prelude (fromInteger)
+
 import Data.List (drop, map, take, (++))
 import Data.Char (Char)
 import Data.Function ((.))

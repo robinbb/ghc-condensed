@@ -2,7 +2,6 @@
 module Distribution.Simple.GHC.Build.Utils where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Control.Monad (msum)
 import Data.Char (isLower)

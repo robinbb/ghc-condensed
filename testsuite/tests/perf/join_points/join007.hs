@@ -7,6 +7,8 @@
 
 module Main (main) where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool, otherwise)
 import Data.Function (($))
 import Data.Ord (Ord((>)))

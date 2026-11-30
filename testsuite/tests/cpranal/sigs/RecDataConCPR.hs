@@ -5,6 +5,9 @@
 -- See Note [CPR for recursive data constructors] for similar examples.
 module RecDataConCPR where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.List (replicate)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))

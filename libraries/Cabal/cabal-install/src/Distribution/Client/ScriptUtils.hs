@@ -19,7 +19,6 @@ module Distribution.Client.ScriptUtils
   ) where
 
 import Distribution.Client.Compat.Prelude hiding (toList)
-import Prelude ()
 
 import Distribution.Compat.Lens
 import qualified Distribution.Types.Lens as L

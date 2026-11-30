@@ -25,7 +25,6 @@ module Distribution.Simple.Hpc
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.ModuleName (ModuleName, main)
 import Distribution.PackageDescription

@@ -6,6 +6,7 @@ module ImpSafe04 ( MyWord ) where
 -- modules in base, hence base needs to be trusted.
 -- Note: Worthwhile giving out better error messages for cases
 -- like this if I can.
+
 import safe Data.Word
 import System.IO.Unsafe
 

@@ -12,7 +12,6 @@ module Distribution.Client.IndexUtils.ActiveRepos
 
 import Distribution.Client.Compat.Prelude
 import Distribution.Client.Types.RepoName (RepoName (..))
-import Prelude ()
 
 import Distribution.Parsec (parsecLeadingCommaNonEmpty)
 

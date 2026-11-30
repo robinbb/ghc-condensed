@@ -1,4 +1,4 @@
-RolesIArray.hs:10:13: error: [GHC-18872]
+RolesIArray.hs:14:13: error: [GHC-18872]
     • Couldn't match type ‘Word64’ with ‘N’
         arising (via a quantified constraint) from
           the coercion of derived method ‘Data.Array.Base.unsafeAccumArray’
@@ -18,7 +18,7 @@ RolesIArray.hs:10:13: error: [GHC-18872]
       • Note: The type constructor ‘UArray’ has nominal role in its third argument.
     • When deriving the instance for (IArray UArray N)
 
-RolesIArray.hs:10:13: error: [GHC-18872]
+RolesIArray.hs:14:13: error: [GHC-18872]
     • Couldn't match type ‘Word64’ with ‘N’
         arising (via a quantified constraint) from
           the coercion of derived method ‘Data.Array.Base.unsafeAccum’
@@ -37,7 +37,7 @@ RolesIArray.hs:10:13: error: [GHC-18872]
       • Note: The type constructor ‘UArray’ has nominal role in its third argument.
     • When deriving the instance for (IArray UArray N)
 
-RolesIArray.hs:10:13: error: [GHC-18872]
+RolesIArray.hs:14:13: error: [GHC-18872]
     • Couldn't match type ‘Word64’ with ‘N’
         arising (via a quantified constraint) from
           the coercion of derived method ‘Data.Array.Base.unsafeReplace’
@@ -53,7 +53,7 @@ RolesIArray.hs:10:13: error: [GHC-18872]
       • Note: The type constructor ‘UArray’ has nominal role in its third argument.
     • When deriving the instance for (IArray UArray N)
 
-RolesIArray.hs:10:13: error: [GHC-18872]
+RolesIArray.hs:14:13: error: [GHC-18872]
     • Couldn't match type ‘Word64’ with ‘N’
         arising (via a quantified constraint) from
           the coercion of derived method ‘Data.Array.Base.unsafeAt’
@@ -68,7 +68,7 @@ RolesIArray.hs:10:13: error: [GHC-18872]
       • Note: The type constructor ‘UArray’ has nominal role in its third argument.
     • When deriving the instance for (IArray UArray N)
 
-RolesIArray.hs:10:13: error: [GHC-18872]
+RolesIArray.hs:14:13: error: [GHC-18872]
     • Couldn't match type ‘Word64’ with ‘N’
         arising (via a quantified constraint) from
           the coercion of derived method ‘Data.Array.Base.unsafeArray’
@@ -83,7 +83,7 @@ RolesIArray.hs:10:13: error: [GHC-18872]
       • Note: The type constructor ‘UArray’ has nominal role in its third argument.
     • When deriving the instance for (IArray UArray N)
 
-RolesIArray.hs:10:13: error: [GHC-18872]
+RolesIArray.hs:14:13: error: [GHC-18872]
     • Couldn't match type ‘Word64’ with ‘N’
         arising (via a quantified constraint) from
           the coercion of derived method ‘Data.Array.Base.numElements’
@@ -98,7 +98,7 @@ RolesIArray.hs:10:13: error: [GHC-18872]
       • Note: The type constructor ‘UArray’ has nominal role in its third argument.
     • When deriving the instance for (IArray UArray N)
 
-RolesIArray.hs:10:13: error: [GHC-18872]
+RolesIArray.hs:14:13: error: [GHC-18872]
     • Couldn't match type ‘Word64’ with ‘N’
         arising (via a quantified constraint) from
           the coercion of derived method ‘bounds’

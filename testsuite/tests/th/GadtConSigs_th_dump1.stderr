@@ -1,4 +1,4 @@
-GadtConSigs_th_dump1.hs:(10,2)-(15,7): Splicing declarations
+GadtConSigs_th_dump1.hs:(11,2)-(16,7): Splicing declarations
     [d| data G a
           where
             G1 :: forall a b. (a, b) -> G a

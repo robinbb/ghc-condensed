@@ -1,11 +1,11 @@
-WarnNoncanonical.hs:17:3: warning: [GHC-50928] [-Wnoncanonical-monoid-instances (in -Wdefault)]
+WarnNoncanonical.hs:19:3: warning: [GHC-50928] [-Wnoncanonical-monoid-instances (in -Wdefault)]
     Noncanonical ‘(<>) = mappend’ definition detected
     in the instance declaration for ‘Semi.Semigroup S’.
     Suggested fix:
       Move definition from ‘mappend’ to ‘(<>)’
       See also: https://gitlab.haskell.org/ghc/ghc/-/wikis/proposal/semigroup-monoid
 
-WarnNoncanonical.hs:20:3: warning: [GHC-50928] [-Wnoncanonical-monoid-instances (in -Wdefault)]
+WarnNoncanonical.hs:22:3: warning: [GHC-50928] [-Wnoncanonical-monoid-instances (in -Wdefault)]
     Noncanonical ‘mappend’ definition detected
     in the instance declaration for ‘Monoid S’.
     ‘mappend’ will eventually be removed in favour of ‘(<>)’
@@ -13,21 +13,21 @@ WarnNoncanonical.hs:20:3: warning: [GHC-50928] [-Wnoncanonical-monoid-instances 
       Either remove definition for ‘mappend’ (recommended) or define as ‘mappend = (<>)’
       See also: https://gitlab.haskell.org/ghc/ghc/-/wikis/proposal/semigroup-monoid
 
-WarnNoncanonical.hs:30:3: warning: [GHC-22705] [-Wnoncanonical-monad-instances (in -Wdefault)]
+WarnNoncanonical.hs:32:3: warning: [GHC-22705] [-Wnoncanonical-monad-instances (in -Wdefault)]
     Noncanonical ‘pure = return’ definition detected
     in the instance declaration for ‘Applicative M’.
     Suggested fix:
       Move definition from ‘return’ to ‘pure’
       See also: https://gitlab.haskell.org/ghc/ghc/-/wikis/proposal/monad-of-no-return
 
-WarnNoncanonical.hs:31:3: warning: [GHC-22705] [-Wnoncanonical-monad-instances (in -Wdefault)]
+WarnNoncanonical.hs:33:3: warning: [GHC-22705] [-Wnoncanonical-monad-instances (in -Wdefault)]
     Noncanonical ‘(*>) = (>>)’ definition detected
     in the instance declaration for ‘Applicative M’.
     Suggested fix:
       Move definition from ‘(>>)’ to ‘(*>)’
       See also: https://gitlab.haskell.org/ghc/ghc/-/wikis/proposal/monad-of-no-return
 
-WarnNoncanonical.hs:34:3: warning: [GHC-22705] [-Wnoncanonical-monad-instances (in -Wdefault)]
+WarnNoncanonical.hs:36:3: warning: [GHC-22705] [-Wnoncanonical-monad-instances (in -Wdefault)]
     Noncanonical ‘return’ definition detected
     in the instance declaration for ‘Monad M’.
     ‘return’ will eventually be removed in favour of ‘pure’
@@ -35,7 +35,7 @@ WarnNoncanonical.hs:34:3: warning: [GHC-22705] [-Wnoncanonical-monad-instances (
       Either remove definition for ‘return’ (recommended) or define as ‘return = pure’
       See also: https://gitlab.haskell.org/ghc/ghc/-/wikis/proposal/monad-of-no-return
 
-WarnNoncanonical.hs:36:3: warning: [GHC-22705] [-Wnoncanonical-monad-instances (in -Wdefault)]
+WarnNoncanonical.hs:38:3: warning: [GHC-22705] [-Wnoncanonical-monad-instances (in -Wdefault)]
     Noncanonical ‘(>>)’ definition detected
     in the instance declaration for ‘Monad M’.
     ‘(>>)’ will eventually be removed in favour of ‘(*>)’

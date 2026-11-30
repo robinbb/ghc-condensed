@@ -18,6 +18,8 @@
 
 module GHC.StgToJS.Rts.Types where
 
+import Data.String (fromString)
+
 import GHC.Prelude
 
 import GHC.JS.Make

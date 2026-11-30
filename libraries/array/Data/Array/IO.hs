@@ -29,6 +29,9 @@ module Data.Array.IO (
     hPutArray,           -- :: Handle -> IOUArray Int Word8 -> Int -> IO ()
   ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (otherwise, (||))

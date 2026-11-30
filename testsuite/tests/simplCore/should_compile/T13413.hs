@@ -1,6 +1,8 @@
 {-# LANGUAGE MagicHash #-}
 module T13413 where
 
+import Control.Monad ((>>))
+
 import Data.Bool (otherwise)
 import Control.Monad (Monad(return))
 import System.IO (IO)

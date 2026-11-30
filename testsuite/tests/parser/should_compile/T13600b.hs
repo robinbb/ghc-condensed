@@ -1,6 +1,8 @@
 {-# OPTIONS_GHC -Wno-x-partial #-}
 module T13600b where
 
+import Prelude (fromInteger)
+
 import Data.List (head, (!!))
 import Data.Maybe (Maybe(Just))
 

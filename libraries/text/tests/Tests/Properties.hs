@@ -6,6 +6,10 @@ module Tests.Properties
       tests
     ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Test.Tasty (TestTree, testGroup)
 import Tests.Properties.Basics (testBasics)
 import Tests.Properties.Builder (testBuilder)

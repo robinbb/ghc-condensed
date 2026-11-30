@@ -3,6 +3,9 @@
 
 module T16976 where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Nothing))
 import Data.Bool (not)
 import Data.Function (id, ($), (.))

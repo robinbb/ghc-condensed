@@ -5,6 +5,8 @@
 
 module Main where
 
+import Control.Monad (fail, (>>=), (>>))
+
 import Data.List (take)
 import Data.Bool (Bool(True), (&&))
 import Data.Eq (Eq((==)))

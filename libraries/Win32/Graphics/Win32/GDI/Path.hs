@@ -22,6 +22,10 @@ module Graphics.Win32.GDI.Path
         , pathToRegion, strokeAndFillPath, strokePath, widenPath
         ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Graphics.Win32.GDI.Types
 import System.Win32.Types
 

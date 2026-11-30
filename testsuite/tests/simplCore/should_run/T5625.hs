@@ -1,5 +1,7 @@
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.Function (id, ($))
 import System.IO (print)
 import Prelude (Num((+)), seq, undefined)

@@ -12,6 +12,11 @@ module Memo1
         )
         where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
+import Control.Monad (return)
+
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (otherwise)

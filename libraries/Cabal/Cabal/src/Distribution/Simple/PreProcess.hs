@@ -44,7 +44,6 @@ where
 
 import Distribution.Compat.Prelude
 import Distribution.Compat.Stack
-import Prelude ()
 
 import Distribution.Backpack.DescribeUnitId
 import qualified Distribution.InstalledPackageInfo as Installed

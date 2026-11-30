@@ -4,6 +4,8 @@
 
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.List (filter, take)
 import Data.Ord (Ord((>)))
 import Text.Show (Show(show))

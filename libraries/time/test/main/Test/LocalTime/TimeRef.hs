@@ -1,5 +1,9 @@
 module Test.LocalTime.TimeRef where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (unlines)
 import Data.Bool (Bool(False, True))
 import Data.Eq (Eq((==)))

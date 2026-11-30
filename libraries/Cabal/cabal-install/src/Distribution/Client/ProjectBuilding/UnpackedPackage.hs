@@ -25,7 +25,6 @@ module Distribution.Client.ProjectBuilding.UnpackedPackage
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.Client.PackageHash (renderPackageHashInputs)
 import Distribution.Client.ProjectBuilding.Types

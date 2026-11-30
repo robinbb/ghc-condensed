@@ -1,6 +1,8 @@
 {-# LANGUAGE MagicHash #-}
 module T13825 where
 
+import Prelude (fromInteger, fromRational)
+
 import Text.Show (Show)
 
 import GHC.Exts

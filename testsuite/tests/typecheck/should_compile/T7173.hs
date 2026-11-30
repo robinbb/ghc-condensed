@@ -10,6 +10,8 @@ module T7173 where
 -- So the ambiguity check must default ambiguous p, 
 -- rather than complaining that sb is ambiguous.
 
+import Prelude (fromInteger)
+
 showEnv' env t = se 10 env t 
  where
    se p env (Bind n b sc) = sb env n b

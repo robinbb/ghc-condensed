@@ -8,6 +8,8 @@ module Data.Time.Calendar.Easter (
     gregorianEaster,
 ) where
 
+import Prelude (fromInteger, negate)
+
 import Data.Bool ((&&), (||))
 import Data.Function ((.))
 import Data.Eq (Eq((==)))

@@ -1,4 +1,6 @@
 
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
 import Data.Bool (not)
 import Data.Ord (Ord((<)))
 import Data.Int (Int)

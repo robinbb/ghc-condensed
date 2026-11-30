@@ -24,7 +24,6 @@ module Distribution.Client.Configure
 
 import Distribution.Client.Compat.Prelude
 import Distribution.Utils.Generic (safeHead)
-import Prelude ()
 
 import Distribution.Client.Dependency
 import Distribution.Client.IndexUtils as IndexUtils

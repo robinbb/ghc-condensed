@@ -140,6 +140,9 @@ module Data.ByteString.Short.Internal (
     useAsCStringLen,
   ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.ByteString.Internal.Type
   ( ByteString(..)
   , unsafeDupablePerformIO

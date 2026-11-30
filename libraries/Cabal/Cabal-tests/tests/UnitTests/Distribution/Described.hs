@@ -3,7 +3,6 @@
 module UnitTests.Distribution.Described where
 
 import Distribution.Compat.Prelude.Internal
-import Prelude ()
 
 import Distribution.Described (testDescribed)
 import Test.Tasty             (TestTree, testGroup)

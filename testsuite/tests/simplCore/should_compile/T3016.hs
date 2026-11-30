@@ -9,6 +9,8 @@
 
 module T3016 where
 
+import Prelude (fromInteger)
+
 import Prelude (Integer)
 
 newtype F = F Integer

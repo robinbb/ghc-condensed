@@ -113,10 +113,21 @@ directories of `dist/`, choosing the component by `hs-source-dirs` and
 `main-is`. The dump entry for each preamble module is filtered to the
 names the preamble offered, so the module's own imports of the same
 module do not leak in; a preamble line whose module the source already
-imports whole and unqualified is dropped as redundant. Modules without a
+imports whole and unqualified is dropped as redundant, and so is a name
+the module imports under its parent (`IsString(..)` provides `fromString`;
+GHC credits that import with the use and reports a line naming the method
+alone as unused, which fails a package built with -Werror=unused-imports). Modules without a
 dump keep the preamble (`--missing keep`), get `import Prelude` with a
-marker comment for hand work (`--missing bare`), or go back to their
-original text (`--missing revert`, for sources the build never compiles).
+marker comment for hand work (`--missing bare`), go back to their
+original text (`--missing revert`, for sources the build never compiles),
+or, with a homes table, get a reduced block completed to the whole one
+(`--missing full`: nothing justifies the reduction, so the next build
+judges it; a module without a block gets none). A `Main` takes only the
+dump of the component whose `main-is` names it; a source handed to a
+preprocessor (`{-# OPTIONS_GHC -F -pgmF ... #-}`) is skipped, since the
+compiler reads the preprocessor's output, and so are the sources `skip.txt`
+(or `--skip FILE`) lists, as for `insert`: a fixture that compiles but must
+keep no import would otherwise get a block from its dump.
 A dump without an entry for every home was written by a compile that
 had no preamble (a template, or a module rebuilt after collecting) and
 counts as missing, with the bare import whatever the mode. `revert`
@@ -152,6 +163,29 @@ dump root. A warm dist rebuilds the fetched packages alone, so the step
 costs one build of what was fetched. `add.rb --no-rewrite` skips it, and
 `audit-patches.rb` disregards import lines when it compares a patched
 file with the working copy.
+
+## The rebindable names (phase 2)
+
+With RebindableSyntax always on, a module's literals, `do` blocks, negation
+and failable patterns mean whatever `fromInteger`, `fromRational`,
+`negate`, `>>=`, `>>`, `fail` and `==` are in scope, and the syntax of
+OverloadedStrings, OverloadedLists, OverloadedLabels, OverloadedRecordDot
+and MonadComprehensions means the `fromString`, `fromList`, `fromListN`,
+`toList`, `fromLabel`, `getField` and `mzip` in scope. (An `if` means the
+`ifThenElse` in scope when there is one, which the Prelude exports, and
+the built-in conditional otherwise.) `homes-rebindable.txt` lists those
+names with their homes, and `homes-rebindable-internal.txt` the same for
+ghc-internal's own modules; a `# Gate: MODULE EXTENSION` line marks a home
+whose line only modules enabling that extension receive.
+`insert --homes TABLE --supplement DIR...` adds the table's lines to every
+module, whatever its Prelude imports (NoImplicitPrelude packages included,
+modules importing the Prelude whole excepted, since they have the names; a
+whole import under a preprocessor conditional does not count, since its
+branch may be dead, and a block the live branch makes redundant is reduced
+from the dump), and after a build with `-ddump-minimal-imports` under the compiler whose
+syntax is rebindable, `collect --homes TABLE ...` reduces each block to the
+names the module's syntax used (names its other imports already provide
+included), dropping it where nothing was.
 
 ## Measurement runs (phase 0)
 

@@ -8,6 +8,8 @@
 -- Question: Safe or Unsafe? Safe
 module SH_Overlap8 where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 import Data.String (String)
 

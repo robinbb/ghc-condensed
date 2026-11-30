@@ -1,6 +1,8 @@
 {-# LANGUAGE OverloadedLabels      #-}
 {-# LANGUAGE MagicHash             #-}
 
+import GHC.OverloadedLabels (fromLabel)
+import Prelude (fromInteger)
 import Data.List ((++))
 import Data.Int (Int)
 import Data.String (String)

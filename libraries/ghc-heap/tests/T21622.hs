@@ -1,6 +1,7 @@
 {-# OPTIONS_GHC -O0 #-}
 {-# LANGUAGE MagicHash #-}
 
+import Prelude (fromInteger)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (otherwise)
 import System.IO (IO, print)

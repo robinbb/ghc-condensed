@@ -7,6 +7,10 @@ module ShouldCompile where
 -- The reason was that foobar is monomorphic, so the RULE 
 -- should not generalise over it.
 
+import Control.Monad (fmap, return, (>>=), (>>))
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 {-# NOINLINE [1] foo #-}
 foo 1 = 2
 {-# NOINLINE [1] bar #-}

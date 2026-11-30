@@ -30,6 +30,8 @@ module Text.PrettyPrint.HughesPJClass (
     module Text.PrettyPrint.HughesPJ
   ) where
 
+import Prelude (fromInteger)
+
 import Data.List (map)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))

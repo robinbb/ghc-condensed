@@ -1,6 +1,7 @@
 -- This test checks that restoring a continuation that captures a CATCH frame
 -- properly adjusts the async exception masking state.
 
+import Control.Monad (fail, (>>=), (>>))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (($))
 import Control.Monad ((=<<))

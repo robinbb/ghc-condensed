@@ -38,6 +38,10 @@ module Matrix(SqMatrix, Vector, {- MatBounds, -}
 -- @node Imports, Data Types, ADT Matrix, ADT Matrix
 -- @section Imports
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List(transpose)
 import Data.Array
 

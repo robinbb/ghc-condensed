@@ -4,6 +4,9 @@ module UnitTests.Distribution.Client.FetchUtils
   )
 where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Maybe (Maybe(Nothing))
 import Data.Either (Either(Left, Right))

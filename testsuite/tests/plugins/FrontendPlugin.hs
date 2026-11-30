@@ -1,5 +1,7 @@
 module FrontendPlugin where
 
+import Prelude (fromInteger)
+
 import Data.List (map, notElem, null, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True), (||))

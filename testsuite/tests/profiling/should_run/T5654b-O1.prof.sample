@@ -1,4 +1,4 @@
-	Sat Nov 28 18:11 2026 Time and Allocation Profiling Report  (Final)
+	Sun Nov 29 17:57 2026 Time and Allocation Profiling Report  (Final)
 
 	   T5654b-O1 +RTS -hc -p -RTS
 
@@ -33,12 +33,12 @@ MAIN                      MAIN                                                  
   setHandler1             GHC.Internal.Conc.Signal                                     <no location info>                                                                                 303           1    0.0    0.4     0.0    0.4
    bracket2               GHC.Internal.Control.Exception.Base                          <no location info>                                                                                 305           1    0.0    0.0     0.0    0.0
  CAF                      Main                                                         <entire-module>                                                                                    301           0    0.0    0.0     0.0    0.3
-  f                       Main                                                         T5654b-O1.hs:15:1-7                                                                                307           1    0.0    0.1     0.0    0.1
-  g                       Main                                                         T5654b-O1.hs:19:1-7                                                                                308           1    0.0    0.0     0.0    0.0
-  main                    Main                                                         T5654b-O1.hs:25:1-21                                                                               306           1    0.0    0.1     0.0    0.1
-   f                      Main                                                         T5654b-O1.hs:15:1-7                                                                                309           0    0.0    0.0     0.0    0.0
-    g                     Main                                                         T5654b-O1.hs:19:1-7                                                                                310           0    0.0    0.0     0.0    0.0
-     h                    Main                                                         T5654b-O1.hs:23:1-19                                                                               311           1    0.0    0.0     0.0    0.0
+  f                       Main                                                         T5654b-O1.hs:16:1-7                                                                                307           1    0.0    0.1     0.0    0.1
+  g                       Main                                                         T5654b-O1.hs:20:1-7                                                                                308           1    0.0    0.0     0.0    0.0
+  main                    Main                                                         T5654b-O1.hs:26:1-21                                                                               306           1    0.0    0.1     0.0    0.1
+   f                      Main                                                         T5654b-O1.hs:16:1-7                                                                                309           0    0.0    0.0     0.0    0.0
+    g                     Main                                                         T5654b-O1.hs:20:1-7                                                                                310           0    0.0    0.0     0.0    0.0
+     h                    Main                                                         T5654b-O1.hs:24:1-19                                                                               311           1    0.0    0.0     0.0    0.0
  CAF                      GHC.Internal.Conc.Signal                                     <entire-module>                                                                                    292           0    0.0    0.0     0.0    1.7
   signal_handlers         GHC.Internal.Conc.Signal                                     libraries/ghc-internal/src/GHC/Internal/Conc/Signal.hs:45:1-15                                     304           1    0.0    1.7     0.0    1.7
  CAF                      GHC.Internal.IO.Encoding                                     <entire-module>                                                                                    279           0    0.0    0.0     0.0    6.4
@@ -60,7 +60,7 @@ MAIN                      MAIN                                                  
   lvl51                   GHC.Internal.IO.Encoding                                     <no location info>                                                                                 331           1    0.0    0.0     0.0    0.0
   lvl53                   GHC.Internal.IO.Encoding                                     <no location info>                                                                                 328           1    0.0    0.0     0.0    0.0
  CAF                      GHC.Internal.IO.Encoding.Iconv                               <entire-module>                                                                                    277           0    0.0    0.0     0.0    0.5
-  localeEncodingName      GHC.Internal.IO.Encoding.Iconv                               libraries/ghc-internal/src/GHC/Internal/IO/Encoding/Iconv.hs:73:1-18                               326           1    0.0    0.5     0.0    0.5
+  localeEncodingName      GHC.Internal.IO.Encoding.Iconv                               libraries/ghc-internal/src/GHC/Internal/IO/Encoding/Iconv.hs:75:1-18                               326           1    0.0    0.5     0.0    0.5
  CAF                      GHC.Internal.IO.Handle.FD                                    <entire-module>                                                                                    269           0    0.0    0.0     0.0   89.3
   stderr                  GHC.Internal.IO.Handle.FD                                    libraries/ghc-internal/src/GHC/Internal/IO/Handle/FD.hs:83:1-6                                     345           1    0.0   44.3     0.0   44.6
    initLocaleEncoding     GHC.Internal.IO.Encoding                                     libraries/ghc-internal/src/GHC/Internal/IO/Encoding.hs:207:1-18                                    349           0    0.0    0.0     0.0    0.3

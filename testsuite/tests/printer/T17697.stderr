@@ -1,4 +1,4 @@
-T17697.hs:9:5: warning: [GHC-88464] [-Wdeferred-out-of-scope-variables (in -Wdefault)]
+T17697.hs:11:5: warning: [GHC-88464] [-Wdeferred-out-of-scope-variables (in -Wdefault)]
     Variable not in scope:
       threadDelay :: GHC.Internal.Bignum.Integer.Integer -> IO a0
 

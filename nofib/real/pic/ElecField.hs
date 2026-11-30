@@ -5,6 +5,8 @@
 --
 module ElecField (elecField) where
 
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Prelude (Num((+), (-)))
 

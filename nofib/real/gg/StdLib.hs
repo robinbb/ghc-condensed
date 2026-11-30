@@ -1,4 +1,5 @@
  module StdLib where
+ import Prelude (fromInteger)
  import Data.List (length, null, tail, (++))
  import Data.Bool (Bool, otherwise)
  import Data.Char (Char)

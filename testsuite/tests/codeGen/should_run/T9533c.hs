@@ -1,4 +1,6 @@
 -- Don't wrap literals that will be used at type Integer
+import Data.Eq ((==))
+import Prelude (fromInteger)
 import Data.Int (Int)
 import Text.Read (read)
 import System.IO (print)

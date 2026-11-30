@@ -1,4 +1,5 @@
 module Main where
+import Prelude (fromInteger)
 import Data.Either (Either(Left, Right))
 import Data.Function (($))
 import System.IO (IO, print)

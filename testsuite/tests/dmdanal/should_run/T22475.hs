@@ -2,6 +2,8 @@
 {-# OPTIONS_GHC -fmax-worker-args=0 #-}
 {-# LANGUAGE StrictData #-}
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
 import Data.Maybe (Maybe(Just))
 import Data.Function (($))
 import Data.Int (Int)

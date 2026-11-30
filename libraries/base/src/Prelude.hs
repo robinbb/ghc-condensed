@@ -23,7 +23,7 @@ module Prelude (
 
     -- ** Basic data types
     Bool(False, True),
-    (&&), (||), not, otherwise,
+    (&&), (||), not, otherwise, ifThenElse,
 
     Maybe(Nothing, Just),
     maybe,

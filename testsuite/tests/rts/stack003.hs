@@ -1,5 +1,8 @@
 {-# LANGUAGE MagicHash, UnboxedTuples #-}
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger, fromRational)
 import Data.Functor (Functor(fmap))
 import Text.Read (read)
 import System.IO (print)

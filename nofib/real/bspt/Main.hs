@@ -1,4 +1,5 @@
 module Main where
+import Control.Monad (fail, (>>=))
 import Data.Function (($))
 import Text.Read (read)
 import System.IO (getContents, print)

@@ -2,6 +2,8 @@
 -- !!! special handling of unboxed tuples in desugarer.
 module ShouldCompile where
 
+import Prelude (fromInteger)
+
 import Data.Ord (Ord((>)))
 import Data.Int (Int)
 import Prelude (Num((-)))

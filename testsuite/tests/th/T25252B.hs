@@ -1,5 +1,8 @@
 module T25252B where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.List (cycle)
 import Data.Eq (Eq((/=)))
 import Data.Int (Int)

@@ -4,6 +4,8 @@
 {-# LANGUAGE UndecidableInstances #-}
 module T16502 where
 
+import Prelude (fromInteger)
+
 import Data.Function (($), (.))
 import Data.Ord (Ord((>)))
 import Data.Int (Int)

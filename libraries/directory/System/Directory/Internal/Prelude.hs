@@ -32,6 +32,7 @@ module System.Directory.Internal.Prelude
   , Void
   ) where
 -- The implicit Prelude import this re-export relied on, written out.
+
 import Prelude
 import Data.Void (Void)
 import Control.Arrow (second)

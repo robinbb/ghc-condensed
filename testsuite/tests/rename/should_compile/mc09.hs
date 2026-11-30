@@ -6,6 +6,8 @@
 
 module List where
 
+import Control.Monad (return, (>>=))
+
 import Data.List (takeWhile, zip)
 import Data.Eq (Eq((==)))
 import Data.Ord (Ord)

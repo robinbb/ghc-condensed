@@ -11,6 +11,7 @@
 -- **********************************************************************
 
 module Database(idatabase,rdatabase) where
+import Prelude (fromInteger, fromRational, negate)
 import Data.List (drop, dropWhile, elem, length, reverse, takeWhile, words)
 import Data.Tuple (fst, snd)
 import Data.Char (Char)

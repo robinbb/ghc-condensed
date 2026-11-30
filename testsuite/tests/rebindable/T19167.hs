@@ -1,4 +1,4 @@
-{-# LANGUAGE RebindableSyntax, TypeApplications, OverloadedStrings,
+{-# LANGUAGE TypeApplications, OverloadedStrings,
              OverloadedLists, TypeFamilies #-}
 
 module Bug where

@@ -1,6 +1,8 @@
 {-# LANGUAGE BangPatterns #-}
 {-# OPTIONS -optc-O3 -fexcess-precision #-}
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger, fromRational)
 import Data.Bool (otherwise)
 import Data.Function (($))
 import Control.Monad (Monad(return))

@@ -5,6 +5,7 @@
 -- ==========================================================--
 
 module TypeCheck5 where
+import Prelude (fromInteger)
 import Data.List (concat, elem, foldr, head, length, map, notElem, zip,
                   (++))
 import Data.Maybe (Maybe(Just, Nothing))

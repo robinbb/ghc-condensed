@@ -3,6 +3,8 @@
 
 module T20330 where
 
+import Prelude (fromInteger)
+
 import GHC.Exts
 
 ok1 :: forall (r :: RuntimeRep) (z :: TYPE r). z -> z

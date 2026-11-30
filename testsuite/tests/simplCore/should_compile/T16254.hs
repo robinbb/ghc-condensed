@@ -2,6 +2,8 @@
 {-# LANGUAGE GADTs #-}
 module T16254 where
 
+import Prelude (fromInteger)
+
 import Data.Ord (Ord((>)))
 import Data.Int (Int)
 import Prelude (Num((+)))

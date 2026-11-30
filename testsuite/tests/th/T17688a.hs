@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T17688a where
 
+import Control.Monad ((>>), (>>=))
+
 import Data.Function (id, ($))
 import Control.Monad (Monad(return))
 

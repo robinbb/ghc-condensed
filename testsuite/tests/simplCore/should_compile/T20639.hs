@@ -1,5 +1,7 @@
 module CtxRed(ctxRedCQType', CtxRed(..)) where
 
+import Control.Monad ((>>), (>>=))
+
 import Data.Maybe (Maybe)
 import Data.Bool (Bool)
 import Control.Monad (Monad(return))

@@ -1,5 +1,8 @@
 module Main where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger)
+
 import Data.List (any, elem, foldr, length, map, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))

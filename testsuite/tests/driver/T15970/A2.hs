@@ -1,6 +1,8 @@
 {-# OPTIONS_GHC -fno-full-laziness #-}
 module A (toTypedData, toTypedDataNoDef) where
 
+import Control.Monad ((>>))
+
 import Data.List (length)
 import Data.Function (($))
 import Control.Monad (Monad(return))

@@ -3,6 +3,8 @@
 -- 'essentials-home', whose GHC.Essentials is an empty stub.
 module U where
 
+import Prelude (fromInteger)
+
 import B ( T )
 
 x = 42

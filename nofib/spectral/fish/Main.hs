@@ -1,5 +1,7 @@
 module Main (main) where
 
+import Prelude (fromInteger)
+
 import Data.List (length, (++))
 import Data.Function (($), (.))
 import Data.Ord (Ord(min))

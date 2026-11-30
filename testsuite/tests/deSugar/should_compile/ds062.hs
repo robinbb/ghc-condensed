@@ -2,6 +2,8 @@
 
 module ShouldCompile where
 
+import Prelude (fromInteger)
+
 import Data.List (null)
 import Data.Bool (otherwise)
 import Data.Int (Int)

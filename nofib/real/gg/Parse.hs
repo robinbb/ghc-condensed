@@ -1,4 +1,5 @@
  module Parse(Parse(..),whiteSpace,seperatedBy) where
+ import Prelude (fromInteger)
  import Data.List (all, dropWhile, map, tail, (++))
  import Data.Bool (Bool(True))
  import Data.Function ((.))

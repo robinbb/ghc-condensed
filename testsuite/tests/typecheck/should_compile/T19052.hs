@@ -1,6 +1,8 @@
 {-# LANGUAGE AllowAmbiguousTypes, TypeApplications, TypeFamilies, TypeOperators, UndecidableInstances #-}
 module Overlap where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 import Prelude (Num((+)), type (~))
 

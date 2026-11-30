@@ -4,6 +4,10 @@
 
 module T23739a where
 
+import Data.Eq ((==))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Just))
 import Data.Either (Either(Left))
 import Data.Bool (Bool(True))

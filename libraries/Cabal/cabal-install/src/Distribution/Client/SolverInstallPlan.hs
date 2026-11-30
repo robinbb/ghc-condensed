@@ -51,7 +51,6 @@ module Distribution.Client.SolverInstallPlan
   ) where
 
 import Distribution.Client.Compat.Prelude hiding (toList)
-import Prelude ()
 
 import Distribution.Package
   ( HasUnitId (..)

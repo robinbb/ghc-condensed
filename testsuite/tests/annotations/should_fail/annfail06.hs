@@ -1,8 +1,9 @@
 {-# LANGUAGE StandaloneDeriving #-}
 
 module Annfail06 where
-import Prelude  -- prelude-imports: no dump; list the names by hand
 -- Testing that we don't accept Typeable or Data instances defined in the same module
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Annfail06_Help
 

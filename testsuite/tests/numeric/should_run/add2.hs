@@ -1,6 +1,8 @@
 
 {-# LANGUAGE MagicHash, UnboxedTuples #-}
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Data.List ((++))
 import Data.Bounded (Bounded(maxBound))
 import Text.Show (Show(show))

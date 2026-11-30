@@ -9,6 +9,10 @@
 
 module GranRandom where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Random (randomInts, randomDoubles, normalRandomDoubles)      -- this requires -syslib hbc
 import Time       -- this requires -fhaskell-1.3
 import GlaExts    -- this requires -fglasgow-exts

@@ -21,6 +21,8 @@ module GHC.StgToCmm.Heap (
         emitSetDynHdr
     ) where
 
+import Data.String (fromString)
+
 import GHC.Prelude hiding ((<*>))
 
 import GHC.Stg.Syntax

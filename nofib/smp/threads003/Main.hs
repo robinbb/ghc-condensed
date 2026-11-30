@@ -14,6 +14,7 @@
 -- takes N values from the right and sums them.
 --
 
+import Prelude (fromInteger)
 import Data.List (head, sum)
 import Data.Function (($), (.))
 import Data.Int (Int)

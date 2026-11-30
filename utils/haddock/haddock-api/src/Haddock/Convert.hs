@@ -26,6 +26,8 @@ module Haddock.Convert
   , PrintRuntimeReps (..)
   ) where
 
+import Data.String (fromString)
+
 import Data.List (any, filter, foldl, length, map, null, repeat, reverse,
                   unlines, unzip, zipWith, zipWith3, (++))
 import Data.Maybe (Maybe(Just, Nothing))

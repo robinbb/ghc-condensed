@@ -3,6 +3,7 @@ module ShouldCompile where
 -- !!! test the overlapping patterns detection.
 
 -- f1 overlaps
+
 f1 "ab" = []
 f1 "ab" = []
 f1 _ = []

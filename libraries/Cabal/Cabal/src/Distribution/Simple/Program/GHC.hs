@@ -18,7 +18,6 @@ module Distribution.Simple.Program.GHC
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Backpack
 import Distribution.Compat.Semigroup (First' (..), Last' (..), Option' (..))

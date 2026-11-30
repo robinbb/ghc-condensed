@@ -2,6 +2,7 @@
 -- (got this in mid-1993; don't remember why.  WDP 95/02)
 --
 
+import Prelude (fromInteger)
 import Data.List (iterate, map, take)
 import Data.Tuple (snd)
 import Data.Function ((.))

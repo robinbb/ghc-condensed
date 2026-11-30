@@ -22,6 +22,10 @@
 
 module Main (main) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (concat, dropWhile, filter, length, map, maximum,
                   replicate, sum, take, zipWith3, (++))
 import Data.Bool (Bool(False), not)

@@ -23,6 +23,10 @@ module Haddock.Backends.Hoogle
   , ppExportD
   ) where
 
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
 import Data.List (concat, concatMap, drop, dropWhile, foldl1, foldr, foldr1,
                   length, lines, lookup, map, minimum, notElem, null,
                   repeat, reverse, span, unlines, unwords, words, zipWith,

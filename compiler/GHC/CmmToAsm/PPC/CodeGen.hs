@@ -19,6 +19,7 @@ module GHC.CmmToAsm.PPC.CodeGen (
 where
 
 -- NCG stuff:
+
 import GHC.Prelude
 
 import GHC.Platform.Regs

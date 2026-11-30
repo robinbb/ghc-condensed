@@ -1,6 +1,8 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 module Main where
 
+import Control.Monad ((>>=))
+
 import Data.Function (($))
 import Data.Bounded (Bounded(maxBound))
 import System.IO (IO)

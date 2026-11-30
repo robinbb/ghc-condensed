@@ -1,6 +1,8 @@
 -- test reification of local definitions
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE TemplateHaskell #-}
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger)
 import Data.List ((++))
 import Data.Bool (Bool(True))
 import Data.Char (Char)

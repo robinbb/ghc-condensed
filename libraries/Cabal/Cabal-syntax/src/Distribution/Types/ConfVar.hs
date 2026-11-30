@@ -5,7 +5,6 @@ module Distribution.Types.ConfVar
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Compiler
 import Distribution.System

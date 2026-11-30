@@ -7,6 +7,7 @@ module GadtConSigs_th_dump1 where
 --
 -- We could take more care to preserve the nested structure in GHC.ThToHs.cvtConstr,
 -- but it does not seem to matter in practice.
+
 $([d| data G a where
         G1 :: forall a b. (a, b) -> G a
         G2 :: forall a. forall b. (a, b) -> G a

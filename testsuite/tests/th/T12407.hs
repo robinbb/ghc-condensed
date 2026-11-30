@@ -2,6 +2,9 @@
 {-# LANGUAGE UnboxedTuples #-}
 module T12407 where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 import Language.Haskell.TH.Lib

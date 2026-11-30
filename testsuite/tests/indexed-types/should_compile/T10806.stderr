@@ -1,4 +1,4 @@
-T10806.hs:14:32: error: [GHC-83865]
+T10806.hs:18:32: error: [GHC-83865]
     • Couldn't match expected type: GHC.Internal.Types.Char -> Bool
                   with actual type: GHC.Internal.Types.IO ()
     • The function ‘print’ is applied to two visible arguments,

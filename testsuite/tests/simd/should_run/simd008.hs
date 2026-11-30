@@ -3,6 +3,7 @@
 {-# LANGUAGE ExtendedLiterals #-}
 -- !!! test broadcasting, packing and unpacking for vector types
 
+import Control.Monad ((>>))
 import System.IO (IO, print)
 import GHC.Int
 import GHC.Exts

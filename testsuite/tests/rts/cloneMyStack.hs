@@ -2,6 +2,8 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnliftedFFITypes #-}
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
 import Data.List (length)
 import System.IO (IO)
 import GHC.Exts (StackSnapshot#)

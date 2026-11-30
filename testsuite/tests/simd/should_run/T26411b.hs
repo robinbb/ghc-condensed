@@ -3,6 +3,9 @@
 
 module Main (main) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger, fromRational)
+
 import Data.List (map)
 import Data.Function (($), (.))
 import Data.Eq (Eq((==)))

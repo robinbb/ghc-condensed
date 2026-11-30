@@ -73,6 +73,8 @@ module Data.ByteString.Builder.ASCII
 
     ) where
 
+import Prelude (negate)
+
 import Data.Bool (otherwise)
 import Data.Function (($), (.))
 import Data.Eq (Eq((==)))

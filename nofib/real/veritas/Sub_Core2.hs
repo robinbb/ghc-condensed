@@ -14,6 +14,8 @@
 
 module Sub_Core2 where
 
+import Prelude (fromInteger)
+
 import Data.List (init, length, map, (++), (!!))
 import Data.Bool (Bool(False, True), (&&))
 import Data.Eq (Eq((/=), (==)))

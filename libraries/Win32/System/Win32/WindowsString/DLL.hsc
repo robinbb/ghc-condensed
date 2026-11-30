@@ -17,6 +17,10 @@ module System.Win32.WindowsString.DLL
     , module System.Win32.DLL
     ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import System.Win32.DLL hiding
   (   disableThreadLibraryCalls
     , freeLibrary

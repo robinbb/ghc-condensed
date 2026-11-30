@@ -5,6 +5,8 @@ module ExportSince1
   , HelloClass(..)
   ) where
 
+import GHC.Records (getField)
+
 import Prelude
 
 -- | @since 1.0

@@ -2,6 +2,8 @@
 
 module T1087 where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(False))
 
 prefix_1 = let at a !b = False in at 1 2

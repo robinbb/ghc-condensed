@@ -3,6 +3,7 @@
 --      Los Alamos National Laboratory
 --      1990 August
 --
+import Prelude (fromInteger)
 import Data.Function (($))
 import Text.Read (read)
 import System.IO (print)

@@ -2,6 +2,8 @@
 
 module Main ( main ) where
 
+import Prelude (fromInteger)
+
 import Data.List (dropWhile, length, map, reverse, takeWhile, (++))
 import Data.Function (($), (.))
 import Data.Eq (Eq((==)))

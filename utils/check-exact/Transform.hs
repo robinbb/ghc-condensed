@@ -79,6 +79,10 @@ module Transform
         , decl2Sig, decl2Bind
         ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (break, filter, map, reverse, span, (++))
 import Data.Tuple (fst, snd)
 import Data.Bool (Bool(False, True))

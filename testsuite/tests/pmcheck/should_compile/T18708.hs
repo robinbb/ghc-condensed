@@ -1,7 +1,7 @@
 {-# LANGUAGE OverloadedStrings        #-}
-{-# LANGUAGE RebindableSyntax         #-}
 
 module A (main) where
+
 
 import           Prelude
 import           Data.Text

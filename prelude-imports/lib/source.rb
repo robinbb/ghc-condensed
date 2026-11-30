@@ -107,6 +107,12 @@ module PreludeImports
       stripped[1]
     end
 
+    # A source handed to a preprocessor (`{-# OPTIONS_GHC -F -pgmF prog #-}`):
+    # the compiler reads the preprocessor's output, not this text.
+    def preprocessed?
+      Array(pragmas).join("\n").match?(/OPTIONS_GHC[^#]*(\s-F\b|-pgmF\b)/)
+    end
+
     def header
       @header ||= Haskell.header(stripped[0])
     end
@@ -162,9 +168,24 @@ module PreludeImports
           # Lines blank in the stripped code are blank or comment-only: a
           # comment opened on the header's line runs over them.
           slines = stripped[0].lines
-          while k < code_lines.size && (slines[k] || '').strip.empty?
+          where_k = code_line_of_pos(hd.where_pos)
+          # the stripper blanks pragmas, but an ANN, RULES or INLINE pragma is a
+          # declaration the imports must precede: stop before it
+          while k < code_lines.size && (slines[k] || '').strip.empty? &&
+                !(code_texts[k] || '').match?(/\{-#\s*(?!LANGUAGE|OPTIONS|INCLUDE|LINE)[A-Za-z]/i) &&
+                !(code_texts[k] || '').match?(/\A\s*#\s*include\b/)
             k += 1
             blank = true
+          end
+          # A header whose branch holds nothing (the next header follows) or
+          # whose `where` sits in a conditional the point has left (the
+          # other branch's header is the empty module) gets no block.
+          next if (slines[k] || '').lstrip.start_with?('module ')
+          if cpp[k].to_i != cpp[where_k].to_i
+            # the first code sits under a conditional: the block goes right
+            # after the header, before the conditional, for every branch
+            k = where_k + 1
+            blank = false
           end
           points << [k, blank]
         end
@@ -226,6 +247,19 @@ module PreludeImports
       Haskell.pragma_flags(pragmas)
     end
 
+    def language_extensions
+      Haskell.language_extensions(pragmas)
+    end
+
+    # Does the module import the Prelude whole, bare or hiding some names?
+    # A whole import under a CPP conditional does not count: the branch may
+    # be dead (`#if !MIN_VERSION_base(4,6,0)`, `#ifdef __HADDOCK__`), and a
+    # block the live branch makes redundant is reduced from the dump.
+    def whole_prelude_import?
+      cpp = Haskell.cpp_depths(code_texts)
+      Haskell.imports_of(stripped[0], 'Prelude').any? { |line, kind, _| kind != :list && cpp[line].zero? }
+    end
+
     def eol_of(i)
       l = lines[i] || lines.last || "\n"
       l.end_with?("\r\n") ? "\r\n" : "\n"
@@ -281,6 +315,59 @@ module PreludeImports
         end
       end
       nil
+    end
+
+    # The longest run, at one place, of lines from block_lines in their
+    # order (a block some lines of which were dropped by hand): [i, n,
+    # lines], or nil when fewer than one line matches.
+    def find_subblock(block_lines)
+      best = nil
+      lines.each_with_index do |l, i|
+        text = l.chomp.delete_prefix(prefix)
+        m = text.match(/\A([ \t]*)(.*)\z/)
+        indent, body = m[1], m[2]
+        k = Source.block_line_index(block_lines, body) or next
+        run = [body]
+        j = i + 1
+        while j < lines.size && k < block_lines.size - 1
+          b = lines[j].chomp.delete_prefix(prefix).delete_prefix(indent)
+          k2 = Source.block_line_index(block_lines, b)
+          break unless k2 && k2 > k
+          run << b; k = k2; j += 1
+        end
+        if best.nil? || run.size > best[1]
+          best = [i, run.size, run]
+          @block_indent = indent
+        end
+      end
+      best
+    end
+
+    # The index of the block line `text` is, or is a reduction of: the same
+    # module, its items a subset of the block line's (a collect wrote it).
+    def self.block_line_index(block_lines, text)
+      k = block_lines.index(text)
+      return k if k
+
+      m = text.match(/\Aimport (\S+) \((.*)\)\z/) or return nil
+      block_lines.index do |b|
+        bm = b.match(/\Aimport (\S+) \((.*)\)\z/)
+        bm && bm[1] == m[1] && (Source.split_top(m[2]) - Source.split_top(bm[2])).empty?
+      end
+    end
+
+    def self.split_top(s)
+      items = []; depth = 0; cur = +''
+      s.each_char do |c|
+        case c
+        when '(' then depth += 1; cur << c
+        when ')' then depth -= 1; cur << c
+        when ',' then depth.zero? ? (items << cur.strip; cur = +'') : cur << c
+        else cur << c
+        end
+      end
+      items << cur.strip unless cur.strip.empty?
+      items
     end
 
     # Replaces a found block with new lines; an empty replacement also

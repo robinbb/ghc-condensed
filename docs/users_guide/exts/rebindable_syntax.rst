@@ -10,19 +10,14 @@ This compiler never imports the ``Prelude`` module implicitly: it has no
 interactive context.) A module that wants a Prelude of its own imports that
 one instead.
 
-.. extension:: RebindableSyntax
-    :shortdesc: Allow rebinding of builtin syntax.
-
-    :since: 7.0.1
-
-    Enable rebinding of a variety of usually-built-in operations.
-
-Suppose you are importing a Prelude of your own in order to define your
-own numeric class hierarchy. It completely defeats that purpose if the
-literal "1" means "``Prelude.fromInteger 1``", which is what the Haskell
-Report specifies. So the :extension:`RebindableSyntax` extension causes the
-following pieces of built-in syntax to refer to *whatever is in scope*,
-not the Prelude versions:
+Nor does it have a ``RebindableSyntax`` extension: its syntax is always
+rebindable. Suppose you are importing a Prelude of your own in order to
+define your own numeric class hierarchy. It completely defeats that purpose
+if the literal "1" means "``Prelude.fromInteger 1``", which is what the
+Haskell Report specifies. So the following pieces of built-in syntax refer
+to *whatever is in scope* under the standard name, not to the Prelude
+versions in particular; a module that imports the Prelude's ``fromInteger``
+gets the Report's meaning, and one that imports another gets that one:
 
 -  An integer literal ``368`` means "``fromInteger (368::Integer)``",
    rather than "``Prelude.fromInteger (368::Integer)``".
@@ -39,17 +34,21 @@ not the Prelude versions:
 -  Negation (e.g. "``- (f x)``") means "``negate (f x)``", both in
    numeric patterns, and expressions.
 
--  Conditionals (e.g. "``if`` e1 ``then`` e2 ``else`` e3") means
-   "``ifThenElse`` e1 e2 e3". However ``case`` expressions are
-   unaffected.
+-  Conditionals (e.g. "``if`` e1 ``then`` e2 ``else`` e3") mean
+   "``ifThenElse`` e1 e2 e3" when an ``ifThenElse`` other than the
+   standard one is in scope, and keep the built-in meaning otherwise. The
+   ``Prelude`` (and ``Data.Bool``) exports the standard ``ifThenElse``,
+   which GHC recognises: a module that imports the ``Prelude`` whole keeps
+   the built-in conditional, which works at every runtime representation
+   where a function cannot, and one that lists its imports need not name
+   it. However ``case`` expressions are unaffected.
 
 -  "Do" notation is translated using whatever functions ``(>>=)``,
    ``(>>)``, and ``fail``, are in scope (not the Prelude versions). List
    comprehensions and parallel array comprehensions are unaffected.
 
--  List notation, such as ``[x,y]`` or ``[m..n]`` can also be treated
-   via rebindable syntax if you use ``-XOverloadedLists``;
-   see :ref:`overloaded-lists`.
+-  List notation, such as ``[x,y]`` or ``[m..n]`` is also rebindable
+   if you use ``-XOverloadedLists``; see :ref:`overloaded-lists`.
 
 -  An overloaded label "``#foo``" means "``fromLabel @"foo"``", rather than
    "``GHC.OverloadedLabels.fromLabel @"foo"``" (see :ref:`overloaded-labels`).
@@ -65,9 +64,9 @@ any of the types: ::
     fromInteger :: Num a => a -> Integer
     fromInteger :: Integer -> Bool -> Bool
 
-Be warned: this is an experimental facility, with fewer checks than
-usual. Use ``-dcore-lint`` to typecheck the desugared program. If Core
-Lint is happy you should be all right.
+Be warned: rebinding comes with fewer checks than usual. Use
+``-dcore-lint`` to typecheck the desugared program. If Core Lint is happy
+you should be all right.
 
 Custom Prelude modules named ``Prelude``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -143,13 +142,13 @@ A module may import only part of its ``Prelude``::
         |
 
 
-Things unaffected by :extension:`RebindableSyntax`
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Things unaffected by rebindable syntax
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-:extension:`RebindableSyntax` does not apply to any code generated from a
+Rebindable syntax does not apply to any code generated from a
 ``deriving`` clause or declaration. To see why, consider the following code: ::
 
-    {-# LANGUAGE RebindableSyntax, OverloadedStrings #-}
+    {-# LANGUAGE OverloadedStrings #-}
     newtype Text = Text String
 
     fromString :: String -> Text
@@ -162,13 +161,14 @@ This will generate code to the effect of: ::
     instance Show Foo where
       showsPrec _ Foo = showString "Foo"
 
-But because :extension:`RebindableSyntax` and :extension:`OverloadedStrings`
-are enabled, the ``"Foo"`` string literal would now be of type ``Text``, not
+But because :extension:`OverloadedStrings` is enabled and the syntax is
+rebindable, the ``"Foo"`` string literal would now be of type ``Text``, not
 ``String``, which ``showString`` doesn't accept! This causes the generated
 ``Show`` instance to fail to typecheck. It's hard to imagine any scenario where
-it would be desirable have :extension:`RebindableSyntax` behavior within
-derived code, so GHC simply ignores :extension:`RebindableSyntax` entirely
-when checking derived code.
+it would be desirable have rebindable syntax behavior within derived code, so
+GHC uses the standard names when checking derived code. GHCi's own internal
+expressions and untyped Template Haskell quotes (see :ref:`th-rs`) use the
+standard names too.
 
 .. _postfix-operators:
 

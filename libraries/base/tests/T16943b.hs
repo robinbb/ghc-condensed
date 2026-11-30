@@ -1,5 +1,7 @@
 module Main(main) where
 
+import Prelude (fromInteger)
+
 import Data.List (cycle, length, scanr, take)
 import Data.Function (($))
 import Data.Int (Int)

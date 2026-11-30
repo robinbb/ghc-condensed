@@ -1,5 +1,7 @@
 module F6 where
 
+import Prelude (fromInteger)
+
 import Prelude (Num((+)))
 
 f6f = \h -> \x -> h x 0

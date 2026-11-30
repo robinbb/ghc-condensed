@@ -30,7 +30,6 @@ module Distribution.Simple.Setup.Repl
   ) where
 
 import Distribution.Compat.Prelude hiding (get)
-import Prelude ()
 
 import Distribution.ReadE
 import Distribution.Simple.Command hiding (boolOpt, boolOpt')

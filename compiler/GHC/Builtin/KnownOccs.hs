@@ -141,7 +141,7 @@ mapIdOcc             = mkVarOcc "map"
 foldrListIdOcc       = mkVarOcc "foldrList"
 
 guardMIdOcc, joinMIdOcc, mzipIdOcc, apAClassOpOcc, failMClassOpOcc, fmapClassOpOcc,
-  fromIntegerClassOpOcc,
+  fromIntegerClassOpOcc, ifThenElseIdOcc,
   fromRationalClassOpOcc, mkRationalBase2IdOcc, mkRationalBase10IdOcc :: KnownOcc
 guardMIdOcc            = mkVarOcc "guard"
 joinMIdOcc             = mkVarOcc "join"
@@ -150,6 +150,7 @@ apAClassOpOcc          = mkVarOcc "<*>"
 fmapClassOpOcc         = mkVarOcc "fmap"
 failMClassOpOcc        = mkVarOcc "fail"
 fromIntegerClassOpOcc  = mkVarOcc "fromInteger"
+ifThenElseIdOcc        = mkVarOcc "ifThenElse"  -- See Note [Standard syntax names] in GHC.Rename.Env
 fromRationalClassOpOcc = mkVarOcc "fromRational"
 mkRationalBase2IdOcc   = mkVarOcc "mkRationalBase2"
 mkRationalBase10IdOcc  = mkVarOcc "mkRationalBase10"

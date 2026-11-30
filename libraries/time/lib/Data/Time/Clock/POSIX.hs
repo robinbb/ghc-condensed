@@ -27,6 +27,8 @@ module Data.Time.Clock.POSIX (
     systemToPOSIXTime,
 ) where
 
+import Prelude (fromRational)
+
 import Data.Functor (Functor(fmap))
 import Data.Ord (Ord(min))
 import System.IO (IO)

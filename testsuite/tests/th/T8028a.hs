@@ -1,5 +1,7 @@
 module T8028a where
 
+import Control.Monad ((>>=))
+
 import Data.Maybe (Maybe(Nothing))
 import Control.Monad (Monad(return))
 

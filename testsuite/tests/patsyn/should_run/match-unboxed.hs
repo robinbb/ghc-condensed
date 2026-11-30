@@ -1,6 +1,8 @@
 {-# LANGUAGE PatternSynonyms, MagicHash #-}
 module Main where
 
+import Prelude (fromInteger)
+
 import System.IO (print)
 
 import GHC.Base

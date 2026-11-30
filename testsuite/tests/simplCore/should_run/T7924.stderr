@@ -3,5 +3,5 @@ T7924: Uncaught exception main:Main.Boom:
 Boom
 
 HasCallStack backtrace:
-  throwIO, called at T7924.hs:21:30 in main:Main
+  throwIO, called at T7924.hs:23:30 in main:Main
 

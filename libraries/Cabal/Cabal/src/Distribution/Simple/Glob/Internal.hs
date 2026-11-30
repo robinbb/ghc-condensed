@@ -16,7 +16,6 @@
 module Distribution.Simple.Glob.Internal where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import qualified Distribution.Compat.CharParsing as P
 import Distribution.Parsec

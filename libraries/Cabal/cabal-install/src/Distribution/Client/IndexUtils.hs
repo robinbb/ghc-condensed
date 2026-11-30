@@ -45,7 +45,6 @@ module Distribution.Client.IndexUtils
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import qualified Codec.Archive.Tar as Tar
 import qualified Codec.Archive.Tar.Entry as Tar

@@ -44,7 +44,6 @@ module Distribution.Compat.Parsing
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Control.Applicative (optional, (<**>))
 import Control.Monad.Trans.Class (lift)

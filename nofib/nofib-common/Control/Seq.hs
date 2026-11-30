@@ -58,6 +58,10 @@ module Control.Seq
        , seqTuple9
        ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Function (flip, (.))
 import Data.Foldable (Foldable)
 import Data.Int (Int)

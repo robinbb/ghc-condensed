@@ -1,5 +1,7 @@
 module T7445a ( foo ) where
 
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Nothing))
 import Data.Function (const)
 import Text.Show (Show)

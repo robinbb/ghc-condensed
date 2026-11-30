@@ -3,6 +3,8 @@
 
 module T13587A where
 
+import Control.Monad ((>>), (>>=))
+
 import Data.String (String)
 import Prelude (Double)
 

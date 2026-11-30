@@ -3,6 +3,9 @@
 module TH_repE1
 where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Prelude (undefined)
 
 import Language.Haskell.TH

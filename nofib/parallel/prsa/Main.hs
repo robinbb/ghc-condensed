@@ -1,6 +1,9 @@
 module Main
 where
 
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
+
 import Data.List (map, replicate)
 import Data.Functor (Functor(fmap))
 import Text.Read (read)

@@ -2,6 +2,8 @@
 
 module T25164_aux where
 
+import Control.Monad ((>>=))
+
 import Data.Function (($))
 import Control.Applicative (Applicative(pure))
 

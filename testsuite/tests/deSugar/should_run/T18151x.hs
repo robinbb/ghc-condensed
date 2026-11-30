@@ -1,5 +1,6 @@
 {-# LANGUAGE PostfixOperators #-}
 
+import Control.Monad ((>>=))
 import Data.Either (Either(Left, Right))
 import Data.Bool (Bool(True))
 import Text.Show (Show)

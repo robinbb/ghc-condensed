@@ -13,6 +13,9 @@ optimisation here.
 
 module Main (main) where
 
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger, negate)
+
 import Data.List (drop, elem, length, map, reverse, take, zip)
 import Data.Tuple (snd)
 import Data.Bool (otherwise)

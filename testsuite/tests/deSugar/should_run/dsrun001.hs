@@ -5,6 +5,9 @@
 
 module Main where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Control.Monad (Monad(return))
 import Text.Show (Show(show))
 import System.IO (putStrLn)

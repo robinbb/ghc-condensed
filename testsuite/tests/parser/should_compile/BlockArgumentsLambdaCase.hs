@@ -2,6 +2,9 @@
 
 module BlockArgumentsLambdaCase where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Just, Nothing))
 import System.IO (IO, print)
 

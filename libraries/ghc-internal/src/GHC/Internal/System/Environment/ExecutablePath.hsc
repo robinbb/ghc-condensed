@@ -21,6 +21,8 @@ module GHC.Internal.System.Environment.ExecutablePath
   , executablePath
   ) where
 
+import GHC.Internal.Num (fromInteger)
+
 import GHC.Internal.Base
 import qualified GHC.Internal.Stack.Types as Rebindable
 import qualified GHC.Internal.Num as Rebindable  -- For known-key names

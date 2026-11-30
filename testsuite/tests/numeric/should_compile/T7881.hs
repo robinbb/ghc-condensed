@@ -1,6 +1,8 @@
 
 module T7881 where
 
+import Prelude (fromInteger)
+
 import Prelude (Num((+)))
 
 import Data.Int

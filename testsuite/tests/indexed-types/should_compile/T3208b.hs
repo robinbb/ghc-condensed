@@ -4,6 +4,10 @@
 
 module T3208b where
   
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Prelude (type (~))
 
 class SUBST s where

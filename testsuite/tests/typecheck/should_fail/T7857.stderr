@@ -1,8 +1,8 @@
-T7857.hs:11:11: error: [GHC-39999]
+T7857.hs:15:11: error: [GHC-39999]
     • Could not deduce ‘PrintfType a0’ arising from a use of ‘printf’
       from the context: PrintfArg t
         bound by the inferred type of g :: PrintfArg t => t -> b
-        at T7857.hs:11:1-21
+        at T7857.hs:15:1-21
       The type variable ‘a0’ is ambiguous
       Potentially matching instances:
         instance [safe] (PrintfArg a, PrintfType r) => PrintfType (a -> r)

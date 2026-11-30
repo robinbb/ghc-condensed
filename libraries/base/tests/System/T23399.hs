@@ -1,5 +1,8 @@
 module Main where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger, negate)
+
 import Data.Eq (Eq((/=)))
 import Data.Int (Int)
 import Text.Read (read)

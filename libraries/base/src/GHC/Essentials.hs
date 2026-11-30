@@ -28,7 +28,7 @@ module GHC.Essentials
     -- Misc
     , (.), (&&), not, foldrList, build, map
     , seq#, ($), assert, considerAccessible
-    , augment, otherwise
+    , augment, otherwise, ifThenElse
 
     -- Applicative
     , Applicative, pure, mzip, (<*>), (*>), liftA2
@@ -287,6 +287,8 @@ module GHC.Essentials
     , JSVal
     , unsafeUnpackJSStringUtf8##
     ) where
+
+import GHC.Internal.Control.Monad.Fail (fail)
 
 import GHC.Internal.Base hiding( foldr )
 import GHC.Internal.Debug.Trace( trace )

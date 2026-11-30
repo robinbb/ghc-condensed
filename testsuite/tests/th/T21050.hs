@@ -1,6 +1,10 @@
 {-# LANGUAGE TemplateHaskell, ImpredicativeTypes #-}
 module T21050 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Language.Haskell.TH.Syntax
 
 data T = MkT (forall a. a)

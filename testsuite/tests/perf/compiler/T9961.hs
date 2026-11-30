@@ -1,6 +1,8 @@
 
 module Lexer (alex_table) where
 
+import Prelude (fromInteger, negate)
+
 import Data.Int (Int)
 
 import Data.Array

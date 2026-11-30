@@ -1,4 +1,4 @@
-T23903.hs:24:1: error: [GHC-55287]
+T23903.hs:28:1: error: [GHC-55287]
     • The first pattern in the equation for ‘f’
       does not have a fixed runtime representation.
       Its type is:

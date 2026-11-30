@@ -30,6 +30,8 @@ module GHC.Internal.Data.Maybe
    , mapMaybe
    ) where
 
+import GHC.Internal.Base ((>>=), (>>))
+
 import GHC.Internal.Base
 import GHC.Internal.Err (error)
 import GHC.Internal.Maybe (Maybe(..))

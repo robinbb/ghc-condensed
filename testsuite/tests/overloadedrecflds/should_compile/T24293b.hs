@@ -1,6 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE NoFieldSelectors #-}
 module T24293b where
+import Control.Monad ((>>=))
 import Data.Bool (Bool(False))
 import Data.Function (($))
 import Control.Applicative (Applicative(pure))

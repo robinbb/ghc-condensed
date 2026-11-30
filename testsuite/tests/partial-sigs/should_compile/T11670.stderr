@@ -1,34 +1,34 @@
 
-T11670.hs:13:42: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+T11670.hs:15:42: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
     • Found type wildcard ‘_’ standing for ‘CLong’
     • In the first argument of ‘IO’, namely ‘_’
       In an expression type signature: IO _
       In the expression: peekElemOff undefined 0 :: IO _
     • Relevant bindings include
-        ptr :: Ptr a (bound at T11670.hs:13:6)
-        peek :: Ptr a -> IO CLong (bound at T11670.hs:13:1)
+        ptr :: Ptr a (bound at T11670.hs:15:6)
+        peek :: Ptr a -> IO CLong (bound at T11670.hs:15:1)
 
-T11670.hs:16:40: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+T11670.hs:18:40: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
     • Found extra-constraints wildcard standing for ‘Storable w’
       Where: ‘w’ is a rigid type variable bound by
                the inferred type of <expression> :: Storable w => IO w
-               at T11670.hs:16:40-48
+               at T11670.hs:18:40-48
     • In an expression type signature: _ => IO _
       In the expression: peekElemOff undefined 0 :: _ => IO _
       In an equation for ‘peek2’:
           peek2 ptr = peekElemOff undefined 0 :: _ => IO _
     • Relevant bindings include
-        ptr :: Ptr a (bound at T11670.hs:16:7)
-        peek2 :: Ptr a -> IO CLong (bound at T11670.hs:16:1)
+        ptr :: Ptr a (bound at T11670.hs:18:7)
+        peek2 :: Ptr a -> IO CLong (bound at T11670.hs:18:1)
 
-T11670.hs:16:48: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+T11670.hs:18:48: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
     • Found type wildcard ‘_’ standing for ‘w’
       Where: ‘w’ is a rigid type variable bound by
                the inferred type of <expression> :: Storable w => IO w
-               at T11670.hs:16:40-48
+               at T11670.hs:18:40-48
     • In the first argument of ‘IO’, namely ‘_’
       In an expression type signature: _ => IO _
       In the expression: peekElemOff undefined 0 :: _ => IO _
     • Relevant bindings include
-        ptr :: Ptr a (bound at T11670.hs:16:7)
-        peek2 :: Ptr a -> IO CLong (bound at T11670.hs:16:1)
+        ptr :: Ptr a (bound at T11670.hs:18:7)
+        peek2 :: Ptr a -> IO CLong (bound at T11670.hs:18:1)

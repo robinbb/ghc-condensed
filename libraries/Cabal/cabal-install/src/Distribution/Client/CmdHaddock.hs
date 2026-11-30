@@ -15,7 +15,6 @@ module Distribution.Client.CmdHaddock
 
 import Distribution.Client.Compat.Prelude
 import System.Directory (makeAbsolute)
-import Prelude ()
 
 import Distribution.Client.CmdErrorMessages
 import Distribution.Client.NixStyleOptions

@@ -9,6 +9,8 @@
 
 module Main (main) where
 
+import Prelude (fromInteger)
+
 import Data.List (concat, drop, length, reverse, zip, (++), (!!))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (otherwise)

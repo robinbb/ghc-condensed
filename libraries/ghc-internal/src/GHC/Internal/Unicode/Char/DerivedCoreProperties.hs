@@ -16,6 +16,8 @@ module GHC.Internal.Unicode.Char.DerivedCoreProperties
 (isUppercase , isLowercase)
 where
 
+import GHC.Internal.Base ((>>=), (>>))
+
 import GHC.Internal.Base
 import GHC.Internal.Unicode.Bits (lookupBit64)
 import GHC.Internal.Num as Rebindable( fromInteger ) -- For known-key names

@@ -7,7 +7,6 @@ module Distribution.Client.CmdErrorMessages
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.Client.ProjectPlanning
   ( AvailableTarget (..)

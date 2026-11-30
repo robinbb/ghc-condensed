@@ -14,7 +14,6 @@ module Distribution.Backpack.ConfiguredComponent
   ) where
 
 import Distribution.Compat.Prelude hiding ((<>))
-import Prelude ()
 
 import Distribution.Backpack.Id
 

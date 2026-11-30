@@ -9,6 +9,11 @@
 -- release notes for GHC's Sphinx documentation.
 module Main (main) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (any, break, concat, dropWhile, filter, length, lines, map,
                   maximum, null, replicate, reverse, take, unlines, unwords,
                   words, (++))

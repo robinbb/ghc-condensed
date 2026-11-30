@@ -6,6 +6,8 @@
 --
 module Engine(prove) where
 
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Bool (otherwise)
 import Data.Eq (Eq((==)))

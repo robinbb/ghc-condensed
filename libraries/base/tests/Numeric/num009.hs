@@ -4,6 +4,8 @@
 
 module Main(main) where
 
+import Prelude (fromInteger, fromRational)
+
 import Data.List ((++))
 import Data.Function (($))
 import Data.Eq (Eq((==)))

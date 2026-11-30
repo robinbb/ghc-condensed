@@ -7,7 +7,6 @@ module Distribution.Client.CmdHaddockProject
 
 import Control.Monad (mapM)
 import Distribution.Client.Compat.Prelude hiding (get)
-import Prelude ()
 
 import qualified Distribution.Client.CmdBuild as CmdBuild
 import qualified Distribution.Client.CmdHaddock as CmdHaddock

@@ -1,5 +1,7 @@
 module Test where
 
+import Prelude (fromRational, negate)
+
 import Data.Int (Int)
 import Prelude (Double, Num((-)), RealFrac(round))
 

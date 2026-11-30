@@ -13,6 +13,8 @@ or whether the search should be continued for alternative solutions.
 ------------------------------------------------------------------------------}
 
 module Main where
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
 import Data.List (elem, foldr1, head, length, lines, map, tail, take, words,
                   zip, (++))
 import Data.Bool (Bool(False), (||))

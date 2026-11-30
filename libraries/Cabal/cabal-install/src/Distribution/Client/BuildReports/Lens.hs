@@ -5,7 +5,6 @@ module Distribution.Client.BuildReports.Lens
 
 import Distribution.Client.Compat.Prelude
 import Distribution.Compat.Lens
-import Prelude ()
 
 import Distribution.Client.BuildReports.Types (BuildReport, InstallOutcome, Outcome)
 import Distribution.Compiler (CompilerId)

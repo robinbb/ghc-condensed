@@ -47,6 +47,9 @@ module System.Posix.Directory.ByteString (
    changeWorkingDirectoryFd,
   ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.Function (($), (.))
 import Data.Functor (Functor(fmap))
 import Control.Monad (Monad(return))

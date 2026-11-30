@@ -1,5 +1,7 @@
 {-# LANGUAGE UndecidableInstances #-}
 module Main where
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 import Data.List (map, (++))
 import Data.Function (($))
 import Control.Monad (Monad(return), mapM_)

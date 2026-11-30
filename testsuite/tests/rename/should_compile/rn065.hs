@@ -5,6 +5,8 @@
 
 module Foo where
 
+import Prelude (fromInteger)
+
 import Prelude (Num((+)))
 
 import Rn065A

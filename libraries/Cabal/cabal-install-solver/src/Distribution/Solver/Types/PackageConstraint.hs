@@ -17,7 +17,6 @@ module Distribution.Solver.Types.PackageConstraint (
   ) where
 
 import Distribution.Solver.Compat.Prelude
-import Prelude ()
 
 import Distribution.Package                        (PackageName)
 import Distribution.PackageDescription             (FlagAssignment, dispFlagAssignment)

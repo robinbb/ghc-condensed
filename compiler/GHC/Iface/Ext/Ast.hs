@@ -13,6 +13,8 @@ Main functions for .hie file generation
 
 module GHC.Iface.Ext.Ast ( mkHieFile, mkHieFileWithSource, getCompressedAsts, enrichHie) where
 
+import Data.String (fromString)
+
 import GHC.Utils.Outputable(ppr)
 
 import GHC.Prelude hiding ( head, init, last, tail )

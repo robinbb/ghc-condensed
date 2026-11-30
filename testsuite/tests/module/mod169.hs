@@ -1,6 +1,8 @@
 -- !!! Non-clashing local binding and occurrence.
 module M where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 m :: Int

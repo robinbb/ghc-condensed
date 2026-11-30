@@ -19,6 +19,10 @@
 
 module StringMatch {-(stringMatch)-} where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Parsers
 
 infixr 8 +.+ , +.. , ..+

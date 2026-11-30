@@ -1,5 +1,7 @@
 module ThmTactics where
 
+import Prelude (fromInteger, negate)
+
 import Data.List (drop, filter, foldl, head, length, map, take, (++))
 import Data.Tuple (snd)
 import Data.Bool (Bool(False, True), not, otherwise, (&&))

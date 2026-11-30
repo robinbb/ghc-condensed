@@ -1,3 +1,4 @@
+import Prelude (fromInteger)
 import Data.List (reverse)
 import Data.Function (($))
 import System.IO (IO)

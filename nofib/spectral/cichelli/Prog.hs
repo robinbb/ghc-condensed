@@ -1,5 +1,7 @@
 module Prog(prog) where
 
+import Prelude (fromInteger)
+
 import Data.List (map, take, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function ((.))

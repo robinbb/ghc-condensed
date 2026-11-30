@@ -3,6 +3,8 @@
 
 module Progfuns (tileprompt, tilequit, tiletrans, potatotile, State) where
 
+import Prelude (fromInteger)
+
 import Data.List (concat, map, words, zip, (++))
 import Data.Tuple (fst, snd)
 import Data.Bool (Bool(False, True))

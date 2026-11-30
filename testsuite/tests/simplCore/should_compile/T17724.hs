@@ -6,6 +6,8 @@
 
 module T17724 where
 
+import Prelude (fromInteger)
+
 import Data.List (replicate)
 import Data.Bool (otherwise)
 import Data.Function (const)

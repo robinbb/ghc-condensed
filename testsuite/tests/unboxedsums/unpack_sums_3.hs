@@ -1,4 +1,6 @@
 -- Check that we can unpack a strict Maybe Int field.
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Data.List (map)
 import Data.Maybe (Maybe(Just, Nothing))
 import Control.Monad (Monad(return))

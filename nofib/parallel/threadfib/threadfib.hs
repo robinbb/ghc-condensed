@@ -3,6 +3,10 @@ module Main(main) where
 -- A program posted by Paul Keir on haskell-cafe (19/12/2008).  Shows
 -- up bad behaviour in the parallel GC.
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Control.Concurrent
 import GHC.Conc
 

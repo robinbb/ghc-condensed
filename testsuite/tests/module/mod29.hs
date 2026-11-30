@@ -2,5 +2,7 @@
 -- was: Imported tycon clashes with local definition
 --      (but that's OK, as long as the type isn't _used_.)
 module M where
+import Data.Eq ((==))
+import Prelude (fromInteger, fromRational, negate)
 import Prelude(Int)
 type Int = Char

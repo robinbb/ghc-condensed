@@ -19,6 +19,8 @@ module System.Posix.Temp.ByteString (
         mkstemp, mkstemps, mkdtemp
     ) where
 
+import Control.Monad ((>>=))
+
 import Data.Function (($))
 import Control.Monad (Monad(return))
 import Prelude (fromIntegral)

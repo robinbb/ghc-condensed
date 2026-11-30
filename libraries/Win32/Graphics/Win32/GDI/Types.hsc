@@ -52,6 +52,10 @@ module Graphics.Win32.GDI.Types
 -}
         where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import System.Win32.Types
 
 import Control.Monad( zipWithM_ )

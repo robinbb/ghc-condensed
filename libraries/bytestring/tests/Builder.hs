@@ -1,5 +1,9 @@
 module Builder (testSuite) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import qualified Data.ByteString.Builder.Tests
 import qualified Data.ByteString.Builder.Prim.Tests
 import           Test.Tasty (TestTree, testGroup)

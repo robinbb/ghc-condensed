@@ -3,6 +3,9 @@
 {-# LANGUAGE TupleSections #-}
 {-# LANGUAGE ViewPatterns #-}
 module Main (main) where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 import Control.Monad
 import Control.Monad.ST
 import Data.List(foldl')

@@ -2,6 +2,9 @@
 {-# LANGUAGE PatternSynonyms #-}
 module T13394 where
 
+import Data.Eq ((==))
+import Data.String (fromString)
+
 import Data.ByteString
 
 newtype ProperName =

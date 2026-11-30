@@ -1,6 +1,7 @@
 {-# LANGUAGE GADTs, PatternSynonyms #-}
 {-# OPTIONS_GHC -Wall #-}
 module Completesig11 where
+import Prelude (fromInteger)
 import Data.Bool (Bool)
 import Data.Int (Int)
 import Prelude (type (~))

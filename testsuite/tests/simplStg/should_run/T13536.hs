@@ -1,3 +1,4 @@
+import Prelude (fromInteger)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True))
 import System.IO (print)

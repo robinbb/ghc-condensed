@@ -2,6 +2,8 @@
 
 module T9738 where
 
+import Control.Monad ((>>), (>>=))
+
 import Data.Function (($))
 import Control.Monad (Monad(return))
 

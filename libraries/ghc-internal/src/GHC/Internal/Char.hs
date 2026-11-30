@@ -10,6 +10,8 @@ module GHC.Internal.Char
     , eqChar, neChar
     ) where
 
+import GHC.Internal.Base ((>>=), (>>))
+
 import GHC.Internal.Base
 import GHC.Internal.Stack.Types as Rebindable
 import GHC.Internal.Err (error)

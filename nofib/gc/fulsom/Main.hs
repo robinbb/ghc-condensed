@@ -19,6 +19,9 @@
 
 module Main(main) where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(True))
 import Data.Char (Char)
 import Data.Function ((.))

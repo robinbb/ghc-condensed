@@ -1,4 +1,6 @@
 
+import Control.Monad ((>>))
+import Prelude (fromInteger, fromRational, negate)
 import Control.Monad (mapM_)
 import System.IO (IO, print, putStrLn)
 import Prelude (Double, Float)

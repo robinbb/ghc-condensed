@@ -1,6 +1,8 @@
-{-# LANGUAGE RebindableSyntax, OverloadedStrings #-}
+{-# LANGUAGE OverloadedStrings #-}
 
 module T15645 where
+
+
 
 import Prelude hiding (fail)
 

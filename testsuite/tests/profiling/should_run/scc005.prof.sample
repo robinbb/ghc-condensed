@@ -1,4 +1,4 @@
-	Sat Nov 28 18:11 2026 Time and Allocation Profiling Report  (Final)
+	Sun Nov 29 17:57 2026 Time and Allocation Profiling Report  (Final)
 
 	   scc005 +RTS -p -RTS
 
@@ -33,17 +33,17 @@ MAIN                      MAIN                                                  
   runMainIO1              GHC.Internal.TopHandler                                      <no location info>                                                                                 303           1    0.0    0.5     0.0    1.0
    setHandler1            GHC.Internal.Conc.Signal                                     <no location info>                                                                                 304           1    0.0    0.4     0.0    0.4
     bracket2              GHC.Internal.Control.Exception.Base                          <no location info>                                                                                 306           1    0.0    0.0     0.0    0.0
-   main                   Main                                                         scc005.hs:14:1-22                                                                                  315           0    0.0    0.0     0.0    0.1
+   main                   Main                                                         scc005.hs:15:1-22                                                                                  315           0    0.0    0.0     0.0    0.1
     $!                    GHC.Internal.Base                                            libraries/ghc-internal/src/GHC/Internal/Base.hs:2301:3-4                                           316           0    0.0    0.0     0.0    0.1
      return               GHC.Internal.Base                                            libraries/ghc-internal/src/GHC/Internal/Base.hs:1387:5-27                                          317           0    0.0    0.1     0.0    0.1
       $fApplicativeIO5    GHC.Internal.Base                                            <no location info>                                                                                 318           1    0.0    0.0     0.0    0.0
  CAF                      Main                                                         <entire-module>                                                                                    301           0    0.0    0.1     0.0    0.4
-  main                    Main                                                         scc005.hs:14:1-22                                                                                  307           1    0.0    0.1     0.0    0.3
+  main                    Main                                                         scc005.hs:15:1-22                                                                                  307           1    0.0    0.1     0.0    0.3
    $!                     GHC.Internal.Base                                            libraries/ghc-internal/src/GHC/Internal/Base.hs:2301:3-4                                           308           1    0.0    0.1     0.0    0.1
-   g                      Main                                                         scc005.hs:11:1-13                                                                                  309           1    0.0    0.1     0.0    0.1
+   g                      Main                                                         scc005.hs:12:1-13                                                                                  309           1    0.0    0.1     0.0    0.1
     +                     GHC.Internal.Num                                             libraries/ghc-internal/src/GHC/Internal/Num.hs:75:5-38                                             311           1    0.0    0.0     0.0    0.0
      $fNumInt_$c+         GHC.Internal.Num                                             libraries/ghc-internal/src/GHC/Internal/Num.hs:110:10                                              312           1    0.0    0.0     0.0    0.0
-    f                     Main                                                         scc005.hs:7:1-9                                                                                    310           1    0.0    0.0     0.0    0.0
+    f                     Main                                                         scc005.hs:8:1-9                                                                                    310           1    0.0    0.0     0.0    0.0
    return                 GHC.Internal.Base                                            libraries/ghc-internal/src/GHC/Internal/Base.hs:1387:5-27                                          313           1    0.0    0.0     0.0    0.0
  CAF                      GHC.Internal.Conc.Signal                                     <entire-module>                                                                                    292           0    0.0    0.0     0.0    1.7
   signal_handlers         GHC.Internal.Conc.Signal                                     libraries/ghc-internal/src/GHC/Internal/Conc/Signal.hs:45:1-15                                     305           1    0.0    1.7     0.0    1.7
@@ -66,7 +66,7 @@ MAIN                      MAIN                                                  
   lvl51                   GHC.Internal.IO.Encoding                                     <no location info>                                                                                 337           1    0.0    0.0     0.0    0.0
   lvl53                   GHC.Internal.IO.Encoding                                     <no location info>                                                                                 334           1    0.0    0.0     0.0    0.0
  CAF                      GHC.Internal.IO.Encoding.Iconv                               <entire-module>                                                                                    277           0    0.0    0.0     0.0    0.5
-  localeEncodingName      GHC.Internal.IO.Encoding.Iconv                               libraries/ghc-internal/src/GHC/Internal/IO/Encoding/Iconv.hs:73:1-18                               332           1    0.0    0.5     0.0    0.5
+  localeEncodingName      GHC.Internal.IO.Encoding.Iconv                               libraries/ghc-internal/src/GHC/Internal/IO/Encoding/Iconv.hs:75:1-18                               332           1    0.0    0.5     0.0    0.5
  CAF                      GHC.Internal.IO.Handle.FD                                    <entire-module>                                                                                    269           0    0.0    0.0     0.0   89.1
   stderr                  GHC.Internal.IO.Handle.FD                                    libraries/ghc-internal/src/GHC/Internal/IO/Handle/FD.hs:83:1-6                                     351           1    0.0   44.2     0.0   44.5
    initLocaleEncoding     GHC.Internal.IO.Encoding                                     libraries/ghc-internal/src/GHC/Internal/IO/Encoding.hs:207:1-18                                    355           0    0.0    0.0     0.0    0.3

@@ -5,6 +5,8 @@
 --
 module RoulSplit (roulet, split) where
 
+import Prelude (fromInteger, fromRational)
+
 import Data.Bool (Bool(False, True))
 import Data.Ord (Ord((<)))
 import Prelude (Num((*)))

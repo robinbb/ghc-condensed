@@ -3,6 +3,8 @@
 
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.Ord (Ord((>)))
 import System.IO (print)
 

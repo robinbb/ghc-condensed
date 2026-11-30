@@ -1,36 +1,36 @@
 
-T15957_Fail.hs:13:6: error: [GHC-83475] [-Wunused-record-wildcards (in -Wall), Werror=unused-record-wildcards]
+T15957_Fail.hs:16:6: error: [GHC-83475] [-Wunused-record-wildcards (in -Wall), Werror=unused-record-wildcards]
     No variables bound in the record wildcard match are used
     Suggested fix: Omit the ‘..’
 
-T15957_Fail.hs:14:9: error: [GHC-83475] [-Wunused-record-wildcards (in -Wall), Werror=unused-record-wildcards]
+T15957_Fail.hs:17:9: error: [GHC-83475] [-Wunused-record-wildcards (in -Wall), Werror=unused-record-wildcards]
     No variables bound in the record wildcard match are used
     Suggested fix: Omit the ‘..’
 
-T15957_Fail.hs:15:12: error: [GHC-15932] [-Wredundant-record-wildcards (in -Wall), Werror=redundant-record-wildcards]
+T15957_Fail.hs:18:12: error: [GHC-15932] [-Wredundant-record-wildcards (in -Wall), Werror=redundant-record-wildcards]
     Record wildcard does not bind any new variables
     Suggested fix: Omit the ‘..’
 
-T15957_Fail.hs:17:11: error: [GHC-83475] [-Wunused-record-wildcards (in -Wall), Werror=unused-record-wildcards]
+T15957_Fail.hs:20:11: error: [GHC-83475] [-Wunused-record-wildcards (in -Wall), Werror=unused-record-wildcards]
     No variables bound in the record wildcard match are used
     Suggested fix: Omit the ‘..’
 
-T15957_Fail.hs:18:16: error: [GHC-15932] [-Wredundant-record-wildcards (in -Wall), Werror=redundant-record-wildcards]
+T15957_Fail.hs:21:16: error: [GHC-15932] [-Wredundant-record-wildcards (in -Wall), Werror=redundant-record-wildcards]
     Record wildcard does not bind any new variables
     Suggested fix: Omit the ‘..’
 
-T15957_Fail.hs:19:15: error: [GHC-15932] [-Wredundant-record-wildcards (in -Wall), Werror=redundant-record-wildcards]
+T15957_Fail.hs:22:15: error: [GHC-15932] [-Wredundant-record-wildcards (in -Wall), Werror=redundant-record-wildcards]
     Record wildcard does not bind any new variables
     Suggested fix: Omit the ‘..’
 
-T15957_Fail.hs:26:9: error: [GHC-83475] [-Wunused-record-wildcards (in -Wall), Werror=unused-record-wildcards]
+T15957_Fail.hs:29:9: error: [GHC-83475] [-Wunused-record-wildcards (in -Wall), Werror=unused-record-wildcards]
     No variables bound in the record wildcard match are used
     Suggested fix: Omit the ‘..’
 
-T15957_Fail.hs:31:9: error: [GHC-83475] [-Wunused-record-wildcards (in -Wall), Werror=unused-record-wildcards]
+T15957_Fail.hs:34:9: error: [GHC-83475] [-Wunused-record-wildcards (in -Wall), Werror=unused-record-wildcards]
     No variables bound in the record wildcard match are used
     Suggested fix: Omit the ‘..’
 
-T15957_Fail.hs:37:18: error: [GHC-83475] [-Wunused-record-wildcards (in -Wall), Werror=unused-record-wildcards]
+T15957_Fail.hs:40:18: error: [GHC-83475] [-Wunused-record-wildcards (in -Wall), Werror=unused-record-wildcards]
     No variables bound in the record wildcard match are used
     Suggested fix: Omit the ‘..’

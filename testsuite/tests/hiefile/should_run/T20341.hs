@@ -3,6 +3,9 @@
 
 module Main where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
 import Data.List (head, last, lines, map, unlines, (++))
 import Data.Maybe (Maybe(Just), maybe)
 import Data.Either (Either(Right))
@@ -38,10 +41,10 @@ h = show (MkT True)
 --   ^ this is point'
 
 point :: (Int, Int)
-point = (33,6)
+point = (36,6)
 
 point' :: (Int, Int)
-point' = (37,6)
+point' = (40,6)
 
 selectPoint' :: HieFile -> (Int,Int) -> HieAST Int
 selectPoint' hf loc =

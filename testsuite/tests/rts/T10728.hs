@@ -2,6 +2,9 @@
 
 module Main where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.List (drop, filter, reverse)
 import Data.Bool ((&&), (||))
 import Data.Function (($))

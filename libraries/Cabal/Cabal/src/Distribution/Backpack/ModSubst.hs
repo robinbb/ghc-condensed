@@ -9,7 +9,6 @@ module Distribution.Backpack.ModSubst
   ) where
 
 import Distribution.Compat.Prelude hiding (mod)
-import Prelude ()
 
 import Distribution.Backpack
 import Distribution.ModuleName

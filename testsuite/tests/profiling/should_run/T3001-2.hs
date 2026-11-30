@@ -7,6 +7,8 @@
 
 module Main (main) where
 
+import Prelude (fromInteger)
+
 import Data.List (length, replicate)
 import Data.Bool (otherwise, (&&))
 import Data.Function (const, flip, id, ($), (.))

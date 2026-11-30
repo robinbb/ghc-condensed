@@ -1,5 +1,7 @@
 module T20283 where
 
+import Prelude (fromInteger)
+
 import Data.List (foldl)
 import Data.Ord (Ord((<=), (>)))
 import Data.Int (Int)

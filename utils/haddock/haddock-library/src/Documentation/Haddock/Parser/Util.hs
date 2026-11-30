@@ -19,6 +19,8 @@ module Documentation.Haddock.Parser.Util
   , skipHorizontalSpace
   ) where
 
+import Data.String (fromString)
+
 import Control.Applicative
 import Control.Monad (mfilter)
 import Data.Char (isSpace)

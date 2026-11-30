@@ -1,6 +1,8 @@
 {-# LANGUAGE GADTs, ConstraintKinds #-}
 module Mid where
 
+import Prelude (fromInteger)
+
 import Data.List (length)
 import Data.Int (Int)
 import Prelude (Num((+)))

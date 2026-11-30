@@ -26,7 +26,6 @@ module Distribution.Client.BuildReports.Storage
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.Client.BuildReports.Anonymous (BuildReport, newBuildReport, showBuildReport)
 import qualified Distribution.Client.BuildReports.Anonymous as BuildReport

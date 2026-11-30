@@ -5,6 +5,9 @@ module SamplerMonad
     , Gen, gen
     , oneShotState
     ) where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 
 #if defined(RNG_LEHMER64_MUT)
 import SamplerMonad.STRand

@@ -8,7 +8,6 @@ module Distribution.Client.CmdFreeze
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.Client.DistDirLayout
   ( DistDirLayout (distProjectFile)

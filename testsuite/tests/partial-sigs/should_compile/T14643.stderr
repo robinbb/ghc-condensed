@@ -1,8 +1,8 @@
 
-T14643.hs:7:18: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+T14643.hs:9:18: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
     • Found extra-constraints wildcard standing for ‘() :: Constraint’
     • In the type signature: af :: (Num a, _) => a -> a
 
-T14643.hs:7:18: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+T14643.hs:9:18: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
     • Found extra-constraints wildcard standing for ‘() :: Constraint’
     • In the type signature: ag :: (Num a, _) => a -> a

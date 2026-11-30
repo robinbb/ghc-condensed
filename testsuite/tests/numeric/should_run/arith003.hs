@@ -3,6 +3,7 @@
 -- !!! test Int/Integer arithmetic operations from the Prelude.
 --
 
+import Prelude (fromInteger, negate)
 import Data.List (concat, (++))
 import Data.Bool ((||))
 import Data.Eq (Eq((/=)))

@@ -9,7 +9,6 @@ module Distribution.Types.Benchmark
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Types.BenchmarkInterface
 import Distribution.Types.BenchmarkType

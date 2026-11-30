@@ -31,6 +31,8 @@ module System.Posix.Env.PosixString (
        , getArgs
 ) where
 
+import Prelude (fromInteger)
+
 import Data.List (map, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (either)

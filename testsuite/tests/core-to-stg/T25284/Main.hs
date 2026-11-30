@@ -12,6 +12,8 @@
  -}
 module Main where
 
+import Prelude (fromInteger, fromRational)
+
 import Data.List ((++))
 import Data.Bool (otherwise)
 import Data.Functor ((<$>))

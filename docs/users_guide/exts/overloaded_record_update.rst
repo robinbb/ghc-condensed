@@ -21,7 +21,7 @@ Example:
 
   {-# LANGUAGE AllowAmbiguousTypes, FunctionalDependencies, TypeApplications #-}
   {-# LANGUAGE NamedFieldPuns, RecordWildCards #-}
-  {-# LANGUAGE OverloadedRecordDot, OverloadedRecordUpdate, RebindableSyntax #-}
+  {-# LANGUAGE OverloadedRecordDot, OverloadedRecordUpdate #-}
 
   import Prelude
 
@@ -58,4 +58,4 @@ Example:
 
 ``OverloadedRecordUpdate`` works by desugaring record ``.`` update expressions to expressions involving the functions ``setField`` and ``getField``. Note that all record updates will be desugared to ``setField`` expressions whether they use ``.`` notation or not.
 
-At this time, ``RebindableSyntax`` must be enabled when ``OverloadedRecordUpdate`` is and users are required to provide definitions for ``getField`` and ``setField``. We anticipate this restriction to be lifted in a future release of GHC with builtin support for ``setField``.
+At this time, users of ``OverloadedRecordUpdate`` are required to provide definitions for ``getField`` and ``setField``, which the desugaring finds in scope (the syntax is rebindable, see :ref:`rebindable-syntax`). We anticipate this restriction to be lifted in a future release of GHC with builtin support for ``setField``.

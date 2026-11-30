@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Main where
 
+import Control.Monad ((>>))
+
 import Data.Functor ((<$>))
 import Control.Monad (Monad(return, (>>=)))
 import System.IO (IO, putStrLn)

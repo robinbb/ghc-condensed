@@ -8,6 +8,8 @@ module GHC.Cmm.Info.Build
   , SRTMap, srtMapNonCAFs
   ) where
 
+import Data.String (fromString)
+
 import GHC.Prelude hiding (succ)
 
 import GHC.Platform

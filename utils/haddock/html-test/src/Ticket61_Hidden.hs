@@ -3,6 +3,8 @@
 
 module Ticket61_Hidden where
 
+import GHC.Records (getField)
+
 import Prelude
 
 class C a where

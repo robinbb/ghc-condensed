@@ -25,6 +25,8 @@ module GHC.StgToJS.Apply
   )
 where
 
+import Data.String (fromString)
+
 import GHC.Prelude hiding ((.|.))
 
 import GHC.JS.JStg.Syntax

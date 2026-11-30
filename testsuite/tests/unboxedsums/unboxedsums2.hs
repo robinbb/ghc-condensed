@@ -2,6 +2,8 @@
 
 module Main where
 
+import Control.Monad ((>>), (>>=))
+
 import Data.List ((++))
 import Text.Show (Show(show))
 import System.IO (print, readLn)

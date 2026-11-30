@@ -7,6 +7,9 @@
 -- bump-allocates constructors in the nursery and never hits this path.
 module Main where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
 import Data.List (map, sum)
 import Data.Function (const, (.))
 import Control.Monad (Monad(return))

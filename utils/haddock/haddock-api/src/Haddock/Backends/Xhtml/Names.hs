@@ -30,6 +30,8 @@ module Haddock.Backends.Xhtml.Names
   , ppWrappedName
   ) where
 
+import Data.String (fromString)
+
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (snd)

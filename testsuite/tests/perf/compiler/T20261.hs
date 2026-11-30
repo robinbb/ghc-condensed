@@ -6,6 +6,9 @@
 
 module T20261 where
 
+import Data.Eq ((==))
+import Prelude (fromInteger, negate)
+
 import Data.List ((++))
 import Data.Function ((.))
 import Control.Monad (Monad((>>), (>>=)))

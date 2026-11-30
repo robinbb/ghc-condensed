@@ -6,6 +6,7 @@
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UndecidableInstances #-}
 
+import Prelude (fromInteger)
 import Data.Function (($))
 import System.IO (putStrLn)
 import Prelude (undefined, type (~))

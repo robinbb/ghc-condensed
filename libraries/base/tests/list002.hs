@@ -1,5 +1,6 @@
 -- !!! Test that List.sortBy is stable.
 
+import Prelude (fromInteger)
 import Data.List (zip)
 import Data.Ord (Ord(compare))
 import System.IO (print)

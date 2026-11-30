@@ -9,7 +9,6 @@ module Distribution.Types.Condition
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 -- | A boolean expression parameterized over the variable type used.
 data Condition c

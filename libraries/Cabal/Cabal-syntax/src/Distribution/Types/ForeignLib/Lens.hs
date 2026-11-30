@@ -6,7 +6,6 @@ module Distribution.Types.ForeignLib.Lens
 
 import Distribution.Compat.Lens
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Types.BuildInfo (BuildInfo)
 import Distribution.Types.ForeignLib (ForeignLib, LibVersionInfo)

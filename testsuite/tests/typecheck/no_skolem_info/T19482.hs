@@ -4,6 +4,10 @@
 
 module Bug where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Prelude (undefined, type (~))
 
 instance BugClass ((s : sx) :: [r]) where

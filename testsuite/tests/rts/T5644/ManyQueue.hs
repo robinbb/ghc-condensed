@@ -2,6 +2,9 @@
 
 module ManyQueue where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.List (cycle, (++))
 import Data.Function (($))
 import Data.Int (Int)

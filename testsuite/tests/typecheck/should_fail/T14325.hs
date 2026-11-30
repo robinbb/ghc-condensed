@@ -2,6 +2,10 @@
 
 module T14325 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Prelude (type (~))
 
 class (a~b) => C a b

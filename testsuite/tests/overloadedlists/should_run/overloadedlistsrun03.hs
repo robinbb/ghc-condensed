@@ -1,5 +1,7 @@
 {-# LANGUAGE OverloadedLists, TypeFamilies #-}
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import System.IO (print)
 import GHC.Exts
 

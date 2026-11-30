@@ -5,7 +5,6 @@ module Distribution.Backpack.MixLink
   ) where
 
 import Distribution.Compat.Prelude hiding (mod)
-import Prelude ()
 
 import Distribution.Backpack
 import Distribution.Backpack.FullUnitId

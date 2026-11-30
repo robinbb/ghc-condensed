@@ -3,7 +3,8 @@ module Main
     ( main
     ) where
 
-import Prelude ()
+import Control.Monad (return)
+
 import Prelude.Compat
 
 import Test.Tasty

@@ -7,6 +7,10 @@ module System.Console.Haskeline.Backend.Win32(
                 )where
 
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import System.IO
 import Foreign
 import Foreign.C

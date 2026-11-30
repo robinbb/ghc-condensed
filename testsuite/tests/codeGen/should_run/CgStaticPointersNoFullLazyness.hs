@@ -3,6 +3,9 @@
 -- | A test to use symbols produced by the static form.
 module Main(main) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Char (Char)

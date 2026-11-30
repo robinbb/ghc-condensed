@@ -4,6 +4,8 @@
 
 module Scopes where
 
+import Prelude (fromInteger)
+
 import Data.Char (Char)
 import Data.Int (Int)
 import Prelude (Num((+)), subtract)

@@ -3,6 +3,8 @@
 
 module TH_tf1 where
 
+import Prelude (fromInteger)
+
 import Data.List (head)
 import Data.Maybe (Maybe)
 import Data.Bool (Bool, (&&))

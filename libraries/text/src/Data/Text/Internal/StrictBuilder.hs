@@ -25,6 +25,10 @@ module Data.Text.Internal.StrictBuilder
   , unsafeFromWord8
   ) where
 
+import Data.Eq ((==))
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
 import Data.Char (Char)
 import Data.Function (($))
 import Control.Applicative (Applicative(pure))

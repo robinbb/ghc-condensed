@@ -1,3 +1,4 @@
+import Prelude (fromInteger)
 import System.IO (print)
 import Prelude ((^))
 import Data.Ratio

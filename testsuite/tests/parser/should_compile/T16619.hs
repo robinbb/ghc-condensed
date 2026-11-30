@@ -3,6 +3,8 @@
 
 module T16619 where
 
+import Prelude (fromInteger)
+
 import T16619a
 
 1!2

@@ -98,6 +98,7 @@ module GHC.Hs.Decls (
     ) where
 
 -- friends:
+
 import GHC.Prelude
 
 import Language.Haskell.Syntax.Binds

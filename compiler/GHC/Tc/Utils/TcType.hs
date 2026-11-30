@@ -200,6 +200,7 @@ module GHC.Tc.Utils.TcType (
   ) where
 
 -- friends:
+
 import GHC.Prelude
 
 import GHC.Core.TyCo.Rep

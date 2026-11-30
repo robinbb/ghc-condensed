@@ -1,5 +1,7 @@
 module Main where
 
+import Control.Monad (fail, (>>=), (>>))
+
 import Data.List (elem)
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool(True))

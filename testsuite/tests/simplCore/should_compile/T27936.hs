@@ -2,6 +2,8 @@
 {-# OPTIONS_GHC -fno-opt-coercion #-}
 module T27936 where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 import Prelude (Num((+)))
 

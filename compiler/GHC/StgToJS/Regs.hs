@@ -32,6 +32,8 @@ module GHC.StgToJS.Regs
   )
 where
 
+import Data.String (fromString)
+
 import GHC.Prelude
 
 import GHC.JS.JStg.Syntax

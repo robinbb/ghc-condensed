@@ -12,6 +12,10 @@
 -}
 module Graphics.Win32.Window.PostMessage where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Foreign.C.Types ( CIntPtr(..) )
 import Graphics.Win32.GDI.Types ( HWND, MbHWND )
 import Graphics.Win32.Message   ( WindowMessage )

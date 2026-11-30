@@ -8,6 +8,8 @@
 
 module ShouldFail where
 
+import Prelude (fromInteger)
+
 import Data.Ord (Ord)
 import Data.Int (Int)
 

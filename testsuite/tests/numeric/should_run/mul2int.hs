@@ -1,5 +1,7 @@
 {-# LANGUAGE MagicHash, UnboxedTuples #-}
 
+import Control.Monad ((>>))
+import Prelude (fromInteger, negate)
 import Data.List ((++))
 import Data.Bool (otherwise)
 import Data.Eq (Eq((==)))

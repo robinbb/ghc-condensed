@@ -8,6 +8,8 @@
 
 module NamedWildcardsAsTyVars where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(False))
 import Data.Int (Int)
 import Data.String (String)

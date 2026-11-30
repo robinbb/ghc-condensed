@@ -4,6 +4,8 @@
      TypeOperators, UndecidableInstances, TypeFamilies #-} 
 module T5321Fun where
 
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import Data.Int (Int)
 import Data.String (String)

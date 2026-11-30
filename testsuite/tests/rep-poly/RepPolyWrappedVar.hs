@@ -3,6 +3,10 @@
 
 module RepPolyWrappedVar where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import GHC.Exts
 
 primop :: forall (l :: Levity) (a :: TYPE ('BoxedRep l)).

@@ -2,6 +2,9 @@
 -- !!! GHC 5.00.  It involves multiple blocking takes & puts on the
 -- !!! same MVar.
 
+import Data.Eq ((==))
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
 import Data.List (last, length, map)
 import Data.Bool (Bool(False, True), otherwise)
 import Control.Monad (Monad(return), sequence)

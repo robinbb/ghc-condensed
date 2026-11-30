@@ -1,6 +1,10 @@
 {-# LANGUAGE CPP #-}
 module Main where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (cycle, take)
 import Data.Function (($))
 import Data.Functor ((<$>))

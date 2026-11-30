@@ -2,6 +2,8 @@
 
 module TH_PprStar where
 
+import Control.Monad ((>>), (>>=))
+
 import Data.Either (Either)
 import Data.Function (($))
 import Control.Monad (Monad(return))

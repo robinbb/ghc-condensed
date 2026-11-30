@@ -48,6 +48,9 @@ information prevents unnecessary traversal of the trail.
 
 
 \begin{code}
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 import Data.Array
 import Sort(quickSort)
 

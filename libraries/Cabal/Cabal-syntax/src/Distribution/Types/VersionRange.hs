@@ -65,7 +65,6 @@ import Distribution.Compat.Prelude
 import Distribution.Types.Version
 import Distribution.Types.VersionInterval
 import Distribution.Types.VersionRange.Internal
-import Prelude ()
 
 -- | Fold over the basic syntactic structure of a 'VersionRange'.
 --

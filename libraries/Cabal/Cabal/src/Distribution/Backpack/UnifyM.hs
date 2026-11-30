@@ -36,7 +36,6 @@ module Distribution.Backpack.UnifyM
   ) where
 
 import Distribution.Compat.Prelude hiding (mod)
-import Prelude ()
 
 import Distribution.Backpack
 import Distribution.Backpack.FullUnitId

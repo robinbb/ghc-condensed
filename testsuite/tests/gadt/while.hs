@@ -2,6 +2,10 @@
 
 module Main where
 
+import Data.Eq ((==))
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Nothing))
 import Data.Bool (Bool)
 import Control.Monad (Monad(return), MonadFail(fail))

@@ -1,6 +1,9 @@
 {-# LANGUAGE PatternSynonyms #-}
 module RecompCompletePragmaA where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(True))
 import Data.Int (Int)
 import Data.String (String)

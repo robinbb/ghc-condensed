@@ -1,5 +1,7 @@
 module Solution (solve) where
 
+import Prelude (fromInteger)
+
 import Data.List (foldr, length, null, repeat, take, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool ((&&))

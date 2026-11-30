@@ -1,6 +1,9 @@
 -- !!! Dynamic library regression tests
 module Main(main) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))

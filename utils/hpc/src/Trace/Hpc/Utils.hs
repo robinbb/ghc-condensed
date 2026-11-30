@@ -6,6 +6,8 @@
 -- License            : BSD-3-Clause
 module Trace.Hpc.Utils where
 
+import Prelude (fromInteger)
+
 import Data.List (concatMap, drop, foldr, length, map, null, replicate,
                   take, zipWith, (++))
 import Data.Maybe (Maybe(Just, Nothing))

@@ -1,6 +1,8 @@
 {-# LANGUAGE PatternSynonyms #-}
 module Main where
 
+import Control.Monad ((>>))
+
 import Data.Bool (Bool(False, True))
 import Data.Function ((.))
 import Control.Monad (mapM_)

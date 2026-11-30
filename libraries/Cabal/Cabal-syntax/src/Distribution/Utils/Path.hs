@@ -66,7 +66,6 @@ module Distribution.Utils.Path
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Data.Coerce
 

@@ -16,6 +16,9 @@ Message-ID: <swordfish.740931041@minster.york.ac.uk>
 -- Version 5 -- search parallel lines in parallel
 ------------------------------------------------------------------
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 import Control.Parallel
 import Data.List(transpose)--1.3
 

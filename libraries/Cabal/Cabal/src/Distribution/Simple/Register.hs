@@ -44,7 +44,6 @@ module Distribution.Simple.Register
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Types.ComponentLocalBuildInfo
 import Distribution.Types.LocalBuildInfo

@@ -2,6 +2,8 @@
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UnboxedTuples #-}
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
 import Data.Function (($))
 import Data.Functor ((<$>))
 import Control.Monad (Monad(return))

@@ -5,6 +5,7 @@
 -- ==========================================================--
 
 module MyUtils where
+import Prelude (fromInteger)
 import Data.List (concat, map, (++))
 import Data.Bool (Bool(False, True))
 import Data.Function (flip)

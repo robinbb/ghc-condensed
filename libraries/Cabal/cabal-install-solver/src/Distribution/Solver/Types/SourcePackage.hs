@@ -5,7 +5,6 @@ module Distribution.Solver.Types.SourcePackage
     ) where
 
 import Distribution.Solver.Compat.Prelude
-import Prelude ()
 
 import Distribution.Package
          ( PackageId, Package(..) )

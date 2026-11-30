@@ -1,6 +1,9 @@
 
 module Main (main) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.List (concat, replicate, (++))
 import Data.Tuple (fst)
 import Data.Char (Char)

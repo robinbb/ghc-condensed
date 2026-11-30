@@ -1,5 +1,7 @@
 module Main where
 
+import Data.Eq ((==))
+
 import Data.Function ((.))
 import Data.Eq (Eq)
 import Data.Enum (Enum(fromEnum, pred, succ, toEnum))

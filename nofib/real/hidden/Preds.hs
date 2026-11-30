@@ -1,4 +1,5 @@
 module Preds(into,onto) where
+import Prelude (fromInteger)
 import Data.List (and, or)
 import Data.Bool (Bool, otherwise, (&&), (||))
 import Data.Eq (Eq((==)))

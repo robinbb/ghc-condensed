@@ -94,7 +94,6 @@ module Distribution.Simple.Compiler
 
 import Distribution.Compat.Prelude
 import Distribution.Pretty
-import Prelude ()
 
 import Distribution.Compiler
 import Distribution.Simple.Utils

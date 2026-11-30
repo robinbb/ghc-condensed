@@ -17,6 +17,8 @@ module System.Console.Haskeline.Completion(
                         ) where
 
 
+import Control.Monad ((>>=))
+
 import Data.List (break, elem, filter, map, notElem, null, reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (snd)

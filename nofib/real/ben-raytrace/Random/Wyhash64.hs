@@ -7,6 +7,10 @@
 
 module Random.Wyhash64 (GenState, mkGenState) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import System.Random.Stateful
 import Data.Bits
 import GHC.Word

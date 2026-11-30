@@ -1,3 +1,4 @@
+import Control.Monad ((>>=), (>>))
 import Data.List (lookup)
 import Data.Bool (Bool(False, True))
 import Data.Functor ((<$>))

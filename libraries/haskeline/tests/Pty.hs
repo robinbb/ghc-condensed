@@ -8,6 +8,10 @@
 -- - It expects each output chunk be no more than 4096 bytes.
 module Pty (runCommandInPty) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Maybe (Maybe)
 import Data.Bool (Bool(False, True))
 import Data.Function (($), (.))

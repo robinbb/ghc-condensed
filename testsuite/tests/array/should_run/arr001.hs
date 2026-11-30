@@ -1,5 +1,6 @@
 -- !!! Simple array creation
 
+import Prelude (fromInteger)
 import Data.List (zip)
 import System.IO (print)
 import Data.Array

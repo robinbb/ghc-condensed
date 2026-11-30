@@ -58,6 +58,10 @@ module System.Posix.IO.Common (
 
   ) where
 
+import Data.Eq ((==))
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger, negate)
+
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Bool (Bool(False), otherwise)
 import Data.Function (($))

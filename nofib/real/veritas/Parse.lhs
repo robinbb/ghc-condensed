@@ -1,6 +1,7 @@
 
 > module Parse where
 
+> import Prelude (fromInteger, negate)
 > import Data.List (and, concat, elem, foldl1, foldr1, map, reverse, (++))
 > import Data.Bool (Bool(False, True), otherwise, (||))
 > import Data.Function ((.))

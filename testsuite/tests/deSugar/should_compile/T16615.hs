@@ -1,6 +1,8 @@
 module T16615
 where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(False, True))
 import Data.Eq (Eq((==)))
 import Data.Enum (Enum(pred))

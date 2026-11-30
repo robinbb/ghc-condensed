@@ -22,25 +22,25 @@
      []
      (Just
       ((,)
-       { ZeroWidthSemi.hs:9:1 }
-       { ZeroWidthSemi.hs:8:1-58 })))
+       { ZeroWidthSemi.hs:11:1 }
+       { ZeroWidthSemi.hs:10:1-58 })))
     (EpaCommentsBalanced
      [(L
        (EpaSpan
-        { ZeroWidthSemi.hs:3:1-19 })
+        { ZeroWidthSemi.hs:5:1-19 })
        (EpaComment
         (EpaLineComment
          "-- leading comments")
-        { ZeroWidthSemi.hs:1:22-26 }))]
+        { ZeroWidthSemi.hs:3:28 }))]
      [(L
        (EpaSpan
-        { ZeroWidthSemi.hs:8:1-58 })
+        { ZeroWidthSemi.hs:10:1-58 })
        (EpaComment
         (EpaLineComment
          "-- Trailing comment, should be in HsModule extension point")
-        { ZeroWidthSemi.hs:6:5 }))]))
+        { ZeroWidthSemi.hs:8:5 }))]))
    (EpVirtualBraces
-    (EpaSpan { ZeroWidthSemi.hs:6:1 }))
+    (EpaSpan { ZeroWidthSemi.hs:3:1 }))
    (Nothing)
    (Nothing))
   (Just
@@ -52,26 +52,90 @@
       []))
     {HsModuleName: ZeroWidthSemi}))
   (Nothing)
-  []
   [(L
     (EpAnn
-     (EpaSpan { ZeroWidthSemi.hs:6:1-5 })
+     (EpaSpan { ZeroWidthSemi.hs:3:1-28 })
+     []
+     (EpaComments
+      []))
+    (ImportDecl
+     (XImportDeclPass
+      (EpAnnImportDecl
+       (EpTok
+        (EpaSpan { ZeroWidthSemi.hs:3:1-6 }))
+       (Nothing)
+       (Nothing)
+       (Nothing)
+       (Nothing)
+       (Nothing)
+       ((,,,)
+        (EpTok
+         (EpaSpan { <no location info> }))
+        (EpTok (EpaSpan { ZeroWidthSemi.hs:3:16 }))
+        (EpTok (EpaSpan { ZeroWidthSemi.hs:3:28 }))
+        []))
+      (NoSourceText)
+      (UserWrittenImport))
+     (L
+      (EpAnn
+       (EpaSpan { ZeroWidthSemi.hs:3:8-14 })
+       []
+       (EpaComments
+        []))
+      {HsModuleName: Prelude})
+     (NoRawPkgQual)
+     (NotBoot)
+     (False)
+     (NotQualified)
+     (Nothing)
+     (Just
+      ((,)
+       (Exactly)
+       [(L
+         (EpAnn
+          (EpaSpan { ZeroWidthSemi.hs:3:17-27 })
+          []
+          (EpaComments
+           []))
+         (IEVar
+          (Nothing)
+          (L
+           (EpAnn
+            (EpaSpan { ZeroWidthSemi.hs:3:17-27 })
+            []
+            (EpaComments
+             []))
+           (IEName
+            (NoExtField)
+            (L
+             (EpAnn
+              (EpaSpan { ZeroWidthSemi.hs:3:17-27 })
+              (NameAnnTrailing
+               [])
+              (EpaComments
+               []))
+             (Unqual
+              {OccName: fromInteger}))))
+          (Nothing)))]))))]
+  [(L
+    (EpAnn
+     (EpaSpan { ZeroWidthSemi.hs:8:1-5 })
      []
      (EpaComments
       [(L
         (EpaSpan
-         { ZeroWidthSemi.hs:5:1-19 })
+         { ZeroWidthSemi.hs:7:1-19 })
         (EpaComment
          (EpaLineComment
           "-- Function comment")
-         { ZeroWidthSemi.hs:3:1-19 }))]))
+         { ZeroWidthSemi.hs:5:1-19 }))]))
     (ValD
      (NoExtField)
      (FunBind
       (NoExtField)
       (L
        (EpAnn
-        (EpaSpan { ZeroWidthSemi.hs:6:1 })
+        (EpaSpan { ZeroWidthSemi.hs:8:1 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -87,13 +151,13 @@
          []))
        (L
         (EpAnn
-         (EpaSpan { ZeroWidthSemi.hs:6:1-5 })
+         (EpaSpan { ZeroWidthSemi.hs:8:1-5 })
          []
          (EpaComments
           []))
         [(L
           (EpAnn
-           (EpaSpan { ZeroWidthSemi.hs:6:1-5 })
+           (EpaSpan { ZeroWidthSemi.hs:8:1-5 })
            []
            (EpaComments
             []))
@@ -102,7 +166,7 @@
            (FunRhs
             (L
              (EpAnn
-              (EpaSpan { ZeroWidthSemi.hs:6:1 })
+              (EpaSpan { ZeroWidthSemi.hs:8:1 })
               (NameAnnTrailing
                [])
               (EpaComments
@@ -129,24 +193,24 @@
             (:|
              (L
               (EpAnn
-               (EpaSpan { ZeroWidthSemi.hs:6:3-5 })
+               (EpaSpan { ZeroWidthSemi.hs:8:3-5 })
                (NoEpAnns)
                (EpaComments
                 []))
               (GRHS
                (EpAnn
-                (EpaSpan { ZeroWidthSemi.hs:6:3-5 })
+                (EpaSpan { ZeroWidthSemi.hs:8:3-5 })
                 (GrhsAnn
                  (Nothing)
                  (Left
                   (EpTok
-                   (EpaSpan { ZeroWidthSemi.hs:6:3 }))))
+                   (EpaSpan { ZeroWidthSemi.hs:8:3 }))))
                 (EpaComments
                  []))
                []
                (L
                 (EpAnn
-                 (EpaSpan { ZeroWidthSemi.hs:6:5 })
+                 (EpaSpan { ZeroWidthSemi.hs:8:5 })
                  []
                  (EpaComments
                   []))

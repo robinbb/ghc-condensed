@@ -40,6 +40,8 @@ module GHC.JS.Optimizer
  ) where
 
 
+import Data.String (fromString)
+
 import Prelude
 
 import GHC.JS.Syntax

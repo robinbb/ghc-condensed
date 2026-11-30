@@ -16,6 +16,9 @@ module Data.Text.Internal.Private
     , spanAscii_
     ) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
 import Data.Bool (Bool, otherwise, (&&))
 import Data.Char (Char)
 import Data.Function (($))

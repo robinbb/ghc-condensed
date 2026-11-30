@@ -4,6 +4,9 @@
 {-# OPTIONS_GHC -Wall #-}
 module Bug (go_fast_end) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True))
 import Data.Function (($))

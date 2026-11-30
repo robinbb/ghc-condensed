@@ -2,6 +2,8 @@
 
 module Text.XHtml.Extras where
 
+import Data.String (fromString)
+
 import Data.List (map, (++))
 import Data.Function ((.))
 import Data.Foldable (Foldable(foldMap))

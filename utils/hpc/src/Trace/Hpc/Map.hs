@@ -5,6 +5,8 @@
 -- License            : BSD-3-Clause
 module Trace.Hpc.Map (mapPlugin) where
 
+import Control.Monad (fail, (>>=))
+
 import Data.List (map)
 import Data.Maybe (Maybe(Just))
 import Data.Function ((.))

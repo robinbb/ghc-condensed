@@ -2,6 +2,8 @@ module Main
     ( main
     ) where
 
+import Control.Monad ((>>), (>>=))
+
 import Data.List (concatMap, map, unlines, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))

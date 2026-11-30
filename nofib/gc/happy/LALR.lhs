@@ -11,6 +11,9 @@ Generation of LALR parsing tables.
 >	 Lr0Item, Lr1Item)
 >	where
 
+> import Control.Monad ((>>=), (>>))
+> import Prelude (fromInteger)
+> import Control.Monad (return)
 > import Data.List (concat, drop, elem, filter, foldr, head, last, length,
 >                   lookup, map, null, repeat, reverse, unzip, zip, zipWith,
 >                   (++), (!!))

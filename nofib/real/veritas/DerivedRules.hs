@@ -1,5 +1,7 @@
 module DerivedRules where
 
+import Prelude (fromInteger)
+
 import Data.List (concat, foldl, map, (++))
 import Data.Bool (Bool(False, True), otherwise)
 import Data.Int (Int)

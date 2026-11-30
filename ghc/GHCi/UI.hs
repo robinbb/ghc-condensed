@@ -28,6 +28,8 @@ module GHCi.UI (
     ) where
 
 -- GHCi
+import Data.String (fromString)
+
 import qualified GHCi.UI.Monad as GhciMonad ( args, runStmt, runDecls' )
 import GHCi.UI.Monad hiding ( args, runStmt )
 import GHCi.UI.Info

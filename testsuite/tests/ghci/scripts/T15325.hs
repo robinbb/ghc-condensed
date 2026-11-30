@@ -1,6 +1,8 @@
 {-# OPTIONS_GHC -fdefer-type-errors #-}
 module T15325 where
 
+import Prelude (fromInteger)
+
 class PolyList e where
      polyList :: e -> ()
 

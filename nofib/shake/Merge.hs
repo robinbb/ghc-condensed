@@ -1,5 +1,9 @@
 {-# LANGUAGE OverloadedStrings #-}
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
 import Data.Foldable
 import Options.Applicative
 import qualified Data.ByteString.Lazy as BS

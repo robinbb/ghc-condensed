@@ -1,6 +1,10 @@
 {-# LANGUAGE CPP #-}
 module Tests.Properties.Validate (testValidate) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Array.Byte (ByteArray)
 import Data.ByteString (ByteString)
 import qualified Data.ByteString as B

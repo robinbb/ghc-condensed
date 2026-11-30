@@ -1,8 +1,7 @@
 -- | This module provides the operators that let do-notation bind the
--- result of a monadic computation into a 'Code' under @RebindableSyntax@.
+-- result of a monadic computation into a 'Code' (do-notation is rebindable).
 --
 -- @
--- {-\# LANGUAGE RebindableSyntax \#-}
 -- import Prelude hiding ((>>=), (>>))
 -- import Language.Haskell.TH.CodeDo
 --

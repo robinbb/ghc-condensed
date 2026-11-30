@@ -6,6 +6,10 @@
 module T22912 where
 
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 class    c => Exactly c
 instance c => Exactly c
 class    c => Implies c

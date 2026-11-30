@@ -1,6 +1,7 @@
 {-# LANGUAGE ForeignFunctionInterface, CPP #-}
 -- Test that the RTS linker merges COMMON symbols from multiple object files.
 -- Without the fix, loadObj of the second .o fails with a duplicate symbol error.
+import Prelude (fromInteger)
 import Data.Function (($))
 import Data.Eq (Eq((/=)))
 import Data.Int (Int)

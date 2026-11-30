@@ -1,3 +1,5 @@
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 import Data.List (head, replicate, (++))
 import Text.Show (Show(show))
 import System.IO (IO, print, writeFile)

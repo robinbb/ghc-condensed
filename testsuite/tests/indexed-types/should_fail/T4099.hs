@@ -2,6 +2,10 @@
 
 module T4099 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Maybe (Maybe)
 import Data.Int (Int)
 import Prelude (error)

@@ -2,7 +2,7 @@
 UnsafeInfered11_A.hs:2:17: warning: [-Wunsafe]
     ‘UnsafeInfered11_A’ has been inferred as unsafe!
     Reason:
-        UnsafeInfered11_A.hs:28:11: warning: [GHC-56147]
+        UnsafeInfered11_A.hs:31:11: warning: [GHC-56147]
             Rule "lookupx/T" ignored
             Defining user rules is disabled under Safe Haskell
 

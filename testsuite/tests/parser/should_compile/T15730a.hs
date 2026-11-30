@@ -1,3 +1,4 @@
+import Prelude (fromInteger)
 import Data.Eq (Eq((==)))
 import System.IO (print)
 import Prelude (Fractional((/)))

@@ -1,5 +1,7 @@
 -- !!! Same as ffi006, but using the stdcall calling convention.
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 import Control.Monad (Monad(return))
 import System.IO (IO, print)
 import Prelude (Double, Num((*)))

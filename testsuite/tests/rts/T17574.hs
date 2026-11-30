@@ -1,6 +1,8 @@
 -- | Check that large objects are properly accounted for by GHC.Stats
 module Main (main) where
 
+import Prelude (fromInteger)
+
 import Data.List (length)
 import Data.Function (($), (.))
 import Control.Applicative (Applicative(pure))

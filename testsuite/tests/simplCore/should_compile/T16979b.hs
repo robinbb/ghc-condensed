@@ -8,6 +8,8 @@
 {-# LANGUAGE UndecidableInstances   #-}
 module T16979 (strs) where
 
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (flip, id, ($), (.))
 import Data.Functor (Functor(fmap))

@@ -26,6 +26,8 @@ module GHC.Compact.Serialized(
   importCompactByteStrings,
 ) where
 
+import Control.Monad (fail, (>>))
+
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (not, (&&))
 import Data.Function (($))

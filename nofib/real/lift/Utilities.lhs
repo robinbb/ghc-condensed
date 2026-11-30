@@ -17,6 +17,9 @@ Utilities module for the fully lazy lambda lifter
 Association lists are represented using a transparent type, because
 it is so convenient to be able to use the usual list functions on them.
 
+>
+> import Prelude (fromInteger)
+>
 > import Data.List (foldr, head, (++))
 > import Data.Eq (Eq((==)))
 > import Data.Ord (Ord((<), (>)))

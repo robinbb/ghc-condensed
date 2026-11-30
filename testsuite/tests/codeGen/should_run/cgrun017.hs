@@ -1,5 +1,7 @@
 -- !!! test of cyclic default methods
 --
+import Control.Monad ((>>))
+import Prelude (fromInteger, fromRational)
 import Data.List (null)
 import Data.Bool (Bool, not)
 import Data.Char (Char)

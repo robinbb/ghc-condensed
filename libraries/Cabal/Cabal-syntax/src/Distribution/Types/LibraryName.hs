@@ -15,7 +15,6 @@ module Distribution.Types.LibraryName
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Parsec
 import Distribution.Pretty

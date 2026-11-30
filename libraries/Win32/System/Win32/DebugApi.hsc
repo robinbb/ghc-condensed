@@ -78,6 +78,10 @@ module System.Win32.DebugApi
     , outputDebugString
     ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import System.Win32.DebugApi.Internal
 import Control.Exception( bracket_ )
 import Foreign          ( Ptr, nullPtr, ForeignPtr, mallocForeignPtrBytes

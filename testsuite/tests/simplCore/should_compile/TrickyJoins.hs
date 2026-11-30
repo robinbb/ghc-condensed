@@ -7,6 +7,9 @@
 
 module TrickyJoinPoints where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.List (map)
 import Data.Bool (Bool(False, True))
 import Data.Function ((.))

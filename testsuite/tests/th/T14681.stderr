@@ -1,12 +1,12 @@
-T14681.hs:12:2-32: Splicing declarations
+T14681.hs:14:2-32: Splicing declarations
     [d| f = \ (Identity x) -> x |] ======> f = \ (Identity x) -> x
-T14681.hs:(13,2)-(14,63): Splicing declarations
+T14681.hs:(15,2)-(16,63): Splicing declarations
     [d| g = $(pure
                 $ VarE '(+) `AppE` LitE (IntegerL (- 1))
                     `AppE` (LitE (IntegerL (- 1)))) |]
   ======>
     g = (+) (-1) (-1)
-T14681.hs:(15,2)-(16,66): Splicing declarations
+T14681.hs:(17,2)-(18,66): Splicing declarations
     [d| h _
           = $(pure
                 $ VarE '(+#) `AppE` LitE (IntPrimL (- 1))

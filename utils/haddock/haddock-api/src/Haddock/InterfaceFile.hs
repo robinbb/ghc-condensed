@@ -34,6 +34,10 @@ module Haddock.InterfaceFile
   , binaryInterfaceVersionCompatibility
   ) where
 
+import Control.Monad ((>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
 import Data.List (last, map, notElem, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))

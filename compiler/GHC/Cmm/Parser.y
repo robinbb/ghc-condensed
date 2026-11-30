@@ -32,6 +32,9 @@ presence of an argument list on a procedure.  For example:
 
 foo ( gcptr a, bits32 b )
 {
+  import Data.Eq ((==))
+  import Control.Monad (fail, (>>=), (>>))
+  import Prelude (fromInteger, fromRational, negate)
   // this is high-level cmm code
 
   if (b > 0) {

@@ -1,3 +1,4 @@
+import Prelude (fromRational)
 import System.IO (IO)
 import Foreign.C.Types
 

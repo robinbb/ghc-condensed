@@ -1,5 +1,7 @@
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.List (length, (++), (!!))
 import Data.Tuple (snd)
 import Data.Function (($))
@@ -44,7 +46,7 @@ main = do
     StackEntry
       { functionName = "assertEqual",
         moduleName = "Main",
-        srcLoc = "decodeMyStack_underflowFrames.hs:33:11",
+        srcLoc = "decodeMyStack_underflowFrames.hs:35:11",
         closureType = STACK
       }
   assertEqual
@@ -52,7 +54,7 @@ main = do
     StackEntry
       { functionName = "main.(...)",
         moduleName = "Main",
-        srcLoc = "decodeMyStack_underflowFrames.hs:39:20-36",
+        srcLoc = "decodeMyStack_underflowFrames.hs:41:20-36",
         closureType = STACK
       }
   forM_
@@ -63,7 +65,7 @@ main = do
           StackEntry
             { functionName = "getDeepStack.getDeepStackCase",
               moduleName = "Main",
-              srcLoc = "decodeMyStack_underflowFrames.hs:29:26-28",
+              srcLoc = "decodeMyStack_underflowFrames.hs:31:26-28",
               closureType = STACK
             }
     )
@@ -72,6 +74,6 @@ main = do
     StackEntry
       { functionName = "getDeepStack.getDeepStackCase",
         moduleName = "Main",
-        srcLoc = "decodeMyStack_underflowFrames.hs:24:7-21",
+        srcLoc = "decodeMyStack_underflowFrames.hs:26:7-21",
         closureType = STACK
       }

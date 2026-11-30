@@ -20,7 +20,6 @@ module UnitTests.Distribution.Client.ArbitraryInstances
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Data.Char (isLetter)
 import Data.List ((\\))

@@ -1,5 +1,9 @@
 module AccessOps (byteArrayAccessOps, addrAccessOps) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (filter, map, notElem, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (($))

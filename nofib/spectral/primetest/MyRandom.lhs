@@ -19,6 +19,7 @@ pseudo-random sequence of @Int@'s.
 Use seeds s1 in 1..2147483562 and s2 in 1..2147483398 to generate an
 infinite list of random Ints. (Algorithm due to Lennart Augustsson)
 
+> import Prelude (fromInteger)
 > import Data.Bool ((&&))
 > import Data.Ord (Ord((<), (<=)))
 > import Data.Int (Int)

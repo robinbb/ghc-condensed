@@ -2,6 +2,9 @@
 
 -- Should be compiled with -O0
 
+import Data.Eq ((==))
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
 import Control.Monad (Monad(return))
 import System.IO (putStrLn)
 import Control.Concurrent

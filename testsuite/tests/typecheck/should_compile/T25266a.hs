@@ -2,6 +2,10 @@
 
 module T25266a where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (length)
 import Data.Int (Int)
 

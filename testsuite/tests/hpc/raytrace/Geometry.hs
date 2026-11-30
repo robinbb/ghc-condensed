@@ -62,6 +62,8 @@ module Geometry
     ) where
 
 
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (foldr)
 import Data.Bool (Bool(True), otherwise, (&&))
 import Data.Eq (Eq((/=), (==)))

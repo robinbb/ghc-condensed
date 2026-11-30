@@ -57,6 +57,8 @@ first understand binomial queues.  See, for example, David King's
 
 > -- partain
 >module Main (main) where
+>import Control.Monad (fail)
+>import Prelude (fromInteger)
 >import Data.List (foldl, foldr, iterate, map, take, zipWith, (++))
 >import Data.Bool (Bool(False, True))
 >import Data.Function (const, flip, ($), (.))

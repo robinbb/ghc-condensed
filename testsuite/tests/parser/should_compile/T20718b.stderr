@@ -22,7 +22,7 @@
      []
      (Just
       ((,)
-       { T20718b.hs:8:1 }
+       { T20718b.hs:9:1 }
        { T20718b.hs:7:1-21 })))
     (EpaCommentsBalanced
      [(L
@@ -55,7 +55,7 @@
         { T20718b.hs:6:1-21 }))]
      []))
    (EpVirtualBraces
-    (EpaSpan { T20718b.hs:8:1 }))
+    (EpaSpan { T20718b.hs:9:1 }))
    (Nothing)
    (Nothing))
   (Just

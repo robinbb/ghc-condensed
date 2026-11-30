@@ -1,5 +1,7 @@
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.List (length)
 import Data.Eq (Eq((==)))
 import Text.Show (Show(show))

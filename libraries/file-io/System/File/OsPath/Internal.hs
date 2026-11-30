@@ -6,6 +6,10 @@
 module System.File.OsPath.Internal where
 
 
+import Data.Eq ((==))
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
 import qualified System.File.Platform as P
 
 import Prelude ((.), ($), String, IO, ioError, pure, either, const, flip, Maybe(..), fmap, (<$>), id, Bool(..), FilePath, (++), return, show, (>>=), (==), otherwise, userError)

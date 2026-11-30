@@ -1,6 +1,10 @@
 {-# LANGUAGE DeriveGeneric, StandaloneDeriving, BangPatterns #-}
 module Main where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (length)
 import Data.Function (($), (.))
 import Control.Monad (Monad(return), (=<<))

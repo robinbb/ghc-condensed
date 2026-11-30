@@ -4,6 +4,8 @@
 
 module GHC.Tc.Gen.Export (rnExports, exports_from_avail, classifyGREs) where
 
+import Data.String (fromString)
+
 import GHC.Prelude
 
 import GHC.Hs

@@ -1,5 +1,7 @@
 module RecompCompletePragmaB where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(True))
 import Data.Int (Int)
 

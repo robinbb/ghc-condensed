@@ -1,5 +1,8 @@
 module T15056a where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.List (foldr)
 import Data.Bool (Bool(True), otherwise, (&&))
 import Data.Foldable (Foldable)

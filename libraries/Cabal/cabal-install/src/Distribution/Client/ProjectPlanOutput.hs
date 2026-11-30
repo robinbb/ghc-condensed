@@ -62,7 +62,6 @@ import Distribution.Utils.Path hiding
 import Distribution.Verbosity
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import qualified Data.ByteString.Builder as BB
 import qualified Data.ByteString.Lazy as BS

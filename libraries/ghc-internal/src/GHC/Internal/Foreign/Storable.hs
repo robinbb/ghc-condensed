@@ -37,6 +37,8 @@ module GHC.Internal.Foreign.Storable
 #include "MachDeps.h"
 #include "HsBaseConfig.h"
 
+import GHC.Internal.Base ((>>=), (>>))
+
 import GHC.Internal.Base
 import GHC.Internal.Err ( undefined )
 import GHC.Internal.Storable

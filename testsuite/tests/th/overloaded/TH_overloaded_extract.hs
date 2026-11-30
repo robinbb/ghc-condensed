@@ -1,6 +1,8 @@
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 {-# LANGUAGE TemplateHaskell #-}
 module Main where
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Data.Function (($))
 import Data.Int (Int)
 import System.IO (print)

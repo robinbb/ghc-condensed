@@ -3,6 +3,8 @@
 {-# LANGUAGE PatternSynonyms #-}
 module PM where
 
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Eq (Eq((==)))
 import Data.Int (Int)

@@ -1,5 +1,7 @@
 module F14 where
 
+import Prelude (fromInteger)
+
 import Data.Ord (Ord((<)))
 import Prelude (Num((+)))
 

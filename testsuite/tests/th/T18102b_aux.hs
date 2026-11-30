@@ -1,7 +1,7 @@
-{-# LANGUAGE RebindableSyntax, TemplateHaskell #-}
+{-# LANGUAGE TemplateHaskell #-}
 module T18102b_aux where
 
-import Prelude
+import Prelude hiding (ifThenElse)  -- the module defines its own
 import Language.Haskell.TH.Syntax
 
 ifThenElse :: Bool -> Int -> Int -> Int

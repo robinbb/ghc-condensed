@@ -6,6 +6,7 @@
 -- reason, this gives a speedup.
 {-# LANGUAGE BangPatterns #-}
 
+import Prelude (fromInteger)
 import Data.List (concat, head, replicate, splitAt, take, (++))
 import Data.Bool (Bool(True), (||))
 import Data.Function ((.))

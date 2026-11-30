@@ -9,6 +9,9 @@ module System.Console.Haskeline.Prefs(
                         lookupKeyBinding
                         ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.List (break, drop, dropWhile, lines, lookup, map, reverse,
                   words)
 import Data.Maybe (Maybe(Just, Nothing), maybe)

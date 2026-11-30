@@ -2,6 +2,9 @@
 {-# LANGUAGE StaticPointers #-}
 module Main where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
 import Data.List (null)
 import Data.Bool (Bool, not, (&&))
 import Data.Function (($))

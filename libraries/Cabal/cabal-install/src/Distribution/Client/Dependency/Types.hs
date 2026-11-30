@@ -7,7 +7,6 @@ module Distribution.Client.Dependency.Types
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Text.PrettyPrint (text)
 

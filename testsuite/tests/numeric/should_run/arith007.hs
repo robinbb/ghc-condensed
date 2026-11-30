@@ -1,6 +1,7 @@
 -- !!! test simple Integer things
 --
 
+import Prelude (negate)
 import Data.List (map)
 import Data.Int (Int)
 import Text.Show (shows)

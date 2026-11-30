@@ -1,5 +1,9 @@
 module Main where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger)
+
 import Control.Monad (Monad(return))
 import Data.Int (Int)
 import Text.Read (read)

@@ -2,6 +2,8 @@
 
 module T7919A where
 
+import Prelude (fromInteger)
+
 import Data.List (foldl, map, replicate, (++))
 import Data.Maybe (Maybe(Nothing))
 import Data.Bool (otherwise)

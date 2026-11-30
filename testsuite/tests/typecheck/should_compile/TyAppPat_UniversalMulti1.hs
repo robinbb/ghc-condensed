@@ -4,6 +4,7 @@
 {-# LANGUAGE ExistentialQuantification #-}
 
 module Main where
+import Prelude (fromInteger)
 import Data.List (reverse, unwords)
 import Data.Bool (Bool(True), not)
 import Data.Char (Char)

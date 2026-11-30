@@ -14,6 +14,8 @@
 
 module ATTParser where
 
+import Prelude (fromInteger)
+
 import Data.List (all, break, concatMap, dropWhile, elem, lines, lookup,
                   map, reverse, takeWhile, words, (++))
 import Data.Maybe (Maybe(Just, Nothing))

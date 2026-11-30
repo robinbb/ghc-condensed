@@ -2,6 +2,8 @@
 
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.Tuple (fst)
 import System.IO (print)
 

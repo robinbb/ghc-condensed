@@ -1,5 +1,7 @@
 module T14333 where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 import Data.Coerce

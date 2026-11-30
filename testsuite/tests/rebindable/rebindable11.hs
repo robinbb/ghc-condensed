@@ -1,9 +1,7 @@
-{-# LANGUAGE RebindableSyntax #-}
 {-# LANGUAGE StaticPointers #-}
 module Rebindable11 where
 
-import Prelude
-
+import Prelude hiding (ifThenElse)  -- the module defines its own
 ifThenElse :: Bool -> () -> () -> Int
 ifThenElse cond b1 b2 = 0
 

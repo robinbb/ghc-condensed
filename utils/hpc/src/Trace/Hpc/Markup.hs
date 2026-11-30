@@ -5,6 +5,8 @@
 -- License            : BSD-3-Clause
 module Trace.Hpc.Markup (markupPlugin) where
 
+import Prelude (fromInteger)
+
 import Data.List (concat, concatMap, elem, foldl, foldr, length, lines,
                   replicate, reverse, span, take, unlines, zip, zipWith,
                   (++))

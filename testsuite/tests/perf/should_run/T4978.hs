@@ -1,5 +1,8 @@
 module Main (main) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.List (foldr)
 import Data.Function (const, flip, ($), (.))
 import Control.Monad (Monad(return, (>>)))

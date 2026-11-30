@@ -15,6 +15,8 @@ module Distribution.Utils.GrammarRegex (
     regexDoc,
     ) where
 
+import Prelude (fromInteger)
+
 import Data.Char                     (isAlphaNum, isControl, ord)
 import Data.Foldable                 (Foldable)
 import Data.Maybe                    (fromMaybe)

@@ -1,5 +1,7 @@
 module Main where
 
+import Prelude (fromInteger)
+
 import System.IO (IO, print)
 
 #include <stdint.h>

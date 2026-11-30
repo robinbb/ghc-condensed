@@ -1,57 +1,105 @@
-
 <interactive>:2:3: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
     Literal -1 is out of the Word8 range 0..255
 
 <interactive>:3:2: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
     Literal 256 is out of the Word8 range 0..255
 
-<interactive>:5:3: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
+<interactive>:6:3: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
     Literal -2 is out of the Word8 range 0..255
 
-<interactive>:6:2: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
+<interactive>:7:2: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
     Literal 257 is out of the Word8 range 0..255
 
-<interactive>:8:3: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
+<interactive>:9:3: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
     Literal -3 is out of the Word8 range 0..255
 
-<interactive>:9:2: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
+<interactive>:10:2: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
     Literal 258 is out of the Word8 range 0..255
 
-<interactive>:11:11: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
+<interactive>:12:11: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
     Literal -4 is out of the Word8 range 0..255
 
-<interactive>:12:10: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
+<interactive>:13:10: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
     Literal 259 is out of the Word8 range 0..255
 
-<interactive>:14:7: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
+<interactive>:15:7: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
     Literal 260 is out of the Word8 range 0..255
 
-<interactive>:15:13: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
+<interactive>:16:13: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
     Literal 261 is out of the Word8 range 0..255
 
-<interactive>:16:3: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
+<interactive>:17:3: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
     Literal 262 is out of the Word8 range 0..255
 
-<interactive>:16:8: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
+<interactive>:17:8: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
     Literal 65536 is out of the Word16 range 0..65535
 
-<interactive>:18:3: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
-    Literal -5 is out of the Word8 range 0..255
+<interactive>:19:1: error: [GHC-83865]
+    • Couldn't match expected type: [Word8]
+                  with actual type: NonEmpty a0
+    • In the expression: [- 5 .. 100] :: [Word8]
+      In an equation for ‘it’: it = [- 5 .. 100] :: [Word8]
 
-<interactive>:19:1: warning: [GHC-10190] [-Wempty-enumerations (in -Wdefault)]
-    Enumeration is empty
+<interactive>:20:1: error: [GHC-83865]
+    • Couldn't match expected type: [Word8]
+                  with actual type: NonEmpty a0
+    • In the expression: [100 .. 263] :: [Word8]
+      In an equation for ‘it’: it = [100 .. 263] :: [Word8]
 
-<interactive>:19:7: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
-    Literal 263 is out of the Word8 range 0..255
-
-<interactive>:22:12: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
+<interactive>:23:12: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
     Literal 264 is out of the Word8 range 0..255
 
-<interactive>:25:1: warning: [GHC-10190] [-Wempty-enumerations (in -Wdefault)]
-    Enumeration is empty
+<interactive>:25:1: error: [GHC-87543]
+    Ambiguous occurrence ‘fromList’.
+    It could refer to
+       either ‘GHC.Exts.fromList’,
+              imported from ‘GHC.Exts’
+              (and originally defined in ‘GHC.Internal.IsList’),
+           or ‘Data.List.NonEmpty.fromList’,
+              imported from ‘Data.List.NonEmpty’.
 
-<interactive>:27:1: warning: [GHC-10190] [-Wempty-enumerations (in -Wdefault)]
-    Enumeration is empty
+<interactive>:26:1: error: [GHC-87543]
+    Ambiguous occurrence ‘fromList’.
+    It could refer to
+       either ‘GHC.Exts.fromList’,
+              imported from ‘GHC.Exts’
+              (and originally defined in ‘GHC.Internal.IsList’),
+           or ‘Data.List.NonEmpty.fromList’,
+              imported from ‘Data.List.NonEmpty’.
 
-<interactive>:29:1: warning: [GHC-10190] [-Wempty-enumerations (in -Wdefault)]
-    Enumeration is empty
+<interactive>:27:1: error: [GHC-87543]
+    Ambiguous occurrence ‘fromList’.
+    It could refer to
+       either ‘GHC.Exts.fromList’,
+              imported from ‘GHC.Exts’
+              (and originally defined in ‘GHC.Internal.IsList’),
+           or ‘Data.List.NonEmpty.fromList’,
+              imported from ‘Data.List.NonEmpty’.
+
+<interactive>:28:1: error: [GHC-87543]
+    Ambiguous occurrence ‘fromList’.
+    It could refer to
+       either ‘GHC.Exts.fromList’,
+              imported from ‘GHC.Exts’
+              (and originally defined in ‘GHC.Internal.IsList’),
+           or ‘Data.List.NonEmpty.fromList’,
+              imported from ‘Data.List.NonEmpty’.
+
+<interactive>:29:1: error: [GHC-87543]
+    Ambiguous occurrence ‘fromList’.
+    It could refer to
+       either ‘GHC.Exts.fromList’,
+              imported from ‘GHC.Exts’
+              (and originally defined in ‘GHC.Internal.IsList’),
+           or ‘Data.List.NonEmpty.fromList’,
+              imported from ‘Data.List.NonEmpty’.
+
+<interactive>:30:1: error: [GHC-87543]
+    Ambiguous occurrence ‘fromList’.
+    It could refer to
+       either ‘GHC.Exts.fromList’,
+              imported from ‘GHC.Exts’
+              (and originally defined in ‘GHC.Internal.IsList’),
+           or ‘Data.List.NonEmpty.fromList’,
+              imported from ‘Data.List.NonEmpty’.
+

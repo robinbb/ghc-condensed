@@ -39,7 +39,6 @@ module Distribution.System
 
 import Control.Applicative (Applicative (..))
 import Distribution.Compat.Prelude hiding (Applicative (..))
-import Prelude ()
 
 import Distribution.Utils.Generic (lowercase)
 import qualified System.Info (arch, os)

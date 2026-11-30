@@ -2,7 +2,6 @@
 
 module UnitTests.Distribution.Types.GenericPackageDescription where
 
-import Prelude ()
 import Distribution.Compat.Prelude.Internal
 import Distribution.Types.GenericPackageDescription
 

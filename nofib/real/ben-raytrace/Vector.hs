@@ -1,5 +1,9 @@
 module Vector where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 infixl 6 `addV`, `subV`
 infixl 7 `scaleV`, `dotV`
 

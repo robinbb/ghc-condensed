@@ -38,7 +38,6 @@ module Distribution.Client.JobControl
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Control.Concurrent (forkIO, forkIOWithUnmask, threadDelay)
 import Control.Concurrent.MVar

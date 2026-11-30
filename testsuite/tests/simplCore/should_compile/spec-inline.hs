@@ -13,6 +13,8 @@
 
 module Roman where
 
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (otherwise)
 import Data.Ord (Ord((<), (<=)))

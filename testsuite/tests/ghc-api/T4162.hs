@@ -23,6 +23,8 @@
 -- carried on running.
 module Main (main) where
 
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Right))

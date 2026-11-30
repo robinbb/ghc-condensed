@@ -2,6 +2,7 @@
 {-# OPTIONS_GHC -O0 #-}
 {-# LANGUAGE BangPatterns, MagicHash, UnboxedTuples #-}
 
+import Prelude (fromInteger, fromRational)
 import Data.List (all, map, unlines, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (id, ($), (.))

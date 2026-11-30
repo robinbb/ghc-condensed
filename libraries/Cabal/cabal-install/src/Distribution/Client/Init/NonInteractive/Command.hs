@@ -38,7 +38,6 @@ module Distribution.Client.Init.NonInteractive.Command
 import Distribution.Client.Init.Types
 
 import Distribution.Client.Compat.Prelude hiding (getLine, head, last, putStr, putStrLn)
-import Prelude ()
 
 import Data.List (last)
 import qualified Data.List.NonEmpty as NEL

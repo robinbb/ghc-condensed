@@ -4,6 +4,8 @@
 -- TypeVal.hs: dependent types, here we come!
 module TypeVal where
 
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Bool (Bool(False, True))
 import Data.Function (const)

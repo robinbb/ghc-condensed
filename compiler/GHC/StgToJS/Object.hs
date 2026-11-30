@@ -57,6 +57,8 @@ module GHC.StgToJS.Object
   )
 where
 
+import Data.String (fromString)
+
 import GHC.Prelude
 
 import           Control.Monad

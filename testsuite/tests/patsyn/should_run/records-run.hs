@@ -4,6 +4,8 @@
 
 module Main where
 
+import Control.Monad ((>>))
+
 import Data.Int (Int)
 import Data.String (String)
 import Text.Read (Read, read)

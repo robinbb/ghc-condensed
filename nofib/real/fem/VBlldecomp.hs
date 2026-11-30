@@ -9,6 +9,8 @@
 
 module VBlldecomp(vblldecomp, vbllsolution, vbllsolution') where
 
+import Prelude (fromInteger)
+
 import Data.List (map, sum)
 import Data.Tuple (fst)
 import Data.Eq (Eq((==)))

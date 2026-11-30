@@ -1,4 +1,5 @@
 
+import Control.Monad ((>>=), (>>))
 import Data.Bool (otherwise)
 import Control.Monad (Monad(return))
 import Data.String (String)

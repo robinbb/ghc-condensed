@@ -2,6 +2,8 @@
 
 module Main where
 
+import Control.Monad ((>>))
+
 import Data.Bool (Bool(False, True))
 import Data.String (String)
 import Text.Show (Show(show))

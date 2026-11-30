@@ -1,6 +1,7 @@
 {-# LANGUAGE CPP #-}
 module System.Directory.Internal.Config where
 #include <HsDirectoryConfig.h>
+
 import System.Directory.Internal.Common
 
 exeExtension :: OsString

@@ -2,6 +2,8 @@
 module Literals where
 
 
+import GHC.Records (getField)
+
 import Prelude
 
 str :: String

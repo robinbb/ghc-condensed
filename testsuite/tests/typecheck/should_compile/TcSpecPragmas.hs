@@ -3,6 +3,8 @@
 
 module SpecPragmas where
 
+import Prelude (fromInteger, fromRational)
+
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Int (Int)
 import Prelude (Double, Float, Fractional, Integer, Integral, Num((+)),

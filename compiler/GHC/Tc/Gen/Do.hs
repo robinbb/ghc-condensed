@@ -175,7 +175,7 @@ mk_fail_block _ _ _ _ = pprPanic "mk_fail_block: impossible happened" empty
 
 {- Note [Expanding HsDo with XXExprGhcRn]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-We expand `do`-blocks before typechecking it, by re-using the existing `XXExprGhcRn` and `RebindableSyntax` machinery.
+We expand `do`-blocks before typechecking it, by re-using the existing `XXExprGhcRn` and rebindable syntax machinery.
 This is very similar to:
   1. Expansions done in `GHC.Rename.Expr.rnHsIf` for expanding `HsIf`; and
   2. `desugarRecordUpd` in `GHC.Tc.Gen.Expr.tcExpr` for expanding `RecordUpd`
@@ -198,7 +198,7 @@ what the programmer has written. In practice, however, this didn't work very wel
   to fix (#14963, #15598, #21206 and others)
 
 * The typechecker expected the `>>=` operator to have a type that matches
-  `m _ -> (_ -> m _) -> m _` for some `m`. With `RebindableSyntax` the `>>=`
+  `m _ -> (_ -> m _) -> m _` for some `m`. With rebindable syntax the `>>=`
   operator might not have the standard type. It might have a type like
 
       (>>=) :: Wombat m => m a1 a2 b -> (b -> m a2 a3 c) -> m a1 a3 c

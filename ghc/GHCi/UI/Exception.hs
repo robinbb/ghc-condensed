@@ -17,6 +17,8 @@ module GHCi.UI.Exception
   , GHCi
   ) where
 
+import Data.String (fromString)
+
 import GHC.Prelude
 
 import GHC.Driver.Errors.Types

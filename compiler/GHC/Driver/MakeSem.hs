@@ -18,6 +18,7 @@ module GHC.Driver.MakeSem
   , withAbstractSem
   )
   where
+import Control.Monad (guard)
 
 #if defined(wasm32_HOST_ARCH) || defined(javascript_HOST_ARCH)
 

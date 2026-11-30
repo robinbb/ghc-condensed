@@ -19,6 +19,10 @@ module System.Win32.Types
         , nullPtr
         ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Control.Concurrent.MVar (readMVar)
 import Control.Exception (bracket, throwIO)
 import Data.Bits (shiftL, shiftR, (.|.), (.&.))

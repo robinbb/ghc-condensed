@@ -1,5 +1,9 @@
 module Main where
 
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Prelude (fromInteger, negate)
+
 import Data.Bool (Bool(False, True))
 import Data.Word (Word)
 import System.IO (print, putStrLn)

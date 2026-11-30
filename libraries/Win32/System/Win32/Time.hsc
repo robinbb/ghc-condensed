@@ -52,6 +52,10 @@ module System.Win32.Time
     , getTimeFormat
     ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import System.Win32.Time.Internal
 import System.Win32.String  ( peekTStringLen, withTString )
 import System.Win32.Types   ( DWORD, HANDLE, LCID

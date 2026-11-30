@@ -10,6 +10,9 @@
 
 module Main where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.List (all, (++))
 import Data.Function (($))
 import Data.Eq (Eq((==)))

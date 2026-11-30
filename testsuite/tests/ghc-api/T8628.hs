@@ -1,5 +1,7 @@
 module Main where
 
+import Control.Monad (fail, (>>=), (>>))
+
 import Data.Maybe (Maybe(Just))
 import Data.Either (Either)
 import Data.Function (($))

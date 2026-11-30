@@ -16,6 +16,7 @@ Haskell and here is the result using hbc.
 -}
 
 ----------------------------------------------------------
+import Control.Monad (fail, (>>=))
 import Data.Function (($))
 import Data.Eq (Eq)
 import Data.Ord (Ord((<)))

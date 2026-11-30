@@ -1,5 +1,8 @@
 module T18328 where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Function ((.))
 import Data.Int (Int)

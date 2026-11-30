@@ -3,6 +3,10 @@
   UndecidableInstances #-}
 module T14185 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import GHC.Types
 import GHC.Exts
 

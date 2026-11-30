@@ -2,6 +2,7 @@
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE OverloadedRecordDot #-}
 {-# LANGUAGE UndecidableInstances #-}
+import Prelude (fromInteger)
 import Data.Char (Char)
 import Data.Int (Int)
 import System.IO (IO, print)

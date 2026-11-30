@@ -3,6 +3,8 @@
 
 module T13155 where
 
+import Prelude (fromInteger)
+
 import GHC.Ptr
 import GHC.Exts
 

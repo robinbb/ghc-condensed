@@ -1,5 +1,7 @@
 module F15 where
 
+import Prelude (fromInteger)
+
 import Prelude (Num((+)))
 
 f15f = \h -> h 1

@@ -17,6 +17,8 @@ module GHC.Internal.Unicode.Char.UnicodeData.GeneralCategory
 (generalCategory)
 where
 
+import GHC.Internal.Base ((>>=), (>>))
+
 import GHC.Internal.Base
 import GHC.Internal.Unicode.Bits (lookupIntN)
 import GHC.Internal.Num ((-))

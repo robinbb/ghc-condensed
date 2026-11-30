@@ -2,6 +2,10 @@
 
 module T14618 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 safeCoerce :: a -> b
 safeCoerce = f'
     where

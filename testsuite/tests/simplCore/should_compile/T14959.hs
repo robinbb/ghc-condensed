@@ -1,5 +1,7 @@
 module T14959 where
 
+import Prelude (fromInteger)
+
 import Data.List (foldl, zip)
 import Prelude (Integer)
 

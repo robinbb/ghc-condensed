@@ -1,3 +1,5 @@
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
 import Data.Function (($))
 import Control.Monad (Monad(return))
 import Text.Read (read)

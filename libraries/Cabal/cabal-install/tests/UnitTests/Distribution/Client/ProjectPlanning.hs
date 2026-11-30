@@ -2,6 +2,9 @@
 
 module UnitTests.Distribution.Client.ProjectPlanning (tests) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import Control.Applicative (Applicative(pure))
 import Data.Int (Int)

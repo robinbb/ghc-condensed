@@ -1,6 +1,9 @@
 
 module ShouldCompile where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 import Control.Monad.ST

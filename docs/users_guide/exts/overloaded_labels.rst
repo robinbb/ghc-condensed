@@ -43,9 +43,9 @@ The intention is for ``IsLabel`` to be used to support overloaded record fields
 and perhaps anonymous records.  Thus, it may be given instances for base
 datatypes (in particular ``(->)``) in the future.
 
-If :extension:`RebindableSyntax` is enabled, overloaded
-labels will be desugared using whatever ``fromLabel`` function is in scope,
-rather than always using ``GHC.OverloadedLabels.fromLabel``.
+Overloaded labels are desugared using whatever ``fromLabel`` function is in
+scope (the syntax is rebindable, see :ref:`rebindable-syntax`), so a module
+using them imports ``GHC.OverloadedLabels.fromLabel`` or one of its own.
 
 When writing an overloaded label, there must be no space between the hash sign
 and the following identifier.  The :extension:`MagicHash` extension makes use

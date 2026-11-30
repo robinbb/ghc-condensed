@@ -1,5 +1,7 @@
 module Main (main) where
 
+import Prelude (fromInteger)
+
 import Data.List (map, take, (++))
 import Data.Bool (Bool, not, otherwise)
 import Data.Function (flip, ($), (.))

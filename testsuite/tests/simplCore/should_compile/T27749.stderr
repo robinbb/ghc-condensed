@@ -1,4 +1,4 @@
 ordering
   = \ (m :: Maybe Int) (b :: Int) ->
-      src<T27749.hs:12:1-37>
-      src<T27749.hs:8:1-54>
+      src<T27749.hs:14:1-37>
+      src<T27749.hs:10:1-54>

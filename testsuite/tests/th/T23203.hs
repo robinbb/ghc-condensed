@@ -2,6 +2,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T23203 where
 
+import Control.Monad ((>>=))
+
 import Data.List ((++))
 import Data.Function (($))
 import Control.Monad (sequence)

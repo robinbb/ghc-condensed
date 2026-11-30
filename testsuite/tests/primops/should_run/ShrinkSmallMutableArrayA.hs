@@ -1,6 +1,8 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
 import Data.Function (($))
 import Control.Monad (Monad(return), mapM)
 import Data.Eq (Eq((==)))

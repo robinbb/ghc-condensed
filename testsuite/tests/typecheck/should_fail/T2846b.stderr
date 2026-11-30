@@ -1,4 +1,4 @@
-T2846b.hs:9:10: error: [GHC-91028]
+T2846b.hs:13:10: error: [GHC-91028]
     • Couldn't match expected type ‘a0’
                   with actual type ‘[Num a1 => a1]’
       Cannot instantiate unification variable ‘a0’

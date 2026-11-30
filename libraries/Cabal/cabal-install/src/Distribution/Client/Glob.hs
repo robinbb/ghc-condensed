@@ -14,7 +14,6 @@ module Distribution.Client.Glob
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.Simple.FileMonitor.Types
 import Distribution.Simple.Glob

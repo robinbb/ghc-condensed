@@ -22,6 +22,9 @@ module Haddock.Interface.LexParseRn
   , processModuleHeader
   ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
 import Data.List (concatMap, length, map)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True), otherwise, (&&))

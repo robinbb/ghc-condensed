@@ -1,5 +1,7 @@
 module System.Console.Haskeline.Term where
 
+import Control.Monad ((>>=))
+
 import Data.List (null, (++))
 import Data.Maybe (Maybe(Just), maybe)
 import Data.Either (Either(Left))

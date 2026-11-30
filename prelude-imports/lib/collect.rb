@@ -107,8 +107,10 @@ module PreludeImports
       dirs = stanzas.map { |s| Cabal.component_dir(s) }.compact
       mine = cands.select { |f| dirs.any? { |d| f.include?("/#{pkg}/#{d}/") } }
       return [mine, mine.size == 1 ? :dump : :union] unless mine.empty?
-      # A Main outside every stanza (a Setup.hs) has no dump of its own.
-      return [[], :no_dump] if source.module_name == 'Main' && stanzas.empty?
+      # A Main outside every stanza (a Setup.hs) has no dump of its own, and
+      # a Main whose own component left no dump takes none of the other
+      # components' Mains: those are other programs.
+      return [[], :no_dump] if source.module_name == 'Main'
 
       [cands, cands.size == 1 ? :dump : :union]
     end
@@ -136,15 +138,16 @@ module PreludeImports
     # nil when no dump mentions a preamble module at all, which means the
     # module was compiled without the preamble (a template included by a
     # module the dump is named after) and the dump says nothing.
-    def collect(dump_paths)
+    def collect(dump_paths, modules = @homes.modules, require_all: true)
       kept = {}
       seen = false
       dump_paths.each do |p|
         dump = Dump.read(p)
         # The preamble leaves an entry for every home, if only `import M ()`;
-        # a module's own imports never cover them all.
-        seen ||= @homes.modules.all? { |m| dump.plain_entry(m) }
-        @homes.modules.each do |mod|
+        # a module's own imports never cover them all. A block reduced by
+        # hand left entries for its homes alone (require_all false).
+        seen ||= require_all ? modules.all? { |m| dump.plain_entry(m) } : modules.any? { |m| dump.plain_entry(m) }
+        modules.each do |mod|
           entry = dump.plain_entry(mod)
           next unless entry&.items
 
@@ -158,6 +161,10 @@ module PreludeImports
               offered = scope[:children][name]
               cs = children == :all ? :all : children.select { |c| offered.include?(c) }
               slot[name] = merge_children(slot[name], cs, offered)
+            elsif scope[:plain_by_parent].key?(name)
+              # `Num(fromInteger)` for a plainly listed fromInteger
+              used = children == :all ? scope[:plain_by_parent][name] : children.select { |c| scope[:plain].include?(c) }
+              used.each { |c| slot[c] = nil }
             end
           end
         end
@@ -184,6 +191,66 @@ module PreludeImports
       return :all if old == :all || new == :all
 
       ((old || []) + new).uniq
+    end
+
+    # Drops from collected items the names another unqualified import of
+    # the same module in the source (outside the block at `block`, given
+    # as [line, count]) already brings in: a bare import, a hiding import
+    # that does not hide the name, or a list naming it, plain or under its
+    # parent (a supplement's names are all plain or children). The dump
+    # merges every import of a module into one line, so it cannot tell
+    # whether the module's own import provided the name.
+    def drop_redundant(imports, source, block)
+      stripped = source.stripped[0]
+      # an import under a preprocessor conditional serves one branch only;
+      # the block's position is in file lines, the imports' in code lines
+      # (they differ in a literate source), so the block is mapped first
+      cpp = Haskell.cpp_depths(source.code_texts)
+      block_code = source.code_lines.each_index.select { |k| (block[0]...(block[0] + block[1])).cover?(source.code_lines[k][0]) }
+      skip = ->(line) { block_code.include?(line) || cpp[line].to_i.positive? }
+      # A whole Prelude import provides every name the Prelude exports.
+      prelude_whole = (['Prelude'] + Homes.load.prelude_reexporters).flat_map { |m| Haskell.imports_of(stripped, m) }
+                                                                     .reject { |line, _, _| skip.call(line) }
+                                                                     .select { |_, kind, _| kind != :list }
+      imports.each_with_object({}) do |(mod, items), out|
+        others = Haskell.imports_of(stripped, mod).reject { |line, _, _| skip.call(line) }
+        others += prelude_whole if mod != 'Prelude'
+        kept = items.reject do |item|
+          name, = Dump.split_item(item)
+          bare = name.delete_prefix('(').delete_suffix(')')
+          others.any? do |line, kind, list|
+            next false if prelude_whole.any? { |pl, _, _| pl == line } && mod != 'Prelude' && !prelude_names.include?(bare)
+
+            case kind
+            when :bare then true
+            when :hiding then list.nil? || !covers?(list, bare)
+            when :list then list && covers?(list, bare)
+            end
+          end
+        end
+        out[mod] = kept unless kept.empty?
+      end
+    end
+
+    # The names the Prelude exports, from the main homes table.
+    def prelude_names
+      @prelude_names ||= Homes.load.names
+    end
+
+# Whether an import list provides a name: by naming it, alone or as a
+# child, or by naming its parent with every child (`IsString(..)`), which
+# GHC credits with the use before a line naming the method itself.
+def covers?(list, bare)
+  return true if list_names(list).include?(bare)
+
+  parent = @homes.parent_of(bare)
+  !parent.nil? && list.match?(/(?<![\w'.])#{Regexp.escape(parent)}\s*\(\s*\.\.\s*\)/)
+end
+
+# Every name an import list mentions, operators without their
+# parentheses, children included.
+def list_names(list)
+      list.scan(/[A-Za-z_][\w']*/).to_set | list.scan(/\(\s*([^\s()]+)\s*\)/).flatten.to_set
     end
   end
 end

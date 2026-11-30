@@ -47,6 +47,8 @@ module System.Posix.User.ByteString (
 
   ) where
 
+import Prelude (fromInteger, negate)
+
 import Data.List (reverse, (++))
 import Data.Maybe (Maybe(Nothing))
 import Data.Either (Either(Left, Right))

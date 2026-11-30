@@ -3,6 +3,8 @@
 
 module ShouldCompile where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(True))
 import Data.Ord (Ord((<), (>)))
 

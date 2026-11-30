@@ -39,8 +39,16 @@
       >import</span
       > <span class="annot"
       ><span class="hs-identifier"
-	>Prelude</span
+	>GHC.Records</span
 	></span
+      > <span class="hs-special"
+      >(</span
+      ><span class="annot"
+      ><span class="hs-identifier"
+	>getField</span
+	></span
+      ><span class="hs-special"
+      >)</span
       >
 <span id="line-7"
       ></span
@@ -51,13 +59,25 @@
       >import</span
       > <span class="annot"
       ><span class="hs-identifier"
-	>Language.Haskell.TH</span
+	>Prelude</span
 	></span
       >
 <span id="line-9"
       ></span
       >
 <span id="line-10"
+      ></span
+      ><span class="hs-keyword"
+      >import</span
+      > <span class="annot"
+      ><span class="hs-identifier"
+	>Language.Haskell.TH</span
+	></span
+      >
+<span id="line-11"
+      ></span
+      >
+<span id="line-12"
       ></span
       ><span class="annot"
       ><a href="#aDecl"
@@ -72,7 +92,7 @@
 	>DecsQ</span
 	></span
       >
-<span id="line-11"
+<span id="line-13"
       ></span
       ><span id="aDecl"
       ><span class="annot"
@@ -90,7 +110,7 @@
       > <span class="hs-special"
       >[d|</span
       >
-<span id="line-12"
+<span id="line-14"
       ></span
       >    <span class="annot"
       ><a href="#"
@@ -132,7 +152,7 @@
       > <span class="hs-special"
       >]</span
       >
-<span id="line-13"
+<span id="line-15"
       ></span
       >    <span id=""
       ><span class="annot"
@@ -167,15 +187,15 @@
 	  ></a
 	></span
       >
-<span id="line-14"
+<span id="line-16"
       ></span
       >  <span class="hs-special"
       >|]</span
       >
-<span id="line-15"
+<span id="line-17"
       ></span
       >
-<span id="line-16"
+<span id="line-18"
       ></span
       ><span class="annot"
       ><a href="#aPattern"
@@ -190,7 +210,7 @@
 	>PatQ</span
 	></span
       >
-<span id="line-17"
+<span id="line-19"
       ></span
       ><span id="aPattern"
       ><span class="annot"
@@ -208,7 +228,7 @@
       > <span class="hs-special"
       >[p|</span
       >
-<span id="line-18"
+<span id="line-20"
       ></span
       >    <span class="hs-special"
       >[</span
@@ -221,7 +241,7 @@
 	  ></span
 	></span
       >
-<span id="line-19"
+<span id="line-21"
       ></span
       >    <span class="hs-special"
       >,</span
@@ -234,7 +254,7 @@
 	  ></span
 	></span
       >
-<span id="line-20"
+<span id="line-22"
       ></span
       >    <span class="hs-special"
       >,</span
@@ -261,7 +281,7 @@
       ><span class="hs-special"
       >)</span
       >
-<span id="line-21"
+<span id="line-23"
       ></span
       >    <span class="hs-special"
       >,</span
@@ -287,20 +307,20 @@
       ><span class="hs-special"
       >)</span
       >
-<span id="line-22"
+<span id="line-24"
       ></span
       >    <span class="hs-special"
       >]</span
       >
-<span id="line-23"
+<span id="line-25"
       ></span
       >  <span class="hs-special"
       >|]</span
       >
-<span id="line-24"
+<span id="line-26"
       ></span
       >
-<span id="line-25"
+<span id="line-27"
       ></span
       ><span class="annot"
       ><a href="#aNumberPattern"
@@ -315,7 +335,7 @@
 	>PatQ</span
 	></span
       >
-<span id="line-26"
+<span id="line-28"
       ></span
       ><span id="aNumberPattern"
       ><span class="annot"
@@ -333,7 +353,7 @@
       > <span class="hs-special"
       >[p|</span
       >
-<span id="line-27"
+<span id="line-29"
       ></span
       >    <span id=""
       ><span class="annot"
@@ -360,15 +380,15 @@
 	>4.5</span
 	></span
       >
-<span id="line-28"
+<span id="line-30"
       ></span
       >  <span class="hs-special"
       >|]</span
       >
-<span id="line-29"
+<span id="line-31"
       ></span
       >
-<span id="line-30"
+<span id="line-32"
       ></span
       ><span class="annot"
       ><a href="#anExpression"
@@ -391,7 +411,7 @@
 	>ExpQ</span
 	></span
       >
-<span id="line-31"
+<span id="line-33"
       ></span
       ><span id="anExpression"
       ><span class="annot"
@@ -409,7 +429,7 @@
       > <span class="hs-special"
       >[e|</span
       >
-<span id="line-32"
+<span id="line-34"
       ></span
       >    <span class="hs-special"
       >[</span
@@ -445,12 +465,12 @@
       > <span class="hs-special"
       >]</span
       >
-<span id="line-33"
+<span id="line-35"
       ></span
       >  <span class="hs-special"
       >|]</span
       >
-<span id="line-34"
+<span id="line-36"
       ></span
       ><span id="anExpression2"
       ><span class="annot"
@@ -490,10 +510,10 @@
       > <span class="hs-special"
       >|]</span
       >
-<span id="line-35"
+<span id="line-37"
       ></span
       >
-<span id="line-36"
+<span id="line-38"
       ></span
       ><span class="annot"
       ><a href="#aType"
@@ -508,7 +528,7 @@
 	>TypeQ</span
 	></span
       >
-<span id="line-37"
+<span id="line-39"
       ></span
       ><span id="aType"
       ><span class="annot"
@@ -526,7 +546,7 @@
       > <span class="hs-special"
       >[t|</span
       >
-<span id="line-38"
+<span id="line-40"
       ></span
       >    <span class="hs-special"
       >[</span
@@ -547,15 +567,15 @@
       > <span class="hs-special"
       >]</span
       >
-<span id="line-39"
+<span id="line-41"
       ></span
       >  <span class="hs-special"
       >|]</span
       >
-<span id="line-40"
+<span id="line-42"
       ></span
       >
-<span id="line-41"
+<span id="line-43"
       ></span
       ><span class="annot"
       ><a href="#typedExpr1"
@@ -578,7 +598,7 @@
       ><span class="hs-special"
       >)</span
       >
-<span id="line-42"
+<span id="line-44"
       ></span
       ><span id="typedExpr1"
       ><span class="annot"
@@ -602,10 +622,10 @@
       > <span class="hs-special"
       >||]</span
       >
-<span id="line-43"
+<span id="line-45"
       ></span
       >
-<span id="line-44"
+<span id="line-46"
       ></span
       ><span class="annot"
       ><a href="#typedExpr"
@@ -628,7 +648,7 @@
       ><span class="hs-special"
       >)</span
       >
-<span id="line-45"
+<span id="line-47"
       ></span
       ><span id="typedExpr"
       ><span class="annot"
@@ -675,16 +695,16 @@ forall a b. a -&gt; b -&gt; a
       > <span class="hs-special"
       >||]</span
       >
-<span id="line-46"
-      ></span
-      >
-<span id="line-47"
-      ></span
-      >
 <span id="line-48"
       ></span
       >
 <span id="line-49"
+      ></span
+      >
+<span id="line-50"
+      ></span
+      >
+<span id="line-51"
       ></span
       ></pre
     ></body

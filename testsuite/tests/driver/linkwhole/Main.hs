@@ -3,6 +3,9 @@
 
 module Main (main) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (($))

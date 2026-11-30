@@ -1,4 +1,7 @@
 > module UseCases where
+> import Data.Eq ((==))
+> import Control.Monad (fail, (>>=), (>>))
+> import Prelude (fromInteger, fromRational, negate)
 > import Data.Time.Calendar.OrdinalDate
 > import Data.Time
 > import System.Locale

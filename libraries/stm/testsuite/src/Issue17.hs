@@ -9,6 +9,9 @@
 
 module Issue17 (main) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Nothing))
 import Data.Either (Either(Left, Right))
 import Data.Function (($))

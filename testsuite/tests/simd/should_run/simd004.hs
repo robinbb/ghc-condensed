@@ -4,6 +4,7 @@
 --     packing , broadcasting, unpacking vectors and for
 --     arithmetic operations as well for avx instructions
 
+import Control.Monad ((>>))
 import Data.Bool ((&&))
 import Data.Function (($))
 import Data.Eq (Eq((==)))

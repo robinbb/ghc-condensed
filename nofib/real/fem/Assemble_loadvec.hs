@@ -9,6 +9,8 @@
 
 module Assemble_loadvec (loadvec) where
 
+import Prelude (fromInteger, fromRational)
+
 import Data.List (filter, foldl, (++))
 import Data.Eq (Eq((/=)))
 import Data.Int (Int)

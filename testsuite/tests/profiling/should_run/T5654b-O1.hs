@@ -7,6 +7,7 @@
 -- The stack we should see is main->f->g->h, but if we get this wrong
 -- (GHC 7.10) then the stack is main->f->h.
 
+import Prelude (fromInteger)
 import Control.Monad (Monad(return))
 import Data.Int (Int)
 import Prelude (Num((+)), ($!))

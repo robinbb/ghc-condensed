@@ -46,6 +46,10 @@ module System.Win32.NamedPipes (
   ) where
 
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Control.Exception
 import Control.Monad (when)
 import Foreign.C.String (withCString)

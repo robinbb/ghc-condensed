@@ -1,5 +1,9 @@
 module Main where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import           Remote.Slave (startSlave')
 import           System.Environment (getArgs, getProgName)
 import           System.Exit (die)

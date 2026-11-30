@@ -147,12 +147,12 @@ is omitted, argument ``f`` should have a polymorphic type. In particular, "then
 ``Data.List.sort``" and "then group using ``Data.List.group``" are
 insufficiently polymorphic.
 
-Monad comprehensions support rebindable syntax
-(:ref:`rebindable-syntax`). Without rebindable syntax, the operators
-from the "standard binding" module are used; with rebindable syntax, the
-operators are looked up in the current lexical scope. For example,
-parallel comprehensions will be typechecked and desugared using whatever
-"``mzip``" is in scope.
+Monad comprehensions use rebindable syntax (:ref:`rebindable-syntax`):
+the operators are looked up in the current lexical scope rather than
+taken from the "standard binding" module. For example, parallel
+comprehensions will be typechecked and desugared using whatever
+"``mzip``" is in scope, so a module using them imports it from
+``Control.Monad.Zip`` or defines its own.
 
 The rebindable operators must have the "Expected type" given in the
 table above. These types are surprisingly general. For example, you can

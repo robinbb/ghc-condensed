@@ -18,7 +18,6 @@ module Distribution.Solver.Modular.Package
   , unPN
   ) where
 
-import Prelude ()
 import Distribution.Solver.Compat.Prelude
 
 import Distribution.Package -- from Cabal

@@ -2,6 +2,9 @@
 
 module Haddock.Backends.Xhtml.Meta where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
 import Data.List (concat)
 import Data.Bool (Bool)
 import Data.Function (($))

@@ -3,6 +3,10 @@
 {-# LANGUAGE GADTs #-}
 module BDD where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (reverse)
 import Data.Tuple (fst)
 import Data.Function (($), (.))

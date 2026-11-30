@@ -1,5 +1,6 @@
 {-# LANGUAGE Haskell2010, TemplateHaskell, UnboxedSums #-}
 
+import Control.Monad ((>>))
 import Data.Bool (Bool)
 import Data.Char (Char)
 import Data.Function ((.))

@@ -9,6 +9,8 @@
 
 module T3100 where
 
+import Control.Monad ((>>), (>>=))
+
 import Control.Monad (Monad(return))
 import Data.Eq (Eq)
 import Data.Ord (Ord)

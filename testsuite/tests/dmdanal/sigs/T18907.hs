@@ -1,5 +1,7 @@
 module T18907 (m, f, g, h) where
 
+import Prelude (fromInteger)
+
 import Data.List (sum)
 import Data.Bool (otherwise)
 import Data.Eq (Eq((==)))

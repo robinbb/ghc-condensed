@@ -1,5 +1,9 @@
 module Scene.Scene1 (mkScene, camera) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Control.Monad
 import Control.Monad.Trans.State.Strict
 import System.Random.Stateful

@@ -5,7 +5,6 @@ module Distribution.Types.InstalledPackageInfo.Lens
 
 import Distribution.Compat.Lens
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Backpack (OpenModule)
 import Distribution.License (License)

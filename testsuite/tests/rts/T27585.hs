@@ -1,6 +1,10 @@
 {-# LANGUAGE MagicHash, UnboxedTuples, BlockArguments #-}
 module Main where
 
+import Data.Eq ((==))
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger, negate)
+
 import Data.List ((++))
 import Data.Function (($))
 import Control.Applicative (Applicative(pure))

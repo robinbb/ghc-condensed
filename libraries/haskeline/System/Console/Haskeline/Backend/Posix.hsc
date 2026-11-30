@@ -15,6 +15,8 @@ module System.Console.Haskeline.Backend.Posix (
                         fileRunTerm
                  ) where
 
+import Prelude (fromInteger)
+
 import Data.List (concatMap, filter, foldl', map, null, reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right))

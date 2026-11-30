@@ -1,6 +1,8 @@
 {-# LANGUAGE UnliftedDatatypes #-}
 {-# LANGUAGE GADTs #-}
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import System.IO (print, putStrLn)
 import Prelude (error)
 import GHC.Exts

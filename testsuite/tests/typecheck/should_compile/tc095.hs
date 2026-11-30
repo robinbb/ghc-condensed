@@ -26,6 +26,9 @@ then makes ghc produce a similar message:
 
 module ShouldSucceed where
 
+import Data.Eq ((==))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (drop, map)
 import Data.Int (Int)
 import Data.String (String)

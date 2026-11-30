@@ -2,6 +2,9 @@
 
 module T13776 where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.List (sum)
 import Data.Int (Int)
 

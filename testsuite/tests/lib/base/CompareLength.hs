@@ -1,5 +1,8 @@
 module Main (main) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger, negate)
+
 import Data.Function (($))
 import System.IO (IO, print)
 import Prelude (undefined)

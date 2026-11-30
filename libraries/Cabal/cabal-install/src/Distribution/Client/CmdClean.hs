@@ -4,7 +4,6 @@
 module Distribution.Client.CmdClean (cleanCommand, cleanAction) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.Client.Config
   ( defaultScriptBuildsDir

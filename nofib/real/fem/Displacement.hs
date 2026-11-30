@@ -9,6 +9,8 @@
 
 module Displacement ( uvw, getnuvw ) where
 
+import Prelude (fromInteger, fromRational)
+
 import Data.List (concat, map)
 import Data.Eq (Eq((==)))
 import Data.Int (Int)

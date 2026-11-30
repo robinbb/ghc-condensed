@@ -15,6 +15,9 @@
 
 module Main (main) where
 
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
+
 import Data.List (concat, dropWhile, elem, foldr, foldr1, head, map, null,
                   repeat, scanl, scanr, take, unlines, zipWith, (++))
 import Data.Tuple (snd)

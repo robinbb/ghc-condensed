@@ -1,0 +1,49 @@
+--- a/external-packages/zip-archive/src/Codec/Archive/Zip.hs
++++ b/external-packages/zip-archive/src/Codec/Archive/Zip.hs
+@@ -876,7 +876,7 @@ putArchive archive = do
+ fileHeaderSize :: Entry -> Word32
+ fileHeaderSize f =
+   fromIntegral $ 4 + 2 + 2 + 2 + 2 + 2 + 2 + 4 + 4 + 4 + 2 + 2 + 2 + 2 + 2 + 4 + 4 +
+-    fromIntegral (B.length $ fromString $ normalizePath $ eRelativePath f) +
++    fromIntegral (B.length $ encodePath $ normalizePath $ eRelativePath f) +
+     B.length (eExtraField f) + B.length (eFileComment f)
+ 
+ -- Note: computed as Int64 (not Word32) so that putArchive can detect
+@@ -884,7 +884,7 @@ fileHeaderSize f =
+ localFileSize :: Entry -> Int64
+ localFileSize f =
+   4 + 2 + 2 + 2 + 2 + 2 + 4 + 4 + 4 + 2 + 2 +
+-    B.length (fromString $ normalizePath $ eRelativePath f) +
++    B.length (encodePath $ normalizePath $ eRelativePath f) +
+     B.length (eExtraField f) + B.length (eCompressedData f)
+ 
+ -- Local file header:
+@@ -966,7 +966,7 @@ putLocalFile f = do
+   putWord32le $ eCRC32 f
+   putWord32le $ eCompressedSize f
+   putWord32le $ eUncompressedSize f
+-  let encodedPath = fromString $ normalizePath $ eRelativePath f
++  let encodedPath = encodePath $ normalizePath $ eRelativePath f
+   putWord16le $ fromIntegral $ B.length encodedPath
+   putWord16le $ fromIntegral $ B.length $ eExtraField f
+   putLazyByteString encodedPath
+@@ -1072,7 +1072,7 @@ putFileHeader offset local = do
+   putWord32le $ eCRC32 local
+   putWord32le $ eCompressedSize local
+   putWord32le $ eUncompressedSize local
+-  let encodedPath = fromString $ normalizePath $ eRelativePath local
++  let encodedPath = encodePath $ normalizePath $ eRelativePath local
+   putWord16le $ fromIntegral $ B.length encodedPath
+   putWord16le $ fromIntegral $ B.length $ eExtraField local
+   putWord16le $ fromIntegral $ B.length $ eFileComment local
+@@ -1137,8 +1137,8 @@ cp437table =
+   \\945\223\915\960\931\963\181\964\934\920\937\948\8734\966\949\8745\
+   \\8801\177\8805\8804\8992\8993\247\8776\176\8729\183\8730\8319\178\9632\160"
+ 
+-fromString :: String -> B.ByteString
+-fromString = TL.encodeUtf8 . TL.pack
++encodePath :: String -> B.ByteString
++encodePath = TL.encodeUtf8 . TL.pack
+ 
+ getCompressedData :: CompressionMethod -> Get B.ByteString
+ getCompressedData NoCompression = do

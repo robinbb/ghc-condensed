@@ -1,4 +1,5 @@
 {-# LANGUAGE MagicHash #-}
+import Prelude (fromInteger)
 import Data.List (concatMap, last, length)
 import System.IO (print)
 import System.Mem

@@ -5,7 +5,6 @@ module Distribution.Types.TestSuiteInterface
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.ModuleName
 import Distribution.Types.TestType

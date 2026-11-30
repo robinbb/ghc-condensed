@@ -1,4 +1,5 @@
 
+import Control.Monad ((>>), (>>=))
 import Data.List ((++))
 import Data.Bool (Bool(True))
 import Control.Monad ((=<<))

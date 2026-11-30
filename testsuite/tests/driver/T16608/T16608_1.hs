@@ -2,6 +2,8 @@ module Main
   ( main
   ) where
 
+import Prelude (fromInteger)
+
 import System.IO (IO, print)
 import Prelude (Integer)
 

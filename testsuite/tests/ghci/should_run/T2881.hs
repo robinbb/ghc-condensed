@@ -1,3 +1,5 @@
+import Data.Eq ((==))
+import Prelude (fromInteger)
 import System.IO (print)
 import Prelude (Num((+), (-)))
 import Data.Word

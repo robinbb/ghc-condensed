@@ -7,6 +7,8 @@
 -- Contributed by Don Stewart
 -- Parallelized by Louis Wasserman
 
+import Data.Eq ((==))
+import Prelude (fromInteger, negate)
 import Data.List (map, (++))
 import Data.Bool (Bool(True), not, otherwise)
 import Data.Function (($))

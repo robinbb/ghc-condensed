@@ -58,6 +58,8 @@ module GHC.Internal.IO.Handle.Internals (
   debugIO, traceIO
  ) where
 
+import GHC.Internal.Num (fromInteger, negate)
+
 import qualified GHC.Internal.Stack.Types as Rebindable
 import GHC.Internal.IO
 import GHC.Internal.IO.IOMode

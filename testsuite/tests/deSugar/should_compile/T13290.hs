@@ -1,5 +1,7 @@
 module T13290 where
 
+import Prelude (fromInteger)
+
 import Data.Char (Char)
 import Data.Int (Int)
 

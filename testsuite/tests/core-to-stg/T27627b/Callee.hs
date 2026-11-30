@@ -3,6 +3,8 @@
 {-# OPTIONS_GHC -fno-worker-wrapper #-}
 module Callee where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(True))
 import Data.Eq (Eq((==)))
 import Data.Int (Int)

@@ -13,7 +13,6 @@ module Distribution.Compat.CopyFile
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 #ifndef mingw32_HOST_OS
 import Distribution.Compat.Internal.TempFile

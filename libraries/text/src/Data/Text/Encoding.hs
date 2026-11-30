@@ -82,6 +82,8 @@ module Data.Text.Encoding
     , validateUtf8More
     ) where
 
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either)

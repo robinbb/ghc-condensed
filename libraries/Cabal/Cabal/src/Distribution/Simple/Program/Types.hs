@@ -32,7 +32,6 @@ module Distribution.Simple.Program.Types
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.PackageDescription
 import Distribution.Verbosity

@@ -35,6 +35,10 @@ module GHC.Internal.Text.Read.Lex
   )
  where
 
+import GHC.Internal.Num (fromInteger, negate)
+
+import GHC.Internal.Base ((>>=), (>>))
+
 import GHC.Internal.Text.ParserCombinators.ReadP
 
 import GHC.Internal.Base

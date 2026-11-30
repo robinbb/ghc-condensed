@@ -6,6 +6,11 @@
 
 module RnFail048 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, fmap, guard, return, (>>=), (>>))
+import Control.Monad.Zip (mzip)
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (take)
 
 functions :: [[a] -> [a]]

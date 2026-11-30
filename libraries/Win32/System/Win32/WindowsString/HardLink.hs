@@ -21,6 +21,10 @@ module System.Win32.WindowsString.HardLink
   , createHardLink'
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import System.Win32.HardLink.Internal
 import System.Win32.WindowsString.File   ( failIfFalseWithRetry_ )
 import System.Win32.WindowsString.String ( withTString )

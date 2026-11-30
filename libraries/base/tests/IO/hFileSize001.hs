@@ -1,3 +1,4 @@
+import Control.Monad ((>>=))
 import System.IO
 
 -- !!! test hFileSize

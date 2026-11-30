@@ -1,3 +1,4 @@
+import Prelude (fromInteger)
 import Data.List (concatMap, (++))
 import Data.Tuple (snd)
 import Data.Function (($))

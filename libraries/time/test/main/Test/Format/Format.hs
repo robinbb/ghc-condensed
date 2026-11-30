@@ -2,6 +2,10 @@ module Test.Format.Format (
     testFormat,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (concat, (++))
 import Data.Maybe (Maybe(Nothing))
 import Data.Bool (Bool(False))

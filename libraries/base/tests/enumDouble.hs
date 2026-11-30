@@ -1,4 +1,5 @@
 
+import Prelude (fromRational)
 import Data.Enum (Enum(succ))
 import System.IO (IO, print)
 import Prelude (Double)

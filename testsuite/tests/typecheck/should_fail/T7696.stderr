@@ -1,4 +1,4 @@
-T7696.hs:12:6: error: [GHC-18872]
+T7696.hs:16:6: error: [GHC-18872]
     • Couldn't match kind ‘Type’ with ‘k0 -> Type’
       When matching types
         m0 :: k0 -> Type

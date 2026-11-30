@@ -9,6 +9,10 @@ module UnboxedBVH
   , bvhFigure
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Primitive.ByteArray
 import Data.Primitive.Array
 import Data.Primitive.Types

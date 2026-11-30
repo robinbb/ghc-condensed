@@ -4,6 +4,10 @@ module OutputUtil
   , withTiming
   ) where
 
+import Control.Monad ((>>), (>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
 import Data.List (length, replicate)
 import Data.Maybe (maybe)
 import Data.Either (Either(Left, Right))

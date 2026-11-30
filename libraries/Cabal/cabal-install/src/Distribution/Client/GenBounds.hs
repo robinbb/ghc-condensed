@@ -15,7 +15,6 @@ module Distribution.Client.GenBounds
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.Client.Freeze
   ( getFreezePkgs

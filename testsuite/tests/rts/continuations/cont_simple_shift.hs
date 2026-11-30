@@ -1,5 +1,7 @@
 -- This test is a very simple exercise of continuation capture and restore.
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
 import Data.List ((++))
 import Data.Function (($))
 import Control.Monad ((=<<))

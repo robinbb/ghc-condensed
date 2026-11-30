@@ -171,6 +171,23 @@ module PreludeImports
 
       nil
     end
+
+    # The extensions a module gets from its package's default-extensions.
+    def package_extensions(path)
+      c = cabal_for(path)
+      c ? c.default_extensions : []
+    end
+  end
+
+  # The homes table of a supplement run (see --supplement), or nil.
+  @supplement = nil
+
+  # The block a supplement run gives a module: the table's preamble less the
+  # gated lines whose extension the module does not enable.
+  def self.supplement_block(src, packages)
+    exts = src.language_extensions + packages.package_extensions(src.path)
+    # a home module does not import itself
+    @supplement.preamble_lines(exts).reject { |l| l.start_with?("import #{src.module_name} ") }
   end
 
   # One file's classification for insert.
@@ -180,13 +197,51 @@ module PreludeImports
       return r.merge('status' => 'skipped', 'reason' => 'skip-list')
     end
     if (ps = packages.package_skip(path))
-      return r.merge('status' => 'skipped', 'reason' => "package-#{ps.to_s.tr('_', '-')}")
+      # A supplement goes into NoImplicitPrelude packages too: their syntax
+      # needs the names like any other module's.
+      return r.merge('status' => 'skipped', 'reason' => "package-#{ps.to_s.tr('_', '-')}") unless @supplement && ps == :no_implicit_prelude
     end
 
     src = Source.new(path)
     r['module'] = src.module_name
     r['kind'] = src.kind.to_s + (src.style ? "-#{src.style}" : '')
+    if @supplement
+      # A boot file holds signatures alone: no syntax to rebind.
+      return r.merge('status' => 'skipped', 'reason' => 'boot-file') if src.boot?
+      block = supplement_block(src, packages)
+      return r.merge('status' => 'skipped', 'reason' => 'nothing-to-add') if block.empty?
+      return r.merge('status' => 'already') if src.find_block(block)
+      # a block reduced by hand (lines dropped for a cycle or Safe Haskell) is one too
+      return r.merge('status' => 'already', 'reason' => 'partial') if src.find_subblock(block)
+      # A whole Prelude import (bare, or hiding some names) has the Prelude's
+      # names in scope already, or hides them on purpose: only the gated
+      # lines (names the Prelude does not export) remain to add.
+      if src.whole_prelude_import?
+        block = block.select { |l| @supplement.gate_for(l[/\Aimport (\S+)/, 1]) }
+        return r.merge('status' => 'skipped', 'reason' => 'whole-prelude-import') if block.empty?
+        return r.merge('status' => 'already') if src.find_block(block)
+      end
+
+      flags = src.pragma_flags
+      return r.merge('status' => 'skipped', 'reason' => 'preprocessed') if flags.include?(:preprocessed)
+      return r.merge('status' => 'skipped', 'reason' => 'pragma-rebindable-syntax') if flags.include?(:rebindable_syntax)
+      return r.merge('status' => 'hand', 'reason' => 'included-fragment') if includes&.included?(path) && !src.header&.where_pos
+      if IncludeIndex.includes_haskell?(src)
+        # Defines only: the included template is the module and has the block.
+        return r.merge('status' => 'skipped', 'reason' => 'includes-haskell-file') unless src.header&.where_pos
+        return r.merge('status' => 'skipped', 'reason' => 'included-prelude-import') if IncludeIndex.includes_prelude_import?(src)
+      end
+
+      points = src.insertion_points
+      return r.merge('status' => 'hand', 'reason' => points.to_s.tr('_', '-')) if points.is_a?(Symbol)
+      return r.merge('status' => 'hand', 'reason' => 'no-insertion-point') if points.empty?
+
+      return r.merge('status' => 'insert', 'line' => src.file_line(points[0][0]) + 1, 'blank' => points[0][1],
+                     'source' => src, 'points' => points, 'block' => block)
+    end
     return r.merge('status' => 'already') if preamble && src.find_block(preamble)
+    # The marker import of an earlier collect: the module is done.
+    return r.merge('status' => 'already', 'reason' => 'marker') if preamble && src.lines.any? { |l| l.chomp.end_with?(MARKER) }
 
     # A file that includes another file carrying a header or imports takes
     # them from it, and a file another one includes is a fragment of that
@@ -215,6 +270,7 @@ module PreludeImports
 
     flags = src.pragma_flags
     return r.merge('status' => 'skipped', 'reason' => 'preprocessed') if flags.include?(:preprocessed)
+    return r.merge('status' => 'skipped', 'reason' => 'preprocessed') if src.preprocessed?
     return r.merge('status' => 'skipped', 'reason' => 'pragma-no-implicit-prelude') if flags.include?(:no_implicit_prelude)
     return r.merge('status' => 'skipped', 'reason' => 'pragma-rebindable-syntax') if flags.include?(:rebindable_syntax)
 
@@ -291,14 +347,17 @@ module PreludeImports
   end
 
   def self.cmd_insert(args, write:)
-    opts = { skip: File.join(__dir__, 'skip.txt'), json: nil }
+    opts = { skip: File.join(__dir__, 'skip.txt'), json: nil, homes: nil, supplement: false }
     OptionParser.new do |o|
       o.on('--skip FILE') { |v| opts[:skip] = v }
       o.on('--json FILE') { |v| opts[:json] = v }
+      o.on('--homes FILE', 'Another homes table (default: homes.txt)') { |v| opts[:homes] = v }
+      o.on('--supplement', 'Add the table\'s lines to every module, whatever its Prelude imports') { opts[:supplement] = true }
     end.parse!(args)
     abort 'imports.rb: no directories given' if args.empty?
 
-    homes = Homes.load
+    homes = opts[:homes] ? Homes.load(opts[:homes]) : Homes.load
+    @supplement = opts[:supplement] ? homes : nil
     preamble = homes.preamble_items.flat_map { |mod, items| Format.import_line(mod, items) }
     skip = load_skip(opts[:skip])
     packages = PackageIndex.new(args)
@@ -318,12 +377,13 @@ module PreludeImports
         points = r.delete('points')
         branches = r.delete('branches')
         block = r['qualified-prelude'] ? preamble + [QUALIFIED_LINE] : preamble
+        block = r.delete('block') if r['block']
         block = ['import Prelude  -- re-exported whole'] if r['whole-prelude']
         src.write(branches ? src.insert_branch_blocks(branches, block) : src.insert_lines(points, block))
         r['status'] = r['whole-prelude'] ? 'inserted-whole-prelude' : 'inserted'
       end
     else
-      results.each { |r| r.delete('source'); r.delete('points'); r.delete('branches') }
+      results.each { |r| r.delete('source'); r.delete('points'); r.delete('branches'); r.delete('block') }
     end
     puts "#{write ? 'insert' : 'analyze'}: #{results.size} files"
     summarize(results)
@@ -353,6 +413,8 @@ module PreludeImports
 
   # Replaces every copy of the block (one per header branch) by the lines.
   def self.replace_all(src, found, block, lines)
+    return if lines == block # nothing to change; the loop below would never end
+
     path = src.path
     while found
       src.write(src.replace_block(found[0], found[1], lines))
@@ -363,30 +425,55 @@ module PreludeImports
 
   def self.cmd_collect(args)
     opts = { layout: nil, dumps: [], missing: 'keep', json: nil, build_root: '_build-lateccs',
-             tests_root: ROOT, dry_run: false }
+             tests_root: ROOT, dry_run: false, skip: File.join(__dir__, 'skip.txt') }
     OptionParser.new do |o|
       o.on('--layout KIND', %w[hadrian testsuite cabal]) { |v| opts[:layout] = v }
       o.on('--dumps DIR') { |v| opts[:dumps] << v }
-      o.on('--missing MODE', %w[keep bare revert]) { |v| opts[:missing] = v }
+      o.on('--missing MODE', %w[keep bare revert full]) { |v| opts[:missing] = v }
+      o.on('--skip FILE', 'Sources to leave alone (default: skip.txt)') { |v| opts[:skip] = v }
       o.on('--json FILE') { |v| opts[:json] = v }
       o.on('--build-root DIR') { |v| opts[:build_root] = v }
       o.on('--tests-root DIR') { |v| opts[:tests_root] = v }
       o.on('--dry-run', 'Report what collect would write, writing nothing') { opts[:dry_run] = true }
+      o.on('--homes FILE', 'Another homes table (default: homes.txt)') { |v| opts[:homes] = v }
+      o.on('--from-dumps', 'Rebuild each block from the dump, whether present, reduced or gone') { opts[:from_dumps] = true }
     end.parse!(args)
     abort 'imports.rb: --layout and --dumps are required' unless opts[:layout] && !opts[:dumps].empty?
     abort 'imports.rb: no directories given' if args.empty?
 
-    homes = Homes.load
-    preamble = homes.preamble_items.flat_map { |mod, items| Format.import_line(mod, items) }
+    homes = opts[:homes] ? Homes.load(opts[:homes]) : Homes.load
+    full_preamble = homes.preamble_items.flat_map { |mod, items| Format.import_line(mod, items) }
     index = DumpIndex.new(opts[:dumps])
     includes = IncludeIndex.new(args)
     collector = Collector.new(homes)
     packages = PackageIndex.new(args)
     results = []
+    skip = load_skip(opts[:skip])
     sources(args).each do |f|
+      next if skipped_by_list?(f, skip)
       src = Source.new(f)
+      next if src.preprocessed?
+      # A gated table gives each module its own block.
+      preamble = opts[:homes] ? homes.preamble_lines(src.language_extensions + packages.package_extensions(f)) : full_preamble
+      next if preamble.empty?
+
       qualified = src.find_block(preamble + [QUALIFIED_LINE])
       found = qualified || src.find_block(preamble)
+      if found.nil? && opts[:homes] && (sub = src.find_subblock(preamble))
+        # a block reduced by hand: collect for the homes still present
+        found = [sub[0], sub[1]]
+        preamble = sub[2]
+      end
+      if opts[:from_dumps] && opts[:homes]
+        # whatever the block is now, the dump says what it should be; a
+        # whole Prelude importer offers the gated lines alone
+        full = homes.preamble_lines(src.language_extensions + packages.package_extensions(f))
+        full = full.select { |l| homes.gate_for(l[/\Aimport (\S+)/, 1]) } if src.whole_prelude_import?
+        full = full.reject { |l| l.start_with?("import #{src.module_name} ") }
+        preamble = full
+        found ||= :none
+        next if preamble.empty?
+      end
       next unless found
 
       r = { 'path' => rel(f), 'module' => src.module_name }
@@ -411,12 +498,23 @@ module PreludeImports
       conditional = src.prelude_imports.reject { |_, pkg| pkg }.any? { |line, _| cpp[line].positive? }
       if dumps.empty? && ((includes.included?(f) && src.header&.where_pos) || conditional)
         r['template'] = true if includes.included?(f)
-        missing = 'bare'
+        # a supplement block has no bare form: it stays as it is
+        missing = opts[:homes] ? 'keep' : 'bare'
       else
         missing = opts[:missing]
       end
       r['dumps'] = dumps.map { |d| rel(d) }
-      imports = dumps.empty? ? nil : (collector.collect(dumps) rescue (r['error'] = $!.message[0, 120]; :bad))
+      if found == :none
+        # no block in the file: a module without a dump keeps having none
+        # (--missing full completes a reduced block, never a module without one)
+        next if dumps.empty?
+
+        found = [0, 0]
+        r['from-dumps'] = true
+      end
+      block_modules = opts[:homes] ? homes.modules.select { |m| preamble.any? { |l| l.start_with?("import #{m} ") } } : homes.modules
+      imports = dumps.empty? ? nil : (collector.collect(dumps, block_modules, require_all: !opts[:from_dumps]) rescue (r['error'] = $!.message[0, 120]; :bad))
+      imports = collector.drop_redundant(imports, src, found) if opts[:homes] && imports.is_a?(Hash)
       if imports == :bad
         r['status'] = 'bad-dump'
         results << r
@@ -433,6 +531,14 @@ module PreludeImports
         when 'revert'
           replace_all(src, found, qualified ? preamble + [QUALIFIED_LINE] : preamble, []) unless opts[:dry_run]
           r['status'] = 'reverted'
+        when 'full'
+          # nothing justifies a reduction: a reduced block becomes the whole
+          # block again; a module without one (its dump names none of the
+          # block's homes, so it compiled without them) stays without
+          if found[1].positive?
+            src.write(src.replace_block(found[0], found[1], preamble)) unless opts[:dry_run]
+            r['status'] = 'full'
+          end
         end
       else
         lines = []
@@ -463,9 +569,14 @@ module PreludeImports
                             else (covered[name] || []) + (children || [])
                             end
           end
-          items = imports[mod].filter_map do |it|
-            name, children, = Dump.split_item(it)
-            next it unless covered.key?(name)
+items = imports[mod].filter_map do |it|
+  name, children, = Dump.split_item(it)
+  # a method or constructor the module imports under its parent
+  # (`IsString(..)`, `Monad((>>=))`): GHC credits that import with
+  # the use, so a line naming it alone is redundant
+  next nil if children.nil? && !covered.key?(name) &&
+              covered.any? { |par, ch| (ch == :all ? homes.children_of(par) : ch).include?(name) }
+  next it unless covered.key?(name)
             next nil if covered[name] == :all || children.nil? || children == :all
 
             rest = children - covered[name]
@@ -494,8 +605,17 @@ module PreludeImports
             imports['qualified Prelude'] = q
           end
         end
-        replace_all(src, found, qualified ? preamble + [QUALIFIED_LINE] : preamble, lines) unless opts[:dry_run]
-        r['status'] = lines.empty? ? 'empty' : 'collected'
+        if r['from-dumps']
+          # no block in the file: the dump's block goes where the insert puts one
+          unless lines.empty? || opts[:dry_run]
+            pts = src.insertion_points
+            src.write(src.insert_lines(pts, lines)) if pts.is_a?(Array) && !pts.empty?
+            r['status'] = 'hand' unless pts.is_a?(Array) && !pts.empty?
+          end
+        else
+          replace_all(src, found, qualified ? preamble + [QUALIFIED_LINE] : preamble, lines) unless opts[:dry_run]
+        end
+        r['status'] ||= lines.empty? ? 'empty' : 'collected'
         r['imports'] = imports
       end
       results << r

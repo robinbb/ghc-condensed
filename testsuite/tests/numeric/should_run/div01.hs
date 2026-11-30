@@ -1,6 +1,9 @@
 -- !!! Testing Int and Word and specifically integer division by constants
 module Main(main) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger, negate)
+
 import Data.List ((++))
 import Data.Function (($))
 import Data.Traversable (Traversable(traverse))

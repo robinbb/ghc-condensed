@@ -12,7 +12,6 @@ module Distribution.Simple.Program.Strip (stripLib, stripExe)
 where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Simple.Program
 import Distribution.Simple.Utils

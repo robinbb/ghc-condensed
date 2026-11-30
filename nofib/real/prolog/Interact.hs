@@ -6,6 +6,8 @@
 --
 module Interact(Interactive, skip, end, readln, writeln, readch) where
 
+import Prelude (fromInteger)
+
 import Data.List (dropWhile, reverse, tail, takeWhile, (++))
 import Data.Bool (Bool, otherwise, (&&), (||))
 import Data.Char (Char)

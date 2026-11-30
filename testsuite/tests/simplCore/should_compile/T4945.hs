@@ -1,5 +1,8 @@
 module Main where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import Control.Monad (Monad(return))
 import Data.Ord (Ord((>)))

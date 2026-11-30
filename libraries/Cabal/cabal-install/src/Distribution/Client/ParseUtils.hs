@@ -46,7 +46,6 @@ module Distribution.Client.ParseUtils
 where
 
 import Distribution.Client.Compat.Prelude hiding (empty, get)
-import Prelude ()
 
 import Distribution.Deprecated.ParseUtils
   ( Field (..)

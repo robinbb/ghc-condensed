@@ -2,6 +2,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T12646 where
 
+import Control.Monad ((>>), (>>=))
+
 import Data.Char (Char)
 import Data.Function (($))
 import Control.Monad (Monad(return))

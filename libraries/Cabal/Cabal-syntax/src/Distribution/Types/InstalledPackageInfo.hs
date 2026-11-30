@@ -12,7 +12,6 @@ module Distribution.Types.InstalledPackageInfo
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Backpack
 import Distribution.Compat.Graph (IsNode (..))

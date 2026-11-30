@@ -5,6 +5,8 @@
 {-# LANGUAGE TypeOperators #-}
 module T22491 (heapster_add_block_hints) where
 
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (otherwise, (&&))

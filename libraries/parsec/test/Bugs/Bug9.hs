@@ -1,5 +1,9 @@
 module Bugs.Bug9 ( main ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Function (($))
 import Data.Functor (Functor((<$)), (<$>))
 import Control.Applicative (Applicative((<*)))

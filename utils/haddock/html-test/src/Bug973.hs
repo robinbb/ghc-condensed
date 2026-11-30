@@ -1,6 +1,8 @@
 {-# LANGUAGE Haskell2010 #-}
 module Bug973 where
 
+import GHC.Records (getField)
+
 import Prelude
 
 showRead

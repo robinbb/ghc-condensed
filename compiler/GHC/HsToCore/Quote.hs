@@ -85,7 +85,6 @@ import GHC.Types.Name.Env
 import GHC.TypeLits
 import Data.Kind (Constraint)
 
-import qualified GHC.LanguageExtensions as LangExt
 
 import Data.ByteString ( unpack )
 import Control.Monad
@@ -1749,12 +1748,9 @@ repE (HsFunArr _ mult arg res) = do
   arg' <- repLE arg
   res' <- repLE res
   repApps fun [arg', res']
-repE e@(XExpr (ExpandedThingRn (HSE o x)))
+repE e@(XExpr (ExpandedThingRn (HSE o _)))
   | ExprCtxt e <- o
-  = do { rebindable_on <- lift $ xoptM LangExt.RebindableSyntax
-       ; if rebindable_on  -- See Note [Quotation and rebindable syntax]
-         then repLE x
-         else repE e }
+  = repE e   -- See Note [Quotation and rebindable syntax]
   | otherwise
   = notHandled (ThExpressionForm e)
 repE (XExpr (HsRecSelRn (FieldOcc _ (L _ x)))) = repE (mkHsVar (noLocA x))
@@ -1787,21 +1783,16 @@ Consider
   f = [| (* 3) |]
 
 Because of Note [Handling overloaded and rebindable constructs] in GHC.Rename.Expr,
-the renamer will expand (* 3) to (rightSection (*) 3), regardless of RebindableSyntax.
-Then, concerning the TH quotation,
-
-* If RebindableSyntax is off, we want the TH quote to generate the section (* 3),
-  as the user originally wrote.
-
-* If RebindableSyntax is on, we perhaps want the TH quote to generate
-  (rightSection (*) 3), using whatever 'rightSection' is in scope, because
-  (a) RebindableSyntax might not be on in the splicing context
-  (b) Even if it is, 'rightSection' might not be in scope
-  (c) At least in the case of Typed Template Haskell we should never get
-      a type error from the splice.
-
-We consult the module-wide RebindableSyntax flag here. We could instead record
-the choice in ExpandedThingRn, but it seems simpler to consult the flag (again).
+the renamer expands (* 3) to (rightSection (*) 3), and likewise record dot
+x.foo to (getField @"foo" x). The TH quote generates the section (* 3) and
+the projection x.foo as the user wrote them: the syntax is rebindable
+everywhere, but the renamer renames an untyped bracket with the standard
+syntax names (Opt_StandardSyntaxNames; see Note [Standard syntax names] in
+GHC.Rename.Env), so the expansion carries nothing the original lacks, and
+the splice site's scope decides what the quoted syntax means there, as it
+did when quotes were renamed without RebindableSyntax. (With the extension
+on, GHC once quoted the expansion instead, so that a 'rightSection' or
+'getField' rebound at the quote site travelled with the quote.)
 -}
 
 -----------------------------------------------------------------------------

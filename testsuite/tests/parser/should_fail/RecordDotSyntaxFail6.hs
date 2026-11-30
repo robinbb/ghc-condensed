@@ -1,6 +1,11 @@
-{-# LANGUAGE OverloadedRecordDot, OverloadedRecordUpdate, RebindableSyntax #-}
+{-# LANGUAGE OverloadedRecordDot, OverloadedRecordUpdate #-}
 
 module Main where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import GHC.Records (getField)
+import Prelude (fromInteger, fromRational, negate)
 
 import qualified RecordDotSyntaxA as A
 

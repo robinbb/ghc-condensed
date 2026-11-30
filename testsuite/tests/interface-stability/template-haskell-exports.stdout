@@ -165,7 +165,6 @@ module Language.Haskell.TH where
     | GADTSyntax
     | DoAndIfThenElse
     | BlockArguments
-    | RebindableSyntax
     | ConstraintKinds
     | TypeData
     | LinearTypes
@@ -724,7 +723,6 @@ module Language.Haskell.TH.LanguageExtensions where
     | GADTSyntax
     | DoAndIfThenElse
     | BlockArguments
-    | RebindableSyntax
     | ConstraintKinds
     | TypeData
     | LinearTypes
@@ -1417,7 +1415,6 @@ module Language.Haskell.TH.Syntax where
     | GADTSyntax
     | DoAndIfThenElse
     | BlockArguments
-    | RebindableSyntax
     | ConstraintKinds
     | TypeData
     | LinearTypes

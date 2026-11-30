@@ -3,6 +3,8 @@
 
 module Foo (data P) where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 -- x is used!!

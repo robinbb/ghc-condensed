@@ -24,6 +24,8 @@ module Data.Text.Internal.Lazy.Search
       indices
     ) where
 
+import Prelude (fromInteger, negate)
+
 import Data.Bool (Bool(True), otherwise, (&&))
 import Data.Function (const)
 import Data.Eq (Eq((==)))

@@ -6,7 +6,6 @@ module Distribution.Solver.Modular.Linking (
     validateLinking
   ) where
 
-import Prelude ()
 import Distribution.Solver.Compat.Prelude hiding (get,put)
 
 import Control.Exception (assert)

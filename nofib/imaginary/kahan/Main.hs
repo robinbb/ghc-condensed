@@ -11,6 +11,9 @@
 -- point arithmetic.
 module Main (main) where
 
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
+
 import Data.Bool (otherwise)
 import Control.Monad (Monad(return, (>>)))
 import Data.Ord (Ord((<), (<=)))

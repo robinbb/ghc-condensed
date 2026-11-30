@@ -12,6 +12,10 @@ module ModArithm (modHom, modSum, modDif, modProd, modQuot, modInv
 {-# SPECIALISE
     modHom  :: Int -> Int -> Int
   #-}
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 modHom :: (Integral a) => a -> a -> a
 modHom m x = x `mod` m
 

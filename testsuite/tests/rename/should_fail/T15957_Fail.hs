@@ -2,6 +2,9 @@
 {-# LANGUAGE NamedFieldPuns #-}
 module T15957_Fail where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import Control.Monad (Monad(return))
 import Data.Int (Int)

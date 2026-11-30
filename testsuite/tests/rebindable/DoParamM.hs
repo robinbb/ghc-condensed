@@ -1,4 +1,3 @@
-{-# OPTIONS -XRebindableSyntax #-}
 -- Haskell98!
 
 -- Tests of the do-notation for the parameterized monads
@@ -12,6 +11,9 @@
 -- Please search for DO-NOT-YET
 
 module DoParamM where
+
+import Data.Eq ((==))
+import Prelude (fromInteger, fromRational, negate)
 
 import Prelude (const, String, ($), (.), Maybe(..),
                 Int, fromInteger, succ, pred, fromEnum, toEnum,

@@ -3,6 +3,8 @@
 -- | This documentation refers to '~', ':-:', ':+:', '<=>', and '|||'.
 module TypeOperators where
 
+import GHC.Records (getField)
+
 import Prelude
 
 data a :-: b

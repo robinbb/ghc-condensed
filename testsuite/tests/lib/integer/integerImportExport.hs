@@ -2,6 +2,8 @@
 
 module Main (main) where
 
+import Prelude (fromInteger, negate)
+
 import Data.List (take, zip)
 import System.IO (print)
 import Prelude (Num((*), (-)), fromIntegral, (^))

@@ -1,3 +1,4 @@
+import Control.Monad ((>>))
 import Data.Function (($))
 import Data.String (String)
 import Text.Read (read)

@@ -6,7 +6,7 @@ Stephanie Weirich, Richard Eisenberg, and Dimitrios Vytiniotis, 2016. -}
 
 {-#  LANGUAGE TypeOperators,
              GADTs,
-             UndecidableInstances, RebindableSyntax,
+             UndecidableInstances,
              MagicHash #-}
 {-# OPTIONS_GHC -Wno-missing-methods -Wno-redundant-constraints #-}
 {-# OPTIONS_GHC -Wno-simplifiable-class-constraints #-}

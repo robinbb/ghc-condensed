@@ -3,6 +3,8 @@
 
 module Main ( main ) where
 
+import Prelude (fromInteger)
+
 import Control.Monad (mapM_)
 import System.IO (putStrLn)
 

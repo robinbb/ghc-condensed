@@ -4,6 +4,8 @@
 
 module CtIdPlugin where
 
+import Control.Monad ((>>=))
+
 import Data.List (null, zip)
 import Data.Function (($), (.))
 import Data.Functor ((<$>))

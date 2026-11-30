@@ -10,6 +10,8 @@ module TestUtils
   )
 where
 
+import Control.Monad ((>>=))
+
 import Data.List (last, (++))
 import Data.Bool (otherwise)
 import Control.Monad (Monad)

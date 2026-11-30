@@ -5,6 +5,7 @@
 -- ==========================================================--
 
 module FrontierGENERIC2 where
+import Prelude (fromInteger, negate)
 import Data.List (drop, head, length, map, tail, take, (++))
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool(False, True))

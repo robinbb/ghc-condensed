@@ -13,7 +13,6 @@ module Distribution.FieldGrammar.Class
 
 import Distribution.Compat.Lens
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.CabalSpecVersion (CabalSpecVersion)
 import Distribution.Compat.Newtype (Newtype)

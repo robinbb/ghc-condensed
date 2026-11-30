@@ -1,5 +1,7 @@
 module System.Console.Haskeline.Command.KillRing where
 
+import Prelude (fromInteger)
+
 import Data.List (length, reverse, take, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (otherwise)

@@ -7,7 +7,6 @@
 module Main where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.Client.DistDirLayout
 import Distribution.Client.HttpUtils

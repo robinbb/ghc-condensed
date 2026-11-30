@@ -1,4 +1,4 @@
-RecordDotSyntaxFail9.hs:11:11: error: [GHC-18872]
+RecordDotSyntaxFail9.hs:15:11: error: [GHC-18872]
     • Couldn't match type ‘Int’ with ‘[GHC.Internal.Types.Char]’
         arising from selecting the field ‘foo’
     • In the expression: a.foo

@@ -1,5 +1,6 @@
 {-# LANGUAGE TemplateHaskell #-}
 
+import Control.Monad ((>>))
 import Control.Applicative (Applicative(pure))
 import System.IO (IO)
 import Language.Haskell.TH.Syntax

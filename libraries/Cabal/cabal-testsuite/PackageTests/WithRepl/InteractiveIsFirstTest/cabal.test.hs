@@ -1,4 +1,5 @@
 {-# LANGUAGE OverloadedStrings #-}
+import Data.String (fromString)
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import Distribution.Simple.Program
 import Distribution.Simple.Program.GHC

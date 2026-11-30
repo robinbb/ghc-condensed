@@ -9,6 +9,8 @@
 
 module Printuvwforce( uvwresult, forceresult) where
 
+import Prelude (fromInteger)
+
 import Data.List (concat, map, (++))
 import Data.Char (Char)
 import Data.Int (Int)

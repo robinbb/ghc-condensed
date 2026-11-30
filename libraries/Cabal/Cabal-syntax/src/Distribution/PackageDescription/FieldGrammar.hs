@@ -67,7 +67,6 @@ module Distribution.PackageDescription.FieldGrammar
 import Distribution.Compat.Lens
 import Distribution.Compat.Prelude
 import Language.Haskell.Extension
-import Prelude ()
 
 import Distribution.CabalSpecVersion
 import Distribution.Compat.Newtype (Newtype, pack', unpack')

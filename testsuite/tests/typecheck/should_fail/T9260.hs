@@ -2,6 +2,10 @@
 
 module T9260 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import GHC.TypeLits
 
 data Fin n where

@@ -127,7 +127,6 @@ extensionName = \case
   LangExt.GADTSyntax -> "GADTSyntax"
   LangExt.DoAndIfThenElse -> "DoAndIfThenElse"
   LangExt.BlockArguments -> "BlockArguments"
-  LangExt.RebindableSyntax -> "RebindableSyntax"
   LangExt.ConstraintKinds -> "ConstraintKinds"
   LangExt.TypeData -> "TypeData"                 -- allow @type data@ definitions
   LangExt.Modifiers -> "Modifiers"
@@ -727,6 +726,12 @@ data GeneralFlag
    -- temporary flags
    | Opt_AutoLinkPackages
    | Opt_ImplicitImportQualified
+   | Opt_StandardSyntaxNames
+     -- ^ Syntax means the standard names, not whatever is in scope:
+     -- the compiler sets it for the code it generates (derived
+     -- instances, untyped TH brackets, GHCi's internal expressions).
+     -- No command-line spelling. See Note [Standard syntax names] in
+     -- GHC.Rename.Env.
 
    -- keeping stuff
    | Opt_KeepHscppFiles

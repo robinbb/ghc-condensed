@@ -30,6 +30,8 @@
 
 module TG_iter ( tg_iter ) where
 
+import Prelude (fromInteger)
+
 import Data.List (zipWith, (++))
 import Data.Bool (Bool(False), (&&), (||))
 import Data.Ord (Ord(max, (<), (<=), (>)))

@@ -2,6 +2,9 @@
 
 module Main where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Maybe (maybe)
 import Data.Function (id, ($))
@@ -30,11 +33,11 @@ top_level = $$([|| () ||])
 --               1  2
 
 p1,p2, p3, p4:: (Int,Int)
-p1 = (22,18)
-p2 = (22,21)
-p3 = (22,24)
-p4 = (22,29)
-p5 = (22,41)
+p1 = (25,18)
+p2 = (25,21)
+p3 = (25,24)
+p4 = (25,29)
+p5 = (25,41)
 
 q1 = (20, 19)
 q2 = (20, 21)

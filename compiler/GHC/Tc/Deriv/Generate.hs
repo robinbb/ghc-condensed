@@ -864,7 +864,7 @@ gen_Ix_binds loc (DerivInstTys{dit_rep_tc = tycon}) = do
           untag_Expr [(a_RDR, ah_RDR)] (
           untag_Expr [(b_RDR, bh_RDR)] (
           untag_Expr [(c_RDR, ch_RDR)] (
-          -- This used to use `if`, which interacts badly with RebindableSyntax.
+          -- This used to use `if`, which interacts badly with rebindable syntax.
           -- See #11396.
           nlHsApps and_RDR
               [ genPrimOpApp (nlHsVar ch_RDR) geInt_RDR (nlHsVar ah_RDR)

@@ -2,6 +2,7 @@
 module Main
        ( main -- :: IO ()
        ) where
+import Prelude (fromInteger)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Eq (Eq((==)))
 import System.IO (IO, print)

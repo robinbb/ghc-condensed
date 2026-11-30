@@ -1,3 +1,4 @@
+import Prelude (fromInteger)
 import Data.List (concatMap, foldr1, head, (!!))
 import Data.Function (($))
 import Control.Monad (Monad((>>)))

@@ -1,5 +1,7 @@
 module Test (mkTy) where
 
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Just))
 import Data.Int (Int)
 import Prelude (Num((+)))

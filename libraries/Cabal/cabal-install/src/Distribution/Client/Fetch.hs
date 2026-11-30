@@ -15,7 +15,6 @@ module Distribution.Client.Fetch
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.Client.Dependency
 import Distribution.Client.FetchUtils hiding (fetchPackage)

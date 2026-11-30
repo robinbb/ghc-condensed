@@ -3,6 +3,10 @@
 
 module T2714 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Functor (Functor)
 import Prelude (error)
 

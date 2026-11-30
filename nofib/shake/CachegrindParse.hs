@@ -2,6 +2,10 @@
 
 module CachegrindParse where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Maybe
 import qualified Data.Map as M
 

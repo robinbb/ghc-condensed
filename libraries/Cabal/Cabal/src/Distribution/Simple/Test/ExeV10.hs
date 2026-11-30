@@ -4,7 +4,6 @@ module Distribution.Simple.Test.ExeV10
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import qualified Distribution.PackageDescription as PD
 import Distribution.Simple.BuildPaths

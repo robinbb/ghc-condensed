@@ -105,7 +105,6 @@ module System.Directory.OsPath
     , setModificationTime
 
    ) where
-import Prelude ()
 import System.Directory.Internal
 import System.Directory.Internal.Prelude
 import System.OsPath

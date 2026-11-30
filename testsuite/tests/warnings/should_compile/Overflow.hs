@@ -1,6 +1,9 @@
 {-# LANGUAGE MagicHash #-}
 module Overflow where
 
+import Data.Eq ((==))
+import Prelude (fromInteger, negate)
+
 import GHC.Exts
 
 -- Overflow an 'Int#' expression

@@ -7,6 +7,8 @@
 
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool)
 import Data.Eq (Eq((==)))

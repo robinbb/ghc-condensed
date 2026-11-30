@@ -1,3 +1,5 @@
+import Control.Monad (fail, (>>))
+import Prelude (fromInteger)
 import Data.List (map)
 import Data.Function (($))
 import Data.Functor ((<$>))

@@ -4,6 +4,8 @@
 --
 module Main ( main ) where
 
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Control.Monad (Monad(return, (>>), (>>=)))
 import Data.Ord (Ord((>)))

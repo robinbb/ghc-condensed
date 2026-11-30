@@ -32,7 +32,6 @@ module Distribution.Package
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Version
   ( Version

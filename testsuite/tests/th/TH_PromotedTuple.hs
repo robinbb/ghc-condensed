@@ -3,6 +3,8 @@
 
 module TH_PromotedTuple where
 
+import Control.Monad ((>>), (>>=))
+
 import Data.Bool (Bool(False))
 import Control.Monad (Monad(return))
 import Data.Int (Int)

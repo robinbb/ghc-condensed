@@ -1,3 +1,4 @@
+import Control.Monad (fail, (>>=), (>>))
 import Data.List (filter, words)
 import System.Environment (getArgs)
 import qualified Data.Set as Set

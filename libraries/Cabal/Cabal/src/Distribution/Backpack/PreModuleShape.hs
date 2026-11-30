@@ -8,7 +8,6 @@ module Distribution.Backpack.PreModuleShape
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import qualified Data.Map as Map
 import qualified Data.Set as Set

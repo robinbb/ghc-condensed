@@ -13,6 +13,8 @@
 
 module Input_proc ( read_fs_cs, read_data ) where
 
+import Prelude (fromInteger)
+
 import Data.List (drop, dropWhile, elem, head, length, map, null, take,
                   takeWhile, words)
 import Data.Tuple (fst, snd)

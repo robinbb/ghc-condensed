@@ -1,97 +1,97 @@
-Stopped in Main.main, break020.hs:(10,8)-(16,11)
+Stopped in Main.main, break020.hs:(12,8)-(18,11)
 _result :: IO () = _
-9  
+11  
          vv
-10  main = do
-11    line1 0
-12    line2 0
-13    in_another_decl 0
-14    in_another_module 0
-15    line2 1
-16    return ()
+12  main = do
+13    line1 0
+14    line2 0
+15    in_another_decl 0
+16    in_another_module 0
+17    line2 1
+18    return ()
                ^^
-Stopped in Main.main, break020.hs:11:3-9
+Stopped in Main.main, break020.hs:13:3-9
 _result :: IO () = _
-10  main = do
-11    line1 0
+12  main = do
+13    line1 0
       ^^^^^^^
-12    line2 0
-Stopped in Main.line1, break020.hs:4:11-19
+14    line2 0
+Stopped in Main.line1, break020.hs:6:11-19
 _result :: IO () = _
-3  
-4  line1 _ = return ()
+5  
+6  line1 _ = return ()
              ^^^^^^^^^
-5  line2 _ = return ()
-Stopped in Main.main, break020.hs:12:3-9
+7  line2 _ = return ()
+Stopped in Main.main, break020.hs:14:3-9
 _result :: IO () = _
-11    line1 0
-12    line2 0
+13    line1 0
+14    line2 0
       ^^^^^^^
-13    in_another_decl 0
-Stopped in Main.line2, break020.hs:5:11-19
+15    in_another_decl 0
+Stopped in Main.line2, break020.hs:7:11-19
 _result :: IO () = _
-4  line1 _ = return ()
-5  line2 _ = return ()
+6  line1 _ = return ()
+7  line2 _ = return ()
              ^^^^^^^^^
-6  
-Stopped in Main.main, break020.hs:13:3-19
+8  
+Stopped in Main.main, break020.hs:15:3-19
 _result :: IO () = _
-12    line2 0
-13    in_another_decl 0
+14    line2 0
+15    in_another_decl 0
       ^^^^^^^^^^^^^^^^^
-14    in_another_module 0
-Stopped in Main.in_another_decl, break020.hs:(7,21)-(8,30)
+16    in_another_module 0
+Stopped in Main.in_another_decl, break020.hs:(9,21)-(10,30)
 _result :: IO () = _
-6  
+8  
                      vv
-7  in_another_decl _ = do line1 0
-8                         line2 0
-                                 ^^
-9  
-Stopped in Main.in_another_decl, break020.hs:7:24-30
+9  in_another_decl _ = do line1 0
+10                         line2 0
+                                  ^^
+11  
+Stopped in Main.in_another_decl, break020.hs:9:24-30
 _result :: IO () = _
-6  
-7  in_another_decl _ = do line1 0
+8  
+9  in_another_decl _ = do line1 0
                           ^^^^^^^
-8                         line2 0
-Stopped in Main.line1, break020.hs:4:11-19
+10                         line2 0
+Stopped in Main.line1, break020.hs:6:11-19
 _result :: IO () = _
-3  
-4  line1 _ = return ()
+5  
+6  line1 _ = return ()
              ^^^^^^^^^
-5  line2 _ = return ()
-Stopped in Main.in_another_decl, break020.hs:8:24-30
+7  line2 _ = return ()
+Stopped in Main.in_another_decl, break020.hs:10:24-30
 _result :: IO () = _
-7  in_another_decl _ = do line1 0
-8                         line2 0
-                          ^^^^^^^
-9  
-Stopped in Main.line2, break020.hs:5:11-19
+9  in_another_decl _ = do line1 0
+10                         line2 0
+                           ^^^^^^^
+11  
+Stopped in Main.line2, break020.hs:7:11-19
 _result :: IO () = _
-4  line1 _ = return ()
-5  line2 _ = return ()
+6  line1 _ = return ()
+7  line2 _ = return ()
              ^^^^^^^^^
-6  
-Stopped in Main.main, break020.hs:14:3-21
+8  
+Stopped in Main.main, break020.hs:16:3-21
 _result :: IO () = _
-13    in_another_decl 0
-14    in_another_module 0
+15    in_another_decl 0
+16    in_another_module 0
       ^^^^^^^^^^^^^^^^^^^
-15    line2 1
-Stopped in Main.main, break020.hs:15:3-9
+17    line2 1
+Stopped in Main.main, break020.hs:17:3-9
 _result :: IO () = _
-14    in_another_module 0
-15    line2 1
+16    in_another_module 0
+17    line2 1
       ^^^^^^^
-16    return ()
-Stopped in Main.line2, break020.hs:5:11-19
+18    return ()
+Stopped in Main.line2, break020.hs:7:11-19
 _result :: IO () = _
-4  line1 _ = return ()
-5  line2 _ = return ()
+6  line1 _ = return ()
+7  line2 _ = return ()
              ^^^^^^^^^
-6  
-Stopped in Main.main, break020.hs:16:3-11
+8  
+Stopped in Main.main, break020.hs:18:3-11
 _result :: IO () = _
-15    line2 1
-16    return ()
+17    line2 1
+18    return ()
       ^^^^^^^^^

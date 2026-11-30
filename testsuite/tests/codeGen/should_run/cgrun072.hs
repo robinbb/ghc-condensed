@@ -13,6 +13,9 @@
 
 module Main ( main ) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.List (dropWhile, map, (++))
 import Data.Function (($), (.))
 import Data.Eq (Eq((==)))

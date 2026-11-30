@@ -27,7 +27,6 @@ module Distribution.PackageDescription.Check.Warning
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.CabalSpecVersion (CabalSpecVersion, showCabalSpecVersion)
 import Distribution.License (License, knownLicenses)

@@ -9,6 +9,8 @@
 module LrcPrelude  where
 
 
+import Prelude (fromInteger)
+
 import Data.List (replicate, (!!))
 import Data.Bool (Bool(False, True))
 import Data.Char (Char)

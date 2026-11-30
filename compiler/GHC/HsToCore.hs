@@ -16,6 +16,8 @@ module GHC.HsToCore (
     deSugar, deSugarExpr
     ) where
 
+import Control.Monad (guard)
+
 import GHC.Prelude
 
 import GHC.Driver.DynFlags

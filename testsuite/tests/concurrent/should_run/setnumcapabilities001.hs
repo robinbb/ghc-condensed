@@ -1,5 +1,6 @@
 {-# LANGUAGE MagicHash, UnboxedTuples #-}
 
+import Prelude (fromInteger)
 import Data.List (concat, cycle, iterate, length, map, (++), (!!))
 import Data.Bool (otherwise, (&&))
 import Data.Function (($))

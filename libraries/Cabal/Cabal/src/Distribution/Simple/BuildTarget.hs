@@ -37,7 +37,6 @@ module Distribution.Simple.BuildTarget
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Types.ComponentRequestedSpec
 import Distribution.Types.ForeignLib

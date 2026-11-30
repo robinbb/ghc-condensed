@@ -1,6 +1,9 @@
 {-# LANGUAGE MagicHash #-}
 module Main where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger, negate)
+
 import Data.Function (($))
 import Data.Int (Int)
 import Text.Read (Read, read)

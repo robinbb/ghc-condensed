@@ -2,6 +2,10 @@
 
 module T23731 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Eq (Eq)
 import Data.Ord (Ord)
 import Data.Int (Int)

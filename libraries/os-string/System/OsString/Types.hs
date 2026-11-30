@@ -11,4 +11,8 @@ module System.OsString.Types
   )
 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import System.OsString.Internal.Types

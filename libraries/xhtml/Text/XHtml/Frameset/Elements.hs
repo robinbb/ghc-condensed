@@ -3,6 +3,8 @@
 
 module Text.XHtml.Frameset.Elements where
 
+import Data.String (fromString)
+
 import Text.XHtml.Internals
 
 -- * Extra elements in XHTML Frameset

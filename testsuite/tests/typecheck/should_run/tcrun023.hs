@@ -4,6 +4,9 @@
 
 module Main (main) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.List (length)
 import Data.Bool (Bool(False, True))
 import Data.Int (Int)

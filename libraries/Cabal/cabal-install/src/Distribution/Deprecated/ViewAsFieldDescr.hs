@@ -3,7 +3,6 @@ module Distribution.Deprecated.ViewAsFieldDescr
   ) where
 
 import Distribution.Client.Compat.Prelude hiding (get)
-import Prelude ()
 
 import qualified Data.List.NonEmpty as NE
 import Distribution.ReadE (parsecToReadE)

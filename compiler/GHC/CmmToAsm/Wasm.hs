@@ -4,6 +4,8 @@
 
 module GHC.CmmToAsm.Wasm (ncgWasm) where
 
+import Data.String (fromString)
+
 import Data.ByteString.Builder
 import Data.ByteString.Lazy.Char8 (unpack)
 import Data.Maybe

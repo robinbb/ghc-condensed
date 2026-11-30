@@ -1,4 +1,4 @@
-deriving-via-fail.hs:12:34: error: [GHC-25897]
+deriving-via-fail.hs:16:34: error: [GHC-25897]
     • Couldn't match representation of type ‘b’ with that of ‘a’
         arising from the coercion of the method ‘GHC.Internal.Show.showsPrec’
           from type ‘GHC.Internal.Types.Int
@@ -7,13 +7,13 @@ deriving-via-fail.hs:12:34: error: [GHC-25897]
                      -> Foo1 a -> GHC.Internal.Show.ShowS’
       ‘b’ is a rigid type variable bound by
         the deriving clause for ‘Show (Foo1 a)’
-        at deriving-via-fail.hs:12:34-37
+        at deriving-via-fail.hs:16:34-37
       ‘a’ is a rigid type variable bound by
         the deriving clause for ‘Show (Foo1 a)’
-        at deriving-via-fail.hs:12:34-37
+        at deriving-via-fail.hs:16:34-37
     • When deriving the instance for (Show (Foo1 a))
 
-deriving-via-fail.hs:15:12: error: [GHC-39999]
+deriving-via-fail.hs:19:12: error: [GHC-39999]
     • No instance for ‘Category fooo’
         arising from the 'deriving' clause of a data type declaration
       Possible fix:
@@ -21,7 +21,7 @@ deriving-via-fail.hs:15:12: error: [GHC-39999]
           so you can specify the instance context yourself
     • When deriving the instance for (Category Foo2)
 
-deriving-via-fail.hs:15:12: error: [GHC-25897]
+deriving-via-fail.hs:19:12: error: [GHC-25897]
     • Couldn't match type ‘fooo’ with ‘(->)’
         arising from defaulting the representational equality
           between: fooo b c
@@ -30,10 +30,10 @@ deriving-via-fail.hs:15:12: error: [GHC-25897]
           the coercion of derived method ‘.’
       ‘fooo’ is a rigid type variable bound by
         the deriving clause for ‘Category Foo2’
-        at deriving-via-fail.hs:15:12-19
+        at deriving-via-fail.hs:19:12-19
     • When deriving the instance for (Category Foo2)
 
-deriving-via-fail.hs:15:12: error: [GHC-25897]
+deriving-via-fail.hs:19:12: error: [GHC-25897]
     • Couldn't match type ‘fooo’ with ‘(->)’
         arising from defaulting the representational equality
           between: fooo a a
@@ -42,16 +42,16 @@ deriving-via-fail.hs:15:12: error: [GHC-25897]
           the coercion of derived method ‘id’
       ‘fooo’ is a rigid type variable bound by
         the deriving clause for ‘Category Foo2’
-        at deriving-via-fail.hs:15:12-19
+        at deriving-via-fail.hs:19:12-19
     • When deriving the instance for (Category Foo2)
 
-deriving-via-fail.hs:18:20: error: [GHC-25897]
+deriving-via-fail.hs:22:20: error: [GHC-25897]
     • Couldn't match representation of type ‘a’ with that of ‘Foo3’
-        arising from the coercion of the method ‘GHC.Internal.Classes.==’
+        arising from the coercion of the method ‘==’
           from type ‘a -> a -> GHC.Internal.Types.Bool’
             to type ‘Foo3 -> Foo3 -> GHC.Internal.Types.Bool’
       ‘a’ is a rigid type variable bound by
         the deriving clause for ‘Eq Foo3’
-        at deriving-via-fail.hs:18:20-21
+        at deriving-via-fail.hs:22:20-21
     • When deriving the instance for (Eq Foo3)
 

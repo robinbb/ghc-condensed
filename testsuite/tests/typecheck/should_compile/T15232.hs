@@ -1,5 +1,6 @@
 {-# LANGUAGE UndecidableInstances #-}
 {-# OPTIONS_GHC -Wredundant-constraints -Wall -Werror #-}
+import Prelude (fromInteger)
 import Data.Function (($))
 import Data.Int (Int)
 import System.IO (IO, print)

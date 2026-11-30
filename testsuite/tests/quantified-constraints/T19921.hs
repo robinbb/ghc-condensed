@@ -8,6 +8,10 @@
 #-}
 module Typelevel.Constraint.Repro where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Kind (Constraint, Type)
 
 type Dict :: Constraint -> Type

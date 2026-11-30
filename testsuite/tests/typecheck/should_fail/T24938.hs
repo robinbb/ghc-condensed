@@ -2,6 +2,10 @@
 
 module T24938 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Prelude (Int, String, undefined)
 
 data Eq a b where

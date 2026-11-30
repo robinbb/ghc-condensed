@@ -4,6 +4,8 @@
 
 module Data.Time.LocalTime.Internal.ZonedTime where
 
+import Control.Monad ((>>=))
+
 import Data.List ((++))
 import Control.Monad (Monad(return))
 import Text.Show (Show(show))

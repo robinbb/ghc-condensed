@@ -1,3 +1,4 @@
+import Prelude (fromInteger)
 import Control.Monad (Monad(return))
 import Data.Ord (Ord(compare))
 import System.IO (IO)

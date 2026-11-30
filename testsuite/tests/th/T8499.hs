@@ -3,6 +3,9 @@
 
 module T8499 where
 
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe)
 import Control.Monad (Monad(return))
 

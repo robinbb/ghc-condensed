@@ -1,5 +1,7 @@
 {-# LANGUAGE TypeFamilies, ConstraintKinds #-}
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Data.List (concatMap, (++))
 import Data.Function (flip, ($))
 import Data.Ord (Ord)

@@ -5,6 +5,8 @@
 --
 module TransPort (transPort) where
 
+import Prelude (fromInteger, negate)
+
 import Data.List ((++))
 import Data.Bool (Bool)
 import Data.Eq (Eq((==)))

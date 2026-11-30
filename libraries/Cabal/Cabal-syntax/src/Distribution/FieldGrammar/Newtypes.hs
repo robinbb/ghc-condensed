@@ -43,7 +43,6 @@ module Distribution.FieldGrammar.Newtypes
 
 import Distribution.Compat.Newtype
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.CabalSpecVersion
 import Distribution.Compiler (CompilerFlavor)

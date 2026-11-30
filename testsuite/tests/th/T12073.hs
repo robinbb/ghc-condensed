@@ -1,6 +1,9 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Main where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
 import Data.List (take)
 import Data.Function (($))
 import Data.Functor (Functor(fmap))

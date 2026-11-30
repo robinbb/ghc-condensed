@@ -3,6 +3,9 @@
 
 module ByteCode where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import Data.String (String)
 import Text.Show (Show(show))

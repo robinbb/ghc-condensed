@@ -1,4 +1,4 @@
-CasePrune.hs:18:31: error: [GHC-18872]
+CasePrune.hs:22:31: error: [GHC-18872]
     • Couldn't match type ‘Int’ with ‘A’
         arising from the coercion of the method ‘ic’
           from type ‘T Int’ to type ‘T A’

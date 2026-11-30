@@ -4,6 +4,10 @@ module ProcessUtil
   , timedWithCwd
   ) where
 
+import Control.Monad ((>>), (>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
 import Data.List (drop, length, unwords)
 import Data.Function (($), (.))
 import Control.Applicative (Applicative(pure))

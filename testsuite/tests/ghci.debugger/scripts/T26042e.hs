@@ -1,5 +1,7 @@
 module T7 where
 
+import Control.Monad ((>>))
+
 import Data.List (length)
 import System.IO (print)
 

@@ -6,7 +6,6 @@
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UndecidableInstances #-}
 
-{-# LANGUAGE RebindableSyntax #-}
 module PprRecordDotSyntax1 where
 
 import Prelude

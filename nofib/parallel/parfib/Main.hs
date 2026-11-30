@@ -5,6 +5,10 @@
 
 module Main(main) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Bool (otherwise)
 import Data.Ord (Ord((<=)))

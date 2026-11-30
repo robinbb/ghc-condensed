@@ -9,7 +9,6 @@ module Distribution.Backpack.ModuleShape
   ) where
 
 import Distribution.Compat.Prelude hiding (mod)
-import Prelude ()
 
 import Distribution.InstalledPackageInfo as IPI
 import Distribution.ModuleName

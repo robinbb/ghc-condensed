@@ -1,5 +1,7 @@
 module RecompExports2_N where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 import RecompExports2_M

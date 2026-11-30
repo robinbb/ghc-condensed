@@ -1,6 +1,7 @@
 -- The Game of Life
 -- (from John Launchbury)
 
+import Prelude (fromInteger)
 import Data.List (concat, foldr, init, iterate, last, length, map, tail,
                   take, zip, zip3, zipWith3, (++))
 import Data.Bool (otherwise, (||))

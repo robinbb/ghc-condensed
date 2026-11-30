@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Main where
 
+import Control.Monad ((>>))
+
 import Data.Bool (Bool, not)
 import Data.Function (($))
 import Control.Monad (Monad(return, (>>=)))

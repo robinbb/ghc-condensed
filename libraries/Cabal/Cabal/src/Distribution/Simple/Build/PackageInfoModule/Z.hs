@@ -2,6 +2,8 @@
 
 module Distribution.Simple.Build.PackageInfoModule.Z (render, Z (..)) where
 
+import Control.Monad ((>>))
+
 import Data.Bool (Bool)
 import Data.Function (($))
 import Control.Monad (Monad(return))
@@ -59,6 +61,12 @@ render z_root = execWriter $ do
   tell "\n"
   tell "import Data.Version (Version(..))\n"
   tell "import Prelude\n"
+  if (zSupportsNoRebindableSyntax z_root)
+    then do
+      return ()
+    else do
+      tell "import Data.String (fromString)\n"
+      return ()
   tell "\n"
   tell "-- |The content of the @name@ field of the package's Cabal file, but with any\n"
   tell "-- hyphen characters replaced by underscore characters.\n"

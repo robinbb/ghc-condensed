@@ -4,6 +4,8 @@
 
 module Main where
 
+import Prelude (fromRational)
+
 import Data.List ((++))
 import Data.Function (($))
 import Text.Show (Show(show))

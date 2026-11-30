@@ -4,6 +4,8 @@ module Haddock.Utils.Json.Parser
   ( parseJSONValue
   ) where
 
+import Data.String (fromString)
+
 import Control.Applicative (Alternative (..))
 import Control.Monad (MonadPlus (..))
 import Data.Char (isHexDigit)

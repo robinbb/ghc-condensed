@@ -11,7 +11,6 @@ module Distribution.Client.HashValue
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import qualified Hackage.Security.Client as Sec
 

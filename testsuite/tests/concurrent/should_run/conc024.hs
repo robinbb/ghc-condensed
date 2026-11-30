@@ -1,6 +1,9 @@
 {-# LANGUAGE CPP #-}
 module Main where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
 import System.IO (print)
 
 import Control.Exception

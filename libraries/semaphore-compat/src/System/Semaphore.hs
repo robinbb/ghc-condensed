@@ -68,6 +68,9 @@ module System.Semaphore
   , withAbstractSem
   ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))

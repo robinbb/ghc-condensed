@@ -10,6 +10,8 @@ module PrologData(Id, Atom, Term(..), term, termlist, varsIn,
                   Clause((:==)), clause,
                   Database, emptyDb, renClauses, addClause, Parser ) where
 
+import Prelude (fromInteger)
+
 import Data.List (concat, dropWhile, elem, foldr1, map, (++))
 import Data.Bool (Bool(False), otherwise, (&&), (||))
 import Data.Char (Char)

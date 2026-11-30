@@ -3,6 +3,8 @@
 {-# LANGUAGE PatternSynonyms, GADTs #-}
 module Main where
 
+import Control.Monad ((>>))
+
 import Data.Bool (Bool(False, True), (&&))
 import Data.Function (($))
 import Data.Eq (Eq((==)))

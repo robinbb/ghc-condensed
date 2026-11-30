@@ -3,6 +3,8 @@
 
 module T22424 where
 
+import Control.Monad ((>>=))
+
 import Data.Maybe (Maybe(Nothing))
 import Data.Bool (Bool, (&&))
 import Data.Functor ((<$>))

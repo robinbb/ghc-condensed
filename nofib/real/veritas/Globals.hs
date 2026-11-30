@@ -1,5 +1,7 @@
 module Globals where
 
+import Prelude (fromInteger, negate)
+
 import Data.Int (Int)
 
 import Tags

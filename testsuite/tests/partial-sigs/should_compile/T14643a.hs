@@ -2,6 +2,8 @@
 
 module T14653a where
 
+import Prelude (fromInteger)
+
 import Prelude (Num((-)))
 
 af :: (Num a,_) => a -> a

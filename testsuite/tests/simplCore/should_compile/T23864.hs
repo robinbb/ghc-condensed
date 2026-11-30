@@ -2,6 +2,8 @@
 {-# LANGUAGE RecordWildCards #-}
 module M where
 
+import Control.Monad ((>>=))
+
 import Data.List ((++))
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool(True), otherwise)

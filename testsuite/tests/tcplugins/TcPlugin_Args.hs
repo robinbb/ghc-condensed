@@ -5,6 +5,8 @@
 
 module Main where
 
+import Control.Monad ((>>))
+
 import System.IO (IO, print, putStr)
 import Prelude (Integer)
 

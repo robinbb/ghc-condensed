@@ -19,6 +19,10 @@ module System.Win32.WindowsString.String
   , withTStringBuffer, withTStringBufferLen
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import System.Win32.String hiding
   ( withTStringBuffer
   , withTStringBufferLen

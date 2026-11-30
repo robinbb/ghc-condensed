@@ -24,6 +24,10 @@ Notes:
 \begin{code}
 module Matlib (scale, precond, uncondition) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (genericLength)
 import Matrix
 import AbsDensematrix

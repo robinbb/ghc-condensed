@@ -1,5 +1,7 @@
 module Spark(sparkGraph,Spark(..))  where
 
+import Prelude (fromInteger)
+
 import Data.List (concat, map, reverse, sum, (++))
 import Data.Bool (otherwise)
 import Data.Eq (Eq((==)))

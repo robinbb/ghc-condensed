@@ -101,9 +101,10 @@
 -  Exts.NPlusKPatterns             -> Just TH.NPlusKPatterns
 +  Exts.NPlusKPatterns             -> Nothing
    Exts.DoAndIfThenElse            -> Just TH.DoAndIfThenElse
-   Exts.RebindableSyntax           -> Just TH.RebindableSyntax
+-  Exts.RebindableSyntax           -> Just TH.RebindableSyntax
 -  Exts.ExplicitForAll             -> Just TH.ExplicitForAll
 -  Exts.DatatypeContexts           -> Just TH.DatatypeContexts
++  Exts.RebindableSyntax           -> Nothing
 +  Exts.ExplicitForAll             -> Nothing
 +  Exts.DatatypeContexts           -> Nothing
    Exts.MonoLocalBinds             -> Just TH.MonoLocalBinds
@@ -186,13 +187,13 @@
    TH.UnliftedDatatypes -> Nothing
    TH.LinearTypes -> Nothing
    TH.LexicalNegation -> Nothing
-@@ -244,17 +227,10 @@ fromExtension e = case e of
+@@ -244,17 +227,9 @@ fromExtension e = case e of
    TH.ViewPatterns                      -> Just Exts.ViewPatterns
    TH.GADTs                             -> Just Exts.GADTs
    TH.GADTSyntax                        -> Nothing
 -  TH.NPlusKPatterns                    -> Just Exts.NPlusKPatterns
    TH.DoAndIfThenElse                   -> Just Exts.DoAndIfThenElse
-   TH.RebindableSyntax                  -> Just Exts.RebindableSyntax
+-  TH.RebindableSyntax                  -> Just Exts.RebindableSyntax
    TH.ConstraintKinds                   -> Just Exts.ConstraintKinds
 -  TH.PolyKinds                         -> Just Exts.PolyKinds
 -  TH.DataKinds                         -> Just Exts.DataKinds
@@ -204,7 +205,7 @@
    TH.DeriveFunctor                     -> Just Exts.DeriveFunctor
    TH.DeriveTraversable                 -> Just Exts.DeriveTraversable
    TH.DeriveFoldable                    -> Just Exts.DeriveFoldable
-@@ -263,45 +239,25 @@ fromExtension e = case e of
+@@ -263,45 +238,25 @@ fromExtension e = case e of
    TH.DeriveAnyClass                    -> Just Exts.DeriveAnyClass
    TH.DeriveLift                        -> Nothing
    TH.DerivingStrategies                -> Just Exts.DerivingStrategies
@@ -250,7 +251,7 @@
    TH.OverloadedLabels                  -> Just Exts.OverloadedLabels
    TH.EmptyCase                         -> Just Exts.EmptyCase
    TH.PatternSynonyms                   -> Just Exts.PatternSynonyms
-@@ -317,7 +273,6 @@ fromExtension e = case e of
+@@ -317,7 +272,6 @@ fromExtension e = case e of
  
  -- 2.13.0 ----------------------------------------
  #if MIN_VERSION_template_haskell(2,13,0)
@@ -258,7 +259,7 @@
    TH.EmptyDataDeriving                 -> Nothing
  #endif
  
-@@ -345,15 +300,11 @@ fromExtension e = case e of
+@@ -345,15 +299,11 @@ fromExtension e = case e of
      Nothing
  #endif
  
@@ -274,7 +275,7 @@
    TH.ImportQualifiedPost               ->
  #if MIN_VERSION_haskell_src_exts(1,24,0)
      Just Exts.ImportQualifiedPost
-@@ -362,12 +313,6 @@ fromExtension e = case e of
+@@ -362,12 +312,6 @@ fromExtension e = case e of
  #endif
  #endif
  
@@ -287,7 +288,7 @@
  -- 2.20.0 ---------------------------------------
  
  #if MIN_VERSION_template_haskell(2,20,0)
-@@ -385,22 +330,15 @@ fromExtension e = case e of
+@@ -385,22 +329,15 @@ fromExtension e = case e of
  
  #if MIN_VERSION_template_haskell(2,22,0)
    TH.RequiredTypeArguments             -> Nothing

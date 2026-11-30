@@ -2,7 +2,6 @@
 --
 -- This should print "Just ()"
 
-{-# LANGUAGE RebindableSyntax #-}
 
 import Prelude hiding (fail)
 

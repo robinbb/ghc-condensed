@@ -1,3 +1,4 @@
+import Prelude (fromInteger)
 import Data.Eq (Eq((==)))
 import Data.Ord (Ord((>=)))
 import System.IO (IO, print)

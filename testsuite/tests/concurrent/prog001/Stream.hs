@@ -1,6 +1,8 @@
 module Stream (Stream, carry, addStream, rationalToStream,
                 streamToFloat, addFiniteStream, negate', average) where
 
+import Prelude (fromInteger, negate)
+
 import Data.List (foldr, length, map, take, (++))
 import Data.Bool (Bool, not, otherwise, (&&), (||))
 import Data.Eq (Eq((==)))

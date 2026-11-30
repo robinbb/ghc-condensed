@@ -394,7 +394,6 @@ import qualified Data.Foldable as Foldable
 import Data.Bifoldable
 import Utils.Containers.Internal.Prelude hiding
   (lookup, map, filter, foldr, foldl, foldl', null, splitAt, take, drop)
-import Prelude ()
 
 import qualified Data.Set.Internal as Set
 import Data.Set.Internal (Set)

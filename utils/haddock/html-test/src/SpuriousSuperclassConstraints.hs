@@ -19,6 +19,8 @@
 --
 module SpuriousSuperclassConstraints where
 
+import GHC.Records (getField)
+
 import Prelude
 
 import Control.Applicative

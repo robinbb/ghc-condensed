@@ -38,6 +38,10 @@ module Arch_x86 (
 
 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 data Opcode
    = O_movl | O_movw | O_movb
    | O_movzbw | O_movzbl | O_movzwl

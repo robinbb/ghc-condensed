@@ -14,6 +14,9 @@ module System.Win32.Word
   , DWORDLONG, DDWORD
   , DWORD32, DWORD64, DWORD_PTR
   ) where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 import Data.Word          ( Word64 )
 import Foreign.Ptr        ( Ptr )
 import System.Win32.Types ( WORD, DWORD, LPDWORD, DDWORD,

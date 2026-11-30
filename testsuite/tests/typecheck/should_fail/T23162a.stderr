@@ -1,16 +1,16 @@
-T23162a.hs:31:30: error: [GHC-25897]
+T23162a.hs:35:30: error: [GHC-25897]
     • Couldn't match expected type ‘a’ with actual type ‘Maybe a’
       ‘a’ is a rigid type variable bound by
         the type signature for:
           f :: forall a. C Bool a => a -> Bool
-        at T23162a.hs:29:1-36
+        at T23162a.hs:33:1-36
     • In the second argument of ‘eq’, namely ‘(Just y)’
       In the expression: eq x (Just y)
       In the expression:
         (eq x (Just y), const True (op @Bool @b True), 
          const True (op @Bool @a True))
     • Relevant bindings include
-        y :: a (bound at T23162a.hs:30:21)
-        x :: a (bound at T23162a.hs:30:3)
-        f :: a -> Bool (bound at T23162a.hs:30:1)
+        y :: a (bound at T23162a.hs:34:21)
+        x :: a (bound at T23162a.hs:34:3)
+        f :: a -> Bool (bound at T23162a.hs:34:1)
 

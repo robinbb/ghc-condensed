@@ -29,5 +29,4 @@ module System.File.PlatformPath (
 ) where
 
 import System.File.PlatformPath.Internal
-import Prelude ()
 

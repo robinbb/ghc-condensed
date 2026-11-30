@@ -5,6 +5,8 @@
 
 module T24326 where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(True))
 import Data.Int (Int)
 

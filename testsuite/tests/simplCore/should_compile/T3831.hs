@@ -5,6 +5,8 @@
 
 module T3831(setAttributes)  where
 
+import Prelude (fromInteger)
+
 import Data.List (map)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool)

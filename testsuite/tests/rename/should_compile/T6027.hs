@@ -2,6 +2,8 @@
 
 module T6027 where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(True))
 import Data.Int (Int)
 import Data.String (String)

@@ -3,6 +3,9 @@
 
 module Main where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.List (concat, length, map, repeat, take, (++))
 import Data.Bool (Bool(False, True))
 import Data.Function (($))

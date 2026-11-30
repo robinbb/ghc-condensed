@@ -7,6 +7,10 @@
 
 module Random.Lehmer64 (GenState, mkGenState) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import System.Random.Stateful
 import GHC.Word
 import GHC.Prim (timesWord2#)

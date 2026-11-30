@@ -1,6 +1,8 @@
 
 module Main where
 
+import Control.Monad ((>>=), (>>))
+
 import Data.Bool (Bool(True))
 import Data.Functor ((<$>))
 import Control.Monad (mapM_)

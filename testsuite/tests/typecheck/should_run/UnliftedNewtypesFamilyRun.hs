@@ -3,6 +3,8 @@
 {-# LANGUAGE UnliftedNewtypes #-}
 {-# LANGUAGE TypeFamilies #-}
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import System.IO (print)
 import Prelude (Num((+), (-)), fromIntegral)
 import GHC.Int (Int(I#))

@@ -6,6 +6,8 @@
 -- | Test that `foreign import prim` imports handle `State#` in arguments correctly.
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import Control.Monad (Monad((>>=)))
 import System.IO (print)

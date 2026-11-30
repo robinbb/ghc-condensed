@@ -8,6 +8,8 @@ module UnitTests.Distribution.Client.Init.Utils
   , (@!?)
   ) where
 
+import Prelude (fromInteger)
+
 import Data.List (null, (++))
 import Data.Maybe (Maybe(Nothing))
 import Data.Either (Either(Left))

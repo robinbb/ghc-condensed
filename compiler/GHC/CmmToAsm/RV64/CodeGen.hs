@@ -7,6 +7,8 @@ module GHC.CmmToAsm.RV64.CodeGen
   )
 where
 
+import Data.String (fromString)
+
 import Control.Monad
 import Data.Maybe
 import GHC.Cmm
@@ -699,7 +701,7 @@ getRegister' config plat expr =
                 -- pseudo instruction `not` is `xori rd, rs, -1`
                 ann (text "not") (XORI (OpReg w' dst) (OpReg w' reg) (OpImm (ImmInt (-1))))
                 `appOL` truncateReg w' w dst -- See Note [Signed arithmetic on RISCV64]
-        MO_S_Neg w -> negate code w reg
+        MO_S_Neg w -> negateCode code w reg
         MO_F_Neg w ->
           return
             $ Any
@@ -802,7 +804,8 @@ getRegister' config plat expr =
       where
         -- In the case of 16- or 8-bit values we need to sign-extend to 32-bits
         -- See Note [Signed arithmetic on RISCV64].
-        negate code w reg = do
+        -- (not `negate`: the literals around rebind to whatever negate is in scope)
+        negateCode code w reg = do
           let w' = opRegWidth w
           (reg', code_sx) <- signExtendReg w w' reg
           return $ Any (intFormat w) $ \dst ->

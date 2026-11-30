@@ -1,5 +1,7 @@
 module Main where
 
+import Control.Monad ((>>))
+
 import Data.List ((++))
 import Text.Read (Read, read)
 import Text.Show (Show(show))

@@ -1,5 +1,6 @@
 {-# LANGUAGE MagicHash #-}
 
+import Prelude (fromInteger)
 import Data.List (concat, length, (++))
 import Data.Bool (otherwise)
 import Data.Function (($))

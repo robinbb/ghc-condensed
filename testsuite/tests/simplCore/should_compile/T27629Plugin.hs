@@ -13,6 +13,8 @@
 -- to             poly = /\x. \t. split @T (mkD @x MkT) [t]
 module T27629Plugin (plugin) where
 
+import Control.Monad ((>>), (>>=))
+
 import Data.List (filter, map, reverse, (++))
 import Data.Maybe (Maybe(Just))
 import Data.Bool (otherwise)

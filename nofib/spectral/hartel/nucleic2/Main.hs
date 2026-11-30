@@ -5,6 +5,11 @@
 
 #ifdef USE_GLASGOW_HACKS
 module Main(mainPrimIO) where
+import Data.Eq ((==))
+import Control.Monad (fail, return, (>>=))
+import Prelude (fromInteger, fromRational, negate)
+import Control.Monad (fail, return, (>>=))
+import Prelude (fromInteger, fromRational, negate)
 import Data.List (length, map, maximum, (++))
 import Data.Bool (Bool(False, True), otherwise)
 import Data.Function (($))
@@ -18,6 +23,9 @@ import Prelude (Floating(cos, sin, sqrt), Num((*), (+), (-)),
 import PreludeGlaST
 #else
 module Main(main) where
+import Data.Eq ((==))
+import Control.Monad (fail, return, (>>=))
+import Prelude (fromInteger, fromRational, negate)
 import Data.List (length, map, maximum, (++))
 import Data.Bool (Bool(False, True), otherwise)
 import Data.Function (($))

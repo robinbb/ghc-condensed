@@ -1,5 +1,6 @@
 module T9225 where
-import Prelude  -- prelude-imports: no dump; list the names by hand
 -- Should be a parse error:
 -- version numbers not allowed in package qualified imports
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import "some-package-0.1.2.3" Some.Module

@@ -2,6 +2,8 @@
 
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.List (length, lines, map, sum)
 import Data.Function (flip, ($), (.))
 import Data.Functor ((<$>))

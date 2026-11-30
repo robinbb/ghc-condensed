@@ -3,7 +3,6 @@ module UnitTests.Distribution.Client.JobControl (tests) where
 import Distribution.Client.JobControl
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Control.Concurrent (threadDelay)
 import Control.Exception (try)

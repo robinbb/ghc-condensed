@@ -31,6 +31,8 @@ module GHC.Internal.Data.Functor.Identity (
     Identity(..),
   ) where
 
+import GHC.Internal.Base ((>>=), (>>))
+
 import GHC.Internal.Base
 import GHC.Internal.Data.Bits (Bits, FiniteBits)
 import GHC.Internal.Data.Coerce

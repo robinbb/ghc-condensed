@@ -3,6 +3,8 @@
 
 module Main where
 
+import Control.Monad ((>>), (>>=))
+
 import Data.Function (($))
 import Control.Monad (Monad(return))
 import Text.Show (Show(show))

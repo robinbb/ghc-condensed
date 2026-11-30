@@ -10,7 +10,6 @@ module Distribution.Types.TestType
 
 import Distribution.Compat.Prelude
 import Distribution.Version
-import Prelude ()
 
 import Distribution.Parsec
 import Distribution.Pretty

@@ -1,6 +1,8 @@
 {-# OPTIONS_GHC -O2 -fforce-recomp #-}
 module T18086 where
 
+import Control.Monad ((>>=), (>>))
+
 import Data.List (null, (++))
 import Data.Function (($))
 import Control.Monad ((=<<))

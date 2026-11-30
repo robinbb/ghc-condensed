@@ -4,6 +4,8 @@
 
 module NestedProxies where
 
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe)
 import Data.Int (Int)
 

@@ -6,6 +6,11 @@ module Tests.Lift
   )
   where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
 import qualified Data.Text as S
 import qualified Data.Text.Lazy as L
 #if __GLASGOW_HASKELL__ >= 914

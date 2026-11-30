@@ -3,7 +3,6 @@
 module Distribution.Types.ExposedModule where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Backpack
 import Distribution.ModuleName

@@ -4,6 +4,8 @@
 
 module Lib where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool)
 import Data.Int (Int)
 

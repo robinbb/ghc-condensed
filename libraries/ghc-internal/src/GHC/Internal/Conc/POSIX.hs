@@ -44,6 +44,12 @@ module GHC.Internal.Conc.POSIX
        , module GHC.Internal.Event.Windows.ConsoleEvent
        ) where
 
+import GHC.Internal.Classes ((==))
+import GHC.Internal.Control.Monad ((>>=), (>>))
+import GHC.Internal.Control.Monad.Fail (fail)
+import GHC.Internal.Num (fromInteger, negate)
+import GHC.Internal.Real (fromRational)
+
 import GHC.Internal.Data.Bits (shiftR)
 import GHC.Internal.Base (fmap, foldr, otherwise, return, when, ($))
 import qualified GHC.Internal.Base as Rebindable

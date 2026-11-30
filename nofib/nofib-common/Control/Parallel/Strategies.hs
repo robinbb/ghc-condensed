@@ -145,6 +145,10 @@ module Control.Parallel.Strategies (
     NFData
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (drop, foldr, map, splitAt, (++))
 import Data.Bool (otherwise)
 import Data.Function (flip, ($), (.))

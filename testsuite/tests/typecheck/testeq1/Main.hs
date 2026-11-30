@@ -9,6 +9,8 @@
 
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import Data.Int (Int)
 import System.IO (print)

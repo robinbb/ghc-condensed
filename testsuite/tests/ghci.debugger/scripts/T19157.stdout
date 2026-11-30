@@ -1,30 +1,30 @@
-Breakpoint 0 activated at T19157.hs:10:17-19
-Breakpoint 1 activated at T19157.hs:11:23-37
+Breakpoint 0 activated at T19157.hs:12:17-19
+Breakpoint 1 activated at T19157.hs:13:23-37
 ---------------------- Test 1
-Stopped in T19157.mySum.go, T19157.hs:11:23-37
+Stopped in T19157.mySum.go, T19157.hs:13:23-37
 _result :: Int = _
 go :: Int -> [Int] -> Int = _
 s :: Int = 1
 ss :: [Int] = [2,3,4,5,6]
 sum :: Int = 0
-Stopped in T19157.mySum.go, T19157.hs:11:23-37
+Stopped in T19157.mySum.go, T19157.hs:13:23-37
 _result :: Int = _
 go :: Int -> [Int] -> Int = _
 s :: Int = 4
 ss :: [Int] = [5,6]
 sum :: Int = _
-Stopped in T19157.mySum.go, T19157.hs:11:23-37
+Stopped in T19157.mySum.go, T19157.hs:13:23-37
 _result :: Int = _
 go :: Int -> [Int] -> Int = _
 s :: Int = 6
 ss :: [Int] = []
 sum :: Int = _
-Stopped in T19157.mySum.go, T19157.hs:10:17-19
+Stopped in T19157.mySum.go, T19157.hs:12:17-19
 _result :: Int = _
 sum :: Int = _
 21
 ---------------------- Test 2
-Stopped in T19157.mySum.go, T19157.hs:11:23-37
+Stopped in T19157.mySum.go, T19157.hs:13:23-37
 _result :: Int = _
 go :: Int -> [Int] -> Int = _
 s :: Int = 1001

@@ -6,7 +6,6 @@ module Distribution.Client.Types.ConfiguredPackage
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.Compat.Graph (IsNode (..))
 import Distribution.Package (HasMungedPackageId (..), HasUnitId (..), Package (..), PackageInstalled (..), UnitId, newSimpleUnitId)

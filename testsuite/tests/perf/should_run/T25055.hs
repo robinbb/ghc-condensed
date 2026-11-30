@@ -2,6 +2,7 @@
 -- based on https://byorgey.github.io/blog/posts/2024/06/21/cpih-product-divisors.html
 
 
+import Prelude (fromInteger)
 import Data.List (map)
 import Data.Bool (otherwise)
 import Data.Function (($), (.))

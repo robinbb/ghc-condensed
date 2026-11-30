@@ -61,6 +61,8 @@ module GHC.Internal.Bits (
 
 #include "MachDeps.h"
 
+import GHC.Internal.Base ((>>=), (>>))
+
 import GHC.Internal.Base
 import GHC.Internal.Data.Maybe
 import GHC.Internal.Err (error, errorWithoutStackTrace)

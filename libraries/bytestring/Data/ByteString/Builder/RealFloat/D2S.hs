@@ -14,6 +14,8 @@ module Data.ByteString.Builder.RealFloat.D2S
     , d2Intermediate
     ) where
 
+import Prelude (fromInteger, negate)
+
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True), otherwise, (&&), (||))
 import Data.Function (const, ($))

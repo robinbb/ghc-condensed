@@ -1,3 +1,4 @@
+import Prelude (fromInteger)
 import Data.List (length, take)
 import Data.Int (Int)
 import System.IO (print)

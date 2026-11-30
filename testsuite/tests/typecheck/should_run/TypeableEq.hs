@@ -3,6 +3,8 @@
 -- | Test equality predicates of Type.Reflection.
 module Main where
 
+import Control.Monad (fail, (>>=), (>>))
+
 import Data.List ((++))
 import Data.Bool (Bool(False, True), otherwise)
 import Data.Char (Char)

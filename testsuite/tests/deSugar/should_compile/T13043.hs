@@ -1,6 +1,8 @@
 {-# LANGUAGE BangPatterns #-}
 module T13043 (foo, bar) where
 
+import Control.Monad ((>>))
+
 import Data.Maybe (Maybe(Just, Nothing))
 import Control.Monad (Monad(return, (>>=)))
 import Data.Int (Int)

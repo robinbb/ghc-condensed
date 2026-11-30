@@ -65,6 +65,8 @@ module System.Posix.Process.ByteString (
 
  ) where
 
+import Control.Monad ((>>))
+
 import Data.List (map)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool)

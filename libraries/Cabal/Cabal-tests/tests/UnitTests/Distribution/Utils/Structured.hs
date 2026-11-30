@@ -1,5 +1,7 @@
 module UnitTests.Distribution.Utils.Structured (tests) where
 
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import Prelude (Integer)
 

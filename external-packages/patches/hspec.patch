@@ -1,0 +1,13 @@
+--- a/external-packages/hspec/src/Test/Hspec/Discover.hs
++++ b/external-packages/hspec/src/Test/Hspec/Discover.hs
+@@ -10,8 +10,10 @@ module Test.Hspec.Discover {-# WARNING
+ , postProcessSpec
+ , describe
+ , module Prelude
++, fromString
+ ) where
+ 
++import Data.String (fromString)
+ import           Test.Hspec.Core.Spec
+ import           Test.Hspec.Core.Runner
+ import           Test.Hspec.Core.Formatters.V1

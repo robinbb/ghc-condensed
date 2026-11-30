@@ -2,6 +2,9 @@
 
 module ShouldCompile where
 
+import Data.Eq ((==))
+import Prelude (fromInteger, fromRational)
+
 import Data.Bool (Bool(False, True))
 import Data.Char (Char)
 import Data.Int (Int)

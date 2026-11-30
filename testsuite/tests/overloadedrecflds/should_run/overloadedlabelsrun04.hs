@@ -1,5 +1,6 @@
 {-# LANGUAGE OverloadedLabels, TemplateHaskell #-}
 
+import GHC.OverloadedLabels (fromLabel)
 import OverloadedLabelsRun04_A
 
 -- Who knew that there were so many ways that a line could start with

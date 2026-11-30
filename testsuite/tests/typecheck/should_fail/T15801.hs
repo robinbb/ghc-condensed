@@ -7,6 +7,7 @@
 {-# Language UndecidableInstances  #-}
 
 module Bug where
+import Prelude (fromInteger)
 import Data.Int (Int)
 import Data.String (String)
 import Data.Coerce

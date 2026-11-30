@@ -2,6 +2,8 @@
 
 module TH_fun_par where
 
+import Control.Monad ((>>), (>>=))
+
 import Data.List (length)
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool(False, True))

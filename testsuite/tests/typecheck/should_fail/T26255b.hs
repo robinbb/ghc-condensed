@@ -3,6 +3,10 @@
 
 module T26255b where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (head)
 import Data.Function (($))
 import Data.String (String)

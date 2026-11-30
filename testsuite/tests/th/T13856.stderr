@@ -1,1 +1,1 @@
-T13856.hs:10:6-23: Splicing expression lamE [] [| 42 |] ======> 42
+T13856.hs:12:6-23: Splicing expression lamE [] [| 42 |] ======> 42

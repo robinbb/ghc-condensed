@@ -4,6 +4,8 @@
 
 module T20668 where
 
+import Prelude (fromInteger)
+
 import Prelude (undefined)
 
 type family F a

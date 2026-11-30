@@ -2,7 +2,6 @@
 module Distribution.Solver.Modular.Explore (backjumpAndExplore) where
 
 import Distribution.Solver.Compat.Prelude
-import Prelude ()
 
 import qualified Distribution.Solver.Types.Progress as P
 

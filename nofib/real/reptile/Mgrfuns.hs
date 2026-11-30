@@ -9,6 +9,8 @@ module Mgrfuns(
        selectwin, setevent, setmode, shapewindow, standend,
        stringto, standout, textregion, textreset) where
 
+import Prelude (fromInteger)
+
 import Data.List (foldr, length, (++))
 import Data.Bool ((||))
 import Data.Char (Char)

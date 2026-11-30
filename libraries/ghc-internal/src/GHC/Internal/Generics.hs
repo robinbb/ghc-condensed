@@ -721,6 +721,7 @@ module GHC.Internal.Generics  (
   ) where
 
 -- We use some base types
+
 import GHC.Internal.Data.Either     ( Either (..) )
 import GHC.Internal.Data.Maybe      ( Maybe(..), fromMaybe )
 import GHC.Internal.Data.Ord        ( Down(..) )

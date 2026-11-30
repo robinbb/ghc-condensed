@@ -19,7 +19,6 @@ module Distribution.Fields.Lexer
   ,bol_section, in_section, in_field_layout, in_field_braces
   ,mkLexState) where
 
-import Prelude ()
 import qualified Prelude
 import Distribution.Compat.Prelude
 

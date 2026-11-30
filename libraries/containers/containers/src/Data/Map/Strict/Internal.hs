@@ -300,7 +300,6 @@ module Data.Map.Strict.Internal
 
 import Utils.Containers.Internal.Prelude hiding
   (lookup,map,filter,foldr,foldl,foldl',null,take,drop,splitAt)
-import Prelude ()
 
 import Data.Map.Internal
   ( Map (..)

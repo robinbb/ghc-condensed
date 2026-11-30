@@ -1,5 +1,7 @@
 {-# LANGUAGE RoleAnnotations, StandaloneDeriving, UndecidableInstances, GADTs, TypeFamilies #-}
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Data.Maybe (Maybe(Just))
 import Data.Either (Either(Left, Right))
 import Data.Bool (Bool(True))

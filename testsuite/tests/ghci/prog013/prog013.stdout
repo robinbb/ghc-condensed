@@ -1,6 +1,6 @@
 Good.hs
-Bad.hs +3
-./Bad.hs +3
+Bad.hs +4
+./Bad.hs +4
 Good.hs
 foo
 bar

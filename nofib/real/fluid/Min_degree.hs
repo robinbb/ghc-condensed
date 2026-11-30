@@ -8,6 +8,8 @@
 
 module Min_degree (min_degree) where
 
+import Prelude (fromInteger)
+
 import Data.List (elem, filter, foldl1, head, length, map, tail, (++))
 import Data.Bool (Bool(False, True), otherwise, (||))
 import Data.Eq (Eq((/=), (==)))

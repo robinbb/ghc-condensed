@@ -15,7 +15,6 @@ module Distribution.Types.BuildInfo
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Types.Dependency
 import Distribution.Types.ExeDependency

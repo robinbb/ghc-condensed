@@ -1,4 +1,4 @@
-T3950.hs:20:13: error: [GHC-18872]
+T3950.hs:24:13: error: [GHC-18872]
     • Couldn't match kind ‘Type’ with ‘k3 -> Type’
       When matching types
         w :: (k2 -> k3 -> Type) -> Type
@@ -14,5 +14,5 @@ T3950.hs:20:13: error: [GHC-18872]
                 rp' :: Sealed (Id p x)
                 rp' = undefined
     • Relevant bindings include
-        rp :: Bool -> Maybe (w (Id p)) (bound at T3950.hs:20:1)
+        rp :: Bool -> Maybe (w (Id p)) (bound at T3950.hs:24:1)
 

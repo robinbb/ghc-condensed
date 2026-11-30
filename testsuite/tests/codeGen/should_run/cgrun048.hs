@@ -10,6 +10,8 @@
 
 module Main ( main ) where
 
+import Prelude (fromInteger)
+
 import Data.List (map)
 import Data.Bool (Bool(False, True))
 import Data.Eq (Eq((==)))

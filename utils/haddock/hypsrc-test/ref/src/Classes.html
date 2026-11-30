@@ -34,13 +34,33 @@
       >import</span
       > <span class="annot"
       ><span class="hs-identifier"
-	>Prelude</span
+	>GHC.Records</span
 	></span
+      > <span class="hs-special"
+      >(</span
+      ><span class="annot"
+      ><span class="hs-identifier"
+	>getField</span
+	></span
+      ><span class="hs-special"
+      >)</span
       >
 <span id="line-6"
       ></span
       >
 <span id="line-7"
+      ></span
+      ><span class="hs-keyword"
+      >import</span
+      > <span class="annot"
+      ><span class="hs-identifier"
+	>Prelude</span
+	></span
+      >
+<span id="line-8"
+      ></span
+      >
+<span id="line-9"
       ></span
       ><span class="hs-keyword"
       >class</span
@@ -63,7 +83,7 @@
       > <span class="hs-keyword"
       >where</span
       >
-<span id="line-8"
+<span id="line-10"
       ></span
       >    <span id="bar"
       ><span class="annot"
@@ -88,7 +108,7 @@
 	>Int</span
 	></span
       >
-<span id="line-9"
+<span id="line-11"
       ></span
       >    <span id="baz"
       ><span class="annot"
@@ -125,10 +145,10 @@
       ><span class="hs-special"
       >)</span
       >
-<span id="line-10"
+<span id="line-12"
       ></span
       >
-<span id="line-11"
+<span id="line-13"
       ></span
       ><span class="hs-keyword"
       >instance</span
@@ -145,7 +165,7 @@
       > <span class="hs-keyword"
       >where</span
       >
-<span id="line-12"
+<span id="line-14"
       ></span
       >    <span id=""
       ><span class="annot"
@@ -169,7 +189,7 @@ forall a. a -&gt; a
 	>id</span
 	></span
       >
-<span id="line-13"
+<span id="line-15"
       ></span
       >    <span id=""
       ><span class="annot"
@@ -220,10 +240,10 @@ forall a. a -&gt; a
       ><span class="hs-special"
       >)</span
       >
-<span id="line-14"
+<span id="line-16"
       ></span
       >
-<span id="line-15"
+<span id="line-17"
       ></span
       ><span class="hs-keyword"
       >instance</span
@@ -248,7 +268,7 @@ forall a. a -&gt; a
       > <span class="hs-keyword"
       >where</span
       >
-<span id="line-16"
+<span id="line-18"
       ></span
       >    <span id=""
       ><span class="annot"
@@ -273,7 +293,7 @@ forall (t :: Type -&gt; Type) a. Foldable t =&gt; t a -&gt; Int
 	>length</span
 	></span
       >
-<span id="line-17"
+<span id="line-19"
       ></span
       >    <span id=""
       ><span class="annot"
@@ -310,13 +330,13 @@ forall (t :: Type -&gt; Type) a. Foldable t =&gt; t a -&gt; Int
       ><span class="hs-special"
       >)</span
       >
-<span id="line-18"
-      ></span
-      >
-<span id="line-19"
-      ></span
-      >
 <span id="line-20"
+      ></span
+      >
+<span id="line-21"
+      ></span
+      >
+<span id="line-22"
       ></span
       ><span class="hs-keyword"
       >class</span
@@ -353,7 +373,7 @@ forall (t :: Type -&gt; Type) a. Foldable t =&gt; t a -&gt; Int
       > <span class="hs-keyword"
       >where</span
       >
-<span id="line-21"
+<span id="line-23"
       ></span
       >    <span id="quux"
       ><span class="annot"
@@ -392,7 +412,7 @@ forall (t :: Type -&gt; Type) a. Foldable t =&gt; t a -&gt; Int
 	  ></a
 	></span
       >
-<span id="line-22"
+<span id="line-24"
       ></span
       >    <span id=""
       ><span class="annot"
@@ -467,10 +487,10 @@ forall a. Foo' a =&gt; [a] -&gt; a
 	>]</span
 	></span
       >
-<span id="line-23"
+<span id="line-25"
       ></span
       >
-<span id="line-24"
+<span id="line-26"
       ></span
       >    <span id="norf"
       ><span class="annot"
@@ -501,7 +521,7 @@ forall a. Foo' a =&gt; [a] -&gt; a
 	  ></a
 	></span
       >
-<span id="line-25"
+<span id="line-27"
       ></span
       >    <span id=""
       ><span class="annot"
@@ -585,10 +605,10 @@ forall a. Foo a =&gt; a -&gt; Int
 	  ></span
 	></span
       >
-<span id="line-26"
+<span id="line-28"
       ></span
       >
-<span id="line-27"
+<span id="line-29"
       ></span
       ><span class="hs-keyword"
       >instance</span
@@ -607,7 +627,7 @@ forall a. Foo a =&gt; a -&gt; Int
       > <span class="hs-keyword"
       >where</span
       >
-<span id="line-28"
+<span id="line-30"
       ></span
       >    <span id=""
       ><span class="annot"
@@ -632,10 +652,10 @@ forall (t :: Type -&gt; Type) a. (Foldable t, Num a) =&gt; t a -&gt; a
 	>sum</span
 	></span
       >
-<span id="line-29"
+<span id="line-31"
       ></span
       >
-<span id="line-30"
+<span id="line-32"
       ></span
       ><span class="hs-keyword"
       >instance</span
@@ -662,7 +682,7 @@ forall (t :: Type -&gt; Type) a. (Foldable t, Num a) =&gt; t a -&gt; a
       > <span class="hs-keyword"
       >where</span
       >
-<span id="line-31"
+<span id="line-33"
       ></span
       >    <span id=""
       ><span class="annot"
@@ -694,13 +714,13 @@ forall a. [a] -&gt; [a] -&gt; [a]
 	>(++)</span
 	></span
       >
-<span id="line-32"
-      ></span
-      >
-<span id="line-33"
-      ></span
-      >
 <span id="line-34"
+      ></span
+      >
+<span id="line-35"
+      ></span
+      >
+<span id="line-36"
       ></span
       ><span class="hs-keyword"
       >class</span
@@ -723,7 +743,7 @@ forall a. [a] -&gt; [a] -&gt; [a]
       > <span class="hs-keyword"
       >where</span
       >
-<span id="line-35"
+<span id="line-37"
       ></span
       >    <span id="plugh"
       ><span class="annot"
@@ -822,10 +842,10 @@ forall a. [a] -&gt; [a] -&gt; [a]
 	  ></span
 	></span
       >
-<span id="line-36"
+<span id="line-38"
       ></span
       >
-<span id="line-37"
+<span id="line-39"
       ></span
       ><span class="hs-keyword"
       >instance</span
@@ -842,7 +862,7 @@ forall a. [a] -&gt; [a] -&gt; [a]
       > <span class="hs-keyword"
       >where</span
       >
-<span id="line-38"
+<span id="line-40"
       ></span
       >    <span id=""
       ><span class="annot"
@@ -919,7 +939,7 @@ forall a b. a -&gt; b -&gt; a
 	  ></a
 	></span
       >
-<span id="line-39"
+<span id="line-41"
       ></span
       >    <span class="annot"
       ><a href="#plugh"
@@ -991,7 +1011,7 @@ forall a b. a -&gt; b -&gt; a
 	  ></a
 	></span
       >
-<span id="line-40"
+<span id="line-42"
       ></span
       >    <span class="annot"
       ><a href="#plugh"
@@ -1063,7 +1083,7 @@ forall a b. a -&gt; b -&gt; a
 	  ></a
 	></span
       >
-<span id="line-41"
+<span id="line-43"
       ></span
       >    <span class="annot"
       ><a href="#plugh"
@@ -1135,7 +1155,7 @@ forall a b. a -&gt; b -&gt; a
 	  ></a
 	></span
       >
-<span id="line-42"
+<span id="line-44"
       ></span
       ></pre
     ></body

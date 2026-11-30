@@ -2,6 +2,9 @@
 
 module Main(main) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger, negate)
+
 import Data.Int (Int)
 import Data.String (String)
 import System.IO (putStrLn)

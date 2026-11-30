@@ -3,6 +3,7 @@
 
 {-# OPTIONS_GHC -fno-warn-partial-type-signatures #-}
 
+import Control.Monad ((>>))
 import Data.Function (($))
 import Data.Int (Int)
 import Data.String (String)

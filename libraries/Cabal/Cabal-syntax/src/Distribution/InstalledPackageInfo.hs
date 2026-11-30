@@ -41,7 +41,6 @@ module Distribution.InstalledPackageInfo
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Backpack
 import Distribution.CabalSpecVersion (cabalSpecLatest)

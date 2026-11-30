@@ -4,6 +4,8 @@
 {-# OPTIONS_GHC -Wall #-}
 module Completesig13 where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 class LL f where

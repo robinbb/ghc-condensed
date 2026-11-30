@@ -26,7 +26,6 @@ module Distribution.Simple.UHC
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.InstalledPackageInfo
 import Distribution.Package hiding (installedUnitId)

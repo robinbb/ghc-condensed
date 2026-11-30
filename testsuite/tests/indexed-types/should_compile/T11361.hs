@@ -7,6 +7,8 @@
 
 module T11361 where
 
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool)
 import Data.Int (Int)

@@ -1,5 +1,7 @@
 module Q where
 
+import Prelude (fromInteger, negate)
+
 import Data.Char (Char)
 import Data.Eq (Eq((/=)))
 

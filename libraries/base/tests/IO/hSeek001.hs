@@ -1,5 +1,7 @@
 -- !!! Test seeking
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, negate)
 import Data.Bool (Bool(True))
 import System.IO
 

@@ -15,6 +15,8 @@
 
 module GHC.Driver.Backpack (doBackpack) where
 
+import Data.String (fromString)
+
 import GHC.Prelude
 
 import GHC.Driver.Backend

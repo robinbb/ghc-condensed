@@ -67,6 +67,8 @@ module Data.ByteString.Builder.RealFloat.Internal
     , module Data.ByteString.Builder.RealFloat.TableGenerator
     ) where
 
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
 import Data.Function (const, flip, ($), (.))

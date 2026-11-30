@@ -2,6 +2,8 @@
 
 module T19521 where
 
+import GHC.Records (getField)
+
 import Data.Int (Int)
 
 data Foo =

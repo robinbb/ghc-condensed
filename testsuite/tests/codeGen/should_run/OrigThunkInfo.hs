@@ -1,4 +1,5 @@
 module Main where
+import Prelude (fromInteger)
 import Data.List (iterate, (!!))
 import System.IO (print)
 import Prelude (Num((+)))

@@ -2,6 +2,8 @@
 
 module Main(main) where
 
+import Prelude (fromInteger)
+
 import Data.Either (either)
 import Text.Show (Show(show))
 import Prelude (error)

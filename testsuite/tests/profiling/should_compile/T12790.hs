@@ -1,5 +1,7 @@
 module T12790 (list) where
 
+import Control.Monad ((>>=))
+
 import Data.List (foldr, map)
 import Data.Bool (Bool(False))
 import Data.Function (($), (.))

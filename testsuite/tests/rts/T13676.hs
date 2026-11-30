@@ -3,6 +3,8 @@
 
 module T13676_Driver (GhcPath(GhcPath), test_t13676) where
 
+import Prelude (fromInteger)
+
 import Data.List (lines, (++))
 import Data.Function (($))
 import Data.Eq (Eq((==)))

@@ -1,7 +1,8 @@
 
 ==================== Parser ====================
 module ShouldCompile where
-<document comment>
+import Data.Eq ( (==) )
+import Prelude ( fromInteger )
 f 0 = 1
 f 1 = 2
 f 3 = 6
@@ -9,9 +10,12 @@ f 3 = 6
 <document comment>
 
 
-
-haddockA033.hs:5:1: warning: [GHC-94458] [-Winvalid-haddock]
+haddockA033.hs:3:1: warning: [GHC-94458] [-Winvalid-haddock]
     A Haddock comment cannot appear in this position and will be ignored.
 
-haddockA033.hs:7:1: warning: [GHC-94458] [-Winvalid-haddock]
+haddockA033.hs:8:1: warning: [GHC-94458] [-Winvalid-haddock]
     A Haddock comment cannot appear in this position and will be ignored.
+
+haddockA033.hs:10:1: warning: [GHC-94458] [-Winvalid-haddock]
+    A Haddock comment cannot appear in this position and will be ignored.
+

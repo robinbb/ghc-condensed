@@ -5,6 +5,7 @@
 -- Compile with -threaded -with-rtsopts=-N2
 
 {-# LANGUAGE BangPatterns #-}
+import Prelude (fromInteger)
 import Data.List (map, tail)
 import Data.Function (($), (.))
 import Data.Functor ((<$>))

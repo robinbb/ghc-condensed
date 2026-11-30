@@ -1,3 +1,5 @@
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
 import Data.Function (($))
 import System.IO (putStrLn)
 import System.Posix.Process

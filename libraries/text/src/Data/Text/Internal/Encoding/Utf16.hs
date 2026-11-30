@@ -25,6 +25,8 @@ module Data.Text.Internal.Encoding.Utf16
     , validate2
     ) where
 
+import Prelude (fromInteger)
+
 import Data.Bool ((&&), (||))
 import Data.Ord (Ord((<), (<=), (>), (>=)))
 

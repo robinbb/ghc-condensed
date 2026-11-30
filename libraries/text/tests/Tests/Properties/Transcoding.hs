@@ -9,6 +9,8 @@ module Tests.Properties.Transcoding
     ( testTranscoding
     ) where
 
+import Data.String (fromString)
+
 import Prelude hiding (head, tail)
 import Data.Bits ((.&.), shiftR)
 import Data.Char (chr, ord)

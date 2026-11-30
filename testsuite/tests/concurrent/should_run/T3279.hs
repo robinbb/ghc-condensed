@@ -1,5 +1,6 @@
 -- test for #3279
 
+import Prelude (fromInteger)
 import Data.Function (flip, ($), (.))
 import Control.Monad (Monad(return, (>>), (>>=)))
 import Data.Int (Int)

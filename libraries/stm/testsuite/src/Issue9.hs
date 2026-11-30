@@ -8,6 +8,10 @@
 
 module Issue9 (main) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import Data.Int (Int)
 import System.IO (IO)

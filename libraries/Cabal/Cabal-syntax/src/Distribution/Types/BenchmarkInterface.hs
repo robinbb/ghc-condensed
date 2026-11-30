@@ -5,7 +5,6 @@ module Distribution.Types.BenchmarkInterface
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Types.BenchmarkType
 import Distribution.Utils.Path

@@ -39,6 +39,8 @@ module GHC.Internal.Int (
 
     ) where
 
+import GHC.Internal.Base ((>>=), (>>))
+
 import GHC.Internal.Base
 import GHC.Internal.Data.Bits
 import GHC.Internal.Data.Maybe

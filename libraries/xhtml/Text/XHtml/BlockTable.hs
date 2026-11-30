@@ -77,6 +77,8 @@ module Text.XHtml.BlockTable (
       showTable,
       ) where
 
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Function (flip, (.))
 import Data.Ord (Ord(compare, max), Ordering(EQ, GT, LT))

@@ -11,7 +11,6 @@ module Distribution.Parsec.Position
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 -- | 1-indexed row and column positions in a file.
 data Position

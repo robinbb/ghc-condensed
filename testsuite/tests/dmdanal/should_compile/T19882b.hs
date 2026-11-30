@@ -2,6 +2,8 @@
 
 module T19882b where
 
+import Prelude (fromInteger)
+
 import GHC.Exts
 
 f2 :: (# State# RealWorld, Int #) -> Bool -> Int

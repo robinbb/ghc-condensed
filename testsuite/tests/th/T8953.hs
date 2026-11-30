@@ -3,6 +3,8 @@
 
 module T8953 where
 
+import Control.Monad ((>>), (>>=))
+
 import Data.Maybe (Maybe)
 import Data.Bool (Bool)
 import Data.Char (Char)

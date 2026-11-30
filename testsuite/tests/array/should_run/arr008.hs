@@ -4,6 +4,7 @@
 -- with out-of-range index is undefined.
 --
 --
+import Prelude (fromInteger)
 import Data.List (zip)
 import Control.Monad (Monad((>>)))
 import Data.Int (Int)

@@ -1,6 +1,9 @@
 module Identifiers where
 
 
+import Control.Monad ((>>))
+import Prelude (fromInteger, negate)
+
 import Data.Bool (otherwise)
 import Data.Function (($), (.))
 import Data.Ord (Ord((<)))

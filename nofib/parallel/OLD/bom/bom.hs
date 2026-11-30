@@ -25,6 +25,10 @@ module Main where
 -- import Parallel
 -- import ParallelStrategiesV
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Strategies
 
 #if defined(IO13)

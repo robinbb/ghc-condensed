@@ -1,4 +1,5 @@
 {-# LANGUAGE MagicHash #-}
+import Prelude (fromInteger)
 import Data.List (map)
 import Data.Function (($))
 import Data.Bounded (Bounded(maxBound, minBound))

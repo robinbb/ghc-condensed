@@ -1,4 +1,5 @@
 {-# LANGUAGE MagicHash #-}
+import Control.Monad ((>>))
 import Data.Function (($))
 import System.IO (IO, putStrLn)
 import GHC.Exts

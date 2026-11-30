@@ -4,6 +4,10 @@
 {-# LANGUAGE GADTs #-}
 module T14846 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Prelude (type (~))
 
 import Data.Kind

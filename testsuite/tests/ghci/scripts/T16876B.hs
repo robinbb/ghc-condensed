@@ -3,6 +3,8 @@
 {-# OPTIONS_GHC -fbyte-code #-}
 module T16876B where
 
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import Control.Monad (Monad(return))
 

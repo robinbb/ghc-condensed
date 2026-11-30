@@ -1,3 +1,4 @@
+import Control.Monad (fail, (>>))
 import Data.List (elem)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True), otherwise)

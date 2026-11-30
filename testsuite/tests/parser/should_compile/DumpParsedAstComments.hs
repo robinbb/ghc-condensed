@@ -4,6 +4,8 @@
   -}
 module DumpParsedAstComments where
 
+import Prelude (fromInteger)
+
 import System.IO (putStrLn)
 
 -- comment 1 for bar

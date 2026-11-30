@@ -6,6 +6,7 @@
 
 -- The count monad
 
+import Prelude (fromInteger)
 import Data.List ((++))
 import Data.Eq (Eq((==)))
 import Data.Int (Int)

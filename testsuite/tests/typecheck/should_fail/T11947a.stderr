@@ -1,9 +1,9 @@
-T11947a.hs:7:19: error: [GHC-39999]
+T11947a.hs:11:19: error: [GHC-39999]
     • Could not deduce ‘RealFloat a0’
       from the context: RealFloat a
         bound by the type signature for:
                    theFloatDigits :: forall a. RealFloat a => Int
-        at T11947a.hs:7:19-46
+        at T11947a.hs:11:19-46
       The type variable ‘a0’ is ambiguous
       two instances involving out-of-scope types
       (use -fprint-potential-instances to see them all)

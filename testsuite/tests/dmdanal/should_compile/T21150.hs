@@ -6,6 +6,8 @@
 -- to preserve lambda groups.
 module T21150 where
 
+import Prelude (fromInteger)
+
 import Data.List (sum)
 import Data.Maybe (Maybe(Just))
 import Data.Function (($))

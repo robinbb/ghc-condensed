@@ -1,3 +1,5 @@
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
 import Data.List (concat, iterate, length, map, (!!))
 import Data.Bool (Bool(True), otherwise, (&&))
 import Data.Functor (Functor(fmap))

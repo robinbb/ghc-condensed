@@ -23,8 +23,12 @@
 module Control.Monad.IO.Class (
     MonadIO(..)
   ) where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 
 #if __GLASGOW_HASKELL__ >= 708
+
 import Data.Typeable
 #endif
 

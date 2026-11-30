@@ -1,5 +1,7 @@
 module Activity (activityGraph,Activity(..))  where
 
+import Prelude (fromInteger)
+
 import Data.List (concat, length, map, reverse, sum, (++))
 import Data.Bool (otherwise)
 import Data.Function ((.))

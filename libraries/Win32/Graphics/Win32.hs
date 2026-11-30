@@ -39,6 +39,10 @@ module Graphics.Win32 (
         module Graphics.Win32.Window.PostMessage
         ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import System.Win32.Types
 import Graphics.Win32.Control
 import Graphics.Win32.Dialogue

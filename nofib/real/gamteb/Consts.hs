@@ -9,6 +9,8 @@ module Consts (cylLen,cylLen2,cylRad,cylRad2,wgtCut,wgtCut2,ergCut,
 	       ne,nt,ns,nek,nwk,nr,nsp,nc,nnc,nrk,wrl,wrg) where
 
 
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Int (Int)
 import Prelude (Double, Num((*), (+)))
 

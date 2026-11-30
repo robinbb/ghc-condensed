@@ -3,6 +3,8 @@
 
 module TcPlugin_InitStop_Ghci where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(False, True))
 import Data.Int (Int)
 

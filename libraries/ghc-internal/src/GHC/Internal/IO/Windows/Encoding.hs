@@ -23,6 +23,12 @@ module GHC.Internal.IO.Windows.Encoding
   , withUTF16ToGhcInternal
   ) where
 
+import GHC.Internal.Classes ((==))
+import GHC.Internal.Control.Monad ((>>=), (>>))
+import GHC.Internal.Control.Monad.Fail (fail)
+import GHC.Internal.Num (fromInteger, negate)
+import GHC.Internal.Real (fromRational)
+
 import GHC.Internal.Base (String, assert, return, ($), (.))
 import qualified GHC.Internal.Base as Rebindable ((>>=))
 import qualified GHC.Internal.IO.Exception as Rebindable (assertError)

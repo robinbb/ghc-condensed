@@ -8,6 +8,10 @@
 -- API of MinList.
 module T5498 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (foldl, (++))
 import Data.Bool (otherwise)
 import Data.Function (id, ($))

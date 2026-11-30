@@ -5,6 +5,8 @@
 
 module Obj where
 
+import Prelude (fromInteger)
+
 import Prelude (Num((+)))
 
 import GHC.Exts

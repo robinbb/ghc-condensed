@@ -35,6 +35,8 @@ module Data.Text.Internal.Encoding
   , getPartialUtf8
   ) where
 
+import Prelude (fromInteger, negate)
+
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (otherwise, (&&))
 import Data.Function (($), (.))

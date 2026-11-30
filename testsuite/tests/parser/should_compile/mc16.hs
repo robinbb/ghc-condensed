@@ -2,6 +2,9 @@
 
 module Foo where
 
+import Control.Monad (fmap, return, (>>=))
+import Prelude (fromInteger)
+
 import Data.List (take)
 
 import Data.List (inits)

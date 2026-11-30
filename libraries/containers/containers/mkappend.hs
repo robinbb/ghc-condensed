@@ -1,6 +1,10 @@
 -- Generate appendTree<0..4> and addDigits<1..4> for Data.Sequence
 module Main where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 main :: IO ()
 main = putStr (compose [showAppend n | n <- [0..4]] "")
 

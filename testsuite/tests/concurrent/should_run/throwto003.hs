@@ -1,3 +1,4 @@
+import Prelude (fromInteger)
 import Data.Function (($))
 import Data.Eq (Eq((==)))
 import Prelude (Integral(mod), Num((*), (-)))

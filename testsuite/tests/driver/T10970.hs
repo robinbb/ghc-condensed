@@ -1,4 +1,5 @@
 {-# LANGUAGE CPP #-}
+import Control.Monad ((>>))
 import Data.List ((++))
 import System.IO (putStrLn)
 main = do

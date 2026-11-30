@@ -1,4 +1,4 @@
-T15067.hs:11:14: error: [GHC-39999]
+T15067.hs:15:14: error: [GHC-39999]
     • No instance for ‘Typeable (# | #)’
         arising from a use of ‘typeRep’
       NB: ‘(# | #)’ is an unboxed sum type

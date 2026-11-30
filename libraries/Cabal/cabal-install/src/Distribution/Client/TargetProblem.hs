@@ -6,7 +6,6 @@ module Distribution.Client.TargetProblem
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.Client.ProjectPlanning (AvailableTarget)
 import Distribution.Client.TargetSelector (SubComponentTarget, TargetSelector)

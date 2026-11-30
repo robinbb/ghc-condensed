@@ -4,7 +4,6 @@ module Distribution.Client.Utils.Parsec
 
 import Distribution.Client.Compat.Prelude
 import System.FilePath (normalise)
-import Prelude ()
 
 import qualified Data.ByteString as BS
 import qualified Data.ByteString.Char8 as BS8

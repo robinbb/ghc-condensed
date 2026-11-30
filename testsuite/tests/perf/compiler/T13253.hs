@@ -5,6 +5,9 @@
 
 module T13253 where
 
+import Control.Monad ((>>=), (>>))
+import Data.String (fromString)
+
 import Data.List (lookup, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (fst)

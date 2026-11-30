@@ -51,6 +51,9 @@ module System.Posix.Unistd (
 -}
   ) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import Control.Monad (Monad(return))
 import Data.Eq (Eq((==)))

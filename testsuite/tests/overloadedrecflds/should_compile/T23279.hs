@@ -2,6 +2,8 @@
 
 module T23279 where
 
+import Prelude (fromInteger, fromRational)
+
 import Data.Bool (Bool(False))
 import Data.Int (Int)
 

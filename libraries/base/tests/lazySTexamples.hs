@@ -1,3 +1,6 @@
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Data.List (repeat, take, (++))
 import Data.Function (($), (.))
 import Data.Functor ((<$>))

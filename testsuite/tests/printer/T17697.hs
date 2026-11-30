@@ -3,6 +3,8 @@ module T17697 where
 
 import Control.Monad (Monad(return))
 import System.IO (IO)
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 
 main :: IO ()
 main = do

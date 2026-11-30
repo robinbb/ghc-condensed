@@ -1,3 +1,4 @@
+import Prelude (fromInteger)
 import Data.List (concat, drop, foldr, lines, map, splitAt, take, unlines,
                   (++))
 import Data.Bool (Bool)

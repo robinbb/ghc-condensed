@@ -1,5 +1,9 @@
 module Fwif where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Types
 import Primitives
 import DbParallel

@@ -1,4 +1,4 @@
-T25949.hs:13:14: error: [GHC-18872]
+T25949.hs:17:14: error: [GHC-18872]
     • Couldn't match representation of type ‘OpaqueNT’
                                with that of ‘Int’
         arising from a use of ‘coerce’
@@ -6,7 +6,7 @@ T25949.hs:13:14: error: [GHC-18872]
     • In the expression: coerce
       In an equation for ‘testOpaque’: testOpaque = coerce
 
-T25949.hs:16:18: error: [GHC-18872]
+T25949.hs:20:18: error: [GHC-18872]
     • Couldn't match representation of type ‘OutOfScopeNT’
                                with that of ‘Int’
         arising from a use of ‘coerce’
@@ -16,9 +16,9 @@ T25949.hs:16:18: error: [GHC-18872]
       In an equation for ‘testOutOfScope’: testOutOfScope = coerce
     Suggested fix:
       Add ‘MkOutOfScopeNT’ to the import list in the import of
-      ‘T25949_aux’ (at T25949.hs:(7,1)-(10,3)).
+      ‘T25949_aux’ (at T25949.hs:(11,1)-(14,3)).
 
-T25949.hs:19:17: error: [GHC-18872]
+T25949.hs:23:17: error: [GHC-18872]
     • Couldn't match representation of type ‘FamNT Opaque’
                                with that of ‘Int’
         arising from a use of ‘coerce’
@@ -27,7 +27,7 @@ T25949.hs:19:17: error: [GHC-18872]
     • In the expression: coerce
       In an equation for ‘testOpaqueFam’: testOpaqueFam = coerce
 
-T25949.hs:22:21: error: [GHC-18872]
+T25949.hs:26:21: error: [GHC-18872]
     • Couldn't match representation of type ‘FamNT OutOfScope’
                                with that of ‘Int’
         arising from a use of ‘coerce’
@@ -37,5 +37,5 @@ T25949.hs:22:21: error: [GHC-18872]
       In an equation for ‘testOutOfScopeFam’: testOutOfScopeFam = coerce
     Suggested fix:
       Add ‘MkOutOfScopeFamNT’ to the import list in the import of
-      ‘T25949_aux’ (at T25949.hs:(7,1)-(10,3)).
+      ‘T25949_aux’ (at T25949.hs:(11,1)-(14,3)).
 

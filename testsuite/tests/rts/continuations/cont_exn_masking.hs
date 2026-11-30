@@ -1,6 +1,7 @@
 -- This test verifies that the async exception masking state is captured and
 -- restored appropriately during continuation capture and restore.
 
+import Control.Monad ((>>), (>>=))
 import Data.Function (($))
 import Control.Monad ((=<<))
 import System.IO (IO, print)

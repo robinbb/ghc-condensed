@@ -10,6 +10,10 @@ module Cli
   )
 where
 
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Data.String (fromString)
+
 import Data.List (concat, null, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Bool (Bool(False, True), not, (&&))

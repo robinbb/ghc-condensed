@@ -6,6 +6,7 @@ Generating info files.
 
 > module Info (genInfoFile) where
 
+> import Prelude (fromInteger)
 > import Data.List (filter, foldr, foldr1, length, map, splitAt, zipWith,
 >                   (++))
 > import Data.Function (id, (.))

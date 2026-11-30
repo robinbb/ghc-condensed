@@ -1,4 +1,4 @@
-T13610.hs:11:15: error: [GHC-18872]
+T13610.hs:15:15: error: [GHC-18872]
     • Couldn't match a lifted type with an unlifted type
       When matching types
         a :: Type
@@ -10,5 +10,5 @@ T13610.hs:11:15: error: [GHC-18872]
         ‘(\ s -> mkWeakNoFinalizer# double () s)’
       In a stmt of a 'do' block:
         IO (\ s -> mkWeakNoFinalizer# double () s)
-    • Relevant bindings include main :: IO a (bound at T13610.hs:8:1)
+    • Relevant bindings include main :: IO a (bound at T13610.hs:12:1)
 

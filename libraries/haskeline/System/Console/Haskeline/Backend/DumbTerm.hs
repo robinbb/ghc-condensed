@@ -1,5 +1,8 @@
 module System.Console.Haskeline.Backend.DumbTerm where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
 import Data.List (replicate, (++))
 import Data.Tuple (snd)
 import Data.Bool (Bool(False, True), otherwise, (||))

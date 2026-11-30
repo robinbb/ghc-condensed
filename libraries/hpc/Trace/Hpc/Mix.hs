@@ -16,6 +16,9 @@ module Trace.Hpc.Mix
         )
   where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.List (all, and, any, foldr, length, zip, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right), either)

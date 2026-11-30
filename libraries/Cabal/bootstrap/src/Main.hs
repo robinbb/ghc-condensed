@@ -3,6 +3,10 @@
 
 module Main (main) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Either        (partitionEithers)
 import Data.Foldable      (for_)
 import Data.String        (fromString)

@@ -4,6 +4,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module TH_reifyExplicitForAllFams where
 
+import Control.Monad ((>>), (>>=))
+
 import Data.Maybe (Maybe)
 import Data.Either (Either)
 import Data.Function (($))

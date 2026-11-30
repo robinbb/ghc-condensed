@@ -3,6 +3,8 @@
 
 module T23739_th_pprint1 where
 
+import Control.Monad ((>>), (>>=))
+
 import Data.Function (($))
 import Control.Monad (Monad(return))
 import Prelude (Integer, Num(fromInteger))

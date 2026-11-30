@@ -2,6 +2,8 @@
 
 module T25883d (y) where
 
+import Prelude (fromInteger)
+
 import Data.Function (id)
 import Data.Int (Int)
 import Prelude (Num)

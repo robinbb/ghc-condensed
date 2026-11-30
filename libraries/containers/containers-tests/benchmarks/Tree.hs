@@ -2,6 +2,9 @@
 {-# LANGUAGE BangPatterns #-}
 module Main where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.List (elem, foldl, foldl1, foldr, foldr1, length, maximum, sum,
                   takeWhile, (++))
 import Data.Bool (Bool(True), not, (&&))

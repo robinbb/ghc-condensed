@@ -17,7 +17,6 @@ module Distribution.Solver.Modular.LabeledGraph (
   ) where
 
 import Distribution.Solver.Compat.Prelude
-import Prelude ()
 
 import Data.Array
 import Data.Graph (Vertex, Bounds)

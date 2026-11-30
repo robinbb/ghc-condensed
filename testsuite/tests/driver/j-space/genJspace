@@ -9,12 +9,14 @@ DEPTH=8
 WIDTH=40
 echo "module JSpaceTest where" > JSpaceTest.hs
 echo "module W where" > W.hs
+echo "import Prelude (fromInteger)" >> W.hs
 
 awk -v len="10" 'BEGIN {for (i=1;i<=len;i++) print "w"i" = 123"}' >> W.hs
 
 for i in $(seq -w 1 $WIDTH); do
   echo "module W$i where" > W$i.hs;
   echo "import W" >> W$i.hs;
+  echo "import Prelude (fromInteger)" >> W$i.hs;
   echo "import W$i" >> JSpaceTest.hs;
   awk -v len="1000" 'BEGIN {for (i=1;i<=len;i++) print "w"i" = 123"}' >> W$i.hs;
 done
@@ -25,6 +27,7 @@ echo "import H$DEPTH" >> JSpaceTest.hs;
 for i in $(seq -w 1 $DEPTH); do
   echo "module H$i where" > H$i.hs;
   echo "import H$((i-1))" >> H$i.hs;
+  echo "import Prelude (fromInteger)" >> H$i.hs;
   awk -v len="100" 'BEGIN {for (i=1;i<=len;i++) print "h"i" = 123"}' >> H$i.hs;
 done
 echo "module H$DEPTH where" > H$DEPTH.hs-boot;

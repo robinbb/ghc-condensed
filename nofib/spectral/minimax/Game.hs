@@ -1,5 +1,7 @@
 module Game where
 
+import Prelude (fromInteger)
+
 import Data.List (foldr, map, (++))
 import Data.Bool (otherwise)
 import Data.Function ((.))

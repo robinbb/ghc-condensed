@@ -1,5 +1,5 @@
 *** Core Lint errors : in result of Desugar (before optimization) ***
-T21115b.hs:12:1: warning:
+T21115b.hs:14:1: warning:
     Lint warning: Scrutinising floating-point expression with literal pattern in case analysis (see #9238).
     scrut ds
     In the RHS of foo :: Double# -> Int#
@@ -13,7 +13,7 @@ foo
       let {
         fail
           = \ ds ->
-              case patError "T21115b.hs:(13,4)-(18,4)|\\case"# of {} } in
+              case patError "T21115b.hs:(15,4)-(20,4)|\\case"# of {} } in
       let { fail = \ ds -> 5# } in
       case ds of wild {
         __DEFAULT -> fail (##);

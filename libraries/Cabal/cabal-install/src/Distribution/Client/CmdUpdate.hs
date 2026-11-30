@@ -9,7 +9,6 @@ module Distribution.Client.CmdUpdate
 
 import Control.Exception
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.Client.Compat.Directory
   ( setModificationTime

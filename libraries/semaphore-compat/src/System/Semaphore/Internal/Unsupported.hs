@@ -16,6 +16,10 @@ module System.Semaphore.Internal.Unsupported
   ) where
 
 -- base
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Control.Exception ( IOException )
 import GHC.IO.Exception ( unsupportedOperation )
 import System.IO.Error ( ioeSetLocation )

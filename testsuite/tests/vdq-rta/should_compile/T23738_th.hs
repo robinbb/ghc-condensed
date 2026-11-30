@@ -3,6 +3,8 @@
 
 module T23738_th where
 
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe)
 import Data.Either (Either)
 import Data.Bool (Bool)

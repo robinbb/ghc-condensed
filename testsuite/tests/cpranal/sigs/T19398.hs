@@ -3,6 +3,8 @@
 
 module T19398 where
 
+import Prelude (fromInteger)
+
 import Data.Bool (otherwise)
 import Data.Function (($))
 import Data.Eq (Eq((==)))

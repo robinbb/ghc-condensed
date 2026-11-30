@@ -28,6 +28,6 @@ Example:
 
 You may also write ``(.b)`` to mean a function that "projects the ``b`` field from its argument". For example, ``(.b) a`` means the same thing as ``a.b``).
 
-``OverloadedRecordDot`` is normally implemented by desugaring record ``.`` expressions to ``GHC.Records.getField`` expressions. By enabling ``OverloadedRecordDot`` and ``RebindableSyntax`` together it is possible to desugar ``.`` expressions into your own ``getField`` implementations.
+``OverloadedRecordDot`` is implemented by desugaring record ``.`` expressions to applications of whatever ``getField`` is in scope (the syntax is rebindable, see :ref:`rebindable-syntax`): ``GHC.Records.getField`` when the module imports it, or a ``getField`` implementation of your own.
 
 When considering ``a.b``, the ``b`` field that is meant is determined by solving ``HasField`` constraints. See :ref:`solving-hasfield-constraints`.

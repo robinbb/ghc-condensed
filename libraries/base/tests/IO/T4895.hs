@@ -1,4 +1,6 @@
 module Main where
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 import Data.Function (($))
 import Foreign.Marshal.Alloc
 import System.IO

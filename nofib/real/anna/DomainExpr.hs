@@ -5,6 +5,7 @@
 -- ==========================================================--
 
 module DomainExpr where
+import Prelude (fromInteger)
 import Data.List (map, (++))
 import Data.Bool (Bool(False, True), (||))
 import Data.Enum (Enum(fromEnum, toEnum))

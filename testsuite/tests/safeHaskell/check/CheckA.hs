@@ -3,6 +3,8 @@ module CheckA (
         trace
     ) where
 
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Function (($))
 import Data.String (String)

@@ -8,7 +8,6 @@ module Distribution.Types.ComponentId
 
 import Distribution.Compat.Prelude
 import Distribution.Utils.ShortText
-import Prelude ()
 
 import Distribution.Parsec
 import Distribution.Pretty

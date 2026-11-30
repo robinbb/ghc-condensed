@@ -1,5 +1,8 @@
 module Lib (capTest) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger, negate)
+
 import Data.List ((++))
 import Data.Tuple (fst)
 import Data.Bool (not)

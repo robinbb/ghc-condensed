@@ -21,6 +21,7 @@ one that works.
 -- I have turned this into a general test of extreme constants.
 -- WDP 94/12
 
+import Prelude (fromRational)
 import Text.Show (shows)
 import System.IO (putStr)
 import Prelude (Double)

@@ -1,3 +1,4 @@
+import Control.Monad ((>>=))
 import Data.List (map, product)
 import Data.Function (($))
 import Control.Monad (Monad(return))

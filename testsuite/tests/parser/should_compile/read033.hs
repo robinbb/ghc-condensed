@@ -1,5 +1,7 @@
 module ShouldCompile where
 
+import Prelude (fromInteger, fromRational)
+
 import Data.Function (const)
 import Prelude (Num((+)))
 

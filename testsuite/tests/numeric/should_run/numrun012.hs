@@ -1,6 +1,7 @@
 
 -- Test for trac #921
 
+import Prelude (fromInteger)
 import Data.List (map)
 import Data.Function (($))
 import Data.Ord (Ord(max, (>)))

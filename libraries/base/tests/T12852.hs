@@ -1,3 +1,5 @@
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 import Data.Bool (Bool(False, True))
 import Data.Function (const, ($))
 import Data.Functor (Functor(fmap))

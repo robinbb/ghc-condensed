@@ -4,6 +4,8 @@
 
 module T25834 where
 
+import Prelude (fromInteger)
+
 import Data.Char (Char)
 import Data.Int (Int)
 import Prelude (Num((+)))

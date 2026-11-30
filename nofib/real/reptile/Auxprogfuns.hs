@@ -5,6 +5,8 @@ module Auxprogfuns(
 nearx,neary, deline, orient, display, cs,
   wwscale, wscale, wline, showoris) where
 
+import Prelude (fromInteger)
+
 import Data.List (concat, foldl, map, reverse, zipWith, (++))
 import Data.Tuple (snd)
 import Data.Bool (Bool, (&&), (||))

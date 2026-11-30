@@ -2,6 +2,8 @@
 
 module T26229 where
 
+import Prelude (fromRational, negate)
+
 import Data.Bool (otherwise)
 import Data.Ord (Ord((<)))
 import Prelude (Double, Float, Floating(sqrt), Fractional((/)),

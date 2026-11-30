@@ -30,6 +30,8 @@ module Matrix
           showmatrix, showvector) where
 
 
+import Prelude (fromInteger)
+
 import Data.List (concat, drop, elem, filter, foldl1, head, length, map,
                   take, (++), (!!))
 import Data.Bool (Bool, (&&))

@@ -20,7 +20,6 @@ module Distribution.Simple.Build.PathsModule
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Package
 import Distribution.PackageDescription
@@ -29,6 +28,7 @@ import Distribution.Simple.LocalBuildInfo
 import Distribution.Simple.Utils (shortRelativePath)
 import Distribution.System
 import Distribution.Version
+import Language.Haskell.Extension
 
 import qualified Distribution.Simple.Build.PathsModule.Z as Z
 
@@ -64,7 +64,10 @@ generatePathsModule pkg_descr lbi clbi =
       }
   where
     supports_cpp = supports_language_pragma
-    supports_rebindable_syntax = ghc_newer_than (mkVersion [7, 0, 1])
+    -- The compiler must know the extension: GHC forks that have deleted it
+    -- reject the pragma.
+    supports_rebindable_syntax =
+      any ((== EnableExtension RebindableSyntax) . fst) (compilerExtensions (compiler lbi))
     supports_language_pragma = ghc_newer_than (mkVersion [6, 6, 1])
 
     ghc_newer_than minVersion =

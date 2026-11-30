@@ -4,6 +4,8 @@
 
 module Main (main) where
 
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe)
 import Data.Bool (Bool(False, True))
 import Data.Function (($))

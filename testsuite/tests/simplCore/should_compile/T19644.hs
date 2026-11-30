@@ -5,6 +5,8 @@
 -- {-# LANGUAGE MagicHash, UnboxedTuples #-}
 module T19644 where
 
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Bool (Bool(True))
 import Data.Int (Int)

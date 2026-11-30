@@ -1,5 +1,7 @@
 module Wins where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 type Win = [[Int]]

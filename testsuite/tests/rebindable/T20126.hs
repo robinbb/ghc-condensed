@@ -1,6 +1,7 @@
-{-# LANGUAGE RebindableSyntax #-}
 
 module Foo where
+
+import Prelude (fromInteger)
 
 import Prelude( Bool(..) )
 

@@ -13,6 +13,7 @@
 
 	mapcat - map a function over a list and concatenates the results
 
+> import Prelude (fromInteger)
 > import Data.List (and, concat, filter, foldr, length, map, (++))
 > import Data.Bool (Bool, otherwise, (&&))
 > import Data.Char (Char)

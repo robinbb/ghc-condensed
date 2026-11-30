@@ -2,6 +2,8 @@
 
 module T21898 where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 pattern P :: Int -> Int -> (Int, Int)

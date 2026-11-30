@@ -67,6 +67,8 @@ module GHC.Unit.Database
    )
 where
 
+import Data.String (fromString)
+
 import Prelude -- See note [Why do we import Prelude here?]
 import Data.Version (Version(..))
 import qualified Data.ByteString as BS

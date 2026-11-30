@@ -1,5 +1,7 @@
 -- test for #4066
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Data.Function (($))
 import System.IO
 

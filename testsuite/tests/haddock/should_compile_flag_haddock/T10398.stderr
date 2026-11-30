@@ -4,10 +4,17 @@ module Foo (
         <IEDocNamed: chunk1>, <IEDocNamed: chunk2>, foo,
         <IEDocNamed: chunk3>, bar
     ) where
-<document comment>
-<document comment>
-<document comment>
+import Prelude ( fromInteger )
 foo = 3
 bar = 7
 
+
+T10398.hs:12:1: warning: [GHC-94458] [-Winvalid-haddock]
+    A Haddock comment cannot appear in this position and will be ignored.
+
+T10398.hs:16:1: warning: [GHC-94458] [-Winvalid-haddock]
+    A Haddock comment cannot appear in this position and will be ignored.
+
+T10398.hs:20:1: warning: [GHC-94458] [-Winvalid-haddock]
+    A Haddock comment cannot appear in this position and will be ignored.
 

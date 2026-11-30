@@ -27,6 +27,9 @@ module System.Posix.Fcntl (
     fileSetCaching,
   ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Nothing))
 import Data.Bool (Bool, otherwise)
 import Control.Monad (Monad(return))

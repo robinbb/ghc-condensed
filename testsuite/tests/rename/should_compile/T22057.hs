@@ -2,6 +2,8 @@
 {-# OPTIONS -Wall #-}
 module Thing (thing) where
 
+import Control.Monad ((>>=))
+
 import Control.Monad (Monad(return))
 import Control.Applicative (Applicative(pure))
 

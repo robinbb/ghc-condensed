@@ -90,7 +90,6 @@ import Distribution.Simple.Setup
   )
 
 import Distribution.Client.Compat.Prelude hiding (get)
-import Prelude ()
 
 import Distribution.Client.Config
   ( SavedConfig (..)

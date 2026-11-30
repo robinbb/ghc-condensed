@@ -1,4 +1,4 @@
-T11698.hs:7:17: error: [GHC-83865]
+T11698.hs:11:17: error: [GHC-83865]
     • Couldn't match expected type ‘GHC.Internal.Types.Char’
                   with actual type ‘Bool’
     • In the first argument of ‘k’, namely ‘True’

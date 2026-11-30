@@ -29,7 +29,6 @@ module Distribution.Simple.Setup.Install
   ) where
 
 import Distribution.Compat.Prelude hiding (get)
-import Prelude ()
 
 import Distribution.ReadE
 import Distribution.Simple.Command hiding (boolOpt, boolOpt')

@@ -103,6 +103,10 @@ module Legacy.System.FilePath.Windows
     )
     where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (all, any, break, drop, dropWhile, elem, filter, foldr,
                   head, init, last, map, null, reverse, span, tail, take,
                   takeWhile, (++))

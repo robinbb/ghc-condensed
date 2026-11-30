@@ -9,6 +9,8 @@
 
 module PrintSource(source_data) where
 
+import Prelude (fromInteger)
+
 import Data.List (concat, map, (++))
 import Data.Char (Char)
 import Data.Int (Int)

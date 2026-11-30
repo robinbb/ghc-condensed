@@ -1,5 +1,7 @@
 module F8 where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(True))
 import Prelude (Num((*), (+)))
 

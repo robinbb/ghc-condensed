@@ -1,5 +1,8 @@
 module Main where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger, fromRational)
+
 import Data.Function (($))
 import System.IO (print)
 import Prelude (Double, Fractional((/)), Num((*), (-)))

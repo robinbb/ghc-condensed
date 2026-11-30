@@ -44,6 +44,8 @@
 
 
 module Main where
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger, fromRational, negate)
 import Data.List (foldl, foldr, head, map, (++))
 import Data.Tuple (fst, snd)
 import Data.Bool (not, (&&), (||))

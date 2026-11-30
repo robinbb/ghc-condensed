@@ -2,6 +2,7 @@ itrm building functions used by parser
 
 > module Build_itrm where
 
+> import Prelude (fromInteger, negate)
 > import Data.List (and, map, reverse, (++))
 > import Data.Bool (Bool(False, True), not, (&&))
 > import Data.Function ((.))

@@ -9,7 +9,6 @@ module Distribution.Utils.LogProgress
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Simple.Utils
 import Distribution.Utils.Progress

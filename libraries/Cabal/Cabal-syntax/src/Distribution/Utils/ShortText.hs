@@ -26,7 +26,6 @@ module Distribution.Utils.ShortText
   ) where
 
 import Distribution.Compat.Prelude hiding (length, null)
-import Prelude ()
 
 import Distribution.Utils.String (decodeStringUtf8, encodeStringUtf8)
 import Distribution.Utils.Structured (Structured (..), nominalStructure)

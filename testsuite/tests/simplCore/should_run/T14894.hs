@@ -1,4 +1,6 @@
 {-# OPTIONS_GHC -g1 -O #-}
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
 import Data.List (length)
 import Data.Function (($))
 import Data.Functor (Functor(fmap))

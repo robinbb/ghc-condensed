@@ -9,6 +9,9 @@
 
 module Bug795(foo) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.Bool (Bool)
 import Control.Monad (Monad(return))
 import Data.Eq (Eq)

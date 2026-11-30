@@ -11,6 +11,8 @@
 
 module T13142 () where
 
+import Prelude (fromInteger)
+
 import Data.List (foldl', length, (++))
 import Data.Char (Char)
 import Data.Function (($), (.))

@@ -1,6 +1,10 @@
 {-# LANGUAGE GHC2021 #-}
 module T10770a where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Maybe (Maybe(Just))
 import Data.Function (($))
 import Data.String (String)

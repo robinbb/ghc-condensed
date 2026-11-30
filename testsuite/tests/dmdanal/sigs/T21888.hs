@@ -2,6 +2,8 @@
 {-# LANGUAGE TypeOperators #-}
 module Data.MemoTrie (HasTrie(..)) where
 
+import Prelude (fromInteger)
+
 import Data.Either (Either(Left, Right), either)
 import Data.Tuple (uncurry)
 import Data.Bool (Bool(False, True), otherwise)

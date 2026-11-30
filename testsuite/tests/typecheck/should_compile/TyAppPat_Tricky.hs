@@ -5,6 +5,8 @@
 
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(True))
 import System.IO (print)
 import Prelude (type (~))

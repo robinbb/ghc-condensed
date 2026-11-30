@@ -3,6 +3,8 @@
 
 module Rational(
 radd, rsub, rmul, rdiv, rmin, rabs, intval, show_rat, torat) where
+import Data.Eq ((==))
+import Prelude (fromInteger, negate)
 import Data.List ((++))
 import Data.Char (Char)
 import Data.Ord (Ord((<), (>)))

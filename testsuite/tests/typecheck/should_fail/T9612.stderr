@@ -1,4 +1,4 @@
-T9612.hs:19:9: error: [GHC-39999]
+T9612.hs:22:9: error: [GHC-39999]
     • No instance for ‘MonadWriter
                          (Int, a) (WriterT [(Int, a)] Identity)’
         arising from a use of ‘tell’

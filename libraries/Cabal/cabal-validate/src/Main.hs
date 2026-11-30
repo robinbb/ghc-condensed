@@ -7,6 +7,11 @@ module Main
   , runStep
   ) where
 
+import Data.Eq ((==))
+import Control.Monad ((>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
 import Data.List (map, unlines, unwords, (++))
 import Data.Bool (otherwise)
 import Data.Function (($))

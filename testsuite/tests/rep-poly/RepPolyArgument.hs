@@ -2,6 +2,10 @@
 
 module RepPolyArgument where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Prelude (undefined)
 
 import GHC.Exts

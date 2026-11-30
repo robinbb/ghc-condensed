@@ -4,6 +4,8 @@
 {-# LANGUAGE TypeOperators #-}
 module Main where
 
+import Control.Monad ((>>))
+
 import Data.Maybe (Maybe)
 import Data.Bool (Bool(True), (&&))
 import Data.Eq (Eq((/=)))

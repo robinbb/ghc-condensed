@@ -2,6 +2,10 @@ module Test.Calendar.DayPeriod (
     testDayPeriod,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (all, map)
 import Data.Bool ((&&))
 import Data.Function (($))

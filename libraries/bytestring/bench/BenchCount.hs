@@ -8,6 +8,10 @@
 
 module BenchCount (benchCount) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (replicate, take, (++))
 import Data.Function (($))
 import Text.Show (Show(show))

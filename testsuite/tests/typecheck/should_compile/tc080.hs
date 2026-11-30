@@ -3,6 +3,8 @@
 {-# OPTIONS_GHC -Wno-x-partial #-}
 module ShouldSucceed where
 
+import Prelude (fromInteger)
+
 import Data.List (all, dropWhile, length, map, null, tail, (++))
 import Data.Bool (Bool(True))
 import Data.Function ((.))

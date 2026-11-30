@@ -46,7 +46,6 @@ module Distribution.Simple.InstallDirs
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Compat.Environment (lookupEnv)
 import Distribution.Compiler

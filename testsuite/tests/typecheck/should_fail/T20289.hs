@@ -1,5 +1,9 @@
 module T20289 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Int (Int)
 
 import T20289_A ( A, mkA )

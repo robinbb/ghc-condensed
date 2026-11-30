@@ -5,6 +5,8 @@
 
 module Main (main) where
 
+import Prelude (fromInteger)
+
 import Data.List (drop, length, map, splitAt, take, (++))
 import Data.Bool (otherwise)
 import Data.Function (($))

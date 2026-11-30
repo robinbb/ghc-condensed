@@ -2,6 +2,8 @@
 -- [Not strictly a 'deriving' issue]
 
 module Main( main ) where
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Data.Int (Int)
 import Text.Read (read)
 import Text.Show (Show(show))

@@ -22,6 +22,10 @@ module Figure
   , dielectric
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List.NonEmpty (NonEmpty(..), toList)
 import Data.Semigroup
 

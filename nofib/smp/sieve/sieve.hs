@@ -5,6 +5,9 @@
 -- Satnam reported that this didn't show any speedup up from -N1 to -N4
 
 module Main where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 import System.Time
 import Control.Concurrent
 import System.Environment

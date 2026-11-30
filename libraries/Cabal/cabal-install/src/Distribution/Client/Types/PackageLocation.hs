@@ -9,7 +9,6 @@ module Distribution.Client.Types.PackageLocation
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Network.URI (URI)
 

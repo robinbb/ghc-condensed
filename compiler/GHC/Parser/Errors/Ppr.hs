@@ -7,6 +7,8 @@
 
 module GHC.Parser.Errors.Ppr where
 
+import Data.String (fromString)
+
 import GHC.Prelude
 import GHC.Driver.Flags
 import GHC.Parser.Errors.Basic

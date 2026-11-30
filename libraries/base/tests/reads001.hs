@@ -2,6 +2,8 @@
 
 module Main(main) where
 
+import Control.Monad ((>>))
+
 import Data.List (head, length)
 import Data.Tuple (fst)
 import Data.String (String)

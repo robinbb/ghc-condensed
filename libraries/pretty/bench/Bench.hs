@@ -3,6 +3,8 @@
 module Main where
 
 -- the Prelude exports its own (<>) since base 4.11
+import Data.String (fromString)
+
 import Prelude hiding ((<>))
 import Criterion.Main
 import Data.List

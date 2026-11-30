@@ -1,4 +1,4 @@
-TH_pragmaSpecOld.hs:(9,2)-(12,28): Splicing declarations
+TH_pragmaSpecOld.hs:(11,2)-(14,28): Splicing declarations
     [d| foo :: Num a => a -> a
         {-# SPECIALISE foo :: Int -> Int #-}
         {-# SPECIALISE foo :: Double -> Double #-}
@@ -8,7 +8,7 @@ TH_pragmaSpecOld.hs:(9,2)-(12,28): Splicing declarations
     {-# SPECIALISE foo :: Int -> Int #-}
     {-# SPECIALISE foo :: Double -> Double #-}
     foo x = (x + 1)
-TH_pragmaSpecOld.hs:(14,2)-(17,28): Splicing declarations
+TH_pragmaSpecOld.hs:(16,2)-(19,28): Splicing declarations
     [d| bar :: Num a => a -> a
         {-# SPECIALISE INLINE [1] bar :: Float -> Float #-}
         {-# SPECIALISE INLINE [1] bar :: Double -> Double #-}

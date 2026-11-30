@@ -2,6 +2,9 @@
 {-# LANGUAGE UnboxedTuples #-}
 module T24702a where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.List (foldl, map, replicate)
 import Data.Function (($))
 import Control.Monad (sequence)

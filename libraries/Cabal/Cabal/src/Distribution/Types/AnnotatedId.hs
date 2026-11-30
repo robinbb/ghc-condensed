@@ -5,7 +5,6 @@ module Distribution.Types.AnnotatedId
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Package
 import Distribution.Types.ComponentName

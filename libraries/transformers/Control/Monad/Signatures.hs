@@ -30,6 +30,7 @@ module Control.Monad.Signatures (
 --
 -- This implies that on entry to the continuation any outer monad
 -- transformer effect inside @callCC@ will have been rolled back.
+
 type CallCC m a b = ((a -> m b) -> m a) -> m a
 
 -- | Signature of the @catchE@ operation,

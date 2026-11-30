@@ -185,7 +185,7 @@ desugarPat x pat = case pat of
           , Just tc <- tyConAppTyCon_maybe arg_ty
           , tc == listTyCon
           -- `pat` looks like `coerce toList -> [p1,...,pn]`.
-          -- Now take care of -XRebindableSyntax:
+          -- Now take care of rebindable syntax:
           , let is_to_list (HsVar _ (L _ to_list)) = to_list `hasKnownKey` toListClassOpKey
                 is_to_list (XExpr (WrapExpr _ e))  = is_to_list e
                 is_to_list _                       = False

@@ -1,3 +1,4 @@
+import Prelude (fromInteger, fromRational, negate)
 import Data.List (foldl)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (($))

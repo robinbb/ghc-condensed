@@ -1,19 +1,19 @@
-	Sat Nov 28 18:11 2026 Time and Allocation Profiling Report  (Final)
+	Sun Nov 29 17:57 2026 Time and Allocation Profiling Report  (Final)
 
 	   scc003 +RTS -p -RTS
 
-	total time  =        0.19 secs   (186 ticks @ 1000 us, 1 processor)
+	total time  =        0.23 secs   (233 ticks @ 1000 us, 1 processor)
 	total alloc = 195,486,696 bytes  (excludes profiling overheads)
 
 COST CENTRE  MODULE               SRC                                                          %time %alloc
 
-fib          Main                 scc003.hs:12:1-50                                             36.0   66.7
-<            GHC.Internal.Classes libraries/ghc-internal/src/GHC/Internal/Classes.hs:417:5-42   17.2    0.0
--            GHC.Internal.Num     libraries/ghc-internal/src/GHC/Internal/Num.hs:75:5-38        17.2    0.0
-$fNumInt_$c- GHC.Internal.Num     libraries/ghc-internal/src/GHC/Internal/Num.hs:111:10         11.8   22.2
-$fNumInt_$c+ GHC.Internal.Num     libraries/ghc-internal/src/GHC/Internal/Num.hs:110:10          8.1   11.1
-+            GHC.Internal.Num     libraries/ghc-internal/src/GHC/Internal/Num.hs:75:5-38         7.0    0.0
-ltInt        GHC.Internal.Classes libraries/ghc-internal/src/GHC/Internal/Classes.hs:567:8-14    2.7    0.0
+fib          Main                 scc003.hs:13:1-50                                             30.5   66.7
+<            GHC.Internal.Classes libraries/ghc-internal/src/GHC/Internal/Classes.hs:417:5-42   18.5    0.0
+-            GHC.Internal.Num     libraries/ghc-internal/src/GHC/Internal/Num.hs:75:5-38        16.3    0.0
+$fNumInt_$c+ GHC.Internal.Num     libraries/ghc-internal/src/GHC/Internal/Num.hs:110:10         14.6   11.1
++            GHC.Internal.Num     libraries/ghc-internal/src/GHC/Internal/Num.hs:75:5-38         8.6    0.0
+ltInt        GHC.Internal.Classes libraries/ghc-internal/src/GHC/Internal/Classes.hs:567:8-14    8.2    0.0
+$fNumInt_$c- GHC.Internal.Num     libraries/ghc-internal/src/GHC/Internal/Num.hs:111:10          3.4   22.2
 
 
                                                                                                                                                                                                                                 individual      inherited
@@ -42,7 +42,7 @@ MAIN                                         MAIN                               
   runMainIO1                                 GHC.Internal.TopHandler                                      <no location info>                                                                                 307           1    0.0    0.0     0.0    0.0
    setHandler1                               GHC.Internal.Conc.Signal                                     <no location info>                                                                                 308           1    0.0    0.0     0.0    0.0
     bracket2                                 GHC.Internal.Control.Exception.Base                          <no location info>                                                                                 310           1    0.0    0.0     0.0    0.0
-   main                                      Main                                                         scc003.hs:6:1-22                                                                                   312           0    0.0    0.0     0.0    0.0
+   main                                      Main                                                         scc003.hs:7:1-22                                                                                   312           0    0.0    0.0     0.0    0.0
     print                                    GHC.Internal.System.IO                                       libraries/ghc-internal/src/GHC/Internal/System/IO.hs:59:1-5                                        313           1    0.0    0.0     0.0    0.0
      print1                                  GHC.Internal.System.IO                                       <no location info>                                                                                 314           1    0.0    0.0     0.0    0.0
       hPutStr2                               GHC.Internal.IO.Handle.Text                                  <no location info>                                                                                 315           1    0.0    0.0     0.0    0.0
@@ -62,28 +62,28 @@ MAIN                                         MAIN                               
                 mkUTF8                       GHC.Internal.IO.Encoding.UTF8                                libraries/ghc-internal/src/GHC/Internal/IO/Encoding/UTF8.hs:56:1-6                                 377           0    0.0    0.0     0.0    0.0
                  utf8_encode                 GHC.Internal.IO.Encoding.UTF8                                libraries/ghc-internal/src/GHC/Internal/IO/Encoding/UTF8.hs:230:1-11                               378           1    0.0    0.0     0.0    0.0
                   $wutf8_encode              GHC.Internal.IO.Encoding.UTF8                                libraries/ghc-internal/src/GHC/Internal/IO/Encoding/UTF8.hs:230:1-11                               379           1    0.0    0.0     0.0    0.0
-      show                                   GHC.Internal.Show                                            libraries/ghc-internal/src/GHC/Internal/Show.hs:148:5-30                                           344           1    0.0    0.0     0.0    0.0
-       $fShowInt_$cshow                      GHC.Internal.Show                                            libraries/ghc-internal/src/GHC/Internal/Show.hs:208:10-17                                          345           1    0.0    0.0     0.0    0.0
-        itos                                 GHC.Internal.Show                                            libraries/ghc-internal/src/GHC/Internal/Show.hs:466:1-4                                            365           1    0.0    0.0     0.0    0.0
-         $fShowCallStack_itos'               GHC.Internal.Show                                            libraries/ghc-internal/src/GHC/Internal/Show.hs:478:5-9                                            366           7    0.0    0.0     0.0    0.0
+      show                                   GHC.Internal.Show                                            libraries/ghc-internal/src/GHC/Internal/Show.hs:150:5-30                                           344           1    0.0    0.0     0.0    0.0
+       $fShowInt_$cshow                      GHC.Internal.Show                                            libraries/ghc-internal/src/GHC/Internal/Show.hs:210:10-17                                          345           1    0.0    0.0     0.0    0.0
+        itos                                 GHC.Internal.Show                                            libraries/ghc-internal/src/GHC/Internal/Show.hs:468:1-4                                            365           1    0.0    0.0     0.0    0.0
+         $fShowCallStack_itos'               GHC.Internal.Show                                            libraries/ghc-internal/src/GHC/Internal/Show.hs:480:5-9                                            366           7    0.0    0.0     0.0    0.0
  CAF                                         Main                                                         <entire-module>                                                                                    305           0    0.0    0.0   100.0  100.0
-  main                                       Main                                                         scc003.hs:6:1-22                                                                                   311           1    0.0    0.0   100.0  100.0
-   f                                         Main                                                         scc003.hs:9:1-41                                                                                   346           1    0.0    0.0   100.0  100.0
-    f.\                                      Main                                                         scc003.hs:9:32-41                                                                                  355           1    0.0    0.0    98.4   99.2
-     fib                                     Main                                                         scc003.hs:12:1-50                                                                                  358     2692537   35.5   66.1    98.4   99.2
-      <                                      GHC.Internal.Classes                                         libraries/ghc-internal/src/GHC/Internal/Classes.hs:417:5-42                                        359     2692537   17.2    0.0    19.4    0.0
-       ltInt                                 GHC.Internal.Classes                                         libraries/ghc-internal/src/GHC/Internal/Classes.hs:567:8-14                                        360     2692537    2.2    0.0     2.2    0.0
-      -                                      GHC.Internal.Num                                             libraries/ghc-internal/src/GHC/Internal/Num.hs:75:5-38                                             363     2692536   16.7    0.0    28.5   22.0
-       $fNumInt_$c-                          GHC.Internal.Num                                             libraries/ghc-internal/src/GHC/Internal/Num.hs:111:10                                              364     2692536   11.8   22.0    11.8   22.0
-      +                                      GHC.Internal.Num                                             libraries/ghc-internal/src/GHC/Internal/Num.hs:75:5-38                                             361     1346268    7.0    0.0    15.1   11.0
-       $fNumInt_$c+                          GHC.Internal.Num                                             libraries/ghc-internal/src/GHC/Internal/Num.hs:110:10                                              362     1346268    8.1   11.0     8.1   11.0
+  main                                       Main                                                         scc003.hs:7:1-22                                                                                   311           1    0.0    0.0   100.0  100.0
+   f                                         Main                                                         scc003.hs:10:1-41                                                                                  346           1    0.0    0.0   100.0  100.0
+    f.\                                      Main                                                         scc003.hs:10:32-41                                                                                 355           1    0.0    0.0    99.6   99.2
+     fib                                     Main                                                         scc003.hs:13:1-50                                                                                  358     2692537   30.0   66.1    99.6   99.2
+      <                                      GHC.Internal.Classes                                         libraries/ghc-internal/src/GHC/Internal/Classes.hs:417:5-42                                        359     2692537   18.5    0.0    26.6    0.0
+       ltInt                                 GHC.Internal.Classes                                         libraries/ghc-internal/src/GHC/Internal/Classes.hs:567:8-14                                        360     2692537    8.2    0.0     8.2    0.0
+      -                                      GHC.Internal.Num                                             libraries/ghc-internal/src/GHC/Internal/Num.hs:75:5-38                                             363     2692536   16.3    0.0    19.7   22.0
+       $fNumInt_$c-                          GHC.Internal.Num                                             libraries/ghc-internal/src/GHC/Internal/Num.hs:111:10                                              364     2692536    3.4   22.0     3.4   22.0
+      +                                      GHC.Internal.Num                                             libraries/ghc-internal/src/GHC/Internal/Num.hs:75:5-38                                             361     1346268    8.6    0.0    23.2   11.0
+       $fNumInt_$c+                          GHC.Internal.Num                                             libraries/ghc-internal/src/GHC/Internal/Num.hs:110:10                                              362     1346268   14.6   11.0    14.6   11.0
      +                                       GHC.Internal.Num                                             libraries/ghc-internal/src/GHC/Internal/Num.hs:75:5-38                                             356           1    0.0    0.0     0.0    0.0
       $fNumInt_$c+                           GHC.Internal.Num                                             libraries/ghc-internal/src/GHC/Internal/Num.hs:110:10                                              357           1    0.0    0.0     0.0    0.0
-    f.x'                                     Main                                                         scc003.hs:9:11-21                                                                                  347           1    0.0    0.0     1.6    0.8
-     fib                                     Main                                                         scc003.hs:12:1-50                                                                                  348       21891    0.5    0.5     1.6    0.8
-      <                                      GHC.Internal.Classes                                         libraries/ghc-internal/src/GHC/Internal/Classes.hs:417:5-42                                        349       21891    0.0    0.0     0.5    0.0
-       ltInt                                 GHC.Internal.Classes                                         libraries/ghc-internal/src/GHC/Internal/Classes.hs:567:8-14                                        350       21891    0.5    0.0     0.5    0.0
-      -                                      GHC.Internal.Num                                             libraries/ghc-internal/src/GHC/Internal/Num.hs:75:5-38                                             353       21890    0.5    0.0     0.5    0.2
+    f.x'                                     Main                                                         scc003.hs:10:11-21                                                                                 347           1    0.0    0.0     0.4    0.8
+     fib                                     Main                                                         scc003.hs:13:1-50                                                                                  348       21891    0.4    0.5     0.4    0.8
+      <                                      GHC.Internal.Classes                                         libraries/ghc-internal/src/GHC/Internal/Classes.hs:417:5-42                                        349       21891    0.0    0.0     0.0    0.0
+       ltInt                                 GHC.Internal.Classes                                         libraries/ghc-internal/src/GHC/Internal/Classes.hs:567:8-14                                        350       21891    0.0    0.0     0.0    0.0
+      -                                      GHC.Internal.Num                                             libraries/ghc-internal/src/GHC/Internal/Num.hs:75:5-38                                             353       21890    0.0    0.0     0.0    0.2
        $fNumInt_$c-                          GHC.Internal.Num                                             libraries/ghc-internal/src/GHC/Internal/Num.hs:111:10                                              354       21890    0.0    0.2     0.0    0.2
       +                                      GHC.Internal.Num                                             libraries/ghc-internal/src/GHC/Internal/Num.hs:75:5-38                                             351       10945    0.0    0.0     0.0    0.1
        $fNumInt_$c+                          GHC.Internal.Num                                             libraries/ghc-internal/src/GHC/Internal/Num.hs:110:10                                              352       10945    0.0    0.1     0.0    0.1
@@ -108,7 +108,7 @@ MAIN                                         MAIN                               
   lvl51                                      GHC.Internal.IO.Encoding                                     <no location info>                                                                                 331           1    0.0    0.0     0.0    0.0
   lvl53                                      GHC.Internal.IO.Encoding                                     <no location info>                                                                                 328           1    0.0    0.0     0.0    0.0
  CAF                                         GHC.Internal.IO.Encoding.Iconv                               <entire-module>                                                                                    281           0    0.0    0.0     0.0    0.0
-  localeEncodingName                         GHC.Internal.IO.Encoding.Iconv                               libraries/ghc-internal/src/GHC/Internal/IO/Encoding/Iconv.hs:73:1-18                               326           1    0.0    0.0     0.0    0.0
+  localeEncodingName                         GHC.Internal.IO.Encoding.Iconv                               libraries/ghc-internal/src/GHC/Internal/IO/Encoding/Iconv.hs:75:1-18                               326           1    0.0    0.0     0.0    0.0
  CAF                                         GHC.Internal.IO.Handle.FD                                    <entire-module>                                                                                    273           0    0.0    0.0     0.0    0.0
   stderr                                     GHC.Internal.IO.Handle.FD                                    libraries/ghc-internal/src/GHC/Internal/IO/Handle/FD.hs:83:1-6                                     394           1    0.0    0.0     0.0    0.0
    initLocaleEncoding                        GHC.Internal.IO.Encoding                                     libraries/ghc-internal/src/GHC/Internal/IO/Encoding.hs:207:1-18                                    398           0    0.0    0.0     0.0    0.0

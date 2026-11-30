@@ -3,6 +3,9 @@ module T23002
     bfEnc,
     bfDec) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.List (length, zip, zipWith, (!!))
 import Data.Function (($))
 import Data.Ord (Ord((<)))

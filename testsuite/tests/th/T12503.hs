@@ -2,6 +2,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T12503 where
 
+import Control.Monad (fail, (>>=))
+
 import Control.Monad (Monad(return))
 
 import Language.Haskell.TH

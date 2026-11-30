@@ -2,6 +2,7 @@
 #include "unboxery.h"
 
 module RA(rA,rAs) where
+import Prelude (fromRational, negate)
 import Types
 
 rA

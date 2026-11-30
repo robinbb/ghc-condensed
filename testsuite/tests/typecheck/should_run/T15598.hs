@@ -1,6 +1,5 @@
 {-# LANGUAGE
     GADTSyntax
-  , RebindableSyntax
 #-}
 
 import Prelude hiding ((>>=))

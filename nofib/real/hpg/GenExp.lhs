@@ -37,6 +37,7 @@ to be selected at stage 2 above.
 >     gen_exps
 >     ) where
 
+> import Prelude (fromInteger)
 > import Data.List (length, map, (++))
 > import Data.Bool (Bool(False, True), not, otherwise)
 > import Data.Char (Char)

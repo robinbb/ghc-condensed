@@ -2,6 +2,8 @@
 
 module InlinePatSyn_NoInlineBuilder where
 
+import Prelude (fromInteger)
+
 import Data.Either (Either(Left))
 import Prelude (Num((+)))
 

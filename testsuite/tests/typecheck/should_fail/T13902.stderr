@@ -1,5 +1,5 @@
 
-T13902.hs:10:5: error: [GHC-83865]
+T13902.hs:14:5: error: [GHC-83865]
     • Couldn't match expected type ‘t0 -> Int’ with actual type ‘Int’
     • The function ‘f’ is applied to two visible arguments,
         but its type ‘a -> a’ has only one

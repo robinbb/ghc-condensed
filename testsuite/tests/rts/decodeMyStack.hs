@@ -1,5 +1,9 @@
 module Main where
 
+import Data.Eq ((==))
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.Tuple (snd)
 import Data.Function (($), (.))
 import Control.Monad (mapM_)

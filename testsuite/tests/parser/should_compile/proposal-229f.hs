@@ -2,6 +2,9 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE OverloadedLists #-}
 
+import Control.Monad ((>>))
+import Data.String (fromString)
+import GHC.IsList (fromListN)
 import System.IO
 import Proposal229f_instances
 

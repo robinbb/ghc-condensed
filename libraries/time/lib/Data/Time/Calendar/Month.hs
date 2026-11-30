@@ -11,6 +11,8 @@ module Data.Time.Calendar.Month (
     fromMonthDayValid,
 ) where
 
+import Control.Monad ((>>=))
+
 import Data.List ((++))
 import Data.Maybe (Maybe)
 import Data.Function (($), (.))

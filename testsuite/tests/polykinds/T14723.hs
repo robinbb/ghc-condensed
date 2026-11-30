@@ -4,6 +4,8 @@
 
 module T14723 () where
 
+import Control.Monad ((>>=))
+
 import Data.Int (Int)
 import System.IO (IO)
 import Prelude (undefined, type (~))

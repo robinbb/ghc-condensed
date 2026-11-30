@@ -1,5 +1,8 @@
 module Main where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Char (Char)
@@ -23,10 +26,10 @@ foo x = 'b'
 -- 4^
 
 p1,p2,p3,p4 :: (Int,Int)
-p1 = (18,6)
-p2 = (20,5)
-p3 = (20,11)
-p4 = (22,5)
+p1 = (21,6)
+p2 = (23,5)
+p3 = (23,11)
+p4 = (25,5)
 
 selectPoint' :: HieFile -> (Int,Int) -> HieAST Int
 selectPoint' hf loc =

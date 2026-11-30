@@ -1,5 +1,7 @@
 -- !!! test ioeGetErrorString
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
 import Control.Monad (Monad(return, (>>)))
 import System.IO
 import System.IO.Error

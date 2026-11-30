@@ -2,6 +2,8 @@
 {-# LANGUAGE RecordWildCards #-}
 module Test.Cabal.DecodeShowBuildInfo where
 
+import Prelude (fromInteger)
+
 import Data.List (and, drop, filter, null, zipWith, (++))
 import Data.Maybe (Maybe(Just))
 import Data.Either (Either(Left, Right))

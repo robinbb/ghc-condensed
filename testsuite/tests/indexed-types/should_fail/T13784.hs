@@ -4,6 +4,10 @@
 
 module T13784 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Semigroup (Semigroup((<>)))
 import Text.Show (Show(show))
 

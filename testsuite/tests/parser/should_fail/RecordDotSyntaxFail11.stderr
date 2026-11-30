@@ -1,4 +1,4 @@
-RecordDotSyntaxFail11.hs:11:3: error: [GHC-39999]
+RecordDotSyntaxFail11.hs:15:3: error: [GHC-39999]
     • Ambiguous type variable ‘a0’ arising from a use of ‘print’
       prevents the constraint ‘(GHC.Internal.Show.Show
                                   a0)’ from being solved.
@@ -23,7 +23,7 @@ RecordDotSyntaxFail11.hs:11:3: error: [GHC-39999]
         do let a = Foo {foo = ...}
            print $ (.foo.bar.baz) a
 
-RecordDotSyntaxFail11.hs:11:11: error: [GHC-39999]
+RecordDotSyntaxFail11.hs:15:11: error: [GHC-39999]
     • No instance for ‘GHC.Internal.Records.HasField "baz" Int a0’
         arising from the record selector ‘foo.bar.baz’
       NB: ‘Int’ is not a record type.

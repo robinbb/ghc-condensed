@@ -16,8 +16,8 @@
     `DuplicateRecordFields`, `Arrows`, `LambdaCase`,
     `TraditionalRecordSyntax`, `MonomorphismRestriction`,
     `FlexibleContexts`, `FlexibleInstances`, `TypeSynonymInstances`,
-    `ExplicitLevelImports`, `ImplicitStagePersistence`, `ListTuplePuns` and
-    `ImplicitPrelude` constructors of `Extension`.
+    `ExplicitLevelImports`, `ImplicitStagePersistence`, `ListTuplePuns`,
+    `ImplicitPrelude` and `RebindableSyntax` constructors of `Extension`.
     GHC no longer has those extensions: there is one layout rule, every type
     has a `Typeable` instance, a data type declaration never has a context
     (a `DataD` or `NewtypeD` with one is refused), class methods may always

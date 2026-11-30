@@ -35,6 +35,8 @@ module GHC.StgToJS.Linker.Linker
   )
 where
 
+import Data.String (fromString)
+
 import GHC.Prelude
 
 import GHC.Platform.Host (hostPlatformArchOS)

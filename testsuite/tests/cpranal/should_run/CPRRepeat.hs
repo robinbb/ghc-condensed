@@ -1,3 +1,4 @@
+import Prelude (fromInteger)
 import Data.List ((!!))
 import System.IO (print)
 repeat' :: x -> [x]

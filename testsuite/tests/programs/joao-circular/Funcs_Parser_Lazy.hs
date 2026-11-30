@@ -2,6 +2,10 @@
 
 module Funcs_Parser_Lazy ( runParser ) where
 
+import Data.Eq ((==))
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(False, True))
 import Data.Function ((.))
 import Control.Monad (Monad(return))

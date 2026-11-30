@@ -165,6 +165,7 @@ genMod (mod, pragmas, internal, binders, sync) = do
     src = unlines $
       [ pragmas
       , "module " ++ mod ++ " ("++ exports ++") where"
+      , "import Prelude (fromInteger)"
       ] ++ internal ++ decls
 
 cleanup :: (String, String, [String], [(String, String)], Sync) -> IO ()

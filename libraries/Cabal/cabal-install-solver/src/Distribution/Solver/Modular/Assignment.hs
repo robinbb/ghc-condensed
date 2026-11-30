@@ -6,7 +6,6 @@ module Distribution.Solver.Modular.Assignment
     , toCPs
     ) where
 
-import Prelude ()
 import Distribution.Solver.Compat.Prelude hiding (pi)
 
 import qualified Data.Array as A

@@ -170,7 +170,7 @@ rnUntypedBracket e br_body
        ; ps_var <- newMutVar []
        ; (body', fvs_e) <-
          -- See Note [Rebindable syntax and Template Haskell]
-         unsetXOptM LangExt.RebindableSyntax $
+         setGOptM Opt_StandardSyntaxNames $
          setThLevel (UntypedBrack cur_level ps_var) $
                   rn_utbracket br_body
        ; pendings <- readMutVar ps_var
@@ -555,16 +555,16 @@ to try and
 
 {- Note [Rebindable syntax and Template Haskell]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-When processing Template Haskell quotes with Rebindable Syntax (RS) enabled,
-there are two possibilities: apply the RS rules to the quotes or don't.
+When processing Template Haskell quotes under Rebindable Syntax (RS), which is
+always on here, there are two possibilities: apply the RS rules to the quotes
+or don't.
 
-One might expect that with {-# LANGUAGE RebindableSyntax #-} at the top of a
-module, any 'if' expression would end up being turned into a call to whatever
-'ifThenElse' function is in scope, regardless of whether the said if expression
-appears in "normal" Haskell code or in a TH quote. This however comes with its
-problems. Consider the following code:
+One might expect that any 'if' expression would end up being turned into a
+call to whatever 'ifThenElse' function is in scope, regardless of whether the
+said if expression appears in "normal" Haskell code or in a TH quote. This
+however comes with its problems. Consider the following code:
 
-  {-# LANGUAGE TemplateHaskell, RebindableSyntax #-}
+  {-# LANGUAGE TemplateHaskell #-}
 
   module X where
 
@@ -594,7 +594,7 @@ without triggering surprising/bad behaviour for users. For instance, the
 following code is expected to be rejected (because of the lack of suitable
 'fromInteger'/'ifThenElse' functions in scope):
 
-  {-# LANGUAGE TemplateHaskell, RebindableSyntax #-}
+  {-# LANGUAGE TemplateHaskell #-}
 
   module X where
 
@@ -605,9 +605,10 @@ following code is expected to be rejected (because of the lack of suitable
          runIO $ print stuff
          return [] )
 
-The conclusion is that even if RS is enabled for a given module, GHC disables it
-when processing untyped TH quotes from that module, to avoid the aforementioned
-problems, but keeps it on while processing typed TH quotes.
+The conclusion is that GHC renames untyped TH quotes with the standard syntax
+names (Opt_StandardSyntaxNames; see Note [Standard syntax names] in
+GHC.Rename.Env), to avoid the aforementioned problems, but keeps the syntax
+rebindable while processing typed TH quotes.
 
 This note and approach originated in #18102.
 

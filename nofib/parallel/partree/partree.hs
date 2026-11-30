@@ -5,6 +5,9 @@
 
 module Main where
 
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
+
 import Data.List (foldl1, iterate, take, unwords, (++))
 import Data.Ord (Ord(max))
 import Data.Int (Int)

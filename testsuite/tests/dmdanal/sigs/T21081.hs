@@ -2,6 +2,9 @@
 
 module T21081 where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.List (sum)
 import Data.Tuple (fst, snd)
 import Data.Bool (Bool(False, True))

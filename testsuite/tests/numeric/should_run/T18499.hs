@@ -1,3 +1,5 @@
+import Control.Monad ((>>))
+import Prelude (fromInteger, negate)
 import Data.Int (Int)
 import Data.Word (Word)
 import Text.Show (Show)

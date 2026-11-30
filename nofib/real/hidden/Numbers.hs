@@ -1,4 +1,5 @@
 module Numbers(Number) where
+import Prelude (fromRational)
 import Data.Eq (Eq((/=), (==)))
 import Data.Ord (Ord((<), (<=), (>)))
 import Text.Read (Read(readsPrec))

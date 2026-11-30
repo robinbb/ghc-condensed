@@ -1,4 +1,6 @@
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger, negate)
 import Data.Either (Either(Left, Right))
 import Control.Monad (Monad(return), mapM_, sequence, (=<<))
 import Data.Bounded (Bounded(minBound))

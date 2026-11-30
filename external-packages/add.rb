@@ -254,7 +254,8 @@ def implicit_prelude_skips(dirs)
   skips = []
   dirs.each do |dir|
     Dir.glob(File.join(ROOT, dir, '**', '*.{hs,lhs,hsc,hs-boot,hsig,x,y,cabal}'), File::FNM_DOTMATCH).each do |f|
-      next unless File.file?(f) && File.binread(f).match?(/\bNoImplicitPrelude\b/)
+      # RebindableSyntax implies NoImplicitPrelude
+      next unless File.file?(f) && File.binread(f).match?(/\b(NoImplicitPrelude|RebindableSyntax)\b/)
 
       rel = f.delete_prefix(REPO + '/')
       skips << (f.end_with?('.cabal') ? File.dirname(rel) + '/*' : rel)

@@ -7,6 +7,8 @@ module GHC.HsToCore.Foreign.Wasm
   )
 where
 
+import Data.String (fromString)
+
 import Data.List
   ( intercalate,
     stripPrefix,

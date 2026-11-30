@@ -1,4 +1,5 @@
 {-# LANGUAGE ForeignFunctionInterface, CPP #-}
+import Prelude (fromInteger)
 import System.IO (IO)
 import Foreign.C
 foreign import ccall unsafe "test" test :: CInt -> IO ()

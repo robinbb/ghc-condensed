@@ -1,3 +1,4 @@
+import Prelude (fromInteger)
 import Data.Function (($))
 import System.IO (IO, print)
 import T20598a

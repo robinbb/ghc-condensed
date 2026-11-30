@@ -1,0 +1,11 @@
+--- a/external-packages/pandoc/pandoc-lua-engine/src/Text/Pandoc/Lua/Marshal/Template.hs
++++ b/external-packages/pandoc/pandoc-lua-engine/src/Text/Pandoc/Lua/Marshal/Template.hs
+@@ -16,7 +16,7 @@ module Text.Pandoc.Lua.Marshal.Template
+ 
+ import Data.Text (Text)
+ import HsLua as Lua
+-import HsLua.Core.Utf8 as Lua
++import qualified HsLua.Core.Utf8 as Lua
+ import Text.Pandoc.Error (PandocError)
+ import Text.Pandoc.Lua.PandocLua (unPandocLua)
+ import Text.Pandoc.Templates (Template, compileTemplate, runWithDefaultPartials)

@@ -32,7 +32,6 @@ module Distribution.Client.ProjectPlanning.SetupPolicy
 where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.Client.ProjectPlanning.Types (SetupScriptStyle (..))
 import Distribution.Client.SolverInstallPlan (SolverPlanPackage)

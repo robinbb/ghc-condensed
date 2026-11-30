@@ -35,6 +35,8 @@ module System.Posix.DynamicLinker.Prim (
 
 where
 
+import Prelude (fromInteger)
+
 import Data.List (foldl)
 import Data.Bool (Bool(True))
 import Text.Read (Read)

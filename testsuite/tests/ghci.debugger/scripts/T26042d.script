@@ -1,6 +1,6 @@
 :load T26042d.hs
 
-:break 8
+:break 10
 main
 :list
 :stepout

@@ -1,5 +1,5 @@
 :load T18045
-:break 25
+:break 26
 solve [[3],[1,2],[2,3]]
 :continue
 dist

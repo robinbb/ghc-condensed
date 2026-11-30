@@ -1,4 +1,5 @@
 -- Check that nothing goes wrong with UNPACK in recursive case.
+import Prelude (fromInteger)
 import Data.List (take)
 import Data.Maybe (Maybe(Just))
 import Data.Function (($))

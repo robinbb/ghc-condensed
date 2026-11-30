@@ -1,5 +1,8 @@
 module Data.Map.Internal.Debug where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
 import Data.List (concat, reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True), otherwise, (&&), (||))

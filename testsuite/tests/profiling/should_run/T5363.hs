@@ -1,3 +1,4 @@
+import Prelude (fromInteger)
 import Data.List (length, map, sum)
 import Data.Function (($))
 import Data.Int (Int)

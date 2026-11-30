@@ -3,5 +3,5 @@ T24296: Uncaught exception ghc-internal:GHC.Internal.Exception.ErrorCall:
 tricky called with at least two args
 
 HasCallStack backtrace:
-  error, called at T24296.hs:19:7 in main:Main
+  error, called at T24296.hs:21:7 in main:Main
 

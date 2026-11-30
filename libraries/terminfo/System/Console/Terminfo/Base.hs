@@ -41,6 +41,8 @@ module System.Console.Terminfo.Base(
                             ) where
 
 
+import Prelude (fromInteger, negate)
+
 import Data.List (map, null, repeat, reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True), not, otherwise, (||))

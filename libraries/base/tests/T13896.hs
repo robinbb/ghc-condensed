@@ -1,3 +1,4 @@
+import Control.Monad ((>>))
 import Data.List (filter, null, (++))
 import Data.Bool (not)
 import Data.Function (($), (.))

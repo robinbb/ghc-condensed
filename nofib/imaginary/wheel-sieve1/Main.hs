@@ -2,6 +2,8 @@
 -- Colin Runciman (colin@cs.york.ac.uk); March 1996.
 -- See article "Lazy wheel sieves and spirals of primes" (to appear, JFP).
 
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
 import Data.List (head, tail, zipWith, (++), (!!))
 import Data.Bool (Bool(True), (&&), (||))
 import Data.Function (const, ($))

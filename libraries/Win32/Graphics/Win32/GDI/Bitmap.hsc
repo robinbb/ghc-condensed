@@ -83,6 +83,10 @@ module Graphics.Win32.GDI.Bitmap(
 
         ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import System.Win32.Types
 import Graphics.Win32.GDI.Types
 

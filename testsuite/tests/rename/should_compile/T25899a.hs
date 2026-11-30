@@ -8,6 +8,8 @@ module T25899a
     , data v       -- exports term v
     ) where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 class C a where

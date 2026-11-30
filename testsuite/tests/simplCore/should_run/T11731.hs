@@ -1,5 +1,8 @@
 module Main (main ) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.Tuple (fst, snd)
 import Control.Monad (Monad(return))
 import Data.Int (Int)

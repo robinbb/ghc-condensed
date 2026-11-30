@@ -13,7 +13,6 @@ module Distribution.Client.Types.AllowNewer
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.Parsec (parsecLeadingCommaNonEmpty)
 import Distribution.Types.PackageId (PackageId, PackageIdentifier (..))

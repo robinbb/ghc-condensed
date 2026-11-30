@@ -3,6 +3,8 @@
 
 module GadtConstructorArgs (Boo(..)) where
 
+import GHC.Records (getField)
+
 import Prelude
 
 data Boo where

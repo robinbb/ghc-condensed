@@ -3,6 +3,10 @@
 
 module Main (main) where
 
+import Data.Eq ((==))
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import Data.Functor ((<$>))
 import Control.Monad ((=<<))

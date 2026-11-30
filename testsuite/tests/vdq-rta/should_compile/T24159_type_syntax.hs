@@ -2,6 +2,8 @@
 
 module T24159_type_syntax where
 
+import Prelude (fromInteger)
+
 import Data.Function (id)
 import Data.String (String)
 import Text.Show (Show(show))

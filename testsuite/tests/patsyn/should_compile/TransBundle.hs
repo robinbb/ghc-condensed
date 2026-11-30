@@ -1,5 +1,7 @@
 module TransAssociated(A(..)) where
 
+import Prelude (fromInteger)
+
 import Bundle (A(..))
 
 foo = MkA 5

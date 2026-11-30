@@ -7,6 +7,7 @@ contributed by Louis Wasserman
 {-# LANGUAGE BangPatterns, MagicHash, UnboxedTuples #-}
 {-# OPTIONS_GHC -funfolding-use-threshold=32 #-}
 
+import Prelude (fromInteger, negate)
 import Data.Tuple (uncurry)
 import Data.Bool (otherwise)
 import Data.Function (($), (.))

@@ -2,6 +2,8 @@
 
 module ShouldCompile where
 
+import Control.Monad ((>>=))
+
 import Data.Maybe (Maybe(Nothing))
 import Data.Either (Either)
 import Data.Char (Char)

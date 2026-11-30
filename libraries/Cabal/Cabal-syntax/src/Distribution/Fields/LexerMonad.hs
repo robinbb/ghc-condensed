@@ -33,7 +33,6 @@ import qualified Data.List.NonEmpty as NE
 import Distribution.Compat.Prelude
 import Distribution.Parsec.Position (Position (..), positionRow, showPos)
 import Distribution.Parsec.Warning (PWarnType (..), PWarning (..))
-import Prelude ()
 
 import qualified Data.Map.Strict as Map
 

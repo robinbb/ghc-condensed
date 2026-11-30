@@ -1,6 +1,8 @@
 
 module T10176(buggy) where
 
+import Control.Monad ((>>))
+
 import Data.Bool (Bool(True))
 import Data.Function (const, ($), (.))
 import Data.Functor (Functor(fmap))

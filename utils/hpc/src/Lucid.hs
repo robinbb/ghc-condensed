@@ -34,6 +34,8 @@ module Lucid
   , width_
   ) where
 
+import Data.String (fromString)
+
 import Data.List (map)
 import Data.Bool (not, otherwise, (&&))
 import Data.Function (($))

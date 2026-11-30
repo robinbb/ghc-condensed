@@ -2,6 +2,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T25127_data_inst where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool, not)
 import Data.Function ((.))
 import Data.Int (Int)

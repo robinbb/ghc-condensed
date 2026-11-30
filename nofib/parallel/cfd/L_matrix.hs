@@ -1,5 +1,9 @@
 module L_matrix ( l_mat, l_mat' ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import S_Array
 import Defs
 

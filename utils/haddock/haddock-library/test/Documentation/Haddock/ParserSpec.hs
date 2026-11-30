@@ -3,6 +3,8 @@
 
 module Documentation.Haddock.ParserSpec (main, spec) where
 
+import Data.String (fromString)
+
 import Data.Char (isSpace)
 import Data.String
 import qualified Data.Text as T

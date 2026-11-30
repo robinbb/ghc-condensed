@@ -2,6 +2,8 @@
 
 module Main where
 
+import Prelude (fromRational)
+
 import Data.List ((++))
 import Data.Eq (Eq)
 import Text.Show (Show(show))

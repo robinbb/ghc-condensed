@@ -7,6 +7,7 @@
 
 
 module Funcs_Lexer where
+import Control.Monad ((>>), (>>=))
 import Data.List (span)
 import Data.Bool ((||))
 import Control.Monad (Monad(return))

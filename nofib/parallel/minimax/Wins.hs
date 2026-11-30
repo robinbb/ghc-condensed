@@ -1,5 +1,9 @@
 module Wins where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 type Win = [[Int]]
 
 wins :: [Win]

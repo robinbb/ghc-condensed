@@ -10,6 +10,10 @@
 
 module Foo where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Text.Show (Show)
 
 type SqMat a = SM Nil a

@@ -1,4 +1,5 @@
 module HSCParser where
+import Prelude (fromInteger)
 import Data.List (all, null, (++))
 import Data.Bool (Bool(False, True), otherwise, (&&), (||))
 import Data.Char (Char)

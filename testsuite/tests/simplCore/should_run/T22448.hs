@@ -1,5 +1,6 @@
 {-# LANGUAGE MonoLocalBinds #-}
 {-# OPTIONS_GHC -fno-specialise-incoherents #-}
+import Control.Monad ((>>))
 import Data.Function (($))
 import Data.String (String)
 import Data.Semigroup (Semigroup((<>)))

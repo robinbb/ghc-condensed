@@ -2,6 +2,9 @@
 
 module Main where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger, fromRational)
+
 import Data.Bool (Bool(True))
 import Data.Function (id, ($))
 import Control.Monad (mapM_)

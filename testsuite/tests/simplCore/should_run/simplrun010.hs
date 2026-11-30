@@ -6,6 +6,8 @@
 
 module Main(main) where
 
+import Control.Monad ((>>=))
+
 import Data.List (map, (++))
 import Data.Bool (Bool(False, True))
 import Data.Char (Char)

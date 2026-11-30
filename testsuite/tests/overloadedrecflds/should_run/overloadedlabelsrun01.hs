@@ -3,6 +3,7 @@
 {-# LANGUAGE OverloadedLabels
   #-}
 
+import Control.Monad ((>>))
 import Data.Bool (Bool(False, True))
 import System.IO (print)
 import GHC.OverloadedLabels

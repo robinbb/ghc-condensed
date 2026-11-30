@@ -14,6 +14,7 @@ This module gathers the others together to generate and print the program.
 >     main
 >     ) where
 
+> import Prelude (fromInteger)
 > import Data.List (head, map, span, tail, unlines, (++))
 > import Data.Function (id, ($), (.))
 > import Data.Eq (Eq((/=), (==)))

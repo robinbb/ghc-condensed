@@ -2,6 +2,8 @@
 module ShouldCompile where
 
 -- exposed a bug in the NCG in 6.4.2
+import Prelude (fromInteger)
+
 import GHC.Base
 import GHC.Num.Integer
 

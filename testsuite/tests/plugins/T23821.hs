@@ -2,6 +2,8 @@
 {-# LANGUAGE ExtendedDefaultRules #-}
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import Control.Applicative (Applicative(pure))
 import Data.Int (Int)

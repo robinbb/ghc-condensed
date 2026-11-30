@@ -112,6 +112,8 @@ module GHC.Types.Name.Occurrence (
         FastStringEnv, emptyFsEnv, lookupFsEnv, extendFsEnv, mkFsEnv
     ) where
 
+import Data.String (fromString)
+
 import GHC.Prelude
 
 import GHC.Builtin.Uniques

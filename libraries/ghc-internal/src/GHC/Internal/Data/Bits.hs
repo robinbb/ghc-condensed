@@ -58,6 +58,8 @@ module GHC.Internal.Data.Bits (
   And(..), Ior(..), Xor(..), Iff(..)
  ) where
 
+import GHC.Internal.Base ((>>=), (>>))
+
 import GHC.Internal.Base
 import GHC.Internal.Bits
 import GHC.Internal.Enum

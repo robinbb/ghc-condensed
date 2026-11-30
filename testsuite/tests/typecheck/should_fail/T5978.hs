@@ -1,6 +1,10 @@
 {-# LANGUAGE FunctionalDependencies #-}
 module T5978 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Bool (Bool)
 import Data.Char (Char)
 import Data.Function (id)

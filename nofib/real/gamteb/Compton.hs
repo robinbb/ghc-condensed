@@ -5,6 +5,8 @@
 --
 module Compton (compton) where
 
+import Prelude (fromInteger, fromRational)
+
 import Data.Bool (Bool(False, True))
 import Data.Ord (Ord((<), (<=), (>)))
 import Prelude (Floating(exp, log, sqrt), Fractional((/)),

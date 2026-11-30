@@ -1,5 +1,8 @@
 module Main (integrate1D, main) where
 
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger, fromRational)
+
 import Data.List (head, map, sum, tail, take, zipWith, (!!))
 import Data.Function (($))
 import Text.Read (read)

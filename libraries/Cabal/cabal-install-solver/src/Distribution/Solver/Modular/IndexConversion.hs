@@ -3,7 +3,6 @@ module Distribution.Solver.Modular.IndexConversion
     ) where
 
 import Distribution.Solver.Compat.Prelude
-import Prelude ()
 
 import qualified Data.List as L
 import qualified Data.Map.Strict as M

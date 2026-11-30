@@ -2,6 +2,8 @@
 
 module Main where
 
+import Prelude (fromInteger)
+
 import Lib
 
 import Prelude (print, IO)

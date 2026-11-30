@@ -24,6 +24,8 @@ module Data.Text.Internal.IO
     , hPutStrLn
     ) where
 
+import Prelude (fromInteger)
+
 import Data.List (filter, null, reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Bool (Bool(False, True), not, otherwise, (&&))

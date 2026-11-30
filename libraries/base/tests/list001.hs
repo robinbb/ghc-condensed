@@ -1,6 +1,9 @@
 {-# LANGUAGE CPP #-}
 module Main where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger, negate)
+
 import Data.Bool (Bool(False, True))
 import Data.Eq (Eq((==)))
 import Data.Ord (Ord((<)))

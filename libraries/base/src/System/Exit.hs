@@ -23,13 +23,15 @@ module System.Exit
      die
      ) where
 
+import GHC.Internal.Control.Monad ((>>))
+import GHC.Internal.Num (fromInteger)
+
 import GHC.IO.Exception
        (
            IOErrorType (InvalidArgument),
            IOException (IOError),
            ExitCode (ExitSuccess, ExitFailure)
        )
-import Control.Monad ((>>))
 import Control.Exception (throwIO, ioError)
 import Data.Bool (otherwise)
 import Data.Maybe (Maybe (Nothing))

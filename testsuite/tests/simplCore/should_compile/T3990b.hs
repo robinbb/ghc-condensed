@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T3990b where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 type family F a

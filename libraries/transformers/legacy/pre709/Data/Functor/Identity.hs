@@ -43,6 +43,10 @@ module Data.Functor.Identity (
     Identity(..),
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Bits
 import Control.Applicative
 import Control.Arrow (Arrow((***)))

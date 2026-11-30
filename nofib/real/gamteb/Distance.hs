@@ -5,6 +5,8 @@
 --
 module Distance (distSurf) where
 
+import Prelude (fromInteger, negate)
+
 import Data.Bool (otherwise, (&&))
 import Data.Eq (Eq((/=), (==)))
 import Data.Ord (Ord((<), (>), (>=)))

@@ -1,9 +1,10 @@
 {-# LANGUAGE TypeFamilies #-}
 
 module T19495 where
-import Prelude  -- prelude-imports: no dump; list the names by hand
 -- This test is a copy of T16391b, but run with -ddump-tc-trace
 -- which (in #19495) triggered a panic
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import GHC.Exts
 

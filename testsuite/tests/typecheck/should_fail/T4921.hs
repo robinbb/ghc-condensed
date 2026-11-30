@@ -1,5 +1,9 @@
 module T4921 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Tuple (fst)
 import Data.Char (Char)
 import Data.Int (Int)

@@ -6,6 +6,8 @@
 
 module RepPolyUnliftedDatatype2 where
 
+import Prelude (fromInteger)
+
 import GHC.Exts
 
 type Interpret :: Bool -> Levity

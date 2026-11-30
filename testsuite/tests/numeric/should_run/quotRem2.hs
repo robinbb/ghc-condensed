@@ -1,6 +1,7 @@
 
 {-# LANGUAGE MagicHash, UnboxedTuples #-}
 
+import Prelude (fromInteger)
 import Data.List ((++))
 import Data.Function (($))
 import Data.Eq (Eq((==)))

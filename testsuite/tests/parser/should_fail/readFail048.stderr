@@ -1,4 +1,4 @@
-readFail048.hs:25:38: error: [GHC-83865]
+readFail048.hs:29:38: error: [GHC-83865]
     • Couldn't match type ‘GHC.Internal.Types.Char’
                      with ‘[GHC.Internal.Types.Char]’
       Expected: [GHC.Internal.Base.String]

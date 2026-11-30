@@ -13,7 +13,6 @@ module Distribution.Client.GlobalFlags
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.Client.HttpUtils
   ( HttpTransport

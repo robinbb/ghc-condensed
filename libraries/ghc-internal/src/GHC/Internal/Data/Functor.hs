@@ -47,6 +47,8 @@ module GHC.Internal.Data.Functor
       void,
     ) where
 
+import GHC.Internal.Base ((>>=), (>>))
+
 import GHC.Internal.Base
 import GHC.Internal.Data.Tuple ( fst, snd )
 

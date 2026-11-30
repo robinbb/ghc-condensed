@@ -3,5 +3,5 @@ UnlGadt1: Uncaught exception ghc-internal:GHC.Internal.Exception.ErrorCall:
 boom
 
 HasCallStack backtrace:
-  error, called at UnlGadt1.hs:22:13 in main:Main
+  error, called at UnlGadt1.hs:24:13 in main:Main
 

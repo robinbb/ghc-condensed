@@ -9,6 +9,10 @@ Matrix and AbsDensematrix are imported to keep hbc happy.
 
 module AbsCg (solve_iters, Cg_state(..), show_state) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Cg
 import Matrix
 import AbsDensematrix

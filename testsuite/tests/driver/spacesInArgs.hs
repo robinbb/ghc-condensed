@@ -1,4 +1,5 @@
 
+import Control.Monad ((>>=))
 import Data.List ((++))
 import Data.Function ((.))
 import Control.Monad (mapM_)

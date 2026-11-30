@@ -2,6 +2,7 @@
 -- A retry escaping a catchSTM handler must reach the enclosing orElse. An IO
 -- CATCH_FRAME in the way trips an assertion in findRetryFrameHelper.
 
+import Control.Monad ((>>=))
 import Data.Function (($))
 import Control.Applicative (Applicative(pure))
 import System.IO (IO, putStrLn)

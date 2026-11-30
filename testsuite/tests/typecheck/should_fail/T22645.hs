@@ -1,5 +1,9 @@
 module T22645 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Maybe (Maybe)
 
 import Data.Kind (Type)

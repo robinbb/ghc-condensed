@@ -9,7 +9,6 @@ module Distribution.Types.GenericPackageDescription.Lens
 
 import Distribution.Compat.Lens
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import qualified Distribution.Types.GenericPackageDescription as T
 

@@ -4,6 +4,10 @@
 
 module Main where
 
+import Control.Monad (guard, return, (>>), (>>=))
+import Control.Monad.Zip (mzip)
+import Prelude (fromInteger)
+
 import Data.Ord (Ord((>)))
 import System.IO (print)
 

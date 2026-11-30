@@ -1,6 +1,9 @@
 
  module Parser (pgnLexer,pgnParser) where
 
+ import Data.Eq ((==))
+ import Prelude (fromInteger)
+
  import Data.List (all, dropWhile, elem, map, reverse, take, takeWhile,
                    unwords, zip, (++))
  import Data.Bool (Bool, otherwise, (||))

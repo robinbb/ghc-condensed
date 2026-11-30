@@ -1,5 +1,7 @@
 module System.OsString.Internal.Exception where
 
+import Control.Monad ((>>=))
+
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
 import Data.Bool (Bool(False, True), otherwise)

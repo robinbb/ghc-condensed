@@ -4,6 +4,8 @@
 -- | Testing some pattern synonyms
 module PatternSyns where
 
+import GHC.Records (getField)
+
 import Prelude
 
 import Data.Kind (Type)

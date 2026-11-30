@@ -1,6 +1,5 @@
 
 
-{-# LANGUAGE RebindableSyntax #-}
 
 module T16618 where
 

@@ -2,6 +2,9 @@
 
 module Main where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.Bool (Bool)
 import Data.Function (($), (.))
 import Control.Monad (mapM_)
@@ -21,7 +24,7 @@ f x = (x ==)
       -- ^ point
 
 point :: (Int,Int)
-point = (20,10)
+point = (23,10)
 
 main = do
   (df, hf) <- readTestHie "T23120.hie"

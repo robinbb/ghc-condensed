@@ -3,6 +3,8 @@
 
 module FileDialog where
 
+import Prelude (fromInteger)
+
 import Simpl020_A
 
 createFolder :: ()

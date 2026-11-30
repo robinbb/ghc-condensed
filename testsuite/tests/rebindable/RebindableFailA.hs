@@ -2,7 +2,6 @@
 --
 -- This should fail with the message "Failed with error".
 
-{-# LANGUAGE RebindableSyntax #-}
 
 import Prelude hiding (fail)
 

@@ -3,7 +3,6 @@
 module Distribution.CabalSpecVersion where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 -- | Different Cabal-the-spec versions.
 --

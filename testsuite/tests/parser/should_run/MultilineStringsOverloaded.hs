@@ -1,5 +1,6 @@
 {-# LANGUAGE OverloadedStrings #-}
 
+import Data.String (fromString)
 import Data.List (lines, map)
 import Data.Function ((.))
 import Text.Show (Show)

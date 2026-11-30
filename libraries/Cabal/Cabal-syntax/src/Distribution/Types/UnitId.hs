@@ -15,7 +15,6 @@ module Distribution.Types.UnitId
 
 import Distribution.Compat.Prelude
 import Distribution.Utils.ShortText
-import Prelude ()
 
 import qualified Distribution.Compat.CharParsing as P
 import Distribution.Parsec

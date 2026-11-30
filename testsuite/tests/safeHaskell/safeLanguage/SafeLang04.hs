@@ -2,6 +2,8 @@
 -- | Check rules work as normal without Safe
 module Main where
 
+import Control.Monad ((>>))
+
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (otherwise)

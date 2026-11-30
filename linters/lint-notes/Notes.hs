@@ -3,6 +3,11 @@
 
 module Notes where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (dropWhile, head, map, take, unlines, (++))
 import Data.Maybe (Maybe(Nothing))
 import Data.Bool (otherwise)

@@ -1,5 +1,7 @@
 module T25718 where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool)
 import Data.Function ((.))
 import Data.Ord (Ord((<), (<=)))

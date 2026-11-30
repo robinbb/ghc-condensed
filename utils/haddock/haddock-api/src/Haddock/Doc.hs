@@ -6,6 +6,8 @@ module Haddock.Doc
   , combineDocumentation
   ) where
 
+import Data.String (fromString)
+
 import Data.List (elem)
 import Data.String (String)
 

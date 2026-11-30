@@ -3,6 +3,8 @@
 
 module T26400b where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool)
 import Data.Int (Int)
 import Prelude (Float, type (~))

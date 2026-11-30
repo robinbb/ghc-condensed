@@ -36,6 +36,8 @@
 
 module Data.Array.Base where
 
+import Prelude (fromInteger)
+
 import Data.List (and, foldr, map, zip, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (not, otherwise, (&&))

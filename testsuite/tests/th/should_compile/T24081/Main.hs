@@ -1,5 +1,6 @@
 {-# LANGUAGE TemplateHaskell #-}
 
+import Prelude (fromInteger)
 import Control.Monad (Monad(return))
 import TH
 

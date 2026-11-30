@@ -1,3 +1,5 @@
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
 import Data.Maybe (Maybe(Nothing))
 import Data.Function (flip, ($))
 import System.IO (IO, putStrLn)

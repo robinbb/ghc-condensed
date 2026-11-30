@@ -1,12 +1,12 @@
-deriving-via-fail5.hs:10:1: error: [GHC-25897]
+deriving-via-fail5.hs:14:1: error: [GHC-25897]
     • Couldn't match representation of type ‘b’ with that of ‘a’
         arising from a use of ‘GHC.Internal.Prim.coerce’
       ‘b’ is a rigid type variable bound by
         the instance declaration
-        at deriving-via-fail5.hs:(10,1)-(11,24)
+        at deriving-via-fail5.hs:(14,1)-(15,24)
       ‘a’ is a rigid type variable bound by
         the instance declaration
-        at deriving-via-fail5.hs:(10,1)-(11,24)
+        at deriving-via-fail5.hs:(14,1)-(15,24)
     • In the expression:
         GHC.Internal.Prim.coerce
           @(GHC.Internal.Types.Int -> Identity b -> GHC.Internal.Show.ShowS)
@@ -25,17 +25,17 @@ deriving-via-fail5.hs:10:1: error: [GHC-25897]
     • Relevant bindings include
         showsPrec :: GHC.Internal.Types.Int
                      -> Foo4 a -> GHC.Internal.Show.ShowS
-          (bound at deriving-via-fail5.hs:10:1)
+          (bound at deriving-via-fail5.hs:14:1)
 
-deriving-via-fail5.hs:10:1: error: [GHC-25897]
+deriving-via-fail5.hs:14:1: error: [GHC-25897]
     • Couldn't match representation of type ‘b’ with that of ‘a’
         arising from a use of ‘GHC.Internal.Prim.coerce’
       ‘b’ is a rigid type variable bound by
         the instance declaration
-        at deriving-via-fail5.hs:(10,1)-(11,24)
+        at deriving-via-fail5.hs:(14,1)-(15,24)
       ‘a’ is a rigid type variable bound by
         the instance declaration
-        at deriving-via-fail5.hs:(10,1)-(11,24)
+        at deriving-via-fail5.hs:(14,1)-(15,24)
     • In the expression:
         GHC.Internal.Prim.coerce
           @(Identity b -> GHC.Internal.Base.String)
@@ -53,17 +53,17 @@ deriving-via-fail5.hs:10:1: error: [GHC-25897]
       In the instance declaration for ‘Show (Foo4 a)’
     • Relevant bindings include
         show :: Foo4 a -> GHC.Internal.Base.String
-          (bound at deriving-via-fail5.hs:10:1)
+          (bound at deriving-via-fail5.hs:14:1)
 
-deriving-via-fail5.hs:10:1: error: [GHC-25897]
+deriving-via-fail5.hs:14:1: error: [GHC-25897]
     • Couldn't match representation of type ‘b’ with that of ‘a’
         arising from a use of ‘GHC.Internal.Prim.coerce’
       ‘b’ is a rigid type variable bound by
         the instance declaration
-        at deriving-via-fail5.hs:(10,1)-(11,24)
+        at deriving-via-fail5.hs:(14,1)-(15,24)
       ‘a’ is a rigid type variable bound by
         the instance declaration
-        at deriving-via-fail5.hs:(10,1)-(11,24)
+        at deriving-via-fail5.hs:(14,1)-(15,24)
     • In the expression:
         GHC.Internal.Prim.coerce
           @([Identity b] -> GHC.Internal.Show.ShowS)
@@ -81,5 +81,5 @@ deriving-via-fail5.hs:10:1: error: [GHC-25897]
       In the instance declaration for ‘Show (Foo4 a)’
     • Relevant bindings include
         showList :: [Foo4 a] -> GHC.Internal.Show.ShowS
-          (bound at deriving-via-fail5.hs:10:1)
+          (bound at deriving-via-fail5.hs:14:1)
 

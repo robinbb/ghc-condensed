@@ -12,7 +12,6 @@ module Distribution.Client.Run (run, splitRunArgs)
 where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.Types.LocalBuildInfo (componentNameTargets')
 import Distribution.Types.TargetInfo (targetCLBI)

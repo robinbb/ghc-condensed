@@ -174,7 +174,7 @@ data OverLitTc
 Note [Overloaded literal witnesses]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 During renaming, the coercion function needed for a given HsOverLit is
-resolved according to the current scope and RebindableSyntax (see Note
+resolved according to the current scope (rebindable syntax; see Note
 [ol_rebindable]). The result of this resolution *before* type checking
 is the coercion function such as 'fromInteger' or 'fromRational',
 stored in the ol_from_fun field of OverLitRn.
@@ -280,10 +280,9 @@ using rebindable syntax.  Specifically:
   False iff ol_from_fun / ol_witness is the standard one
   True  iff ol_from_fun / ol_witness is non-standard
 
-Equivalently it's True if
-  a) RebindableSyntax is on
-  b) the witness for fromInteger/fromRational/fromString
-     that happens to be in scope isn't the standard one
+Equivalently it's True if the witness for fromInteger/fromRational/fromString
+that happens to be in scope isn't the standard one (the syntax is rebindable
+except in generated code; see Note [Standard syntax names] in GHC.Rename.Env)
 -}
 
 -- -----------------------------------------------------------------------------

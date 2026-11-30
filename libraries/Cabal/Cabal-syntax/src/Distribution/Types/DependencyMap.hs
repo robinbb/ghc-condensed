@@ -6,7 +6,6 @@ module Distribution.Types.DependencyMap
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Types.Dependency
 import Distribution.Types.LibraryName

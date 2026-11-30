@@ -1,5 +1,8 @@
 module Lib (globalInt, chooseInt) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.Bool (Bool)
 import Data.Function (($))
 import Control.Applicative (Applicative(pure))

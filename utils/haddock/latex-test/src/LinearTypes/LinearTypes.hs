@@ -3,6 +3,8 @@
 {-# LANGUAGE GADTs #-}
 module LinearTypes where
 
+import GHC.Records (getField)
+
 import Prelude
 
 import GHC.Exts (Multiplicity(..))

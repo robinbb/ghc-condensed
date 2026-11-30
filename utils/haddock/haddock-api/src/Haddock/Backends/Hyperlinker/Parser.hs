@@ -4,6 +4,10 @@
 
 module Haddock.Backends.Hyperlinker.Parser (parse) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
 import Data.List (reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True), not, otherwise, (||))

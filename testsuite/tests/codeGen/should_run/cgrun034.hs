@@ -1,4 +1,5 @@
 -- !! fromRational woes
+import Prelude (fromRational)
 import Data.Eq (Eq((==)))
 import Data.Ord (Ord((<), (>)))
 import Data.Int (Int)

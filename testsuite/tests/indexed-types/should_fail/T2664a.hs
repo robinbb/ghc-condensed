@@ -1,6 +1,7 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# LANGUAGE EmptyDataDecls, TypeFamilies, TypeOperators #-}
 module Overflow where
+import Control.Monad ((>>=))
 import Data.Either (Either(Left, Right))
 import Data.Function (($))
 import Control.Monad (Monad(return))

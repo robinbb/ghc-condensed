@@ -69,6 +69,10 @@ module Distribution.Utils.Structured
   , typeName
   ) where
 
+import Prelude (fromInteger)
+
+import Control.Monad ((>>))
+
 import Data.List (concat)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))

@@ -1,5 +1,7 @@
 -- Test infix operators of 'Functor'
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Data.Maybe (Maybe(Just))
 import Data.Either (Either(Right))
 import Data.Function (($))

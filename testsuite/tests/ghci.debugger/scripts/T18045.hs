@@ -1,4 +1,5 @@
 {-# OPTIONS_GHC -Wno-x-partial #-}
+import Prelude (fromInteger)
 import Data.List (concat, concatMap, head, lines, map, words, (++))
 import Data.Function (flip, ($), (.))
 import Data.Int (Int)

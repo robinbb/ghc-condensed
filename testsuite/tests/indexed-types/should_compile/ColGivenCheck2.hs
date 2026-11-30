@@ -2,6 +2,8 @@
 
 module ColInference  where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool, otherwise)
 import Data.Int (Int)
 import Prelude (Num((+)), type (~))

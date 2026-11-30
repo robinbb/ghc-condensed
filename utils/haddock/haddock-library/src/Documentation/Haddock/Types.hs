@@ -15,6 +15,8 @@
 -- Exposes documentation data types used for (some) of Haddock.
 module Documentation.Haddock.Types where
 
+import Data.String (fromString)
+
 import Data.List (foldr, map)
 import Data.Maybe (Maybe)
 import Data.Tuple (snd)

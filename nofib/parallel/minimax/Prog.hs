@@ -3,6 +3,10 @@
 
 module Prog(prog,randomBoard,solve) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Board
 import Wins
 import Game

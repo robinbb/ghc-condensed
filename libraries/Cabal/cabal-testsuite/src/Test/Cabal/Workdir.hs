@@ -2,6 +2,8 @@
 -- | Functions for interrogating the current working directory
 module Test.Cabal.Workdir where
 
+import Control.Monad ((>>=))
+
 import Data.Function (($))
 import Data.Functor ((<$>))
 import Control.Monad (Monad(return), (=<<))

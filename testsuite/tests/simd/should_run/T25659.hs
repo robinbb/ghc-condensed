@@ -1,4 +1,5 @@
 {-# LANGUAGE MagicHash, UnboxedTuples, ExtendedLiterals #-}
+import Control.Monad ((>>))
 import Data.List ((++))
 import Data.Function (($))
 import Text.Show (Show(show))

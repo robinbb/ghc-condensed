@@ -179,6 +179,7 @@ module Distribution.Compat.Prelude
 
 -- We also could hide few partial function
 {- FOURMOLU_DISABLE -}
+
 import Prelude                       as BasePrelude hiding
     ( mapM, mapM_, sequence, any, all, head, tail, last, init
     -- partial functions

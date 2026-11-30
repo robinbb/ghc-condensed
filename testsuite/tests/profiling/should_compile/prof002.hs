@@ -3,6 +3,8 @@
 
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.List (zip)
 import Data.Bool (Bool(False, True))
 import Text.Show (Show(show))

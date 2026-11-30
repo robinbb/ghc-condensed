@@ -23,6 +23,7 @@ constructor @UL@ represents a knight moving two spaces {\em Up}, then
 one space {\em Left} on a chess board.
 
 \begin{code}
+import Prelude (fromInteger)
 import Data.List (length, map)
 import Data.Tuple (snd)
 import Data.Bool (Bool, otherwise, (&&))

@@ -2,6 +2,7 @@
 {-# OPTIONS_GHC -w #-}
 {-# OPTIONS -XMagicHash -XBangPatterns #-}
 module Grammar where
+import Prelude (fromInteger)
 import Data.List (concatMap, map, zip, (!!))
 import Data.Bool (Bool(False, True), otherwise)
 import Data.Function ((.))

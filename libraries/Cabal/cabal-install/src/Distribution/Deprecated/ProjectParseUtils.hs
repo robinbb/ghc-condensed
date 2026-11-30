@@ -9,7 +9,6 @@ module Distribution.Deprecated.ProjectParseUtils
   ) where
 
 import Distribution.Client.Compat.Prelude hiding (get)
-import Prelude ()
 
 import qualified Distribution.Deprecated.ParseUtils as Pkg (PError, PWarning, ParseResult (..))
 import Distribution.Solver.Types.ProjectConfigPath (ProjectConfigPath)

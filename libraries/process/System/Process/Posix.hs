@@ -23,6 +23,8 @@ module System.Process.Posix
     , runInteractiveProcess_lock
     ) where
 
+import Prelude (fromInteger, negate)
+
 import Data.List (all, elem, foldr, map, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool, otherwise, (||))

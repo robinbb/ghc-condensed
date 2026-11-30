@@ -2,6 +2,7 @@
 -- datatypes share field names
 
 
+import Prelude (fromInteger)
 import Data.Bool (Bool(False, True), not)
 import Data.Function (id)
 import Data.Int (Int)

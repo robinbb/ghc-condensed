@@ -78,6 +78,8 @@ module System.Console.Haskeline(
                     module System.Console.Haskeline.Completion)
                      where
 
+import Control.Monad ((>>=))
+
 import Data.List (all, break, elem, null, reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))

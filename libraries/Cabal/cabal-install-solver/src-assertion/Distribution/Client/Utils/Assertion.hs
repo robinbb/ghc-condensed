@@ -3,6 +3,7 @@ module Distribution.Client.Utils.Assertion (expensiveAssert) where
 
 
 #ifdef DEBUG_EXPENSIVE_ASSERTIONS
+
 import Prelude (Bool)
 import Control.Exception (assert)
 import Distribution.Compat.Stack

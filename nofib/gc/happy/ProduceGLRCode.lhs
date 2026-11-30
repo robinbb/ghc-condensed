@@ -14,6 +14,9 @@ This module is designed as an extension to the Haskell parser generator Happy.
 >                       , Options
 >                       ) where
 
+> import Control.Monad ((>>=), (>>))
+> import Prelude (fromInteger)
+> import Control.Monad (return)
 > import Data.List (all, break, concat, concatMap, dropWhile, elem, filter,
 >                   foldl, foldr, head, init, length, lines, lookup, map,
 >                   maximum, notElem, null, replicate, reverse, span, tail,

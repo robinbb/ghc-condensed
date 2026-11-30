@@ -1,6 +1,7 @@
 {-# LANGUAGE MagicHash, GHCForeignImportPrim, UnliftedFFITypes, UnboxedTuples #-}
 
 module Main where
+import Prelude (fromInteger)
 import Data.Function (($))
 import System.IO (print)
 -- Here we ensure that foreign imports with boxed Any-typed

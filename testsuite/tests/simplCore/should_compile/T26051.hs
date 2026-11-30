@@ -3,6 +3,8 @@
 
 module T26051(main, foo) where
 
+import Prelude (fromInteger)
+
 import Data.List (map, sum)
 import Data.Tuple (snd)
 import Data.Function (($), (.))

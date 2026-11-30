@@ -1,3 +1,5 @@
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
 import Data.List (all, and, map)
 import Data.Bool (Bool)
 import Data.Function (($))

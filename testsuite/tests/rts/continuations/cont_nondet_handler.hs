@@ -4,6 +4,7 @@
 -- handler. This is not the approach taken by real effect systems for various
 -- reasons, but it's a decent, minimal exercise of the continuations API.
 
+import Prelude (fromInteger)
 import Data.List ((++))
 import Data.Bool (Bool(False, True))
 import Data.Char (Char)

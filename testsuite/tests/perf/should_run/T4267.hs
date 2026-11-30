@@ -1,3 +1,4 @@
+import Prelude (fromInteger)
 import Data.List (sum)
 import Control.Monad (Monad(return))
 import Data.Int (Int)

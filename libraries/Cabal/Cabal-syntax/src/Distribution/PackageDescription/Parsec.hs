@@ -26,7 +26,6 @@ module Distribution.PackageDescription.Parsec
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Control.Monad.State.Strict (StateT, execStateT)
 import Control.Monad.Trans.Class (lift)

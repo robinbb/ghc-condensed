@@ -4,7 +4,6 @@
 module Distribution.Client.ProjectBuilding.PackageFileMonitor where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.Client.ProjectBuilding.Types
 import Distribution.Client.ProjectPlanning

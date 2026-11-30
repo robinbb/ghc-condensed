@@ -1,3 +1,5 @@
+import Control.Monad ((>>))
+import Prelude (fromInteger, negate)
 import Data.Maybe (Maybe(Just))
 import Data.Bool (otherwise)
 import Data.Function (const)

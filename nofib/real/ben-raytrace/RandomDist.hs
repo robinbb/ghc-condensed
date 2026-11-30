@@ -9,6 +9,10 @@ module RandomDist
   , choose
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import System.Random.Stateful (StatefulGen, uniformDouble01M, uniformM)
 
 #if defined(RNG_SIGNED)

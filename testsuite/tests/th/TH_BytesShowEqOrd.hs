@@ -3,6 +3,9 @@
 
 module Main where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Function (($))
 import Data.Ord (Ord(compare))

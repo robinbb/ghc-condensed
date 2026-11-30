@@ -2,6 +2,8 @@
 {-# LANGUAGE Safe #-}
 module Main where
 
+import Prelude (fromInteger)
+
 import System.IO (IO, print)
 
 -- Importing a wired-in in module should honour trustworthiness

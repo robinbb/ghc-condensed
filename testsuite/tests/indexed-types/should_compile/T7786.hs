@@ -3,6 +3,8 @@
              TypeFamilies, UndecidableInstances #-}
 module T7786 where
 
+import Control.Monad (fail, (>>=))
+
 import Data.Maybe (Maybe)
 import Data.Function (($))
 import Control.Monad (Monad(return))

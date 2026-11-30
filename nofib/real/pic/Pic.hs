@@ -15,6 +15,8 @@
 
 module Pic (pic) where
 
+import Prelude (fromInteger, fromRational)
+
 import Data.Bool (otherwise)
 import Data.Char (Char)
 import Data.Eq (Eq((==)))

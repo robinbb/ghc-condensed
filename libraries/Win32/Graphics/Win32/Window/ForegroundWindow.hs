@@ -19,6 +19,10 @@ module Graphics.Win32.Window.ForegroundWindow
   , c_AllowSetForegroundWindow
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Control.Monad            ( void )
 import Graphics.Win32.GDI.Types ( HWND )
 import Graphics.Win32.Window    ( getForegroundWindow )

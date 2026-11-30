@@ -3,7 +3,6 @@ module Distribution.Solver.Types.Progress
     , foldProgress
     ) where
 
-import Prelude ()
 import Distribution.Solver.Compat.Prelude hiding (fail)
 
 -- | A type to represent the unfolding of an expensive long running

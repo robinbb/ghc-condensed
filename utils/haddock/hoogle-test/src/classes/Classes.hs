@@ -2,6 +2,8 @@
 module Classes where
 
 
+import GHC.Records (getField)
+
 import Prelude
 
 class Foo f where

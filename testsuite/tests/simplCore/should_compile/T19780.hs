@@ -1,6 +1,9 @@
 {-# LANGUAGE BangPatterns #-}
 module Data.ByteString.Search.DFA (strictSearcher) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger, negate)
+
 import Data.Bool (Bool, otherwise, (&&), (||))
 import Data.Function ((.))
 import Control.Monad (Monad(return, (>>=)))

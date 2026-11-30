@@ -9,6 +9,9 @@
 --   for float/double
 module Main ( main ) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.Bool (Bool)
 import Data.Function (($))
 import Data.Eq (Eq((==)))

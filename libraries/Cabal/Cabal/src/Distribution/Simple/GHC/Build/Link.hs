@@ -2,7 +2,6 @@
 module Distribution.Simple.GHC.Build.Link where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Control.Monad
 import Control.Monad.IO.Class

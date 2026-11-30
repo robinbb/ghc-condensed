@@ -17,6 +17,8 @@ module Benchmarks.Programs.Fold
     ( benchmark
     ) where
 
+import Data.String (fromString)
+
 import Data.Foldable (Foldable(..))
 import Data.List (intersperse)
 import Prelude hiding (Foldable(..))

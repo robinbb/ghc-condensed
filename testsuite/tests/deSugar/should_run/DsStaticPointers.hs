@@ -1,5 +1,6 @@
 {-# LANGUAGE StaticPointers       #-}
 
+import Prelude (fromInteger)
 import Data.List (map, unlines)
 import Data.Char (Char)
 import Data.Function (const, id, ($))

@@ -1,3 +1,4 @@
+import Prelude (fromInteger)
 import System.IO (print)
 import Prelude (Float, Fractional(fromRational))
 import Data.Ratio

@@ -34,6 +34,8 @@ module Measurements
     , mean, geomMean, stdDev
     ) where
 
+import Data.String (fromString)
+
 import Data.Word (Word8)
 import Data.String (IsString(..))
 import Data.Bifunctor

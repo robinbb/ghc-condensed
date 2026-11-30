@@ -27,6 +27,8 @@ module GHC.Cmm.Reducibility
   )
 where
 
+import Data.String (fromString)
+
 import GHC.Prelude hiding (splitAt, succ)
 
 import Control.Monad

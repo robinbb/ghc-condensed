@@ -3,6 +3,7 @@
 -- Sample Haskell implementation in the 1.3 Lib report defines
 -- this as being undefined/error.
 
+import Prelude (fromInteger)
 import Data.List (zip)
 import System.IO (print)
 import Data.Array

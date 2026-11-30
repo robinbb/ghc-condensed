@@ -2,6 +2,8 @@
 
 module T15242 where
 
+import Prelude (fromInteger)
+
 import Data.Function (const, id)
 import Prelude (seq)
 

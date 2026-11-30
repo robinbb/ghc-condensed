@@ -2,13 +2,13 @@
 UnsafeWarn05.hs:5:17: warning: [-Wunsafe]
     ‘UnsafeWarn05’ has been inferred as unsafe!
     Reason:
-        UnsafeWarn05.hs:15:1: error: [GHC-44360]
+        UnsafeWarn05.hs:17:1: error: [GHC-44360]
             System.IO.Unsafe: Can't be safely imported!
             The module itself isn't safe.
 
 UnsafeWarn05.hs:5:17: warning: [-Wunsafe]
     ‘UnsafeWarn05’ has been inferred as unsafe!
     Reason:
-        UnsafeWarn05.hs:20:11: warning: [GHC-56147]
+        UnsafeWarn05.hs:22:11: warning: [GHC-56147]
             Rule "g" ignored
             Defining user rules is disabled under Safe Haskell

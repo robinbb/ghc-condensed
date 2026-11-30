@@ -1,5 +1,7 @@
 module Foo( wombat ) where
 
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Just))
 import Data.Int (Int)
 import Data.String (String)

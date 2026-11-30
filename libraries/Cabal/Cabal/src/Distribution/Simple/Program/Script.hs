@@ -18,7 +18,6 @@ module Distribution.Simple.Program.Script
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Simple.Program.Run
 import Distribution.Simple.Utils

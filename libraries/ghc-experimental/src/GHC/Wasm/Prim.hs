@@ -18,4 +18,8 @@ module GHC.Wasm.Prim (
   isJSFFIUsed
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import GHC.Internal.Wasm.Prim

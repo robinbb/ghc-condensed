@@ -42,7 +42,6 @@ module Distribution.PackageDescription.Check
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Data.List (group)
 import Distribution.CabalSpecVersion

@@ -214,7 +214,6 @@ import qualified Distribution.Utils.IOData as IOData
 import Distribution.Utils.Path
 import Distribution.Verbosity
 import Distribution.Version
-import Prelude ()
 
 #ifdef CURRENT_PACKAGE_KEY
 #define BOOTSTRAPPED_CABAL 1

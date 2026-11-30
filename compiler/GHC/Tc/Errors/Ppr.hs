@@ -30,6 +30,8 @@ module GHC.Tc.Errors.Ppr
   )
   where
 
+import Data.String (fromString)
+
 import GHC.Prelude
 
 import Language.Haskell.Syntax.Text
@@ -1280,8 +1282,6 @@ instance Diagnostic TcRnMessage where
         vcat [text "No explicit implementation for"
               ,nest 2 $ pprBooleanFormulaNice mindef
              ]
-    TcRnNoRebindableSyntaxRecordDot -> mkSimpleDecorated $
-      text "RebindableSyntax is required if OverloadedRecordUpdate is enabled."
     TcRnNoFieldPunsRecordDot -> mkSimpleDecorated $
       text "For this to work enable NamedFieldPuns"
     TcRnIllegalStaticExpression e -> mkSimpleDecorated $
@@ -2322,8 +2322,6 @@ instance Diagnostic TcRnMessage where
       -> ErrorWithoutFlag
     TcRnUnsatisfiedMinimalDef{}
       -> WarningWithFlag (Opt_WarnMissingMethods)
-    TcRnNoRebindableSyntaxRecordDot{}
-      -> ErrorWithoutFlag
     TcRnNoFieldPunsRecordDot{}
       -> ErrorWithoutFlag
     TcRnListComprehensionDuplicateBinding{}
@@ -2956,8 +2954,6 @@ instance Diagnostic TcRnMessage where
     TcRnOrPatBindsVariables{}
       -> noHints
     TcRnUnsatisfiedMinimalDef{}
-      -> noHints
-    TcRnNoRebindableSyntaxRecordDot{}
       -> noHints
     TcRnNoFieldPunsRecordDot{}
       -> noHints

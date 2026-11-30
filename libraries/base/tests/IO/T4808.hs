@@ -1,3 +1,4 @@
+import Control.Monad ((>>))
 import Data.Maybe (Maybe(Nothing))
 import Data.Bool (Bool(False))
 import Control.Monad (Monad((>>=)))

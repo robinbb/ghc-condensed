@@ -106,7 +106,6 @@ import Distribution.Client.Compat.Prelude
 import Distribution.Compat.Directory
   ( makeAbsolute
   )
-import Prelude ()
 
 import Distribution.Client.ProjectBuilding
 import Distribution.Client.ProjectConfig

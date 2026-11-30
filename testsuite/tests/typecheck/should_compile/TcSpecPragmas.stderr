@@ -1,9 +1,9 @@
-TcSpecPragmas.hs:42:1: warning: [GHC-66582] [-Wuseless-specialisations (in -Wdefault)]
+TcSpecPragmas.hs:44:1: warning: [GHC-66582] [-Wuseless-specialisations (in -Wdefault)]
     Dubious SPECIALISE pragma for ‘bar’.
     The pragma does not specialise away any class dictionaries,
     and neither is there any value specialisation.
 
-TcSpecPragmas.hs:47:1: warning: [GHC-66582] [-Wuseless-specialisations (in -Wdefault)]
+TcSpecPragmas.hs:49:1: warning: [GHC-66582] [-Wuseless-specialisations (in -Wdefault)]
     Dubious SPECIALISE pragma for ‘baz’.
     The pragma does not specialise away any class dictionaries,
     and neither is there any value specialisation.

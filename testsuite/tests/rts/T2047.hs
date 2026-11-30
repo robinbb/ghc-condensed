@@ -1,5 +1,7 @@
 module Main where
 
+import Prelude (fromInteger, negate)
+
 import Data.List (elem, map, notElem, (!!))
 import Data.Tuple (fst, snd)
 import Data.Bool (otherwise)

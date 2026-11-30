@@ -4,6 +4,9 @@
 -- |This is the module header
 module DocInHiFilesTH where
 
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
+
 import Data.List (map)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool)

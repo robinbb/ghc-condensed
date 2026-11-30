@@ -3,6 +3,8 @@
 
 module Vta2 where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(False, True))
 import Data.Int (Int)
 

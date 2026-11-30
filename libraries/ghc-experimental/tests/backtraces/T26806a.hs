@@ -1,5 +1,8 @@
 module Main where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(True))
 import Data.Function (($))
 import Data.Int (Int)

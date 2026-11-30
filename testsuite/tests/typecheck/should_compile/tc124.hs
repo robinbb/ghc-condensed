@@ -6,6 +6,8 @@
 
 module Foo  where
 
+import Prelude (fromInteger)
+
 import Data.Char (Char)
 import Data.Int (Int)
 

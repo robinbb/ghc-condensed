@@ -20,6 +20,8 @@
 
 module C_matrix ( c_mat ) where
 
+import Prelude (fromInteger, negate)
+
 import Data.List (map, zipWith)
 import Data.Tuple (fst, snd)
 import Data.Int (Int)

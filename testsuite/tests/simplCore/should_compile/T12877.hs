@@ -1,4 +1,6 @@
 module Bug where
+import Data.Eq ((==))
+import Prelude (fromInteger)
 import Data.Word (Word)
 import Data.String (String)
 import Prelude (Num((+)))

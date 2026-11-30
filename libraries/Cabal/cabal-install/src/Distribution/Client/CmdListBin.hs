@@ -14,7 +14,6 @@ module Distribution.Client.CmdListBin
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.Client.CmdErrorMessages
   ( plural

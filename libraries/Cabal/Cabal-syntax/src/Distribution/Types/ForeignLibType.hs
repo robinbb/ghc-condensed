@@ -9,7 +9,6 @@ module Distribution.Types.ForeignLibType
 
 import Distribution.Compat.Prelude
 import Distribution.PackageDescription.Utils
-import Prelude ()
 
 import Distribution.Parsec
 import Distribution.Pretty

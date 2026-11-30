@@ -3,6 +3,7 @@ In #515, an LHS file gave warnings attributed to the wrong source location
 the correct line.
 
 > module Test where
+> import Prelude (fromInteger)
 > a = 1
 > b = 2
 

@@ -2,6 +2,8 @@
 {-# LANGUAGE BangPatterns #-}
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.List (cycle, length, take)
 import Data.Function (($))
 import Data.Eq (Eq((/=)))

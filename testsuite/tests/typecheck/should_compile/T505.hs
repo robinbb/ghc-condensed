@@ -1,6 +1,9 @@
 {-# OPTIONS_GHC -Wno-inline-rule-shadowing #-}
 module Bug where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 foo 1 = 2
 bar 0 = 1
 

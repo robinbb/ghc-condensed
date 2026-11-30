@@ -47,7 +47,6 @@ module Distribution.Simple.Build
 
 import Distribution.Compat.Prelude
 import Distribution.Utils.Generic
-import Prelude ()
 
 import Distribution.Types.ComponentLocalBuildInfo
 import Distribution.Types.ComponentRequestedSpec

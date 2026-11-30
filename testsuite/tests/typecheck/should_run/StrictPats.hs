@@ -4,6 +4,8 @@
 
 module Main where
 
+import Control.Monad ((>>), (>>=))
+
 import Data.Either (Either(Left, Right))
 import Data.Function (($))
 import System.IO (IO, putStrLn)

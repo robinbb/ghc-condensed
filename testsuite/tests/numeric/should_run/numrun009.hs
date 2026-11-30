@@ -2,6 +2,8 @@
 
 -- (not necessarily Haskell 98: relies on Int being a 32-bit type.)
 
+import Control.Monad ((>>))
+import Prelude (negate)
 import Data.Ord (Ord((>=)))
 import Data.Int (Int)
 import System.IO (print)

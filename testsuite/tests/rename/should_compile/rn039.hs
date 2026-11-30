@@ -1,6 +1,9 @@
 {-# OPTIONS -fwarn-name-shadowing #-}
 module Main (main) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger, negate)
+
 import System.IO (IO, print)
 import Prelude (Num((-)))  -- in scope on purpose: the warning below is about it
 

@@ -2,6 +2,10 @@
 {-# LANGUAGE StandaloneDeriving #-}
 module DerivingViaFail5 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Text.Show (Show)
 
 import Data.Functor.Identity

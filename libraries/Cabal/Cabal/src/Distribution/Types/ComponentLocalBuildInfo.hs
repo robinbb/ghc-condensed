@@ -11,7 +11,6 @@ module Distribution.Types.ComponentLocalBuildInfo
 
 import Distribution.Compat.Prelude
 import Distribution.ModuleName
-import Prelude ()
 
 import Distribution.Backpack
 import Distribution.Compat.Graph

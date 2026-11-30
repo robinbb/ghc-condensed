@@ -16,6 +16,8 @@ Reported by Armin Groesslinger
 module ShouldCompile
 where
 
+import Prelude (fromInteger)
+
 import Data.List (map, (++))
 import Prelude (Num)
 

@@ -13,6 +13,8 @@ module Distribution.Utils.UnionFind
   , equivalent
   ) where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool)
 import Data.Function (($))
 import Data.Eq (Eq((/=), (==)))

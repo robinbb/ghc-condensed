@@ -1,5 +1,8 @@
 module Tree where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.List ((++), (!!))
 import Data.Bool (Bool(False, True), not, (&&))
 import Data.Function ((.))

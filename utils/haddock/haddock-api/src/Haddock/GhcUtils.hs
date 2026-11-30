@@ -25,6 +25,10 @@
 -- Utils for dealing with types from the GHC API
 module Haddock.GhcUtils where
 
+import Control.Monad (fail, fmap, guard, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
 import Data.List (all, any, concatMap, elem, filter, foldr, map, repeat,
                   zip, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

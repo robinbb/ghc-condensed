@@ -1,3 +1,4 @@
+import Control.Monad ((>>=), (>>))
 import Data.Function (($))
 import System.IO (print)
 import GHC.Foreign

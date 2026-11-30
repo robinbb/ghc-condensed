@@ -11,7 +11,6 @@ module Distribution.Client.CmdSdist
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.Client.CmdErrorMessages
   ( Plural (..)

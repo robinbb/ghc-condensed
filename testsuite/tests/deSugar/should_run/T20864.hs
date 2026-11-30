@@ -2,6 +2,7 @@
 {-# LANGUAGE MagicHash, TransformListComp #-}
 
 module Main where
+import Prelude (fromInteger)
 import Data.List (take)
 import Data.Function (($))
 import System.IO (IO, print)

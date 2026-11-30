@@ -1,12 +1,12 @@
-T18467.hs:18:29: warning: [GHC-25897] [-Wdeferred-type-errors (in -Wdefault)]
+T18467.hs:20:29: warning: [GHC-25897] [-Wdeferred-type-errors (in -Wdefault)]
     • Couldn't match expected type ‘[a1]’ with actual type ‘a1’
       ‘a1’ is a rigid type variable bound by
         the inferred type of t :: a1 -> (a, [a1])
-        at T18467.hs:18:11-30
+        at T18467.hs:20:11-30
     • In the second argument of ‘(:)’, namely ‘y’
       In the expression: y : y
       In the expression: (v, y : y)
     • Relevant bindings include
-        y :: a1 (bound at T18467.hs:18:16)
-        t :: a1 -> (a, [a1]) (bound at T18467.hs:18:11)
+        y :: a1 (bound at T18467.hs:20:16)
+        t :: a1 -> (a, [a1]) (bound at T18467.hs:20:11)
 

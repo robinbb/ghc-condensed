@@ -9,6 +9,7 @@
 
 
 
+> import Prelude (fromInteger)
 > import Data.List (filter, map)
 > import Data.Bool (otherwise, (||))
 > import Data.Function ((.))

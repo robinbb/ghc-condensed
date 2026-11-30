@@ -15,6 +15,8 @@
 
 module S_matrix ( s_mat ) where
 
+import Prelude (fromInteger, negate)
+
 import Data.List (map)
 import Data.Int (Int)
 import Prelude (Num((*), (+)))

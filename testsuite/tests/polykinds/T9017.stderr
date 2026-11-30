@@ -1,4 +1,4 @@
-T9017.hs:9:7: error: [GHC-25897]
+T9017.hs:13:7: error: [GHC-25897]
     • Couldn't match kind ‘k1’ with ‘Type’
       When matching types
         b0 :: Type
@@ -10,9 +10,9 @@ T9017.hs:9:7: error: [GHC-25897]
           foo :: forall {k1} {k2} (a :: k1 -> k2 -> Type) (b :: k1)
                         (m :: k1 -> k2).
                  a b (m b)
-        at T9017.hs:8:1-16
+        at T9017.hs:12:1-16
     • In the expression: arr return
       In an equation for ‘foo’: foo = arr return
     • Relevant bindings include
-        foo :: a b (m b) (bound at T9017.hs:9:1)
+        foo :: a b (m b) (bound at T9017.hs:13:1)
 

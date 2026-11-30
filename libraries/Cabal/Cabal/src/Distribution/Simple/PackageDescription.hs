@@ -20,7 +20,6 @@ module Distribution.Simple.PackageDescription
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import qualified Data.ByteString as BS
 import Data.List (groupBy)

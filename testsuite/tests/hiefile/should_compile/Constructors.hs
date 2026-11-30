@@ -1,6 +1,8 @@
 module Constructors where
 
 
+import Prelude (fromInteger)
+
 import Data.List (map, reverse, sum)
 import Data.Function (($), (.))
 import Data.Int (Int)

@@ -5,6 +5,8 @@
 
 module System.OsPath.Internal where
 
+import Control.Monad ((>>=), (>>))
+
 import Data.List ((++))
 import Data.Either (Either, either)
 import Data.Bool (Bool(True), not)

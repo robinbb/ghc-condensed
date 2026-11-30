@@ -1,5 +1,7 @@
 module T24941 where
 
+import Prelude (fromInteger)
+
 import Prelude (Float, Num((+)))
 
 data F = F

@@ -2,6 +2,9 @@
 
 module Main where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger, fromRational)
+
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (fst)
 import Data.Bool (Bool(False, True))

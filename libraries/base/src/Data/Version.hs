@@ -38,6 +38,8 @@ module Data.Version (
         makeVersion
       ) where
 
+import GHC.Internal.Control.Monad ((>>=))
+
 import GHC.Internal.Data.Version
 
 #if __GLASGOW_HASKELL__ >= 1001

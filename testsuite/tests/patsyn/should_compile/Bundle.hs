@@ -1,5 +1,7 @@
 module Bundle(A(..)) where
 
+import Prelude (fromInteger)
+
 import BundleInternal (A(..))
 
 foo = MkA 5

@@ -2,6 +2,8 @@
 
 module T13338 where
 
+import Prelude (fromInteger)
+
 import Data.List (length)
 
 import GHC.Exts

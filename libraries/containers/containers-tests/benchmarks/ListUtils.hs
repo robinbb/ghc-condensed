@@ -1,5 +1,7 @@
 {-# LANGUAGE BangPatterns #-}
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Data.List (concatMap, filter, foldr, map, replicate)
 import Data.Function (id, ($), (.))
 import Data.Eq (Eq((/=)))

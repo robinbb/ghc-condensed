@@ -2,6 +2,9 @@
 
 module IfaceSharingName where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
 import Data.List (map)
 
 import Lib

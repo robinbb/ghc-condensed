@@ -21,7 +21,6 @@ module Distribution.Client.InstallSymlink
   ) where
 
 import Distribution.Client.Compat.Prelude hiding (ioError)
-import Prelude ()
 
 import Distribution.Client.InstallPlan (InstallPlan)
 import qualified Distribution.Client.InstallPlan as InstallPlan

@@ -15,6 +15,8 @@
 -- file for a project.
 module Distribution.Client.Init (initCmd) where
 
+import Control.Monad ((>>), (>>=))
+
 import Data.Bool (Bool(False), otherwise)
 import Control.Monad ((=<<))
 import System.IO (IO)

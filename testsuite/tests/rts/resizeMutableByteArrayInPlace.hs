@@ -1,6 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
 
+import Prelude (fromInteger)
 import Data.Function (($))
 import Control.Monad
 import GHC.Exts

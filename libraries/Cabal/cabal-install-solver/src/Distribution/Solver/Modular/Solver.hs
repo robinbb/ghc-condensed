@@ -9,7 +9,6 @@ module Distribution.Solver.Modular.Solver
     ) where
 
 import Distribution.Solver.Compat.Prelude
-import Prelude ()
 
 import qualified Data.Map as M
 import qualified Data.List as L

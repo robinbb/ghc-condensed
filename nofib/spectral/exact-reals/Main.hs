@@ -3,6 +3,8 @@
 
 module Main where
 
+import Control.Monad (fail, (>>=))
+
 import Data.List (elem, head, iterate, length, map, repeat, scanl, span,
                   splitAt, sum, tail, take, (++))
 import Data.Bool (otherwise, (&&))

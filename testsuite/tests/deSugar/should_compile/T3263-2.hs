@@ -2,6 +2,9 @@
 
 module T3263 where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Control.Monad (Monad(return, (>>)))
 import Data.Int (Int)
 

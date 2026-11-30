@@ -3,6 +3,8 @@
 -- T27627b's class shape, with a method and a recursive instance.
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(True))
 import Data.Eq (Eq((==)))
 import Data.Int (Int)

@@ -63,7 +63,6 @@ module Distribution.Make
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 -- local
 import Distribution.License

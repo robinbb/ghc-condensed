@@ -1,6 +1,7 @@
 {-# language TemplateHaskell #-}
 
 module T14848 where
+import Prelude (fromInteger)
 import Data.Int (Int)
 import Data.String (String)
 import Language.Haskell.TH

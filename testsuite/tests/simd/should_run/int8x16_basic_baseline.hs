@@ -1,4 +1,6 @@
 {-# LANGUAGE MagicHash, UnboxedTuples, LexicalNegation, ExtendedLiterals #-}
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
 import Data.Function (($))
 import Control.Monad ((=<<))
 import Data.Eq (Eq((==)))

@@ -364,7 +364,7 @@ as it isn't able to look through view patterns.
 We can see that this is silly: as we are matching on a list, `toList` doesn't
 actually do anything. So we ignore it, and desugar the pattern to an explicit
 list pattern, instead of a view pattern.
-(NB: Because of -XRebindableSyntax we have to check that the `toList` we see is
+(NB: Because the syntax is rebindable we have to check that the `toList` we see is
 actually resolved to `GHC.Exts.toList`.)
 
 Note however that this is not necessarily sound, because it is possible to have

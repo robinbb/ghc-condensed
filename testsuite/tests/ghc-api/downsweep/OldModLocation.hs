@@ -1,6 +1,7 @@
 {-# LANGUAGE Haskell2010 #-}
 {-# LANGUAGE ViewPatterns #-}
 
+import Control.Monad (fail, (>>=), (>>))
 import Data.List (head, map, takeWhile, unlines, (++))
 import Data.Bool (Bool(False))
 import Data.Function (($), (.))

@@ -5,6 +5,8 @@ module UnitTests.Distribution.Solver.Modular.RetryLog
   ( tests
   ) where
 
+import Control.Monad ((>>=))
+
 import Data.List (foldr)
 import Data.Function (($), (.))
 import Data.Functor (Functor(fmap))

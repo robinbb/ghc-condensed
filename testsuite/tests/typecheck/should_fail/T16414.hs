@@ -3,6 +3,10 @@
 {-# LANGUAGE UndecidableSuperClasses #-}
 module T16414 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 data I = I
 
 class All2 x => All x

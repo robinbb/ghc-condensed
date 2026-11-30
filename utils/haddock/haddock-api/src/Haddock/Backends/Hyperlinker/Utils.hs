@@ -25,6 +25,8 @@ module Haddock.Backends.Hyperlinker.Utils
   , recoverFullIfaceTypes
   ) where
 
+import Data.String (fromString)
+
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True), otherwise)

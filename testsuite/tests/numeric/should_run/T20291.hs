@@ -4,6 +4,9 @@
 
 module Main where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Either (Either(Left, Right))
 import Data.Bool (otherwise)

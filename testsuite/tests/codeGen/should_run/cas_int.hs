@@ -9,6 +9,8 @@
 
 module Main ( main ) where
 
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import System.IO (print, putStrLn)
 

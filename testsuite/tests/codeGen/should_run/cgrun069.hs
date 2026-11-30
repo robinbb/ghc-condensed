@@ -1,6 +1,8 @@
 {-# LANGUAGE MagicHash,GHCForeignImportPrim,UnliftedFFITypes #-}
 module Main where
 
+import Control.Monad ((>>), (>>=))
+
 import Control.Monad (Monad(return))
 
 import GHC.Exts

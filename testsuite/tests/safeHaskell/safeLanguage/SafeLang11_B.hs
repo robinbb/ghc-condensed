@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module SafeLang11_B ( Class(..), mkSimpleClass ) where
 
+import Control.Monad (fail, (>>=))
+
 import Data.Maybe (Maybe(Nothing))
 import Control.Monad (Monad(return))
 

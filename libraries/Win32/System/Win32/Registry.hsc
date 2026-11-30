@@ -119,6 +119,10 @@ module System.Win32.Registry
 
 -}
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Word (Word32)
 import Foreign.ForeignPtr (withForeignPtr)
 import Foreign.Marshal.Alloc (alloca, allocaBytes, free, mallocBytes)

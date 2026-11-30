@@ -1,6 +1,8 @@
 {-# LANGUAGE BangPatterns #-}
 module Main (main) where
 
+import Prelude (fromInteger, fromRational)
+
 import Data.Bool (otherwise)
 import Data.Ord (Ord((<)))
 import System.IO (IO, print)

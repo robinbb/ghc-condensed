@@ -2,6 +2,7 @@
 -- 
 -- print a couple of them to try to expose empty arrays 
 -- to a GC or two.
+import Prelude (fromInteger)
 import Data.List (repeat, take)
 import Data.Function (($))
 import Data.Int (Int)

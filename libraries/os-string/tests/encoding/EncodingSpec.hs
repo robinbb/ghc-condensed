@@ -4,6 +4,10 @@
 
 module EncodingSpec where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (head, length)
 import Data.Maybe (Maybe(Nothing))
 import Data.Either (Either(Left, Right), either)

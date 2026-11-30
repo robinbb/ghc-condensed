@@ -2,7 +2,6 @@
 module UnitTests.Distribution.CabalSpecVersion (tests) where
 
 import Distribution.Compat.Prelude.Internal
-import Prelude ()
 
 import Distribution.CabalSpecVersion
 import Distribution.FieldGrammar.Newtypes (SpecVersion (..))

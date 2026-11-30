@@ -10,7 +10,6 @@ module Distribution.Types.Component
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Types.Benchmark
 import Distribution.Types.Executable

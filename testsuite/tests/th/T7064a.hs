@@ -2,6 +2,8 @@
 
 module T7064a (decls, hsToTh) where
 
+import Control.Monad ((>>=))
+
 import Data.Function (id, (.))
 import Control.Monad (mapM)
 import Data.Eq (Eq((==)))

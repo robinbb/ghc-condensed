@@ -14,7 +14,6 @@ module Distribution.Backpack.ReadyComponent
   ) where
 
 import Distribution.Compat.Prelude hiding ((<>))
-import Prelude ()
 
 import Distribution.Backpack
 import Distribution.Backpack.LinkedComponent

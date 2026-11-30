@@ -1,5 +1,7 @@
 module Main (main) where
 
+import Prelude (fromRational)
+
 import Text.Show (shows)
 import System.IO (IO, putStr)
 import Prelude (Double, realToFrac)

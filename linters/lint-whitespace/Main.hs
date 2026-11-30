@@ -5,6 +5,11 @@
 
 module Main where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (any, concat, elem, filter, last, length, lines, map,
                   maximum, null, or, zip, (++))
 import Data.Maybe (Maybe(Just, Nothing))

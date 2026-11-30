@@ -19,6 +19,9 @@ module T1735_Help.Basics (
 
 ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.List (concat, filter, head, length, zip, (!!))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True))

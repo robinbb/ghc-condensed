@@ -1,3 +1,5 @@
+import Control.Monad (fail)
+import Prelude (fromInteger, fromRational, negate)
 import Data.List (concat, drop, filter, foldl, length, reverse, take, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Bool (Bool(True), otherwise)

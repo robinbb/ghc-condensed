@@ -43,7 +43,6 @@ module Distribution.Simple.Program.HcPkg
   ) where
 
 import Distribution.Compat.Prelude hiding (init)
-import Prelude ()
 
 import Distribution.InstalledPackageInfo
 import Distribution.Parsec

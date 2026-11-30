@@ -2,6 +2,8 @@
 module Rsa (encrypt, decrypt, makeKeys)
 where
 
+import Prelude (fromInteger)
+
 import Data.List (and, concat, drop, filter, foldl, head, length, lines,
                   map, reverse, take, unlines)
 import Data.Bool (Bool(True))

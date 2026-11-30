@@ -30,7 +30,6 @@ module Distribution.Simple.Setup.Register
   ) where
 
 import Distribution.Compat.Prelude hiding (get)
-import Prelude ()
 
 import Distribution.Simple.Command hiding (boolOpt, boolOpt')
 import Distribution.Simple.Compiler

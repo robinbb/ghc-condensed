@@ -1,5 +1,6 @@
 {-# LANGUAGE LexicalNegation #-}
 
+import Control.Monad ((>>))
 import Data.Ratio (Rational)
 import Text.Show (Show)
 import System.IO (print)

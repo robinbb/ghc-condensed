@@ -6,6 +6,8 @@
 
 module T20363c where
 
+import Prelude (fromInteger)
+
 import GHC.Exts
 
 type NilRep :: RuntimeRep

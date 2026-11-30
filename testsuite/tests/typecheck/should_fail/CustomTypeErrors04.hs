@@ -4,6 +4,10 @@
 -- The "bad case" in #11391
 module CustomTypeErrors04 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Int (Int)
 
 import Data.Kind

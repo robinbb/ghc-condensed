@@ -48,6 +48,9 @@ module Data.Text.Internal
     , pack
     ) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger, negate)
+
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (otherwise, (&&), (||))

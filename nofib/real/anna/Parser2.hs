@@ -4,6 +4,7 @@
 -- ==========================================================--
 
 module Parser2 where
+import Prelude (fromInteger)
 import Data.List (and, concat, dropWhile, elem, foldl, head, length, map,
                   reverse, sum, takeWhile, (++))
 import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))

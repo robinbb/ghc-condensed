@@ -2,6 +2,8 @@
 
 module T3220 where
 
+import Prelude (fromInteger)
+
 import Data.Either (Either(Right), either)
 import Data.Function (($))
 import Data.Int (Int)

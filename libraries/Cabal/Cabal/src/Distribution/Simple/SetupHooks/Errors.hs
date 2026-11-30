@@ -21,6 +21,8 @@ module Distribution.Simple.SetupHooks.Errors
   , setupHooksExceptionMessage
   ) where
 
+import Prelude (fromInteger)
+
 import Data.List (length, lines, map, unlines, unwords, (++))
 import Data.Bool (otherwise)
 import Data.Function (($), (.))

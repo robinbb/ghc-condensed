@@ -19,7 +19,6 @@ module Distribution.Client.Manpage
 
 import qualified Data.List.NonEmpty as List1
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.Client.Errors
 import Distribution.Client.Init.Utils (trim)

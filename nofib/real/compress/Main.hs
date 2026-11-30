@@ -13,6 +13,8 @@
 
 module Main (main) where
 
+import Prelude (fromInteger)
+
 import Data.List (length, map, take)
 import Data.Bool (Bool(True))
 import Data.Function (($), (.))

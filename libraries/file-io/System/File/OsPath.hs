@@ -31,5 +31,4 @@ module System.File.OsPath (
 
 
 import System.File.OsPath.Internal
-import Prelude ()
 

@@ -1,5 +1,6 @@
 -- Exposed a bug in 6.4.1, fixed in rev. 1.16 of ghc/rts/Exception.cmm
 
+import Prelude (fromInteger)
 import Data.List (repeat)
 import Data.Function (($))
 import Data.Int (Int)

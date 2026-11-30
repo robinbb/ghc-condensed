@@ -26,6 +26,9 @@ module System.Posix.Resource (
     setResourceLimit,
   ) where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(False, True), otherwise)
 import Data.Function (($))
 import Control.Monad (Monad(return))

@@ -4,7 +4,6 @@ module Distribution.Solver.Types.InstSolverPackage
     ) where
 
 import Distribution.Solver.Compat.Prelude
-import Prelude ()
 
 import Distribution.Package ( Package(..), HasMungedPackageId(..), HasUnitId(..) )
 import Distribution.Solver.Types.ComponentDeps ( ComponentDeps )

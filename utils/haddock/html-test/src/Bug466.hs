@@ -2,6 +2,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module Bug466 where
 
+import GHC.Records (getField)
+
 import Prelude
 
 import Data.Kind (Type)

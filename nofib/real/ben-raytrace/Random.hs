@@ -2,6 +2,9 @@
 {-# LANGUAGE BangPatterns #-}
 
 module Random (GenState, mkGenState) where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 
 #if defined(RNG_LEHMER64_MUT)
 import Random.Lehmer64Mut

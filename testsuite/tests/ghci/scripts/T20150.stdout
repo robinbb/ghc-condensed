@@ -1,4 +1,4 @@
 Collecting type info for 1 module(s) ... 
-T20150.hs:(9,1)-(9,3): GHC.Internal.StaticPtr.StaticPtr GHC.Internal.Types.Int
-T20150.hs:(9,7)-(9,14): GHC.Internal.StaticPtr.StaticPtr GHC.Internal.Types.Int
-T20150.hs:(9,14)-(9,14): GHC.Internal.Types.Int
+T20150.hs:(11,1)-(11,3): GHC.Internal.StaticPtr.StaticPtr GHC.Internal.Types.Int
+T20150.hs:(11,7)-(11,14): GHC.Internal.StaticPtr.StaticPtr GHC.Internal.Types.Int
+T20150.hs:(11,14)-(11,14): GHC.Internal.Types.Int

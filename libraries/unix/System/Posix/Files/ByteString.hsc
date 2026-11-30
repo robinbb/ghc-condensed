@@ -158,6 +158,9 @@ module System.Posix.Files.ByteString (
     PathVar(..), getPathVar, getFdPathVar,
   ) where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger, negate)
+
 import Data.Maybe (Maybe)
 import Data.Bool (Bool(False, True), (||))
 import Data.Function (($))

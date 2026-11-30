@@ -2,6 +2,9 @@
 -- !!! Testing IEEE Float and Double extremity predicates.
 module Main(main) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (head, map, take, unlines, zipWith, (++))
 import Data.Bool (otherwise, (&&))
 import Data.Function (id, ($))

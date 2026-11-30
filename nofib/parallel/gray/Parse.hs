@@ -5,6 +5,8 @@
 
 module Parse where
 
+import Control.Monad ((>>=), (>>))
+
 import Data.List (lookup, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))

@@ -2,6 +2,8 @@ module Move (
   Move(Move), MoveInFull(MoveInFull),
   showMoveInFull, showMoves, moveDetailsFor, kingincheck) where
 
+import Prelude (fromInteger, negate)
+
 import Data.List (any, concat, foldr, map, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Bool (Bool(True), not, (&&), (||))

@@ -1,6 +1,5 @@
 {-# LANGUAGE TypeFamilies,
              BlockArguments,
-             RebindableSyntax,
              RequiredTypeArguments,
              ImpredicativeTypes,
              TypeAbstractions #-}

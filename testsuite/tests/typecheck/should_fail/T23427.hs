@@ -1,6 +1,10 @@
 {-# LANGUAGE GHC2021 #-}
 module T23427 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Function (const)
 import Prelude (Num)
 

@@ -2,6 +2,8 @@
 
 module Bug where
 
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Just))
 import Data.Either (Either(Left))
 import Data.Bool (Bool(False), (&&))

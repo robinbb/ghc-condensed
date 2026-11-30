@@ -1,5 +1,8 @@
 module Main where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
 import Data.Char (Char)
 import Data.Function (($))
 import Control.Monad (Monad(return))
@@ -23,13 +26,13 @@ foo :: C a => a -> Char
 foo x = f [x]
 --      ^ this is the point
 point :: (Int,Int)
-point = (23,9)
+point = (26,9)
 
 bar :: Show x => x -> String
 bar x = show [(1,x,A)]
 --      ^ this is the point'
 point' :: (Int,Int)
-point' = (29,9)
+point' = (32,9)
 
 data A = A deriving Show
 

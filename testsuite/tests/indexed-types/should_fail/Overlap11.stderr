@@ -1,8 +1,8 @@
 
-Overlap11.hs:12:8: error: [GHC-83865]
+Overlap11.hs:16:8: error: [GHC-83865]
     • Couldn't match expected type ‘F a Int’ with actual type ‘Int’
     • In the expression: 5 :: Int
       In an equation for ‘g’: g x = (5 :: Int)
     • Relevant bindings include
-        x :: a (bound at Overlap11.hs:12:3)
-        g :: a -> F a Int (bound at Overlap11.hs:12:1)
+        x :: a (bound at Overlap11.hs:16:3)
+        g :: a -> F a Int (bound at Overlap11.hs:16:1)

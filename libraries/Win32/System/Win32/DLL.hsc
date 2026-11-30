@@ -31,6 +31,10 @@ module System.Win32.DLL
     , lOAD_WITH_ALTERED_SEARCH_PATH
     ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import System.Win32.DLL.Internal
 import System.Win32.Types
 

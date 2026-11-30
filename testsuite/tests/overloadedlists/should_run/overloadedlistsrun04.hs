@@ -1,5 +1,8 @@
 {-# LANGUAGE OverloadedLists, TypeFamilies #-}
 
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Data.String (String)
 import System.IO (putStrLn)
 import qualified Data.Set as S

@@ -23,6 +23,7 @@ expressions (see section~\ref{exp.lambda}).
 >     gen_vals, gen_id_val
 >     ) where
 
+> import Prelude (fromInteger)
 > import Data.List (head, last, length, map, take, zip, zipWith, (!!))
 > import Data.Tuple (fst)
 > import Data.Bool (Bool(False, True), otherwise)

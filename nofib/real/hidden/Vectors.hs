@@ -1,4 +1,5 @@
 module Vectors(Vector,vec,x,y,z,inpr,mulv,len,norm) where
+import Data.Eq ((==))
 import Data.List (length, map, sum, zipWith, (!!))
 import Data.Function ((.))
 import Data.Eq (Eq)

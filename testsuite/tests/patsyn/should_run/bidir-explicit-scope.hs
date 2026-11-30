@@ -1,6 +1,8 @@
 {-# LANGUAGE PatternSynonyms #-}
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.List (length, replicate)
 import Data.Function (($))
 import Control.Monad (mapM_)

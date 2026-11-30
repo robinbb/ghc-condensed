@@ -3,8 +3,6 @@
 
 module T5643 where
 
-import Prelude ()
-
 class FoldableLL a b | a -> b
 
 class FoldableLL full item => ListLike full item | full -> item where

@@ -1,5 +1,8 @@
 module Main where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
 import Data.List (lines, lookup, map, unwords, words, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (otherwise)

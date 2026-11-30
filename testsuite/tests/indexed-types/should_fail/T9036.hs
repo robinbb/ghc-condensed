@@ -3,6 +3,10 @@
 
 module T9036 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Maybe (Maybe)
 import Control.Monad (Monad(return))
 import Data.String (String)

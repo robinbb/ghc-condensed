@@ -1,6 +1,9 @@
 {-# LANGUAGE TypeFamilies, StandaloneDeriving, GADTs #-}
 module Main where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.List (map)
 import Data.Bool (Bool(False, True))
 import Data.Eq (Eq((==)))

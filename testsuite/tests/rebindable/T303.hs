@@ -1,4 +1,3 @@
-{-# LANGUAGE RebindableSyntax #-}
 
 -- #303
 

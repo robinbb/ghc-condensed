@@ -18,6 +18,8 @@ XZ, 24/10/91
 
 module Chl_decomp ( chl_factor ) where
 
+import Prelude (fromInteger)
+
 import Data.List (drop, filter, foldl, tail, zipWith, (++))
 import Data.Tuple (fst, snd)
 import Data.Bool (otherwise, (&&))

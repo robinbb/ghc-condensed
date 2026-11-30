@@ -6,6 +6,10 @@
 
 module T7594 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Text.Show (Show)
 import System.IO (print)
 import Prelude (Double, Real, error)

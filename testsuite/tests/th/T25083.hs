@@ -9,6 +9,7 @@
  -}
 {-# LANGUAGE TemplateHaskell, QuasiQuotes #-}
 
+import Control.Monad ((>>))
 import System.IO (IO, print)
 import Language.Haskell.TH
 import Control.Concurrent

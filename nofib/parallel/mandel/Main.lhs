@@ -1,6 +1,8 @@
 \begin{code}
 module Main where
 
+import Control.Monad (fail, (>>=))
+
 import Data.List (map)
 import Data.Bool (Bool(True))
 import Control.Monad (Monad((>>)))

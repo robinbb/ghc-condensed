@@ -41,7 +41,6 @@ module Distribution.PackageDescription.Check.Monad
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.CabalSpecVersion (CabalSpecVersion)
 import Distribution.Package (packageName)

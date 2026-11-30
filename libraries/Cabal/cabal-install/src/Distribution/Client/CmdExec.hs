@@ -99,7 +99,6 @@ import Distribution.Verbosity
   )
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import qualified Data.Map as M
 import qualified Data.Set as S

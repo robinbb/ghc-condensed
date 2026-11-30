@@ -44,7 +44,6 @@ module Distribution.Client.Utils
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import qualified Control.Exception as Exception
   ( finally

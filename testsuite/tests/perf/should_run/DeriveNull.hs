@@ -1,6 +1,8 @@
 {-# LANGUAGE DeriveFoldable #-}
 
 module Main where
+import Data.Eq ((==))
+import Prelude (fromInteger)
 import Data.List (null)
 import Data.Bool (Bool)
 import Data.Function (($))

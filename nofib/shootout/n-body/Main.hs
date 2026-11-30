@@ -13,6 +13,7 @@
 {-# LANGUAGE BangPatterns #-}
 {-# OPTIONS_GHC -fexcess-precision #-}
 
+import Prelude (fromInteger, fromRational, negate)
 import Data.List (foldr, head, iterate, take)
 import Data.Bool (otherwise)
 import Data.Function (($), (.))

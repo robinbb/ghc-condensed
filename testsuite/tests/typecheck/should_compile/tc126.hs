@@ -8,6 +8,8 @@
 
 module ShouldCompile where
 
+import Prelude (fromInteger)
+
 import Data.Function (id)
 import Data.Int (Int)
 

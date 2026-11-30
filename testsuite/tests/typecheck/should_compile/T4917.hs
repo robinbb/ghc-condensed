@@ -3,6 +3,7 @@
 module T4917 where
 
 -- only works on ghc6 but not on ghc7
+
 type Const a b = a
 
 newtype Fix f n = In { out :: f (Fix f) n }

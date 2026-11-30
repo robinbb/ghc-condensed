@@ -93,7 +93,6 @@ module Distribution.Types.LocalBuildInfo
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Types.ComponentId
 import Distribution.Types.ComponentLocalBuildInfo

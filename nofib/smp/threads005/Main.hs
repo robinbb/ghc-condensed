@@ -38,6 +38,9 @@ In fact these numbers bounce around quite a bit, they aren't accurate
 to more than 20\% or so.
 -}
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 import System.IO
 import System.Environment
 import System.CPUTime

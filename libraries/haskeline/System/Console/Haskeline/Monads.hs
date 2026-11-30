@@ -20,6 +20,8 @@ module System.Console.Haskeline.Monads(
                 orElse
                 ) where
 
+import Control.Monad ((>>))
+
 import Data.Maybe (maybe)
 import Data.Function (flip, (.))
 import Control.Monad (Monad(return, (>>=)))

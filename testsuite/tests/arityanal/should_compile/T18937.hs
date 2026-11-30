@@ -2,6 +2,8 @@
 
 module T18937 where
 
+import Prelude (fromInteger)
+
 import Data.List (sum)
 import Data.Function (id)
 import Data.Int (Int)

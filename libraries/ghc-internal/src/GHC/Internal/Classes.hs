@@ -60,7 +60,7 @@ module GHC.Internal.Classes(
     -- * Functions over Bool
     -- | Do not import these functions from this module. Import them
     -- from @Prelude@ instead.
-    (&&), (||), not,
+    (&&), (||), not, ifThenElse,
 
     -- * Integer arithmetic
     divInt#, divInt8#, divInt16#, divInt32#,
@@ -625,6 +625,14 @@ False || x              =  x
 not                     :: Bool -> Bool
 not True                =  False
 not False               =  True
+
+-- | The conditional: @'ifThenElse' c t e@ is @t@ when @c@ is 'True' and @e@
+-- otherwise. Every @if c then t else e@ expression means @ifThenElse c t e@
+-- with whatever 'ifThenElse' is in scope, so this is the Prelude's meaning.
+ifThenElse              :: Bool -> a -> a -> a
+ifThenElse True  t _    =  t
+ifThenElse False _ e    =  e
+{-# INLINE ifThenElse #-}
 
 
 ------------------------------------------------------------------------

@@ -2,6 +2,10 @@
 
 module T7148 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Function (id)
 
 data SameType a b where

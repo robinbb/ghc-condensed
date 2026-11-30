@@ -2,6 +2,11 @@
 
 module Main where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (length, map, null, or, (++))
 import Data.Bool (Bool(False, True), not)
 import Data.Function (($))

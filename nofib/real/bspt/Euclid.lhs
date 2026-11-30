@@ -11,6 +11,8 @@
 > 		mkPoint,mkPolygon,drawSegment)
 
 > where
+> import Data.Eq ((==))
+> import Prelude (fromInteger)
 > import Data.List (and, map, (++))
 > import Data.Bool (not, otherwise)
 > import Data.Eq (Eq)

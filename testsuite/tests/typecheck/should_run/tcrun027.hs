@@ -4,6 +4,8 @@
 
 module Main where
 
+import Prelude (fromInteger, fromRational)
+
 import Data.Int (Int)
 import System.IO (print)
 import Prelude (Double)

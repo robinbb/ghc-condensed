@@ -1,5 +1,7 @@
 module Goals where
 
+import Prelude (fromInteger)
+
 import Data.List (head, map, (++))
 import Data.Bool (Bool(False, True))
 import Data.Function (id)

@@ -8,7 +8,6 @@ module Distribution.Client.CmdConfigure
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import System.Directory
 import System.FilePath

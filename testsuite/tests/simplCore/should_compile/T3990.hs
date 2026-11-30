@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T3990 where
 
+import Prelude (fromInteger)
+
 import Prelude (Double)
 
 data family Complex a

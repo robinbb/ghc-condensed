@@ -2,6 +2,8 @@
 
 module Main where
 
+import Control.Monad ((>>))
+
 import Data.Function (id, ($))
 import Data.Functor (Functor(fmap))
 import Control.Monad ((=<<))

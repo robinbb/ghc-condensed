@@ -1,3 +1,4 @@
+import Prelude (fromInteger)
 import Data.List (null, (++))
 import Data.Bool (not)
 import Data.Function (($))

@@ -16,6 +16,10 @@ module Benchmarks.Programs.Cut
     ( benchmark
     ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (map)
 import Data.Function (($), (.))
 import Data.Functor (Functor(fmap))

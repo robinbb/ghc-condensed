@@ -4,7 +4,7 @@ module GHC.CmmToLlvm.Version.Bounds
   )
 where
 
-import GHC.Prelude ()
+import GHC.Prelude (fromInteger)  -- the version literals
 
 import GHC.CmmToLlvm.Version.Type
 

@@ -2,6 +2,8 @@
 
 module Data.Time.Calendar.JulianYearDay where
 
+import Control.Monad ((>>=))
+
 import Data.List ((++))
 import Data.Maybe (Maybe)
 import Data.Bool (Bool)

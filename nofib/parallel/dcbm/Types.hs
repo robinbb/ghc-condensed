@@ -1,4 +1,7 @@
 module Types where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 data Fill =	Fill_Bra Int Int Int | Fill_Tel Int Int
 		deriving Eq
 

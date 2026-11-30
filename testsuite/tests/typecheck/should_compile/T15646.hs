@@ -1,5 +1,8 @@
 module T15646 where
 
+import Data.Eq ((==))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Int (Int)
 
 f = 1e123456789

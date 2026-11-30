@@ -16,7 +16,6 @@ module Distribution.Simple.Program.Ar
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import qualified Data.ByteString as BS
 import qualified Data.ByteString.Char8 as BS8

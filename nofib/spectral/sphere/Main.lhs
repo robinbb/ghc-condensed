@@ -37,6 +37,7 @@ suite URL: http://www.csg.lcs.mit.edu/impala/
 
 > module Main where
 
+> import Prelude (fromInteger, fromRational, negate)
 > import Data.List (foldr, head, map, null, tail, (++))
 > import Data.Tuple (fst, snd)
 > import Data.Bool (Bool(False, True), not, otherwise, (&&))

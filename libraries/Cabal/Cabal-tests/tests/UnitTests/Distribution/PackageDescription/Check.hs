@@ -4,7 +4,6 @@
 module UnitTests.Distribution.PackageDescription.Check (tests) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.PackageDescription.Check
 

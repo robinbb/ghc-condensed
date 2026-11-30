@@ -25,6 +25,8 @@ module Text.Parsec.Token
     , makeTokenParser
     ) where
 
+import Control.Monad ((>>=))
+
 import Data.List (foldl, foldr, map, null, zip, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right))

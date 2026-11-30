@@ -13,6 +13,8 @@ module DeprecatedReExport (
 ,
 ) where
 
+import GHC.Records (getField)
+
 import Prelude
 
 import DeprecatedFunction

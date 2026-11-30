@@ -1,6 +1,8 @@
 {-# OPTIONS_GHC -Wno-x-partial #-}
 module M where
 
+import Control.Monad ((>>), (>>=))
+
 import Data.List (head)
 import Data.Function (flip, ($))
 import Control.Monad (mapM_)

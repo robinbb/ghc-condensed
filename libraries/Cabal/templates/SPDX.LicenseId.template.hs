@@ -12,6 +12,10 @@ module Distribution.SPDX.LicenseId (
     licenseIdMigrationMessage,
     ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Distribution.Compat.Prelude
 import Prelude ()
 

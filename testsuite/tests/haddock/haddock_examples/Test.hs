@@ -107,6 +107,8 @@ module Test (
       , SinceClass(..) -- ^ @since 5.0
    ) where
 
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe)
 import Data.Bool (Bool)
 import Data.Int (Int)

@@ -2,6 +2,8 @@
 --
 module ShouldCompile where
 
+import Prelude (fromInteger)
+
 import Data.Tuple (fst)
 import Data.Int (Int)
 import Prelude (Num((+)))

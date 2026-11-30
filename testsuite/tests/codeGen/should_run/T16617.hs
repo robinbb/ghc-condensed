@@ -1,3 +1,5 @@
+import Control.Monad ((>>))
+import Prelude (fromInteger, negate)
 import Data.Function (($))
 import Data.Ord (Ord((>)))
 import System.IO (IO, print)

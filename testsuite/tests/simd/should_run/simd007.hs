@@ -3,6 +3,7 @@
 {-# LANGUAGE RecordWildCards #-}
 -- tests for spilling of vector registers
 
+import Control.Monad ((>>))
 import Data.Bool ((&&))
 import Data.Function (($))
 import Data.Eq (Eq((==)))

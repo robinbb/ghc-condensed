@@ -4,6 +4,9 @@ module Text.XHtml.Table (HtmlTable, HTMLTABLE(..),
                          aboves, besides,
                          simpleTable) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.List (foldr1, map)
 import Data.Function (id, ($), (.))
 import Data.Int (Int)

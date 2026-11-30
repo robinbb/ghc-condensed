@@ -1,5 +1,6 @@
 {-# LANGUAGE UnboxedTuples #-}
 
+import Prelude (fromInteger)
 import Data.List (sum, take)
 import Data.Int (Int)
 import System.IO (IO, print)

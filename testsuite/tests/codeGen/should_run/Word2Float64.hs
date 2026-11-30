@@ -1,6 +1,9 @@
 {-# LANGUAGE MagicHash #-}
 module Main (main) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.Bounded (Bounded(maxBound))
 import Data.Word (Word)
 import System.IO (IO, print)

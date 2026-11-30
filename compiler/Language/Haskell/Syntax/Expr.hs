@@ -673,8 +673,8 @@ is never a ExplicitList.
 Renaming
 --------
 If -XOverloadedLists is enabled, we must type-check the empty list as if it
-were a call to fromListN. (This is true regardless of the setting of
--XRebindableSyntax.) This is very easy if the empty list is an ExplicitList,
+were a call to fromListN. (This is true in generated code too, where the
+syntax means the standard names.) This is very easy if the empty list is an ExplicitList,
 but an annoying special case if it's an HsVar. So the renamer changes a
 HsVar nilDataCon to an ExplicitList [], but only if -XOverloadedLists is on.
 (Why not always? Read on, dear friend.) This happens in the HsVar case of rnExpr.

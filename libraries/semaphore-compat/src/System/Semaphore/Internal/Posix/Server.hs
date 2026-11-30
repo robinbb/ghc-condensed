@@ -28,6 +28,9 @@ module System.Semaphore.Internal.Posix.Server
   , pattern RspOk, pattern RspFail
   ) where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
 import Data.List (filter)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True), otherwise)

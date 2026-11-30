@@ -2,6 +2,9 @@
 #include "HsUnixConfig.h"
 
 module Main (main) where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 import Data.List (cycle, filter, length, lines, map, null, splitAt, take,
                   (++))
 import Data.Maybe (Maybe(Just, Nothing))

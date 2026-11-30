@@ -1,7 +1,6 @@
-{-# LANGUAGE RebindableSyntax #-}
 module Main (main) where
 
-import Prelude 
+import Prelude hiding (ifThenElse)  -- the module defines its own
 
 ifThenElse True t f = f
 ifThenElse False t f = t

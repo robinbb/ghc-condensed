@@ -5,6 +5,8 @@
 -- License            : BSD-3-Clause
 module Trace.Hpc.Combine (combinePlugin) where
 
+import Control.Monad (fail, (>>=))
+
 import Data.Maybe (Maybe(Just))
 import Data.Function ((.))
 import Data.String (String)

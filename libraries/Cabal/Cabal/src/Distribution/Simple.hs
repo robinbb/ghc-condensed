@@ -68,7 +68,6 @@ import Control.Exception (try)
 
 import Distribution.Compat.Prelude
 import Distribution.Compat.ResponseFile (expandResponse)
-import Prelude ()
 
 -- local
 

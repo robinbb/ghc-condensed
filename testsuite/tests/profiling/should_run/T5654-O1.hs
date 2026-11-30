@@ -2,6 +2,7 @@
 -- runtime, where we lose the current cost-centre stack when
 -- evaluating a function.
 
+import Prelude (fromInteger)
 import Control.Monad (Monad(return))
 import Data.Int (Int)
 import Prelude (Num((+)), ($!))

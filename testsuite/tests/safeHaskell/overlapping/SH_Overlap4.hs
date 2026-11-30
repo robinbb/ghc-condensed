@@ -12,6 +12,8 @@
 -- modules, but not in Unsafe ones.
 module SH_Overlap4 where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 import Data.String (String)
 

@@ -1,9 +1,10 @@
 {-# LANGUAGE AllowAmbiguousTypes #-}
-{-# LANGUAGE RebindableSyntax #-}
 {-# LANGUAGE OverloadedRecordDot #-}
 {-# LANGUAGE OverloadedRecordUpdate #-}
 
 module T26480b where
+
+import GHC.Records (getField)
 
 import Prelude
 import Data.Proxy

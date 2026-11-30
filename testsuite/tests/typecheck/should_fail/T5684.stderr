@@ -1,4 +1,4 @@
-T5684.hs:23:12: error: [GHC-39999]
+T5684.hs:27:12: error: [GHC-39999]
     • No instance for ‘A Bool’ arising from a use of ‘op’
     • In the expression: op False False
       In the expression:
@@ -6,7 +6,7 @@ T5684.hs:23:12: error: [GHC-39999]
       In an equation for ‘flop1’:
           flop1 = [op False False, op 'c' undefined, op True undefined]
 
-T5684.hs:27:12: error: [GHC-39999]
+T5684.hs:31:12: error: [GHC-39999]
     • No instance for ‘B GHC.Internal.Types.Char b0’
         arising from a use of ‘op’
     • In the expression: op 'c' undefined

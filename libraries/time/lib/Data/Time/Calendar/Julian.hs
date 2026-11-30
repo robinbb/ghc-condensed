@@ -38,6 +38,9 @@ module Data.Time.Calendar.Julian (
     diffJulianDurationRollOver,
 ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Maybe (Maybe)
 import Data.Function (($))

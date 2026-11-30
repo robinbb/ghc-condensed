@@ -1,5 +1,6 @@
 {-# LANGUAGE MagicHash #-}
 
+import Control.Monad ((>>=), (>>))
 import Data.List ((++))
 import Data.Function (($))
 import Control.Monad (MonadFail(fail))

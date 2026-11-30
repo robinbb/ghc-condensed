@@ -48,7 +48,6 @@ module UnitTests.Distribution.Solver.Modular.DSL
 
 import Distribution.Solver.Compat.Prelude
 import Distribution.Utils.Generic
-import Prelude ()
 
 -- base
 import Control.Arrow (second)

@@ -1,6 +1,8 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 module T15290d where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 class C a where

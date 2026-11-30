@@ -1,6 +1,9 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 module Main( main ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger, negate)
+
 import Data.List (concatMap, head, lookup, null, (++))
 import Data.Maybe (maybe)
 import Data.Bool (otherwise)

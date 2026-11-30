@@ -2,6 +2,8 @@
 
 module Main where
 
+import Prelude (fromInteger, fromRational)
+
 import Data.Maybe (Maybe(Just))
 import Data.Char (Char)
 import Data.Function (const)

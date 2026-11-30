@@ -1,6 +1,10 @@
 
 module T10619 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Bool (Bool(False, True))
 
 -- tests that type checking doesn't care about order. all of these

@@ -32,7 +32,6 @@ module Distribution.FieldGrammar
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import qualified Data.Map.Strict as Map
 

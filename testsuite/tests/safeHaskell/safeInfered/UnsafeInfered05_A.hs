@@ -4,6 +4,8 @@
 -- maybe?
 module UnsafeInfered05_A where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 import Prelude (undefined)
 

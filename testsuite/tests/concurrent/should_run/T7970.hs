@@ -1,3 +1,4 @@
+import Control.Monad ((>>))
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (($))

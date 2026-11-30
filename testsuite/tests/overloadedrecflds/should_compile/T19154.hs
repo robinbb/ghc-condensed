@@ -1,11 +1,11 @@
 {-# LANGUAGE FunctionalDependencies #-}
 {-# LANGUAGE OverloadedLabels       #-}
-{-# LANGUAGE RebindableSyntax       #-}
 {-# LANGUAGE TypeApplications       #-}
 
 module Labels where
 
 -- base
+
 import Prelude
 import Data.Kind
   ( Type )

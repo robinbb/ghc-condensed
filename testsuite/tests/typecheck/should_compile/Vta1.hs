@@ -4,6 +4,8 @@
 
 module Vta1 where
 
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Nothing))
 import Data.Either (Either)
 import Data.Bool (Bool(False, True))

@@ -1,5 +1,7 @@
 module T17752 where
 
+import Prelude (fromInteger)
+
 import Data.List (elem, notElem)
 import Data.Int (Int)
 

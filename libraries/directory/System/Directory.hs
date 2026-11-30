@@ -106,7 +106,6 @@ module System.Directory
     , isSymbolicLink
 
    ) where
-import Prelude ()
 import System.Directory.Internal
 import System.Directory.Internal.Prelude
 import Data.Time (UTCTime)

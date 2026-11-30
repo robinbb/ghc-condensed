@@ -2,6 +2,8 @@
 
 module SetOperations (benchmark) where
 
+import Prelude (fromInteger)
+
 import Data.List (map, reverse, (++))
 import Data.Bool (Bool, otherwise)
 import Data.Function (($), (.))

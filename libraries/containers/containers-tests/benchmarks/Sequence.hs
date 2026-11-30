@@ -1,6 +1,9 @@
 {-# LANGUAGE BangPatterns #-}
 module Main where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
 import Data.List (foldl, foldl', foldr, map, take)
 import Data.Tuple (uncurry)
 import Data.Char (Char)

@@ -3,6 +3,8 @@
 {-# LANGUAGE UnboxedTuples #-}
 module T15843a where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(False))
 
 import Language.Haskell.TH

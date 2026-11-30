@@ -2,6 +2,8 @@
 -- not a good consumer
 
 module Main where
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
 import Data.List (length, sum)
 import Data.Int (Int)
 import Text.Read (read)

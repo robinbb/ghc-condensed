@@ -2,6 +2,9 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Main where
 
+import GHC.IsList (fromList)
+import Prelude (fromInteger)
+
 import System.IO (print)
 
 import Data.Array.Byte

@@ -14,6 +14,9 @@ module Asb_routs
 	( get_asb_table, get_val, list_inner_prod, list_match_prod, add_mat, add_u, mult )
 	where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.List (concat, map, sum, zipWith, (++))
 import Data.Tuple (fst, snd)
 import Data.Int (Int)

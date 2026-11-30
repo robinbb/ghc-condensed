@@ -4,6 +4,8 @@
 module T29054 where
 
 
+import Control.Monad ((>>=))
+
 import Data.Bool (Bool, otherwise)
 import Data.Function (($))
 import Control.Monad (Monad(return))

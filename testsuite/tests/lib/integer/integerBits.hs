@@ -1,6 +1,9 @@
 
 module Main (main) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger, negate)
+
 import Data.Bool (otherwise)
 import Control.Monad (Monad(return))
 import Data.Eq (Eq((==)))

@@ -3,6 +3,7 @@
 -- #3017
 
 module Foo where
+ import Prelude (fromInteger)
  class Coll c where
    type Elem c
    empty :: c

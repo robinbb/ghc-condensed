@@ -8,6 +8,10 @@ module Tests.Utils
     , emptyTempFile
     ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Control.Exception (SomeException, bracket_, evaluate, try)
 import Control.Monad (when)
 import System.IO.Temp (withSystemTempFile, emptySystemTempFile)

@@ -1,5 +1,7 @@
 module Main where
 
+import Control.Monad ((>>))
+
 import Data.List (repeat, take)
 import Data.Bool (Bool(False, True))
 import Data.Function (($), (.))

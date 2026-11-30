@@ -2,6 +2,7 @@
 ==================== Parser ====================
 -- | a header
 module HeaderTest where
+import Prelude ( fromInteger )
 import System.IO ( print )
 <document comment>
 x = 0

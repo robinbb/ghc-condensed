@@ -3,6 +3,8 @@
 
 module ShouldCompile where
 
+import Control.Monad ((>>=))
+
 import Data.Bool (Bool(True))
 import Control.Monad (Monad(return))
 

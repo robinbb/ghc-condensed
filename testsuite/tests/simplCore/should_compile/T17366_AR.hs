@@ -1,5 +1,7 @@
 module T17366_AR where
 
+import Control.Monad ((>>))
+
 import T17366_ARa
 
 --{-# SPECIALIZE test :: Eff es () #-}

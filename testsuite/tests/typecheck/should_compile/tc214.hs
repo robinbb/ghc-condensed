@@ -7,6 +7,7 @@
 module ShouldCompile where
 
 ------------------
+
 data Foo a b where F :: a -> Foo () a
 
 bar :: Foo () (forall a.a) -> ()

@@ -3,6 +3,9 @@
 -- | From Note [Boxity analysis] and related Notes
 module T19871 where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(False, True), otherwise, (||))
 import Control.Monad (Monad(return))
 import Data.Int (Int)

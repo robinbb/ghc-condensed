@@ -8,7 +8,6 @@ module Distribution.Types.PkgconfigName
 
 import Distribution.Compat.Prelude
 import Distribution.Utils.ShortText
-import Prelude ()
 
 import Distribution.Parsec
 import Distribution.Pretty

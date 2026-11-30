@@ -3,6 +3,9 @@
 
 module Main where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(True))
 import Data.Function (($))

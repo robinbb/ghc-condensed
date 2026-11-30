@@ -3,6 +3,9 @@
 {-# LANGUAGE MagicHash #-}
 module Main where
 
+import Control.Monad ((>>))
+import Prelude (fromRational)
+
 import Data.Bool ((||))
 import Data.Eq (Eq((==)))
 import Data.String (String)

@@ -1,4 +1,4 @@
 module X where
-  import Prelude  -- prelude-imports: no dump; list the names by hand
+  import Prelude (fromInteger)
   import Data.Text (pattern Y)
   x = 3

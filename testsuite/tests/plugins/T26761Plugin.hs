@@ -2,6 +2,9 @@
 -- Also adds an annotation to the module itself.
 module T26761Plugin where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
 import Data.List (concat, filter, length)
 import Data.Maybe (Maybe(Nothing))
 import Data.Function (id, ($))

@@ -1,4 +1,4 @@
-T15481.hs:(9,18)-(12,64): Splicing expression
+T15481.hs:(11,18)-(14,64): Splicing expression
     recover
       (stringE "reifyFixity failed")
       (do foo <- newName "foo"

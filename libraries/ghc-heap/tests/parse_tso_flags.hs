@@ -1,3 +1,5 @@
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import System.IO (IO)
 import GHC.Exts.Heap.Closures
 import GHC.Exts.Heap.FFIClosures

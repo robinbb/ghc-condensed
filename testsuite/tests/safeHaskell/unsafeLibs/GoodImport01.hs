@@ -3,6 +3,8 @@
 -- | Import SYB stuff that should be safe
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Function (($))
 import Data.Int (Int)

@@ -7,6 +7,7 @@
 {-# LANGUAGE UnicodeSyntax #-}
 
 
+import Control.Monad ((>>))
 import Data.Function (($))
 import Data.Eq (Eq)
 import Data.String (String)

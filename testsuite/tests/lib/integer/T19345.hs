@@ -1,6 +1,8 @@
 {-# OPTIONS_GHC -O #-}
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.Word (Word)
 import System.IO (IO, print)
 import Prelude (Integer, Integral(div), fromIntegral)

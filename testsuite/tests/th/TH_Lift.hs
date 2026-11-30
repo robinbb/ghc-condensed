@@ -5,6 +5,8 @@
 
 module TH_Lift where
 
+import Prelude (fromInteger, fromRational)
+
 import Data.Maybe (Maybe(Just))
 import Data.Either (Either(Right))
 import Data.Bool (Bool(False, True))

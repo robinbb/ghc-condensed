@@ -12,7 +12,7 @@ module System.Directory.Internal.C_utimensat where
 #ifdef HAVE_SYS_STAT_H
 # include <sys/stat.h>
 #endif
-import Prelude ()
+
 import System.Directory.Internal.Prelude
 import Data.Time.Clock.POSIX (POSIXTime)
 import qualified System.Posix as Posix

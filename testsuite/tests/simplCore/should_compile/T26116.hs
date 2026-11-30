@@ -3,6 +3,8 @@
 
 module T26116 where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(True), otherwise)
 import Data.Eq (Eq((==)))
 import Data.Int (Int)

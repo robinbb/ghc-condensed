@@ -5,6 +5,10 @@
 {- # OPTIONS_GHC -fno-defer-type-errors #-}
 module T13446 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Function (($))
 import Data.Ord (Ord((>)))
 import Text.Show (Show(showsPrec), showParen, showString)

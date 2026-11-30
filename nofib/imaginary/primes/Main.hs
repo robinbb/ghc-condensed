@@ -1,4 +1,6 @@
 
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
 import Data.List (filter, head, iterate, map, (!!))
 import Data.Bool (Bool)
 import Data.Function (const, ($))

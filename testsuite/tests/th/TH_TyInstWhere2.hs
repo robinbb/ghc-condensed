@@ -2,6 +2,8 @@
 
 module TH_TyInstWhere2 where
 
+import Control.Monad ((>>), (>>=))
+
 import Data.Bool (Bool(False, True))
 import Data.Char (Char)
 import Control.Monad (Monad(return))

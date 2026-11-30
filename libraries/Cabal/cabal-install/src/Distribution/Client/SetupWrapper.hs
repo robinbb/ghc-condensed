@@ -29,7 +29,6 @@ module Distribution.Client.SetupWrapper
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import qualified Distribution.Backpack as Backpack
 import Distribution.CabalSpecVersion (cabalSpecMinimumLibraryVersion)

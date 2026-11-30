@@ -2,6 +2,7 @@
 -- there are rather than closing the first read handle causing the
 -- lock to be released.
 
+import Control.Monad ((>>))
 import Control.Monad (Monad((>>=)))
 import System.IO
 import System.IO.Error

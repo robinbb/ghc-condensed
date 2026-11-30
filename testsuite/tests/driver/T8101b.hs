@@ -1,6 +1,8 @@
 
 module A where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 data ABC = A | B | C

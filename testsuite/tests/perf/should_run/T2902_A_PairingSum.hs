@@ -3,6 +3,9 @@
 
 module T2902_A_PairingSum (Sum(..), PSum) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import Data.Eq (Eq)
 import Data.Ord (Ord(compare), Ordering(EQ, GT, LT))

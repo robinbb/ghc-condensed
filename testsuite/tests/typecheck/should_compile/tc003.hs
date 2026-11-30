@@ -1,5 +1,7 @@
 module ShouldSucceed where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(True))
 
 -- This is a somewhat surprising program.

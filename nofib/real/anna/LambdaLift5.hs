@@ -5,6 +5,7 @@
 -- ==========================================================--
 
 module LambdaLift5 where
+import Prelude (fromInteger)
 import Data.List (concat, dropWhile, filter, foldl, head, map, notElem,
                   null, tail, takeWhile, zip, (++))
 import Data.Maybe (Maybe(Just, Nothing))

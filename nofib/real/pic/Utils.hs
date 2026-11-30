@@ -5,6 +5,8 @@
 --
 module Utils (applyOpToMesh, coarseMesh, fineMesh, genRand, log2) where
 
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Bool (otherwise)
 import Data.Ord (Ord((>)))

@@ -81,6 +81,8 @@ module GHC.Compact (
   compactSized,
   ) where
 
+import Prelude (fromInteger)
+
 import Data.Bool (otherwise)
 import Data.Function (($))
 

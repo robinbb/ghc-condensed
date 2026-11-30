@@ -1,5 +1,9 @@
 module T11071 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Function (const)
 import Control.Monad (Monad(return))
 import System.IO (IO)

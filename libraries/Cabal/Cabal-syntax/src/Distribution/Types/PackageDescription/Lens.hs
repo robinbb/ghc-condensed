@@ -6,7 +6,6 @@ module Distribution.Types.PackageDescription.Lens
 
 import Distribution.Compat.Lens
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.CabalSpecVersion (CabalSpecVersion)
 import Distribution.Compiler (CompilerFlavor)

@@ -1,6 +1,7 @@
 {-# OPTIONS_GHC -O -fforce-recomp #-}
 {-# OPTIONS_GHC -fmax-worker-args=0 #-}
 
+import Prelude (fromInteger)
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool(False, True))
 import Data.Function (($))

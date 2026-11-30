@@ -1,5 +1,7 @@
 module T27749 where
 
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Int (Int)
 import Prelude (Num((+)))

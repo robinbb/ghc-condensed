@@ -13,6 +13,8 @@
 
 module Pre_assemble( diagadr , diagadrrlt) where
 
+import Prelude (fromInteger)
+
 import Data.List (concat, filter, head, map, (++))
 import Data.Char (Char)
 import Data.Eq (Eq((/=), (==)))

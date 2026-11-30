@@ -1,5 +1,7 @@
 module F5 where
 
+import Prelude (fromInteger)
+
 import Prelude (Num((+)))
 
 -- result not satisfiable

@@ -1,5 +1,8 @@
 module T5298A where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.Eq (Eq)
 import Prelude (Num((*), (-)))
 

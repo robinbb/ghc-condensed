@@ -7,6 +7,9 @@
 -- becauuse not doing the context switch allows a lot of data to build
 -- up in the Chan, making GC expensive.
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 import Control.Concurrent
 import Control.Concurrent.STM.TChan
 import Control.Concurrent.STM

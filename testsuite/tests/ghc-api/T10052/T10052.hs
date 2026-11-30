@@ -3,6 +3,9 @@
 {-# OPTIONS_GHC -Wno-x-partial #-}
 module Main where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
 import Data.List (head, map, tail)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(True))

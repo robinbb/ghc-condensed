@@ -1,6 +1,8 @@
 {-# LANGUAGE MagicHash, TemplateHaskell #-}
 module Main where
 
+import Control.Monad ((>>))
+
 import Data.Maybe (Maybe(Just))
 import Data.Function (($))
 import Text.Show (Show(show))

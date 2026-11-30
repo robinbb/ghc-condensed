@@ -2,6 +2,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T14715 (bench_mulPublic) where
 
+import Control.Monad ((>>=))
+
 import System.IO (IO)
 import Prelude (undefined, type (~))
 

@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T24471a where
 
+import Prelude (fromInteger)
+
 import Data.Bool (otherwise)
 import Data.Functor (Functor)
 import Data.Eq (Eq((==)))

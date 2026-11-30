@@ -1,5 +1,7 @@
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.List (filter, lines, lookup, map, words, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (($), (.))

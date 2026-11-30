@@ -1,5 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Data.List (map)
 import Data.Function (id)
 import System.IO (IO, putStrLn)

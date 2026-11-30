@@ -46,6 +46,8 @@ module System.Posix.DynamicLinker.Common (
 
 where
 
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Bool (Bool)
 import Data.Function (($))

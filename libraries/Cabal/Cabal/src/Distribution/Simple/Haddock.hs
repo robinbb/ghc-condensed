@@ -28,7 +28,6 @@ module Distribution.Simple.Haddock
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import qualified Distribution.Simple.GHC as GHC
 import qualified Distribution.Simple.GHCJS as GHCJS

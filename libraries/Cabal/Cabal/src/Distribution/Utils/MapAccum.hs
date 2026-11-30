@@ -1,7 +1,6 @@
 module Distribution.Utils.MapAccum (mapAccumM) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 -- Like StateT but with return tuple swapped
 newtype StateM s m a = StateM {runStateM :: s -> m (s, a)}

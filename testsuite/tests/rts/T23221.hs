@@ -2,6 +2,8 @@
 
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.List (length, reverse, take, (++))
 import Data.Function (($))
 import Data.Ord (Ord((<), (>=)))

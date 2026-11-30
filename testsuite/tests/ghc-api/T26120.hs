@@ -5,6 +5,10 @@ module Main
   )
 where
 
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import Control.Monad ((=<<))
 import System.IO (IO, print)

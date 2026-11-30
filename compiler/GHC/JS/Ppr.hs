@@ -58,6 +58,8 @@ module GHC.JS.Ppr
   )
 where
 
+import Data.String (fromString)
+
 import GHC.Prelude
 
 import GHC.JS.Ident

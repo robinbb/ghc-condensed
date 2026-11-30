@@ -3,6 +3,8 @@
 {-# LANGUAGE PatternSynonyms #-}
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.List (repeat)
 import Data.Bool (Bool(False, True))
 import Data.Function ((.))

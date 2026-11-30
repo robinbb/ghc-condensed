@@ -7,6 +7,8 @@ module GShow (
     GShow(..)
   ) where
 
+import Prelude (fromInteger)
+
 import Data.List (foldr, map)
 import Data.Maybe (Maybe)
 import Data.Bool (not, otherwise, (&&))

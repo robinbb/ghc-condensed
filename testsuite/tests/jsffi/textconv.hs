@@ -7,6 +7,7 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE UnboxedTuples #-}
 
+import Data.String (fromString)
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Array.Byte
 import Data.Coerce

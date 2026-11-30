@@ -1,3 +1,4 @@
+import Control.Monad ((>>), (>>=))
 import Prelude (error)
 import System.IO
 import System.IO.Error

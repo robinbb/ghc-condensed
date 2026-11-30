@@ -3,6 +3,10 @@
 {-# LANGUAGE TypeOperators, UndecidableInstances #-}
 module T7230 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Bool (Bool(False, True))
 import Data.Eq (Eq)
 import Data.Ord (Ord)

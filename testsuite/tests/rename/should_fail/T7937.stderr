@@ -1,4 +1,4 @@
-T7937.hs:11:13: error: [GHC-88464]
+T7937.hs:15:13: error: [GHC-88464]
     Variable not in scope:
       (***) :: GHC.Internal.Types.Bool -> GHC.Internal.Types.Bool -> t
 

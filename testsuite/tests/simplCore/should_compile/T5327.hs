@@ -1,5 +1,7 @@
 module T5327 where
 
+import Prelude (fromInteger)
+
 import Data.Ord (Ord((>)))
 import Data.Int (Int)
 import Prelude (Num((+)))

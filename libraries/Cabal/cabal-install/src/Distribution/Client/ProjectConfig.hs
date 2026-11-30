@@ -78,7 +78,6 @@ import Distribution.Simple.Utils
   , warn
   )
 import Text.PrettyPrint (cat, colon, comma, empty, hsep, nest, quotes, render, text, vcat)
-import Prelude ()
 
 import Distribution.Client.Glob
   ( isTrivialRootedGlob

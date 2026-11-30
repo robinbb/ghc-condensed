@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies, TypeOperators, UndecidableInstances #-}
 module T15772 where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(True))
 import Prelude (undefined, type (~))
 

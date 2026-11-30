@@ -36,7 +36,6 @@ module Distribution.Client.FetchUtils
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.Client.HttpUtils
   ( DownloadResult (..)

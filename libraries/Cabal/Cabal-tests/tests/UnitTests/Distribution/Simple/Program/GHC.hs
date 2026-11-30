@@ -1,5 +1,7 @@
 module UnitTests.Distribution.Simple.Program.GHC (tests) where
 
+import Prelude (fromInteger)
+
 import Data.List (unlines, (++))
 import Data.Maybe (Maybe(Just))
 import Data.Bool (otherwise)

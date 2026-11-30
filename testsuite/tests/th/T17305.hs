@@ -3,6 +3,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T17305 where
 
+import Control.Monad ((>>), (>>=))
+
 import Data.Function (($))
 import Control.Applicative (Applicative(pure))
 

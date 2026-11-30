@@ -23,6 +23,7 @@ module GHC.CmmToAsm.X86.CodeGen (
 where
 
 -- NCG stuff:
+
 import GHC.Prelude
 
 import GHC.CmmToAsm.X86.Instr

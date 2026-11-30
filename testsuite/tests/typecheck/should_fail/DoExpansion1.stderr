@@ -1,4 +1,4 @@
-DoExpansion1.hs:10:19: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
+DoExpansion1.hs:12:19: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
     • No instance for ‘GHC.Internal.Num.Num GHC.Internal.Base.String’
         arising from the literal ‘1’
     • In the first argument of ‘putStrLn’, namely ‘1’
@@ -6,7 +6,7 @@ DoExpansion1.hs:10:19: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefaul
       In the first argument of ‘(>>)’, namely
         ‘putStrLn 1 >> putStrLn "q2"’
 
-DoExpansion1.hs:14:37: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
+DoExpansion1.hs:16:37: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
     • No instance for ‘GHC.Internal.Num.Num GHC.Internal.Base.String’
         arising from the literal ‘2’
     • In the first argument of ‘putStrLn’, namely ‘2’
@@ -14,7 +14,7 @@ DoExpansion1.hs:14:37: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefaul
       In the first argument of ‘(>>)’, namely
         ‘(putStrLn "q1" >> putStrLn 2)’
 
-DoExpansion1.hs:18:54: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
+DoExpansion1.hs:20:54: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
     • No instance for ‘GHC.Internal.Num.Num GHC.Internal.Base.String’
         arising from the literal ‘3’
     • In the first argument of ‘putStrLn’, namely ‘3’
@@ -22,7 +22,7 @@ DoExpansion1.hs:18:54: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefaul
       In the second argument of ‘(>>)’, namely
         ‘(putStrLn "q2" >> putStrLn 3)’
 
-DoExpansion1.hs:22:21: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
+DoExpansion1.hs:24:21: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
     • No instance for ‘GHC.Internal.Num.Num GHC.Internal.Base.String’
         arising from the literal ‘1’
     • In the first argument of ‘putStrLn’, namely ‘1’
@@ -32,7 +32,7 @@ DoExpansion1.hs:22:21: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefaul
            putStrLn "r2"
            putStrLn "r3"
 
-DoExpansion1.hs:28:21: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
+DoExpansion1.hs:30:21: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
     • No instance for ‘GHC.Internal.Num.Num GHC.Internal.Base.String’
         arising from the literal ‘2’
     • In the first argument of ‘putStrLn’, namely ‘2’
@@ -42,7 +42,7 @@ DoExpansion1.hs:28:21: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefaul
            putStrLn 2
            putStrLn "r3"
 
-DoExpansion1.hs:35:21: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
+DoExpansion1.hs:37:21: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
     • No instance for ‘GHC.Internal.Num.Num GHC.Internal.Base.String’
         arising from the literal ‘3’
     • In the first argument of ‘putStrLn’, namely ‘3’

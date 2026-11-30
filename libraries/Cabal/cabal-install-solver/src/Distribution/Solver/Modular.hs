@@ -10,7 +10,6 @@ module Distribution.Solver.Modular
 -- and finally, we have to convert back the resulting install
 -- plan.
 
-import Prelude ()
 import Distribution.Solver.Compat.Prelude
 
 import qualified Data.Map as M

@@ -2,6 +2,9 @@
 {-# LANGUAGE OverloadedRecordDot #-}
 module Main where
 
+import Control.Monad ((>>), (>>=))
+import GHC.Records (getField)
+
 import Data.Function (id, (.))
 import Control.Monad ((=<<))
 import Data.Int (Int)

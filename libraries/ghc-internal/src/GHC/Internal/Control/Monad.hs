@@ -77,6 +77,8 @@ module GHC.Internal.Control.Monad
     , (<$!>)
     ) where
 
+import GHC.Internal.Base ((>>=), (>>))
+
 import GHC.Internal.Base hiding( mapM, sequence )
 import GHC.Internal.Control.Monad.Fail ( MonadFail(fail) )
 import GHC.Internal.Data.Foldable ( Foldable, sequence_, sequenceA_, msum, mapM_, foldlM, forM_ )

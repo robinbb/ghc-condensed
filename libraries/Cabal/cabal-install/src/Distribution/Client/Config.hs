@@ -53,7 +53,6 @@ import Distribution.Compat.Environment
   ( getEnvironment
   , lookupEnv
   )
-import Prelude ()
 
 import Language.Haskell.Extension (Language (Haskell2010))
 

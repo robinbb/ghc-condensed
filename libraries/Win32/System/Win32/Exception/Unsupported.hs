@@ -15,6 +15,10 @@ module System.Win32.Exception.Unsupported
   ( module System.Win32.Exception.Unsupported
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Control.Exception      ( Exception(..), throwIO )
 import Data.Typeable          ( Typeable )
 import Foreign.Ptr            ( Ptr, nullPtr )

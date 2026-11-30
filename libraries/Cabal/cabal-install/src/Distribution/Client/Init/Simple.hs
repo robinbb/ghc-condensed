@@ -11,6 +11,8 @@ module Distribution.Client.Init.Simple
   , genSimpleTestTarget
   ) where
 
+import Control.Monad ((>>=))
+
 import Data.List (any, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False), not, otherwise)

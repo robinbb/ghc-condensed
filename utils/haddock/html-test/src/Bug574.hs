@@ -2,6 +2,7 @@
 {-# LANGUAGE TemplateHaskell, QuasiQuotes #-}
 
 module Bug574 where
+import GHC.Records (getField)
 import Prelude
 -- See https://github.com/haskell/haddock/issues/574
 

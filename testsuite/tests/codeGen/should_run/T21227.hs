@@ -1,5 +1,7 @@
 module Main where
 
+import Prelude (fromRational, negate)
+
 import Data.List (sum)
 import Data.Function (($))
 import System.IO (IO, print)

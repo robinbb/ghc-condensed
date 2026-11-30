@@ -1,4 +1,6 @@
 module Main where
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Control.Applicative (Applicative(pure))
 import Data.Int (Int)
 import System.IO (IO)

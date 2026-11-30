@@ -14,6 +14,8 @@ module Trace.Hpc.Markup.Summary
   )
 where
 
+import Data.String (fromString)
+
 import Data.List (sortBy)
 import Data.Semigroup as Semi
 import qualified Data.Text as T

@@ -6,6 +6,10 @@
 
 module Slurp (Status(..), Results(..), ResultTable, parse_log) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Control.Monad
 import qualified Data.Map as Map
 import Data.Map (Map)

@@ -14,6 +14,10 @@
 
 module System.Win32.DebugApi.Internal where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Word            ( Word8, Word32 )
 import Foreign              ( Ptr )
 import System.Win32.Types   ( BOOL, DWORD, HANDLE, LPTSTR )

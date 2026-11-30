@@ -3,6 +3,8 @@
 
 module TH_RichKinds where
 
+import Control.Monad ((>>), (>>=))
+
 import Data.Bool (Bool)
 import Control.Monad (Monad(return), sequence)
 

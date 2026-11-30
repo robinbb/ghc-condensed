@@ -1,6 +1,9 @@
 {-# LANGUAGE CPP,ForeignFunctionInterface,InterruptibleFFI #-}
 module Main where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import Control.Monad (Monad((>>)))
 

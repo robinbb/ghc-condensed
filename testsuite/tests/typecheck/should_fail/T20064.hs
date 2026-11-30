@@ -2,6 +2,10 @@
 
 module T20064 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Int (Int)
 
 data AB a b = AB

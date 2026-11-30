@@ -1,3 +1,4 @@
+import Prelude (fromInteger)
 import Data.List (length)
 import Data.Ord (Ord((<), (>=)))
 import Data.Int (Int)

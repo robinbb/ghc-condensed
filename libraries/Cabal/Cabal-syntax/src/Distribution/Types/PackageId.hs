@@ -6,7 +6,6 @@ module Distribution.Types.PackageId
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Parsec (Parsec (..), simpleParsec)
 import Distribution.Pretty

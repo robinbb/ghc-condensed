@@ -2,6 +2,8 @@
 
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.List (reverse)
 import Data.Function (($))
 import Data.Functor (Functor(fmap))

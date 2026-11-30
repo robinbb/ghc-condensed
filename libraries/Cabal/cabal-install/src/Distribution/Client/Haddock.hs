@@ -17,7 +17,6 @@ module Distribution.Client.Haddock
 where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Data.List (maximumBy)
 import Distribution.InstalledPackageInfo as InstalledPackageInfo

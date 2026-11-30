@@ -3,6 +3,10 @@
 
 module Main where
 
+import Control.Monad ((>>), (>>=))
+import GHC.Records (getField)
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Maybe (maybe)
 import Data.Function (id, ($))
@@ -33,11 +37,11 @@ y = x.a ++ show x.b ++ x.c.z
 --  1             2    3  45
 
 p1,p2,p3,p4 :: (Int,Int)
-p1 = (31,6)
-p2 = (31,20)
-p3 = (31,25)
-p4 = (31,28)
-p5 = (31,29)
+p1 = (35,6)
+p2 = (35,20)
+p3 = (35,25)
+p4 = (35,28)
+p5 = (35,29)
 
 selectPoint' :: HieFile -> (Int,Int) -> HieAST Int
 selectPoint' hf loc =

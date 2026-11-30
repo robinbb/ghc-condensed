@@ -1,4 +1,4 @@
 
-T24326.hs:33:1: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+T24326.hs:35:1: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
     Pattern match(es) are non-exhaustive
     In an equation for ‘f1’: Patterns of type ‘D’ not matched: _

@@ -5,6 +5,7 @@
 -- ==========================================================--
 
 module Main where
+import Prelude (fromInteger)
 import Data.List (drop, dropWhile, elem, head, length, map, repeat, reverse,
                   tail, take, takeWhile, (++))
 import Data.Maybe (Maybe(Just, Nothing))

@@ -68,7 +68,6 @@ import Distribution.Compat.Newtype
 import Distribution.Compat.Prelude
 import Distribution.Utils.Generic (fromUTF8BS)
 import Distribution.Utils.String (trim)
-import Prelude ()
 
 import qualified Data.ByteString as BS
 import qualified Data.List.NonEmpty as NE

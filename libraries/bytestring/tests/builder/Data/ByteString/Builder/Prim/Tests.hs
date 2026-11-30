@@ -10,6 +10,10 @@
 
 module Data.ByteString.Builder.Prim.Tests (tests) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (concat, concatMap, filter, (++))
 import Data.Maybe (Maybe, maybe)
 import Data.Either (Either(Left, Right))

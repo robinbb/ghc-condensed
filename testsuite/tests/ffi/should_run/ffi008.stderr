@@ -3,5 +3,5 @@ ffi008: Uncaught exception ghc-internal:GHC.Internal.Exception.ErrorCall:
 this is an error
 
 HasCallStack backtrace:
-  error, called at ffi008.hs:14:12 in main:Main
+  error, called at ffi008.hs:15:12 in main:Main
 

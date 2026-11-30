@@ -11,6 +11,8 @@ module System.Console.Haskeline.Key(Key(..),
             parseKey
             ) where
 
+import Prelude (fromInteger)
+
 import Data.List (break, elem, foldl1, lookup, map, reverse, (++))
 import Data.Bool (Bool(False, True), otherwise)
 import Data.Function (($), (.))

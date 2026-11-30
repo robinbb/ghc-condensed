@@ -1,6 +1,10 @@
 {-# LANGUAGE TypeFamilies #-}
 module T8518 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Tuple (fst, snd)
 import Data.Int (Int)
 import Prelude (Num((-)))

@@ -46,7 +46,6 @@ module Distribution.Client.Init.Interactive.Command
   ) where
 
 import Distribution.Client.Compat.Prelude hiding (getLine, last, putStr, putStrLn)
-import Prelude ()
 
 import Distribution.CabalSpecVersion (CabalSpecVersion (..), showCabalSpecVersion)
 import Distribution.Client.Init.Defaults

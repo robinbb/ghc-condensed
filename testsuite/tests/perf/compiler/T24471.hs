@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T24471 where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 import T24471a

@@ -1,5 +1,7 @@
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.List (foldr, length, null, take, zip, (++))
 import Data.Tuple (fst)
 import Data.Bool (Bool(False, True), not, (&&))

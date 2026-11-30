@@ -11,6 +11,10 @@ module System.Console.Haskeline.Directory(
 
 #ifdef MINGW
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Foreign
 import Foreign.C
 import System.Win32.Types

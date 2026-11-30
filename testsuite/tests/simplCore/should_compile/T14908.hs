@@ -1,4 +1,6 @@
 {-# LANGUAGE OverloadedStrings #-}
+import Control.Monad (fail)
+import Prelude (fromInteger)
 import Data.List (length, lookup, map, zipWith, (++), (!!))
 import Data.Maybe (maybe)
 import Data.Bool (Bool(False, True), not, (&&), (||))

@@ -32,6 +32,8 @@ module Utils.Containers.Internal.BitUtil
     , iShiftRL
     ) where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 import Data.Word (Word)
 

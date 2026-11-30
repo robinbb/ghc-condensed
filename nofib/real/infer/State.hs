@@ -1,5 +1,9 @@
 module State (State, returnS, eachS, thenS, putS, getS, useS) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 data  State s x       =   Abs (s -> (x, s))
 rep                   ::  State s x -> (s -> (x,s))
 rep (Abs f)           =   f

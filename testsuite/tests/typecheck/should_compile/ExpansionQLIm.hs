@@ -1,6 +1,9 @@
 module Test where
 
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.List (concat)
 import Data.Function (($))
 import Data.Int (Int)

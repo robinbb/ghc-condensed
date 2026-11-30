@@ -1,5 +1,6 @@
 {-# LANGUAGE AllowAmbiguousTypes, TypeFamilies, TypeOperators #-}
 
+import Prelude (fromInteger)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Int (Int)
 import System.IO (IO, print)

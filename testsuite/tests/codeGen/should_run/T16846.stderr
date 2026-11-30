@@ -3,5 +3,5 @@ T16846: Uncaught exception ghc-internal:GHC.Internal.Exception.ErrorCall:
 Prelude.undefined
 
 HasCallStack backtrace:
-  undefined, called at T16846.hs:29:3 in main:Main
+  undefined, called at T16846.hs:31:3 in main:Main
 

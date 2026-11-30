@@ -7,6 +7,9 @@ module LoadCmmGroup
   )
 where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.List (concat, (++))
 import Data.Maybe (Maybe(Nothing))
 import Data.Tuple (fst)

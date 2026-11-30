@@ -2,6 +2,8 @@
 
 module T3901 where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 import Text.Show (Show)
 

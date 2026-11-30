@@ -1,5 +1,6 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 
+import Prelude (fromInteger)
 import Data.List (replicate)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (($))

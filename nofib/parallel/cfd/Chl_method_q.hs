@@ -1,5 +1,9 @@
 module Chl_method_q (chl_method_q, get_rh2) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import S_Array
 import Defs
 import Quad_def

@@ -1,3 +1,4 @@
+import Prelude (fromInteger)
 import Data.List (concat, elem, foldr, map, repeat, take, (++))
 import Data.Bool (Bool(False, True), (||))
 import Data.Char (Char)

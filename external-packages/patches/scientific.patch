@@ -1,0 +1,11 @@
+--- a/external-packages/scientific/src/Data/Text/Lazy/Builder/Scientific.hs
++++ b/external-packages/scientific/src/Data/Text/Lazy/Builder/Scientific.hs
+@@ -11,7 +11,7 @@ import qualified Data.Scientific as Scientific
+ 
+ import Data.Text.Lazy.Builder.RealFloat (FPFormat(..))
+ 
+-import Data.Text.Lazy.Builder       (Builder, fromString, singleton, fromText)
++import Data.Text.Lazy.Builder       (Builder, singleton, fromText)
+ import Data.Text.Lazy.Builder.Int   (decimal)
+ import qualified Data.Text as T     (replicate)
+ import Utils (roundTo, i2d)

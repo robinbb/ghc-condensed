@@ -1,6 +1,8 @@
 {-# OPTIONS_GHC -Wno-deprecations #-}
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.Either (either)
 import Data.Function (($))
 import Data.Functor (Functor(fmap))

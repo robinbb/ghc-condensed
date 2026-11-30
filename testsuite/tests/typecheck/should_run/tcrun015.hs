@@ -4,6 +4,8 @@
 
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.List (concatMap, map, repeat, take)
 import Data.Int (Int)
 import System.IO (print)

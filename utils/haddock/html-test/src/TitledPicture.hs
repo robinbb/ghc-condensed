@@ -1,6 +1,8 @@
 {-# LANGUAGE Haskell2010 #-}
 module TitledPicture where
 
+import GHC.Records (getField)
+
 import Prelude
 
 -- | Picture for 'foo' without a title <<bar>>

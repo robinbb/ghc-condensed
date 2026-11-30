@@ -1,5 +1,7 @@
 module Eval (eval,getPrec) where
 
+import Prelude (fromInteger, negate)
+
 import Data.List (map)
 import Data.Bool (Bool(False, True))
 import Data.String (String)

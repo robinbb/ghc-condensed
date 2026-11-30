@@ -1,6 +1,10 @@
 
 module Main (main) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Control.Monad
 import qualified Data.ByteString.Char8 as BSC
 import Data.Function

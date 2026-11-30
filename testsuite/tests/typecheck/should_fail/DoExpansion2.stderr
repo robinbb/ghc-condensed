@@ -1,11 +1,11 @@
-DoExpansion2.hs:20:20: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
+DoExpansion2.hs:23:20: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
     • Couldn't match expected type ‘Int’
                   with actual type ‘GHC.Internal.Types.Char’
     • In the first argument of ‘(+)’, namely ‘x’
       In the first argument of ‘return’, namely ‘(x + 1)’
       In a stmt of a 'do' block: return (x + 1)
 
-DoExpansion2.hs:23:19: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
+DoExpansion2.hs:26:19: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
     • Couldn't match type ‘[GHC.Internal.Types.Char]’ with ‘Int’
       Expected: Int
         Actual: String
@@ -15,21 +15,21 @@ DoExpansion2.hs:23:19: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefaul
         do x <- (getVal 3)
            return x
 
-DoExpansion2.hs:27:20: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
+DoExpansion2.hs:30:20: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
     • Couldn't match expected type ‘Int’
                   with actual type ‘GHC.Internal.Types.Char’
     • In the first argument of ‘(+)’, namely ‘x’
       In the first argument of ‘return’, namely ‘(x + y)’
       In a stmt of a 'do' block: return (x + y)
 
-DoExpansion2.hs:27:24: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
+DoExpansion2.hs:30:24: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
     • Couldn't match expected type ‘Int’
                   with actual type ‘GHC.Internal.Types.Char’
     • In the second argument of ‘(+)’, namely ‘y’
       In the first argument of ‘return’, namely ‘(x + y)’
       In a stmt of a 'do' block: return (x + y)
 
-DoExpansion2.hs:29:12: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
+DoExpansion2.hs:32:12: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
     • Couldn't match expected type ‘GHC.Internal.Types.Char’
                   with actual type ‘Maybe Int’
     • In the pattern: Just x
@@ -38,7 +38,7 @@ DoExpansion2.hs:29:12: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefaul
         do Just x <- getChar
            return x
 
-DoExpansion2.hs:34:12: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
+DoExpansion2.hs:37:12: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
     • Couldn't match expected type ‘GHC.Internal.Types.Char’
                   with actual type ‘Maybe Int’
     • In the pattern: Just x
@@ -48,7 +48,7 @@ DoExpansion2.hs:34:12: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefaul
            Just x <- getChar
            return x
 
-DoExpansion2.hs:38:19: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
+DoExpansion2.hs:41:19: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
     • Couldn't match expected type ‘Int’ with actual type ‘()’
     • In the first argument of ‘return’, namely ‘()’
       In a stmt of a 'do' block: return ()
@@ -56,7 +56,7 @@ DoExpansion2.hs:38:19: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefaul
         do _ <- (getVal 1)
            return ()
 
-DoExpansion2.hs:41:22: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
+DoExpansion2.hs:44:22: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
     • Couldn't match expected type: t0 -> IO (Maybe Int)
                   with actual type: IO String
     • The function ‘getVal’ is applied to two visible arguments,
@@ -64,7 +64,7 @@ DoExpansion2.hs:41:22: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefaul
       In the expression: getVal 3 4
       In a stmt of a 'do' block: Just x <- getVal 3 4
 
-DoExpansion2.hs:41:31: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
+DoExpansion2.hs:44:31: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
     • Ambiguous type variable ‘t0’ arising from the literal ‘4’
       prevents the constraint ‘(Num t0)’ from being solved.
       Probable fix: use a type annotation to specify what ‘t0’ should be.
@@ -76,7 +76,7 @@ DoExpansion2.hs:41:31: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefaul
       In the expression: getVal 3 4
       In a stmt of a 'do' block: Just x <- getVal 3 4
 
-DoExpansion2.hs:46:19: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
+DoExpansion2.hs:49:19: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
     • Couldn't match type ‘[GHC.Internal.Types.Char]’ with ‘Int’
       Expected: Int
         Actual: String

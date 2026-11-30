@@ -1,4 +1,5 @@
 {-# LANGUAGE UnliftedDatatypes #-}
+import Prelude (fromInteger)
 import Data.Ord (Ord((<)))
 import System.IO (IO, print)
 import Prelude (Num((+)), undefined)

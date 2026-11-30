@@ -4,6 +4,8 @@
 
 module T6018 where
 
+import Prelude (fromInteger, fromRational)
+
 import Data.Maybe (Maybe)
 import Data.Bool (Bool(False, True))
 import Data.Char (Char)

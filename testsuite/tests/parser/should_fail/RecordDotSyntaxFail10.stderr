@@ -1,4 +1,4 @@
-RecordDotSyntaxFail10.hs:40:11: error: [GHC-39999]
+RecordDotSyntaxFail10.hs:39:11: error: [GHC-39999]
     • No instance for ‘HasField "quux" Quux String’
         arising from a record update
       NB: ‘HasField’ is not the built-in ‘HasField’ class.

@@ -232,7 +232,6 @@ module Data.IntMap.Strict.Internal (
 
 import Utils.Containers.Internal.Prelude hiding
   (lookup,map,filter,foldr,foldl,foldl',null)
-import Prelude ()
 
 import qualified Data.IntMap.Internal as L
 import Data.IntSet.Internal.IntTreeCommons

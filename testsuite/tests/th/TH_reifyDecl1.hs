@@ -3,6 +3,8 @@
 {-# LANGUAGE TypeFamilies, TypeApplications #-}
 module TH_reifyDecl1 where
 
+import Control.Monad ((>>), (>>=))
+
 import Data.Bool (Bool)
 import Data.Function (($))
 import Control.Monad (Monad(return))

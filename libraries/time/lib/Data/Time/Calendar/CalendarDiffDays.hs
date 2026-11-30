@@ -2,6 +2,8 @@
 
 module Data.Time.Calendar.CalendarDiffDays where
 
+import Prelude (fromInteger)
+
 import Data.Eq (Eq)
 import Data.Semigroup (Semigroup((<>)))
 import Data.Monoid (Monoid(mappend, mempty))

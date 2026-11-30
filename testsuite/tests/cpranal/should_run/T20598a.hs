@@ -5,6 +5,9 @@
 {-# LANGUAGE UnboxedTuples #-}
 module T20598a where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger, fromRational)
+
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (otherwise)
 import Data.Function (const, ($), (.))

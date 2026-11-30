@@ -3,6 +3,8 @@
 
 module T where
 
+import Prelude (fromInteger)
+
 import qualified Prelude as T(length,Monad,Integer)
 import qualified Data.ByteString as T(length)
 import Prelude(length,(+),(=<<),Monad(..),Maybe(..),Eq)

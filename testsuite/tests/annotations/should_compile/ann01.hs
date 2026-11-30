@@ -2,6 +2,8 @@
 
 module Ann01 where
 
+import Prelude (fromInteger, negate)
+
 import Data.Maybe (Maybe(Just))
 import Data.Int (Int)
 import Prelude (Double, Integer)

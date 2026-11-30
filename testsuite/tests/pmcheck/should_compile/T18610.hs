@@ -5,6 +5,8 @@
 
 module T18610 where
 
+import Prelude (fromInteger)
+
 import Data.Bool (otherwise)
 
 import GHC.Exts

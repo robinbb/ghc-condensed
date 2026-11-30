@@ -17,7 +17,6 @@ module Distribution.Simple.Bench
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import qualified Distribution.PackageDescription as PD
 import Distribution.Pretty

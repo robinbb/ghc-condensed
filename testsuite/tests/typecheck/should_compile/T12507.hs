@@ -2,6 +2,8 @@
 
 module T12507 where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 import Data.String (String)
 

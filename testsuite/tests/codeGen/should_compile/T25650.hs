@@ -1,5 +1,7 @@
 module T25650 (baz_foo, baz_bar) where
 
+import Prelude (fromInteger)
+
 import Data.Word
 
 data A

@@ -3,6 +3,8 @@
 
 module T4345 where
 
+import Control.Monad ((>>=))
+
 import Data.Maybe (Maybe(Nothing))
 import Data.Bool (Bool(False, True))
 import Control.Monad (Monad(return))

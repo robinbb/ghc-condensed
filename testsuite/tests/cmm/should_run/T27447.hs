@@ -3,6 +3,8 @@
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE UnliftedFFITypes #-}
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 import Data.Function (($))
 import Foreign
 import GHC.Exts

@@ -8,7 +8,6 @@ module Distribution.Client.CmdTarget
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import qualified Data.Map as Map
 import Distribution.Client.CmdBuild (selectComponentTarget, selectPackageTargets)

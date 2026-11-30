@@ -2,6 +2,8 @@
 {-# LANGUAGE StandaloneDeriving #-}
 module Main where
 
+import Control.Monad ((>>))
+
 import Data.List (foldr, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))

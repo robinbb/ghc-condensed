@@ -10,6 +10,10 @@ module LintCodes.Static
   )
   where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (map, zipWith)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (otherwise)

@@ -6,7 +6,6 @@ module Distribution.Types.GenericPackageDescription
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 -- lens
 import Distribution.Compat.Lens as L

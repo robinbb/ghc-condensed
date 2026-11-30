@@ -4,6 +4,8 @@
 
 module T21765 where
 
+import Prelude (fromInteger)
+
 import Data.Functor (Functor)
 import Control.Applicative (Applicative(pure))
 import Data.Int (Int)

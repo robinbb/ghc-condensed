@@ -1,10 +1,8 @@
-{-# LANGUAGE RebindableSyntax #-}
 
 -- | Test for #20586 regression: rebindable if shouldn't crash
 module Main where
 
-import Prelude
-
+import Prelude hiding (ifThenElse)  -- the module defines its own
 main :: IO ()
 main = print $ program
   where

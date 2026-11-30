@@ -1,6 +1,9 @@
 
 module Converter (rationalToGray, grayToSignIO, signToGray, Gray, startF, startC) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger, negate)
+
 import Data.List (take)
 import Data.Bool (otherwise)
 import Control.Monad (Monad(return))

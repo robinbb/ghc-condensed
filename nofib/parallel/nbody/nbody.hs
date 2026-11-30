@@ -22,6 +22,7 @@
 
 -- This program uses CnC to calculate the accelerations of the bodies in a 3D system.
 
+import Prelude (fromInteger, fromRational)
 import Data.List (concat, foldl, map)
 import Data.Bool (otherwise)
 import Data.Function (($))

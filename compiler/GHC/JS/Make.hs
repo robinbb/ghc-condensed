@@ -131,6 +131,8 @@ module GHC.JS.Make
   )
 where
 
+import Data.String (fromString)
+
 import GHC.Prelude hiding ((.|.))
 
 import GHC.JS.Ident

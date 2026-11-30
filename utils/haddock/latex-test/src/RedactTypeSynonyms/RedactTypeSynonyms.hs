@@ -8,6 +8,8 @@ module RedactTypeSynonyms (
   exportedFn,
 ) where
 
+import GHC.Records (getField)
+
 import Prelude
 
 import Data.Kind (Type)

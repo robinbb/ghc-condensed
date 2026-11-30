@@ -2,6 +2,10 @@
 
 module T7453 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Function (const)
 
 newtype Id a = Id { runId :: a }

@@ -33,6 +33,8 @@ module GHC.Tc.Zonk.Type (
 
   ) where
 
+import GHC.Records (getField)
+
 import GHC.Prelude
 
 import GHC.Builtin.WiredIn.Types

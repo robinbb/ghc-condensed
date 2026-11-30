@@ -6,6 +6,9 @@
 module UnitTests.Distribution.Solver.Modular.Solver (tests)
 where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
 import Data.List (all, any, elem, filter, length, map, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))

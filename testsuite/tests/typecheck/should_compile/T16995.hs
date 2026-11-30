@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T16995 where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool)
 import Data.Char (Char)
 import Data.Int (Int)

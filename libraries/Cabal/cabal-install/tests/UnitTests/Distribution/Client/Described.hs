@@ -6,7 +6,6 @@ import Distribution.Client.Compat.Prelude
 import Test.QuickCheck.Instances.Cabal ()
 import UnitTests.Distribution.Client.ArbitraryInstances ()
 import UnitTests.Distribution.Client.DescribedInstances ()
-import Prelude ()
 
 import Distribution.Described (testDescribed)
 import Test.Tasty (TestTree, testGroup)

@@ -4,6 +4,9 @@
 
 module Main where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.List (zip, (++), (!!))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool ((&&))

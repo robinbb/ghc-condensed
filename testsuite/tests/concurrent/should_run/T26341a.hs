@@ -8,6 +8,8 @@
 -- uninitialized memory from a freed StgAsyncIOResult.
 {-# OPTIONS_GHC -O -fno-full-laziness #-}
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger, negate)
 import Data.List ((++))
 import Data.Maybe (Maybe(Just))
 import Data.Either (Either(Left, Right))

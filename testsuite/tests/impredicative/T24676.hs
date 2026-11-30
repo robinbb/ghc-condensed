@@ -2,6 +2,8 @@
 
 module T24676 where
 
+import Prelude (fromInteger)
+
 import Data.List (repeat, take, (++))
 import Data.Maybe (Maybe(Just))
 import Data.Function (id)

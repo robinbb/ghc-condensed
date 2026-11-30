@@ -1,6 +1,9 @@
 {-# OPTIONS_GHC -Werror=unused-imports #-}
 module T17853 where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import System.IO (IO, print)
 
 -- All the imports of T17853A are necessary, so they should not be reported as

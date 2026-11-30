@@ -1,5 +1,7 @@
 {-# LANGUAGE ImpredicativeTypes #-}
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Data.Bool (Bool(True))
 import Data.Function (id, ($))
 import Control.Monad (Monad(return, (>>=)))

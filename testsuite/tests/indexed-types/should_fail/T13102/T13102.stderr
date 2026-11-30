@@ -1,5 +1,5 @@
 
-A.hs:6:1: warning: [-Woverlapping-patterns (in -Wdefault)]
+A.hs:8:1: warning: [-Woverlapping-patterns (in -Wdefault)]
     Pattern match is redundant
     In an equation for ‘x’: x _ = ...
 

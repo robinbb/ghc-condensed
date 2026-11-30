@@ -1,4 +1,5 @@
 module Memo(Triangle,mkmemo,lazyAbove) where
+import Prelude (fromInteger)
 import Data.List (length, take)
 import Data.Bool (Bool(False), otherwise, (&&))
 import Data.Eq (Eq((==)))

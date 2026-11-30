@@ -1,6 +1,7 @@
 {- FOURMOLU_DISABLE -}
 {-# LANGUAGE DeriveGeneric #-}
 module Distribution.Simple.Build.PathsModule.Z (render, Z(..)) where
+import Control.Monad ((>>))
 import Data.Bool (Bool)
 import Data.Function (($))
 import Control.Monad (Monad(return))
@@ -41,6 +42,7 @@ render z_root = execWriter $ do
     tell "{-# LANGUAGE NoRebindableSyntax #-}\n"
     return ()
   else do
+    tell "{-# OPTIONS_GHC -Wno-unused-imports #-}\n"
     return ()
   if (zNot z_root (zAbsolute z_root))
   then do
@@ -97,6 +99,12 @@ render z_root = execWriter $ do
   tell "import Data.Version (Version(..))\n"
   tell "import System.Environment (getEnv)\n"
   tell "import Prelude\n"
+  if (zSupportsNoRebindableSyntax z_root)
+  then do
+    return ()
+  else do
+    tell "import Data.String (fromString)\n"
+    return ()
   tell "\n"
   if (zRelocatable z_root)
   then do

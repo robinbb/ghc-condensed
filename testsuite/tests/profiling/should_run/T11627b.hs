@@ -5,6 +5,8 @@
 -- A reduced test case for #11627
 
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
 import Data.Function (($))
 import System.IO (IO)
 import Prelude (Num((*), (-)))

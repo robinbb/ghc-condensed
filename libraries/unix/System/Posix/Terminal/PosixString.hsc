@@ -67,6 +67,8 @@ module System.Posix.Terminal.PosixString (
   getSlaveTerminalName
   ) where
 
+import Control.Monad ((>>=), (>>))
+
 import Data.Function (($))
 import Control.Monad (Monad(return))
 import System.IO (IO)

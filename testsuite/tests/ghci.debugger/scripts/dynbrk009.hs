@@ -1,5 +1,6 @@
 {-# LANGUAGE MagicHash, BangPatterns #-}
 
+import Prelude (fromInteger)
 import GHC.Base
 
 f :: Int -> Int# ->  Int#

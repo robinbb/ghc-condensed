@@ -44,7 +44,6 @@ module Distribution.Simple.GHCJS
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.CabalSpecVersion
 import Distribution.InstalledPackageInfo (InstalledPackageInfo)

@@ -92,6 +92,8 @@ module GHC.Internal.Real
 
 #include "MachDeps.h"
 
+import GHC.Internal.Base ((>>=), (>>))
+
 import GHC.Internal.Base
 import GHC.Internal.Err (errorWithoutStackTrace)
 import GHC.Internal.Num

@@ -8,6 +8,8 @@
 
 module Crash where
 
+import Prelude (fromInteger)
+
 import Data.Tuple (fst)
 import Data.Function (($))
 import Prelude (Num((+)))

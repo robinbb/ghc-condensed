@@ -1,6 +1,8 @@
 
 module TcLambdaCase where
 
+import Prelude (fromInteger)
+
 import Data.Function ((.))
 import Data.Int (Int)
 import Prelude (Num((*), (+)), undefined)

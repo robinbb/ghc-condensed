@@ -1,3 +1,4 @@
+import Prelude (fromInteger)
 import Data.List (map, sum)
 import Control.Monad (Monad(return))
 import Prelude (Num((+)), seq)

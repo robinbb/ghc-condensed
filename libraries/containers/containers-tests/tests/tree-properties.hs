@@ -1,5 +1,7 @@
 {-# LANGUAGE CPP #-}
 
+import Control.Monad (fail, (>>))
+import Prelude (fromInteger, fromRational)
 import Data.List (all, and, concat, concatMap, elem, filter, foldl, foldl',
                   foldl1, foldr, foldr1, iterate, length, map, maximum,
                   notElem, null, replicate, splitAt, sum, take, takeWhile,

@@ -1,4 +1,5 @@
 module T24327 where
+import Prelude (fromInteger)
 import Data.Int (Int)
 import T24327A
 

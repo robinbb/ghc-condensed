@@ -10,6 +10,8 @@ module PluralS () where
 
 
 
+import Prelude (fromInteger)
+
 import Data.Eq (Eq)
 import Text.Show (Show(show))
 import Prelude (Num, seq)

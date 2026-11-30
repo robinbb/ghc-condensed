@@ -19,6 +19,8 @@
 
 module Vector where
 
+import Prelude (fromInteger, fromRational)
+
 import Data.Bool (Bool(True))
 import Data.Eq (Eq((/=)))
 import Data.Ord (Ord(max))

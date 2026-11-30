@@ -2,6 +2,8 @@
 {-# LANGUAGE PatternSynonyms #-}
 module T17340 where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(False, True), not)
 import Data.Int (Int)
 

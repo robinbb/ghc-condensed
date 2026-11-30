@@ -21,6 +21,8 @@ module GHC.StgToJS.Monad
   )
 where
 
+import Data.String (fromString)
+
 import GHC.Prelude
 
 import GHC.JS.JStg.Syntax

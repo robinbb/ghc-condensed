@@ -1,6 +1,8 @@
 {-# LANGUAGE UnliftedDatatypes, UnliftedNewtypes, MagicHash #-}
 module T21519a where
 
+import Prelude (fromInteger)
+
 import GHC.Exts
 
 type T :: UnliftedType

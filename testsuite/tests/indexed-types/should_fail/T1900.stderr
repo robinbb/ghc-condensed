@@ -1,4 +1,4 @@
-T1900.hs:13:3: error: [GHC-83865]
+T1900.hs:17:3: error: [GHC-83865]
     • Couldn't match type: Depend s0
                      with: Depend s
       Expected: Depend s -> Depend s

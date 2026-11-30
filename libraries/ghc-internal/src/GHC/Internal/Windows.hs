@@ -25,6 +25,12 @@ module GHC.Internal.Windows (
 
 #else
         -- * Types
+        import GHC.Internal.Classes ((==))
+        import GHC.Internal.Control.Monad ((>>=), (>>))
+        import GHC.Internal.Control.Monad.Fail (fail)
+        import GHC.Internal.Num (fromInteger, negate)
+        import GHC.Internal.Real (fromRational)
+
         BOOL,
         LPBOOL,
         BYTE,

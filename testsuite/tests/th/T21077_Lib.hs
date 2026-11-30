@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskellQuotes #-}
 module T21077_Lib where
 
+import Control.Monad ((>>))
+
 import Data.Function (const, ($))
 import Prelude (undefined)
 

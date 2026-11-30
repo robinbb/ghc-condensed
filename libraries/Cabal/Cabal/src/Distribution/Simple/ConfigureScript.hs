@@ -14,7 +14,6 @@ module Distribution.Simple.ConfigureScript
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 -- local
 import Distribution.PackageDescription

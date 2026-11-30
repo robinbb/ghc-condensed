@@ -1,4 +1,6 @@
 -- test for #1131
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
 import Data.List (length, replicate)
 import Data.Function (($))
 import Data.Int (Int)

@@ -1,3 +1,5 @@
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Data.List (length)
 import Data.Function (($))
 import Control.Monad (Monad(return))

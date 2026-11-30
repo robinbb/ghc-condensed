@@ -8,7 +8,6 @@ module Distribution.Types.Executable
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.ModuleName
 import Distribution.Types.BuildInfo

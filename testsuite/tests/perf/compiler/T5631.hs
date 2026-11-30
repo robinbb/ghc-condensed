@@ -1,4 +1,6 @@
 {-# OPTIONS_GHC -w #-}
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Data.List (filter, map, null, reverse, zip, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (fst, snd)

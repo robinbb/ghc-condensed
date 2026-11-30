@@ -1,5 +1,7 @@
 module Signal where
 
+import Data.Eq ((==))
+
 import Data.Bool (Bool(False, True), otherwise)
 import Data.Function ((.))
 import Data.Eq (Eq)

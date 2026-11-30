@@ -35,6 +35,8 @@ module Haddock.Utils.Json
   )
 where
 
+import Data.String (fromString)
+
 import Data.List (concatMap, elem, lookup, map, null, reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))

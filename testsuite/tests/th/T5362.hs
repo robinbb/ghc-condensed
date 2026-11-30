@@ -2,6 +2,8 @@
 
 module T5362() where
 
+import Control.Monad ((>>), (>>=))
+
 import Data.Function (($))
 import Control.Monad (Monad(return))
 import Prelude (undefined)

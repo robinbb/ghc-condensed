@@ -2,6 +2,9 @@
 
 module T21360 where
 
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Just))
 import Data.Function (($))
 import Control.Monad (Monad(return))

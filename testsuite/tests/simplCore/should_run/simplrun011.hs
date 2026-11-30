@@ -1,5 +1,7 @@
 module Main where
 
+import Prelude (fromInteger)
+
 import Control.Monad (Monad((>>)))
 import System.IO (IO, putStr, putStrLn)
 

@@ -8,6 +8,8 @@
 
 module T22611 where
 
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either)
 import Data.Char (Char)

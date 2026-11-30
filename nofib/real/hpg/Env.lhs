@@ -34,6 +34,7 @@ The interface is as follows:
 >     push_lambda, pop_lambda, extend_type_env, extend_val_env, set_output
 >     ) where
 
+> import Prelude (fromInteger)
 > import Data.List (drop, head, iterate, length, map, sum, take, (++), (!!))
 > import Data.Tuple (fst, snd)
 > import Data.Bool (Bool(True))

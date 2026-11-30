@@ -13,6 +13,8 @@ module T27744
   ( Nattish (Zeroy, Succy)
   )
   where
+import Data.Eq ((==))
+import Prelude (fromInteger)
 import Data.Function (($))
 import Data.Word (Word)
 import Prelude (Num((+), (-)), type (~))

@@ -8,6 +8,9 @@ module RunWasm
   )
 where
 
+import Data.Eq ((==))
+import Control.Monad ((>>=))
+
 import Data.List (length, (!!))
 import Data.Bool ((&&))
 import Data.Function (($))

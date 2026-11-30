@@ -1,6 +1,9 @@
 {-# LANGUAGE BangPatterns, MagicHash, UnboxedTuples #-}
 module Main where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import Control.Monad (Monad(return, (>>)))
 import Prelude (Num((-)))

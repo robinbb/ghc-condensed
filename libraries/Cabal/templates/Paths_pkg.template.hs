@@ -3,6 +3,8 @@
 {% endif %}
 {% if supportsNoRebindableSyntax %}
 {-# LANGUAGE NoRebindableSyntax #-}
+{% else %}
+{-# OPTIONS_GHC -Wno-unused-imports #-}
 {% endif %}
 {% if not absolute %}
 {-# LANGUAGE ForeignFunctionInterface #-}
@@ -46,6 +48,9 @@ import qualified Control.Exception as Exception
 import Data.Version (Version(..))
 import System.Environment (getEnv)
 import Prelude
+{% if not supportsNoRebindableSyntax %}
+import Data.String (fromString)
+{% endif %}
 
 {% if relocatable %}
 import System.Environment (getExecutablePath)

@@ -1,5 +1,7 @@
 module Associated1(A(..)) where
 
+import Prelude (fromInteger)
+
 import BundleInternal1 (A(..))
 
 foo = MkA 5

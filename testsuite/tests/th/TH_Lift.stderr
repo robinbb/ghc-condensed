@@ -1,52 +1,52 @@
-TH_Lift.hs:26:6-39: Splicing expression
+TH_Lift.hs:28:6-39: Splicing expression
     (\ x -> [| x |]) (5 :: Integer) ======> 5
-TH_Lift.hs:29:6-35: Splicing expression
+TH_Lift.hs:31:6-35: Splicing expression
     (\ x -> [| x |]) (5 :: Int) ======> 5
-TH_Lift.hs:32:7-37: Splicing expression
+TH_Lift.hs:34:7-37: Splicing expression
     (\ x -> [| x |]) (5 :: Int8) ======> 5
-TH_Lift.hs:35:7-38: Splicing expression
+TH_Lift.hs:37:7-38: Splicing expression
     (\ x -> [| x |]) (5 :: Int16) ======> 5
-TH_Lift.hs:38:7-38: Splicing expression
+TH_Lift.hs:40:7-38: Splicing expression
     (\ x -> [| x |]) (5 :: Int32) ======> 5
-TH_Lift.hs:41:7-38: Splicing expression
+TH_Lift.hs:43:7-38: Splicing expression
     (\ x -> [| x |]) (5 :: Int64) ======> 5
-TH_Lift.hs:44:6-36: Splicing expression
+TH_Lift.hs:46:6-36: Splicing expression
     (\ x -> [| x |]) (5 :: Word) ======> 5
-TH_Lift.hs:47:6-37: Splicing expression
+TH_Lift.hs:49:6-37: Splicing expression
     (\ x -> [| x |]) (5 :: Word8) ======> 5
-TH_Lift.hs:50:6-38: Splicing expression
+TH_Lift.hs:52:6-38: Splicing expression
     (\ x -> [| x |]) (5 :: Word16) ======> 5
-TH_Lift.hs:53:6-38: Splicing expression
+TH_Lift.hs:55:6-38: Splicing expression
     (\ x -> [| x |]) (5 :: Word32) ======> 5
-TH_Lift.hs:56:6-38: Splicing expression
+TH_Lift.hs:58:6-38: Splicing expression
     (\ x -> [| x |]) (5 :: Word64) ======> 5
-TH_Lift.hs:59:7-40: Splicing expression
+TH_Lift.hs:61:7-40: Splicing expression
     (\ x -> [| x |]) (5 :: Natural) ======> 5
-TH_Lift.hs:62:6-44: Splicing expression
+TH_Lift.hs:64:6-44: Splicing expression
     (\ x -> [| x |]) (5 % 3 :: Rational) ======> 1.6666666666666667
-TH_Lift.hs:65:7-39: Splicing expression
+TH_Lift.hs:67:7-39: Splicing expression
     (\ x -> [| x |]) (pi :: Float) ======> 3.1415927410125732
-TH_Lift.hs:68:7-40: Splicing expression
+TH_Lift.hs:70:7-40: Splicing expression
     (\ x -> [| x |]) (pi :: Double) ======> 3.141592653589793
-TH_Lift.hs:71:6-28: Splicing expression
+TH_Lift.hs:73:6-28: Splicing expression
     (\ x -> [| x |]) 'x' ======> 'x'
-TH_Lift.hs:74:6-29: Splicing expression
+TH_Lift.hs:76:6-29: Splicing expression
     (\ x -> [| x |]) True ======> True
-TH_Lift.hs:77:6-35: Splicing expression
+TH_Lift.hs:79:6-35: Splicing expression
     (\ x -> [| x |]) (Just 'x') ======> Just 'x'
-TH_Lift.hs:80:6-58: Splicing expression
+TH_Lift.hs:82:6-58: Splicing expression
     (\ x -> [| x |]) (Right False :: Either Char Bool)
   ======>
     Right False
-TH_Lift.hs:83:6-29: Splicing expression
+TH_Lift.hs:85:6-29: Splicing expression
     (\ x -> [| x |]) "hi!" ======> "hi!"
-TH_Lift.hs:86:6-27: Splicing expression
+TH_Lift.hs:88:6-27: Splicing expression
     (\ x -> [| x |]) () ======> ()
-TH_Lift.hs:89:6-46: Splicing expression
+TH_Lift.hs:91:6-46: Splicing expression
     (\ x -> [| x |]) (True, 'x', 4 :: Int) ======> (,,) True 'x' 4
-TH_Lift.hs:92:6-41: Splicing expression
+TH_Lift.hs:94:6-41: Splicing expression
     (\ x -> [| x |]) ('a' :| "bcde") ======> (:|) 'a' "bcde"
-TH_Lift.hs:95:8-31: Splicing expression
+TH_Lift.hs:97:8-31: Splicing expression
     [| 3 + 4 |] >>= lift
   ======>
     InfixE
@@ -57,7 +57,7 @@ TH_Lift.hs:95:8-31: Splicing expression
             (NameG
                VarName (PkgName "ghc-internal") (ModName "GHC.Internal.Num"))))
       (Just (LitE (IntegerL 4)))
-TH_Lift.hs:(101,10)-(107,13): Splicing expression
+TH_Lift.hs:(103,10)-(109,13): Splicing expression
     do let (fp, offset, size)
              = B.toForeignPtr (B.pack [72, 101, 108, 108, 111])
        let bytes
@@ -70,7 +70,7 @@ TH_Lift.hs:(101,10)-(107,13): Splicing expression
       {bytesPtr = GHC.Internal.ForeignPtr.ForeignPtr
                     "Hello"# GHC.Internal.ForeignPtr.FinalPtr,
        bytesOffset = 0, bytesSize = 5}
-TH_Lift.hs:98:10-59: Splicing expression
+TH_Lift.hs:100:10-59: Splicing expression
     examineCode [|| 3 + 4 ||] `bindCode` liftTyped
   ======>
     TExp

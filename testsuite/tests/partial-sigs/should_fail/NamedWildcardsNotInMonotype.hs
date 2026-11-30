@@ -1,6 +1,10 @@
 {-# LANGUAGE PartialTypeSignatures, TypeFamilies, NamedWildCards, ConstraintKinds #-}
 module NamedWildcardsNotInMonotype where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List ((++))
 import Data.Eq (Eq((==)))
 import Data.String (String)

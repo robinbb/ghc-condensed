@@ -65,7 +65,6 @@ data Extension
    | GADTSyntax
    | DoAndIfThenElse
    | BlockArguments
-   | RebindableSyntax
    | ConstraintKinds
    | TypeData                 -- allow @type data@ definitions
    | LinearTypes

@@ -2,6 +2,8 @@
 
 module T21286a( f ) where
 
+import Prelude (fromInteger)
+
 import Data.Bool (otherwise)
 import Data.Eq (Eq((==)))
 import Prelude (Num((+), (-)))

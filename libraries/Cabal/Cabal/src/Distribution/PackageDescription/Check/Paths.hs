@@ -19,7 +19,6 @@ module Distribution.PackageDescription.Check.Paths
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.PackageDescription.Check.Common
 import Distribution.PackageDescription.Check.Monad

@@ -55,7 +55,6 @@ module Data.Tree(
     ) where
 
 import Utils.Containers.Internal.Prelude as Prelude
-import Prelude ()
 import Data.Bits ((.&.))
 import Data.Foldable (toList)
 import qualified Data.Foldable as Foldable

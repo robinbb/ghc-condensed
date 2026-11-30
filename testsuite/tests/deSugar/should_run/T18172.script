@@ -2,6 +2,7 @@ import Data.Word
 [-1]  :: [Word8]
 [256] :: [Word8]
 :set -XOverloadedLists
+import GHC.IsList (fromListN)
 [-2]  :: [Word8]
 [257] :: [Word8]
 import Data.List.NonEmpty

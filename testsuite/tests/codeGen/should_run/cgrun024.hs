@@ -1,6 +1,7 @@
 -- !!! test super-dictionary grabification
 --
 
+import Prelude (fromRational)
 import Data.Bool (Bool)
 import Data.Eq (Eq((==)))
 import Text.Show (Show(show))

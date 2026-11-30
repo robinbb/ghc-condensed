@@ -20,9 +20,9 @@
 --
 -- plus a wanted constraint @IsLabel "foo" alpha@.
 --
--- Note that if @RebindableSyntax@ is enabled, the desugaring of
--- overloaded label syntax will make use of whatever @fromLabel@ is in
--- scope.
+-- The desugaring of overloaded label syntax makes use of whatever
+-- @fromLabel@ is in scope (the syntax is rebindable), so a module using
+-- the syntax imports this one or defines its own.
 --
 
 module GHC.OverloadedLabels

@@ -5,6 +5,10 @@
 
 module ShouldFail where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Text.Show (Show)
 
 data Empty a = E

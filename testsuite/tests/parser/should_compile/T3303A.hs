@@ -1,6 +1,8 @@
 
 module T3303A where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 {-# DEPRECATED foo

@@ -1,6 +1,8 @@
 
 module TH_Depends_External where
 
+import Control.Monad ((>>=), (>>))
+
 import Data.Function (($))
 import System.IO (readFile)
 

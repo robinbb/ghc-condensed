@@ -1,3 +1,5 @@
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
 import Data.Maybe (Maybe)
 import Control.Monad (Monad(return))
 import Data.Int (Int)

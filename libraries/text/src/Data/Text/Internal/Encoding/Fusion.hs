@@ -34,6 +34,9 @@ module Data.Text.Internal.Encoding.Fusion
     , module Data.Text.Internal.Encoding.Fusion.Common
     ) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (otherwise, (&&))

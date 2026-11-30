@@ -15,6 +15,10 @@ module S_Array (
 	)
 	where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List(partition)
 import Data.Ix
 

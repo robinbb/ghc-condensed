@@ -1480,15 +1480,15 @@ genMachOp _ op [x] = case op of
 
     MO_Not w ->
         let all1 = mkIntLit (widthToLlvmInt w) (-1)
-        in negate (widthToLlvmInt w) all1 LM_MO_Xor
+        in negateVia (widthToLlvmInt w) all1 LM_MO_Xor
 
     MO_S_Neg w ->
         let all0 = mkIntLit (widthToLlvmInt w) 0
-        in negate (widthToLlvmInt w) all0 LM_MO_Sub
+        in negateVia (widthToLlvmInt w) all0 LM_MO_Sub
 
     MO_F_Neg w ->
         let all0 = LMLitVar $ LMFloatLit (-0) (widthToLlvmFloat w)
-        in negate (widthToLlvmFloat w) all0 LM_MO_FSub
+        in negateVia (widthToLlvmFloat w) all0 LM_MO_FSub
 
     MO_SF_Round    _ w -> fiConv (widthToLlvmFloat w) LM_Sitofp
     MO_FS_Truncate _ w -> fiConv (widthToLlvmInt w) LM_Fptosi
@@ -1624,7 +1624,8 @@ genMachOp _ op [x] = case op of
     MO_VF_Xor {} -> panicOp
 
     where
-        negate ty v2 negOp = do
+        -- (not `negate`: the literals around rebind to whatever negate is in scope)
+        negateVia ty v2 negOp = do
             (vx, stmts, top) <- exprToVar x
             (v1, s1) <- doExpr ty $ LlvmOp negOp v2 vx
             return (v1, stmts `snocOL` s1, top)

@@ -10,7 +10,6 @@ module Distribution.Client.ProjectFlags
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.ReadE (succeedReadE)
 import Distribution.Simple.Command

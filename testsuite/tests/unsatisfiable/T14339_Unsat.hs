@@ -3,6 +3,10 @@
 
 module T14339_Unsat where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Int (Int)
 import Prelude (undefined)
 

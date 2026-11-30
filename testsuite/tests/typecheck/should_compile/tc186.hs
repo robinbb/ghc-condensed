@@ -6,6 +6,8 @@
 
 module ShouldCompile where
 
+import Prelude (fromInteger)
+
 import Prelude (error)
 
 class Foo a where

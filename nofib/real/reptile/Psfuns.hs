@@ -3,6 +3,8 @@
 
 module Psfuns(pos8head, introline, lf, tile4, concrep) where
 
+import Prelude (fromInteger)
+
 import Data.List (concat, map, repeat, take, (++))
 import Data.Char (Char)
 import Data.Function ((.))

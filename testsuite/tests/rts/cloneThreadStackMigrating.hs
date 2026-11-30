@@ -1,5 +1,8 @@
 module Main where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.Function (($), (.))
 import Control.Applicative (Applicative(pure))
 import Data.Int (Int)

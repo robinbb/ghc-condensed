@@ -2,6 +2,8 @@
 -- information escapes
 
 -- Needs to be a product type
+import Data.Eq ((==))
+import Prelude (fromInteger)
 import Data.Function (($))
 import Control.Monad (Monad(return))
 import Data.Int (Int)

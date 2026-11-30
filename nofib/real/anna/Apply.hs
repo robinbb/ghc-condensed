@@ -5,6 +5,7 @@
 -- ==========================================================--
 
 module Apply where
+import Prelude (fromInteger)
 import Data.List (drop, length, map, null, take)
 import Data.Bool (not, otherwise, (&&))
 import Data.Function (flip)

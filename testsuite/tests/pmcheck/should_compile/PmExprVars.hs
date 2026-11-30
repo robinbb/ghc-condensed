@@ -1,5 +1,7 @@
 module PmExprVars where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool)
 import Data.Int (Int)
 

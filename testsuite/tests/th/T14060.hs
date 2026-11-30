@@ -3,6 +3,8 @@
 {-# LANGUAGE TypeFamilyDependencies #-}
 module Main where
 
+import Control.Monad ((>>))
+
 import Data.Maybe (Maybe(Nothing))
 import Data.Bool (Bool(False, True))
 import Data.Function ((.))

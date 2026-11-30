@@ -9,7 +9,6 @@ module Distribution.Client.CmdGenBounds
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import qualified Data.Map as Map
 

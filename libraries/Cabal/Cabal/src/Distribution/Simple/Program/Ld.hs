@@ -14,7 +14,6 @@ module Distribution.Simple.Program.Ld
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Simple.Compiler (arResponseFilesSupported)
 import Distribution.Simple.Flag

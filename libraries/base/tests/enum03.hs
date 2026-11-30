@@ -2,6 +2,9 @@
 
 module Main(main) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.List (map, take, (++))
 import Data.Bounded (Bounded(maxBound, minBound))
 import Data.Enum (Enum(fromEnum, pred, succ, toEnum))

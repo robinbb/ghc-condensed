@@ -1,5 +1,8 @@
 module Main where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
 import Data.List (iterate, map, take)
 import Data.Either (Either(Left))
 import Data.Function (flip, ($), (.))

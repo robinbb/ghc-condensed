@@ -31,7 +31,6 @@ module Distribution.Types.VersionInterval.Legacy
 
 import Control.Exception (assert)
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Types.Version
 import Distribution.Types.VersionRange.Internal

@@ -1,4 +1,4 @@
-T9569a.hs:11:6: error: [GHC-83865]
+T9569a.hs:13:6: error: [GHC-83865]
     • Couldn't match type: Int -> Int
                      with: forall a. a -> a
       Expected: (forall a. a -> a) -> Int

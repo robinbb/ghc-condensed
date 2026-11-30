@@ -1,6 +1,10 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T17380 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Maybe (Maybe(Just))
 import Data.String (String)
 

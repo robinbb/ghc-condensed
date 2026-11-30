@@ -5,6 +5,9 @@ module Trace.Hpc.Reflect
   , updateTix
   ) where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
 import Data.List (length, map, repeat, take, zip)
 import Data.Bool (Bool(True), otherwise, (||))
 import Data.Function (($))

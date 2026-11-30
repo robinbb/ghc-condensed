@@ -25,7 +25,6 @@ module Distribution.Client.DistDirLayout
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import System.FilePath
 

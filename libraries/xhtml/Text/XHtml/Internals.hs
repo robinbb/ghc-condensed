@@ -20,6 +20,9 @@ module Text.XHtml.Internals
     , Builder
     ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
 import Data.List (concatMap, filter, foldr, map, null, unlines, (++))
 import Data.Maybe (Maybe, maybe)
 import Data.Bool (Bool(False, True), otherwise, (&&), (||))

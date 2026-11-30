@@ -7,7 +7,6 @@ module Distribution.Types.Mixin
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.CabalSpecVersion
 import Distribution.Parsec

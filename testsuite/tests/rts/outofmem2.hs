@@ -1,4 +1,5 @@
 -- Test for bug #1791
+import Prelude (fromInteger)
 import Data.Maybe (Maybe)
 import Control.Monad (Monad(return, (>>)))
 import Data.Int (Int)

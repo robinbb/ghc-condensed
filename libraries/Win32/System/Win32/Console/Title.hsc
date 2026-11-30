@@ -15,6 +15,10 @@ module System.Win32.Console.Title
     , setConsoleTitle
     ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import System.Win32.String ( LPTSTR, LPCTSTR
                            , withTStringBufferLen, withTString, peekTStringLen )
 import System.Win32.Types  ( BOOL, failIfFalse_, failIfZero )

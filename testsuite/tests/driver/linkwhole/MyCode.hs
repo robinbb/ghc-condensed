@@ -2,6 +2,8 @@ module MyCode
   ( myFunction
   ) where
 
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Function (($))
 import Data.Int (Int)

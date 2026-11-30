@@ -5,6 +5,8 @@
 --
 module Utils (xsectInterp, genRand) where
 
+import Prelude (fromInteger)
+
 import Data.Bool ((&&))
 import Data.Ord (Ord((<), (>)))
 import Prelude (Floating(exp, log), Fractional((/)), Integral(div),

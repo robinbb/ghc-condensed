@@ -164,7 +164,7 @@ type instance XXPat GhcRn = HsPatExpansion (Pat GhcRn) (Pat GhcRn)
   -- See Note [Rebindable syntax and XXExprGhcRn].
 type instance XXPat GhcTc = XXPatGhcTc
   -- After typechecking, we add extra constructors: CoPat and XXExprGhcRn.
-  -- XXExprGhcRn allows us to handle RebindableSyntax in pattern position:
+  -- XXExprGhcRn allows us to handle rebindable syntax in pattern position:
   -- see "XXExpr GhcTc" for the counterpart in expressions.
 
 type instance ConLikeP GhcPs = RdrName          -- IdOccP GhcPs
@@ -289,7 +289,7 @@ data XXPatGhcTc
         co_pat_ty :: Type
       }
   -- | Pattern expansion: original pattern, and desugared pattern,
-  -- for RebindableSyntax and other overloaded syntax such as OverloadedLists.
+  -- for rebindable syntax and other overloaded syntax such as OverloadedLists.
   -- See Note [Rebindable syntax and XXExprGhcRn].
   | ExpansionPat (Pat GhcRn) (Pat GhcTc)
 

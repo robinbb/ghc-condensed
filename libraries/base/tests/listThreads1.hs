@@ -1,5 +1,7 @@
 module Main where
 
+import Control.Monad ((>>=))
+
 import Data.List (elem)
 import System.IO (IO, print)
 

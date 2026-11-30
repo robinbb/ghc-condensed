@@ -4,6 +4,8 @@
 
 module T21577 (bar) where
 
+import Control.Monad ((>>=))
+
 import Data.Either (Either(Left, Right), either)
 import Data.Function (id, ($), (.))
 import Data.Functor (Functor(fmap))

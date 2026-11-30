@@ -2,6 +2,8 @@
 {-# LANGUAGE TypeApplications #-}
 module T16402 where
 
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import Prelude (fromIntegral)
 

@@ -7,6 +7,8 @@ module Data.Time.LocalTime.Internal.Foreign (
     getCurrentTimeZone,
 ) where
 
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import Control.Monad (Monad(return, (>>=)), MonadFail(fail))
 import Data.Eq (Eq((==)))

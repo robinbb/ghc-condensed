@@ -3,7 +3,7 @@ ghc-e005-prog: Uncaught exception ghc-internal:GHC.Internal.Exception.ErrorCall:
 foo
 
 HasCallStack backtrace:
-  error, called at ghc-e005.hs:14:10 in main:Main
+  error, called at ghc-e005.hs:15:10 in main:Main
 
 
 HasCallStack backtrace:

@@ -1,3 +1,4 @@
+import Control.Monad (fail, (>>=), (>>))
 import Control.Monad (Monad(return))
 import System.IO
 

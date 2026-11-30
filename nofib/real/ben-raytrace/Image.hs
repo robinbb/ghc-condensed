@@ -25,6 +25,10 @@ module Image
   , writePPMFile
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Ix
 import Data.Array.Unboxed as A
 import Data.Array.MArray as MA

@@ -2,6 +2,9 @@
 -- See file T7600 for main description.
 module T7600_A (test_run) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
 import Data.List (map, (++))
 import Data.Function (($))
 import Data.Int (Int)

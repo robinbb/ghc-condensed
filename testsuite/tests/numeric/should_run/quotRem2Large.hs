@@ -3,6 +3,9 @@
 {-# LANGUAGE CPP #-}
 module Main where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Control.Monad (mapM_)
 import Control.Applicative (Applicative(pure))
 import Data.Eq (Eq((==)))

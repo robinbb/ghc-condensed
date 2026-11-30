@@ -4,6 +4,8 @@
 -- | Ensures haddock built with @-threaded@.
 module Threaded where
 
+import GHC.Records (getField)
+
 import Prelude
 
 import Threaded_TH

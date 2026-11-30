@@ -1,9 +1,9 @@
-T3731.hs:127:23: error: [GHC-39999]
+T3731.hs:131:23: error: [GHC-39999]
     • Could not deduce ‘Default a’ arising from a use of ‘res’
       from the context: Data DefaultD a
         bound by the type signature for:
                    defaultDefaultValue :: forall a. Data DefaultD a => a
-        at T3731.hs:125:1-43
+        at T3731.hs:129:1-43
       Possible fix:
         add (Default a) to the context of
           the type signature for:

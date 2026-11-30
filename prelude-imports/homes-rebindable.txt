@@ -1,0 +1,33 @@
+# The names rebindable syntax resolves in scope, with their public homes:
+# the preamble of the phase 2 pass over modules that build on base. An
+# `if` whose ifThenElse is not in scope keeps the built-in meaning, so no
+# line brings it in.
+# Columns as in homes.txt: parent, child (empty for the parent itself),
+# homes in priority order. A `# Gate:` line names an extension a home's
+# line needs: the line goes only into modules that enable it.
+# Priority: Data.Eq Data.Bool Control.Monad Data.String GHC.IsList GHC.OverloadedLabels GHC.Records Control.Monad.Zip
+# Gate: Data.String OverloadedStrings
+# Gate: GHC.IsList OverloadedLists
+# Gate: GHC.OverloadedLabels OverloadedLabels
+# Gate: GHC.Records OverloadedRecordDot
+# Gate: Control.Monad.Zip MonadComprehensions
+# Gate-name: guard MonadComprehensions
+# Gate-name: return MonadComprehensions
+# Gate-name: fmap MonadComprehensions
+Eq	==	Data.Eq Prelude
+Monad	>>=	Control.Monad Prelude
+Monad	>>	Control.Monad Prelude
+MonadFail	fail	Control.Monad Prelude
+Monad	return	Control.Monad Prelude
+guard		Control.Monad
+Functor	fmap	Control.Monad Prelude
+Num	fromInteger	Prelude
+Num	negate	Prelude
+Fractional	fromRational	Prelude
+IsString	fromString	Data.String
+IsList	fromList	GHC.IsList
+IsList	fromListN	GHC.IsList
+IsList	toList	GHC.IsList
+IsLabel	fromLabel	GHC.OverloadedLabels
+HasField	getField	GHC.Records
+MonadZip	mzip	Control.Monad.Zip

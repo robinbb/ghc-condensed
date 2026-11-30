@@ -1,4 +1,5 @@
 module Physical where
+import Prelude (fromInteger, fromRational)
 import Data.Eq (Eq)
 import Text.Read (Read)
 import Text.Show (Show)

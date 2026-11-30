@@ -8,6 +8,7 @@ module Distribution.Client.Compat.Directory
   ) where
 
 #if MIN_VERSION_directory(1,2,3)
+
 import System.Directory (setModificationTime)
 #else
 import Data.Time.Clock (UTCTime)

@@ -19,6 +19,8 @@
 
 module Shapes where
 
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (foldr1)
 
 import Interval

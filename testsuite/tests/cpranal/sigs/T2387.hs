@@ -2,6 +2,8 @@
 
 module T2387 (mainLoop) where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool, otherwise)
 import Control.Monad (Monad(return, (>>=)))
 import Data.Eq (Eq((==)))

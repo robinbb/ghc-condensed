@@ -7,7 +7,6 @@ module Distribution.Types.IncludeRenaming
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Types.ModuleRenaming
 

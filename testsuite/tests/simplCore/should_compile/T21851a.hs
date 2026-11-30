@@ -1,5 +1,7 @@
 module T21851a where
 
+import Prelude (fromInteger)
+
 import Data.Tuple (snd)
 import Data.Int (Int)
 import Prelude (Num((+)))

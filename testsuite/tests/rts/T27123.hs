@@ -8,6 +8,8 @@ module Main
     -- (main)
 where
 
+import Prelude (fromInteger)
+
 import Data.Function (id, ($))
 import Control.Applicative (Applicative(pure))
 import Data.Enum (Enum(succ))

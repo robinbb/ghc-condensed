@@ -14,7 +14,6 @@ module Distribution.ZinzaPrelude
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Control.Monad (forM_)
 import Distribution.Pretty (prettyShow)

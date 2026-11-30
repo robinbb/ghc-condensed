@@ -5,6 +5,8 @@
 
 module T26465c where
 
+import Prelude (fromInteger)
+
 import Data.Ord (Ord((>=)))
 import Data.Int (Int)
 

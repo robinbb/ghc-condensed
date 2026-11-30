@@ -2,6 +2,9 @@
 
 #include "MachDeps.h"
 
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Data.Int (Int)
 import Data.String (String)
 import Text.Read (read)

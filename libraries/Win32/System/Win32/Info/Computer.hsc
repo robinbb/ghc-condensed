@@ -54,6 +54,10 @@ module System.Win32.Info.Computer
   , pF_XMMI64_INSTRUCTIONS_AVAILABLE
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Foreign.Marshal.Utils ( with )
 import Foreign.Storable      ( Storable(..) )
 import System.Win32.Info     ( SMSetting )

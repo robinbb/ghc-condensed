@@ -1,5 +1,6 @@
 module Foo where
-import Prelude  -- prelude-imports: no dump; list the names by hand
 {-# NOINLINE foo #-}
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 foo :: Int -> Int
 foo x = x + 23

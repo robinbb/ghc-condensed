@@ -3,6 +3,9 @@
 
 module Distribution.Client.Compat.Orphans () where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
 import Control.Exception (SomeException)
 import Data.Typeable (typeRep)
 import Distribution.Compat.Binary (Binary (..))

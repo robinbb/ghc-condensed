@@ -18,7 +18,6 @@ module Distribution.Client.Types.SourceRepo
 
 import Distribution.Client.Compat.Prelude
 import Distribution.Compat.Lens (Lens, Lens')
-import Prelude ()
 
 import Distribution.FieldGrammar
 import Distribution.Types.SourceRepo (RepoType (..))

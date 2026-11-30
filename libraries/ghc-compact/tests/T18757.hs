@@ -1,6 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
 
+import Prelude (fromInteger)
 import Data.List (map)
 import Data.Tuple (snd)
 import Data.Bool (Bool(False))

@@ -4,6 +4,8 @@
 
 module Main where
 
+import Control.Monad ((>>))
+
 import Data.Char (Char)
 import Text.Show (Show)
 import System.IO (print)

@@ -4,6 +4,8 @@
 
 module Main where
 
+        import Control.Monad ((>>))
+
         import Data.Maybe (Maybe(Just, Nothing))
         import Data.Ord (Ord)
         import Data.String (String)

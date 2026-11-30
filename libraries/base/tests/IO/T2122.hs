@@ -19,6 +19,7 @@ Test.hs: writeFile: /tmp/test: openFile: resource busy (file is locked)
 
 -}
 
+import Prelude (fromInteger)
 import Data.List ((++))
 import Data.Bool (Bool(True))
 import Data.Function (($))

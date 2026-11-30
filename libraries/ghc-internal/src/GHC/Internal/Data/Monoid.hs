@@ -79,6 +79,9 @@ module GHC.Internal.Data.Monoid (
 -- >>> import Data.Int
 
 -- Push down the module in the dependency hierarchy.
+
+import GHC.Internal.Base ((>>=), (>>))
+
 import GHC.Internal.Base hiding( Any )
 import GHC.Internal.Enum
 import GHC.Internal.Maybe (Maybe(..))

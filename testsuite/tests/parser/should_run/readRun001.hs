@@ -3,6 +3,9 @@
 -- Make sure the parsing is actually the correct
 -- one by running this after it's compiled.
 
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Prelude (fromInteger, negate)
 import Data.Bool (Bool(True))
 import System.IO (print)
 import Prelude (Num((*), (+), (-)), undefined, (^))

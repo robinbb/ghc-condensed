@@ -37,6 +37,8 @@ module GHC.Internal.Data.Traversable (
     foldMapDefault,
     ) where
 
+import GHC.Internal.Base ((>>=), (>>))
+
 import GHC.Internal.Base hiding( mapM )
 import GHC.Internal.Data.Coerce
 import GHC.Internal.Data.Either ( Either(..) )

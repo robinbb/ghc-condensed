@@ -7,6 +7,8 @@
 
 module ShouleCompile where
 
+import Prelude (fromInteger)
+
 import Data.List (drop, head, map, take, (++))
 import Data.Bool (Bool(False, True))
 import Data.Function (id, ($))

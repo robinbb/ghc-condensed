@@ -4,6 +4,8 @@
 module T11721_TH where
 
 
+import Control.Monad ((>>=))
+
 import Data.Bool (Bool(False), (&&))
 import Control.Monad (Monad(return), MonadFail(fail))
 import Data.Eq (Eq((==)))

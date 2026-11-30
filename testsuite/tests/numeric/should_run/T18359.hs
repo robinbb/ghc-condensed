@@ -1,5 +1,6 @@
 {-# LANGUAGE MagicHash #-}
 
+import Control.Monad ((>>))
 import System.IO (IO, print, putStrLn)
 import GHC.Num.BigNat
 import GHC.Num.Primitives

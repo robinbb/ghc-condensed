@@ -24,6 +24,8 @@ of all the other programs I thought I'd contribute at least one :-)
 -}
 
 module Main ( main ) where
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
 import Data.List (sum)
 import Data.Int (Int)
 import Text.Read (read)

@@ -8,6 +8,8 @@
 -- | Trivial Unsafe Module
 module UnsafeWarn05 where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 import System.IO (IO)
 import Prelude (undefined)

@@ -5,6 +5,10 @@
 
 module Random.Lehmer64Mut (Gen, gen, GenState, mkGenState) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import System.Random.Stateful
 import Control.Monad.ST
 import Control.Monad.Trans.Reader (ReaderT, ask)

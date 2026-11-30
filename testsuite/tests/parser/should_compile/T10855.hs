@@ -1,5 +1,7 @@
 module T10855 where
 
+import Prelude (fromInteger, negate)
+
 import Data.Bool (Bool(False, True))
 import Data.Ord (Ord((>)))
 import Data.Int (Int)

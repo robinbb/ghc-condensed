@@ -2,6 +2,7 @@
 -- 
 -- empty arrays are legal, but indexing them is undefined!
 --
+import Prelude (fromInteger)
 import Data.Int (Int)
 import System.IO (print)
 import Data.Array

@@ -12,7 +12,6 @@ module Distribution.Utils.NubList
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Simple.Utils
 

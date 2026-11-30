@@ -4,6 +4,8 @@
 -- type signature in t1 and t2
 
 module Foo7 where
+import Data.Eq ((==))
+import Prelude (fromInteger)
 import Data.List (filter, map)
 import Data.Tuple (fst, snd)
 import Data.Bool (Bool(False, True))

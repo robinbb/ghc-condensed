@@ -4,6 +4,9 @@
 -- License            : BSD-3-Clause
 module Trace.Hpc.ShowTix (showtixPlugin) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.List (filter, length, replicate, zip3, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Right))

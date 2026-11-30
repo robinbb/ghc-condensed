@@ -10,7 +10,6 @@ module Distribution.Solver.Types.PackagePath
     ) where
 
 import Distribution.Solver.Compat.Prelude
-import Prelude ()
 import Distribution.Package (PackageName)
 import Distribution.Pretty (pretty, flatStyle)
 import qualified Text.PrettyPrint as Disp

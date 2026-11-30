@@ -7,6 +7,9 @@
 
 module Trace.Hpc.Draft (draftPlugin) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.List (concatMap, elem, lines, map, replicate, span, unlines,
                   zip, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

@@ -1,5 +1,7 @@
 module Problem(readProblem) where
 
+import Prelude (fromInteger)
+
 import Data.List (concat, filter, foldr, head, last, lines, reverse,
                   splitAt, take, words, zipWith)
 import Data.Bool (not, (||))

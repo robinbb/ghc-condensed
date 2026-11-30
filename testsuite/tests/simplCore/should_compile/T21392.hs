@@ -1,5 +1,7 @@
 module T21392 (f) where
 
+import Prelude (fromInteger)
+
 import Data.List (length, reverse)
 import Data.Tuple (fst)
 import Data.Bool (otherwise)

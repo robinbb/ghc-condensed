@@ -1,6 +1,8 @@
 {-# LANGUAGE BangPatterns #-}
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.List (sum)
 import Data.Bool (Bool(True))
 import Data.Function (($))

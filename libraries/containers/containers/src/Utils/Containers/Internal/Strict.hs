@@ -10,6 +10,7 @@ module Utils.Containers.Internal.Strict
 -- @
 -- (x :*: _|_) = (_|_ :*: y) = _|_
 -- @
+
 data StrictPair a b = !a :*: !b
 
 infixr 1 :*:

@@ -3,6 +3,10 @@
 
 module T20466 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Either (Either)
 import Data.Bool (Bool)
 import Data.Int (Int)

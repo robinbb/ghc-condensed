@@ -3,6 +3,10 @@
 
 module T18174 (fac1, fac2, fac3, facIO, dataConWrapper, strictField, thunkDiverges, h1, h2) where
 
+import Data.Eq ((==))
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.Tuple (snd, uncurry)
 import Data.Bool (Bool(False), otherwise)
 import Control.Monad (Monad(return))

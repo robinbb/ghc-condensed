@@ -1,7 +1,7 @@
 {-# OPTIONS_GHC -fno-warn-redundant-constraints #-}
 {-# OPTIONS_GHC -fno-warn-name-shadowing #-}
 {-# LANGUAGE GADTs
-  , RebindableSyntax #-}
+ #-}
 module T5908
        ( Writer
        , runWriter

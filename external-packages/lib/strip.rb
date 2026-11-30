@@ -31,7 +31,7 @@ module Strip
     MultiParamTypeClasses NondecreasingIndentation NPlusKPatterns
     NullaryTypeClasses NumDecimals NumericUnderscores OverlappingInstances
     ParallelArrays ParallelListComp PatternSignatures PolyKinds QualifiedDo
-    QualifiedStrings RankNTypes RecursiveDo RelaxedPolyRec
+    QualifiedStrings RankNTypes RebindableSyntax RecursiveDo RelaxedPolyRec
     ScopedTypeVariables StandaloneKindSignatures StarIsType
     TraditionalRecordSyntax TypeInType TypeSynonymInstances
   ].freeze

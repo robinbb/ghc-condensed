@@ -1,5 +1,5 @@
 
-T3263-2.hs:26:3: warning: [GHC-08838] [-Wwrong-do-bind (in -Wdefault)]
+T3263-2.hs:29:3: warning: [GHC-08838] [-Wwrong-do-bind (in -Wdefault)]
     A do-notation statement discarded a result of type ‘m Int’
     Suggested fix:
       Suppress this warning by saying ‘_ <- return (return 10 :: m Int)’

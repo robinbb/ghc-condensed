@@ -25,7 +25,6 @@ import Distribution.Version
   , unionVersionRanges
   , withinVersion
   )
-import Prelude ()
 
 import qualified Data.ByteString.Char8 as B8
 import qualified Text.Parsec as P

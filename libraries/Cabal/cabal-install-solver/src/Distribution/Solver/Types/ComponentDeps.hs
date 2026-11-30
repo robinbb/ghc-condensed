@@ -38,7 +38,6 @@ module Distribution.Solver.Types.ComponentDeps (
   , components
   ) where
 
-import Prelude ()
 import Distribution.Types.UnqualComponentName
 import Distribution.Solver.Compat.Prelude hiding (empty,toList,zip)
 

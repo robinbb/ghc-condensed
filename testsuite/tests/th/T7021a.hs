@@ -3,6 +3,8 @@
 
 module T7021a where
 
+import Control.Monad (fail, (>>=), (>>))
+
 import Data.Maybe (Maybe(Just))
 import Text.Read (Read)
 import Text.Show (Show)

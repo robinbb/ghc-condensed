@@ -1,6 +1,6 @@
-T12468.hs:11:7: error: [GHC-88464]
+T12468.hs:15:7: error: [GHC-88464]
     • Found hole: _ :: Int
     • In an equation for ‘f’: f I = _
-    • Relevant bindings include f :: T a -> a (bound at T12468.hs:11:1)
-      Constraints include a ~ Int (from T12468.hs:11:3)
+    • Relevant bindings include f :: T a -> a (bound at T12468.hs:15:1)
+      Constraints include a ~ Int (from T12468.hs:15:3)
 

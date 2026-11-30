@@ -1,6 +1,8 @@
 
  module InterpUtils where
 
+ import Prelude (fromInteger, negate)
+
  import Data.List (concat, filter, head, length, map, unwords, (++))
  import Data.Bool (Bool(False, True), otherwise, (||))
  import Data.Function (const, id, (.))

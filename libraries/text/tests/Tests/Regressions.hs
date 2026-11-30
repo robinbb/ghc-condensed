@@ -9,6 +9,11 @@ module Tests.Regressions
       tests
     ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
 import Control.Exception (ErrorCall, SomeException, handle, evaluate, displayException, try)
 import Data.Char (isLetter, chr)
 import GHC.Exts (Int(..), sizeofByteArray#)

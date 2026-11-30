@@ -1,5 +1,9 @@
 module IsValidUtf8 (testSuite) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (cycle, filter, foldr, init, map, replicate, take, (++))
 import Data.Bool (Bool, not, otherwise)
 import Data.Char (Char)

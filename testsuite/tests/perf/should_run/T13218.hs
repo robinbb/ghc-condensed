@@ -1,5 +1,7 @@
 {-# LANGUAGE DeriveTraversable #-}
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Data.List (sum)
 import Data.Function (($))
 import Data.Functor (Functor((<$)))

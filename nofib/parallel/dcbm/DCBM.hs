@@ -1,5 +1,9 @@
 module DCBM where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Fwif
 import Types
 import Delay

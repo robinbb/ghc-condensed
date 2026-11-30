@@ -1,6 +1,10 @@
 {-# LANGUAGE MagicHash, UnliftedFFITypes #-}
 module T7575 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import GHC.Exts
 import GHC.Word
 import GHC.Types

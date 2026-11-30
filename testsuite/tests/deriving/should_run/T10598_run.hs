@@ -4,6 +4,9 @@
 {-# LANGUAGE StandaloneDeriving #-}
 module Main where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import Data.Eq (Eq)
 import Data.Int (Int)

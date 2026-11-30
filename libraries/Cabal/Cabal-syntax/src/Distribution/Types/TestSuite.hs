@@ -9,7 +9,6 @@ module Distribution.Types.TestSuite
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Types.BuildInfo
 import Distribution.Types.TestSuiteInterface

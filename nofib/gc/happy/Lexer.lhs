@@ -11,6 +11,7 @@ The lexer.
 >       TokenId(..),
 >       lexer ) where
 
+> import Prelude (fromInteger)
 > import Data.List (dropWhile, foldl, reverse, takeWhile, (++))
 > import Data.Bool (Bool, not, otherwise, (&&), (||))
 > import Data.Char (Char)

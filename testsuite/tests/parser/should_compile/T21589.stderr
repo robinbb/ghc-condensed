@@ -11,6 +11,6 @@ T21589.hs:3:1: warning: [GHC-42044] [-Wunrecognised-pragmas (in -Wdefault)]
     Unrecognised pragma: LIE
     Suggested fix: Perhaps you meant ‘LINE’
 
-T21589.hs:10:1: warning: [GHC-42044] [-Wunrecognised-pragmas (in -Wdefault)]
+T21589.hs:12:1: warning: [GHC-42044] [-Wunrecognised-pragmas (in -Wdefault)]
     Unrecognised pragma: INLNE
     Suggested fix: Perhaps you meant ‘INLINE’

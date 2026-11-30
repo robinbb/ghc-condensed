@@ -25,6 +25,10 @@ module Main(main) where
 -- @node Imports, Datatypes
 -- @section Imports
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Control.Parallel
 import Control.Parallel.Strategies
 import Data.List          ( transpose )

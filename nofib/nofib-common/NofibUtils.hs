@@ -2,6 +2,10 @@
 
 module NofibUtils where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Control.Applicative (Applicative(pure))
 import Data.Int (Int)
 import Data.String (String)

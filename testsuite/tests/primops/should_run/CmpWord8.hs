@@ -3,6 +3,8 @@
 
 module Main where
 
+import Control.Monad ((>>))
+
 import Data.List (zip, (++), (!!))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (($))

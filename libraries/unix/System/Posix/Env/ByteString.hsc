@@ -31,6 +31,8 @@ module System.Posix.Env.ByteString (
        , getArgs
 ) where
 
+import Prelude (fromInteger)
+
 import Data.List (map, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(True), otherwise)

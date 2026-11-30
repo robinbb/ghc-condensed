@@ -19,7 +19,6 @@ module Distribution.Client.CmdOutdated
 where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import qualified Data.Set as Set
 import Distribution.Client.Config

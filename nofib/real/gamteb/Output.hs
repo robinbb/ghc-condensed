@@ -5,6 +5,8 @@
 --
 module Output (outGamteb) where
 
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Char (Char)
 import Data.Int (Int)

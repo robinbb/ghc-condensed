@@ -1,5 +1,9 @@
 module Main (main) where
 
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.Ord (Ord((>)))
 import System.IO (IO, print)
 import Prelude (Integer, Num((*), (-)))

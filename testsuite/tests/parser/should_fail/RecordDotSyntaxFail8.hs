@@ -1,4 +1,4 @@
-{-# LANGUAGE OverloadedRecordDot, OverloadedRecordUpdate, RebindableSyntax#-}
+{-# LANGUAGE OverloadedRecordDot, OverloadedRecordUpdate#-}
 {-# LANGUAGE RecordWildCards #-}
 {-# LANGUAGE AllowAmbiguousTypes, FunctionalDependencies, TypeApplications #-}
 

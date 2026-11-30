@@ -6,7 +6,6 @@ module Distribution.Simple.InstallDirs.Internal
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 data PathComponent
   = Ordinary FilePath

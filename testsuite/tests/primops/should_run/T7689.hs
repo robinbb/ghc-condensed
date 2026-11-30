@@ -1,6 +1,9 @@
 {-# LANGUAGE BangPatterns, MagicHash #-}
 module Main where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger, negate)
+
 import Data.List (map, sum)
 import Data.Function (($))
 import Data.Eq (Eq((==)))

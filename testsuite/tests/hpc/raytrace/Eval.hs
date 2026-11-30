@@ -5,6 +5,8 @@
 
 module Eval where
 
+import Prelude (fromInteger, fromRational)
+
 import Data.List (length, reverse, take, unwords, zip, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))

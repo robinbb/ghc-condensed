@@ -17,6 +17,8 @@ module System.Process.CommunicationHandle
   )
  where
 
+import Control.Monad ((>>=), (>>))
+
 import Data.Bool (Bool(False, True))
 import Data.Function (id, ($))
 import Data.Functor ((<$>))

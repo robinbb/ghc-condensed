@@ -7,6 +7,9 @@
 -- TemplateHaskellQuotes.
 module Main (main) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.List (unlines, (++))
 import Data.Function (($))
 import Control.Monad (MonadFail(fail))

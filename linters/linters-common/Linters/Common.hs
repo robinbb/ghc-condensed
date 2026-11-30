@@ -6,6 +6,11 @@
 
 module Linters.Common where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (all, elem, lookup, map, replicate, splitAt, zip3, (++))
 import Data.Tuple (fst, snd)
 import Data.Bool (otherwise, (&&))

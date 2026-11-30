@@ -1,6 +1,8 @@
 module T22807_ghci where
 
 
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Just))
 import Data.Either (Either(Left, Right))
 

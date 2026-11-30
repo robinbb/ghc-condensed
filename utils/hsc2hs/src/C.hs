@@ -1,5 +1,7 @@
 module C where
 
+import Prelude (fromInteger)
+
 import Data.List (break, concat, concatMap, dropWhile, length, lines, null,
                   span, takeWhile, (++))
 import Data.Maybe (Maybe(Just, Nothing))

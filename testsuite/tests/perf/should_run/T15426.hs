@@ -3,6 +3,8 @@
     -- tests in this module, and we don't want them to interact.
     -- See #23925
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Data.List (head)
 import Data.Function (($), (.))
 import Data.Ord (Ord((>=)))

@@ -2,6 +2,8 @@
 
 module ShouldCompile where
 
+import Prelude (fromRational)
+
 import Prelude (Double, Float, Num((*), (+), (-)))
 
 f = 1.5 + 2.0 - 3.14159265 + 4.2 * 5.111111111111111111111111111

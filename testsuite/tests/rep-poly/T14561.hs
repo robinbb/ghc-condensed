@@ -2,6 +2,10 @@
 
 module T14561 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import GHC.Types
 import Unsafe.Coerce
 

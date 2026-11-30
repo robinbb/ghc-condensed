@@ -4,6 +4,7 @@
 -- ==========================================================--
 
 module StrictAn6 where
+import Prelude (fromInteger)
 import Data.List (concat, elem, filter, head, init, last, length, map,
                   notElem, null, (++))
 import Data.Maybe (Maybe(Just))

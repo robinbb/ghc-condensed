@@ -2,7 +2,6 @@
 module Distribution.Simple.GHC.EnvironmentParser (parseGhcEnvironmentFile, readGhcEnvironmentFile, ParseErrorExc (..)) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Simple.Compiler
 import Distribution.Simple.GHC.Internal

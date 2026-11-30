@@ -41,6 +41,8 @@ module GHC.StgToJS.Utils
   )
 where
 
+import Data.String (fromString)
+
 import GHC.Prelude
 
 import GHC.StgToJS.ExprCtx

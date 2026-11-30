@@ -1,5 +1,9 @@
 module T22707 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Function (id, ($), (.))
 import Data.Functor (Functor)
 import Control.Monad (Monad(return, (>>=)))

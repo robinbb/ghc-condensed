@@ -1,5 +1,8 @@
 module PSlib where
 
+import Data.Eq ((==))
+import Prelude (fromInteger, negate)
+
 import Data.List (concat, map, (++))
 import Data.Eq (Eq)
 import Data.Int (Int)

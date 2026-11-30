@@ -8,7 +8,7 @@ foreign import stdcall safe "bay" bay :: (GHC.Internal.Types.Int ->
                                          GHC.Internal.Types.IO GHC.Internal.Types.Int
 foreign import javascript unsafe "bax" bax :: GHC.Internal.Ptr.Ptr GHC.Internal.Types.Int ->
                                               GHC.Internal.Types.IO GHC.Internal.Base.String
-TH_foreignCallingConventions.hs:(20,2)-(31,2): Splicing declarations
+TH_foreignCallingConventions.hs:(22,2)-(33,2): Splicing declarations
     do let fi cconv safety lbl name ty
              = ForeignD (ImportF cconv safety lbl name ty)
        dec1 <- fi CCall Interruptible "&" (mkName "foo") <$> [t| Ptr () |]

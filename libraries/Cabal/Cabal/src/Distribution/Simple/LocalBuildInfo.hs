@@ -71,7 +71,6 @@ module Distribution.Simple.LocalBuildInfo
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Types.Component
 import Distribution.Types.ComponentLocalBuildInfo

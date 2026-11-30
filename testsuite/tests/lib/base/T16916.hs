@@ -1,6 +1,8 @@
 {-# LANGUAGE BangPatterns #-}
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.List (drop, sum)
 import Data.Maybe (Maybe(Just))
 import Data.Function (($))

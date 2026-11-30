@@ -8,6 +8,9 @@ module GHC.Platform.Reg.Class.NoVectors
 
 where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import GHC.Utils.Outputable ( SDoc, text )
 import GHC.Platform.Reg.Class ( RegClass(..) )
 

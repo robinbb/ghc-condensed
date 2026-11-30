@@ -3,6 +3,9 @@
 module ShouldCompile where
 
 
+import Data.Eq ((==))
+import Prelude (fromRational)
+
 import Data.Bool (Bool)
 import Data.Int (Int)
 import Data.String (String)

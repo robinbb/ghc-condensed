@@ -27,6 +27,8 @@ Kevin
 --	Silver	60 points
 --	Bronze	50 points
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
 import Data.List (filter, head, map, null, sum, (++))
 import Data.Bool (otherwise)
 import Data.Function (($))

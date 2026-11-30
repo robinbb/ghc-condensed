@@ -39,6 +39,9 @@ module System.Process.Common
 #endif
     ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger, negate)
+
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True))

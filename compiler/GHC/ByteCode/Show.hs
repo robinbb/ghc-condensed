@@ -10,6 +10,7 @@ module GHC.ByteCode.Show (showByteCode) where
 -- See Note [Guidelines for the output of @--show-byte-code@] for details.
 
 -- Prelude
+
 import GHC.Prelude
 
 -- Bytecode

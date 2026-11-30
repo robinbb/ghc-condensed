@@ -3,6 +3,7 @@
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UnliftedNewtypes #-}
 
+import Control.Monad ((>>))
 import System.IO (IO, print)
 import GHC.Int (Int(I#))
 import GHC.Word (Word(W#))

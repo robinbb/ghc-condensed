@@ -1,5 +1,7 @@
 module A(foo, Bar(..)) where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 foo :: Bar

@@ -5,7 +5,6 @@
 module UnitTests.Distribution.Solver.Modular.QuickCheck (tests) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Control.Arrow ((&&&))
 import Data.Either (lefts)

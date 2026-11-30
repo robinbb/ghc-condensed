@@ -1,5 +1,8 @@
 {-# LANGUAGE AllowAmbiguousTypes, ScopedTypeVariables, RankNTypes, TypeApplications #-}
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 import Control.Concurrent.Async
 import Control.Monad
 import Data.Foldable (traverse_)

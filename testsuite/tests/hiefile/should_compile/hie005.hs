@@ -1,6 +1,8 @@
 module Literals where
 
 
+import Prelude (fromInteger, fromRational)
+
 import Data.String (String)
 import Prelude (Fractional, Num((*), (+)))
 

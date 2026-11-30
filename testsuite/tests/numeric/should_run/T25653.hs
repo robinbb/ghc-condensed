@@ -1,5 +1,7 @@
 module Main (main) where
 
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import System.IO (IO, print)
 import Prelude (Integral(mod))

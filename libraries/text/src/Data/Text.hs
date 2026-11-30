@@ -222,6 +222,9 @@ module Data.Text
     , measureOff
     ) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger, negate)
+
 import Prelude (Char, Bool(..), Int, Maybe(..), String,
                 Eq, (==), (/=), Ord(..), Ordering(..), (++),
                 Monad(..), pure, Read(..), Show,

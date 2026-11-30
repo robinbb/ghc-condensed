@@ -4,6 +4,8 @@
 
 module Main (main) where
 
+import Prelude (fromInteger, negate)
+
 import Text.Show (Show(show))
 import System.IO (putStrLn)
 import Prelude (Integral(div), Num(abs, (*), (+)), (^))

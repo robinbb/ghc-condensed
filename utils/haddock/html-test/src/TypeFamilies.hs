@@ -4,6 +4,8 @@
 -- | Doc for: module TypeFamilies
 module TypeFamilies where
 
+import GHC.Records (getField)
+
 import Prelude
 
 import Data.Kind (Type)

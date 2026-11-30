@@ -27,6 +27,10 @@ module GHC.Internal.Conc.Bound
     , rtsSupportsBoundThreads
     ) where
 
+import GHC.Internal.Control.Monad.Fail (fail)
+
+import GHC.Internal.Num (fromInteger)
+
 import GHC.Internal.Base
 import qualified GHC.Internal.Stack.Types as Rebindable
 import GHC.Internal.Data.Typeable.Internal as Rebindable

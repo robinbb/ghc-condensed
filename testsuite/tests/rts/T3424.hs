@@ -1,6 +1,9 @@
 
 module Main (main) where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
 import Data.List (head)
 import Data.Function (($))
 import Control.Monad (Monad(return))

@@ -4,6 +4,8 @@
     ordered, but not necessarily balanced.
 -}
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
 import Data.List (dropWhile, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (otherwise, (&&))

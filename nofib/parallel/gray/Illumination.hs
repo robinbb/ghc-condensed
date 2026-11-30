@@ -13,6 +13,10 @@ module Illumination
     , render
     ) where
 
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (any, concat, concatMap, length, map, take, unlines,
                   unwords, (++))
 import Data.Bool (Bool(False, True), otherwise, (||))

@@ -16,7 +16,6 @@ module Distribution.Solver.Modular.Preference
     , pruneAfterFirstSuccess
     ) where
 
-import Prelude ()
 import Distribution.Solver.Compat.Prelude
 
 import qualified Data.List as L

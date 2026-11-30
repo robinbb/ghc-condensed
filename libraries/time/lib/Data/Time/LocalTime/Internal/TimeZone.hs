@@ -11,6 +11,8 @@ module Data.Time.LocalTime.Internal.TimeZone (
     utc,
 ) where
 
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True))

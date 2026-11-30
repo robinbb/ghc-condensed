@@ -2,6 +2,8 @@
 
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(False, True), (&&))
 import Data.Char (Char)
 import Control.Monad (mapM_)

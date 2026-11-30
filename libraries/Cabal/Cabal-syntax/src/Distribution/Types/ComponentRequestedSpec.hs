@@ -11,7 +11,6 @@ module Distribution.Types.ComponentRequestedSpec
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Types.Component -- TODO: maybe remove me?
 import Distribution.Types.ComponentName

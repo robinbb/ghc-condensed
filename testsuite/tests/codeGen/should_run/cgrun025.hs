@@ -1,6 +1,7 @@
 -- !!! test various I/O Requests
 --
 --
+import Control.Monad ((>>=))
 import Data.List (head)
 import Data.Bool (Bool(True))
 import Data.Function (($))

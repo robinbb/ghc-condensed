@@ -2,6 +2,8 @@
 
 module ShouldFail where
 
+import Control.Monad ((>>=))
+
 import Data.String (String)
 import Text.Show (Show(show))
 import System.IO (IO)

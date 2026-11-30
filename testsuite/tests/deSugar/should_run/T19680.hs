@@ -1,5 +1,8 @@
 module Main where
 
+import Data.Eq ((==))
+import Prelude (fromInteger, negate)
+
 import Data.Function (($))
 import System.IO (IO, print)
 import Prelude (Integer)

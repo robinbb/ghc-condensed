@@ -1,5 +1,7 @@
 module T15226b where
 
+import Control.Monad ((>>=))
+
 import Data.Maybe (Maybe)
 import Control.Applicative (Applicative(pure))
 import System.IO (IO)

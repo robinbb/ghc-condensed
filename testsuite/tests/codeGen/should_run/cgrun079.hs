@@ -3,6 +3,8 @@
 -- Tests for the timesInt2# primop
 module Main ( main ) where
 
+import Prelude (fromInteger, negate)
+
 import Data.Bool (otherwise)
 import Data.Function (($))
 import Data.Eq (Eq((==)))

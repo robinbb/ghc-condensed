@@ -9,6 +9,7 @@
 -- ==========================================================--
 
 module FrontierDATAFN2 where
+import Prelude (fromInteger)
 import Data.List (filter, head, length, map, tail, (++))
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool(False, True), not)

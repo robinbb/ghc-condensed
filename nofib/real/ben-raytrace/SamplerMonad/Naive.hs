@@ -7,6 +7,10 @@ module SamplerMonad.Naive
     , oneShotState
     ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import GHC.Magic (oneShot)
 import Data.Word
 import Control.Monad.ST

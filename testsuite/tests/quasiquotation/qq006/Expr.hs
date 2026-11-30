@@ -1,5 +1,7 @@
 module Expr where
 
+import Control.Monad ((>>=), (>>))
+
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right))
 import Data.Char (Char)

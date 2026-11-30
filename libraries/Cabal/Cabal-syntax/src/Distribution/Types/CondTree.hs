@@ -22,7 +22,6 @@ module Distribution.Types.CondTree
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Types.Condition
 

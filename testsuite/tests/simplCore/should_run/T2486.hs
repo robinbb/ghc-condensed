@@ -8,6 +8,9 @@
 
 module Main where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.List (head, (++))
 import Data.Maybe (Maybe(Just))
 import Data.Function (($), (.))

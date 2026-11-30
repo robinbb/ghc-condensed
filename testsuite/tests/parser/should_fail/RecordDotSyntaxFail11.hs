@@ -1,5 +1,9 @@
 {-# LANGUAGE OverloadedRecordDot #-}
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import GHC.Records (getField)
+import Prelude (fromInteger, fromRational, negate)
 import Data.Function (($))
 import Data.Int (Int)
 import System.IO (print)

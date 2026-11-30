@@ -1,6 +1,8 @@
 
 module Simpl021A where
 
+import Prelude (fromInteger)
+
 import Prelude (Integer)
 
 i :: Integer

@@ -2,6 +2,10 @@
 
 module Main (main) where
 
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
 import Data.List (head, length, map)
 import Data.Eq (Eq((/=)))
 import System.IO (IO, print)

@@ -3,6 +3,8 @@
 
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.List (last, repeat, take)
 import Data.Bool (Bool(True))
 import System.IO (putStr)

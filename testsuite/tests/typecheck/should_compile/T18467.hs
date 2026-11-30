@@ -3,6 +3,8 @@
 
 module T18467 where
 
+import Prelude (fromInteger)
+
 import Data.Tuple (fst)
 import Data.Bool (Bool(True))
 import Data.Int (Int)

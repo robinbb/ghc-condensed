@@ -4,7 +4,6 @@ module System.Directory.Internal.Common
   , OsPath
   , OsString
   ) where
-import Prelude ()
 import System.Directory.Internal.Prelude
 import GHC.IO.Encoding.Failure (CodingFailureMode(TransliterateCodingFailure))
 import GHC.IO.Encoding.UTF16 (mkUTF16le)

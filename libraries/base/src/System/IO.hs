@@ -188,6 +188,11 @@ module System.IO
      nativeNewlineMode
      ) where
 
+import GHC.Internal.Classes ((==))
+import GHC.Internal.Control.Monad ((>>=))
+import GHC.Internal.Control.Monad.Fail (fail)
+import GHC.Internal.Num (fromInteger)
+
 import GHC.Internal.System.IO (putStrLn, print)
 
 #if __GLASGOW_HASKELL__ >= 1001
@@ -290,7 +295,6 @@ import GHC.Internal.Control.Monad.Fix (fixIO)
 #endif
 import Control.Monad (return, (>>=))
 import Control.Exception (ioError)
-import Data.Eq ((==))
 import Data.Ord ((<))
 import Data.Bits ((.|.))
 import Data.Function (($), (.))

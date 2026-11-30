@@ -1,3 +1,4 @@
+import Prelude (fromInteger)
 import Data.Ord (Ord(max))
 import Data.Int (Int)
 import System.IO (print)

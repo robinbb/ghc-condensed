@@ -1,6 +1,8 @@
 module DoExpansion1 where
 
 
+import Prelude (fromInteger)
+
 import Control.Monad (Monad((>>)))
 import System.IO (IO, putStrLn)
 

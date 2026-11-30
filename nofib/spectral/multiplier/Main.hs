@@ -90,6 +90,9 @@ inputs.
 
 module Main where
 
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
+
 import Data.List (concat, drop, head, length, map, null, or, reverse, sum,
                   tail, take, (++))
 import Data.Tuple (fst, snd)

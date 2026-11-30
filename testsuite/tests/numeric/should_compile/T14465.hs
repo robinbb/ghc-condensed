@@ -2,6 +2,8 @@
 
 module M where
 
+import Prelude (negate)
+
 import Prelude (Num(fromInteger, (*), (+)))
 
 import Numeric.Natural

@@ -12,6 +12,10 @@ module Tests.Properties.Text
     ( testText
     ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Control.Exception (SomeException, evaluate, try)
 import Data.Char (isLower, isLetter, isUpper)
 import Data.Maybe (mapMaybe)

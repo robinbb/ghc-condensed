@@ -6,7 +6,6 @@
 module Distribution.Simple.BuildToolDepends where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import qualified Data.Map as Map
 

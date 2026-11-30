@@ -1,4 +1,4 @@
-{-# LANGUAGE ImpredicativeTypes, RebindableSyntax #-}
+{-# LANGUAGE ImpredicativeTypes #-}
 
 module Main where
 

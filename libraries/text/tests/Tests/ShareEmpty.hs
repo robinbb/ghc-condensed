@@ -11,6 +11,11 @@ module Tests.ShareEmpty
   ( tests
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
 import Control.Exception (evaluate)
 import Data.Text
 #if __GLASGOW_HASKELL__ >= 914

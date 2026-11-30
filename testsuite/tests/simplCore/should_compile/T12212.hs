@@ -2,6 +2,8 @@
 
 module T12212 where
 
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Int (Int)
 import Prelude (Num((-)), undefined)

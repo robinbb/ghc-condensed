@@ -1,4 +1,4 @@
-T11990a.hs:22:6: error: [GHC-64725]
+T11990a.hs:26:6: error: [GHC-64725]
     • Unexpected type @ PartialTF: GHC.Internal.Types.Char
     • In the expression: testPartialTF 'a'
       In an equation for ‘t1’: t1 = testPartialTF 'a'

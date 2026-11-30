@@ -8,7 +8,6 @@ module Distribution.Backpack.Id
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.PackageDescription
 import Distribution.Simple.Compiler

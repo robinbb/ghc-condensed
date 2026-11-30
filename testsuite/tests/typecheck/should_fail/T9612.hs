@@ -1,5 +1,8 @@
 {-# LANGUAGE FunctionalDependencies #-}
 module T9612 where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 import Control.Monad (Monad(return))
 import Data.Eq (Eq)
 import Data.Int (Int)

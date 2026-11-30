@@ -1,20 +1,20 @@
-Stopped in Main.f, dynbrk007.hs:(5,5)-(9,11)
+Stopped in Main.f, dynbrk007.hs:(7,5)-(11,11)
 _result :: Maybe Int = _
-Stopped in Main.f, dynbrk007.hs:6:4-16
-_result :: Maybe Int = _
-Stopped in Main.f, dynbrk007.hs:6:9-16
-_result :: Maybe Int = _
-Stopped in Main.f, dynbrk007.hs:7:4-16
-_result :: Maybe Int = _
-i :: Int = 1
-Stopped in Main.f, dynbrk007.hs:7:9-16
-_result :: Maybe Integer = _
 Stopped in Main.f, dynbrk007.hs:8:4-16
 _result :: Maybe Int = _
-i :: Int = 1
 Stopped in Main.f, dynbrk007.hs:8:9-16
+_result :: Maybe Int = _
+Stopped in Main.f, dynbrk007.hs:9:4-16
+_result :: Maybe Int = _
+i :: Int = 1
+Stopped in Main.f, dynbrk007.hs:9:9-16
 _result :: Maybe Integer = _
-Stopped in Main.f, dynbrk007.hs:9:4-11
+Stopped in Main.f, dynbrk007.hs:10:4-16
+_result :: Maybe Int = _
+i :: Int = 1
+Stopped in Main.f, dynbrk007.hs:10:9-16
+_result :: Maybe Integer = _
+Stopped in Main.f, dynbrk007.hs:11:4-11
 _result :: Maybe Int = _
 i :: Int = 1
 Just 1

@@ -1,4 +1,4 @@
-overloadedlistsfail04.hs:5:15: error: [GHC-39999]
+overloadedlistsfail04.hs:9:15: error: [GHC-39999]
     • No instance for ‘GHC.Internal.Enum.Enum
                          [GHC.Internal.Types.Char]’
         arising from the arithmetic sequence ‘"a" .. "b"’

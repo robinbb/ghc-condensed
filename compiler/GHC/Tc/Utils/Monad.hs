@@ -21,7 +21,7 @@ module GHC.Tc.Utils.Monad(
   updTopFlags,
   getEnvs, setEnvs, updEnvs, restoreEnvs,
   xoptM, doptM, goptM, woptM,
-  setXOptM, setWOptM,
+  setXOptM, setGOptM, setWOptM,
   unsetXOptM, unsetGOptM, unsetWOptM,
   whenDOptM, whenGOptM, whenWOptM,
   whenXOptM, unlessXOptM,
@@ -655,6 +655,9 @@ woptM flag = wopt flag <$> getDynFlags
 
 setXOptM :: LangExt.Extension -> TcRnIf gbl lcl a -> TcRnIf gbl lcl a
 setXOptM flag = updTopFlags (\dflags -> xopt_set dflags flag)
+
+setGOptM :: GeneralFlag -> TcRnIf gbl lcl a -> TcRnIf gbl lcl a
+setGOptM flag = updTopFlags (\dflags -> gopt_set dflags flag)
 
 setWOptM :: WarningFlag -> TcRnIf gbl lcl a -> TcRnIf gbl lcl a
 setWOptM flag = updTopFlags (\dflags -> wopt_set dflags flag)

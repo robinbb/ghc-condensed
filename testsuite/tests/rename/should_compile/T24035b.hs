@@ -1,5 +1,6 @@
 
 module T24035b where
+import Prelude (fromInteger)
 import Data.Bool (Bool)
 import Data.Int (Int)
 import T24035_aux (R1 (MkR1, ra, rb), R2(rb))

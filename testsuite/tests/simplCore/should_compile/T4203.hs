@@ -4,6 +4,9 @@
 
 module T4203 where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import Data.Functor (Functor(fmap))
 import Control.Monad (Monad(return, (>>=)))

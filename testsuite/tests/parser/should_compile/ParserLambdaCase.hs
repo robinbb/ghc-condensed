@@ -1,6 +1,8 @@
 
 module ParserLambdaCase where
 
+import Prelude (fromInteger)
+
 f1 = \case "1" -> 1
 f2 = \ {- comment1 {- comment2 -} -} case "1" -> 1; "2" -> 2
 f3 = \ -- comment

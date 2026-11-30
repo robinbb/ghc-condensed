@@ -32,7 +32,6 @@ module Distribution.Client.BuildReports.Anonymous
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.CabalSpecVersion
 import Distribution.Client.BuildReports.Types

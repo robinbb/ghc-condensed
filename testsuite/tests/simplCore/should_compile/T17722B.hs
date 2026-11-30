@@ -4,6 +4,9 @@
 
 module T17722B (setHelper) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
 import Data.List (head, length, unwords)
 import Data.Maybe (Maybe)
 import Data.Bool (otherwise)

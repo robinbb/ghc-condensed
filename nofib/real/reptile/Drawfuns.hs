@@ -5,6 +5,9 @@ module Drawfuns(
 drawdot, grid, squ, circ, gowin, rectangle,
 fillrect, undo, undraw, drawlines) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.List (concat, map, take, (++))
 import Data.Char (Char)
 import Data.Function ((.))

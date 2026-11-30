@@ -5,7 +5,6 @@ module UnitTests.Distribution.Client.BuildReport
 import Distribution.Client.Compat.Prelude
 import UnitTests.Distribution.Client.ArbitraryInstances ()
 import UnitTests.Distribution.Client.TreeDiffInstances ()
-import Prelude ()
 
 import Data.TreeDiff.QuickCheck (ediffEq)
 import Test.QuickCheck (Property, counterexample)

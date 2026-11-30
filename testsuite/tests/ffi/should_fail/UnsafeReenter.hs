@@ -4,6 +4,8 @@
 -- Haskell-land
 module Main where
 
+import Control.Monad ((>>))
+
 import Control.Monad (Monad((>>=)))
 import System.IO (IO, putStrLn)
 

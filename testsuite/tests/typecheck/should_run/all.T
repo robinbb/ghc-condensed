@@ -173,7 +173,7 @@ test('T23761b', normal, compile_and_run, [''])
 test('T17594e', normal, compile_and_run, [''])
 test('T25998', normal, compile_and_run, [''])
 
-# Tests for expanding do before typechecking (Impredicative + RebindableSyntax)
+# Tests for expanding do before typechecking (Impredicative + rebindable syntax)
 test('T18324', normal, compile_and_run, [''])
 test('T15598', normal, compile_and_run, [''])
 test('T22086', normal, compile_and_run, [''])

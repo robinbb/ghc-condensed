@@ -5,7 +5,6 @@ module Distribution.Compat.Environment (getEnvironment, lookupEnv, setEnv, unset
 where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 import qualified Prelude
 
 import System.Environment (lookupEnv, unsetEnv)

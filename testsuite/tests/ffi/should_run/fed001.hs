@@ -1,3 +1,4 @@
+import Prelude (fromInteger)
 import Data.List (head, length)
 import System.IO (IO, print)
 import Prelude (Num((-)), fromIntegral)

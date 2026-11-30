@@ -9,6 +9,7 @@ module GHC.Internal.Event.Thread
     ( ) where
 
 -- See W1 of Note [Tracking dependencies on primitives] in GHC.Internal.Base
+
 import GHC.Internal.Types ()
 
 #else

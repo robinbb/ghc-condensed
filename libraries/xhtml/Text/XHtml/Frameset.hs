@@ -21,6 +21,8 @@ module Text.XHtml.Frameset (
      module Text.XHtml.Extras
   ) where
 
+import Data.String (fromString)
+
 import Data.String (String)
 import Data.Semigroup (Semigroup((<>)))
 

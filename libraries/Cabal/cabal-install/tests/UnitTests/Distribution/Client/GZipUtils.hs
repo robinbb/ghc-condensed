@@ -3,7 +3,6 @@ module UnitTests.Distribution.Client.GZipUtils
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Codec.Compression.GZip as GZip
 import Codec.Compression.Zlib as Zlib

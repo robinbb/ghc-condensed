@@ -1,5 +1,6 @@
 -- !!! can't seek an AppendMode handle
 
+import Prelude (fromInteger)
 import Control.Monad (Monad((>>=)))
 import System.IO
 import System.IO.Error

@@ -1,6 +1,9 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 module Foo where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.List (length)
 import Control.Monad (Monad(return))
 import Data.Int (Int)

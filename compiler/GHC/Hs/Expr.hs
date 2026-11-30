@@ -1257,7 +1257,6 @@ expression/pattern**.
 
 Let us consider a piece of code like:
 
-    {-# LANGUAGE RebindableSyntax #-}
     ifThenElse :: Char -> () -> () -> ()
     ifThenElse _ _ _ = ()
     x = if 'a' then () else True
@@ -1398,17 +1397,11 @@ When OverloadedRecordUpdate is enabled:
   - After renaming are XExpr (ExpandedThingRn (RecordUpd ...) (setField@"..." ...) expressions
     - Note that this is true for all record updates even for those that do not involve '.'
 
-When OverloadedRecordDot is enabled and RebindableSyntax is not
-enabled the name 'getField' is resolved to GHC.Records.getField. When
-OverloadedRecordDot is enabled and RebindableSyntax is enabled the
-name 'getField' is whatever in-scope name that is.
-
-When OverloadedRecordUpd is enabled and RebindableSyntax is not
-enabled it is an error for now (temporary while we wait on native
-setField support; see
-https://gitlab.haskell.org/ghc/ghc/-/issues/16232). When
-OverloadedRecordUpd is enabled and RebindableSyntax is enabled the
-names 'getField' and 'setField' are whatever in-scope names they are.
+When OverloadedRecordDot is enabled the name 'getField' is whatever
+in-scope name that is (the syntax is rebindable). When OverloadedRecordUpd
+is enabled the names 'getField' and 'setField' are whatever in-scope names
+they are; GHC.Records.setField is a stub while we wait on native setField
+support (see https://gitlab.haskell.org/ghc/ghc/-/issues/16232).
 -}
 
 {-

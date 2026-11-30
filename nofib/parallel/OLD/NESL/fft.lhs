@@ -23,6 +23,9 @@ The following description is taken from the original NESL code:
 NB: THIS IS UNTESTED CODE %--  HWL
 
 \begin{code}
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 #if defined(GRAN)
 import Strategies
 #endif

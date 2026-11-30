@@ -1,4 +1,5 @@
 {-# OPTIONS_GHC -Wno-x-partial #-}
+import Control.Monad ((>>=))
 import Data.List (head)
 import Data.Function (($))
 import System.IO (IO, print)

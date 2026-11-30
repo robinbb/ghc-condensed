@@ -2,6 +2,8 @@
 
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.Tuple (fst, snd)
 import Data.Bool (Bool(False, True))
 import Data.Int (Int)

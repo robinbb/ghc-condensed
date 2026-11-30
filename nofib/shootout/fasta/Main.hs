@@ -6,6 +6,8 @@
 -}
 {-# LANGUAGE BangPatterns, OverloadedStrings #-}
 
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational)
 import Data.List (head, scanl1)
 import Data.Bool (otherwise)
 import Data.Function (($), (.))

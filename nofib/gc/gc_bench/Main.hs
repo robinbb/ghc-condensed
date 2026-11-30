@@ -183,6 +183,9 @@ public class GCBench {
 } // class JavaGC
 -}
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 import Text.Printf
 import System.CPUTime
 import Data.IORef

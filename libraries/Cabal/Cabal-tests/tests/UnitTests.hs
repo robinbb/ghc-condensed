@@ -2,6 +2,9 @@ module Main
     ( main
     ) where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger, fromRational)
+
 import Data.List ((++))
 import Data.Maybe (Maybe(Just))
 import Data.Function (($), (.))

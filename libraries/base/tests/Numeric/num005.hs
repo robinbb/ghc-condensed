@@ -2,6 +2,8 @@
 --
 module Main(main) where
 
+import Control.Monad ((>>))
+
 import Data.List (map, (++))
 import Control.Monad (sequence)
 import Data.Int (Int)

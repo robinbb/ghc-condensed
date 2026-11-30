@@ -10,6 +10,9 @@
 
 module Bug (reverseInPlace) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
 import Data.Bool (otherwise)
 import Data.Function (($))
 import Control.Monad (Monad)

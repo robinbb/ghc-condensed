@@ -1,5 +1,7 @@
 -- !!! testing newTVarIO
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
 import Data.Function (($))
 import System.IO (print)
 import Control.Concurrent

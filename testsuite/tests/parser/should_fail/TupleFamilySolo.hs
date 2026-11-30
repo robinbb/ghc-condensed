@@ -2,6 +2,10 @@
 
 module TupleFamilySolo where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Int (Int)
 
 import Data.Tuple.Experimental (Tuple#)

@@ -3,6 +3,8 @@
 -- The second version (count2) took ages with GHC 6.12
 -- because the typeOf function was not properly memoised
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger, fromRational)
 import Data.List (map)
 import Data.Function (($), (.))
 import Data.Eq (Eq((==)))

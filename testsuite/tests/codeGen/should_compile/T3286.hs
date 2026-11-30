@@ -3,6 +3,8 @@
 
 module T3286 (train) where
 
+import Prelude (fromInteger)
+
 import Data.List (head, map)
 import Data.Tuple (fst, snd)
 import Data.Function (flip, ($), (.))

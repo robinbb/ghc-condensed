@@ -1,5 +1,4 @@
-{-# LANGUAGE RebindableSyntax,
-             FunctionalDependencies #-}
+{-# LANGUAGE FunctionalDependencies #-}
 
 module Main where
         {

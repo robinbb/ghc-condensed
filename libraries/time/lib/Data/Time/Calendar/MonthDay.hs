@@ -22,6 +22,9 @@ module Data.Time.Calendar.MonthDay (
     monthLength,
 ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger, negate)
+
 import Data.List ((!!))
 import Data.Maybe (Maybe)
 import Data.Bool (Bool)

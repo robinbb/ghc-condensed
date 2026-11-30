@@ -1,5 +1,7 @@
 module T27845b_Lib where
 
+import Prelude (fromInteger)
+
 import Data.List (replicate, (++))
 import Data.Int (Int)
 import Prelude (Num((+)), seq)

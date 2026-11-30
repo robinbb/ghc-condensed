@@ -2,6 +2,7 @@
 {-# OPTIONS_GHC -O0 #-}
 {-# LANGUAGE MagicHash, UnboxedTuples #-}
 
+import Control.Monad ((>>))
 import Data.Maybe (Maybe(Just, Nothing))
 import Control.Monad (Monad((>>=)))
 import Control.Applicative (Applicative(pure))

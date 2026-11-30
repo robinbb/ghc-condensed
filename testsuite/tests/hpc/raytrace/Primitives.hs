@@ -5,6 +5,8 @@
 
 module Primitives where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 import Prelude (Double, Floating(acos, asin, pi), Fractional((/)),
                 Num((*), (+)))

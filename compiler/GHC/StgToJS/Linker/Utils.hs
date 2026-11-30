@@ -25,6 +25,8 @@ module GHC.StgToJS.Linker.Utils
   )
 where
 
+import Data.String (fromString)
+
 import           System.FilePath
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Char8 as Char8

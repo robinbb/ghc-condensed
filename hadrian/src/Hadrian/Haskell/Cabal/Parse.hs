@@ -15,6 +15,9 @@ module Hadrian.Haskell.Cabal.Parse (
     ) where
 
 import Data.Bifunctor
+import qualified Data.ByteString.Char8 as BS
+import System.Directory (listDirectory)
+import Distribution.Simple.BuildPaths (autogenComponentModulesDir)
 import Data.Char (isDigit)
 import Data.List.Extra
 import Development.Shake
@@ -456,6 +459,23 @@ buildAutogenFiles context = do
         C.withAllComponentsInBuildOrder pd lbi' $ \_comp clbi -> do
           C.createDirectoryIfMissingVerbose C.silent True (C.getSymbolicPath (componentBuildDir lbi' clbi))
           C.writeBuiltinAutogenFiles C.silent pd lbi' clbi
+          -- Cabal writes {-# LANGUAGE NoRebindableSyntax #-} into Paths_*.hs for
+          -- any GHC newer than 7.0.1; this compiler has no such extension.
+          let autogenDir = C.getSymbolicPath (autogenComponentModulesDir lbi' clbi)
+          pathsModules <- filter ("Paths_" `isPrefixOf`) <$> listDirectory autogenDir
+          mapM_ (dropNoRebindableSyntax . ((autogenDir ++ "/") ++)) pathsModules
+
+-- The module's literals rebind to whatever is in scope: `import Prelude` has
+-- the names, and `fromString` comes along for a package whose
+-- default-extensions include OverloadedStrings (unused otherwise, so the
+-- warning is off).
+dropNoRebindableSyntax :: FilePath -> IO ()
+dropNoRebindableSyntax file = do
+    src <- BS.readFile file
+    let fix l | l == BS.pack "{-# LANGUAGE NoRebindableSyntax #-}" = [BS.pack "{-# OPTIONS_GHC -Wno-unused-imports #-}"]
+              | l == BS.pack "import Prelude" = [l, BS.pack "import Data.String (fromString)"]
+              | otherwise = [l]
+    BS.writeFile file (BS.unlines (concatMap fix (BS.lines src)))
 
 -- | Write a .conf file for the inplace package database which points into the
 -- build directories rather than the final install locations.

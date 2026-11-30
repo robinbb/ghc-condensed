@@ -5,6 +5,7 @@
 -- ==========================================================--
 
 module PrintResults where
+import Prelude (fromInteger, negate)
 import Data.List (concat, elem, head, length, map, maximum, minimum,
                   reverse, sum, zip, (++))
 import Data.Bool (Bool, otherwise, (||))

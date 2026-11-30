@@ -2,6 +2,8 @@
 
 module PolyKinds12 where
 
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool(False, True))
 import Data.Char (Char)

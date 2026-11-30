@@ -71,6 +71,7 @@ module GHC.Plugins
 where
 
 -- Plugin stuff itself
+
 import GHC.Driver.Plugins
 
 -- Variable naming

@@ -4,6 +4,8 @@
 
 module Text.XHtml.Strict.Attributes where
 
+import Data.String (fromString)
+
 import Data.Int (Int)
 
 import Text.XHtml.Internals

@@ -1,5 +1,7 @@
 
 {-# LANGUAGE MagicHash, UnboxedTuples #-}
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Data.List ((++))
 import Data.Function (($))
 import Text.Show (Show(show))

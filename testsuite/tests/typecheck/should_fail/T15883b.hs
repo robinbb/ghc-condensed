@@ -4,6 +4,10 @@
 
 module T15883b where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Eq (Eq)
 
 import GHC.Exts

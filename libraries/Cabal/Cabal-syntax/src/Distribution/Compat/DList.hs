@@ -21,7 +21,6 @@ module Distribution.Compat.DList
   ) where
 
 import Distribution.Compat.Prelude hiding (empty, toList)
-import Prelude ()
 
 -- | Difference list.
 newtype DList a = DList ([a] -> [a])

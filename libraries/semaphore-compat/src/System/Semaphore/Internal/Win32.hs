@@ -14,6 +14,10 @@ module System.Semaphore.Internal.Win32
   ) where
 
 -- base
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Control.Concurrent
   ( forkIO, killThread )
 import Control.Concurrent.MVar

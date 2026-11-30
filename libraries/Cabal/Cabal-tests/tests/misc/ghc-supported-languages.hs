@@ -2,6 +2,8 @@
 --
 module Main where
 
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (concatMap, filter, map, unlines, (++))
 import Data.Either (Either(Left, Right))
 import Data.Function (flip, ($), (.))

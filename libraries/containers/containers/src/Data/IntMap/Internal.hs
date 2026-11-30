@@ -335,7 +335,6 @@ import qualified Data.Foldable as Foldable
 import Data.Maybe (fromMaybe)
 import Utils.Containers.Internal.Prelude hiding
   (lookup, map, filter, foldr, foldl, foldl', foldMap, null)
-import Prelude ()
 
 import Data.IntSet.Internal (IntSet)
 import qualified Data.IntSet.Internal as IntSet

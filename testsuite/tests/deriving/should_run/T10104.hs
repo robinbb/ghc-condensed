@@ -1,6 +1,8 @@
 {-# LANGUAGE MagicHash #-}
 module Main where
 
+import Control.Monad ((>>))
+
 import Data.Function (($))
 import Text.Show (Show)
 import System.IO (print)

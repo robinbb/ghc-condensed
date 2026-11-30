@@ -28,6 +28,7 @@ module Arr (
 -- showsVecList, showsMatList
 --  spy,
 ) where
+import Prelude (fromInteger)
 import Data.List (concat, foldl1, length, maximum, replicate, sum, (++),
                   (!!))
 import Data.Maybe (Maybe(Just))

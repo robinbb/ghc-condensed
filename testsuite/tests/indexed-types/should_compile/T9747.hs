@@ -2,6 +2,7 @@
 {-# LANGUAGE ConstraintKinds, GADTs, TypeFamilies, TypeOperators #-}
 
 module T9747 where
+import Prelude (fromInteger, fromRational)
 import Data.List ((++))
 import Data.Function ((.))
 import Data.Eq (Eq)

@@ -1,6 +1,8 @@
 {-# LANGUAGE CPP #-}
 module T23378A where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool)
 import Data.Eq (Eq((==)))
 import System.IO (IO)

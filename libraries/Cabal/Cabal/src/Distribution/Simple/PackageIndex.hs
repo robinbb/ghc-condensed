@@ -99,7 +99,6 @@ module Distribution.Simple.PackageIndex
 
 import qualified Data.Map.Strict as Map
 import Distribution.Compat.Prelude hiding (lookup)
-import Prelude ()
 
 import Distribution.Backpack
 import qualified Distribution.InstalledPackageInfo as IPI

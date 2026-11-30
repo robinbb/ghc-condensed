@@ -2,6 +2,9 @@
 
 module Main where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Maybe (Maybe(Just), maybe)
 import Data.Function (id, ($), (.))
@@ -21,9 +24,9 @@ f (type t) (x :: t) = Just (x :: t)
 --      ^p1      ^p2             ^p3
 
 p1,p2 :: (Int,Int)
-p1 = (20,9)
-p2 = (20,18)
-p3 = (20,34)
+p1 = (23,9)
+p2 = (23,18)
+p3 = (23,34)
 
 selectPoint' :: HieFile -> (Int,Int) -> HieAST Int
 selectPoint' hf loc =

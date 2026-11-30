@@ -2,6 +2,10 @@
 
 module System.Console.Haskeline.Backend.Win32.Echo (hWithoutInputEcho) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Control.Exception (throw)
 import Control.Monad (void)
 import Control.Monad.Catch (MonadMask, bracket)

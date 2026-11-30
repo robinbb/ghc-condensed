@@ -7,6 +7,8 @@ module ControlTestMonad
   )
 where
 
+import Data.String (fromString)
+
 import Data.List ((++))
 import Data.Bool (Bool)
 import Data.Function (($))

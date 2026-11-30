@@ -200,7 +200,6 @@ import Data.Maybe (fromMaybe)
 import Data.Semigroup (Semigroup(..), stimesIdempotent, stimesIdempotentMonoid)
 import Utils.Containers.Internal.Prelude hiding
   (filter, foldr, foldl, foldl', foldMap, null, map)
-import Prelude ()
 
 import Utils.Containers.Internal.BitUtil (iShiftRL, shiftLL, shiftRL)
 import Utils.Containers.Internal.Strict

@@ -1,3 +1,5 @@
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
 import Control.Monad (Monad(return), mapM, (=<<))
 import System.IO (print)
 import Control.Concurrent

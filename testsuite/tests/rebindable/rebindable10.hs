@@ -1,7 +1,5 @@
-{-# LANGUAGE RebindableSyntax #-}
 module Main where
-import Prelude
-
+import Prelude hiding (ifThenElse)  -- the module defines its own
 ifThenElse :: Int -> String -> String -> String
 ifThenElse a b c = case a > 0 of
     True -> b

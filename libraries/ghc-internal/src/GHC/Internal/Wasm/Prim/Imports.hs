@@ -27,6 +27,12 @@ module GHC.Internal.Wasm.Prim.Imports (
   stg_messagePromiseBool
 ) where
 
+import GHC.Internal.Classes ((==))
+import GHC.Internal.Control.Monad ((>>=), (>>))
+import GHC.Internal.Control.Monad.Fail (fail)
+import GHC.Internal.Num (fromInteger, negate)
+import GHC.Internal.Real (fromRational)
+
 import GHC.Internal.Base
 import GHC.Internal.Exception
 import GHC.Internal.IO.Unsafe

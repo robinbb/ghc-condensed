@@ -24,7 +24,6 @@ module Distribution.Client.ProjectConfig.Types
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import qualified Data.ByteString.Char8 as BS
 import Distribution.Client.BuildReports.Types

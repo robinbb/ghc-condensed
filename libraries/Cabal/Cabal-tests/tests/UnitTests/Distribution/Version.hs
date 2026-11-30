@@ -4,7 +4,6 @@
 module UnitTests.Distribution.Version (versionTests) where
 
 import Distribution.Compat.Prelude.Internal
-import Prelude ()
 
 import Distribution.Parsec                      (simpleParsec)
 import Distribution.Pretty

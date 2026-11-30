@@ -6,6 +6,8 @@
 {-# LANGUAGE GADTs #-}
 module T18249 where
 
+import Prelude (fromInteger)
+
 import GHC.Exts
 
 f :: Int# -> Int

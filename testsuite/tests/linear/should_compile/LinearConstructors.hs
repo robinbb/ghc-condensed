@@ -2,6 +2,8 @@
 {-# LANGUAGE TupleSections #-}
 module LinearConstructors where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 data T a b = MkT a b

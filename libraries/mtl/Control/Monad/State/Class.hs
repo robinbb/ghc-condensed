@@ -34,6 +34,8 @@ module Control.Monad.State.Class (
     gets
   ) where
 
+import Control.Monad ((>>=), (>>))
+
 import Data.Function ((.))
 import Control.Monad (Monad(return))
 import Data.Monoid (Monoid)

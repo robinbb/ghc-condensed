@@ -2,6 +2,7 @@
 
 #include "MachDeps.h"
 
+import Prelude (fromInteger)
 import Data.Function (($))
 import Control.Monad (Monad((>>=)))
 import Data.Int (Int)

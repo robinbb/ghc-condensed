@@ -4,6 +4,9 @@
 
 module Main (main) where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
 import Data.List (elem, filter, lines, repeat, take)
 import Control.Monad (Monad(return), sequence_)
 import Data.Eq (Eq((/=)))

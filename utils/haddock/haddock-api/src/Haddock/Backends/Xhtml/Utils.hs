@@ -54,6 +54,8 @@ module Haddock.Backends.Xhtml.Utils
   , collapseControl
   ) where
 
+import Data.String (fromString)
+
 import Data.List (foldr1, map, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool, otherwise, (||))

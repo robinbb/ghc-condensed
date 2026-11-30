@@ -59,7 +59,6 @@ module Distribution.Simple.BuildPaths
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Data.List (stripPrefix)
 import Distribution.Compiler

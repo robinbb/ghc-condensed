@@ -3,6 +3,8 @@
 -- Actually, this exercises GHC.Core.Opt.ConstantFold, but this is the closest
 -- place I could find to put it...
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Data.List ((++))
 import Data.Function ((.))
 import System.IO (putStrLn)

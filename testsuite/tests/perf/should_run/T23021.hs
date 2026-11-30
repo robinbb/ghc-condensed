@@ -5,6 +5,8 @@
 -- #23021 was opened because we had fusion rules in place that did not maintain
 -- this property.
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Data.List (drop, dropWhile, last)
 import Data.Function (($), (.))
 import Data.Ord (Ord((<)))

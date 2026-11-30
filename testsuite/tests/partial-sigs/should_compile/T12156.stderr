@@ -1,2 +1,2 @@
 
-T12156.hs:5:14: error: [GHC-88464] Variable not in scope: v
+T12156.hs:9:14: error: [GHC-88464] Variable not in scope: v

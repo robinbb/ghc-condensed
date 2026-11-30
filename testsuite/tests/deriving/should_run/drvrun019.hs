@@ -5,6 +5,10 @@
 
 module Main where
 
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.Functor (Functor)
 import Control.Monad (Monad(return))
 import Control.Applicative (Applicative)

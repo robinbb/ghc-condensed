@@ -2687,12 +2687,13 @@ These come in two flavours
     HF2d. The record field is a pattern synonym record field.
           GHC does not generate 'HasField' instances for pattern synonym fields.
 
-    HF2e. The user is using -XRebindableSyntax, and this is not actually the
-          built-in HasField which GHC has special solving logic for.
+    HF2e. The constraint comes from rebindable record syntax, and this is not
+          actually the built-in HasField which GHC has special solving logic
+          for.
 
           This can happen rather easily, because the current usage of
-          -XOverloadedRecordUpdate requires enabling -XRebindableSyntax and
-          defining a custom 'setField' function.
+          -XOverloadedRecordUpdate requires defining a custom 'setField'
+          function.
 -}
 
 -- | Try to produce an explanatory message for why GHC was not able to use
@@ -2800,12 +2801,10 @@ hasFieldInfo_maybe rdr_env fam_inst_envs item
 
   -- (HF2e) It's a custom HasField constraint, not the one from GHC.Records.
   | Just (tc, _) <- splitTyConApp_maybe (errorItemPred item)
-  = do { rebindable_syntax <- xoptM LangExt.RebindableSyntax
-       ; return $
-           if want_custom_hasfield_msg tc rebindable_syntax
-           then Just $ CustomHasField tc
-           else Nothing
-       }
+  = return $
+      if want_custom_hasfield_msg tc
+      then Just $ CustomHasField tc
+      else Nothing
 
   | otherwise
   = return Nothing
@@ -2814,16 +2813,15 @@ hasFieldInfo_maybe rdr_env fam_inst_envs item
 
     orig = errorItemOrigin item
 
-    want_custom_hasfield_msg tc rebindable_syntax
+    want_custom_hasfield_msg tc
       | getOccString tc == "HasField"
       = Semi.getAny $ foldMapCtOrigin (Semi.Any . is_has_field) orig
       | otherwise
       = False
       where
-        -- Handle custom 'getField'/'setField' with RebindableSyntax.
+        -- Handle custom 'getField'/'setField' (rebindable syntax).
         is_has_field (OccurrenceOf n)
-          | rebindable_syntax
-          , getOccString n `elem` ["getField", "setField"]
+          | getOccString n `elem` ["getField", "setField"]
           = True
         is_has_field o
           = isHasFieldOrigin o
@@ -2864,7 +2862,7 @@ hasField_maybe pred =
       , [ _k, _rec_rep, _fld_rep, x_ty, rec_ty, fld_ty ] <- tys
       -> Just (x_ty, rec_ty, fld_ty)
     _ -> Nothing
-  -- NB: we deliberately don't handle rebound 'HasField' (with -XRebindableSyntax),
+  -- NB: we deliberately don't handle rebound 'HasField' (rebindable syntax),
   -- as GHC only has built-in instances for the built-in 'HasField' class.
 
 -----------------------

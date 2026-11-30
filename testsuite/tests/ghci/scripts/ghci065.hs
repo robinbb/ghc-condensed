@@ -9,6 +9,9 @@
 {-# LANGUAGE TypeFamilies #-}
 module Test where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.Bool (Bool)
 import Data.Int (Int)
 import Prelude (Num((+)))

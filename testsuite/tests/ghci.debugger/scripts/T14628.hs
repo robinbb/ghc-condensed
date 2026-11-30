@@ -1,5 +1,7 @@
 module T14628 where
 
+import Prelude (fromInteger)
+
 import Data.List (concatMap, length, (++))
 import Data.Function ((.))
 import Control.Monad (Monad((>>)), mapM_)

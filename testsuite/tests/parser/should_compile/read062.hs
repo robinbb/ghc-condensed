@@ -2,6 +2,8 @@
 
 module Foo where
 
+import Prelude (fromInteger)
+
 import Data.List (take)
 
 import Data.List (inits)

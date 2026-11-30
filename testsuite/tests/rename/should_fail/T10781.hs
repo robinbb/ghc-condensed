@@ -9,4 +9,8 @@ T10781.hs:6:5:
     In the expression: Foo._name
     In an equation for ‘f’: f = Foo._name
 -}
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 f = Foo._name

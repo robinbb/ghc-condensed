@@ -80,7 +80,6 @@ module Distribution.Utils.Generic
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Utils.String
 

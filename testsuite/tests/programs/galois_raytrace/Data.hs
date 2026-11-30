@@ -5,6 +5,8 @@
 
 module Data where
 
+import Prelude (fromInteger)
+
 import Data.List (foldr, lookup, map, (++))
 import Data.Maybe (Maybe)
 import Data.Tuple (snd)

@@ -3,6 +3,8 @@
 
 module LinearLet where
 
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool(False, True))
 import Data.Int (Int)

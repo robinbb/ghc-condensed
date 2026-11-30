@@ -41,6 +41,9 @@ module Utils.Containers.Internal.BitQueue
     , toListQ
     ) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.List (map, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True))

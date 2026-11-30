@@ -1,5 +1,7 @@
 module T23220_aux ( makeExtendingDatatype ) where
 
+import Control.Monad (fail, (>>=))
+
 import Data.List (concat, map)
 import Data.Maybe (Maybe(Nothing))
 import Data.Function (flip, ($))

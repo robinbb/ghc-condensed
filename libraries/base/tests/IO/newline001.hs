@@ -1,3 +1,4 @@
+import Prelude (fromInteger)
 import Data.List (concat, cycle, reverse, zip, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (($))

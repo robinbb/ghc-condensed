@@ -10,6 +10,8 @@
 
 module UnitTests.Distribution.Client.ProjectConfig (tests) where
 
+import Prelude (fromInteger)
+
 import Data.List (break, concat, elem, filter, map, null, span, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))

@@ -11,6 +11,9 @@ module Tree(Tree,
 	    depth, create_forest,
             force_tree, par_tree_map) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.List (length, splitAt, (++))
 import Control.Monad (Monad(return))
 import Data.Eq (Eq((==)))

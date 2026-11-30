@@ -1,5 +1,9 @@
 module Scene.Scene2 (mkScene) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Colour
 import Figure
 import Sampler

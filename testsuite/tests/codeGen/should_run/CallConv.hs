@@ -1,4 +1,5 @@
 {-# LANGUAGE MagicHash, GHCForeignImportPrim, UnboxedTuples, UnliftedFFITypes #-}
+import Control.Monad ((>>))
 import System.IO (print)
 import GHC.Exts
 

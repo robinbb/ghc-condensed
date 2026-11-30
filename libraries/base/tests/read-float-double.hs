@@ -1,6 +1,8 @@
 -- Test edge cases fixed in
 -- https://gitlab.haskell.org/ghc/ghc/-/merge_requests/10933
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Data.Function (($))
 import Data.Bounded (Bounded(maxBound, minBound))
 import Data.Int (Int)

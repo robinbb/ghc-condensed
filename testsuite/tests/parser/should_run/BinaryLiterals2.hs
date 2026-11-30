@@ -5,6 +5,8 @@
 
 module Main where
 
+import Prelude (fromInteger, negate)
+
 import System.IO (print)
 import Prelude (Integer)
 

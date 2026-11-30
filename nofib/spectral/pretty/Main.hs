@@ -1,5 +1,7 @@
 module Main where
 
+import Prelude (fromInteger, negate)
+
 import Data.List (take, (++))
 import Data.Int (Int)
 import System.IO (putStr)

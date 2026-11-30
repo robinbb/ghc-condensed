@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T15471 where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(True))
 import Control.Monad (Monad((>>)))
 import System.IO (print)

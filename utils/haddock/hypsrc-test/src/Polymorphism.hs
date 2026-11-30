@@ -4,6 +4,8 @@
 module Polymorphism where
 
 
+import GHC.Records (getField)
+
 import Prelude
 
 foo :: a -> a -> a

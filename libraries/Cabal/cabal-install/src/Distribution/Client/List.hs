@@ -18,7 +18,6 @@ module Distribution.Client.List
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import qualified Distribution.InstalledPackageInfo as Installed
 import Distribution.License (License)

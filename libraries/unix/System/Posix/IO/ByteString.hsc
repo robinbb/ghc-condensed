@@ -63,6 +63,10 @@ module System.Posix.IO.ByteString (
 
   ) where
 
+import Data.Eq ((==))
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(True))
 import Data.Function (($))

@@ -1,6 +1,8 @@
 {
 module Trace.Hpc.Parser where
 
+import Prelude (fromInteger, negate)
+
 import Data.List (take)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False))

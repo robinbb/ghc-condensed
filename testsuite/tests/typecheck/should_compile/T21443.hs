@@ -1,6 +1,8 @@
 
 module T21443 where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 data R = MkR1 { foo :: Int }

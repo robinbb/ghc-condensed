@@ -21,6 +21,10 @@ module CRA (binCRA, seq_list_CRA0, seq_list_CRA,
 -- @node Imports, Auxiliary functions, Chinese Remainder Algorithm, Chinese Remainder Algorithm
 -- @section Imports
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import ModArithm (modHom, modDif, modProd, modInv)
 
 #if defined(STRATEGIES)

@@ -1,5 +1,6 @@
 \begin{code}
 module Main(main) where
+import Prelude (fromInteger, fromRational)
 import Data.List (iterate, (++), (!!))
 import Data.Bool (Bool(True), (&&))
 import Data.Eq (Eq((==)))

@@ -12,6 +12,8 @@
 
 module Kernel where
 
+import Prelude (fromInteger, negate)
+
 import Data.List (drop, filter, foldr, foldr1, length, map, reverse, zip,
                   (++), (!!))
 import Data.Bool (Bool(False, True), not, (&&), (||))

@@ -3,6 +3,8 @@
 
 module KindEqualities2 where
 
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Nothing))
 import Data.Bool (Bool(False))
 import Data.Function (($))

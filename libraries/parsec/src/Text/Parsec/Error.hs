@@ -24,6 +24,8 @@ module Text.Parsec.Error
     , mergeError
     ) where
 
+import Prelude (fromInteger)
+
 import Data.List (concat, filter, init, last, map, null, span, (++))
 import Data.Bool (Bool, not, otherwise, (&&))
 import Data.Function (($), (.))

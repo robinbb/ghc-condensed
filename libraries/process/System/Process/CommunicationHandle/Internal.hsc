@@ -11,6 +11,8 @@ module System.Process.CommunicationHandle.Internal
   )
  where
 
+import Control.Monad ((>>=), (>>))
+
 import Data.List ((++))
 import Data.Maybe (Maybe(Nothing))
 import Data.Bool (Bool(False, True))

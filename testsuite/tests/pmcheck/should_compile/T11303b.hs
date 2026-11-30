@@ -3,6 +3,8 @@
 
 module T11303b where
 
+import Prelude (fromInteger)
+
 import Data.List (foldl)
 import Data.Int (Int)
 import Prelude (Num((+)))

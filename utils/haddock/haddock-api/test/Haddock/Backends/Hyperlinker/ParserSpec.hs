@@ -2,6 +2,12 @@
 
 module Haddock.Backends.Hyperlinker.ParserSpec (main, spec) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import GHC.Records (getField)
+import Prelude (fromInteger, fromRational, negate)
+
 import Test.Hspec
 import Test.QuickCheck
 

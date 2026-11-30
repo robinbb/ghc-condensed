@@ -3,6 +3,8 @@ module T23019
   eexponent
   ) where
 
+import Prelude (fromInteger)
+
 import Data.Function ((.))
 import Data.Int (Int)
 import Prelude (Double, RealFloat(exponent))

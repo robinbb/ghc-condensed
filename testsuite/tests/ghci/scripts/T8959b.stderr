@@ -1,9 +1,9 @@
-T8959b.hs:7:7: error: [GHC-83865]
+T8959b.hs:11:7: error: [GHC-83865]
     • Couldn't match expected type ‘Int → Int’ with actual type ‘()’
     • In the expression: ()
       In an equation for ‘foo’: foo = ()
 
-T8959b.hs:9:7: error: [GHC-83865]
+T8959b.hs:13:7: error: [GHC-83865]
     • Couldn't match expected type ‘(a0 → a0) → a1’
                   with actual type ‘()’
     • In the expression: () ∷ (∀ a. a → a) → a

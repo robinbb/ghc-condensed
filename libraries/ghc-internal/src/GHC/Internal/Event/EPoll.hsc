@@ -20,6 +20,8 @@ module GHC.Internal.Event.EPoll
     , available
     ) where
 
+import GHC.Internal.Num (fromInteger, negate)
+
 import qualified GHC.Internal.Event.Internal as E
 import qualified GHC.Internal.Stack.Types as Rebindable
 import qualified GHC.Internal.Base as Rebindable -- For known-key names

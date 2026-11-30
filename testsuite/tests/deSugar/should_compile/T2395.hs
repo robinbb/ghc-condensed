@@ -4,6 +4,8 @@
 -- Pattern-match overlap warnings with view patterns
 module T2395 where
 
+import Prelude (fromInteger)
+
 import Data.Tuple (snd)
 import Data.Bool (Bool(True))
 import Data.Int (Int)

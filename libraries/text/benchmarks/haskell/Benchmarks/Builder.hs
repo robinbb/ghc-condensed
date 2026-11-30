@@ -9,6 +9,11 @@ module Benchmarks.Builder
     ( benchmark
     ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (cycle, length, map, take)
 import Data.Function (flip, ($), (.))
 import Data.Monoid (Monoid(mconcat, mempty))

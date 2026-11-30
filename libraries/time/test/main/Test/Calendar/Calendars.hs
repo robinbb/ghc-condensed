@@ -2,6 +2,10 @@ module Test.Calendar.Calendars (
     testCalendars,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (concatMap, map, unlines, unwords)
 import Data.Function (($), (.))
 import Data.String (String)

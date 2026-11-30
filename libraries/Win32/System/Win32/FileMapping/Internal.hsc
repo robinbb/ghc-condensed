@@ -18,6 +18,10 @@
 -----------------------------------------------------------------------------
 module System.Win32.FileMapping.Internal where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import System.Win32.Types   ( HANDLE, DWORD, BOOL, SIZE_T, LPCTSTR )
 
 import Foreign                  ( Ptr, FunPtr )

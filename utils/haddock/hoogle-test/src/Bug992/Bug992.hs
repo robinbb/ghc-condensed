@@ -2,6 +2,8 @@
 
 module Bug992 where
 
+import GHC.Records (getField)
+
 import Prelude
 
 import Data.Kind (Type)

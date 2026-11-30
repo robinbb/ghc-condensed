@@ -10,6 +10,8 @@
 
 module RaeJobTalk where
 
+import Control.Monad ((>>=), (>>))
+
 import Data.List (break, elem, filter, foldl1, lines, map, unlines, words,
                   zip, (++))
 import Data.Bool (otherwise)

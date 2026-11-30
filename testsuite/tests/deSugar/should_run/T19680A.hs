@@ -1,5 +1,8 @@
 module Main where
 
+import Data.Eq ((==))
+import Prelude (fromRational, negate)
+
 import Data.Function (($))
 import Data.Ratio (Rational)
 import System.IO (IO, print)

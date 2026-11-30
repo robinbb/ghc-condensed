@@ -16,6 +16,7 @@
 {-# LANGUAGE BangPatterns, MagicHash #-}
 {-# OPTIONS_GHC -fexcess-precision #-}
 
+import Prelude (fromInteger)
 import Data.List (foldr, head, replicate)
 import Data.Bool (otherwise)
 import Data.Function (($), (.))

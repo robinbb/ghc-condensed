@@ -3,6 +3,10 @@ module ParseResults
   , parseRtsStats
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import qualified Data.Map.Strict as M
 
 -- | Parse text section size out of Berkley-format @size@ output

@@ -4,6 +4,9 @@ module UnitTests.Distribution.Client.Init.NonInteractive
   ( tests
   ) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
 import Data.List (elem, foldl', map)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))

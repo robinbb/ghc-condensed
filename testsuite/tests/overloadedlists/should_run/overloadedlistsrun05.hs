@@ -1,4 +1,4 @@
-{-# LANGUAGE OverloadedLists, TypeFamilies, RebindableSyntax #-}
+{-# LANGUAGE OverloadedLists, TypeFamilies #-}
 
 import Prelude
 import Data.List

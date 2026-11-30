@@ -5,6 +5,8 @@
 
 module B (bernoulli) where
 
+import Prelude (fromInteger)
+
 import Data.List (head, iterate, map, zip)
 import Data.Bool (Bool(True))
 import Data.Function (id)

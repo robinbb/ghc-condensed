@@ -1,7 +1,7 @@
 -- Basic step-out functionality test
 :load T26042b.hs
 -- break on the True branch of foo
-:break 16
+:break 19
 main
 :list
 -- stepout of foo True to caller (ie bar)

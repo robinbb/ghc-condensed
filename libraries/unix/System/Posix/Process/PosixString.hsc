@@ -64,6 +64,9 @@ module System.Posix.Process.PosixString (
 
  ) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.List (map)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool)

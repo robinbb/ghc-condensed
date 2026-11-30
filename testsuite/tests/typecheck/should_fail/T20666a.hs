@@ -3,6 +3,10 @@
 
 module T20666a where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Eq (Eq)
 
 type family F a

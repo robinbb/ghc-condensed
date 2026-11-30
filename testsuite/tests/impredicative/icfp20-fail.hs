@@ -2,6 +2,8 @@
 
 module ICFP20 where
 
+import Prelude (fromInteger)
+
 import Data.List (head, length, map, tail, (++))
 import Data.Bool (Bool(True))
 import Data.Function (id, ($))

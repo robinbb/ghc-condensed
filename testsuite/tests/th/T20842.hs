@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskell, GADTs #-}
 module Main where
 
+import Control.Monad ((>>=))
+
 import Data.Bool (Bool)
 import Data.Function (($))
 import System.IO (IO, putStrLn)

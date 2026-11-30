@@ -22,6 +22,7 @@ require 'open3'
 require 'set'
 require 'shellwords'
 require_relative 'lib/dist'
+require_relative 'lib/ghcwrap'
 require_relative 'lib/hackage'
 require_relative 'lib/manifest'
 
@@ -147,6 +148,9 @@ dist = File.join(ROOT, 'dist')
 builddir = File.join(dist, key)
 logdir = File.join(builddir, 'logs')
 FileUtils.mkdir_p(logdir)
+# cabal gets the compiler through a wrapper that deletes the pragma stock
+# cabal-install writes into generated Paths modules (lib/ghcwrap.rb).
+ghc = GhcWrap.install(builddir, ghc)
 if opts[:clean]
   Dir.glob(File.join(dist, '*')).each do |d|
     next unless File.directory?(d) && File.basename(d) != key

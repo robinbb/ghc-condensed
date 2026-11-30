@@ -2,6 +2,10 @@
 
 module T3330c where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Kind
 
 data (f :+: g) x = Inl (f x) | Inr (g x)

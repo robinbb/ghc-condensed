@@ -1,6 +1,8 @@
 {-# LANGUAGE ExistentialQuantification #-}
 module Main (main) where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(True))
 import Control.Monad (Monad(return))
 import Data.Int (Int)

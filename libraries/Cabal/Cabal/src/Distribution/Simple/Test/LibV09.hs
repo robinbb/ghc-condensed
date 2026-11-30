@@ -12,7 +12,6 @@ module Distribution.Simple.Test.LibV09
 
 import Distribution.Compat.Prelude
 import Distribution.Types.UnqualComponentName
-import Prelude ()
 
 import Distribution.Compat.Internal.TempFile
 import Distribution.Compat.Process (proc)

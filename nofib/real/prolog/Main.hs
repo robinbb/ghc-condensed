@@ -6,6 +6,8 @@
 --
 module Main(main) where
 
+import Prelude (fromInteger)
+
 import Data.List (concat, foldl, foldr1, head, lines, map, null, (++))
 import Data.Tuple (fst)
 import Data.Function (($), (.))

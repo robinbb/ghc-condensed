@@ -2,6 +2,10 @@
 
 module T13381 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Char (Char)
 import Data.Int (Int)
 import Prelude (error)

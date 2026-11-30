@@ -1,6 +1,7 @@
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE TypeFamilies #-}
 
+import Prelude (fromInteger)
 import Data.List (foldl, length, map, reverse, take, unlines, (++))
 import Data.Maybe (Maybe(Just))
 import Data.Tuple (fst, snd, uncurry)

@@ -17,6 +17,9 @@ module GHC.Data.List.Infinite
   , enumFrom
   ) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Prelude ((-), Applicative (..), Bool (..), Enum (succ), Foldable, Functor (..), Int, Maybe (..), Monad (..), Traversable (..), (<$>), flip, otherwise)
 import Control.Category (Category (..))
 import Control.Monad (guard)

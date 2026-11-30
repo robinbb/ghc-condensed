@@ -12,6 +12,10 @@
 
 module Uncompress (main) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Defaults
 import BinConv          -- binary conversion routines
 import Decode     -- decoding routines

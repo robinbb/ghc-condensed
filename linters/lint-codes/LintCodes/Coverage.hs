@@ -7,6 +7,11 @@ module LintCodes.Coverage
   ( getCoveredCodes )
   where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (concatMap, elem, notElem)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))

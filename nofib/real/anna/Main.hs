@@ -4,6 +4,7 @@
 -- ==========================================================--
 
 module Main where
+import Prelude (fromInteger)
 import Data.List (concat, elem, filter, length, map, notElem, (++))
 import Data.Bool (Bool(False))
 import Data.Char (Char)

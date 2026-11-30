@@ -16,6 +16,8 @@
 -- @since base-4.11.0.0
 module GHC.Internal.Data.Semigroup.Internal where
 
+import GHC.Internal.Base ((>>=), (>>))
+
 import GHC.Internal.Base hiding( Any )
 import GHC.Internal.Enum
 import GHC.Internal.Err (errorWithoutStackTrace)

@@ -1,5 +1,8 @@
 {-# OPTIONS -fglasgow-exts #-}
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 --!       module Fast2haskell (
 --!            Complex_type(..), Array_type(..), Assoc_type(..), Descr_type(..),
 --!            abortstr, delay, fix, force, iff, iffrev, seq,

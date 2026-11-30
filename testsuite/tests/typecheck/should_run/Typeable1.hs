@@ -1,5 +1,6 @@
 {-# LANGUAGE GADTs #-}
 
+import Control.Monad (fail, (>>=), (>>))
 import Data.Maybe (Maybe)
 import Data.Function (($))
 import Control.Applicative (Applicative(pure))

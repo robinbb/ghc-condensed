@@ -1,5 +1,6 @@
 -- !!! Re-defining Prelude entities
 module Ring where
+import Prelude (fromInteger)
 import qualified Prelude
 import Data.List ( nub )
 

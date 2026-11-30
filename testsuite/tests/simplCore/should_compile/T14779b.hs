@@ -10,6 +10,8 @@
 
 module T14779b where
 
+import Prelude (fromInteger)
+
 import Data.List (head, zip, (++))
 import Data.Char (Char)
 import Data.Function (($))

@@ -2,6 +2,8 @@
 {-# LANGUAGE UnboxedTuples #-}
 -- tests for SSE based vector load/stores operations
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
 import Data.Bool ((&&))
 import Data.Function (($))
 import Control.Monad (mapM_, (=<<))

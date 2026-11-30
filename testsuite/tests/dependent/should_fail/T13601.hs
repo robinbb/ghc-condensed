@@ -1,5 +1,7 @@
 {-# LANGUAGE TypeFamilies #-}
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 import GHC.Exts
 import Prelude (Bool(True,False),Integer,Ordering,undefined)
 import qualified Prelude

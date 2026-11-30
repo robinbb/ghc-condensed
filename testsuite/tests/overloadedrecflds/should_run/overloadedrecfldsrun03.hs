@@ -3,6 +3,7 @@
 
 {-# LANGUAGE TypeFamilies #-}
 
+import Control.Monad ((>>))
 import Data.Bool (Bool(False, True))
 import Data.Int (Int)
 import System.IO (print)

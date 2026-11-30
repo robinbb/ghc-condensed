@@ -2,7 +2,6 @@
 module UnitTests.Distribution.SPDX (spdxTests) where
 
 import Distribution.Compat.Prelude.Internal
-import Prelude ()
 
 import Distribution.SPDX
 import Distribution.Parsec (eitherParsec)

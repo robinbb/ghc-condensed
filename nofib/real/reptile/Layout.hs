@@ -11,6 +11,9 @@ module Layout( setup,dpxyorig, dpxygap, dpxynum,invisibletext,
 	       indget, intsave, intclear, intget, intile4,
 	       inhelp, inquit, intodraw, intotile, intoalter) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Bool (Bool, (&&))
 import Data.Char (Char)

@@ -15,6 +15,8 @@ module GHCi.UI.Info
     , getModInfo
     ) where
 
+import Data.String (fromString)
+
 import           Control.Exception
 import           Control.Monad
 import           Control.Monad.Catch as MC

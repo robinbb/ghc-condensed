@@ -1,3 +1,5 @@
+import Control.Monad ((>>))
+import Prelude (fromRational)
 import Data.Function (($))
 import System.IO (IO, putStrLn)
 import Prelude (Double)

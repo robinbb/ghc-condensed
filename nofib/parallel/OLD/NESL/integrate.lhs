@@ -12,6 +12,9 @@ Based on the NESL code presented in:
 This example code does adaptive integration of single variable functions.
 
 \begin{code}
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 #if defined(GRAN)
 import Strategies
 #endif

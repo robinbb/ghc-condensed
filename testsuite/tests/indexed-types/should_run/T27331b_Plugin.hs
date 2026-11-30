@@ -1,5 +1,8 @@
 module T27331b_Plugin ( plugin ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.List (length, map)
 import Data.Bool (otherwise)
 import Data.Function (($), (.))

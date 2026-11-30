@@ -1,8 +1,6 @@
-{-# LANGUAGE RebindableSyntax #-}
 module Rebindable12 where
 
-import Prelude
-
+import Prelude hiding (ifThenElse)  -- the module defines its own
 ifThenElse :: Char -> () -> () -> () -> ()
 ifThenElse _ _ _ _ = ()
 

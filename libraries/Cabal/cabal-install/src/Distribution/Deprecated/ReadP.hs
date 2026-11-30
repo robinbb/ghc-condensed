@@ -75,7 +75,6 @@ module Distribution.Deprecated.ReadP
 where
 
 import Distribution.Client.Compat.Prelude hiding (get, many)
-import Prelude ()
 
 import Control.Monad (replicateM, (>=>))
 

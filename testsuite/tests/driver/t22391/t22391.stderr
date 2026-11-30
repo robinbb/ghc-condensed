@@ -1,11 +1,11 @@
 [1 of 3] Compiling Lib.A
 [2 of 3] Compiling Lib.B
 [3 of 3] Compiling Lib
-src/Lib/A.hs:5:1: warning: [GHC-38417] [-Wmissing-signatures (in -Wall)]
+src/Lib/A.hs:7:1: warning: [GHC-38417] [-Wmissing-signatures (in -Wall)]
     Top-level binding with no type signature:
       blast :: GHC.Internal.Num.Num a => a
 
-src/Lib/B.hs:5:1: warning: [GHC-38417] [-Wmissing-signatures (in -Wall)]
+src/Lib/B.hs:7:1: warning: [GHC-38417] [-Wmissing-signatures (in -Wall)]
     Top-level binding with no type signature:
       warnmeup :: GHC.Internal.Num.Num a => a
 

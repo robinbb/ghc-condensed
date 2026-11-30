@@ -15,6 +15,10 @@ module System.Semaphore.Internal.Posix
   , get_time_seed
   ) where
 
+import Prelude (fromInteger)
+
+import Control.Monad ((>>=), (>>))
+
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))

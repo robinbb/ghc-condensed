@@ -4,6 +4,10 @@
 
 module Main where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (length, map, null, unlines, (++))
 import Data.Bool (Bool(False, True), otherwise, (&&))
 import Data.Function (($))

@@ -5,6 +5,8 @@
 
 module Simd009c where
 
+import Control.Monad ((>>))
+
 import Data.List ((++))
 import Data.Function (($))
 import Control.Monad (Monad(return))

@@ -1,6 +1,8 @@
 
 module UnpackedSums8 where
 
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import Data.Int (Int)
 import Data.Word (Word)

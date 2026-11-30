@@ -38,6 +38,10 @@ module Haddock.Types
   , module Documentation.Haddock.Types
   ) where
 
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import GHC.Records (getField)
+
 import Data.List (reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool)

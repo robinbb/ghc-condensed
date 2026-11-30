@@ -8,6 +8,7 @@
 {-# LANGUAGE MagicHash, PartialTypeSignatures #-}
 {-# OPTIONS_GHC -Wno-partial-type-signatures #-}
 module Data.Text.Internal.Fusion.CaseMapping where
+import Prelude (fromInteger)
 import GHC.Int
 import GHC.Exts
 import Data.Version (Version, makeVersion)

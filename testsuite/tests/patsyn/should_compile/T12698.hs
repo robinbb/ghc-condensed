@@ -1,5 +1,5 @@
 {-# Language ViewPatterns, TypeOperators,
-             StandaloneDeriving, GADTs, RebindableSyntax,
+             StandaloneDeriving, GADTs,
              PatternSynonyms, TypeApplications #-}
 
 module T12698 where

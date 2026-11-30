@@ -2,6 +2,10 @@
 
 module T6161 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Prelude (Float, Num((+)))
 
 data family Fam  a

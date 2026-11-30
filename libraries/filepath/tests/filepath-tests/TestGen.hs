@@ -5,6 +5,10 @@
 {-# OPTIONS_GHC -Wno-name-shadowing #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 module TestGen(tests) where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
 import TestUtil
 #if !MIN_VERSION_base(4,11,0)
 import Data.Semigroup

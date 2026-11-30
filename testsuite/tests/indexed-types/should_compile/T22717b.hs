@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T22717b where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 import T22717c ()

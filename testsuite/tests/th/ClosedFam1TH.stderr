@@ -1,4 +1,4 @@
-ClosedFam1TH.hs:13:2: warning: [GHC-39584]
+ClosedFam1TH.hs:15:2: warning: [GHC-39584]
     type family Foo_0 a_1 (b_2 :: k_3) where
     Foo_0 GHC.Internal.Types.Int
           GHC.Internal.Types.Bool = GHC.Internal.Types.Int

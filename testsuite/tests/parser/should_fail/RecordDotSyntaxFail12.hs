@@ -6,7 +6,6 @@
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UndecidableInstances #-}
 
-{-# LANGUAGE RebindableSyntax #-}
 import Prelude
 
 -- Choice (C2a).

@@ -2,6 +2,7 @@
 {-# LANGUAGE MagicHash    #-}
 {-# OPTIONS_GHC -O0 #-}
 
+import Control.Monad ((>>))
 import Data.Ord (Ord(compare))
 import System.IO (IO, print)
 import Prelude (Integer, Integral(toInteger), Num(fromInteger), gcd)

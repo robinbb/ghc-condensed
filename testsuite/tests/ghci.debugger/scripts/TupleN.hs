@@ -1,4 +1,5 @@
 module TupleN where
+import Prelude (fromInteger)
 import Data.List ((!!))
 import Data.Maybe (Maybe(Just))
 import Data.Function (id, ($))

@@ -17,7 +17,6 @@ module Distribution.Solver.Types.Settings
     ) where
 
 import Distribution.Solver.Compat.Prelude
-import Prelude ()
 
 import Distribution.Simple.Setup ( BooleanFlag(..) )
 import Distribution.Pretty ( Pretty(pretty) )

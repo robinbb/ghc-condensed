@@ -12,6 +12,8 @@
 
 module L_matrix ( l_mat, l_mat' ) where
 
+import Prelude (fromInteger, fromRational)
+
 import Data.Int (Int)
 import Prelude (Num((+)))
 

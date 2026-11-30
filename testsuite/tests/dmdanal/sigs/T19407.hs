@@ -8,6 +8,8 @@
 -- shouldn't say `Unboxed` for `t`!
 module T19407 where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool)
 import Data.Int (Int)
 

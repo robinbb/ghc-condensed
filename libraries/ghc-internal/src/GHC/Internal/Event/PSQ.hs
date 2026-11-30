@@ -39,6 +39,8 @@ module GHC.Internal.Event.PSQ
     , atMost
     ) where
 
+import GHC.Internal.Num (fromInteger, negate)
+
 import GHC.Internal.Base hiding( empty )
 import GHC.Internal.Event.Unique
 import GHC.Internal.Maybe (Maybe(..))

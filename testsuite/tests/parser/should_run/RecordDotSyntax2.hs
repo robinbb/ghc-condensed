@@ -1,6 +1,8 @@
 {-# LANGUAGE OverloadedRecordDot #-}
-{-# LANGUAGE NoRebindableSyntax #-}
 
+import Control.Monad ((>>))
+import GHC.Records (getField)
+import Prelude (fromInteger)
 import Data.Function (($))
 import Data.Eq (Eq)
 import Data.Int (Int)

@@ -3,6 +3,7 @@
 -- ==========================================================--
 
 module Utils where
+import Prelude (fromInteger)
 import Data.List (foldl, foldr, length, map, take, zipWith, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True), otherwise, (&&), (||))

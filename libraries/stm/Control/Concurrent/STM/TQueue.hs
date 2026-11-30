@@ -47,6 +47,8 @@ module Control.Concurrent.STM.TQueue (
         isEmptyTQueue,
   ) where
 
+import Control.Monad ((>>=), (>>))
+
 import Data.List (null, reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True))

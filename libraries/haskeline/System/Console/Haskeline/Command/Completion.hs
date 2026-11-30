@@ -5,6 +5,9 @@ module System.Console.Haskeline.Command.Completion(
                             completionCmd
                             ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.List (foldl1, length, map, maximum, replicate, reverse, splitAt,
                   (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

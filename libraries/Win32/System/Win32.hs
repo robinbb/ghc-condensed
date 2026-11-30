@@ -40,6 +40,10 @@ module System.Win32
         , module System.Win32.Utils
         ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import System.Win32.DLL
 import System.Win32.Event
 import System.Win32.File

@@ -4,6 +4,10 @@
 
 module Main (main) where
 
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Control.Applicative (Applicative(pure))
 import Prelude (Num((+), (-)), ($!))
 

@@ -3,6 +3,11 @@
 
 module T19843h where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import GHC.Records (getField)
+import Prelude (fromInteger, fromRational, negate)
+
 import Prelude (Int, map, undefined)
 import Data.Traversable hiding (traverse)
 import qualified Data.Monoid (Sum(..), getSum)

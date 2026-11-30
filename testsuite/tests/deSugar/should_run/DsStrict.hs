@@ -2,6 +2,8 @@
 {-# OPTIONS_GHC -fno-warn-unused-binds #-}
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Control.Monad (mapM_)
 import Data.Int (Int)

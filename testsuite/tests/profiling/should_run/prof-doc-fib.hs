@@ -1,6 +1,7 @@
 -- This example is from the User's Guide, so we better make sure it
 -- produces the correct output.
 
+import Prelude (fromInteger)
 import Data.Ord (Ord((<)))
 import System.IO (print)
 import Prelude (Integral(div), Num((+), (-)))

@@ -1,3 +1,4 @@
+import Control.Monad ((>>), (>>=))
 import Data.List (concat, (++))
 import Data.Maybe (Maybe(Just))
 import Data.Either (Either(Left, Right))

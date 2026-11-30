@@ -31,6 +31,9 @@ module Data.Text.Internal.Transformation
   , filter_
   ) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Prelude (Char, Bool(..), Int,
                 Ord(..),
                 Monad(..), pure,

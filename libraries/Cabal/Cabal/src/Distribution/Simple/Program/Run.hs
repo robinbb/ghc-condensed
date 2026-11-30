@@ -29,7 +29,6 @@ module Distribution.Simple.Program.Run
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Compat.Environment
 import Distribution.Simple.Errors

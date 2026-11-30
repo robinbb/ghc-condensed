@@ -1,22 +1,22 @@
-T19843h.hs:14:1: error: [GHC-39999]
+T19843h.hs:19:1: error: [GHC-39999]
     • Could not deduce ‘GHC.Internal.Records.HasField "mup" r0 a’
       from the context: GHC.Internal.Records.HasField "mup" r a
         bound by the inferred type for ‘foo’:
                    forall {r} {a}. GHC.Internal.Records.HasField "mup" r a => a
-        at T19843h.hs:14:1-19
+        at T19843h.hs:19:1-19
       The type variable ‘r0’ is ambiguous
     • In the ambiguity check for the inferred type for ‘foo’
       To defer the ambiguity check to use sites, enable AllowAmbiguousTypes
       When checking the inferred type
         foo :: forall {r} {a}. GHC.Internal.Records.HasField "mup" r a => a
-    Suggested fix: Perhaps use record field of A ‘mop’ (line 11)
+    Suggested fix: Perhaps use record field of A ‘mop’ (line 16)
 
-T19843h.hs:16:1: error: [GHC-39999]
+T19843h.hs:21:1: error: [GHC-39999]
     • Could not deduce ‘GHC.Internal.Records.HasField "traverse" r0 a’
       from the context: GHC.Internal.Records.HasField "traverse" r a
         bound by the inferred type for ‘bar’:
                    forall {r} {a}. GHC.Internal.Records.HasField "traverse" r a => a
-        at T19843h.hs:16:1-24
+        at T19843h.hs:21:1-24
       The type variable ‘r0’ is ambiguous
     • In the ambiguity check for the inferred type for ‘bar’
       To defer the ambiguity check to use sites, enable AllowAmbiguousTypes
@@ -25,12 +25,12 @@ T19843h.hs:16:1: error: [GHC-39999]
                GHC.Internal.Records.HasField "traverse" r a =>
                a
 
-T19843h.hs:18:1: error: [GHC-39999]
+T19843h.hs:23:1: error: [GHC-39999]
     • Could not deduce ‘GHC.Internal.Records.HasField "getSum" r0 a’
       from the context: GHC.Internal.Records.HasField "getSum" r a
         bound by the inferred type for ‘baz’:
                    forall {r} {a}. GHC.Internal.Records.HasField "getSum" r a => a
-        at T19843h.hs:18:1-22
+        at T19843h.hs:23:1-22
       The type variable ‘r0’ is ambiguous
     • In the ambiguity check for the inferred type for ‘baz’
       To defer the ambiguity check to use sites, enable AllowAmbiguousTypes
@@ -39,12 +39,12 @@ T19843h.hs:18:1: error: [GHC-39999]
                GHC.Internal.Records.HasField "getSum" r a =>
                a
 
-T19843h.hs:20:1: error: [GHC-39999]
+T19843h.hs:25:1: error: [GHC-39999]
     • Could not deduce ‘GHC.Internal.Records.HasField "getAlt" r0 a’
       from the context: GHC.Internal.Records.HasField "getAlt" r a
         bound by the inferred type for ‘quux’:
                    forall {r} {a}. GHC.Internal.Records.HasField "getAlt" r a => a
-        at T19843h.hs:20:1-23
+        at T19843h.hs:25:1-23
       The type variable ‘r0’ is ambiguous
     • In the ambiguity check for the inferred type for ‘quux’
       To defer the ambiguity check to use sites, enable AllowAmbiguousTypes
@@ -53,12 +53,12 @@ T19843h.hs:20:1: error: [GHC-39999]
                 GHC.Internal.Records.HasField "getAlt" r a =>
                 a
 
-T19843h.hs:24:1: error: [GHC-39999]
+T19843h.hs:29:1: error: [GHC-39999]
     • Could not deduce ‘GHC.Internal.Records.HasField "getAll" r0 a’
       from the context: GHC.Internal.Records.HasField "getAll" r a
         bound by the inferred type for ‘quur’:
                    forall {r} {a}. GHC.Internal.Records.HasField "getAll" r a => a
-        at T19843h.hs:24:1-23
+        at T19843h.hs:29:1-23
       The type variable ‘r0’ is ambiguous
     • In the ambiguity check for the inferred type for ‘quur’
       To defer the ambiguity check to use sites, enable AllowAmbiguousTypes
@@ -68,6 +68,6 @@ T19843h.hs:24:1: error: [GHC-39999]
                 a
     Suggested fixes:
       • Add ‘getAll’ to the import list in the import of ‘Data.Monoid’
-        (at T19843h.hs:8:1-46).
+        (at T19843h.hs:13:1-46).
       • Perhaps use record field of Alt ‘getAlt’ (imported from Data.Monoid)
 

@@ -1,5 +1,7 @@
 module CaseBinderCPR where
 
+import Prelude (fromInteger, negate)
+
 import Data.List ((!!))
 import Data.Eq (Eq((==)))
 import Data.Int (Int)

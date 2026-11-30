@@ -56,6 +56,8 @@ module GHC.Internal.Event.Manager
 ------------------------------------------------------------------------
 -- Imports
 
+import GHC.Internal.Num (fromInteger, negate)
+
 import GHC.Internal.Base
 import GHC.Internal.Control.Concurrent.MVar (MVar, newMVar, putMVar,
                                 tryPutMVar, takeMVar, withMVar)

@@ -4,6 +4,10 @@ module UnitTests.Distribution.Utils.Json
     ( tests
     ) where
 
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger, negate)
+
 import Data.Bool (Bool(False, True))
 import Data.Function (($))
 

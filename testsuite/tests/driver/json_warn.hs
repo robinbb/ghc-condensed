@@ -1,5 +1,7 @@
 module Foo where
 
+import Prelude (fromInteger)
+
 import Data.List (head)
 import Data.Int (Int)
 

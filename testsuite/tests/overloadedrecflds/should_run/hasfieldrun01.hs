@@ -3,6 +3,8 @@
            , TypeApplications
   #-}
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Data.Bool (Bool(False, True))
 import Data.Char (Char)
 import Data.Eq (Eq)

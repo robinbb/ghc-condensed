@@ -3,6 +3,8 @@
 
 module T14547 where
 
+import GHC.IsList (fromListN, toList)
+
 import Text.Show (Show)
 
 class Foo f where

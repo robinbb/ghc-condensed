@@ -7,6 +7,8 @@ module T22358
   , TraversableWithIndex(..)
   ) where
 
+import Prelude (fromInteger)
+
 import Data.List (zip)
 import Data.Function (flip, (.))
 import Data.Functor (Functor)

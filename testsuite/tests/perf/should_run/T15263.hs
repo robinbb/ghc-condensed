@@ -1,5 +1,8 @@
 module Main where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.List (foldr, repeat, sum, (++))
 import Data.Function (($))
 import Data.Word (Word)

@@ -48,7 +48,6 @@ module Distribution.Compiler
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Language.Haskell.Extension
 

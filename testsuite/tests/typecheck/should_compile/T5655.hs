@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies, GADTs, ConstraintKinds #-}
 module T5655 where
 
+import Prelude (fromInteger)
+
 import Data.Function ((.))
 import Data.Int (Int)
 import Text.Show (Show)

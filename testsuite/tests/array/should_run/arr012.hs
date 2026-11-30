@@ -3,6 +3,8 @@
 --
 module Main(main) where
 
+import Prelude (fromInteger)
+
 import Data.List (zip)
 import Data.Functor (Functor(fmap))
 import Control.Monad (Monad((>>)))

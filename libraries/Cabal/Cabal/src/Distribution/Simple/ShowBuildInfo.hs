@@ -67,7 +67,6 @@ module Distribution.Simple.ShowBuildInfo
 import System.FilePath
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import qualified Distribution.Simple.GHC as GHC
 import qualified Distribution.Simple.Program.GHC as GHC

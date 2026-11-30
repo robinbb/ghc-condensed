@@ -2,6 +2,7 @@
 {-# LANGUAGE UnboxedTuples #-}
 -- !!! test the packing of floats and doubles into a vector
 
+import Control.Monad ((>>))
 import Text.Show (Show(show))
 import System.IO (IO, print)
 import GHC.Exts

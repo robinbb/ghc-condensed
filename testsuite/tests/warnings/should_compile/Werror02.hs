@@ -2,4 +2,5 @@
 module Werror02 where
 
 -- this should generate missing-signatures warning
+
 foo () = ()

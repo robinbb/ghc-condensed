@@ -1,6 +1,9 @@
 {-# LANGUAGE DeriveFoldable, GADTs, StandaloneDeriving #-}
 module Main where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.List (foldr)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function ((.))

@@ -24,6 +24,8 @@ module Text.Parsec.Pos
     , updatePosChar, updatePosString
     ) where
 
+import Prelude (fromInteger)
+
 import Data.List (foldl, null, (++))
 import Data.Bool (otherwise)
 import Data.Char (Char)

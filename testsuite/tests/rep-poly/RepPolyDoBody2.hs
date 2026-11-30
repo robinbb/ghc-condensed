@@ -1,6 +1,9 @@
-{-# LANGUAGE RebindableSyntax #-}
 
 module RepPolyDoBody2 where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger, fromRational, negate)
 
 import GHC.Exts
 import Prelude ( undefined )

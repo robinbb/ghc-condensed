@@ -2,6 +2,8 @@
 
 module T5452 where
 
+import Control.Monad (fail, (>>=))
+
 import Data.List (foldl)
 import Control.Monad (Monad(return))
 import Data.Int (Int)

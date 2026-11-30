@@ -21,6 +21,10 @@ module System.Win32.Thread
   , getCurrentThreadId
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import System.Win32.DebugApi
 import System.Win32.Types ( failIfZero )
 

@@ -3,6 +3,7 @@
 {-# Language GADTs                    #-}
 {-# Language TypeFamilies             #-}
 
+import Control.Monad ((>>))
 import Data.Maybe (Maybe(Just))
 import Data.Int (Int)
 import Text.Show (Show)

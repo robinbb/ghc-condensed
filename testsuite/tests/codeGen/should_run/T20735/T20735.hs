@@ -2,6 +2,8 @@
 
 module Main (main) where
 
+import Prelude (fromInteger, negate)
+
 import Control.Monad (Monad((>>), (>>=)))
 
 import Data.Int

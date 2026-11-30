@@ -130,6 +130,8 @@ module Data.ByteString.Builder.Internal (
 
 ) where
 
+import Prelude (fromInteger)
+
 import Data.List (foldr, unlines, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True), otherwise)

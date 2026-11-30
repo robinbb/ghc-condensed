@@ -68,6 +68,8 @@ module System.Console.Haskeline.LineState(
                     deletePasswordChar,
                     ) where
 
+import Prelude (fromInteger)
+
 import Data.List (break, concatMap, dropWhile, head, length, map, null,
                   replicate, reverse, span, tail, takeWhile, (++))
 import Data.Maybe (Maybe(Just, Nothing))

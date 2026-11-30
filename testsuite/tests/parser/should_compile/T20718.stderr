@@ -22,8 +22,8 @@
      []
      (Just
       ((,)
-       { T20718.hs:12:1 }
-       { T20718.hs:11:1-8 })))
+       { T20718.hs:14:1 }
+       { T20718.hs:13:1-8 })))
     (EpaCommentsBalanced
      [(L
        (EpaSpan
@@ -55,18 +55,18 @@
         { T20718.hs:5:1-11 }))]
      [(L
        (EpaSpan
-        { T20718.hs:10:1-8 })
+        { T20718.hs:12:1-8 })
        (EpaComment
         (EpaLineComment
          "-- end 1")
-        { T20718.hs:8:5 }))
+        { T20718.hs:10:5 }))
      ,(L
        (EpaSpan
-        { T20718.hs:11:1-8 })
+        { T20718.hs:13:1-8 })
        (EpaComment
         (EpaLineComment
          "-- end 2")
-        { T20718.hs:10:1-8 }))]))
+        { T20718.hs:12:1-8 }))]))
    (EpVirtualBraces
     (EpaSpan { T20718.hs:8:1 }))
    (Nothing)
@@ -80,10 +80,74 @@
       []))
     {HsModuleName: T20718}))
   (Nothing)
-  []
   [(L
     (EpAnn
-     (EpaSpan { T20718.hs:8:1-5 })
+     (EpaSpan { T20718.hs:8:1-28 })
+     []
+     (EpaComments
+      []))
+    (ImportDecl
+     (XImportDeclPass
+      (EpAnnImportDecl
+       (EpTok
+        (EpaSpan { T20718.hs:8:1-6 }))
+       (Nothing)
+       (Nothing)
+       (Nothing)
+       (Nothing)
+       (Nothing)
+       ((,,,)
+        (EpTok
+         (EpaSpan { <no location info> }))
+        (EpTok (EpaSpan { T20718.hs:8:16 }))
+        (EpTok (EpaSpan { T20718.hs:8:28 }))
+        []))
+      (NoSourceText)
+      (UserWrittenImport))
+     (L
+      (EpAnn
+       (EpaSpan { T20718.hs:8:8-14 })
+       []
+       (EpaComments
+        []))
+      {HsModuleName: Prelude})
+     (NoRawPkgQual)
+     (NotBoot)
+     (False)
+     (NotQualified)
+     (Nothing)
+     (Just
+      ((,)
+       (Exactly)
+       [(L
+         (EpAnn
+          (EpaSpan { T20718.hs:8:17-27 })
+          []
+          (EpaComments
+           []))
+         (IEVar
+          (Nothing)
+          (L
+           (EpAnn
+            (EpaSpan { T20718.hs:8:17-27 })
+            []
+            (EpaComments
+             []))
+           (IEName
+            (NoExtField)
+            (L
+             (EpAnn
+              (EpaSpan { T20718.hs:8:17-27 })
+              (NameAnnTrailing
+               [])
+              (EpaComments
+               []))
+             (Unqual
+              {OccName: fromInteger}))))
+          (Nothing)))]))))]
+  [(L
+    (EpAnn
+     (EpaSpan { T20718.hs:10:1-5 })
      []
      (EpaComments
       []))
@@ -93,7 +157,7 @@
       (NoExtField)
       (L
        (EpAnn
-        (EpaSpan { T20718.hs:8:1 })
+        (EpaSpan { T20718.hs:10:1 })
         (NameAnnTrailing
          [])
         (EpaComments
@@ -109,13 +173,13 @@
          []))
        (L
         (EpAnn
-         (EpaSpan { T20718.hs:8:1-5 })
+         (EpaSpan { T20718.hs:10:1-5 })
          []
          (EpaComments
           []))
         [(L
           (EpAnn
-           (EpaSpan { T20718.hs:8:1-5 })
+           (EpaSpan { T20718.hs:10:1-5 })
            []
            (EpaComments
             []))
@@ -124,7 +188,7 @@
            (FunRhs
             (L
              (EpAnn
-              (EpaSpan { T20718.hs:8:1 })
+              (EpaSpan { T20718.hs:10:1 })
               (NameAnnTrailing
                [])
               (EpaComments
@@ -151,24 +215,24 @@
             (:|
              (L
               (EpAnn
-               (EpaSpan { T20718.hs:8:3-5 })
+               (EpaSpan { T20718.hs:10:3-5 })
                (NoEpAnns)
                (EpaComments
                 []))
               (GRHS
                (EpAnn
-                (EpaSpan { T20718.hs:8:3-5 })
+                (EpaSpan { T20718.hs:10:3-5 })
                 (GrhsAnn
                  (Nothing)
                  (Left
                   (EpTok
-                   (EpaSpan { T20718.hs:8:3 }))))
+                   (EpaSpan { T20718.hs:10:3 }))))
                 (EpaComments
                  []))
                []
                (L
                 (EpAnn
-                 (EpaSpan { T20718.hs:8:5 })
+                 (EpaSpan { T20718.hs:10:5 })
                  []
                  (EpaComments
                   []))

@@ -19,7 +19,6 @@ module Distribution.Pretty
 
 import Distribution.CabalSpecVersion
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import qualified Text.PrettyPrint as PP
 

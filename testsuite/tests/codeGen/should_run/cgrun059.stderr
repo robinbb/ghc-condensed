@@ -3,5 +3,5 @@ cgrun059: Uncaught exception ghc-internal:GHC.Internal.Exception.ErrorCall:
 Error: File not found
 
 HasCallStack backtrace:
-  error, called at cgrun059.hs:21:28 in main:Main
+  error, called at cgrun059.hs:23:28 in main:Main
 

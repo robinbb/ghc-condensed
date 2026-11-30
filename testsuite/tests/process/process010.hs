@@ -1,4 +1,5 @@
 
+import Control.Monad ((>>))
 import Data.List ((++))
 import Control.Monad (Monad((>>=)))
 import Text.Show (Show(show))

@@ -36,7 +36,6 @@ module Distribution.PackageDescription.Configuration
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 -- lens
 import qualified Distribution.Types.BuildInfo.Lens as L

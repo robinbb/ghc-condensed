@@ -9,6 +9,9 @@
 
 module EvalTest where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.Bool (otherwise)
 import Data.Function (($))
 import Data.Functor (Functor(fmap))

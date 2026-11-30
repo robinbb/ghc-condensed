@@ -5,6 +5,8 @@ module T20718 where
 -- before 1
 -- before 2
 
+import Prelude (fromInteger)
+
 x = 1
 
 -- end 1

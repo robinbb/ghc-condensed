@@ -10,6 +10,10 @@ module CaseFolding
     , mapCF
     ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Arsec
 import Data.Bits
 import Data.Char (ord)

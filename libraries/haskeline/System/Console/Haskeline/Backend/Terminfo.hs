@@ -7,6 +7,8 @@ module System.Console.Haskeline.Backend.Terminfo(
                             )
                              where
 
+import Prelude (fromInteger)
+
 import Data.List (map, null, replicate, (++))
 import Data.Maybe (Maybe)
 import Data.Either (Either(Left, Right))

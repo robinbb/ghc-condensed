@@ -1,5 +1,6 @@
 {-# LANGUAGE UnliftedDatatypes #-}
 
+import Prelude (fromInteger)
 import Data.Bool ((||))
 import Data.Function (($))
 import Data.Eq (Eq((==)))

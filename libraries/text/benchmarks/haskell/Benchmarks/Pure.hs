@@ -12,6 +12,10 @@ module Benchmarks.Pure
     , benchmark
     ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Bool (otherwise)
 import Data.Char (Char)
 import Data.Function (($), (.))

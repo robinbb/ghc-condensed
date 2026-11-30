@@ -13,6 +13,7 @@
 
 	Function generalises command formats
 	
+> import Prelude (fromInteger)
 > import Data.List (concat, foldr, length, take, (++))
 > import Data.Bool ((||))
 > import Data.Eq (Eq((==)))

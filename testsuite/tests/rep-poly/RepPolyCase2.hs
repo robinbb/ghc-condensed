@@ -5,6 +5,8 @@
 
 module RepPolyCase2 where
 
+import Prelude (fromInteger)
+
 import Data.Kind
 import GHC.Exts
 

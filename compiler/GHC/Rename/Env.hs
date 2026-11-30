@@ -42,7 +42,7 @@ module GHC.Rename.Env (
         lookupGreAvailRn,
 
         -- Rebindable Syntax
-        lookupSyntax, lookupSyntaxExpr,
+        lookupSyntax, lookupSyntaxExpr, lookupStdSyntaxExpr,
         lookupSyntaxName,
         lookupIfThenElse,
 
@@ -76,6 +76,7 @@ import GHC.Rename.Utils
 import GHC.Builtin.WiredIn.Types
 import GHC.Builtin.Modules( rOOT_MAIN )
 import GHC.Builtin( knownKeyOccMap )
+import GHC.Builtin.KnownOccs( ifThenElseIdOcc )
 
 import GHC.Unit.Module
 import GHC.Unit.Module.ModIface
@@ -1885,8 +1886,8 @@ a) It might be a WiredInName; in that case we may not load
    its interface (although we could).
 
 b) It might be GHC.Real.fromRational, or GHC.Num.fromInteger
-   These are seen as "used" by the renamer (if -XRebindableSyntax)
-   is on), but the typechecker may discard their uses
+   These are seen as "used" by the renamer, but the typechecker may
+   discard their uses
    if in fact the in-scope fromRational is GHC.Read.fromRational,
    (see tcPat.tcOverloadedLit), and the typechecker sees that the type
    is fixed, say, to GHC.Base.Float (see Inst.lookupSimpleInst).
@@ -2329,11 +2330,9 @@ which it always is for built in syntax.
 ************************************************************************
 *                                                                      *
                         Rebindable names
-        Dealing with rebindable syntax is driven by the
-        Opt_RebindableSyntax dynamic flag.
-
-        In "deriving" code we don't want to use rebindable syntax
-        so we switch off the flag locally
+        Syntax is rebindable: literals, negation, do-notation and the
+        rest mean whatever is in scope (Note [Standard syntax names]
+        says where the standard names are used instead).
 
 *                                                                      *
 ************************************************************************
@@ -2343,7 +2342,6 @@ Standard Prelude, regardless of what is in scope.   However, to experiment
 with having a language that is less coupled to the standard prelude, we're
 trying a non-standard extension that instead gives you whatever "Prelude.fromInteger"
 happens to be in scope.  Then you can
-        import Prelude ()
         import MyPrelude as Prelude
 to get the desired effect.
 
@@ -2358,33 +2356,63 @@ We store the relevant Name in the HsSyn tree, in
   * HsDo
 respectively.  Initially, we just store the "standard" name (GHC.Builtin.KnownKeys.fromIntegralName,
 fromRationalName etc), but the renamer changes this to the appropriate user
-name if RebindableSyntax is on.  That is what lookupSyntax does.
+name.  That is what lookupSyntax does.
+
+Note [Standard syntax names]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Rebindable syntax is always on: every piece of syntax below means whatever
+is in scope under the standard name, which modules get by importing it from
+the Prelude or wherever else. The general flag Opt_StandardSyntaxNames, which
+has no command-line spelling, makes the syntax mean the standard (known-key)
+names instead. The compiler sets it for the code it generates and then
+renames, where the scope is the user's but the code is not:
+
+  * derived instances (GHC.Tc.Deriv.renameDeriv; see
+    Note [Avoid rebindable syntax when deriving] there),
+  * untyped Template Haskell brackets (GHC.Rename.Splice; see
+    Note [Rebindable syntax and Template Haskell] there),
+  * GHCi's internal expressions (GHC.GHCi.UI.Monad).
+
+The conditional is the one piece of syntax with a fallback: an `if` means
+`ifThenElse` only when some `ifThenElse` other than the standard one is in
+scope, and the built-in conditional otherwise (lookupIfThenElse). The
+standard one, GHC.Internal.Classes.ifThenElse, is a known occurrence
+exported by GHC.Essentials and the Prelude: a module importing the Prelude
+whole keeps the built-in conditional, which works at every runtime
+representation (an `if` whose branches are unboxed tuples, say) where a
+function cannot, and a module listing its imports need not name it.
 
 We treat the original (standard) names as free-vars too, because the type checker
 checks the type of the user thing against the type of the standard thing.
 -}
 
 lookupIfThenElse :: RnM (Maybe Name)
--- Looks up "ifThenElse" if rebindable syntax is on
+-- Looks up "ifThenElse"; Nothing means the built-in conditional, which an
+-- @if@ keeps when no ifThenElse is in scope, or the standard one is.
+-- See Note [Standard syntax names].
 lookupIfThenElse
-  = do { rebindable_on <- xoptM LangExt.RebindableSyntax
-       ; if not rebindable_on
+  = do { std_names <- goptM Opt_StandardSyntaxNames
+       ; if std_names
          then return Nothing
-         else do { ite <- lookupOccRnNone (mkVarUnqual (fsLit "ifThenElse"))
-                 ; return (Just ite) } }
+         else do { mb_gre <- lookupOccRn_maybe (mkVarUnqual (fsLit "ifThenElse"))
+                 ; case mb_gre of
+                     Nothing  -> return Nothing
+                     Just gre -> do { kk_source <- getKnownKeySource
+                                    ; mb_std <- lookup_known_occ kk_source ifThenElseIdOcc
+                                    ; return $ case mb_std of
+                                        Succeeded std | std == greName gre -> Nothing
+                                        _ -> Just (greName gre) } } }
 
 lookupSyntaxName :: HasDebugCallStack
                  => KnownOcc      -- ^ The standard name
                 -> RnM (Name, FreeNames) -- ^ Possibly a non-standard name
--- Lookup a Name that may be subject to Rebindable Syntax (RS).
---
--- - When RS is off, just return the supplied (standard) Name
---
--- - When RS is on, look up the OccName of the supplied Name; return
---   what we find, or the supplied Name if there is nothing in scope
+-- Lookup a Name that is subject to rebindable syntax: the OccName of the
+-- supplied standard name, whatever is in scope under it. In generated code
+-- (Opt_StandardSyntaxNames, see Note [Standard syntax names]) the standard
+-- Name itself.
 lookupSyntaxName std_occ
-  = do { rebind <- xoptM LangExt.RebindableSyntax
-       ; if not rebind
+  = do { std_names <- goptM Opt_StandardSyntaxNames
+       ; if std_names
          then do { nm <- rnLookupKnownOccName std_occ
                  ; return (nm, emptyFNs) }
          else do { nm <- lookupOccRnNone $ mkRdrUnqual std_occ
@@ -2395,6 +2423,14 @@ lookupSyntaxExpr :: KnownOcc                       -- ^ The standard name
 lookupSyntaxExpr std_occ
   = do { (name, fvs) <- lookupSyntaxName std_occ
        ; return (genHsVar name, fvs) }
+
+lookupStdSyntaxExpr :: KnownOcc -> RnM (HsExpr GhcRn, FreeNames)
+-- The standard name whatever is in scope: for syntax outside the rebindable
+-- contexts, such as the mzip of a parallel list comprehension (list
+-- comprehensions are never rebindable; see rebindableContext).
+lookupStdSyntaxExpr std_occ
+  = do { name <- rnLookupKnownOccName std_occ
+       ; return (genHsVar name, emptyFNs) }
 
 lookupSyntax :: KnownOcc                          -- The standard name
              -> RnM (SyntaxExpr GhcRn, FreeNames) -- Possibly a non-standard name

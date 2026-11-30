@@ -2,6 +2,8 @@
 
 module T11103 where
 
+import Control.Monad ((>>), (>>=))
+
 import Control.Monad (Monad(return))
 import Data.Int (Int)
 import Prelude (error)

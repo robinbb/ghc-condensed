@@ -306,4 +306,3 @@ module Data.Map.Lazy (
 
 import Data.Map.Internal
 import Data.Map.Internal.Debug (valid)
-import Prelude ()

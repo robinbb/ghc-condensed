@@ -9,7 +9,6 @@ module Distribution.Parsec.Warning
 import Distribution.Compat.Prelude
 import Distribution.Parsec.Position
 import System.FilePath (normalise)
-import Prelude ()
 
 -- | Type of parser warning. We do classify warnings.
 --

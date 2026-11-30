@@ -2,6 +2,8 @@
 
 module T12923 where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(True))
 import Text.Show (Show)
 import System.IO (IO, print)

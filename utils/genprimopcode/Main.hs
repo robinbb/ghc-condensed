@@ -7,6 +7,10 @@
 
 module Main where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (all, and, concat, concatMap, drop, elem, filter, foldr,
                   head, init, length, map, notElem, replicate, tail, take,
                   takeWhile, unlines, unwords, zip, zipWith, (++))

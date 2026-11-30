@@ -1,5 +1,5 @@
 
-readFail003.hs:4:27: error: [GHC-25897]
+readFail003.hs:7:27: error: [GHC-25897]
     • Couldn't match expected type ‘(a1, [a2], [a3])’
                   with actual type ‘a1’
       ‘a1’ is a rigid type variable bound by
@@ -7,7 +7,7 @@ readFail003.hs:4:27: error: [GHC-25897]
           a :: a1
           b :: [a2]
           c :: [a3]
-        at readFail003.hs:(4,1)-(8,26)
+        at readFail003.hs:(7,1)-(11,26)
     • In the expression: a
       In a pattern binding:
         ~(a, b, c)
@@ -17,6 +17,6 @@ readFail003.hs:4:27: error: [GHC-25897]
           where
               nullity = null
     • Relevant bindings include
-        a :: a1 (bound at readFail003.hs:4:3)
-        b :: [a2] (bound at readFail003.hs:4:5)
-        c :: [a3] (bound at readFail003.hs:4:7)
+        a :: a1 (bound at readFail003.hs:7:3)
+        b :: [a2] (bound at readFail003.hs:7:5)
+        c :: [a3] (bound at readFail003.hs:7:7)

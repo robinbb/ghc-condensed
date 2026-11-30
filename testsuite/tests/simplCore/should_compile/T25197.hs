@@ -2,6 +2,8 @@
 
 module T25197 where
 
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import System.IO (IO, print)
 import Prelude (Num((+)))

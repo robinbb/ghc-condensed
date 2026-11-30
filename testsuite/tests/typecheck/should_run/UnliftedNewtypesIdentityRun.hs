@@ -5,6 +5,8 @@
 {-# LANGUAGE UnboxedSums #-}
 {-# LANGUAGE TypeFamilies #-}
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import System.IO (print)
 import GHC.Int (Int(I#))
 import GHC.Word (Word(W#))

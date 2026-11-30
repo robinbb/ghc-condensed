@@ -1,5 +1,6 @@
 
 ==================== Parser ====================
+import Prelude ( fromInteger )
 import Data.Int ( Int )
 import System.IO ( print )
 main
@@ -10,12 +11,12 @@ main
       test3 = 2
 
 
-haddockA022.hs:6:5: warning: [GHC-94458] [-Winvalid-haddock]
+haddockA022.hs:7:5: warning: [GHC-94458] [-Winvalid-haddock]
     A Haddock comment cannot appear in this position and will be ignored.
 
-haddockA022.hs:8:5: warning: [GHC-94458] [-Winvalid-haddock]
+haddockA022.hs:9:5: warning: [GHC-94458] [-Winvalid-haddock]
     A Haddock comment cannot appear in this position and will be ignored.
 
-haddockA022.hs:12:5: warning: [GHC-94458] [-Winvalid-haddock]
+haddockA022.hs:13:5: warning: [GHC-94458] [-Winvalid-haddock]
     A Haddock comment cannot appear in this position and will be ignored.
 

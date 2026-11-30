@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedRecordDot #-}
-{-# LANGUAGE NoRebindableSyntax #-}
 
 module PprRecordDotSyntax2 where
 

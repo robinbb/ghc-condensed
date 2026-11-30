@@ -16,6 +16,10 @@ module Main where
 -- two processors helps, because it means we can unblock threads more
 -- quickly.
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Control.Concurrent
 import System.Environment
 

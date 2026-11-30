@@ -2,6 +2,9 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T13782 where
 
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe)
 import Control.Monad (Monad(return), mapM)
 import Data.Int (Int)

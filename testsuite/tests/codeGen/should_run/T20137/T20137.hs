@@ -5,6 +5,8 @@
 
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.List (map)
 import Data.Function (($))
 import Data.Int (Int)

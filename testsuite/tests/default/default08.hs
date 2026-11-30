@@ -2,6 +2,8 @@
 
 {-# LANGUAGE Haskell2010, NamedDefaults #-}
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Data.Maybe (Maybe)
 import Data.Function (($))
 import Data.Functor (Functor)

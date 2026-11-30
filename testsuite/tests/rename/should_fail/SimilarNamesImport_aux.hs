@@ -1,5 +1,7 @@
 module SimilarNamesImport_aux where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool)
 import Data.Function (($))
 import Data.Int (Int)

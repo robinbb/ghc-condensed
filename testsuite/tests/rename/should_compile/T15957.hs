@@ -2,6 +2,8 @@
 {-# LANGUAGE NamedFieldPuns #-}
 module T15957 where
 
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import Control.Monad (Monad(return))
 import Data.Ord (Ord((<)))

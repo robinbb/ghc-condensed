@@ -2,6 +2,9 @@
 
 module Data.Time.Calendar.Types where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Ord (Ord((<=), (>)))
 import Data.Int (Int)

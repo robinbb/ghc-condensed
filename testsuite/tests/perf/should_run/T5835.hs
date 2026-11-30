@@ -1,6 +1,8 @@
 {-# LANGUAGE GADTs #-}
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.List (foldr)
 import Data.Foldable (Foldable)
 import Data.Eq (Eq)

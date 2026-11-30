@@ -20,6 +20,8 @@ the following GHC extensions:
 {-# LANGUAGE StandaloneDeriving #-}
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.Function (flip, id, ($), (.))
 import Data.Ord (Ord(max))
 import Data.Int (Int)

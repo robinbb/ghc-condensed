@@ -4,6 +4,9 @@
 
 module Main where
 
+import Control.Monad (fmap, return, (>>=))
+import Prelude (fromInteger)
+
 import Data.List (product)
 import Data.Eq (Eq((==)))
 import Text.Show (Show(show))

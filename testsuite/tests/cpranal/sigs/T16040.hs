@@ -2,6 +2,8 @@
 
 module T16040 where
 
+import Prelude (fromInteger)
+
 import Data.Ord (Ord((>)))
 import Data.Int (Int)
 import Prelude (Num((-)), ($!))

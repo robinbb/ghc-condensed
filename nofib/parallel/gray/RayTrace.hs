@@ -5,5 +5,9 @@
 
 module RayTrace(module Illumination, module Surface) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Illumination
 import Surface

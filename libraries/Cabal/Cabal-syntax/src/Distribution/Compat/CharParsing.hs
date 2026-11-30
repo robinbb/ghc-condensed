@@ -47,7 +47,6 @@ module Distribution.Compat.CharParsing
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Control.Monad.Trans.Class (lift)
 import Control.Monad.Trans.Identity (IdentityT (..))

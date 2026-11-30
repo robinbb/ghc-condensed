@@ -1,6 +1,7 @@
 module S where
-import Prelude  -- prelude-imports: no dump; list the names by hand
 -- NB: package p is hidden!
+import Prelude  -- prelude-imports: no dump; list the names by hand
+
 import qualified QP     -- q (reexport p:P)
 import qualified RP     -- r (reexport p:P)
 import qualified Q      -- q (exposed), r (reexport q:Q)

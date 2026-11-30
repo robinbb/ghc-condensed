@@ -1,6 +1,6 @@
 # Deleted language extensions
 
-**55 language extensions deleted.**
+**56 language extensions deleted.**
 
 This fork deletes language extensions rather than deprecating them: the flag
 disappears from the compiler, its behaviour is hard-coded, and the tests,
@@ -531,6 +531,18 @@ The entries below are alphabetical. For each extension it gives:
 - Stability: Stable.
 - Notes: A type may have any rank. Higher-rank types are everywhere and
   GHC2021 enables them; the rank-1 restriction protected nothing.
+
+`RebindableSyntax`
+
+- Category: Syntax.
+- Hard-coded: On.
+- Editions: none.
+- Lines: +19853 −5358, net 14495 (every module now lists the names
+  its syntax uses).
+- Stability: Uncategorized; the user's guide gives it no status.
+- Notes: Literals, negation, do and the overloaded syntaxes mean what is in
+  scope under the standard name; `if` rebinds to a non-standard ifThenElse
+  only; modules import what they use; generated code keeps standard names.
 
 `RecordPuns`
 

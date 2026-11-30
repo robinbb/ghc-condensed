@@ -1,5 +1,6 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 
+import Prelude (fromInteger)
 import Data.List (sum)
 import Data.Function (($))
 import Control.Monad (Monad(return, (>>)))

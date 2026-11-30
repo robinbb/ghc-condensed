@@ -33,6 +33,9 @@
 >       thd3
 >        ) where
 
+> import Data.Eq ((==))
+> import Control.Monad (fail, (>>=), (>>))
+> import Prelude (fromInteger, fromRational, negate)
 > import Data.Ix    ( Ix(..) )
 > import Data.Array ( listArray, array, (!) )
 

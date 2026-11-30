@@ -8,6 +8,11 @@ module Haddock.Backends.Hyperlinker
   , module Haddock.Backends.Hyperlinker.Utils
   ) where
 
+import Control.Monad ((>>), (>>=))
+import Data.String (fromString)
+import GHC.Records (getField)
+import Prelude (fromInteger)
+
 import Data.List (unwords)
 import Data.Tuple (snd)
 import Data.Bool (Bool(False, True), otherwise)

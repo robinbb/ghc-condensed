@@ -1,4 +1,6 @@
 {-# LANGUAGE ImplicitParams #-}
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Data.Function ((.))
 import Control.Monad ((=<<))
 import Data.Int (Int)

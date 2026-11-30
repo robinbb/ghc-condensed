@@ -3,6 +3,8 @@
 
 module T19695 where
 
+import Data.String (fromString)
+
 import Prelude
 import Control.Monad (liftM)
 import Control.Monad.Trans.RWS.Lazy

@@ -1,6 +1,8 @@
 -- !!! multi-dimensional arrays
 
 module Main ( main ) where
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 import Data.List (replicate, zip)
 import Data.Function ((.))
 import Control.Monad (Monad(return), mapM_, sequence)

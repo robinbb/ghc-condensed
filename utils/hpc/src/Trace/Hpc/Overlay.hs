@@ -4,6 +4,9 @@
 -- License            : BSD-3-Clause
 module Trace.Hpc.Overlay where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.List (any, concatMap, filter, foldr, length, lines, map, zip,
                   (++))
 import Data.Maybe (Maybe(Just, Nothing))

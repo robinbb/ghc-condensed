@@ -1,4 +1,5 @@
 module Sort where
+import Prelude (fromInteger)
 import Data.List (foldr, reverse, (++))
 import Data.Bool (Bool(True), (&&))
 import Data.Function ((.))

@@ -1,5 +1,9 @@
 module Data8 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Defs
 import S_Array
 import Quad_def

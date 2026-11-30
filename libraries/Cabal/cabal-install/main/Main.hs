@@ -1,7 +1,6 @@
 module Main (main) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import System.Environment (getArgs)
 

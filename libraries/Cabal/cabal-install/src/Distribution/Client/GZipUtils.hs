@@ -20,7 +20,6 @@ module Distribution.Client.GZipUtils
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Codec.Compression.Zlib.Internal
 import Data.ByteString.Lazy.Internal as BS (ByteString (Chunk, Empty))

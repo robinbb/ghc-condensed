@@ -4,6 +4,9 @@
 {-# OPTIONS_GHC -Wno-simplifiable-class-constraints #-}
 module Main where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.List (map)
 import Data.Tuple (fst)
 import Data.Function (($))

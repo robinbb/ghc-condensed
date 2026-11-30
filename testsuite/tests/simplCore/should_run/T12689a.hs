@@ -1,3 +1,5 @@
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Data.Function (id)
 import Data.Int (Int)
 import Text.Show (Show)

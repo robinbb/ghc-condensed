@@ -17,6 +17,8 @@
 
 module GHC.Internal.Data.Functor.Const (Const(..)) where
 
+import GHC.Internal.Base ((>>=), (>>))
+
 import GHC.Internal.Base
 
 import GHC.Internal.Data.Bits (Bits, FiniteBits)

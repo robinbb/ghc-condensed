@@ -11,6 +11,10 @@ module UnicodeData
     , parseUD
     ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Debug.Trace
 import Arsec hiding (semi)
 import Data.Array

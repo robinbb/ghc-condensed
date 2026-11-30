@@ -1,5 +1,6 @@
 -- !!! Testing RW handles
 
+import Prelude (fromInteger)
 import Data.Maybe (Maybe(Nothing))
 import Data.Bool (Bool(True))
 import System.IO

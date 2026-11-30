@@ -10,6 +10,7 @@
 module T18851c where
 
 -- base
+
 import           Data.Kind (Type)
 
 data Nat

@@ -1,5 +1,8 @@
 module T20103 where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.List (head, length)
 import Data.Tuple (fst)
 import Data.Function (($), (.))

@@ -2,6 +2,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T17442 where
 
+import Prelude (fromInteger)
+
 import Data.List (elem, length, map, (++), (!!))
 import Data.Bool ((&&))
 import Data.Function (($))

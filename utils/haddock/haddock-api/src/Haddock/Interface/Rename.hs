@@ -19,6 +19,8 @@
 -- Portability :  portable
 module Haddock.Interface.Rename (renameInterface) where
 
+import Data.String (fromString)
+
 import Prelude hiding (mapM)
 
 import Control.Applicative ()

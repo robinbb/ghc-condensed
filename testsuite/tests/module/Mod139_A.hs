@@ -1,5 +1,7 @@
 module Mod139_A where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 data Foo = Bar

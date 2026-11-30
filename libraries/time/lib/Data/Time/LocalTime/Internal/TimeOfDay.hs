@@ -2,6 +2,10 @@
 
 module Data.Time.LocalTime.Internal.TimeOfDay where
 
+import Control.Monad ((>>=))
+
+import Prelude (fromRational)
+
 import Data.List ((++))
 import Data.Maybe (Maybe)
 import Data.Function (($))

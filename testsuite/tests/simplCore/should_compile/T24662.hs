@@ -2,6 +2,8 @@
 
 module T24662 where
 
+import Prelude (fromInteger)
+
 import Data.Bool (otherwise)
 import Data.Ord (Ord((>)))
 

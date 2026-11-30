@@ -16,7 +16,6 @@ module Distribution.PackageDescription.Check.Conditional
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Compiler
 import Distribution.ModuleName (ModuleName)

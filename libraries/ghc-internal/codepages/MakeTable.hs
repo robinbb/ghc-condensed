@@ -18,6 +18,12 @@ GHC is able to produce Windows DLLs.
 
 module Main where
 
+import GHC.Internal.Classes ((==))
+import GHC.Internal.Base ((>>=), (>>))
+import GHC.Internal.Control.Monad.Fail (fail)
+import GHC.Internal.Num (fromInteger, negate)
+import GHC.Internal.Real (fromRational)
+
 import System.FilePath
 import qualified Data.Map as Map
 import System.IO

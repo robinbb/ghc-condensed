@@ -42,6 +42,10 @@ module Text.Parsec.Combinator
     , parserTrace, parserTraced
     ) where
 
+import Prelude (fromInteger)
+
+import Control.Monad ((>>=))
+
 import Data.List (foldr, replicate, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (otherwise)

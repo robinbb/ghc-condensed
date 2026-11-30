@@ -1,5 +1,7 @@
 module RefinementSubstitutions where
 
+import Prelude (fromInteger)
+
 import Prelude (Integer)
 
 f :: [Integer] -> Integer

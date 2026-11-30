@@ -2,6 +2,11 @@
 
 module PerfStatParse (readPerfStat, EventName(..)) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
 import qualified Data.Text as T
 import qualified Data.Text.IO as TIO
 import qualified Data.Map as M

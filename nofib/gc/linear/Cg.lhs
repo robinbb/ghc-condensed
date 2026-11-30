@@ -20,6 +20,10 @@
 module Cg(cgiters,Cg_state (..),showcg_state)
         where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Matrix (Vector , Matrix ,
                Block_list , Col_pos , Row_pos ,
                vsub,vdot,svmult,vadd,mvmult,norm)

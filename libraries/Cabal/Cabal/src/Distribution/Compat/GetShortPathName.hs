@@ -13,7 +13,6 @@ module Distribution.Compat.GetShortPathName (getShortPathName)
 where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 #ifdef mingw32_HOST_OS
 

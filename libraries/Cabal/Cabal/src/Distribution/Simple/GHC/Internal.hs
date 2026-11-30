@@ -48,7 +48,6 @@ module Distribution.Simple.GHC.Internal
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Data.Bool (bool)
 import qualified Data.ByteString.Lazy.Char8 as BS

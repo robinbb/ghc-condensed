@@ -5,6 +5,8 @@
 
 module T20855b where
 
+import Prelude (fromInteger)
+
 import Data.List (head)
 import Data.Function (($))
 import Data.Int (Int)

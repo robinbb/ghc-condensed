@@ -2,6 +2,8 @@
 
 module T5359a (linesT) where
 
+import Prelude (fromInteger)
+
 import Prelude (Num((+), (-)))
 
 import GHC.Base hiding (empty)

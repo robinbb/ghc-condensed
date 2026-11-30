@@ -6,6 +6,8 @@ module Step
   , parseStep
   ) where
 
+import Data.String (fromString)
+
 import Data.Maybe (Maybe)
 import Data.Eq (Eq)
 import Data.Bounded (Bounded(maxBound, minBound))

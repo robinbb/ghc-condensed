@@ -19,7 +19,6 @@ import Data.List (mapAccumL)
 import Distribution.Compat.Prelude
 import Distribution.Simple.Errors
 import Distribution.Utils.Generic (safeInit, safeLast, safeTail)
-import Prelude ()
 
 data Classified
   = BirdTrack String

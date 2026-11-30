@@ -6,6 +6,8 @@ module UnitTests.Distribution.Solver.Modular.QuickCheck.Utils
   , ArbitraryOrd (..)
   ) where
 
+import Control.Monad ((>>=), (>>))
+
 import Data.List ((++))
 import Data.Bool ((&&))
 import Data.Char (Char)

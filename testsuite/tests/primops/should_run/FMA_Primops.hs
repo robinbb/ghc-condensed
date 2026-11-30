@@ -5,6 +5,9 @@
 
 module Main where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (unlines, (++))
 import Data.Bool (Bool(False, True))
 import Data.Function (($))

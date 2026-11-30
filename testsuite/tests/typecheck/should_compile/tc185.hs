@@ -3,6 +3,7 @@
 -- Killed GHC 6.3 HEAD
 
 module Bug where
+import Prelude (fromInteger)
 import Prelude (Num((*)))
 import GHC.Base
 

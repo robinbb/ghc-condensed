@@ -2,6 +2,8 @@
 {-# OPTIONS_GHC -fwarn-incomplete-patterns #-}
 module T14326 where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 data E a b = L' a | R b

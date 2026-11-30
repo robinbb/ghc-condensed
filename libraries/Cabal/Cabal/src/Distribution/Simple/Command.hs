@@ -84,7 +84,6 @@ module Distribution.Simple.Command
   ) where
 
 import Distribution.Compat.Prelude hiding (get)
-import Prelude ()
 
 import qualified Data.Array as Array
 import qualified Data.List as List

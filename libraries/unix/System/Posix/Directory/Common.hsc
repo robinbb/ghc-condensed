@@ -66,6 +66,9 @@ module System.Posix.Directory.Common (
        changeWorkingDirectoryFd,
   ) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool, otherwise)
 import Data.Function (($))

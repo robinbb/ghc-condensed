@@ -1,3 +1,4 @@
+import Prelude (fromInteger)
 import Data.List (replicate, (++))
 import Data.Function (($))
 import Data.Eq (Eq((==)))

@@ -6,6 +6,8 @@
 
 module Main where
 
+import Control.Monad ((>>))
+
 import Data.Function (($))
 import Control.Monad (Monad((>>=)))
 import Data.Bounded (Bounded(maxBound))

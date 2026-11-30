@@ -1,4 +1,5 @@
 {-# LANGUAGE MagicHash #-}
+import Control.Monad ((>>), (>>=))
 import Data.Function (($))
 import Data.Enum (Enum(fromEnum))
 import System.IO (IO, print, putStrLn, readLn)

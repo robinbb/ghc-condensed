@@ -6,8 +6,9 @@
 
 module Main where
 
+import Control.Monad (return)
+
 import Distribution.Compat.Semigroup
-import Prelude ()
 import Prelude.Compat
 
 import Control.Applicative                         (many, (<**>), (<|>))

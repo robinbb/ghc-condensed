@@ -3,6 +3,9 @@
 
 module PMC007 where
 
+import Data.Eq ((==))
+import Data.String (fromString)
+
 import Data.String (String)
 
 -- overloaded

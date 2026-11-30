@@ -1,5 +1,8 @@
 {-# LANGUAGE OverloadedLists #-}
 
+import Control.Monad ((>>))
+import GHC.IsList (fromList, fromListN)
+import Prelude (fromInteger)
 import Data.List (take)
 import Data.Char (Char)
 import Data.Int (Int)

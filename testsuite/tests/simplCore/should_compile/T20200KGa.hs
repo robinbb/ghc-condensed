@@ -1,5 +1,7 @@
 module T20200KGa where
 
+import Control.Monad ((>>=))
+
 import Data.Function (id, ($))
 import Control.Monad (Monad(return))
 import Data.Int (Int)

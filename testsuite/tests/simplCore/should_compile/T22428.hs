@@ -1,5 +1,8 @@
 module T22428 where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Prelude (Integer, Num((-)))
 
 f :: Integer -> Integer -> Integer

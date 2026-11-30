@@ -1,6 +1,9 @@
 {-# LANGUAGE OverloadedStrings #-}
 module BadWarning where
 
+import Data.Eq ((==))
+import Data.String (fromString)
+
 import Data.String (String)
 import Prelude (undefined)
 

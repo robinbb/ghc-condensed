@@ -23,6 +23,9 @@ module Main
     ( main
     ) where
 
+import Data.String (fromString)
+import Prelude (negate)
+
 import Data.Bool (not, otherwise)
 import Data.Function (($), (.))
 import Data.Eq (Eq((==)))

@@ -1,6 +1,9 @@
 
 module Main where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
 import Control.Monad (Monad(return), mapM)
 import System.IO (IO, print)
 import Prelude (Integer, Num((+)))

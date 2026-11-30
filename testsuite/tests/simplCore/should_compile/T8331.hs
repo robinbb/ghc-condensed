@@ -1,6 +1,8 @@
 
 module Main ( main, useAbstractMonad ) where
 
+import Prelude (fromInteger)
+
 import Data.Function (const, ($), (.))
 import Data.Int (Int)
 import Text.Show (Show(show))

@@ -3,6 +3,10 @@
 
 module LabelMatch where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Control.Applicative
 import Control.Monad
 import Data.String

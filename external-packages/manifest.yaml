@@ -198,6 +198,13 @@ packages:
     git: https://github.com/jaspervdj/blaze-markup.git
     tag: v0.8.3.0
   tests: true
+  patched: >-
+    deliberate exception to the no-modification rule: the test suite's Util
+    imports Blaze.ByteString.Builder.Char.Utf8 qualified and names its
+    fromString so, since the syntax is now rebindable and the module has
+    OverloadedStrings: the monomorphic fromString beside the class method made
+    every string literal ambiguous (patches/blaze-markup.patch)
+
 - name: boring
   version: 0.2.2.1
   tier: 1
@@ -883,6 +890,13 @@ packages:
     git: https://github.com/hspec/hspec.git
     tag: 2.11.18
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: Test.Hspec.Discover
+    re-exports fromString beside the Prelude, since the syntax is now
+    rebindable and the Main that hspec-discover generates, which imports this
+    module alone, holds string literals that a package with OverloadedStrings
+    in its default-extensions resolves through the scope (patches/hspec.patch)
+
 - name: hspec-contrib
   version: 0.5.2
   tier: 1
@@ -1528,6 +1542,14 @@ packages:
     git: https://github.com/basvandijk/scientific.git
     tag: v0.3.10.0
   tests: true
+  patched: >-
+    deliberate exception to the no-modification rule:
+    Data.Text.Lazy.Builder.Scientific imports Data.Text.Lazy.Builder without
+    its monomorphic fromString, since the syntax is now rebindable and the
+    module has OverloadedStrings: with both in scope every string literal was
+    ambiguous, and the class method gives the same Builder
+    (patches/scientific.patch)
+
 - name: semaphore-compat-tests
   version: 2.0.1
   tier: 1
@@ -1623,9 +1645,16 @@ packages:
   tests: true
   patched: >-
     deliberate exception to the no-modification rule: Text.Hamlet builds a DoE
-    without the module qualifier field that template-haskell dropped with QualifiedDo.
-    Later hunks: Text.Shakespeare.Base.parseDeref gives its six where-bound sub-parsers
-    UserParser signatures, since they generalised into Stream constraints without
+    without the module qualifier field that template-haskell dropped with
+    QualifiedDo. Later hunks: Text.Shakespeare.Base.parseDeref gives its six
+    where-bound sub-parsers UserParser signatures, since they generalised into
+    Stream constraints without Text.Julius imports Data.Text.Lazy.Builder
+    without its monomorphic fromString, since the syntax is now rebindable and
+    the module has OverloadedStrings: beside the class method every string
+    literal was ambiguous, and the method gives the same Builder. The test
+    TextSpec imports GHC.Records (getField), since a record-dot interpolation
+    in a quasi-quote splices a getField the renamer now resolves through the
+    scope.
     the monomorphism restriction, which this compiler no longer has (patches/shakespeare.patch)
 - name: ShellCheck
   version: 0.11.0
@@ -3836,10 +3865,14 @@ packages:
   tests: false
   reason: test suite doctest needs doctest
   patched: >-
-    deliberate exception to the no-modification rule: Hledger.Data.JournalChecks
-    gives maxlag the type Integer and Hledger.Read.JournalReader its let-bound
-    reader the type Reader m, since the top-level constant generalised into PrintfArg
-    ambiguity without the monomorphism restriction, which this compiler no longer
+    deliberate exception to the no-modification rule:
+    Hledger.Data.JournalChecks gives maxlag the type Integer and
+    Hledger.Read.JournalReader its let-bound reader the type Reader m, since
+    the top-level constant generalised into PrintfArg ambiguity without the
+    monomorphism restriction, which this compiler no longer
+    Text.Tabular.AsciiWide imports Data.Text.Lazy.Builder without its
+    monomorphic fromString, for the same reason under OverloadedStrings: the
+    class method gives the same Builder.
     has (patches/hledger-lib.patch)
 - name: hledger-stockquotes
   version: 0.1.3.2
@@ -3879,7 +3912,9 @@ packages:
     deliberate exception to the no-modification rule: the register handler gives
     balancelabel the type String, since the overloaded string literal generalised
     into ToMarkup ambiguity without the monomorphism restriction, which this compiler
-    no longer has (patches/hledger-web.patch)
+    no longer has; WebOptions imports Data.ByteString.UTF8 qualified, since its
+    unqualified fromString clashed with the Prelude's for the module's literals
+    (patches/hledger-web.patch)
 - name: hostname
   version: '1.0'
   tier: 1
@@ -4419,6 +4454,12 @@ packages:
     git: https://github.com/vincenthz/hs-memory.git
     tag: memory-v0.18.0
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: Data.ByteArray.Sized
+    imports Basement.Imports without its fromInteger, fromRational and negate,
+    since the syntax is now rebindable and the module took the Prelude's for
+    its literals (patches/memory.patch)
+
 - name: microlens
   version: 0.5.0.0
   tier: 2
@@ -4736,10 +4777,16 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: where-bound values of the
     readers and writers get their types (the Docx style maps and relation ids,
-    DocBook's skip and admonition title, Pod's close, Creole's rowEnd and cellEnd,
-    Org's endOfCitation and include bounds, Shared's borderParts, ConTeXt's section
-    and chapter, AsciiDoc's spanFactor, ANSI's render and title block), since
-    the where-bound parsers and the pattern-bound pairs generalised into ambiguity
+    DocBook's skip and admonition title, Pod's close, Creole's rowEnd and
+    cellEnd, Org's endOfCitation and include bounds, Shared's borderParts,
+    ConTeXt's section and chapter, AsciiDoc's spanFactor, ANSI's render and
+    title block), since the where-bound parsers and the pattern-bound pairs
+    generalised into ambiguity Text.Pandoc.UTF8 defines fromString as UTF-8
+    encoding: since the syntax is now rebindable, its BOM test spells the three
+    bytes as Chars rather than a string literal the definition would re-encode,
+    and the modules with OverloadedStrings that imported it unqualified beside
+    the class method (Readers.Ipynb, the Docx, Pptx and Xlsx reader tests) hide
+    or qualify it.
     without the monomorphism restriction, which this compiler no longer has (patches/pandoc.patch)
 - name: pandoc-cli
   version: '3.13'
@@ -4761,6 +4808,10 @@ packages:
     git: https://github.com/jgm/pandoc.git
     tag: '3.13'
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: Marshal.Template imports
+    HsLua.Core.Utf8 qualified, since the unqualified fromString it brought in
+    clashed with the Prelude's for the module's literals (patches/pandoc-lua-engine.patch)
 - name: pandoc-lua-marshal
   version: 0.3.2.1
   tier: 2
@@ -5668,8 +5719,12 @@ packages:
   tests: true
   patched: >-
     deliberate exception to the no-modification rule: Typst.Methods annotates
-    its regex match as (Text, Text, Text, [Text]), since the pattern-bound match
-    generalised over its RegexContext constraint without the monomorphism restriction,
+    its regex match as (Text, Text, Text, [Text]), since the pattern-bound
+    match generalised over its RegexContext constraint without the monomorphism
+    restriction, Typst.Evaluate imports Data.Foldable qualified and names its
+    two toList calls so, since the syntax is now rebindable and the module has
+    OverloadedLists: its list patterns on maps need GHC.IsList.toList in scope,
+    where the whole import of Data.Foldable put a second toList.
     which this compiler no longer has (patches/typst.patch)
 - name: typst-symbols
   version: '0.3'
@@ -6248,6 +6303,13 @@ packages:
     git: https://github.com/jgm/zip-archive.git
     tag: '0.5'
   tests: true
+  patched: >-
+    deliberate exception to the no-modification rule: Codec.Archive.Zip names
+    its String -> ByteString encoder encodePath instead of fromString, since
+    the syntax is now rebindable and the module has OverloadedStrings: the
+    local definition would have given every string literal the ByteString type
+    (patches/zip-archive.patch)
+
 - name: aws
   version: 0.25.3
   tier: 3
@@ -6260,9 +6322,13 @@ packages:
   tests: false
   patched: >-
     deliberate exception to the no-modification rule: in Aws.DynamoDb.Core the
-    Parser newtype, a copy of aeson's, quantifies its continuation at kinds Type
-    -> Type and Type, since a generalised kind variable would be existential in
-    a newtype constructor, and valErr's Typeable argument is quantified at kind
+    Parser newtype, a copy of aeson's, quantifies its continuation at kinds
+    Type -> Type and Type, since a generalised kind variable would be
+    existential in a newtype constructor, and valErr's Typeable argument is
+    quantified at kind Aws.Ec2.InstanceMetadata imports
+    Data.ByteString.Lazy.UTF8 qualified, since the syntax is now rebindable and
+    its monomorphic fromString stood beside the class method for the module's
+    string literals.
     Type (patches/aws.patch)
 - name: bencode
   version: 0.6.1.1
@@ -6486,6 +6552,8 @@ packages:
     names the type FilePath, since the overloaded literals and the let-bound and
     point-free values generalised into ambiguity without the monomorphism restriction,
     which this compiler no longer has (patches/git-annex.patch)
+    Remote.Tahoe and Remote.Bup import Data.ByteString.Lazy.UTF8 qualified, since
+    its unqualified fromString clashed with the Prelude's for the modules' literals
 - name: git-lfs
   version: 1.2.5
   tier: 3
@@ -6682,6 +6750,12 @@ packages:
     sdist: socks-0.6.1
   note: no tag for 0.6.1 in https://github.com/vincenthz/hs-socks.git
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: Network.Socks5.Wire
+    imports Basement.Compat.Base without its fromInteger, fromRational and
+    negate, since the syntax is now rebindable and the module took the
+    Prelude's for its literals (patches/socks.patch)
+
 - name: statistics
   version: 0.16.5.0
   tier: 3

@@ -1,3 +1,5 @@
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 import Control.Monad (Monad(return))
 import Data.Eq (Eq((==)))
 import System.IO (print)

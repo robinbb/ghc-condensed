@@ -6,6 +6,9 @@
 
 module T15164 () where
 
+import Control.Monad ((>>=))
+import Data.String (fromString)
+
 import Data.Maybe (Maybe)
 import Data.Char (Char)
 import Data.Function (($))

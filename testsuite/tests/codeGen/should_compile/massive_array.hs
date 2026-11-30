@@ -13,6 +13,8 @@
 
 module MassiveArray where
 
+import Prelude (fromInteger)
+
 import Data.Function (($))
 
 import Data.Array

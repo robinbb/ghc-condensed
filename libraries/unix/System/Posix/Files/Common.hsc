@@ -151,6 +151,10 @@ module System.Posix.Files.Common (
 #endif
   ) where
 
+import Control.Monad ((>>), (>>=))
+
+import Prelude (fromInteger, negate)
+
 import Data.Maybe (Maybe(Just), maybe)
 import Data.Bool (Bool(True))
 import Data.Function (($))

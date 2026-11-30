@@ -149,14 +149,11 @@ For example, the following instance is disallowed:
 Rebindable syntax
 ~~~~~~~~~~~~~~~~~
 
-When desugaring list notation with :extension:`OverloadedLists` GHC uses the
-``fromList`` (etc) methods from module ``GHC.Exts``. You do not need to
-import ``GHC.Exts`` for this to happen.
-
-However if you use :extension:`RebindableSyntax`, then GHC instead uses
+When desugaring list notation with :extension:`OverloadedLists` GHC uses
 whatever is in scope with the names of ``toList``, ``fromList`` and
-``fromListN``. That is, these functions are rebindable; c.f.
-:ref:`rebindable-syntax`.
+``fromListN``: these functions are rebindable (c.f.
+:ref:`rebindable-syntax`), so a module using the notation imports them
+from ``GHC.IsList`` (or ``GHC.Exts``), or defines its own.
 
 Defaulting
 ~~~~~~~~~~

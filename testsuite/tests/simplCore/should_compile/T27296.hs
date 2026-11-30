@@ -16,6 +16,8 @@ module T27296
   , insertTwoI, weight, balance, ratios, fromAscI )
   where
 
+import Prelude (fromInteger)
+
 import Data.List (foldr, map)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True))

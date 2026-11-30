@@ -1,5 +1,7 @@
 module Print (printAst, printBasicExp, printEnv) where
 
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Eq (Eq((==)))
 import Data.Ord (Ord((>), (>=)))

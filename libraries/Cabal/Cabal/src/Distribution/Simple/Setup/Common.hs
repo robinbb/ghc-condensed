@@ -51,7 +51,6 @@ module Distribution.Simple.Setup.Common
   ) where
 
 import Distribution.Compat.Prelude hiding (get)
-import Prelude ()
 
 import Distribution.ReadE
 import Distribution.Simple.Command hiding (boolOpt, boolOpt')

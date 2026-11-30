@@ -1,6 +1,10 @@
 
 module Bugs.Bug35 (main) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Either (Either(Right))
 import Control.Monad (mapM_)
 import Data.String (String)

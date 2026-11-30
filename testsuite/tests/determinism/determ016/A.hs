@@ -4,6 +4,8 @@
 
 module A where
 
+import Prelude (fromInteger)
+
 import Data.List (take)
 import Data.Function (($))
 import Data.Eq (Eq)

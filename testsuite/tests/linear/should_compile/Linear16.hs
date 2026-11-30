@@ -1,6 +1,5 @@
 {-# LANGUAGE LinearTypes #-}
 {-# LANGUAGE UnicodeSyntax #-}
-{-# LANGUAGE RebindableSyntax #-}
 module Linear16 where
 
 -- Rebindable do notation

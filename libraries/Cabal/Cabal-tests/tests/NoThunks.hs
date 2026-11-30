@@ -1,7 +1,6 @@
 {-# LANGUAGE CPP                 #-}
 #if !(__GLASGOW_HASKELL__ >= 806 && defined(MIN_VERSION_nothunks))
 module Main (main) where
-import Prelude  -- prelude-imports: no dump; list the names by hand
 main :: IO ()
 main = putStrLn "Old GHC, no nothunks"
 #else
@@ -10,6 +9,8 @@ main = putStrLn "Old GHC, no nothunks"
 {-# LANGUAGE StandaloneDeriving  #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 module Main (main) where
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 

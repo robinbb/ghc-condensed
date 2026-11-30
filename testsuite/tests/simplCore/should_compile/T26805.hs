@@ -3,6 +3,8 @@
 {-# LANGUAGE TypeData           #-}
 module T26805( interpret )  where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 import Text.Show (Show(show))
 import Prelude (Num((+)))

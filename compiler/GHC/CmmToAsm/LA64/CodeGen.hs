@@ -9,6 +9,8 @@ module GHC.CmmToAsm.LA64.CodeGen (
 
 where
 
+import Data.String (fromString)
+
 import Data.Maybe
 import GHC.Cmm
 import GHC.Cmm.BlockId

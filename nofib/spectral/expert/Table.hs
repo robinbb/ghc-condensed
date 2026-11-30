@@ -32,6 +32,7 @@ EXPORTS:
 ------------------------------------------------------------------------------}
 
 module Table where
+import Prelude (fromInteger)
 import Data.List (drop, foldr, length, take, (++), (!!))
 import Data.Tuple (fst)
 import Data.Bool (otherwise)

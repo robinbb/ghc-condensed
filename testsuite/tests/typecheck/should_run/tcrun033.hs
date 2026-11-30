@@ -6,6 +6,8 @@
 
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.Function (const, id)
 import Data.Int (Int)
 import Data.String (String)

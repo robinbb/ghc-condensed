@@ -2,6 +2,8 @@
 
 module NewTyCo2 where
 
+import Prelude (fromInteger)
+
 import Prelude (Num((+)))
 
 import NewTyCo1

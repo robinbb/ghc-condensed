@@ -1,6 +1,8 @@
 {-# LANGUAGE MagicHash #-}
 module T21763 where
 
+import Prelude (fromInteger)
+
 import Prelude (Num((+)))
 
 import GHC.Exts

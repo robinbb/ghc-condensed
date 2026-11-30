@@ -21,6 +21,8 @@
 
 module Chl_routs ( orded_mat ) where
 
+import Prelude (fromInteger)
+
 import Data.List (concat, filter, foldl, init, length, map, zip, (++))
 import Data.Tuple (fst)
 import Data.Bool (Bool(False, True), (||))

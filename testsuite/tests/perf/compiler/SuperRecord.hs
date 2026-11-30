@@ -12,6 +12,8 @@
 {-# LANGUAGE MagicHash #-}
 module SuperRecord where
 
+import Prelude (fromInteger)
+
 import Data.List (reverse, (++))
 import Data.Maybe (Maybe(Just))
 import Data.Bool ((&&))

@@ -17,7 +17,6 @@ module Distribution.Simple.GHC.ImplInfo
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Simple.Compiler
 import Distribution.Version

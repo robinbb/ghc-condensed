@@ -5,6 +5,8 @@
 module Main (main)
 where
 
+import Prelude (fromInteger)
+
 import Data.List (length, take, (++))
 import Data.Tuple (fst, snd)
 import Data.Bool (Bool(True))

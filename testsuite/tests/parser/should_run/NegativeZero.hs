@@ -2,6 +2,8 @@
 
 {-# LANGUAGE NegativeLiterals #-}
 
+import Control.Monad ((>>))
+import Prelude (fromInteger, fromRational, negate)
 import System.IO (print)
 import Prelude (Double, Float, RealFloat(isNegativeZero))
 floatZero0 = 0 :: Float

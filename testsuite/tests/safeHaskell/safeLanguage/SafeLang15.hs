@@ -4,6 +4,9 @@
 -- should disallow. SafeLang14 will do that.
 module Main where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Just))
 import Data.Function (($))
 import Data.Int (Int)

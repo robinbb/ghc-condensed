@@ -1,5 +1,7 @@
 module Main where
 
+import Prelude (fromInteger)
+
 import Text.Show (Show(show))
 import System.IO (IO)
 

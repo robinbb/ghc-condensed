@@ -2,6 +2,8 @@
 
 module Main(main) where
 
+import Prelude (fromInteger)
+
 import System.IO
 import System.Directory ( removeFile, doesFileExist )
 import Control.Monad

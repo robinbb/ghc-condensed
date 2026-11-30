@@ -13,7 +13,6 @@ module Distribution.Compat.Time
 where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import System.Directory (getModificationTime)
 

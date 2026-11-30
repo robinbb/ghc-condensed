@@ -30,6 +30,8 @@ module Control.Concurrent.STM.TArray (
     TArray
 ) where
 
+import Prelude (fromInteger)
+
 import Data.Bool ((&&))
 import Data.Function (($))
 import Control.Monad (Monad(return))

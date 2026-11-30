@@ -61,7 +61,6 @@ module Distribution.Client.ProjectPlanning.Types
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.Client.PackageHash
 import Distribution.Client.TargetSelector

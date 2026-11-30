@@ -10,6 +10,9 @@
 
 module Misc where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.List (map, (++))
 import Data.Bool (Bool(True), otherwise, (&&))
 import Data.Char (Char)

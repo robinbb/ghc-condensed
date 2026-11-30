@@ -12,6 +12,9 @@ module HackageBenchmark (
   , shouldContinueAfterFirstTrial
   ) where
 
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
+
 import Data.List (length, lines, map, maximum, null, unwords, words, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True), not, otherwise, (||))

@@ -18,6 +18,9 @@
 
 module Main where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
 import Data.List (concat, filter, foldl1, length, map, reverse, sum, (++),
                   (!!))
 import Data.Bool (Bool(False), otherwise)

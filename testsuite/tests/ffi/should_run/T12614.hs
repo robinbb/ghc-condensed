@@ -1,6 +1,9 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 module Main where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 import System.IO (IO)
 import Prelude (Integral(quot), Num((+)))

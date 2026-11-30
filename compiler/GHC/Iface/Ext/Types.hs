@@ -9,6 +9,8 @@ For more information see https://gitlab.haskell.org/ghc/ghc/wikis/hie-files
 
 module GHC.Iface.Ext.Types where
 
+import Data.String (fromString)
+
 import GHC.Prelude
 
 import GHC.Settings.Config

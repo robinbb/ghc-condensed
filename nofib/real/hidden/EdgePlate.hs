@@ -1,5 +1,6 @@
 module EdgePlate(Edge,edgeT,edgeH, s,h,t, Plate(Plt),n,
 		 Input,Object,makeObject) where
+import Prelude (fromInteger)
 import Data.List (drop, reverse, take, zipWith, (++))
 import Data.Int (Int)
 import Prelude (Num((*), (+), (-)))

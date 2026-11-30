@@ -1,10 +1,10 @@
-IPFail.hs:9:18: error: [GHC-39999]
+IPFail.hs:13:18: error: [GHC-39999]
     • Could not deduce ‘GHC.Internal.Num.Num Bool’
         arising from the literal ‘5’
       from the context: ?x::Int
         bound by the type signature for:
                    f0 :: (?x::Int) => () -> Bool
-        at IPFail.hs:8:1-31
+        at IPFail.hs:12:1-31
     • In the expression: 5
       In the expression: let ?x = 5 in ?x
       In an equation for ‘f0’: f0 () = let ?x = 5 in ?x

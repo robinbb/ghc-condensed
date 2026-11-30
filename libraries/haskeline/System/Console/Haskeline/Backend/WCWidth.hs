@@ -4,6 +4,9 @@ module System.Console.Haskeline.Backend.WCWidth(
                             takeWidth,
                             ) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger, negate)
+
 import Data.List (map)
 import Data.Bool (otherwise)
 import Data.Char (Char)

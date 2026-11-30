@@ -22,6 +22,10 @@ module System.Process.Windows
     , mkNamedPipe
     ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import System.Process.Common
 import Control.Concurrent
 import Control.Exception

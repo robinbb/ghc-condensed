@@ -1,3 +1,5 @@
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Data.List (length, replicate)
 import Data.Function (($), (.))
 import Data.Bounded (Bounded(maxBound))

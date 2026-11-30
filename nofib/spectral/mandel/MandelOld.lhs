@@ -2,6 +2,7 @@
 
 \begin{code}
 module Mandel where
+import Prelude (fromRational)
 import Data.List (map, take)
 import Data.Bool (Bool, otherwise)
 import Data.Ord (Ord(max, (>)))

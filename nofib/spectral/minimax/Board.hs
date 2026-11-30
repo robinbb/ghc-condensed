@@ -1,5 +1,7 @@
 module Board where
 
+import Prelude (fromInteger, negate)
+
 import Data.List (and, concat, map, sum, (++))
 import Data.Bool (Bool(False, True), not)
 import Data.Eq (Eq((==)))

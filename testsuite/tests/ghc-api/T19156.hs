@@ -2,6 +2,9 @@
 {-# LANGUAGE OverloadedStrings #-}
 {-# LANGUAGE UndecidableInstances #-}
 
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
 import Data.List (any, concat, filter)
 import Data.Bool (Bool(False))
 import Data.Functor ((<$>))

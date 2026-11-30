@@ -1,5 +1,7 @@
 module T18730_A where
 
+import Prelude (fromInteger)
+
 import Data.Functor (Functor(fmap))
 import Control.Monad (Monad(return, (>>), (>>=)))
 import Control.Applicative (Applicative(pure, (*>), (<*>)))

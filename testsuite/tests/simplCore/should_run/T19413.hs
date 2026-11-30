@@ -1,5 +1,7 @@
 {-# OPTIONS_GHC -O1 #-}
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
 import Data.Function (($))
 import Control.Monad ((=<<))
 import Control.Applicative (Applicative(pure))

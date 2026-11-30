@@ -11,6 +11,9 @@ on the NESL code presented in:
 As data types we only need points and lines.
 
 \begin{code}
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 #if defined(GRAN)
 import Strategies
 #endif

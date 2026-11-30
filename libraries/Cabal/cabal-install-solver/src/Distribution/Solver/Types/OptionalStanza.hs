@@ -24,7 +24,6 @@ module Distribution.Solver.Types.OptionalStanza (
 ) where
 
 import Distribution.Solver.Compat.Prelude
-import Prelude ()
 
 import Data.Bits                                 (testBit, (.|.), (.&.))
 import Distribution.Types.ComponentRequestedSpec (ComponentRequestedSpec (..))

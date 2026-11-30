@@ -1,4 +1,6 @@
 {-# LANGUAGE CPP #-}
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 import Data.List (last, (++))
 import Data.Either (Either)
 import Control.Monad (Monad(return))

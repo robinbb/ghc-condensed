@@ -59,7 +59,6 @@ module Distribution.Simple.Configure
 
 import Control.Monad
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Backpack.Configure
 import Distribution.Backpack.ConfiguredComponent (newPackageDepsBehaviour)

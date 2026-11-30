@@ -2,6 +2,8 @@
 {-# LANGUAGE GADTs #-}
 module GADTRecords (H1(..)) where
 
+import GHC.Records (getField)
+
 import Prelude
 
 -- | h1

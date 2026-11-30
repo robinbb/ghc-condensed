@@ -1,5 +1,7 @@
 module Lib (g) where
 
+import Prelude (fromInteger)
+
 import Data.List (replicate, (++))
 import Data.Bool (Bool)
 import Data.Int (Int)

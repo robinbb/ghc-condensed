@@ -1,5 +1,7 @@
 {-# LANGUAGE GADTs, TypeFamilies, ConstraintKinds #-}
 
+import Control.Monad ((>>))
+import Prelude (fromInteger, fromRational)
 import Data.List ((++))
 import Data.Either (Either(Left, Right))
 import Data.Bool (Bool(False, True))

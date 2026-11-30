@@ -1,6 +1,9 @@
 -- !!! count the number of solutions to the "n queens" problem.
 -- (grabbed from LML dist)
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
 import Data.List (length)
 import Data.Bool (Bool(True), (&&))
 import Data.Function (($))

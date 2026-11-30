@@ -1,4 +1,5 @@
 module Main(main) where
+import Prelude (fromInteger)
 import Data.List (lines, map)
 import Data.Function (($), (.))
 import Text.Read (read)

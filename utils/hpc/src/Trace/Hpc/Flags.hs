@@ -5,6 +5,9 @@
 -- License            : BSD-3-Clause
 module Trace.Hpc.Flags where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.List (filter, foldr1, map, null, span, (++))
 import Data.Either (Either)
 import Data.Tuple (fst)

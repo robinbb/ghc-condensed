@@ -10,6 +10,8 @@
 
 module BinConv (codes_to_ascii, ascii_to_codes, dec_to_binx) where
 
+import Prelude (fromInteger)
+
 import Data.List (length, reverse, take, (++))
 import Data.Function ((.))
 import Data.Eq (Eq((==)))

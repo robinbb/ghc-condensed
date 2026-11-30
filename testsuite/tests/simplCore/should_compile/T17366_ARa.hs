@@ -1,5 +1,7 @@
 module T17366_ARa where
 
+import Control.Monad ((>>))
+
 import Data.Function (($), (.))
 import Data.Functor (Functor)
 import Control.Monad (Monad((>>=)))

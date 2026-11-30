@@ -1,6 +1,8 @@
 -- This rule has a type error on the LHS
 module T24026a where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool)
 import Data.Int (Int)
 

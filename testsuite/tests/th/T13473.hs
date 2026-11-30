@@ -2,6 +2,9 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Main where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import System.IO (IO, print)
 

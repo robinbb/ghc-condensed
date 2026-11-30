@@ -9,6 +9,8 @@
 -- show up at all
 module TypeFamilies2 (W, Foo, Bar) where
 
+import GHC.Records (getField)
+
 import Prelude
 
 -- | Exported type

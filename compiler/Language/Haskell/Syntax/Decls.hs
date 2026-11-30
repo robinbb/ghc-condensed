@@ -87,6 +87,7 @@ module Language.Haskell.Syntax.Decls (
     ) where
 
 -- friends:
+
 import {-# SOURCE #-} Language.Haskell.Syntax.Expr
   (HsExpr, HsUntypedSplice)
         -- Because Expr imports Decls via HsBracket

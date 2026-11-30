@@ -4,6 +4,8 @@
 
 module Werror03 where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 import Text.Show (Show)
 import System.IO (print)

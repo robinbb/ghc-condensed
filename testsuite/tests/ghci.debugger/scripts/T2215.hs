@@ -1,3 +1,4 @@
+import Control.Monad ((>>=))
 import Data.List (filter, map, (++))
 import Data.Function (($))
 import Data.Ord (Ord((<=), (>)))

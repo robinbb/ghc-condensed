@@ -47,6 +47,9 @@ module Haddock.Options
   , ignoredSymbols
   ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
 import Data.List (break, concat, drop, foldr, init, last, length, map, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))

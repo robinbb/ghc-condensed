@@ -1,5 +1,7 @@
 module Main where
 
+import Control.Monad ((>>))
+
 import Data.List (null)
 import Control.Monad (mapM_)
 import Data.Eq (Eq((/=)))

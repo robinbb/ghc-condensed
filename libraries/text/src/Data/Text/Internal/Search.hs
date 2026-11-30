@@ -33,6 +33,8 @@ module Data.Text.Internal.Search
       indices
     ) where
 
+import Prelude (fromInteger, negate)
+
 import Data.Bool (otherwise)
 import Data.Function (const)
 import Data.Eq (Eq((==)))

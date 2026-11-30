@@ -1,5 +1,7 @@
 module Main where
 
+import Prelude (fromInteger, negate)
+
 import System.IO (IO)
 
 import Foreign.C

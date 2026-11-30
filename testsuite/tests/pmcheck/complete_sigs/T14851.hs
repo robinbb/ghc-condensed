@@ -4,6 +4,8 @@
 
 module Bug where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(True))
 import Prelude (undefined)
 

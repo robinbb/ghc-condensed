@@ -3,6 +3,8 @@
 
 module B (b, b_unused_bind, b_missing_sig) where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 b :: Int

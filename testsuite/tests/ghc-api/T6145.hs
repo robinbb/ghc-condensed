@@ -3,6 +3,8 @@
 {-# LANGUAGE TypeFamilies     #-}
 module Main where
 
+import Control.Monad (fail, (>>=), (>>))
+
 import Data.List (filter, null)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True), not)

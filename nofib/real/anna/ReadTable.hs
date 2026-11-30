@@ -4,6 +4,7 @@
 -- ==========================================================--
 
 module ReadTable where
+import Prelude (fromInteger)
 import Data.List (dropWhile, takeWhile, (++))
 import Data.Bool (Bool(True), otherwise)
 import Data.Function (const)

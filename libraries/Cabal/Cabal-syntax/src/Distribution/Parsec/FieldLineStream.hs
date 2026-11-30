@@ -1,5 +1,5 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# OPTIONS_GHC -Wall -Werror #-}
+{-# OPTIONS_GHC -Wall -Werror -Wno-unused-imports #-}
 
 module Distribution.Parsec.FieldLineStream
   ( FieldLineStream (..)
@@ -12,7 +12,6 @@ import Data.Bits
 import Data.ByteString (ByteString)
 import Distribution.Compat.Prelude
 import Distribution.Utils.Generic (toUTF8BS)
-import Prelude ()
 
 import qualified Data.ByteString as BS
 import qualified Text.Parsec as Parsec

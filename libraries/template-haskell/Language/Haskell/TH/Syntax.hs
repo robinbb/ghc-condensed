@@ -202,6 +202,8 @@ module Language.Haskell.TH.Syntax (
 )
 where
 
+import Control.Monad ((>>=), (>>))
+
 import Data.List (foldl, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))

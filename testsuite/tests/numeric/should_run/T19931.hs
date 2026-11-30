@@ -3,6 +3,8 @@
 
 module Main where
 
+import Control.Monad ((>>=))
+
 import Data.Function (($))
 import Data.Eq (Eq((/=), (==)))
 import System.IO (print)

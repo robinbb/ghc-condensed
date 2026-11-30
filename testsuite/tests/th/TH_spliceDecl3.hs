@@ -3,6 +3,8 @@
 module TH_spliceDecl3
 where
 
+import Control.Monad (fail, (>>=))
+
 import Language.Haskell.TH
 import TH_spliceDecl3_Lib
 

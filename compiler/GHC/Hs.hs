@@ -34,6 +34,7 @@ module GHC.Hs (
 ) where
 
 -- friends:
+
 import GHC.Prelude
 
 import GHC.Hs.Basic

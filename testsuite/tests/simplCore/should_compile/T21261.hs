@@ -6,6 +6,8 @@
 
 module T21261 where
 
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Just))
 import Data.Int (Int)
 import Prelude (Num((+)), seq)

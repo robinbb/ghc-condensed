@@ -8,6 +8,8 @@
 {-# LANGUAGE UnboxedTuples            #-}
 module Main(main, f) where
 
+import Control.Monad ((>>))
+
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Control.Monad (Monad(return, (>>=)))

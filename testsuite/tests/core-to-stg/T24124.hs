@@ -1,5 +1,7 @@
 module T24124 where
 
+import Control.Monad ((>>=))
+
 import System.IO (IO)
 
 import Control.Exception

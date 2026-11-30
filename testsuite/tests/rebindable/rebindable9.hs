@@ -1,5 +1,4 @@
-{-# LANGUAGE RebindableSyntax,
-             FunctionalDependencies #-}
+{-# LANGUAGE FunctionalDependencies #-}
 
 -- #1537
 

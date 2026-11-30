@@ -5,6 +5,8 @@
 
 module T23738_basic where
 
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe)
 import Data.Either (Either)
 import Data.Bool (Bool)

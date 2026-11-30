@@ -1,3 +1,4 @@
+import Prelude (fromInteger)
 import Text.Read (read)
 import System.IO (IO)
 import Control.Concurrent

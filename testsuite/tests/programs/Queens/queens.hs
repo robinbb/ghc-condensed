@@ -1,6 +1,7 @@
 -- The classic 8-queens problem made famous by Wirth.
 -- This version Colin Runciman, March 2000.
 
+import Prelude (fromInteger)
 import Data.List (concat, filter, head, map, null, unlines, zipWith, (++))
 import Data.Bool (Bool(True), (&&))
 import Data.Eq (Eq((/=), (==)))

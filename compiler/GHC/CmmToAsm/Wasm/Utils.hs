@@ -9,6 +9,8 @@ module GHC.CmmToAsm.Wasm.Utils
   )
 where
 
+import Data.String (fromString)
+
 import Data.ByteString.Builder
 import Data.List (intersperse, sortOn)
 import GHC.Cmm

@@ -1,5 +1,6 @@
 -- !!! test RealFrac ops (ceiling/floor/etc.) on Floats/Doubles
 --
+import Prelude (fromRational, negate)
 import Data.List (map, unlines, (++))
 import Data.Function (($))
 import Data.Int (Int)

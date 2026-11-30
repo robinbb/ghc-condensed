@@ -1,6 +1,10 @@
 {-# LANGUAGE TypeFamilies, TypeOperators, GADTs #-}
 module T7967 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Prelude (undefined)
 
 import Data.Kind (Type)

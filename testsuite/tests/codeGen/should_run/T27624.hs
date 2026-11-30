@@ -6,6 +6,9 @@
 -- JS backend). Compile with -O0 to keep `g` a thunk and the call unknown.
 module Main (main) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.List (null)
 import Data.Int (Int)
 import System.IO (IO, print)

@@ -6,6 +6,7 @@
 module Rec where
 
 ----------------- Existential
+
 data S a where
    S1 :: { fs1 :: a, fs2 :: b } -> S a
    S2 :: { fs1 :: a } -> S a

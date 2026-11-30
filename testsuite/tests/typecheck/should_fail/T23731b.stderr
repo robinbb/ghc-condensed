@@ -1,4 +1,4 @@
-T23731b.hs:11:7: error: [GHC-18872]
+T23731b.hs:15:7: error: [GHC-18872]
     • Couldn't match type ‘Int’ with ‘Sum Int’
         arising from a use of ‘coerce’
       • Note:
@@ -9,5 +9,5 @@ T23731b.hs:11:7: error: [GHC-18872]
       In an equation for ‘foo’: foo = coerce
     Suggested fix:
       Add ‘MkFoo’ to the import list in the import of ‘T23731b_aux’
-      (at T23731b.hs:5:1-24).
+      (at T23731b.hs:9:1-24).
 

@@ -2,6 +2,8 @@
 
 module Main where
 
+import Prelude (fromInteger, fromRational)
+
 import Data.List (repeat, take, unlines, (++))
 import Data.Bool (Bool)
 import Data.String (String)

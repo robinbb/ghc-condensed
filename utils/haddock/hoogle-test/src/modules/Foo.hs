@@ -2,6 +2,8 @@
 module Foo where
 
 
+import GHC.Records (getField)
+
 import Prelude
 
 foo :: Int -> Int

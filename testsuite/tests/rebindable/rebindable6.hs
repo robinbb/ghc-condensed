@@ -1,4 +1,3 @@
-{-# LANGUAGE RebindableSyntax #-}
 {-# LANGUAGE TypeFamilies #-}
 
 module Main where

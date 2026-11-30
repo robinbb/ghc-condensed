@@ -2,6 +2,8 @@ module UnitTests.Distribution.Client.Init
   ( tests
   ) where
 
+import Control.Monad ((>>=))
+
 import Data.Maybe (Maybe(Nothing))
 import Data.Function (($))
 import Control.Monad (Monad(return))

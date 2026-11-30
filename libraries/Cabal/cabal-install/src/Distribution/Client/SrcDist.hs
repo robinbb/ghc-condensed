@@ -7,7 +7,6 @@ module Distribution.Client.SrcDist
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Control.Monad.State.Lazy (StateT, evalStateT, gets, modify)
 import Control.Monad.Trans (liftIO)

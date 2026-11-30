@@ -1,5 +1,7 @@
 module Bug where
 
+import Prelude (fromInteger)
+
 import Data.Bool (otherwise)
 import Data.Function (($), (.))
 import Data.Ord (Ord((<)))

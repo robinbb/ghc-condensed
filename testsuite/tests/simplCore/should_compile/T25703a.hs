@@ -8,6 +8,8 @@
 
 module T25703a where
 
+import Prelude (fromInteger, fromRational)
+
 import Data.List (unlines, (++))
 import Data.Maybe (Maybe(Just))
 import Data.Bool (otherwise)

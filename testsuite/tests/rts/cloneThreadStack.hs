@@ -2,6 +2,8 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnliftedFFITypes #-}
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
 import Data.Bool (Bool(False, True))
 import Data.Function (($), (.))
 import Data.Functor (Functor(fmap))

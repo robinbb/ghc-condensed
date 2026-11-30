@@ -5,6 +5,8 @@ module SectionLabels
     n
   ) where
 
+import GHC.Records (getField)
+
 import Prelude
 
 n :: Int

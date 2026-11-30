@@ -1,6 +1,8 @@
 -- | Test that SPEC rules are named deterministically.
 module A where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 import Prelude (Num((*), (+)))
 

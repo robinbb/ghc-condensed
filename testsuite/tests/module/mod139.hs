@@ -1,6 +1,8 @@
 -- !!! re-exporting module alias, with hiding.
 module M where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 import Mod139_B

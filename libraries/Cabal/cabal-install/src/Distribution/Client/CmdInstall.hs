@@ -22,7 +22,6 @@ import Distribution.Client.Compat.Prelude
 import Distribution.Compat.Directory
   ( doesPathExist
   )
-import Prelude ()
 
 import Distribution.Client.CmdErrorMessages
 import Distribution.Client.CmdSdist

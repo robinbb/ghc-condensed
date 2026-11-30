@@ -3,6 +3,8 @@
 {-# OPTIONS_GHC -fwarn-unsafe -Werror #-}
 module UnsafeInfered12 where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 a :: Int

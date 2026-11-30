@@ -3,6 +3,8 @@
 -- | TAI and leap-second maps for converting to UTC: most people won't need this module.
 module Data.Time.Clock.Internal.AbsoluteTime where
 
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import Data.Eq (Eq)
 import Data.Ord (Ord)

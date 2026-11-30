@@ -13,6 +13,10 @@
 
 module BenchCSV (benchCSV) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (concat, concatMap, cycle, map, take, (++))
 import Data.Char (Char)
 import Data.Function (const, id, ($), (.))

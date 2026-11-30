@@ -1,6 +1,9 @@
 {-# LANGUAGE BangPatterns #-}
 module Main where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.List (length)
 
 import GHC.Profiling

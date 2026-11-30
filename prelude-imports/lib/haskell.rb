@@ -251,6 +251,11 @@ module PreludeImports
         # import would have made redundant: the safe direction.
         j = skip_ws(stripped, m.end(3))
         rest = stripped[j, 12] || ''
+        # `import M as X` without `qualified` still imports unqualified
+        if rest.match?(/\Aas\b/) && (alias_m = stripped[j..].match(/\Aas\s+[A-Z][\w.']*/))
+          j = skip_ws(stripped, j + alias_m[0].size)
+          rest = stripped[j, 12] || ''
+        end
         if rest.match?(/\A(as|qualified)\b/)
           next
         elsif rest.start_with?('hiding')
@@ -274,6 +279,22 @@ module PreludeImports
 
     # Whether the pragmas enable one of the names, as an extension or as a
     # -X flag; `-F` means the file is replaced by a preprocessor.
+    # The names a module's LANGUAGE pragmas and OPTIONS -X flags enable.
+    def self.language_extensions(pragmas)
+      names = Set.new
+      pragmas.each do |p|
+        m = p.match(/\A\{-#\s*(LANGUAGE|OPTIONS_GHC|OPTIONS)\b(.*?)#-\}\z/mi)
+        next unless m
+
+        if m[1].casecmp?('LANGUAGE')
+          m[2].split(',').each { |n| names << n.strip }
+        else
+          m[2].scan(/(?<!\S)-X(\w+)/) { |(n)| names << n }
+        end
+      end
+      names
+    end
+
     def self.pragma_flags(pragmas)
       flags = Set.new
       pragmas.each do |p|

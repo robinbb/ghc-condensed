@@ -1,5 +1,8 @@
 module Main where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Control.Monad (Monad(return, (>>)))
 import Prelude (Num((-)))
 

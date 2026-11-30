@@ -4,6 +4,7 @@
 # Compiler: GHC 10.1.20261020 (_build-lateccs/stage1/bin/ghc)
 # Agreeing compiler: GHC 9.12.2 (/nix/store/xf6xsanw0xvn85wj3m1avn90lvpd15r9-ghc-9.12.2-with-packages/bin/ghc)
 # Priority: Data.List Data.Maybe Data.Either Data.Tuple Data.Bool Data.Char Data.Function Data.Functor Control.Monad Control.Applicative Data.Foldable Data.Traversable Data.Eq Data.Ord Data.Bounded Data.Enum Data.Int Data.Word Data.String Data.Double Data.Float Data.Ratio Data.Semigroup Data.Monoid Text.Read Text.Show System.IO
+# Reexports Prelude: GHC.Prelude GHC.Prelude.Basic
 # Dropped: Data.Double (not in the base of GHC 9.12.2)
 # Dropped: Data.Float (not in the base of GHC 9.12.2)
 # Type operator: ~

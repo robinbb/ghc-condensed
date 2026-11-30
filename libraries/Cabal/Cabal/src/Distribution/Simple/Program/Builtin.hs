@@ -42,7 +42,6 @@ module Distribution.Simple.Program.Builtin
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Simple.Program.Find
 import Distribution.Simple.Program.GHC

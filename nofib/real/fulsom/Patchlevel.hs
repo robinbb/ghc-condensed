@@ -19,6 +19,8 @@
 
 module Patchlevel(version,major,minor,patch) where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 version = "Fulsom version 3.4"

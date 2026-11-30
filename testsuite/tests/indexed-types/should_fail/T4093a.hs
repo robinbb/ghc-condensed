@@ -1,6 +1,10 @@
 {-# LANGUAGE TypeFamilies #-}
 module T4093a where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Maybe (Maybe(Just))
 import Prelude (type (~))
 

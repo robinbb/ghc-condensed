@@ -3,6 +3,8 @@
 
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool)
 import System.IO (IO, print)
 import Prelude (Double)

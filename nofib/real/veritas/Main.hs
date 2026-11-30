@@ -1,5 +1,7 @@
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(False, True))
 import Data.Function (($))
 import Data.Eq (Eq((==)))

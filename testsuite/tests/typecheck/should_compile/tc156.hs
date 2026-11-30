@@ -4,6 +4,8 @@
 
 module ShouldCompile where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(True))
 import Data.Char (Char)
 import Data.Int (Int)

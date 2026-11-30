@@ -1,6 +1,10 @@
 {-# OPTIONS_GHC -XOverloadedStrings #-}
 module Main where
 
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import Data.Int (Int)
 import System.IO (print)

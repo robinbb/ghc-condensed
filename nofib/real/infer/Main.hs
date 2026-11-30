@@ -1,5 +1,7 @@
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.List (concat, lines, map, (++))
 import Data.Function (($))
 import Data.String (String)

@@ -1,5 +1,9 @@
 module Norm where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 class Normal a
 	where
 	normal :: a -> Bool

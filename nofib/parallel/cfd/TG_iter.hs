@@ -1,5 +1,9 @@
 module TG_iter ( tg_iter ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import S_Array
 import Defs
 import Jcb_method

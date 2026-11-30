@@ -3,6 +3,8 @@
 #endif
 module System.Console.Haskeline.Vi (emptyViState, viKeyCommands) where
 
+import Prelude (fromInteger)
+
 import Data.List (lookup, map, null, reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))

@@ -4,6 +4,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE FunctionalDependencies #-}
 module TH_reifyLocalDefs2 where
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger)
 import Data.Bool (Bool(True))
 import Data.Function (($))
 import Control.Monad (Monad(return))

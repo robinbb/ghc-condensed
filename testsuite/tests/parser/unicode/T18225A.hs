@@ -3,6 +3,8 @@
 
 module T18225A where
 
+import Prelude (fromInteger)
+
 import Data.Function (id)
 import Data.Int (Int)
 import System.IO (IO)

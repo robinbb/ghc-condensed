@@ -15,6 +15,11 @@ module Preprocess
    , defaultCppOptions
    ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (drop, filter, foldr, length, lines, map, unlines, unzip,
                   zip, zipWith, (++))
 import Data.Either (Either(Left, Right))

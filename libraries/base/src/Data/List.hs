@@ -185,6 +185,8 @@ module Data.List
      genericReplicate
      ) where
 
+import GHC.Internal.Num (fromInteger)
+
 import Data.Bool (otherwise)
 import GHC.Internal.Data.Function (const)
 import GHC.Internal.Data.List

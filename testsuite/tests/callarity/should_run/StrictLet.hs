@@ -9,6 +9,7 @@ It does not actually happen (CallArity sees a "case"), so this test just
 safe-guards against future changes here.
 -}
 
+import Control.Monad ((>>=))
 import Data.List (length, (++))
 import Control.Monad (Monad(return))
 import Text.Show (Show(show))

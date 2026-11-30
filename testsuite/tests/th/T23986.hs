@@ -1,5 +1,6 @@
 {-# LANGUAGE Haskell2010, DeriveAnyClass, QuantifiedConstraints, TemplateHaskell #-}
 
+import Control.Monad ((>>))
 import Data.Function ((.))
 import Control.Monad (Monad((>>=)))
 import System.IO (putStrLn)

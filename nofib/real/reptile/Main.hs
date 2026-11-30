@@ -3,6 +3,8 @@
 
 module Main(main) where
 
+import Prelude (fromInteger)
+
 import Data.List (lines, (++))
 import Data.Function (($))
 import System.IO (getContents, print)

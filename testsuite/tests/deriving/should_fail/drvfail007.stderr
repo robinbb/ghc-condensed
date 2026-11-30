@@ -1,4 +1,4 @@
-drvfail007.hs:7:38: error: [GHC-39999]
+drvfail007.hs:11:38: error: [GHC-39999]
     • No instance for ‘Eq (Int -> Int)’
         arising from the first field of ‘Foo’ (type ‘Int -> Int’)
         (maybe you haven't applied a function to enough arguments?)

@@ -1,4 +1,5 @@
 
+import Prelude (fromInteger)
 import Data.Bool (Bool(False))
 import System.IO (IO)
 import Control.Exception

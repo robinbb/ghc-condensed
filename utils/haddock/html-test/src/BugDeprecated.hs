@@ -1,6 +1,8 @@
 {-# LANGUAGE Haskell2010 #-}
 module BugDeprecated where
 
+import GHC.Records (getField)
+
 import Prelude
 
 foo :: Int

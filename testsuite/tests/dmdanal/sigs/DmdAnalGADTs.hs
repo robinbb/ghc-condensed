@@ -1,6 +1,8 @@
 {-# LANGUAGE GADTs #-}
 module DmdAnalGADTs where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 import Prelude (Num((+)))
 

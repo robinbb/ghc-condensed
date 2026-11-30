@@ -3,6 +3,8 @@
 {-# LANGUAGE BangPatterns #-}
 module Main where
 
+import Prelude (fromInteger, fromRational)
+
 import Data.List (length, take, (++))
 import Data.Function (($))
 import Data.Functor ((<$>))

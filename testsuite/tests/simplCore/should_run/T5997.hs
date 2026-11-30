@@ -2,6 +2,8 @@
 
 module Main where
 
+import Prelude (fromInteger, fromRational)
+
 import Data.Bool (otherwise, (&&))
 import Data.Function (($))
 import Data.Ord (Ord((<), (<=), (>)))

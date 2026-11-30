@@ -2,6 +2,8 @@
 
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.List (length, map, (++))
 import Data.Function (($))
 import System.IO (print)

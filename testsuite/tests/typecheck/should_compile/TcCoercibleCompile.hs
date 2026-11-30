@@ -1,6 +1,7 @@
 {-# LANGUAGE RoleAnnotations #-}
 {-# OPTIONS_GHC -fwarn-unused-imports  #-}
 
+import Prelude (fromInteger)
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool)
 import Data.Char (Char)

@@ -1,6 +1,8 @@
 -- !!! Deriving Show/Read for nullary constructors.
 module Main(main) where
 
+import Control.Monad ((>>))
+
 import Text.Read (Read, read)
 import Text.Show (Show(show))
 import System.IO (print)

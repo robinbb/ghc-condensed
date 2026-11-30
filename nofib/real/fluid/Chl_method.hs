@@ -16,6 +16,8 @@
 
 module Chl_method ( chl_method ) where
 
+import Prelude (fromInteger)
+
 import Data.List (concat, drop, dropWhile, map, zipWith, (++))
 import Data.Tuple (fst, snd)
 import Data.Ord (Ord((<), (<=), (>)))

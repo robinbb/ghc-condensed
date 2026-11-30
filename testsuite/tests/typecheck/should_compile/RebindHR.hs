@@ -1,4 +1,4 @@
-{-# LANGUAGE RebindableSyntax, GADTs, TypeOperators #-}
+{-# LANGUAGE GADTs, TypeOperators #-}
 
 module RebindHR where
 

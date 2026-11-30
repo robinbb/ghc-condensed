@@ -12,7 +12,6 @@ module Distribution.Types.SourceRepo
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Utils.Generic (lowercase)
 

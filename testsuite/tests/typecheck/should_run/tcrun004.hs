@@ -3,6 +3,8 @@
 --     Originally from Kevin Glynn
 module Main(main) where
 
+import Prelude (fromInteger)
+
 import Data.List (map)
 import Data.Function (($))
 import Control.Monad (sequence_)

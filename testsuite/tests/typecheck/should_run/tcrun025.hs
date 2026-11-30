@@ -3,6 +3,7 @@
 -- Like tcrun024, but cross module
 
 module Main where
+        import Control.Monad ((>>))
         import Data.Maybe (Maybe(Just))
         import Text.Show (Show(show))
         import System.IO (putStrLn)

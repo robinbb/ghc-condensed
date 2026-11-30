@@ -79,7 +79,6 @@ module Distribution.Simple.GHC
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Control.Arrow ((***))
 import Control.Monad (forM_)

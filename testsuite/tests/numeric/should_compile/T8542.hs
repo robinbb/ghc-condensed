@@ -1,5 +1,7 @@
 module T8542 where
 
+import Prelude (fromInteger, negate)
+
 import GHC.Int
 
 x :: Int8

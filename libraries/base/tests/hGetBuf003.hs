@@ -1,3 +1,4 @@
+import Prelude (fromInteger)
 import Data.Bool (Bool(False, True), not)
 import Data.Function (($))
 import Data.Eq (Eq((==)))

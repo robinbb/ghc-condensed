@@ -10,6 +10,8 @@
 
 module Assemble_stiffness( kdd ) where
 
+import Prelude (fromInteger, fromRational)
+
 import Data.List (filter, foldl, length, zip, (++), (!!))
 import Data.Tuple (fst, snd)
 import Data.Eq (Eq((/=)))

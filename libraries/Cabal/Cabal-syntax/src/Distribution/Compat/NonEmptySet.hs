@@ -26,6 +26,8 @@ module Distribution.Compat.NonEmptySet
   , map
   ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
 import Prelude (Bool (..), Eq, Maybe (..), Ord (..), Read, Show (..), String, error, otherwise, return, showParen, showString, ($), (++), (.))
 
 import Control.DeepSeq (NFData (..))

@@ -16,6 +16,9 @@ Haskell version:
 
 module Main(main) where
 
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Bool (Bool(False, True), not, otherwise, (&&))
 import Data.Function (($))

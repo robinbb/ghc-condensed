@@ -2,6 +2,8 @@
 
 module Main ( main ) where
 
+import Prelude (fromInteger)
+
 import Data.List (reverse, (++))
 import Data.Bool (otherwise)
 import Data.Function (flip, ($))

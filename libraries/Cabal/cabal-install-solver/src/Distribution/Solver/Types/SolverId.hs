@@ -6,7 +6,6 @@ module Distribution.Solver.Types.SolverId
 where
 
 import Distribution.Solver.Compat.Prelude
-import Prelude ()
 
 import Distribution.Package (PackageId, Package(..), UnitId)
 

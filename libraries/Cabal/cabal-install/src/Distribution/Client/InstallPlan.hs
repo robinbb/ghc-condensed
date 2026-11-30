@@ -71,7 +71,6 @@ module Distribution.Client.InstallPlan
 
 import Distribution.Client.Compat.Prelude hiding (lookup, toList)
 import Distribution.Compat.Stack (WithCallStack)
-import Prelude ()
 
 import Distribution.Client.Types hiding (BuildOutcomes)
 import qualified Distribution.PackageDescription as PD

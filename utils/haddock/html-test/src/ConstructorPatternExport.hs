@@ -11,6 +11,8 @@ module ConstructorPatternExport (
   , pattern MyGADTCons
   ) where
 
+import GHC.Records (getField)
+
 import Prelude
 
 import Data.Kind (Type)

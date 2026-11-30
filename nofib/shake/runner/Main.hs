@@ -7,6 +7,10 @@
 module Main(main) where
 
 -- Standard libraries
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Control.Monad
 import Data.Bifunctor
 import Data.Char

@@ -1,3 +1,5 @@
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
 import Data.Tuple (fst)
 import Data.Function (flip, ($), (.))
 import Data.Functor ((<$>))

@@ -5,6 +5,8 @@
 -- too; a ! field is still strict.
 module Main where
 
+import Control.Monad ((>>), (>>=))
+
 import Data.Either (Either, either)
 import Data.Bool (Bool(False, True))
 import Data.Function (const)

@@ -1,4 +1,4 @@
-tcrun042.hs:26:5: error: [GHC-91028]
+tcrun042.hs:30:5: error: [GHC-91028]
     • Couldn't match type ‘t0’ with ‘forall b. b -> b -> b’
       Expected: a
                 -> (forall b. b -> b -> b) -> (a, String, forall c. c -> c -> c)

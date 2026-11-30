@@ -10,6 +10,10 @@
 
 module ShouldCompile where
 
+import Control.Monad (return, (>>=))
+import Control.Monad.Zip (mzip)
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 import Prelude (Num((*)))
 

@@ -2,6 +2,7 @@
 --      The Game of Life      --
 --------------------------------
 
+import Prelude (fromInteger)
 import Data.Bool (Bool, not, otherwise, (&&))
 import Data.Char (Char)
 import Data.Function ((.))

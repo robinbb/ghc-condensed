@@ -8,8 +8,6 @@ import Distribution.Compat.Prelude
 
 import GHC.ResponseFile (escapeArgs, unescapeArgs)
 
-import Prelude ()
-
 import System.FilePath
 import System.IO (hPutStrLn, stderr)
 import System.IO.Error

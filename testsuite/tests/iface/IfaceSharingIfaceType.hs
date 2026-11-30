@@ -2,6 +2,9 @@
 
 module IfaceSharingIfaceType (types) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
 import Data.List (map)
 
 import GHC.Data.FastString

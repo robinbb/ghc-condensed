@@ -1,5 +1,8 @@
 module Utilities (toBinary, fl) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Prelude (Integer, Integral(div, mod))
 

@@ -38,6 +38,8 @@ module GenUtils (
       combinePairs,
       formatText ) where
 
+import Prelude (fromInteger)
+
 import Data.List (elem, foldr, head, iterate, length, map, maximum, minimum,
                   null, reverse, take, unwords, (++))
 import Data.Maybe (Maybe(Just, Nothing))

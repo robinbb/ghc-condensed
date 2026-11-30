@@ -6,6 +6,8 @@
 
 module T2715 where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool)
 import Data.Eq (Eq((==)))
 import Data.Ord (Ord)

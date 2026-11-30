@@ -4,6 +4,10 @@
 
 module T15962 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Semigroup (Semigroup((<>)))
 import Data.Monoid (Monoid(mempty))
 import Prelude (undefined)

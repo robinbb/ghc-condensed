@@ -2,6 +2,8 @@ Compute the digits of "e" using continued fractions.
 Original program due to Dale Thurston, Aug 2001
 
 > module Main where
+> import Control.Monad (fail, (>>=))
+> import Prelude (fromInteger)
 > import Data.Bool ((&&), (||))
 > import Data.Function (($))
 > import Data.Eq (Eq((==)))

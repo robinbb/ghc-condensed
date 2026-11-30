@@ -16,7 +16,6 @@ module Distribution.Compat.SnocList
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 newtype SnocList a = SnocList [a]
 

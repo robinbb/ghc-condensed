@@ -42,6 +42,8 @@
 
 module Elemstif( beam2d ) where
 
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Bool ((&&), (||))
 import Data.Eq (Eq((==)))
 import Data.Int (Int)

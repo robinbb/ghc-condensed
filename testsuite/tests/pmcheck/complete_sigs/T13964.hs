@@ -5,6 +5,8 @@
 
 module Bug (Boolean(F, TooGoodToBeTrue), catchAll) where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(True))
 import Data.Eq (Eq((==)))
 import Data.Int (Int)

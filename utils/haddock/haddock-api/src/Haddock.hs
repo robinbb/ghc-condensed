@@ -26,6 +26,9 @@ module Haddock (
   withGhc
 ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
 import Data.List (any, concat, concatMap, drop, elem, filter, foldr, last,
                   lookup, map, notElem, null, unlines, unwords, (++))
 import Data.Either (Either(Left, Right), either)

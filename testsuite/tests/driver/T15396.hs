@@ -1,4 +1,5 @@
 {-# LANGUAGE OverloadedStrings #-}
+import Data.String (fromString)
 import System.IO (print)
 import GHC.SysTools.Ar
 

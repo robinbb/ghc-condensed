@@ -2,6 +2,9 @@ module InferMonad     (Infer, returnI, eachI, thenI, guardI, useI, getSubI,
                        substituteI, unifyI, freshI, freshesI)
                       where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Maybe (Maybe)
 import Data.Bool (Bool)

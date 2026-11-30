@@ -13,7 +13,6 @@ module Distribution.SPDX.LicenseId (
     ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Compat.Lens (set)
 import Distribution.Pretty

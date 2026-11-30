@@ -2,6 +2,9 @@ module MergeSort (
   msortBy
  ) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.List (take)
 import Data.Bool (Bool(False, True), (||))
 import Data.Function (($))

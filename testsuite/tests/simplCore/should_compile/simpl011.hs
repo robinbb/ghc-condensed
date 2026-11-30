@@ -6,6 +6,9 @@
 
 module MHashTable (STHashTable, new, update) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(False))
 import Control.Monad (Monad(return))
 import Prelude (undefined)

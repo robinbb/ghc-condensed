@@ -3,6 +3,7 @@
 -- Test Show on unboxed types
 
 module Main where
+import Prelude (fromInteger)
 import Text.Show (Show)
 import System.IO (print)
 import GHC.Base

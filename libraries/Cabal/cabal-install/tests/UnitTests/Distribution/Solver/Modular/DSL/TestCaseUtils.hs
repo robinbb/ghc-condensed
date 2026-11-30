@@ -30,7 +30,6 @@ module UnitTests.Distribution.Solver.Modular.DSL.TestCaseUtils
   ) where
 
 import Distribution.Solver.Compat.Prelude
-import Prelude ()
 
 import Data.List (elemIndex)
 

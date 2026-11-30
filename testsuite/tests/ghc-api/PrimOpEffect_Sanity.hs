@@ -1,3 +1,4 @@
+import Control.Monad ((>>=))
 import Data.List ((++))
 import Data.Function (($))
 import System.IO (IO, putStrLn)

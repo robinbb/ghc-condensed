@@ -41,6 +41,8 @@ module Data.Binary.Get.Internal (
 
     ) where
 
+import Prelude (fromInteger)
+
 import Data.List (dropWhile, reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right), either)

@@ -2,6 +2,9 @@
 
 module Main where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
 import Data.List (length, lookup, null)
 import Data.Maybe (Maybe(Just))
 import Data.Either (Either(Left))

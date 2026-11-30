@@ -44,6 +44,9 @@ module Data.ByteString.Unsafe (
 
   ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.Bool ((&&))
 import Data.Function (($))
 import Control.Monad (Monad(return))

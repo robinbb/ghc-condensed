@@ -5,6 +5,8 @@
 module T15646a where
 
 
+import Data.Eq ((==))
+
 import Data.Eq (Eq)
 import Data.Ratio (Rational)
 import Prelude (Fractional(fromRational), Num)

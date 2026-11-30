@@ -5,7 +5,6 @@ module Distribution.Types.Module
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import qualified Distribution.Compat.CharParsing as P
 import Distribution.ModuleName

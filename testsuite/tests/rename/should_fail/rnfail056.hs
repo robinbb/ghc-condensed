@@ -5,6 +5,7 @@
 module Foo where
 
 import Data.Eq (Eq)
+import Prelude (fromInteger)
 
 foo = (1,)
 

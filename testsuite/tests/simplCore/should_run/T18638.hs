@@ -3,6 +3,9 @@
 
 module Main (main) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.List (concat, foldr, map)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (otherwise)

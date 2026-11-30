@@ -41,6 +41,8 @@ module Data.Text.Internal.Lazy
     , equal
     ) where
 
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Bool (Bool(False, True), otherwise, (&&))
 import Data.Function (($))

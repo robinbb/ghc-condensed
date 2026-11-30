@@ -1,5 +1,7 @@
 module Op (opName, opName1, opPrec, opPrec1, toOp, toOp1, opAssoc) where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 import Data.String (String)
 

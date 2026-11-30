@@ -19,6 +19,8 @@ module Construct
     , rotateEyeX, rotateEyeY, rotateEyeZ
     ) where
 
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (foldr1, map)
 import Data.Function (($))
 import Data.Ord (Ord(max, min))

@@ -1,5 +1,9 @@
 module Jcb_method ( jcb_method, get_rh1, get_rh3 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import S_Array
 import Defs
 import L_matrix

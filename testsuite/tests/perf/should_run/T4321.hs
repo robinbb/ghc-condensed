@@ -3,6 +3,8 @@
 
 module Main (main) where
 
+import Prelude (fromInteger, fromRational)
+
 import Data.List (map, sum)
 import Data.Function (($))
 import Data.Int (Int)

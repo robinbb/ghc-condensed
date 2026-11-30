@@ -3,6 +3,8 @@
 
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.List (unlines, (++))
 import Data.Function (($))
 import Text.Show (Show(show))

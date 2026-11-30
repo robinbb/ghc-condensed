@@ -1,4 +1,4 @@
-T4093b.hs:35:13: error: [GHC-25897]
+T4093b.hs:39:13: error: [GHC-25897]
     • Could not deduce ‘e ~ C’
       from the context: (EitherCO e (A C O n) (A O O n) ~ A e O n,
                          EitherCO x (A C C n) (A C O n) ~ A C x n)
@@ -7,7 +7,7 @@ T4093b.hs:35:13: error: [GHC-25897]
                                       (EitherCO e (A C O n) (A O O n) ~ A e O n,
                                        EitherCO x (A C C n) (A C O n) ~ A C x n) =>
                                       Block n e x -> A e x n
-        at T4093b.hs:(23,1)-(26,26)
+        at T4093b.hs:(27,1)-(30,26)
       Expected: EitherCO e (A C O n) (A O O n)
         Actual: (MaybeC C (n C O), MaybeC O (n O C))
       ‘e’ is a rigid type variable bound by
@@ -16,7 +16,7 @@ T4093b.hs:35:13: error: [GHC-25897]
                              (EitherCO e (A C O n) (A O O n) ~ A e O n,
                               EitherCO x (A C C n) (A C O n) ~ A C x n) =>
                              Block n e x -> A e x n
-        at T4093b.hs:(23,1)-(26,26)
+        at T4093b.hs:(27,1)-(30,26)
     • In the expression: (JustC n, NothingC)
       In an equation for ‘f’: f n _ = (JustC n, NothingC)
       In an equation for ‘blockToNodeList’:
@@ -37,10 +37,10 @@ T4093b.hs:35:13: error: [GHC-25897]
     • Relevant bindings include
         f :: n C O
              -> EitherCO e (A C O n) (A O O n) -> EitherCO e (A C O n) (A O O n)
-          (bound at T4093b.hs:35:5)
+          (bound at T4093b.hs:39:5)
         l :: n O C
              -> EitherCO e (A C O n) (A O O n) -> EitherCO e (A C C n) (A O C n)
-          (bound at T4093b.hs:38:5)
-        b :: Block n e x (bound at T4093b.hs:29:17)
-        blockToNodeList :: Block n e x -> A e x n (bound at T4093b.hs:29:1)
+          (bound at T4093b.hs:42:5)
+        b :: Block n e x (bound at T4093b.hs:33:17)
+        blockToNodeList :: Block n e x -> A e x n (bound at T4093b.hs:33:1)
 

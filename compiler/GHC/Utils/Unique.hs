@@ -14,6 +14,8 @@ module GHC.Utils.Unique (sameUnique, anyOfUnique) where
 
 #include "MachDeps.h"
 
+import Data.Eq ((==))
+
 import GHC.Prelude.Basic (Bool, Eq((==)), Foldable(elem))
 import GHC.Types.Unique (Unique, Uniquable (getUnique))
 

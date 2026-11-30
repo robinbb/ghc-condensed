@@ -1,5 +1,7 @@
 module Test where
 
+import Prelude (fromInteger, negate)
+
 import Data.Bounded (Bounded(maxBound))
 
 import Data.Word

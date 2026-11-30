@@ -1,5 +1,7 @@
 module Main where
 
+import Control.Monad ((>>))
+
 import Data.List (head)
 import Data.Tuple (fst)
 import Data.Eq (Eq)

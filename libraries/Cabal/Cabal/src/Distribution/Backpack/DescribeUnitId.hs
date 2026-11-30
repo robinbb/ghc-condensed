@@ -2,7 +2,6 @@
 module Distribution.Backpack.DescribeUnitId where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Compat.Stack
 import Distribution.ModuleName

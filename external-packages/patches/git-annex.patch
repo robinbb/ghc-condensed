@@ -191,6 +191,46 @@
  			SerializedOutput h hr ->
  				( \a -> do
  					liftIO $ outputSerialized h BeginPrompt
+--- a/external-packages/vendored/git-annex/Remote/Bup.hs
++++ b/external-packages/vendored/git-annex/Remote/Bup.hs
+@@ -12,7 +12,7 @@ module Remote.Bup (remote) where
+ import qualified Data.Map as M
+ import qualified Data.ByteString as S
+ import qualified Data.ByteString.Lazy as L
+-import Data.ByteString.Lazy.UTF8 (fromString)
++import qualified Data.ByteString.Lazy.UTF8 as BU
+ import Control.Concurrent.Async
+ 
+ import Annex.Common
+@@ -346,7 +346,7 @@ bup2GitRemote (BupRepoRemote r) =
+ bupRef :: Key -> String
+ bupRef k
+ 	| Git.Ref.legal True shown = shown
+-	| otherwise = "git-annex-" ++ show (digestToHash (sha2_256 (fromString shown)))
++	| otherwise = "git-annex-" ++ show (digestToHash (sha2_256 (BU.fromString shown)))
+   where
+ 	shown = serializeKey k
+ 
+--- a/external-packages/vendored/git-annex/Remote/Tahoe.hs
++++ b/external-packages/vendored/git-annex/Remote/Tahoe.hs
+@@ -24,7 +24,7 @@ module Remote.Tahoe (remote) where
+ 
+ import qualified Data.Map as M
+ import Utility.Aeson
+-import Data.ByteString.Lazy.UTF8 (fromString)
++import qualified Data.ByteString.Lazy.UTF8 as BU
+ import Control.Concurrent.STM
+ 
+ import Annex.Common
+@@ -339,7 +339,7 @@ parsePut s = case lines s of
+  - that's true or false.
+  -}
+ parseCheck :: String -> Either String Bool
+-parseCheck s = maybe parseerror (Right . healthy . results) (decode $ fromString s)
++parseCheck s = maybe parseerror (Right . healthy . results) (decode $ BU.fromString s)
+   where
+ 	parseerror
+ 		| null s = Left "tahoe check failed to run"
 --- a/external-packages/vendored/git-annex/Remote/WebDAV/DavLocation.hs
 +++ b/external-packages/vendored/git-annex/Remote/WebDAV/DavLocation.hs
 @@ -48,7 +48,7 @@ keyLocation k = keyDir k ++ fromOsPath (keyFile k)
@@ -329,7 +369,7 @@
  		literalOsPath "subdir" </> toOsPath annexedfile
 --- a/external-packages/vendored/git-annex/Types/GitConfig.hs
 +++ b/external-packages/vendored/git-annex/Types/GitConfig.hs
-@@ -338,6 +338,7 @@ extractGitConfig configsource r = GitConfig
+@@ -337,6 +337,7 @@ extractGitConfig configsource r = GitConfig
  	getbool k d = fromMaybe d $ getmaybebool k
  	getmaybebool k = Git.Config.isTrueFalse' =<< getmaybe' k
  	getmayberead k = readish =<< getmaybe k
@@ -337,7 +377,7 @@
  	getmaybe = fmap fromConfigValue . getmaybe'
  	getmaybe' k = Git.Config.getMaybe k r
  	getlist k = map fromConfigValue $ Git.Config.getList k r
-@@ -583,6 +584,7 @@ extractRemoteGitConfig r remotename = do
+@@ -582,6 +583,7 @@ extractRemoteGitConfig r remotename = do
  	getbool k d = fromMaybe d $ getmaybebool k
  	getmaybebool k = Git.Config.isTrueFalse' =<< getmaybe' k
  	getmayberead k = readish =<< getmaybe k

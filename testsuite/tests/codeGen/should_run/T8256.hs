@@ -3,6 +3,9 @@
 module Main where
 
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Just))
 import System.IO (putStrLn)
 import Prelude (error)

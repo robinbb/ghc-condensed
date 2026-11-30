@@ -25,6 +25,9 @@ module Data.Text.Show
     , unpackCStringAscii#
     ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.Bool (otherwise)
 import Data.Char (Char)
 import Data.Function (($))

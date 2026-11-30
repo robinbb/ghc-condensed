@@ -2,6 +2,8 @@
 
 module T21851_2 where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(True), otherwise)
 import Data.Ord (Ord((<)))
 import Data.Int (Int)

@@ -2,6 +2,8 @@
 {-# OPTIONS_GHC -Wno-x-partial #-}
 module ExtraConstraints3 where
 
+
+
 import qualified Prelude as P
 
 import Prelude (Bool, Bounded, Char, Either, Enum, Eq, FilePath, Floating,

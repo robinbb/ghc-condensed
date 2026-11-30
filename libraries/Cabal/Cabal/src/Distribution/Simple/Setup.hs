@@ -138,7 +138,6 @@ module Distribution.Simple.Setup
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Simple.Flag
 import Distribution.Simple.InstallDirs

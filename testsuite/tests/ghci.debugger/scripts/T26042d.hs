@@ -1,6 +1,8 @@
 
 module Main where
 
+import Control.Monad ((>>))
+
 import System.IO (putStrLn)
 
 main = do

@@ -18,6 +18,9 @@ module Haddock.Backends.Xhtml.Themes
   )
 where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
 import Data.List (concat, concatMap, filter, map, repeat, take, zipWith,
                   (++))
 import Data.Maybe (Maybe, maybe)

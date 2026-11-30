@@ -2,6 +2,9 @@
 
 module Stm052 (main) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import Control.Monad (Monad(return), MonadFail(fail), mapM, sequence)
 import Data.Eq (Eq((/=), (==)))

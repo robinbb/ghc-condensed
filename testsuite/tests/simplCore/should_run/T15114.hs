@@ -3,6 +3,8 @@
 
 module Main where
 
+import Control.Monad ((>>))
+
 import Data.Bool (Bool(True))
 import Data.Char (Char)
 import Control.Monad (Monad(return))

@@ -1,6 +1,9 @@
 
 module Main(main) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger, negate)
+
 import Control.Monad (sequence_)
 import Data.Int (Int)
 import System.IO (IO, print, putStrLn)

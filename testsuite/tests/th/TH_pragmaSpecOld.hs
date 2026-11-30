@@ -3,6 +3,8 @@
 -- regression test for bug introduced (and fixed) while developing !15899
 module TH_pragmaSpecOld where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 import Prelude (Double, Float, Num((*), (+)))
 

@@ -6,6 +6,8 @@ module T4809_IdentityT
     , XML(..)
     ) where
 
+import Control.Monad ((>>=), (>>))
+
 import Data.List (concat, map)
 import Data.Bool (Bool(True))
 import Data.Function (($), (.))

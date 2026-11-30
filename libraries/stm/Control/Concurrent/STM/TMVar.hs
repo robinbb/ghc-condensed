@@ -43,6 +43,7 @@ module Control.Concurrent.STM.TMVar (
   ) where
 
 #ifdef __GLASGOW_HASKELL__
+
 import GHC.Base
 import GHC.Conc
 import GHC.Weak

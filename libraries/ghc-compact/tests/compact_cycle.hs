@@ -1,3 +1,5 @@
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
 import Data.List (cycle, length, take)
 import Control.Monad ((=<<))
 import Text.Show (Show(show))

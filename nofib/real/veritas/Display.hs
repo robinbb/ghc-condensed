@@ -1,5 +1,7 @@
 module Display where
 
+import Prelude (fromInteger)
+
 import Data.List (foldr, (++), (!!))
 import Data.Bool (Bool(False, True))
 import Data.Function ((.))

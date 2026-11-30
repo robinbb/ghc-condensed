@@ -9,6 +9,9 @@
 --
 -- NB. don't forget to run it with +RTS -qm, to disable automatic migration.
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 import Control.Concurrent
 import Control.Monad
 import System.Environment

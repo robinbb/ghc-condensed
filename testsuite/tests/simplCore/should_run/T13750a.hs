@@ -5,6 +5,8 @@
 {-# LANGUAGE ViewPatterns #-}
 module T13750a where
 
+import Prelude (fromInteger)
+
 import Data.List (head, null, tail)
 import Data.Bool (otherwise)
 import Data.Eq (Eq((==)))

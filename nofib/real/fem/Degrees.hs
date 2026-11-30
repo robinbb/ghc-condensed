@@ -12,6 +12,8 @@
 
 module Degrees( ndgrs, getndgr, degreesrlt ) where
 
+import Prelude (fromInteger)
+
 import Data.List (concat, foldl, map, sum, take, (++), (!!))
 import Data.Tuple (fst, snd)
 import Data.Char (Char)

@@ -4,6 +4,8 @@
 
 module T25882 where
 
+import Prelude (fromRational)
+
 import Data.Kind
 import Data.Proxy
 import Data.Typeable

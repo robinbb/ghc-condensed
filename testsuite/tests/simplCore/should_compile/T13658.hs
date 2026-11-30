@@ -7,6 +7,7 @@
 module Bug (bug) where
 
 -- import GHC.Base (seq)
+
 import Unsafe.Coerce (unsafeCoerce)
 
 undefined :: a

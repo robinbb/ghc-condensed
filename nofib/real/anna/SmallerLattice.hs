@@ -8,6 +8,7 @@
 
 
 module SmallerLattice where
+import Prelude (fromInteger)
 import Data.List (concat, drop, filter, foldl, foldl1, foldr, head, init,
                   last, length, map, maximum, minimum, null, reverse,
                   splitAt, tail, take, takeWhile, (++))

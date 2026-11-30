@@ -5,7 +5,6 @@ module Distribution.Types.ModuleReexport
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.ModuleName
 import Distribution.Parsec

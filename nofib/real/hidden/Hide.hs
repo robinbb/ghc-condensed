@@ -1,4 +1,5 @@
 module Hide(hiddenline) where
+import Prelude (fromInteger)
 import Data.List (concat, foldr, map, maximum, minimum)
 import Data.Bool (Bool)
 import Data.Function ((.))

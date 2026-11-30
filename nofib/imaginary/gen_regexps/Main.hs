@@ -8,6 +8,9 @@
 
 module Main (main) where
 
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
+
 import Data.List (concat, foldl, length, map, reverse, span, sum, (++))
 import Data.Bool (otherwise)
 import Data.Function (($))

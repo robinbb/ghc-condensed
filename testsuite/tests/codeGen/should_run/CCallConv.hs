@@ -12,6 +12,9 @@
 -- registers reserved for parameters in your architecture.
 module Main where
 
+import Control.Monad ((>>))
+import Prelude (fromRational, negate)
+
 import Data.List ((++))
 import Data.Function (($), (.))
 import Control.Applicative (Applicative(pure))

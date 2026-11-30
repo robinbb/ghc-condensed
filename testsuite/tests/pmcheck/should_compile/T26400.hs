@@ -4,6 +4,8 @@
 
 module T26400 where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 import GHC.Exts ( UnliftedType )

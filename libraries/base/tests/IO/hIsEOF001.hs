@@ -1,5 +1,6 @@
 -- !!! hIsEOF (on stdout)
 
+import Control.Monad ((>>=))
 import Data.Bool (Bool(False))
 import Control.Monad (Monad(return, (>>)))
 import System.IO (print, putStrLn)

@@ -9,7 +9,6 @@ module Distribution.Types.ModuleRenaming
 
 import Distribution.CabalSpecVersion
 import Distribution.Compat.Prelude hiding (empty)
-import Prelude ()
 
 import Distribution.ModuleName
 import Distribution.Parsec

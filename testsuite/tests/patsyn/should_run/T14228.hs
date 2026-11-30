@@ -2,6 +2,8 @@
 {-# LANGUAGE PatternSynonyms #-}
 module Main where
 
+import Control.Monad ((>>))
+
 import System.IO (putStrLn)
 
 type Maybe' t = (# t | () #)

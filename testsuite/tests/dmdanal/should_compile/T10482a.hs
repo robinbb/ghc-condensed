@@ -7,6 +7,9 @@
 module Foo where
 
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(False, True), otherwise)
 import Data.Ord (Ord((>)))
 import Data.Int (Int)

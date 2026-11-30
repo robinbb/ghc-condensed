@@ -1,6 +1,8 @@
 
  module DataTypes where
 
+ import Prelude (fromInteger)
+
  import Data.List (all, concat, elem, map, null, repeat, reverse, span, take,
                    unlines, unwords, zipWith, (++))
  import Data.Bool (Bool(False, True), not, otherwise, (&&))

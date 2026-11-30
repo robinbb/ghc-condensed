@@ -2,7 +2,6 @@
 {-# LANGUAGE NamedFieldPuns #-}
 {-# LANGUAGE RecordWildCards #-}
 {-# LANGUAGE OverloadedRecordDot, OverloadedRecordUpdate #-}
-{-# LANGUAGE RebindableSyntax #-}
 import Prelude
 
 class HasField x r a | x r -> a where

@@ -35,6 +35,7 @@ module GHC.Parser
 where
 
 -- base
+
 import Control.Monad      ( unless, liftM, when, (<=<) )
 import GHC.Exts
 import Data.Maybe         ( maybeToList )

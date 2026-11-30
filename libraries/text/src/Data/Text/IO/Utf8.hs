@@ -25,7 +25,6 @@ module Data.Text.IO.Utf8
     , putStrLn
     ) where
 
-import Prelude ()
 import Control.Exception (evaluate)
 import Control.Monad ((<=<), (=<<))
 import Data.ByteString (ByteString)

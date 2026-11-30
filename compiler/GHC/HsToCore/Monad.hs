@@ -9,7 +9,7 @@ Monadery used in desugaring
 module GHC.HsToCore.Monad (
         DsM, mapM, mapAndUnzipM,
         initDs, initDsTc, initTcDsForSolver, initDsWithModGuts, fixDs,
-        foldlM, foldrM, whenGOptM, unsetGOptM, unsetWOptM, xoptM,
+        foldlM, foldrM, whenGOptM, unsetGOptM, unsetWOptM, xoptM, goptM,
         Applicative(..),(<$>),
 
         duplicateLocalDs, newSysLocalDs, newSysLocalsDs,

@@ -5,6 +5,8 @@ module T15005 (
     rawAlgorithmWithSize
     ) where
 
+import Prelude (fromInteger)
+
 import Data.Bool (otherwise, (||))
 import Data.Function (const, ($), (.))
 import Data.Eq (Eq((/=), (==)))

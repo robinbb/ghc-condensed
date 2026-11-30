@@ -5,6 +5,9 @@ module Geomfuns(
 mapx, mapy, col, row, lrinvert, antirotate, place, rotatecw,
        tbinvert, tile, t4, xymax) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.List (map, (++))
 import Data.Char (Char)
 import Data.Function ((.))

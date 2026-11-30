@@ -1,3 +1,4 @@
 :set -XOverloadedStrings
+import Data.String (fromString)
 import GHCi.ObjLink
 lookupClosure "blah"

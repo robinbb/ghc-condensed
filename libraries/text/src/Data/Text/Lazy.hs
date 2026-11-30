@@ -214,6 +214,9 @@ module Data.Text.Lazy
     -- , sort
     ) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Prelude (Char, Bool(..), Maybe(..), String,
                 Eq, (==), Ord(..), Ordering(..), Read(..), Show(showsPrec),
                 Monad(..), pure, (<$>),

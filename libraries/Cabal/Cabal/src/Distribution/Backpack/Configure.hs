@@ -12,7 +12,6 @@ module Distribution.Backpack.Configure
   ) where
 
 import Distribution.Compat.Prelude hiding ((<>))
-import Prelude ()
 
 import Distribution.Backpack
 import Distribution.Backpack.ComponentsGraph

@@ -1,6 +1,10 @@
 
 module T14066d where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Maybe (Maybe)
 
 import Data.Proxy

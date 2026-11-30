@@ -2,6 +2,7 @@ Compute digits of e
 Due to John Hughes, Aug 2001
 
 > module Main where
+> import Prelude (fromInteger)
 > import Data.List (concat, head, iterate, map, tail, take, (++))
 > import Data.Bool (otherwise)
 > import Data.Function (($), (.))

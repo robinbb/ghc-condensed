@@ -3,5 +3,5 @@ RebindableFailA: Uncaught exception ghc-internal:GHC.Internal.Exception.ErrorCal
 Failed with error
 
 HasCallStack backtrace:
-  error, called at RebindableFailA.hs:10:10 in main:Main
+  error, called at RebindableFailA.hs:9:10 in main:Main
 

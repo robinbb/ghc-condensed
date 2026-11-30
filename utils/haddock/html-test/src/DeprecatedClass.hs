@@ -1,6 +1,8 @@
 {-# LANGUAGE Haskell2010 #-}
 module DeprecatedClass where
 
+import GHC.Records (getField)
+
 import Prelude
 
 -- | some class

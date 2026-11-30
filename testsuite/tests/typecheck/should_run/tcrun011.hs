@@ -6,6 +6,8 @@
 module Main (main) where
 
 
+import Prelude (fromInteger, negate)
+
 import Data.Bool (Bool(False, True))
 import Data.Int (Int)
 import System.IO (print)

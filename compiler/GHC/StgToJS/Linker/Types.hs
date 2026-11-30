@@ -21,6 +21,8 @@ module GHC.StgToJS.Linker.Types
   )
 where
 
+import Data.String (fromString)
+
 import GHC.StgToJS.Object
 
 import GHC.Unit.Types

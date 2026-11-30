@@ -7,6 +7,8 @@
 
 module T23952 where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(False, True), not)
 import Data.Eq (Eq((==)))
 import Data.Int (Int)

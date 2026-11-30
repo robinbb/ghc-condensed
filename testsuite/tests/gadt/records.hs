@@ -4,6 +4,9 @@
 
 module Main where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.Bool (Bool)
 import Data.Int (Int)
 import System.IO (print)

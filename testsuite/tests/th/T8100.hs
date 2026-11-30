@@ -2,6 +2,8 @@
 
 module T8100 where
 
+import Control.Monad ((>>=))
+
 import Data.Maybe (Maybe(Nothing))
 import Control.Monad (Monad(return))
 import Data.Eq (Eq)

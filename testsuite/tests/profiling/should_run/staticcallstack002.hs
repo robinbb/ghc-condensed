@@ -1,6 +1,8 @@
 {-# LANGUAGE UnboxedTuples #-}
 module Main where
 
+import Control.Monad ((>>))
+
 import Control.Monad ((=<<))
 import System.IO (print)
 import Prelude (undefined)

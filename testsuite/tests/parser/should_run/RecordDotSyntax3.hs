@@ -2,6 +2,10 @@
 
 module Main where
 
+import Control.Monad ((>>))
+import GHC.Records (getField)
+import Prelude (fromInteger)
+
 import Data.Function (id, ($))
 import System.IO (print)
 

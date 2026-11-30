@@ -12,6 +12,8 @@ module Pretty (
       PrettyRep
 ) where
 
+import Prelude (fromInteger)
+
 import Data.List (foldr1, length)
 import Data.Bool (Bool(False, True))
 import Data.Char (Char)

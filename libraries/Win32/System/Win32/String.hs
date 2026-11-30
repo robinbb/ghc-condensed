@@ -16,6 +16,9 @@ module System.Win32.String
   , newTString
   , withTStringBuffer, withTStringBufferLen
   ) where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 import System.Win32.Types
 
 -- | Marshal a dummy Haskell string into a NUL terminated C wide string

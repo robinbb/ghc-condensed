@@ -5,6 +5,7 @@
 -- ==========================================================--
 
 module FrontierMisc2 where
+import Prelude (fromInteger)
 import Data.List (foldr, length, null, take)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True))

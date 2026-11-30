@@ -1,3 +1,4 @@
+import Control.Monad ((>>=), (>>))
 import Data.List (elem, (++))
 import Control.Monad (Monad(return))
 import Data.Int (Int)

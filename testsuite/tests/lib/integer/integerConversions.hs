@@ -1,6 +1,9 @@
 
 module Main (main) where
 
+import Control.Monad ((>>))
+import Prelude (negate)
+
 import Data.List (map)
 import Data.Bool (otherwise)
 import Control.Monad (Monad(return), mapM_)

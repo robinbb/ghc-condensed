@@ -82,8 +82,6 @@ module Distribution.PackageDescription
   , module Distribution.Types.SourceRepo
   ) where
 
-import Prelude ()
-
 -- import Distribution.Compat.Prelude
 
 import Distribution.Types.Benchmark

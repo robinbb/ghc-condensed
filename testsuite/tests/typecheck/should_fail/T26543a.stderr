@@ -1,4 +1,4 @@
-T26543a.hs:18:13: error: [GHC-27958]
+T26543a.hs:22:13: error: [GHC-27958]
     • Couldn't match type ‘t0’ with ‘m0 a0’
       Expected: (Proxy t0, Proxy t0)
         Actual: (Proxy t0, Proxy (m0 a0))

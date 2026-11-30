@@ -3,6 +3,8 @@
 
 module TH where
 
+import GHC.Records (getField)
+
 import Prelude
 
 import Language.Haskell.TH

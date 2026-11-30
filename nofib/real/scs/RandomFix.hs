@@ -23,6 +23,8 @@
 module RandomFix(random) where
 
 
+import Prelude (fromInteger, negate)
+
 import Data.List (foldr, splitAt)
 import Data.Bool ((&&))
 import Data.Ord (Ord((<), (<=), (>)))

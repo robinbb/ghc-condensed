@@ -19,7 +19,6 @@ module Distribution.Client.Freeze
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.Client.Config (SavedConfig (..))
 import Distribution.Client.Dependency

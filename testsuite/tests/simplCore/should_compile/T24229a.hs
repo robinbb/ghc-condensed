@@ -1,5 +1,8 @@
 module T24229a where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Just))
 import Data.Int (Int)
 import Prelude (Num((-)))

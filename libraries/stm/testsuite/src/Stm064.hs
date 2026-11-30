@@ -9,6 +9,9 @@ This was fixed in GHC via
 
 module Stm064 (main) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import Control.Monad (Monad(return, (>>)), MonadFail(fail))
 import Data.Eq (Eq((==)))

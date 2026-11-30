@@ -3,6 +3,8 @@
 
 module Main (main) where
 
+import Prelude (fromInteger)
+
 import Data.Bounded (Bounded(maxBound))
 import System.IO (print)
 import Prelude (Num((-)))

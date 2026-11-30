@@ -3,6 +3,8 @@
 
 module T20376 where
 
+import Prelude (fromInteger)
+
 import GHC.Exts
 import GHC.Word
 import Data.Bits

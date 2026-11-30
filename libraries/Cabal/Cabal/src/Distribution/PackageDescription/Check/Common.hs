@@ -20,7 +20,6 @@ module Distribution.PackageDescription.Check.Common
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Compat.NonEmptySet (toNonEmpty)
 import Distribution.Package

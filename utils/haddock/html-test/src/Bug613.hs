@@ -1,6 +1,11 @@
 {-# LANGUAGE Haskell2010 #-}
 module Bug613  where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import GHC.Records (getField)
+import Prelude (fromInteger, fromRational, negate)
+
 import Prelude (Either(Left, Right))
 
 class Functor f where

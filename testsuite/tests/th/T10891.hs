@@ -3,6 +3,8 @@
 
 module T10891 where
 
+import Control.Monad ((>>=))
+
 import Data.Bool (Bool)
 import Data.Char (Char)
 import Data.Function (id)

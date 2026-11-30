@@ -1,0 +1,28 @@
+# The same names for ghc-internal's own modules, whose homes are its
+# internal modules; modules below GHC.Internal.Num are handled by hand.
+# Priority: GHC.Internal.Classes GHC.Internal.Control.Monad GHC.Internal.Control.Monad.Fail GHC.Internal.Num GHC.Internal.Real GHC.Internal.Data.String GHC.Internal.IsList GHC.Internal.OverloadedLabels GHC.Internal.Records GHC.Internal.Control.Monad.Zip
+# Gate: GHC.Internal.Data.String OverloadedStrings
+# Gate: GHC.Internal.IsList OverloadedLists
+# Gate: GHC.Internal.OverloadedLabels OverloadedLabels
+# Gate: GHC.Internal.Records OverloadedRecordDot
+# Gate: GHC.Internal.Control.Monad.Zip MonadComprehensions
+# Gate-name: guard MonadComprehensions
+# Gate-name: return MonadComprehensions
+# Gate-name: fmap MonadComprehensions
+Eq	==	GHC.Internal.Classes
+Monad	>>=	GHC.Internal.Control.Monad
+Monad	>>	GHC.Internal.Control.Monad
+MonadFail	fail	GHC.Internal.Control.Monad.Fail
+Monad	return	GHC.Internal.Control.Monad
+guard		GHC.Internal.Control.Monad
+Functor	fmap	GHC.Internal.Control.Monad
+Num	fromInteger	GHC.Internal.Num
+Num	negate	GHC.Internal.Num
+Fractional	fromRational	GHC.Internal.Real
+IsString	fromString	GHC.Internal.Data.String
+IsList	fromList	GHC.Internal.IsList
+IsList	fromListN	GHC.Internal.IsList
+IsList	toList	GHC.Internal.IsList
+IsLabel	fromLabel	GHC.Internal.OverloadedLabels
+HasField	getField	GHC.Internal.Records
+MonadZip	mzip	GHC.Internal.Control.Monad.Zip

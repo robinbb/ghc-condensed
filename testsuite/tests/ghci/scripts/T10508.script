@@ -12,6 +12,7 @@ let cmd = return "0"
 
 -- it should work even 'IO' or 'String' is not in scope
 import Prelude ()
+import Prelude (fromInteger)
 :cmd cmd
 
 -- or even when a different 'String' is in scope

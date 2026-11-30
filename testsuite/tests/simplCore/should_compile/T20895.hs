@@ -1,5 +1,8 @@
 module Test where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe, maybe)
 import Data.Function (const, id, ($))
 import Data.Functor (Functor(fmap))

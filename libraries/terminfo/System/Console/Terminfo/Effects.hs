@@ -32,6 +32,8 @@ module System.Console.Terminfo.Effects(
                     protectedOn
                     ) where
 
+import Prelude (fromInteger)
+
 import Data.List (map)
 import Data.Bool (Bool(False))
 import Data.Function (const, ($))

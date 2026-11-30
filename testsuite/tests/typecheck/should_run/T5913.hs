@@ -1,6 +1,8 @@
 {-# LANGUAGE UndecidableInstances #-}
 module Main where
 
+import Control.Monad ((>>))
+
 import Data.Function (id)
 import Text.Show (Show)
 import System.IO (print)

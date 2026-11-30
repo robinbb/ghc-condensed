@@ -6,7 +6,6 @@ module Distribution.Client.SavedFlags
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.Simple.Command
 import Distribution.Simple.UserHooks (Args)

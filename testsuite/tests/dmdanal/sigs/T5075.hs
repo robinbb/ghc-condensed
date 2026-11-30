@@ -2,6 +2,8 @@
 -- the same constructor of a sum type the CPR property.
 module T5075 where
 
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left))
 import Data.Bool (Bool(False, True), otherwise)

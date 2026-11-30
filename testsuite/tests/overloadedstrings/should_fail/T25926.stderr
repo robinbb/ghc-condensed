@@ -1,4 +1,4 @@
-T25926.hs:3:6: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
+T25926.hs:6:6: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
     • No instance for ‘GHC.Internal.Classes.Eq a’
         arising from the literal ‘0’
       Possible fix:
@@ -7,7 +7,7 @@ T25926.hs:3:6: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
     • In the pattern: 0
       In an equation for ‘f’: f () 0 = ()
 
-T25926.hs:4:3: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
+T25926.hs:7:3: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
     • Couldn't match expected type ‘()’
                   with actual type ‘GHC.Internal.Types.Char’
     • In the pattern: 'a'

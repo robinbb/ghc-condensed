@@ -4,7 +4,6 @@ module UnitTests.Distribution.Utils.NubList
     ( tests
     ) where
 
-import Prelude ()
 import Distribution.Compat.Prelude.Internal
 
 import Distribution.Utils.NubList

@@ -1,5 +1,5 @@
 
-A.hs:10:8: error: [GHC-83865]
+A.hs:12:8: error: [GHC-83865]
     • Couldn't match expected type ‘Int’ with actual type ‘(a0, b0)’
     • In the expression: (2, 3)
       In the expression: (1, (2, 3))

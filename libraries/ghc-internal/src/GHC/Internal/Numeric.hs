@@ -17,6 +17,10 @@
 
 module GHC.Internal.Numeric (showIntAtBase, showHex) where
 
+import GHC.Internal.Classes ((==))
+import GHC.Internal.Num (fromInteger)
+import GHC.Internal.Base ((>>=), (>>))
+
 import qualified GHC.Internal.Num as Rebindable (Num(fromInteger))
 import qualified GHC.Internal.Classes as Rebindable (Eq((==)))
 import qualified GHC.Internal.Types as Rebindable

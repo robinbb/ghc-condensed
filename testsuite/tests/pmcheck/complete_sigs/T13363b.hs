@@ -3,6 +3,8 @@
 
 module Lib where
 
+import Prelude (fromInteger)
+
 import Data.Eq (Eq)
 import Prelude (error)
 

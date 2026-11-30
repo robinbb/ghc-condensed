@@ -2,6 +2,8 @@
 {-# LANGUAGE GADTs #-}
 module Bug1050 where
 
+import GHC.Records (getField)
+
 import Prelude
 
 import Data.Kind

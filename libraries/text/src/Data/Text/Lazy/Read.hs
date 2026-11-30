@@ -21,6 +21,9 @@ module Data.Text.Lazy.Read
     , double
     ) where
 
+import Control.Monad ((>>=))
+import Data.String (fromString)
+
 import Data.Either (Either(Left, Right))
 import Data.Bool (Bool, otherwise, (||))
 import Data.Char (Char)

@@ -15,6 +15,8 @@
 --
 module GHC.Internal.Control.Monad.Fail ( MonadFail(fail) ) where
 
+import GHC.Internal.Base ((>>=), (>>))
+
 import GHC.Internal.Base
 import {-# SOURCE #-} GHC.Internal.IO (throwIO)
 import {-# SOURCE #-} GHC.Internal.IO.Exception (userError)

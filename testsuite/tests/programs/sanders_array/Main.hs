@@ -7,6 +7,7 @@ Date: Mon, 28 Oct 91 17:02:19 GMT
 I'm struggling with the following code fragment at the moment:
 -}
 
+import Prelude (fromInteger)
 import Data.Int (Int)
 import Text.Show (Show(show))
 import System.IO (putStrLn)

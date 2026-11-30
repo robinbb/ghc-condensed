@@ -152,6 +152,8 @@ importing any modules it requires:
 > module LambdaLift where
 >
 >
+> import Prelude (fromInteger)
+>
 > import Data.List (filter, foldl, foldr, head, map, maximum, repeat, zip,
 >                   (++))
 > import Data.Tuple (fst)

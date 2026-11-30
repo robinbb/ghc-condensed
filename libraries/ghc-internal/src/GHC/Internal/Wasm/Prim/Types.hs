@@ -18,6 +18,12 @@ module GHC.Internal.Wasm.Prim.Types (
   WouldBlockException (..)
 ) where
 
+import GHC.Internal.Classes ((==))
+import GHC.Internal.Control.Monad ((>>=), (>>))
+import GHC.Internal.Control.Monad.Fail (fail)
+import GHC.Internal.Num (fromInteger, negate)
+import GHC.Internal.Real (fromRational)
+
 import qualified GHC.Internal.Data.Typeable.Internal as Rebindable
 import GHC.Internal.Base
 import GHC.Internal.Exception.Type

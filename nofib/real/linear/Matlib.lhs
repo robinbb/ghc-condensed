@@ -24,6 +24,8 @@ Notes:
 \begin{code}
 module Matlib (scale, precond, uncondition) where
 
+import Prelude (fromInteger)
+
 import Data.List (concat, drop, filter, foldl1, head, last, length, map,
                   take, (++), (!!))
 import Data.Tuple (fst)

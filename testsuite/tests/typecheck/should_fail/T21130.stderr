@@ -1,11 +1,11 @@
-T21130.hs:13:6: error: [GHC-88464]
+T21130.hs:17:6: error: [GHC-88464]
     • Found hole: _ :: t0 -> Int
       Where: ‘t0’ is an ambiguous type variable
     • In the expression: (_ f) :: Int
       In an equation for ‘x’: x = (_ f) :: Int
-    • Relevant bindings include x :: Int (bound at T21130.hs:13:1)
+    • Relevant bindings include x :: Int (bound at T21130.hs:17:1)
 
-T21130.hs:13:8: error: [GHC-39999]
+T21130.hs:17:8: error: [GHC-39999]
     • Ambiguous type variable ‘t0’ arising from a use of ‘f’
       prevents the constraint ‘(Enum (Item t0))’ from being solved.
       Probable fix: use a type annotation to specify what ‘t0’ should be.

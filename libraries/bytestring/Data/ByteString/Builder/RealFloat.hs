@@ -70,6 +70,8 @@ module Data.ByteString.Builder.RealFloat
   , generic
   ) where
 
+import Prelude (fromInteger, negate)
+
 import Data.List (null, replicate, reverse, splitAt, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (otherwise, (&&))

@@ -1,7 +1,8 @@
 
 module Annfail03 where
-import Prelude  -- prelude-imports: no dump; list the names by hand
 -- Testing annotating something with a value defined + Typeabled / Dataed in same module
+
+import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Data
 import Data.Typeable

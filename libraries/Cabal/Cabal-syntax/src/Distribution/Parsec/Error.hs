@@ -8,7 +8,6 @@ module Distribution.Parsec.Error
 import Distribution.Compat.Prelude
 import Distribution.Parsec.Position
 import System.FilePath (normalise)
-import Prelude ()
 
 -- | Parser error.
 data PError = PError Position String

@@ -21,7 +21,6 @@ module Distribution.Client.Types.Repo
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Network.URI (URI (..), nullURI, parseAbsoluteURI, uriToString)
 

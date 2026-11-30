@@ -4,6 +4,7 @@ module Data.Binary.Internal
  ( accursedUnutterablePerformIO ) where
 
 #if MIN_VERSION_bytestring(0,10,6)
+
 import Data.ByteString.Internal( accursedUnutterablePerformIO )
 #else
 import Data.ByteString.Internal( inlinePerformIO )

@@ -1,6 +1,8 @@
 {-# LANGUAGE Haskell2010 #-}
 module Unicode2 where
 
+import GHC.Records (getField)
+
 import Prelude
 
 -- | All of the following work with a unicode character ü:

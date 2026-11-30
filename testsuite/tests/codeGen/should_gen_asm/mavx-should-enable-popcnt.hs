@@ -1,5 +1,6 @@
 -- `-mavx` should imply `-msse4.2`.
 -- See https://gitlab.haskell.org/ghc/ghc/-/issues/24989
+import Prelude (fromInteger)
 import Data.Int (Int)
 import System.IO (IO, print)
 import Prelude (Num((+)))

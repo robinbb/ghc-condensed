@@ -1,140 +1,140 @@
-Modifiers.hs:13:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+Modifiers.hs:15:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
     Unrecognised modifier %()
 
-Modifiers.hs:15:5: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+Modifiers.hs:17:5: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
     Unrecognised modifier %()
-
-Modifiers.hs:16:5: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
-    Unrecognised modifier %True
-
-Modifiers.hs:17:5: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
-    Unrecognised modifier %False
-
-Modifiers.hs:17:5: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
-    • Unrecognised modifier %True
-    • In the definition of data constructor ‘D3’
-      In the data type declaration for ‘D’
-
-Modifiers.hs:17:5: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
-    • Unrecognised modifier %True
-    • In the definition of data constructor ‘D3’
-      In the data type declaration for ‘D’
 
 Modifiers.hs:18:5: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
-    Unrecognised modifier %Bool
-
-Modifiers.hs:20:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
-    Unrecognised modifier %()
-
-Modifiers.hs:22:3: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
-    Unrecognised modifier %()
-
-Modifiers.hs:23:3: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
     Unrecognised modifier %True
 
-Modifiers.hs:24:3: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+Modifiers.hs:19:5: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
     Unrecognised modifier %False
 
-Modifiers.hs:24:3: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+Modifiers.hs:19:5: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
     • Unrecognised modifier %True
-    • In the definition of data constructor ‘D3'’
-      In the data type declaration for ‘D'’
+    • In the definition of data constructor ‘D3’
+      In the data type declaration for ‘D’
+
+Modifiers.hs:19:5: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+    • Unrecognised modifier %True
+    • In the definition of data constructor ‘D3’
+      In the data type declaration for ‘D’
+
+Modifiers.hs:20:5: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+    Unrecognised modifier %Bool
+
+Modifiers.hs:22:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+    Unrecognised modifier %()
 
 Modifiers.hs:24:3: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
-    • Unrecognised modifier %True
-    • In the definition of data constructor ‘D3'’
-      In the data type declaration for ‘D'’
+    Unrecognised modifier %()
 
 Modifiers.hs:25:3: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
-    Unrecognised modifier %Bool
-
-Modifiers.hs:27:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
-    Unrecognised modifier %()
-
-Modifiers.hs:28:13: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
     Unrecognised modifier %True
 
-Modifiers.hs:28:13: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
-    • Unrecognised modifier %False
-    • In the definition of data constructor ‘N’
-      In the newtype declaration for ‘N’
-
-Modifiers.hs:28:13: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
-    • Unrecognised modifier %False
-    • In the definition of data constructor ‘N’
-      In the newtype declaration for ‘N’
-
-Modifiers.hs:30:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
-    Unrecognised modifier %()
-
-Modifiers.hs:32:3: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
-    Unrecognised modifier %True
-
-Modifiers.hs:32:3: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
-    • Unrecognised modifier %False
-    • In the definition of data constructor ‘N'’
-      In the newtype declaration for ‘N'’
-
-Modifiers.hs:32:3: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
-    • Unrecognised modifier %False
-    • In the definition of data constructor ‘N'’
-      In the newtype declaration for ‘N'’
-
-Modifiers.hs:34:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
-    Unrecognised modifier %()
-
-Modifiers.hs:36:5: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
-    Unrecognised modifier %()
-
-Modifiers.hs:37:5: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
-    Unrecognised modifier %True
-
-Modifiers.hs:39:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
-    Unrecognised modifier %()
-
-Modifiers.hs:41:3: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
-    Unrecognised modifier %()
-
-Modifiers.hs:42:3: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
-    Unrecognised modifier %True
-
-Modifiers.hs:44:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
-    Unrecognised modifier %True
-
-Modifiers.hs:44:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
-    Unrecognised modifier %()
-
-Modifiers.hs:47:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+Modifiers.hs:26:3: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
     Unrecognised modifier %False
 
-Modifiers.hs:47:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+Modifiers.hs:26:3: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+    • Unrecognised modifier %True
+    • In the definition of data constructor ‘D3'’
+      In the data type declaration for ‘D'’
+
+Modifiers.hs:26:3: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+    • Unrecognised modifier %True
+    • In the definition of data constructor ‘D3'’
+      In the data type declaration for ‘D'’
+
+Modifiers.hs:27:3: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+    Unrecognised modifier %Bool
+
+Modifiers.hs:29:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+    Unrecognised modifier %()
+
+Modifiers.hs:30:13: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
     Unrecognised modifier %True
 
-Modifiers.hs:47:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+Modifiers.hs:30:13: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+    • Unrecognised modifier %False
+    • In the definition of data constructor ‘N’
+      In the newtype declaration for ‘N’
+
+Modifiers.hs:30:13: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+    • Unrecognised modifier %False
+    • In the definition of data constructor ‘N’
+      In the newtype declaration for ‘N’
+
+Modifiers.hs:32:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
     Unrecognised modifier %()
 
-Modifiers.hs:52:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+Modifiers.hs:34:3: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+    Unrecognised modifier %True
+
+Modifiers.hs:34:3: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+    • Unrecognised modifier %False
+    • In the definition of data constructor ‘N'’
+      In the newtype declaration for ‘N'’
+
+Modifiers.hs:34:3: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+    • Unrecognised modifier %False
+    • In the definition of data constructor ‘N'’
+      In the newtype declaration for ‘N'’
+
+Modifiers.hs:36:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
     Unrecognised modifier %()
 
-Modifiers.hs:55:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+Modifiers.hs:38:5: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+    Unrecognised modifier %()
+
+Modifiers.hs:39:5: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+    Unrecognised modifier %True
+
+Modifiers.hs:41:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+    Unrecognised modifier %()
+
+Modifiers.hs:43:3: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+    Unrecognised modifier %()
+
+Modifiers.hs:44:3: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+    Unrecognised modifier %True
+
+Modifiers.hs:46:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+    Unrecognised modifier %True
+
+Modifiers.hs:46:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+    Unrecognised modifier %()
+
+Modifiers.hs:49:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+    Unrecognised modifier %False
+
+Modifiers.hs:49:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+    Unrecognised modifier %True
+
+Modifiers.hs:49:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+    Unrecognised modifier %()
+
+Modifiers.hs:54:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+    Unrecognised modifier %()
+
+Modifiers.hs:57:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
     • Unrecognised modifier %True
     • When checking declaration:
         %True
         foreign import ccall safe "test" someImport :: Int
 
-Modifiers.hs:58:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+Modifiers.hs:60:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
     • Unrecognised modifier %True
     • When checking declaration:
         %True
         foreign export ccall "someImport" someImport :: Int
 
-Modifiers.hs:61:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+Modifiers.hs:63:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
     Unrecognised modifier %()
 
-Modifiers.hs:66:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+Modifiers.hs:68:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
     Unrecognised modifier %()
 
-Modifiers.hs:69:2: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+Modifiers.hs:71:2: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
     • Unrecognised modifier %1
     • In the pattern: %1 pat
       In a pattern binding:
@@ -143,60 +143,60 @@ Modifiers.hs:69:2: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)
           where
               x = \ (%() y) -> y
 
-Modifiers.hs:70:15: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+Modifiers.hs:72:15: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
     • Unrecognised modifier %()
     • In the pattern: %() y
       In the expression: \ (%() y) -> y
       In an equation for ‘x’: x = \ (%() y) -> y
 
-Modifiers.hs:72:32: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+Modifiers.hs:74:32: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
     • Unrecognised modifier %m
     • In the type signature: f1 :: forall (m :: Bool) a b. a %m -> b
 
-Modifiers.hs:81:7: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+Modifiers.hs:83:7: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
     • Unrecognised modifier %()
     • In the type signature: f4 :: a %() -> b
 
-Modifiers.hs:85:8: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+Modifiers.hs:87:8: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
     • Unrecognised modifier %(Just m)
     • In the type signature: f5a :: a %(Just m) -> b
 
-Modifiers.hs:88:8: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+Modifiers.hs:90:8: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
     • Unrecognised modifier %Just
     • In the type signature: f5b :: a %Just -> b
 
-Modifiers.hs:91:8: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+Modifiers.hs:93:8: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
     • Unrecognised modifier %Nothing
     • In the type signature: f5c :: a %Nothing -> b
 
-Modifiers.hs:106:21: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+Modifiers.hs:108:21: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
     • Unrecognised modifier %()
     • In the type ‘Int %() -> Int’
       In the expression: idt (Int %() -> Int) (+ 1)
       In an equation for ‘visForallApp’:
           visForallApp = idt (Int %() -> Int) (+ 1)
 
-Modifiers.hs:114:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+Modifiers.hs:116:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
     Unrecognised modifier %a
 
-Modifiers.hs:117:14: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+Modifiers.hs:119:14: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
     Unrecognised modifier %a
 
-Modifiers.hs:128:12: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+Modifiers.hs:130:12: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
     Unrecognised modifier %a
 
-Modifiers.hs:131:3: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+Modifiers.hs:133:3: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
     Unrecognised modifier %a
 
-Modifiers.hs:157:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+Modifiers.hs:159:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
     Unrecognised modifier %CT1
 
-Modifiers.hs:160:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+Modifiers.hs:162:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
     Unrecognised modifier %CT2Con
 
-Modifiers.hs:163:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+Modifiers.hs:165:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
     Unrecognised modifier %CT2Con'
 
-Modifiers.hs:167:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+Modifiers.hs:169:1: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
     Unrecognised modifier %CT3
 

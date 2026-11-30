@@ -1,6 +1,8 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
 import Data.List (map)
 import Data.Function (($))
 import Data.Bounded (Bounded(maxBound))

@@ -1,3 +1,5 @@
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
 import Data.List (sum)
 import System.IO (print)
 import Foreign.StablePtr

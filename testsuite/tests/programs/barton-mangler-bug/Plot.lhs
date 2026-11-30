@@ -12,6 +12,7 @@ anticipate using any modules (although this may change).
 Now we give the type of the function.  This consists of a file name, a
 list of values, and a function that goes from the appropriate types.
 
+> import Prelude (fromInteger, fromRational)
 > import Data.List ((++))
 > import Data.Bool (Bool, otherwise, (&&))
 > import Data.Ord (Ord((<), (>)))

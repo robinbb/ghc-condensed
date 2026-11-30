@@ -1,5 +1,8 @@
 module LatePlugin where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
 import Data.List (map, (++))
 import Data.Tuple (uncurry)
 import Data.Function (($), (.))

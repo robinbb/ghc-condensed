@@ -1,5 +1,7 @@
 module T20203 where
 
+import Prelude (fromInteger)
+
 import Data.Bits
 import Data.Int
 

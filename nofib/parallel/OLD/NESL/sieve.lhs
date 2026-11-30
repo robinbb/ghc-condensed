@@ -9,6 +9,9 @@ Based on the NESL code presented in:
    URL: http://www.cs.cmu.edu/~scandal/nesl/alg-numerical.html
 
 \begin{code}
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 #if defined(GRAN)
 import Strategies
 #endif

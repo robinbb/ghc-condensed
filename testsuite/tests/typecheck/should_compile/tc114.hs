@@ -5,6 +5,8 @@
 
 module ShouldCompile where
 
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Just))
 import Prelude (Num)
 

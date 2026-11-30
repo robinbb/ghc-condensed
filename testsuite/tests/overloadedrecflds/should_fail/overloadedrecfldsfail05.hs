@@ -2,6 +2,8 @@
 
 module Main (main, T(MkT)) where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 import System.IO (print)
 

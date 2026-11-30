@@ -2,6 +2,10 @@
 {-# LANGUAGE TypeFamilies #-}
 module Main where
 
+import Data.Eq ((==))
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.List (concatMap, filter, map)
 import Data.Bool (Bool(True), not)
 import Data.Function (($), (.))
@@ -46,7 +50,7 @@ type TypeSynonymFoo = Int
 data RecordFoo = RecordFoo { recordFoo :: Int }
 
 points :: [(Int,Int)]
-points = [(25,1), (27,9), (29,1), (31,6), (33,6), (35,7), (37,2), (39,9), (41,13), (42,13), (44,6), (46,30)]
+points = [(29,1), (31,9), (33,1), (35,6), (37,6), (39,7), (41,2), (43,9), (45,13), (46,13), (48,6), (50,30)]
 
 getIdentifierEntityInfo :: HieFile -> Identifier -> S.Set EntityInfo
 getIdentifierEntityInfo hf (Right ident) = M.findWithDefault S.empty ident (hie_entity_infos hf)

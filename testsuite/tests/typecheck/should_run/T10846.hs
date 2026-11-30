@@ -2,6 +2,8 @@
 
 module Main where
 
+import Control.Monad ((>>))
+
 import Data.List (map)
 import Data.Tuple (snd)
 import Data.Function (($), (.))

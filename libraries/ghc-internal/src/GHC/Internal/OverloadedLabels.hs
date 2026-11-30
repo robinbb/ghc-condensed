@@ -22,9 +22,9 @@
 --
 -- plus a wanted constraint @IsLabel "foo" alpha@.
 --
--- Note that if @RebindableSyntax@ is enabled, the desugaring of
--- overloaded label syntax will make use of whatever @fromLabel@ is in
--- scope.
+-- The desugaring of overloaded label syntax makes use of whatever
+-- @fromLabel@ is in scope (the syntax is rebindable), so a module using
+-- the syntax imports this one or defines its own.
 --
 -----------------------------------------------------------------------------
 
@@ -32,8 +32,7 @@
 -- ~~~~~~~~~~~~~~~~~~~~~~~~
 -- An overloaded label is represented by the 'HsOverLabel' constructor
 -- of 'HsExpr', which stores the 'FastString' text of the label and an
--- optional id for the 'fromLabel' function to use (if
--- RebindableSyntax is enabled) .  The renamer transforms it into
+-- optional id for the 'fromLabel' function to use.  The renamer transforms it into
 -- a call to 'fromLabel'.
 -- See Note [Handling overloaded and rebindable constructs] in GHC.Rename.Expr.
 

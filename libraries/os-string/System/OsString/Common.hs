@@ -143,6 +143,10 @@ module System.OsString.MODULE_NAME
 where
 
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import System.OsString.Internal.Exception
 import System.OsString.Internal.Types (
 #ifdef WINDOWS

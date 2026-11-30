@@ -57,6 +57,8 @@ module Data.Text.Lazy.Encoding
     , encodeUtf8BuilderEscaped
     ) where
 
+import Prelude (fromInteger)
+
 import Data.List (foldr)
 import Data.Either (Either)
 import Data.Bool (otherwise)

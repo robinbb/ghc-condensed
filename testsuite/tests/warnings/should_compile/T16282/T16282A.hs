@@ -6,6 +6,8 @@
 
 module T16282A where
 
+import Prelude (fromInteger)
+
 import Data.Function (($), (.))
 import Control.Monad (Monad(return, (>>)))
 import Data.Foldable (Foldable)

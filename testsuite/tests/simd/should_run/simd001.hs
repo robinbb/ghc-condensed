@@ -3,6 +3,7 @@
 -- !!! test the lifting of unlifted vector types and
 -- defining various typeclass instances for the lifted types
 
+import Control.Monad ((>>))
 import Data.Bool ((&&))
 import Data.Function (($))
 import Data.Eq (Eq((==)))

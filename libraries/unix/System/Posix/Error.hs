@@ -26,6 +26,8 @@ module System.Posix.Error (
         throwErrnoPathIfMinus1Retry_
   ) where
 
+import Prelude (fromInteger, negate)
+
 import Data.Bool (Bool)
 import Data.Function (($))
 import Data.Eq (Eq((==)))

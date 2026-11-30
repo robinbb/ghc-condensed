@@ -1,6 +1,10 @@
 {-# LANGUAGE ImplicitParams #-}
 module T7525 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Bool (Bool(True), (&&))
 
 hmm :: Bool

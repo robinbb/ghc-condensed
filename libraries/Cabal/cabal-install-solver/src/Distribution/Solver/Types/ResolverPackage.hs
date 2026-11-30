@@ -7,7 +7,6 @@ module Distribution.Solver.Types.ResolverPackage
     ) where
 
 import Distribution.Solver.Compat.Prelude
-import Prelude ()
 
 import Distribution.Solver.Types.InstSolverPackage
 import Distribution.Solver.Types.SolverId

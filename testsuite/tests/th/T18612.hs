@@ -2,6 +2,8 @@
 {-# OPTIONS_GHC -ddump-splices #-}
 module T18612 where
 
+import Prelude (fromInteger)
+
 import Data.Functor.Identity
 import Data.Proxy
 import Language.Haskell.TH

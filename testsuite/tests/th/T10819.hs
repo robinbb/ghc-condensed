@@ -3,6 +3,8 @@
 
 module T10819 where
 
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Nothing))
 import Data.Int (Int)
 

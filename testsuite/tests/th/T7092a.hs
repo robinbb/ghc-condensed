@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T7092a where
 
+import Control.Monad ((>>=))
+
 import Data.Function (($))
 import Data.Int (Int)
 import Prelude (Num((+)))

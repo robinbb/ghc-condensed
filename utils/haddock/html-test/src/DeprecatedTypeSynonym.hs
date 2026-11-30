@@ -2,6 +2,8 @@
 
 module DeprecatedTypeSynonym where
 
+import GHC.Records (getField)
+
 import Prelude
 
 -- | some documentation

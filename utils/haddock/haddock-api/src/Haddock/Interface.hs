@@ -36,6 +36,9 @@ module Haddock.Interface (
 ) where
 
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
 import Data.List (concatMap, drop, elem, filter, length, map, notElem, null,
                   reverse, (++))
 import Data.Bool (Bool(False, True), not, otherwise, (&&))

@@ -20,7 +20,6 @@ module Distribution.Solver.Types.PkgConfigDb
     ) where
 
 import Distribution.Solver.Compat.Prelude
-import Prelude ()
 
 import           Control.Exception        (handle)
 import           Control.Monad            (mapM)

@@ -1,3 +1,6 @@
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 import Data.Char (isDigit)
 import Data.Foldable (toList)
 import Data.List (stripPrefix)

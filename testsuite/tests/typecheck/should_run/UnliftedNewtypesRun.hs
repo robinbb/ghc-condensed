@@ -2,6 +2,7 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnliftedNewtypes #-}
 
+import Control.Monad ((>>))
 import Text.Show (Show)
 import System.IO (print)
 import GHC.Int (Int(I#))

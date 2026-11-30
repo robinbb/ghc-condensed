@@ -1,5 +1,7 @@
 module D where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 import System.IO (IO)
 import Prelude (Num((+)))

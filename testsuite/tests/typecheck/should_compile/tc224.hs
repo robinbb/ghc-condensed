@@ -1,6 +1,9 @@
 {-# OPTIONS_GHC -XOverloadedStrings #-}
 module T where
 
+import Data.Eq ((==))
+import Control.Monad ((>>))
+
 import Data.Function (($))
 import Data.Eq (Eq)
 import Text.Show (Show)

@@ -1,3 +1,4 @@
+import Prelude (fromInteger)
 import TupleN
 
 tuple3 x = $(tuple 3) x

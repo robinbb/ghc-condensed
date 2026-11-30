@@ -2,6 +2,8 @@
 
 module T12926 where
 
+import Prelude (fromInteger)
+
 import Text.Show (Show)
 import Prelude (Integer)
 

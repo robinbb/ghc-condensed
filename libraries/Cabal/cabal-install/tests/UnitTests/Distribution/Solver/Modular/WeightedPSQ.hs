@@ -3,6 +3,8 @@ module UnitTests.Distribution.Solver.Modular.WeightedPSQ
   ( tests
   ) where
 
+import Prelude (fromInteger, negate)
+
 import Data.List (reverse, (++))
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool(False, True), (&&))

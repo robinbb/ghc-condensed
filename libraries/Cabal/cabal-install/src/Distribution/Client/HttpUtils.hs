@@ -20,7 +20,6 @@ module Distribution.Client.HttpUtils
 
 import Distribution.Client.Compat.Prelude hiding (Proxy (..))
 import Distribution.Utils.Generic
-import Prelude ()
 
 import qualified Control.Exception as Exception
 import Distribution.Client.Types

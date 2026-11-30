@@ -25,6 +25,8 @@ module Documentation.Haddock.Parser
   , Identifier
   ) where
 
+import Data.String (fromString)
+
 import Control.Applicative
 import Control.Arrow (first)
 import Control.Monad

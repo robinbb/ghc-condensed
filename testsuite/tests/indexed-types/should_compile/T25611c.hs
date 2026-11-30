@@ -6,6 +6,8 @@
 
 module T25611c where
 
+import Prelude (fromInteger)
+
 import GHC.Int (Int(I#))
 import GHC.Word (Word(W#))
 import GHC.Exts (Int#,Word#)

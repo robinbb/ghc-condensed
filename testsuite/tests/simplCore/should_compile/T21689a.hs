@@ -16,6 +16,9 @@ module T21689a
   , gunfold'
   ) where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
 import Data.Tuple (fst)
 import Data.Function (id, ($), (.))
 import Control.Monad (Monad(return), (=<<))

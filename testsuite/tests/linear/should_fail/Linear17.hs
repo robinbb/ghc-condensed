@@ -1,9 +1,12 @@
 {-# LANGUAGE LinearTypes #-}
 {-# LANGUAGE UnicodeSyntax #-}
-{-# LANGUAGE RebindableSyntax #-}
 module Linear17 where
 
 -- Rebindable do notation
+
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Prelude (fromInteger, fromRational, negate)
 
 (>>=) :: a ⊸ (a ⊸ b) ⊸ b
 (>>=) x f = f x

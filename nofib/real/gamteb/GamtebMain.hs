@@ -15,6 +15,8 @@
 
 module GamtebMain (gamteb) where
 
+import Prelude (fromInteger, fromRational)
+
 import Data.List ((++))
 import Data.Char (Char)
 import Data.Ord (Ord((<=)))

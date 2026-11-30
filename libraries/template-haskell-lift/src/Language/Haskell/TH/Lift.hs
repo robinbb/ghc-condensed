@@ -76,6 +76,6 @@ liftAddrCompat fptr off len =
        pure $ LitE $ StringPrimL $ words
 #endif
 
--- | A compatibility shim for lifting an 'Int' value without triggering bugs if @RebindableSyntax@ is used in a module.
+-- | A compatibility shim for lifting an 'Int' value without triggering bugs with rebindable syntax.
 liftIntCompat :: Quote m => Integer -> m Exp
 liftIntCompat n = pure $ AppE (ConE 'I#) (LitE (IntPrimL n))

@@ -4,6 +4,8 @@
 -- testing that the plugin can alter the parsed representation
 module A where
 
+import Prelude (fromInteger)
+
 import Data.List (map)
 import Text.Show (Show(show))
 

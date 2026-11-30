@@ -1,5 +1,7 @@
 module A where
 
+import Prelude (fromInteger)
+
 import Data.List (sum)
 import Data.Int (Int)
 import Data.String (String)

@@ -13,7 +13,6 @@ module Distribution.Client.CmdPath
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.Client.CmdInstall.ClientInstallFlags
   ( cinstInstalldir

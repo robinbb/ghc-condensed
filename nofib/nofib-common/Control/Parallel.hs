@@ -25,6 +25,9 @@
 module Control.Parallel (
           par, pseq
     ) where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 
 #ifdef __GLASGOW_HASKELL__
 import qualified GHC.Conc (par, pseq)

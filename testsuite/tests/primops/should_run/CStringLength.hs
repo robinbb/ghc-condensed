@@ -2,6 +2,8 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Data.Function (($))
 import Data.Eq (Eq((==)))
 import System.IO (IO, print, putStr)

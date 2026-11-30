@@ -16,6 +16,9 @@ to use in IFL08 paper on Parallel-Haskell-on-multicore.
 ------------------------------------------------- -}
 
 module Main(main) where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 import System.Environment
 import Data.List
 

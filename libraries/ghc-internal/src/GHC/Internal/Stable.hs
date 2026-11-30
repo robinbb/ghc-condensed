@@ -28,6 +28,8 @@ module GHC.Internal.Stable (
         castPtrToStablePtr
     ) where
 
+import GHC.Internal.Base ((>>=), (>>))
+
 import GHC.Internal.Base
 import GHC.Internal.Prim (
     StablePtr#, deRefStablePtr#, eqStablePtr#, makeStablePtr#,

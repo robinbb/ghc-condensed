@@ -61,6 +61,7 @@
 -- e.g.
 -- blackscholes 100000 100 4
 
+import Prelude (fromInteger, fromRational, negate)
 import Data.List ((++))
 import Data.Bool (Bool(False, True), not)
 import Data.Function (($))

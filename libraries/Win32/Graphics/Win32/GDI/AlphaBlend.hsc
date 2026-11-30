@@ -11,6 +11,9 @@
    Provides alpha blending  functionality.
 -}
 module Graphics.Win32.GDI.AlphaBlend where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 import Foreign.Storable         ( Storable(..) )
 import Foreign.Ptr              ( Ptr )
 import Graphics.Win32.GDI.Types ( HDC )

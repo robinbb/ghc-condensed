@@ -4,6 +4,8 @@
 
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.List (product)
 import Data.Eq (Eq((==)))
 import Text.Show (Show(show))

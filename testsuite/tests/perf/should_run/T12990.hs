@@ -2,6 +2,7 @@
 -- This led to unnecessary boxing when partially applying to unpacked fields.
 
 module Main where
+import Prelude (fromInteger)
 import Data.Bool (otherwise)
 import Data.Function (($), (.))
 import Data.Functor ((<$>))

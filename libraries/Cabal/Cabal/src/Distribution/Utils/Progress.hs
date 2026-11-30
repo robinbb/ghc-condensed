@@ -12,7 +12,6 @@ module Distribution.Utils.Progress
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import qualified Data.Monoid as Mon
 

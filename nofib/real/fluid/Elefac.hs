@@ -12,6 +12,8 @@
 
 module Elefac ( get_el_det_fac ) where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 import Prelude (Fractional((/)), Num(abs, (*), (-)))
 

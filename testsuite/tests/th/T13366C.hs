@@ -2,6 +2,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 {-# OPTIONS_GHC -optc-DA_MACRO=1 -optcxx-DA_MACRO=1 #-}
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Data.List (unlines)
 import Data.Function (($))
 import Control.Monad (Monad(return, (>>=)))

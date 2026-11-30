@@ -13,7 +13,6 @@
 module Distribution.Simple.Program.ResponseFile (withResponseFile) where
 
 import System.IO (TextEncoding, hClose, hPutStr, hSetEncoding)
-import Prelude ()
 
 import Distribution.Compat.Prelude
 import Distribution.Simple.Utils (TempFileOptions, debug, withTempFileEx)

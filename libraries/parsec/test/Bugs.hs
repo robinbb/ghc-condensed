@@ -3,6 +3,10 @@ module Bugs
        ( bugs
        ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Test.Tasty
 
 import qualified Bugs.Bug2

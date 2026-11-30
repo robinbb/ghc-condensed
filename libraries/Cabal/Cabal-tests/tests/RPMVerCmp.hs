@@ -2,6 +2,10 @@
 {-# LANGUAGE OverloadedStrings        #-}
 module Main where
 
+import Control.Monad ((>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
 import Data.List (filter, map, (++))
 import Data.Function (flip, ($), (.))
 import Data.Functor (Functor(fmap))

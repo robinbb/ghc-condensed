@@ -1,4 +1,4 @@
-T13601.hs:19:16: error: [GHC-83865]
+T13601.hs:21:16: error: [GHC-83865]
     • Couldn't match kind ‘Rep rep’ with ‘LiftedRep’
       Expected kind ‘Type’, but ‘Logic a’ has kind ‘TYPE (Rep rep)’
     • In the first argument of ‘Boolean’, namely ‘(Logic a)’

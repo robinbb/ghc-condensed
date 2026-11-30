@@ -2,6 +2,9 @@
 {-# LANGUAGE UnboxedTuples, UnboxedSums #-}
 
 module Main where
+import Control.Monad (return, (>>), (>>=))
+import GHC.OverloadedLabels (fromLabel)
+import Prelude (fromInteger, fromRational)
 import Data.List (reverse)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (($))

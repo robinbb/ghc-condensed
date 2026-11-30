@@ -2,6 +2,10 @@ module Test.Calendar.MonthDay (
     testMonthDay,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (concat, map, unlines, (++))
 import Data.Bool (Bool(False, True))
 import Data.Function (($))

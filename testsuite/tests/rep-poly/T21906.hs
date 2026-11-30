@@ -4,6 +4,10 @@
 
 module T21906 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import GHC.Exts
 
 -- These should be rejected because representation-polymorphism

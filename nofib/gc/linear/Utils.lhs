@@ -13,6 +13,10 @@ traceIndex :: String -> [a] -> Int -> a
 traceIndex name lst i = trace name (lst!!i)
 -}
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 map2 :: (a -> b -> c) -> [a] -> [b] -> [c]
 map2 f x y = [f a b | (a,b) <- zip x y]
 

@@ -18,12 +18,14 @@ module Data.Text.Lazy.Builder.RealFloat
     , formatRealFloat
     ) where
 
+import Data.String (fromString)
+
 import Data.Array.Base (unsafeAt)
 import Data.Array.IArray
 import Data.Text.Internal.Builder.Functions ((<>), i2d)
 import Data.Text.Lazy.Builder.Int (decimal)
 import Data.Text.Internal.Builder.RealFloat.Functions (roundTo)
-import Data.Text.Lazy.Builder
+import Data.Text.Lazy.Builder hiding (fromString)  -- the class method is the literals' fromString
 import qualified Data.Text as T
 #if MIN_VERSION_base(4,11,0)
 import Prelude hiding ((<>))

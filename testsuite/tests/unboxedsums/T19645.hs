@@ -3,6 +3,8 @@
 {-# LANGUAGE UnboxedTuples             #-}
 module Main (main) where
 
+import Prelude (fromInteger)
+
 import System.IO (print)
 
 import GHC.Base

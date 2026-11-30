@@ -1,6 +1,7 @@
 -- test performance of a mutable store represented as an IOArray of lists.
 
 module Main where
+import Prelude (fromInteger)
 import Text.Read (read)
 import System.IO (IO)
 --import Store1

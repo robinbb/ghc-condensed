@@ -101,11 +101,11 @@ using overloaded labels #foo as an example:
 In effect, the renamer does a bit of desugaring. Recall GHC.Hs.Expr
 Note [Rebindable syntax and XXExprGhcRn], which describes the use of XXExprGhcRn.
 
-RebindableSyntax:
-  If RebindableSyntax is off we use the built-in 'fromLabel', defined in
-     GHC.Builtin.KnownKeys.fromLabelClassOpName
-  If RebindableSyntax if ON, we look up "fromLabel" in the environment
-     to get whichever one is in scope.
+Rebindable syntax:
+  We look up "fromLabel" in the environment to get whichever one is in
+  scope; only generated code uses the built-in 'fromLabel', defined in
+  GHC.Builtin.KnownKeys.fromLabelClassOpName (Note [Standard syntax names]
+  in GHC.Rename.Env).
 This is accomplished by lookupSyntaxName, and it applies to all the
 constructs below.
 
@@ -213,7 +213,7 @@ and the reasons for doing so.
   --------------------
   `HsIf` expansions are expanded in the Renamer becuase it is more convinent
   to do so there and then not worry about it in the later stage.
-  `-XRebindableSyntax` is used to decide whether we use the `HsIf` or user defined if
+  Whether an `ifThenElse` is in scope decides whether we use the `HsIf` or user defined if
 
 
   ** `OpApp` Expansions
@@ -536,9 +536,7 @@ rnExpr (RecordUpd { rupd_expr = L l expr, rupd_flds = rbinds })
 
       -- 'OverloadedRecordUpdate' is in effect. Record dot update desugaring.
       OverloadedRecUpdFields { olRecUpdFields = flds } ->
-        do { unlessXOptM LangExt.RebindableSyntax $
-               addErr TcRnNoRebindableSyntaxRecordDot
-           ; let punnedFields = [fld | (L _ fld) <- flds, hfbPun fld]
+        do { let punnedFields = [fld | (L _ fld) <- flds, hfbPun fld]
            ; punsEnabled <- xoptM LangExt.NamedFieldPuns
            ; unless (null punnedFields || punsEnabled) $
                addErr TcRnNoFieldPunsRecordDot
@@ -1019,7 +1017,12 @@ rnStmt _ _ (L loc (LetStmt _ binds)) thing_inside
                  , fvs) }
 
 rnStmt ctxt _ (L loc (ParStmt _ segs _ _)) thing_inside
-  = do  { (mzip_op, fvs1)   <- lookupSyntaxExpr mzipIdOcc
+  = do  { -- A parallel list comprehension zips with the standard mzip: list
+          -- comprehensions are not rebindable (rebindableContext), and the
+          -- desugarer zips lists itself anyway.
+          (mzip_op, fvs1)   <- if rebindableContext ctxt
+                               then lookupSyntaxExpr mzipIdOcc
+                               else lookupStdSyntaxExpr mzipIdOcc
         ; (bind_op, fvs2)   <- lookupStmtName ctxt bindMClassOpOcc
         ; (return_op, fvs3) <- lookupStmtName ctxt returnMClassOpOcc
         ; ((segs', thing), fvs4) <- rnParallelStmts (ParStmtCtxt ctxt) return_op segs thing_inside
@@ -1048,7 +1051,9 @@ rnStmt ctxt _ (L loc (TransStmt { trS_stmts = stmts, trS_by = by, trS_form = for
        ; (bind_op,   fvs4) <- lookupStmtName ctxt bindMClassOpOcc
        ; (fmap_op,   fvs5) <- case form of
                                 ThenForm -> return (noExpr, emptyFNs)
-                                _        -> lookupSyntaxExpr fmapClassOpOcc
+                                -- a list comprehension is not rebindable
+                                _ | rebindableContext ctxt -> lookupSyntaxExpr fmapClassOpOcc
+                                  | otherwise -> lookupStdSyntaxExpr fmapClassOpOcc
 
        ; let all_fvs  = fvs1 `plusFN` fvs2 `plusFN` fvs3
                              `plusFN` fvs4 `plusFN` fvs5
@@ -1136,11 +1141,11 @@ lookupStmtName ctxt n
   | not (rebindableContext ctxt)
   = return (noSyntaxExpr, emptyFNs)
 
-  | otherwise  -- Respect -XRebindableSyntax
+  | otherwise  -- Rebindable syntax
   = do { (expr, fvs) <- lookupSyntaxExpr n
        ; return (SyntaxExprRn expr, fvs) }
 
--- | Is this a context where we respect RebindableSyntax?
+-- | Is this a context where syntax is rebindable?
 -- but ListComp are never rebindable
 rebindableContext :: HsStmtContextRn -> Bool
 rebindableContext ctxt = case ctxt of
@@ -1328,7 +1333,7 @@ we expect it to desugar as
                         Just y  -> return y
                         Nothing -> fail "Pattern match error"
 
-But with RebindableSyntax and OverloadedStrings, we really want
+But with OverloadedStrings (and the rebindable syntax), we really want
 it to desugar thus:
   foo x = x >>= \r -> case r of
                         Just y  -> return y
@@ -1344,8 +1349,8 @@ So, in this case, we synthesize the function
 getMonadFailOp :: HsStmtContextRn -> RnM (FailOperator GhcRn, FreeNames) -- Syntax expr fail op
 getMonadFailOp ctxt
  = do { xOverloadedStrings <- fmap (xopt LangExt.OverloadedStrings) getDynFlags
-      ; xRebindableSyntax <- fmap (xopt LangExt.RebindableSyntax) getDynFlags
-      ; (fail, fvs) <- reallyGetMonadFailOp xRebindableSyntax xOverloadedStrings
+      ; xStdNames <- fmap (gopt Opt_StandardSyntaxNames) getDynFlags
+      ; (fail, fvs) <- reallyGetMonadFailOp (not xStdNames) xOverloadedStrings
       ; return (Just fail, fvs)
       }
   where

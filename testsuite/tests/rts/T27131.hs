@@ -3,6 +3,8 @@
 
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Bool (Bool, not)
 import Data.Function (($), (.))

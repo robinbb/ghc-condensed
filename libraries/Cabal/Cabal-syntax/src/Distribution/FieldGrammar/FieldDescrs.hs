@@ -9,7 +9,6 @@ module Distribution.FieldGrammar.FieldDescrs
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Compat.Lens (aview, cloneLens)
 import Distribution.Compat.Newtype

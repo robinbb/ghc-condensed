@@ -1,5 +1,7 @@
 module WarnMinimal where
 
+import Prelude (fromInteger)
+
 import Data.List (concat, map)
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool(True), not)

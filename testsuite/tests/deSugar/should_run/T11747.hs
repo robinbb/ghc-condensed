@@ -1,6 +1,8 @@
 {-# LANGUAGE GADTs, Strict, TypeApplications
              #-}
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
 import Data.Maybe (Maybe)
 import Control.Applicative (Applicative(pure))
 import Data.Int (Int)

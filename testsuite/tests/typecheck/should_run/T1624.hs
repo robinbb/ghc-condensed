@@ -2,6 +2,8 @@
 
 module Main where
 
+import Control.Monad ((>>))
+
 import Data.Maybe (Maybe(Just, Nothing))
 import System.IO (print)
 

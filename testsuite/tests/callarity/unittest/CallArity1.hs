@@ -1,4 +1,5 @@
 {-# LANGUAGE TupleSections #-}
+import Prelude (fromInteger)
 import Data.List (map, words, zipWith3)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (flip, ($), (.))

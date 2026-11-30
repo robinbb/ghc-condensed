@@ -3,6 +3,8 @@
 
 module Ticket112 where
 
+import GHC.Records (getField)
+
 import Prelude
 
 import GHC.Prim

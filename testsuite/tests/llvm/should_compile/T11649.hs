@@ -1,5 +1,8 @@
 {-# LANGUAGE Haskell2010 #-}
 module Test where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 import GHC.Base
 
 data U1 p = U1

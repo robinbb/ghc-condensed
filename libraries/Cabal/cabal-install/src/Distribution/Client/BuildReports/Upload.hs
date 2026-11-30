@@ -9,7 +9,6 @@ module Distribution.Client.BuildReports.Upload
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 {-
 import Network.Browser

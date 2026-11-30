@@ -7,6 +7,9 @@ module Haddock.Interface.RenameType
   ( rename
   ) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
 import Data.List (map, (++))
 import Data.Bool (not)
 import Data.Function (flip, ($), (.))

@@ -1,4 +1,4 @@
-T17563.hs:10:9: error: [GHC-39999]
+T17563.hs:14:9: error: [GHC-39999]
     • Could not deduce ‘Num (T a x)’
         arising (via a quantified constraint) from a type ambiguity check
       from the context: forall (x :: k3). Num (T a x)
@@ -6,7 +6,7 @@ T17563.hs:10:9: error: [GHC-39999]
                    blah :: forall {k1} {k2} {k3} (a :: k1) (b :: k2).
                            (forall (x :: k3). Num (T a x)) =>
                            T a b
-        at T17563.hs:10:9-40
+        at T17563.hs:14:9-40
       When trying to solve the quantified constraint
         forall (x :: k0). Num (T a x)
         arising from a type ambiguity check

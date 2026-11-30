@@ -9,7 +9,6 @@ module Distribution.Client.CmdInstall.ClientInstallFlags
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.ReadE
   ( parsecToReadE

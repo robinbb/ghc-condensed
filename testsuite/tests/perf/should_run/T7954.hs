@@ -1,5 +1,7 @@
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.List (map, sum)
 import Data.Function ((.))
 import Data.Ord (Ord((>)))

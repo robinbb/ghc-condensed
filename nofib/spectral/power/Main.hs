@@ -6,6 +6,8 @@
 
 module Main where
 
+import Control.Monad (fail, (>>=), (>>))
+
 import Data.List (foldr, take)
 import Data.Bool (Bool(True), (&&))
 import Data.Function (($))

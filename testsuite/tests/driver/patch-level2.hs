@@ -2,5 +2,7 @@
 module PatchLevel2 where
 
 
+import Prelude (fromInteger)
+
 p2 = __GLASGOW_HASKELL_PATCHLEVEL2__
 p1 = __GLASGOW_HASKELL_PATCHLEVEL1__

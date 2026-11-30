@@ -5,6 +5,8 @@
 -- | Test sized primops (Int8#, Word16#, etc.)
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (otherwise)

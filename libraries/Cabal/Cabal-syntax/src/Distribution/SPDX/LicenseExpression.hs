@@ -7,7 +7,6 @@ module Distribution.SPDX.LicenseExpression
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Parsec
 import Distribution.Pretty

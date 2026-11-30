@@ -283,8 +283,8 @@ renameDeriv inst_infos bagBinds
     setXOptM LangExt.TypeApplications $
     -- GND/DerivingVia uses TypeAbstractions & TypeApplications in generated code
     -- (See Note [Newtype-deriving instances] in GHC.Tc.Deriv.Generate)
-    unsetXOptM LangExt.RebindableSyntax $
-    -- See Note [Avoid RebindableSyntax when deriving]
+    setGOptM Opt_StandardSyntaxNames $
+    -- See Note [Avoid rebindable syntax when deriving]
     setXOptM LangExt.TemplateHaskellQuotes $
     -- DeriveLift makes uses of quotes
     do  {
@@ -383,13 +383,13 @@ dropped patterns have.
 Also, this technique carries over the kind substitution from deriveTyData
 nicely.
 
-Note [Avoid RebindableSyntax when deriving]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-The RebindableSyntax extension interacts awkwardly with the derivation of
+Note [Avoid rebindable syntax when deriving]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Rebindable syntax interacts awkwardly with the derivation of
 any stock class whose methods require the use of string literals. The Show
 class is a simple example (see #12688):
 
-  {-# LANGUAGE RebindableSyntax, OverloadedStrings #-}
+  {-# LANGUAGE OverloadedStrings #-}
   newtype Text = Text String
   fromString :: String -> Text
   fromString = Text
@@ -401,12 +401,13 @@ This will generate code to the effect of:
   instance Show Foo where
     showsPrec _ Foo = showString "Foo"
 
-But because RebindableSyntax and OverloadedStrings are enabled, the "Foo"
-string literal is now of type Text, not String, which showString doesn't
-accept! This causes the generated Show instance to fail to typecheck.
+But because OverloadedStrings is enabled and the syntax is rebindable, the
+"Foo" string literal is now of type Text, not String, which showString
+doesn't accept! This causes the generated Show instance to fail to typecheck.
 
-To avoid this kind of scenario, we simply turn off RebindableSyntax entirely
-in derived code.
+To avoid this kind of scenario, derived code is renamed with the standard
+syntax names (Opt_StandardSyntaxNames; see Note [Standard syntax names] in
+GHC.Rename.Env).
 
 ************************************************************************
 *                                                                      *

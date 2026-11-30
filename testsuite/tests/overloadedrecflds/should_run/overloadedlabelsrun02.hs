@@ -7,6 +7,7 @@
            , TypeOperators
   #-}
 
+import Control.Monad ((>>))
 import Text.Show (Show)
 import System.IO (print)
 import Prelude (type (~))

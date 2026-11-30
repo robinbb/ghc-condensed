@@ -6,6 +6,8 @@
 
 module TypesettingTricks where
 
+import Prelude (fromRational)
+
 import Prelude (Float, Floating, Fractional((/)), Integer, Integral(mod),
                 Num(fromInteger, (*), (+)))
 

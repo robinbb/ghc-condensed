@@ -8,7 +8,6 @@ module Distribution.Client.Types.ReadyPackage
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.Compat.Graph (IsNode (..))
 import Distribution.Package (HasMungedPackageId, HasUnitId, Package, PackageInstalled)

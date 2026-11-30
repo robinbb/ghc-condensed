@@ -5,6 +5,8 @@
 -- It's not a very good test, I suspect, because it manipulates big integers,
 -- and so probably spends most of its time in GMP.
 
+import Data.Eq ((==))
+import Prelude (fromInteger, negate)
 import Data.List (head, iterate, map, sum, tail, zip, zipWith, (++), (!!))
 import Data.Bool (Bool(True), not)
 import Data.Function (($))

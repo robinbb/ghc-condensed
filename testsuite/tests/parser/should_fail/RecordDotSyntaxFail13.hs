@@ -3,7 +3,7 @@
 {-# LANGUAGE RecordWildCards, NamedFieldPuns #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# LANGUAGE RebindableSyntax #-}
+import Prelude  -- prelude-imports: no dump; list the names by hand
 import Prelude
 
 class HasField x r a | x r -> a where

@@ -1,5 +1,7 @@
 module Lib (f) where
 
+import Prelude (fromInteger)
+
 import Data.Bool (otherwise)
 import Control.Monad (Monad(return, (>>)))
 import Data.Ord (Ord((>)))

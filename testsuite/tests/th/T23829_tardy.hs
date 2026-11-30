@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskellQuotes, TypeApplications #-}
 module Main (main) where
 
+import Control.Monad ((>>))
+
 import Data.List (dropWhile)
 import Data.Function (id, (.))
 import Control.Monad (Monad((>>=)))

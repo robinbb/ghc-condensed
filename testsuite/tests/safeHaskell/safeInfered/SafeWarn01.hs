@@ -7,6 +7,8 @@
 -- | Trivial Safe Module
 module SafeWarn01 where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 g :: Int

@@ -22,7 +22,6 @@ module Distribution.Fields.Pretty
 
 import Distribution.Compat.Prelude
 import Distribution.Pretty (showToken)
-import Prelude ()
 
 import Distribution.Fields.Field (FieldName)
 import Distribution.Utils.Generic (fromUTF8BS)

@@ -4,6 +4,8 @@
  
 module T3262 where
 
+import Prelude (fromInteger)
+
 import Control.Monad (Monad(return))
 import Prelude (Num((+)))
 

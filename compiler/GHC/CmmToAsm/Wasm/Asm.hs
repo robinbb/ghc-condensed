@@ -6,6 +6,8 @@
 
 module GHC.CmmToAsm.Wasm.Asm (asmTellEverything, execWasmAsmM) where
 
+import Data.String (fromString)
+
 import Control.Monad
 import Control.Monad.Trans.Reader
 import Data.ByteString (ByteString)

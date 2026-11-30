@@ -1,5 +1,6 @@
 -- !!! Test that 'negate' is used properly to construct negative literals
 
+import Data.Eq ((==))
 import Data.Bool (Bool(False, True))
 import Data.Eq (Eq)
 import Text.Show (Show)

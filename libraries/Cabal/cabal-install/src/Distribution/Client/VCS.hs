@@ -36,7 +36,6 @@ module Distribution.Client.VCS
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.Client.RebuildMonad
   ( MonitorFilePath

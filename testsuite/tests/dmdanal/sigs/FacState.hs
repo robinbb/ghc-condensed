@@ -1,6 +1,8 @@
 module FacState where
 
 
+import Prelude (fromInteger)
+
 import Data.Bool (otherwise)
 import Data.Ord (Ord((<)))
 import Data.Int (Int)

@@ -1,6 +1,10 @@
 
 module Main where
 
+import Data.Eq ((==))
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.List (drop, head, tail, take, (!!))
 import Control.Monad (Monad(return))
 import Text.Show (Show(show))

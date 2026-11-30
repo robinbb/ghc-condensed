@@ -5,7 +5,6 @@ module Distribution.Types.PkgconfigDependency
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Types.PkgconfigName
 import Distribution.Types.PkgconfigVersionRange

@@ -10,6 +10,8 @@ module GHC.CmmToAsm.AArch64.CodeGen (
 where
 
 -- NCG stuff:
+import Data.String (fromString)
+
 import GHC.Prelude hiding (EQ)
 
 import Data.Word

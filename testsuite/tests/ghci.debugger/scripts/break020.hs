@@ -1,3 +1,5 @@
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Control.Monad (Monad(return))
 import Break020b
 

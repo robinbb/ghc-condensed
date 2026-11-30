@@ -9,6 +9,10 @@ module Distribution.SPDX.LicenseExceptionId (
     licenseExceptionIdList,
     ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Distribution.Compat.Prelude
 import Prelude ()
 

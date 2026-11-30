@@ -1,5 +1,5 @@
 
-tcfail027.hs:8:1: error: [GHC-29210]
+tcfail027.hs:11:1: error: [GHC-29210]
     • Superclass cycle for ‘A’
         one of whose superclasses is ‘B’
         one of whose superclasses is ‘A’
@@ -7,7 +7,7 @@ tcfail027.hs:8:1: error: [GHC-29210]
     Suggested fix:
       Perhaps you intended to use the ‘UndecidableSuperClasses’ extension
 
-tcfail027.hs:11:1: error: [GHC-29210]
+tcfail027.hs:14:1: error: [GHC-29210]
     • Superclass cycle for ‘B’
         one of whose superclasses is ‘A’
         one of whose superclasses is ‘B’

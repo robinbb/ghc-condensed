@@ -4,7 +4,6 @@ module Distribution.Solver.Types.SolverPackage
     ) where
 
 import Distribution.Solver.Compat.Prelude
-import Prelude ()
 
 import Distribution.Package ( Package(..) )
 import Distribution.PackageDescription ( FlagAssignment )

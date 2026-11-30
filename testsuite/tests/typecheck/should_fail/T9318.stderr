@@ -1,4 +1,4 @@
-T9318.hs:15:5: error: [GHC-83865]
+T9318.hs:19:5: error: [GHC-83865]
     • Couldn't match type ‘Bool’ with ‘GHC.Internal.Types.Char’
       Expected: F Int
         Actual: GHC.Internal.Types.Char

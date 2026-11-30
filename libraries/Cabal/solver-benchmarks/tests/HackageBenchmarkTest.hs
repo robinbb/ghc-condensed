@@ -1,3 +1,4 @@
+import Prelude (fromInteger, fromRational, negate)
 import Data.Bool (not)
 import Data.Function (($))
 import System.IO (IO)

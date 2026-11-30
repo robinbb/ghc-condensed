@@ -13,6 +13,9 @@ module Haddock.Parser
   , parseIdent
   ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
 import Data.List (init)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (otherwise)

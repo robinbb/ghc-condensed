@@ -2,6 +2,8 @@
 
 module T7165a where
 
+import Prelude (fromInteger)
+
 import Data.Bool (otherwise)
 import Data.Ord (Ord((<)))
 import Prelude (Double, type (~))

@@ -9,6 +9,7 @@
 >		foldBSPT)
 
 > where
+> import Prelude (fromInteger)
 > import Data.List (map, sum, (++))
 > import Data.Bool (otherwise, (&&))
 > import Data.Function ((.))

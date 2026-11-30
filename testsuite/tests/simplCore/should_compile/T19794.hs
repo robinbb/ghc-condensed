@@ -6,6 +6,7 @@
 -- {-# OPTIONS_GHC -ffun-to-thunk #-}
 
 module Foo where
+import Prelude (fromInteger)
 import Prelude (Num((+)))
 import GHC.Exts
 

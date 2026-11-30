@@ -7,6 +7,9 @@
 
 module T24768 (detectLeaks) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
 import Data.List (concat, (++))
 import Data.Function (($))
 import Data.Functor (Functor, (<$>))

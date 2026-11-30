@@ -1,5 +1,6 @@
 {-# LANGUAGE MagicHash #-}
 
+import Control.Monad ((>>))
 import Data.Functor (Functor(fmap))
 import System.IO (IO, print)
 import Prelude (fromIntegral)

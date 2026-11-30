@@ -1,4 +1,4 @@
-{-# LANGUAGE RebindableSyntax, OverloadedStrings #-}
+{-# LANGUAGE OverloadedStrings #-}
 module T12688 where
 
 import Prelude (String,Show(..))

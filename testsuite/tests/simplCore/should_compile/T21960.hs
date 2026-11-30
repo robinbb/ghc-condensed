@@ -25,6 +25,8 @@ module Data.Text.Encoding
     encodeUtf8BuilderEscaped
     ) where
 
+import Prelude (fromInteger)
+
 import Data.Bool (otherwise)
 import Data.Function (($))
 import Control.Monad (Monad(return, (>>), (>>=)))

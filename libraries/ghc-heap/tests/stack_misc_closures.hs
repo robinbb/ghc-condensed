@@ -8,6 +8,10 @@
 
 module Main where
 
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.List (head, last, length, map, null, (++))
 import Data.Function (($), (.))
 import Control.Monad (Monad((>>=)), mapM, (=<<))

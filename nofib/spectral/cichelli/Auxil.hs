@@ -1,5 +1,7 @@
 module Auxil where
 
+import Prelude (fromInteger)
+
 import Data.List (all, concat, foldr, head, last, length, map, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False), not, otherwise, (||))

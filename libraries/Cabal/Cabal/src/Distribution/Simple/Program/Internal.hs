@@ -13,7 +13,6 @@ module Distribution.Simple.Program.Internal
 
 import Distribution.Compat.Prelude
 import Distribution.Utils.Generic (safeTail)
-import Prelude ()
 
 -- | Extract the version number from the output of 'strip --version'.
 --

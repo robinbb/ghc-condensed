@@ -1,5 +1,7 @@
 module UnitTests.Distribution.Client.IndexUtils where
 
+import Prelude (fromInteger)
+
 import Data.Either (Either(Left, Right))
 import Data.Function (($))
 import Data.Monoid (Monoid(mconcat))

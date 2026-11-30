@@ -6,6 +6,8 @@ module Board(
   emptyAtAll, kingSquare, forcesColoured,
   colourOf, kindOf, opponent, onboard)  where
 
+import Prelude (fromInteger)
+
 import Data.List (foldr, map, reverse, unlines, (++), (!!))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(True), not, (&&))

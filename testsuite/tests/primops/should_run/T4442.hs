@@ -3,6 +3,9 @@
 {-# LANGUAGE UnboxedTuples #-}
 module Main where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger, fromRational)
+
 import Data.List (replicate, (++))
 import Data.Bool (otherwise)
 import Data.Function (($))

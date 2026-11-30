@@ -30,6 +30,10 @@ module Data.Functor.Sum (
     Sum(..),
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Control.Applicative
 #if __GLASGOW_HASKELL__ >= 708
 import Data.Data

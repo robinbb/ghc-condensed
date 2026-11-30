@@ -1,7 +1,7 @@
 :set -v1 -i -i. -ib -fhide-source-paths
 
 :shell mkdir b
-:shell echo "module B where b = 0" > b/B.hs
+:shell echo "module B where { import Prelude (fromInteger); b = 0 }" > b/B.hs
 
 :l B
 

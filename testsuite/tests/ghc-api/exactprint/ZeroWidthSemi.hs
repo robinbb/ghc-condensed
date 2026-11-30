@@ -1,5 +1,7 @@
 module ZeroWidthSemi where
 
+import Prelude (fromInteger)
+
 -- leading comments
 
 -- Function comment

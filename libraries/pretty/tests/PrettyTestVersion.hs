@@ -10,5 +10,9 @@
 -- version of HughesPJ for testing purposes.
 module PrettyTestVersion where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 #include "HughesPJ.hs"
 

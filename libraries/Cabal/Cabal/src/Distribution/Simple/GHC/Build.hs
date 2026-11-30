@@ -2,7 +2,6 @@
 module Distribution.Simple.GHC.Build where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Control.Monad.IO.Class
 import Distribution.PackageDescription as PD hiding (buildInfo)

@@ -2,6 +2,9 @@
 ==================== Parser ====================
 -- | Module header documentation
 module Comments_and_CPP_include where
+import Data.Eq ( (==) )
+import Control.Monad ( fail, (>>=), (>>) )
+import Prelude ( fromInteger, fromRational, negate )
 <document comment>
 data T
   = -- | Comment on MkT

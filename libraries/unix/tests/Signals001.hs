@@ -4,6 +4,10 @@
 
 module Signals001 (main) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (filter)
 import Data.Bool (not)
 import Data.Function (id, ($))

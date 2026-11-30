@@ -5,7 +5,6 @@ module Distribution.Types.SetupBuildInfo
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Types.Dependency
 

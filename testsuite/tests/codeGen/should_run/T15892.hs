@@ -3,6 +3,8 @@
 
 module Main (enumFromCallbackCatch, consume, next, main) where
 
+import Prelude (fromInteger, negate)
+
 import Data.List (length)
 import Data.Bool (otherwise)
 import Data.Char (Char)

@@ -18,6 +18,10 @@ module Main where
 
 --import Parallel
 --import ParallelStrategiesIV
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Strategies
 
 #if defined(IO13)

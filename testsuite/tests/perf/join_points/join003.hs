@@ -12,6 +12,8 @@ module Main (
   main
 ) where
 
+import Prelude (fromInteger)
+
 import Data.List (or)
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Bool (Bool(False))

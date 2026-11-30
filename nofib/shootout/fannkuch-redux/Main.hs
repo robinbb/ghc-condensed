@@ -9,6 +9,7 @@
 -}
 {-# LANGUAGE BangPatterns #-}
 
+import Prelude (fromInteger, negate)
 import Data.List (head, product, scanl, (++), (!!))
 import Data.Function (($), (.))
 import Data.Eq (Eq((==)))

@@ -2,6 +2,8 @@
 {-# LANGUAGE OverloadedStrings #-}
 module GHC.Iface.Ext.Utils where
 
+import Data.String (fromString)
+
 import GHC.Prelude
 
 import GHC.Core.Map.Type

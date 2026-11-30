@@ -251,7 +251,6 @@ module Data.Set.Internal (
 
 import Utils.Containers.Internal.Prelude hiding
   (filter,foldl,foldl',foldr,null,map,take,drop,splitAt)
-import Prelude ()
 import Control.Applicative (Const(..), liftA3)
 import qualified Data.List as List
 import Data.Semigroup (Semigroup(..), stimesIdempotentMonoid, stimesIdempotent)

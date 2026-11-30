@@ -1,5 +1,7 @@
 > module Main(main) -- floating point benchmark - Fourier transforms
 > where             --     Rex Page (rpage@trc.amoco.com)
+> import Control.Monad (fail, (>>=))
+> import Prelude (fromInteger)
 > import Data.List (elem, length, map, repeat, sum, take, (++))
 > import Data.Function (($), (.))
 > import Control.Monad (Monad(return))

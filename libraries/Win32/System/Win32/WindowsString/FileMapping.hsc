@@ -16,6 +16,10 @@ module System.Win32.WindowsString.FileMapping
     , module System.Win32.FileMapping
     ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import System.Win32.FileMapping hiding
     (
       mapFile

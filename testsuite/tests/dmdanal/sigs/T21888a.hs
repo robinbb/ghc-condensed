@@ -1,5 +1,7 @@
 module T21888a where
 
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool(False, True), otherwise)
 import Data.Ord (Ord((>)))

@@ -3,6 +3,8 @@ module Test.Cabal.OutputNormalizer (
     normalizeOutput,
     ) where
 
+import Prelude (fromInteger)
+
 import Data.List (concatMap, drop, dropWhile, elem, filter, lines, map,
                   null, take, unlines, (++))
 import Data.Maybe (Maybe, maybe)

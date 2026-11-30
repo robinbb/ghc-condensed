@@ -1,5 +1,6 @@
 {-# LANGUAGE MagicHash #-}
 
+import Prelude (fromInteger)
 import Data.Bool (Bool)
 import Data.Eq (Eq((/=)))
 import Data.Bounded (Bounded(maxBound))

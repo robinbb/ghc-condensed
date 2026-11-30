@@ -5,6 +5,8 @@
 -- that affects call demands.
 module T18957 where
 
+import Prelude (fromInteger)
+
 import Data.Ord (Ord((<)))
 import Data.Int (Int)
 import Prelude (Num((+)), seq)

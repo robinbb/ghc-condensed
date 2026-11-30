@@ -34,6 +34,10 @@ module Input
               mksparse,a_easy,a_hard,x1) where
 
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (transpose)
 import Matrix
 import AbsDensematrix

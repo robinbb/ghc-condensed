@@ -7,7 +7,6 @@ module Distribution.Client.CmdInstall.ClientInstallTargetSelector
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Network.URI (URI, parseURI)
 

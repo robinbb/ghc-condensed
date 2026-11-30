@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T16326_TH where
 
+import Control.Monad ((>>), (>>=))
+
 import Data.Function (($))
 import Control.Applicative (Applicative(pure))
 

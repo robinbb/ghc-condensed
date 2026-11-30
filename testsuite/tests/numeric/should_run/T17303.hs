@@ -1,3 +1,5 @@
+import Control.Monad ((>>))
+import Prelude (fromInteger, negate)
 import Data.List (unwords)
 import Control.Monad (MonadFail(fail))
 import Data.Eq (Eq((/=)))

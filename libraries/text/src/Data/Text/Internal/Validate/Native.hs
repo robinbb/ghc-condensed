@@ -7,6 +7,8 @@ module Data.Text.Internal.Validate.Native
   , isValidUtf8ByteArrayHaskell
   ) where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(False, True), otherwise)
 import Data.Ord (Ord((>=)))
 import Data.Int (Int)

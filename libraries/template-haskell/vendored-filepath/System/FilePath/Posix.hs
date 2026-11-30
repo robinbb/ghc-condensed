@@ -103,6 +103,8 @@ module System.FilePath.Posix
     )
     where
 
+import Prelude (fromInteger)
+
 import Data.List (all, any, break, drop, dropWhile, elem, filter, foldr,
                   init, last, map, null, reverse, span, take, takeWhile,
                   (++))

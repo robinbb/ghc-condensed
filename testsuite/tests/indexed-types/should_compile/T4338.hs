@@ -2,6 +2,8 @@
 
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.Char (Char)
 import Data.Function (($))
 import Data.Enum (Enum(fromEnum, toEnum))

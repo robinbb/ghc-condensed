@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskell, QuasiQuotes #-}
 module T25083_B where
 
+import Prelude (fromInteger)
+
 import Control.Monad (Monad((>>)))
 import Prelude (Integer)
 

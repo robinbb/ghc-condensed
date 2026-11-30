@@ -1,3 +1,4 @@
+import Control.Monad (fail, (>>))
 import Data.Bool (not)
 import Data.Function (($), (.))
 import Data.Functor (Functor(fmap))

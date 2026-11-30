@@ -14,6 +14,9 @@ module Parser ( parseModule, parseStmt, parseIdentifier, parseType,
 		parseHeader ) where
 
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.List (reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True))

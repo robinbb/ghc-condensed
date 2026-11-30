@@ -42,6 +42,7 @@ trail alone, but adding the information prevents
 unnecessary traversal of the trail.
 
 \begin{code}
+import Prelude (fromInteger)
 import Data.List (init, last, length, notElem, take, (++), (!!))
 import Data.Bool (Bool(True), otherwise, (&&))
 import Data.Eq (Eq((/=), (==)))

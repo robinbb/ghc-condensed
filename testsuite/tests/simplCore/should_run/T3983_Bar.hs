@@ -1,4 +1,5 @@
 module T3983_Bar where
+import Control.Monad ((>>))
 import Data.Bool (Bool(False, True))
 import Data.Function ((.))
 import Control.Monad (Monad(return))

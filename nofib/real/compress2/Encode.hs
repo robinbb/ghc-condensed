@@ -1,6 +1,8 @@
 module Encode (CodeEvent(..), encode, maxBits)
 where
 
+import Prelude (fromInteger)
+
 import Data.Bool (otherwise, (&&))
 import Data.Char (Char)
 import Data.Eq (Eq((==)))

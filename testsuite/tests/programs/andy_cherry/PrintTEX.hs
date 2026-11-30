@@ -1,6 +1,8 @@
 
  module PrintTEX (texPrinter) where
 
+ import Prelude (fromInteger)
+
  import Data.List (concat, head, iterate, last, map, null, repeat, reverse,
                    unlines, zip3, (++))
  import Data.Tuple (fst)

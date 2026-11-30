@@ -3,6 +3,8 @@
 
 module T21909 where
 
+import Prelude (fromInteger)
+
 import Data.Functor ((<$>))
 import Control.Monad (Monad)
 import Data.Int (Int)

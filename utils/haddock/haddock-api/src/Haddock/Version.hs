@@ -18,6 +18,8 @@ module Haddock.Version
   , projectUrl
   ) where
 
+import Data.String (fromString)
+
 import Data.String (String)
 
 import Data.Version (showVersion)

@@ -1,9 +1,9 @@
-drvfail012.hs:8:33: error: [GHC-39999]
+drvfail012.hs:12:33: error: [GHC-39999]
     • Could not deduce ‘GHC.Internal.Classes.Eq (Ego a)’
         arising from the 'deriving' clause of a data type declaration
       from the context: Ord a
         bound by the deriving clause for ‘Ord (Ego a)’
-        at drvfail012.hs:8:33-35
+        at drvfail012.hs:12:33-35
       Possible fix:
         use a standalone 'deriving instance' declaration,
           so you can specify the instance context yourself

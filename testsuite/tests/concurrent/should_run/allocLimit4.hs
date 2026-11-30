@@ -1,5 +1,7 @@
 module Main (main) where
 
+import Prelude (fromInteger)
+
 import Data.List (length, (++))
 import Data.Maybe (Maybe(Just))
 import Data.Either (Either(Left, Right))

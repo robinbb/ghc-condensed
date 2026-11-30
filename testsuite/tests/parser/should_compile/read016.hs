@@ -2,6 +2,8 @@
 -- !!! be empty.
 module ShouldCompile where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 import Data.Tuple  ()

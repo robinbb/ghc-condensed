@@ -1,5 +1,6 @@
 -- !!! opening a file in WriteMode better truncate it
 
+import Control.Monad ((>>=), (>>))
 import System.IO
 
 main = do

@@ -4,6 +4,8 @@
 --
 module Main ( main, g ) where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 import Text.Show (shows)
 import System.IO (putStr)

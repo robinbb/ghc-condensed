@@ -1,6 +1,10 @@
 {-# LANGUAGE TypeFamilies #-}
 module T26176 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Prelude (undefined)
 
 -- In a previous version of GHC this test led to

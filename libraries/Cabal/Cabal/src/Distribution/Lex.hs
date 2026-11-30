@@ -14,7 +14,6 @@ module Distribution.Lex
 
 import Distribution.Compat.DList
 import Distribution.Compat.Prelude
-import Prelude ()
 
 -- | A simple parser supporting quoted strings.
 --

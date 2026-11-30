@@ -1,6 +1,8 @@
 {-# OPTIONS_GHC -Wall #-}
 module B where
 
+import Prelude (fromInteger)
+
 import Data.List (length)
 import Prelude (Num((*), (-)))
 

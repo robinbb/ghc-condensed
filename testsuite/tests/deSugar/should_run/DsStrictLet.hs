@@ -1,6 +1,8 @@
 {-# LANGUAGE Strict #-}
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(False))
 import Data.Function (id)
 import Control.Monad (Monad(return))

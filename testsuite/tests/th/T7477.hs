@@ -2,6 +2,8 @@
 
 module T7477 where
 
+import Control.Monad ((>>), (>>=))
+
 import Data.Bool (Bool)
 import Control.Monad (Monad(return))
 import Data.Int (Int)

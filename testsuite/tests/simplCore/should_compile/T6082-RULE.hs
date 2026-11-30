@@ -1,6 +1,7 @@
 module T6082_RULE where
 
 -- Should warn
+
 foo1 x = x
 {-# RULES "foo1" forall x. foo1 x = x #-}
 

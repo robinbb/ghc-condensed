@@ -28,6 +28,10 @@ module System.Win32.WindowsString.Shell (
   sHGFP_TYPE_DEFAULT
  ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import System.OsString.Windows (WindowsString)
 import System.Win32.Shell.Internal
 import System.Win32.Shell hiding (sHGetFolderPath)

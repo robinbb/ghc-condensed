@@ -1,5 +1,7 @@
 module ShouldCompile where
 
+import Prelude (fromRational)
+
 import Prelude (Double)
 
 f :: Double

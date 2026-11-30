@@ -14,6 +14,8 @@ module GHC.Internal.Event.IntTable
     , updateWith
     ) where
 
+import GHC.Internal.Num (fromInteger, negate)
+
 import GHC.Internal.Base
 import GHC.Internal.Data.Bits ((.&.), shiftL, shiftR)
 import GHC.Internal.Data.IORef (IORef, newIORef, readIORef, writeIORef)

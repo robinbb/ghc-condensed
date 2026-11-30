@@ -6,6 +6,8 @@ module Haddock.Interface.Json
   , renderJson
   ) where
 
+import Data.String (fromString)
+
 import Data.List (map)
 import Data.Maybe (Maybe, maybe)
 import Data.Tuple (fst)

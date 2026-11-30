@@ -1,6 +1,6 @@
 --- a/external-packages/vendored/shakespeare/Text/Hamlet.hs
 +++ b/external-packages/vendored/shakespeare/Text/Hamlet.hs
-@@ -113,7 +113,7 @@ docsToExp env hr scope docs = do
+@@ -111,7 +111,7 @@ docsToExp env hr scope docs = do
          [] -> [|return ()|]
          [x] -> return x
          _ -> return $ DoE
@@ -9,6 +9,17 @@
                  Nothing
  #endif
                  $ map NoBindS exps
+--- a/external-packages/vendored/shakespeare/Text/Julius.hs
++++ b/external-packages/vendored/shakespeare/Text/Julius.hs
+@@ -60,7 +60,7 @@ import Data.Aeson.Types (Value(..))
+ import Numeric (showHex)
+ import qualified Data.HashMap.Strict as H
+ import qualified Data.Vector as V
+-import Data.Text.Lazy.Builder (singleton, fromString)
++import Data.Text.Lazy.Builder (singleton)
+ import qualified Data.Text as T
+ import Data.Scientific (FPFormat(..), Scientific, base10Exponent)
+ import Data.Text.Lazy.Builder.Scientific (formatScientificBuilder)
 --- a/external-packages/vendored/shakespeare/Text/Shakespeare/Base.hs
 +++ b/external-packages/vendored/shakespeare/Text/Shakespeare/Base.hs
 @@ -74,7 +74,7 @@ derefTuple = try $ do
@@ -60,3 +71,13 @@
      escapedChar =
          let cecs = [('n', '\n'),  ('r', '\r'), ('b', '\b'), ('t', '\t')
                     ,('\\', '\\'), ('"', '"'),  ('\'', '\'')]
+--- a/external-packages/vendored/shakespeare/test/Text/Shakespeare/TextSpec.hs
++++ b/external-packages/vendored/shakespeare/test/Text/Shakespeare/TextSpec.hs
+@@ -10,6 +10,7 @@ import Test.Hspec
+ 
+ import Prelude hiding (reverse)
+ import Text.Shakespeare.Text
++import GHC.Records (getField)
+ import Data.List (intercalate)
+ import qualified Data.Text as T
+ import qualified Data.Text.Lazy as TL

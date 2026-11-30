@@ -6,7 +6,6 @@ module Distribution.Backpack.PreExistingComponent
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Backpack
 import Distribution.Backpack.ModuleShape

@@ -21,6 +21,10 @@
 -- Portability :  portable
 module Haddock.Interface.AttachInstances (attachInstances, instHead) where
 
+import Control.Monad ((>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
 import Data.List (any, concatMap, length, lookup, map, null, zip, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))

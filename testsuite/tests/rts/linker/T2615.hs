@@ -1,3 +1,4 @@
+import Control.Monad ((>>=), (>>))
 import Data.List ((++))
 import Data.Either (Either(Left, Right))
 import System.IO (putStrLn)

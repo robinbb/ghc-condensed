@@ -1,5 +1,8 @@
 -- test for bug #1067
 
+import Data.Eq ((==))
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 import Data.List (replicate)
 import Data.Either (Either(Left, Right))
 import Data.Function (($))

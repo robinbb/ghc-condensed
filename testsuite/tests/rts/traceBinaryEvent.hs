@@ -1,6 +1,8 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
 {-# LANGUAGE OverloadedStrings #-}
+import Data.String (fromString)
+import Prelude (fromInteger)
 import Data.Bounded (Bounded(maxBound))
 import Prelude (Num((+)), fromIntegral)
 import Data.Word

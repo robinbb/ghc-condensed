@@ -5,6 +5,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T10598_TH where
 
+import Control.Monad ((>>=))
+
 import Data.Maybe (Maybe(Just, Nothing))
 import Control.Monad (sequence)
 import Data.Eq (Eq)

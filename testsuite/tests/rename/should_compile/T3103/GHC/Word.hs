@@ -6,7 +6,7 @@ module GHC.Word (
 
 import GHC.Base
 import GHC.Types
-import GHC.Num ()
+import GHC.Num (fromInteger)
 import qualified GHC.Internal.Num  as Rebindable
 import qualified GHC.Internal.Base as Rebindable
 

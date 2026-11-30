@@ -1,21 +1,21 @@
-Breakpoint 0 activated at T26042d2.hs:13:3-21
+Breakpoint 0 activated at T26042d2.hs:15:3-21
 hello1
-Stopped in Main.f, T26042d2.hs:13:3-21
+Stopped in Main.f, T26042d2.hs:15:3-21
 _result :: IO () = _
-12  f = do
-13    putStrLn "hello2.1"
+14  f = do
+15    putStrLn "hello2.1"
       ^^^^^^^^^^^^^^^^^^^
-14    putStrLn "hello2.2"
+16    putStrLn "hello2.2"
 hello2.1
 hello2.2
-Stopped in Main.main, T26042d2.hs:8:3
+Stopped in Main.main, T26042d2.hs:10:3
 _result ::
   GHC.Internal.Prim.State# GHC.Internal.Prim.RealWorld
   -> (# GHC.Internal.Prim.State# GHC.Internal.Prim.RealWorld,
         () #) = _
-7    putStrLn "hello1"
-8    f
-     ^
-9    putStrLn "hello3"
+9    putStrLn "hello1"
+10    f
+      ^
+11    putStrLn "hello3"
 hello3
 hello4

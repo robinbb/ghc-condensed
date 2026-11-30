@@ -5,6 +5,8 @@
 -- grows as O(2^n) in the nesting depth.
 module T27383 where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 zero :: Int

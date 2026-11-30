@@ -10,6 +10,8 @@ module Test.Cabal.Script (
     runghc,
 ) where
 
+import Control.Monad ((>>=))
+
 import Data.List (map, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(True))

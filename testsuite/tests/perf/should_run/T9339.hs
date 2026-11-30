@@ -1,5 +1,6 @@
 -- Tests that `last` successfully fuses.
 
+import Prelude (fromInteger)
 import Data.List (filter, last)
 import Data.Function (($))
 import Data.Int (Int)

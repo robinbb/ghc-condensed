@@ -2,6 +2,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module DeprecatedData where
 
+import GHC.Records (getField)
+
 import Prelude
 
 -- | type Foo

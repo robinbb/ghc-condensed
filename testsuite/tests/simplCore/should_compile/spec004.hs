@@ -4,6 +4,8 @@
 
 module ShouldCompile where
 
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Int (Int)
 import Data.String (String)

@@ -2,6 +2,8 @@
 {-# LANGUAGE ImplicitParams #-}
 module ImplicitParams where
 
+import GHC.Records (getField)
+
 import Prelude
 
 data X = X

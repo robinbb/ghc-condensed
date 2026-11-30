@@ -1,5 +1,7 @@
 {-# LANGUAGE UnboxedTuples, MagicHash, BlockArguments #-}
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
 import Data.List (length)
 import Control.Monad (mapM)
 import System.IO (print)

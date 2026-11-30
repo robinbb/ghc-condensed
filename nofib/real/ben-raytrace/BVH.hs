@@ -7,6 +7,10 @@ module BVH
   , bvhFigure
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Ord (comparing)
 import Data.List (sortBy)
 import Control.Monad (guard)

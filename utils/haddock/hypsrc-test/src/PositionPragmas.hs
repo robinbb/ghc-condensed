@@ -2,6 +2,8 @@
 {-# LINE 4 "hypsrc-test/src/PositionPragmas.hs" #-}
 module PositionPragmas where
 
+import GHC.Records (getField)
+
 import Prelude
 
 {-# LINE 8 "hypsrc-test/src/PositionPragmas.hs" #-}

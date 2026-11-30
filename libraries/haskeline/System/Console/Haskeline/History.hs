@@ -24,6 +24,8 @@ module System.Console.Haskeline.History(
                         stifleAmount,
                         ) where
 
+import Control.Monad ((>>), (>>=))
+
 import Data.List (filter, length, lines, take, unlines)
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Bool (Bool(True), otherwise)

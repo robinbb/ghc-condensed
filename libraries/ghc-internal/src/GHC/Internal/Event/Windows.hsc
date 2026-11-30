@@ -76,6 +76,12 @@ module GHC.Internal.Event.Windows (
 #include "winio_structs.h"
 
 -- There doesn't seem to be  GHC.* import for these
+import GHC.Internal.Classes ((==))
+import GHC.Internal.Control.Monad ((>>=), (>>))
+import GHC.Internal.Control.Monad.Fail (fail)
+import GHC.Internal.Num (fromInteger, negate)
+import GHC.Internal.Real (fromRational)
+
 import GHC.Internal.Control.Concurrent.MVar (modifyMVar)
 import GHC.Internal.Data.Semigroup.Internal (stimesMonoid)
 import GHC.Internal.Data.Foldable (mapM_, length, forM_)

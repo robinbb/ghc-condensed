@@ -1,4 +1,5 @@
 module Main where
+import Prelude (fromInteger, fromRational, negate)
 import Data.List ((++))
 import System.IO (putStrLn)
 import Physical

@@ -4,6 +4,8 @@
 
 module T22326_idv where
 
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Nothing))
 import Data.Either (Either(Left))
 import Data.Bool (Bool(False, True))

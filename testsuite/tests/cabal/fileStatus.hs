@@ -17,6 +17,8 @@
  -}
 {-# LANGUAGE CPP #-}
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
 import Data.List ((++))
 import Data.Bool (Bool(False, True), not, (||))
 import Data.Function (($))

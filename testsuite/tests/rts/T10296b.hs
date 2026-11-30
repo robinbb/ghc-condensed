@@ -4,6 +4,7 @@
 --   - the stable pointers are explicitly freed at the end
 
 
+import Prelude (fromInteger)
 import Data.Function (($))
 import System.IO (IO)
 import Control.Concurrent

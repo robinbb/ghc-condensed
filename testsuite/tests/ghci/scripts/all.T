@@ -268,7 +268,7 @@ test('T10249', normal, ghci_script, ['T10249.script'])
 test('T12550', normal, ghci_script, ['T12550.script'])
 test('StaticPtr', normal, ghci_script, ['StaticPtr.script'])
 test('T13202', normal, ghci_script, ['T13202.script'])
-test('T13385', [extra_hc_opts("-XRebindableSyntax")], ghci_script, ['T13385.script'])
+test('T13385', normal, ghci_script, ['T13385.script'])
 test('T13420', normal, ghci_script, ['T13420.script'])
 test('T13466', normal, ghci_script, ['T13466.script'])
 test('GhciCurDir', normal, ghci_script, ['GhciCurDir.script'])
@@ -279,7 +279,7 @@ test('T13997', [extra_run_opts('-fobject-code')], ghci_script, ['T13997.script']
 test('T13407', normal, ghci_script, ['T13407.script'])
 test('T13795', normal, ghci_script, ['T13795.script'])
 test('T13963', normal, ghci_script, ['T13963.script'])
-test('T14342', [extra_hc_opts("-XOverloadedStrings -XRebindableSyntax")],
+test('T14342', [extra_hc_opts("-XOverloadedStrings")],
                ghci_script, ['T14342.script'])
 test('T14676', extra_files(['../prog002']), ghci_script, ['T14676.script'])
 test('T14796', normal, ghci_script, ['T14796.script'])
@@ -391,7 +391,7 @@ test('bytecodeIPE',
 # ('base ()' makes base a dependency, so that GHC can find GHC.Essentials to
 #  look up known-names, without exposing base's own Prelude)
 test('GhciPackageRename',
-     [extra_hc_opts("-hide-all-packages -package 'base ()' -package 'containers (Data.Map as Prelude)'")],
+     [extra_hc_opts("-hide-all-packages -package 'base (GHC.Num)' -package 'containers (Data.Map as Prelude)'")],
      ghci_script,
      ['GhciPackageRename.script'])
 test('T26233', normal, ghci_script, ['T26233.script'])

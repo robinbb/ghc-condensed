@@ -1,6 +1,10 @@
 
 module T20542 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.String (String)
 import Text.Read (Read, read)
 import Text.Show (Show(show))

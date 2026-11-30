@@ -23,7 +23,6 @@ module Distribution.Client.Sandbox.PackageEnvironment
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.Client.Config
   ( SavedConfig (..)

@@ -2,6 +2,8 @@
 
 module BenchShort (benchShort) where
 
+import Data.String (fromString)
+
 import           Control.DeepSeq                       (force)
 import           Data.Foldable                         (foldMap)
 import           Data.Maybe                            (listToMaybe)

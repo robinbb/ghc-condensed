@@ -2,6 +2,9 @@
 
 module Main (main) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.List (head)
 import Data.Tuple (fst)
 import Data.Function (($), (.))

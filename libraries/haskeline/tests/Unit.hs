@@ -9,6 +9,11 @@
 --   terminal.
 module Main where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (head, lines, replicate, (++))
 import Data.Bool (Bool(False, True), (||))
 import Data.Function (($), (.))

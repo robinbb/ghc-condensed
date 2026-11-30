@@ -1,6 +1,8 @@
 {-# LANGUAGE Haskell2010 #-}
 module Bug546 where
 
+import GHC.Records (getField)
+
 import Prelude
 
 -- |Test:

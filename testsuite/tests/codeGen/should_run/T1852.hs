@@ -1,5 +1,6 @@
 {-# OPTIONS_GHC -funbox-strict-fields #-}
 
+import Prelude (fromInteger)
 import Data.List (concatMap)
 import System.IO (IO, print)
 import Prelude (Float, RealFrac(round), seq)

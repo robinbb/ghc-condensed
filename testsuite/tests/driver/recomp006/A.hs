@@ -1,6 +1,8 @@
 {-# LANGUAGE TypeOperators #-}
 module A where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 import B ((:-))

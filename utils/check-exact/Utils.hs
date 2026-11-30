@@ -15,6 +15,10 @@ module Utils
   -- ) where
   where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (break, concatMap, length, map, reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Tuple (snd)

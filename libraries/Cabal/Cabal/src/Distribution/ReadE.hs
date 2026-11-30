@@ -26,7 +26,6 @@ module Distribution.ReadE
 
 import qualified Data.Bifunctor as Bi (first)
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Parsec
 import Distribution.Parsec.FieldLineStream

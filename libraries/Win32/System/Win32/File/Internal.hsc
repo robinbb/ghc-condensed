@@ -19,6 +19,10 @@
 
 module System.Win32.File.Internal where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import System.Win32.Types
 import System.Win32.Time
 

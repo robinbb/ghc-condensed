@@ -5,6 +5,9 @@
 
 module System.File.Platform where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
 import Data.Bool (Bool(False, True))

@@ -3,6 +3,8 @@
 
 module Main where
 
+import Prelude (fromInteger)
+
 import System.IO (print)
 import Prelude (Num((*), (+), (-)), type (~))
 

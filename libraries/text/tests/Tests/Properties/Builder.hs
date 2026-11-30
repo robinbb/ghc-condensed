@@ -6,6 +6,10 @@ module Tests.Properties.Builder
     ( testBuilder
     ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Int (Int8, Int16, Int32, Int64)
 import Data.Word
 import Numeric (showEFloat, showFFloat, showGFloat, showHex)

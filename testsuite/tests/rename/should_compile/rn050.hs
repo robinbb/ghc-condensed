@@ -4,6 +4,10 @@
 
 module ShouldCompile where
 
+import Prelude (fromInteger, fromRational)
+
+import Control.Monad (return, (>>=))
+
 import Rn050_A
 
 instance Foo T where

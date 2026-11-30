@@ -53,6 +53,8 @@ module GHC.Internal.RTS.Flags
 #include "Rts.h"
 #include "rts/Flags.h"
 
+import GHC.Internal.Num (fromInteger)
+
 import GHC.Internal.Base
 import GHC.Internal.Data.Functor ((<$>))
 import GHC.Internal.Err (errorWithoutStackTrace)

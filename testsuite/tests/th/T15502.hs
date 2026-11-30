@@ -2,6 +2,8 @@
 
 module T15502 where
 
+import Prelude (fromInteger)
+
 import Data.Bounded (Bounded(maxBound, minBound))
 import Data.Int (Int)
 import System.IO (print)

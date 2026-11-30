@@ -1,3 +1,4 @@
+import Prelude (fromInteger)
 import Data.List (length, map)
 import Data.Either (Either, either)
 import Data.Function (($))

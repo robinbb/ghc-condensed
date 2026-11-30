@@ -2,6 +2,8 @@
 
 module T25266b where
 
+import Prelude (fromInteger)
+
 import Data.List (length)
 import Data.Int (Int)
 

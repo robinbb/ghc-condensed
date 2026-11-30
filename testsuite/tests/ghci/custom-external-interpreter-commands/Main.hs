@@ -1,6 +1,10 @@
 {-# LANGUAGE OverloadedStrings, GADTs, TypeAbstractions #-}
 module Main (main) where
 
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import Prelude (fromInteger)
+
 import Data.List (unlines, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))

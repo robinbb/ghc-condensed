@@ -1,5 +1,8 @@
 module Main where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import System.IO (print)
 import Prelude (Num((+), (-)))
 

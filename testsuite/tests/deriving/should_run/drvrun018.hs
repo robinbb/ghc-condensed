@@ -3,6 +3,9 @@
 
 module Main where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 import Text.Read (Read, read)
 import Text.Show (Show)

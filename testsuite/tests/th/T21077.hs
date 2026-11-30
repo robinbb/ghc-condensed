@@ -2,6 +2,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T21077 where
 
+import Control.Monad ((>>))
+
 import Data.Function (($))
 
 import Language.Haskell.TH.Syntax

@@ -112,6 +112,9 @@ module System.OsPath.MODULE_NAME.Internal
     where
 
 {- HLINT ignore "Use fewer imports" -}
+
+import Prelude (fromInteger)
+
 import Prelude (Char, Bool(..), Maybe(..), (.), (&&), (<=), not, fst, maybe, (||), (==), ($), otherwise, fmap, mempty, (>=), (/=), (++), snd)
 import Data.Bifunctor (first)
 import Data.Semigroup ((<>))
@@ -129,6 +132,7 @@ import Data.List(stripPrefix, isSuffixOf, uncons, dropWhileEnd)
 #define STRING String
 #define FILEPATH FilePath
 #else
+import Control.Monad ((>>=))
 import Prelude (fromIntegral, return, IO, Either(..))
 import Control.Exception ( catch, displayException, evaluate, fromException, toException, throwIO, Exception, SomeAsyncException(..), SomeException )
 import Control.DeepSeq (force)

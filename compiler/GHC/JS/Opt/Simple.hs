@@ -44,6 +44,8 @@
 {-# LANGUAGE OverloadedStrings #-}
 module GHC.JS.Opt.Simple (simpleOpt) where
 
+import Data.String (fromString)
+
 import GHC.Prelude
 
 import GHC.JS.Opt.Expr

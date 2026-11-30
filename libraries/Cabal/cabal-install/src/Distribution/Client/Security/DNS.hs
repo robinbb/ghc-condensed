@@ -8,7 +8,6 @@ import Control.Exception (try)
 import Distribution.Client.Compat.Prelude
 import Distribution.Simple.Utils
 import Network.URI (URI (..), URIAuth (..), parseURI)
-import Prelude ()
 
 #if defined(MIN_VERSION_resolv) || defined(MIN_VERSION_windns)
 import Network.DNS (queryTXT, Name(..), CharStr(..))

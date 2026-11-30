@@ -2,6 +2,8 @@
 
 module T18894 (f) where
 
+import Prelude (fromInteger)
+
 import Data.Tuple (fst)
 import Data.Bool (otherwise)
 import Data.Eq (Eq((==)))

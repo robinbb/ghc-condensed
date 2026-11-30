@@ -1,4 +1,4 @@
-T27124.hs:10:5: warning: [GHC-18872] [-Wdeferred-type-errors (in -Wdefault)]
+T27124.hs:13:5: warning: [GHC-18872] [-Wdeferred-type-errors (in -Wdefault)]
     • Couldn't match type ‘[GHC.Internal.Types.Char]’
                      with ‘GHC.Internal.Types.Char’
         arising from the literal ‘"HI"’

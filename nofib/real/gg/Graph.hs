@@ -1,5 +1,7 @@
 module Graph  where
 
+import Prelude (fromRational, negate)
+
 import Data.List (concat, elem, length, map, tail, (++))
 import Data.Bool (Bool(True), otherwise)
 import Data.Function ((.))

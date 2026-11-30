@@ -1,6 +1,6 @@
 --- a/external-packages/hledger/hledger-lib/Hledger/Data/JournalChecks.hs
 +++ b/external-packages/hledger/hledger-lib/Hledger/Data/JournalChecks.hs
-@@ -261,6 +261,7 @@
+@@ -261,6 +261,7 @@ transactionCheckPairedConversionPostings conversionaccts t =
  
  -- | The number of days allowed between an account's latest balance assertion 
  -- and latest posting (7).
@@ -10,7 +10,7 @@
  -- | Check that accounts with balance assertions have no posting more
 --- a/external-packages/hledger/hledger-lib/Hledger/Read/JournalReader.hs
 +++ b/external-packages/hledger/hledger-lib/Hledger/Read/JournalReader.hs
-@@ -440,7 +440,7 @@
+@@ -439,7 +439,7 @@ includedirectivep iopts = do
  
      -- Parse the given included file (and any deeper includes, recursively) as if it was inlined in the current (parent) file.
      -- The offset of the start of the include directive in the parent file is provided for error messages.
@@ -19,7 +19,7 @@
      parseIncludedFile iopts1 off prefixedpath = do
        let (_mprefix,filepath) = splitReaderPrefix prefixedpath
  
-@@ -452,7 +452,8 @@
+@@ -451,7 +451,8 @@ includedirectivep iopts = do
  
        -- Choose a reader based on the file path prefix or file extension,
        -- defaulting to JournalReader. Duplicating readJournal a bit here.
@@ -29,3 +29,14 @@
            parser = (rParser r) iopts1
        dbg7IO "parseIncludedFile: trying reader" (rFormat r)
  
+--- a/external-packages/hledger/hledger-lib/Text/Tabular/AsciiWide.hs
++++ b/external-packages/hledger/hledger-lib/Text/Tabular/AsciiWide.hs
+@@ -32,7 +32,7 @@ import Data.Semigroup (stimesMonoid)
+ import Data.Text (Text)
+ import Data.Text qualified as T
+ import Data.Text.Lazy qualified as TL
+-import Data.Text.Lazy.Builder (Builder, fromString, fromText, singleton, toLazyText)
++import Data.Text.Lazy.Builder (Builder, fromText, singleton, toLazyText)
+ import Safe (maximumMay)
+ import Text.Tabular
+ import Text.WideString (WideBuilder(..), wbFromText)

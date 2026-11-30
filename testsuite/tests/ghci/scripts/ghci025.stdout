@@ -49,6 +49,7 @@ Nothing :: Maybe a
 type Eq :: Type -> Constraint
 class Eq a
   ...
+fromInteger :: Num a => Integer -> a
 -- imported via Prelude, T
 type Integer :: Type
 data Integer = ...

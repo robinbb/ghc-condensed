@@ -27,6 +27,8 @@ module Haddock.Backends.Xhtml
   , ppJsonIndex
   ) where
 
+import Data.String (fromString)
+
 import Control.DeepSeq (force)
 import Control.Monad (unless, when)
 import Data.Bifunctor (bimap)

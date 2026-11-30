@@ -1,5 +1,7 @@
 module F10 where
 
+import Prelude (fromInteger)
+
 import Data.Tuple (fst, snd)
 import Prelude (Num((+)))
 

@@ -6,6 +6,8 @@
 
 module Main (main) where
 
+import Prelude (fromInteger)
+
 import Data.List (map, null, (++))
 import Data.Function (($))
 import Data.Enum (Enum(toEnum))
@@ -47,6 +49,7 @@ expectedGhcOnlyExtensions = [ "Modifiers", "LazyFieldAnnotations" ]
 
 expectedCabalOnlyExtensions :: [String]
 expectedCabalOnlyExtensions = ["Generics",
+                               "RebindableSyntax",
                                "ExtensibleRecords",
                                "RestrictedTypeSynonyms",
                                "HereDocuments",

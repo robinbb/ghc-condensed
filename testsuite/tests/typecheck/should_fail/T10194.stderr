@@ -1,4 +1,4 @@
-T10194.hs:8:8: error: [GHC-91028]
+T10194.hs:12:8: error: [GHC-91028]
     • Couldn't match type ‘b0’ with ‘X’
       Expected: (X -> c) -> (a -> X) -> a -> c
         Actual: (b0 -> c) -> (a -> b0) -> a -> c

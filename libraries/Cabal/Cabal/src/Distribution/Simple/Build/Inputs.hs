@@ -21,6 +21,8 @@ module Distribution.Simple.Build.Inputs
   )
 where
 
+import Control.Monad ((>>=))
+
 import Data.Bool (Bool(False, True), otherwise)
 import Data.Function ((.))
 import Control.Monad (Monad(return))

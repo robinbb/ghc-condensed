@@ -14,6 +14,8 @@
 
 module Sub_Core3 where
 
+import Prelude (fromInteger)
+
 import Data.List (map, (++))
 import Data.Bool (Bool(False, True), not, (&&), (||))
 import Data.Function ((.))

@@ -81,7 +81,6 @@ module Distribution.Simple.SetupHooks.Internal
 where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Compat.Lens ((.~))
 import Distribution.PackageDescription

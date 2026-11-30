@@ -1,5 +1,9 @@
 module DumpSemis where
 
+import Data.Eq ((==))
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.Eq (Eq)
 import Data.Ord (Ord)
 import Data.Int (Int)

@@ -1,5 +1,7 @@
 module F7 where
 
+import Prelude (fromInteger)
+
 import Prelude (Num((+)))
 
 f7f = \x -> x

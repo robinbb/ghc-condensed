@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T15792 where
 
+import Control.Monad ((>>), (>>=))
+
 import Data.Bool (Bool)
 import Data.Function (($))
 import Control.Applicative (Applicative(pure))

@@ -1,3 +1,5 @@
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Data.Ord (Ord((<)))
 import System.IO (print)
 import Prelude (Num((+), (-)))

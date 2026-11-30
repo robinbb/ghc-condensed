@@ -17,6 +17,9 @@ module Data.Time.Clock.Internal.SystemTime (
     getTAISystemTime,
 ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromRational)
+
 import Data.Maybe (Maybe)
 import Data.Function (($))
 import Data.Functor (Functor(fmap))

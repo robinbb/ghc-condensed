@@ -16,7 +16,6 @@ module Distribution.Backpack.ModuleScope
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.ModuleName
 import Distribution.Pretty

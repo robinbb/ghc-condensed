@@ -14,6 +14,9 @@ module Data.Time.Calendar.Quarter (
     pattern QuarterDay,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad ((>>=))
+
 import Data.List ((++))
 import Data.Function (($), (.))
 import Data.Functor (Functor(fmap))

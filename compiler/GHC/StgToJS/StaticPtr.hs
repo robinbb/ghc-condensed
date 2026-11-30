@@ -5,6 +5,8 @@ module GHC.StgToJS.StaticPtr
   )
 where
 
+import Data.String (fromString)
+
 import GHC.Prelude
 import GHC.Linker.Types (SptEntry(..))
 import GHC.Fingerprint.Type

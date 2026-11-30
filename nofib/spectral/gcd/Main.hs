@@ -14,6 +14,8 @@ Sergey Mechveliani
 mechvel@botik.ru
 -}
 
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
 import Data.List (map)
 import Data.Bool ((&&))
 import Data.Eq (Eq((==)))

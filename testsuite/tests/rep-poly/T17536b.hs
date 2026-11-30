@@ -5,6 +5,8 @@
 
 module T17536b where
 
+import Prelude (fromInteger)
+
 import Data.Kind
 import GHC.Exts
 

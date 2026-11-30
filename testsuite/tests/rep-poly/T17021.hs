@@ -3,6 +3,8 @@
 {-# LANGUAGE UnliftedNewtypes #-}
 module T17021 where
 
+import Prelude (fromInteger)
+
 import Data.Kind
 import GHC.Exts
 

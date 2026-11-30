@@ -21,7 +21,6 @@ module Distribution.Simple.Install
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.CabalSpecVersion (CabalSpecVersion)
 

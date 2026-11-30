@@ -6,6 +6,8 @@
 
 module ShouldCompile where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 data R = R {field :: Int}

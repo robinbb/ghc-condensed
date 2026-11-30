@@ -121,6 +121,9 @@ module Data.Text.Internal.Fusion.Common
     , zipWith
     ) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Prelude (Bool(..), Char, Eq, (==), Int, Integral, Maybe(..),
                 Ord(..), Ordering(..), String, (.), ($), (+), (-), (*), (++),
                 (&&), fromIntegral, otherwise)

@@ -8,6 +8,8 @@
 -- to motivate the refined dependency analysis.
 
 module ShouldCompile where
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
 import Control.Monad (Monad(return))
 import Data.Ord (Ord((>)))
 import Data.Int (Int)

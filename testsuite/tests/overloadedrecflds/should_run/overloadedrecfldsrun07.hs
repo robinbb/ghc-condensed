@@ -5,6 +5,8 @@
            , UndecidableInstances
   #-}
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Data.Bool (Bool(True))
 import Data.Int (Int)
 import System.IO (print)

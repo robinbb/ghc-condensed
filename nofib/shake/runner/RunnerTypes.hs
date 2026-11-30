@@ -7,6 +7,10 @@
 module RunnerTypes where
 
 -- Standard libraries
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Char
 import Data.Maybe
 import System.Process

@@ -1,6 +1,9 @@
 {-# LANGUAGE GHC2021, UnboxedTuples #-}
 module Main (main) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.Either (Either(Left, Right))
 import Data.Bool (otherwise)
 import Data.Function (($))

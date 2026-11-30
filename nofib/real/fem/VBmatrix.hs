@@ -11,6 +11,8 @@ module VBmatrix(Vbm, defvbmat, makevbmat, incrvbmat, updvbmat,
                 vbmatsub, boundvbmat, addrvbmat, lengrvbmat, fstclvbmat,
                 diagadrvbm, displayvbmati, displayvbmatr) where
 
+import Prelude (fromInteger, fromRational)
+
 import Data.List (concat, foldl, map, (++), (!!))
 import Data.Bool ((&&))
 import Data.Char (Char)

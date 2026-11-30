@@ -89,7 +89,6 @@ module Distribution.Compat.Graph
   ) where
 
 import Distribution.Compat.Prelude hiding (empty, lookup, null, toList)
-import Prelude ()
 
 import Data.Array ((!))
 import Data.Graph (SCC (..))

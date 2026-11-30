@@ -1,5 +1,5 @@
 
-T20103.hs:13:24: warning: [GHC-63394] [-Wx-partial (in -Wextended-warnings)]
+T20103.hs:16:24: warning: [GHC-63394] [-Wx-partial (in -Wextended-warnings)]
     In the use of ‘head’
     (imported from Prelude, but defined in GHC.List):
     "This is a partial function, it throws an error on empty lists. Use pattern matching, 'Data.List.uncons' or 'Data.Maybe.listToMaybe' instead. Consider refactoring to use "Data.List.NonEmpty"."

@@ -14,6 +14,8 @@ module Data.Text.Internal.Builder.RealFloat.Functions
       roundTo
     ) where
 
+import Prelude (fromInteger)
+
 import Data.List (all, replicate)
 import Data.Bool (Bool(True), otherwise, (&&))
 import Data.Eq (Eq((==)))

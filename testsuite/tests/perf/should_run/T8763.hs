@@ -4,6 +4,8 @@
 -- occurrence of @c@ which the simplifier inlines unconditionally.
 module Main  (main) where
 
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import Control.Monad (Monad(return))
 import Data.Eq (Eq((==)))

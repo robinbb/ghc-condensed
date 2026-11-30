@@ -1,5 +1,7 @@
 -- !!! testing hGetLine
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool(True))
 import Control.Monad (Monad(return))

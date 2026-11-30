@@ -2,6 +2,8 @@
 
 module T19847 where
 
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool(False))
 import Data.Int (Int)

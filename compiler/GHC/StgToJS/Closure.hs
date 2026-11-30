@@ -22,6 +22,8 @@ module GHC.StgToJS.Closure
   )
 where
 
+import Data.String (fromString)
+
 import GHC.Prelude
 import GHC.Data.FastString
 

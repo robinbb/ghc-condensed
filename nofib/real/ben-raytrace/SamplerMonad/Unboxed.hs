@@ -9,6 +9,10 @@ module SamplerMonad.Unboxed
     , oneShotState
     ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Control.Monad (ap)
 import Control.Monad.ST
 import Data.Word

@@ -15,6 +15,9 @@ module Documentation.Haddock.Parser.Identifier
   , parseValid
   ) where
 
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger)
+
 import Data.List (elem)
 import Data.Bool (Bool(False, True), not, otherwise, (||))
 import Data.Char (Char)

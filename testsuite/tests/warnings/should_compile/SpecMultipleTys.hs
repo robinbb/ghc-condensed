@@ -2,6 +2,8 @@
 
 module SpecMultipleTys where
 
+import Prelude (fromInteger)
+
 import Prelude (Double, Float, Num((*), (+)))
 
 -- NB: this program should be rejected starting from GHC 9.18.

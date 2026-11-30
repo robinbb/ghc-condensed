@@ -6,6 +6,8 @@
 
 module Encode (encode) where
 
+import Prelude (fromInteger)
+
 import Data.List (foldr, (++))
 import Data.Bool (otherwise)
 import Data.Char (Char)

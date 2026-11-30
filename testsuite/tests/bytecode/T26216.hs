@@ -2,6 +2,8 @@
 
 module T26216 (main) where
 
+import Control.Monad ((>>))
+
 import Data.Function (($), (.))
 import System.IO (IO, print)
 

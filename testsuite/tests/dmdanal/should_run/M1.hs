@@ -1,5 +1,6 @@
 -- Short module name is essential, or else f doesn't inline
 module M1 where
+import Prelude (fromInteger, fromRational)
 import Data.Function (($), (.))
 import Data.Eq (Eq((==)))
 import Data.Enum (Enum(succ))

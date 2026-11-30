@@ -2,6 +2,7 @@
 {-# LANGUAGE UnboxedTuples #-}
 -- tests for SSE based vector operations
 
+import Control.Monad ((>>))
 import Data.Bool ((&&))
 import Data.Function (($))
 import Data.Eq (Eq((==)))

@@ -5,6 +5,7 @@
 -- ==========================================================--
 
 module Constructors where
+import Prelude (fromInteger)
 import Data.List (foldr, head, length, map, (++))
 import Data.Bool (Bool(False, True), otherwise)
 import Data.Eq (Eq((==)))

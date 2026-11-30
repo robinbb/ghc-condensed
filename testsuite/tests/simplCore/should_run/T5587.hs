@@ -4,6 +4,8 @@
 
 module Main(main) where
 
+import Prelude (fromInteger)
+
 import Data.List (head, map)
 import Data.Bool (Bool)
 import Data.Function (id, ($))

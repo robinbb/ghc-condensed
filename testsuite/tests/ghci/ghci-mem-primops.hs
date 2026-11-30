@@ -4,6 +4,8 @@
 
 module Main where
 
+import Control.Monad ((>>))
+
 import Data.Function (flip, ($), (.))
 import System.IO (putStrLn)
 

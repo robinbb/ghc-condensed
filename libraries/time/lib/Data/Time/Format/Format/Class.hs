@@ -18,6 +18,8 @@ module Data.Time.Format.Format.Class (
     remBy,
 ) where
 
+import Prelude (fromInteger)
+
 import Data.List (dropWhile, length, null, replicate, take, (++))
 import Data.Bool (Bool(False, True))
 import Data.Function (id, ($), (.))

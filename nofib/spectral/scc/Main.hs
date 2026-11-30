@@ -1,6 +1,7 @@
 -- !!! strongly-connected components of a graph
 -- (courtesy mainly of John Launchbury)
 
+import Prelude (fromInteger)
 import Data.Int (Int)
 import System.IO (print)
 import Digraph

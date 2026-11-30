@@ -5,6 +5,10 @@ module Test.Format.ParseTime (
     test_parse_format,
 ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (concat, map, sum, (++))
 import Data.Tuple (fst, snd)
 import Data.Bool (Bool(False, True), otherwise, (&&), (||))

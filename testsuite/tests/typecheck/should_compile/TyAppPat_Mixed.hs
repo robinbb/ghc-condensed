@@ -5,6 +5,8 @@
 
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.List (reverse, (++))
 import Data.String (String)
 import Text.Show (Show(show))

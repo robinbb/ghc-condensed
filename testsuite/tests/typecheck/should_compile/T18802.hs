@@ -2,6 +2,8 @@
 
 module T18802 where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(False))
 import Data.Int (Int)
 

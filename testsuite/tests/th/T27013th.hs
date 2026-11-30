@@ -2,6 +2,8 @@
 
 module T27013th where
 
+import Control.Monad ((>>=))
+
 import Data.List (elem, (++))
 import Control.Monad (MonadFail(fail), (=<<))
 import Data.String (String)

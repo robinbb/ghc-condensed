@@ -2,6 +2,10 @@
 module PushedInAsGivens where
 
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (length)
 import Data.Int (Int)
 import Prelude (type (~))

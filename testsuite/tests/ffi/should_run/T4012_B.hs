@@ -3,6 +3,8 @@
 
 module T4012_B where
 
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import System.IO (IO)
 

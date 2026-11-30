@@ -6,7 +6,6 @@ module Distribution.Types.TargetInfo
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Types.Component
 import Distribution.Types.ComponentLocalBuildInfo

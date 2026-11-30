@@ -4,6 +4,10 @@
 
 module RnFail049 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List(inits, tails)
 
 functions :: [[a] -> [[a]]]

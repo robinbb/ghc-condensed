@@ -3,6 +3,8 @@
 
 module Data.Time.Clock.Internal.DiffTime where
 
+import Control.Monad ((>>=))
+
 import Data.List ((++))
 import Data.Bool (Bool(True))
 import Data.Function (($), (.))

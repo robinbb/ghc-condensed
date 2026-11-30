@@ -15,6 +15,8 @@
 
 module System.Posix.User.Common where
 
+import Prelude (fromInteger)
+
 import Control.Monad (Monad(return, (>>=)), mapM)
 import Data.Eq (Eq)
 import Text.Read (Read)

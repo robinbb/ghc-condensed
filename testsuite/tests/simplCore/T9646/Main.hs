@@ -3,6 +3,8 @@
 #include "MachDeps.h"
 
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 import Data.List (filter, length, words, (++))
 import Data.Function (($), (.))
 import Control.Monad (Monad(return))

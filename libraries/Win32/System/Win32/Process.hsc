@@ -60,6 +60,10 @@ module System.Win32.Process
     , th32SnapEnumModules
     ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Control.Exception     ( bracket )
 import Control.Monad         ( liftM5 )
 import Foreign               ( Ptr, peekByteOff, allocaBytes, pokeByteOff

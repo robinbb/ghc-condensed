@@ -7,7 +7,6 @@ module IntegrationTests2.CPP
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 #if MIN_VERSION_directory(1,2,7)
 import System.Directory (removePathForcibly)

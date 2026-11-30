@@ -1,6 +1,10 @@
 -- this should be fast
 module Main (main) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (concat, replicate)
 import Data.Either (either)
 import Data.Function (const, ($))

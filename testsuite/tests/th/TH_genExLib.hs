@@ -1,6 +1,8 @@
 
 module TH_genExLib where
 
+import Control.Monad ((>>=))
+
 import Data.List ((++))
 import Data.Maybe (Maybe(Nothing))
 import Data.Function (($))

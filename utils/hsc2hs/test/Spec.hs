@@ -1,5 +1,9 @@
 module Main where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (foldl)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (($))

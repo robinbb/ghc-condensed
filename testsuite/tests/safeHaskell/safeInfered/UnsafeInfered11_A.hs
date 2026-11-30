@@ -5,6 +5,9 @@
 -- This module would usually infer safely, so it shouldn't be safe now.
 module UnsafeInfered11_A where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (otherwise)

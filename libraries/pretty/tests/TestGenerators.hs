@@ -5,6 +5,10 @@ module TestGenerators (
         emptyDocListGen
     ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (length, map, repeat, take)
 import Data.Function (const, flip, ($), (.))
 import Data.Ord (Ord((<=)))

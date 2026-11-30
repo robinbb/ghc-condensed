@@ -1,6 +1,10 @@
 
 module T7848 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Int (Int)
 
 data A = (:&&) Int Int | A Int Int

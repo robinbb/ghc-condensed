@@ -1,5 +1,9 @@
 module HaskelineExport where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import System.Console.Haskeline
 import System.Console.Haskeline.IO
 

@@ -6,6 +6,10 @@
 
 module EffBench where
 
+import Data.Eq ((==))
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Control.Monad (Monad((>>)))
 import Control.Applicative (Applicative(pure))
 import Data.Int (Int)

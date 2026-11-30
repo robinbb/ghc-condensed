@@ -30,6 +30,10 @@ module Tests.QuickCheckUtils
     , write_read
     ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Control.Arrow ((***))
 import Control.Monad (when)
 import Data.Char (isSpace)

@@ -36,6 +36,10 @@ module Graphics.Win32.GDI (
         module Graphics.Win32.GDI.Types
         ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Graphics.Win32.GDI.Bitmap
 import Graphics.Win32.GDI.Brush
 import Graphics.Win32.GDI.Clip

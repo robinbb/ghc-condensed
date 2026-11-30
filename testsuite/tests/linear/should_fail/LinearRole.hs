@@ -2,6 +2,10 @@
 
 module LinearRole where -- #18799
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import GHC.Types (Multiplicity(..))
 import Data.Coerce
 

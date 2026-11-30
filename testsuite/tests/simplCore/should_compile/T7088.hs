@@ -2,6 +2,9 @@
 
 module Float where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.List (length, reverse)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (otherwise)

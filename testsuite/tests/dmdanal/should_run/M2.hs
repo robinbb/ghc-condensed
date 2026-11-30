@@ -1,5 +1,7 @@
 module M2 where
 
+import Prelude (fromInteger)
+
 import Data.Function (($), (.))
 import Data.Enum (Enum(succ))
 import Data.Int (Int)

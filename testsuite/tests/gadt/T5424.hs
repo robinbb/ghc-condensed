@@ -3,6 +3,8 @@
 
 module W where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 import T5424a

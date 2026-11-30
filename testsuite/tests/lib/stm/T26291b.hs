@@ -16,6 +16,10 @@
 --       (running_alt_code=1) → crash without the fix.
 module Main where
 
+import Data.Eq ((==))
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import Control.Monad (Monad(return, (>>)))
 import Data.Int (Int)

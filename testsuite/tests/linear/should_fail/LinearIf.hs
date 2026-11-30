@@ -1,7 +1,10 @@
 {-# LANGUAGE LinearTypes #-}
-{-# LANGUAGE RebindableSyntax #-}
 
 module LinearIf where
+
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 
 import Prelude (Bool(..), Char)
 

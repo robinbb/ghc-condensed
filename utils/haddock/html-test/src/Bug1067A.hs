@@ -2,6 +2,8 @@
 {-# language PatternSynonyms #-}
 module Bug1067A ( Foo(P) ) where
 
+import GHC.Records (getField)
+
 import Prelude
 
 -- | A foo

@@ -2,6 +2,8 @@
 
 module NullaryPlugin where
 
+import Control.Monad ((>>=))
+
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (($))
 import Data.Functor ((<$>))

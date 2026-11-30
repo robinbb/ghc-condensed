@@ -23,7 +23,6 @@ module Distribution.Simple.PreProcess.Types
 where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.ModuleName (ModuleName)
 import Distribution.Pretty

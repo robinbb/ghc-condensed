@@ -23,6 +23,8 @@ module GHC.Internal.Data.Ord (
    clamp,
  ) where
 
+import GHC.Internal.Base ((>>=), (>>))
+
 import GHC.Internal.Base
 import GHC.Internal.Data.Bits (Bits, FiniteBits, complement)
 import GHC.Internal.Foreign.Storable (Storable)

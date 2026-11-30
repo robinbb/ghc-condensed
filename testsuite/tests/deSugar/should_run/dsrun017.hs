@@ -4,6 +4,8 @@
 
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.List (sum)
 import Text.Show (Show(show))
 import System.IO (putStrLn)

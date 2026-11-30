@@ -7,6 +7,8 @@
 
 module ShouldCompile where
 
+import Prelude (fromInteger)
+
 import Prelude (Integral, error)
 
 newtype M s a = M a

@@ -1,43 +1,43 @@
-refinement_hole_fits.hs:6:5: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+refinement_hole_fits.hs:8:5: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: [Integer] -> Integer
     • In an equation for ‘f’: f = _
     • Relevant bindings include
-        f :: [Integer] -> Integer (bound at refinement_hole_fits.hs:6:1)
+        f :: [Integer] -> Integer (bound at refinement_hole_fits.hs:8:1)
       Valid hole fits include
-        g :: [Integer] -> Integer (bound at refinement_hole_fits.hs:9:1)
-        f :: [Integer] -> Integer (bound at refinement_hole_fits.hs:6:1)
+        g :: [Integer] -> Integer (bound at refinement_hole_fits.hs:11:1)
+        f :: [Integer] -> Integer (bound at refinement_hole_fits.hs:8:1)
       Valid refinement hole fits include
         j (_ :: [Integer] -> Integer)
           where j :: forall a. a -> a
           with j @([Integer] -> Integer)
-          (bound at refinement_hole_fits.hs:12:1)
+          (bound at refinement_hole_fits.hs:14:1)
 
-refinement_hole_fits.hs:9:5: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+refinement_hole_fits.hs:11:5: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: Integer -> [Integer] -> Integer
     • In the expression: _ 0
       In an equation for ‘g’: g = _ 0
     • Relevant bindings include
-        g :: [Integer] -> Integer (bound at refinement_hole_fits.hs:9:1)
+        g :: [Integer] -> Integer (bound at refinement_hole_fits.hs:11:1)
       Valid refinement hole fits include
         j (_ :: Integer -> [Integer] -> Integer)
           where j :: forall a. a -> a
           with j @(Integer -> [Integer] -> Integer)
-          (bound at refinement_hole_fits.hs:12:1)
+          (bound at refinement_hole_fits.hs:14:1)
 
-refinement_hole_fits.hs:12:7: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+refinement_hole_fits.hs:14:7: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
     • Found hole: _ :: a
       Where: ‘a’ is a rigid type variable bound by
                the type signature for:
                  j :: forall a. a -> a
-               at refinement_hole_fits.hs:11:1-11
+               at refinement_hole_fits.hs:13:1-11
     • In an equation for ‘j’: j a = _
     • Relevant bindings include
-        a :: a (bound at refinement_hole_fits.hs:12:3)
-        j :: a -> a (bound at refinement_hole_fits.hs:12:1)
+        a :: a (bound at refinement_hole_fits.hs:14:3)
+        j :: a -> a (bound at refinement_hole_fits.hs:14:1)
       Valid hole fits include
-        a :: a (bound at refinement_hole_fits.hs:12:3)
+        a :: a (bound at refinement_hole_fits.hs:14:3)
       Valid refinement hole fits include
         j (_ :: a)
           where j :: a -> a
-          (bound at refinement_hole_fits.hs:12:1)
+          (bound at refinement_hole_fits.hs:14:1)
 

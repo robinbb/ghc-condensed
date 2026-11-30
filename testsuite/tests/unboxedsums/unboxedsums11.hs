@@ -2,6 +2,8 @@
 
 module Main where
 
+import Control.Monad ((>>))
+
 import Data.String (String)
 import System.IO (IO, print)
 import Prelude (undefined)

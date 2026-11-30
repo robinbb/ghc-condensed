@@ -2,6 +2,8 @@
 --
 module ShouldCompile where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(False, True))
 import Prelude (Num((+)))
 

@@ -4,6 +4,8 @@
 module Types where
 
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 data Quux = Bar | Baz

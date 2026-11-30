@@ -4,6 +4,9 @@
     ordered, but not necessarily balanced.
 -}
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 import System.Environment
 import Data.Char(isSpace,isDigit,isAlpha)
 

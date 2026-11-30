@@ -17,6 +17,10 @@ and now we loop when canonicalising [W] C Bool a.
 
 module T23162a where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool(True))
 import Data.Function (const)

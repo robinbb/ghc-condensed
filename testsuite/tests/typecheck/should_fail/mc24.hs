@@ -3,6 +3,7 @@
 
 {-# OPTIONS_GHC -XMonadComprehensions -XTransformListComp #-}
 module ShouldFail where
+import Control.Monad.Zip (mzip)
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import GHC.List
 

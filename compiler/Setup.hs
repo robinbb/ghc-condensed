@@ -2,6 +2,10 @@
 {-# LANGUAGE CPP #-}
 module Main where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Distribution.Simple
 import Distribution.Simple.BuildPaths
 import Distribution.Types.ComponentLocalBuildInfo

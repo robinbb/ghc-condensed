@@ -1,5 +1,7 @@
 module OpaqueParseWarn1 where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 import Prelude (Num((+)))
 

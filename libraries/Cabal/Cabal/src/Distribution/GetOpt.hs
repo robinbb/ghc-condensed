@@ -39,7 +39,6 @@ module Distribution.GetOpt
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 -- | What to do with options following non-options
 data ArgOrder a

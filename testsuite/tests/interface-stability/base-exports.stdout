@@ -9854,6 +9854,7 @@ module Prelude where
   getLine :: IO String
   head :: forall a. GHC.Internal.Stack.Types.HasCallStack => [a] -> a
   id :: forall a. a -> a
+  ifThenElse :: forall a. Bool -> a -> a -> a
   init :: forall a. GHC.Internal.Stack.Types.HasCallStack => [a] -> [a]
   interact :: (String -> String) -> IO ()
   ioError :: forall a. GHC.Internal.Stack.Types.HasCallStack => IOError -> IO a

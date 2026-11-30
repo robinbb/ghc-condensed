@@ -3,6 +3,10 @@
 
 module T7148a where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (tail)
 import Data.Bool (Bool(True))
 import Data.Function (($), (.))

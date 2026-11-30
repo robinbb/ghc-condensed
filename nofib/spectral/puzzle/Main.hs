@@ -1,6 +1,9 @@
 -- !!! Brute force soln to a puzzle. Sent to us by Stephen Eldridge
 module Main(main) where
 
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
+
 import Data.List (all, concat, foldr, length, reverse, (++))
 import Data.Bool (Bool, otherwise, (&&))
 import Data.Function (id, ($), (.))

@@ -1,5 +1,9 @@
 module Arithmetic where
 
+import Data.Eq ((==))
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
 import Data.List (drop, tail, take, (!!))
 import Control.Monad (Monad(return))
 import Data.Int (Int)

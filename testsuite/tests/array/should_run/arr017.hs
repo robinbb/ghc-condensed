@@ -2,6 +2,7 @@
 
 -- Spectral Norm benchmark
 
+import Prelude (fromInteger, fromRational)
 import Data.List (drop, iterate, repeat, sum)
 import Data.Function (($))
 import System.IO (print)

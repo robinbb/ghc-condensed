@@ -1,6 +1,10 @@
 {-# LANGUAGE CPP #-}
 module Tree where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Control.Parallel
 import Control.Parallel.Strategies
 

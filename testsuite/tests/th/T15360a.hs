@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T15360a where
 
+import Prelude (fromInteger, fromRational)
+
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool(True))
 import Data.Function (($))

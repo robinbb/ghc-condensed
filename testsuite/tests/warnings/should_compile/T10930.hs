@@ -1,6 +1,8 @@
 {-# LANGUAGE NegativeLiterals #-}
 module T10930 where
 
+import Prelude (fromInteger)
+
 import Data.Word (Word)
 
 import Numeric.Natural

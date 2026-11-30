@@ -1,4 +1,5 @@
 module Main where
+import Prelude (fromInteger)
 import Data.List (length, repeat)
 import Data.Function (($))
 import Data.Int (Int)

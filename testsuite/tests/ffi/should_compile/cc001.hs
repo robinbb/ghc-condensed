@@ -2,6 +2,8 @@
 
 module ShouldCompile where
 
+import Prelude (fromRational)
+
 import Data.Char (Char)
 import Control.Monad (Monad((>>=)))
 import Data.Int (Int)

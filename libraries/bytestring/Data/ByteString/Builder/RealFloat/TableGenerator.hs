@@ -29,6 +29,9 @@ module Data.ByteString.Builder.RealFloat.TableGenerator
   , case128
   ) where
 
+import Data.Eq ((==))
+import Prelude (negate)
+
 import Data.List (concat, (++))
 import Data.Ord (Ord((<)))
 import Data.Bounded (Bounded(maxBound))

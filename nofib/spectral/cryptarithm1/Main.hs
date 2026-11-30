@@ -109,6 +109,7 @@ mechvel@botik.ru
 
 -- Haskell ---------------------------------------------------------
 
+import Prelude (fromInteger)
 import Data.List (filter, take)
 import Data.Function (($))
 import Control.Monad (Monad((>>=)))

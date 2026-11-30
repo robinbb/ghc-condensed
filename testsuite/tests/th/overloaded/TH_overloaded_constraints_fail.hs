@@ -3,6 +3,10 @@
 module TH_overloaded_constraints_fail where
 -- Test the error message when there are conflicting nested splices
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Language.Haskell.TH
 import Language.Haskell.TH.Syntax
 import Data.Functor.Identity

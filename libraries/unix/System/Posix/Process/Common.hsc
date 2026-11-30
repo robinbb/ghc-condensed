@@ -67,6 +67,8 @@ module System.Posix.Process.Common (
 
  ) where
 
+import Prelude (fromInteger, negate)
+
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True))
 import Data.Function (($))

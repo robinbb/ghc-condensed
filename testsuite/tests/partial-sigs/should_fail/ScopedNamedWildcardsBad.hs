@@ -2,6 +2,10 @@
 
 module ScopedNamedWildcardsBad where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Bool (not)
 
 -- If named wildcards are properly scoped, this should lead to

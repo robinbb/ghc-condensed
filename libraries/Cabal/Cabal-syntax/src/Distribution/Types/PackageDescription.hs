@@ -54,7 +54,6 @@ module Distribution.Types.PackageDescription
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Control.Monad ((<=<))
 

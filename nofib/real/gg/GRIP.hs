@@ -1,5 +1,7 @@
 module GRIP where
 
+import Prelude (fromInteger)
+
 import Data.List (dropWhile, elem, span, tail)
 import Data.Bool (Bool(True), otherwise)
 import Data.Eq (Eq((/=), (==)))

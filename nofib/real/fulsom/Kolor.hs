@@ -23,6 +23,8 @@
 
 module Kolor where
 
+import Prelude (fromInteger, fromRational)
+
 import Data.Int (Int)
 import Prelude (Fractional((/)), Num((*)), RealFrac(round))
 

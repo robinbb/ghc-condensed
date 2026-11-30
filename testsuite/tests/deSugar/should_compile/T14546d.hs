@@ -1,3 +1,4 @@
+import Data.Eq ((==))
 import Data.Eq (Eq)
 import System.IO (putStrLn)
 import Prelude (Num(fromInteger))

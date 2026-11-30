@@ -19,6 +19,8 @@
 
 module Oct (octcsg) where
 
+import Prelude (fromInteger, negate)
+
 import Data.List (map)
 import Data.Function ((.))
 import Data.Eq (Eq((==)))

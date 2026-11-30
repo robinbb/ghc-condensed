@@ -39,7 +39,6 @@ import Distribution.ModuleName
 
 import Distribution.Client.Compat.Prelude
 import Distribution.Verbosity (normal)
-import Prelude ()
 
 import System.FilePath
 

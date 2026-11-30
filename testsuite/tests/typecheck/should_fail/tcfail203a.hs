@@ -4,6 +4,8 @@
 
 module Foo where
 
+import Prelude (fromInteger)
+
 import GHC.Base
 
 fail10 = 'a'

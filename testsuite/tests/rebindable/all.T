@@ -1,5 +1,5 @@
 # These tests try test the rebindable-syntax feature of GHC,
-# which you get when you use -XRebindableSyntax
+# which this compiler always applies
 #
 # Written by Ashley Yakeley
 

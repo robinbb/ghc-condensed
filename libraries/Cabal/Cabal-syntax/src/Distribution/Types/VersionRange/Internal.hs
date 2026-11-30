@@ -35,7 +35,6 @@ module Distribution.Types.VersionRange.Internal
 
 import Distribution.Compat.Prelude
 import Distribution.Types.Version
-import Prelude ()
 
 import Distribution.CabalSpecVersion
 import Distribution.Parsec

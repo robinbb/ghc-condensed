@@ -1,6 +1,8 @@
 
 module CoOpt_Read where
 
+import Control.Monad (fail)
+
 import Text.ParserCombinators.ReadP
   ( ReadS
   , readP_to_S

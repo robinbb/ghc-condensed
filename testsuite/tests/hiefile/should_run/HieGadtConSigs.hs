@@ -2,6 +2,9 @@
 
 module Main where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Maybe (maybe)
 import Data.Function (id, ($), (.))
@@ -25,9 +28,9 @@ data G a where
   MkG2 :: forall k. forall (a :: k). (Eq k) => k -> G a
 
 points :: [(Int,Int)]
-points = [(23,col)|col<-[14,22,25,28]]        -- MkG0
-      ++ [(24,col)|col<-[19,23,28,36,42,49]]  -- MkG1
-      ++ [(25,col)|col<-[18,29,34,42,48,55]]  -- MkG2
+points = [(26,col)|col<-[14,22,25,28]]        -- MkG0
+      ++ [(27,col)|col<-[19,23,28,36,42,49]]  -- MkG1
+      ++ [(28,col)|col<-[18,29,34,42,48,55]]  -- MkG2
 
 selectPoint' :: HieFile -> (Int,Int) -> HieAST Int
 selectPoint' hf loc =

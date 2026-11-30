@@ -1,9 +1,9 @@
-tcfail218.hs:19:5: error: [GHC-43085]
+tcfail218.hs:23:5: error: [GHC-43085]
     • Overlapping instances for C [a] Bool arising from a use of ‘foo’
       Matching instance:
-        instance C [a] b -- Defined at tcfail218.hs:11:29
+        instance C [a] b -- Defined at tcfail218.hs:15:29
       Potentially matching instance:
-        instance C [Int] Bool -- Defined at tcfail218.hs:10:29
+        instance C [Int] Bool -- Defined at tcfail218.hs:14:29
       (The choice depends on the instantiation of ‘a’
        To pick the first instance above, mark the other
        instance declarations {-# INCOHERENT #-})

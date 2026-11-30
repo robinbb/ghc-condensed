@@ -533,10 +533,10 @@ runInternal =
           -- expressions. (#17500)
         dumpFlags = EnumSet.empty
       }
-        -- RebindableSyntax can wreak havoc with GHCi in several ways
-          -- (see #13385 and #14342 for examples), so we temporarily
-          -- disable it too.
-          `xopt_unset` LangExt.RebindableSyntax
+        -- Rebindable syntax can wreak havoc with GHCi in several ways
+          -- (see #13385 and #14342 for examples), so the internal
+          -- expressions use the standard syntax names.
+          `gopt_set` Opt_StandardSyntaxNames
           -- We heavily depend on -fimplicit-import-qualified to compile expr
           -- with fully qualified names without imports.
           `gopt_set` Opt_ImplicitImportQualified

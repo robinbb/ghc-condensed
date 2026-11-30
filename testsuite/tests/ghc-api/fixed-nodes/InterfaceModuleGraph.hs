@@ -1,6 +1,9 @@
 {-# LANGUAGE RecordWildCards #-}
 module Main where
 
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Right))
 import Data.Bool (Bool(True), not)

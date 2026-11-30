@@ -1,6 +1,8 @@
 -- | Tests for detecting space leaks in the dependency solver.
 module UnitTests.Distribution.Solver.Modular.MemoryUsage (tests) where
 
+import Prelude (fromInteger)
+
 import Data.List (map, replicate, zipWith, (++))
 import Data.Either (Either(Right))
 import Data.Bool (otherwise)

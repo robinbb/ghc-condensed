@@ -60,7 +60,6 @@ module Distribution.Deprecated.ParseUtils
   ) where
 
 import Distribution.Client.Compat.Prelude hiding (get)
-import Prelude ()
 
 import Distribution.Deprecated.ReadP as ReadP hiding (get)
 

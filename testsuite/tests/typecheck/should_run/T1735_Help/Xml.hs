@@ -5,6 +5,8 @@
 
 module T1735_Help.Xml (Element(..), Xml, fromXml) where
 
+import Control.Monad ((>>=), (>>))
+
 import Data.List (concat, concatMap, reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (($))

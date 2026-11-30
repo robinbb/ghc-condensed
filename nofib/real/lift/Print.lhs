@@ -1,6 +1,8 @@
 > module Print where
 
 
+> import Data.Eq ((==))
+> import Prelude (fromInteger)
 > import Data.List (foldr, map)
 > import Data.Bool (Bool(False, True), not)
 > import Data.Char (Char)

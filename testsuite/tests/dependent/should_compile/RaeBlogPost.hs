@@ -3,6 +3,8 @@
 
 module RaeBlogPost where
 
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Nothing))
 import Data.Bool (Bool(True))
 import Control.Monad (Monad)

@@ -1,7 +1,6 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE MultiWayIf #-}
 {-# LANGUAGE OverloadedLists #-}
-{-# LANGUAGE RebindableSyntax #-}
 {-# LANGUAGE StaticPointers #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE TupleSections #-}
@@ -13,8 +12,10 @@
 module T26910_Input where
 
 -- base
+import GHC.IsList (fromList, fromListN, toList)
+
 import Prelude
-  hiding ( negate, fromInteger )
+  hiding ( negate, fromInteger, ifThenElse )  -- the module defines its own
 import qualified Prelude
 import Control.Arrow
   ( (>>>), arr, first )

@@ -2,6 +2,8 @@
 
  module Interp (runInterp) where
 
+ import Prelude (fromInteger)
+
  import Data.List (all, elem, head, length, map, reverse, take, unwords,
                    (++))
  import Data.Bool (otherwise, (&&))

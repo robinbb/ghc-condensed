@@ -1,3 +1,4 @@
+import Prelude (fromInteger)
 import Data.Bool (otherwise)
 import Data.Char (Char)
 import Data.Ord (Ord((<=)))

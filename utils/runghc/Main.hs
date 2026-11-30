@@ -18,6 +18,9 @@
 
 module Main (main) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.List (break, map, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (uncurry)

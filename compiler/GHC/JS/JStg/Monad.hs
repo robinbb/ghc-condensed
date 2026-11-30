@@ -42,6 +42,8 @@ module GHC.JS.JStg.Monad
   , initJSM
   ) where
 
+import Data.String (fromString)
+
 import Prelude
 
 import GHC.JS.Ident

@@ -1,4 +1,5 @@
 module Solve(solve,alt) where
+import Prelude (fromInteger)
 import Data.Eq (Eq((==)))
 import Prelude (Fractional((/)), Num((*), (+), (-)))
 import Numbers

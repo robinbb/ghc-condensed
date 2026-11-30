@@ -31,7 +31,6 @@ module Distribution.Simple.UserHooks
   ) where
 
 import Distribution.Compat.Prelude hiding (getContents, putStr)
-import Prelude ()
 
 import Distribution.PackageDescription
 import Distribution.Simple.Command

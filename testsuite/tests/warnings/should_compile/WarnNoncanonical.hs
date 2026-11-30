@@ -1,5 +1,7 @@
 module WarnNoncanonical where
 
+import Prelude (fromInteger)
+
 import Data.Functor (Functor(fmap))
 import Control.Monad (Monad(return, (>>), (>>=)))
 import Control.Applicative (Applicative(liftA2, pure, (*>)))

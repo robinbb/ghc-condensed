@@ -6,6 +6,9 @@
 -- ==========================================================--
 
 module Monster where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 import BaseDefs
 import MyUtils
 import Utils

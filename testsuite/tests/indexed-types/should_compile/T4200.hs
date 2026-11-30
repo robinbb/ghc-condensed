@@ -3,6 +3,8 @@
 
 module T4200 where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 import Prelude (type (~))
 

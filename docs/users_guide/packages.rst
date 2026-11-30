@@ -390,7 +390,7 @@ Hiding a package also clears all of its renamings.
 
 You can use renaming to provide an alternate prelude, e.g.
 ``-hide-all-packages -package "basic-prelude (BasicPrelude as Prelude)"``,
-in lieu of the :ref:`rebindable-syntax` extension.
+alongside the :ref:`rebindable-syntax`.
 
 .. _package-databases:
 

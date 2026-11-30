@@ -1,5 +1,7 @@
 module Main where
 
+import Control.Monad ((>>))
+
 import System.IO (IO, putStrLn)
 
 main :: IO ()

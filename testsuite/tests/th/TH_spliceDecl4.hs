@@ -2,6 +2,8 @@
 
 module TH_spliceDecl4 where
 
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.String (String)
 

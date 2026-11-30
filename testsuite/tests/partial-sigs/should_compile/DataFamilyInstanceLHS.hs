@@ -1,6 +1,7 @@
 {-# LANGUAGE TypeFamilies, GADTs #-}
 module DataFamilyInstanceLHS where
 -- Test case from #10586
+
 data MyKind = A | B
 
 data family Sing (a :: k)

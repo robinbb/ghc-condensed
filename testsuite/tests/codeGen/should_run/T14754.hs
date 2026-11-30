@@ -1,5 +1,7 @@
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(False), otherwise)
 import Data.Ord (Ord((<), (>)))
 import Data.Word (Word)

@@ -1,6 +1,8 @@
 {-# LANGUAGE StrictData, TemplateHaskell #-}
 module Main where
 
+import Control.Monad ((>>=))
+
 import Control.Monad (Monad(return), mapM_)
 import Data.Int (Int)
 import System.IO (IO, print)

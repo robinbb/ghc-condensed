@@ -546,7 +546,7 @@ nlHsLam match = noLocA $ HsLam noAnn LamSingle
 nlHsPar e     = noLocA (gHsPar e)
 
 -- nlHsIf should generate if-expressions which are NOT subject to
--- RebindableSyntax, so the first field of HsIf is False. (#12080)
+-- rebindable syntax, so the first field of HsIf is False. (#12080)
 nlHsIf :: LHsExpr GhcPs -> LHsExpr GhcPs -> LHsExpr GhcPs -> LHsExpr GhcPs
 nlHsIf cond true false = noLocA (HsIf noAnn cond true false)
 

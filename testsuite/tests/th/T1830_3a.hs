@@ -4,6 +4,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T1830_3a where
 
+import Prelude (fromInteger)
+
 import Data.Eq (Eq)
 import Data.String (String)
 

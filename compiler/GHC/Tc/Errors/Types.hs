@@ -2732,15 +2732,6 @@ data TcRnMessage where
   -}
   TcRnUnsatisfiedMinimalDef :: ClassMinimalDef -> TcRnMessage
 
-  {-| TcRnNoRebindableSyntaxRecordDot is an error triggered by an overloaded record update
-      without RebindableSyntax enabled.
-
-      Example(s):
-
-     Test cases: parser/should_fail/RecordDotSyntaxFail5
-  -}
-  TcRnNoRebindableSyntaxRecordDot :: TcRnMessage
-
   {-| TcRnNoFieldPunsRecordDot is an error triggered by the use of record field puns
       in an overloaded record update without enabling NamedFieldPuns.
 
@@ -5764,7 +5755,7 @@ data HasFieldMsg
       [(PatSyn, SimilarName)]       -- ^ pattern synonyms with similarly named fields
       [ImportSuggestion]     -- ^ import suggestions
 
-  -- | Using -XRebindableSyntax and a different 'HasField'.
+  -- | Using rebindable syntax with a different 'HasField'.
   | CustomHasField TyCon -- ^ the custom HasField TyCon
 
 -- | Explains why GHC wasn't able to provide a built-in 'Typeable' instance

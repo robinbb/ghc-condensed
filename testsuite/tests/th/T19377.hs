@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T19377 where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 $([d| x :: Int

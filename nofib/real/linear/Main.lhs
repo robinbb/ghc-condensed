@@ -69,6 +69,7 @@
   conv2 : sqrt(r,r) < 0.0000004
 
 \begin{code}
+import Prelude (fromInteger, fromRational)
 import Data.List (concat, map, take, (++))
 import Data.Char (Char)
 import Data.Function (($))

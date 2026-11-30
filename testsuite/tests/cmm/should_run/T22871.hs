@@ -2,6 +2,7 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnliftedFFITypes #-}
 
+import Prelude (fromInteger)
 import Data.Function (($))
 import System.IO (IO, print)
 import Data.Foldable

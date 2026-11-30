@@ -1,6 +1,6 @@
-Stopped in Main.main, listCommand002.hs:(4,8)-(6,24)
+Stopped in Main.main, listCommand002.hs:(5,8)-(7,24)
 _result :: IO () = _
-Stopped in Main.main, listCommand002.hs:5:3-26
+Stopped in Main.main, listCommand002.hs:6:3-26
 _result :: IO () = _
-Stopped in Main.main, listCommand002.hs:6:3-24
+Stopped in Main.main, listCommand002.hs:7:3-24
 _result :: IO () = _

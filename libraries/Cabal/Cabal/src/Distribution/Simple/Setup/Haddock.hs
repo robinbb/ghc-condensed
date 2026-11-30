@@ -37,7 +37,6 @@ module Distribution.Simple.Setup.Haddock
   ) where
 
 import Distribution.Compat.Prelude hiding (get)
-import Prelude ()
 
 import qualified Distribution.Compat.CharParsing as P
 import Distribution.Parsec

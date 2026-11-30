@@ -1,5 +1,7 @@
 -- !!! Caused a crash in GHC 5.04.2, fixed in CoreToStg.lhs rev. 1.98
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
 import Data.Int (Int)
 import System.IO (putStrLn)
 data T1 = T1

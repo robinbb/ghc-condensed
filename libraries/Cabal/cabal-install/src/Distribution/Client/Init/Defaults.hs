@@ -39,6 +39,8 @@ module Distribution.Client.Init.Defaults
   , myTestHs
   ) where
 
+import Prelude (fromInteger)
+
 import Data.List (unlines)
 import Data.Either (Either(Left, Right))
 import Data.Bool (otherwise)

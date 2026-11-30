@@ -53,6 +53,8 @@ module GHC.Internal.Show
   )
         where
 
+import GHC.Internal.Base ((>>=), (>>))
+
 import GHC.Internal.Base
 import GHC.Internal.Err (errorWithoutStackTrace)
 import GHC.Internal.List ((!!), foldr1, break)

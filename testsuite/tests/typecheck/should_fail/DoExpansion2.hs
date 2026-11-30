@@ -1,6 +1,9 @@
 module DoExpansion2 where
 
 
+import Control.Monad (fail, (>>=))
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Just))
 import Control.Monad (Monad(return))
 import Data.Int (Int)

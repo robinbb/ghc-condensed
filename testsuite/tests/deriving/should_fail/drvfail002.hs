@@ -8,6 +8,10 @@
 
 module ShouldFail where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Text.Show (Show(show))
 import Prelude (Integer)
 

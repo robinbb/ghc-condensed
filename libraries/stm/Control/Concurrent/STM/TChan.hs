@@ -44,6 +44,8 @@ module Control.Concurrent.STM.TChan (
 #endif
   ) where
 
+import Control.Monad ((>>=), (>>))
+
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True))
 import Control.Monad (Monad(return))

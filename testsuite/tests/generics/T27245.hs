@@ -3,6 +3,8 @@
 {-# LANGUAGE UndecidableInstances #-}
 {-# LANGUAGE AllowAmbiguousTypes #-}
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Data.List (foldr)
 import Data.Function ((.))
 import Data.Functor (Functor(fmap))

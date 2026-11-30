@@ -4,6 +4,9 @@
 
 module Main where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger, negate)
+
 import System.IO (print)
 import Prelude (Integer)
 

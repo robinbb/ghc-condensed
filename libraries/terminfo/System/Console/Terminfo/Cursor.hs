@@ -51,6 +51,9 @@ module System.Console.Terminfo.Cursor(
                         columnAddress
                         ) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.List (replicate)
 import Data.Bool (Bool)
 import Data.Function (($))

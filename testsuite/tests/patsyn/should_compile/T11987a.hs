@@ -1,6 +1,8 @@
 {-# LANGUAGE NamedFieldPuns, PatternSynonyms, RecordWildCards #-}
 module T11987a where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 pattern Point :: Int -> Int -> (Int, Int)

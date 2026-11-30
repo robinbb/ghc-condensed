@@ -14,7 +14,6 @@ module Distribution.Types.LocalBuildConfig
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Types.ComponentLocalBuildInfo
 import Distribution.Types.ComponentRequestedSpec

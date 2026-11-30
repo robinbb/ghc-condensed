@@ -1,9 +1,7 @@
-{-# LANGUAGE RebindableSyntax #-}
 module IfThenElseIx where
 
 import Data.Ix (Ix, )
-import Prelude
-
+import Prelude hiding (ifThenElse)  -- the module defines its own
 ifThenElse :: Bool -> a -> a -> a
 ifThenElse True x _ = x
 ifThenElse False _ x = x

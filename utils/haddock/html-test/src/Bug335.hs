@@ -2,6 +2,8 @@
 -- Tests for collapsable headers
 module Bug335 where
 
+import GHC.Records (getField)
+
 import Prelude
 
 {-|

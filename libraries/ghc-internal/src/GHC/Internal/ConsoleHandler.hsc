@@ -22,6 +22,7 @@ module GHC.Internal.ConsoleHandler
         where
 
 -- See W1 of Note [Tracking dependencies on primitives] in GHC.Internal.Base
+
 import GHC.Internal.Base as Rebindable
 
 #else /* whole file */

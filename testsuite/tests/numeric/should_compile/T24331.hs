@@ -1,5 +1,7 @@
 module T24331 where
 
+import Prelude (fromInteger, fromRational)
+
 import GHC.Float
 import GHC.Word
 

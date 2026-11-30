@@ -4,6 +4,8 @@
 -- License            : BSD-3-Clause
 module Trace.Hpc.Lexer (Token (..), initLexer) where
 
+import Prelude (fromInteger)
+
 import Data.List (elem, length, (++))
 import Data.Bool (otherwise)
 import Data.Char (Char)

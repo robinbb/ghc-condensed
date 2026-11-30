@@ -20,6 +20,9 @@ module Data.Time.Clock.TAI (
     taiClock,
 ) where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Function (const, ($))
 import Data.Functor (Functor(fmap))

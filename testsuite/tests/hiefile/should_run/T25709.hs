@@ -3,6 +3,9 @@
 {-# LANGUAGE AllowAmbiguousTypes #-}
 module Main where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import Data.Traversable (Traversable(traverse))
 import Data.Eq (Eq)
@@ -40,7 +43,7 @@ useQC :: forall c a. (c a, forall x. c x => Show x) => a -> String
 useQC x = show x
 
 points :: [(Int,Int)]
-points = [(30,26),(37, 5), (40, 13)]
+points = [(33,26),(40,5), (43,13)]
 
 main = do
   (df, hf) <- readTestHie "T25709.hie"

@@ -7,6 +7,8 @@
 -- | Unsafe as uses RULES
 module UnsafeWarn07 where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 import Prelude (undefined)
 

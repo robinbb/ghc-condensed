@@ -1,3 +1,4 @@
+import Prelude (fromRational)
 import Data.Function (($), (.))
 import Data.Eq (Eq)
 import Data.Ord (Ord((<)))

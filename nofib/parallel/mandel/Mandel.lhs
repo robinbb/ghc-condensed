@@ -9,6 +9,8 @@
 \begin{code}
 {-# LANGUAGE BangPatterns,CPP #-}
 module Mandel where
+import Control.Monad ((>>=))
+import Prelude (fromRational)
 import Data.List (concat, map, take, (++))
 import Data.Bool (Bool, otherwise)
 import Data.Function (($))

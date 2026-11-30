@@ -1,6 +1,10 @@
 {-# LANGUAGE CPP #-}
 module Main ( main ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (and, filter, map, (++))
 import Data.Maybe (Maybe(Nothing))
 import Data.Either (Either(Left))

@@ -2,6 +2,8 @@
 {-# OPTIONS_GHC -fno-spec-constr #-}
 module Main(main) where
 
+import Prelude (fromInteger)
+
 import Data.List (map, sum)
 import Data.Tuple (snd)
 import Data.Function (($), (.))

@@ -5,6 +5,8 @@
 
 module T7092 where
 
+import Prelude (fromInteger)
+
 import T7092a
 
 blah = $(code)

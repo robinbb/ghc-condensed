@@ -5,6 +5,7 @@
 -- ==========================================================--
 
 module EtaAbstract where
+import Prelude (fromInteger)
 import Data.List (drop, filter, last, length, map, null, takeWhile, (++))
 import Data.Bool (not, otherwise)
 import Data.Function (flip, (.))

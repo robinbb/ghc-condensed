@@ -1,4 +1,4 @@
-T5236.hs:18:9: error: [GHC-39999]
+T5236.hs:22:9: error: [GHC-39999]
     • No instance for ‘Id A B’
       Insoluble functional dependencies wrt top-level instances
     • In the ambiguity check for ‘loop’

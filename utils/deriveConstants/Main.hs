@@ -26,6 +26,9 @@ needing to run the program, by inspecting the object file using 'nm'.
 
 ------------------------------------------------------------------------ -}
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 import Data.List (concat, concatMap, elem, filter, head, lines, map,
                   reverse, tail, take, unlines, words, zip, (++), (!!))
 import Data.Maybe (Maybe(Just, Nothing))

@@ -2,6 +2,8 @@
 -- !!! Testing Typeable instances
 module Main(main) where
 
+import Control.Monad ((>>))
+
 import Data.Maybe (Maybe)
 import Data.Either (Either)
 import Data.Bool (Bool)

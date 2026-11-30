@@ -1,6 +1,9 @@
 
 module Main(main) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (head, length, map, tail)
 import Data.Bool (Bool(True))
 import Data.Ord (Ord((<), (<=)))

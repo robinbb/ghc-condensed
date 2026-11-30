@@ -3,6 +3,8 @@
 
 module T12616 where
 
+import Control.Monad ((>>=))
+
 import Data.Function (($))
 import Control.Monad (Monad(return))
 

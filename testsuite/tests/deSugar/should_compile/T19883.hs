@@ -1,4 +1,3 @@
-{-# Language RebindableSyntax #-}
 
 module T19883 where
 

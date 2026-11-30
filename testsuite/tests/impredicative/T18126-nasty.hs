@@ -4,6 +4,8 @@
 module Bug where
 
 
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe)
 import Data.Function (($))
 import Data.Int (Int)

@@ -3,6 +3,8 @@
 
 module TestLatePlugin (testBinding) where
 
+import Prelude (fromInteger, negate)
+
 import GHC.Exts
 
 -- This file is edited by a core plugin at the beginning of the core pipeline so

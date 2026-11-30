@@ -27,6 +27,10 @@
 -- results 'TypecheckedModule' from GHC.
 module Haddock.Interface.Create (IfM, runIfM, createInterface1, createInterface1') where
 
+import Data.String (fromString)
+import GHC.Records (getField)
+import Prelude (fromInteger)
+
 import Data.List (filter, map, repeat, words, zip, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))

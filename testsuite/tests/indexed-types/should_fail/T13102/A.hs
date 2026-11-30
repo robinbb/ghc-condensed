@@ -1,5 +1,7 @@
 module A where
 
+import Prelude (fromInteger)
+
 import O
 
 x _ = 1 -- Generate a silly warning, so we know A was really compiled

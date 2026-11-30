@@ -16,6 +16,9 @@ Phil's current working copy of the strategies module is:
 Version V, with `type Strategy a : a -> a'
 
 > module Strategies (Strategies.., Parallel..)  where
+> import Data.Eq ((==))
+> import Control.Monad (fail, (>>=), (>>))
+> import Prelude (fromInteger, fromRational, negate)
 >
 >#if defined(GRAN)
 > import PreludeGlaST                        -- only needed for markStrat

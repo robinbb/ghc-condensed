@@ -5,6 +5,8 @@
 {-# LANGUAGE UndecidableInstances #-}
 module T25833c (y) where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 import Prelude (Num((*)))
 

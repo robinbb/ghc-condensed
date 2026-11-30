@@ -17,6 +17,9 @@
 
 module Main where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger, fromRational)
+
 import Data.List (all, and, (++))
 import Data.Either (Either(Left, Right))
 import Data.Tuple (fst)

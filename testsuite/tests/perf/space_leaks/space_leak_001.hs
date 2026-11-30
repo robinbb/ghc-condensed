@@ -1,4 +1,5 @@
 
+import Prelude (fromInteger)
 import Data.List (length)
 import Data.Function (($))
 import Text.Show (Show(show))

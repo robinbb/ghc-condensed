@@ -1,3 +1,4 @@
+import Control.Monad ((>>=))
 import Data.List (last)
 import Data.Eq (Eq((==)))
 import System.IO (IO, getContents)

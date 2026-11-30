@@ -1,3 +1,5 @@
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger, negate)
 import Data.List (all, and, concat, concatMap, elem, length, map, notElem,
                   null, zip3, (++))
 import Data.Maybe (Maybe(Just))

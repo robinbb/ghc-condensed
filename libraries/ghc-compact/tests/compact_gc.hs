@@ -1,3 +1,4 @@
+import Prelude (fromInteger)
 import Data.List (length)
 import Data.Int (Int)
 import Text.Show (Show(show))

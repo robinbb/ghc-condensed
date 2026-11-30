@@ -8,6 +8,8 @@
 -----------------------------------------------------------------------------
 module GHC.Internal.Data.Functor.Utils where
 
+import GHC.Internal.Base ((>>=), (>>))
+
 import GHC.Internal.Base
 import GHC.Internal.Data.Coerce (coerce)
 import qualified GHC.Internal.List as List

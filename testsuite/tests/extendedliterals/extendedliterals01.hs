@@ -6,6 +6,8 @@
 
 module Ex where
 
+import Prelude (fromInteger)
+
 import Text.Show (Show)
 
 import GHC.Exts

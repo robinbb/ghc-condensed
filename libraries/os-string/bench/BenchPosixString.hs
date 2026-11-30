@@ -13,6 +13,11 @@
 
 module BenchPosixString (benchMark) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
 import           System.OsString.Posix                 (PosixString, pstr)
 import qualified System.OsString.Posix                 as S
 import           System.OsString.Internal.Types        (PosixChar(..))

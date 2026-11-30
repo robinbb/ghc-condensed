@@ -6,6 +6,9 @@
 --   HTML as a pretty tree.
 module Text.XHtml.Debug ( HtmlTree(..), treeHtml, treeColors, debugHtml ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
 import Data.List (filter, lines, map, null, scanr, unwords, zipWith, (++))
 import Data.Maybe (maybe)
 import Data.Tuple (fst)

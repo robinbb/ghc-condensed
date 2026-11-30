@@ -2,6 +2,8 @@
 
 temorary unparser - Flagged_Itrms to strings
 
+> import Data.Eq ((==))
+> import Prelude (fromInteger, negate)
 > import Data.List (concat, map, reverse, (++))
 > import Data.Ord (Ord((>)))
 > import Data.String (String)

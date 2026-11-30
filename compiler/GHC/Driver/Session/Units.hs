@@ -2,6 +2,7 @@
 module GHC.Driver.Session.Units (initMake, initMulti) where
 
 -- The official GHC API
+
 import qualified GHC
 import GHC              (parseTargetFiles, Ghc, GhcMonad(..))
 

@@ -1,3 +1,4 @@
+import Control.Monad ((>>))
 import System.IO (IO, print)
 main :: IO ()
 main = do

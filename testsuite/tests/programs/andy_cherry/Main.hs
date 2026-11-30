@@ -1,6 +1,9 @@
 
  module Main (main) where
 
+ import Control.Monad (fail, (>>=))
+ import Prelude (fromInteger)
+
  import Data.List (concat, head, lines, map, span, take, unlines, unwords,
                    words, (++))
  import Data.Tuple (fst)

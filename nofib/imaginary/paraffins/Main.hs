@@ -6,6 +6,7 @@
  -}
 
 module Main (main) where
+import Control.Monad (fail, (>>=), (>>))
 import Data.List (length)
 import Data.Function (($))
 import Data.Eq (Eq((==)))

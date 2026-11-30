@@ -3,6 +3,7 @@
 -- testing the well-behavedness of 
 -- derived ops for empty and non-empty arrays
 --
+import Prelude (fromInteger)
 import Data.List (zip)
 import Control.Monad (Monad((>>)))
 import Data.Int (Int)

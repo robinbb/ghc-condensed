@@ -171,6 +171,8 @@ module GHC.Builtin.WiredIn.Types (
         pretendNameIsInScope,
     ) where
 
+import Data.String (fromString)
+
 import GHC.Prelude
 
 import {-# SOURCE #-} GHC.Types.Id.Make ( mkDataConWorkId, mkDictSelId )

@@ -7,7 +7,6 @@ module Distribution.Types.BuildType
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.CabalSpecVersion (CabalSpecVersion (..))
 import Distribution.Parsec

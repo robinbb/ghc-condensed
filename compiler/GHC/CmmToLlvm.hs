@@ -11,6 +11,8 @@ module GHC.CmmToLlvm
    )
 where
 
+import Data.String (fromString)
+
 import GHC.Prelude
 
 import GHC.Llvm

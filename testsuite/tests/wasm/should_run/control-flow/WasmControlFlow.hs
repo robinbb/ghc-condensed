@@ -1,5 +1,7 @@
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.List (and, concat, filter, foldl, length, map, zip, zipWith,
                   (++))
 import Data.Tuple (fst)

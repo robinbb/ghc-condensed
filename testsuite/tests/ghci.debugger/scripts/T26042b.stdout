@@ -1,39 +1,39 @@
-Breakpoint 0 activated at T26042b.hs:16:15-22
-Stopped in Main.foo, T26042b.hs:16:15-22
+Breakpoint 0 activated at T26042b.hs:19:15-22
+Stopped in Main.foo, T26042b.hs:19:15-22
 _result ::
   GHC.Internal.Prim.State# GHC.Internal.Prim.RealWorld
   -> (# GHC.Internal.Prim.State# GHC.Internal.Prim.RealWorld,
         Int #) = _
-15  foo :: Bool -> Int -> IO Int
-16  foo True  i = return i
+18  foo :: Bool -> Int -> IO Int
+19  foo True  i = return i
                   ^^^^^^^^
-17  foo False _ = do
-Stopped in Main.bar, T26042b.hs:26:3-17
+20  foo False _ = do
+Stopped in Main.bar, T26042b.hs:29:3-17
 _result ::
   GHC.Internal.Prim.State# GHC.Internal.Prim.RealWorld
   -> (# GHC.Internal.Prim.State# GHC.Internal.Prim.RealWorld,
         Int #) = _
-25    let t = z * 2
-26    y <- foo True t
+28    let t = z * 2
+29    y <- foo True t
       ^^^^^^^^^^^^^^^
-27    return y
+30    return y
 _result ::
   GHC.Internal.Prim.State# GHC.Internal.Prim.RealWorld
   -> (# GHC.Internal.Prim.State# GHC.Internal.Prim.RealWorld,
         Int #) = _
-Stopped in Main.foo, T26042b.hs:20:3-18
+Stopped in Main.foo, T26042b.hs:23:3-18
 _result :: IO Int = _
-19        y = 4
-20    n <- bar (x + y)
+22        y = 4
+23    n <- bar (x + y)
       ^^^^^^^^^^^^^^^^
-21    return n
+24    return n
 _result :: IO Int = _
-Stopped in Main.main, T26042b.hs:11:3-26
+Stopped in Main.main, T26042b.hs:14:3-26
 _result :: IO () = _
-10  main = do
-11    a <- foo False undefined
+13  main = do
+14    a <- foo False undefined
       ^^^^^^^^^^^^^^^^^^^^^^^^
-12    print a
+15    print a
 _result :: IO () = _
 14
 14

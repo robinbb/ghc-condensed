@@ -72,7 +72,6 @@ module Distribution.Verbosity
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.ReadE
 

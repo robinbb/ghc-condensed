@@ -30,6 +30,10 @@
 
 module Generics where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 internal msg
    = error ("\ncacheann: Internal error: " ++ msg ++ "\n")
 incomplete msg

@@ -2,6 +2,8 @@
 -- and `filter`.
 module ElemFusionUnknownList where
 
+import Prelude (fromInteger)
+
 import Data.List (concatMap, elem, filter, map, notElem)
 import Data.Bool (Bool)
 import Data.Function ((.))

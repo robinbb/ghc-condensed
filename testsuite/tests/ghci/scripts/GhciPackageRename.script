@@ -1,4 +1,5 @@
 :l GhciPackageRename.hs
+import GHC.Num (fromInteger)
 -- Test that Data.Map is available as Prelude
 :t fromList
 

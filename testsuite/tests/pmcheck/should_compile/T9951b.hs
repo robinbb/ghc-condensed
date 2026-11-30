@@ -3,6 +3,9 @@
 
 module T9951b where
 
+import Data.Eq ((==))
+import Data.String (fromString)
+
 import Data.Bool (Bool(True))
 import Data.String (String)
 

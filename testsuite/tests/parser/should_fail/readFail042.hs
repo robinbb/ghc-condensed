@@ -4,6 +4,7 @@ module Foo where
 
 import Data.List
 import GHC.Exts
+import Prelude (fromInteger)
 
 foo = [ ()
       | x <- [1..10]

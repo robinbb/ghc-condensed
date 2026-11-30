@@ -1,6 +1,8 @@
 
 module DfltProb2 where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(True))
 import Data.Function (const)
 import Data.Int (Int)

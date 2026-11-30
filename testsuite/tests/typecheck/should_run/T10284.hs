@@ -1,5 +1,6 @@
 {-# OPTIONS_GHC -fdefer-type-errors -fno-warn-deferred-type-errors #-}
 
+import Control.Monad ((>>))
 import Data.List ((++))
 import Data.Function (($))
 import Data.Int (Int)

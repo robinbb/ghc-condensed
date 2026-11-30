@@ -2,6 +2,9 @@
 
 module T20894 where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Prelude (Int)
 
 data LitE = IntLit !Int | StringLit

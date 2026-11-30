@@ -2,6 +2,8 @@
 
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.List (any, filter, length, map, null, (++))
 import Data.Bool (Bool(False), not)
 import Data.Function ((.))

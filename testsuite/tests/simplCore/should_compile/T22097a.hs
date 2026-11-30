@@ -2,6 +2,8 @@ module T22097a
   ( isEven, isOdd )
 where
 
+import Prelude (fromInteger, negate)
+
 import Data.Tuple (fst, snd)
 import Data.Bool (Bool(True), otherwise)
 import Data.Ord (Ord((<), (>)))

@@ -7,6 +7,8 @@
 
 
 module Main where
+import Data.Eq ((==))
+import Prelude (fromInteger)
 import Data.Function (const, ($))
 import Data.Functor (Functor)
 import Data.Foldable (Foldable(foldMap))

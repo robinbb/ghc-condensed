@@ -2,6 +2,8 @@ module Dcore ( int_to_str , list_to_str , str_to_int , str_to_list
 		, encode )
 	      where
 
+import Prelude (fromInteger)
+
 import Data.List (concat, length, map, (++))
 import Data.Bool (otherwise)
 import Data.Eq (Eq((==)))

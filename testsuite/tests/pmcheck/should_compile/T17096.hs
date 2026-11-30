@@ -2,6 +2,8 @@
 -- Taken from the Dhall library
 module T17096 where
 
+import Prelude (fromInteger)
+
 import Data.List (all, map, null)
 import Data.Maybe (Maybe)
 import Data.Either (Either(Left, Right))

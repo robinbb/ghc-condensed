@@ -52,6 +52,8 @@ module Haddock.Backends.Xhtml.Layout
   , declElem
   ) where
 
+import Data.String (fromString)
+
 import Data.List (concatMap, map)
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Bool (Bool, otherwise)

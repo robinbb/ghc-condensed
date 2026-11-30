@@ -60,7 +60,6 @@ import Distribution.Parsec.FieldLineStream (FieldLineStream, fieldLineStreamFrom
 import Distribution.Parsec.Position (Position (..), incPos, retPos, showPos, zeroPos)
 import Distribution.Parsec.Warning (PWarnType (..), PWarning (..), showPWarning)
 import Numeric (showIntAtBase)
-import Prelude ()
 
 import qualified Distribution.Compat.CharParsing as P
 import qualified Distribution.Compat.DList as DList

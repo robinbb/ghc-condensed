@@ -43,7 +43,6 @@ module Distribution.Client.TargetSelector
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.Client.Types
   ( PackageLocation (..)

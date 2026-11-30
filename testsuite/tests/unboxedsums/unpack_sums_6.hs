@@ -4,6 +4,8 @@
 -- least in this case we expect to be the case.
 -- However this test isn't quite robust, should it fail in
 -- the future we might want to redo it or mark it fragile.
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool(False, True))
 import Data.Function (($), (.))

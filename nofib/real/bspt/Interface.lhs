@@ -6,6 +6,7 @@
 
 > where
 
+> import Prelude (fromInteger)
 > import Data.List (length, map, (++))
 > import Data.Ord (Ord((<)))
 > import Data.String (String)

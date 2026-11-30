@@ -6,6 +6,8 @@ module Data.Time.Format.Format.Instances (
 
 ) where
 
+import Prelude (fromInteger)
+
 import Data.List (map, null, (!!))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (fst, snd)

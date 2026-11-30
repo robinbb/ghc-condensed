@@ -1,5 +1,8 @@
 module ShouldSucceed where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(False, True))
 import Data.Int (Int)
 

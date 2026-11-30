@@ -1,4 +1,4 @@
-	Sat Nov 28 18:11 2026 Time and Allocation Profiling Report  (Final)
+	Sun Nov 29 17:57 2026 Time and Allocation Profiling Report  (Final)
 
 	   T5654-O0 +RTS -p -RTS
 
@@ -33,17 +33,17 @@ MAIN                      MAIN                                                  
   runMainIO1              GHC.Internal.TopHandler                                      <no location info>                                                                                 303           1    0.0    0.5     0.0    1.0
    setHandler1            GHC.Internal.Conc.Signal                                     <no location info>                                                                                 304           1    0.0    0.4     0.0    0.4
     bracket2              GHC.Internal.Control.Exception.Base                          <no location info>                                                                                 306           1    0.0    0.0     0.0    0.0
-   main                   Main                                                         T5654-O0.hs:16:1-21                                                                                316           0    0.0    0.0     0.0    0.1
+   main                   Main                                                         T5654-O0.hs:17:1-21                                                                                316           0    0.0    0.0     0.0    0.1
     $!                    GHC.Internal.Base                                            libraries/ghc-internal/src/GHC/Internal/Base.hs:2301:3-4                                           317           0    0.0    0.0     0.0    0.1
      return               GHC.Internal.Base                                            libraries/ghc-internal/src/GHC/Internal/Base.hs:1387:5-27                                          318           0    0.0    0.1     0.0    0.1
       $fApplicativeIO5    GHC.Internal.Base                                            <no location info>                                                                                 319           1    0.0    0.0     0.0    0.0
  CAF                      Main                                                         <entire-module>                                                                                    301           0    0.0    0.1     0.0    0.3
-  f                       Main                                                         T5654-O0.hs:10:1-5                                                                                 309           1    0.0    0.0     0.0    0.0
-  main                    Main                                                         T5654-O0.hs:16:1-21                                                                                307           1    0.0    0.1     0.0    0.2
+  f                       Main                                                         T5654-O0.hs:11:1-5                                                                                 309           1    0.0    0.0     0.0    0.0
+  main                    Main                                                         T5654-O0.hs:17:1-21                                                                                307           1    0.0    0.1     0.0    0.2
    $!                     GHC.Internal.Base                                            libraries/ghc-internal/src/GHC/Internal/Base.hs:2301:3-4                                           308           1    0.0    0.1     0.0    0.1
    return                 GHC.Internal.Base                                            libraries/ghc-internal/src/GHC/Internal/Base.hs:1387:5-27                                          314           1    0.0    0.0     0.0    0.0
-   f                      Main                                                         T5654-O0.hs:10:1-5                                                                                 310           0    0.0    0.0     0.0    0.0
-    g                     Main                                                         T5654-O0.hs:14:1-11                                                                                311           1    0.0    0.0     0.0    0.0
+   f                      Main                                                         T5654-O0.hs:11:1-5                                                                                 310           0    0.0    0.0     0.0    0.0
+    g                     Main                                                         T5654-O0.hs:15:1-11                                                                                311           1    0.0    0.0     0.0    0.0
      +                    GHC.Internal.Num                                             libraries/ghc-internal/src/GHC/Internal/Num.hs:75:5-38                                             312           1    0.0    0.0     0.0    0.0
       $fNumInt_$c+        GHC.Internal.Num                                             libraries/ghc-internal/src/GHC/Internal/Num.hs:110:10                                              313           1    0.0    0.0     0.0    0.0
  CAF                      GHC.Internal.Conc.Signal                                     <entire-module>                                                                                    292           0    0.0    0.0     0.0    1.7
@@ -67,7 +67,7 @@ MAIN                      MAIN                                                  
   lvl51                   GHC.Internal.IO.Encoding                                     <no location info>                                                                                 338           1    0.0    0.0     0.0    0.0
   lvl53                   GHC.Internal.IO.Encoding                                     <no location info>                                                                                 335           1    0.0    0.0     0.0    0.0
  CAF                      GHC.Internal.IO.Encoding.Iconv                               <entire-module>                                                                                    277           0    0.0    0.0     0.0    0.5
-  localeEncodingName      GHC.Internal.IO.Encoding.Iconv                               libraries/ghc-internal/src/GHC/Internal/IO/Encoding/Iconv.hs:73:1-18                               333           1    0.0    0.5     0.0    0.5
+  localeEncodingName      GHC.Internal.IO.Encoding.Iconv                               libraries/ghc-internal/src/GHC/Internal/IO/Encoding/Iconv.hs:75:1-18                               333           1    0.0    0.5     0.0    0.5
  CAF                      GHC.Internal.IO.Handle.FD                                    <entire-module>                                                                                    269           0    0.0    0.0     0.0   89.2
   stderr                  GHC.Internal.IO.Handle.FD                                    libraries/ghc-internal/src/GHC/Internal/IO/Handle/FD.hs:83:1-6                                     352           1    0.0   44.2     0.0   44.5
    initLocaleEncoding     GHC.Internal.IO.Encoding                                     libraries/ghc-internal/src/GHC/Internal/IO/Encoding.hs:207:1-18                                    356           0    0.0    0.0     0.0    0.3

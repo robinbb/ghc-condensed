@@ -261,7 +261,7 @@ How known-occ entities work
   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   We can't follow the above plan when compiling modules in `base` or `ghc-internal` because
   GHC.Essentials has not yet been compiled!  Instead, we use (roughly) whatever is in
-  scope with the desired `OccName`, rather like `-XRebindableSyntax`.
+  scope with the desired `OccName`, rather like rebindable syntax.
 
   More precisely, when compiling modules in `ghc-internal` or `base`:
 

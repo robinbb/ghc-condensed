@@ -5,6 +5,8 @@
 
 module Main (main) where
 
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (otherwise)
 import Data.Eq (Eq((==)))

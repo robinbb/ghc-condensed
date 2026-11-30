@@ -2,6 +2,8 @@
 
 module Test where
 
+import Prelude (fromInteger)
+
 import Data.List (reverse)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Char (Char)

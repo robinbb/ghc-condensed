@@ -1,6 +1,9 @@
 -- !!! Testing NumExts
 module Main(main) where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.List (map, (++))
 import Data.Function (($), (.))
 import Data.Int (Int)

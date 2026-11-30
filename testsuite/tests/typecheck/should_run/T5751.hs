@@ -1,6 +1,8 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving, UndecidableInstances #-}
 module Main where
 
+import Control.Monad ((>>))
+
 import Data.Maybe (Maybe(Nothing))
 import Data.Function (id, ($))
 import Data.Functor (Functor)

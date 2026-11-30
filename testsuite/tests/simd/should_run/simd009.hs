@@ -4,6 +4,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 -- test shuffle instructions
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import System.IO (IO)
 import Control.Monad ( unless )
 import Data.Foldable ( for_ )

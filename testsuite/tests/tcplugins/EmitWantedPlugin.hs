@@ -2,6 +2,8 @@
 
 module EmitWantedPlugin where
 
+import Control.Monad ((>>=))
+
 import Data.List (unzip)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (($), (.))

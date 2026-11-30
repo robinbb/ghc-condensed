@@ -2,6 +2,8 @@
 
 module T19766 where
 
+import Prelude (fromInteger)
+
 import Data.List (reverse)
 import Data.Function (($))
 import Data.Eq (Eq((==)))

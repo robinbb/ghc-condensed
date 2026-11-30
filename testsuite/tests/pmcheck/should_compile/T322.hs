@@ -2,6 +2,8 @@
 
 module T322 where
 
+import Data.Eq ((==))
+
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function ((.))
 import Data.Int (Int)

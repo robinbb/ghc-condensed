@@ -19,6 +19,10 @@
 
 module Graphics.Win32.Message where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import System.Win32.Types
 
 ##include "windows_cconv.h"

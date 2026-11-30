@@ -83,6 +83,8 @@ module GHC.Internal.Data.Typeable.Internal (
     trLiftedRep
   ) where
 
+import GHC.Internal.Num (fromInteger)
+
 import GHC.Internal.Base
 import qualified GHC.Internal.Arr as A
 import GHC.Internal.Data.Either (Either (..))

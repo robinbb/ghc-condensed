@@ -11,6 +11,9 @@
    Provide AnimatedWindow function and flags.
 -}
 module Graphics.Win32.Window.AnimateWindow where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 import Graphics.Win32.GDI.Types ( HWND )
 import System.Win32.Types       ( DWORD, BOOL, failIfFalse_ )
 

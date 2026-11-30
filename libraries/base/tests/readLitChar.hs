@@ -1,6 +1,8 @@
 module Main (main)
 where
 
+import Control.Monad ((>>))
+
 import Data.Function (($))
 import Text.Show (Show(show))
 import System.IO (IO, putStrLn)

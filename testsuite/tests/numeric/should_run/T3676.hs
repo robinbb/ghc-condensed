@@ -1,5 +1,6 @@
 -- test conversion of funny numbers through Rational (#3676)
 
+import Prelude (fromInteger, negate)
 import Data.List (concat, map)
 import Data.Function (($), (.))
 import Control.Monad (mapM_)

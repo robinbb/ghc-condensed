@@ -27,6 +27,9 @@ module Data.Text.Unsafe
     , dropWord8
     ) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger, negate)
+
 import Data.Bool (otherwise)
 import Data.Char (Char)
 import Data.Ord (Ord((<), (>=)))

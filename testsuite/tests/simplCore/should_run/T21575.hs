@@ -8,6 +8,8 @@
 
 module Main (main) where
 
+import Control.Monad ((>>))
+
 import Data.List (unlines, (++))
 import Data.Function (($))
 import Data.Eq (Eq((==)))

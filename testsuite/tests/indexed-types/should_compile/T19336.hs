@@ -5,6 +5,8 @@
 
 module T19336 where
 
+import Prelude (fromInteger)
+
 import Data.Function (id)
 import Data.Int (Int)
 import Data.String (String)

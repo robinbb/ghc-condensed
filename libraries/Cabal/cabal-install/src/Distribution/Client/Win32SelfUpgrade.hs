@@ -46,7 +46,6 @@ module Distribution.Client.Win32SelfUpgrade
   ) where
 
 import Distribution.Client.Compat.Prelude hiding (log)
-import Prelude ()
 
 #ifdef mingw32_HOST_OS
 

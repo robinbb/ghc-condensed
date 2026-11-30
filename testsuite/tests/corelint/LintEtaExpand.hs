@@ -4,6 +4,7 @@
 {-# LANGUAGE TupleSections #-}
 
 -- base
+import Control.Monad (fail, (>>))
 import Data.Maybe (Maybe(Just))
 import Data.Function (flip, ($), (.))
 import Control.Monad (Monad((>>=)))

@@ -5,6 +5,8 @@
 
 module Foo where
 
+import Prelude (fromInteger)
+
 import GHC.Base
 
 pass1 = 'a'

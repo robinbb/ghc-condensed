@@ -720,13 +720,13 @@ coreExprAsPmLit e = case collectArgs e of
     -> Just (PmLit (exprType e) (PmLitRat (n % d)))
 
   (Var x, args)
-    -- See Note [Detecting overloaded literals with -XRebindableSyntax]
+    -- See Note [Detecting overloaded literals with rebindable syntax]
     | is_rebound_name x fromIntegerClassOpOcc
     , Just arg <- lastMaybe args
     , Just (_ty,l) <- bignum_conapp_maybe arg
     -> Just (PmLit integerTy (PmLitInt l)) >>= overloadPmLit (exprType e)
   (Var x, args)
-    -- See Note [Detecting overloaded literals with -XRebindableSyntax]
+    -- See Note [Detecting overloaded literals with rebindable syntax]
     -- fromRational <expr>
     | is_rebound_name x fromRationalClassOpOcc
     , [r] <- dropWhile (not . is_ratio) args
@@ -734,7 +734,7 @@ coreExprAsPmLit e = case collectArgs e of
 
   --Rationals with large exponents
   (Var x, args)
-    -- See Note [Detecting overloaded literals with -XRebindableSyntax]
+    -- See Note [Detecting overloaded literals with rebindable syntax]
     -- See Note [Dealing with rationals with large exponents]
     -- mkRationalBase* <rational> <exponent>
     | Just exp_base <- is_larg_exp_ratio x
@@ -753,7 +753,7 @@ coreExprAsPmLit e = case collectArgs e of
 
   (Var x, args)
     | is_rebound_name x fromStringClassOpOcc
-    -- See Note [Detecting overloaded literals with -XRebindableSyntax]
+    -- See Note [Detecting overloaded literals with rebindable syntax]
     , s:_ <- filter (isStringTy . exprType) $ filter isValArg args
     -- NB: Calls coreExprAsPmLit and then overloadPmLit, so that we return PmLitOverStrings
     -> coreExprAsPmLit s >>= overloadPmLit (exprType e)
@@ -797,15 +797,15 @@ coreExprAsPmLit e = case collectArgs e of
       | otherwise
       = Nothing
 
-    -- See Note [Detecting overloaded literals with -XRebindableSyntax]
+    -- See Note [Detecting overloaded literals with rebindable syntax]
     is_rebound_name :: Id -> KnownOcc -> Bool
     is_rebound_name x ko = getOccFS (idName x) == occNameFS ko
 
-{- Note [Detecting overloaded literals with -XRebindableSyntax]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+{- Note [Detecting overloaded literals with rebindable syntax]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Normally, we'd find e.g. overloaded string literals by comparing the
 application head of an expression to `fromStringName`. But that doesn't work
-with -XRebindableSyntax: The `Name` of a user-provided `fromString` function is
+with rebindable syntax: The `Name` of a user-provided `fromString` function is
 different to `fromStringName`, which lives in a certain module, etc.
 
 There really is no other way than to compare `OccName`s and guess which
@@ -826,7 +826,7 @@ expression of the form: `mkRationalWithExponentBase10 (1 :% 1) 1000`
 Only overloaded literals desugar to this form however, so we
 we can just return a overloaded rational literal.
 
-The most complex case is if we have RebindableSyntax enabled.
+The most complex case is a rebound fromRational.
 By example if we have a pattern like this: `f 3.3 = True`
 
 It will desugar to:
@@ -835,7 +835,7 @@ It will desugar to:
 
 The fromRational is properly detected as an overloaded Rational by
 coreExprAsPmLit and it's general code for detecting overloaded rationals.
-See Note [Detecting overloaded literals with -XRebindableSyntax].
+See Note [Detecting overloaded literals with rebindable syntax].
 
 This case then recurses into coreExprAsPmLit passing only the expression
 `mkRationalBase10 (:% @Integer 10 1) (-1)`. Which is caught by rationals

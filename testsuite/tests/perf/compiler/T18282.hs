@@ -2,6 +2,8 @@ module M
   ( mkB2
   ) where
 
+import Control.Monad ((>>=))
+
 import Data.List (lookup)
 import Data.Either (Either)
 import Data.Function (($))

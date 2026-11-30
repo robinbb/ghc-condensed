@@ -39,3 +39,9 @@ external-packages/projects/*/vendored/alex-*/data/*
 # happy's parser templates are fragments too.
 external-packages/vendored/happy-lib/data/*
 external-packages/projects/*/vendored/happy-lib-*/data/*
+
+# Parse-only fixtures: check-ppr and check-exact never rename, and the
+# exact-print transformations locate declarations by position and
+# import-list shape, so these keep no import (and no block).
+testsuite/tests/printer/*.hs
+testsuite/tests/ghc-api/exactprint/*.hs

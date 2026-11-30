@@ -34,6 +34,8 @@ module Input
               mksparse,a_easy,a_hard,x1) where
 
 
+import Prelude (fromInteger, negate)
+
 import Data.List (concat, drop, foldl, head, init, last, length, lines, map,
                   take, (++), (!!))
 import Data.Bool ((&&), (||))

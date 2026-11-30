@@ -1,5 +1,7 @@
 module C (f, g, h) where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 import Prelude (Integral(div), Num((+)))
 

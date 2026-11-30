@@ -1,5 +1,7 @@
 module T19232 where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(False, True), otherwise)
 import Data.Eq (Eq((==)))
 import Data.Int (Int)

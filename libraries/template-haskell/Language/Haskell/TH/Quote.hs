@@ -22,6 +22,8 @@ module Language.Haskell.TH.Quote
   , dataToQa, dataToExpQ, dataToPatQ
   ) where
 
+import Control.Monad ((>>=), (>>))
+
 import Data.List ((++))
 import Data.Function (($))
 import Control.Monad (MonadFail(fail))

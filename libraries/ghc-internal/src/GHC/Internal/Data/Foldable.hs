@@ -52,6 +52,10 @@ module GHC.Internal.Data.Foldable (
     find
     ) where
 
+import GHC.Internal.Num (fromInteger, negate)
+
+import GHC.Internal.Base ((>>=), (>>))
+
 import GHC.Internal.Base hiding( foldr )
 import GHC.Internal.Data.Either
 import GHC.Internal.Data.Functor.Utils (Max(..), Min(..), (#.))

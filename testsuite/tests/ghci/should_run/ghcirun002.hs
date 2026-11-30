@@ -1,3 +1,4 @@
+import Prelude (fromInteger, negate)
 import Data.List (concat, length, map, maximum, null, splitAt, tail, (++),
                   (!!))
 import Data.Bool (otherwise, (&&), (||))

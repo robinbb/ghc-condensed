@@ -2,6 +2,9 @@
 
 module Generate(main) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger, fromRational, negate)
+
 import Control.Exception
 import Control.Monad
 import Data.Semigroup

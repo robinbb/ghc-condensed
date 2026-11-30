@@ -2,6 +2,10 @@
 
 module T11122 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Functor (Functor(fmap), (<$>))
 import Data.Int (Int)
 import Text.Read (read)

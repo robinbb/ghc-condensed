@@ -259,6 +259,8 @@ The program starts with a module header which just exports \prog{main}.
 
 > module Main (main) where
 
+> import Control.Monad (fail, (>>=))
+> import Prelude (fromInteger)
 > import Data.List (and, concat, elem, foldr, length, lines, map, repeat,
 >                   span, tail, unlines, words, zipWith3, (++))
 > import Data.Tuple (snd)

@@ -5,6 +5,8 @@
 
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.List (replicate)
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool(True))

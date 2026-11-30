@@ -1,4 +1,5 @@
 module Cross(cross,overlap) where
+import Prelude (fromInteger, negate)
 import Data.List ((++))
 import Data.Bool ((&&))
 import Data.Ord (Ord((<=)))

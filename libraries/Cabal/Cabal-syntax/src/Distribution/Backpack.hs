@@ -36,7 +36,6 @@ import Distribution.Compat.Prelude hiding (mod)
 import Distribution.Parsec
 import Distribution.Pretty
 import Text.PrettyPrint (hcat)
-import Prelude ()
 
 import qualified Distribution.Compat.CharParsing as P
 import qualified Text.PrettyPrint as Disp

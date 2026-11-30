@@ -3,6 +3,8 @@
 
 module Main where
 
+import Control.Monad ((>>))
+
 import Data.Eq (Eq((==)))
 import Data.Ord (Ord((<), (>)))
 import Data.Bounded (Bounded(maxBound, minBound))

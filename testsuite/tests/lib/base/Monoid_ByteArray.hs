@@ -2,6 +2,8 @@
 
 module Main where
 
+import Prelude (fromInteger, negate)
+
 import Data.List (length, map, replicate, unwords, (++))
 import Data.Function (($))
 import Data.Eq (Eq((/=), (==)))

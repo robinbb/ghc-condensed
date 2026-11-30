@@ -1,5 +1,7 @@
 module A(main,a) where
 
+import Prelude (fromInteger)
+
 import System.IO (print)
 import Prelude (Num((+)))
 

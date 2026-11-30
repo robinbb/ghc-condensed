@@ -13,6 +13,8 @@ module Surface
     , surface
     ) where
 
+import Prelude (fromInteger, fromRational)
+
 import Data.Function (($))
 import Data.Ord (Ord((>)))
 import Data.Int (Int)

@@ -3,6 +3,8 @@
 module WriteRoutines (outputCodes)
 where
 
+import Prelude (fromInteger)
+
 import Data.List (map, take, (++))
 import Data.Tuple (fst, snd)
 import Data.Bool (otherwise)

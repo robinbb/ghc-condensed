@@ -22,6 +22,9 @@ module Haddock.Backends.Xhtml.DocMarkup
   , docSection_
   ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
 import Data.List (concat, drop, foldl, length, lookup, map, null, takeWhile,
                   zip, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

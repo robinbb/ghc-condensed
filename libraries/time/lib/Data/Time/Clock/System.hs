@@ -11,6 +11,8 @@ module Data.Time.Clock.System (
     systemToTAITime,
 ) where
 
+import Prelude (fromInteger, fromRational)
+
 import Data.Function (($))
 import Data.Ord (Ord((>=)))
 import Data.Enum (Enum(succ))

@@ -1,3 +1,4 @@
+import Control.Monad ((>>))
 import Data.List (map)
 import Text.Read (read)
 import System.IO (print)

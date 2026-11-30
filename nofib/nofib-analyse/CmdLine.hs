@@ -12,6 +12,10 @@ module CmdLine
     )
     where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import System.Console.GetOpt
 import System.Environment       ( getArgs )
 import System.IO.Unsafe         ( unsafePerformIO )

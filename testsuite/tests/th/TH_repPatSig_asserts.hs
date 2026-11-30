@@ -1,5 +1,8 @@
 module TH_repPatSig_asserts where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Either (Either)
 import Data.Bool ((&&))

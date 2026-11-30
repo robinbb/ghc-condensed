@@ -40,7 +40,6 @@ module Distribution.Simple.Setup.Config
   ) where
 
 import Distribution.Compat.Prelude hiding (get)
-import Prelude ()
 
 import qualified Distribution.Compat.CharParsing as P
 import Distribution.Compat.Semigroup (Last' (..), Option' (..))

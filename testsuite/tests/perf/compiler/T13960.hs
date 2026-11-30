@@ -4,6 +4,8 @@
 -- `toStrict . toLazyByteString`.
 module T13960 (breaks) where
 
+import Data.String (fromString)
+
 import Data.Function ((.))
 
 import Data.ByteString (ByteString)

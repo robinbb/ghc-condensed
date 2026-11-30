@@ -1,6 +1,8 @@
 
 module Main where
 
+import Control.Monad ((>>=))
+
 import Prelude       (IO, ($), (.), (>>=), putStrLn)
 import System.Exit   (exitFailure)
 import Unsafe.Coerce (unsafeCoerce)

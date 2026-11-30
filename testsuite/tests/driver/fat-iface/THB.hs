@@ -1,5 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module THB where
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Data.Bool (Bool(True))
 import Data.Function (($))
 import Data.Eq (Eq((/=)))

@@ -107,7 +107,6 @@ import Text.PrettyPrint
   , vcat
   , ($$)
   )
-import Prelude ()
 
 import Distribution.Client.Config
 import Distribution.Client.Dependency

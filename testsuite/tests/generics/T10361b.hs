@@ -7,6 +7,8 @@
 
 module T10361b where
 
+import Prelude (fromInteger, fromRational)
+
 import Data.Function (id, ($))
 import Data.Int (Int)
 import Prelude (Float, type (~))

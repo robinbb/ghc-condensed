@@ -5,6 +5,10 @@ module UnitTests.Distribution.Client.Init.FileCreators
   ( tests
   ) where
 
+import Control.Monad ((>>=))
+import Data.String (fromString)
+import GHC.IsList (fromListN)
+
 import Data.Either (Either(Left, Right))
 import Data.Bool (Bool(False))
 import Data.Function (flip, ($))

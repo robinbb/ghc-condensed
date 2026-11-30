@@ -1,6 +1,9 @@
 {-# LANGUAGE TypeFamilies #-}
 
 module T5853 where
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 import Data.Kind (Type)
 import Prelude (undefined,Bool(..),Show(..),(.))
 

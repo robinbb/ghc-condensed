@@ -2,6 +2,7 @@
 -- 
 -- array does not evaluate the elements.
 --
+import Prelude (fromInteger)
 import System.IO (print)
 import Prelude (Integer, Num((*), (-)))
 import Data.Array

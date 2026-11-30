@@ -1,5 +1,8 @@
 {-# LANGUAGE RecordWildCards, NamedFieldPuns #-}
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger)
 import Data.Either (Either(Left))
 import Data.Tuple (snd)
 import Data.Bool (Bool(False))

@@ -12,6 +12,8 @@
 
 module ShouldCompile where
 
+import Prelude (fromInteger)
+
 import Data.List (head, tail)
 import Data.Function (id)
 import Data.Int (Int)

@@ -4,6 +4,8 @@
 
 module T3013 where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 data T where

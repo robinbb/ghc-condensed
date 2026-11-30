@@ -69,6 +69,9 @@
   conv2 : sqrt(r,r) < 0.0000004
 
 \begin{code}
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
 import Matrix  -- matrix implementation
 import Input   -- read gcomp data files
 import Misc    -- for timing function and takeuntil

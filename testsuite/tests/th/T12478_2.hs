@@ -3,6 +3,9 @@
 -- Essentially the same as TH_repUnboxedTuples, but for unboxed sums
 module Main where
 
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
+
 import Control.Monad (Monad(return))
 import Data.Int (Int)
 import Data.String (String)

@@ -1,5 +1,7 @@
 module T7116 where
 
+import Prelude (fromRational)
+
 import Prelude (Double, Float, Num((*)))
 
 -- this module tests strength reduction, i.e. turning floating

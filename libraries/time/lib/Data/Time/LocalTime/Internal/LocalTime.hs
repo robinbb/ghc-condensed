@@ -4,6 +4,8 @@
 
 module Data.Time.LocalTime.Internal.LocalTime where
 
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Function (($), (.))
 import Data.Eq (Eq)

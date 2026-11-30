@@ -1,6 +1,8 @@
 module BasicNumberApprox (equ, lt, gt, lte, gte, ne, rabs, rsignum,
                           rtoRational, basicNumber2str) where
 
+import Prelude (negate)
+
 import Data.List (length, (++))
 import Data.Bool (Bool(False, True), not)
 import Data.Eq (Eq((==)))

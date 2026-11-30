@@ -23,6 +23,8 @@ module Data.RealFloat (
   pattern NaN,
 ) where
 
+import GHC.Internal.Num (fromInteger, negate)
+
 import Data.Bool (Bool (..), (&&))
 import GHC.Internal.Data.Ord ((<), (>))
 import GHC.Internal.Float (RealFloat (..))

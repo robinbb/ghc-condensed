@@ -34,6 +34,8 @@ module GHC.SysTools.Ar
   )
    where
 
+import Data.String (fromString)
+
 import GHC.Prelude
 
 import Data.List (mapAccumL, isPrefixOf)

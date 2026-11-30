@@ -1,6 +1,9 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Main (main) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
 import Data.List (length, map, zip, (++))
 import Data.Bool (Bool)
 import Data.Function (($), (.))

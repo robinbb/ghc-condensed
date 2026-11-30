@@ -3,6 +3,8 @@
 
 module A (a, a_type_default, a_missing_sig) where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 import Prelude ((^))
 

@@ -2,6 +2,8 @@
 
 module BlockArguments where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool(True))
 import System.IO (IO, print)
 

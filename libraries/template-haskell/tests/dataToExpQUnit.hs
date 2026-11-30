@@ -3,6 +3,8 @@
 
 module Foo where
 
+import Control.Monad ((>>), (>>=))
+
 import Data.Maybe (Maybe(Nothing))
 import Data.Function (const, ($))
 import Control.Monad (Monad(return))

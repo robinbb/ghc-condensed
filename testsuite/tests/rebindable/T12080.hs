@@ -1,6 +1,5 @@
-{-# LANGUAGE RebindableSyntax #-}
 
-import Prelude
+import Prelude hiding (ifThenElse)  -- the module defines its own
 
 class IfThenElse a b where
   ifThenElse :: a -> b -> b -> b

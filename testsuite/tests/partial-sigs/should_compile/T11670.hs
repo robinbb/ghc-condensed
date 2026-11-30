@@ -2,6 +2,8 @@
 
 module T11670 where
 
+import Prelude (fromInteger)
+
 import System.IO (IO)
 import Prelude (undefined)
 

@@ -1,3 +1,4 @@
+import Control.Monad ((>>=), (>>))
 import Data.Either (Either)
 import Data.Function (($))
 import System.IO

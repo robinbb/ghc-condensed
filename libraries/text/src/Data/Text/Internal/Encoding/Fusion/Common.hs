@@ -29,6 +29,8 @@ module Data.Text.Internal.Encoding.Fusion.Common
     , restreamUtf32BE
     ) where
 
+import Prelude (fromInteger)
+
 import Data.Bool (otherwise)
 import Data.Char (Char)
 import Data.Function (($))

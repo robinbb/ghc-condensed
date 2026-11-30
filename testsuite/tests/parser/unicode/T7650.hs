@@ -1,3 +1,4 @@
+import Prelude (fromInteger)
 import System.IO (print)
 main = print spın̈alTap
     where spın̈alTap = 11

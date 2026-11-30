@@ -21,6 +21,10 @@ module Graphics.Win32.GDI.HDC
         ( module Graphics.Win32.GDI.HDC
         ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import System.Win32.Types
 import Graphics.Win32.GDI.Types
 

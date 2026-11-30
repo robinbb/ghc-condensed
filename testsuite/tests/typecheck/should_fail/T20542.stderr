@@ -1,4 +1,4 @@
-T20542.hs:18:7: error: [GHC-43085]
+T20542.hs:22:7: error: [GHC-43085]
     • Overlapping instances for Foo String String
         arising from a use of ‘foo’
       two instances involving out-of-scope types

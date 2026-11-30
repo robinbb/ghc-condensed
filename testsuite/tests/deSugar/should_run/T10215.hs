@@ -1,3 +1,5 @@
+import Control.Monad ((>>))
+import Prelude (fromInteger, fromRational, negate)
 import Data.Bool (Bool, not, (&&))
 import Data.Function (($))
 import Data.Eq (Eq((==)))

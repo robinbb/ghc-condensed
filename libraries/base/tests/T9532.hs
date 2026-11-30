@@ -1,5 +1,6 @@
 -- Tests Data.Bits.FiniteBits(count{Leading,Trailing}Zeros)` -- c.f. T9340.hs
 
+import Prelude (fromInteger)
 import Data.List (concat, length, (++))
 import Data.Bool (otherwise)
 import Data.Function (($))

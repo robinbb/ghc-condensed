@@ -35,7 +35,6 @@ module Distribution.Types.Flag
 import Distribution.Compat.Prelude
 import Distribution.Utils.Generic (lowercase)
 import Distribution.Utils.ShortText
-import Prelude ()
 
 import Distribution.Parsec
 import Distribution.Pretty

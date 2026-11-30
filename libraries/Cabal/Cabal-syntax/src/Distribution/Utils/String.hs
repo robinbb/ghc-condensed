@@ -5,6 +5,8 @@ module Distribution.Utils.String
   , trim
   ) where
 
+import Prelude (fromInteger)
+
 import Data.List (dropWhile)
 import Data.Bool (otherwise, (||))
 import Data.Char (Char)

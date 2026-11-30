@@ -1,4 +1,4 @@
-RepPolyTuple4.hs:8:7: error: [GHC-55287]
+RepPolyTuple4.hs:12:7: error: [GHC-55287]
     • • The first component of the unboxed tuple
         does not have a fixed runtime representation.
         Its type is:

@@ -1,5 +1,7 @@
 module T20746b where
 
+import Control.Monad ((>>=))
+
 import Data.Bool (Bool(False, True))
 import Control.Monad (Monad(return))
 import Data.Int (Int)

@@ -4,6 +4,8 @@
 
 module Text.XHtml.Strict.Elements where
 
+import Data.String (fromString)
+
 import Text.XHtml.Internals
 
 -- * Elements in XHTML Strict

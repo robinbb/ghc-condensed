@@ -285,7 +285,7 @@ deBindComp pat core_list1 quals core_list2 = do
         h_ty   = u1_ty `mkVisFunTyMany` res_ty
 
        -- no representation polymorphism here, as list comprehensions
-       -- don't work with RebindableSyntax. NB: These are *not* monad comps.
+       -- don't work with rebindable syntax. NB: These are *not* monad comps.
     [h, u1, u2, u3] <- newSysLocalsDs $ map unrestricted [h_ty, u1_ty, u2_ty, u3_ty]
 
     -- the "fail" value ...

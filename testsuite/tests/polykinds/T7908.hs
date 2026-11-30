@@ -2,6 +2,9 @@
 
 module T7908 where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import Data.Int (Int)
 import Prelude (Num((+), (-)))

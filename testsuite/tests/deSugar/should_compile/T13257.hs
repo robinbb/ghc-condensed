@@ -1,5 +1,7 @@
 module T13257 where
 
+  import Prelude (fromInteger, negate)
+
   import Data.Word (Word)
 
   import Data.Int

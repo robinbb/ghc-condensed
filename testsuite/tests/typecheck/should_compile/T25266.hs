@@ -6,6 +6,9 @@
 
 module GHC25266 where
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
 import Data.Bool (otherwise)
 import Data.Function (id, ($), (.))
 import Data.Functor (Functor)

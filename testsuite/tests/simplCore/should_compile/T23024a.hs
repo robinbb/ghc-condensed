@@ -3,6 +3,8 @@
              MonoLocalBinds #-}
 module T23024a where
 
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import Data.Eq (Eq((==)))
 import Prelude (Double, undefined)

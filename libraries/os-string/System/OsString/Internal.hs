@@ -6,6 +6,8 @@
 
 module System.OsString.Internal where
 
+import Control.Monad ((>>=))
+
 import Data.Maybe (Maybe)
 import Data.Either (Either(Left, Right), either)
 import Data.Bool (Bool(True))

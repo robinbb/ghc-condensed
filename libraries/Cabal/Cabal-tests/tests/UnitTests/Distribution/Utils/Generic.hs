@@ -5,7 +5,6 @@
 
 module UnitTests.Distribution.Utils.Generic ( tests ) where
 
-import Prelude ()
 import Distribution.Compat.Prelude.Internal
 
 import Distribution.Utils.Generic

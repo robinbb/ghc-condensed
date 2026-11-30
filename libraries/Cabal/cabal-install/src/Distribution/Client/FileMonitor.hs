@@ -29,7 +29,6 @@ module Distribution.Client.FileMonitor
 
 import Distribution.Client.Compat.Prelude
 import qualified Distribution.Compat.Binary as Binary
-import Prelude ()
 
 import Data.Binary.Get (runGetOrFail)
 import qualified Data.ByteString.Lazy as BS

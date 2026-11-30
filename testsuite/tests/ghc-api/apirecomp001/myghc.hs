@@ -9,6 +9,8 @@
 -- argument.
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.List (map)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))

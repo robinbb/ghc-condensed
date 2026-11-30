@@ -43,6 +43,9 @@
 
 module A where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True))
 import Data.Function (flip, id, ($), (.))

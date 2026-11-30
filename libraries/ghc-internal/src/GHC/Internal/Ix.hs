@@ -22,6 +22,8 @@ module GHC.Internal.Ix (
         Ix(..), indexError
     ) where
 
+import GHC.Internal.Base ((>>=), (>>))
+
 import GHC.Internal.Base
 import GHC.Internal.Enum
 import GHC.Internal.Err (errorWithoutStackTrace)

@@ -2,6 +2,8 @@
 
 {-# LANGUAGE TemplateHaskell #-}
 
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
 import Data.List ((++))
 import Data.Maybe (Maybe(Nothing))
 import Control.Monad (Monad(return))

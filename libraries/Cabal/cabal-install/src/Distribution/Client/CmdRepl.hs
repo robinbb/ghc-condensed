@@ -19,7 +19,6 @@ module Distribution.Client.CmdRepl
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.Compat.Lens
 import qualified Distribution.Types.Lens as L

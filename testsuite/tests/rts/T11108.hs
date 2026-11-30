@@ -1,5 +1,6 @@
 {-# LANGUAGE BangPatterns #-}
 
+import Prelude (fromInteger)
 import Data.List (repeat, take)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (const, ($))

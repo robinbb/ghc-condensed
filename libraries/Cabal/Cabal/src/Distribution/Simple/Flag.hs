@@ -35,7 +35,6 @@ module Distribution.Simple.Flag
 import Data.Monoid (Last (..))
 import Distribution.Compat.Prelude hiding (get)
 import Distribution.Compat.Stack
-import Prelude ()
 
 -- ------------------------------------------------------------
 

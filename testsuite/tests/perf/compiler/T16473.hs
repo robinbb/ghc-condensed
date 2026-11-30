@@ -7,6 +7,8 @@
 
 module Main (main) where
 
+import Prelude (fromInteger)
+
 import Data.Function (const, flip, id, ($))
 import Data.Functor (Functor(fmap))
 import Control.Monad (Monad(return, (>>), (>>=)))

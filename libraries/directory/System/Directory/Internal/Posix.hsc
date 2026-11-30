@@ -9,7 +9,7 @@ module System.Directory.Internal.Posix where
 #ifdef HAVE_SYS_STAT_H
 # include <sys/stat.h>
 #endif
-import Prelude ()
+
 import System.Directory.Internal.Prelude
 #ifdef HAVE_UTIMENSAT
 import System.Directory.Internal.C_utimensat

@@ -9,7 +9,6 @@ module Distribution.Backpack.ComponentsGraph
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Compat.Graph (Graph, Node (..))
 import qualified Distribution.Compat.Graph as Graph

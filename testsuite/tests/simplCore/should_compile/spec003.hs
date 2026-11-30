@@ -5,6 +5,8 @@
 
 module ShouldCompile where
 
+import Prelude (fromInteger)
+
 import Data.Eq (Eq)
 import Data.Int (Int)
 

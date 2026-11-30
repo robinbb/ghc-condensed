@@ -18,6 +18,9 @@
 
 module Main where
 
+import Control.Monad (fail, (>>=))
+import Prelude (fromRational)
+
 import Data.List (concat, sum, take, zipWith, (++))
 import Data.Int (Int)
 import Text.Read (read)

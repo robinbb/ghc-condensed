@@ -2,6 +2,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module T15845 where
 
+import Control.Monad ((>>), (>>=))
+
 import Data.Function (($), (.))
 import Control.Monad (mapM_)
 import Control.Applicative (Applicative(pure))

@@ -5,6 +5,9 @@
 
 module Obj where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Either (Either(Left, Right))
 import Data.Bool (otherwise)

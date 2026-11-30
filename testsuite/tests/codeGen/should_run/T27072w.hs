@@ -1,6 +1,8 @@
 {-# LANGUAGE StaticPointers #-}
 module T27072w where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 import GHC.StaticPtr

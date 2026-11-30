@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T17839 where
 
+import Control.Monad ((>>), (>>=))
+
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (flip, ($))
 import Control.Monad (Monad(return))

@@ -4,6 +4,8 @@
 
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.Functor (Functor(fmap))
 import System.IO (print)
 import Prelude (Num((*)), undefined)

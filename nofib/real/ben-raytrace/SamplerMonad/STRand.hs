@@ -6,6 +6,10 @@ module SamplerMonad.STRand
     , oneShotState
     ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Control.Monad.ST
 import Control.Monad.Trans.Reader
 import Control.Monad.Trans.Class

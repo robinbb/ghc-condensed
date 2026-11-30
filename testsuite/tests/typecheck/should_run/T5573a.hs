@@ -1,6 +1,8 @@
 {-# LANGUAGE MagicHash, UnboxedTuples, BangPatterns #-}
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.Function (($))
 import System.IO (print)
 import Prelude (Num((+), (-)))

@@ -5,6 +5,8 @@ module Type
         freeTVarMono, freeTVarPoly)
        where
 
+import Prelude (fromInteger)
+
 import Data.List (concat, map, unwords)
 import Data.Bool (Bool(False), (&&))
 import Data.Function ((.))

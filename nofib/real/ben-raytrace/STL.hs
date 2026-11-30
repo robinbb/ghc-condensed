@@ -5,6 +5,10 @@ module STL
   , readSTL
   ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Control.Monad
 
 import qualified Data.ByteString.Lazy as BSL

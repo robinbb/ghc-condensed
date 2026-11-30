@@ -8,8 +8,10 @@ module GHC.Fingerprint (
         fingerprintFingerprints,
         getFileHash
    ) where
+import GHC.Internal.Control.Monad ((>>=), (>>))
 
 #if __GLASGOW_HASKELL__ >= 1001
+
 import qualified GHC.Essentials as Rebindable
 #endif
 

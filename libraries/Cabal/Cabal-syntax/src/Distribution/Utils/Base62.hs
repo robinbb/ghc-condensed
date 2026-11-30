@@ -2,6 +2,8 @@
 -- for fully instantiated unit ids.
 module Distribution.Utils.Base62 (hashToBase62) where
 
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Bool (otherwise)
 import Data.Function (($))

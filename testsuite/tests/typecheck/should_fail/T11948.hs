@@ -4,6 +4,10 @@
 
 module T11948 where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 type family F b
 
 newtype Foo r = Foo r

@@ -1,3 +1,5 @@
+import Data.Eq ((==))
+import Prelude (fromInteger)
 import Data.List (length, map, repeat, zip)
 import Data.Bool (Bool(True), (&&))
 import Data.Function (($))

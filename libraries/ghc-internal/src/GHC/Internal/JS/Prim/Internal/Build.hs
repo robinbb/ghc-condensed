@@ -5,6 +5,12 @@
 module GHC.Internal.JS.Prim.Internal.Build () where
 
 -- See W1 of Note [Tracking dependencies on primitives] in GHC.Internal.Base
+import GHC.Internal.Classes ((==))
+import GHC.Internal.Control.Monad ((>>=), (>>))
+import GHC.Internal.Control.Monad.Fail (fail)
+import GHC.Internal.Num (fromInteger, negate)
+import GHC.Internal.Real (fromRational)
+
 import GHC.Internal.Types ()
 
 #else
@@ -143,6 +149,12 @@ module GHC.Internal.JS.Prim.Internal.Build
   , buildObjectM31
   , buildObjectM32
   ) where
+
+import GHC.Internal.Classes ((==))
+import GHC.Internal.Base ((>>=), (>>))
+import GHC.Internal.Control.Monad.Fail (fail)
+import GHC.Internal.Num (fromInteger, negate)
+import GHC.Internal.Real (fromRational)
 
 import GHC.Internal.Base (($), (.))
 import GHC.Internal.JS.Prim

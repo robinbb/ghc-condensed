@@ -2,6 +2,10 @@
 
 module T14066e where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Proxy
 
 -- this should fail because the dependency between b and c can't be

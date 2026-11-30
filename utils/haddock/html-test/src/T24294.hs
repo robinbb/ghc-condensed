@@ -1,5 +1,7 @@
 module T24294 where
 
+import GHC.Records (getField)
+
 import Prelude
 
 import qualified Data.List

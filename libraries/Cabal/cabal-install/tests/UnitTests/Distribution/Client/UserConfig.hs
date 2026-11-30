@@ -4,6 +4,9 @@ module UnitTests.Distribution.Client.UserConfig
   ( tests
   ) where
 
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
+
 import Data.List (map, null, unlines, (++))
 import Data.Bool (Bool)
 import Data.Function (($), (.))

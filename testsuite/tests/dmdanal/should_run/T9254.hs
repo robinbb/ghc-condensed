@@ -1,5 +1,6 @@
 {-# LANGUAGE MagicHash, UnboxedTuples #-}
 module Main where
+import Prelude (fromInteger)
 import System.IO (print)
 import GHC.Exts
 

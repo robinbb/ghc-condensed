@@ -2,6 +2,8 @@
 
 module Bug2 where
 
+import Control.Monad ((>>=))
+
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False), (&&))
 import Data.Function (($))

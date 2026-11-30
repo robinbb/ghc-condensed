@@ -1,6 +1,8 @@
 {-# LANGUAGE QuasiQuotes #-}
 module Test where
 
+import Prelude (fromInteger)
+
 import Data.Function ((.))
 import Data.Int (Int)
 import Prelude (Num((+)))

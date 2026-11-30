@@ -1,5 +1,7 @@
 -- Test that floating-point abs works correctly
 
+import Control.Monad ((>>))
+import Prelude (fromInteger, negate)
 import Data.Function (($))
 import System.IO (IO, print)
 import Prelude (Double, Float, Floating(sqrt), Fractional((/)), Num(abs))

@@ -6,6 +6,12 @@ module GHC.Internal.Event.Windows.Thread (
     registerDelay,
 ) where
 
+import GHC.Internal.Classes ((==))
+import GHC.Internal.Control.Monad ((>>=), (>>))
+import GHC.Internal.Control.Monad.Fail (fail)
+import GHC.Internal.Num (fromInteger, negate)
+import GHC.Internal.Real (fromRational)
+
 import GHC.Internal.Base (return, ($), (>>))
 import qualified GHC.Internal.Base as Rebindable
 import GHC.Internal.Event.Windows

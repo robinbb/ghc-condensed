@@ -1,23 +1,22 @@
 == Dbg ==
-src<debug.hs:10:1-21>
-src<debug.hs:(7,1)-(9,29)>
-src<debug.hs:7:9>
-src<debug.hs:8:9>
-src<debug.hs:9:13-17>
-src<debug.hs:9:14>
-src<debug.hs:9:21-29>
-src<debug.hs:9:25-29>
-src<debug.hs:9:26>
-src<debug.hs:9:9-17>
-src<debug.hs:9:9-29>
+src<debug.hs:10:9>
+src<debug.hs:11:13-17>
+src<debug.hs:11:14>
+src<debug.hs:11:21-29>
+src<debug.hs:11:25-29>
+src<debug.hs:11:26>
+src<debug.hs:11:9-17>
+src<debug.hs:11:9-29>
+src<debug.hs:12:1-21>
+src<debug.hs:(9,1)-(11,29)>
+src<debug.hs:9:9>
 89
 == Dbg -O2 ==
-src<debug.hs:10:1-21>
-src<debug.hs:(7,1)-(9,29)>
-src<debug.hs:7:9>
-src<debug.hs:8:9>
-src<debug.hs:9:21-29>
-src<debug.hs:9:9-29>
+src<debug.hs:10:9>
+src<debug.hs:11:21-29>
+src<debug.hs:11:9-29>
+src<debug.hs:12:1-21>
+src<debug.hs:(9,1)-(11,29)>
+src<debug.hs:9:9>
 == CBE ==
-src<debug.hs:8:9>
 89

@@ -9,6 +9,9 @@ module ANSI
   , setSGR
   ) where
 
+import Data.String (fromString)
+import Prelude (fromInteger)
+
 import Data.List (concat, map)
 import Data.Function ((.))
 import Data.Int (Int)

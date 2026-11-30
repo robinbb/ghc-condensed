@@ -3,6 +3,7 @@
 
 {-# LANGUAGE MagicHash, GHCForeignImportPrim, UnliftedFFITypes #-}
 
+import Control.Monad ((>>), (>>=))
 import Control.Monad (Monad(return))
 import System.IO (IO, print)
 import Prelude (($!))

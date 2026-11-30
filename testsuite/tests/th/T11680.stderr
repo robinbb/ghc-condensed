@@ -1,34 +1,34 @@
-T11680.hs:21:7: error: [GHC-88464]
+T11680.hs:25:7: error: [GHC-88464]
     Variable not in scope: noMatches :: Bool
 
-T11680.hs:26:7: error: [GHC-88464]
+T11680.hs:30:7: error: [GHC-88464]
     Variable not in scope: abce :: [a]
-    Suggested fix: Perhaps use ‘abcd’ (line 29)
+    Suggested fix: Perhaps use ‘abcd’ (line 33)
 
-T11680.hs:37:7: error: [GHC-88464]
+T11680.hs:41:7: error: [GHC-88464]
     Variable not in scope: foo :: Int
 
-T11680.hs:45:7: error: [GHC-88464]
+T11680.hs:49:7: error: [GHC-88464]
     Variable not in scope: bar :: ()
     Suggested fix:
-      Perhaps use one of these: ‘bat’ (line 48), ‘baz’ (line 51)
+      Perhaps use one of these: ‘bat’ (line 52), ‘baz’ (line 55)
 
-T11680.hs:56:7: error: [GHC-88464]
+T11680.hs:60:7: error: [GHC-88464]
     Variable not in scope: ns :: [Double]
 
-T11680.hs:61:7: error: [GHC-88464]
+T11680.hs:65:7: error: [GHC-88464]
     Variable not in scope: intercalate
     Suggested fix:
       Perhaps use ‘List.intercalate’ (imported from Data.List)
 
-T11680.hs:65:7: error: [GHC-88464]
+T11680.hs:69:7: error: [GHC-88464]
     Variable not in scope: nub
     Suggested fix: Perhaps use ‘List.nub’ (imported from Data.List)
 
-T11680.hs:70:7: error: [GHC-88464]
+T11680.hs:74:7: error: [GHC-88464]
     Variable not in scope: x :: t0 -> Int
 
-T11680.hs:75:7: error: [GHC-88464]
+T11680.hs:79:7: error: [GHC-88464]
     Variable not in scope: cat :: ()
-    Suggested fix: Perhaps use ‘bat’ (line 48)
+    Suggested fix: Perhaps use ‘bat’ (line 52)
 

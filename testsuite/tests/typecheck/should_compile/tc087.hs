@@ -1,6 +1,9 @@
 
 module ShouldSucceed where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger, fromRational)
+
 import Data.List (foldr, sum)
 import Data.Bool (otherwise)
 import Data.Eq (Eq((==)))

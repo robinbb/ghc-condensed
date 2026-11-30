@@ -1,5 +1,8 @@
 module Main where
 
+import Control.Monad ((>>))
+import Prelude (fromInteger)
+
 import Data.List (map, splitAt, take, zip, (++))
 import Data.Tuple (uncurry)
 import Data.Function (flip, ($), (.))

@@ -1,6 +1,8 @@
 
 module M where
 
+import Control.Monad ((>>))
+
 import System.IO (IO)
 import Prelude (undefined)
 

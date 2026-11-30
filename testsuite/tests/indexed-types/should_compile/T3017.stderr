@@ -17,8 +17,8 @@ COERCION AXIOMS
 DATA CONSTRUCTORS
   L :: forall a. [a] -> ListColl a
 CLASS INSTANCES
-  instance Coll (ListColl a) -- Defined at T3017.hs:12:11
+  instance Coll (ListColl a) -- Defined at T3017.hs:13:11
 FAMILY INSTANCES
-  type instance Elem (ListColl a) = a -- Defined at T3017.hs:13:9
+  type instance Elem (ListColl a) = a -- Defined at T3017.hs:14:9
 Dependent modules: []
 Dependent packages: [base-4.23.0.0]

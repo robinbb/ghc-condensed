@@ -1,3 +1,5 @@
+import Data.Eq ((==))
+import Prelude (fromInteger, fromRational)
 import Data.Int (Int)
 import Text.Read (read)
 import Text.Show (shows)

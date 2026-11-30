@@ -5,7 +5,6 @@ module Distribution.Types.TestSuite.Lens
 
 import Distribution.Compat.Lens
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Types.BuildInfo (BuildInfo)
 import Distribution.Types.TestSuite (TestSuite)

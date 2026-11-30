@@ -1,6 +1,8 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T18097 where
 
+import Prelude (fromInteger)
+
 import Data.String (String)
 import System.IO (putStrLn)
 

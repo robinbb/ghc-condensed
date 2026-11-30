@@ -48,7 +48,6 @@ import Text.Parsec.Combinator hiding (eof, notFollowedBy)
 import Text.Parsec.Error
 import Text.Parsec.Pos
 import Text.Parsec.Prim hiding (many, (<|>))
-import Prelude ()
 
 #ifdef CABAL_PARSEC_DEBUG
 import qualified Data.Text                as T

@@ -1,6 +1,8 @@
 
 module UnitTests.Distribution.Client.Get (tests) where
 
+import Prelude (fromInteger)
+
 import Data.List (elem, lines, map, reverse, take, words, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))

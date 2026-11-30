@@ -6,6 +6,8 @@
 
 module T20363b where
 
+import Prelude (fromInteger)
+
 import GHC.Exts
 
 data Nat = Zero | Suc Nat

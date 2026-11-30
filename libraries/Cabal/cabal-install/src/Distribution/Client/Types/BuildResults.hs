@@ -10,7 +10,6 @@ module Distribution.Client.Types.BuildResults
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.Types.InstalledPackageInfo (InstalledPackageInfo)
 import Distribution.Types.PackageId (PackageId)

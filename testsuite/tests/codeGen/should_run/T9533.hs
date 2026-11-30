@@ -1,3 +1,5 @@
+import Data.Eq ((==))
+import Prelude (fromInteger, negate)
 import Data.Function (($))
 import Text.Show (Show(show))
 import System.IO (putStrLn)

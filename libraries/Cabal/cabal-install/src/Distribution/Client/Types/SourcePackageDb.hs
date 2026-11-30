@@ -7,7 +7,6 @@ module Distribution.Client.Types.SourcePackageDb
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.Package (packageVersion)
 import Distribution.Types.PackageName (PackageName)

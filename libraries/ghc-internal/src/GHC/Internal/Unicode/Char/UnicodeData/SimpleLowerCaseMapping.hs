@@ -15,6 +15,8 @@ module GHC.Internal.Unicode.Char.UnicodeData.SimpleLowerCaseMapping
 (toSimpleLowerCase)
 where
 
+import GHC.Internal.Base ((>>=), (>>))
+
 import GHC.Internal.Base
 
 {-# NOINLINE toSimpleLowerCase #-}

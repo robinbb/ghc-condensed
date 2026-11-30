@@ -2,6 +2,9 @@
 
 module T8761 where
 
+import Data.Eq ((==))
+import Prelude (fromInteger)
+
 import Data.List (map, (++))
 import Data.Bool (Bool(True))
 import Data.Function (($), (.))

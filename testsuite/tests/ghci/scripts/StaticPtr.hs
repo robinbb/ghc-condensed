@@ -2,6 +2,8 @@
 
 module StaticPtr where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 import Data.String (String)
 

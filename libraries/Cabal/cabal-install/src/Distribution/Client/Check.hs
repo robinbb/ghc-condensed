@@ -13,7 +13,6 @@ module Distribution.Client.Check
   ) where
 
 import Distribution.Client.Compat.Prelude
-import Prelude ()
 
 import Distribution.Client.Errors
 import Distribution.Client.Utils.Parsec (renderParseError)

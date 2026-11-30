@@ -1,5 +1,7 @@
 module T11173a where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 data A = A { foo :: Int -> Int, bar :: Int -> Int }

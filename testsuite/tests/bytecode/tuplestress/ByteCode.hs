@@ -3,6 +3,8 @@
 
 module ByteCode where
 
+import Prelude (fromInteger)
+
 import Prelude (Num((+)))
 
 import GHC.Exts

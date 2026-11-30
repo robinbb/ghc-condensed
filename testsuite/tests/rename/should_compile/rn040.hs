@@ -1,6 +1,8 @@
 {-# OPTIONS -fwarn-unused-binds #-}
 module ShouldCompile where
 
+import Control.Monad ((>>=))
+
 import Control.Monad (Monad(return))
 import System.IO (getContents)
 

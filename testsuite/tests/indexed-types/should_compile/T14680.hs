@@ -3,6 +3,8 @@
 {-# OPTIONS_GHC -O1 #-}
 module T14680 where
 
+import Prelude (fromInteger)
+
 import Data.Eq (Eq((==)))
 import Prelude (Num((+)), error)
 

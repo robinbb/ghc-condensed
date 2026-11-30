@@ -1,14 +1,14 @@
-Breakpoint 0 activated at T26042d.hs:8:3-19
+Breakpoint 0 activated at T26042d.hs:10:3-19
 hello1
-Stopped in Main.main, T26042d.hs:8:3-19
+Stopped in Main.main, T26042d.hs:10:3-19
 _result ::
   GHC.Internal.Prim.State# GHC.Internal.Prim.RealWorld
   -> (# GHC.Internal.Prim.State# GHC.Internal.Prim.RealWorld,
         () #) = _
-7    putStrLn "hello1"
-8    putStrLn "hello2"
-     ^^^^^^^^^^^^^^^^^
-9    putStrLn "hello3"
+9    putStrLn "hello1"
+10    putStrLn "hello2"
+      ^^^^^^^^^^^^^^^^^
+11    putStrLn "hello3"
 hello2
 hello3
 hello4

@@ -2,6 +2,8 @@
 {-# LANGUAGE OverloadedLabels #-}
 module TH_overloadedlabels where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 import Language.Haskell.TH

@@ -44,6 +44,7 @@ Manchester M13 9PL, UK.}
 \section{Command Interpreter}
 
 > module Main where
+> import Prelude (fromInteger)
 > import Data.List (lines)
 > import Control.Monad (Monad((>>=)), mapM_)
 > import Data.Int (Int)

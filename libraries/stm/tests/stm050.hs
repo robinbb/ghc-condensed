@@ -7,6 +7,7 @@
 
 module Main
 where
+import Prelude (fromInteger)
 import Data.List (filter, length, (++))
 import Data.Tuple (fst, snd)
 import Data.Bool (Bool(False, True))

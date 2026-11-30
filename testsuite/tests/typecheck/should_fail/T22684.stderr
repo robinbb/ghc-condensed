@@ -1,35 +1,35 @@
-T22684.hs:13:7: error: [GHC-88464]
+T22684.hs:17:7: error: [GHC-88464]
     • Found hole: _ :: r
       Where: ‘r’ is a rigid type variable bound by
                the type signature for:
                  q :: forall r. r
-               at T22684.hs:12:1-6
+               at T22684.hs:16:1-6
     • In the first argument of ‘p’, namely ‘_’
       In the expression: p _
       In an equation for ‘q’: q = p _
-    • Relevant bindings include q :: r (bound at T22684.hs:13:1)
-      Constraints include Int ~ Bool (from T22684.hs:13:7)
-      Valid hole fits include q :: r (bound at T22684.hs:13:1)
+    • Relevant bindings include q :: r (bound at T22684.hs:17:1)
+      Constraints include Int ~ Bool (from T22684.hs:17:7)
+      Valid hole fits include q :: r (bound at T22684.hs:17:1)
 
-T22684.hs:24:16: error: [GHC-88464]
+T22684.hs:28:16: error: [GHC-88464]
     • Found hole: _ :: Free p a c
       Where: ‘k’, ‘p’ are rigid type variables bound by
                the instance declaration
-               at T22684.hs:23:10-26
+               at T22684.hs:27:10-26
              ‘a’, ‘c’ are rigid type variables bound by
                the type signature for:
                  (.) :: forall b c a. Free p b c -> Free p a b -> Free p a c
-               at T22684.hs:24:7
+               at T22684.hs:28:7
     • In an equation for ‘.’: Sum . Prod = _
       In the instance declaration for ‘Category (Free p)’
     • Relevant bindings include
         (.) :: Free p b c -> Free p a b -> Free p a c
-          (bound at T22684.hs:24:7)
+          (bound at T22684.hs:28:7)
       Constraints include
-        b ~ Either a1 b1 (from T22684.hs:24:3-5)
-        b ~ (b2, c1) (from T22684.hs:24:9-12)
+        b ~ Either a1 b1 (from T22684.hs:28:3-5)
+        b ~ (b2, c1) (from T22684.hs:28:9-12)
       Valid hole fits include
         q :: forall r. r
           with q @(Free p a c)
-          (bound at T22684.hs:13:1)
+          (bound at T22684.hs:17:1)
 

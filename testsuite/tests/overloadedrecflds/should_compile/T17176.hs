@@ -1,6 +1,8 @@
 {-# LANGUAGE PatternSynonyms #-}
 module T17176 (Foo(Bar,bar,Baz)) where
 
+import Prelude (fromInteger)
+
 import Data.Int (Int)
 
 data Foo =

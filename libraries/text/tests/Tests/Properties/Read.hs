@@ -6,6 +6,11 @@ module Tests.Properties.Read
     ( testRead
     ) where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
+
 import Data.Char (isDigit, isHexDigit)
 import Numeric (showHex)
 import Test.Tasty (TestTree, testGroup, localOption, mkTimeout)

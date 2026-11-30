@@ -1,4 +1,4 @@
-T20289.hs:14:8: error: [GHC-18872]
+T20289.hs:18:8: error: [GHC-18872]
     • Couldn't match type ‘Int’ with ‘Box’
         arising from a use of ‘coerce’
       • Note:
@@ -8,5 +8,5 @@ T20289.hs:14:8: error: [GHC-18872]
       In an equation for ‘aBox’: aBox = coerce aInt
     Suggested fix:
       Add ‘A’ to the import list in the import of ‘T20289_A’
-      (at T20289.hs:5:1-26).
+      (at T20289.hs:9:1-26).
 

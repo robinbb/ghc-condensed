@@ -1,5 +1,8 @@
 module T23907 (loop) where
 
+import Data.Eq ((==))
+import Prelude (fromInteger, fromRational)
+
 import Data.Ord (Ord((>=)))
 import Data.Int (Int)
 import Prelude (Double, Float, Fractional((/)), Num((*), (+), (-)),

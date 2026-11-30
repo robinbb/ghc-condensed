@@ -1,6 +1,10 @@
 
 module Thread (threadTesting1) where
 
+import Data.Eq ((==))
+import Control.Monad ((>>), (>>=))
+import Prelude (fromInteger)
+
 import Control.Monad (Monad(return))
 import Data.Int (Int)
 import System.IO (IO)

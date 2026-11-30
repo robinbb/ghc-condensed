@@ -1,5 +1,9 @@
 module Mesh where
 
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Prelude (fromInteger, fromRational, negate)
+
 import Vector
 import Matrix
 

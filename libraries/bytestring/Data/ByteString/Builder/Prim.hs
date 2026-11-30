@@ -449,6 +449,8 @@ module Data.ByteString.Builder.Prim (
 -}
   ) where
 
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (otherwise)
 import Data.Function (($), (.))

@@ -2,6 +2,8 @@
 
 module Overlap2 where
 
+import Prelude (fromInteger, negate)
+
 import Data.Bool (Bool(False))
 import Data.Char (Char)
 import Data.Int (Int)

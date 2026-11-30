@@ -3,6 +3,8 @@
 -- | Import unsafe module Debug.Trace to make sure it fails
 module Main where
 
+import Prelude (fromInteger)
+
 import Data.List ((++))
 import Data.Function (($))
 import Data.Int (Int)

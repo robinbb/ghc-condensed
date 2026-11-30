@@ -9,6 +9,8 @@ module Distribution.Solver.Modular.MessageUtils (
   withinRange
 ) where
 
+import Prelude (fromInteger)
+
 import Data.List (map, unwords, (++))
 import Data.Tuple (fst, snd)
 import Data.Bool (Bool, otherwise)

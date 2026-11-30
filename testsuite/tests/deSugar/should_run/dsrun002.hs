@@ -2,6 +2,8 @@
 
 module Main( main ) where
 
+import Control.Monad ((>>))
+
 import System.IO (putStr, putStrLn)
 
 foo = do

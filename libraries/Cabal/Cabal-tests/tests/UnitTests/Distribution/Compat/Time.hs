@@ -1,5 +1,7 @@
 module UnitTests.Distribution.Compat.Time (tests) where
 
+import Control.Monad ((>>=), (>>))
+
 import Data.List ((++))
 import Data.Function (($))
 import Data.Ord (Ord((<), (>)))

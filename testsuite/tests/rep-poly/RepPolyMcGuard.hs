@@ -1,8 +1,12 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE MonadComprehensions #-}
-{-# LANGUAGE RebindableSyntax #-}
 
 module RepPolyMcGuard where
+
+import Data.Eq ((==))
+import Control.Monad (fail, fmap, (>>=))
+import Control.Monad.Zip (mzip)
+import Prelude (fromInteger, fromRational, negate)
 
 import Data.Kind ( Type )
 import GHC.Exts

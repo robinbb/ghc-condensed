@@ -36,7 +36,6 @@ module Distribution.Simple.Program.Find
   ) where
 
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Compat.Environment
 import Distribution.Simple.Program.Types

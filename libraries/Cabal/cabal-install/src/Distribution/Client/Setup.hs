@@ -95,7 +95,6 @@ module Distribution.Client.Setup
   ) where
 
 import Distribution.Client.Compat.Prelude hiding (get)
-import Prelude ()
 
 import Distribution.Client.Types.AllowNewer (AllowNewer (..), AllowOlder (..), RelaxDeps (..))
 import Distribution.Client.Types.Credentials (Password (..), Token (..), Username (..))

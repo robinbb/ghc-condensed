@@ -1,5 +1,6 @@
 {-# LANGUAGE BangPatterns #-}
 
+import Prelude (fromInteger)
 import Data.List (map, (++))
 import Data.Bool (Bool)
 import Data.Function (($))

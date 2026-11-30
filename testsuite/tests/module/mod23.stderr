@@ -1,5 +1,5 @@
 
-mod23.hs:4:8: [GHC-10498]
+mod23.hs:5:8: [GHC-10498]
     Conflicting definitions for ‘a’
-    Bound at: mod23.hs:4:8
-              mod23.hs:4:10
+    Bound at: mod23.hs:5:8
+              mod23.hs:5:10

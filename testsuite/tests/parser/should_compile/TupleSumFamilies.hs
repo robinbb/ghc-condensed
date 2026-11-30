@@ -2,6 +2,8 @@
 
 module TupleSumFamilies where
 
+import Prelude (fromInteger)
+
 import Data.Bool (Bool)
 import Control.Monad (Monad)
 import Control.Applicative (Applicative(pure))

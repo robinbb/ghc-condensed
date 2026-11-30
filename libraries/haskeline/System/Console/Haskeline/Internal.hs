@@ -1,6 +1,8 @@
 module System.Console.Haskeline.Internal
     ( debugTerminalKeys ) where
 
+import Control.Monad ((>>=), (>>))
+
 import Data.Maybe (Maybe(Just))
 import Data.Either (Either(Left, Right))
 import Data.Function (const, ($))

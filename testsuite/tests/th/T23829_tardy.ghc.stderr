@@ -1,11 +1,11 @@
 [1 of 2] Compiling Main             ( T23829_tardy.hs, T23829_tardy.o )
-T23829_tardy.hs:17:15: warning: [GHC-86357] [-Wbadly-levelled-types (in -Wdefault)]
+T23829_tardy.hs:19:15: warning: [GHC-86357] [-Wbadly-levelled-types (in -Wdefault)]
     Level error: a is used at level 1 but is bound at level 0
 
-T23829_tardy.hs:20:19: warning: [GHC-86357] [-Wbadly-levelled-types (in -Wdefault)]
+T23829_tardy.hs:22:19: warning: [GHC-86357] [-Wbadly-levelled-types (in -Wdefault)]
     Level error: a is used at level 1 but is bound at level 0
 
-T23829_tardy.hs:23:20: warning: [GHC-86357] [-Wbadly-levelled-types (in -Wdefault)]
+T23829_tardy.hs:25:20: warning: [GHC-86357] [-Wbadly-levelled-types (in -Wdefault)]
     Level error: a is used at level 1 but is bound at level 0
 
 [2 of 2] Linking T23829_tardy

@@ -1,5 +1,7 @@
 module T10929 where
 
+import Prelude (fromInteger)
+
 import Prelude (Integer, Num((+)))
 
 x1 :: [Integer]

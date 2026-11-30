@@ -16,6 +16,8 @@ module BugExportHeadings (
 , three
 ) where
 
+import GHC.Records (getField)
+
 import Prelude
 
 foo, bar, baz :: Int

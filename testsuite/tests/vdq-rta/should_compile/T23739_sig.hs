@@ -3,6 +3,8 @@
 
 module T23739_sig where
 
+import Prelude (fromInteger)
+
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool(False, True))
 import Data.String (String)

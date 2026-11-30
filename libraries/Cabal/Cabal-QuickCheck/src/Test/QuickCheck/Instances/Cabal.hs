@@ -2,6 +2,8 @@
 {-# OPTIONS_GHC -Wno-orphans #-}
 module Test.QuickCheck.Instances.Cabal () where
 
+import Prelude (fromInteger)
+
 import Data.List (all, any, break, concat, drop, dropWhile, elem, filter,
                   foldr, length, map, null, take, (++))
 import Data.Maybe (Maybe(Just, Nothing))

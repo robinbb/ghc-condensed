@@ -1,5 +1,6 @@
 {-# OPTIONS_GHC -Wno-tabs #-}
 
+import Control.Monad ((>>))
 import Data.List (map, unlines, unwords)
 import Data.Tuple (snd)
 import Data.Function (($))

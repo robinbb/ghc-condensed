@@ -11,6 +11,7 @@
 >		unlabelButtons,mark,reset)
 
 > where
+> import Prelude (fromInteger)
 > import Data.List ((++))
 > import Data.Bool (otherwise)
 > import Data.Char (Char)

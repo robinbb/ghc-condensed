@@ -3,6 +3,8 @@
 
 module T18730 where
 
+import Prelude (fromInteger)
+
 import Data.Functor ((<$>))
 import Control.Monad (mapM)
 import Control.Applicative (Applicative(pure))

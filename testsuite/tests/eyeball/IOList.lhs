@@ -20,6 +20,9 @@ point that takes the reboxed IORef as an argument.
 #define UNPACK(p) p
 #endif
 
+> import Data.Eq ((==))
+> import Control.Monad (fail, (>>=), (>>))
+> import Prelude (fromInteger, fromRational, negate)
 > import Prelude  -- prelude-imports: no dump; list the names by hand
 > import Data.IORef
 

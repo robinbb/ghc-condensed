@@ -5,7 +5,6 @@ module Distribution.Types.SetupBuildInfo.Lens
 
 import Distribution.Compat.Lens
 import Distribution.Compat.Prelude
-import Prelude ()
 
 import Distribution.Types.Dependency (Dependency)
 import Distribution.Types.SetupBuildInfo (SetupBuildInfo)

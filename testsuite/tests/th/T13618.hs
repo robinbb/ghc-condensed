@@ -2,6 +2,8 @@
 {-# LANGUAGE TypeFamilies #-}
 module Main where
 
+import Control.Monad (fail, (>>=))
+
 import Data.List (all)
 import Data.Maybe (Maybe)
 import Data.Function (($))
