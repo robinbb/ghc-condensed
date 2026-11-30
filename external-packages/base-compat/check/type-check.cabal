@@ -1,0 +1,112 @@
+cabal-version:       2.4
+name:                type-check
+version:             0.1.0
+
+-- Note: we need to have cabal-version 2.4 for globbing to work.
+
+synopsis:            Checks that exported type signatures match what's expected
+description:
+  Checks that exported type signatures match what's expected.
+
+
+author:              Simon Hengel <sol@typeful.net>,
+                     João Cristóvão <jmacristovao@gmail.com>,
+                     Ryan Scott <ryan.gl.scott@gmail.com>
+maintainer:          Simon Hengel <sol@typeful.net>,
+                     João Cristóvão <jmacristovao@gmail.com>,
+                     Ryan Scott <ryan.gl.scott@gmail.com>
+copyright:           (c) 2012-2017 Simon Hengel,
+                     (c) 2014-2017 João Cristóvão,
+                     (c) 2015-2017 Ryan Scott
+category:            Compatibility
+license:             BSD-3-Clause
+license-file:        LICENSE
+build-type:          Simple
+tested-with:         GHC == 8.0.2
+                   , GHC == 8.2.2
+                   , GHC == 8.4.4
+                   , GHC == 8.6.5
+                   , GHC == 8.8.4
+                   , GHC == 8.10.7
+                   , GHC == 9.0.2
+                   , GHC == 9.2.8
+                   , GHC == 9.4.8
+                   , GHC == 9.6.7
+                   , GHC == 9.8.4
+                   , GHC == 9.10.3
+                   , GHC == 9.12.2
+                   , GHC == 9.14.1
+
+extra-source-files:
+  check-hs/*.hs
+  index/*.index
+  types/*.types
+
+library
+  exposed-modules:
+      TypeDump
+      Util
+  ghc-options: -Wall
+  hs-source-dirs: lib
+  default-language: Haskell2010
+  hs-source-dirs:
+      .
+  build-depends:
+      base >= 4.9 && < 5
+    , process
+    , parsec >=3.1.11 && <3.2
+
+-- This executable is used to drop us into REPL (via `new-repl`) with right environment
+executable for-repl
+  default-language: Haskell2010
+  hs-source-dirs: exes
+  main-is: for-repl.hs
+
+  build-depends:
+    base >= 4.9 && < 5,
+    base-compat-batteries
+  if impl(ghc >= 9.10)
+    -- This depends on `ghc-internal` to ensure that GHCi prints things like
+    -- GHC.Internal.Maybe.Maybe rather than
+    -- ghc-internal:GHC.Internal.Maybe.Maybe, the latter of which typediff
+    -- cannot parse.
+    build-depends:
+      ghc-internal
+
+-- Run with
+-- (cd check && cabal new-run dumptypes Control.Monad.Compat)
+--
+executable dumptypes
+  default-language: Haskell2010
+  hs-source-dirs: exes
+  main-is: dumptypes.hs
+  build-depends:
+    base >= 4.9 && < 5,
+    type-check
+
+-- Run with
+-- (cd check && cabal new-run dumpindex Control.Monad.Compat)
+--
+executable dumpindex
+  default-language: Haskell2010
+  hs-source-dirs: exes
+  main-is: dumpindex.hs
+  build-depends:
+    base >= 4.9 && < 5,
+    type-check
+
+test-suite type-check-test
+  type: exitcode-stdio-1.0
+  ghc-options: -Wall
+  default-language: Haskell2010
+  hs-source-dirs: test
+  main-is: TypeCheck.hs
+  build-depends:
+      base >= 4.9 && < 5
+    , type-check
+    , directory
+    , filepath
+    , hspec >= 1.8
+    , HUnit >= 1.2.5
+    , process >= 1.0.1.1
+    , temporary

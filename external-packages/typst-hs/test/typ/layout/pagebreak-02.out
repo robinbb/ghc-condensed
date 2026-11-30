@@ -1,0 +1,55 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Comment
+, SoftBreak
+, Code
+    "typ/layout/pagebreak-02.typ"
+    ( line 3 , column 2 )
+    (Set
+       (Ident (Identifier "page"))
+       [ KeyValArg (Identifier "fill") (Ident (Identifier "aqua")) ])
+, SoftBreak
+, Code
+    "typ/layout/pagebreak-02.typ"
+    ( line 4 , column 2 )
+    (FuncCall
+       (Ident (Identifier "pagebreak"))
+       [ KeyValArg (Identifier "weak") (Literal (Boolean True)) ])
+, SoftBreak
+, Text "First"
+, SoftBreak
+, Code
+    "typ/layout/pagebreak-02.typ"
+    ( line 6 , column 2 )
+    (FuncCall
+       (Ident (Identifier "pagebreak"))
+       [ KeyValArg (Identifier "weak") (Literal (Boolean True)) ])
+, SoftBreak
+, Text "Second"
+, SoftBreak
+, Code
+    "typ/layout/pagebreak-02.typ"
+    ( line 8 , column 2 )
+    (FuncCall
+       (Ident (Identifier "pagebreak"))
+       [ KeyValArg (Identifier "weak") (Literal (Boolean True)) ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+]), 
+                 text(body: [
+]), 
+                 pagebreak(weak: true), 
+                 text(body: [
+First
+]), 
+                 pagebreak(weak: true), 
+                 text(body: [
+Second
+]), 
+                 pagebreak(weak: true), 
+                 parbreak() })

@@ -1,0 +1,36 @@
+before_script:
+- apt update && apt -y -u upgrade
+- cabal new-update
+
+stages:
+- build
+
+build:8.2:
+  image: clinty/haskell:8.2
+  stage: build
+  cache:
+    key: ${CI_COMMIT_REF_SLUG}-8.2
+    paths:
+    - dist-newstyle/
+  script:
+  - cabal new-build
+
+build:8.4:
+  image: clinty/haskell:8.4
+  stage: build
+  cache:
+    key: ${CI_COMMIT_REF_SLUG}-8.4
+    paths:
+    - dist-newstyle/
+  script:
+  - cabal new-build
+
+build:8.6:
+  image: clinty/haskell:8.6
+  stage: build
+  cache:
+    key: ${CI_COMMIT_REF_SLUG}-8.6
+    paths:
+    - dist-newstyle/
+  script:
+  - cabal new-build

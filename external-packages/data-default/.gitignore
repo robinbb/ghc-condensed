@@ -1,0 +1,8 @@
+*.sw[m-p]
+dist-newstyle/
+dist-mcabal/
+*.hi
+*.o
+dist/
+*.t
+Setup

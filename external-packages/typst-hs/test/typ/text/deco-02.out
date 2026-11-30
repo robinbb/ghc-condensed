@@ -1,0 +1,36 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/text/deco-02.typ"
+    ( line 2 , column 2 )
+    (Set
+       (Ident (Identifier "underline"))
+       [ KeyValArg (Identifier "stroke") (Literal (Numeric 2.0 Pt))
+       , KeyValArg (Identifier "offset") (Literal (Numeric 2.0 Pt))
+       ])
+, SoftBreak
+, Code
+    "typ/text/deco-02.typ"
+    ( line 3 , column 2 )
+    (FuncCall
+       (Ident (Identifier "underline"))
+       [ NormalArg
+           (FuncCall
+              (Ident (Identifier "text"))
+              [ NormalArg (Ident (Identifier "red"))
+              , NormalArg (Block (Content [ Text "DANGER!" ]))
+              ])
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+]), 
+                 underline(body: text(body: text(body: [DANGER!]), 
+                                      color: rgb(100%,25%,21%,100%)), 
+                           offset: 2.0pt, 
+                           stroke: 2.0pt), 
+                 parbreak() })

@@ -1,0 +1,42 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/compiler/show-text-00.typ"
+    ( line 2 , column 2 )
+    (Set
+       (Ident (Identifier "text"))
+       [ KeyValArg (Identifier "font") (Literal (String "Roboto")) ])
+, SoftBreak
+, Code
+    "typ/compiler/show-text-00.typ"
+    ( line 3 , column 2 )
+    (Show
+       (Just (Literal (String "Der Spiegel")))
+       (Ident (Identifier "smallcaps")))
+, SoftBreak
+, Text "Die"
+, Space
+, Text "Zeitung"
+, Space
+, Text "Der"
+, Space
+, Text "Spiegel"
+, Space
+, Text "existiert"
+, Text "."
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+], 
+                      font: "Roboto"), 
+                 text(body: [
+Die Zeitung ], 
+                      font: "Roboto"), 
+                 smallcaps(body: [Der Spiegel]), 
+                 text(body: [ existiert.], 
+                      font: "Roboto"), 
+                 parbreak() })

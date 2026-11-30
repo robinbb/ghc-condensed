@@ -1,0 +1,62 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Comment
+, SoftBreak
+, Code
+    "typ/layout/page-style-03.typ"
+    ( line 3 , column 2 )
+    (Set
+       (Ident (Identifier "page")) [ NormalArg (Literal (String "a4")) ])
+, SoftBreak
+, Code
+    "typ/layout/page-style-03.typ"
+    ( line 4 , column 2 )
+    (Set
+       (Ident (Identifier "page")) [ NormalArg (Literal (String "a5")) ])
+, SoftBreak
+, Code
+    "typ/layout/page-style-03.typ"
+    ( line 5 , column 2 )
+    (Set
+       (Ident (Identifier "page"))
+       [ NormalArg (Literal (String "a11"))
+       , KeyValArg (Identifier "flipped") (Literal (Boolean True))
+       , KeyValArg (Identifier "fill") (Ident (Identifier "eastern"))
+       ])
+, SoftBreak
+, Code
+    "typ/layout/page-style-03.typ"
+    ( line 6 , column 2 )
+    (Set
+       (Ident (Identifier "text"))
+       [ KeyValArg (Identifier "font") (Literal (String "Roboto"))
+       , NormalArg (Ident (Identifier "white"))
+       ])
+, SoftBreak
+, Code
+    "typ/layout/page-style-03.typ"
+    ( line 7 , column 2 )
+    (FuncCall
+       (Ident (Identifier "smallcaps")) [ BlockArg [ Text "Typst" ] ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+]), 
+                 text(body: [
+]), 
+                 text(body: [
+]), 
+                 text(body: [
+]), 
+                 text(body: [
+], 
+                      color: rgb(100%,100%,100%,100%), 
+                      font: "Roboto"), 
+                 smallcaps(body: text(body: [Typst], 
+                                      color: rgb(100%,100%,100%,100%), 
+                                      font: "Roboto")), 
+                 parbreak() })

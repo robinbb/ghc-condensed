@@ -1,0 +1,29 @@
+--- parse tree ---
+[ Code
+    "typ/text/raw-code-00.typ"
+    ( line 1 , column 2 )
+    (Set
+       (Ident (Identifier "page"))
+       [ KeyValArg (Identifier "width") (Literal (Numeric 180.0 Pt)) ])
+, SoftBreak
+, Code
+    "typ/text/raw-code-00.typ"
+    ( line 2 , column 2 )
+    (Set
+       (Ident (Identifier "text"))
+       [ NormalArg (Literal (Numeric 6.0 Pt)) ])
+, SoftBreak
+, RawBlock
+    "typ"
+    "= Chapter 1\n#lorem(100)\n\n#let hi = \"Hello World\"\n#show heading: emph"
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+], size: 6.0pt), 
+                 raw(block: true, 
+                     lang: "typ", 
+                     text: "= Chapter 1\n#lorem(100)\n\n#let hi = \"Hello World\"\n#show heading: emph"), 
+                 parbreak() })

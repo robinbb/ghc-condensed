@@ -1,0 +1,44 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/text/hyphenate-02.typ"
+    ( line 2 , column 2 )
+    (Set
+       (Ident (Identifier "page"))
+       [ KeyValArg (Identifier "width") (Literal (Numeric 80.0 Pt)) ])
+, SoftBreak
+, Code
+    "typ/text/hyphenate-02.typ"
+    ( line 3 , column 2 )
+    (Set
+       (Ident (Identifier "text"))
+       [ KeyValArg (Identifier "hyphenate") (Literal (Boolean True)) ])
+, SoftBreak
+, Text "It"
+, Quote '\''
+, Text "s"
+, Space
+, Text "a"
+, Space
+, Code
+    "typ/text/hyphenate-02.typ"
+    ( line 4 , column 9 )
+    (FuncCall (Ident (Identifier "emph")) [ BlockArg [ Text "Tree" ] ])
+, Text "beard"
+, Text "."
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+]), 
+                 text(body: [
+It’s a ], 
+                      hyphenate: true), 
+                 emph(body: text(body: [Tree], 
+                                 hyphenate: true)), 
+                 text(body: [beard.], 
+                      hyphenate: true), 
+                 parbreak() })

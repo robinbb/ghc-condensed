@@ -1,0 +1,28 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Equation
+    True
+    [ MAlignPoint
+    , Text " right "
+    , HardBreak
+    , Text "a very long line "
+    , HardBreak
+    , Text "left "
+    , HardBreak
+    ]
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 math.equation(block: true, 
+                               body: { math.alignpoint(), 
+                                       text(body: [ right ]), 
+                                       linebreak(), 
+                                       text(body: [a very long line ]), 
+                                       linebreak(), 
+                                       text(body: [left ]), 
+                                       linebreak() }, 
+                               numbering: none), 
+                 parbreak() })

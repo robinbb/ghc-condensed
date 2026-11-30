@@ -1,0 +1,1 @@
+CaseWire {wire_description = "normal continuation frame without header block fragment", wire_hex = "000000090000000032", wire_padding = Nothing, wire_error = Nothing}

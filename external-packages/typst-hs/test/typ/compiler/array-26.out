@@ -1,0 +1,76 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/compiler/array-26.typ"
+    ( line 2 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg
+           (FuncCall
+              (FieldAccess (Ident (Identifier "product")) (Array []))
+              [ KeyValArg (Identifier "default") (Literal (Int 0)) ])
+       , NormalArg (Literal (Int 0))
+       ])
+, SoftBreak
+, Code
+    "typ/compiler/array-26.typ"
+    ( line 3 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg
+           (FuncCall
+              (FieldAccess (Ident (Identifier "product")) (Array []))
+              [ KeyValArg (Identifier "default") (Block (Content [])) ])
+       , NormalArg (Block (Content []))
+       ])
+, SoftBreak
+, Code
+    "typ/compiler/array-26.typ"
+    ( line 4 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg
+           (FuncCall
+              (FieldAccess
+                 (Ident (Identifier "product"))
+                 (Array
+                    [ Reg (Block (Content [ Text "ab" ])) , Reg (Literal (Int 3)) ]))
+              [])
+       , NormalArg
+           (Times (Block (Content [ Text "ab" ])) (Literal (Int 3)))
+       ])
+, SoftBreak
+, Code
+    "typ/compiler/array-26.typ"
+    ( line 5 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg
+           (FuncCall
+              (FieldAccess
+                 (Ident (Identifier "product"))
+                 (Array
+                    [ Reg (Literal (Int 1))
+                    , Reg (Literal (Int 2))
+                    , Reg (Literal (Int 3))
+                    ]))
+              [])
+       , NormalArg (Literal (Int 6))
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [✅]), 
+                 text(body: [
+]), 
+                 text(body: [✅]), 
+                 text(body: [
+]), 
+                 text(body: [✅]), 
+                 text(body: [
+]), 
+                 text(body: [✅]), 
+                 parbreak() })

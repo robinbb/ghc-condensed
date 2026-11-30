@@ -1,0 +1,36 @@
+--- parse tree ---
+[ Code
+    "typ/compiler/float-literal-00.typ"
+    ( line 1 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg
+           (Array
+              [ Reg (Literal (Float 1.0))
+              , Reg (Literal (Float 0.1))
+              , Reg (Literal (Float 0.1))
+              , Reg (Literal (Float 10.0))
+              , Reg (Literal (Float 0.1))
+              , Reg (Literal (Float 10.0))
+              , Reg (Literal (Float 10.0))
+              , Reg (Literal (Float 10.0))
+              , Reg (Literal (Float 0.1))
+              ])
+       , NormalArg
+           (Array
+              [ Reg (Literal (Float 1.0))
+              , Reg (Literal (Float 0.1))
+              , Reg (Literal (Float 0.1))
+              , Reg (Literal (Float 10.0))
+              , Reg (Literal (Float 0.1))
+              , Reg (Literal (Float 10.0))
+              , Reg (Literal (Float 10.0))
+              , Reg (Literal (Float 10.0))
+              , Reg (Literal (Float 0.1))
+              ])
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [✅]), 
+                 parbreak() })

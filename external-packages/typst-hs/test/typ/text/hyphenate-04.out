@@ -1,0 +1,55 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Comment
+, SoftBreak
+, Comment
+, SoftBreak
+, Comment
+, SoftBreak
+, Code
+    "typ/text/hyphenate-04.typ"
+    ( line 5 , column 2 )
+    (Set
+       (Ident (Identifier "page"))
+       [ KeyValArg (Identifier "width") (Literal (Numeric 60.0 Pt)) ])
+, SoftBreak
+, Code
+    "typ/text/hyphenate-04.typ"
+    ( line 6 , column 2 )
+    (Set
+       (Ident (Identifier "text"))
+       [ KeyValArg (Identifier "hyphenate") (Literal (Boolean True)) ])
+, SoftBreak
+, Code
+    "typ/text/hyphenate-04.typ"
+    ( line 7 , column 2 )
+    (FuncCall
+       (Ident (Identifier "h")) [ NormalArg (Literal (Numeric 6.0 Pt)) ])
+, Space
+, Text "networks,"
+, Space
+, Text "the"
+, Space
+, Text "rest"
+, Text "."
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+]), 
+                 text(body: [
+]), 
+                 text(body: [
+]), 
+                 text(body: [
+]), 
+                 text(body: [
+], 
+                      hyphenate: true), 
+                 h(amount: 6.0pt), 
+                 text(body: [ networks, the rest.], 
+                      hyphenate: true), 
+                 parbreak() })

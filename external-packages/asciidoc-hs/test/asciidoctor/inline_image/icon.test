@@ -1,0 +1,17 @@
+:icons:
+icon:tags[]
+>>>
+Document
+  { docMeta =
+      Meta
+        { docTitle = []
+        , docTitleAttributes = Nothing
+        , docAuthors = []
+        , docRevision = Nothing
+        , docAttributes =
+            fromList [ ( "icons" , "" ) , ( "sectids" , "" ) ]
+        }
+  , docBlocks =
+      [ Block mempty Nothing (Paragraph [ Inline mempty (Icon "tags") ])
+      ]
+  }

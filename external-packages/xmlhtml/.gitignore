@@ -1,0 +1,16 @@
+*~
+dist/
+dist-newstyle/
+*.tix
+.hpc
+*.prof
+*.hi
+*.o
+*.swp
+#*#
+.#*
+.DS_Store
+**/.DS_Store
+docs/out
+cabal.sandbox.config
+.ghc.environment*

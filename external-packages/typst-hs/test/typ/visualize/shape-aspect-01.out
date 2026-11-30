@@ -1,0 +1,83 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/visualize/shape-aspect-01.typ"
+    ( line 2 , column 2 )
+    (Set
+       (Ident (Identifier "text"))
+       [ NormalArg (Literal (Numeric 8.0 Pt)) ])
+, SoftBreak
+, Code
+    "typ/visualize/shape-aspect-01.typ"
+    ( line 3 , column 2 )
+    (FuncCall
+       (Ident (Identifier "box"))
+       [ NormalArg
+           (FuncCall
+              (Ident (Identifier "square"))
+              [ KeyValArg (Identifier "inset") (Literal (Numeric 4.0 Pt))
+              , BlockArg
+                  [ SoftBreak
+                  , Text "Hey"
+                  , Space
+                  , Text "there,"
+                  , Space
+                  , Code
+                      "typ/visualize/shape-aspect-01.typ"
+                      ( line 4 , column 15 )
+                      (FuncCall
+                         (Ident (Identifier "align"))
+                         [ NormalArg
+                             (Plus (Ident (Identifier "center")) (Ident (Identifier "bottom")))
+                         , NormalArg
+                             (FuncCall
+                                (Ident (Identifier "rotate"))
+                                [ NormalArg (Literal (Numeric 180.0 Deg))
+                                , NormalArg (Block (Content [ Text "you!" ]))
+                                ])
+                         ])
+                  , ParBreak
+                  ]
+              ])
+       ])
+, SoftBreak
+, Code
+    "typ/visualize/shape-aspect-01.typ"
+    ( line 6 , column 2 )
+    (FuncCall
+       (Ident (Identifier "box"))
+       [ NormalArg
+           (FuncCall
+              (Ident (Identifier "circle"))
+              [ NormalArg
+                  (FuncCall
+                     (Ident (Identifier "align"))
+                     [ NormalArg
+                         (Plus (Ident (Identifier "center")) (Ident (Identifier "horizon")))
+                     , NormalArg (Block (Content [ Text "Hey" , Text "." ]))
+                     ])
+              ])
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+], size: 8.0pt), 
+                 box(body: square(body: { text(body: [
+Hey there, ], 
+                                               size: 8.0pt), 
+                                          align(alignment: Axes(center, bottom), 
+                                                body: rotate(angle: 180.0deg, 
+                                                             body: text(body: [you!], 
+                                                                        size: 8.0pt))), 
+                                          parbreak() }, 
+                                  inset: 4.0pt)), 
+                 text(body: [
+], size: 8.0pt), 
+                 box(body: circle(body: align(alignment: Axes(center, horizon), 
+                                              body: text(body: [Hey.], 
+                                                         size: 8.0pt)))), 
+                 parbreak() })

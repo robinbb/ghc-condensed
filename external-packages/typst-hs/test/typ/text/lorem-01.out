@@ -1,0 +1,88 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/text/lorem-01.typ"
+    ( line 2 , column 2 )
+    (Set
+       (Ident (Identifier "text"))
+       [ NormalArg (Literal (Numeric 8.0 Pt)) ])
+, ParBreak
+, Code
+    "typ/text/lorem-01.typ"
+    ( line 4 , column 2 )
+    (Block
+       (CodeBlock
+          [ Let
+              (BasicBind (Just (Identifier "sentences")))
+              (FuncCall
+                 (FieldAccess
+                    (Ident (Identifier "map"))
+                    (FuncCall
+                       (FieldAccess
+                          (Ident (Identifier "filter"))
+                          (FuncCall
+                             (FieldAccess
+                                (Ident (Identifier "split"))
+                                (FuncCall
+                                   (Ident (Identifier "lorem")) [ NormalArg (Literal (Int 59)) ]))
+                             [ NormalArg (Literal (String ".")) ]))
+                       [ NormalArg
+                           (FuncExpr
+                              [ NormalParam (Identifier "s") ]
+                              (Not (Equals (Ident (Identifier "s")) (Literal (String "")))))
+                       ]))
+                 [ NormalArg
+                     (FuncExpr
+                        [ NormalParam (Identifier "s") ]
+                        (Plus (Ident (Identifier "s")) (Literal (String "."))))
+                 ])
+          , Let (BasicBind (Just (Identifier "used"))) (Literal (Int 0))
+          , For
+              (BasicBind (Just (Identifier "s")))
+              (Ident (Identifier "sentences"))
+              (Block
+                 (CodeBlock
+                    [ If
+                        [ ( LessThan (Ident (Identifier "used")) (Literal (Int 2))
+                          , Block
+                              (CodeBlock
+                                 [ Assign
+                                     (Ident (Identifier "used"))
+                                     (Plus (Ident (Identifier "used")) (Literal (Int 1)))
+                                 ])
+                          )
+                        , ( Literal (Boolean True)
+                          , Block
+                              (CodeBlock
+                                 [ FuncCall (Ident (Identifier "parbreak")) []
+                                 , Assign (Ident (Identifier "used")) (Literal (Int 0))
+                                 ])
+                          )
+                        ]
+                    , FuncCall
+                        (FieldAccess (Ident (Identifier "trim")) (Ident (Identifier "s")))
+                        []
+                    , Block (Content [ Space ])
+                    ]))
+          ]))
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 parbreak(), 
+                 text(body: [Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.], 
+                      size: 8.0pt), 
+                 text(body: [ ], size: 8.0pt), 
+                 text(body: [Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.], 
+                      size: 8.0pt), 
+                 text(body: [ ], size: 8.0pt), 
+                 parbreak(), 
+                 text(body: [Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.], 
+                      size: 8.0pt), 
+                 text(body: [ ], size: 8.0pt), 
+                 text(body: [Excepteur sint occaecat cupidatat non proident, sunt.], 
+                      size: 8.0pt), 
+                 text(body: [ ], size: 8.0pt), 
+                 parbreak() })

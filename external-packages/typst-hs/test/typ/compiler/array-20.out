@@ -1,0 +1,82 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/compiler/array-20.typ"
+    ( line 2 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg
+           (FuncCall
+              (FieldAccess (Ident (Identifier "filter")) (Array []))
+              [ NormalArg
+                  (FieldAccess
+                     (Ident (Identifier "even")) (Ident (Identifier "calc")))
+              ])
+       , NormalArg (Array [])
+       ])
+, SoftBreak
+, Code
+    "typ/compiler/array-20.typ"
+    ( line 3 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg
+           (FuncCall
+              (FieldAccess
+                 (Ident (Identifier "filter"))
+                 (Array
+                    [ Reg (Literal (Int 1))
+                    , Reg (Literal (Int 2))
+                    , Reg (Literal (Int 3))
+                    , Reg (Literal (Int 4))
+                    ]))
+              [ NormalArg
+                  (FieldAccess
+                     (Ident (Identifier "even")) (Ident (Identifier "calc")))
+              ])
+       , NormalArg
+           (Array [ Reg (Literal (Int 2)) , Reg (Literal (Int 4)) ])
+       ])
+, SoftBreak
+, Code
+    "typ/compiler/array-20.typ"
+    ( line 4 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg
+           (FuncCall
+              (FieldAccess
+                 (Ident (Identifier "filter"))
+                 (Array
+                    [ Reg (Literal (Int 7))
+                    , Reg (Literal (Int 3))
+                    , Reg (Literal (Int 2))
+                    , Reg (Literal (Int 5))
+                    , Reg (Literal (Int 1))
+                    ]))
+              [ NormalArg
+                  (FuncExpr
+                     [ NormalParam (Identifier "x") ]
+                     (LessThan (Ident (Identifier "x")) (Literal (Int 5))))
+              ])
+       , NormalArg
+           (Array
+              [ Reg (Literal (Int 3))
+              , Reg (Literal (Int 2))
+              , Reg (Literal (Int 1))
+              ])
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [✅]), 
+                 text(body: [
+]), 
+                 text(body: [✅]), 
+                 text(body: [
+]), 
+                 text(body: [✅]), 
+                 parbreak() })

@@ -46,12 +46,13 @@ for l in linters:
     l.add_path_filter(lambda path: not path.name == 'core-spec.pdf')
     # Don't lint the linter itself
     l.add_path_filter(lambda path: not path.name == 'check-cpp.py')
-    # Don't lint the absorbed submodules, nor nofib
+    # Don't lint the absorbed submodules, nofib, nor the external package corpus
     l.add_path_filter(lambda path: not (len(path.parts) > 1 and path.parts[0] == 'libraries'
                                         and path.parts[1] in ABSORBED_LIBRARIES)
                                    and not (len(path.parts) > 1 and path.parts[0] == 'utils'
                                             and path.parts[1] in ABSORBED_UTILS)
-                                   and not (len(path.parts) > 0 and path.parts[0] == 'nofib'))
+                                   and not (len(path.parts) > 0 and path.parts[0] == 'nofib')
+                                   and not (len(path.parts) > 0 and path.parts[0] == 'external-packages'))
 
 if __name__ == '__main__':
     run_linters(linters)

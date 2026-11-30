@@ -1,0 +1,59 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Text "The"
+, Space
+, Text "5"
+, Quote '\''
+, Text "11"
+, Quote '"'
+, Space
+, Quote '\''
+, Text "quick"
+, Quote '\''
+, Space
+, Text "brown"
+, Space
+, Text "fox"
+, Space
+, Text "jumps"
+, Space
+, Text "over"
+, Space
+, Text "the"
+, Space
+, Quote '"'
+, Text "lazy"
+, Quote '"'
+, Space
+, Text "dog"
+, Quote '\''
+, Text "s"
+, Space
+, Text "ear"
+, Text "."
+, ParBreak
+, Text "He"
+, Space
+, Text "said"
+, Space
+, Quote '"'
+, Text "I"
+, Quote '\''
+, Text "m"
+, Space
+, Text "a"
+, Space
+, Text "big"
+, Space
+, Text "fella"
+, Text "."
+, Quote '"'
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+The 5’11” ‘quick’ brown fox jumps over the “lazy” dog’s ear.]), 
+                 parbreak(), 
+                 text(body: [He said “I’m a big fella.”]), 
+                 parbreak() })

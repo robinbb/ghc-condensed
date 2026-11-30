@@ -1,0 +1,28 @@
+--- parse tree ---
+[ Code
+    "typ/regression/issue26.typ"
+    ( line 1 , column 2 )
+    (Let
+       (BasicBind (Just (Identifier "x")))
+       (Dict [ Reg ( Ident (Identifier "a") , Literal (Int 4) ) ]))
+, SoftBreak
+, Code
+    "typ/regression/issue26.typ"
+    ( line 2 , column 2 )
+    (Block
+       (CodeBlock
+          [ Assign
+              (FuncCall
+                 (FieldAccess (Ident (Identifier "at")) (Ident (Identifier "x")))
+                 [ NormalArg (Literal (String "b")) ])
+              (Literal (Int 5))
+          ]))
+, SoftBreak
+, Code
+    "typ/regression/issue26.typ"
+    ( line 5 , column 2 )
+    (Ident (Identifier "x"))
+, ParBreak
+]
+"typ/regression/issue26.typ" (line 2, column 2):
+Dictionary does not contain key "b"

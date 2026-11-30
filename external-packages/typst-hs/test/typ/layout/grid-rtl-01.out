@@ -1,0 +1,35 @@
+--- parse tree ---
+[ Code
+    "typ/layout/grid-rtl-01.typ"
+    ( line 1 , column 2 )
+    (Set
+       (Ident (Identifier "text"))
+       [ KeyValArg (Identifier "dir") (Ident (Identifier "rtl")) ])
+, SoftBreak
+, Code
+    "typ/layout/grid-rtl-01.typ"
+    ( line 2 , column 2 )
+    (FuncCall
+       (Ident (Identifier "table"))
+       [ KeyValArg (Identifier "columns") (Literal (Int 2))
+       , BlockArg [ Text "A" ]
+       , BlockArg [ Text "B" ]
+       , BlockArg [ Text "C" ]
+       , BlockArg [ Text "D" ]
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+], 
+                      dir: rtl), 
+                 table(children: (text(body: [A], 
+                                       dir: rtl), 
+                                  text(body: [B], 
+                                       dir: rtl), 
+                                  text(body: [C], 
+                                       dir: rtl), 
+                                  text(body: [D], 
+                                       dir: rtl)), 
+                       columns: 2), 
+                 parbreak() })

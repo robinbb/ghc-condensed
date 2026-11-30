@@ -1,0 +1,37 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/text/microtype-01.typ"
+    ( line 2 , column 2 )
+    (Set
+       (Ident (Identifier "page"))
+       [ KeyValArg (Identifier "margin") (Literal (Numeric 0.0 Pt)) ])
+, SoftBreak
+, Code
+    "typ/text/microtype-01.typ"
+    ( line 3 , column 2 )
+    (Set
+       (Ident (Identifier "align"))
+       [ NormalArg (Ident (Identifier "end")) ])
+, SoftBreak
+, Code
+    "typ/text/microtype-01.typ"
+    ( line 4 , column 2 )
+    (Set
+       (Ident (Identifier "text"))
+       [ KeyValArg (Identifier "dir") (Ident (Identifier "rtl")) ])
+, SoftBreak
+, Text ":"
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+]), 
+                 text(body: [
+]), 
+                 text(body: [
+:], dir: rtl), 
+                 parbreak() })

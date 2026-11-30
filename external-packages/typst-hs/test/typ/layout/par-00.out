@@ -1,0 +1,38 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/layout/par-00.typ"
+    ( line 2 , column 2 )
+    (Set
+       (Ident (Identifier "align"))
+       [ NormalArg (Ident (Identifier "right")) ])
+, SoftBreak
+, Text "To"
+, Space
+, Text "the"
+, Space
+, Text "right!"
+, Space
+, Text "Where"
+, Space
+, Text "the"
+, Space
+, Text "sunlight"
+, Space
+, Text "peeks"
+, Space
+, Text "behind"
+, Space
+, Text "the"
+, Space
+, Text "mountain"
+, Text "."
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+To the right! Where the sunlight peeks behind the mountain.]), 
+                 parbreak() })

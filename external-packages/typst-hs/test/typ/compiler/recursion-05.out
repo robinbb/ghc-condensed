@@ -1,0 +1,44 @@
+--- parse tree ---
+[ Code
+    "typ/compiler/recursion-05.typ"
+    ( line 1 , column 2 )
+    (LetFunc
+       (Identifier "f")
+       [ NormalParam (Identifier "x") ]
+       (Literal (String "hello")))
+, SoftBreak
+, Code
+    "typ/compiler/recursion-05.typ"
+    ( line 2 , column 2 )
+    (LetFunc
+       (Identifier "f")
+       [ NormalParam (Identifier "x") ]
+       (If
+          [ ( Not (Equals (Ident (Identifier "x")) (Literal None))
+            , Block
+                (CodeBlock
+                   [ FuncCall (Ident (Identifier "f")) [ NormalArg (Literal None) ] ])
+            )
+          , ( Literal (Boolean True)
+            , Block (CodeBlock [ Literal (String "world") ])
+            )
+          ]))
+, SoftBreak
+, Code
+    "typ/compiler/recursion-05.typ"
+    ( line 3 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg
+           (FuncCall (Ident (Identifier "f")) [ NormalArg (Literal (Int 1)) ])
+       , NormalArg (Literal (String "world"))
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+]), 
+                 text(body: [✅]), 
+                 parbreak() })

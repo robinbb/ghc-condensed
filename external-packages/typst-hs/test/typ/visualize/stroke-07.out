@@ -1,0 +1,273 @@
+--- parse tree ---
+[ Comment
+, ParBreak
+, Code
+    "typ/visualize/stroke-07.typ"
+    ( line 3 , column 2 )
+    (FuncCall
+       (Ident (Identifier "rect"))
+       [ KeyValArg (Identifier "width") (Literal (Numeric 10.0 Pt))
+       , KeyValArg (Identifier "height") (Literal (Numeric 10.0 Pt))
+       , KeyValArg (Identifier "stroke") (Literal None)
+       ])
+, SoftBreak
+, Code
+    "typ/visualize/stroke-07.typ"
+    ( line 4 , column 2 )
+    (FuncCall
+       (Ident (Identifier "rect"))
+       [ KeyValArg (Identifier "width") (Literal (Numeric 10.0 Pt))
+       , KeyValArg (Identifier "height") (Literal (Numeric 10.0 Pt))
+       , KeyValArg (Identifier "stroke") (Literal (Numeric 0.0 Pt))
+       ])
+, SoftBreak
+, Code
+    "typ/visualize/stroke-07.typ"
+    ( line 5 , column 2 )
+    (FuncCall
+       (Ident (Identifier "rect"))
+       [ KeyValArg (Identifier "width") (Literal (Numeric 10.0 Pt))
+       , KeyValArg (Identifier "height") (Literal (Numeric 10.0 Pt))
+       , KeyValArg (Identifier "stroke") (Literal None)
+       , KeyValArg (Identifier "fill") (Ident (Identifier "blue"))
+       ])
+, SoftBreak
+, Code
+    "typ/visualize/stroke-07.typ"
+    ( line 6 , column 2 )
+    (FuncCall
+       (Ident (Identifier "rect"))
+       [ KeyValArg (Identifier "width") (Literal (Numeric 10.0 Pt))
+       , KeyValArg (Identifier "height") (Literal (Numeric 10.0 Pt))
+       , KeyValArg
+           (Identifier "stroke")
+           (Plus (Literal (Numeric 0.0 Pt)) (Ident (Identifier "red")))
+       , KeyValArg (Identifier "fill") (Ident (Identifier "blue"))
+       ])
+, ParBreak
+, Code
+    "typ/visualize/stroke-07.typ"
+    ( line 8 , column 2 )
+    (FuncCall
+       (Ident (Identifier "line"))
+       [ KeyValArg (Identifier "length") (Literal (Numeric 30.0 Pt))
+       , KeyValArg (Identifier "stroke") (Literal (Numeric 0.0 Pt))
+       ])
+, SoftBreak
+, Code
+    "typ/visualize/stroke-07.typ"
+    ( line 9 , column 2 )
+    (FuncCall
+       (Ident (Identifier "line"))
+       [ KeyValArg (Identifier "length") (Literal (Numeric 30.0 Pt))
+       , KeyValArg
+           (Identifier "stroke")
+           (Dict
+              [ Reg ( Ident (Identifier "paint") , Ident (Identifier "red") )
+              , Reg ( Ident (Identifier "thickness") , Literal (Numeric 0.0 Pt) )
+              , Reg
+                  ( Ident (Identifier "dash")
+                  , Array
+                      [ Reg (Literal (String "dot")) , Reg (Literal (Numeric 1.0 Pt)) ]
+                  )
+              ])
+       ])
+, ParBreak
+, Code
+    "typ/visualize/stroke-07.typ"
+    ( line 11 , column 2 )
+    (FuncCall
+       (Ident (Identifier "table"))
+       [ KeyValArg (Identifier "columns") (Literal (Int 2))
+       , KeyValArg (Identifier "stroke") (Literal None)
+       , BlockArg [ Text "A" ]
+       , BlockArg [ Text "B" ]
+       ])
+, SoftBreak
+, Code
+    "typ/visualize/stroke-07.typ"
+    ( line 12 , column 2 )
+    (FuncCall
+       (Ident (Identifier "table"))
+       [ KeyValArg (Identifier "columns") (Literal (Int 2))
+       , KeyValArg (Identifier "stroke") (Literal (Numeric 0.0 Pt))
+       , BlockArg [ Text "A" ]
+       , BlockArg [ Text "B" ]
+       ])
+, ParBreak
+, Code
+    "typ/visualize/stroke-07.typ"
+    ( line 14 , column 2 )
+    (FuncCall
+       (Ident (Identifier "curve"))
+       [ KeyValArg (Identifier "fill") (Ident (Identifier "red"))
+       , KeyValArg (Identifier "stroke") (Literal None)
+       , NormalArg
+           (FuncCall
+              (FieldAccess
+                 (Ident (Identifier "move")) (Ident (Identifier "curve")))
+              [ NormalArg
+                  (Array
+                     [ Reg (Literal (Numeric 0.0 Percent))
+                     , Reg (Literal (Numeric 0.0 Percent))
+                     ])
+              ])
+       , NormalArg
+           (FuncCall
+              (FieldAccess
+                 (Ident (Identifier "line")) (Ident (Identifier "curve")))
+              [ NormalArg
+                  (Array
+                     [ Reg (Literal (Numeric 50.0 Percent))
+                     , Reg (Literal (Numeric 50.0 Percent))
+                     ])
+              ])
+       , NormalArg
+           (FuncCall
+              (FieldAccess
+                 (Ident (Identifier "line")) (Ident (Identifier "curve")))
+              [ NormalArg
+                  (Array
+                     [ Reg (Literal (Numeric 0.0 Percent))
+                     , Reg (Literal (Numeric 50.0 Percent))
+                     ])
+              ])
+       , NormalArg
+           (FuncCall
+              (FieldAccess
+                 (Ident (Identifier "line")) (Ident (Identifier "curve")))
+              [ NormalArg
+                  (Array
+                     [ Reg (Literal (Numeric 50.0 Percent))
+                     , Reg (Literal (Numeric 0.0 Percent))
+                     ])
+              ])
+       , NormalArg
+           (FuncCall
+              (FieldAccess
+                 (Ident (Identifier "close")) (Ident (Identifier "curve")))
+              [])
+       ])
+, ParBreak
+, Code
+    "typ/visualize/stroke-07.typ"
+    ( line 24 , column 2 )
+    (FuncCall
+       (Ident (Identifier "curve"))
+       [ KeyValArg (Identifier "fill") (Ident (Identifier "red"))
+       , KeyValArg (Identifier "stroke") (Literal (Numeric 0.0 Pt))
+       , NormalArg
+           (FuncCall
+              (FieldAccess
+                 (Ident (Identifier "move")) (Ident (Identifier "curve")))
+              [ NormalArg
+                  (Array
+                     [ Reg (Literal (Numeric 0.0 Percent))
+                     , Reg (Literal (Numeric 0.0 Percent))
+                     ])
+              ])
+       , NormalArg
+           (FuncCall
+              (FieldAccess
+                 (Ident (Identifier "line")) (Ident (Identifier "curve")))
+              [ NormalArg
+                  (Array
+                     [ Reg (Literal (Numeric 50.0 Percent))
+                     , Reg (Literal (Numeric 50.0 Percent))
+                     ])
+              ])
+       , NormalArg
+           (FuncCall
+              (FieldAccess
+                 (Ident (Identifier "line")) (Ident (Identifier "curve")))
+              [ NormalArg
+                  (Array
+                     [ Reg (Literal (Numeric 0.0 Percent))
+                     , Reg (Literal (Numeric 50.0 Percent))
+                     ])
+              ])
+       , NormalArg
+           (FuncCall
+              (FieldAccess
+                 (Ident (Identifier "line")) (Ident (Identifier "curve")))
+              [ NormalArg
+                  (Array
+                     [ Reg (Literal (Numeric 50.0 Percent))
+                     , Reg (Literal (Numeric 0.0 Percent))
+                     ])
+              ])
+       , NormalArg
+           (FuncCall
+              (FieldAccess
+                 (Ident (Identifier "close")) (Ident (Identifier "curve")))
+              [])
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { parbreak(), 
+                 rect(height: 10.0pt, 
+                      stroke: none, 
+                      width: 10.0pt), 
+                 text(body: [
+]), 
+                 rect(height: 10.0pt, 
+                      stroke: 0.0pt, 
+                      width: 10.0pt), 
+                 text(body: [
+]), 
+                 rect(fill: rgb(0%,45%,85%,100%), 
+                      height: 10.0pt, 
+                      stroke: none, 
+                      width: 10.0pt), 
+                 text(body: [
+]), 
+                 rect(fill: rgb(0%,45%,85%,100%), 
+                      height: 10.0pt, 
+                      stroke: 0.0pt + rgb(100%,25%,21%,100%), 
+                      width: 10.0pt), 
+                 parbreak(), 
+                 line(length: 30.0pt, 
+                      stroke: 0.0pt), 
+                 text(body: [
+]), 
+                 line(length: 30.0pt, 
+                      stroke: (paint: rgb(100%,25%,21%,100%),
+                               thickness: 0.0pt,
+                               dash: ("dot", 1.0pt))), 
+                 parbreak(), 
+                 table(children: (text(body: [A]), 
+                                  text(body: [B])), 
+                       columns: 2, 
+                       stroke: none), 
+                 text(body: [
+]), 
+                 table(children: (text(body: [A]), 
+                                  text(body: [B])), 
+                       columns: 2, 
+                       stroke: 0.0pt), 
+                 parbreak(), 
+                 curve(components: (curve.move(start: (0%, 
+                                                       0%)), 
+                                    curve.line(end: (50%, 
+                                                     50%)), 
+                                    curve.line(end: (0%, 
+                                                     50%)), 
+                                    curve.line(end: (50%, 
+                                                     0%)), 
+                                    curve.close()), 
+                       fill: rgb(100%,25%,21%,100%), 
+                       stroke: none), 
+                 parbreak(), 
+                 curve(components: (curve.move(start: (0%, 
+                                                       0%)), 
+                                    curve.line(end: (50%, 
+                                                     50%)), 
+                                    curve.line(end: (0%, 
+                                                     50%)), 
+                                    curve.line(end: (50%, 
+                                                     0%)), 
+                                    curve.close()), 
+                       fill: rgb(100%,25%,21%,100%), 
+                       stroke: 0.0pt), 
+                 parbreak() })

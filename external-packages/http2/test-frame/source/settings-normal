@@ -1,0 +1,12 @@
+CaseSource {
+    cs_description = "normal rst stream frame"
+  , cs_encodeinfo = EncodeInfo {
+      encodeFlags = 0
+    , encodeStreamId = StreamIdentifier 0
+    , encodePadding = Nothing
+    }
+  , cs_payload = SettingsFrame [
+      (SettingsHeaderTableSize,8192)
+    , (SettingsMaxConcurrentStreams,5000)
+    ]
+  }

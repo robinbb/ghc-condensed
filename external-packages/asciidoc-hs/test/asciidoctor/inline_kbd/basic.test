@@ -1,0 +1,18 @@
+:experimental:
+kbd:[F11]
+>>>
+Document
+  { docMeta =
+      Meta
+        { docTitle = []
+        , docTitleAttributes = Nothing
+        , docAuthors = []
+        , docRevision = Nothing
+        , docAttributes =
+            fromList [ ( "experimental" , "" ) , ( "sectids" , "" ) ]
+        }
+  , docBlocks =
+      [ Block
+          mempty Nothing (Paragraph [ Inline mempty (Kbd [ "F11" ]) ])
+      ]
+  }

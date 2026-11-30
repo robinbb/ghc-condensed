@@ -1,0 +1,86 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/compute/calc-30.typ"
+    ( line 2 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg
+           (FuncCall
+              (FieldAccess
+                 (Ident (Identifier "binom")) (Ident (Identifier "calc")))
+              [ NormalArg (Literal (Int 0)) , NormalArg (Literal (Int 0)) ])
+       , NormalArg (Literal (Int 1))
+       ])
+, SoftBreak
+, Code
+    "typ/compute/calc-30.typ"
+    ( line 3 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg
+           (FuncCall
+              (FieldAccess
+                 (Ident (Identifier "binom")) (Ident (Identifier "calc")))
+              [ NormalArg (Literal (Int 5)) , NormalArg (Literal (Int 3)) ])
+       , NormalArg (Literal (Int 10))
+       ])
+, SoftBreak
+, Code
+    "typ/compute/calc-30.typ"
+    ( line 4 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg
+           (FuncCall
+              (FieldAccess
+                 (Ident (Identifier "binom")) (Ident (Identifier "calc")))
+              [ NormalArg (Literal (Int 5)) , NormalArg (Literal (Int 5)) ])
+       , NormalArg (Literal (Int 1))
+       ])
+, SoftBreak
+, Code
+    "typ/compute/calc-30.typ"
+    ( line 5 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg
+           (FuncCall
+              (FieldAccess
+                 (Ident (Identifier "binom")) (Ident (Identifier "calc")))
+              [ NormalArg (Literal (Int 5)) , NormalArg (Literal (Int 6)) ])
+       , NormalArg (Literal (Int 0))
+       ])
+, SoftBreak
+, Code
+    "typ/compute/calc-30.typ"
+    ( line 6 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg
+           (FuncCall
+              (FieldAccess
+                 (Ident (Identifier "binom")) (Ident (Identifier "calc")))
+              [ NormalArg (Literal (Int 6)) , NormalArg (Literal (Int 2)) ])
+       , NormalArg (Literal (Int 15))
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [✅]), 
+                 text(body: [
+]), 
+                 text(body: [✅]), 
+                 text(body: [
+]), 
+                 text(body: [✅]), 
+                 text(body: [
+]), 
+                 text(body: [✅]), 
+                 text(body: [
+]), 
+                 text(body: [✅]), 
+                 parbreak() })

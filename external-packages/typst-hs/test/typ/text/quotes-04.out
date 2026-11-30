@@ -1,0 +1,60 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Text "He"
+, Quote '\''
+, Text "s"
+, Space
+, Text "told"
+, Space
+, Text "some"
+, Space
+, Text "books"
+, Space
+, Text "contain"
+, Space
+, Text "questionable"
+, Space
+, Quote '"'
+, Text "example"
+, Space
+, Text "text"
+, Quote '"'
+, Text "."
+, ParBreak
+, Code
+    "typ/text/quotes-04.typ"
+    ( line 4 , column 2 )
+    (Set
+       (Ident (Identifier "smartquote"))
+       [ KeyValArg (Identifier "enabled") (Literal (Boolean False)) ])
+, SoftBreak
+, Text "He"
+, Quote '\''
+, Text "s"
+, Space
+, Text "told"
+, Space
+, Text "some"
+, Space
+, Text "books"
+, Space
+, Text "contain"
+, Space
+, Text "questionable"
+, Space
+, Quote '"'
+, Text "example"
+, Space
+, Text "text"
+, Quote '"'
+, Text "."
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+He’s told some books contain questionable “example text”.]), 
+                 parbreak(), 
+                 text(body: [
+He’s told some books contain questionable “example text”.]), 
+                 parbreak() })

@@ -1,0 +1,18 @@
+asciimath:[sqrt(4) = 2]
+>>>
+Document
+  { docMeta =
+      Meta
+        { docTitle = []
+        , docTitleAttributes = Nothing
+        , docAuthors = []
+        , docRevision = Nothing
+        , docAttributes = fromList [ ( "sectids" , "" ) ]
+        }
+  , docBlocks =
+      [ Block
+          mempty
+          Nothing
+          (Paragraph [ Inline mempty (Math (Just AsciiMath) "sqrt(4) = 2") ])
+      ]
+  }

@@ -1,0 +1,63 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/layout/columns-05.typ"
+    ( line 2 , column 2 )
+    (Set
+       (Ident (Identifier "page"))
+       [ KeyValArg (Identifier "height") (Literal (Numeric 1.0 Cm))
+       , KeyValArg (Identifier "width") (Literal (Numeric 7.05 Cm))
+       , KeyValArg (Identifier "columns") (Literal (Int 2))
+       ])
+, ParBreak
+, Text "A"
+, SoftBreak
+, Code
+    "typ/layout/columns-05.typ"
+    ( line 5 , column 2 )
+    (FuncCall (Ident (Identifier "colbreak")) [])
+, SoftBreak
+, Code
+    "typ/layout/columns-05.typ"
+    ( line 6 , column 2 )
+    (FuncCall (Ident (Identifier "colbreak")) [])
+, SoftBreak
+, Text "B"
+, SoftBreak
+, Code
+    "typ/layout/columns-05.typ"
+    ( line 8 , column 2 )
+    (FuncCall (Ident (Identifier "pagebreak")) [])
+, SoftBreak
+, Text "C"
+, SoftBreak
+, Code
+    "typ/layout/columns-05.typ"
+    ( line 10 , column 2 )
+    (FuncCall (Ident (Identifier "colbreak")) [])
+, SoftBreak
+, Text "D"
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 parbreak(), 
+                 text(body: [A
+]), 
+                 colbreak(), 
+                 text(body: [
+]), 
+                 colbreak(), 
+                 text(body: [
+B
+]), 
+                 pagebreak(), 
+                 text(body: [
+C
+]), 
+                 colbreak(), 
+                 text(body: [
+D]), 
+                 parbreak() })

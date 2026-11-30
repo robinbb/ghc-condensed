@@ -1,0 +1,46 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Equation
+    False
+    [ Code
+        "typ/math/delimited-07.typ"
+        ( line 2 , column 2 )
+        (FuncCall
+           (Ident (Identifier "floor"))
+           [ BlockArg [ MFrac (Text "x") (Text "2") ] ])
+    , Text ","
+    , Code
+        "typ/math/delimited-07.typ"
+        ( line 2 , column 14 )
+        (FuncCall
+           (Ident (Identifier "ceil"))
+           [ BlockArg [ MFrac (Text "x") (Text "2") ] ])
+    , Text ","
+    , Code
+        "typ/math/delimited-07.typ"
+        ( line 2 , column 25 )
+        (FuncCall (Ident (Identifier "abs")) [ BlockArg [ Text "x" ] ])
+    , Text ","
+    , Code
+        "typ/math/delimited-07.typ"
+        ( line 2 , column 33 )
+        (FuncCall (Ident (Identifier "norm")) [ BlockArg [ Text "x" ] ])
+    ]
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 math.equation(block: false, 
+                               body: { math.floor(body: math.frac(denom: text(body: [2]), 
+                                                                  num: text(body: [x]))), 
+                                       text(body: [,]), 
+                                       math.ceil(body: math.frac(denom: text(body: [2]), 
+                                                                 num: text(body: [x]))), 
+                                       text(body: [,]), 
+                                       math.abs(body: text(body: [x])), 
+                                       text(body: [,]), 
+                                       math.norm(body: text(body: [x])) }, 
+                               numbering: none), 
+                 parbreak() })

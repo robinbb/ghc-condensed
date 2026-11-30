@@ -1,0 +1,9 @@
+snapshot: lts-24.12 # GHC 9.10.3
+flags:
+  ansi-terminal:
+    example: false
+packages:
+- ansi-terminal
+- ansi-terminal-types
+ghc-options:
+  $targets: -with-rtsopts=--io-manager=native

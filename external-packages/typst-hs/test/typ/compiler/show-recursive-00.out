@@ -1,0 +1,21 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/compiler/show-recursive-00.typ"
+    ( line 2 , column 2 )
+    (Show
+       (Just (Ident (Identifier "heading")))
+       (FuncExpr
+          [ NormalParam (Identifier "it") ] (Ident (Identifier "it"))))
+, SoftBreak
+, Heading 1 [ Text "Heading" ]
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+]), 
+                 heading(body: text(body: [Heading]), 
+                         level: 1) })

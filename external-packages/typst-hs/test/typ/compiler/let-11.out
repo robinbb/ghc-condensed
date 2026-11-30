@@ -1,0 +1,28 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Comment
+, SoftBreak
+, Code
+    "typ/compiler/let-11.typ"
+    ( line 3 , column 2 )
+    (Let
+       (DestructuringBind [ Sink (Just (Identifier "a")) ]) (Array []))
+, SoftBreak
+, Code
+    "typ/compiler/let-11.typ"
+    ( line 4 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg (Ident (Identifier "a")) , NormalArg (Array []) ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+]), 
+                 text(body: [
+]), 
+                 text(body: [✅]), 
+                 parbreak() })

@@ -1,0 +1,11 @@
+*.hi
+*.o
+*~
+/.cabal-sandbox/
+/.ghc.environment.*
+/.idea/
+/.stack-work/
+/dist-newstyle/
+cabal.sandbox.config
+dist
+setup

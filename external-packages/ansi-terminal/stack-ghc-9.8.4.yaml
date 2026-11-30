@@ -1,0 +1,7 @@
+snapshot: lts-23.28 # GHC 9.8.4
+flags:
+  ansi-terminal:
+    example: false
+packages:
+- ansi-terminal
+- ansi-terminal-types

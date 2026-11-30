@@ -1,0 +1,11 @@
+dist
+*.swp
+cabal-dev/
+.cabal-sandbox/
+cabal.sandbox.config
+.stack-work/
+*~
+tarballs/
+.dir-locals.el
+*#
+stack.yaml.lock

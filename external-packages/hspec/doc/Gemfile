@@ -1,0 +1,10 @@
+source 'https://rubygems.org'
+gem 'redcarpet'
+gem 'RedCloth'
+gem 'jekyll'
+
+gem 'pygments.rb'
+
+gem "therubyracer" # required by less
+
+gem 'jekyll-less', git: 'https://github.com/sol/jekyll-less'

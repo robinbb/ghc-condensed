@@ -1,0 +1,9 @@
+/dist/
+/dist-newstyle/
+/.ghc.environment.*
+/.shelly/
+/tarballs/
+*.swp
+.stack-work/
+src/highlight.js
+src/style.css

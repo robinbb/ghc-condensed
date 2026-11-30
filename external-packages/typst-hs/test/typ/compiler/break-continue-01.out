@@ -1,0 +1,46 @@
+--- parse tree ---
+[ Comment
+, ParBreak
+, Code
+    "typ/compiler/break-continue-01.typ"
+    ( line 3 , column 2 )
+    (Let (BasicBind (Just (Identifier "i"))) (Literal (Int 0)))
+, SoftBreak
+, Code
+    "typ/compiler/break-continue-01.typ"
+    ( line 4 , column 2 )
+    (Let
+       (BasicBind (Just (Identifier "x")))
+       (While
+          (Literal (Boolean True))
+          (Block
+             (CodeBlock
+                [ Assign
+                    (Ident (Identifier "i"))
+                    (Plus (Ident (Identifier "i")) (Literal (Int 1)))
+                , FuncCall
+                    (Ident (Identifier "str")) [ NormalArg (Ident (Identifier "i")) ]
+                , If
+                    [ ( GreaterThanOrEqual (Ident (Identifier "i")) (Literal (Int 5))
+                      , Block (CodeBlock [ Literal (String ".") , Break ])
+                      )
+                    ]
+                ]))))
+, ParBreak
+, Code
+    "typ/compiler/break-continue-01.typ"
+    ( line 13 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg (Ident (Identifier "x"))
+       , NormalArg (Literal (String "12345."))
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { parbreak(), 
+                 text(body: [
+]), 
+                 parbreak(), 
+                 text(body: [✅]), 
+                 parbreak() })

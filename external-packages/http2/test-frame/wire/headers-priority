@@ -1,0 +1,1 @@
+CaseWire {wire_description = "normal headers frame including priority", wire_hex = "00001701280000000310800000140982546869732069732070616464696E672E", wire_padding = Just (Pad "This is padding."), wire_error = Nothing}

@@ -1,0 +1,6 @@
+# cabal-generated files
+
+/.ghc.environment.*
+/cabal.project.local*
+/dist/
+/dist-newstyle/

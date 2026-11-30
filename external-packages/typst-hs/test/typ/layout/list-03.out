@@ -1,0 +1,10 @@
+--- parse tree ---
+[ BulletListItem
+    [ Text "Top" , Text "-" , Text "level" , Space , Text "indent" ]
+, SoftBreak
+, BulletListItem [ Text "is" , Space , Text "fine" , Text "." ]
+, ParBreak
+]
+--- evaluated ---
+document(body: list(children: (text(body: [Top-level indent]), 
+                               text(body: [is fine.]))))

@@ -1,0 +1,100 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/layout/transform-03.typ"
+    ( line 2 , column 2 )
+    (Let
+       (BasicBind (Just (Identifier "r")))
+       (FuncCall
+          (Ident (Identifier "rect"))
+          [ KeyValArg (Identifier "width") (Literal (Numeric 100.0 Pt))
+          , KeyValArg (Identifier "height") (Literal (Numeric 10.0 Pt))
+          , KeyValArg (Identifier "fill") (Ident (Identifier "red"))
+          ]))
+, SoftBreak
+, Code
+    "typ/layout/transform-03.typ"
+    ( line 3 , column 2 )
+    (Set
+       (Ident (Identifier "page"))
+       [ KeyValArg (Identifier "height") (Literal (Numeric 65.0 Pt)) ])
+, SoftBreak
+, Code
+    "typ/layout/transform-03.typ"
+    ( line 4 , column 2 )
+    (FuncCall
+       (Ident (Identifier "box"))
+       [ NormalArg
+           (FuncCall
+              (Ident (Identifier "scale"))
+              [ NormalArg (Ident (Identifier "r"))
+              , KeyValArg (Identifier "x") (Literal (Numeric 50.0 Percent))
+              , KeyValArg (Identifier "y") (Literal (Numeric 200.0 Percent))
+              , KeyValArg
+                  (Identifier "origin")
+                  (Plus (Ident (Identifier "left")) (Ident (Identifier "top")))
+              ])
+       ])
+, SoftBreak
+, Code
+    "typ/layout/transform-03.typ"
+    ( line 5 , column 2 )
+    (FuncCall
+       (Ident (Identifier "box"))
+       [ NormalArg
+           (FuncCall
+              (Ident (Identifier "scale"))
+              [ NormalArg (Ident (Identifier "r"))
+              , KeyValArg (Identifier "x") (Literal (Numeric 50.0 Percent))
+              , KeyValArg (Identifier "origin") (Ident (Identifier "center"))
+              ])
+       ])
+, SoftBreak
+, Code
+    "typ/layout/transform-03.typ"
+    ( line 6 , column 2 )
+    (FuncCall
+       (Ident (Identifier "box"))
+       [ NormalArg
+           (FuncCall
+              (Ident (Identifier "scale"))
+              [ NormalArg (Ident (Identifier "r"))
+              , KeyValArg (Identifier "x") (Literal (Numeric 50.0 Percent))
+              , KeyValArg (Identifier "y") (Literal (Numeric 200.0 Percent))
+              , KeyValArg
+                  (Identifier "origin")
+                  (Plus (Ident (Identifier "right")) (Ident (Identifier "bottom")))
+              ])
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+]), 
+                 text(body: [
+]), 
+                 box(body: scale(body: rect(fill: rgb(100%,25%,21%,100%), 
+                                            height: 10.0pt, 
+                                            width: 100.0pt), 
+                                 origin: Axes(left, top), 
+                                 x: 50%, 
+                                 y: 200%)), 
+                 text(body: [
+]), 
+                 box(body: scale(body: rect(fill: rgb(100%,25%,21%,100%), 
+                                            height: 10.0pt, 
+                                            width: 100.0pt), 
+                                 origin: center, 
+                                 x: 50%)), 
+                 text(body: [
+]), 
+                 box(body: scale(body: rect(fill: rgb(100%,25%,21%,100%), 
+                                            height: 10.0pt, 
+                                            width: 100.0pt), 
+                                 origin: Axes(right, bottom), 
+                                 x: 50%, 
+                                 y: 200%)), 
+                 parbreak() })

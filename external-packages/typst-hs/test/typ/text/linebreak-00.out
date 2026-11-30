@@ -1,0 +1,17 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Text "This"
+, Space
+, Text "is"
+, Space
+, Text "a"
+, Space
+, Text "spaceexceedinglylongy"
+, Text "."
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+This is a spaceexceedinglylongy.]), 
+                 parbreak() })

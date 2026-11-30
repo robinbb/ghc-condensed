@@ -1,0 +1,57 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/layout/align-03.typ"
+    ( line 2 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg
+           (FuncCall
+              (Ident (Identifier "type"))
+              [ NormalArg (Ident (Identifier "center")) ])
+       , NormalArg (Literal (String "alignment"))
+       ])
+, SoftBreak
+, Code
+    "typ/layout/align-03.typ"
+    ( line 3 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg
+           (FuncCall
+              (Ident (Identifier "type"))
+              [ NormalArg (Ident (Identifier "horizon")) ])
+       , NormalArg (Literal (String "alignment"))
+       ])
+, SoftBreak
+, Code
+    "typ/layout/align-03.typ"
+    ( line 4 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg
+           (FuncCall
+              (Ident (Identifier "type"))
+              [ NormalArg
+                  (Plus (Ident (Identifier "center")) (Ident (Identifier "horizon")))
+              ])
+       , NormalArg (Literal (String "2d alignment"))
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [✅]), 
+                 text(body: [
+]), 
+                 text(body: [✅]), 
+                 text(body: [
+]), 
+                 text(body: [❌(]), 
+                 text(body: [alignment]), 
+                 text(body: [ /= ]), 
+                 text(body: ["2d alignment"]), 
+                 text(body: [)]), 
+                 parbreak() })

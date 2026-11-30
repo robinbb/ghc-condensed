@@ -1,0 +1,7 @@
+:set -Wunused-binds -Wunused-imports -Worphans
+:set -isrc;test
+:load test/Test.hs
+:def test \x -> pure $ ":main " ++ x
+
+:def docs_ const $ pure $ unlines [":!cabal haddock"]
+:def docs const $ pure $ unlines [":docs_",":!start dist\\doc\\html\\filepattern\\index.html"]

@@ -1,0 +1,24 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Text "Hard"
+, Space
+, Text "break"
+, Space
+, Text "directly"
+, Space
+, Text "after"
+, Space
+, HardBreak
+, Text "normal"
+, Space
+, Text "break"
+, Text "."
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+Hard break directly after ]), 
+                 linebreak(), 
+                 text(body: [normal break.]), 
+                 parbreak() })

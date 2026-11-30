@@ -1,0 +1,30 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Text "A"
+, Space
+, Code
+    "typ/visualize/image-04.typ"
+    ( line 2 , column 4 )
+    (FuncCall
+       (Ident (Identifier "box"))
+       [ NormalArg
+           (FuncCall
+              (Ident (Identifier "image"))
+              [ NormalArg (Literal (String "/assets/files/tiger.jpg"))
+              , KeyValArg (Identifier "height") (Literal (Numeric 1.0 Cm))
+              , KeyValArg (Identifier "width") (Literal (Numeric 80.0 Percent))
+              ])
+       ])
+, Space
+, Text "B"
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+A ]), 
+                 box(body: image(height: 1.0cm, 
+                                 source: "/assets/files/tiger.jpg", 
+                                 width: 80%)), 
+                 text(body: [ B]), 
+                 parbreak() })

@@ -1,0 +1,34 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/meta/link-08.typ"
+    ( line 2 , column 2 )
+    (FuncCall
+       (Ident (Identifier "link"))
+       [ NormalArg
+           (Dict
+              [ Reg ( Ident (Identifier "page") , Literal (Int 1) )
+              , Reg ( Ident (Identifier "x") , Literal (Numeric 10.0 Pt) )
+              , Reg ( Ident (Identifier "y") , Literal (Numeric 20.0 Pt) )
+              ])
+       , BlockArg
+           [ Text "Back"
+           , Space
+           , Text "to"
+           , Space
+           , Text "the"
+           , Space
+           , Text "start"
+           ]
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 link(body: text(body: [Back to the start]), 
+                      dest: (page: 1,
+                             x: 10.0pt,
+                             y: 20.0pt)), 
+                 parbreak() })

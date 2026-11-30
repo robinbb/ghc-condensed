@@ -1,0 +1,45 @@
+# ChangeLog for crypton-x509
+
+## 1.10.1
+
+* Decoding functions return `Left` instead of throwing on malformed
+  input (lazy decoder errors, unknown key usage bits, non-OID extended
+  key usage, CRL distribution points, invalid strings).
+* Fix the encoding of NameConstraints, which its own decoder could not
+  read, and of directoryName and dNSSRV GeneralNames.
+* SubjectAltName decoding skips unsupported GeneralName types.
+
+## 1.10.0
+
+* Support ML-DSA (RFC 9881)
+  [#35](https://github.com/kazu-yamamoto/crypton-certificate/pull/35)
+* An ML-DSA private key keeps the form it was written in
+  [#35](https://github.com/kazu-yamamoto/crypton-certificate/pull/35)
+
+## 1.9.2
+
+* Stop printing EC private keys
+  [#34](https://github.com/kazu-yamamoto/crypton-certificate/pull/34)
+
+## 1.9.1
+
+* Implementing the X509 name constrains extension.
+  [#30](https://github.com/kazu-yamamoto/crypton-certificate/pull/30)
+
+## 1.9.0
+
+* Using "ram" instead of "memory"
+  [#29](https://github.com/kazu-yamamoto/crypton-certificate/pull/29)
+
+## 1.8.0
+
+* Depend on package `time-hourglass`, rather than `hourglass`. Date and
+  time-related types and classes are now those from the former package.
+  [#18](https://github.com/kazu-yamamoto/crypton-certificate/pull/18)
+* Depend on package `crypton-asn1-types >= 0.4.1` rather than `asn1-types`.
+  ASN.1-related types and classes are now those from the former package.
+
+## 1.7.7
+
+* Bump requirements to GHC 7.8 and transformers 0.4 series
+  [#130](https://github.com/haskell-tls/hs-certificate/pull/130)

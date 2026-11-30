@@ -1,0 +1,234 @@
+name: Haskell CI
+
+on:
+  push:
+    branches: [ 'main', 'ci' ]
+  pull_request:
+    branches: [ 'main' ]
+
+# Pushing again to a branch that is still building leaves the earlier run
+# occupying runner slots to produce a result nobody will read, so supersede it.
+# Not on main, though: that is the only place the cache is written, and a run
+# cancelled partway never reaches the save step.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  build:
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        os:  [ 'ubuntu-latest', 'macOS-latest', 'windows-latest' ]
+        ghc: [ '9.2', '9.4', '9.6', '9.8', '9.10', '9.12' ]
+        # Linux carries the compiler range; Windows keeps the oldest and the
+        # newest, macOS only the oldest.  They were what the wall clock was
+        # made of.  A Windows job takes eight to twelve minutes against
+        # Linux's three, and there were six of them.  GitHub runs at most
+        # five macOS jobs at once, so the sixth waited for a slot -- in one
+        # run measured here it started fourteen hours after the others and
+        # decided by itself when the workflow ended.
+        #
+        # What is platform-specific here is the socket handling, which does
+        # not vary by compiler.  Windows stays in the matrix because
+        # tls-debug and tls-test have os(windows) branches to keep building.
+        #
+        # macOS 9.12 is excluded on top of that because of what it costs to
+        # install, not to run.  Measured over three runs, ghcup takes 301s,
+        # 321s and 385s to install GHC 9.12 on aarch64-darwin, against 48s
+        # to 75s for 9.2 on the same runner -- the download is 2s and the
+        # unpack 27s, the rest is install_name_tool and ad-hoc signing over
+        # every library, and 9.12 ships many more of them.  Building and
+        # testing this package takes about 30s there, as everywhere else.
+        # That one job set the wall clock at 6m51s while the next longest
+        # was 4m59s.  GHC 9.12 is still covered, on Linux and on Windows.
+        exclude:
+          - { os: macOS-latest,   ghc: '9.4'  }
+          - { os: macOS-latest,   ghc: '9.6'  }
+          - { os: macOS-latest,   ghc: '9.8'  }
+          - { os: macOS-latest,   ghc: '9.10' }
+          - { os: macOS-latest,   ghc: '9.12' }
+          - { os: windows-latest, ghc: '9.4'  }
+          - { os: windows-latest, ghc: '9.6'  }
+          - { os: windows-latest, ghc: '9.8'  }
+          - { os: windows-latest, ghc: '9.10' }
+
+    env:
+      cache-name: cabal-ghc
+      target-config: --test-show-details=streaming --enable-tests --disable-benchmarks
+
+    steps:
+    - run: git config --global core.autocrlf false
+
+    - uses: actions/checkout@v5
+
+    - uses: haskell-actions/setup@v2
+      with:
+        ghc-version: ${{ matrix.ghc }}
+        cabal-version: latest
+
+    # The macOS image selects Xcode 26.6, whose ld cannot read the SDK 27
+    # stubs that clang picks up from the Command Line Tools.  The Command
+    # Line Tools' own ld can, so link with them.
+    - name: Link with the Command Line Tools
+      if: ${{ runner.os == 'macOS' }}
+      run: sudo xcode-select -s /Library/Developer/CommandLineTools
+
+    - name: Cache Key
+      id: params
+      shell: bash
+      run: |
+        ghc_version=$(ghc --numeric-version)
+        # The prefix is everything a cache may be shared across.  It
+        # deliberately leaves out the .cabal hash: that changes on every
+        # version bump and whenever a module is added or a bound is touched,
+        # and keying on it threw the whole cache away each time.  restore-keys
+        # picks up the most recent entry with this prefix instead, and cabal
+        # works out what is stale.
+        prefix="${{ runner.os }}-${{ runner.arch }}-${{ env.cache-name }}-${ghc_version}-"
+        echo "prefix=$prefix" >> "$GITHUB_OUTPUT"
+        echo "cache=${prefix}${{ github.sha }}" >> "$GITHUB_OUTPUT"
+        echo "ghc_version=$ghc_version" >> "$GITHUB_OUTPUT"
+        # Ask cabal where it keeps things rather than assuming ~/.cabal.
+        # That is only the right answer when the legacy layout is in use --
+        # cabal 3.12 and later move to XDG directories when ~/.cabal does not
+        # already exist.  installdir is here for the doctest binary below.
+        # `cabal path` prints without a trailing newline, hence the echo
+        # after each one.
+        {
+          echo "paths<<PATHS_EOF"
+          cabal path --remote-repo-cache; echo
+          cabal path --store-dir; echo
+          cabal path --installdir; echo
+          echo "dist-newstyle"
+          echo "PATHS_EOF"
+        } >> "$GITHUB_OUTPUT"
+
+    - name: Restore Cache
+      uses: actions/cache/restore@v5
+      if: ${{ github.ref_name != 'ci-uc' }}
+      with:
+        # dist-newstyle rides along with the dependencies rather than living
+        # in a second entry: one restore, one save, and the build products
+        # are what make a warm run short.  Only the dependencies were kept
+        # before, so every run rebuilt all five packages from scratch.
+        path: ${{ steps.params.outputs.paths }}
+        key: ${{ steps.params.outputs.cache }}
+        restore-keys: ${{ steps.params.outputs.prefix }}
+
+    # After the restore, not before it.  The cache holds the package index, so
+    # restoring it puts back whatever index was current when the cache was
+    # written, and an update run first is simply overwritten -- leaving the
+    # job unable to see anything published since.
+    #
+    # Retried because hackage.haskell.org serves these through a mirror that
+    # intermittently answers 403, and a single 403 on timestamp.json is
+    # enough to end the job.  Two runs on main were lost to exactly that.
+    - name: Update the Hackage index
+      shell: bash
+      run: |
+        for delay in 15 30 60 0; do
+          cabal update && exit 0
+          [ "$delay" = 0 ] && break
+          echo "cabal update failed; retrying in ${delay}s"
+          sleep "$delay"
+        done
+        exit 1
+
+    # Try the restored store first so a warm run does not talk to Hackage at
+    # all, and fall back to fetching when it is cold or incomplete -- with the
+    # same retry as the index update, for the same reason.
+    #
+    # One job rather than every Linux job.  doctest is not a dependency of
+    # this package: installing it builds ghc-paths, syb and their chain, on
+    # six compilers, to run a check whose result does not vary by compiler.
+    # It was also the first step on Linux that touches the network, so it was
+    # where the 403s showed up.
+    - name: Install doctest
+      if: ${{ runner.os == 'Linux' && matrix.ghc == '9.12' }}
+      shell: bash
+      run: |
+        cabal install --offline --overwrite-policy=always doctest && exit 0
+        for delay in 15 30 60 0; do
+          cabal install --overwrite-policy=always doctest && exit 0
+          [ "$delay" = 0 ] && break
+          echo "cabal install doctest failed; retrying in ${delay}s"
+          sleep "$delay"
+        done
+        exit 1
+
+    - name: Install dependencies
+      shell: bash
+      run: |
+        cabal build --offline --only-dependencies ${{ env.target-config }} all && exit 0
+        for delay in 15 30 60 0; do
+          cabal build --only-dependencies ${{ env.target-config }} all && exit 0
+          [ "$delay" = 0 ] && break
+          echo "dependency install failed; retrying in ${delay}s"
+          sleep "$delay"
+        done
+        exit 1
+
+    - name: Build
+      id: build
+      run: cabal build ${{ env.target-config }} all
+
+    # The guard in Network.TLS.Extra.Cipher has a branch for crypton before
+    # 2.2 and one for 2.2 and later, and the solver takes the newest the
+    # bounds allow -- so once 2.2 is on Hackage nothing would compile the
+    # older branch, and it would rot unread.  One job builds the library
+    # against the oldest crypton the bounds admit, which is the only thing
+    # that keeps that branch honest.  A step rather than a matrix entry: the
+    # runners are shared with the other projects here.
+    - name: The oldest crypton the bounds allow
+      if: ${{ runner.os == 'Linux' && matrix.ghc == '9.12' }}
+      run: >
+        cabal build --builddir=dist-oldcrypton --constraint 'crypton < 2.2'
+        ${{ env.target-config }} tls
+
+    - name: Run tests
+      run: cabal test ${{ env.target-config }} all
+
+    # The tls-exporter channel binding, against another implementation.
+    #
+    # RFC 9266's binding is RFC 8446's exporter under a fixed label, and the
+    # exporter has a step -- Derive-Secret over the empty transcript -- that
+    # can be wrong without anything local noticing: both ends of an hs-tls
+    # connection then compute the same wrong value and agree with each
+    # other.  That is how it was wrong until #535, and it took OpenSSL to
+    # see it.  The test suite now derives the expected value from RFC 8446
+    # itself, which catches the same mistake made twice; this catches the
+    # one nobody thought of, by asking a second implementation.
+    #
+    # Linux and one compiler: what it exercises is the key schedule, which
+    # does not vary by either, and it wants an OpenSSL with -keymatexport.
+    - name: The channel binding another implementation computes
+      if: ${{ runner.os == 'Linux' && matrix.ghc == '9.12' }}
+      run: debug/interop/channel-binding.sh
+
+    - name: Run doctest
+      if: ${{ runner.os == 'Linux' && matrix.ghc == '9.12' }}
+      shell: bash
+      run: |
+        cabal repl --build-depends=QuickCheck --with-repl=doctest ${{ env.target-config }} tls
+
+    # Saved after the build, so the entry holds the build products too, and
+    # only from the default branch: a cache written on a branch is visible
+    # only to that branch, while one written on the default branch is visible
+    # to every branch and pull request.  Writing from pull requests as well
+    # would multiply the jobs by every open branch against a 10 GB cap.
+    #
+    # Keyed on the build rather than on the job, so that a failing test or
+    # doctest still leaves the dependencies and build products behind.  Only
+    # main writes the cache, so a red main used to mean the next run started
+    # cold and downloaded more -- which is how a transient Hackage failure
+    # made the next transient Hackage failure likelier.  A failed build is
+    # still not saved: there is nothing complete to save.
+    - name: Save Cache
+      uses: actions/cache/save@v5
+      if: ${{ !cancelled() && steps.build.outcome == 'success' && github.event_name == 'push' && github.ref_name == 'main' }}
+      with:
+        path: ${{ steps.params.outputs.paths }}
+        key: ${{ steps.params.outputs.cache }}

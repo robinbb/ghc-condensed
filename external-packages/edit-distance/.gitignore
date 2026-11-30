@@ -1,0 +1,7 @@
+*.o
+*.plot
+*.ps
+dist
+.DS_Store
+.cabal-sandbox
+cabal.sandbox.config

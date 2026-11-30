@@ -1,0 +1,15 @@
+packages:
+    auto-update
+    mime-types
+    recv
+    wai
+    wai-extra
+    warp
+    warp-tls
+    warp-quic
+    wai-app-static
+    wai-websockets
+    wai-conduit
+    time-manager
+
+benchmarks: True

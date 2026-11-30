@@ -1,0 +1,74 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Equation
+    True
+    [ MAttach
+        (Just
+           (MGroup
+              Nothing
+              Nothing
+              [ Text "x"
+              , Code
+                  "typ/math/op-03.typ"
+                  ( line 2 , column 32 )
+                  (Literal (String "\8788"))
+              , Text "1"
+              ]))
+        Nothing
+        (Code
+           "typ/math/op-03.typ"
+           ( line 2 , column 3 )
+           (FuncCall
+              (Ident (Identifier "op"))
+              [ BlockArg [ Text "myop" ]
+              , KeyValArg (Identifier "limits") (Literal (Boolean False))
+              ]))
+    , Text "x"
+    , HardBreak
+    , MAttach
+        (Just
+           (MGroup
+              Nothing
+              Nothing
+              [ Text "x"
+              , Code
+                  "typ/math/op-03.typ"
+                  ( line 3 , column 31 )
+                  (Literal (String "\8788"))
+              , Text "1"
+              ]))
+        Nothing
+        (Code
+           "typ/math/op-03.typ"
+           ( line 3 , column 3 )
+           (FuncCall
+              (Ident (Identifier "op"))
+              [ BlockArg [ Text "myop" ]
+              , KeyValArg (Identifier "limits") (Literal (Boolean True))
+              ]))
+    , Text "x"
+    ]
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 math.equation(block: true, 
+                               body: { math.attach(b: { text(body: [x]), 
+                                                        text(body: [≔]), 
+                                                        text(body: [1]) }, 
+                                                   base: math.op(limits: false, 
+                                                                 text: text(body: [myop])), 
+                                                   t: none), 
+                                       text(body: [x]), 
+                                       linebreak(), 
+                                       math.attach(b: { text(body: [x]), 
+                                                        text(body: [≔]), 
+                                                        text(body: [1]) }, 
+                                                   base: math.op(limits: true, 
+                                                                 text: text(body: [myop])), 
+                                                   t: none), 
+                                       text(body: [x]) }, 
+                               numbering: none), 
+                 parbreak() })

@@ -1,0 +1,19 @@
+.stack-work/
+dist/
+dist-newstyle/
+*~
+scratch
+scratch.org
+docs/my-finances
+/docs/superpowers/
+/docs/plans/
+releases/
+*.c.*
+.idea
+*.iml
+.DS_Store
+
+# ralphex progress logs
+.ralphex/progress/
+/.claude/
+/tmp/

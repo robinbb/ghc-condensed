@@ -1,0 +1,23 @@
+:icons:
+icon:tags[role="blue"]
+>>>
+Document
+  { docMeta =
+      Meta
+        { docTitle = []
+        , docTitleAttributes = Nothing
+        , docAuthors = []
+        , docRevision = Nothing
+        , docAttributes =
+            fromList [ ( "icons" , "" ) , ( "sectids" , "" ) ]
+        }
+  , docBlocks =
+      [ Block
+          mempty
+          Nothing
+          (Paragraph
+             [ Inline
+                 Attr ( [] , fromList [ ( "role" , "blue" ) ] ) (Icon "tags")
+             ])
+      ]
+  }

@@ -1,0 +1,34 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/compiler/spread-05.typ"
+    ( line 2 , column 2 )
+    (LetFunc
+       (Identifier "f")
+       [ SinkParam Nothing , NormalParam (Identifier "a") ]
+       (Ident (Identifier "a")))
+, SoftBreak
+, Code
+    "typ/compiler/spread-05.typ"
+    ( line 3 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg
+           (FuncCall
+              (Ident (Identifier "f"))
+              [ NormalArg (Literal (Int 1))
+              , NormalArg (Literal (Int 2))
+              , NormalArg (Literal (Int 3))
+              ])
+       , NormalArg (Literal (Int 3))
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+]), 
+                 text(body: [✅]), 
+                 parbreak() })

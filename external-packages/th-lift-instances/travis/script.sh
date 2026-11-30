@@ -1,0 +1,104 @@
+#!/usr/bin/env bash
+
+begin_steps
+
+if [ -n "$ROOT" ]; then
+  step "Checking style with HLint" << EOF
+    hlint src
+    if [ -d tests ]; then
+      hlint tests
+    fi
+EOF
+fi
+
+set -e
+step "Configuring project" << 'EOF'
+  if [ -n "$V2" ]; then
+    cp travis/cabal.project.local .
+  else
+    cabal configure --enable-tests --enable-benchmarks -v2 --ghc-options="-Wall -Werror -ddump-minimal-imports" &> cabal.log || (
+      cat cabal.log
+      exit 1
+    )
+    echo "Using packages: "
+    sed -nre 's/Dependency ([^ ]*) ==([^ :]*).*/\1 \2/p' cabal.log | column -t | sed -e "s/^/  /"
+    echo "Flags chosen: "
+    sed -nr -e ':x; /\,$/ { N; s/,\n/,/; tx }' -e 's/Flags chosen: (.*)/\1/' -e 's/, /,/gp' cabal.log | tr ',' '\n'
+  fi
+EOF
+
+step "Building project" << EOF
+  cabal build
+EOF
+
+step "Running tests" << EOF
+  cabal test
+EOF
+
+
+if [ -n "$ROOT" ]; then
+  step "Creating check" << EOF
+    cabal check
+EOF
+fi
+
+step "Creating source distribution" << EOF
+  cabal sdist # tests that a source-distribution can be generated
+EOF
+
+pkgid=$(cabal info . | awk '{print $2; exit}')
+pkgname=$(awk '/name/ { print $2; exit}' *.cabal)
+
+step_suppress "Checking source distribution" << EOF
+  # The following scriptlet checks that the resulting source distribution can be built & installed
+  if [ -n "$V2" ]; then
+    cd dist-newstyle/sdist
+    echo "packages: ./$pkgid.tar.gz" > cabal.project
+    cabal build $pkgname
+    cabal test $pkgname
+    cd ../../
+  else
+    SRC_TGZ="dist/$pkgid.tar.gz"
+    if [ -f "\$SRC_TGZ" ]; then
+      cabal install --enable-tests --enable-benchmarks "\$SRC_TGZ"
+    else
+      echo "expected '\$SRC_TGZ' not found"
+      exit 1
+    fi
+  fi
+EOF
+
+if [ -n "$ROOT" ]; then
+  step "Generating package documentation" << EOF
+    cabal haddock --haddock-for-hackage
+EOF
+fi
+
+if [ -n "$ROOT" -a -n "$HACKAGE_AUTH" ]; then
+  if [ -n "$TRAVIS_TAG" ]; then
+    step "Uploading package" << EOF
+      curl https://hackage.haskell.org/packages \
+        -H 'Accept: text/plain' \
+        -u '$HACKAGE_AUTH' -F 'package=@dist-newstyle/sdist/$pkgid.tar.gz'
+EOF
+  else
+    step "Uploading package candidate" << EOF
+      curl https://hackage.haskell.org/packages/candidates \
+        -H 'Accept: text/plain' \
+        -u '$HACKAGE_AUTH' -F 'package=@dist-newstyle/sdist/$pkgid.tar.gz'
+EOF
+  fi
+fi
+
+if [ -n "$ROOT" -a -n "$HACKAGE_AUTH" ]; then
+  URL="https://hackage.haskell.org/package/$pkgid/candidate/docs"
+  if [ ! -n "$TRAVIS_TAG" ]; then
+    step "Uploading package documentation to hackage" << EOF
+      curl -X PUT '$URL' \
+        -H 'Content-Type: application/x-tar' -H 'Content-Encoding: gzip' \
+        -u '$HACKAGE_AUTH' --data-binary '@dist-newstyle/$pkgid-docs.tar.gz'
+EOF
+  fi
+fi
+
+end_steps

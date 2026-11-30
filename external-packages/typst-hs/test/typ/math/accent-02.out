@@ -1,0 +1,56 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Equation
+    False
+    [ Code
+        "typ/math/accent-02.typ"
+        ( line 2 , column 2 )
+        (FuncCall
+           (Ident (Identifier "accent"))
+           [ BlockArg [ Text "\246" ] , BlockArg [ Text "." ] ])
+    , Text ","
+    , Code
+        "typ/math/accent-02.typ"
+        ( line 2 , column 16 )
+        (FuncCall
+           (Ident (Identifier "accent"))
+           [ BlockArg [ Text "v" ]
+           , BlockArg
+               [ Code
+                   "typ/math/accent-02.typ"
+                   ( line 2 , column 26 )
+                   (Literal (String "\8592"))
+               ]
+           ])
+    , Text ","
+    , Code
+        "typ/math/accent-02.typ"
+        ( line 2 , column 31 )
+        (FuncCall
+           (Ident (Identifier "accent"))
+           [ BlockArg
+               [ Code
+                   "typ/math/accent-02.typ"
+                   ( line 2 , column 38 )
+                   (Ident (Identifier "ZZ"))
+               ]
+           , BlockArg [ Text "\771" ]
+           ])
+    ]
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 math.equation(block: false, 
+                               body: { math.accent(accent: text(body: [.]), 
+                                                   base: text(body: [ö])), 
+                                       text(body: [,]), 
+                                       math.accent(accent: text(body: [←]), 
+                                                   base: text(body: [v])), 
+                                       text(body: [,]), 
+                                       math.accent(accent: text(body: [̃]), 
+                                                   base: text(body: [ℤ])) }, 
+                               numbering: none), 
+                 parbreak() })

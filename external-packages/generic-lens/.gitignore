@@ -1,0 +1,12 @@
+tags
+dist*
+.stack-work
+.cabal-sandbox
+cabal.sandbox.config
+.ghc*
+*.hi
+*.o
+core-html
+*~
+*.org
+cabal.project.local

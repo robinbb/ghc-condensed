@@ -1,0 +1,22 @@
+branches: master
+-- doctest: <9
+-- docspec: True
+jobs-selection: any
+ghcjs-tests: True
+head-hackage: False
+
+-- quickcheck-instances makes a loop
+install-dependencies: False
+
+constraint-set light
+  constraints: monad-chronicle -semigroupoids
+  constraints: semialign -semigroupoids
+
+constraint-set transformers-0.6
+  ghc: >=8.6
+  constraints: transformers ^>=0.6
+
+-- No 9.6 cause lens fails top build
+constraint-set mtl-2.3
+  ghc: >=8.6 && <9.6
+  constraints: mtl ^>=2.3, transformers <0.6

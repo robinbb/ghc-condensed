@@ -1,0 +1,35 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Text "1"
+, Text "."
+, Text "2"
+, Space
+, HardBreak
+, Text "This"
+, Space
+, Text "is"
+, Space
+, Text "0"
+, Text "."
+, Space
+, HardBreak
+, Text "See"
+, Space
+, Text "0"
+, Text "."
+, Text "3"
+, Text "."
+, Space
+, HardBreak
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+1.2 ]), 
+                 linebreak(), 
+                 text(body: [This is 0. ]), 
+                 linebreak(), 
+                 text(body: [See 0.3. ]), 
+                 linebreak(), 
+                 parbreak() })

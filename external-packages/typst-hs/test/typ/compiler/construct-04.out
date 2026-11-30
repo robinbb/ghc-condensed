@@ -1,0 +1,37 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Comment
+, SoftBreak
+, Code
+    "typ/compiler/construct-04.typ"
+    ( line 3 , column 2 )
+    (Show
+       (Just (Ident (Identifier "enum")))
+       (Set
+          (Ident (Identifier "text"))
+          [ NormalArg (Ident (Identifier "blue")) ]))
+, SoftBreak
+, Code
+    "typ/compiler/construct-04.typ"
+    ( line 4 , column 2 )
+    (FuncCall
+       (Ident (Identifier "enum"))
+       [ KeyValArg (Identifier "numbering") (Literal (String "(a)"))
+       , NormalArg (Block (Content [ Text "A" ]))
+       , NormalArg
+           (FuncCall (Ident (Identifier "enum")) [ BlockArg [ Text "B" ] ])
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+]), 
+                 text(body: [
+]), 
+                 enum(children: (text(body: [A]), 
+                                 enum(children: (text(body: [B])))), 
+                      numbering: "(a)"), 
+                 parbreak() })

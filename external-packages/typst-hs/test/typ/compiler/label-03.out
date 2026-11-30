@@ -1,0 +1,57 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/compiler/label-03.typ"
+    ( line 2 , column 2 )
+    (Show
+       (Just (Label "red"))
+       (Set
+          (Ident (Identifier "text"))
+          [ NormalArg (Ident (Identifier "red")) ]))
+, SoftBreak
+, Code
+    "typ/compiler/label-03.typ"
+    ( line 3 , column 2 )
+    (Show
+       (Just (Label "blue"))
+       (Set
+          (Ident (Identifier "text"))
+          [ NormalArg (Ident (Identifier "blue")) ]))
+, ParBreak
+, Strong [ Text "A" ]
+, Space
+, Strong [ Text "B" ]
+, Space
+, Code
+    "typ/compiler/label-03.typ" ( line 5 , column 9 ) (Label "red")
+, Strong [ Text "C" ]
+, Space
+, Code
+    "typ/compiler/label-03.typ"
+    ( line 5 , column 20 )
+    (FuncCall
+       (Ident (Identifier "label"))
+       [ NormalArg (Plus (Literal (String "bl")) (Literal (String "ue")))
+       ])
+, Space
+, Strong [ Text "D" ]
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+]), 
+                 parbreak(), 
+                 strong(body: text(body: [A])), 
+                 text(body: [ ]), 
+                 strong(body: text(body: [B])), 
+                 text(body: [ ]), 
+                 <red>, 
+                 strong(body: text(body: [C])), 
+                 text(body: [ ]), 
+                 <blue>, 
+                 text(body: [ ]), 
+                 strong(body: text(body: [D])), 
+                 parbreak() })

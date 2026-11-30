@@ -1,0 +1,69 @@
+--- parse tree ---
+[ Comment
+, ParBreak
+, Code
+    "typ/compiler/return-01.typ"
+    ( line 3 , column 2 )
+    (LetFunc
+       (Identifier "f")
+       [ NormalParam (Identifier "x") ]
+       (Block
+          (CodeBlock
+             [ Literal (String "a")
+             , If
+                 [ ( Equals (Ident (Identifier "x")) (Literal (Int 0))
+                   , Block (CodeBlock [ Return (Just (Literal (String "b"))) ])
+                   )
+                 , ( Equals (Ident (Identifier "x")) (Literal (Int 1))
+                   , Block (CodeBlock [ Literal (String "c") ])
+                   )
+                 , ( Literal (Boolean True)
+                   , Block
+                       (CodeBlock
+                          [ Literal (String "d") , Return Nothing , Literal (String "e") ])
+                   )
+                 ]
+             ])))
+, ParBreak
+, Code
+    "typ/compiler/return-01.typ"
+    ( line 16 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg
+           (FuncCall (Ident (Identifier "f")) [ NormalArg (Literal (Int 0)) ])
+       , NormalArg (Literal (String "b"))
+       ])
+, SoftBreak
+, Code
+    "typ/compiler/return-01.typ"
+    ( line 17 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg
+           (FuncCall (Ident (Identifier "f")) [ NormalArg (Literal (Int 1)) ])
+       , NormalArg (Literal (String "ac"))
+       ])
+, SoftBreak
+, Code
+    "typ/compiler/return-01.typ"
+    ( line 18 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg
+           (FuncCall (Ident (Identifier "f")) [ NormalArg (Literal (Int 2)) ])
+       , NormalArg (Literal (String "ad"))
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { parbreak(), 
+                 parbreak(), 
+                 text(body: [✅]), 
+                 text(body: [
+]), 
+                 text(body: [✅]), 
+                 text(body: [
+]), 
+                 text(body: [✅]), 
+                 parbreak() })

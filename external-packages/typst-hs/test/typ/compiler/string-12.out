@@ -1,0 +1,82 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/compiler/string-12.typ"
+    ( line 2 , column 2 )
+    (Let
+       (BasicBind (Just (Identifier "date")))
+       (FuncCall
+          (Ident (Identifier "regex"))
+          [ NormalArg (Literal (String "\\d{2}:\\d{2}")) ]))
+, SoftBreak
+, Code
+    "typ/compiler/string-12.typ"
+    ( line 3 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg
+           (FuncCall
+              (FieldAccess
+                 (Ident (Identifier "find")) (Literal (String "Hello World")))
+              [ NormalArg (Literal (String "World")) ])
+       , NormalArg (Literal (String "World"))
+       ])
+, SoftBreak
+, Code
+    "typ/compiler/string-12.typ"
+    ( line 4 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg
+           (FuncCall
+              (FieldAccess
+                 (Ident (Identifier "position")) (Literal (String "Hello World")))
+              [ NormalArg (Literal (String "World")) ])
+       , NormalArg (Literal (Int 6))
+       ])
+, SoftBreak
+, Code
+    "typ/compiler/string-12.typ"
+    ( line 5 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg
+           (FuncCall
+              (FieldAccess
+                 (Ident (Identifier "find")) (Literal (String "It's 12:13 now")))
+              [ NormalArg (Ident (Identifier "date")) ])
+       , NormalArg (Literal (String "12:13"))
+       ])
+, SoftBreak
+, Code
+    "typ/compiler/string-12.typ"
+    ( line 6 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg
+           (FuncCall
+              (FieldAccess
+                 (Ident (Identifier "position"))
+                 (Literal (String "It's 12:13 now")))
+              [ NormalArg (Ident (Identifier "date")) ])
+       , NormalArg (Literal (Int 5))
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+]), 
+                 text(body: [✅]), 
+                 text(body: [
+]), 
+                 text(body: [✅]), 
+                 text(body: [
+]), 
+                 text(body: [✅]), 
+                 text(body: [
+]), 
+                 text(body: [✅]), 
+                 parbreak() })

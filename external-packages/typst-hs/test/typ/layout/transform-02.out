@@ -1,0 +1,29 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/layout/transform-02.typ"
+    ( line 2 , column 2 )
+    (FuncCall
+       (Ident (Identifier "rotate"))
+       [ NormalArg (Literal (Numeric 10.0 Deg))
+       , KeyValArg
+           (Identifier "origin")
+           (Plus (Ident (Identifier "top")) (Ident (Identifier "left")))
+       , NormalArg
+           (FuncCall
+              (Ident (Identifier "image"))
+              [ NormalArg (Literal (String "/assets/files/tiger.jpg"))
+              , KeyValArg (Identifier "width") (Literal (Numeric 50.0 Percent))
+              ])
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 rotate(angle: 10.0deg, 
+                        body: image(source: "/assets/files/tiger.jpg", 
+                                    width: 50%), 
+                        origin: Axes(left, top)), 
+                 parbreak() })

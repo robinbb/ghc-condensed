@@ -1,0 +1,23 @@
+--- parse tree ---
+[ Code
+    "typ/layout/table-01.typ"
+    ( line 1 , column 2 )
+    (FuncCall
+       (Ident (Identifier "table"))
+       [ KeyValArg (Identifier "columns") (Literal (Int 3))
+       , KeyValArg (Identifier "stroke") (Literal None)
+       , KeyValArg (Identifier "fill") (Ident (Identifier "green"))
+       , NormalArg (Block (Content [ Text "A" ]))
+       , NormalArg (Block (Content [ Text "B" ]))
+       , NormalArg (Block (Content [ Text "C" ]))
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { table(children: (text(body: [A]), 
+                                  text(body: [B]), 
+                                  text(body: [C])), 
+                       columns: 3, 
+                       fill: rgb(18%,80%,25%,100%), 
+                       stroke: none), 
+                 parbreak() })

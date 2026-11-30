@@ -1,0 +1,132 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Equation
+    True
+    [ Code
+        "typ/math/syntax-01.typ"
+        ( line 2 , column 3 )
+        (FuncCall
+           (Ident (Identifier "underline"))
+           [ BlockArg
+               [ Text "f"
+               , Text "'"
+               , Text ":"
+               , Code
+                   "typ/math/syntax-01.typ"
+                   ( line 2 , column 18 )
+                   (Ident (Identifier "NN"))
+               , Code
+                   "typ/math/syntax-01.typ"
+                   ( line 2 , column 21 )
+                   (Literal (String "\8594"))
+               , Code
+                   "typ/math/syntax-01.typ"
+                   ( line 2 , column 24 )
+                   (Ident (Identifier "RR"))
+               ]
+           ])
+    , HardBreak
+    , Text "n"
+    , Code
+        "typ/math/syntax-01.typ"
+        ( line 3 , column 5 )
+        (Literal (String "\8614"))
+    , Code
+        "typ/math/syntax-01.typ"
+        ( line 3 , column 9 )
+        (FuncCall
+           (Ident (Identifier "cases"))
+           [ BlockArg
+               [ Code
+                   "typ/math/syntax-01.typ"
+                   ( line 4 , column 5 )
+                   (Literal (String "\10214"))
+               , Text "1"
+               , Code
+                   "typ/math/syntax-01.typ"
+                   ( line 4 , column 8 )
+                   (Literal (String "\10215"))
+               , MAlignPoint
+               , Text "if "
+               , Text "n"
+               , Code
+                   "typ/math/syntax-01.typ"
+                   ( line 4 , column 19 )
+                   (Literal (String "\8921"))
+               , Text "10"
+               ]
+           , BlockArg
+               [ Text "2"
+               , Code
+                   "typ/math/syntax-01.typ"
+                   ( line 5 , column 7 )
+                   (Literal (String "\8727"))
+               , Text "3"
+               , MAlignPoint
+               , Text "if "
+               , Text "n"
+               , Code
+                   "typ/math/syntax-01.typ"
+                   ( line 5 , column 19 )
+                   (Literal (String "\8800"))
+               , Text "5"
+               ]
+           , BlockArg
+               [ Text "1"
+               , Code
+                   "typ/math/syntax-01.typ"
+                   ( line 6 , column 7 )
+                   (Literal (String "\8722"))
+               , Text "0"
+               , Code
+                   "typ/math/syntax-01.typ"
+                   ( line 6 , column 11 )
+                   (Ident (Identifier "thick"))
+               , MAlignPoint
+               , Code
+                   "typ/math/syntax-01.typ"
+                   ( line 6 , column 18 )
+                   (Literal (String "\8230"))
+               ]
+           ])
+    ]
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 math.equation(block: true, 
+                               body: { math.underline(body: { text(body: [f]), 
+                                                              text(body: [']), 
+                                                              text(body: [:]), 
+                                                              text(body: [ℕ]), 
+                                                              text(body: [→]), 
+                                                              text(body: [ℝ]) }), 
+                                       linebreak(), 
+                                       text(body: [n]), 
+                                       text(body: [↦]), 
+                                       math.cases(children: ({ text(body: [⟦]), 
+                                                               text(body: [1]), 
+                                                               text(body: [⟧]), 
+                                                               math.alignpoint(), 
+                                                               text(body: [if ]), 
+                                                               text(body: [n]), 
+                                                               text(body: [⋙]), 
+                                                               text(body: [10]) }, 
+                                                             { text(body: [2]), 
+                                                               text(body: [∗]), 
+                                                               text(body: [3]), 
+                                                               math.alignpoint(), 
+                                                               text(body: [if ]), 
+                                                               text(body: [n]), 
+                                                               text(body: [≠]), 
+                                                               text(body: [5]) }, 
+                                                             { text(body: [1]), 
+                                                               text(body: [−]), 
+                                                               text(body: [0]), 
+                                                               text(body: [ ]), 
+                                                               math.alignpoint(), 
+                                                               text(body: […]) })) }, 
+                               numbering: none), 
+                 parbreak() })

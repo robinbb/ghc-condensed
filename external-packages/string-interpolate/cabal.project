@@ -1,0 +1,6 @@
+-- This file is just here so we can shove
+-- GHC options in during CI.
+
+packages: ./
+
+package string-interpolate

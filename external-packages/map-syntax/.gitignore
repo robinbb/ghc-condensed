@@ -1,0 +1,6 @@
+dist/
+.hpc/
+*.hi
+*.o
+*.swp
+cabal.sandbox.config

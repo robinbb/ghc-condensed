@@ -1,0 +1,18 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Comment
+, SoftBreak
+, Code
+    "typ/layout/pagebreak-00.typ"
+    ( line 3 , column 2 )
+    (FuncCall (Ident (Identifier "pagebreak")) [])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+]), 
+                 pagebreak(), 
+                 parbreak() })

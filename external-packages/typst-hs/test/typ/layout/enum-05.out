@@ -1,0 +1,29 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, EnumListItem Nothing []
+, SoftBreak
+, Text "Empty"
+, Space
+, HardBreak
+, Text "+Nope"
+, Space
+, HardBreak
+, Text "a"
+, Space
+, Text "+"
+, Space
+, Text "0"
+, Text "."
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 enum(children: ({  })), 
+                 text(body: [Empty ]), 
+                 linebreak(), 
+                 text(body: [+Nope ]), 
+                 linebreak(), 
+                 text(body: [a + 0.]), 
+                 parbreak() })

@@ -1,0 +1,5 @@
+roots = [ "Spec.StandaloneDeriving.StandaloneDeriving.root"
+        , "Spec.StandaloneDeriving.StandaloneDeriving.A"
+        ]
+
+type-class-roots = false

@@ -1,0 +1,14 @@
+no-tests-no-benchmarks: False
+unconstrained:          False
+-- irc-channels:           irc.freenode.org#haskell-lens
+irc-if-in-origin-repo:  True
+docspec:                True
+
+constraint-set no-comonad
+  constraints: semigroupoids -comonad
+
+constraint-set no-containers
+  constraints: semigroupoids -containers
+
+constraint-set no-contravariant
+  constraints: semigroupoids -contravariant

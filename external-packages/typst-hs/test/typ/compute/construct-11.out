@@ -1,0 +1,21 @@
+--- parse tree ---
+[ Code
+    "typ/compute/construct-11.typ"
+    ( line 1 , column 2 )
+    (FuncCall
+       (Ident (Identifier "assert"))
+       [ NormalArg
+           (Equals
+              (FuncCall
+                 (Ident (Identifier "range"))
+                 [ NormalArg (Literal (Int 2)) , NormalArg (Literal (Int 5)) ])
+              (Array
+                 [ Reg (Literal (Int 2))
+                 , Reg (Literal (Int 3))
+                 , Reg (Literal (Int 4))
+                 ]))
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: parbreak())

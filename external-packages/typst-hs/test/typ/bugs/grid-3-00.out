@@ -1,0 +1,33 @@
+--- parse tree ---
+[ Code
+    "typ/bugs/grid-3-00.typ"
+    ( line 1 , column 2 )
+    (Set
+       (Ident (Identifier "page"))
+       [ KeyValArg (Identifier "height") (Literal (Numeric 70.0 Pt)) ])
+, SoftBreak
+, Code
+    "typ/bugs/grid-3-00.typ"
+    ( line 2 , column 2 )
+    (FuncCall
+       (Ident (Identifier "v")) [ NormalArg (Literal (Numeric 40.0 Pt)) ])
+, SoftBreak
+, Text "The"
+, Space
+, Text "following"
+, Text ":"
+, SoftBreak
+, EnumListItem Nothing [ Text "A" ]
+, SoftBreak
+, EnumListItem Nothing [ Text "B" ]
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 v(amount: 40.0pt), 
+                 text(body: [
+The following:
+]), 
+                 enum(children: (text(body: [A]), 
+                                 text(body: [B]))) })

@@ -1,0 +1,9 @@
+.cabal-sandbox/
+dist/
+cabal.sandbox.config
+*.swp
+.hdevtools.sock
+*.hi
+*.o
+test/server
+*.swo

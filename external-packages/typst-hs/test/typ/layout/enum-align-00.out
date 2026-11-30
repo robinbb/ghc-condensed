@@ -1,0 +1,49 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/layout/enum-align-00.typ"
+    ( line 2 , column 2 )
+    (Set
+       (Ident (Identifier "align"))
+       [ NormalArg (Ident (Identifier "horizon")) ])
+, ParBreak
+, EnumListItem
+    Nothing
+    [ Text "ABCDEF"
+    , HardBreak
+    , Text "GHIJKL"
+    , HardBreak
+    , Text "MNOPQR"
+    , SoftBreak
+    , EnumListItem
+        Nothing
+        [ Text "INNER"
+        , HardBreak
+        , Text "INNER"
+        , HardBreak
+        , Text "INNER"
+        ]
+    ]
+, SoftBreak
+, EnumListItem Nothing [ Text "BACK" , HardBreak , Text "HERE" ]
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 parbreak(), 
+                 enum(children: ({ text(body: [ABCDEF]), 
+                                   linebreak(), 
+                                   text(body: [GHIJKL]), 
+                                   linebreak(), 
+                                   text(body: [MNOPQR
+]), 
+                                   enum(children: ({ text(body: [INNER]), 
+                                                     linebreak(), 
+                                                     text(body: [INNER]), 
+                                                     linebreak(), 
+                                                     text(body: [INNER]) })) }, 
+                                 { text(body: [BACK]), 
+                                   linebreak(), 
+                                   text(body: [HERE]) })) })

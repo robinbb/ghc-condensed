@@ -1,0 +1,91 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/compiler/dict-01.typ"
+    ( line 2 , column 2 )
+    (Block
+       (CodeBlock
+          [ Let
+              (BasicBind (Just (Identifier "dict")))
+              (Dict
+                 [ Reg ( Ident (Identifier "a") , Literal (Int 1) )
+                 , Reg ( Literal (String "b b") , Literal (Int 1) )
+                 ])
+          , Assign
+              (FuncCall
+                 (FieldAccess (Ident (Identifier "at")) (Ident (Identifier "dict")))
+                 [ NormalArg (Literal (String "b b")) ])
+              (Plus
+                 (FuncCall
+                    (FieldAccess (Ident (Identifier "at")) (Ident (Identifier "dict")))
+                    [ NormalArg (Literal (String "b b")) ])
+                 (Literal (Int 1)))
+          , Assign
+              (FieldAccess
+                 (Ident (Identifier "state")) (Ident (Identifier "dict")))
+              (Dict
+                 [ Reg ( Ident (Identifier "ok") , Literal (Boolean True) )
+                 , Reg ( Ident (Identifier "err") , Literal (Boolean False) )
+                 ])
+          , FuncCall
+              (Ident (Identifier "test"))
+              [ NormalArg (Ident (Identifier "dict"))
+              , NormalArg
+                  (Dict
+                     [ Reg ( Ident (Identifier "a") , Literal (Int 1) )
+                     , Reg ( Literal (String "b b") , Literal (Int 2) )
+                     , Reg
+                         ( Ident (Identifier "state")
+                         , Dict
+                             [ Reg ( Ident (Identifier "ok") , Literal (Boolean True) )
+                             , Reg ( Ident (Identifier "err") , Literal (Boolean False) )
+                             ]
+                         )
+                     ])
+              ]
+          , FuncCall
+              (Ident (Identifier "test"))
+              [ NormalArg
+                  (FieldAccess
+                     (Ident (Identifier "ok"))
+                     (FieldAccess
+                        (Ident (Identifier "state")) (Ident (Identifier "dict"))))
+              , NormalArg (Literal (Boolean True))
+              ]
+          , Assign
+              (FieldAccess
+                 (Ident (Identifier "ok"))
+                 (FuncCall
+                    (FieldAccess (Ident (Identifier "at")) (Ident (Identifier "dict")))
+                    [ NormalArg (Literal (String "state")) ]))
+              (Literal (Boolean False))
+          , FuncCall
+              (Ident (Identifier "test"))
+              [ NormalArg
+                  (FieldAccess
+                     (Ident (Identifier "ok"))
+                     (FieldAccess
+                        (Ident (Identifier "state")) (Ident (Identifier "dict"))))
+              , NormalArg (Literal (Boolean False))
+              ]
+          , FuncCall
+              (Ident (Identifier "test"))
+              [ NormalArg
+                  (FieldAccess
+                     (Ident (Identifier "err"))
+                     (FieldAccess
+                        (Ident (Identifier "state")) (Ident (Identifier "dict"))))
+              , NormalArg (Literal (Boolean False))
+              ]
+          ]))
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [✅]), 
+                 text(body: [✅]), 
+                 text(body: [✅]), 
+                 text(body: [✅]), 
+                 parbreak() })

@@ -1,0 +1,13 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Text "Supercalifragilisticexpialidocious"
+, Space
+, Text "Expialigoricmetrioxidation"
+, Text "."
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+Supercalifragilisticexpialidocious Expialigoricmetrioxidation.]), 
+                 parbreak() })

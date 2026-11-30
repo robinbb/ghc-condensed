@@ -1,0 +1,14 @@
+on: [push, pull_request]
+name: Stackage nightly (ignore failures)
+jobs:
+  build-stackage-nightly:
+    name: Build with stackage nightly
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: haskell-actions/setup@v2
+        with:
+          enable-stack: true
+      - name: stack test
+        run: 'stack test --resolver nightly --only-dependencies && stack test --resolver nightly --haddock --no-haddock-deps'
+        continue-on-error: true

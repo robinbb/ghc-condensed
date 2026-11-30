@@ -1,0 +1,20 @@
+--- parse tree ---
+[ Comment
+, ParBreak
+, Text "Text"
+, SoftBreak
+, RawBlock "rust" "fn code() {}"
+, SoftBreak
+, Text "Text"
+, ParBreak
+]
+--- evaluated ---
+document(body: { parbreak(), 
+                 text(body: [Text
+]), 
+                 raw(block: true, 
+                     lang: "rust", 
+                     text: "fn code() {}"), 
+                 text(body: [
+Text]), 
+                 parbreak() })

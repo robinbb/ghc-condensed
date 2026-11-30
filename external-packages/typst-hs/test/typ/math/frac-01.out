@@ -1,0 +1,46 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Equation
+    True
+    [ MFrac
+        (MGroup
+           (Just "(")
+           (Just ")")
+           [ Text "|"
+           , Text "x"
+           , Text "|"
+           , Text "+"
+           , Text "|"
+           , Text "y"
+           , Text "|"
+           ])
+        (Text "2")
+    , Text "<"
+    , MFrac
+        (MGroup (Just "[") (Just "]") [ Text "1" , Text "+" , Text "2" ])
+        (Text "3")
+    ]
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 math.equation(block: true, 
+                               body: { math.frac(denom: text(body: [2]), 
+                                                 num: { text(body: [|]), 
+                                                        text(body: [x]), 
+                                                        text(body: [|]), 
+                                                        text(body: [+]), 
+                                                        text(body: [|]), 
+                                                        text(body: [y]), 
+                                                        text(body: [|]) }), 
+                                       text(body: [<]), 
+                                       math.frac(denom: text(body: [3]), 
+                                                 num: math.lr(body: ({ [[], 
+                                                                       text(body: [1]), 
+                                                                       text(body: [+]), 
+                                                                       text(body: [2]), 
+                                                                       []] }))) }, 
+                               numbering: none), 
+                 parbreak() })

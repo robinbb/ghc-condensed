@@ -1,0 +1,391 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/math/spacing-04.typ"
+    ( line 2 , column 2 )
+    (Set
+       (Ident (Identifier "page"))
+       [ KeyValArg (Identifier "width") (Literal Auto) ])
+, SoftBreak
+, Equation
+    False
+    [ Text "a"
+    , Code
+        "typ/math/spacing-04.typ"
+        ( line 3 , column 4 )
+        (Ident (Identifier "equiv"))
+    , Text "b"
+    , Text "+"
+    , Text "c"
+    , Code
+        "typ/math/spacing-04.typ"
+        ( line 3 , column 16 )
+        (Literal (String "\8722"))
+    , Text "d"
+    , Code
+        "typ/math/spacing-04.typ"
+        ( line 3 , column 20 )
+        (Literal (String "\8658"))
+    , Text "e"
+    , Code
+        "typ/math/spacing-04.typ"
+        ( line 3 , column 25 )
+        (Ident (Identifier "log"))
+    , Text "5"
+    , Code
+        "typ/math/spacing-04.typ"
+        ( line 3 , column 31 )
+        (FuncCall (Ident (Identifier "op")) [ BlockArg [ Text "ln" ] ])
+    , Text "6"
+    ]
+, Space
+, HardBreak
+, Equation
+    False
+    [ Text "a"
+    , Code
+        "typ/math/spacing-04.typ"
+        ( line 4 , column 4 )
+        (FuncCall
+           (Ident (Identifier "cancel"))
+           [ BlockArg
+               [ Code
+                   "typ/math/spacing-04.typ"
+                   ( line 4 , column 11 )
+                   (Ident (Identifier "equiv"))
+               ]
+           ])
+    , Text "b"
+    , Code
+        "typ/math/spacing-04.typ"
+        ( line 4 , column 20 )
+        (FuncCall
+           (Ident (Identifier "overline")) [ BlockArg [ Text "+" ] ])
+    , Text "c"
+    , Code
+        "typ/math/spacing-04.typ"
+        ( line 4 , column 34 )
+        (FuncCall
+           (Ident (Identifier "arrow"))
+           [ BlockArg
+               [ Code
+                   "typ/math/spacing-04.typ"
+                   ( line 4 , column 40 )
+                   (Literal (String "\8722"))
+               ]
+           ])
+    , Text "d"
+    , Code
+        "typ/math/spacing-04.typ"
+        ( line 4 , column 45 )
+        (FuncCall
+           (Ident (Identifier "hat"))
+           [ BlockArg
+               [ Code
+                   "typ/math/spacing-04.typ"
+                   ( line 4 , column 49 )
+                   (Literal (String "\8658"))
+               ]
+           ])
+    , Text "e"
+    , Code
+        "typ/math/spacing-04.typ"
+        ( line 4 , column 55 )
+        (FuncCall
+           (Ident (Identifier "cancel"))
+           [ BlockArg
+               [ Code
+                   "typ/math/spacing-04.typ"
+                   ( line 4 , column 62 )
+                   (Ident (Identifier "log"))
+               ]
+           ])
+    , Text "5"
+    , Code
+        "typ/math/spacing-04.typ"
+        ( line 4 , column 69 )
+        (FuncCall
+           (Ident (Identifier "dot"))
+           [ BlockArg
+               [ Code
+                   "typ/math/spacing-04.typ"
+                   ( line 4 , column 73 )
+                   (FuncCall (Ident (Identifier "op")) [ BlockArg [ Text "ln" ] ])
+               ]
+           ])
+    , Text "6"
+    ]
+, Space
+, HardBreak
+, Equation
+    False
+    [ Text "a"
+    , Code
+        "typ/math/spacing-04.typ"
+        ( line 5 , column 4 )
+        (FuncCall
+           (Ident (Identifier "overbrace"))
+           [ BlockArg
+               [ Code
+                   "typ/math/spacing-04.typ"
+                   ( line 5 , column 14 )
+                   (Ident (Identifier "equiv"))
+               ]
+           ])
+    , Text "b"
+    , Code
+        "typ/math/spacing-04.typ"
+        ( line 5 , column 23 )
+        (FuncCall
+           (Ident (Identifier "underline")) [ BlockArg [ Text "+" ] ])
+    , Text "c"
+    , Code
+        "typ/math/spacing-04.typ"
+        ( line 5 , column 38 )
+        (FuncCall
+           (Ident (Identifier "grave"))
+           [ BlockArg
+               [ Code
+                   "typ/math/spacing-04.typ"
+                   ( line 5 , column 44 )
+                   (Literal (String "\8722"))
+               ]
+           ])
+    , Text "d"
+    , Code
+        "typ/math/spacing-04.typ"
+        ( line 5 , column 49 )
+        (FuncCall
+           (Ident (Identifier "underbracket"))
+           [ BlockArg
+               [ Code
+                   "typ/math/spacing-04.typ"
+                   ( line 5 , column 62 )
+                   (Literal (String "\8658"))
+               ]
+           ])
+    , Text "e"
+    , Code
+        "typ/math/spacing-04.typ"
+        ( line 5 , column 68 )
+        (FuncCall
+           (Ident (Identifier "circle"))
+           [ BlockArg
+               [ Code
+                   "typ/math/spacing-04.typ"
+                   ( line 5 , column 75 )
+                   (Ident (Identifier "log"))
+               ]
+           ])
+    , Text "5"
+    , Code
+        "typ/math/spacing-04.typ"
+        ( line 5 , column 82 )
+        (FuncCall
+           (Ident (Identifier "caron"))
+           [ BlockArg
+               [ Code
+                   "typ/math/spacing-04.typ"
+                   ( line 5 , column 88 )
+                   (FuncCall (Ident (Identifier "op")) [ BlockArg [ Text "ln" ] ])
+               ]
+           ])
+    , Text "6"
+    ]
+, Space
+, HardBreak
+, HardBreak
+, Equation
+    False
+    [ Text "a"
+    , Code
+        "typ/math/spacing-04.typ"
+        ( line 7 , column 4 )
+        (FuncCall
+           (Ident (Identifier "attach"))
+           [ BlockArg
+               [ Code
+                   "typ/math/spacing-04.typ"
+                   ( line 7 , column 11 )
+                   (Ident (Identifier "equiv"))
+               ]
+           , KeyValArg (Identifier "tl") (Block (Content [ Text "a" ]))
+           , KeyValArg (Identifier "tr") (Block (Content [ Text "b" ]))
+           ])
+    , Text "b"
+    , Code
+        "typ/math/spacing-04.typ"
+        ( line 7 , column 34 )
+        (FuncCall
+           (Ident (Identifier "attach"))
+           [ BlockArg
+               [ Code
+                   "typ/math/spacing-04.typ"
+                   ( line 7 , column 41 )
+                   (FuncCall (Ident (Identifier "limits")) [ BlockArg [ Text "+" ] ])
+               ]
+           , KeyValArg (Identifier "t") (Block (Content [ Text "a" ]))
+           , KeyValArg (Identifier "b") (Block (Content [ Text "b" ]))
+           ])
+    , Text "c"
+    , Code
+        "typ/math/spacing-04.typ"
+        ( line 7 , column 66 )
+        (FuncCall
+           (Ident (Identifier "tilde"))
+           [ BlockArg
+               [ Code
+                   "typ/math/spacing-04.typ"
+                   ( line 7 , column 72 )
+                   (Literal (String "\8722"))
+               ]
+           ])
+    , Text "d"
+    , Code
+        "typ/math/spacing-04.typ"
+        ( line 7 , column 77 )
+        (FuncCall
+           (Ident (Identifier "breve"))
+           [ BlockArg
+               [ Code
+                   "typ/math/spacing-04.typ"
+                   ( line 7 , column 83 )
+                   (Literal (String "\8658"))
+               ]
+           ])
+    , Text "e"
+    , Code
+        "typ/math/spacing-04.typ"
+        ( line 7 , column 89 )
+        (FuncCall
+           (Ident (Identifier "attach"))
+           [ BlockArg
+               [ Code
+                   "typ/math/spacing-04.typ"
+                   ( line 7 , column 96 )
+                   (FuncCall
+                      (Ident (Identifier "limits"))
+                      [ BlockArg
+                          [ Code
+                              "typ/math/spacing-04.typ"
+                              ( line 7 , column 103 )
+                              (Ident (Identifier "log"))
+                          ]
+                      ])
+               ]
+           , KeyValArg (Identifier "t") (Block (Content [ Text "a" ]))
+           , KeyValArg (Identifier "b") (Block (Content [ Text "b" ]))
+           ])
+    , Text "5"
+    , Code
+        "typ/math/spacing-04.typ"
+        ( line 7 , column 123 )
+        (FuncCall
+           (Ident (Identifier "attach"))
+           [ BlockArg
+               [ Code
+                   "typ/math/spacing-04.typ"
+                   ( line 7 , column 130 )
+                   (FuncCall (Ident (Identifier "op")) [ BlockArg [ Text "ln" ] ])
+               ]
+           , KeyValArg (Identifier "tr") (Block (Content [ Text "a" ]))
+           , KeyValArg (Identifier "bl") (Block (Content [ Text "b" ]))
+           ])
+    , Text "6"
+    ]
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+]), 
+                 math.equation(block: false, 
+                               body: { text(body: [a]), 
+                                       text(body: [≡]), 
+                                       text(body: [b]), 
+                                       text(body: [+]), 
+                                       text(body: [c]), 
+                                       text(body: [−]), 
+                                       text(body: [d]), 
+                                       text(body: [⇒]), 
+                                       text(body: [e]), 
+                                       math.op(limits: false, 
+                                               text: "log"), 
+                                       text(body: [5]), 
+                                       math.op(text: text(body: [ln])), 
+                                       text(body: [6]) }, 
+                               numbering: none), 
+                 text(body: [ ]), 
+                 linebreak(), 
+                 math.equation(block: false, 
+                               body: { text(body: [a]), 
+                                       math.cancel(body: text(body: [≡])), 
+                                       text(body: [b]), 
+                                       math.overline(body: text(body: [+])), 
+                                       text(body: [c]), 
+                                       math.accent(accent: →, 
+                                                   base: text(body: [−])), 
+                                       text(body: [d]), 
+                                       math.accent(accent: ^, 
+                                                   base: text(body: [⇒])), 
+                                       text(body: [e]), 
+                                       math.cancel(body: math.op(limits: false, 
+                                                                 text: "log")), 
+                                       text(body: [5]), 
+                                       math.accent(accent: ⋅, 
+                                                   base: math.op(text: text(body: [ln]))), 
+                                       text(body: [6]) }, 
+                               numbering: none), 
+                 text(body: [ ]), 
+                 linebreak(), 
+                 math.equation(block: false, 
+                               body: { text(body: [a]), 
+                                       math.overbrace(body: text(body: [≡])), 
+                                       text(body: [b]), 
+                                       math.underline(body: text(body: [+])), 
+                                       text(body: [c]), 
+                                       math.accent(accent: `, 
+                                                   base: text(body: [−])), 
+                                       text(body: [d]), 
+                                       math.underbracket(body: text(body: [⇒])), 
+                                       text(body: [e]), 
+                                       math.accent(accent: ○, 
+                                                   base: math.op(limits: false, 
+                                                                 text: "log")), 
+                                       text(body: [5]), 
+                                       math.accent(accent: ˇ, 
+                                                   base: math.op(text: text(body: [ln]))), 
+                                       text(body: [6]) }, 
+                               numbering: none), 
+                 text(body: [ ]), 
+                 linebreak(), 
+                 linebreak(), 
+                 math.equation(block: false, 
+                               body: { text(body: [a]), 
+                                       math.attach(base: text(body: [≡]), 
+                                                   tl: text(body: [a]), 
+                                                   tr: text(body: [b])), 
+                                       text(body: [b]), 
+                                       math.attach(b: text(body: [b]), 
+                                                   base: math.limits(body: text(body: [+])), 
+                                                   t: text(body: [a])), 
+                                       text(body: [c]), 
+                                       math.accent(accent: ∼, 
+                                                   base: text(body: [−])), 
+                                       text(body: [d]), 
+                                       math.accent(accent: ˘, 
+                                                   base: text(body: [⇒])), 
+                                       text(body: [e]), 
+                                       math.attach(b: text(body: [b]), 
+                                                   base: math.limits(body: math.op(limits: false, 
+                                                                                   text: "log")), 
+                                                   t: text(body: [a])), 
+                                       text(body: [5]), 
+                                       math.attach(base: math.op(text: text(body: [ln])), 
+                                                   bl: text(body: [b]), 
+                                                   tr: text(body: [a])), 
+                                       text(body: [6]) }, 
+                               numbering: none), 
+                 parbreak() })

@@ -1,0 +1,14 @@
+*.tix
+*~
+.cabal-sandbox/
+.ghc.environment.*
+.hpc/*
+.shelly/
+.stack-work/
+dist-newstyle/
+/stack*.yaml.lock
+_darcs/
+cabal-dev/
+cabal.sandbox.config
+dist/
+tags

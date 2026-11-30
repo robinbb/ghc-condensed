@@ -1,0 +1,50 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Equation
+    True
+    [ Text "f"
+    , Code
+        "typ/math/multiline-03.typ"
+        ( line 2 , column 5 )
+        (Literal (String "\8788"))
+    , Code
+        "typ/math/multiline-03.typ"
+        ( line 2 , column 8 )
+        (FuncCall
+           (Ident (Identifier "cases"))
+           [ BlockArg
+               [ Text "1"
+               , Text "+"
+               , Text "2"
+               , MAlignPoint
+               , Text "iff "
+               , MAlignPoint
+               , Text "x"
+               ]
+           , BlockArg
+               [ Text "3" , MAlignPoint , Text "if " , MAlignPoint , Text "y" ]
+           ])
+    ]
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 math.equation(block: true, 
+                               body: { text(body: [f]), 
+                                       text(body: [≔]), 
+                                       math.cases(children: ({ text(body: [1]), 
+                                                               text(body: [+]), 
+                                                               text(body: [2]), 
+                                                               math.alignpoint(), 
+                                                               text(body: [iff ]), 
+                                                               math.alignpoint(), 
+                                                               text(body: [x]) }, 
+                                                             { text(body: [3]), 
+                                                               math.alignpoint(), 
+                                                               text(body: [if ]), 
+                                                               math.alignpoint(), 
+                                                               text(body: [y]) })) }, 
+                               numbering: none), 
+                 parbreak() })

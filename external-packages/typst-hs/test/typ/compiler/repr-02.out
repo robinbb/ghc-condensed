@@ -1,0 +1,125 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/compiler/repr-02.typ"
+    ( line 2 , column 2 )
+    (Set
+       (Ident (Identifier "text"))
+       [ NormalArg (Literal (Numeric 0.8 Em)) ])
+, SoftBreak
+, Code
+    "typ/compiler/repr-02.typ"
+    ( line 3 , column 2 )
+    (FuncCall
+       (Ident (Identifier "rgb"))
+       [ NormalArg (Literal (String "f7a205")) ])
+, Space
+, HardBreak
+, Code
+    "typ/compiler/repr-02.typ"
+    ( line 4 , column 2 )
+    (Plus
+       (Literal (Numeric 2.0 Pt))
+       (FuncCall
+          (Ident (Identifier "rgb"))
+          [ NormalArg (Literal (String "f7a205")) ]))
+, ParBreak
+, Comment
+, SoftBreak
+, Code
+    "typ/compiler/repr-02.typ"
+    ( line 7 , column 2 )
+    (FuncCall
+       (Ident (Identifier "raw"))
+       [ NormalArg
+           (FuncCall
+              (Ident (Identifier "repr")) [ NormalArg (Literal (String "hi")) ])
+       , KeyValArg (Identifier "lang") (Literal (String "typc"))
+       ])
+, SoftBreak
+, Code
+    "typ/compiler/repr-02.typ"
+    ( line 8 , column 2 )
+    (FuncCall
+       (Ident (Identifier "repr"))
+       [ NormalArg (Literal (String "a\n[]\"\128640string")) ])
+, ParBreak
+, Comment
+, SoftBreak
+, Code
+    "typ/compiler/repr-02.typ"
+    ( line 11 , column 2 )
+    (FuncCall
+       (Ident (Identifier "raw"))
+       [ KeyValArg (Identifier "lang") (Literal (String "typc"))
+       , NormalArg
+           (FuncCall
+              (Ident (Identifier "repr")) [ BlockArg [ Strong [ Text "Hey" ] ] ])
+       ])
+, ParBreak
+, Comment
+, SoftBreak
+, Text "Nothing"
+, SoftBreak
+, Code
+    "typ/compiler/repr-02.typ"
+    ( line 15 , column 2 )
+    (LetFunc
+       (Identifier "f")
+       [ NormalParam (Identifier "x") ]
+       (Ident (Identifier "x")))
+, SoftBreak
+, Code
+    "typ/compiler/repr-02.typ"
+    ( line 16 , column 2 )
+    (Ident (Identifier "f"))
+, SoftBreak
+, Code
+    "typ/compiler/repr-02.typ"
+    ( line 17 , column 2 )
+    (Ident (Identifier "rect"))
+, SoftBreak
+, Code
+    "typ/compiler/repr-02.typ"
+    ( line 18 , column 2 )
+    (FuncExpr [] (Literal None))
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+], size: 0.8em), 
+                 text(body: [rgb(96%,63%,1%,100%)], 
+                      size: 0.8em), 
+                 text(body: [ ], size: 0.8em), 
+                 linebreak(), 
+                 text(body: [2.0pt + rgb(96%,63%,1%,100%)], 
+                      size: 0.8em), 
+                 parbreak(), 
+                 text(body: [
+], size: 0.8em), 
+                 raw(lang: "typc", 
+                     text: "\"hi\""), 
+                 text(body: [
+], size: 0.8em), 
+                 text(body: ["a\n[]\"🚀string"], 
+                      size: 0.8em), 
+                 parbreak(), 
+                 text(body: [
+], size: 0.8em), 
+                 raw(lang: "typc", 
+                     text: "strong(body: text(body: [Hey], \n                  size: 0.8em))"), 
+                 parbreak(), 
+                 text(body: [
+Nothing
+], 
+                      size: 0.8em), 
+                 text(body: [
+], size: 0.8em), 
+                 text(body: [
+], size: 0.8em), 
+                 text(body: [
+], size: 0.8em), 
+                 parbreak() })

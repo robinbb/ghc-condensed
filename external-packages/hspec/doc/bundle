@@ -1,0 +1,3 @@
+#!/bin/bash -eu
+. "$(rvm `cat .ruby-version` do rvm env --path)"
+bundle $*

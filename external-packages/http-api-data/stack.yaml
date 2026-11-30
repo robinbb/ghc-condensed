@@ -1,0 +1,6 @@
+resolver: lts-23.3
+packages:
+- '.'
+flags:
+  http-api-data:
+    use-text-show: false

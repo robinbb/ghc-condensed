@@ -1,0 +1,12 @@
+--- parse tree ---
+[ Comment , SoftBreak , RawInline "A" , RawInline "B" , ParBreak ]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 raw(block: false, 
+                     lang: none, 
+                     text: "A"), 
+                 raw(block: false, 
+                     lang: none, 
+                     text: "B"), 
+                 parbreak() })

@@ -1,0 +1,26 @@
+image:linux.svg[Tux, 25, 35]
+>>>
+Document
+  { docMeta =
+      Meta
+        { docTitle = []
+        , docTitleAttributes = Nothing
+        , docAuthors = []
+        , docRevision = Nothing
+        , docAttributes = fromList [ ( "sectids" , "" ) ]
+        }
+  , docBlocks =
+      [ Block
+          mempty
+          Nothing
+          (Paragraph
+             [ Inline
+                 mempty
+                 (InlineImage
+                    (Target "linux.svg")
+                    (Just (AltText "Tux"))
+                    (Just (Width 25))
+                    (Just (Height 35)))
+             ])
+      ]
+  }

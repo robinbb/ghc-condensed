@@ -1,0 +1,7 @@
+--- parse tree ---
+[ Equation False [ Text "1." ] , ParBreak ]
+--- evaluated ---
+document(body: { math.equation(block: false, 
+                               body: text(body: [1.]), 
+                               numbering: none), 
+                 parbreak() })

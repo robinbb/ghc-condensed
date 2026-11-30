@@ -1,0 +1,55 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/compute/construct-09.typ"
+    ( line 2 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg
+           (FuncCall
+              (Ident (Identifier "str")) [ NormalArg (Literal (Int 123)) ])
+       , NormalArg (Literal (String "123"))
+       ])
+, SoftBreak
+, Code
+    "typ/compute/construct-09.typ"
+    ( line 3 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg
+           (FuncCall
+              (Ident (Identifier "str")) [ NormalArg (Literal (Float 50.14)) ])
+       , NormalArg (Literal (String "50.14"))
+       ])
+, SoftBreak
+, Code
+    "typ/compute/construct-09.typ"
+    ( line 4 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg
+           (GreaterThan
+              (FuncCall
+                 (FieldAccess
+                    (Ident (Identifier "len"))
+                    (FuncCall
+                       (Ident (Identifier "str"))
+                       [ NormalArg (Divided (Literal (Int 10)) (Literal (Int 3))) ]))
+                 [])
+              (Literal (Int 10)))
+       , NormalArg (Literal (Boolean True))
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [✅]), 
+                 text(body: [
+]), 
+                 text(body: [✅]), 
+                 text(body: [
+]), 
+                 text(body: [✅]), 
+                 parbreak() })

@@ -1,0 +1,7 @@
+*~
+dist/*
+*.swp
+/.cabal-sandbox
+/cabal.sandbox.config
+cloud-remote.pdf
+/.stack-work/

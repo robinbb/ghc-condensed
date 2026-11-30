@@ -1,0 +1,6 @@
+distribution:         jammy
+branches:             master
+install-dependencies: False
+jobs-selection:       any
+benchmarks:           <9.6
+head-hackage:         False

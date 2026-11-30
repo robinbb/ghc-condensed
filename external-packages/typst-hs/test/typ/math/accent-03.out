@@ -1,0 +1,43 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Equation
+    False
+    [ Code
+        "typ/math/accent-03.typ"
+        ( line 2 , column 2 )
+        (FuncCall
+           (Ident (Identifier "sqrt"))
+           [ BlockArg
+               [ Code
+                   "typ/math/accent-03.typ"
+                   ( line 2 , column 7 )
+                   (FuncCall (Ident (Identifier "tilde")) [ BlockArg [ Text "T" ] ])
+               ]
+           ])
+    , Text "+"
+    , MFrac
+        (Code
+           "typ/math/accent-03.typ"
+           ( line 2 , column 19 )
+           (FuncCall (Ident (Identifier "hat")) [ BlockArg [ Text "f" ] ]))
+        (Code
+           "typ/math/accent-03.typ"
+           ( line 2 , column 26 )
+           (FuncCall (Ident (Identifier "hat")) [ BlockArg [ Text "g" ] ]))
+    ]
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 math.equation(block: false, 
+                               body: { math.sqrt(radicand: math.accent(accent: ∼, 
+                                                                       base: text(body: [T]))), 
+                                       text(body: [+]), 
+                                       math.frac(denom: math.accent(accent: ^, 
+                                                                    base: text(body: [g])), 
+                                                 num: math.accent(accent: ^, 
+                                                                  base: text(body: [f]))) }, 
+                               numbering: none), 
+                 parbreak() })

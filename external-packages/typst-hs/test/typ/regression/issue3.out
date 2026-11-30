@@ -1,0 +1,32 @@
+--- parse tree ---
+[ Code
+    "typ/regression/issue3.typ"
+    ( line 1 , column 2 )
+    (Let
+       (BasicBind (Just (Identifier "alpha")))
+       (Dict
+          [ Reg
+              ( Ident (Identifier "named")
+              , Dict
+                  [ Reg ( Ident (Identifier "a") , Literal (Int 1) )
+                  , Reg ( Ident (Identifier "b") , Literal (Int 2) )
+                  ]
+              )
+          ]))
+, SoftBreak
+, Code
+    "typ/regression/issue3.typ"
+    ( line 2 , column 2 )
+    (Dict
+       [ Spr
+           (FieldAccess
+              (Ident (Identifier "named")) (Ident (Identifier "alpha")))
+       , Reg ( Ident (Identifier "c") , Literal (Int 3) )
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [(a: 1, b: 2, c: 3)]), 
+                 parbreak() })

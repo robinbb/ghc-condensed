@@ -1,0 +1,67 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/compute/data-06.typ"
+    ( line 2 , column 2 )
+    (Let
+       (BasicBind (Just (Identifier "data")))
+       (FuncCall
+          (Ident (Identifier "json"))
+          [ NormalArg (Literal (String "/assets/files/zoo.json")) ]))
+, SoftBreak
+, Code
+    "typ/compute/data-06.typ"
+    ( line 3 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg
+           (FuncCall
+              (FieldAccess
+                 (Ident (Identifier "len")) (Ident (Identifier "data")))
+              [])
+       , NormalArg (Literal (Int 3))
+       ])
+, SoftBreak
+, Code
+    "typ/compute/data-06.typ"
+    ( line 4 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg
+           (FieldAccess
+              (Ident (Identifier "name"))
+              (FuncCall
+                 (FieldAccess (Ident (Identifier "at")) (Ident (Identifier "data")))
+                 [ NormalArg (Literal (Int 0)) ]))
+       , NormalArg (Literal (String "Debby"))
+       ])
+, SoftBreak
+, Code
+    "typ/compute/data-06.typ"
+    ( line 5 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg
+           (FieldAccess
+              (Ident (Identifier "weight"))
+              (FuncCall
+                 (FieldAccess (Ident (Identifier "at")) (Ident (Identifier "data")))
+                 [ NormalArg (Literal (Int 2)) ]))
+       , NormalArg (Literal (Int 150))
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+]), 
+                 text(body: [✅]), 
+                 text(body: [
+]), 
+                 text(body: [✅]), 
+                 text(body: [
+]), 
+                 text(body: [✅]), 
+                 parbreak() })

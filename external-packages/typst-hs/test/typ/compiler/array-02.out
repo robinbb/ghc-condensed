@@ -1,0 +1,41 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/compiler/array-02.typ"
+    ( line 2 , column 2 )
+    (Block
+       (CodeBlock
+          [ Let
+              (BasicBind (Just (Identifier "array")))
+              (Array [ Reg (Literal (Int 1)) , Reg (Literal (Int 2)) ])
+          , Assign
+              (FuncCall
+                 (FieldAccess
+                    (Ident (Identifier "at")) (Ident (Identifier "array")))
+                 [ NormalArg (Literal (Int 1)) ])
+              (Plus
+                 (FuncCall
+                    (FieldAccess
+                       (Ident (Identifier "at")) (Ident (Identifier "array")))
+                    [ NormalArg (Literal (Int 1)) ])
+                 (Plus
+                    (Literal (Int 5))
+                    (FuncCall
+                       (FieldAccess
+                          (Ident (Identifier "at")) (Ident (Identifier "array")))
+                       [ NormalArg (Literal (Int 0)) ])))
+          , FuncCall
+              (Ident (Identifier "test"))
+              [ NormalArg (Ident (Identifier "array"))
+              , NormalArg
+                  (Array [ Reg (Literal (Int 1)) , Reg (Literal (Int 8)) ])
+              ]
+          ]))
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [✅]), 
+                 parbreak() })

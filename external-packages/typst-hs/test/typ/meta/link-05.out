@@ -1,0 +1,65 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/meta/link-05.typ"
+    ( line 2 , column 2 )
+    (Show
+       (Just (Ident (Identifier "link")))
+       (FuncExpr
+          [ NormalParam (Identifier "it") ]
+          (FuncCall
+             (Ident (Identifier "underline"))
+             [ NormalArg
+                 (FuncCall
+                    (Ident (Identifier "text"))
+                    [ KeyValArg
+                        (Identifier "fill")
+                        (FuncCall
+                           (Ident (Identifier "rgb"))
+                           [ NormalArg (Literal (String "283663")) ])
+                    , NormalArg (Ident (Identifier "it"))
+                    ])
+             ])))
+, SoftBreak
+, Text "You"
+, Space
+, Text "could"
+, Space
+, Text "also"
+, Space
+, Text "make"
+, Space
+, Text "the"
+, SoftBreak
+, Code
+    "typ/meta/link-05.typ"
+    ( line 4 , column 2 )
+    (FuncCall
+       (Ident (Identifier "link"))
+       [ NormalArg (Literal (String "https://html5zombo.com/"))
+       , BlockArg
+           [ Text "link"
+           , Space
+           , Text "look"
+           , Space
+           , Text "way"
+           , Space
+           , Text "more"
+           , Space
+           , Text "typical"
+           , Text "."
+           ]
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+You could also make the
+]), 
+                 underline(body: text(body: link(body: text(body: [link look way more typical.]), 
+                                                 dest: "https://html5zombo.com/"), 
+                                      fill: rgb(15%,21%,38%,100%))), 
+                 parbreak() })

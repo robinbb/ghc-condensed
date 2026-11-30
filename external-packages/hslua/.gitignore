@@ -1,0 +1,8 @@
+*dist/*
+.cabal-sandbox*
+.stack-work
+*.hi
+*.o
+/.ghc.environment.*
+**/stack.yaml.lock
+dist-newstyle

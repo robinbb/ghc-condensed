@@ -1,0 +1,38 @@
+name: CI tests
+
+on: [push, pull_request]
+
+jobs:
+  linux:
+
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        versions:
+          - ghc: '9.6'
+            cabal: 'latest'
+          - ghc: '9.8'
+            cabal: 'latest'
+          - ghc: '9.10'
+            cabal: 'latest'
+          - ghc: '9.12'
+            cabal: 'latest'
+    steps:
+    - uses: actions/checkout@v7
+    - name: Install cabal/ghc
+      run: |
+        ghcup install ghc --set ${{ matrix.versions.ghc }}
+        ghcup install cabal --set ${{ matrix.versions.cabal }}
+
+    - name: Install dependencies
+      run: |
+          cabal update
+          cabal build --dependencies-only --enable-tests --enable-benchmarks --disable-optimization all
+    - name: Build
+      run: |
+          cabal build --enable-tests --enable-benchmarks --disable-optimization
+    - name: Test
+      run: |
+          cabal test --disable-optimization
+

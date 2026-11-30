@@ -1,0 +1,3 @@
+packages: ./base-compat
+          ./base-compat-batteries
+          ./check

@@ -1,0 +1,14 @@
+name: CI tests
+
+on:
+  push:
+    branches: [master]
+    tags: ['*']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  ci:
+    uses: jgm/workflows/.github/workflows/haskell-ci.yml@main
+    with:
+      cabalopts: '-fexecutable -fserver'

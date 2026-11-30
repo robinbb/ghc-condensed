@@ -1,0 +1,38 @@
+--- parse tree ---
+[ Code
+    "typ/compute/foundations-01.typ"
+    ( line 1 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg
+           (FuncCall
+              (Ident (Identifier "repr"))
+              [ NormalArg (Ident (Identifier "ltr")) ])
+       , NormalArg (Literal (String "ltr"))
+       ])
+, SoftBreak
+, Code
+    "typ/compute/foundations-01.typ"
+    ( line 2 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg
+           (FuncCall
+              (Ident (Identifier "repr"))
+              [ NormalArg
+                  (Array
+                     [ Reg (Literal (Int 1))
+                     , Reg (Literal (Int 2))
+                     , Reg (Literal (Boolean False))
+                     ])
+              ])
+       , NormalArg (Literal (String "(1, 2, false)"))
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [✅]), 
+                 text(body: [
+]), 
+                 text(body: [✅]), 
+                 parbreak() })

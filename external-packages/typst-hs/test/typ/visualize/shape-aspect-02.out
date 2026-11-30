@@ -1,0 +1,35 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/visualize/shape-aspect-02.typ"
+    ( line 2 , column 2 )
+    (FuncCall
+       (Ident (Identifier "stack"))
+       [ KeyValArg (Identifier "dir") (Ident (Identifier "ltr"))
+       , KeyValArg (Identifier "spacing") (Literal (Numeric 2.0 Pt))
+       , NormalArg
+           (FuncCall
+              (Ident (Identifier "square"))
+              [ KeyValArg (Identifier "width") (Literal (Numeric 20.0 Pt))
+              , KeyValArg (Identifier "height") (Literal (Numeric 40.0 Pt))
+              ])
+       , NormalArg
+           (FuncCall
+              (Ident (Identifier "circle"))
+              [ KeyValArg (Identifier "width") (Literal (Numeric 20.0 Percent))
+              , KeyValArg (Identifier "height") (Literal (Numeric 100.0 Pt))
+              ])
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 stack(children: (square(height: 40.0pt, 
+                                         width: 20.0pt), 
+                                  circle(height: 100.0pt, 
+                                         width: 20%)), 
+                       dir: ltr, 
+                       spacing: 2.0pt), 
+                 parbreak() })

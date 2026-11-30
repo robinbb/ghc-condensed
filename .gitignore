@@ -268,23 +268,17 @@ dist-newstyle/
 /inplace/
 /tmp/
 
-# External package corpus (see external-packages/README.md): build
-# products and the package sources themselves are not committed; only
-# the tooling, manifest, project files and patches are.
-/external-packages/*/
-!/external-packages/lib/
-!/external-packages/patches/
-!/external-packages/patches/*.patch
+# External package corpus (see external-packages/README.md): the package
+# sources are absorbed into the tree (2026-11-30); only build products,
+# cabal environment files and what a few packages write into their own
+# directories at configure or test time stay out.
+/external-packages/dist/
 /external-packages/.ghc.environment*
-# Standalone projects (projects/NAME/): their project and freeze files
-# are tracked, their clones and vendored sdists are not.
-!/external-packages/projects/
-/external-packages/projects/*/*/
-# The libtests wrapper packages (a cabal file and symbolic links, written
-# by intree.rb) are committed; the vendored copies are not.
-!/external-packages/projects/libtests/*/
-/external-packages/projects/libtests/vendored/
 /external-packages/projects/*/.ghc.environment*
+/external-packages/ghc-paths/ghc-paths.buildinfo
+/external-packages/HUnit/HUnitTest.tmp
+/external-packages/acid-state/test-state/
+/external-packages/Shelly.hs/test/data/dir/symlinked_dir
 # Written into the tree by test runs of the corpus harnesses: hpc-bin's
 # markup tests (libtests) and cabal-install's haddock-project test (cabal).
 /utils/hpc/test/Markup/input/Recip/*.html

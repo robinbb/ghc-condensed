@@ -1,0 +1,21 @@
+--- parse tree ---
+[ Code
+    "typ/layout/grid-rtl-00.typ"
+    ( line 1 , column 2 )
+    (Set
+       (Ident (Identifier "text"))
+       [ KeyValArg (Identifier "dir") (Ident (Identifier "rtl")) ])
+, SoftBreak
+, BulletListItem
+    [ Text "\1502\1497\1502\1497\1503"
+    , Space
+    , Text "\1500\1513\1502\1488\1500"
+    ]
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+], 
+                      dir: rtl), 
+                 list(children: (text(body: [מימין לשמאל], 
+                                      dir: rtl))) })

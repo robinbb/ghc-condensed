@@ -1,0 +1,6 @@
+:set -Wunused-binds -Wunused-imports -Worphans
+:set -isrc
+:load src\Test.hs src\Paths.hs
+:def test const $ pure ":main"
+:def docs_ const $ pure $ unlines [":!cabal haddock"]
+:def docs const $ pure $ unlines [":docs_",":!start dist\\doc\\html\\js-jquery\\Language-Javascript-JQuery.html"]

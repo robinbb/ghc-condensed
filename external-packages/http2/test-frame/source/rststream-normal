@@ -1,0 +1,9 @@
+CaseSource {
+    cs_description = "normal rst stream frame"
+  , cs_encodeinfo = EncodeInfo {
+      encodeFlags = 0
+    , encodeStreamId = StreamIdentifier 5
+    , encodePadding = Nothing
+    }
+  , cs_payload = RSTStreamFrame Cancel
+  }

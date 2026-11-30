@@ -1,0 +1,61 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Comment
+, ParBreak
+, Code
+    "typ/compiler/if-03.typ"
+    ( line 4 , column 2 )
+    (Block
+       (CodeBlock
+          [ Let (BasicBind (Just (Identifier "x"))) (Literal (Int 1))
+          , Let (BasicBind (Just (Identifier "y"))) (Literal (Int 2))
+          , Let (BasicBind (Just (Identifier "z"))) (Literal None)
+          , Assign
+              (Ident (Identifier "z"))
+              (If
+                 [ ( LessThan (Ident (Identifier "x")) (Ident (Identifier "y"))
+                   , Block (CodeBlock [ Literal (String "ok") ])
+                   )
+                 ])
+          , FuncCall
+              (Ident (Identifier "test"))
+              [ NormalArg (Ident (Identifier "z"))
+              , NormalArg (Literal (String "ok"))
+              ]
+          , Assign
+              (Ident (Identifier "z"))
+              (If
+                 [ ( GreaterThan (Ident (Identifier "x")) (Ident (Identifier "y"))
+                   , Block (CodeBlock [ Literal (String "bad") ])
+                   )
+                 , ( Literal (Boolean True)
+                   , Block (CodeBlock [ Literal (String "ok") ])
+                   )
+                 ])
+          , FuncCall
+              (Ident (Identifier "test"))
+              [ NormalArg (Ident (Identifier "z"))
+              , NormalArg (Literal (String "ok"))
+              ]
+          , Assign
+              (Ident (Identifier "z"))
+              (If
+                 [ ( GreaterThan (Ident (Identifier "x")) (Ident (Identifier "y"))
+                   , Block (CodeBlock [ Literal (String "bad") ])
+                   )
+                 ])
+          , FuncCall
+              (Ident (Identifier "test"))
+              [ NormalArg (Ident (Identifier "z")) , NormalArg (Literal None) ]
+          ]))
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 parbreak(), 
+                 text(body: [✅]), 
+                 text(body: [✅]), 
+                 text(body: [✅]), 
+                 parbreak() })

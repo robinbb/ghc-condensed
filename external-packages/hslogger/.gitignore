@@ -1,0 +1,6 @@
+/dist
+/dist-newstyle
+TAGS
+/.ghc.environment.*
+/cabal.project.local
+/.stack-work/

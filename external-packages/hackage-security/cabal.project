@@ -1,0 +1,13 @@
+-- SEE: https://cabal.readthedocs.io/en/latest/how-to-build-like-nix.html
+
+packages: hackage-security
+          hackage-security-http-client
+          example-client
+          hackage-security-curl
+          hackage-root-tool
+          hackage-repo-tool
+          hackage-security-HTTP
+          precompute-fileinfo
+
+package hackage-security
+  tests: true

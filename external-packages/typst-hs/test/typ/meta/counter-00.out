@@ -1,0 +1,149 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/meta/counter-00.typ"
+    ( line 2 , column 2 )
+    (Let
+       (BasicBind (Just (Identifier "mine")))
+       (FuncCall
+          (Ident (Identifier "counter"))
+          [ NormalArg (Literal (String "mine!")) ]))
+, ParBreak
+, Text "Final"
+, Text ":"
+, Space
+, Code
+    "typ/meta/counter-00.typ"
+    ( line 4 , column 9 )
+    (FuncCall
+       (Ident (Identifier "locate"))
+       [ NormalArg
+           (FuncExpr
+              [ NormalParam (Identifier "loc") ]
+              (FuncCall
+                 (FieldAccess
+                    (Ident (Identifier "at"))
+                    (FuncCall
+                       (FieldAccess
+                          (Ident (Identifier "final")) (Ident (Identifier "mine")))
+                       [ NormalArg (Ident (Identifier "loc")) ]))
+                 [ NormalArg (Literal (Int 0)) ]))
+       ])
+, Space
+, HardBreak
+, Code
+    "typ/meta/counter-00.typ"
+    ( line 5 , column 2 )
+    (FuncCall
+       (FieldAccess
+          (Ident (Identifier "step")) (Ident (Identifier "mine")))
+       [])
+, SoftBreak
+, Text "First"
+, Text ":"
+, Space
+, Code
+    "typ/meta/counter-00.typ"
+    ( line 6 , column 9 )
+    (FuncCall
+       (FieldAccess
+          (Ident (Identifier "display")) (Ident (Identifier "mine")))
+       [])
+, Space
+, HardBreak
+, Code
+    "typ/meta/counter-00.typ"
+    ( line 7 , column 2 )
+    (FuncCall
+       (FieldAccess
+          (Ident (Identifier "update")) (Ident (Identifier "mine")))
+       [ NormalArg (Literal (Int 7)) ])
+, SoftBreak
+, Code
+    "typ/meta/counter-00.typ"
+    ( line 8 , column 2 )
+    (FuncCall
+       (FieldAccess
+          (Ident (Identifier "display")) (Ident (Identifier "mine")))
+       [ NormalArg (Literal (String "1 of 1"))
+       , KeyValArg (Identifier "both") (Literal (Boolean True))
+       ])
+, Space
+, HardBreak
+, Code
+    "typ/meta/counter-00.typ"
+    ( line 9 , column 2 )
+    (FuncCall
+       (FieldAccess
+          (Ident (Identifier "step")) (Ident (Identifier "mine")))
+       [])
+, SoftBreak
+, Code
+    "typ/meta/counter-00.typ"
+    ( line 10 , column 2 )
+    (FuncCall
+       (FieldAccess
+          (Ident (Identifier "step")) (Ident (Identifier "mine")))
+       [])
+, SoftBreak
+, Text "Second"
+, Text ":"
+, Space
+, Code
+    "typ/meta/counter-00.typ"
+    ( line 11 , column 10 )
+    (FuncCall
+       (FieldAccess
+          (Ident (Identifier "display")) (Ident (Identifier "mine")))
+       [ NormalArg (Literal (String "I")) ])
+, SoftBreak
+, Code
+    "typ/meta/counter-00.typ"
+    ( line 12 , column 2 )
+    (FuncCall
+       (FieldAccess
+          (Ident (Identifier "update")) (Ident (Identifier "mine")))
+       [ NormalArg
+           (FuncExpr
+              [ NormalParam (Identifier "n") ]
+              (Times (Ident (Identifier "n")) (Literal (Int 2))))
+       ])
+, SoftBreak
+, Code
+    "typ/meta/counter-00.typ"
+    ( line 13 , column 2 )
+    (FuncCall
+       (FieldAccess
+          (Ident (Identifier "step")) (Ident (Identifier "mine")))
+       [])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 parbreak(), 
+                 text(body: [Final: ]), 
+                 locate(func: ), 
+                 text(body: [ ]), 
+                 linebreak(), 
+                 text(body: [
+First: ]), 
+                 text(body: [1]), 
+                 text(body: [ ]), 
+                 linebreak(), 
+                 text(body: [
+]), 
+                 text(body: [7]), 
+                 text(body: [ ]), 
+                 linebreak(), 
+                 text(body: [
+]), 
+                 text(body: [
+Second: ]), 
+                 text(body: [9]), 
+                 text(body: [
+]), 
+                 text(body: [
+]), 
+                 parbreak() })

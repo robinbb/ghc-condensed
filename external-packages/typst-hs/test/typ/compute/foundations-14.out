@@ -1,0 +1,14 @@
+--- parse tree ---
+[ Code
+    "typ/compute/foundations-14.typ"
+    ( line 1 , column 2 )
+    (FuncCall
+       (Ident (Identifier "eval"))
+       [ NormalArg
+           (Plus (Literal (String "[_Hello")) (Literal (String " World!_]")))
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { emph(body: text(body: [Hello World!])), 
+                 parbreak() })

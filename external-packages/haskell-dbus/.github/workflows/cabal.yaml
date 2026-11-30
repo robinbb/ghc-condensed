@@ -1,0 +1,22 @@
+on: [push, pull_request]
+name: Cabal multi-version build
+jobs:
+  build-ghc:
+    name: ghc ${{ matrix.ghc }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # Dependencies do not support 9.14.1 yet (lens => these)
+        # ghc: ['9.2', '9.4.8', '9.6.7', '9.8.4', '9.10.2', '9.12.2', '9.14.1']
+        ghc: ['9.2', '9.4.8', '9.6.7', '9.8.4', '9.10.2', '9.12.2']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: haskell-actions/setup@v2
+        with:
+          ghc-version: ${{ matrix.ghc }}
+      - run: cabal configure --enable-tests
+      - run: cabal build --only-dependencies
+      - run: cabal build
+      - run: cabal test
+      - run: cabal install doctest --ignore-project --overwrite-policy=always
+      - run: cabal repl --with-compiler="$(cabal -v0 path --installdir)/doctest" --repl-options='-w -Wdefault'

@@ -1,0 +1,166 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/text/hyphenate-01.typ"
+    ( line 2 , column 2 )
+    (Set
+       (Ident (Identifier "page"))
+       [ KeyValArg (Identifier "width") (Literal (Numeric 110.0 Pt)) ])
+, SoftBreak
+, Code
+    "typ/text/hyphenate-01.typ"
+    ( line 3 , column 2 )
+    (Set
+       (Ident (Identifier "text"))
+       [ KeyValArg (Identifier "hyphenate") (Literal (Boolean True)) ])
+, ParBreak
+, Text "Welcome"
+, Space
+, Text "to"
+, Space
+, Text "wonderful"
+, Space
+, Text "experiences"
+, Text "."
+, Space
+, HardBreak
+, Text "Welcome"
+, Space
+, Text "to"
+, Space
+, RawInline "wonderful"
+, Space
+, Text "experiences"
+, Text "."
+, Space
+, HardBreak
+, Text "Welcome"
+, Space
+, Text "to"
+, Space
+, Code
+    "typ/text/hyphenate-01.typ"
+    ( line 7 , column 13 )
+    (FuncCall
+       (Ident (Identifier "text"))
+       [ KeyValArg (Identifier "hyphenate") (Literal (Boolean False))
+       , BlockArg [ Text "wonderful" ]
+       ])
+, Space
+, Text "experiences"
+, Text "."
+, Space
+, HardBreak
+, Text "Welcome"
+, Space
+, Text "to"
+, Space
+, Text "wonde"
+, Code
+    "typ/text/hyphenate-01.typ"
+    ( line 8 , column 18 )
+    (FuncCall
+       (Ident (Identifier "text"))
+       [ KeyValArg (Identifier "hyphenate") (Literal (Boolean False))
+       , BlockArg [ Text "rf" ]
+       ])
+, Text "ul"
+, Space
+, Text "experiences"
+, Text "."
+, Space
+, HardBreak
+, SoftBreak
+, Comment
+, SoftBreak
+, Code
+    "typ/text/hyphenate-01.typ"
+    ( line 11 , column 2 )
+    (Set
+       (Ident (Identifier "text"))
+       [ KeyValArg (Identifier "hyphenate") (Literal (Boolean False)) ])
+, SoftBreak
+, Text "Welcome"
+, Space
+, Text "to"
+, Space
+, Text "wonderful"
+, Space
+, Text "experiences"
+, Text "."
+, Space
+, HardBreak
+, Text "Welcome"
+, Space
+, Text "to"
+, Space
+, Text "wo"
+, Code
+    "typ/text/hyphenate-01.typ"
+    ( line 13 , column 15 )
+    (FuncCall
+       (Ident (Identifier "text"))
+       [ KeyValArg (Identifier "hyphenate") (Literal (Boolean True))
+       , BlockArg [ Text "nd" ]
+       ])
+, Text "erful"
+, Space
+, Text "experiences"
+, Text "."
+, Space
+, HardBreak
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+]), 
+                 parbreak(), 
+                 text(body: [Welcome to wonderful experiences. ], 
+                      hyphenate: true), 
+                 linebreak(), 
+                 text(body: [Welcome to ], 
+                      hyphenate: true), 
+                 raw(block: false, 
+                     lang: none, 
+                     text: "wonderful"), 
+                 text(body: [ experiences. ], 
+                      hyphenate: true), 
+                 linebreak(), 
+                 text(body: [Welcome to ], 
+                      hyphenate: true), 
+                 text(body: text(body: [wonderful], 
+                                 hyphenate: true), 
+                      hyphenate: false), 
+                 text(body: [ experiences. ], 
+                      hyphenate: true), 
+                 linebreak(), 
+                 text(body: [Welcome to wonde], 
+                      hyphenate: true), 
+                 text(body: text(body: [rf], 
+                                 hyphenate: true), 
+                      hyphenate: false), 
+                 text(body: [ul experiences. ], 
+                      hyphenate: true), 
+                 linebreak(), 
+                 text(body: [
+], 
+                      hyphenate: true), 
+                 text(body: [
+], 
+                      hyphenate: true), 
+                 text(body: [
+Welcome to wonderful experiences. ], 
+                      hyphenate: false), 
+                 linebreak(), 
+                 text(body: [Welcome to wo], 
+                      hyphenate: false), 
+                 text(body: text(body: [nd], 
+                                 hyphenate: false), 
+                      hyphenate: true), 
+                 text(body: [erful experiences. ], 
+                      hyphenate: false), 
+                 linebreak(), 
+                 parbreak() })

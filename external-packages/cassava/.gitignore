@@ -1,0 +1,13 @@
+*.hi
+*.o
+*.p_hi
+*.prof
+*.tix
+*~
+.cabal-sandbox/
+.hpc/
+dist/
+dist-newstyle/
+cabal.sandbox.config
+.ghc.environment.*
+.stack-work

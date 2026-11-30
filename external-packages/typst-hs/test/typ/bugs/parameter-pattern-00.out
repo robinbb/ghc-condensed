@@ -1,0 +1,46 @@
+--- parse tree ---
+[ Code
+    "typ/bugs/parameter-pattern-00.typ"
+    ( line 1 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg
+           (FuncCall
+              (FieldAccess
+                 (Ident (Identifier "map"))
+                 (FuncCall
+                    (FieldAccess
+                       (Ident (Identifier "zip"))
+                       (Array
+                          [ Reg (Literal (Int 1))
+                          , Reg (Literal (Int 2))
+                          , Reg (Literal (Int 3))
+                          ]))
+                    [ NormalArg
+                        (Array
+                           [ Reg (Literal (Int 1))
+                           , Reg (Literal (Int 2))
+                           , Reg (Literal (Int 3))
+                           ])
+                    ]))
+              [ NormalArg
+                  (FuncExpr
+                     [ DestructuringParam
+                         [ Simple (BasicBind Nothing)
+                         , Simple (BasicBind (Just (Identifier "x")))
+                         ]
+                     ]
+                     (Ident (Identifier "x")))
+              ])
+       , NormalArg
+           (Array
+              [ Reg (Literal (Int 1))
+              , Reg (Literal (Int 2))
+              , Reg (Literal (Int 3))
+              ])
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [✅]), 
+                 parbreak() })

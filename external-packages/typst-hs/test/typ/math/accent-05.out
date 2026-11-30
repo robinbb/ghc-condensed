@@ -1,0 +1,59 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Equation
+    False
+    [ MAttach Nothing (Just (Text "x")) (Text "A")
+    , Code
+        "typ/math/accent-05.typ"
+        ( line 2 , column 6 )
+        (Literal (String "\8800"))
+    , MAttach
+        Nothing
+        (Just (Text "x"))
+        (Code
+           "typ/math/accent-05.typ"
+           ( line 2 , column 9 )
+           (FuncCall (Ident (Identifier "hat")) [ BlockArg [ Text "A" ] ]))
+    , Code
+        "typ/math/accent-05.typ"
+        ( line 2 , column 18 )
+        (Literal (String "\8800"))
+    , MAttach
+        Nothing
+        (Just (Text "x"))
+        (Code
+           "typ/math/accent-05.typ"
+           ( line 2 , column 21 )
+           (FuncCall
+              (Ident (Identifier "hat"))
+              [ BlockArg
+                  [ Code
+                      "typ/math/accent-05.typ"
+                      ( line 2 , column 25 )
+                      (FuncCall (Ident (Identifier "hat")) [ BlockArg [ Text "A" ] ])
+                  ]
+              ]))
+    ]
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 math.equation(block: false, 
+                               body: { math.attach(b: none, 
+                                                   base: text(body: [A]), 
+                                                   t: text(body: [x])), 
+                                       text(body: [≠]), 
+                                       math.attach(b: none, 
+                                                   base: math.accent(accent: ^, 
+                                                                     base: text(body: [A])), 
+                                                   t: text(body: [x])), 
+                                       text(body: [≠]), 
+                                       math.attach(b: none, 
+                                                   base: math.accent(accent: ^, 
+                                                                     base: math.accent(accent: ^, 
+                                                                                       base: text(body: [A]))), 
+                                                   t: text(body: [x])) }, 
+                               numbering: none), 
+                 parbreak() })

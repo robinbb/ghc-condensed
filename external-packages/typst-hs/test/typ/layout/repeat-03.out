@@ -1,0 +1,23 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/layout/repeat-03.typ"
+    ( line 2 , column 2 )
+    (FuncCall
+       (Ident (Identifier "repeat"))
+       [ NormalArg
+           (FuncCall
+              (Ident (Identifier "rect"))
+              [ KeyValArg (Identifier "width") (Literal (Numeric 2.0 Em))
+              , KeyValArg (Identifier "height") (Literal (Numeric 1.0 Em))
+              ])
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 repeat(body: rect(height: 1.0em, 
+                                   width: 2.0em)), 
+                 parbreak() })

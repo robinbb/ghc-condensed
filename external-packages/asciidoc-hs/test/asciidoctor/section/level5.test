@@ -1,0 +1,19 @@
+====== Section Level 5
+>>>
+Document
+  { docMeta =
+      Meta
+        { docTitle = []
+        , docTitleAttributes = Nothing
+        , docAuthors = []
+        , docRevision = Nothing
+        , docAttributes = fromList [ ( "sectids" , "" ) ]
+        }
+  , docBlocks =
+      [ Block
+          Attr
+          ( [] , fromList [ ( "id" , "_section_level_5" ) ] )
+          Nothing
+          (Section (Level 1) [ Inline mempty (Str "Section Level 5") ] [])
+      ]
+  }

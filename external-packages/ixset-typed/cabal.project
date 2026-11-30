@@ -1,0 +1,9 @@
+packages: .
+tests: True
+benchmarks: True
+
+allow-newer:
+  safecopy:template-haskell
+
+package ixset-typed
+  ghc-options: -Werror=unused-packages

@@ -1,0 +1,24 @@
+after :: ActionWith a -> SpecWith a -> SpecWith a
+afterAll :: GHC.Internal.Stack.Types.HasCallStack => ActionWith a -> SpecWith a -> SpecWith a
+afterAll_ :: GHC.Internal.Stack.Types.HasCallStack => IO () -> SpecWith a -> SpecWith a
+after_ :: IO () -> SpecWith a -> SpecWith a
+around :: (ActionWith a -> IO ()) -> SpecWith a -> Spec
+aroundAll :: GHC.Internal.Stack.Types.HasCallStack => (ActionWith a -> IO ()) -> SpecWith a -> Spec
+aroundAllWith :: GHC.Internal.Stack.Types.HasCallStack => (ActionWith a -> ActionWith b) -> SpecWith a -> SpecWith b
+aroundAll_ :: GHC.Internal.Stack.Types.HasCallStack => (IO () -> IO ()) -> SpecWith a -> SpecWith a
+aroundWith :: (ActionWith a -> ActionWith b) -> SpecWith a -> SpecWith b
+around_ :: (IO () -> IO ()) -> SpecWith a -> SpecWith a
+before :: IO a -> SpecWith a -> Spec
+beforeAll :: GHC.Internal.Stack.Types.HasCallStack => IO a -> SpecWith a -> Spec
+beforeAllWith :: GHC.Internal.Stack.Types.HasCallStack => (b -> IO a) -> SpecWith a -> SpecWith b
+beforeAll_ :: GHC.Internal.Stack.Types.HasCallStack => IO () -> SpecWith a -> SpecWith a
+beforeWith :: (b -> IO a) -> SpecWith a -> SpecWith b
+before_ :: IO () -> SpecWith a -> SpecWith a
+ignoreSubject :: SpecWith () -> SpecWith a
+mapSubject :: (b -> a) -> SpecWith a -> SpecWith b
+type ActionWith :: * -> *
+type ActionWith a = a -> IO ()
+type Spec :: *
+type Spec = SpecWith ()
+type SpecWith :: * -> *
+type SpecWith a = hspec-core:Test.Hspec.Core.Spec.Monad.SpecM a ()

@@ -1,0 +1,31 @@
+--- parse tree ---
+[ Code
+    "typ/bugs/expr_underscore_00.typ"
+    ( line 1 , column 2 )
+    (Let (BasicBind (Just (Identifier "m"))) (Literal (Int 1)))
+, SoftBreak
+, Emph
+    [ Code
+        "typ/bugs/expr_underscore_00.typ"
+        ( line 2 , column 3 )
+        (Ident (Identifier "m"))
+    , Text "."
+    ]
+, SoftBreak
+, Code
+    "typ/bugs/expr_underscore_00.typ"
+    ( line 3 , column 2 )
+    (Ident (Identifier "m"))
+, Text "."
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 emph(body: { text(body: [1]), 
+                              text(body: [.]) }), 
+                 text(body: [
+]), 
+                 text(body: [1]), 
+                 text(body: [.]), 
+                 parbreak() })

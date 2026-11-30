@@ -1,0 +1,28 @@
+[source, ruby]
+----
+5.times do
+  print "Odelay!"
+end
+----
+>>>
+Document
+  { docMeta =
+      Meta
+        { docTitle = []
+        , docTitleAttributes = Nothing
+        , docAuthors = []
+        , docRevision = Nothing
+        , docAttributes = fromList [ ( "sectids" , "" ) ]
+        }
+  , docBlocks =
+      [ Block
+          mempty
+          Nothing
+          (Listing
+             (Just (Language "ruby"))
+             [ SourceLine "5.times do" []
+             , SourceLine "  print \"Odelay!\"" []
+             , SourceLine "end" []
+             ])
+      ]
+  }

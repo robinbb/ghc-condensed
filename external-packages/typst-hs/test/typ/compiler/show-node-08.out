@@ -1,0 +1,13 @@
+--- parse tree ---
+[ Code
+    "typ/compiler/show-node-08.typ"
+    ( line 1 , column 2 )
+    (Show (Just (Ident (Identifier "text"))) (Literal None))
+, SoftBreak
+, Text "Hey"
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+Hey]), 
+                 parbreak() })

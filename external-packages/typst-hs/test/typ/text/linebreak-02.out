@@ -1,0 +1,24 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Text "This"
+, Space
+, Text "is"
+, Space
+, Text "partly"
+, Space
+, Text "emp"
+, Code
+    "typ/text/linebreak-02.typ"
+    ( line 2 , column 20 )
+    (FuncCall (Ident (Identifier "emph")) [ BlockArg [ Text "has" ] ])
+, Text "ized"
+, Text "."
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+This is partly emp]), 
+                 emph(body: text(body: [has])), 
+                 text(body: [ized.]), 
+                 parbreak() })

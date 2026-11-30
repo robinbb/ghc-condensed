@@ -1,0 +1,8 @@
+resolver: lts-22.39
+packages:
+  - debug
+  - tls
+  - tls-session-manager
+extra-deps:
+  - crypto-token-0.1.2
+# flags: []

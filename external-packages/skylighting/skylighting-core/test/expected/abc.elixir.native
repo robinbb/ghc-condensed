@@ -1,0 +1,65 @@
+[ [ ( KeywordTok , "defmodule" )
+  , ( NormalTok , " Geometry " )
+  , ( KeywordTok , "do" )
+  ]
+, [ ( NormalTok , "  " )
+  , ( KeywordTok , "def" )
+  , ( NormalTok , " " )
+  , ( FunctionTok , "area_loop" )
+  , ( NormalTok , " " )
+  , ( KeywordTok , "do" )
+  ]
+, [ ( NormalTok , "    " )
+  , ( KeywordTok , "receive" )
+  , ( NormalTok , " " )
+  , ( KeywordTok , "do" )
+  ]
+, [ ( NormalTok , "      {" )
+  , ( VariableTok , ":rectangle" )
+  , ( NormalTok , ", w, h} " )
+  , ( ErrorTok , "->" )
+  ]
+, [ ( NormalTok , "        IO." )
+  , ( FunctionTok , "puts" )
+  , ( NormalTok , "(" )
+  , ( StringTok , "\"Area = " )
+  , ( FunctionTok , "#{" )
+  , ( NormalTok , "w " )
+  , ( ErrorTok , "*" )
+  , ( NormalTok , " h" )
+  , ( FunctionTok , "}" )
+  , ( StringTok , "\"" )
+  , ( NormalTok , ")" )
+  ]
+, [ ( NormalTok , "        " )
+  , ( FunctionTok , "area_loop" )
+  , ( NormalTok , "()" )
+  ]
+, [ ( NormalTok , "      {" )
+  , ( VariableTok , ":circle" )
+  , ( NormalTok , ", r} " )
+  , ( ErrorTok , "->" )
+  ]
+, [ ( NormalTok , "        IO." )
+  , ( FunctionTok , "puts" )
+  , ( NormalTok , "(" )
+  , ( StringTok , "\"Area = " )
+  , ( FunctionTok , "#{" )
+  , ( FloatTok , "3.14" )
+  , ( NormalTok , " " )
+  , ( ErrorTok , "*" )
+  , ( NormalTok , " r " )
+  , ( ErrorTok , "*" )
+  , ( NormalTok , " r" )
+  , ( FunctionTok , "}" )
+  , ( StringTok , "\"" )
+  , ( NormalTok , ")" )
+  ]
+, [ ( NormalTok , "        " )
+  , ( FunctionTok , "area_loop" )
+  , ( NormalTok , "()" )
+  ]
+, [ ( NormalTok , "    " ) , ( KeywordTok , "end" ) ]
+, [ ( NormalTok , "  " ) , ( KeywordTok , "end" ) ]
+, [ ( KeywordTok , "end" ) ]
+]

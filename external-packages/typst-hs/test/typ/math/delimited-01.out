@@ -1,0 +1,62 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Equation
+    False
+    [ MGroup
+        (Just "[")
+        Nothing
+        [ Text "1"
+        , Text ","
+        , Text "2"
+        , MGroup
+            (Just "[")
+            Nothing
+            [ Text "="
+            , MGroup
+                (Just "[")
+                Nothing
+                [ Text "1"
+                , Text ","
+                , Text "2"
+                , Text ")"
+                , Code
+                    "typ/math/delimited-01.typ"
+                    ( line 2 , column 16 )
+                    (Literal (String "\8800"))
+                , Code
+                    "typ/math/delimited-01.typ"
+                    ( line 2 , column 19 )
+                    (Ident (Identifier "zeta"))
+                , Text "("
+                , MFrac (Text "x") (Text "2")
+                , Text ")"
+                ]
+            ]
+        ]
+    ]
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 math.equation(block: false, 
+                               body: { text(body: [[]), 
+                                       text(body: [1]), 
+                                       text(body: [,]), 
+                                       text(body: [2]), 
+                                       text(body: [[]), 
+                                       text(body: [=]), 
+                                       text(body: [[]), 
+                                       text(body: [1]), 
+                                       text(body: [,]), 
+                                       text(body: [2]), 
+                                       text(body: [)]), 
+                                       text(body: [≠]), 
+                                       text(body: [ζ]), 
+                                       text(body: [(]), 
+                                       math.frac(denom: text(body: [2]), 
+                                                 num: text(body: [x])), 
+                                       text(body: [)]) }, 
+                               numbering: none), 
+                 parbreak() })

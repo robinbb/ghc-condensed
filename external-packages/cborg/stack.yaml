@@ -1,0 +1,11 @@
+resolver: lts-13.8
+packages:
+- 'cborg'
+- 'serialise'
+- 'binary-serialise-cbor'
+- 'cbor-tool'
+- 'cborg-json'
+
+flags:
+  serialise:
+    newtime15: true

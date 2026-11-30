@@ -1,0 +1,62 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/compiler/return-04.typ"
+    ( line 2 , column 2 )
+    (LetFunc
+       (Identifier "sum")
+       [ SinkParam (Just (Identifier "args")) ]
+       (Block
+          (CodeBlock
+             [ Let (BasicBind (Just (Identifier "s"))) (Literal (Int 0))
+             , For
+                 (BasicBind (Just (Identifier "v")))
+                 (FuncCall
+                    (FieldAccess
+                       (Ident (Identifier "pos")) (Ident (Identifier "args")))
+                    [])
+                 (Block
+                    (CodeBlock
+                       [ Assign
+                           (Ident (Identifier "s"))
+                           (Plus (Ident (Identifier "s")) (Ident (Identifier "v")))
+                       ]))
+             , Ident (Identifier "s")
+             ])))
+, ParBreak
+, Code
+    "typ/compiler/return-04.typ"
+    ( line 10 , column 2 )
+    (LetFunc
+       (Identifier "f")
+       []
+       (Block
+          (CodeBlock
+             [ FuncCall
+                 (Ident (Identifier "sum"))
+                 [ SpreadArg (Return Nothing)
+                 , NormalArg (Literal (Int 1))
+                 , NormalArg (Literal (Int 2))
+                 , NormalArg (Literal (Int 3))
+                 ]
+             , Literal (String "nope")
+             ])))
+, ParBreak
+, Code
+    "typ/compiler/return-04.typ"
+    ( line 15 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg (FuncCall (Ident (Identifier "f")) [])
+       , NormalArg (Literal (Int 6))
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 parbreak(), 
+                 parbreak(), 
+                 text(body: [✅]), 
+                 parbreak() })

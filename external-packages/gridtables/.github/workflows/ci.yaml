@@ -1,0 +1,67 @@
+name: CI
+
+# Trigger the workflow on pull requests or when new code is pushed
+on:
+  pull_request: {}
+  push: {}
+
+jobs:
+  build:
+    name: >-
+      ghc ${{ matrix.version.ghc }}; cabal ${{ matrix.version.cabal }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        version:
+          - ghc: '8.10.7'
+            cabal: '3.2'
+          - ghc: '9.0'
+            cabal: '3.4'
+          - ghc: '9.2'
+            cabal: '3.6'
+          - ghc: '9.4'
+            cabal: '3.8'
+          - ghc: '9.6'
+            cabal: '3.10'
+          - ghc: '9.8'
+            cabal: '3.12'
+          - ghc: '9.10'
+            cabal: '3.14'
+          - ghc: '9.12'
+            cabal: '3.16'
+          - ghc: '9.14'
+            cabal: '3.16'
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install cabal/ghc
+        run: |
+          ghcup install ghc --set ${{ matrix.versions.ghc }}
+          ghcup install cabal --set ${{ matrix.versions.cabal }}
+
+      - uses: actions/cache@v6
+        name: Cache ~/.cabal/store
+        with:
+          path: ~/.cabal/store
+          key: ${{ runner.os }}-${{ matrix.version.ghc }}-cabal
+
+      - name: Install dependencies
+        run: |
+          cabal update
+          cabal build \
+              --enable-tests \
+              --disable-optimization \
+              --dependencies-only
+
+      - name: Build
+        run: |
+          cabal build \
+              --enable-tests \
+              --disable-optimization
+
+      - name: Test
+        run: |
+          cabal test \
+              --enable-tests \
+              --disable-optimization

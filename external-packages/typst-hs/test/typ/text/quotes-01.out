@@ -1,0 +1,6 @@
+--- parse tree ---
+[ Comment , SoftBreak , Quote '"' , Quote '"' , ParBreak ]
+--- evaluated ---
+document(body: { text(body: [
+“”]), 
+                 parbreak() })

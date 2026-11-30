@@ -1,0 +1,859 @@
+# Origin of every package directory absorbed into the tree on 2026-11-30,
+# one per line. `git PATH COMMIT TAGS`: a clone at that commit (TAGS are
+# the tags at it, comma-separated, as the clone saw them). `sdist PATH
+# NAME-VERSION revision N`: an sdist unpacked with cabal get, whose cabal
+# file carries that Hackage revision (0: the tarball's own). The pristine
+# sources are the absorption commit; the fork's edits are the next.
+git DAV 920cc2b7dda5a28e796b5c087b6ba8d0ee1dbfd5 DAV/1.3.4
+git Diff 0e94a65616f6429495863d743181cfe01a192aad 2.0.1
+git HTTP c5196c805fdde99c0c3d48d12575b5c1a4825b92 4000.5.0
+git HUnit f28ba094f18504579fa29efe247af3a31108cd3c 1.6.2.0
+git OneTuple 4fe671d2977a8bdb4fbf0369cd0bd264a93fb8c2 v0.4.3
+git Shelly.hs 7c73e6ee707bffb640d86c26ed6555c5bd64b7a3 v1.12.1.1
+git StateVar 8d2dd46838b448c810b36d32479fbb728b228f80 v1.2.2
+git acid-state 579d6652c517d21551656e02a774b32ae2a9c7c0 v0.17.0
+git adjunctions 7d0e41a3d33242fbb1cbe92d0720b79cce5d6980 v4.4.4
+git aeson 682162c66d26a770fbfb6271c797e646bc5c4f2e v2.3.2.0
+git aeson-pretty 99f454ba022a94c88f1bd397e1761e1e6af47746 v0.8.11
+git alex 4ab49324fe591f05bdedbf62bfef2dc7295ade8f v3.5.4.2
+git alga d4e43fb42db05413459fb2df493361d5a666588a v0.8
+git ansi-terminal e12e15f95d81e60cec016513a7be1fe408e4316e v1.1.5
+git ansi-wl-pprint 86d107018515293068810c57f140e69fd5de1b16 v1.1.1
+git appar 65f7639510ef24f54d24d10151d3f29126b7eb19 v0.1.8
+git asciidoc-hs b25f3f5242a4bff5b0b9d8a1ec2462893ac96b93 0.1.1.1
+git assoc f1eb64e34caa328344934d9cd3320a4afd8449b7 v1.1.1
+git attoparsec aabb749c88d26a342122e5c0bce9d85199577c9a 0.14.4
+git authenticate ea83012a7314b676fc14f536c78058875ec665fb authenticate-1.3.5.2
+git aws faf17f29004bae3eada108e348edb920b640ce20 0.25.3
+git base-compat 948d695b4ffbb53c29a41097a6a34f00b34eeb84 0.15.0
+git base-orphans 14f89082857f9b96180203116e21c1f0632c8eb4 0.9.4
+git base-unicode-symbols f1607c281ee821d20d6829ab38180c30d350321b 0.2.4.2
+git bencode ee1606cec92d8c2e142c8673c8e176c2151f8a70 v0.6.1.1
+git bifunctors 4631b9d12b9ed2552b5d00610fb0036f533289f9 v5.6.3
+git binary-orphans 1a8f99668c28396230374ff4d452852f9877c295 v1.0.6
+git bitvec 511faae60e753918dcaaac861e628eef7e60c479 1.1.6.0
+git blaze-builder fed9d33e26ea30fa5ab0bc1e9db9c4a343a4661b v0.4.4.1
+git blaze-html 2ee14ff0e732da846f5054a2942b5c35faee58cb v0.9.2.0
+git blaze-markup 699c4fd68fce8d504f662ee02b1d028e32b42b5f v0.8.3.0
+git boring d6f4de33778887c68f0afc05ea837c46a7fd0906 v0.2.2.1
+git brick 41e389bca0852ca336d50e246c16daa453b85ddf 3.0
+git bsb-http-chunked 377a30b75d6905b554efb94273882a5e02b79bdb v0.0.0.4
+git bytes 1515a855f72124032badab2be1e61addef714232 v0.17.5
+git bytestring-builder 11340eec8127824318c855758bee4cc3fbf9056a v0.10.8.2.0
+git cabal-doctest da5891755920a330dde2c89be44758fb62ed2a74 v1.0.13
+git call-stack 1d78c6320f986a2948b2076736b1678e53f862cf 0.4.0
+git cassava 3c3e2d0ab04399c8f68f8498b018e0078091aa59 v0.5.4.1
+git cassava-megaparsec 0311a30fd73b13871f604357d9348fbb23c5b152 2.1.1
+git cborg af8d40a7203a333741b1bda33da4067762003e03 cborg-0.2.10.0
+git character-ps edaa756059d0ec390c7c44c741cd94b9e4f5903b v0.1
+git charset 3689287889c2bf30062e7674770aefad318747c2 v0.3.12
+git citeproc ccc46ddaa84bb7e0b79f5689935df9dbdac4f3c9 0.14.2
+git clock dd4fcc6a4aaa4fa9916747eb7449b0bfc58f8490 0.8.4
+git code-page a5aee0987cf273fb54794b6a356d061342f5eb75 0.2.1
+git commonmark-hs a66fbb2d282fdf647065c832f18db607a5af1b17 0.3.0.2
+git comonad 56f225ed5a7d0e3bd7668055658c335d59e6bfb8 v5.0.10
+git conduit 8211635608dbebd987f8472f0f32eab93cb387c8 resourcet-1.3.0
+git constraints 93bfdf7f8f29b378cbcde22dcd403871219ca27c v0.14.4
+git contravariant f5cc667461e4976f462b7e2f3777ef6ff7a74f8e v1.5.6
+git control-monad-free 0f270e09670f3f1f3c2e2882d5b9db55ea0a6c8a 0.6.2
+git convertible 73d086fd6934609b85b14d45ec906b3e673ee86f convertible-1.1.1.1
+git criterion 0869f1ec60ef52cce79e8d6ff162ee6072e8b13b criterion-measurement-0.2.5.0
+git crypto-token 7839d43c885bbf3b76860070250431ae8a9d77b1 v0.2.1
+git cryptohash-md5 16a1cb0c5fc2cd8abf205acd21abb2162edd622c v0.11.101.0
+git cryptohash-sha1 e857b23933ce724af9ec2d60d0432f3fd234c899 v0.11.101.0
+git crypton 0547bc005ddef374c48ad76a38061a78053c9fa0 crypton-v2.2.6
+git crypton-asn1 e8a3ce0c12c5137e97e0aed664a73d46b6bdc671 crypton-asn1-types-v0.4.1
+git crypton-connection 1f791044f5bd6c332f348eabaae89af56a10a857 v0.4.6
+git crypton-pem b025588fda5cd64b0cd74989f646ee3bab34395e v0.3.0
+git crypton-socks 32626334271bf3b42ac2bc3c97aad8ece74628fa v0.6.2
+git cryptonite 7dfaf914e6d25181e2aef42e742e6e4efacd700a cryptonite-v0.30
+git cryptostore 6d18ad3451ecd480089eb489c83bc3894cc249a2 cryptostore-0.6.0.0
+git data-default 001b203d5e84cd7748d7a8a306e2dba0701d29b2 v0.8.0.2
+git data-fix c3f59d90f670f1a39d69116ab0147b0dce967c9d v0.3.4
+git data-lens-light 00f0f94350cc783bfc38858d07f9aa47f16a5db4 v0.1.2.4
+git dec 90335ce9bed68ca708eab44258459664d2787995 v0.0.6
+git directory-tree bfd31a37ba4af34ed25b2e55865db8c30b175510 0.12.1
+git disk-free-space 2146e2d53ea08c207a7842dc31eaa5d325caa555 v0.1.0.1
+git distributive a3a83d2572946cdcbca9f4fd07ecbf8398656b0a v0.6.3
+git djoths 9be19f9eca84209936f29d1b9b4715be04aabc7f 0.1.4.3
+git doclayout 6a7890acba8605c925db1d5edba90422a356ef0a 0.6
+git docopt.hs 47516acafeae3e1fdc447716e6ea05c2b918ff3a v0.7.0.8
+git doctemplates a6b217b01a3c6de0767105868cfdb9e79014811c 0.11.1
+git edit-distance 66f7c95329ca4d03a08a37d962ef33bdf2af379c v0.2.2.1
+git either 2688bd67dbd372f9a37a86a15866682da93f1dc3 v5.0.3
+git email-validate-hs 714cdf59853810f43c0ef0bb070cc04cd1be6bcf v2.3.2.21
+git emojis 0f81e2ca5b7d949e2bdbfbf4148d1b409c20f92b 0.1.6
+git enclosed-exceptions 243cf0bafc5997718ba02cd82cd9126890c261fd enclosed-exceptions-1.0.3
+git entropy c1046279dc2741c88cc608dc5f70a28625046f5e v0.4.1.11
+git extra 2aa1d78dc4661c3dd1b05abefc08c98b69ce0107 v1.8.1
+git feed 063ac689db8b139885bfe12e3a4adb59fcc39c12 1.3.2.1
+git filelock 74e5cd6f8e3cf1ca72af118782f256887f5fd9ba v0.1.1.9
+git filepattern fd8e079166671d49dba6a2a3635836f138828038 v0.1.3
+git foundation 6d2b86c1a0393543a1812115c9b5c92086f7c855 basement-v0.0.16,foundation-v0.0.30
+git free bb6bc476bf94b0094875b8a3f3275ad6e80fc82e v5.2
+git generic-data 2e2a33359344ecffece134995968b8b3bc076fcd 1.1.0.2
+git generic-deriving 1e1993a47d12b326d72ec313a8d3f91d53d6f279 1.14.7
+git generic-lens 93e921156783173762d91c1e398c089eecf7849f 2.3.0.0
+git generic-random 6aa25d2afe5c85891c52c941b95f9c38f40b2099 1.5.0.1
+git generically ef13dc7f527fd97c27a3881096747fa325601550 v0.1.1
+git generics-sop cf02a9cd23117b0620ed6ff1eb274ce5b7ce93e4 generics-sop-0.5.1.4
+git ghc-paths f9054786cdadcdf23f7b50d0bb02e0ca278793f4 0.1.0.12
+git gitrev 450a7abf444260e95791649489705e54650c0232 1.3.1
+git glob bda7f00e8915fc48b854dffafb50c5281f350ae3 0.10.2
+git gridtables 98f6773c0b14d8ccc355d51965694b7051700f74 v0.1.1.1
+git hackage-security c7c6fdab06f152a54005843e2e91968d1f34962c hackage-security/v0.6.4.0
+git hakyll 92a5f884cbcfd9f2cd89d3e96f6c3f6ae3da7cec v4.17.0.0
+git half 32a4352bb3003cf22db663688aa9682c2f912853 v0.3.3
+git happstack-static-routing ce139dd71ce5f0ff26220093cfa4bebd6676b564 v0.7.0.1
+git haskell-cgi 90a2be75e5c63f8bfa13e8723f3930c5cecb394f 3001.5.2.0
+git haskell-dbus efac27b148d0c04f650f664deafaa7014a38db97 v1.4.3
+git haskell-filesystem f9f32955ce620b73373032df249083a9f4fe9234 system-fileio/0.3.16.5,system-filepath/0.4.14.1
+git haskell-hedgehog 947e0806579778fb2e28d62afb30d6e61214244c 1.7
+git haskell-lexer 3fa63b7e9f90a396ddb9c9e4818c748546b6b692 1.2.1
+git haskell-src 6810f86ebe8f50e6994ee6586f5048f3c639fc67 v1.0.4.2
+git haskell-src-exts bf2917aa8b3352d614fe2417ad497286605bc17e 1.24.0
+git haskell-src-meta 87d71ea737ac9f69ea7c34e661e5636427d65994 0.8.16
+git heaps a336e92079b20115661d9084ca5def57bfcda27f v0.4.1
+git heist 5ef9fcfcad8b94ec5220e8fc9a0d061ea75f333e 1.1.1.2
+git hinotify 87d6fd65e4d652579ac95c470d67d8907c6b5475 0.4.2
+git hledger 33fa849e7ae841968bd21c427094c4fb4a4ec38d 1.52.4,hledger-1.52.4,hledger-lib-1.52.4,hledger-ui-1.52.4,hledger-web-1.52.4
+git hledger-flow 8e0f68de29815d8c0768f411f798d181932dce52 v0.18.0
+git hledger-iadd 94469585b526bb075226a2a6fa54dfaa6db959c9 v1.3.23
+git hledger-interest 3ffb2601b6750d482a1ae47ce924d944ad4b79b3 v1.6.7
+git hledger-stockquotes 9be8906bfa8fd0f7bbee1995fb42ddacee821c36 0.1.3.2
+git hs-asn1 c017c03b0f71a3b45165468a1d1028a0ed7502c0 asn1-types-v0.3.4
+git hs-byteable f9c44c5fc22ecbbfbb0c3556def29d3d69200fb8 v0.1.1
+git hs-certificate ed8af1e0faeb1332f15a02f02c7f4acfee76bc0e x509-v1.7.7
+git hs-crypto-pubkey-types d44c4bdec59f53edaea74d3345d336cceafa8363 crypto-pubkey-types-v0.4.3
+git hs-memory eb30e3fc724a6247c4138e87729fb343fcfbb32e memory-v0.18.0
+git hs-pem a9b37d4808e5ef1ea60821ac072ba1ddeacaae4d pem-v0.2.4
+git hs-tls 19098df10ca11986a127780261b235bfd4c4d793 tls-2.5.1
+git hsc2hs cff121fe3afd90990bbff025e06ff2437076fd09 v0.68.10
+git hslogger 6297d52de25774cee740d54bc1d98d9bce6ca334 v1.3.2.0
+git hslua 7efd3193d83b1cd03d8d5c0afa8f23d5fdae0b20 hslua-packaging-2.4.1
+git hslua-module-doclayout c9f6c660755fe28be9f750ef57c239a894ac4e0f 1.2.1.1
+git hspec 96242bf996b3eccc10cfe3406c16ffcb519b422d 2.11.18
+git hspec-expectations 0c2f8822744c3fbf09356919a337361b80ad33c9 0.8.4
+git http-api-data 8b16911f78df6b1fc7e6a0dd30140be4fa24c889 v0.7
+git http-date e846bfc1a5f86779273e7c82468e7adf625ec25b v0.0.13
+git http-media e4b2ac21c55d04184740cd92d84d18146a1dc28d v0.8.1.1
+git http-semantics 9cfcc0413f74e9910a2057678df5075f93bac291 v0.4.2
+git http-types 3cbf2ab6d075a54de699884c5183b44535575b9b v0.12.6
+git http2 7bf891778f36d6f48bd3315ef3998a79c49dd4af v5.4.13
+git indexed-traversable 7a10067530e527c639de326f400a7e087c150aaa indexed-traversable-0.1.5
+git integer-conversion 63debf04ee147815ced227ab8c2a8409b2a14431 v0.1.1
+git integer-logarithms 117aed8e5198ed116a5f73ed05f6c33205a0d562 v1.0.5
+git invariant-functors de1c8c968478d61454609844526d597e5990d68b 0.6.5
+git iproute e7dfdc34122ea1427414659dc2b762346a6a1e79 v1.8.0
+git ipynb 87276c7380207bcd8ac9a13c62bfd873f93905c1 0.2
+git isocline d55a58139badbe83d61c5d89954fa5bddcabe6d7 v1.1.0
+git ixset-typed 6c624eaf556796f8db569c751a52aa62156d5f3b ixset-typed-0.6
+git js-dgtable 155414f7eef34d430eec4fee192137af2217af20 v0.5.2
+git js-flot 046c7a1da3f589ab7d235b93f82071c66bdcdb1e v0.8.3
+git js-jquery 5f1023775b40bec763ed83932f5b2ce39f91e31c v3.7.1
+git json f3160244106c6c031e6e4e01d079a047f56ea1cb json-0.11
+git kan-extensions f455d0d6bec741be8243b4ce73cbe830b1eb4704 v5.2.8
+git lens b0a77f7c92acc3038b592a67242ca716d3636c6a v5.3.6
+git lifted-async c9de416af7166e63b9626379aeeedbeeb4f9ba81 v0.11.0
+git lifted-base 1dc01ed915af2f19522b93cf69e68e2cbd498573 0.2.3.12
+git linear 1b24c4d449e0253985671086b405468200c700a2 v1.23.3
+git list-tries c1a0a5b8979a0e188e1759eb4ab4d2647ca3e265 0.6.7.1
+git logict 22227efc382a852d1bcedfc86c46412b640a6b84 0.8.2.0
+git lrucache 14992f1361cffb25652f4420f94438931f064890 1.2.0.1
+git map-syntax acebcf0a83ee639e1a0c49850b9c85821d53f621 0.3
+git math-functions 0e3634caf3447713f2e8206ddfbd8fb97018f4cc 0.3.4.4
+git megaparsec 7a40f5d1b13ab4ff4736676566f6adf458aae8a4 9.8.3
+git microlens 7d509d465c54dba45b182f9c60452b3b3aa71d1a microlens-0.5.0.0,microlens-contra-0.1.0.4,microlens-ghc-0.4.15.2,microlens-mtl-0.2.2.1,microlens-platform-0.4.4.2,microlens-pro-0.2.0.5,microlens-th-0.4.3.18
+git microstache 8ae8257a655140976755e58dc2fc3c5792f8bcd0 v1.0.3.1
+git mime-mail c7bdfc22b2abd8054ca0bb1350032fea773278ad mime-mail-0.5.2
+git missingh c9b8db87432eb35c580f06c6e6645a7070ba0946 v1.6.0.3
+git modern-uri f366bf7701b361949849f1401ab5c02048b8bcaa 0.3.6.1
+git monad-peel 1435ac19bb8a02bea309d012d3c906a2f5b9e093 0.3
+git mtl-compat 60c10ad7b99b4660dcf35d948b1577f6c6eef2b8 0.2.2
+git multipart 934d90bcbae434b839de1fbe8c746e3aae2510de 0.2.1
+git mwc-random 68676ac6d94a0958974ceb6b88fe87dedd11e02b 0.15.3.0
+git network-bsd 2167eca412fa488f7b2622fcd61af1238153dae7 v2.8.1.0
+git network-info 82118349466e52ae12df26378d065443b9ff8ead 0.2.1
+git network-run 1f5b2a4aa181b5bc5a2fd30fd4b2b518a9608178 v0.8.0
+git network-uri 4a95974352f70e849e7e618c2562b03da6feb4b3 v2.6.4.2
+git operational 7f78867a79657803d72bc2395cb741a5d5a4f938 v0.2.4.2
+git optics d3f507217bb828ec97d3ead69b0b4319941c0ec5 optics-core-0.4.2
+git pandoc 30b135468435dc4fbccfc2694508fa8e3e9ddc33 3.13,pandoc-cli-3.13,pandoc-lua-engine-0.5.4.2,pandoc-server-0.1.4.2
+git pandoc-lua-marshal 23e1d7b706133d6435d6f29b39cd72e4598a2884 0.3.2.1
+git pandoc-types b2cbcefc4547296f47b8120740997a9c021d756f 1.23.1.2
+git parseargs be1acab1da4f358d4b96f4b6e0aa8691f0c399ce v0.2.0.9
+git parser-combinators 29b758a0ecf59e1286ca837a52607124325688d5 1.3.1
+git path-io 6b11c01f20fc2a596c85887ac8fd4efc73086586 1.8.2
+git path-pieces 992e532976e8493dcdff77a7c7bda1b646414e49 path-pieces/0.2.1
+git persistent c522bbbe833f0bbb674f9a1896f8bd2de6dd92b8 persistent-template-2.12.0.0
+git pool 958791c901ccc225526bb8b64c99c514967b6905 0.5.1.0
+git pretty-simple 22e869f285e1cbf3811b3c9998128736b54c34db v4.1.4.0
+git prettyprinter 55b16e1ddf682a6352bf4dc9f5443086f72be7b5 ansi-terminal-v1.1.4,compat-annotated-wl-pprint-v1.1.1,compat-ansi-wl-pprint-1.1.1,compat-wl-pprint-1.0.2,convert-ansi-wl-pprint-1.1.3,v1.7.2
+git profunctors 7c9cf0297fa68c18d1339eed1ef6204db7fa7a1f v5.6.3
+git projects/purescript/cheapskate 633c69024e061ad956f1aecfc137fb99a7a7a20b 
+git projects/purescript/purescript 4c66c05a59a08b698ba5c34b48e8bf7744ecb9f6 v0.15.16
+git psqueues e65ee4793b3ab3287397703d9c82a6168b74f875 v0.2.8.3
+git qc-instances d1f7ee79c913413e25503af08cbd766c4559a3be v0.4
+git quickcheck-io 7b8fb741efa277cfb772f72611e39b68b61aca15 0.2.0
+git quickcheck-unicode 116667f43803d6e4341bc15620bc282d396c0c80 1.0.1.0
+git raw-strings-qq 5d9ff56e5130dea20bf45854fbb73bc40002b465 1.1
+git reflection 81c33efa84aa25ca661100641399749ecc511898 v2.1.9
+git regex-base 69cc278ef93fb4467f70c6de202abfe2f03a0e0f v0.94.0.3
+git regex-compat 0fbcf6f2bffd7990d0c3b69935f1ee15fd7110af v0.95.2.2
+git regex-posix f8c31453b1d25a808527480210022065a4caf36d v0.96.0.2
+git regex-tdfa 58330dcf9c9807d7e363da27f6ff0896c5ad1693 v1.3.2.7
+git replace-megaparsec 489e7b6d070b5a3f55b3bafd9d0b7f9401f883b0 v1.5.0.1
+git req 947fa382e206b16d7a964f736c99ac65f5a9f27d 3.13.4
+git retry 524f206096c088a82674798b27b133c8c63e3182 0.9.3.1
+git safe 748a635ed38582385a91c86a8847701f5ced63fd v0.3.21
+git safe-exceptions ecd362734e87eed88f03737f1bdc25ba88cb546b safe-exceptions-0.1.7.4
+git safecopy c510aca38ebdffe07b5bd10f9a638a471b2e190e v0.10.4.3
+git scientific dde2e4db204f6419dc3b93d56c0d8e3816172557 v0.3.10.0
+git semigroupoids 79429864138f4fa030846a6f97328b1b6da8aa1b v6.0.2
+git semigroups f326766eda226146bc570e830b0c2398ed43dcfc v0.20.1
+git servant e07e92abd62641fc0f199a33e5131de273140cb0 servant-0.20.3.0,servant-client-0.20.3.0,servant-client-core-0.20.3.0,servant-server-0.20.3.0
+git setenv 7136f5c070ce3d6e3617487b4c5fe8d76725610b 0.1.1.3
+git shake 02594b855981856ebc97d4b3813976a6f9b760d3 v0.19.9
+git shellcheck aac0823e6b58f8a499e856e93738082691cbf212 v0.11.0
+git show-combinators fb10b0712316e0376eef4305cf081c0fd03990bf 0.2.0.0
+git silently 63fc943348cadf8a2f0a3cd10b0ee34103641810 v1.2.5.4
+git simple-sendfile f9cbffeda863008098d227ca7e17382f6165a209 v0.2.33
+git skylighting 46edbe59f348e1908f903722fa8933915d9177b1 0.15.0.1
+git some 4b9cc200a35a6ddb2b2227b99c5670a0a82aaa58 v1.1
+git sourcemap c694435ecb12c5cdaa84605bd644d733813502ff v0.1.7
+git splitmix 419c763825d6e0dceb266ef64e9cbcb7e07a481f v0.1.3.2
+git statistics 9045465fd16c13a7573270fd5ddf7c496df4e7a1 0.16.5.0
+git stm-chans 2a280230ef6c9e1c3c41f21418084fcb1b921233 v3.0.0.11
+git streaming-commons ca45d29704d1da3e4246ab5b8b377477a8319632 v0.2.3.1
+git string-interpolate 4bdaf32a795c95624e964cc8f82709949d4c6f17 v1.0.0.0
+git syb 29b3b6062f58a30f5d65848d0ee4e89d64d71b43 syb-0.7.4
+git tabular 5ebee5e54c72220618e584607e6f5db7a70b9529 0.2.2.8
+git tagsoup 909becd3d1d15b1c83134195b22c7b91dfeccf28 v0.14.8
+git tasty-golden b07df68c7590f4121622b09e60fa6503bbe4d57b v2.3.6
+git tasty-hedgehog 3d46b53a00b39722627a7697cff93240f21d4cb1 1.4.0.2
+git tasty-tap cf8d6e63ecc6bcaac8b91f395b532f04ad7ebecd 0.1.0
+git temporary adc2e6c01d6368b17e3c54e219fd3bc14ee3c04c v1.3
+git terminal-size 04f6ccc90ecad1573dc6e6f1505ac838b696c6dd 0.3.4
+git texmath 23aa3d6a1c1800953e63fe22cf2bdad41abe7eef 0.13.3.4
+git text-builder d3642348fe802e93f859384224ae2684de869ce8 1.0.0.5
+git text-builder-core 41fffd186822565829b1f1b33217cb9b98591bec 0.1.1.3
+git text-short 8d674dca87ac729d97a60304e0e39e95fe1bae63 v0.1.6.1
+git text-zipper 304d7b1de8a20ab8a2e0586969abad1d5eec818b 0.13
+git th-abstraction 6ba233e8734b43cbccf4cd4f7d9c4da0517f872b v0.7.2.0
+git th-compat ecbfd143f8f063ba6b667b2e553f3edbc14d9711 0.1.7
+git th-expand-syns 63cb5b902c2f4044d179d2ca31a64eaa5c50fbab 0.4.12.0
+git th-lift 3c25f0458793237313a2f36715a570fa04a01988 v0.8.7
+git th-lift-instances 87f0ad161cde63656efe2bbaf04e88352b7edbc8 v0.1.20
+git th-orphans f91fcb2545c7ffa5d439aa3fe00049e437eabe2b v0.13.17
+git th-reify-many 850ac215de461fad3dd24dd6b2048a3aa2177d04 v0.1.10
+git these 1ca67c2996635e5a2797a52cfc2fb26e81058664 semialign-1.4
+git threads 0512794f71969d38ad42ae00ee734734cec722b4 0.5.1.8
+git time-hourglass 6633f56a2080c482bd12cb92b11d71cbcc33d765 time-hourglass-v0.3.0
+git toml-parser 7f66445c303bc3c136391a6f6a5a3f72f97ed8c4 toml-parser-2.0.2.0
+git toml-reader 28654caa5a6cfd6c77739838dad9dd0bc0354b3f v0.3.0.0
+git transformers-base f2746cc4f8a2964b7884a70ac1534cd5433e1fe9 v0.4.6.1
+git transformers-compat 6fe07cbb7bf347f4775b13e4350789d607a0cb9b v0.8
+git traverse-with-class 1c804ccc5b3007dff08281dbf95b3abe0ae158f4 v1.0.1.1
+git typst-hs 6622147bd377483cb7ad96d7bdbe07f52485cd0f 0.12.1
+git typst-symbols f5f817f2ee6884b38912e654a7ae22e015cee8f5 0.3
+git unbounded-delays a8a3890b066a22e77e083f6df0e2bdf4a4fbb0c1 0.1.1.1
+git unicode-collation c49af88dd3de50ab38b85063fe173e0956f8fc04 0.1.3.7
+git unicode-data cf966d1fe7beef355d2fa1d7689074e9c8630953 v0.9.0
+git unicode-transforms 278f27320c7f8111c8315f0dccd09cc98899fcb8 v0.4.0.1
+git uniplate 71d4b1c1ada74aadcac2dbed6fd38f521d6db37f v1.6.13
+git unix-compat f716f2818cadd9a025f432c6926ee7630336b35e v0.7.4.1
+git unix-time cda7251f261303dd89e4987d5bc37a3bae8fbfbc v0.6.0
+git unordered-containers 94811cb881cfb608f150b01535d9581b4bbfef5a v0.2.21
+git utf8-string 8604937e4273ef858585cd61f6437929498ea4d2 v1.0.2
+git uuid cacb242660a8e441e4d9179237b5a42054fbe581 uuid-1.3.16.1,uuid-types-1.0.6.1
+git vault 9adcb7c1a01817cab4060f18b6914ceb71f6022b v0.3.2.0
+git vector d9d0d46623fdecce7652f59caa4a28849292a0e7 vector-0.13.2.0
+git vector-algorithms 57e00a866815d0b8317f4cac6f2936408cf569ff v0.9.1.0
+git vector-binary-instances 78bae30fc62810221c62dd5a298a5fcbbbaf454b 0.2.5.2
+git vector-th-unbox 1e6722b93310d709b0fe63f4ba0ab8ba0d95ae03 v0.2.2
+git void b6da47be25adb2e0c0e1199c11c3295e3ffc8cc8 v0.7.4
+git vty b9fb6af24e3dba266cb0f72584f84aa602e4de1e 6.7
+git vty-unix ae462773bd0bf59c7349800a58b4c80c2a326381 0.5.0.0
+git wai 14de3d6757d33a83ba7adff3bef43132a401ad61 warp-tls/3.4.18
+git wai-cors 89fde0f64fd2e32636277cb43388433d04962546 0.2.7
+git wai-handlers 09585fcb422380a9c79addf053f55ee8fc94860c wai-handler-launch/3.0.3.1
+git weeder 141e655173762b80ab2cd1cfb43f8f94e9e3fed8 2.11.0
+git wherefrom-compat 226e7a5234a470185fed5c5f8f5a39d880129f59 v0.2.0.0
+git wl-pprint-text 2b0d0429fe4ca2bb2c29aa908976704ec542d06f 1.2.0.2
+git word-wrap e36d38bd5e1185192b3fa5e32838e65ee934d860 0.5
+git word8 12b2f762fcd527b9b74f0bb4629f90190faa5863 v0.1.4
+git xml c9f95e31b0a512ee1a34aa6ca823c2fc7352e8a5 xml-conduit/1.10.1.0
+git xmlhtml 0ef1cee33218e421b0872ee754549415c3c66200 0.2.5.4
+git yaml f97976898272104103b304c35e6216a601dc6296 yaml-0.11.11.2
+git yamlet bce5aa2394519826baa22aaba81c9329f9ba2588 yamlet-1.0.0.1,yamlet-aeson-1.0.0.1
+git zinza 8412ada8d657460b300e9afed93558c4367cd748 v0.2.1
+git zip-archive 82c896d93d17e55b296c336718451378405252a6 0.5
+git zlib ec52fd38c7b4ff64834d218411e9d7cce61427a9 0.7.1.1
+sdist projects/cabal/vendored/Diff-0.5 Diff-0.5 revision 1
+sdist projects/cabal/vendored/Glob-0.10.2 Glob-0.10.2 revision 3
+sdist projects/cabal/vendored/HTTP-4000.5.0 HTTP-4000.5.0 revision 1
+sdist projects/cabal/vendored/OneTuple-0.4.3 OneTuple-0.4.3 revision 0
+sdist projects/cabal/vendored/QuickCheck-2.14.3 QuickCheck-2.14.3 revision 0
+sdist projects/cabal/vendored/StateVar-1.2.2 StateVar-1.2.2 revision 0
+sdist projects/cabal/vendored/adjunctions-4.4.4 adjunctions-4.4.4 revision 0
+sdist projects/cabal/vendored/aeson-2.3.2.0 aeson-2.3.2.0 revision 1
+sdist projects/cabal/vendored/ansi-terminal-1.1.5 ansi-terminal-1.1.5 revision 0
+sdist projects/cabal/vendored/ansi-terminal-types-1.1.3 ansi-terminal-types-1.1.3 revision 0
+sdist projects/cabal/vendored/assoc-1.1.1 assoc-1.1.1 revision 2
+sdist projects/cabal/vendored/async-2.2.6 async-2.2.6 revision 0
+sdist projects/cabal/vendored/atomic-counter-0.1.2.4 atomic-counter-0.1.2.4 revision 0
+sdist projects/cabal/vendored/attoparsec-0.14.4 attoparsec-0.14.4 revision 6
+sdist projects/cabal/vendored/base-compat-0.13.1 base-compat-0.13.1 revision 0
+sdist projects/cabal/vendored/base-orphans-0.9.4 base-orphans-0.9.4 revision 0
+sdist projects/cabal/vendored/base16-bytestring-1.0.2.0 base16-bytestring-1.0.2.0 revision 1
+sdist projects/cabal/vendored/base64-bytestring-1.2.1.0 base64-bytestring-1.2.1.0 revision 1
+sdist projects/cabal/vendored/bifunctors-5.6.3 bifunctors-5.6.3 revision 1
+sdist projects/cabal/vendored/bitvec-1.1.6.0 bitvec-1.1.6.0 revision 0
+sdist projects/cabal/vendored/boring-0.2.2.1 boring-0.2.2.1 revision 1
+sdist projects/cabal/vendored/call-stack-0.4.0 call-stack-0.4.0 revision 0
+sdist projects/cabal/vendored/character-ps-0.1 character-ps-0.1 revision 0
+sdist projects/cabal/vendored/charset-0.3.12 charset-0.3.12 revision 0
+sdist projects/cabal/vendored/clock-0.8.4 clock-0.8.4 revision 0
+sdist projects/cabal/vendored/colour-2.3.7 colour-2.3.7 revision 0
+sdist projects/cabal/vendored/comonad-5.0.10 comonad-5.0.10 revision 0
+sdist projects/cabal/vendored/contravariant-1.5.6 contravariant-1.5.6 revision 0
+sdist projects/cabal/vendored/cryptohash-sha256-0.11.102.1 cryptohash-sha256-0.11.102.1 revision 6
+sdist projects/cabal/vendored/data-default-0.8.0.2 data-default-0.8.0.2 revision 0
+sdist projects/cabal/vendored/data-default-class-0.2.0.0 data-default-class-0.2.0.0 revision 0
+sdist projects/cabal/vendored/data-fix-0.3.4 data-fix-0.3.4 revision 2
+sdist projects/cabal/vendored/dec-0.0.6 dec-0.0.6 revision 2
+sdist projects/cabal/vendored/dense-linear-algebra-0.1.0.0 dense-linear-algebra-0.1.0.0 revision 0
+sdist projects/cabal/vendored/directory-ospath-streaming-0.3 directory-ospath-streaming-0.3 revision 1
+sdist projects/cabal/vendored/distributive-0.6.3 distributive-0.6.3 revision 0
+sdist projects/cabal/vendored/dlist-1.0 dlist-1.0 revision 2
+sdist projects/cabal/vendored/echo-0.1.4 echo-0.1.4 revision 0
+sdist projects/cabal/vendored/ed25519-0.0.5.0 ed25519-0.0.5.0 revision 9
+sdist projects/cabal/vendored/edit-distance-0.2.2.1 edit-distance-0.2.2.1 revision 1
+sdist projects/cabal/vendored/fin-0.3.2 fin-0.3.2 revision 2
+sdist projects/cabal/vendored/free-5.2 free-5.2 revision 8
+sdist projects/cabal/vendored/hackage-security-0.6.4.0 hackage-security-0.6.4.0 revision 0
+sdist projects/cabal/vendored/happy-2.2 happy-2.2 revision 0
+sdist projects/cabal/vendored/happy-lib-2.2 happy-lib-2.2 revision 0
+sdist projects/cabal/vendored/hashable-1.5.1.0 hashable-1.5.1.0 revision 0
+sdist projects/cabal/vendored/haskell-lexer-1.2.1 haskell-lexer-1.2.1 revision 0
+sdist projects/cabal/vendored/hsc2hs-0.68.10 hsc2hs-0.68.10 revision 5
+sdist projects/cabal/vendored/indexed-traversable-0.1.5 indexed-traversable-0.1.5 revision 0
+sdist projects/cabal/vendored/indexed-traversable-instances-0.1.2.1 indexed-traversable-instances-0.1.2.1 revision 0
+sdist projects/cabal/vendored/integer-conversion-0.1.1 integer-conversion-0.1.1 revision 2
+sdist projects/cabal/vendored/integer-logarithms-1.0.5 integer-logarithms-1.0.5 revision 0
+sdist projects/cabal/vendored/math-functions-0.3.4.4 math-functions-0.3.4.4 revision 0
+sdist projects/cabal/vendored/mtl-compat-0.2.2 mtl-compat-0.2.2 revision 0
+sdist projects/cabal/vendored/mwc-random-0.15.3.0 mwc-random-0.15.3.0 revision 0
+sdist projects/cabal/vendored/network-3.2.12.0 network-3.2.12.0 revision 0
+sdist projects/cabal/vendored/network-uri-2.6.4.2 network-uri-2.6.4.2 revision 1
+sdist projects/cabal/vendored/network-wait-0.2.0.0 network-wait-0.2.0.0 revision 0
+sdist projects/cabal/vendored/nothunks-0.3.2 nothunks-0.3.2 revision 0
+sdist projects/cabal/vendored/open-browser-0.3.0.1 open-browser-0.3.0.1 revision 0
+sdist projects/cabal/vendored/optparse-applicative-0.19.0.0 optparse-applicative-0.19.0.0 revision 1
+sdist projects/cabal/vendored/parallel-3.3.0.0 parallel-3.3.0.0 revision 1
+sdist projects/cabal/vendored/parsers-0.12.12 parsers-0.12.12 revision 1
+sdist projects/cabal/vendored/pretty-show-1.10 pretty-show-1.10 revision 0
+sdist projects/cabal/vendored/prettyprinter-1.7.2 prettyprinter-1.7.2 revision 0
+sdist projects/cabal/vendored/prettyprinter-ansi-terminal-1.1.4 prettyprinter-ansi-terminal-1.1.4 revision 0
+sdist projects/cabal/vendored/primitive-0.9.1.0 primitive-0.9.1.0 revision 1
+sdist projects/cabal/vendored/profunctors-5.6.3 profunctors-5.6.3 revision 0
+sdist projects/cabal/vendored/random-1.2.1.3 random-1.2.1.3 revision 0
+sdist projects/cabal/vendored/regex-base-0.94.0.3 regex-base-0.94.0.3 revision 0
+sdist projects/cabal/vendored/regex-posix-0.96.0.2 regex-posix-0.96.0.2 revision 0
+sdist projects/cabal/vendored/regex-tdfa-1.3.2.7 regex-tdfa-1.3.2.7 revision 0
+sdist projects/cabal/vendored/rere-0.2.0.2 rere-0.2.0.2 revision 2
+sdist projects/cabal/vendored/resolv-0.2.0.3 resolv-0.2.0.3 revision 0
+sdist projects/cabal/vendored/retry-0.9.3.1 retry-0.9.3.1 revision 0
+sdist projects/cabal/vendored/safe-exceptions-0.1.7.4 safe-exceptions-0.1.7.4 revision 1
+sdist projects/cabal/vendored/scientific-0.3.10.0 scientific-0.3.10.0 revision 0
+sdist projects/cabal/vendored/semaphore-compat-1.0.0 semaphore-compat-1.0.0 revision 4
+sdist projects/cabal/vendored/semialign-1.4 semialign-1.4 revision 0
+sdist projects/cabal/vendored/semigroupoids-6.0.2 semigroupoids-6.0.2 revision 1
+sdist projects/cabal/vendored/silently-1.2.5.4 silently-1.2.5.4 revision 0
+sdist projects/cabal/vendored/some-1.1 some-1.1 revision 0
+sdist projects/cabal/vendored/splitmix-0.1.3.2 splitmix-0.1.3.2 revision 0
+sdist projects/cabal/vendored/statistics-0.16.5.0 statistics-0.16.5.0 revision 1
+sdist projects/cabal/vendored/strict-0.5.1 strict-0.5.1 revision 1
+sdist projects/cabal/vendored/tagged-0.8.11 tagged-0.8.11 revision 0
+sdist projects/cabal/vendored/tar-0.7.2.0 tar-0.7.2.0 revision 0
+sdist projects/cabal/vendored/tasty-1.5.5 tasty-1.5.5 revision 0
+sdist projects/cabal/vendored/tasty-bench-0.5.1 tasty-bench-0.5.1 revision 0
+sdist projects/cabal/vendored/tasty-expected-failure-0.12.3 tasty-expected-failure-0.12.3 revision 0
+sdist projects/cabal/vendored/tasty-golden-2.3.6 tasty-golden-2.3.6 revision 0
+sdist projects/cabal/vendored/tasty-hunit-0.10.2 tasty-hunit-0.10.2 revision 0
+sdist projects/cabal/vendored/tasty-quickcheck-0.11.1 tasty-quickcheck-0.11.1 revision 7
+sdist projects/cabal/vendored/temporary-1.3 temporary-1.3 revision 0
+sdist projects/cabal/vendored/terminal-size-0.3.4 terminal-size-0.3.4 revision 1
+sdist projects/cabal/vendored/text-iso8601-0.2.0.0 text-iso8601-0.2.0.0 revision 1
+sdist projects/cabal/vendored/text-short-0.1.6.1 text-short-0.1.6.1 revision 0
+sdist projects/cabal/vendored/th-abstraction-0.7.2.0 th-abstraction-0.7.2.0 revision 0
+sdist projects/cabal/vendored/th-compat-0.1.7 th-compat-0.1.7 revision 0
+sdist projects/cabal/vendored/these-1.2.1 these-1.2.1 revision 3
+sdist projects/cabal/vendored/time-compat-1.9.9 time-compat-1.9.9 revision 1
+sdist projects/cabal/vendored/transformers-base-0.4.6.1 transformers-base-0.4.6.1 revision 0
+sdist projects/cabal/vendored/transformers-compat-0.8 transformers-compat-0.8 revision 0
+sdist projects/cabal/vendored/tree-diff-0.4.1 tree-diff-0.4.1 revision 1
+sdist projects/cabal/vendored/typed-process-0.2.13.0 typed-process-0.2.13.0 revision 0
+sdist projects/cabal/vendored/unbounded-delays-0.1.1.1 unbounded-delays-0.1.1.1 revision 0
+sdist projects/cabal/vendored/universe-base-1.1.4 universe-base-1.1.4 revision 3
+sdist projects/cabal/vendored/unliftio-core-0.2.1.0 unliftio-core-0.2.1.0 revision 4
+sdist projects/cabal/vendored/unordered-containers-0.2.21 unordered-containers-0.2.21 revision 2
+sdist projects/cabal/vendored/uuid-types-1.0.6.1 uuid-types-1.0.6.1 revision 0
+sdist projects/cabal/vendored/vec-0.5.1.1 vec-0.5.1.1 revision 0
+sdist projects/cabal/vendored/vector-0.13.2.0 vector-0.13.2.0 revision 5
+sdist projects/cabal/vendored/vector-algorithms-0.9.1.0 vector-algorithms-0.9.1.0 revision 1
+sdist projects/cabal/vendored/vector-binary-instances-0.2.5.2 vector-binary-instances-0.2.5.2 revision 5
+sdist projects/cabal/vendored/vector-stream-0.1.0.1 vector-stream-0.1.0.1 revision 4
+sdist projects/cabal/vendored/vector-th-unbox-0.2.2 vector-th-unbox-0.2.2 revision 9
+sdist projects/cabal/vendored/wherefrom-compat-0.2.0.0 wherefrom-compat-0.2.0.0 revision 5
+sdist projects/cabal/vendored/witherable-0.5 witherable-0.5 revision 2
+sdist projects/cabal/vendored/zinza-0.2.1 zinza-0.2.1 revision 2
+sdist projects/cabal/vendored/zlib-0.7.1.1 zlib-0.7.1.1 revision 1
+sdist projects/libtests/vendored/ChasingBottoms-1.3.1.17 ChasingBottoms-1.3.1.17 revision 1
+sdist projects/libtests/vendored/Glob-0.10.2 Glob-0.10.2 revision 3
+sdist projects/libtests/vendored/HUnit-1.6.2.0 HUnit-1.6.2.0 revision 0
+sdist projects/libtests/vendored/OneTuple-0.4.3 OneTuple-0.4.3 revision 0
+sdist projects/libtests/vendored/Only-0.1 Only-0.1 revision 2
+sdist projects/libtests/vendored/QuickCheck-2.15.0.1 QuickCheck-2.15.0.1 revision 1
+sdist projects/libtests/vendored/StateVar-1.2.2 StateVar-1.2.2 revision 0
+sdist projects/libtests/vendored/aeson-2.3.2.0 aeson-2.3.2.0 revision 1
+sdist projects/libtests/vendored/ansi-terminal-1.1.5 ansi-terminal-1.1.5 revision 0
+sdist projects/libtests/vendored/ansi-terminal-types-1.1.3 ansi-terminal-types-1.1.3 revision 0
+sdist projects/libtests/vendored/ansi-wl-pprint-1.1.1 ansi-wl-pprint-1.1.1 revision 0
+sdist projects/libtests/vendored/assoc-1.1.1 assoc-1.1.1 revision 2
+sdist projects/libtests/vendored/async-2.2.6 async-2.2.6 revision 0
+sdist projects/libtests/vendored/attoparsec-0.14.4 attoparsec-0.14.4 revision 6
+sdist projects/libtests/vendored/base-compat-0.14.1 base-compat-0.14.1 revision 0
+sdist projects/libtests/vendored/base-compat-batteries-0.14.1 base-compat-batteries-0.14.1 revision 0
+sdist projects/libtests/vendored/base-orphans-0.8.8.2 base-orphans-0.8.8.2 revision 0
+sdist projects/libtests/vendored/bifunctors-5.6.3 bifunctors-5.6.3 revision 1
+sdist projects/libtests/vendored/binary-orphans-1.0.6 binary-orphans-1.0.6 revision 0
+sdist projects/libtests/vendored/bitvec-1.1.6.0 bitvec-1.1.6.0 revision 0
+sdist projects/libtests/vendored/call-stack-0.4.0 call-stack-0.4.0 revision 0
+sdist projects/libtests/vendored/cassava-0.5.4.1 cassava-0.5.4.1 revision 0
+sdist projects/libtests/vendored/cereal-0.5.8.3 cereal-0.5.8.3 revision 0
+sdist projects/libtests/vendored/character-ps-0.1 character-ps-0.1 revision 0
+sdist projects/libtests/vendored/charset-0.3.12 charset-0.3.12 revision 0
+sdist projects/libtests/vendored/code-page-0.2.1 code-page-0.2.1 revision 0
+sdist projects/libtests/vendored/colour-2.3.7 colour-2.3.7 revision 0
+sdist projects/libtests/vendored/comonad-5.0.10 comonad-5.0.10 revision 0
+sdist projects/libtests/vendored/contravariant-1.5.6 contravariant-1.5.6 revision 0
+sdist projects/libtests/vendored/criterion-1.6.5.0 criterion-1.6.5.0 revision 1
+sdist projects/libtests/vendored/criterion-measurement-0.2.5.0 criterion-measurement-0.2.5.0 revision 0
+sdist projects/libtests/vendored/data-default-0.8.0.2 data-default-0.8.0.2 revision 0
+sdist projects/libtests/vendored/data-default-class-0.2.0.0 data-default-class-0.2.0.0 revision 0
+sdist projects/libtests/vendored/data-fix-0.3.4 data-fix-0.3.4 revision 2
+sdist projects/libtests/vendored/dense-linear-algebra-0.1.0.0 dense-linear-algebra-0.1.0.0 revision 0
+sdist projects/libtests/vendored/distributive-0.6.3 distributive-0.6.3 revision 0
+sdist projects/libtests/vendored/dlist-1.0 dlist-1.0 revision 2
+sdist projects/libtests/vendored/generic-deriving-1.14.7 generic-deriving-1.14.7 revision 0
+sdist projects/libtests/vendored/generic-random-1.5.0.1 generic-random-1.5.0.1 revision 0
+sdist projects/libtests/vendored/happy-2.2 happy-2.2 revision 0
+sdist projects/libtests/vendored/happy-lib-2.2 happy-lib-2.2 revision 0
+sdist projects/libtests/vendored/hashable-1.4.7.0 hashable-1.4.7.0 revision 0
+sdist projects/libtests/vendored/haskell-lexer-1.2.1 haskell-lexer-1.2.1 revision 0
+sdist projects/libtests/vendored/hostname-1.0 hostname-1.0 revision 0
+sdist projects/libtests/vendored/hsc2hs-0.68.10 hsc2hs-0.68.10 revision 5
+sdist projects/libtests/vendored/hspec-2.11.18 hspec-2.11.18 revision 0
+sdist projects/libtests/vendored/hspec-core-2.11.18 hspec-core-2.11.18 revision 0
+sdist projects/libtests/vendored/hspec-discover-2.11.18 hspec-discover-2.11.18 revision 0
+sdist projects/libtests/vendored/hspec-expectations-0.8.4 hspec-expectations-0.8.4 revision 2
+sdist projects/libtests/vendored/indexed-traversable-0.1.5 indexed-traversable-0.1.5 revision 0
+sdist projects/libtests/vendored/indexed-traversable-instances-0.1.2.1 indexed-traversable-instances-0.1.2.1 revision 0
+sdist projects/libtests/vendored/integer-conversion-0.1.1 integer-conversion-0.1.1 revision 2
+sdist projects/libtests/vendored/integer-logarithms-1.0.5 integer-logarithms-1.0.5 revision 0
+sdist projects/libtests/vendored/js-chart-2.9.4.1 js-chart-2.9.4.1 revision 0
+sdist projects/libtests/vendored/math-functions-0.3.4.4 math-functions-0.3.4.4 revision 0
+sdist projects/libtests/vendored/microstache-1.0.3.1 microstache-1.0.3.1 revision 1
+sdist projects/libtests/vendored/mwc-random-0.15.3.0 mwc-random-0.15.3.0 revision 0
+sdist projects/libtests/vendored/network-uri-2.6.4.2 network-uri-2.6.4.2 revision 1
+sdist projects/libtests/vendored/optparse-applicative-0.18.1.0 optparse-applicative-0.18.1.0 revision 1
+sdist projects/libtests/vendored/parallel-3.3.0.0 parallel-3.3.0.0 revision 1
+sdist projects/libtests/vendored/parsers-0.12.12 parsers-0.12.12 revision 1
+sdist projects/libtests/vendored/prettyprinter-1.7.2 prettyprinter-1.7.2 revision 0
+sdist projects/libtests/vendored/prettyprinter-ansi-terminal-1.1.4 prettyprinter-ansi-terminal-1.1.4 revision 0
+sdist projects/libtests/vendored/prettyprinter-compat-ansi-wl-pprint-1.1.1 prettyprinter-compat-ansi-wl-pprint-1.1.1 revision 0
+sdist projects/libtests/vendored/primitive-0.9.1.0 primitive-0.9.1.0 revision 1
+sdist projects/libtests/vendored/quickcheck-classes-base-0.6.2.0 quickcheck-classes-base-0.6.2.0 revision 1
+sdist projects/libtests/vendored/quickcheck-io-0.2.0 quickcheck-io-0.2.0 revision 0
+sdist projects/libtests/vendored/random-1.2.1.3 random-1.2.1.3 revision 0
+sdist projects/libtests/vendored/regex-base-0.94.0.3 regex-base-0.94.0.3 revision 0
+sdist projects/libtests/vendored/regex-posix-0.96.0.2 regex-posix-0.96.0.2 revision 0
+sdist projects/libtests/vendored/scientific-0.3.10.0 scientific-0.3.10.0 revision 0
+sdist projects/libtests/vendored/semialign-1.4 semialign-1.4 revision 0
+sdist projects/libtests/vendored/semigroupoids-6.0.2 semigroupoids-6.0.2 revision 1
+sdist projects/libtests/vendored/splitmix-0.1.3.2 splitmix-0.1.3.2 revision 0
+sdist projects/libtests/vendored/statistics-0.16.5.0 statistics-0.16.5.0 revision 1
+sdist projects/libtests/vendored/strict-0.5.1 strict-0.5.1 revision 1
+sdist projects/libtests/vendored/syb-0.7.4 syb-0.7.4 revision 0
+sdist projects/libtests/vendored/tagged-0.8.11 tagged-0.8.11 revision 0
+sdist projects/libtests/vendored/tasty-1.5.5 tasty-1.5.5 revision 0
+sdist projects/libtests/vendored/tasty-bench-0.5.1 tasty-bench-0.5.1 revision 0
+sdist projects/libtests/vendored/tasty-expected-failure-0.12.3 tasty-expected-failure-0.12.3 revision 0
+sdist projects/libtests/vendored/tasty-golden-2.3.6 tasty-golden-2.3.6 revision 0
+sdist projects/libtests/vendored/tasty-hunit-0.10.2 tasty-hunit-0.10.2 revision 0
+sdist projects/libtests/vendored/tasty-quickcheck-0.11.1 tasty-quickcheck-0.11.1 revision 7
+sdist projects/libtests/vendored/temporary-1.3 temporary-1.3 revision 0
+sdist projects/libtests/vendored/terminal-size-0.3.4 terminal-size-0.3.4 revision 1
+sdist projects/libtests/vendored/test-framework-0.8.2.3 test-framework-0.8.2.3 revision 1
+sdist projects/libtests/vendored/test-framework-hunit-0.3.0.3 test-framework-hunit-0.3.0.3 revision 0
+sdist projects/libtests/vendored/test-framework-quickcheck2-0.3.0.7 test-framework-quickcheck2-0.3.0.7 revision 0
+sdist projects/libtests/vendored/text-iso8601-0.2.0.0 text-iso8601-0.2.0.0 revision 1
+sdist projects/libtests/vendored/text-short-0.1.6.1 text-short-0.1.6.1 revision 0
+sdist projects/libtests/vendored/th-abstraction-0.7.2.0 th-abstraction-0.7.2.0 revision 0
+sdist projects/libtests/vendored/th-compat-0.1.7 th-compat-0.1.7 revision 0
+sdist projects/libtests/vendored/these-1.2.1 these-1.2.1 revision 3
+sdist projects/libtests/vendored/time-compat-1.9.6.1 time-compat-1.9.6.1 revision 6
+sdist projects/libtests/vendored/transformers-compat-0.7.2 transformers-compat-0.7.2 revision 0
+sdist projects/libtests/vendored/tree-diff-0.4.1 tree-diff-0.4.1 revision 1
+sdist projects/libtests/vendored/typed-process-0.2.13.0 typed-process-0.2.13.0 revision 0
+sdist projects/libtests/vendored/unbounded-delays-0.1.1.1 unbounded-delays-0.1.1.1 revision 0
+sdist projects/libtests/vendored/unliftio-core-0.2.1.0 unliftio-core-0.2.1.0 revision 4
+sdist projects/libtests/vendored/unordered-containers-0.2.21 unordered-containers-0.2.21 revision 2
+sdist projects/libtests/vendored/utf8-string-1.0.2 utf8-string-1.0.2 revision 0
+sdist projects/libtests/vendored/uuid-types-1.0.6.1 uuid-types-1.0.6.1 revision 0
+sdist projects/libtests/vendored/vector-0.13.2.0 vector-0.13.2.0 revision 5
+sdist projects/libtests/vendored/vector-algorithms-0.9.1.0 vector-algorithms-0.9.1.0 revision 1
+sdist projects/libtests/vendored/vector-binary-instances-0.2.5.2 vector-binary-instances-0.2.5.2 revision 5
+sdist projects/libtests/vendored/vector-stream-0.1.0.1 vector-stream-0.1.0.1 revision 4
+sdist projects/libtests/vendored/vector-th-unbox-0.2.2 vector-th-unbox-0.2.2 revision 9
+sdist projects/libtests/vendored/witherable-0.5 witherable-0.5 revision 2
+sdist projects/libtests/vendored/xml-1.3.14 xml-1.3.14 revision 2
+sdist projects/libtests/vendored/zlib-0.7.1.1 zlib-0.7.1.1 revision 1
+sdist projects/purescript/vendored/Glob-0.10.2 Glob-0.10.2 revision 3
+sdist projects/purescript/vendored/OneTuple-0.4.3 OneTuple-0.4.3 revision 0
+sdist projects/purescript/vendored/QuickCheck-2.18.0.0 QuickCheck-2.18.0.0 revision 0
+sdist projects/purescript/vendored/StateVar-1.2.2 StateVar-1.2.2 revision 0
+sdist projects/purescript/vendored/adjunctions-4.4.4 adjunctions-4.4.4 revision 0
+sdist projects/purescript/vendored/aeson-2.2.5.1 aeson-2.2.5.1 revision 0
+sdist projects/purescript/vendored/aeson-better-errors-0.9.1.4 aeson-better-errors-0.9.1.4 revision 0
+sdist projects/purescript/vendored/alex-3.5.4.2 alex-3.5.4.2 revision 0
+sdist projects/purescript/vendored/ansi-terminal-1.1.5 ansi-terminal-1.1.5 revision 0
+sdist projects/purescript/vendored/ansi-terminal-types-1.1.3 ansi-terminal-types-1.1.3 revision 0
+sdist projects/purescript/vendored/assoc-1.1.1 assoc-1.1.1 revision 2
+sdist projects/purescript/vendored/async-2.2.6 async-2.2.6 revision 0
+sdist projects/purescript/vendored/attoparsec-0.14.4 attoparsec-0.14.4 revision 6
+sdist projects/purescript/vendored/auto-update-0.2.8 auto-update-0.2.8 revision 0
+sdist projects/purescript/vendored/base-compat-0.15.0 base-compat-0.15.0 revision 0
+sdist projects/purescript/vendored/base-orphans-0.9.4 base-orphans-0.9.4 revision 0
+sdist projects/purescript/vendored/basement-0.0.16 basement-0.0.16 revision 0
+sdist projects/purescript/vendored/bifunctors-5.6.3 bifunctors-5.6.3 revision 1
+sdist projects/purescript/vendored/bitvec-1.1.6.0 bitvec-1.1.6.0 revision 0
+sdist projects/purescript/vendored/blaze-builder-0.4.4.1 blaze-builder-0.4.4.1 revision 0
+sdist projects/purescript/vendored/blaze-html-0.9.2.0 blaze-html-0.9.2.0 revision 1
+sdist projects/purescript/vendored/blaze-markup-0.8.3.0 blaze-markup-0.8.3.0 revision 2
+sdist projects/purescript/vendored/boring-0.2.2.1 boring-0.2.2.1 revision 1
+sdist projects/purescript/vendored/bower-json-1.1.0.0 bower-json-1.1.0.0 revision 0
+sdist projects/purescript/vendored/boxes-0.1.5 boxes-0.1.5 revision 0
+sdist projects/purescript/vendored/call-stack-0.4.0 call-stack-0.4.0 revision 0
+sdist projects/purescript/vendored/cborg-0.2.10.0 cborg-0.2.10.0 revision 3
+sdist projects/purescript/vendored/character-ps-0.1 character-ps-0.1 revision 0
+sdist projects/purescript/vendored/clock-0.8.4 clock-0.8.4 revision 0
+sdist projects/purescript/vendored/colour-2.3.7 colour-2.3.7 revision 0
+sdist projects/purescript/vendored/comonad-5.0.10 comonad-5.0.10 revision 0
+sdist projects/purescript/vendored/conduit-1.3.6.1 conduit-1.3.6.1 revision 0
+sdist projects/purescript/vendored/conduit-extra-1.3.8 conduit-extra-1.3.8 revision 1
+sdist projects/purescript/vendored/constraints-0.14.4 constraints-0.14.4 revision 0
+sdist projects/purescript/vendored/contravariant-1.5.6 contravariant-1.5.6 revision 0
+sdist projects/purescript/vendored/cryptonite-0.30 cryptonite-0.30 revision 0
+sdist projects/purescript/vendored/css-text-0.1.3.0 css-text-0.1.3.0 revision 0
+sdist projects/purescript/vendored/data-default-0.7.1.3 data-default-0.7.1.3 revision 0
+sdist projects/purescript/vendored/data-default-class-0.1.2.2 data-default-class-0.1.2.2 revision 0
+sdist projects/purescript/vendored/data-default-instances-containers-0.1.0.3 data-default-instances-containers-0.1.0.3 revision 0
+sdist projects/purescript/vendored/data-default-instances-dlist-0.0.1.2 data-default-instances-dlist-0.0.1.2 revision 0
+sdist projects/purescript/vendored/data-default-instances-old-locale-0.0.1.2 data-default-instances-old-locale-0.0.1.2 revision 0
+sdist projects/purescript/vendored/data-fix-0.3.4 data-fix-0.3.4 revision 2
+sdist projects/purescript/vendored/data-ordlist-0.4.7.0 data-ordlist-0.4.7.0 revision 0
+sdist projects/purescript/vendored/distributive-0.6.3 distributive-0.6.3 revision 0
+sdist projects/purescript/vendored/dlist-1.0 dlist-1.0 revision 2
+sdist projects/purescript/vendored/easy-file-0.2.6 easy-file-0.2.6 revision 0
+sdist projects/purescript/vendored/edit-distance-0.2.2.1 edit-distance-0.2.2.1 revision 1
+sdist projects/purescript/vendored/fast-logger-3.2.9 fast-logger-3.2.9 revision 0
+sdist projects/purescript/vendored/file-embed-0.0.16.0 file-embed-0.0.16.0 revision 0
+sdist projects/purescript/vendored/free-5.2 free-5.2 revision 8
+sdist projects/purescript/vendored/gitrev-1.3.1 gitrev-1.3.1 revision 0
+sdist projects/purescript/vendored/half-0.3.3 half-0.3.3 revision 3
+sdist projects/purescript/vendored/happy-2.0.2 happy-2.0.2 revision 0
+sdist projects/purescript/vendored/happy-lib-2.0.2 happy-lib-2.0.2 revision 0
+sdist projects/purescript/vendored/hashable-1.5.1.0 hashable-1.5.1.0 revision 0
+sdist projects/purescript/vendored/hsc2hs-0.68.10 hsc2hs-0.68.10 revision 5
+sdist projects/purescript/vendored/indexed-traversable-0.1.5 indexed-traversable-0.1.5 revision 0
+sdist projects/purescript/vendored/indexed-traversable-instances-0.1.2.1 indexed-traversable-instances-0.1.2.1 revision 0
+sdist projects/purescript/vendored/integer-conversion-0.1.1 integer-conversion-0.1.1 revision 2
+sdist projects/purescript/vendored/integer-logarithms-1.0.5 integer-logarithms-1.0.5 revision 0
+sdist projects/purescript/vendored/invariant-0.6.5 invariant-0.6.5 revision 0
+sdist projects/purescript/vendored/kan-extensions-5.2.8 kan-extensions-5.2.8 revision 0
+sdist projects/purescript/vendored/language-javascript-0.7.0.0 language-javascript-0.7.0.0 revision 0
+sdist projects/purescript/vendored/lens-5.3.6 lens-5.3.6 revision 0
+sdist projects/purescript/vendored/lifted-async-0.10.2.7 lifted-async-0.10.2.7 revision 0
+sdist projects/purescript/vendored/lifted-base-0.2.3.12 lifted-base-0.2.3.12 revision 0
+sdist projects/purescript/vendored/memory-0.18.0 memory-0.18.0 revision 1
+sdist projects/purescript/vendored/monad-control-1.0.3.1 monad-control-1.0.3.1 revision 0
+sdist projects/purescript/vendored/monad-logger-0.3.42 monad-logger-0.3.42 revision 0
+sdist projects/purescript/vendored/monad-loops-0.4.3 monad-loops-0.4.3 revision 0
+sdist projects/purescript/vendored/mono-traversable-1.0.21.0 mono-traversable-1.0.21.0 revision 0
+sdist projects/purescript/vendored/monoidal-containers-0.6.8.0 monoidal-containers-0.6.8.0 revision 0
+sdist projects/purescript/vendored/mtl-compat-0.2.2 mtl-compat-0.2.2 revision 0
+sdist projects/purescript/vendored/network-3.2.12.0 network-3.2.12.0 revision 0
+sdist projects/purescript/vendored/network-uri-2.6.4.2 network-uri-2.6.4.2 revision 1
+sdist projects/purescript/vendored/newtype-0.2.2.1 newtype-0.2.2.1 revision 0
+sdist projects/purescript/vendored/old-locale-1.0.0.7 old-locale-1.0.0.7 revision 2
+sdist projects/purescript/vendored/optparse-applicative-0.18.1.0 optparse-applicative-0.18.1.0 revision 1
+sdist projects/purescript/vendored/parallel-3.2.2.0 parallel-3.2.2.0 revision 10
+sdist projects/purescript/vendored/prettyprinter-1.7.2 prettyprinter-1.7.2 revision 0
+sdist projects/purescript/vendored/prettyprinter-ansi-terminal-1.1.4 prettyprinter-ansi-terminal-1.1.4 revision 0
+sdist projects/purescript/vendored/primitive-0.9.1.0 primitive-0.9.1.0 revision 1
+sdist projects/purescript/vendored/profunctors-5.6.3 profunctors-5.6.3 revision 0
+sdist projects/purescript/vendored/protolude-0.3.5 protolude-0.3.5 revision 0
+sdist projects/purescript/vendored/random-1.3.1 random-1.3.1 revision 0
+sdist projects/purescript/vendored/reflection-2.1.9 reflection-2.1.9 revision 1
+sdist projects/purescript/vendored/regex-base-0.94.0.3 regex-base-0.94.0.3 revision 0
+sdist projects/purescript/vendored/regex-tdfa-1.3.2.7 regex-tdfa-1.3.2.7 revision 0
+sdist projects/purescript/vendored/resourcet-1.3.0 resourcet-1.3.0 revision 0
+sdist projects/purescript/vendored/safe-0.3.21 safe-0.3.21 revision 1
+sdist projects/purescript/vendored/scientific-0.3.10.0 scientific-0.3.10.0 revision 0
+sdist projects/purescript/vendored/semialign-1.3.1.1 semialign-1.3.1.1 revision 0
+sdist projects/purescript/vendored/semigroupoids-6.0.2 semigroupoids-6.0.2 revision 1
+sdist projects/purescript/vendored/semigroups-0.20.1 semigroups-0.20.1 revision 0
+sdist projects/purescript/vendored/serialise-0.2.6.1 serialise-0.2.6.1 revision 5
+sdist projects/purescript/vendored/sourcemap-0.1.7 sourcemap-0.1.7 revision 0
+sdist projects/purescript/vendored/split-0.2.5.1 split-0.2.5.1 revision 0
+sdist projects/purescript/vendored/splitmix-0.1.3.2 splitmix-0.1.3.2 revision 0
+sdist projects/purescript/vendored/stm-chans-3.0.0.11 stm-chans-3.0.0.11 revision 0
+sdist projects/purescript/vendored/streaming-commons-0.2.3.1 streaming-commons-0.2.3.1 revision 0
+sdist projects/purescript/vendored/strict-0.5.1 strict-0.5.1 revision 1
+sdist projects/purescript/vendored/stringsearch-0.3.6.6 stringsearch-0.3.6.6 revision 2
+sdist projects/purescript/vendored/syb-0.7.4 syb-0.7.4 revision 0
+sdist projects/purescript/vendored/tagged-0.8.11 tagged-0.8.11 revision 0
+sdist projects/purescript/vendored/tagsoup-0.14.8 tagsoup-0.14.8 revision 0
+sdist projects/purescript/vendored/tasty-1.5.5 tasty-1.5.5 revision 0
+sdist projects/purescript/vendored/terminal-size-0.3.4 terminal-size-0.3.4 revision 1
+sdist projects/purescript/vendored/text-iso8601-0.1.1.2 text-iso8601-0.1.1.2 revision 0
+sdist projects/purescript/vendored/text-short-0.1.6.1 text-short-0.1.6.1 revision 0
+sdist projects/purescript/vendored/th-abstraction-0.7.2.0 th-abstraction-0.7.2.0 revision 0
+sdist projects/purescript/vendored/th-compat-0.1.7 th-compat-0.1.7 revision 0
+sdist projects/purescript/vendored/these-1.2.1 these-1.2.1 revision 3
+sdist projects/purescript/vendored/time-compat-1.9.9 time-compat-1.9.9 revision 1
+sdist projects/purescript/vendored/transformers-base-0.4.6.1 transformers-base-0.4.6.1 revision 0
+sdist projects/purescript/vendored/transformers-compat-0.7.2 transformers-compat-0.7.2 revision 0
+sdist projects/purescript/vendored/typed-process-0.2.13.0 typed-process-0.2.13.0 revision 0
+sdist projects/purescript/vendored/uniplate-1.6.13 uniplate-1.6.13 revision 1
+sdist projects/purescript/vendored/unix-compat-0.7.4.1 unix-compat-0.7.4.1 revision 0
+sdist projects/purescript/vendored/unix-time-0.6.0 unix-time-0.6.0 revision 0
+sdist projects/purescript/vendored/unliftio-core-0.2.1.0 unliftio-core-0.2.1.0 revision 4
+sdist projects/purescript/vendored/unordered-containers-0.2.21 unordered-containers-0.2.21 revision 2
+sdist projects/purescript/vendored/utf8-string-1.0.2 utf8-string-1.0.2 revision 0
+sdist projects/purescript/vendored/uuid-types-1.0.6.1 uuid-types-1.0.6.1 revision 0
+sdist projects/purescript/vendored/vector-0.13.2.0 vector-0.13.2.0 revision 5
+sdist projects/purescript/vendored/vector-algorithms-0.9.1.0 vector-algorithms-0.9.1.0 revision 1
+sdist projects/purescript/vendored/vector-stream-0.1.0.1 vector-stream-0.1.0.1 revision 4
+sdist projects/purescript/vendored/void-0.7.4 void-0.7.4 revision 1
+sdist projects/purescript/vendored/witherable-0.5 witherable-0.5 revision 2
+sdist projects/purescript/vendored/xss-sanitize-0.3.7.2 xss-sanitize-0.3.7.2 revision 1
+sdist projects/purescript/vendored/zlib-0.7.1.1 zlib-0.7.1.1 revision 1
+sdist vendored/Chart Chart-1.9.5 revision 3
+sdist vendored/ChasingBottoms ChasingBottoms-1.3.1.17 revision 1
+sdist vendored/Crypto Crypto-4.2.5.2 revision 0
+sdist vendored/Decimal Decimal-0.5.2 revision 0
+sdist vendored/HStringTemplate HStringTemplate-0.8.8 revision 10
+sdist vendored/HsOpenSSL HsOpenSSL-0.11.7.11 revision 0
+sdist vendored/IfElse IfElse-0.85 revision 0
+sdist vendored/JuicyPixels JuicyPixels-3.3.9 revision 1
+sdist vendored/Only Only-0.1 revision 2
+sdist vendored/QuickCheck QuickCheck-2.19.0.0 revision 0
+sdist vendored/RSA RSA-2.4.1 revision 2
+sdist vendored/SHA SHA-1.6.4.4 revision 0
+sdist vendored/SafeSemaphore SafeSemaphore-0.10.1 revision 1
+sdist vendored/ap-normalize ap-normalize-0.1.0.1 revision 0
+sdist vendored/async async-2.2.6 revision 0
+sdist vendored/auto-update auto-update-0.2.8 revision 0
+sdist vendored/barbies barbies-2.1.1.0 revision 0
+sdist vendored/base16 base16-2.0 revision 0
+sdist vendored/base16-bytestring base16-bytestring-1.0.2.0 revision 1
+sdist vendored/base64 base64-2.1 revision 0
+sdist vendored/base64-bytestring base64-bytestring-1.2.1.0 revision 1
+sdist vendored/bimap bimap-0.5.0 revision 0
+sdist vendored/blake3 blake3-0.3.1 revision 0
+sdist vendored/bloomfilter bloomfilter-2.0.1.3 revision 0
+sdist vendored/boomerang boomerang-1.4.9.4 revision 0
+sdist vendored/byteorder byteorder-1.0.4 revision 0
+sdist vendored/case-insensitive case-insensitive-1.2.2.0 revision 0
+sdist vendored/cereal cereal-0.5.8.3 revision 0
+sdist vendored/clientsession clientsession-0.9.3.0 revision 0
+sdist vendored/cmdargs cmdargs-0.10.22 revision 0
+sdist vendored/colour colour-2.3.7 revision 0
+sdist vendored/concurrent-output concurrent-output-1.10.21 revision 0
+sdist vendored/conduit conduit-1.3.6.1 revision 0
+sdist vendored/conduit-extra conduit-extra-1.3.8 revision 1
+sdist vendored/config-ini config-ini-0.2.7.0 revision 2
+sdist vendored/cookie cookie-0.5.1 revision 0
+sdist vendored/crypto-api crypto-api-0.13.3 revision 1
+sdist vendored/crypton-conduit crypton-conduit-0.3.1 revision 0
+sdist vendored/crypton-x509 crypton-x509-1.10.1 revision 0
+sdist vendored/crypton-x509-store crypton-x509-store-1.10.0 revision 0
+sdist vendored/crypton-x509-system crypton-x509-system-1.10.0 revision 0
+sdist vendored/crypton-x509-validation crypton-x509-validation-1.10.1 revision 0
+sdist vendored/css-text css-text-0.1.3.0 revision 0
+sdist vendored/csv csv-0.1.2 revision 0
+sdist vendored/data-clist data-clist-0.2 revision 1
+sdist vendored/data-default-class data-default-class-0.2.0.0 revision 0
+sdist vendored/dense-linear-algebra dense-linear-algebra-0.1.0.0 revision 0
+sdist vendored/digest digest-0.0.2.1 revision 0
+sdist vendored/directory-ospath-streaming directory-ospath-streaming-0.3 revision 1
+sdist vendored/dlist dlist-1.0 revision 2
+sdist vendored/easy-file easy-file-0.2.6 revision 0
+sdist vendored/encoding encoding-0.10.3 revision 0
+sdist vendored/erf erf-2.0.0.0 revision 0
+sdist vendored/extensible-exceptions extensible-exceptions-0.1.1.4 revision 0
+sdist vendored/fast-logger fast-logger-3.2.9 revision 0
+sdist vendored/fastcgi fastcgi-3001.0.2.5 revision 0
+sdist vendored/fdo-notify fdo-notify-0.3.1 revision 0
+sdist vendored/fgl fgl-5.8.3.1 revision 0
+sdist vendored/file-embed file-embed-0.0.16.0 revision 0
+sdist vendored/filepath-bytestring filepath-bytestring-1.5.2.0.5 revision 0
+sdist vendored/foldl foldl-1.4.18 revision 2
+sdist vendored/fsnotify fsnotify-0.4.4.0 revision 0
+sdist vendored/generic-lens generic-lens-2.3.0.0 revision 0
+sdist vendored/ghc-hs-meta ghc-hs-meta-0.1.5.0 revision 0
+sdist vendored/git-annex git-annex-10.20261026 revision 0
+sdist vendored/git-lfs git-lfs-1.2.5 revision 0
+sdist vendored/githash githash-0.1.7.0 revision 0
+sdist vendored/haddock-library haddock-library-1.11.0 revision 6
+sdist vendored/happstack happstack-7.0.2 revision 0
+sdist vendored/happstack-fastcgi happstack-fastcgi-0.1.5 revision 0
+sdist vendored/happstack-hamlet happstack-hamlet-7.0.4 revision 0
+sdist vendored/happstack-jmacro happstack-jmacro-7.0.12.6 revision 0
+sdist vendored/happstack-lite happstack-lite-7.3.8 revision 0
+sdist vendored/happstack-server happstack-server-7.9.5 revision 0
+sdist vendored/happstack-server-tls happstack-server-tls-7.2.1.7 revision 0
+sdist vendored/happy happy-2.2 revision 0
+sdist vendored/happy-lib happy-lib-2.2 revision 0
+sdist vendored/harp harp-0.4.3.6 revision 0
+sdist vendored/hashable hashable-1.5.1.0 revision 0
+sdist vendored/hashtables hashtables-1.4.2 revision 0
+sdist vendored/hjsmin hjsmin-0.2.1 revision 0
+sdist vendored/hledger-ui hledger-ui-1.52.4 revision 1
+sdist vendored/hostname hostname-1.0 revision 0
+sdist vendored/hourglass hourglass-0.2.12 revision 1
+sdist vendored/hpke hpke-0.4.0 revision 0
+sdist vendored/hscolour hscolour-1.25 revision 0
+sdist vendored/hslua-module-zip hslua-module-zip-1.2.1 revision 1
+sdist vendored/hsx2hs hsx2hs-0.14.1.11 revision 0
+sdist vendored/html html-1.0.1.2 revision 0
+sdist vendored/html-conduit html-conduit-1.3.2.2 revision 0
+sdist vendored/http-client http-client-0.7.19 revision 0
+sdist vendored/http-client-restricted http-client-restricted-0.1.1 revision 0
+sdist vendored/http-client-tls http-client-tls-0.4.0 revision 0
+sdist vendored/http-conduit http-conduit-2.3.9.1 revision 1
+sdist vendored/iconv iconv-0.4.1.3 revision 1
+sdist vendored/insert-ordered-containers insert-ordered-containers-0.3.0.1 revision 2
+sdist vendored/interpolatedstring-perl6 interpolatedstring-perl6-1.0.2 revision 0
+sdist vendored/jira-wiki-markup jira-wiki-markup-1.5.1 revision 1
+sdist vendored/jmacro jmacro-0.6.18 revision 0
+sdist vendored/js-chart js-chart-2.9.4.1 revision 0
+sdist vendored/jwt jwt-0.12.0 revision 0
+sdist vendored/language-javascript language-javascript-0.7.1.0 revision 0
+sdist vendored/libyaml libyaml-0.1.4 revision 0
+sdist vendored/libyaml-clib libyaml-clib-0.2.5 revision 0
+sdist vendored/lift-type lift-type-0.1.2.0 revision 0
+sdist vendored/lucid lucid-2.11.20260427 revision 0
+sdist vendored/magic magic-1.1 revision 0
+sdist vendored/managed managed-1.0.11 revision 0
+sdist vendored/mime-types mime-types-0.1.2.2 revision 0
+sdist vendored/mmorph mmorph-1.2.2 revision 2
+sdist vendored/monad-control monad-control-1.0.3.1 revision 0
+sdist vendored/monad-logger monad-logger-0.3.42 revision 0
+sdist vendored/monad-loops monad-loops-0.4.3 revision 0
+sdist vendored/mono-traversable mono-traversable-1.0.21.0 revision 0
+sdist vendored/mountpoints mountpoints-1.0.2 revision 0
+sdist vendored/network network-3.2.12.0 revision 0
+sdist vendored/network-byte-order network-byte-order-0.1.9 revision 0
+sdist vendored/network-control network-control-0.1.7 revision 0
+sdist vendored/nothunks nothunks-0.3.2 revision 0
+sdist vendored/old-locale old-locale-1.0.0.7 revision 2
+sdist vendored/old-time old-time-1.1.1.0 revision 0
+sdist vendored/optional-args optional-args-1.0.2 revision 2
+sdist vendored/optparse-applicative optparse-applicative-0.19.0.0 revision 1
+sdist vendored/ordered-containers ordered-containers-0.2.5 revision 0
+sdist vendored/pandoc pandoc-3.13 revision 0
+sdist vendored/parallel parallel-3.3.0.0 revision 1
+sdist vendored/path path-0.9.6 revision 1
+sdist vendored/persistent persistent-2.18.1.0 revision 0
+sdist vendored/persistent-sqlite persistent-sqlite-2.13.3.1 revision 0
+sdist vendored/pretty-show pretty-show-1.10 revision 0
+sdist vendored/primitive primitive-0.9.1.0 revision 1
+sdist vendored/pureMD5 pureMD5-2.1.4 revision 0
+sdist vendored/quickcheck-classes-base quickcheck-classes-base-0.6.2.0 revision 1
+sdist vendored/quote-quot quote-quot-0.2.2.0 revision 0
+sdist vendored/ram ram-0.22.1 revision 0
+sdist vendored/random random-1.3.1 revision 0
+sdist vendored/recv recv-0.1.3 revision 0
+sdist vendored/reform reform-0.2.7.6 revision 0
+sdist vendored/reform-happstack reform-happstack-0.2.5.8 revision 0
+sdist vendored/sandi sandi-0.5 revision 1
+sdist vendored/sdl2 sdl2-2.5.6.1 revision 0
+sdist vendored/sendfile sendfile-0.7.11.6 revision 0
+sdist vendored/serialise serialise-0.2.6.1 revision 5
+sdist vendored/servant-swagger servant-swagger-1.2.3 revision 3
+sdist vendored/shakespeare shakespeare-2.2.0 revision 0
+sdist vendored/simple-reflect simple-reflect-0.3.3 revision 0
+sdist vendored/singleton-bool singleton-bool-0.1.8 revision 2
+sdist vendored/skein skein-1.0.9.4 revision 0
+sdist vendored/skylighting skylighting-0.15.0.1 revision 0
+sdist vendored/smallcheck smallcheck-1.2.2 revision 0
+sdist vendored/socks socks-0.6.1 revision 0
+sdist vendored/split split-0.2.5.1 revision 0
+sdist vendored/strict strict-0.5.1 revision 1
+sdist vendored/string-qq string-qq-0.0.6 revision 0
+sdist vendored/stringsearch stringsearch-0.3.6.6 revision 2
+sdist vendored/swagger2 swagger2-2.9.1 revision 0
+sdist vendored/syb-with-class syb-with-class-0.6.1.14 revision 0
+sdist vendored/tagged tagged-0.9 revision 0
+sdist vendored/tar tar-0.7.2.0 revision 0
+sdist vendored/tasty tasty-1.5.5 revision 0
+sdist vendored/tasty-bench tasty-bench-0.5.1 revision 0
+sdist vendored/tasty-hunit tasty-hunit-0.10.2 revision 0
+sdist vendored/tasty-hunit-compat tasty-hunit-compat-0.2.0.1 revision 0
+sdist vendored/tasty-quickcheck tasty-quickcheck-0.11.1 revision 7
+sdist vendored/tasty-rerun tasty-rerun-1.1.20 revision 4
+sdist vendored/tasty-smallcheck tasty-smallcheck-0.8.2 revision 1
+sdist vendored/test-framework test-framework-0.8.2.3 revision 1
+sdist vendored/text-ansi text-ansi-0.3.0.1 revision 3
+sdist vendored/text-builder-linear text-builder-linear-0.1.4 revision 0
+sdist vendored/text-conversions text-conversions-0.3.1.1 revision 0
+sdist vendored/time-compat time-compat-1.9.9 revision 1
+sdist vendored/time-locale-compat time-locale-compat-0.1.1.5 revision 0
+sdist vendored/time-manager time-manager-0.5.2 revision 0
+sdist vendored/timeit timeit-2.0 revision 2
+sdist vendored/tls-session-manager tls-session-manager-0.1.2 revision 0
+sdist vendored/torrent torrent-10000.1.3 revision 0
+sdist vendored/turtle turtle-1.6.2 revision 3
+sdist vendored/typed-process typed-process-0.2.13.0 revision 0
+sdist vendored/uglymemo uglymemo-0.1.0.1 revision 0
+sdist vendored/universe-base universe-base-1.1.4 revision 3
+sdist vendored/unliftio unliftio-0.2.25.1 revision 0
+sdist vendored/unliftio-core unliftio-core-0.2.1.0 revision 4
+sdist vendored/userid userid-0.1.3.8 revision 0
+sdist vendored/utility-ht utility-ht-0.0.17.2 revision 0
+sdist vendored/vty-crossplatform vty-crossplatform-0.5.0.0 revision 0
+sdist vendored/wai-logger wai-logger-2.5.1 revision 0
+sdist vendored/web-routes web-routes-0.27.16 revision 0
+sdist vendored/web-routes-boomerang web-routes-boomerang-0.28.4.5 revision 0
+sdist vendored/web-routes-happstack web-routes-happstack-0.23.12.4 revision 0
+sdist vendored/web-routes-th web-routes-th-0.22.8.3 revision 0
+sdist vendored/weigh weigh-0.0.18 revision 0
+sdist vendored/witherable witherable-0.5 revision 2
+sdist vendored/wizards wizards-1.0.3 revision 3
+sdist vendored/wl-pprint-annotated wl-pprint-annotated-0.1.0.2 revision 0
+sdist vendored/x509 x509-1.7.7 revision 0
+sdist vendored/xdg-basedir xdg-basedir-0.2.2 revision 0
+sdist vendored/xml xml-1.3.14 revision 2
+sdist vendored/xml-hamlet xml-hamlet-0.5.0.3 revision 0
+sdist vendored/xml-types xml-types-0.3.8 revision 0
+sdist vendored/xss-sanitize xss-sanitize-0.3.7.2 revision 1
+sdist vendored/yesod yesod-1.6.2.3 revision 0
+sdist vendored/yesod-core yesod-core-1.7.0.0 revision 0
+sdist vendored/yesod-form yesod-form-1.7.11 revision 0
+sdist vendored/yesod-persistent yesod-persistent-1.6.0.9 revision 0
+sdist vendored/yesod-static yesod-static-1.6.1.3 revision 0
+sdist vendored/yesod-test yesod-test-1.7.0.3 revision 0

@@ -1,0 +1,20 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/text/tracking-spacing-03.typ"
+    ( line 2 , column 2 )
+    (Set
+       (Ident (Identifier "text"))
+       [ KeyValArg (Identifier "tracking") (Literal (Numeric 0.3 Em)) ])
+, SoftBreak
+, Text "\1575\1604\1606\1589"
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+النص], 
+                      tracking: 0.3em), 
+                 parbreak() })

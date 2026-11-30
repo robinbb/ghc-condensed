@@ -1,0 +1,8 @@
+dist/
+dist-newstyle
+.stack-work/
+stack.yaml.lock
+.travis.yml.sav
+*.hi
+*.o
+cabal.project.local

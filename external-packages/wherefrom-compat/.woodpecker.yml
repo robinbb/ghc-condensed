@@ -1,0 +1,14 @@
+matrix:
+  GHC_VERSION:
+    - 9.2.8
+    - 9.4.7
+    - 9.6.3
+    - 9.8.1
+
+steps:
+  build:
+    image: haskell:${GHC_VERSION}
+    commands:
+      - cabal update
+      - cabal build
+      - cabal test

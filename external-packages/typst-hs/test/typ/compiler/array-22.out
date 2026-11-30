@@ -1,0 +1,50 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/compiler/array-22.typ"
+    ( line 2 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg
+           (FuncCall
+              (FieldAccess (Ident (Identifier "fold")) (Array []))
+              [ NormalArg (Literal (String "hi"))
+              , NormalArg (Ident (Identifier "grid"))
+              ])
+       , NormalArg (Literal (String "hi"))
+       ])
+, SoftBreak
+, Code
+    "typ/compiler/array-22.typ"
+    ( line 3 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg
+           (FuncCall
+              (FieldAccess
+                 (Ident (Identifier "fold"))
+                 (Array
+                    [ Reg (Literal (Int 1))
+                    , Reg (Literal (Int 2))
+                    , Reg (Literal (Int 3))
+                    , Reg (Literal (Int 4))
+                    ]))
+              [ NormalArg (Literal (Int 0))
+              , NormalArg
+                  (FuncExpr
+                     [ NormalParam (Identifier "s") , NormalParam (Identifier "x") ]
+                     (Plus (Ident (Identifier "s")) (Ident (Identifier "x"))))
+              ])
+       , NormalArg (Literal (Int 10))
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [✅]), 
+                 text(body: [
+]), 
+                 text(body: [✅]), 
+                 parbreak() })

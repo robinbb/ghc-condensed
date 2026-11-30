@@ -1,0 +1,47 @@
+--- parse tree ---
+[ Code
+    "typ/regression/issue19.typ"
+    ( line 1 , column 2 )
+    (Let
+       (BasicBind (Just (Identifier "nums")))
+       (Array
+          [ Reg (Literal (Int 1))
+          , Reg (Literal None)
+          , Reg (Literal (Int 2))
+          ]))
+, SoftBreak
+, Code
+    "typ/regression/issue19.typ"
+    ( line 2 , column 2 )
+    (FuncCall
+       (FieldAccess
+          (Ident (Identifier "map")) (Ident (Identifier "nums")))
+       [ NormalArg
+           (FuncExpr
+              [ NormalParam (Identifier "num") ]
+              (Block
+                 (CodeBlock
+                    [ If
+                        [ ( Equals (Ident (Identifier "num")) (Literal None)
+                          , Block (CodeBlock [ Return (Just (Literal (Int 1))) ])
+                          )
+                        ]
+                    , Return
+                        (Just
+                           (Dict
+                              [ Reg
+                                  ( FuncCall
+                                      (Ident (Identifier "str"))
+                                      [ NormalArg (Ident (Identifier "num")) ]
+                                  , Literal (Int 1)
+                                  )
+                              ]))
+                    ])))
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [((1: 1), 1, (2: 1))]), 
+                 parbreak() })

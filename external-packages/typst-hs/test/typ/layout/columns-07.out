@@ -1,0 +1,26 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/layout/columns-07.typ"
+    ( line 2 , column 2 )
+    (Set
+       (Ident (Identifier "page"))
+       [ KeyValArg (Identifier "width") (Literal Auto)
+       , KeyValArg (Identifier "columns") (Literal (Int 3))
+       ])
+, ParBreak
+, Text "Arbitrary"
+, Space
+, Text "horizontal"
+, Space
+, Text "growth"
+, Text "."
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 parbreak(), 
+                 text(body: [Arbitrary horizontal growth.]), 
+                 parbreak() })

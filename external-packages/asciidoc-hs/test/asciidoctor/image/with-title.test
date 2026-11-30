@@ -1,0 +1,19 @@
+.A mountain sunset
+image::sunset.jpg[]
+>>>
+Document
+  { docMeta =
+      Meta
+        { docTitle = []
+        , docTitleAttributes = Nothing
+        , docAuthors = []
+        , docRevision = Nothing
+        , docAttributes = fromList [ ( "sectids" , "" ) ]
+        }
+  , docBlocks =
+      [ Block
+          mempty
+          (Just (BlockTitle [ Inline mempty (Str "A mountain sunset") ]))
+          (BlockImage (Target "sunset.jpg") Nothing Nothing Nothing)
+      ]
+  }

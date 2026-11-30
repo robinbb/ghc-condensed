@@ -1,0 +1,41 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/compiler/show-node-01.typ"
+    ( line 2 , column 2 )
+    (Show
+       (Just (Ident (Identifier "heading")))
+       (Block (Content [ Text "B" ])))
+, SoftBreak
+, Code
+    "typ/compiler/show-node-01.typ"
+    ( line 3 , column 2 )
+    (Show
+       (Just (Ident (Identifier "heading")))
+       (Set
+          (Ident (Identifier "text"))
+          [ KeyValArg (Identifier "size") (Literal (Numeric 10.0 Pt))
+          , KeyValArg (Identifier "weight") (Literal (Int 400))
+          ]))
+, SoftBreak
+, Text "A"
+, Space
+, Code
+    "typ/compiler/show-node-01.typ"
+    ( line 4 , column 4 )
+    (Block (Content [ Heading 1 [ Text "Heading" ] ]))
+, Space
+, Text "C"
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+]), 
+                 text(body: [
+A ]), 
+                 text(body: [B]), 
+                 text(body: [ C]), 
+                 parbreak() })

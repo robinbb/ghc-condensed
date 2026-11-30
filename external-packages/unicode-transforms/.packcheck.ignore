@@ -1,0 +1,7 @@
+.packcheck.ignore
+cabal.project.coveralls
+cabal.project
+.gitignore
+.github/workflows/packcheck.yml
+appveyor.yml
+stack.yaml

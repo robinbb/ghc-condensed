@@ -1,0 +1,58 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/compiler/return-05.typ"
+    ( line 2 , column 2 )
+    (Let (BasicBind (Just (Identifier "x"))) (Literal (Int 3)))
+, SoftBreak
+, Code
+    "typ/compiler/return-05.typ"
+    ( line 3 , column 2 )
+    (LetFunc
+       (Identifier "f")
+       []
+       (Block
+          (Content
+             [ SoftBreak
+             , Text "Hello"
+             , Space
+             , Text "\128512"
+             , SoftBreak
+             , Code
+                 "typ/compiler/return-05.typ"
+                 ( line 5 , column 4 )
+                 (Return (Just (Literal (String "nope"))))
+             , SoftBreak
+             , Text "World"
+             , ParBreak
+             ])))
+, ParBreak
+, Code
+    "typ/compiler/return-05.typ"
+    ( line 9 , column 2 )
+    (FuncCall
+       (Ident (Identifier "test"))
+       [ NormalArg (FuncCall (Ident (Identifier "f")) [])
+       , NormalArg (Literal (String "nope"))
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+]), 
+                 parbreak(), 
+                 text(body: [❌(]), 
+                 text(body: [{ text(body: [
+Hello 😀
+]), 
+  text(body: [nope]), 
+  text(body: [
+World]), 
+  parbreak() }]), 
+                 text(body: [ /= ]), 
+                 text(body: ["nope"]), 
+                 text(body: [)]), 
+                 parbreak() })

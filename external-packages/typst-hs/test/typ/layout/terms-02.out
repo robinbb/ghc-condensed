@@ -1,0 +1,52 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/layout/terms-02.typ"
+    ( line 2 , column 2 )
+    (Set
+       (Ident (Identifier "text"))
+       [ NormalArg (Literal (Numeric 8.0 Pt)) ])
+, ParBreak
+, DescListItem
+    [ Text "Fruit" ]
+    [ Text "A"
+    , Space
+    , Text "tasty,"
+    , Space
+    , Text "edible"
+    , Space
+    , Text "thing"
+    , Text "."
+    ]
+, SoftBreak
+, DescListItem
+    [ Text "Veggie" ]
+    [ Text "An"
+    , Space
+    , Text "important"
+    , Space
+    , Text "energy"
+    , Space
+    , Text "source"
+    , SoftBreak
+    , Text "for"
+    , Space
+    , Text "vegetarians"
+    , Text "."
+    ]
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 parbreak(), 
+                 terms(children: ((text(body: [Fruit], 
+                                        size: 8.0pt), 
+                                   text(body: [A tasty, edible thing.], 
+                                        size: 8.0pt)), 
+                                  (text(body: [Veggie], 
+                                        size: 8.0pt), 
+                                   text(body: [An important energy source
+for vegetarians.], 
+                                        size: 8.0pt)))) })

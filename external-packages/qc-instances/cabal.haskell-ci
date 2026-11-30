@@ -1,0 +1,36 @@
+branches: master
+head-hackage: False
+
+constraint-set lower-bounds-8.10.7
+  ghc: ==8.10.7
+  constraints:
+    QuickCheck             ==2.17.1.0,
+    array                  ==0.5.4.0,
+    base                   ==4.14.3.0,
+    bytestring             ==0.10.12.0,
+    case-insensitive       ==1.2.0.11,
+    hashable               ==1.4.4.0,
+    old-time               ==1.1.0.0,
+    OneTuple               ==0.4.2,
+    scientific             ==0.3.8.0,
+    primitive              ==0.9.0.0,
+    strict                 ==0.5,
+    tagged                 ==0.8.8,
+    text                   ==1.2.4.1,
+    these                  ==1.2.1,
+    transformers           ==0.5.6.2,
+    unordered-containers   ==0.2.20,
+    uuid-types             ==1.0.6,
+    vector                 ==0.13.2.0
+
+constraint-set text-1.2
+  ghc: <9.3
+  constraints: text ^>=1.2.3.0
+  tests: True
+  run-tests: True
+
+constraint-set text-2.0
+  ghc: >= 8.0 && <9.7
+  constraints: text ^>=2.0
+  tests: True
+  run-tests: True

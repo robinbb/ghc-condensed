@@ -1,0 +1,37 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/compiler/field-01.typ"
+    ( line 2 , column 2 )
+    (Show
+       (Just (Ident (Identifier "list")))
+       (FuncExpr
+          [ NormalParam (Identifier "it") ]
+          (Block
+             (CodeBlock
+                [ FuncCall
+                    (Ident (Identifier "test"))
+                    [ NormalArg
+                        (FuncCall
+                           (FieldAccess
+                              (Ident (Identifier "len"))
+                              (FieldAccess
+                                 (Ident (Identifier "children")) (Ident (Identifier "it"))))
+                           [])
+                    , NormalArg (Literal (Int 3))
+                    ]
+                ]))))
+, ParBreak
+, BulletListItem [ Text "A" ]
+, SoftBreak
+, BulletListItem [ Text "B" ]
+, SoftBreak
+, BulletListItem [ Text "C" ]
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 parbreak(), 
+                 text(body: [✅]) })

@@ -1,0 +1,133 @@
+--- parse tree ---
+[ Code
+    "typ/layout/flow-orphan-01.typ"
+    ( line 1 , column 2 )
+    (Set
+       (Ident (Identifier "page"))
+       [ NormalArg (Literal (String "a8"))
+       , KeyValArg (Identifier "height") (Literal (Numeric 140.0 Pt))
+       ])
+, SoftBreak
+, Code
+    "typ/layout/flow-orphan-01.typ"
+    ( line 2 , column 2 )
+    (Set
+       (Ident (Identifier "text"))
+       [ KeyValArg (Identifier "weight") (Literal (Int 700)) ])
+, ParBreak
+, Comment
+, SoftBreak
+, Code
+    "typ/layout/flow-orphan-01.typ"
+    ( line 5 , column 2 )
+    (Set
+       (Ident (Identifier "text"))
+       [ NormalArg (Ident (Identifier "blue")) ])
+, SoftBreak
+, Code
+    "typ/layout/flow-orphan-01.typ"
+    ( line 6 , column 2 )
+    (FuncCall
+       (Ident (Identifier "lorem")) [ NormalArg (Literal (Int 27)) ])
+, ParBreak
+, Comment
+, SoftBreak
+, Code
+    "typ/layout/flow-orphan-01.typ"
+    ( line 9 , column 2 )
+    (FuncCall
+       (Ident (Identifier "lorem")) [ NormalArg (Literal (Int 20)) ])
+, ParBreak
+, Comment
+, SoftBreak
+, Comment
+, SoftBreak
+, Code
+    "typ/layout/flow-orphan-01.typ"
+    ( line 13 , column 2 )
+    (Set
+       (Ident (Identifier "text"))
+       [ NormalArg (Ident (Identifier "maroon")) ])
+, SoftBreak
+, Code
+    "typ/layout/flow-orphan-01.typ"
+    ( line 14 , column 2 )
+    (FuncCall
+       (Ident (Identifier "lorem")) [ NormalArg (Literal (Int 11)) ])
+, ParBreak
+, Code
+    "typ/layout/flow-orphan-01.typ"
+    ( line 16 , column 2 )
+    (FuncCall
+       (Ident (Identifier "lorem")) [ NormalArg (Literal (Int 13)) ])
+, ParBreak
+, Comment
+, SoftBreak
+, Code
+    "typ/layout/flow-orphan-01.typ"
+    ( line 19 , column 2 )
+    (Set
+       (Ident (Identifier "text"))
+       [ NormalArg (Ident (Identifier "olive")) ])
+, SoftBreak
+, Code
+    "typ/layout/flow-orphan-01.typ"
+    ( line 20 , column 2 )
+    (FuncCall
+       (Ident (Identifier "lorem")) [ NormalArg (Literal (Int 10)) ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 parbreak(), 
+                 text(body: [
+], weight: 700), 
+                 text(body: [
+], 
+                      color: rgb(0%,45%,85%,100%), 
+                      weight: 700), 
+                 text(body: [Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation], 
+                      color: rgb(0%,45%,85%,100%), 
+                      weight: 700), 
+                 parbreak(), 
+                 text(body: [
+], 
+                      color: rgb(0%,45%,85%,100%), 
+                      weight: 700), 
+                 text(body: [Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut], 
+                      color: rgb(0%,45%,85%,100%), 
+                      weight: 700), 
+                 parbreak(), 
+                 text(body: [
+], 
+                      color: rgb(0%,45%,85%,100%), 
+                      weight: 700), 
+                 text(body: [
+], 
+                      color: rgb(0%,45%,85%,100%), 
+                      weight: 700), 
+                 text(body: [
+], 
+                      color: rgb(52%,7%,29%,100%), 
+                      weight: 700), 
+                 text(body: [Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod], 
+                      color: rgb(52%,7%,29%,100%), 
+                      weight: 700), 
+                 parbreak(), 
+                 text(body: [Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt], 
+                      color: rgb(52%,7%,29%,100%), 
+                      weight: 700), 
+                 parbreak(), 
+                 text(body: [
+], 
+                      color: rgb(52%,7%,29%,100%), 
+                      weight: 700), 
+                 text(body: [
+], 
+                      color: rgb(23%,60%,43%,100%), 
+                      weight: 700), 
+                 text(body: [Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do], 
+                      color: rgb(23%,60%,43%,100%), 
+                      weight: 700), 
+                 parbreak() })

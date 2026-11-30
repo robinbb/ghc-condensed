@@ -1,0 +1,9 @@
+branches: master
+
+-- 2026-04-11: microstache is not available for GHC 9.14 yet
+benchmarks: < 9.14
+
+-- This actually makes things worse for GHC 8.6 and below:
+-- -- Prevent bad build plan with ancient system-filepath
+-- raw-project
+--   constraints: system-filepath >= 0.4.13

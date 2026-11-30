@@ -1,0 +1,21 @@
+[discrete.flying.circus]
+=== Discrete Title Level 2
+>>>
+Document
+  { docMeta =
+      Meta
+        { docTitle = []
+        , docTitleAttributes = Nothing
+        , docAuthors = []
+        , docRevision = Nothing
+        , docAttributes = fromList [ ( "sectids" , "" ) ]
+        }
+  , docBlocks =
+      [ Block
+          Attr
+          ( [] , fromList [ ( "role" , "flying circus" ) ] )
+          Nothing
+          (DiscreteHeading
+             (Level 2) [ Inline mempty (Str "Discrete Title Level 2") ])
+      ]
+  }

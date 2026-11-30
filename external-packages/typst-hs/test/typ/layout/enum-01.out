@@ -1,0 +1,22 @@
+--- parse tree ---
+[ EnumListItem (Just 0) [ Text "Before" , Space , Text "first!" ]
+, SoftBreak
+, EnumListItem
+    (Just 1)
+    [ Text "First"
+    , Text "."
+    , SoftBreak
+    , EnumListItem (Just 2) [ Text "Indented" ]
+    ]
+, ParBreak
+, EnumListItem Nothing [ Text "Second" ]
+, ParBreak
+]
+--- evaluated ---
+document(body: enum(children: (text(body: [Before first!]), 
+                               { text(body: [First.
+]), 
+                                 enum(children: (text(body: [Indented])), 
+                                      start: 2) }, 
+                               text(body: [Second])), 
+                    start: 0))

@@ -1,0 +1,35 @@
+--- parse tree ---
+[ Code
+    "typ/regression/issue23.typ"
+    ( line 1 , column 2 )
+    (LetFunc
+       (Identifier "fn")
+       []
+       (Block
+          (CodeBlock
+             [ Set
+                 (Ident (Identifier "text"))
+                 [ KeyValArg (Identifier "fill") (Ident (Identifier "red")) ]
+             , If
+                 [ ( Literal (Boolean True)
+                   , Block (Content [ SoftBreak , Text "test" , ParBreak ])
+                   )
+                 , ( Literal (Boolean True)
+                   , Block (Content [ SoftBreak , Text "test2" , ParBreak ])
+                   )
+                 ]
+             ])))
+, ParBreak
+, Code
+    "typ/regression/issue23.typ"
+    ( line 10 , column 2 )
+    (FuncCall (Ident (Identifier "fn")) [])
+, ParBreak
+]
+--- evaluated ---
+document(body: { parbreak(), 
+                 text(body: [
+test], 
+                      fill: rgb(100%,25%,21%,100%)), 
+                 parbreak(), 
+                 parbreak() })

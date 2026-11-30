@@ -1,0 +1,29 @@
+[source]
+.Odelay!
+----
+5.times do
+  print "Odelay!"
+end
+----
+>>>
+Document
+  { docMeta =
+      Meta
+        { docTitle = []
+        , docTitleAttributes = Nothing
+        , docAuthors = []
+        , docRevision = Nothing
+        , docAttributes = fromList [ ( "sectids" , "" ) ]
+        }
+  , docBlocks =
+      [ Block
+          mempty
+          (Just (BlockTitle [ Inline mempty (Str "Odelay!") ]))
+          (Listing
+             Nothing
+             [ SourceLine "5.times do" []
+             , SourceLine "  print \"Odelay!\"" []
+             , SourceLine "end" []
+             ])
+      ]
+  }

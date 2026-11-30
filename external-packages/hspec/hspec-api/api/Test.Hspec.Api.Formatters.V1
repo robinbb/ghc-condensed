@@ -1,0 +1,104 @@
+useFormatter :: (String, Formatter) -> Config -> Config
+type Config :: *
+data Config = hspec-core:Test.Hspec.Core.Config.Definition.Config
+  hspec-core:Test.Hspec.Core.Config.Definition.configIgnoreConfigFile :: Bool
+  hspec-core:Test.Hspec.Core.Config.Definition.configDryRun :: Bool
+  hspec-core:Test.Hspec.Core.Config.Definition.configFocusedOnly :: Bool
+  hspec-core:Test.Hspec.Core.Config.Definition.configFailOnEmpty :: Bool
+  hspec-core:Test.Hspec.Core.Config.Definition.configFailOnFocused :: Bool
+  hspec-core:Test.Hspec.Core.Config.Definition.configFailOnPending :: Bool
+  hspec-core:Test.Hspec.Core.Config.Definition.configFailOnEmptyDescription :: Bool
+  hspec-core:Test.Hspec.Core.Config.Definition.configPrintSlowItems :: Maybe Int
+  hspec-core:Test.Hspec.Core.Config.Definition.configPrintCpuTime :: Bool
+  hspec-core:Test.Hspec.Core.Config.Definition.configFailFast :: Bool
+  hspec-core:Test.Hspec.Core.Config.Definition.configRandomize :: Bool
+  hspec-core:Test.Hspec.Core.Config.Definition.configSeed :: Maybe Integer
+  hspec-core:Test.Hspec.Core.Config.Definition.configQuickCheckSeed :: Maybe Integer
+  hspec-core:Test.Hspec.Core.Config.Definition.configFailureReport :: Maybe FilePath
+  hspec-core:Test.Hspec.Core.Config.Definition.configRerun :: Bool
+  hspec-core:Test.Hspec.Core.Config.Definition.configRerunAllOnSuccess :: Bool
+  hspec-core:Test.Hspec.Core.Config.Definition.configFilterPredicate :: Maybe (Test.Hspec.Core.Util.Path -> Bool)
+  hspec-core:Test.Hspec.Core.Config.Definition.configSkipPredicate :: Maybe (Test.Hspec.Core.Util.Path -> Bool)
+  hspec-core:Test.Hspec.Core.Config.Definition.configQuickCheckMaxSuccess :: Maybe Int
+  hspec-core:Test.Hspec.Core.Config.Definition.configQuickCheckMaxDiscardRatio :: Maybe Int
+  hspec-core:Test.Hspec.Core.Config.Definition.configQuickCheckMaxSize :: Maybe Int
+  hspec-core:Test.Hspec.Core.Config.Definition.configQuickCheckMaxShrinks :: Maybe Int
+  hspec-core:Test.Hspec.Core.Config.Definition.configSmallCheckDepth :: Maybe Int
+  hspec-core:Test.Hspec.Core.Config.Definition.configColorMode :: hspec-core:Test.Hspec.Core.Config.Definition.ColorMode
+  hspec-core:Test.Hspec.Core.Config.Definition.configUnicodeMode :: hspec-core:Test.Hspec.Core.Config.Definition.UnicodeMode
+  hspec-core:Test.Hspec.Core.Config.Definition.configDiff :: Bool
+  hspec-core:Test.Hspec.Core.Config.Definition.configDiffContext :: Maybe Int
+  hspec-core:Test.Hspec.Core.Config.Definition.configExternalDiff :: Maybe (Maybe Int -> String -> String -> IO ())
+  hspec-core:Test.Hspec.Core.Config.Definition.configPrettyPrint :: Bool
+  hspec-core:Test.Hspec.Core.Config.Definition.configPrettyPrintFunction :: Bool -> String -> String -> (String, String)
+  hspec-core:Test.Hspec.Core.Config.Definition.configFormatException :: GHC.Internal.Exception.Type.SomeException -> String
+  hspec-core:Test.Hspec.Core.Config.Definition.configTimes :: Bool
+  hspec-core:Test.Hspec.Core.Config.Definition.configExpertMode :: Bool
+  hspec-core:Test.Hspec.Core.Config.Definition.configAvailableFormatters :: [(String, Test.Hspec.Core.Format.FormatConfig -> IO Test.Hspec.Core.Format.Format)]
+  hspec-core:Test.Hspec.Core.Config.Definition.configFormat :: Maybe (Test.Hspec.Core.Format.FormatConfig -> IO Test.Hspec.Core.Format.Format)
+  hspec-core:Test.Hspec.Core.Config.Definition.configFormatter :: Maybe Formatter
+  hspec-core:Test.Hspec.Core.Config.Definition.configHtmlOutput :: Bool
+  hspec-core:Test.Hspec.Core.Config.Definition.configConcurrentJobs :: Maybe Int
+  hspec-core:Test.Hspec.Core.Config.Definition.configAnnotations :: hspec-core:Test.Hspec.Core.Annotations.Annotations
+type FailureReason :: *
+data FailureReason
+  | NoReason
+  | Reason String
+  | ExpectedButGot (Maybe String) String String
+  | Error (Maybe String) GHC.Internal.Exception.Type.SomeException
+type FailureRecord :: *
+data FailureRecord = FailureRecord
+  failureRecordLocation :: Maybe Location
+  failureRecordPath :: Test.Hspec.Core.Util.Path
+  failureRecordMessage :: FailureReason
+type FormatM :: * -> *
+type FormatM = hspec-core:Test.Hspec.Core.Formatters.V1.Free.Free hspec-core:Test.Hspec.Core.Formatters.V1.Monad.FormatF
+type Formatter :: *
+data Formatter = Formatter
+  headerFormatter :: FormatM ()
+  exampleGroupStarted :: [String] -> String -> FormatM ()
+  exampleGroupDone :: FormatM ()
+  exampleStarted :: Test.Hspec.Core.Util.Path -> FormatM ()
+  exampleProgress :: Test.Hspec.Core.Util.Path -> Progress -> FormatM ()
+  exampleSucceeded :: Test.Hspec.Core.Util.Path -> String -> FormatM ()
+  exampleFailed :: Test.Hspec.Core.Util.Path -> String -> FailureReason -> FormatM ()
+  examplePending :: Test.Hspec.Core.Util.Path -> String -> Maybe String -> FormatM ()
+  failedFormatter :: FormatM ()
+  footerFormatter :: FormatM ()
+type Location :: *
+data Location = Location
+  locationFile :: FilePath
+  locationLine :: Int
+  locationColumn :: Int
+type Progress :: *
+type Progress = (Int, Int)
+type Seconds :: *
+newtype Seconds = Seconds Double
+type SpecWith :: * -> *
+type SpecWith a = hspec-core:Test.Hspec.Core.Spec.Monad.SpecM a ()
+checks :: Formatter
+extraChunk :: String -> FormatM ()
+failed_examples :: Formatter
+formatException :: GHC.Internal.Exception.Type.SomeException -> String
+formatterToFormat :: Formatter -> Test.Hspec.Core.Format.FormatConfig -> IO Test.Hspec.Core.Format.Format
+getCPUTime :: FormatM (Maybe Seconds)
+getFailCount :: FormatM Int
+getFailMessages :: FormatM [FailureRecord]
+getPendingCount :: FormatM Int
+getRealTime :: FormatM Seconds
+getSuccessCount :: FormatM Int
+getTotalCount :: FormatM Int
+missingChunk :: String -> FormatM ()
+modifyConfig :: (Config -> Config) -> SpecWith a
+progress :: Formatter
+silent :: Formatter
+specdoc :: Formatter
+useDiff :: FormatM Bool
+usedSeed :: FormatM Integer
+withFailColor :: FormatM a -> FormatM a
+withInfoColor :: FormatM a -> FormatM a
+withPendingColor :: FormatM a -> FormatM a
+withSuccessColor :: FormatM a -> FormatM a
+write :: String -> FormatM ()
+writeLine :: String -> FormatM ()
+writeTransient :: String -> FormatM ()

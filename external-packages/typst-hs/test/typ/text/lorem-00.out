@@ -1,0 +1,15 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/text/lorem-00.typ"
+    ( line 2 , column 2 )
+    (FuncCall
+       (Ident (Identifier "lorem")) [ NormalArg (Literal (Int 19)) ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.]), 
+                 parbreak() })

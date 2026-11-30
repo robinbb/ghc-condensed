@@ -1,0 +1,7 @@
+resolver: nightly-2025-02-18
+
+packages:
+- '.'
+
+nix:
+  pure: false

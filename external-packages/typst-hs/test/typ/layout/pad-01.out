@@ -1,0 +1,33 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/layout/pad-01.typ"
+    ( line 2 , column 2 )
+    (FuncCall
+       (Ident (Identifier "pad"))
+       [ KeyValArg (Identifier "left") (Literal (Numeric 10.0 Pt))
+       , KeyValArg (Identifier "right") (Literal (Numeric 10.0 Pt))
+       , BlockArg
+           [ Text "PL"
+           , Space
+           , Code
+               "typ/layout/pad-01.typ"
+               ( line 2 , column 35 )
+               (FuncCall
+                  (Ident (Identifier "h")) [ NormalArg (Literal (Numeric 1.0 Fr)) ])
+           , Space
+           , Text "PR"
+           ]
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 pad(body: { text(body: [PL ]), 
+                             h(amount: 1.0fr), 
+                             text(body: [ PR]) }, 
+                     left: 10.0pt, 
+                     right: 10.0pt), 
+                 parbreak() })

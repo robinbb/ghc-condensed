@@ -1,0 +1,76 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/math/content-00.typ"
+    ( line 2 , column 2 )
+    (Let
+       (BasicBind (Just (Identifier "monkey")))
+       (FuncCall
+          (Ident (Identifier "move"))
+          [ KeyValArg (Identifier "dy") (Literal (Numeric 0.2 Em))
+          , NormalArg
+              (FuncCall
+                 (Ident (Identifier "image"))
+                 [ NormalArg (Literal (String "/assets/files/monkey.svg"))
+                 , KeyValArg (Identifier "height") (Literal (Numeric 1.0 Em))
+                 ])
+          ]))
+, SoftBreak
+, Equation
+    True
+    [ MAttach
+        (Just
+           (MGroup
+              Nothing
+              Nothing
+              [ Text "i"
+              , Text "="
+              , Code
+                  "typ/math/content-00.typ"
+                  ( line 3 , column 11 )
+                  (FieldAccess
+                     (Ident (Identifier "apple")) (Ident (Identifier "emoji")))
+              ]))
+        (Just
+           (Code
+              "typ/math/content-00.typ"
+              ( line 3 , column 25 )
+              (FieldAccess
+                 (Ident (Identifier "red"))
+                 (FieldAccess
+                    (Ident (Identifier "apple")) (Ident (Identifier "emoji"))))))
+        (Code
+           "typ/math/content-00.typ"
+           ( line 3 , column 3 )
+           (Ident (Identifier "sum")))
+    , Text "i"
+    , Text "+"
+    , MFrac
+        (Code
+           "typ/math/content-00.typ"
+           ( line 3 , column 45 )
+           (Ident (Identifier "monkey")))
+        (Text "2")
+    ]
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+]), 
+                 math.equation(block: true, 
+                               body: { math.attach(b: { text(body: [i]), 
+                                                        text(body: [=]), 
+                                                        text(body: [🍏]) }, 
+                                                   base: text(body: [∑]), 
+                                                   t: text(body: [🍎])), 
+                                       text(body: [i]), 
+                                       text(body: [+]), 
+                                       math.frac(denom: text(body: [2]), 
+                                                 num: move(body: image(height: 1.0em, 
+                                                                       source: "/assets/files/monkey.svg"), 
+                                                           dy: 0.2em)) }, 
+                               numbering: none), 
+                 parbreak() })

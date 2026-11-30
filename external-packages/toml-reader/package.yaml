@@ -1,0 +1,66 @@
+name: toml-reader
+version: 0.3.0.0
+category: TOML, Text, Configuration
+synopsis: TOML format parser compliant with v1.0.0.
+description: TOML format parser compliant with v1.0.0. See README.md for more details.
+license: BSD3
+license-file: LICENSE.md
+author: Brandon Chinn <brandonchinn178@gmail.com>
+maintainer: Brandon Chinn <brandonchinn178@gmail.com>
+
+extra-source-files:
+  - README.md
+  - CHANGELOG.md
+  - test/**/*.snap.md
+
+github: brandonchinn178/toml-reader
+
+ghc-options:
+  - -Wall
+  - -Wcompat
+  - -Wincomplete-record-updates
+  - -Wincomplete-uni-patterns
+  - -Wnoncanonical-monad-instances
+  - -Wunused-packages
+language: GHC2021
+
+library:
+  source-dirs: src
+  dependencies:
+    - base >= 4.15 && < 5
+    - containers
+    - megaparsec
+    - parser-combinators
+    - text
+    - time
+
+tests:
+  toml-reader-tests:
+    main: Main.hs
+    source-dirs: test/specs
+    ghc-options: -F -pgmF skeletest-preprocessor
+    build-tools:
+      - skeletest:skeletest-preprocessor
+    dependencies:
+      - base
+      - containers
+      - skeletest
+      - text
+      - time
+      - toml-reader
+
+  parser-validator:
+    main: ValidateParser.hs
+    source-dirs: test/toml-test
+    dependencies:
+      - aeson
+      - base
+      - bytestring
+      - containers
+      - directory
+      - process
+      - text
+      - time
+      - toml-reader
+      - unordered-containers
+      - vector

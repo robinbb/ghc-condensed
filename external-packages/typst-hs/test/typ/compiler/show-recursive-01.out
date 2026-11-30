@@ -1,0 +1,48 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/compiler/show-recursive-01.typ"
+    ( line 2 , column 2 )
+    (Show
+       (Just (Ident (Identifier "list")))
+       (FuncCall
+          (FieldAccess
+             (Ident (Identifier "with")) (Ident (Identifier "scale")))
+          [ KeyValArg (Identifier "origin") (Ident (Identifier "left"))
+          , KeyValArg (Identifier "x") (Literal (Numeric 80.0 Percent))
+          ]))
+, SoftBreak
+, Code
+    "typ/compiler/show-recursive-01.typ"
+    ( line 3 , column 2 )
+    (Show (Just (Ident (Identifier "heading"))) (Block (Content [])))
+, SoftBreak
+, Code
+    "typ/compiler/show-recursive-01.typ"
+    ( line 4 , column 2 )
+    (Show (Just (Ident (Identifier "enum"))) (Block (Content [])))
+, SoftBreak
+, BulletListItem [ Text "Actual" ]
+, SoftBreak
+, BulletListItem [ Text "Tight" ]
+, SoftBreak
+, BulletListItem [ Text "List" ]
+, SoftBreak
+, Heading 1 [ Text "Nope" ]
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+]), 
+                 text(body: [
+]), 
+                 text(body: [
+]), 
+                 scale(body: list(children: (text(body: [Actual]), 
+                                             text(body: [Tight]), 
+                                             text(body: [List]))), 
+                       origin: left, 
+                       x: 80%) })

@@ -1,0 +1,37 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/compiler/label-04.typ"
+    ( line 2 , column 2 )
+    (Show (Just (Label "hide")) (Literal None))
+, ParBreak
+, Emph [ Text "Hidden" ]
+, SoftBreak
+, Code
+    "typ/compiler/label-04.typ" ( line 5 , column 1 ) (Label "hide")
+, ParBreak
+, Emph [ Text "Hidden" ]
+, ParBreak
+, Code
+    "typ/compiler/label-04.typ" ( line 9 , column 1 ) (Label "hide")
+, SoftBreak
+, Emph [ Text "Visible" ]
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 parbreak(), 
+                 emph(body: text(body: [Hidden])), 
+                 text(body: [
+]), 
+                 <hide>, 
+                 parbreak(), 
+                 emph(body: text(body: [Hidden])), 
+                 parbreak(), 
+                 <hide>, 
+                 text(body: [
+]), 
+                 emph(body: text(body: [Visible])), 
+                 parbreak() })

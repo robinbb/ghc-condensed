@@ -1,0 +1,31 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Text "Two"
+, Space
+, Text "consecutive"
+, Space
+, HardBreak
+, HardBreak
+, Text "breaks"
+, Space
+, Text "and"
+, Space
+, Text "three"
+, Space
+, HardBreak
+, HardBreak
+, Text "more"
+, Text "."
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+Two consecutive ]), 
+                 linebreak(), 
+                 linebreak(), 
+                 text(body: [breaks and three ]), 
+                 linebreak(), 
+                 linebreak(), 
+                 text(body: [more.]), 
+                 parbreak() })

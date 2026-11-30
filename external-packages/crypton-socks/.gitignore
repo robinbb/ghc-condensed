@@ -1,0 +1,13 @@
+# Build artefacts
+*.o
+*.hi
+*.tix
+
+# Cabal (the tool)-related
+dist
+dist-newstyle
+
+# The Haskell Tool Stack-related
+.stack-work
+stack.yaml.lock
+stack-ghc-*.yaml.lock

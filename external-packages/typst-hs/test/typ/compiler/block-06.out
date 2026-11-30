@@ -1,0 +1,48 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/compiler/block-06.typ"
+    ( line 2 , column 2 )
+    (Block
+       (CodeBlock
+          [ Let (BasicBind (Just (Identifier "a"))) (Literal (String "a1"))
+          , Block
+              (CodeBlock
+                 [ Let (BasicBind (Just (Identifier "a"))) (Literal (String "a2"))
+                 , Block
+                     (CodeBlock
+                        [ FuncCall
+                            (Ident (Identifier "test"))
+                            [ NormalArg (Ident (Identifier "a"))
+                            , NormalArg (Literal (String "a2"))
+                            ]
+                        , Let (BasicBind (Just (Identifier "a"))) (Literal (String "a3"))
+                        , FuncCall
+                            (Ident (Identifier "test"))
+                            [ NormalArg (Ident (Identifier "a"))
+                            , NormalArg (Literal (String "a3"))
+                            ]
+                        ])
+                 , FuncCall
+                     (Ident (Identifier "test"))
+                     [ NormalArg (Ident (Identifier "a"))
+                     , NormalArg (Literal (String "a2"))
+                     ]
+                 ])
+          , FuncCall
+              (Ident (Identifier "test"))
+              [ NormalArg (Ident (Identifier "a"))
+              , NormalArg (Literal (String "a1"))
+              ]
+          ]))
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [✅]), 
+                 text(body: [✅]), 
+                 text(body: [✅]), 
+                 text(body: [✅]), 
+                 parbreak() })

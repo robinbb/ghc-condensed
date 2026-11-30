@@ -1,0 +1,31 @@
+--- parse tree ---
+[ Code
+    "typ/layout/par-indent-03.typ"
+    ( line 1 , column 2 )
+    (Set
+       (Ident (Identifier "par"))
+       [ KeyValArg
+           (Identifier "hanging-indent") (Literal (Numeric 1.0 Em))
+       ])
+, SoftBreak
+, Text "Welcome"
+, Space
+, HardBreak
+, Text "here"
+, Text "."
+, Space
+, Text "Does"
+, Space
+, Text "this"
+, Space
+, Text "work"
+, Space
+, Text "well?"
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+Welcome ]), 
+                 linebreak(), 
+                 text(body: [here. Does this work well?]), 
+                 parbreak() })

@@ -1,0 +1,5 @@
+resolver: lts-17.4
+packages:
+- haskell-src-meta
+ghc-options:
+  "$locals": -Wall -Wcompat -Werror

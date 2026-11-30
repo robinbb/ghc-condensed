@@ -41,6 +41,7 @@ whitespace:
 	  $(LINT_WHITESPACE) tracked\
 			--ignore-dirs\
 				testsuite\
+				external-packages\
 				libraries/base/cbits\
 				libraries/base/tests\
 				utils/hp2ps\

@@ -1,0 +1,15 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Text "LLLLLLLLLLLLLLLLLL"
+, Space
+, Text "R"
+, Space
+, Emph [ Text "L" ]
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+LLLLLLLLLLLLLLLLLL R ]), 
+                 emph(body: text(body: [L])), 
+                 parbreak() })

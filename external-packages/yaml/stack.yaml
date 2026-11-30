@@ -1,0 +1,9 @@
+resolver: lts-20.25
+
+flags:
+  yaml:
+    no-examples: false
+
+packages:
+  - yaml
+  - libyaml

@@ -1,0 +1,82 @@
+--- parse tree ---
+[ Comment
+, ParBreak
+, Comment
+, SoftBreak
+, Text "The"
+, Space
+, Text "keyword"
+, Space
+, RawBlock "rust" "let"
+, Text "."
+, ParBreak
+, Comment
+, SoftBreak
+, Text "("
+, RawInline ""
+, Text ")"
+, Space
+, HardBreak
+, Text "("
+, RawInline " untrimmed "
+, Text ")"
+, Space
+, HardBreak
+, Text "("
+, RawBlock "" "trimmed`"
+, Text ")"
+, Space
+, HardBreak
+, Text "("
+, RawBlock "" "trimmed "
+, Text ")"
+, Space
+, HardBreak
+, Text "("
+, RawBlock "" "trimmed"
+, Text ")"
+, Space
+, HardBreak
+, ParBreak
+]
+--- evaluated ---
+document(body: { parbreak(), 
+                 text(body: [
+The keyword ]), 
+                 raw(block: true, 
+                     lang: "rust", 
+                     text: "let"), 
+                 text(body: [.]), 
+                 parbreak(), 
+                 text(body: [
+(]), 
+                 raw(block: false, 
+                     lang: none, 
+                     text: ""), 
+                 text(body: [) ]), 
+                 linebreak(), 
+                 text(body: [(]), 
+                 raw(block: false, 
+                     lang: none, 
+                     text: " untrimmed "), 
+                 text(body: [) ]), 
+                 linebreak(), 
+                 text(body: [(]), 
+                 raw(block: true, 
+                     lang: none, 
+                     text: "trimmed`"), 
+                 text(body: [) ]), 
+                 linebreak(), 
+                 text(body: [(]), 
+                 raw(block: true, 
+                     lang: none, 
+                     text: "trimmed "), 
+                 text(body: [) ]), 
+                 linebreak(), 
+                 text(body: [(]), 
+                 raw(block: true, 
+                     lang: none, 
+                     text: "trimmed"), 
+                 text(body: [) ]), 
+                 linebreak(), 
+                 parbreak() })

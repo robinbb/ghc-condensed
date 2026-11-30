@@ -1,0 +1,69 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Comment
+, SoftBreak
+, Code
+    "typ/layout/par-02.typ"
+    ( line 3 , column 2 )
+    (Set
+       (Ident (Identifier "block"))
+       [ KeyValArg (Identifier "spacing") (Literal (Numeric 100.0 Pt)) ])
+, SoftBreak
+, Code
+    "typ/layout/par-02.typ"
+    ( line 4 , column 2 )
+    (Show
+       (Just (Ident (Identifier "table")))
+       (Set
+          (Ident (Identifier "block"))
+          [ KeyValArg (Identifier "above") (Literal (Numeric 5.0 Pt))
+          , KeyValArg (Identifier "below") (Literal (Numeric 5.0 Pt))
+          ]))
+, SoftBreak
+, Text "Hello"
+, SoftBreak
+, Code
+    "typ/layout/par-02.typ"
+    ( line 6 , column 2 )
+    (FuncCall
+       (Ident (Identifier "table"))
+       [ KeyValArg (Identifier "columns") (Literal (Int 4))
+       , KeyValArg
+           (Identifier "fill")
+           (FuncExpr
+              [ NormalParam (Identifier "x") , NormalParam (Identifier "y") ]
+              (If
+                 [ ( FuncCall
+                       (FieldAccess
+                          (Ident (Identifier "odd")) (Ident (Identifier "calc")))
+                       [ NormalArg
+                           (Plus (Ident (Identifier "x")) (Ident (Identifier "y")))
+                       ]
+                   , Block (CodeBlock [ Ident (Identifier "silver") ])
+                   )
+                 ]))
+       , BlockArg [ Text "A" ]
+       , BlockArg [ Text "B" ]
+       , BlockArg [ Text "C" ]
+       , BlockArg [ Text "D" ]
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+]), 
+                 text(body: [
+]), 
+                 text(body: [
+Hello
+]), 
+                 table(children: (text(body: [A]), 
+                                  text(body: [B]), 
+                                  text(body: [C]), 
+                                  text(body: [D])), 
+                       columns: 4, 
+                       fill: ), 
+                 parbreak() })

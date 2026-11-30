@@ -1,0 +1,6 @@
+.ghc.environment.*
+/.stack-work
+/dist-newstyle/
+/lock
+/lock.log
+/*.lock

@@ -1,0 +1,11 @@
+resolver: lts-17.1
+packages:
+    - 'prettyprinter'
+    - 'prettyprinter-ansi-terminal'
+    - 'prettyprinter-compat-wl-pprint'
+    - 'prettyprinter-compat-ansi-wl-pprint'
+    - 'prettyprinter-convert-ansi-wl-pprint'
+    - 'prettyprinter-compat-annotated-wl-pprint'
+extra-deps:
+flags: {}
+extra-package-dbs: []

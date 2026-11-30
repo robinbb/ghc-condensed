@@ -1,0 +1,4 @@
+packages: . parser-combinators-tests
+tests: True
+benchmarks: True
+constraints: parser-combinators +dev, parser-combinators-tests +dev

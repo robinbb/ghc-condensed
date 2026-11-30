@@ -1,0 +1,5 @@
+/dist/
+/.shelly/
+/tarballs/
+*.swp
+/.stack-work/

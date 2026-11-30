@@ -1,0 +1,17 @@
+# Build artifacts
+dist/
+dist-newstyle/
+.ghc.*
+*.hi
+*.o
+
+# Haddock documentation
+docs/
+
+# Haskell Tool Stack-related
+.stack-work/
+*.yaml.lock
+
+# Operating system rubbish
+.DS_Store
+Thumbs.db

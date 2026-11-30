@@ -1,0 +1,7 @@
+.projectile
+.projectile-cache.eld
+TAGS
+TAGS.mtime
+cabal.project.local
+dist-newstyle/
+.ghc.environment.*

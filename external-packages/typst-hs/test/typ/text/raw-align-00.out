@@ -1,0 +1,59 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/text/raw-align-00.typ"
+    ( line 2 , column 2 )
+    (Set
+       (Ident (Identifier "align"))
+       [ NormalArg (Ident (Identifier "center")) ])
+, SoftBreak
+, Code
+    "typ/text/raw-align-00.typ"
+    ( line 3 , column 2 )
+    (Set
+       (Ident (Identifier "page"))
+       [ KeyValArg (Identifier "width") (Literal (Numeric 180.0 Pt)) ])
+, SoftBreak
+, Code
+    "typ/text/raw-align-00.typ"
+    ( line 4 , column 2 )
+    (Set
+       (Ident (Identifier "text"))
+       [ NormalArg (Literal (Numeric 6.0 Pt)) ])
+, ParBreak
+, Code
+    "typ/text/raw-align-00.typ"
+    ( line 6 , column 2 )
+    (FuncCall
+       (Ident (Identifier "lorem")) [ NormalArg (Literal (Int 20)) ])
+, ParBreak
+, RawBlock
+    "py"
+    "def something(x):\n  return x\n\na = 342395823859823958329\nb = 324923"
+, ParBreak
+, Code
+    "typ/text/raw-align-00.typ"
+    ( line 16 , column 2 )
+    (FuncCall
+       (Ident (Identifier "lorem")) [ NormalArg (Literal (Int 20)) ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+]), 
+                 text(body: [
+]), 
+                 parbreak(), 
+                 text(body: [Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut], 
+                      size: 6.0pt), 
+                 parbreak(), 
+                 raw(block: true, 
+                     lang: "py", 
+                     text: "def something(x):\n  return x\n\na = 342395823859823958329\nb = 324923"), 
+                 parbreak(), 
+                 text(body: [Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut], 
+                      size: 6.0pt), 
+                 parbreak() })

@@ -1,0 +1,42 @@
+--- parse tree ---
+[ Text "AB"
+, Space
+, Code
+    "typ/layout/hide-00.typ"
+    ( line 1 , column 5 )
+    (FuncCall
+       (Ident (Identifier "h")) [ NormalArg (Literal (Numeric 1.0 Fr)) ])
+, Space
+, Text "CD"
+, Space
+, HardBreak
+, Code
+    "typ/layout/hide-00.typ"
+    ( line 2 , column 2 )
+    (FuncCall (Ident (Identifier "hide")) [ BlockArg [ Text "A" ] ])
+, Text "B"
+, Space
+, Code
+    "typ/layout/hide-00.typ"
+    ( line 2 , column 12 )
+    (FuncCall
+       (Ident (Identifier "h")) [ NormalArg (Literal (Numeric 1.0 Fr)) ])
+, Space
+, Text "C"
+, Code
+    "typ/layout/hide-00.typ"
+    ( line 2 , column 21 )
+    (FuncCall (Ident (Identifier "hide")) [ BlockArg [ Text "D" ] ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [AB ]), 
+                 h(amount: 1.0fr), 
+                 text(body: [ CD ]), 
+                 linebreak(), 
+                 hide(body: text(body: [A])), 
+                 text(body: [B ]), 
+                 h(amount: 1.0fr), 
+                 text(body: [ C]), 
+                 hide(body: text(body: [D])), 
+                 parbreak() })

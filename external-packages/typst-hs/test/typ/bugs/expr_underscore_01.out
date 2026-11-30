@@ -1,0 +1,9 @@
+--- parse tree ---
+[ Code
+    "typ/bugs/expr_underscore_01.typ"
+    ( line 1 , column 2 )
+    (Block (CodeBlock [ Underscore ]))
+, ParBreak
+]
+"typ/bugs/expr_underscore_01.typ" (line 1, column 2):
+expected expression, found underscore

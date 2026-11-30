@@ -1,0 +1,24 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/text/raw-07.typ"
+    ( line 2 , column 2 )
+    (Show
+       (Just (Ident (Identifier "raw")))
+       (Set
+          (Ident (Identifier "text"))
+          [ KeyValArg (Identifier "font") (Literal (String "Roboto")) ]))
+, SoftBreak
+, RawInline "Roboto"
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+]), 
+                 raw(block: false, 
+                     lang: none, 
+                     text: "Roboto"), 
+                 parbreak() })

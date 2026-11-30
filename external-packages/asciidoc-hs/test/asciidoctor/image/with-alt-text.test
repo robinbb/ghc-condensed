@@ -1,0 +1,22 @@
+image::sunset.jpg[Shining sun]
+>>>
+Document
+  { docMeta =
+      Meta
+        { docTitle = []
+        , docTitleAttributes = Nothing
+        , docAuthors = []
+        , docRevision = Nothing
+        , docAttributes = fromList [ ( "sectids" , "" ) ]
+        }
+  , docBlocks =
+      [ Block
+          mempty
+          Nothing
+          (BlockImage
+             (Target "sunset.jpg")
+             (Just (AltText "Shining sun"))
+             Nothing
+             Nothing)
+      ]
+  }

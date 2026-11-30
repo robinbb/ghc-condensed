@@ -1,0 +1,50 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/visualize/shape-square-03.typ"
+    ( line 2 , column 2 )
+    (Set
+       (Ident (Identifier "page"))
+       [ KeyValArg (Identifier "width") (Literal (Numeric 75.0 Pt))
+       , KeyValArg (Identifier "height") (Literal (Numeric 100.0 Pt))
+       ])
+, SoftBreak
+, Code
+    "typ/visualize/shape-square-03.typ"
+    ( line 3 , column 2 )
+    (FuncCall
+       (Ident (Identifier "square"))
+       [ KeyValArg (Identifier "fill") (Ident (Identifier "green"))
+       , BlockArg
+           [ SoftBreak
+           , Text "But,"
+           , Space
+           , Text "soft!"
+           , Space
+           , Text "what"
+           , Space
+           , Text "light"
+           , Space
+           , Text "through"
+           , Space
+           , Text "yonder"
+           , Space
+           , Text "window"
+           , Space
+           , Text "breaks?"
+           , ParBreak
+           ]
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+]), 
+                 square(body: { text(body: [
+But, soft! what light through yonder window breaks?]), 
+                                parbreak() }, 
+                        fill: rgb(18%,80%,25%,100%)), 
+                 parbreak() })

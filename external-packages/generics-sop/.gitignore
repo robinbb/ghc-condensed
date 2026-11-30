@@ -1,0 +1,8 @@
+*~
+*.swp
+*.swo
+*.hi
+*.o
+dist/
+dist-newstyle/
+.ghc.environment.*

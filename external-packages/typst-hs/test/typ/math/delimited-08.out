@@ -1,0 +1,45 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Equation
+    True
+    [ Code
+        "typ/math/delimited-08.typ"
+        ( line 2 , column 3 )
+        (FuncCall
+           (Ident (Identifier "lr"))
+           [ BlockArg
+               [ Code
+                   "typ/math/delimited-08.typ"
+                   ( line 3 , column 5 )
+                   (FuncCall
+                      (Ident (Identifier "text"))
+                      [ BlockArg [ Text "(" ]
+                      , KeyValArg (Identifier "fill") (Ident (Identifier "green"))
+                      ])
+               , MFrac (Text "a") (Text "b")
+               , Code
+                   "typ/math/delimited-08.typ"
+                   ( line 4 , column 5 )
+                   (FuncCall
+                      (Ident (Identifier "text"))
+                      [ BlockArg [ Text ")" ]
+                      , KeyValArg (Identifier "fill") (Ident (Identifier "blue"))
+                      ])
+               ]
+           ])
+    ]
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 math.equation(block: true, 
+                               body: math.lr(body: ({ text(body: text(body: [(]), 
+                                                           fill: rgb(18%,80%,25%,100%)), 
+                                                      math.frac(denom: text(body: [b]), 
+                                                                num: text(body: [a])), 
+                                                      text(body: text(body: [)]), 
+                                                           fill: rgb(0%,45%,85%,100%)) })), 
+                               numbering: none), 
+                 parbreak() })

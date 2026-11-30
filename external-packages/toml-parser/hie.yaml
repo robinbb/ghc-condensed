@@ -1,0 +1,18 @@
+cradle:
+  cabal:
+    components:
+      - path: "./src"
+        component: "toml-parser:lib:toml-parser"
+      - path: "./test"
+        component: "toml-parser:test:unittests"
+      - path: "./test-drivers/encoder"
+        component: "toml-test-drivers:exe:TomlEncoder"
+      - path: "./test-drivers/decoder"
+        component: "toml-test-drivers:exe:TomlDecoder"
+      - path: "./test-drivers/highlighter"
+        component: "toml-test-drivers:exe:TomlHighlighter"
+      - path: "./benchmarker"
+        component: "toml-parser:exe:benchmarker"
+dependencies:
+  - src/Toml/Lexer.x
+  - src/Toml/Parser.y

@@ -1,0 +1,24 @@
+--- parse tree ---
+[ Code
+    "typ/bugs/flow-4-00.typ"
+    ( line 1 , column 2 )
+    (Set
+       (Ident (Identifier "page"))
+       [ KeyValArg (Identifier "height") (Literal (Numeric 105.0 Pt)) ])
+, SoftBreak
+, Code
+    "typ/bugs/flow-4-00.typ"
+    ( line 2 , column 2 )
+    (FuncCall
+       (Ident (Identifier "block"))
+       [ NormalArg
+           (FuncCall
+              (Ident (Identifier "lorem")) [ NormalArg (Literal (Int 20)) ])
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 block(body: [Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut]), 
+                 parbreak() })

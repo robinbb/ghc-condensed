@@ -1,0 +1,27 @@
+flags:
+  git-annex:
+    NoLLMDependencies: false
+    production: true
+    assistant: true
+    torrentparser: true
+    magicmime: false
+    dbus: false
+    debuglocks: false
+    benchmark: true
+    ospath: true
+    botan: false
+    blake3: true
+    xxh3: true
+  file-io:
+    os-string: true
+  xxhash-ffi:
+    pkg-config: false
+packages:
+- '.'
+resolver: lts-24.52
+extra-deps:
+- aws-0.25.2
+- file-io-0.2.0
+- blake3-0.3
+- magic-1.1
+- ram-0.22.0

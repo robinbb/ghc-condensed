@@ -1,0 +1,5 @@
+-- GHC 8.0's version of Haddock fails to parse test/Prelude.CompatSpec.hs with
+-- "parse error on input `('". I have no idea why.
+haddock:        >=8.2
+github-patches: github.yml.patch
+error-unused-packages: False

@@ -1,0 +1,33 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Comment
+, SoftBreak
+, Code
+    "typ/text/shaping-01.typ"
+    ( line 3 , column 2 )
+    (Set
+       (Ident (Identifier "text"))
+       [ KeyValArg (Identifier "dir") (Ident (Identifier "rtl"))
+       , KeyValArg
+           (Identifier "font") (Literal (String "Noto Serif Hebrew"))
+       ])
+, SoftBreak
+, HardBreak
+, Text "\1496"
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+]), 
+                 text(body: [
+], 
+                      dir: rtl, 
+                      font: "Noto Serif Hebrew"), 
+                 linebreak(), 
+                 text(body: [ט], 
+                      dir: rtl, 
+                      font: "Noto Serif Hebrew"), 
+                 parbreak() })

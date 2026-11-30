@@ -1,0 +1,10 @@
+skylighting/src/Skylighting/
+dist-newstyle
+dist
+.stack-work
+skylighting.cabal.orig
+.*.swp
+syntax-highlighting
+skylighting-core/xml/*.xml.rej
+skylighting-core/xml/*.xml.rej.orig
+skylighting-core/xml/*.xml.orig

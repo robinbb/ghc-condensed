@@ -1,0 +1,4 @@
+/dist/
+.DS_Store
+dist-newstyle/
+dist-mcabal/

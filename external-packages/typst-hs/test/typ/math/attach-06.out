@@ -1,0 +1,60 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Equation
+    True
+    [ MAttach
+        Nothing
+        (Just (Text "n"))
+        (MGroup
+           (Just "(")
+           (Just ")")
+           [ Code
+               "typ/math/attach-06.typ"
+               ( line 2 , column 4 )
+               (Literal (String "\8722"))
+           , Text "1"
+           ])
+    , Text "+"
+    , MAttach
+        Nothing
+        (Just
+           (MGroup
+              Nothing
+              Nothing
+              [ Code
+                  "typ/math/attach-06.typ"
+                  ( line 2 , column 23 )
+                  (Literal (String "\8722"))
+              , MFrac (Text "1") (Text "2")
+              ]))
+        (MGroup
+           (Just "(")
+           (Just ")")
+           [ MFrac (Text "1") (Text "2") , Text "+" , Text "3" ])
+    ]
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 math.equation(block: true, 
+                               body: { math.attach(b: none, 
+                                                   base: math.lr(body: ({ [(], 
+                                                                          text(body: [−]), 
+                                                                          text(body: [1]), 
+                                                                          [)] })), 
+                                                   t: text(body: [n])), 
+                                       text(body: [+]), 
+                                       math.attach(b: none, 
+                                                   base: math.lr(body: ({ [(], 
+                                                                          math.frac(denom: text(body: [2]), 
+                                                                                    num: text(body: [1])), 
+                                                                          text(body: [+]), 
+                                                                          text(body: [3]), 
+                                                                          [)] })), 
+                                                   t: { text(body: [−]), 
+                                                        math.frac(denom: text(body: [2]), 
+                                                                  num: text(body: [1])) }) }, 
+                               numbering: none), 
+                 parbreak() })

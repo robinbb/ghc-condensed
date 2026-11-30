@@ -1,0 +1,41 @@
+--- parse tree ---
+[ Code
+    "typ/compute/foundations-16.typ"
+    ( line 1 , column 2 )
+    (Show
+       (Just (Ident (Identifier "raw")))
+       (FuncExpr
+          [ NormalParam (Identifier "it") ]
+          (FuncCall
+             (Ident (Identifier "text"))
+             [ KeyValArg (Identifier "font") (Literal (String "PT Sans"))
+             , NormalArg
+                 (FuncCall
+                    (Ident (Identifier "eval"))
+                    [ NormalArg
+                        (Plus
+                           (Plus
+                              (Literal (String "["))
+                              (FieldAccess
+                                 (Ident (Identifier "text")) (Ident (Identifier "it"))))
+                           (Literal (String "]")))
+                    ])
+             ])))
+, ParBreak
+, Text "Interacting"
+, SoftBreak
+, RawBlock "" "#set text(blue)\nBlue #move(dy: -0.15em)[\127754]"
+, ParBreak
+]
+--- evaluated ---
+document(body: { parbreak(), 
+                 text(body: [Interacting
+]), 
+                 text(body: { text(body: [
+Blue ], 
+                                   color: rgb(0%,45%,85%,100%)), 
+                              move(body: text(body: [🌊], 
+                                              color: rgb(0%,45%,85%,100%)), 
+                                   dy: -0.15em) }, 
+                      font: "PT Sans"), 
+                 parbreak() })

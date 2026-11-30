@@ -1,0 +1,17 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Text "Trailing"
+, Space
+, Text "break"
+, Space
+, HardBreak
+, HardBreak
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+Trailing break ]), 
+                 linebreak(), 
+                 linebreak(), 
+                 parbreak() })

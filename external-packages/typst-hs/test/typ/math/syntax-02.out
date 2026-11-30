@@ -1,0 +1,47 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Equation
+    True
+    [ Code
+        "typ/math/syntax-02.typ"
+        ( line 2 , column 3 )
+        (Ident (Identifier "dot"))
+    , HardBreak
+    , Code
+        "typ/math/syntax-02.typ"
+        ( line 2 , column 9 )
+        (Ident (Identifier "dots"))
+    , HardBreak
+    , Code
+        "typ/math/syntax-02.typ"
+        ( line 2 , column 16 )
+        (Ident (Identifier "ast"))
+    , HardBreak
+    , Code
+        "typ/math/syntax-02.typ"
+        ( line 2 , column 22 )
+        (Ident (Identifier "tilde"))
+    , HardBreak
+    , Code
+        "typ/math/syntax-02.typ"
+        ( line 2 , column 30 )
+        (Ident (Identifier "star"))
+    ]
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 math.equation(block: true, 
+                               body: { text(body: [⋅]), 
+                                       linebreak(), 
+                                       text(body: […]), 
+                                       linebreak(), 
+                                       text(body: [∗]), 
+                                       linebreak(), 
+                                       text(body: [∼]), 
+                                       linebreak(), 
+                                       text(body: [⋆]) }, 
+                               numbering: none), 
+                 parbreak() })

@@ -1,0 +1,28 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/layout/list-08.typ"
+    ( line 2 , column 2 )
+    (Set
+       (Ident (Identifier "align"))
+       [ NormalArg (Ident (Identifier "horizon")) ])
+, ParBreak
+, BulletListItem
+    [ Text "ABCDEF"
+    , HardBreak
+    , Text "GHIJKL"
+    , HardBreak
+    , Text "MNOPQR"
+    ]
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 parbreak(), 
+                 list(children: ({ text(body: [ABCDEF]), 
+                                   linebreak(), 
+                                   text(body: [GHIJKL]), 
+                                   linebreak(), 
+                                   text(body: [MNOPQR]) })) })

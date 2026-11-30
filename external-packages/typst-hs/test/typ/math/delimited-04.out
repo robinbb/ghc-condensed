@@ -1,0 +1,54 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Equation
+    True
+    [ Code
+        "typ/math/delimited-04.typ"
+        ( line 2 , column 3 )
+        (FieldAccess
+           (Ident (Identifier "l")) (Ident (Identifier "bracket")))
+    , MFrac (Text "a") (Text "b")
+    , Code
+        "typ/math/delimited-04.typ"
+        ( line 2 , column 17 )
+        (FieldAccess
+           (Ident (Identifier "r")) (Ident (Identifier "bracket")))
+    , Text "="
+    , Code
+        "typ/math/delimited-04.typ"
+        ( line 3 , column 5 )
+        (FuncCall
+           (Ident (Identifier "lr"))
+           [ BlockArg
+               [ Code
+                   "typ/math/delimited-04.typ"
+                   ( line 3 , column 8 )
+                   (FieldAccess
+                      (Ident (Identifier "l")) (Ident (Identifier "bracket")))
+               , MFrac (Text "a") (Text "b")
+               , Code
+                   "typ/math/delimited-04.typ"
+                   ( line 3 , column 22 )
+                   (FieldAccess
+                      (Ident (Identifier "r")) (Ident (Identifier "bracket")))
+               ]
+           ])
+    ]
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 math.equation(block: true, 
+                               body: { text(body: [[]), 
+                                       math.frac(denom: text(body: [b]), 
+                                                 num: text(body: [a])), 
+                                       text(body: []]), 
+                                       text(body: [=]), 
+                                       math.lr(body: ({ text(body: [[]), 
+                                                        math.frac(denom: text(body: [b]), 
+                                                                  num: text(body: [a])), 
+                                                        text(body: []]) })) }, 
+                               numbering: none), 
+                 parbreak() })

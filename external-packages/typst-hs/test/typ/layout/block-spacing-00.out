@@ -1,0 +1,31 @@
+--- parse tree ---
+[ Code
+    "typ/layout/block-spacing-00.typ"
+    ( line 1 , column 2 )
+    (Set
+       (Ident (Identifier "block"))
+       [ KeyValArg (Identifier "spacing") (Literal (Numeric 10.0 Pt)) ])
+, SoftBreak
+, Text "Hello"
+, ParBreak
+, Text "There"
+, ParBreak
+, Code
+    "typ/layout/block-spacing-00.typ"
+    ( line 6 , column 2 )
+    (FuncCall
+       (Ident (Identifier "block"))
+       [ KeyValArg (Identifier "spacing") (Literal (Numeric 20.0 Pt))
+       , BlockArg [ Text "Further" , Space , Text "down" ]
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+Hello]), 
+                 parbreak(), 
+                 text(body: [There]), 
+                 parbreak(), 
+                 block(body: text(body: [Further down]), 
+                       spacing: 20.0pt), 
+                 parbreak() })

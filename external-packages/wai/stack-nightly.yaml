@@ -1,0 +1,34 @@
+resolver: nightly
+packages:
+  - ./auto-update
+  - ./mime-types
+  - ./recv
+  - ./time-manager
+  - ./wai
+  - ./wai-app-static
+  - ./wai-conduit
+  - ./wai-extra
+  - ./wai-frontend-monadcgi
+  - ./wai-http2-extra
+  - ./wai-websockets
+  - ./warp
+  - ./warp-quic
+  - ./warp-tls
+flags:
+  wai-extra:
+    build-example: true
+nix:
+  enable: false
+  packages:
+    - fcgi
+    - zlib
+extra-deps:
+  - network-3.2.12.0
+  - http2-5.4.10
+  - http3-0.1.9
+  - quic-0.3.18
+  - crypton-2.1.10
+allow-newer: true
+allow-newer-deps:
+  - http2
+  - http3

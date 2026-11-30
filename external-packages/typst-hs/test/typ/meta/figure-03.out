@@ -1,0 +1,52 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/meta/figure-03.typ"
+    ( line 2 , column 2 )
+    (Set
+       (Ident (Identifier "page"))
+       [ KeyValArg (Identifier "height") (Literal (Numeric 6.0 Em)) ])
+, SoftBreak
+, Code
+    "typ/meta/figure-03.typ"
+    ( line 3 , column 2 )
+    (Show
+       (Just (Ident (Identifier "figure")))
+       (Set
+          (Ident (Identifier "block"))
+          [ KeyValArg (Identifier "breakable") (Literal (Boolean True)) ]))
+, ParBreak
+, Code
+    "typ/meta/figure-03.typ"
+    ( line 5 , column 2 )
+    (FuncCall
+       (Ident (Identifier "figure"))
+       [ NormalArg
+           (FuncCall
+              (Ident (Identifier "table"))
+              [ BlockArg [ Text "a" ]
+              , BlockArg [ Text "b" ]
+              , BlockArg [ Text "c" ]
+              , BlockArg [ Text "d" ]
+              , BlockArg [ Text "e" ]
+              ])
+       , KeyValArg
+           (Identifier "caption")
+           (Block (Content [ Text "A" , Space , Text "table" ]))
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+]), 
+                 parbreak(), 
+                 figure(body: table(children: (text(body: [a]), 
+                                               text(body: [b]), 
+                                               text(body: [c]), 
+                                               text(body: [d]), 
+                                               text(body: [e]))), 
+                        caption: text(body: [A table])), 
+                 parbreak() })

@@ -1,0 +1,29 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/compiler/closure-01.typ"
+    ( line 2 , column 2 )
+    (Block
+       (CodeBlock
+          [ Let
+              (BasicBind (Just (Identifier "adder")))
+              (FuncExpr
+                 [ NormalParam (Identifier "x") , NormalParam (Identifier "y") ]
+                 (Plus (Ident (Identifier "x")) (Ident (Identifier "y"))))
+          , FuncCall
+              (Ident (Identifier "test"))
+              [ NormalArg
+                  (FuncCall
+                     (Ident (Identifier "adder"))
+                     [ NormalArg (Literal (Int 2)) , NormalArg (Literal (Int 3)) ])
+              , NormalArg (Literal (Int 5))
+              ]
+          ]))
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [✅]), 
+                 parbreak() })

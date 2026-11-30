@@ -1,0 +1,9 @@
+--- parse tree ---
+[ Comment , SoftBreak , RawInline "rust let" , ParBreak ]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 raw(block: false, 
+                     lang: none, 
+                     text: "rust let"), 
+                 parbreak() })

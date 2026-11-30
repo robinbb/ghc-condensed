@@ -1,0 +1,69 @@
+--- parse tree ---
+[ Comment
+, ParBreak
+, Code
+    "typ/layout/block-sizing-01.typ"
+    ( line 3 , column 2 )
+    (Set
+       (Ident (Identifier "page"))
+       [ KeyValArg (Identifier "height") (Literal (Numeric 120.0 Pt)) ])
+, SoftBreak
+, Code
+    "typ/layout/block-sizing-01.typ"
+    ( line 4 , column 2 )
+    (FuncCall
+       (Ident (Identifier "block"))
+       [ KeyValArg (Identifier "width") (Literal (Numeric 60.0 Pt))
+       , KeyValArg (Identifier "height") (Literal (Numeric 80.0 Pt))
+       , NormalArg
+           (FuncCall
+              (Ident (Identifier "layout"))
+              [ NormalArg
+                  (FuncExpr
+                     [ NormalParam (Identifier "size") ]
+                     (Block
+                        (Content
+                           [ SoftBreak
+                           , Text "This"
+                           , Space
+                           , Text "block"
+                           , Space
+                           , Text "has"
+                           , Space
+                           , Text "a"
+                           , Space
+                           , Text "width"
+                           , Space
+                           , Text "of"
+                           , Space
+                           , Code
+                               "typ/layout/block-sizing-01.typ"
+                               ( line 5 , column 30 )
+                               (FieldAccess
+                                  (Ident (Identifier "width")) (Ident (Identifier "size")))
+                           , Space
+                           , Text "and"
+                           , Space
+                           , Text "height"
+                           , Space
+                           , Text "of"
+                           , Space
+                           , Code
+                               "typ/layout/block-sizing-01.typ"
+                               ( line 5 , column 56 )
+                               (FieldAccess
+                                  (Ident (Identifier "height")) (Ident (Identifier "size")))
+                           , ParBreak
+                           ])))
+              ])
+       ])
+, ParBreak
+]
+--- evaluated ---
+document(body: { parbreak(), 
+                 text(body: [
+]), 
+                 block(body: layout(func: ), 
+                       height: 80.0pt, 
+                       width: 60.0pt), 
+                 parbreak() })

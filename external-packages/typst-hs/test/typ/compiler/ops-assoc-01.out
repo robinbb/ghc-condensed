@@ -1,0 +1,61 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Text "{"
+, SoftBreak
+, Text "let"
+, Space
+, Text "x"
+, Space
+, Text "="
+, Space
+, Text "1"
+, SoftBreak
+, Text "let"
+, Space
+, Text "y"
+, Space
+, Text "="
+, Space
+, Text "2"
+, SoftBreak
+, Text "x"
+, Space
+, Text "="
+, Space
+, Text "y"
+, Space
+, Text "="
+, Space
+, Quote '"'
+, Text "ok"
+, Quote '"'
+, SoftBreak
+, Text "test"
+, Text "("
+, Text "x,"
+, Space
+, Text "none)"
+, SoftBreak
+, Text "test"
+, Text "("
+, Text "y,"
+, Space
+, Quote '"'
+, Text "ok"
+, Quote '"'
+, Text ")"
+, SoftBreak
+, Text "}"
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+{
+let x = 1
+let y = 2
+x = y = “ok”
+test(x, none)
+test(y, “ok”)
+}]), 
+                 parbreak() })

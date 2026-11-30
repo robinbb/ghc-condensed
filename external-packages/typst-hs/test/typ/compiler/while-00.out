@@ -1,0 +1,100 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/compiler/while-00.typ"
+    ( line 2 , column 2 )
+    (Let (BasicBind (Just (Identifier "i"))) (Literal (Int 0)))
+, SoftBreak
+, Code
+    "typ/compiler/while-00.typ"
+    ( line 3 , column 2 )
+    (While
+       (LessThan (Ident (Identifier "i")) (Literal (Int 10)))
+       (Block
+          (Content
+             [ SoftBreak
+             , Code
+                 "typ/compiler/while-00.typ"
+                 ( line 4 , column 4 )
+                 (Assign
+                    (Ident (Identifier "i"))
+                    (Plus (Ident (Identifier "i")) (Literal (Int 2))))
+             , SoftBreak
+             , Code
+                 "typ/compiler/while-00.typ"
+                 ( line 5 , column 4 )
+                 (Ident (Identifier "i"))
+             , ParBreak
+             ])))
+, ParBreak
+, Comment
+, SoftBreak
+, Code
+    "typ/compiler/while-00.typ"
+    ( line 9 , column 2 )
+    (Let
+       (BasicBind (Just (Identifier "iter"))) (Literal (Boolean True)))
+, SoftBreak
+, Code
+    "typ/compiler/while-00.typ"
+    ( line 10 , column 2 )
+    (While
+       (Ident (Identifier "iter"))
+       (Block
+          (CodeBlock
+             [ Assign (Ident (Identifier "iter")) (Literal (Boolean False))
+             , Literal (String "Hi.")
+             ])))
+, ParBreak
+, Code
+    "typ/compiler/while-00.typ"
+    ( line 15 , column 2 )
+    (While
+       (Literal (Boolean False))
+       (Block (CodeBlock [ Ident (Identifier "dont-care") ])))
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+]), 
+                 text(body: [
+]), 
+                 text(body: [
+]), 
+                 text(body: [2]), 
+                 parbreak(), 
+                 text(body: [
+]), 
+                 text(body: [
+]), 
+                 text(body: [4]), 
+                 parbreak(), 
+                 text(body: [
+]), 
+                 text(body: [
+]), 
+                 text(body: [6]), 
+                 parbreak(), 
+                 text(body: [
+]), 
+                 text(body: [
+]), 
+                 text(body: [8]), 
+                 parbreak(), 
+                 text(body: [
+]), 
+                 text(body: [
+]), 
+                 text(body: [10]), 
+                 parbreak(), 
+                 parbreak(), 
+                 text(body: [
+]), 
+                 text(body: [
+]), 
+                 text(body: [Hi.]), 
+                 parbreak(), 
+                 parbreak() })

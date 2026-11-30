@@ -1,0 +1,50 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Code
+    "typ/layout/par-03.typ"
+    ( line 2 , column 2 )
+    (Set
+       (Ident (Identifier "block"))
+       [ KeyValArg (Identifier "spacing") (Literal (Numeric 0.0 Pt)) ])
+, SoftBreak
+, Code
+    "typ/layout/par-03.typ"
+    ( line 3 , column 2 )
+    (Show
+       (Just (Ident (Identifier "raw")))
+       (Set
+          (Ident (Identifier "block"))
+          [ KeyValArg (Identifier "spacing") (Literal (Numeric 15.0 Pt)) ]))
+, SoftBreak
+, Code
+    "typ/layout/par-03.typ"
+    ( line 4 , column 2 )
+    (Show
+       (Just (Ident (Identifier "list")))
+       (Set
+          (Ident (Identifier "block"))
+          [ KeyValArg (Identifier "spacing") (Literal (Numeric 2.5 Pt)) ]))
+, ParBreak
+, RawBlock "rust" "fn main() {}"
+, ParBreak
+, BulletListItem [ Text "List" ]
+, ParBreak
+, Text "Paragraph"
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+]), 
+                 text(body: [
+]), 
+                 parbreak(), 
+                 raw(block: true, 
+                     lang: "rust", 
+                     text: "fn main() {}"), 
+                 parbreak(), 
+                 list(children: (text(body: [List]))), 
+                 text(body: [Paragraph]), 
+                 parbreak() })

@@ -1,0 +1,25 @@
+# compiler supported and their equivalent LTS
+compiler: ghc-8.6 lts-14.4
+compiler: ghc-8.8 lts-16.8
+compiler: ghc-8.10 nightly-2020-08-08
+
+# options
+option: gaugedep extradep=gauge-0.2.1
+option: checkbounds flag=foundation:bounds-check flag=foundation:linktest
+option: experimental flag=foundation:experimental
+
+# builds 
+build: ghc-8.6 os=osx,linux,windows
+build: ghc-8.6 os=win32
+build: ghc-8.8 checkbounds os=osx,linux,windows
+build: ghc-8.8 os=osx,linux,windows
+build: ghc-8.10 os=osx,linux,windows
+
+# packages
+package: foundation/
+package: basement/
+
+# extra builds
+hlint: allowed-failure
+weeder: allowed-failure
+coverall: false

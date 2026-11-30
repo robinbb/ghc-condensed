@@ -1,0 +1,10 @@
+*.csv
+*.o
+*.hi
+dist
+cabal-dev
+*DS*
+*.swp
+TAGS
+.stack-work
+stack.yaml.lock

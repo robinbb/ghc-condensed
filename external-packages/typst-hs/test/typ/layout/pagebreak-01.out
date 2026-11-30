@@ -1,0 +1,37 @@
+--- parse tree ---
+[ Comment
+, SoftBreak
+, Comment
+, SoftBreak
+, Code
+    "typ/layout/pagebreak-01.typ"
+    ( line 3 , column 2 )
+    (FuncCall (Ident (Identifier "pagebreak")) [])
+, SoftBreak
+, Code
+    "typ/layout/pagebreak-01.typ"
+    ( line 4 , column 2 )
+    (Set
+       (Ident (Identifier "page"))
+       [ KeyValArg (Identifier "width") (Literal (Numeric 2.0 Cm))
+       , KeyValArg (Identifier "fill") (Ident (Identifier "green"))
+       ])
+, SoftBreak
+, Code
+    "typ/layout/pagebreak-01.typ"
+    ( line 5 , column 2 )
+    (FuncCall (Ident (Identifier "pagebreak")) [])
+, ParBreak
+]
+--- evaluated ---
+document(body: { text(body: [
+]), 
+                 text(body: [
+]), 
+                 pagebreak(), 
+                 text(body: [
+]), 
+                 text(body: [
+]), 
+                 pagebreak(), 
+                 parbreak() })
