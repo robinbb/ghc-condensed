@@ -33,11 +33,6 @@ import Test.Tasty.HUnit
 import qualified Data.ByteString.Char8 ()
 
 import DBus
-import DBus.Internal.Message
-import DBus.Internal.Types
-import DBus.Internal.Wire
-
-import DBusTests.Util
 
 test_Wire :: TestTree
 test_Wire = testGroup "Wire" $

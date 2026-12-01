@@ -50,8 +50,6 @@ module Data.Text.Internal.Fusion
     , countChar
     ) where
 
-import Prelude (fromInteger, negate)
-
 import Prelude (Bool(..), Char, Eq(..), Maybe(..), Monad(..), Int,
                 Num(..), Ord(..), ($), (&&),
                 otherwise)

@@ -4,8 +4,8 @@
 
 module Main (main) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
 
 import Data.Eq (Eq((==)))
 import System.IO (IO)

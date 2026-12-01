@@ -20,7 +20,6 @@ import GHC.Runtime.Heap.Layout
 import GHC.StgToCmm.Layout
 import GHC.StgToCmm.Closure
 import GHC
-import GHC.Driver.Monad
 import System.Environment
 import GHC.Platform
 

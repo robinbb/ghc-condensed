@@ -4,9 +4,7 @@
 module ChangeState (main, test) where
 
 
-import Data.Eq ((==))
-import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List ((++))
 import Data.Function (($))
@@ -21,7 +19,6 @@ import           Control.Exception
 import           Control.Monad
 import           Data.SafeCopy
 import           System.Directory
-import           System.Environment
 import           Data.List (isSuffixOf)
 
 import qualified Data.Text           as Text

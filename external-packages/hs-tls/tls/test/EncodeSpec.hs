@@ -22,7 +22,7 @@ import Prelude (Integral(div, mod), Num((*), (+)), asTypeOf, error,
 
 import Codec.Compression.Zlib (compress)
 import Control.Exception (bracket_, evaluate)
-import Control.Monad (forM_, void)
+import Control.Monad (forM_)
 import Data.ByteString (ByteString)
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Lazy as BL

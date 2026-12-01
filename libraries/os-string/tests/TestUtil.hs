@@ -9,9 +9,7 @@ module TestUtil(
     module Data.Maybe
     ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, negate)
 
 import Data.Bool (Bool(False), not, otherwise, (||))
 import Data.Function (($))
@@ -21,7 +19,7 @@ import Data.String (String)
 import Text.Read (read)
 import Text.Show (Show(show))
 import System.IO (IO, putStrLn)
-import Prelude (Integer, Num(negate))
+import Prelude (Integer)
 
 import Test.QuickCheck hiding ((==>))
 import Data.List

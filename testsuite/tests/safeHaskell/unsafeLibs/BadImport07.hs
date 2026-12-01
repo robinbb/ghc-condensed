@@ -11,8 +11,7 @@ import Data.Int (Int)
 import Text.Show (Show(show))
 import System.IO (IO, putStrLn)
 
-import Unsafe.Coerce
-
+import Unsafe.Coerce ()
 f :: Int
 f = 2
 

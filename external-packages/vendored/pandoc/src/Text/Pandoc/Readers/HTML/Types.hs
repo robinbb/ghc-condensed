@@ -17,10 +17,6 @@ module Text.Pandoc.Readers.HTML.Types
   )
 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List (reverse)
 import Data.Maybe (Maybe)
 import Data.Bool (Bool(False))

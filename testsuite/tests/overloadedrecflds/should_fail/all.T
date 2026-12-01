@@ -8,6 +8,8 @@ test('overloadedrecfldsfail04', [extra_files(['OverloadedRecFldsFail04_A.hs'])],
 test('overloadedrecfldsfail05', normal, compile_fail, [''])
 test('overloadedrecfldsfail06', [extra_files(['OverloadedRecFldsFail06_A.hs'])], multimod_compile_fail,
      ['overloadedrecfldsfail06', ''])
+test('overloadedrecfldsfail06b', [extra_files(['OverloadedRecFldsFail06_A.hs'])], multimod_compile_fail,
+     ['overloadedrecfldsfail06b', ''])
 test('overloadedrecfldsfail07', normal, compile_fail, [''])
 test('overloadedrecfldsfail08', normal, compile_fail, [''])
 test('overloadedrecfldsfail09', normal, compile_fail, [''])

@@ -20,10 +20,9 @@
 
 module Database.Persist.TH.ToFromPersistValuesSpec where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (map)
 import Data.Either (Either(Left, Right))
@@ -36,7 +35,6 @@ import TemplateTestImports
 
 import Data.List.NonEmpty (NonEmpty (..))
 import qualified Data.List.NonEmpty as NEL
-import Database.Persist.Class.PersistEntity
 import Database.Persist.Sql.Util
 
 instance (PersistFieldSql a) => PersistFieldSql (NonEmpty a) where

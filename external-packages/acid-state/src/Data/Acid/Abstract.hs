@@ -12,11 +12,6 @@ module Data.Acid.Abstract
     ) where
 
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=))
-import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List ((++))
 import Data.Maybe (Maybe(Just))
 import Data.Function (($))

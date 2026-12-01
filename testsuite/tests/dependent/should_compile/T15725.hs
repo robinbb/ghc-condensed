@@ -10,7 +10,6 @@ import Prelude (type (~))
 
 import Data.Functor.Identity (Identity(..))
 import Data.Kind (Type)
-import GHC.Exts (Any)
 
 -----
 -- The important bits

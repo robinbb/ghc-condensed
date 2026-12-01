@@ -33,13 +33,10 @@ import           Basement.Monad
 import           Basement.FinalPtr (FinalPtr, withFinalPtr)
 import           Basement.Numerical.Additive
 import           Basement.String                (String(..))
-import qualified Basement.String as S
 import           Basement.Types.OffsetSize
 import           Basement.PrimType (PrimType(..), primMbaWrite)
-import           Basement.UArray.Base (UArray(..))
 import qualified Basement.UArray.Base as A
 
-import           GHC.ST
 import           Data.Proxy
 
 newtype Action = Action

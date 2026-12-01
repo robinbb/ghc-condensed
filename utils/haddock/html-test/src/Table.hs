@@ -6,10 +6,6 @@ module Table
   , fancyTable
   ) where
 
-import GHC.Records (getField)
-
-import Prelude
-
 -- | Table with header.
 --
 -- +------+--------------+------------------------------------------+

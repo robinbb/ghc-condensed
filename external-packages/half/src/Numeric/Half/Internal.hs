@@ -48,7 +48,7 @@ import Data.Function (($), (.))
 import Data.Functor (Functor(fmap))
 import Data.Eq (Eq((/=), (==)))
 import Data.Ord (Ord(compare, (<), (<=), (>), (>=)))
-import Text.Read (Read(readList, readsPrec))
+import Text.Read (Read)
 import Text.Show (Show(showsPrec))
 import Prelude (Float, Floating(acos, acosh, asin, asinh, atan, atanh, cos,
                   cosh, exp, log, logBase, pi, sin, sinh, sqrt, tan, tanh,

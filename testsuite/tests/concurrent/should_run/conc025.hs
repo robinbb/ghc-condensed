@@ -8,7 +8,6 @@ import Control.Monad ((>>=), (>>))
 import Data.List ((++))
 import System.IO (print)
 
-import Control.Exception
 import Control.Concurrent.Chan
 
 main = do

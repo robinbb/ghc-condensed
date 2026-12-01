@@ -1,7 +1,6 @@
 module Tests.Writers.Native (tests) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool)

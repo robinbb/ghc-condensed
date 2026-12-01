@@ -7,9 +7,8 @@ module NoEtaRequired where
 
 import Prelude (undefined)
 
-import Data.Proxy
 import Data.Type.Equality ( (:~~:)(..) )
-import GHC.Exts ( TYPE, RuntimeRep(..) )
+import GHC.Exts ( TYPE )
 
 type Id :: k -> k
 type family Id a where

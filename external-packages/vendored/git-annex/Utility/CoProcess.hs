@@ -18,9 +18,7 @@ module Utility.CoProcess (
 	receive,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Bool (otherwise)
 import Data.Function (const, ($))

@@ -8,9 +8,9 @@ module LintCodes.Coverage
   where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (concatMap, elem, notElem)
 import Data.Maybe (Maybe(Just, Nothing))
@@ -21,7 +21,7 @@ import Data.Function (id, ($), (.))
 import Data.Functor ((<$>))
 import Control.Monad (Monad(return))
 import Data.Foldable (Foldable(foldMap))
-import Data.Eq (Eq((/=), (==)))
+import Data.Eq (Eq((/=)))
 import Data.Int (Int)
 import Data.String (String)
 import Data.Monoid (Monoid(mempty))

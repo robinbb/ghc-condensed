@@ -6,7 +6,6 @@ module Foo where
 import qualified Prelude
 import Prelude hiding (Monad(..))
 
-import Control.Applicative (Applicative(..))
 import Control.Monad (liftM, ap)
 
 newtype Identity a = Identity { runIdentity :: a }

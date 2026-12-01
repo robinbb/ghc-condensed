@@ -13,10 +13,9 @@
 
 module Database.Persist.TH.JsonEncodingSpec where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Maybe (Maybe(Just))
 import Data.Either (Either(Left, Right))
@@ -31,15 +30,9 @@ import System.IO (IO)
 import TemplateTestImports
 
 import Data.Aeson
-import Data.Text (Text)
 import Test.Hspec.QuickCheck
 import Test.QuickCheck
 import Test.QuickCheck.Instances ()
-
-import Database.Persist.EntityDef
-import Database.Persist.ImplicitIdDef
-import Database.Persist.ImplicitIdDef.Internal (fieldTypeFromTypeable)
-import Database.Persist.Types
 
 mkPersist
     sqlSettings

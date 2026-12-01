@@ -886,7 +886,6 @@ data WarningFlag =
    | Opt_WarnUnusedTopBinds
    | Opt_WarnUnusedLocalBinds
    | Opt_WarnUnusedPatternBinds
-   | Opt_WarnUnusedImports
    | Opt_WarnUnusedMatches
    | Opt_WarnUnusedTypePatterns
    | Opt_WarnUnusedForalls
@@ -1050,7 +1049,6 @@ warnFlagNames wflag = case wflag of
   Opt_WarnUntickedPromotedConstructors            -> "unticked-promoted-constructors" :| []
   Opt_WarnUnusedDoBind                            -> "unused-do-bind" :| []
   Opt_WarnUnusedForalls                           -> "unused-foralls" :| []
-  Opt_WarnUnusedImports                           -> "unused-imports" :| []
   Opt_WarnUnusedLocalBinds                        -> "unused-local-binds" :| []
   Opt_WarnUnusedMatches                           -> "unused-matches" :| []
   Opt_WarnUnusedPatternBinds                      -> "unused-pattern-binds" :| []
@@ -1255,7 +1253,6 @@ minusWOpts
         Opt_WarnUnusedPatternBinds,
         Opt_WarnUnusedMatches,
         Opt_WarnUnusedForalls,
-        Opt_WarnUnusedImports,
         Opt_WarnIncompletePatterns,
         Opt_WarnDodgyExports,
         Opt_WarnDodgyImports,

@@ -33,18 +33,6 @@ module Data.Time.LocalTime.Compat (
 import Data.Time.Orphans ()
 
 import Data.Time.LocalTime
-import Data.Time.Clock.Compat
-import Data.Time.Calendar.Compat
-import Data.Time.Format.Compat
-import qualified Language.Haskell.TH.Syntax as TH
-
-import Data.Fixed (Pico (..), showFixed, divMod')
-import Data.Monoid (Monoid (..))
-import Data.Data (Data, Typeable)
-import Data.Semigroup (Semigroup (..))
-
-import Control.DeepSeq (NFData (..))
-import GHC.Generics (Generic)
 
 -------------------------------------------------------------------------------
 -- TimeOfDay

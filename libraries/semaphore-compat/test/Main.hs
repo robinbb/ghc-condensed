@@ -15,14 +15,13 @@ import System.Mem ( performMajorGC )
 import Control.Monad
   ( void, forM_, replicateM, replicateM_ )
 import Data.IORef
-  ( IORef, newIORef, readIORef, writeIORef, atomicModifyIORef' )
+  ( newIORef, readIORef, writeIORef, atomicModifyIORef' )
 import Data.List ( isPrefixOf )
 import System.Process
     ( waitForProcess )
 import System.Timeout ( timeout )
 
 import Test.Tasty
-import Test.Tasty.ExpectedFailure (expectFailBecause)
 import Test.Tasty.HUnit
 
 import System.Semaphore

@@ -8,24 +8,24 @@ import Data.Bool (otherwise)
 import Data.Ord (Ord((>=)))
 import Prelude (Num((+), (-)))
 
-import Core_datatype
-import Kernel
-import Lookup
-import X_interface
+import Core_datatype ()
+import Kernel ()
+import Lookup ()
+import X_interface ()
 
-import Tactics
+import Tactics ()
 
-import Goals
-import Globals		-- partain
-import Tags		-- partain
+import Goals ()
+import Globals ()
+import Tags ()
 
 import Tree
 
 import Edlib
 
-import Type_defs
+import Type_defs ()
 
-import Vtslib
+import Vtslib ()
 
 
 

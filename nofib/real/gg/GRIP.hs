@@ -11,7 +11,6 @@ import Data.String (String)
 import Text.Show (Show)
 import Prelude (Integral(div), Num((*), (+)))
 
-import PSlib
 import StdLib
 import Parse
 

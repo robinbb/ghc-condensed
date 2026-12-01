@@ -44,9 +44,9 @@ module Text.Julius
     , asJavascriptUrl
     ) where
 
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (foldr, length, replicate, (++))
 import Data.Maybe (Maybe(Just, Nothing))
@@ -58,7 +58,7 @@ import Data.Eq (Eq((==)))
 import Data.Ord (Ord((<)))
 import Data.Enum (Enum(fromEnum))
 import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
+import Data.Semigroup (Semigroup)
 import Data.Monoid (Monoid)
 import Text.Show (Show(show))
 import System.IO (FilePath)
@@ -67,7 +67,6 @@ import Prelude (Num((-)))
 import Language.Haskell.TH.Quote (QuasiQuoter (..))
 import Language.Haskell.TH.Syntax
 import Data.Text.Lazy.Builder (Builder, fromText, toLazyText, fromLazyText)
-import Data.Monoid (Monoid(..))
 import Data.Semigroup (Semigroup(..))
 import qualified Data.Text as TS
 import qualified Data.Text.Lazy as TL

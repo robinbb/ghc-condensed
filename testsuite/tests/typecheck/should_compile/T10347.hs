@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -Wunused-imports -Wunused-top-binds #-}
+{-# OPTIONS_GHC -Wunused-top-binds #-}
 module T10347 (N, mkN, mkSum) where
 
 import Data.Int (Int)

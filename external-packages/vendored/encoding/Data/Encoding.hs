@@ -42,8 +42,6 @@ import Data.Foldable(toList)
 import Data.Char
 
 import Control.Monad.State
-import Control.Monad.Identity
-import Control.Monad.Error.Class
 import Data.Binary.Put
 import Data.Binary.Get
 
@@ -103,7 +101,6 @@ import Data.Encoding.CP866
 import Data.Encoding.CP869
 import Data.Encoding.CP874
 import Data.Encoding.CP932
-import Data.Char
 import Text.Regex
 
 recode :: (Encoding enc1,Encoding enc2,ByteSource m,ByteSink m) => enc1 -> enc2 -> m ()

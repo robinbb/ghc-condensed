@@ -10,15 +10,11 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 import Test.QuickCheck.Property hiding (Result, reason)
 import qualified Test.QuickCheck.Property as P
 import Test.QuickCheck.Test
-import Test.QuickCheck.Gen
-import Test.QuickCheck.State
 import Test.QuickCheck.Text
 import Test.QuickCheck.Random
 import qualified Data.Set as Set
 import Data.Set(Set)
 import Data.List (intersperse)
-import Data.IORef
-import Data.Maybe
 
 features :: [String] -> Set String -> Set String
 features labels classes =

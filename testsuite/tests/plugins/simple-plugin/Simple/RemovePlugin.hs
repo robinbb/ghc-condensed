@@ -3,21 +3,11 @@ module Simple.RemovePlugin where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
-import Control.Monad.IO.Class
-import Data.List (intercalate)
 import GHC.Driver.Plugins
 import GHC.Plugins
 import GHC.Tc.Types
-import Language.Haskell.Syntax.Extension
 import GHC.Hs.Expr
-import GHC.Utils.Outputable
-import GHC.Utils.Panic
-import GHC.Types.SrcLoc
 import GHC.Hs
-import GHC.Hs.Binds
-import GHC.Types.Name.Occurrence
-import GHC.Types.Name.Reader
-import GHC.Types.Name
 import GHC.Types.Avail
 import GHC.Hs.Dump
 

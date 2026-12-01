@@ -6,19 +6,16 @@ DEPTH=15
 WIDTH=40
 for i in $(seq -w 1 $WIDTH); do
   echo "module DummyLevel0M$i where" > DummyLevel0M$i.hs;
-  echo "import Prelude" >> DummyLevel0M$i.hs;
 done
 for l in $(seq 1 $DEPTH); do
   for i in $(seq -w 1 $WIDTH); do
     echo "module DummyLevel${l}M$i where" > DummyLevel${l}M$i.hs;
-    echo "import Prelude" >> DummyLevel${l}M$i.hs;
     for j in $(seq -w 1 $WIDTH); do
-      echo "import DummyLevel$((l-1))M$j" >> DummyLevel${l}M$i.hs;
+      echo "import DummyLevel$((l-1))M$j ()" >> DummyLevel${l}M$i.hs;
     done
   done
 done
 echo "module MultiLayerModules where" > MultiLayerModules.hs
-echo "import Prelude" >> MultiLayerModules.hs
 for j in $(seq -w 1 $WIDTH); do
-  echo "import DummyLevel${DEPTH}M$j" >> MultiLayerModules.hs;
+  echo "import DummyLevel${DEPTH}M$j ()" >> MultiLayerModules.hs;
 done

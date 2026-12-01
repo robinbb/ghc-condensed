@@ -24,7 +24,6 @@ import Data.Int (Int)
 import Prelude (Integral(div), Num((*), (-)))
 
 import GamtebType
-import Consts
 import Utils
 import TransPort
 import Output

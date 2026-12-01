@@ -9,7 +9,6 @@ import Data.Int (Int)
 import Prelude (error)
 
 import Language.Haskell.TH
-import Language.Haskell.TH.Syntax
 
 data R = MkR { foo :: Int, bar :: Int }
 data S = MkS { foo :: Int }

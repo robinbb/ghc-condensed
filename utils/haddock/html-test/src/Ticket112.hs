@@ -3,11 +3,7 @@
 
 module Ticket112 where
 
-import GHC.Records (getField)
-
 import Prelude
-
-import GHC.Prim
 
 -- | ...given a raw 'Addr#' to the string, and the length of the string.
 f :: a

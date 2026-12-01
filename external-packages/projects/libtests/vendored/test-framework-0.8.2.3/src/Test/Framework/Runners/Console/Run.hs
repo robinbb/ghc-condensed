@@ -33,7 +33,7 @@ import System.Console.ANSI ( clearLine, cursorUpLine )
 import System.IO ( hFlush, stdout )
 
 import Text.PrettyPrint.ANSI.Leijen
-    ( (<>), (<+>),
+    ( (<+>),
       brackets, char, empty, indent, linebreak, plain, putDoc, text,
       Doc )
 

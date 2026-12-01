@@ -5,16 +5,11 @@ import Text.Read (read)
 import System.IO (getContents, readFile)
 
 import Defs
-import S_Array  -- not needed w/ proper module handling
-import Norm  -- ditto
 import Elefac
 import Asb_routs
 import Chl_routs
 import Chl_decomp
-import Chl_method
-import Jcb_method
 import TG_iter
-import Min_degree
 
 import Input_proc
 

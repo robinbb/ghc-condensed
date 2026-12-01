@@ -13,7 +13,7 @@
 module Database.Persist.TH.PersistWithSpec where
 
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Maybe (Maybe)
 import Data.Function (($))
@@ -24,7 +24,6 @@ import System.IO (IO)
 
 import Control.Monad
 import Database.Persist.TH.PersistWith.Model as Model (IceCream, IceCreamId)
-import Language.Haskell.TH as TH
 import TemplateTestImports
 
 mkPersistWith

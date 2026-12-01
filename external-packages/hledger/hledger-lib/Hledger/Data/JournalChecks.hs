@@ -21,9 +21,9 @@ module Hledger.Data.JournalChecks (
 )
 where
 
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Either (Either(Left, Right))
 import Data.Tuple (fst)

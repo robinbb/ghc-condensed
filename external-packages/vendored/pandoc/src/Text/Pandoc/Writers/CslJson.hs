@@ -18,9 +18,8 @@ of a CSL JSON bibliography.
 -}
 module Text.Pandoc.Writers.CslJson ( writeCslJson )
 where
-import Control.Monad (fail, (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 import Data.List (map)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right), either)

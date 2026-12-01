@@ -2,9 +2,7 @@ module Test.Clock.Conversion (
     testClockConversion,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 
 import Data.Function (($))
 import Data.Enum (Enum(succ))

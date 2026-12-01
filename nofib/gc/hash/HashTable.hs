@@ -43,7 +43,6 @@ import Prelude  hiding  ( lookup )
 #endif
 import Data.Tuple       ( fst )
 import Data.Bits
-import Data.Maybe
 import Data.List        ( maximumBy, length, concat, foldl', partition )
 import Data.Int         ( Int32 )
 

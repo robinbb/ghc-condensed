@@ -6,7 +6,6 @@
 module T13253 where
 
 import Control.Monad ((>>=), (>>))
-import Data.String (fromString)
 
 import Data.List (lookup, (++))
 import Data.Maybe (Maybe(Just, Nothing))
@@ -26,12 +25,10 @@ import Control.Monad (liftM)
 import Control.Monad.Trans.RWS.Lazy -- check how strict behaves
 import Control.Monad.Trans.Reader (ReaderT)
 import Control.Monad.IO.Class (MonadIO (..))
-import Control.Monad.Trans.Class (MonadTrans (..))
 import Data.ByteString (ByteString)
 import Data.Monoid (Any (..))
 import Data.Semigroup (Semigroup (..))
 import Data.String (IsString (..))
-import System.Environment (getEnv)
 
 type Handler = ReaderT () IO
 type MForm = RWST (Maybe ([(String, Text)], ()), (), ()) Any [Int]

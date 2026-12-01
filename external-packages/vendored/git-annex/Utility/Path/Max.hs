@@ -10,9 +10,8 @@
 
 module Utility.Path.Max (fileNameLengthLimit) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
 
 import Data.List (minimum)
 import Data.Function (($))

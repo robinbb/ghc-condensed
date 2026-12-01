@@ -5,8 +5,6 @@ import Data.Function (($))
 import Data.Functor (Functor(fmap))
 import Prelude (type (~))
 
-import Control.Applicative
-
 data TFalse
 data TTrue
 

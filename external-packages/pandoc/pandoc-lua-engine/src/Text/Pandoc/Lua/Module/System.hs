@@ -14,10 +14,8 @@ module Text.Pandoc.Lua.Module.System
   ( documentedModule
   ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Version (makeVersion)
 import HsLua

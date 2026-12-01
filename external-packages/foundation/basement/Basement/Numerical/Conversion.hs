@@ -23,7 +23,6 @@ import GHC.Prim hiding (word64ToWord#)
 import qualified GHC.Prim
 import GHC.Int
 import GHC.Word
-import Basement.Compat.Primitive
 
 #if WORD_SIZE_IN_BITS < 64
 import GHC.IntWord64

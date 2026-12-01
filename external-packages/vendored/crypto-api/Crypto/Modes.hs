@@ -31,23 +31,15 @@ import Prelude (Integer, Integral(div, toInteger),
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Lazy as L
 import Data.Serialize
-import qualified Data.Serialize.Put as SP
-import qualified Data.Serialize.Get as SG
-import Data.Bits (xor, shift, (.&.), (.|.), testBit, setBit, clearBit, Bits, complementBit)
-import Data.Tagged
-import Crypto.Classes (BlockCipher(..), for, blockSizeBytes, incIV, zeroIV, chunkFor, chunkFor')
-import Crypto.Random
+import Data.Bits (shift, (.&.), testBit, setBit, clearBit, complementBit)
+import Crypto.Classes (BlockCipher(..), blockSizeBytes, zeroIV, chunkFor, chunkFor')
 import Crypto.Util
 import Crypto.CPoly
 import Crypto.Types
-import System.Entropy (getEntropy)
-import Control.Monad (liftM, forM_)
-import Data.List (genericDrop)
 import Data.Word (Word8)
-import Data.List (genericDrop,genericReplicate,genericLength)
+import Data.List (genericLength)
 
 #if MIN_VERSION_tagged(0,2,0)
-import Data.Proxy
 #endif
 
 -- |Cipher block chaining message authentication

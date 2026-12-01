@@ -28,13 +28,13 @@
 
 > import Kernel
 
-> import Sub_Core1
+> import Sub_Core1 ()
 
 > import Sub_Core2
 
 > import Sub_Core3
 
-> import Sub_Core4
+> import Sub_Core4 ()
 
 > import Vtslib
 

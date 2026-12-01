@@ -238,7 +238,6 @@ See Note [Heap memory barriers] in SMP.h for details.
 module GHC.Cmm.Parser ( parseCmmFile, CmmParserConfig(..) ) where
 
 import GHC.Prelude
-import qualified Prelude -- for happy-generated code
 
 import GHC.Platform
 import GHC.Platform.Profile
@@ -251,11 +250,7 @@ import GHC.StgToCmm.Monad hiding ( getCode, getCodeR, getCodeScoped, emitLabel, 
 import qualified GHC.StgToCmm.Monad as F
 import GHC.StgToCmm.Utils
 import GHC.StgToCmm.Foreign
-import GHC.StgToCmm.Expr
 import GHC.StgToCmm.Lit
-import GHC.StgToCmm.Closure
-import GHC.StgToCmm.Config
-import GHC.StgToCmm.Layout     hiding (ArgRep(..))
 import GHC.StgToCmm.Ticky
 import GHC.StgToCmm.Prof
 import GHC.StgToCmm.Bind  ( emitBlackHoleCode, emitUpdateFrame )
@@ -278,15 +273,12 @@ import GHC.Cmm.CallConv
 import GHC.Runtime.Heap.Layout
 import GHC.Parser.Lexer
 import GHC.Parser.Errors.Types
-import GHC.Parser.Errors.Ppr
 
 import GHC.Types.Unique.DSM
 import GHC.Types.CostCentre
 import GHC.Types.ForeignCall
 import GHC.Unit.Module
 import GHC.Unit.Home
-import GHC.Types.Literal
-import GHC.Types.Unique
 import GHC.Types.Unique.FM
 import GHC.Types.SrcLoc
 import GHC.Types.Tickish  ( GenTickish(SourceNote) )
@@ -294,16 +286,9 @@ import GHC.Utils.Error
 import GHC.Data.StringBuffer
 import GHC.Data.FastString
 import GHC.Utils.Panic
-import GHC.Settings.Constants
 import GHC.Utils.Outputable
 import GHC.Types.Basic
-import GHC.Data.Bag     ( Bag, emptyBag, unitBag, isEmptyBag )
-import GHC.Types.Var
 
-import Control.Monad
-import Data.Array
-import Data.Char        ( ord )
-import System.Exit
 import Data.Maybe
 import qualified Data.Map as M
 import qualified Data.ByteString.Char8 as BS8

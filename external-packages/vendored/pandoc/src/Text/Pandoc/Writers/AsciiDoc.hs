@@ -24,9 +24,9 @@ module Text.Pandoc.Writers.AsciiDoc (
   writeAsciiDocLegacy,
   writeAsciiDoctor
   ) where
-import Control.Monad (fail, (>>=))
+import Control.Monad ((>>=))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 import Data.List (all, any, concatMap, drop, elem, length, map, maximum,
                   notElem, null, replicate, sum, take, unzip, zipWith, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

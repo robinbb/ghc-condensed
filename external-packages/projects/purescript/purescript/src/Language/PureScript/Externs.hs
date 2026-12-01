@@ -23,7 +23,7 @@ import Codec.Serialise (Serialise)
 import Control.DeepSeq (NFData)
 import Control.Monad (join)
 import Data.Maybe (fromMaybe, mapMaybe, maybeToList)
-import Data.List (foldl', find)
+import Data.List (find)
 import Data.Foldable (fold)
 import Data.Text (Text)
 import Data.Text qualified as T

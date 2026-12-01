@@ -9,7 +9,6 @@
 
 module Main (main) where
 
-import           Data.Foldable                         (foldMap)
 import           Data.Monoid
 import           Data.Semigroup
 import           Data.String
@@ -34,7 +33,6 @@ import qualified Data.ByteString.Builder.Prim          as P
 import qualified Data.ByteString.Builder.Prim.Internal as PI
 
 import           Foreign
-import           Foreign.ForeignPtr
 import qualified GHC.Exts as Exts
 import           GHC.Ptr (Ptr(..))
 

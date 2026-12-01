@@ -5,9 +5,6 @@
 
 module Build.Configure where
 
-import Data.Eq ((==))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(True))

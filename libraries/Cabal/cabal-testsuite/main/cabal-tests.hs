@@ -1,6 +1,6 @@
 {-# LANGUAGE TypeApplications         #-}
 
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 import Data.Bool (Bool(True), otherwise, (&&))
 import Data.Function (($), (.))
 import Data.Eq (Eq((==)))

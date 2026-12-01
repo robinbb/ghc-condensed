@@ -132,10 +132,9 @@ import Data.Typeable (TypeRep, Typeable, typeRep)
 
 import Distribution.Utils.MD5
 
-import Data.Monoid (Last, mconcat)
+import Data.Monoid (Last)
 
 import qualified Data.Foldable
-import qualified Data.Semigroup
 
 -------------------------------------------------------------------------------
 -- Types

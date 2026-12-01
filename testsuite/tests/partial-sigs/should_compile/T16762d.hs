@@ -4,9 +4,6 @@ module Foo where
 
 import Data.Int (Int)
 
-import Data.Kind
-import Data.Proxy
-
 
 type family F (a::k) (b::k)
 

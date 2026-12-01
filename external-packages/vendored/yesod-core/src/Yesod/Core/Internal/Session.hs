@@ -9,7 +9,7 @@ module Yesod.Core.Internal.Session
 
 import Control.Monad (fail, (>>=), (>>))
 import Control.Monad (guard)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right), either)
@@ -25,7 +25,6 @@ import Data.Serialize
 import Data.Time
 import Data.ByteString (ByteString)
 import Yesod.Core.Types
-import Yesod.Core.Internal.Util
 import Control.AutoUpdate
 
 encodeClientSession :: CS.Key

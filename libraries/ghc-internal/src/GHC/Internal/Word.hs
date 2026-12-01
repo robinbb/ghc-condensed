@@ -47,8 +47,6 @@ module GHC.Internal.Word (
     eqWord64, neWord64, gtWord64, geWord64, ltWord64, leWord64
     ) where
 
-import GHC.Internal.Base ((>>=), (>>))
-
 import GHC.Internal.Base
 import GHC.Internal.Data.Maybe
 

@@ -11,14 +11,12 @@
 module Data.ByteString.Builder.Prim.Tests (tests) where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (concat, concatMap, filter, (++))
 import Data.Maybe (Maybe, maybe)
 import Data.Either (Either(Left, Right))
 import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
 import Data.Ord (Ord((<)))
 import Prelude (undefined)
 

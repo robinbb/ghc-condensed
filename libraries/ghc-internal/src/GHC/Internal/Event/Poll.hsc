@@ -9,8 +9,6 @@ module GHC.Internal.Event.Poll
     , available
     ) where
 
-import GHC.Internal.Num (fromInteger, negate)
-
 import qualified GHC.Internal.Stack.Types as Rebindable
 
 #include "EventConfig.h"

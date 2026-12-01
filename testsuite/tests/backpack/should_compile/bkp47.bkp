@@ -1,14 +1,12 @@
 {-# LANGUAGE DefaultSignatures #-}
 unit p where
     signature A where
-        import Prelude
         class C a where
             f :: a -> a
             g :: a -> a
             {-# MINIMAL f #-}
 unit q where
     signature A where
-        import Prelude
         class C a where
             f :: a -> a
             g :: a -> a

@@ -19,9 +19,8 @@ module Utility.Tor (
 	torIsInstalled,
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, negate)
 
 import Data.Either (Either(Right))
 import Data.Tuple (fst, uncurry)

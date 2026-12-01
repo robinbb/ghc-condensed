@@ -42,10 +42,7 @@ module Hedgehog.Internal.Report (
   ) where
 
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import           Control.Monad (zipWithM)
 import           Control.Monad.IO.Class (MonadIO(..))

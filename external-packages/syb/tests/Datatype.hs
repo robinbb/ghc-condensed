@@ -9,7 +9,6 @@ import Prelude (undefined)
 
 import Test.Tasty.HUnit
 
-import Data.Tree
 import Data.Generics
 
 -- A simple polymorphic datatype

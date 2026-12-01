@@ -9,7 +9,6 @@ import Text.Show (Show)
 import Control.Exception
 import Data.Word
 import Data.Typeable
-import Control.Monad.Identity
 
 -- | This exception type is thrown whenever something went wrong during the
 --   encoding-process.

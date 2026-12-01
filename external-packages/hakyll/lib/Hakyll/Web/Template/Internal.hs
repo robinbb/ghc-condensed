@@ -19,8 +19,6 @@ module Hakyll.Web.Template.Internal
     ) where
 
 
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List (concat, unwords, (++))
 import Data.Maybe (maybe)
 import Data.Either (Either(Left, Right), either)

@@ -5,10 +5,8 @@ module Hakyll.Core.Routes.Tests
     ) where
 
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (reverse)
 import Data.Maybe (Maybe(Just))

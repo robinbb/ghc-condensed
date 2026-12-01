@@ -89,10 +89,9 @@ import Test.QuickCheck.Gen
 import Test.QuickCheck.Gen.Unsafe
 import Test.QuickCheck.Property
 
-import Control.Monad(liftM, liftM2)
+import Control.Monad(liftM)
 
 import Control.Monad.ST
-import Control.Applicative
 
 #ifndef NO_TRANSFORMERS
 import Control.Monad.IO.Class

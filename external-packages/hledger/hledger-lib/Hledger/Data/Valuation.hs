@@ -29,9 +29,9 @@ module Hledger.Data.Valuation (
 )
 where
 
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 
 import Data.List (concatMap, last, length, map, maximum, notElem, null,
                   product, zip, (++))

@@ -32,7 +32,6 @@ import Data.String (String)
 import Text.Show (Show(show))
 import System.IO (IO)
 import Data.List
-import Control.Applicative ((<$>))
 import Control.Concurrent (myThreadId)
 #ifndef mingw32_HOST_OS
 import System.Posix.Process (getProcessID)

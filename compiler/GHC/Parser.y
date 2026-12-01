@@ -38,10 +38,8 @@ where
 
 import Control.Monad      ( unless, liftM, when, (<=<) )
 import GHC.Exts
-import Data.Maybe         ( maybeToList )
-import Data.List.NonEmpty ( NonEmpty(..), head, init, last, tail )
+import Data.List.NonEmpty ( NonEmpty(..), head, last, tail )
 import qualified Data.List.NonEmpty as NE
-import qualified Prelude -- for happy-generated code
 
 import GHC.Hs
 import GHC.Hs.Decls.Overlap ( OverlapMode(..) )
@@ -60,16 +58,14 @@ import GHC.Data.Maybe          ( orElse )
 import GHC.Utils.Outputable
 import GHC.Utils.Error
 import GHC.Utils.Misc          ( looksLikePackageName, fstOf3, sndOf3, thdOf3 )
-import GHC.Utils.Panic
 import GHC.Prelude hiding ( head, init, last, tail )
 import qualified GHC.Data.Strict as Strict
 
 import GHC.Types.Name.Reader
-import GHC.Types.Name.Occurrence ( varName, dataName, tcClsName, tvName, occNameFS, occNameString, mkVarOccFS )
+import GHC.Types.Name.Occurrence ( varName, dataName, tcClsName, tvName, occNameFS, mkVarOccFS )
 import GHC.Types.UnresolvedImport ( ImportDeclOrigin(..) )
 import GHC.Types.SrcLoc
 import GHC.Types.Basic
-import GHC.Types.Error ( GhcHint(..) )
 import GHC.Types.Fixity
 import GHC.Types.ForeignCall
 import GHC.Types.InlinePragma
@@ -78,17 +74,14 @@ import GHC.Types.SourceText
 import GHC.Types.PkgQual
 
 import GHC.Core.Type    ( Specificity(..) )
-import GHC.Core.Class   ( FunDep )
 import GHC.Core.DataCon ( DataCon, dataConName )
 
 import GHC.Parser.PostProcess
 import GHC.Parser.PostProcess.Haddock
 import GHC.Parser.Lexer
 import GHC.Parser.HaddockLex
-import GHC.Parser.Annotation
 import GHC.Parser.Errors.Types
 import GHC.Parser.Errors.Ppr ()
-import GHC.Parser.String
 
 import GHC.Builtin.WiredIn.Types
             ( unitTyCon, unitDataCon, sumTyCon,
@@ -97,12 +90,10 @@ import GHC.Builtin.WiredIn.Types
               listTyConName, consDataConName,
               unrestrictedFunTyCon )
 
-import Language.Haskell.Syntax.Basic (FieldLabelString(..))
 import Language.Haskell.Syntax.Text
 import Language.Haskell.Syntax.Module.Name
 
 import qualified Data.Semigroup as Semi
-import qualified Data.Text as T
 }
 
 %expect 0 -- shift/reduce conflicts

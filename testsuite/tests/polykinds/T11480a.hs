@@ -6,7 +6,6 @@
 module T11480a where
 
 import Data.Kind (Type, Constraint)
-import qualified Prelude
 
 data Nat (c :: i -> i -> Type) (d :: j -> j -> Type) (f :: i -> j) (g :: i -> j)
 

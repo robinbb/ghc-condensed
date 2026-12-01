@@ -17,7 +17,6 @@ import GHC.Prim
 import GHC.Exts
 import GHC.Types
 import Unsafe.Coerce
-import GHC.IO
 
 data Box (a :: UnliftedType) = MkBox a
 

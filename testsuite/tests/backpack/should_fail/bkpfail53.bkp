@@ -14,7 +14,6 @@ unit q where
         import Prelude
         data T = T Bool
     signature A where
-        import Prelude
         import qualified B
         type T = B.T
     module C where

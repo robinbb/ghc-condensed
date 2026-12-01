@@ -6,7 +6,6 @@ import Data.Int (Int)
 import Text.Show (Show)
 import System.IO (IO)
 import Prelude (Num((+), (-)), error, seq)
-import Data.IORef
 import Control.Exception
 import Control.Monad
 

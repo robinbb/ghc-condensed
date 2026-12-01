@@ -29,7 +29,6 @@ import Data.Int (Int)
 import Prelude (Fractional((/)), Num((*)), RealFrac(round))
 
 import Types
-import Interval
 
 -- black = mkcolor 0 0 0
 

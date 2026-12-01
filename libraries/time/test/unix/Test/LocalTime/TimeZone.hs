@@ -2,9 +2,8 @@ module Test.LocalTime.TimeZone (
     testTimeZone,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 
 import Data.Function (($))
 import Data.Eq (Eq((/=)))

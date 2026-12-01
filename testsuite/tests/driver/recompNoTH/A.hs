@@ -3,8 +3,7 @@ module A where
 
 import Prelude (fromInteger)
 
+import B ()
 import System.IO (print)
-
-import B
 
 main = print 0

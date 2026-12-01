@@ -1,7 +1,6 @@
 -- Test the evil combination of backpack and hs-boot
 unit common where
   module Class where
-    import Prelude
     class C x where
 unit consumer-abs where
   dependency common

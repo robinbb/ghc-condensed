@@ -14,7 +14,6 @@ import Text.Show (Show)
 import System.IO (IO, putStrLn)
 
 import Options.Applicative
-import Data.Semigroup ((<>))
 import Control.Monad (replicateM_)
 
 data Sample = Sample

@@ -198,8 +198,7 @@ import Data.Function ( fix )
 
 import Prelude
   ( Eq(..), Ord(..), Num, Enum, Monoid, Functor, Monad, Show, Bool, Ordering(..), Int, Maybe, Either
-  , return, showsPrec, fmap, otherwise, id, flip, const
-  , (>>=), (+), (-), (.), ($), seq)
+  , return, showsPrec, fmap, otherwise, id, flip, const, (+), (-), (.), ($), seq)
 
 import Data.Functor.Classes (Eq1 (..), Ord1 (..), Read1 (..), Show1 (..))
 import Data.Typeable  ( Typeable )

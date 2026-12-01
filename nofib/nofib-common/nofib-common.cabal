@@ -8,7 +8,7 @@ license:            NONE
 build-type:         Simple
 
 common warnings
-    ghc-options: -Wall -Wno-unused-imports
+    ghc-options: -Wall
 
 library
     import:           warnings

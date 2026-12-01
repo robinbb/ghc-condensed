@@ -42,7 +42,6 @@ import Text.Show (Show)
 
 #if MIN_VERSION_mtl(2,3,0)
 import qualified Control.Monad.Writer.CPS as CpsW
-import qualified Control.Monad.Trans.Writer.CPS as CpsW (writerT, runWriterT)
 import Data.Monoid
 #endif
 

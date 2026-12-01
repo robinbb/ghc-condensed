@@ -13,8 +13,6 @@ import Text.Show (Show(show))
 import System.IO (IO, putStrLn)
 import Prelude (Double, Float, Integer)
 
-import Language.Haskell.TH
-
 main :: IO ()
 main = mapM_ putStrLn [show an_integral, show an_int, show an_integer,
                        show an_char, show an_string, show an_fractional,

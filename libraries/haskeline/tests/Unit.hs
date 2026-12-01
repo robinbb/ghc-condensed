@@ -9,10 +9,9 @@
 --   terminal.
 module Main where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (head, lines, replicate, (++))
 import Data.Bool (Bool(False, True), (||))
@@ -31,7 +30,6 @@ import qualified Data.ByteString.Char8 as BC
 import Data.Word
 import qualified Data.Text as T
 import qualified Data.Text.Encoding as E
-import Data.Monoid ((<>))
 import System.Directory (createDirectoryIfMissing)
 import System.Exit (exitFailure)
 import System.Process (readProcess)

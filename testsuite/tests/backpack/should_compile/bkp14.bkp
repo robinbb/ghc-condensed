@@ -1,13 +1,10 @@
 unit p where
     signature H where
-        import Prelude
         data T
         f :: T
     signature Y where
-        import Prelude
         data Y
     module M where
-        import Prelude
         import H
         x = f
 unit impl where
@@ -17,7 +14,6 @@ unit impl where
             deriving (Show)
         f = T
     module H(T, f) where
-        import Prelude
         import F
 unit q where
     dependency impl

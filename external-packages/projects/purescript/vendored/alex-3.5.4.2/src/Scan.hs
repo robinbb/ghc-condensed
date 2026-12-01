@@ -1,7 +1,6 @@
 {-# OPTIONS_GHC -fno-warn-missing-signatures #-}
 {-# OPTIONS_GHC -fno-warn-tabs #-}
 {-# OPTIONS_GHC -fno-warn-unused-binds #-}
-{-# OPTIONS_GHC -fno-warn-unused-imports #-}
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE MagicHash #-}
 {-# LINE 13 "src/Scan.x" #-}
@@ -33,9 +32,8 @@ import ParseMonad
 -- import Debug.Trace
 #include "ghcconfig.h"
 import qualified Data.Array
-import qualified Data.Char
 import Data.Array.Base (unsafeAt)
-import GHC.Exts (Addr#,Int#,Int(I#),(*#),(+#),(-#),(==#),(>=#),indexCharOffAddr#,indexInt16OffAddr#,indexInt32OffAddr#,int2Word#,narrow16Int#,narrow32Int#,negateInt#,or#,ord#,uncheckedShiftL#,word2Int#)
+import GHC.Exts (Addr#,Int#,Int(I#),(+#),(==#),(>=#),indexInt16OffAddr#,indexInt32OffAddr#)
 import qualified GHC.Exts
 alex_tab_size :: Int
 alex_tab_size = 8

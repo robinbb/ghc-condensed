@@ -10,11 +10,8 @@ module T14961 where
 
 import           Data.Kind
 
-import           Control.Arrow              (left, right, (&&&), (|||))
 import           Control.Category
 import           Prelude                    hiding (id, (.))
-
-import           Data.Coerce
 
 class    (forall x. f x => g x) => f ~=> g
 instance (forall x. f x => g x) => f ~=> g

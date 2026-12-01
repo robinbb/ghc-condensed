@@ -35,5 +35,5 @@ unit tie where
   module Tie where
     import Prelude
     import Downstream
-    import Impl
+    import Impl ()
     main = print asdf

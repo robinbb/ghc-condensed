@@ -47,7 +47,6 @@ module Statistics.Matrix
     ) where
 
 import Prelude hiding (exponent, map)
-import Control.Applicative ((<$>))
 import Control.Monad.ST
 import qualified Data.Vector.Unboxed as U
 import           Data.Vector.Unboxed   ((!))

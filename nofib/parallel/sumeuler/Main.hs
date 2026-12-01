@@ -37,13 +37,10 @@ import Prelude (Integral(div, mod, rem), Num((*), (+), (-)), error)
 
 import System.Environment (getArgs)
 import Control.Parallel.Strategies
-import Control.Parallel
 import Control.Monad (when)
 
 import ListAux -- split/join functions, put in new module
 import SumEulerPrimes
-
-import Data.List(foldl1')
 
 ---------------------------------------------------------------------------
 -- Generic clustering routines

@@ -14,9 +14,8 @@ module Annex.AdjustedBranch.Name (
 	OrigBranch,
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (otherwise)

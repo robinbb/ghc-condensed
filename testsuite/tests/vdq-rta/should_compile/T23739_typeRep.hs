@@ -4,8 +4,6 @@
 module T23739_typeRep where
 
 import Type.Reflection
-import Data.Kind
-import GHC.TypeLits
 
 typeRepVis :: forall a -> Typeable a => TypeRep a
 typeRepVis t = typeRep @t

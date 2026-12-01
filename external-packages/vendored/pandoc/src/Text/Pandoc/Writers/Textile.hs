@@ -13,9 +13,9 @@ Conversion of 'Pandoc' documents to Textile markup.
 Textile:  <http://thresholdstate.com/articles/4312/the-textile-reference-manual>
 -}
 module Text.Pandoc.Writers.Textile ( writeTextile ) where
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 import Data.List (all, any, elem, init, length, lookup, map, null, reverse,
                   zip)
 import Data.Maybe (Maybe(Just, Nothing), maybe)

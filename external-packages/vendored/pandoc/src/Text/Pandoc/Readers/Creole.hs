@@ -14,7 +14,7 @@ module Text.Pandoc.Readers.Creole ( readCreole
                                   ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (length, notElem)
 import Data.Either (Either(Left, Right))

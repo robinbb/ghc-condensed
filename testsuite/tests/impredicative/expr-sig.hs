@@ -5,8 +5,6 @@ module ExprSig where
 import Data.Int (Int)
 import Prelude (error, undefined)
 
-import Data.Kind
-
 f :: [forall a. a->a] -> Int
 f x = error "urk"
 

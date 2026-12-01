@@ -7,10 +7,6 @@
 
 module Remote.Helper.Path where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Bool (Bool, not, otherwise)
 import Data.Function (($))
 

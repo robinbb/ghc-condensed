@@ -4,7 +4,6 @@ import Control.Monad (Monad(return, (>>), (>>=)))
 import Data.String (String)
 import Text.Read (reads)
 import Prelude (error)
-import Numbers
 import Vectors
 import Control.Exception (evaluate)
 import System.IO--1.3

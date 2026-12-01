@@ -14,9 +14,8 @@ module Git.Version (
 	GitVersion,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
 
 import Data.List (drop, lines, unwords, words)
 import Data.Bool (Bool)

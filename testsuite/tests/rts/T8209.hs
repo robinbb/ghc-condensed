@@ -5,7 +5,6 @@ import Text.Show (Show(show))
 import System.IO (putStrLn)
 import Control.Concurrent
 import Control.Monad
-import GHC.Conc
 
 main = do
   mainTid <- myThreadId

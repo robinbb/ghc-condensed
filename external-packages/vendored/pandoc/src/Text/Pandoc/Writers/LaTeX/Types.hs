@@ -5,9 +5,7 @@ module Text.Pandoc.Writers.LaTeX.Types
   , PdfStandard (..)
   ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Maybe (Maybe(Nothing))
 import Data.Bool (Bool(False, True))

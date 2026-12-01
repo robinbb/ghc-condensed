@@ -14,9 +14,9 @@ and then Application.hs completes the job.
 
 module Hledger.Web.App where
 
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (any, elem, filter, lookup, notElem)
 import Data.Maybe (Maybe(Just, Nothing), maybe)

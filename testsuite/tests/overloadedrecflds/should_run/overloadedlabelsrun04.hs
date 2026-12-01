@@ -1,7 +1,7 @@
 {-# LANGUAGE OverloadedLabels, TemplateHaskell #-}
 
 import GHC.OverloadedLabels (fromLabel)
-import OverloadedLabelsRun04_A
+import OverloadedLabelsRun04_A ()
 
 -- Who knew that there were so many ways that a line could start with
 -- a # sign in Haskell? None of these are overloaded labels:

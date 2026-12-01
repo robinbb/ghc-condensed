@@ -19,11 +19,9 @@ import System.IO (writeFile)
 import Test.HUnit
 import System.Path.Glob
 import System.Path
-import TestUtils
 import System.IO.HVFS
 import System.Directory(createDirectory)
 #if !(defined(mingw32_HOST_OS) || defined(mingw32_TARGET_OS) || defined(__MINGW32__))
-import System.Posix.Directory hiding (createDirectory)
 import System.Posix.Files
 #endif
 import Control.Exception

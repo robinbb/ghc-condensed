@@ -7,9 +7,6 @@
 
 module Command.RegisterUrl where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Either (Either(Left, Right))
 import Data.Tuple (snd)
 import Data.Bool (Bool(False, True))

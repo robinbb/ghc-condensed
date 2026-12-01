@@ -15,7 +15,7 @@ Conversion of DokuWiki text to 'Pandoc' document.
 module Text.Pandoc.Readers.DokuWiki (readDokuWiki) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (drop, dropWhile, elem, length, map, null)
 import Data.Maybe (Maybe(Just, Nothing), maybe)

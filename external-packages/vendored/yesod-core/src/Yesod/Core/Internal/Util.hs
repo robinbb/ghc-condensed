@@ -7,9 +7,8 @@ module Yesod.Core.Internal.Util
     , getCurrentMaxExpiresRFC1123
     ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromRational, negate)
+import Control.Monad ((>>=))
+import Prelude (fromRational)
 
 import Data.Function (($), (.))
 import Data.Functor (Functor(fmap))

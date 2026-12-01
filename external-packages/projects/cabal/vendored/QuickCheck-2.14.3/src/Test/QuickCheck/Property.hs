@@ -38,17 +38,12 @@ import System.Timeout(timeout)
 import Data.Maybe
 import Control.Applicative
 import Control.Monad
-import qualified Data.Map as Map
-import Data.Map(Map)
-import qualified Data.Set as Set
-import Data.Set(Set)
 #ifndef NO_DEEPSEQ
 import Control.DeepSeq
 #endif
 #ifndef NO_TYPEABLE
 import Data.Typeable (Typeable)
 #endif
-import Data.Maybe
 
 --------------------------------------------------------------------------
 -- fixities

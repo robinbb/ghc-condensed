@@ -8,9 +8,6 @@ module Bug where
 import Data.Maybe (Maybe)
 import Data.Functor (Functor)
 import Data.Foldable (Foldable)
-import Data.Typeable
-import GHC.Generics
-import Data.Data
 
 data Condition v = Condition
     deriving (Functor, Foldable)

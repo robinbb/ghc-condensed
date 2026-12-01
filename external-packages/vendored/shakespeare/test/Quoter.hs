@@ -2,10 +2,6 @@
 {-# OPTIONS_GHC -fno-warn-missing-fields #-}
 module Quoter (quote, quoteFile, quoteFileReload) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import System.IO (FilePath)
 
 import Language.Haskell.TH.Syntax

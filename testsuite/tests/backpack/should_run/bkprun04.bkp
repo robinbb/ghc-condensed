@@ -27,6 +27,6 @@ unit main where
     module Main where
         import Prelude
         import qualified P
-        import PP
+        import PP ()
         import qualified P2
         main = print P.z >> print P2.z

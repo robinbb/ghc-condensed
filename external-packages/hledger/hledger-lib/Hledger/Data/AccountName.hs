@@ -60,9 +60,9 @@ module Hledger.Data.AccountName (
 )
 where
 
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (drop, elem, filter, foldr, init, last, length, map, take,
                   zip, (++))

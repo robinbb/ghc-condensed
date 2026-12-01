@@ -42,10 +42,6 @@ module GHC.Internal.List (
 
  ) where
 
-import GHC.Internal.Num (fromInteger, negate)
-
-import GHC.Internal.Base ((>>=), (>>))
-
 import GHC.Internal.Base
 import GHC.Internal.Data.Maybe
 import GHC.Internal.Err (error)

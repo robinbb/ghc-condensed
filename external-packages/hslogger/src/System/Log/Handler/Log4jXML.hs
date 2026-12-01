@@ -118,7 +118,6 @@ import Text.Show (Show(show))
 import Control.Concurrent (myThreadId)  -- myThreadId is GHC only!
 import Data.List (isPrefixOf)
 import System.IO
-import Data.Time.Format (defaultTimeLocale)
 import Data.Time
 import System.Log
 import System.Log.Handler

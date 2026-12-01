@@ -9,10 +9,8 @@
 module Data.Acid.KeyValueStateMachine (tests) where
 
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 
 import Data.List (head, reverse)
 import Data.Maybe (Maybe(Just, Nothing), maybe)

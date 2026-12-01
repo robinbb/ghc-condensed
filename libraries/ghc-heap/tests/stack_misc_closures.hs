@@ -22,22 +22,17 @@ import Text.Show (Show(show))
 import System.IO (IO)
 import Prelude (Num((+), (-)), error, fromIntegral)
 
-import Data.Functor
 import Debug.Trace
 import GHC.Exts
 import GHC.Exts.Heap
-import GHC.Exts.Heap (getBoxedClosureData)
 import GHC.Exts.Heap.Closures
-import GHC.Exts.Heap.Closures (GenStackFrame (retFunFun), StackField)
 import GHC.Exts.Stack
-import GHC.Exts.Stack.Decode
 import GHC.IO (IO (..))
 import GHC.Stack (HasCallStack)
 import GHC.Stack.CloneStack (StackSnapshot (..))
 import System.Info
 import System.Mem
 import TestUtils
-import Unsafe.Coerce (unsafeCoerce)
 
 foreign import prim "any_update_framezh" any_update_frame# :: SetupFunction
 

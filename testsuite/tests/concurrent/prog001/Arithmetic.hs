@@ -11,12 +11,10 @@ import Text.Show (Show(show))
 import System.IO (IO, putStrLn)
 
 import Control.Concurrent
-import Control.Concurrent.MVar
 import System.IO.Unsafe
 import Utilities
 import Converter
 import Stream
-import Data.Ratio
 import Trit
 
 

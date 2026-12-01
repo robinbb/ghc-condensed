@@ -4,9 +4,8 @@
 
 module Yesod.Core.Class.Yesod where
 
-import Control.Monad (fail)
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (concat, drop, filter, foldl', map, notElem, null, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
@@ -44,7 +43,7 @@ import           Control.Monad.Trans.Resource       (InternalState, createIntern
 import qualified Data.ByteString.Char8              as S8
 import qualified Data.ByteString.Lazy               as L
 import Data.Aeson (object, (.=))
-import           Data.List                          (foldl', nub)
+import           Data.List                          (nub)
 import qualified Data.Map                           as Map
 import           Data.Maybe                         (catMaybes)
 import           Data.Monoid                        (Last (..))

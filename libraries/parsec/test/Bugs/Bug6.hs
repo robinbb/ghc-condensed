@@ -4,12 +4,9 @@ module Bugs.Bug6
        ) where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad (fail, (>>=))
 
 import Data.Function (($))
-import Control.Monad (MonadFail(fail))
-import Data.Eq (Eq((==)))
 import Data.String (String)
 
 import Test.Tasty

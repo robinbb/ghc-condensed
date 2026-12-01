@@ -4,7 +4,6 @@ module SAKS_029 where
 
 import Data.Bool (Bool(False, True))
 
-import Data.Kind
 import Data.Proxy
 import Data.Type.Bool
 

@@ -17,7 +17,6 @@ import Data.Bifunctor
 
 import Dom
 import Control.Monad
-import Data.Traversable
 
 -- Take a filename as input.
 -- Each line is expected to be a graph of the form (root, [(vertex, [successors])])

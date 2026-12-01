@@ -1,7 +1,6 @@
 module RnAux017 where
 import Data.Int (Int)
 import Prelude (undefined)
-import Test     -- Import main module so there really is a loop
                 -- (avoid warning message)
 data Wibble = Wibble
 data Wobble = Wobble

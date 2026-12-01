@@ -1,18 +1,12 @@
 {-# LANGUAGE CPP #-}
 import Prelude  -- prelude-imports: no dump; list the names by hand
-import Control.Monad
 import Distribution.Simple
 import Distribution.Simple.LocalBuildInfo
-import Distribution.Simple.Setup
-import Distribution.PackageDescription
 import Distribution.Simple.Utils
 import Distribution.Simple.Program
 import Distribution.Verbosity
-import System.Process
-import System.Directory
 import System.FilePath
 import System.Exit
-import System.IO
 
 main = defaultMainWithHooks hk
  where

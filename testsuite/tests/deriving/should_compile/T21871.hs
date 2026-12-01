@@ -7,8 +7,6 @@ import Data.Int (Int)
 
 import Control.Monad.Trans.Reader
   ( ReaderT(ReaderT) )
-import Data.Kind
-  ( Type )
 
 newtype FooT m a = FooT
   { runFooT :: Int -> m a

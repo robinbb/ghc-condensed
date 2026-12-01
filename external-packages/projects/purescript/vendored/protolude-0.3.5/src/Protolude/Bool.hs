@@ -17,8 +17,7 @@ import Control.Applicative (Applicative(liftA2))
 
 import Data.Bool (Bool(True, False), (&&), (||))
 import Data.Function (flip)
-import Control.Applicative(Applicative, liftA2)
-import Control.Monad (Monad, MonadPlus, return, when, unless, guard, (>>=), (=<<))
+import Control.Monad (MonadPlus, when, unless, guard, (=<<))
 
 bool :: a -> a -> Bool -> a
 bool f t p = if p then t else f

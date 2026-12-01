@@ -1,5 +1,5 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# OPTIONS_GHC -Wall -Werror -Wno-unused-imports #-}
+{-# OPTIONS_GHC -Wall -Werror #-}
 
 module Distribution.Parsec.FieldLineStream
   ( FieldLineStream (..)

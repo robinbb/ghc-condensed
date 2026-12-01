@@ -11,7 +11,7 @@ module Hakyll.Core.Provider.Metadata
 
 
 import Control.Monad ((>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (all, drop, dropWhile, length, null, take, takeWhile, (++))
 import Data.Maybe (Maybe(Just, Nothing))

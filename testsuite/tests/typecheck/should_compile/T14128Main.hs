@@ -1,7 +1,6 @@
 module T14128Main where
 
-import T14128
-
+import T14128 ()
 -- Overview:
 --   * T14128Main is imports T14128
 --   * T14128Type defines datatype MyType

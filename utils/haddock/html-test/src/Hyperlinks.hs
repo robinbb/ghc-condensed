@@ -1,8 +1,6 @@
 {-# LANGUAGE Haskell2010 #-}
 module Hyperlinks where
 
-import GHC.Records (getField)
-
 import Prelude
 
 -- |

@@ -12,9 +12,8 @@
 Conversion from reStructuredText to 'Pandoc' document.
 -}
 module Text.Pandoc.Readers.RST ( readRST ) where
-import Control.Monad (fail)
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 import Data.List (all, any, break, concatMap, drop, dropWhile, elem, filter,
                   foldr, init, length, lookup, map, null, repeat, replicate,
                   reverse, scanl, sum, takeWhile, unzip, zip, zip3,

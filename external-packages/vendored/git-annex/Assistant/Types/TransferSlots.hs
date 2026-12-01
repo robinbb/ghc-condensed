@@ -8,9 +8,7 @@
 
 module Assistant.Types.TransferSlots where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Eq (Eq)
 import Data.Int (Int)

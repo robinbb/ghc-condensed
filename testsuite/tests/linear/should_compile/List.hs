@@ -6,8 +6,6 @@ inplace/bin/ghc-stage1 -O2 -dcore-lint
 See Cabal:Distribution.Types.VersionRange:556
 -}
 
-import GHC.Base
-
 data J = J ()
 
 j :: () -> J

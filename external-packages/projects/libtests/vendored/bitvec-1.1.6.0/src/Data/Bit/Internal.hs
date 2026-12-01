@@ -27,7 +27,7 @@ module Data.Bit.InternalTS
 import Control.Monad ((>>=), (>>))
 
 import Data.List ((++))
-import Data.Bool (Bool(False, True), otherwise, (&&), (||))
+import Data.Bool (otherwise, (&&), (||))
 import Data.Function (id, ($), (.))
 import Data.Functor ((<$>))
 import Control.Applicative (Applicative(pure))
@@ -35,8 +35,12 @@ import Data.Eq (Eq((/=), (==)))
 import Data.Ord (Ord((<), (>=)))
 import Data.Bounded (Bounded)
 import Data.Enum (Enum)
+#ifndef BITVEC_THREADSAFE
+-- the thread-safe inclusion has these from GHC.Exts; an unused import is an error
+import Data.Bool (Bool(False, True))
 import Data.Int (Int)
 import Data.Word (Word)
+#endif
 import Text.Read (Read(readsPrec))
 import Text.Show (Show(show, showsPrec), showString)
 import Prelude (Fractional(fromRational, (/)),

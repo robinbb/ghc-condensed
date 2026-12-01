@@ -12,9 +12,7 @@ module Text.Pandoc.Writers.LaTeX.Lang
   ( toBabel
   ) where
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 import Data.List (elem)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (otherwise)

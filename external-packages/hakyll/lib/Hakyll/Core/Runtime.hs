@@ -7,8 +7,8 @@ module Hakyll.Core.Runtime
     ) where
 
 
-import Control.Monad (fail, (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 
 import Data.List (filter, foldl', map, null, (++))
 import Data.Maybe (Maybe(Just, Nothing))

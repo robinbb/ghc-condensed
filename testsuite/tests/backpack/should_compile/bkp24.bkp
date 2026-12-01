@@ -1,28 +1,22 @@
 unit p where
     signature A where
-        import Prelude
         data A
     signature B where
-        import Prelude
         data B
     module P where
-        import Prelude
         import A
         import B
         data P = M A B
 unit a where
     module A where
-        import Prelude
         data A = A
 unit b where
     module B where
-        import Prelude
         data B = B
 unit q where
     dependency p[A=a:A,B=<B>]
     dependency a
     module Q where
-        import Prelude
         import A
         import B
         import P
@@ -31,7 +25,6 @@ unit r where
     dependency q[B=b:B]
     dependency b
     module R where
-        import Prelude
         import B
         import Q
         data R = R Q B

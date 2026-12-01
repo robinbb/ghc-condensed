@@ -24,8 +24,7 @@ module Logs.Chunk (
 	getCurrentChunks,
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Function ((.))
 import Data.Eq (Eq((==)))

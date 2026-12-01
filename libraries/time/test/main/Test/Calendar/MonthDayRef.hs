@@ -1,9 +1,5 @@
 module Test.Calendar.MonthDayRef where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List (unlines)
 import Data.String (String)
 

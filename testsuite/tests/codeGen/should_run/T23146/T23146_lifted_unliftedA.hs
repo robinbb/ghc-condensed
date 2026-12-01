@@ -4,7 +4,6 @@ module T23146_lifted_unliftedA where
 
 import Data.Bool (Bool(True))
 
-import Data.Kind
 import Data.Type.Equality
 
 data NP a where

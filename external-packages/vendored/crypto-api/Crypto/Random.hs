@@ -54,17 +54,13 @@ import Control.Monad (liftM)
 import Control.Exception
 import Crypto.Types
 import Crypto.Util
-import Data.Bits (xor, setBit, shiftR, shiftL, (.&.))
 import Data.Data
-import Data.List (foldl')
 import Data.Tagged
-import Data.Typeable
 import Data.Word
 import System.Entropy
 import System.IO.Unsafe(unsafeInterleaveIO)
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Lazy as L
-import qualified Foreign.ForeignPtr as FP
 
 #if MIN_VERSION_tagged(0,2,0)
 import Data.Proxy

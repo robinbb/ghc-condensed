@@ -7,8 +7,6 @@ module Yesod.Routes.TH.RouteAttrs
     , mkRouteAttrsNestedInstances
     ) where
 
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List (concat, filter, length, map, null, replicate, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True), not)

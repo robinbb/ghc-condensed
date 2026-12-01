@@ -1,5 +1,5 @@
 {-# LANGUAGE PackageImports #-}
-{-# OPTIONS_GHC -Wno-dodgy-exports -Wno-unused-imports #-}
+{-# OPTIONS_GHC -Wno-dodgy-exports #-}
 -- | Reexports "Text.Read.Lex.Compat"
 -- from a globally unique namespace.
 module Text.Read.Lex.Compat.Repl.Batteries (

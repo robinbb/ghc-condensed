@@ -8,9 +8,9 @@ module Hledger.Cli.Commands.Close (
 )
 where
 
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational)
+import Prelude (fromInteger)
 
 import Data.List (break, concat, map, notElem, null, repeat, reverse, span,
                   sum, zip, (++))

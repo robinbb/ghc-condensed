@@ -5,10 +5,6 @@ module Data.Time.Ext
   , getLocalDay
   ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Functor ((<$>))
 import System.IO (IO)
 

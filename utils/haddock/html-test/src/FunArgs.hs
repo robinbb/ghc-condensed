@@ -2,8 +2,6 @@
 {-# LANGUAGE TypeFamilies, TypeOperators #-}
 module FunArgs where
 
-import GHC.Records (getField)
-
 import Prelude
 
 f :: forall a. Ord a

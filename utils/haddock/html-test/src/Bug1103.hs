@@ -3,8 +3,6 @@
 {-# LANGUAGE TypeFamilies #-}
 module Bug1103 where
 
-import GHC.Records (getField)
-
 import Prelude
 
 import Data.Kind

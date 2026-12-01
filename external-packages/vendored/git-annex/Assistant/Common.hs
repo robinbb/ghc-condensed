@@ -7,10 +7,6 @@
 
 module Assistant.Common (module X) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Annex.Common as X hiding (debug)
 import Assistant.Monad as X
 import Assistant.Types.DaemonStatus as X

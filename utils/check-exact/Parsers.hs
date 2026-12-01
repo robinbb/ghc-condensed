@@ -44,16 +44,15 @@ module Parsers (
         , postParseTransform
         ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 
 import Data.List (break, filter)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
 import Data.Function (($))
 import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>=)))
+import Control.Monad (Monad(return))
 import Data.Ord (Ord((>)))
 import Data.String (String)
 import Data.Semigroup (Semigroup((<>)))

@@ -1,8 +1,6 @@
 {-# LANGUAGE Haskell2010 #-}
 module A where
 
-import GHC.Records (getField)
-
 import Prelude
 
 data A = A

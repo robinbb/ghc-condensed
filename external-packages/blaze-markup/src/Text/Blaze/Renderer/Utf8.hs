@@ -14,7 +14,6 @@ import Data.Function (($), (.))
 import Data.Monoid (Monoid(mappend, mempty))
 import System.IO (IO)
 
-import Data.Monoid (mappend, mempty)
 import Data.List (isInfixOf)
 
 import qualified Data.ByteString.Lazy as L

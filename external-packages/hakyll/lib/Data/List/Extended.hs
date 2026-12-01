@@ -3,10 +3,6 @@ module Data.List.Extended
     , breakWhen
     ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Bool (Bool, otherwise)
 
 import           Data.List

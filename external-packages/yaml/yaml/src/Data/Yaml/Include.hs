@@ -6,7 +6,6 @@ module Data.Yaml.Include (
 ) where
 
 import Control.Monad ((>>))
-import Control.Monad (guard)
 
 import Data.List (elem, notElem)
 import Data.Maybe (Maybe(Nothing))

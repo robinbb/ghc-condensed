@@ -43,12 +43,8 @@ import Prelude (Double, type (~))
 
 import Data.Kind
 
-import GHC.Exts (Constraint)
-
 import Language.Haskell.TH hiding (Type)
 import Language.Haskell.TH.Datatype
-import Language.Haskell.TH.Datatype.TyVarBndr
-import Language.Haskell.TH.Lib (starK)
 
 #if __GLASGOW_HASKELL__ >= 810
 import GHC.Exts (Any, TYPE)

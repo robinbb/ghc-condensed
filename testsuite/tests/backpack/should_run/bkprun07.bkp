@@ -31,6 +31,5 @@ unit bsig where
 unit main where
     dependency bsig[B=a:A]
     module Main where
-        import Prelude
         import App
         main = app

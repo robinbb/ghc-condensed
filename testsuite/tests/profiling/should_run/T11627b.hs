@@ -11,7 +11,7 @@ import Data.Function (($))
 import System.IO (IO)
 import Prelude (Num((*), (-)))
 import GHC.Exts
-import GHC.Types (Int(..),IO(..))
+import GHC.Types (IO(..))
 import System.Mem
 
 

@@ -12,9 +12,8 @@ module Hledger.UI.TransactionScreen
 ,tsHandle
 ) where
 
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromRational, negate)
 
 import Data.Bool (Bool(False), (&&))
 import Data.Function (flip, id, ($), (.))

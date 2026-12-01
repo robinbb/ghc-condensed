@@ -55,7 +55,6 @@ import qualified Data.Vector.Storable as SV
 import qualified Data.Vector as V
 import Data.Bits( unsafeShiftL, (.|.), (.&.) )
 import Data.Word( Word8, Word16 )
-import Data.List( foldl' )
 import qualified Data.Vector.Storable.Mutable as M
 import GHC.Generics( Generic )
 

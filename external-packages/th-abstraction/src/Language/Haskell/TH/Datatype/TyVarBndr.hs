@@ -88,8 +88,6 @@ import Data.Function (id)
 
 import Control.Applicative
 import Control.Monad
-import Data.Data (Data)
-import GHC.Generics (Generic)
 import Language.Haskell.TH.Lib
 import Language.Haskell.TH.Syntax
 

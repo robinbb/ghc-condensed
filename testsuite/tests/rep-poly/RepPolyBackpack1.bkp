@@ -3,9 +3,7 @@
 
 unit number-unknown where
   signature NumberUnknown where
-    import Prelude
     import GHC.Types
-    import GHC.Exts
     data Rep (l :: Levity) :: RuntimeRep
     data Number (l :: Levity) :: TYPE (Rep l)
     plus :: Number l -> Number l -> Number l

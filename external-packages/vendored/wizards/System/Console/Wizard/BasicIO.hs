@@ -9,8 +9,6 @@ import Control.Monad (Monad((>>), (>>=)))
 import System.IO (IO, getChar, getLine, putStr, putStrLn)
 import System.Console.Wizard
 import System.Console.Wizard.Internal
-import Control.Monad.Trans
-import Control.Monad.Trans.Maybe
 
 instance Run IO Output      where runAlgebra (Output s w)        = putStr s   >> w
 instance Run IO OutputLn    where runAlgebra (OutputLn s w)      = putStrLn s >> w

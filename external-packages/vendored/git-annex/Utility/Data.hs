@@ -12,9 +12,6 @@ module Utility.Data (
 	eitherToMaybe,
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List (dropWhile)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either, either)

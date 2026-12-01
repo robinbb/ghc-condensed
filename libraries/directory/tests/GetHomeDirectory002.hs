@@ -1,9 +1,6 @@
 {-# LANGUAGE CPP #-}
 module GetHomeDirectory002 where
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 #if !defined(mingw32_HOST_OS)
 

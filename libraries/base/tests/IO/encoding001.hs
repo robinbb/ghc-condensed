@@ -6,8 +6,6 @@ import Data.Eq (Eq((/=)))
 import Prelude (Num((+)), fromIntegral)
 import Control.Monad
 import System.IO
-import GHC.IO.Encoding
-import GHC.IO.Handle
 import Data.Bits
 import Data.Word
 import Data.Char

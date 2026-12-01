@@ -1,12 +1,10 @@
 {-# LANGUAGE TypeFamilies #-}
 unit f where
     module F where
-        import Prelude
         type family F a
 unit p where
     dependency f
     signature A where
-        import Prelude
         data T
     module P where
         import Prelude
@@ -20,7 +18,7 @@ unit q where
         import Prelude
         import F
         import B
-        import P
+        import P ()
         x :: F T
         x = True
 

@@ -28,7 +28,7 @@ import GHC.Internal.Control.Monad ((>>=), (>>))
 import qualified GHC.Essentials as Rebindable
 #endif
 
-import Control.Monad      (return, (>>=), mapM)
+import Control.Monad      (return, mapM)
 import Control.Exception  (IOException, catch)
 import Data.Function      (($), (.))
 import Data.Bool          (Bool (False, True), otherwise, not, (||))
@@ -37,7 +37,6 @@ import Data.List          ((++), map, filter, concat, reverse)
 import Data.String        (String, unlines)
 import Data.Functor       (fmap)
 import Data.Foldable      (null, foldl')
-import Data.Eq            ((==))
 import Text.Show          (show)
 import System.Environment (getArgs)
 import System.IO          (IO, hPutStrLn, readFile, stderr)

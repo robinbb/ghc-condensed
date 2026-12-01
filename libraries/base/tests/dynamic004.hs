@@ -10,8 +10,6 @@ import System.IO (print)
 import Prelude (Num((-)))
 
 import Data.Typeable
-import GHC.Fingerprint
-import Text.Printf
 
 f :: Typeable a => Int -> a -> [TypeRep]
 f 0 a = []

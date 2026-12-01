@@ -8,7 +8,6 @@ import Prelude (fromInteger)
 import Control.Monad (Monad(return))
 import System.IO (putStrLn)
 import Control.Concurrent
-import GHC.Conc
 import GHC.Exts
 
 main = do

@@ -18,7 +18,6 @@ import GHC.MVar (MVar(..))
 import GHC.Exts
 import System.Environment
 import System.Exit
-import Unsafe.Coerce
 
 -- Measure C to Haskell callback throughput under a workload with
 -- several dimensions:

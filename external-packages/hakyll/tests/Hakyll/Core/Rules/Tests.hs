@@ -5,9 +5,8 @@ module Hakyll.Core.Rules.Tests
     ) where
 
 
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (map)
 import Data.Maybe (Maybe(Just))

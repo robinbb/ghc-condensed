@@ -12,10 +12,9 @@
 
 module Database.Persist.TH.SharedPrimaryKeySpec where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=), (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Maybe (Maybe(Nothing))
 import Data.Bool (Bool(True))
@@ -27,14 +26,7 @@ import Text.Show (Show(show))
 
 import TemplateTestImports
 
-import Data.Proxy
 import Data.Time
-import Database.Persist
-import Database.Persist.EntityDef
-import Database.Persist.Sql
-import Database.Persist.Sql.Util
-import Database.Persist.TH
-import Test.Hspec
 
 share
     [mkPersist sqlSettings]

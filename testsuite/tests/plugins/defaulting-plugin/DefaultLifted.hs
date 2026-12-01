@@ -6,10 +6,7 @@ import GHC.Plugins
 import GHC.Tc.Types.Constraint
 import GHC.Tc.Plugin
 import GHC.Core.InstEnv
-import GHC.Tc.Solver (approximateWC)
 import GHC.Unit.Finder (findPluginModule)
-import GHC.Driver.Config.Finder (initFinderOpts)
-import Data.List
 import GHC.Tc.Types
 import qualified Data.Map as M
 import Control.Monad (liftM2)

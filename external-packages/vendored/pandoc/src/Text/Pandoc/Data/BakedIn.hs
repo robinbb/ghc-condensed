@@ -12,9 +12,7 @@ Provide contents data files as Haskell values.
 -}
 module Text.Pandoc.Data.BakedIn (dataFiles) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (map)
 import System.IO (FilePath)

@@ -1,3 +1,3 @@
 module UOL1_1 where
 
-import L1_2
+import L1_2 ()

@@ -46,8 +46,6 @@ import Control.Monad
 import Control.Monad.Identity
 import Control.Monad.RWS
 import Control.Monad.State
-import Control.Monad.Writer
-import Data.Char
 import Data.List
 import Data.Maybe
 import Data.Semigroup
@@ -951,4 +949,9 @@ isTestCommand t =
         _ -> False
 
 return []
-runTests =  $( [| $(forAllProperties) (quickCheckWithResult (stdArgs { maxSuccess = 1 }) ) |])
+-- The QuickCheck arguments are set outside the quotation below: GHC does
+-- not count a record field used inside a Template Haskell quotation as a
+-- use of its import, and an unused import is an error in this compiler.
+quickCheckArgs = stdArgs { maxSuccess = 1 }
+
+runTests =  $( [| $(forAllProperties) (quickCheckWithResult quickCheckArgs) |])

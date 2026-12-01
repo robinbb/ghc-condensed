@@ -35,8 +35,6 @@ import Prelude hiding (read, length)
 
 import Control.Monad.Primitive
 
-import Data.Bits
-
 import Data.Vector.Generic.Mutable
 
 import Data.Vector.Algorithms.Common (Comparison, midPoint)

@@ -13,9 +13,9 @@ Conversion of 'Pandoc' documents to haddock markup.
 Haddock:  <http://www.haskell.org/haddock/doc/html/>
 -}
 module Text.Pandoc.Writers.Haddock (writeHaddock) where
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 import Data.List (drop, length, map, null, replicate, reverse, (++))
 import Data.Bool (Bool(False, True), not, otherwise, (&&))
 import Data.Function (($), (.))

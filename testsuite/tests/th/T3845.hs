@@ -5,7 +5,6 @@ module THBug1 where
 import Data.Int (Int)
 
 import Language.Haskell.TH
-import Language.Haskell.TH.Syntax
 
 data HCons a b = HCons a b
 data HNil = HNil

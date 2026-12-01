@@ -2,9 +2,7 @@ module Test.Calendar.ClipDates (
     clipDates,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, negate)
 
 import Data.List (concatMap, map, zip, (++))
 import Data.Function (($))

@@ -22,7 +22,7 @@ module Utility.Tmp (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (dropWhile, reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing))

@@ -1,6 +1,5 @@
 unit p where
     signature A where
-        import Prelude
         foo :: a -> a
 
 unit q where

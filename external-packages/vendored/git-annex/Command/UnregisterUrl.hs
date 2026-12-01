@@ -9,10 +9,6 @@
 
 module Command.UnregisterUrl where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Function (($))
 import Data.Bounded (Bounded(maxBound, minBound))
 import Data.String (String)

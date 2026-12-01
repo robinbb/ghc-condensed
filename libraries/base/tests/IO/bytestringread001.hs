@@ -6,7 +6,6 @@ import System.IO (IO, print, writeFile)
 import Prelude (Num((*), (+)), seq)
 import System.Environment
 import qualified Data.ByteString.Lazy as BL
-import Data.Word
 
 fold_tailrec :: (a -> b -> a) -> a -> [b] -> a
 fold_tailrec _ acc [] =

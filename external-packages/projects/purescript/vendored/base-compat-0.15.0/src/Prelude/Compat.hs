@@ -274,8 +274,6 @@ module Prelude.Compat (
 ) where
 
 
-import Control.Monad (fail)
-
 import Prelude as Base hiding (
 #if !(MIN_VERSION_base(4,13,0))
     fail

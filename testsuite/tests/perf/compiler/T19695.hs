@@ -3,8 +3,6 @@
 
 module T19695 where
 
-import Data.String (fromString)
-
 import Prelude
 import Control.Monad (liftM)
 import Control.Monad.Trans.RWS.Lazy
@@ -13,8 +11,6 @@ import Control.Monad.IO.Class (MonadIO (..))
 import Data.ByteString (ByteString)
 import Data.Monoid (Any (..))
 import Data.String (IsString (..))
-import Data.Char (toUpper, toLower, isAlpha)
-import Data.List (intersperse)
 import qualified Data.Map as Map
 import GHC.Generics
 

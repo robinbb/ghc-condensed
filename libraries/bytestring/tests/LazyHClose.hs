@@ -1,8 +1,7 @@
 module LazyHClose (testSuite) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 
 import Data.Function (const, ($))
 import Control.Monad (Monad(return), mapM_)
@@ -22,9 +21,7 @@ import Test.Tasty (TestTree, testGroup, withResource)
 import Test.Tasty.QuickCheck (testProperty, ioProperty)
 
 import qualified Data.ByteString            as S
-import qualified Data.ByteString.Char8      as S8
 import qualified Data.ByteString.Lazy       as L
-import qualified Data.ByteString.Lazy.Char8 as L8
 
 n :: Int
 n = 1000

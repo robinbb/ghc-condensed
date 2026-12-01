@@ -18,7 +18,6 @@ import Data.String (String)
 import System.IO (print)
 import GHC.Generics
 import Data.Data
-import Data.Proxy
 import Data.Kind
 
 type family FirstSelector (f :: Type -> Type) :: Meta

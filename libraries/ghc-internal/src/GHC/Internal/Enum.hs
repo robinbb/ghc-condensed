@@ -40,8 +40,6 @@ module GHC.Internal.Enum
   )
 where
 
-import GHC.Internal.Base ((>>=), (>>))
-
 import GHC.Internal.Base hiding( many )
 import GHC.Internal.Char
 import GHC.Internal.Err (errorWithoutStackTrace)

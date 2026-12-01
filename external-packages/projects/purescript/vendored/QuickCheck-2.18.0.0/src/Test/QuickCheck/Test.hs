@@ -57,13 +57,9 @@ import Data.Char
   )
 
 import Data.List
-  ( sort
-  , sortBy
-  , group
-  , intersperse
+  ( sortBy
   )
 
-import Data.Maybe(fromMaybe, isNothing, catMaybes)
 import Data.Ord(comparing)
 import Text.Printf(printf)
 import Control.Monad

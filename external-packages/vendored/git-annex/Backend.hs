@@ -23,10 +23,7 @@ module Backend (
 	isCryptographicallySecure,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Bool (Bool(False), not)
 import Data.Function (($), (.))

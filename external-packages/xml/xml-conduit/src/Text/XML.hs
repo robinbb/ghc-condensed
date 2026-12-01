@@ -71,11 +71,9 @@ module Text.XML
     ) where
 
 import           Conduit
-import           Control.Applicative          ((<$>))
 import           Control.DeepSeq              (NFData (rnf))
 import           Control.Exception            (Exception, SomeException, handle,
                                                throw, throwIO)
-import           Control.Monad.Trans.Resource (MonadThrow, throwM)
 import           Data.ByteString              (ByteString)
 import qualified Data.ByteString.Lazy         as L
 import           Data.Data                    (Data)
@@ -98,7 +96,6 @@ import qualified Text.XML.Stream.Parse        as P
 import qualified Text.XML.Stream.Render       as R
 import qualified Text.XML.Unresolved          as D
 
-import           Control.Monad.Trans.Class    (lift)
 import qualified Data.Conduit.Binary          as CB
 import           Data.Conduit.Lazy            (lazyConsume)
 import qualified Data.Conduit.List            as CL
@@ -107,8 +104,6 @@ import qualified Data.Text.Lazy.Encoding      as TLE
 import           System.IO.Unsafe             (unsafePerformIO)
 
 import           Control.Arrow                (first)
-import           Data.List                    (foldl')
-import           Data.Monoid                  (mappend, mempty)
 import           Data.String                  (fromString)
 import qualified Text.Blaze                   as B
 import qualified Text.Blaze.Html              as B

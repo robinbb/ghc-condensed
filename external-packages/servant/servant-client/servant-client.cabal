@@ -64,7 +64,7 @@ common ghc-options
     -Wall -Wcompat -Widentities -Wincomplete-record-updates
     -Wincomplete-uni-patterns -Wpartial-fields -Wredundant-constraints
     -fhide-source-paths -Wno-unused-do-bind -fdicts-strict
-    -Wno-unticked-promoted-constructors -Werror=unused-imports
+    -Wno-unticked-promoted-constructors
     -Wunused-packages
 
 library

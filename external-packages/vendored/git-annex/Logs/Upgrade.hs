@@ -15,9 +15,6 @@ module Logs.Upgrade (
 	timeOfUpgrade,
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Tuple (snd)
 import Data.Function (($), (.))
 import Data.Eq (Eq((==)))

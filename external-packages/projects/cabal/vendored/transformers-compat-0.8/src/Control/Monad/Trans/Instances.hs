@@ -32,63 +32,15 @@ module Control.Monad.Trans.Instances () where
 #define MIN_VERSION_transformers(a,b,c) 1
 #endif
 
-import           Control.Applicative.Backwards (Backwards(..))
-import           Control.Applicative.Lift (Lift(..))
-import qualified Control.Monad.Fail as Fail (MonadFail(..))
-import           Control.Monad.IO.Class (MonadIO)
-import           Control.Monad.Trans.Accum (AccumT(..))
-import           Control.Monad.Trans.Class (MonadTrans(..))
-import           Control.Monad.Trans.Cont (ContT(..))
-import           Control.Monad.Trans.Except (ExceptT(..))
-import           Control.Monad.Trans.Identity (IdentityT(..))
-import           Control.Monad.Trans.Maybe (MaybeT(..))
-import qualified Control.Monad.Trans.RWS.Lazy as Lazy (RWST(..))
-import qualified Control.Monad.Trans.RWS.Strict as Strict (RWST(..))
-import           Control.Monad.Trans.Reader (ReaderT(..))
-import           Control.Monad.Trans.Select (SelectT(..))
-import qualified Control.Monad.Trans.State.Lazy as Lazy (StateT(..))
-import qualified Control.Monad.Trans.State.Strict as Strict (StateT(..))
-import qualified Control.Monad.Trans.Writer.Lazy as Lazy (WriterT(..))
-import qualified Control.Monad.Trans.Writer.Strict as Strict (WriterT(..))
-import           Data.Functor.Classes
-import           Data.Functor.Compose (Compose(..))
-import           Data.Functor.Constant (Constant(..))
-import           Data.Functor.Identity (Identity(..))
-import           Data.Functor.Product (Product(..))
-import           Data.Functor.Reverse (Reverse(..))
-import           Data.Functor.Sum (Sum(..))
-
-import           Control.Applicative
-import           Control.Arrow (Arrow((***)))
-import           Control.Monad (MonadPlus(..), liftM)
-import           Control.Monad.Fix (MonadFix(..))
-import           Control.Monad.Zip (MonadZip(..))
-import           Data.Bifunctor (Bifunctor(..))
-import           Data.Bits
-import           Data.Foldable (Foldable(..))
-import           Data.Ix (Ix(..))
-import           Data.Maybe (fromMaybe)
-import           Data.Monoid (Monoid(..))
-import           Data.Proxy (Proxy(..))
-import qualified Data.Semigroup as Semigroup (Semigroup(..))
-import           Data.String (IsString(fromString))
-import           Data.Traversable (Traversable(..))
-import           Foreign (Storable(..), castPtr)
-
 #if !(MIN_VERSION_transformers(0,6,0))
 import           Control.Monad.Trans.Error (Error(..), ErrorT(..))
 import           Control.Monad.Trans.List (ListT(..), mapListT)
 #endif
 
 #if MIN_VERSION_base(4,10,0)
-import           Data.Bifoldable (Bifoldable(..))
-import           Data.Bitraversable (Bitraversable(..))
 #endif
 
 #ifndef HASKELL98
-import           Data.Data (Data)
-import           Data.Typeable
-import           GHC.Generics
 #endif
 
 #if !(MIN_VERSION_transformers(0,5,3))

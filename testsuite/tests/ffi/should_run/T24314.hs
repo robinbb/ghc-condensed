@@ -9,9 +9,7 @@ import Text.Show (Show(show))
 import System.IO (IO, putStrLn)
 import Prelude (Double, Float)
 
-import Data.Int
 import Data.Word
-import Foreign.C.String
 import Foreign.Ptr
 
 {-# NOINLINE all64 #-}

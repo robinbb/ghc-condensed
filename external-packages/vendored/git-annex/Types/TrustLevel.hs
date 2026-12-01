@@ -14,9 +14,6 @@ module Types.TrustLevel (
 	prop_read_show_TrustLevel
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List (all)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool)

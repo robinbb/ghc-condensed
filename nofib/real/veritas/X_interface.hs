@@ -17,7 +17,7 @@ import Type_defs
 
 import Vtslib
 
-import Core_datatype
+import Core_datatype ()
 
 {-
 (******************************************************************************)

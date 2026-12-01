@@ -173,8 +173,6 @@ module System.OsString.Data.ByteString.Short (
     useAsCStringLen,
   ) where
 
-import Prelude (fromInteger, negate)
-
 import Data.ByteString.Short.Internal
 import System.OsString.Data.ByteString.Short.Internal
 

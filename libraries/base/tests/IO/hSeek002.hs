@@ -6,7 +6,6 @@ import Control.Monad ((>>), (>>=))
 import Prelude (fromInteger, negate)
 
 import System.IO
-import System.Directory ( removeFile )
 
 main :: IO ()
 main = do

@@ -2,10 +2,6 @@
 
 module Annex.Common (module X) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Common as X
 import Types as X
 import Key as X

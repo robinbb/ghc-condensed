@@ -7,7 +7,6 @@ import Prelude (fromInteger)
 import Data.Bool (Bool)
 import Data.Int (Int)
 
-import Data.Kind
 import GHC.Types( Levity(..), RuntimeRep(..), TYPE )
 
 type T :: TYPE (BoxedRep r) -> TYPE (BoxedRep r)

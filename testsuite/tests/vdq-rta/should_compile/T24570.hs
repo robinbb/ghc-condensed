@@ -5,8 +5,6 @@ module T24570 where
 
 import Data.Bool (Bool)
 
-import Language.Haskell.TH
-
 idee :: forall a -> a -> a
 idee _ x = x
 

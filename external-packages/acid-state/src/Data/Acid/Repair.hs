@@ -6,9 +6,8 @@ module Data.Acid.Repair
   ) where
 
 
-import Control.Monad (fail, (>>))
-import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 
 import Data.List (dropWhile, map, reverse, unzip, zip, (++))
 import Data.Tuple (snd)

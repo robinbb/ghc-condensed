@@ -17,7 +17,7 @@ import Control.Monad ((<=<), (>=>))
 import Data.Aeson ((.:), (.:?), (.!=), (.=))
 import Data.Aeson qualified as A
 import Data.Aeson.Types qualified as A
-import Data.Foldable (fold, foldl')
+import Data.Foldable (fold)
 import Data.IntSet qualified as IS
 import Data.List (sortOn)
 import Data.Maybe (isJust)

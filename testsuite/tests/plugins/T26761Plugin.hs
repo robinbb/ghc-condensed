@@ -18,7 +18,6 @@ import GHC.Plugins
 import GHC.Tc.Types
 import GHC.Tc.Utils.Monad
 import qualified Data.Map as Map
-import Data.Word (Word8)
 import System.IO (hFlush, stdout)
 
 plugin :: Plugin

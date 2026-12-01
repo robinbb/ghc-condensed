@@ -1,5 +1,4 @@
 module Loop1 where
 
-import {-# SOURCE #-} Loop
-
-import A
+import {-# SOURCE #-} Loop ()
+import A ()

@@ -24,7 +24,6 @@ import Prelude (error)
 import Test.ChasingBottoms.Nat
 import Data.Function
 import Data.Generics
-import qualified Data.List as List
 
 {-|
 'Approx' is a class for approximation functions as described

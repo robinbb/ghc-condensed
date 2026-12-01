@@ -87,7 +87,6 @@ import Data.String (String)
 import Text.Show (Show(show))
 import Prelude (error)
 
-import ShellCheck.Analyzer
 import ShellCheck.AST
 import ShellCheck.CFG
 import ShellCheck.Checker

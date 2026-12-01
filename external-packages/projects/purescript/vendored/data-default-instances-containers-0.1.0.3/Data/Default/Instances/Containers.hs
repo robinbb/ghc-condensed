@@ -47,7 +47,6 @@ module Data.Default.Instances.Containers () where
 import Data.Monoid (Monoid(mempty))
 
 import Data.Default.Class
-import Data.Monoid (mempty)
 import qualified Data.Set as S
 import qualified Data.Map as M
 import Data.IntMap (IntMap)

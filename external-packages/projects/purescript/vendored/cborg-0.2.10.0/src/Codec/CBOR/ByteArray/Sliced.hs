@@ -54,7 +54,6 @@ import           Data.Primitive.Types (Addr(..))
 import qualified Data.ByteString as BS
 import qualified Data.ByteString.Unsafe as BS
 import qualified Data.ByteString.Short as BSS
-import qualified Data.ByteString.Short.Internal as BSS
 import qualified Data.ByteString.Builder as BSB
 import qualified Data.ByteString.Builder.Internal as BSB
 

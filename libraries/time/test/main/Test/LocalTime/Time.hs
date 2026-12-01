@@ -3,12 +3,10 @@ module Test.LocalTime.Time (
 ) where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (concat, concatMap, unlines, (++))
 import Data.Function (($), (.))
-import Data.Eq (Eq((==)))
 import Data.Bounded (Bounded(minBound))
 import Data.String (String)
 import Data.Ratio (Rational)

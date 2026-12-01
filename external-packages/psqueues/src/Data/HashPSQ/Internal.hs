@@ -55,7 +55,6 @@ module Data.HashPSQ.Internal
     ) where
 
 import           Control.DeepSeq      (NFData (..))
-import           Data.Foldable        (Foldable)
 import           Data.Hashable
 import qualified Data.List            as List
 import           Data.Maybe           (isJust)

@@ -22,27 +22,27 @@ import Vtslib
 
 import Editor
 
-import Globals
+import Globals ()
 
-import Getops
+import Getops ()
 
 import Edlib
 
-import Lookup
+import Lookup ()
 
 import X_interface
 
 import Goals
 
-import Type_defs
+import Type_defs ()
 
-import Core_datatype
+import Core_datatype ()
 
-import Kernel
+import Kernel ()
 
-import Tags
+import Tags ()
 
-import Parse
+import Parse ()
 
 import System.IO
 

@@ -1,6 +1,6 @@
 {-# LANGUAGE TypeFamilies #-}
 
-module T8469a () where
+module T8469a (F) where
 
 import Data.Bool (Bool)
 import Data.Int (Int)

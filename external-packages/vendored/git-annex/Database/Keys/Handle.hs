@@ -15,9 +15,7 @@ module Database.Keys.Handle (
 	closeDbHandle,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=), (>>))
 
 import Data.Bool (Bool(False, True))
 import Data.Function (($))

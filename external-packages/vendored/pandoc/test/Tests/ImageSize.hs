@@ -12,10 +12,9 @@ Tests for image type and size detection.
 -}
 module Tests.ImageSize (tests) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 
 import Data.List (map)
 import Data.Maybe (Maybe(Just, Nothing))

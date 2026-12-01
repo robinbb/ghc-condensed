@@ -21,7 +21,6 @@ import Control.Monad (when)
 import Control.Monad.IO.Class (liftIO)
 import Data.List (intercalate)
 import GHC
-import GHC.Driver.DynFlags
 import GHC.Driver.Env (hsc_dflags)
 import GHC.Settings
 import System.Directory

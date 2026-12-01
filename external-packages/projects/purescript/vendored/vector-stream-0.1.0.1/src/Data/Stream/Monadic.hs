@@ -91,8 +91,7 @@ import qualified Prelude
 import Prelude
   ( Functor, Applicative, Monad, Char, String, Int, Word, Integer, Float, Double
   , Bool(..), Ordering(..), Maybe(..), Either(..), Eq, Ord, Enum, Num, Integral
-  , RealFrac, return, pure, otherwise, seq, error, not, id, show, const, fmap
-  , (==), (<), (<=), (>), (+), (-), (/), ($), (.), (=<<), (>>=) )
+  , RealFrac, return, pure, otherwise, seq, error, not, id, show, const, fmap, (<), (<=), (>), (+), (-), (/), ($), (.), (=<<) )
 
 import Data.Int  ( Int8, Int16, Int32 )
 import Data.Word ( Word8, Word16, Word32, Word64 )

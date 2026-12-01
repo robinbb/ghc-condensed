@@ -20,10 +20,6 @@ module Types.Crypto (
 	calcMac,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Eq (Eq)
 import Data.Ord (Ord)

@@ -20,9 +20,6 @@ module Remote.Helper.Chunked (
 	chunkField,
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromRational, negate)
-
 import Data.Either (Either(Left, Right))
 import Data.Tuple (fst)
 import Data.Bool (Bool(False, True), not, otherwise, (&&))

@@ -38,8 +38,8 @@ module Text.Pandoc.Writers.AnnotatedTable
 where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 
 import Data.List (length, map, repeat, splitAt)
 import Data.Tuple (fst, snd)

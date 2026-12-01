@@ -9,7 +9,6 @@ import Text.Read (Read)
 import Text.Show (Show)
 
 import Data.Data
-import Data.Typeable
 
 --instance Typeable1 Bar where
 --  typeOf1 _ = mkTyConApp (mkTyCon "Main.Bar") []

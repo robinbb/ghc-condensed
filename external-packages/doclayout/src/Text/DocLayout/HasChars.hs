@@ -8,7 +8,7 @@ import qualified Data.Text.Lazy as TL
 import Data.Text (Text)
 import qualified Data.Text.Lazy.Builder as B
 import qualified Data.Foldable as F
-import Data.List (foldl', uncons)
+import Data.List (uncons)
 import Data.Maybe (fromMaybe)
 import Text.DocLayout.Attributed
 import Data.Sequence (Seq(..), (|>))

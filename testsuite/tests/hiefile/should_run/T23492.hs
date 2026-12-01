@@ -16,7 +16,6 @@ import System.IO (putStr, putStrLn)
 import Prelude (error)
 
 import TestUtils
-import qualified Data.Map as M
 import Data.Foldable
 
 -- regression test for https://gitlab.haskell.org/ghc/ghc/-/issues/23492
@@ -37,11 +36,11 @@ g x = x.a
 --    345
 
 p1, p2, p3, p4, p5 :: (Int,Int)
-p1 = (25,20)
-p2 = (30,7)
-p3 = (35,7)
-p4 = (35,8)
-p5 = (35,9)
+p1 = (24,20)
+p2 = (29,7)
+p3 = (34,7)
+p4 = (34,8)
+p5 = (34,9)
 
 selectPoint' :: HieFile -> (Int,Int) -> HieAST Int
 selectPoint' hf loc =

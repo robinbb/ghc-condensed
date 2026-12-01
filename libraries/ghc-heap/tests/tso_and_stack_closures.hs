@@ -15,7 +15,7 @@ import Data.Eq (Eq((==)))
 import Text.Show (Show(show))
 import System.IO (IO)
 import Prelude (Num((-)), error, fromIntegral)
-import Control.Monad (forM_, unless)
+import Control.Monad (forM_)
 import Data.List (find)
 import Data.Word
 import Foreign
@@ -23,7 +23,6 @@ import Foreign.C.Types
 import GHC.IO ( IO(..) )
 import GHC.Exts
 import GHC.Exts.Heap
-import qualified  GHC.Exts.Heap.FFIClosures as FFIClosures
 import GHC.Word
 
 import TestUtils

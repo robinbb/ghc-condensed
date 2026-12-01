@@ -15,7 +15,6 @@ import Prelude (Num((+)))
 
 import	GamtebType
 import	Consts
-import	Utils
 import	InitTable
 import Data.Array
 

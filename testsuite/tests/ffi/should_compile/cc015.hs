@@ -8,7 +8,6 @@ import Data.Char (Char)
 import System.IO (IO)
 
 import Foreign
-import Foreign.C.Types
 
 type S a = a
 type IOS a = IO a

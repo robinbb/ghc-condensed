@@ -8,7 +8,6 @@ import Data.List (take, zip)
 import System.IO (print)
 import Prelude (Num((*), (-)), fromIntegral, (^))
 
-import Data.List (group)
 import Data.Bits
 import Data.Word
 import Control.Monad

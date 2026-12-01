@@ -15,9 +15,8 @@ module Text.Pandoc.Readers.Docx.Symbols ( Font(..),
                                           symbolMap ) where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Eq (Eq)

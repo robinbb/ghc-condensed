@@ -24,7 +24,6 @@ module Basement.Bounded
 import           GHC.TypeLits
 import           Data.Word
 import           Basement.Compat.Base
-import           Basement.Compat.Natural
 import           Basement.Numerical.Number
 import           Data.Proxy
 import           Basement.Nat

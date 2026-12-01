@@ -10,8 +10,8 @@ import Data.Int (Int)
 import Data.Monoid (Monoid(mempty))
 import Text.Show (Show)
 import System.IO (print)
-import Data.Coerce (Coercible, coerce)
-import Data.Monoid (mempty, First(First), Last())
+import Data.Coerce (coerce)
+import Data.Monoid (First(First), Last())
 
 newtype Age = Age Int deriving Show
 newtype Foo = Foo Age deriving Show

@@ -9,10 +9,9 @@ import Data.String (String)
 
 import Interface (modeller)
 import Init (initialiseMouse,initialiseScreen)
-import Interpret (Command,interpret, Operation(..), Operations(..))
+import Interpret (interpret)
 import Input (operationsBatch)
-import BSPT (BSPT,Point,buildBSPT)
-import Euclid (Face, Faces(..))
+import BSPT (buildBSPT)
 
 
 

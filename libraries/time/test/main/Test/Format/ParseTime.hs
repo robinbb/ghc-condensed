@@ -6,14 +6,13 @@ module Test.Format.ParseTime (
 ) where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (concat, map, sum, (++))
 import Data.Tuple (fst, snd)
 import Data.Bool (Bool(False, True), otherwise, (&&), (||))
 import Data.Function (id, ($), (.))
-import Data.Eq (Eq((==)))
+import Data.Eq (Eq)
 import Data.Ord (Ord((<), (>), (>=)))
 import Data.Enum (Enum(fromEnum, toEnum))
 import Data.Int (Int)
@@ -21,7 +20,7 @@ import Data.String (String)
 import Data.Semigroup (Semigroup((<>)))
 import Text.Read (Read, reads)
 import Text.Show (Show(show))
-import Prelude (Integer, Integral(div, mod), Num(negate, (*), (+), (-)),
+import Prelude (Integer, Integral(div, mod), Num((*), (+), (-)),
                 asTypeOf, undefined)
 
 import Control.Monad

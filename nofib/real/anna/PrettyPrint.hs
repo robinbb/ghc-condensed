@@ -10,7 +10,6 @@ import Data.Char (Char)
 import Data.Function ((.))
 import BaseDefs
 import Utils
-import MyUtils
 
 -- ==========================================================--
 --

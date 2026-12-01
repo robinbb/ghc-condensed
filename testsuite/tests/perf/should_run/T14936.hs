@@ -5,8 +5,6 @@ module Main where
 import Prelude
 import qualified Foreign.Storable as Storable
 import qualified Control.Monad.State.Strict as S
-import Control.Monad.IO.Class
-import Foreign.Marshal.Alloc       (mallocBytes)
 
 newtype Foo a = Foo a
 

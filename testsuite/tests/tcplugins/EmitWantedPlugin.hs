@@ -32,8 +32,6 @@ import GHC.Core.Make
   ( mkCoreConApps, unitExpr )
 import GHC.Core.Predicate
   ( mkNomEqPred )
-import GHC.Core.TyCo.Compare
-  ( eqType )
 import GHC.Core.Utils
   ( mkCast )
 import GHC.Plugins

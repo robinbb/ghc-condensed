@@ -42,8 +42,7 @@ module Hledger.UI.UIState
 )
 where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (length, map, (++))
 import Data.Maybe (Maybe(Just, Nothing))

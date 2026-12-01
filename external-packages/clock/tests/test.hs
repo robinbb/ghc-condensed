@@ -1,5 +1,4 @@
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromRational)
+import Control.Monad ((>>=))
 import Data.Bool ((&&), (||))
 import Data.Function (($))
 import Control.Monad (Monad(return))

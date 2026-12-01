@@ -16,10 +16,8 @@ module Text.Pandoc.Readers.Pptx.SmartArt
   , diagramToBlocks
   ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (concatMap, filter, foldr, lookup, map, null, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

@@ -27,8 +27,7 @@ module Text.Pandoc.Writers.HTML (
   writeRevealJs,
   tagWithAttributes
   ) where
-import Control.Monad (fail)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 import Data.List (all, any, break, concatMap, elem, filter, foldl, init,
                   last, length, lookup, map, notElem, null, reverse, sum,
                   zipWith, (++))

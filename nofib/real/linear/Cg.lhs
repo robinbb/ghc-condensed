@@ -30,10 +30,7 @@ import Text.Show (Show(show))
 import Prelude (Fractional((/)), Num((+)))
 
 import Matrix (Vector , Matrix ,
-               Block_list , Col_pos , Row_pos ,
                vsub,vdot,svmult,vadd,mvmult,norm)
-
-import AbsDensematrix
 
 import Utils
 

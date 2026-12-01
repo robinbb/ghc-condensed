@@ -1,7 +1,6 @@
 {-# LANGUAGE Haskell2010 #-}
 unit p where
     signature ShouldFail where
-        import Prelude
         data Either a b c = Left a
 unit q where
     dependency p[ShouldFail=base:Prelude]

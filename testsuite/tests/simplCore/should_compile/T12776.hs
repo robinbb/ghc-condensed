@@ -7,7 +7,7 @@ module T12776(distinct_degree_factorization_i) where
 
 import Data.Eq ((==))
 
-import Prelude ((==), Eq);
+import Prelude (Eq);
 
 data Slist a = Nil_s | Cons_s a (Slist a) deriving Eq;
 

@@ -1,7 +1,6 @@
 {-# LANGUAGE TypeFamilies #-}
 unit p where
     signature H where
-        import Prelude
         data T
     module M where
         import Prelude

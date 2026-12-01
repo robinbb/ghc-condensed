@@ -20,7 +20,6 @@ import GHC.Prim
 import GHC.Word
 import GHC.Types
 
-import Data.Bits
 import Text.Printf
 
 data Test = T

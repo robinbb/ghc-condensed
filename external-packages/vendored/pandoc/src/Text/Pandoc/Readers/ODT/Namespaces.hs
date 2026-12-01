@@ -15,9 +15,7 @@ module Text.Pandoc.Readers.ODT.Namespaces ( Namespace (..)
                                           ) where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (foldr)
 import Data.Maybe (Maybe(Just))

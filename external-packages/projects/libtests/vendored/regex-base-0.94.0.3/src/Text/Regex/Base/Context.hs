@@ -198,7 +198,7 @@ import Prelude
   , pred
   )
 
-import Control.Monad.Fail (MonadFail(fail)) -- see 'regexFailed'
+import Control.Monad.Fail (MonadFail) -- see 'regexFailed'
 import Control.Monad(liftM)
 import Data.Array(Array,(!),elems,listArray)
 import Data.Maybe(Maybe(Nothing,Just), maybe)

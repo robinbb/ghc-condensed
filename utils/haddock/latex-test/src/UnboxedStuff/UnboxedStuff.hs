@@ -2,8 +2,6 @@
 {-# LANGUAGE UnboxedSums, UnboxedTuples #-}
 module UnboxedStuff where
 
-import GHC.Records (getField)
-
 import Prelude
 
 data X

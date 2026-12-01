@@ -34,7 +34,7 @@ EOF
     echo "module DummyLevel${l}M$i where" > unit-p${l}M$i/DummyLevel${l}M$i.hs;
     for j in $(seq -w 1 $WIDTH); do
       echo "    , unit-p$((l-1))M$j" >> unit-p${l}M$i/unit-p${l}M$i.cabal
-      echo "import DummyLevel$((l-1))M$j" >> unit-p${l}M$i/DummyLevel${l}M$i.hs;
+      echo "import DummyLevel$((l-1))M$j ()" >> unit-p${l}M$i/DummyLevel${l}M$i.hs;
     done
   done
 done
@@ -43,12 +43,12 @@ echo "module Top1 where" > top1/Top1.hs
 echo "-package-db ./tmp.d -i -itop1 Top1 -this-unit-id unit-top1 -package base" > unitTop1;
 for j in $(seq -w 1 $WIDTH); do
   echo "-package unit-p${DEPTH}M$j" >> unitTop1;
-  echo "import DummyLevel${DEPTH}M$j" >> top1/Top1.hs;
+  echo "import DummyLevel${DEPTH}M$j ()" >> top1/Top1.hs;
 done
 mkdir top2
 echo "module Top2 where" > top2/Top2.hs
 echo "-package-db ./tmp.d -i  -itop2 Top2 -this-unit-id unit-top2 -package base" > unitTop2;
 for j in $(seq -w 2 $WIDTH); do
   echo "-package unit-p${DEPTH}M$j" >> unitTop2;
-  echo "import DummyLevel${DEPTH}M$j" >> top2/Top2.hs;
+  echo "import DummyLevel${DEPTH}M$j ()" >> top2/Top2.hs;
 done

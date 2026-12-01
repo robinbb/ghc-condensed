@@ -132,7 +132,7 @@ module Text.Blaze.XHtml5
 import Control.Monad ((>>))
 import Data.String (fromString)
 
-import Prelude ((>>), (.))
+import Prelude ((.))
 
 import Text.Blaze
 import Text.Blaze.Internal

@@ -11,10 +11,9 @@ by overriding methods in the Yesod typeclass in App.hs.
 
 module Hledger.Web.Settings where
 
-import Data.Eq ((==))
 import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (elem, (++))
 import Data.Maybe (Maybe)

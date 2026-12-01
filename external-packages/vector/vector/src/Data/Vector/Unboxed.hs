@@ -232,7 +232,7 @@ import Control.Monad.Primitive
 import Prelude
   ( Eq, Ord, Num, Enum, Monoid, Traversable, Monad, Read, Show, Bool, Ordering(..), Int, Maybe, Either
   , compare, mempty, mappend, mconcat, showsPrec
-  , (<), (<=), (>), (>=), (==), (/=) )
+  , (<), (<=), (>), (>=), (/=) )
 
 import Text.Read      ( Read(..), readListPrecDefault )
 import Data.Semigroup ( Semigroup(..) )

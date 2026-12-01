@@ -1,6 +1,5 @@
 import Prelude (fromInteger)
 import System.IO (IO)
-import Foreign
 import Foreign.C
 
 foreign import ccall "test" ctest :: CInt -> IO ()

@@ -1,5 +1,4 @@
 {-# LANGUAGE RoleAnnotations #-}
-{-# OPTIONS_GHC -fwarn-unused-imports  #-}
 
 import Prelude (fromInteger)
 import Data.Maybe (Maybe(Just))

@@ -46,7 +46,6 @@ import Data.ByteString.Internal (createAndTrim')
 import Foreign.Ptr (alignPtr, minusPtr)
 import System.Directory (doesFileExist)
 import System.IO.Unsafe (unsafePerformIO)
-import Control.Applicative ((<$>))
 import qualified Data.ByteString.Builder as BB
 
 spec :: Spec

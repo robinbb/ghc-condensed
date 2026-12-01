@@ -24,7 +24,6 @@ import GHC.Core
 import GHC.Core.SimpleOpt
 import GHC.Data.StringBuffer
 import GHC.Driver.Config
-import GHC.Driver.DynFlags
 import GHC.Driver.Env.Types
 import GHC.Types.Name
 import GHC.Unit.Module.ModGuts

@@ -13,7 +13,6 @@ import Data.Int (Int)
 import Data.Kind as K
 import System.IO
 import Language.Haskell.TH
-import Text.PrettyPrint.HughesPJ
 
 infixl 3 `m1`
 

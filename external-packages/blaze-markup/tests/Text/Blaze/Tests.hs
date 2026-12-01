@@ -8,9 +8,7 @@ module Text.Blaze.Tests
 import Data.String (fromString)
 
 import Prelude hiding (div, id, null)
-import Data.Monoid (mempty, mappend)
 import Control.Monad (replicateM)
-import Control.Applicative (Applicative (..), (<$>))
 import Data.Word (Word8)
 import Data.Char (ord, isControl)
 import qualified Data.List as List

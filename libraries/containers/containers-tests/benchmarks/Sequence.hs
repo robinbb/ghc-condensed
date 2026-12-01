@@ -24,10 +24,8 @@ import Control.DeepSeq (rnf)
 import Control.Exception (evaluate)
 import Control.Monad.Trans.State.Strict
 import Test.Tasty.Bench (bench, bgroup, defaultMain, nf, whnf)
-import Data.Foldable (foldl', foldr')
+import Data.Foldable (foldr')
 import qualified Data.Sequence as S
-import qualified Data.Foldable
-import Data.Traversable (traverse, sequenceA)
 import System.Random (mkStdGen, randoms)
 
 import Utils.Fold (foldBenchmarks)

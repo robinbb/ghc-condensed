@@ -18,9 +18,5 @@ module Hledger.Web (
   module Hledger.Web.WebOptions
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Hledger.Web.WebOptions
 import Hledger.Web.Main

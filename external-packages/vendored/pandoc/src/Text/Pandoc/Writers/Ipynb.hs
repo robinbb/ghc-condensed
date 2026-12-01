@@ -13,9 +13,9 @@ Ipynb (Jupyter notebook JSON format) writer for pandoc.
 -}
 module Text.Pandoc.Writers.Ipynb ( writeIpynb )
 where
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 import Data.List (break, drop, elem, lookup)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True), not, (&&), (||))

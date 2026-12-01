@@ -13,9 +13,4 @@ module DeprecatedReExport (
 ,
 ) where
 
-import GHC.Records (getField)
-
-import Prelude
-
 import DeprecatedFunction
-import Control.Concurrent.Chan

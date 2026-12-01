@@ -13,10 +13,8 @@ import Prelude (Num((+), (-)))
 import GHC.Conc
 import GHC.Exts
 import System.Environment
-import System.IO
 import Control.Monad
 import Text.Printf
-import Data.Time.Clock
 import Control.DeepSeq
 
 main = do

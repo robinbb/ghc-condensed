@@ -8,9 +8,6 @@
 
 module Types.Command where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Maybe (Maybe)
 import Data.Bool (Bool)
 import Data.Eq (Eq((==)))

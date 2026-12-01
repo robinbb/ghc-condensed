@@ -19,20 +19,14 @@ import Data.Word (Word)
 import System.IO (IO, print)
 import Prelude (Num((+)), error)
 
-import Control.Concurrent
 import Data.IORef
 import Data.Maybe
-import GHC.Exts (StackSnapshot#)
 import GHC.Exts.Heap
-import GHC.Exts.Heap.ClosureTypes
 import GHC.Exts.Heap.Closures
-import GHC.Exts.Heap.InfoTable.Types
 import GHC.Exts.Stack.Decode
 import GHC.IO.Unsafe
 import GHC.Stack (HasCallStack)
 import GHC.Stack.CloneStack
-import System.IO (hPutStrLn, stderr)
-import System.Mem
 import TestUtils
 
 cloneStackReturnInt :: IORef (Maybe StackSnapshot) -> Int

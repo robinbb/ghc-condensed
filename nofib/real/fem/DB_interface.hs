@@ -16,7 +16,6 @@ import Data.Int (Int)
 import Prelude (Float, Num((*), (+), (-)))
 
 import Data.Array
-import Database
 
 nnode, nelem, nmats, nplds :: (Array Int Int, Array Int Float) -> Int
 

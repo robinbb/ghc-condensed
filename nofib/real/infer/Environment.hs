@@ -11,9 +11,9 @@ import Text.Show (Show(showsPrec), shows)
 import Shows
 import Parse
 import Term           (VarId, readsId)
-import Type           (TVarId, TConId, MonoType, PolyType (All), freeTVarPoly)
+import Type           (TVarId, MonoType, PolyType (All), freeTVarPoly)
 import FiniteMap      (FM, emptyFM, lookupFM, extendFM, makeFM, unmakeFM,
-                       mapFM, domFM, ranFM)
+                       domFM, ranFM)
 data  Env             =   MkEnv (FM VarId PolyType)
 rep                   ::  Env -> FM VarId PolyType
 rep (MkEnv f)         =   f

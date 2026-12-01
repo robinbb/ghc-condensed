@@ -10,7 +10,6 @@ import Text.Read (read)
 import Text.Show (Show(show))
 import Prelude (Double, Float, realToFrac)
 
-import Numeric
 import System.IO
 
 main = do

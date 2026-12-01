@@ -22,7 +22,6 @@ import Data.Function (($))
 import Control.Monad (Monad(return))
 import Data.Eq (Eq((==)))
 
-import GHC.Core.Make (mkCoreApps, mkListExpr)
 import GHC.Core.Predicate (getClassPredTys_maybe)
 import GHC.Plugins
 import GHC.Types.InlinePragma (neverInlinePragma)

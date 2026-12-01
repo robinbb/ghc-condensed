@@ -14,6 +14,4 @@
 
 module Generics.SYB.Builders (module Data.Generics.Builders) where
 
-import Prelude  -- prelude-imports: no dump; list the names by hand
-
 import Data.Generics.Builders

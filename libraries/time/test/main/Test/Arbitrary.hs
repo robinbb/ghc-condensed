@@ -3,7 +3,6 @@
 module Test.Arbitrary (supportedDayRange) where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Prelude (fromInteger, fromRational, negate)
 
 import Data.List ((++))
@@ -14,8 +13,8 @@ import Data.Enum (Enum(fromEnum, pred, succ, toEnum))
 import Data.Int (Int)
 import Data.Semigroup (Semigroup((<>)))
 import Text.Show (Show)
-import Prelude (Fractional(fromRational), Integer,
-                Num(fromInteger, negate, (*), (+), (-)), RealFrac(floor),
+import Prelude (Integer,
+                Num((*), (+), (-)), RealFrac(floor),
                 (^^), (^))
 
 import Control.Monad

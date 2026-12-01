@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP #-}
 module Common where
-import Prelude (fromInteger)
 
 #if MIN_VERSION_base(4,6,0)
 import Prelude  -- prelude-imports: no dump; list the names by hand
@@ -12,7 +11,6 @@ import qualified Control.Exception as Exception
 import qualified Compat.TempFile as Compat
 import Control.Monad            ( when )
 import Data.Char                ( isSpace )
-import Data.Foldable            ( Foldable(..) )
 import System.IO
 #if defined(mingw32_HOST_OS)
 import Control.Concurrent       ( threadDelay )

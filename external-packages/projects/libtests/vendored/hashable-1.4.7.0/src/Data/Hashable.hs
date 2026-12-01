@@ -71,8 +71,6 @@ module Data.Hashable
     , traverseHashed
     ) where
 
-import Prelude  -- prelude-imports: no dump; list the names by hand
-
 import Data.Hashable.Class
 import Data.Hashable.Generic ()
 

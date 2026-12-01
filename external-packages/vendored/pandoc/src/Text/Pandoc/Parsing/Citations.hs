@@ -13,9 +13,8 @@ module Text.Pandoc.Parsing.Citations
   )
 where
 
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Bool (Bool(False, True), not, (||))
 import Data.Char (Char)

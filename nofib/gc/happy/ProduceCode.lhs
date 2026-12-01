@@ -20,7 +20,6 @@ The code generator.
 > import Data.List
 
 > import Control.Monad.ST
-> import Data.Array         ( Array )
 > import Data.Array.ST      ( STUArray )
 > import Data.Array.Unboxed ( UArray )
 > import Data.Array.MArray

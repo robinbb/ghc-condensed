@@ -47,7 +47,6 @@ import GHC.Types.Unique.DSM
 import GHC.Unit.Home
 import GHC.Unit.Module.ModGuts
 import GHC.Utils.Error
-import GHC.Utils.Misc (fstOf3)
 import GHC.Utils.Outputable
 
 

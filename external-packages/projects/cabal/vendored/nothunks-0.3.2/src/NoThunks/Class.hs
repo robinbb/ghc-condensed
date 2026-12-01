@@ -64,7 +64,6 @@ import Data.Foldable (toList)
 import Data.Functor.Identity (Identity)
 import Data.Int
 import Data.IntMap (IntMap)
-import Data.Kind (Type)
 import Data.List.NonEmpty (NonEmpty (..))
 import Data.Map (Map)
 import Data.Ratio

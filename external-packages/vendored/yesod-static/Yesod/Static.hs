@@ -61,7 +61,7 @@ module Yesod.Static
     ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (break, concat, drop, filter, foldl', map, take, zip, (++))
 import Data.Maybe (Maybe(Just, Nothing))
@@ -100,7 +100,6 @@ import qualified Data.Text as T
 import qualified Data.Map as M
 import Data.IORef (readIORef, newIORef, writeIORef)
 import Data.Char (isLower)
-import Data.List (foldl')
 import qualified Data.ByteString as S
 import System.PosixCompat.Files (getFileStatus, modificationTime)
 import System.Posix.Types (EpochTime)

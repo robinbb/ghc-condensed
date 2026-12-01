@@ -7,8 +7,4 @@
 
 module Types.Upgrade where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 data UpgradeResult = UpgradeSuccess | UpgradeFailed | UpgradeDeferred

@@ -14,9 +14,8 @@ module Text.Pandoc.Readers.Org.Blocks
   , meta
   ) where
 
-import Control.Monad (fail)
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (all, any, elem, filter, foldr, length, lookup, map,
                   minimum, notElem, null, repeat, reverse, sum, take, (++))

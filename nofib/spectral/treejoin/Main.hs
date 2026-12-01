@@ -20,7 +20,7 @@ import System.IO (print, readFile)
 import Prelude (Num((*), (+), (-)), error)
 import Control.Monad (replicateM_)
 import System.Environment
-import Data.Char(isSpace,isDigit,isAlpha)
+import Data.Char(isSpace,isDigit)
 
 data Tree e = Node Key (Tree e) (Tree e) | Leaf Key e | Empty deriving Show{-was:Text-}
 type Key = Int

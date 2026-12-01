@@ -18,8 +18,6 @@ old implementation (with @ribbonsPerLine = 1.2@).
 -}
 module Text.Pandoc.Writers.Native ( writeNative )
 where
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
 import Prelude (fromInteger, fromRational, negate)
 import Data.List (foldl, map, null, repeat, zipWith, (++))

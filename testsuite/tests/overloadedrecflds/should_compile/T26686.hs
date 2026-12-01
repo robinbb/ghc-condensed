@@ -9,8 +9,6 @@ import GHC.Records (getField)
 
 import Data.Int (Int)
 
-import Data.Kind
-
 data A
 data B
 

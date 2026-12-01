@@ -14,7 +14,6 @@ import Data.Bool (Bool(False, True))
 import Data.Function (($))
 import Data.Eq (Eq((==)))
 import Text.Show (Show)
-import Control.Exception
 import System.IO
 import System.IO.Error
 import System.IO.HVIO

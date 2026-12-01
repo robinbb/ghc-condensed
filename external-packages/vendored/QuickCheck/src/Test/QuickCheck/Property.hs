@@ -25,22 +25,16 @@ import Test.QuickCheck.State( State(terminal, numSuccessTests, numDiscardedTests
 import System.Timeout(timeout)
 #endif
 import Data.Maybe
-import Control.Applicative
 #if defined(MIN_VERSION_base)
 import Control.Exception (displayException)
 #endif
 import Control.Monad
-import qualified Data.Map as Map
-import Data.Map(Map)
-import qualified Data.Set as Set
-import Data.Set(Set)
 #ifndef NO_DEEPSEQ
 import Control.DeepSeq
 #endif
 #ifndef NO_TYPEABLE
 import Data.Typeable (Typeable, cast)
 #endif
-import Data.Maybe
 
 --------------------------------------------------------------------------
 -- fixities

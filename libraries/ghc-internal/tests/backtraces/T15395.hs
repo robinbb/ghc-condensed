@@ -3,17 +3,14 @@
 import GHC.Internal.Classes ((==))
 import GHC.Internal.Base ((>>=), (>>))
 import GHC.Internal.Control.Monad.Fail (fail)
-import GHC.Internal.Num (fromInteger, negate)
-import GHC.Internal.Real (fromRational)
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
 import Data.Tuple (uncurry)
 import Data.Bool (Bool(True))
 import Data.Function (($), (.))
-import Control.Monad (Monad((>>=)), MonadFail(fail), mapM_)
+import Control.Monad (mapM_)
 import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
 import Data.String (String)
 import System.IO (IO, putStrLn)
 import Prelude (error, undefined)
@@ -24,8 +21,6 @@ import GHC.Internal.Exception.Context
 import GHC.Internal.Exception.Type
 import GHC.Internal.STM (atomically, throwSTM)
 import qualified GHC.Internal.Stack as HCS
-import qualified GHC.Internal.Stack.Types as HCS
-import Control.Monad (when)
 import qualified Data.List as List
 import System.Exit (exitFailure)
 

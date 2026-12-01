@@ -3,10 +3,10 @@
 
 module Main (main) where
 
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import GHC.IsList (fromList, fromListN, toList)
-import Prelude (fromInteger, fromRational, negate)
+import GHC.IsList (fromListN)
+import Prelude (fromInteger)
 
 import Data.List (map)
 import Data.Either (Either(Left, Right), either)

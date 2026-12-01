@@ -36,7 +36,6 @@ import System.IO (IO)
 import Prelude (RealFrac(round), fromIntegral)
 
 import Control.Monad
-import Control.Monad.Fail (MonadFail)
 import qualified Data.ByteString.Char8 as C
 import Data.Char             (chr, toLower)
 import Data.Data             (Data)

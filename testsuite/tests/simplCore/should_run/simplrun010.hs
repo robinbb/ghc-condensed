@@ -26,7 +26,6 @@ import Prelude (Double, Floating(acos, asin, atan, cos, exp, log, sin, sqrt,
                 RealFloat(decodeFloat, encodeFloat), error, fromIntegral,
                 seq, undefined)
 
-import System.IO.Unsafe
 import System.IO
 import System.Environment
 import System.Exit
@@ -36,7 +35,7 @@ import Data.Char(ord,chr)
 
 -- low level imports
 import GHC.Base                 (realWorld#)
-import GHC.IO                   (IO(IO), unIO, unsafePerformIO)
+import GHC.IO                   (IO(IO), unIO)
 import GHC.Exts                 (State#,RealWorld)
 
 

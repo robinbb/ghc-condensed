@@ -17,10 +17,7 @@ module Tests.Readers.Org.Shared
   , tagSpan
   ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Function (($), (.))
 import Data.String (String)

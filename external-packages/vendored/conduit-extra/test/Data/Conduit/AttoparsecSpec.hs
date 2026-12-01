@@ -17,7 +17,7 @@ import Prelude (Num((*), (+), (-)))
 import           Control.Exception                (fromException)
 import           Test.Hspec
 
-import           Control.Applicative              ((<*), (<|>))
+import           Control.Applicative              ((<|>))
 import           Control.Monad
 import qualified Data.Attoparsec.ByteString.Char8
 import qualified Data.Attoparsec.Text

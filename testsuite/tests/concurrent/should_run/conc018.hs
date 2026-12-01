@@ -4,7 +4,6 @@ import Control.Monad (Monad((>>=)))
 import System.IO (print)
 import Control.Concurrent
 import Control.Exception
-import GHC.Conc
 import Foreign
 
 -- test that putMVar blocks on a full MVar rather than raising an

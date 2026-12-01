@@ -26,7 +26,6 @@ import Data.Bool (Bool(False, True), not, (&&))
 import Data.Function ((.))
 import Data.String (String)
 
-import ShellCheck.Data
 import ShellCheck.Interface
 import ShellCheck.Fixer
 

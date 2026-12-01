@@ -1,10 +1,6 @@
 {-# LANGUAGE Haskell2010 #-}
 module Bug953 where
 
-import GHC.Records (getField)
-
-import Prelude
-
 {- | A foo
 
 ==== __Examples__

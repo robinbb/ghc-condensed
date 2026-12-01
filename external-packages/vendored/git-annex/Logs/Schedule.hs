@@ -17,10 +17,6 @@ module Logs.Schedule (
 	setLastRunTime,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Either (either)
 import Data.Function (($), (.))
 import Text.Show (Show(show))

@@ -112,7 +112,7 @@ import Data.Eq (Eq((==)))
 import Data.Ord (Ord(compare, (>)))
 import Data.String (String)
 import Data.Monoid (Monoid(mappend))
-import Text.Read (Read(readList, readsPrec), ReadS)
+import Text.Read (Read, ReadS)
 import Text.Show (Show(showList, showsPrec), ShowS, showChar, showParen,
                   showString)
 import Prelude (Num((+)), error, undefined)

@@ -3,14 +3,14 @@ module Test.Calendar.Week (
 ) where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 
 import Data.List (elem, length, take)
 import Data.Bool (Bool, (&&))
 import Data.Function (($))
 import Data.Functor (Functor(fmap))
-import Data.Eq (Eq((/=), (==)))
+import Data.Eq (Eq((/=)))
 import Data.Ord (Ord((<=), (>=)))
 import Data.Enum (Enum(fromEnum, pred, succ, toEnum))
 import Data.String (String)

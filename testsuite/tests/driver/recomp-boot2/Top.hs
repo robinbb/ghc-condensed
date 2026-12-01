@@ -1,3 +1,3 @@
 module Top where
 
-import M
+import M ()

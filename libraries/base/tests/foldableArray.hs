@@ -6,11 +6,6 @@ import Prelude hiding (foldr, foldl, foldl', foldr1, foldl1, length, null, sum,
 import Control.Exception
 import Data.Array
 import Data.Foldable
-import Data.Typeable
-import Data.Either
-import Control.Applicative
-import Control.DeepSeq
-import qualified GHC.List as L
 
 data BadElementException = BadFirst | BadLast deriving (Show, Eq)
 instance Exception BadElementException

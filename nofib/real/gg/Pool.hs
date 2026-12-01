@@ -10,7 +10,6 @@ import Data.Int (Int)
 import Text.Show (Show)
 import Prelude (Fractional((/)), Num((*), (+), (-)))
 
-import StdLib
 import GRIP
 import PSlib
 import Graph

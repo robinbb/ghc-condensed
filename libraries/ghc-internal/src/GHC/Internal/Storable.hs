@@ -51,8 +51,6 @@ module GHC.Internal.Storable
         , writeWord64OffPtr
         ) where
 
-import GHC.Internal.Base ((>>=), (>>))
-
 import GHC.Internal.Base
 import GHC.Internal.Stable ( StablePtr(..) )
 import GHC.Internal.Int

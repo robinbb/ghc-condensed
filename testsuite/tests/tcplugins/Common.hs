@@ -31,7 +31,7 @@ import GHC.Tc.Plugin
   , tcLookupClass, tcLookupDataCon, tcLookupTyCon
   )
 import GHC.Tc.Types
-  ( TcPlugin(..), TcPluginSolveResult(..), TcPluginRewriteResult(..)
+  ( TcPlugin(..), TcPluginSolveResult(..)
   , TcPluginRewriter
   )
 import GHC.Tc.Types.Constraint

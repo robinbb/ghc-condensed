@@ -3,10 +3,6 @@
 
 module Main where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List (concat, filter, lookup, map, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (snd)

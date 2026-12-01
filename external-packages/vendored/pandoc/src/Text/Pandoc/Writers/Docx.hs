@@ -13,8 +13,8 @@
 Conversion of 'Pandoc' documents to docx.
 -}
 module Text.Pandoc.Writers.Docx ( writeDocx ) where
-import Control.Monad (fail, (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 import Data.List (drop, elem, filter, foldr, length, map, maximum, notElem,
                   null, reverse, zip, zipWith, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

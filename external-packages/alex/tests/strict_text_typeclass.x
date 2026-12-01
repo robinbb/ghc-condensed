@@ -4,7 +4,6 @@
 
 module Main (main) where
 import Data.String (fromString)
-import GHC.IsList (fromList, fromListN, toList)
 import System.Exit
 import Prelude hiding (lex)
 

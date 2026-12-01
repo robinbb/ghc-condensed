@@ -19,7 +19,6 @@ import System.Environment
 import Debug.Trace
 import Control.Monad
 import GHC.Stats
-import Data.Word
 import GHC.Stack (HasCallStack)
 
 -- This test is for checking the memory return behaviour of blocks which will be

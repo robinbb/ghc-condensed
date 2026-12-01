@@ -12,10 +12,10 @@ import Data.Map.Lazy as Data.Map
 import Data.Map.Merge.Lazy
 import qualified Data.Map.Merge.Set.Lazy as MergeSet
 #endif
-import Data.Map.Internal (Map, link2, link)
+import Data.Map.Internal (link2, link)
 import Data.Map.Internal.Debug (showTree, showTreeWith, balanced)
 
-import Control.Applicative (Const(Const, getConst), pure, (<$>), (<*>), (<|>))
+import Control.Applicative (Const(Const, getConst), (<|>))
 import Control.Arrow ((&&&))
 import Control.Monad.Trans.State.Strict
 import Control.Monad.Trans.Class
@@ -26,7 +26,6 @@ import qualified Data.Either as Either
 import Data.Functor.Identity (Identity(Identity, runIdentity))
 import Data.Monoid
 import Data.Maybe hiding (mapMaybe)
-import qualified Data.Maybe as Maybe (mapMaybe)
 import Data.Ord
 import Data.Semigroup (Arg(..))
 import Data.Function

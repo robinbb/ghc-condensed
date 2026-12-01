@@ -2,23 +2,23 @@
 module Tags
 where
 
-import Parse
+import Parse ()
 
-import Build_Tm
+import Build_Tm ()
 
-import Unparse
+import Unparse ()
 
-import Build_itrm
+import Build_itrm ()
 
-import Token
+import Token ()
 
-import Type_defs
+import Type_defs ()
 
 import Kernel
 
 import Core_datatype
 
-import Vtslib
+import Vtslib ()
 
 type Tag_table = [ Tag ]
 

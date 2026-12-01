@@ -33,9 +33,8 @@ module Crypto (
 	prop_HmacSha1WithCipher_sane
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Bool (Bool(False, True))
 import Data.Function (flip, ($), (.))

@@ -12,9 +12,8 @@ Tests for the ODT writers.
 -}
 module Tests.Writers.ODT (tests) where
 
-import Control.Monad (fail, (>>=))
+import Control.Monad ((>>=))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List ((++))
 import Data.Maybe (Maybe(Just))

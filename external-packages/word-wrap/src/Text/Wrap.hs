@@ -24,7 +24,6 @@ import Text.Read (Read)
 import Text.Show (Show)
 import Prelude (Num((+), (-)))
 
-import Data.Monoid ((<>))
 import Data.Char (isSpace)
 import qualified Data.Text as T
 

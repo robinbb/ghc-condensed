@@ -7,10 +7,6 @@
 
 module Types.RefSpec where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Bool (Bool(False), not, otherwise)
 import Data.Function (($), (.))
 import Data.String (String)

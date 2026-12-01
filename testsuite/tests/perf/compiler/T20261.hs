@@ -24,8 +24,6 @@ import Control.Monad.State.Strict
 import qualified Data.Array as Happy_Data_Array
 import qualified Data.Bits as Bits
 import qualified GHC.Exts as Happy_GHC_Exts
-import Control.Applicative(Applicative(..))
-import Control.Monad (ap)
 
 -- parser produced by Happy Version 1.20.0
 

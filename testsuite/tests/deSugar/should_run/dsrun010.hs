@@ -6,7 +6,6 @@ import Data.Bool (Bool(False, True))
 import Text.Show (Show(show))
 import System.IO (IO, putStrLn)
 import Control.Monad
-import Control.Monad.Fail
 import Data.Maybe
 
 test :: (MonadPlus m, MonadFail m) => [a] -> m Bool

@@ -33,9 +33,6 @@ module Hledger.Data.RawOptions (
 )
 where
 
-import Control.Monad (fail, (>>))
-import Prelude (fromRational, negate)
-
 import Data.List (elem, filter, length, lookup, map, reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (fst)

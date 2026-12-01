@@ -27,13 +27,12 @@ module Data.Attoparsec.Internal.Types
 
 import Data.String (fromString)
 
-import Control.Applicative as App (Applicative(..), (<$>))
+import Control.Applicative as App (Applicative(..))
 import Control.Applicative (Alternative(..))
 import Control.DeepSeq (NFData(rnf))
 import Control.Monad (MonadPlus(..))
 import qualified Control.Monad.Fail as Fail (MonadFail(..))
 import Data.Monoid as Mon (Monoid(..))
-import Data.Semigroup  (Semigroup(..))
 import Data.Word (Word8)
 import Data.ByteString (ByteString)
 import qualified Data.ByteString as BS

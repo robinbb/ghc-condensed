@@ -20,11 +20,9 @@ import System.Environment
 import System.IO
 import Control.Monad
 import Text.Printf
-import Data.Time.Clock
 import Control.DeepSeq
 
 import System.Posix.IO
-import System.Posix.Types
 import Control.Concurrent
 import Control.Exception
 

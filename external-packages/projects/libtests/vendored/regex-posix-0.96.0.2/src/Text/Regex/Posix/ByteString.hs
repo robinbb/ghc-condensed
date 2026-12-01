@@ -58,12 +58,11 @@ import Prelude
   ( Int, Integral, Num, (-), fromIntegral, pred
   , Either(Left, Right), either
   , Show(show)
-  , IO, (>>=), return
+  , IO, return
   , Maybe(Nothing, Just)
-  , ($), (.), (==), (&&), otherwise, not
+  , ($), (.), (&&), otherwise, not
   , (++), length, map
   )
-import Control.Monad.Fail (MonadFail(fail))
 
 import Data.Array(Array,listArray)
 import Data.ByteString(ByteString)

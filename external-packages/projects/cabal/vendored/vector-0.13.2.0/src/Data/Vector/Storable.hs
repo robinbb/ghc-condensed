@@ -184,7 +184,7 @@ import Control.Monad.Primitive
 import Prelude
   ( Eq, Ord, Num, Enum, Monoid, Traversable, Monad, Read, Show, Bool, Ordering(..), Int, Maybe, Either, IO
   , compare, mempty, mappend, mconcat, showsPrec, return, seq, undefined, div
-  , (*), (<), (<=), (>), (>=), (==), (/=), (&&), (.), ($) )
+  , (*), (<), (<=), (>), (>=), (/=), (&&), (.), ($) )
 
 import Data.Typeable  ( Typeable )
 import Data.Data      ( Data(..) )

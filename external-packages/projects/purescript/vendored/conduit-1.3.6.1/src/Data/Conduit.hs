@@ -100,6 +100,3 @@ module Data.Conduit
 
 import Data.Conduit.Internal.Conduit
 import Data.Void (Void)
-import Data.Functor.Identity (Identity, runIdentity)
-import Control.Monad.Trans.Resource (ResourceT, runResourceT)
-import Control.Monad.IO.Unlift (MonadUnliftIO)

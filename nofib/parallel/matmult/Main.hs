@@ -28,7 +28,7 @@ import Data.List hiding (foldl', foldl1')
 -- this module defines its own.
 import Prelude hiding (null, length, or, foldr, maximum, concat, concatMap, foldl, foldr1, foldl1, sum, all, elem, foldl')
 
-import ListAux
+import ListAux ()
 import Control.DeepSeq
 
 -- replaced by StratWorkaround, excluding what does not work with

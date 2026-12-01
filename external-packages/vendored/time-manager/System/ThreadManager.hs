@@ -71,7 +71,6 @@ import Data.IORef (IORef, atomicModifyIORef', newIORef)
 import Data.Map.Strict (Map)
 import qualified Data.Map.Strict as Map
 import Data.Word (Word64)
-import GHC.Conc.Sync (labelThread)
 #if __GLASGOW_HASKELL__ >= 908
 import GHC.Conc.Sync (fromThreadId)
 #endif

@@ -16,9 +16,8 @@ module Text.Pandoc.Class.IO.HTTP
   ) where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (lookup, map, (++))
 import Data.Maybe (Maybe(Just, Nothing))

@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -Wno-unused-imports #-} -- Required since foldl' moves to the prelude
+ -- Required since foldl' moves to the prelude
 
 -- | A module for useful utility functions for Shake build systems.
 module Development.Shake.Util(
@@ -19,7 +19,6 @@ import Development.Shake.Internal.Rules.File
 import qualified Data.ByteString.Char8 as BS
 import qualified General.Makefile as BS
 import Data.Tuple.Extra
-import Data.List (foldl')
 import General.GetOpt
 import Data.IORef
 import Data.Maybe

@@ -49,9 +49,8 @@ import Control.Concurrent.MVar
   ( MVar, newEmptyMVar, newMVar, putMVar
   , readMVar, takeMVar, tryTakeMVar )
 import Control.Exception
-  ( IOException, SomeException
-  , catch, finally, mask, mask_
-  , onException, throw, try, uninterruptibleMask_
+  ( IOException
+  , catch, finally, mask, mask_, throw, try
   )
 import Control.Monad
   ( forM_, forever, void, when )

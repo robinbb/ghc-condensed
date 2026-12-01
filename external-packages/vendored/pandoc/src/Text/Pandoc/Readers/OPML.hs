@@ -12,9 +12,9 @@ Conversion of OPML to 'Pandoc' document.
 -}
 
 module Text.Pandoc.Readers.OPML ( readOPML ) where
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 import Data.Either (Either(Left, Right))
 import Data.Function (($), (.))
 import Data.Functor (Functor((<$)), (<$>))

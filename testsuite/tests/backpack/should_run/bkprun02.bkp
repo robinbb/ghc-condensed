@@ -1,10 +1,8 @@
 unit p where
     signature H where
-        import Prelude
         data T
         f :: T -> T
     module A where
-        import Prelude
         import H
         data A = MkA T
         ff :: A -> A

@@ -23,10 +23,7 @@ module Hledger.Reports (
 )
 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Test.Tasty (testGroup)
 import Hledger.Reports.ReportOptions

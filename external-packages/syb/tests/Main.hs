@@ -5,7 +5,6 @@ import Data.Function (($))
 
 import Test.Tasty
 import Test.Tasty.HUnit
-import System.Exit
 
 import qualified Bits
 import qualified Builders
@@ -36,13 +35,6 @@ import qualified Typecase1
 import qualified Typecase2
 import qualified Where
 import qualified XML
-
-import qualified Encode           -- no tests, should compile
-import qualified Ext              -- no tests, should compile
-import qualified GRead2           -- no tests, should compile
-import qualified LocalQuantors    -- no tests, should compile
-import qualified NestedDatatypes  -- no tests, should compile
-import qualified Polymatch        -- no tests, should compile
 
 main = defaultMain $ testGroup "All"
   [ testCase "Datatype"   Datatype.tests

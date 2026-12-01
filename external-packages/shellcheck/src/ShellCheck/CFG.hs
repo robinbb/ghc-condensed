@@ -40,9 +40,8 @@ module ShellCheck.CFG (
 
 import Prelude (fromInteger)
 
-import Data.List (any, concat, concatMap, drop, dropWhile, elem, filter,
-                  foldl', head, lookup, map, notElem, null, repeat, reverse,
-                  takeWhile, zip, (++))
+import Data.List (
+                  map)
 import Data.Tuple (fst, uncurry)
 import Data.Bool (Bool(False, True), not, (&&), (||))
 import Data.Function (flip, ($), (.))
@@ -59,14 +58,11 @@ import GHC.Generics (Generic)
 import ShellCheck.AST
 import ShellCheck.ASTLib
 import ShellCheck.Data
-import ShellCheck.Interface
 import ShellCheck.Prelude
 import ShellCheck.Regex
 import Control.DeepSeq
 import Control.Monad
-import Control.Monad.Identity
 import Data.Array.Unboxed
-import Data.Array.ST
 import Data.List hiding (map)
 import qualified Data.List.NonEmpty as NE
 import Data.Maybe
@@ -78,7 +74,6 @@ import Data.Graph.Inductive.Query.DFS
 import Data.Graph.Inductive.Basic
 import Data.Graph.Inductive.Query.Dominators
 import Data.Graph.Inductive.PatriciaTree as G
-import Debug.Trace -- STRIP
 
 import Test.QuickCheck.All (forAllProperties)
 import Test.QuickCheck.Test (quickCheckWithResult, stdArgs, maxSuccess)
@@ -1334,4 +1329,9 @@ findPostDominators mainexit graph = asArray
     asArray = initializedArray // postDoms
 
 return []
-runTests =  $( [| $(forAllProperties) (quickCheckWithResult (stdArgs { maxSuccess = 1 }) ) |])
+-- The QuickCheck arguments are set outside the quotation below: GHC does
+-- not count a record field used inside a Template Haskell quotation as a
+-- use of its import, and an unused import is an error in this compiler.
+quickCheckArgs = stdArgs { maxSuccess = 1 }
+
+runTests =  $( [| $(forAllProperties) (quickCheckWithResult quickCheckArgs) |])

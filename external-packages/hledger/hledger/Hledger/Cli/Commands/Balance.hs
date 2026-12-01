@@ -272,10 +272,10 @@ module Hledger.Cli.Commands.Balance (
 ) where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=), (>>))
 import Control.Monad (fmap, guard)
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, negate)
 
 import Data.List (all, concat, concatMap, drop, foldl', length, map,
                   maximum, notElem, null, repeat, replicate, sum, take,
@@ -285,11 +285,10 @@ import Data.Either (Either(Right))
 import Data.Tuple (curry, fst, snd)
 import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
 import Data.Function (const, flip, id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad((>>)))
+import Data.Functor ((<$>))
 import Control.Applicative (Applicative(pure))
 import Data.Foldable (Foldable(foldMap))
-import Data.Eq (Eq((/=), (==)))
+import Data.Eq (Eq((/=)))
 import Data.Ord (Ord(min))
 import Data.Bounded (Bounded)
 import Data.Enum (Enum)

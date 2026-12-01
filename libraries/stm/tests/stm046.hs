@@ -8,7 +8,6 @@ import Data.String (String)
 import System.IO (putStr)
 
 import GHC.Conc
-import Control.Concurrent
 import Control.Exception
 
 inittvars :: STM (TVar String, TVar String)

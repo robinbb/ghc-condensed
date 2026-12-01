@@ -7,8 +7,7 @@
 
 module Git.CheckAttr where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Tuple (snd)
 import Data.Bool (Bool(True), otherwise)

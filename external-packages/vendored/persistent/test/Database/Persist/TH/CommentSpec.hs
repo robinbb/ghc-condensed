@@ -15,10 +15,9 @@ module Database.Persist.TH.CommentSpec
     , spec
     ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (map)
 import Data.Maybe (Maybe(Just))
@@ -34,7 +33,6 @@ import System.IO (IO)
 import TemplateTestImports
 
 import Database.Persist.EntityDef.Internal (EntityDef (..))
-import Database.Persist.FieldDef.Internal (FieldDef (..))
 
 mkPersist
     (sqlSettings{mpsEntityHaddocks = True})

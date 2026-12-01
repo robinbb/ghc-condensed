@@ -6,7 +6,6 @@ module RegBig where
 
 import Prelude
 
-import Control.Applicative
 import T10421a_Form
 
 data Register

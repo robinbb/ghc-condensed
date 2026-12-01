@@ -149,7 +149,6 @@ import Test.QuickCheck
          , infiniteListOf
          , function
          )
-import Test.QuickCheck.Arbitrary (CoArbitrary(..))
 import Test.QuickCheck.Gen.Unsafe (promote)
 import Data.Sequence as Seq
 import Data.Foldable as Seq (foldr)
@@ -157,13 +156,10 @@ import Prelude as P hiding (concat)
 import Test.ChasingBottoms.IsBottom
 import Control.Monad
 import Control.Monad.Reader
-import Control.Applicative
 import Control.Arrow
 import System.Random
 import Data.Generics
 import qualified Data.List as L
-
-import qualified Test.ChasingBottoms.SemanticOrd as O
 
 ------------------------------------------------------------------------
 -- Generation of functions

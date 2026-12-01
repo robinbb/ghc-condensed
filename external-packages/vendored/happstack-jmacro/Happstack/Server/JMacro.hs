@@ -31,7 +31,7 @@ import Data.Serialize               (runPut, putWord32le)
 import qualified Data.Text.Lazy.Encoding as T
 import Happstack.Server             (ToMessage(..), ServerMonad, Request(Request, rqUri), Response, askRq)
 import Language.Javascript.JMacro   (JStat(..), renderJs, renderPrefixJs, jmacro, jLam, toStat)
-import Text.PrettyPrint.Leijen.Text (Doc, displayT, renderOneLine)
+import Text.PrettyPrint.Leijen.Text (displayT, renderOneLine)
 -- import Text.PrettyPrint           (Style(mode), Mode(OneLineMode), style, renderStyle)
 
 mkId :: String -> String

@@ -5,6 +5,5 @@ import Prelude (fromInteger)
 
 import System.IO (print)
 
-import B
-
+import B ()
 main = print 0

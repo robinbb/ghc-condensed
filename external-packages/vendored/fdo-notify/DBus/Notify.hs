@@ -60,7 +60,7 @@ import Data.Maybe (fromMaybe, fromJust)
 import Data.Int
 import Data.Word
 import Data.Char (isLower, toLower)
-import Control.Arrow (first, second, (***))
+import Control.Arrow (second)
 import qualified Data.Map as M
 
 -- $usage

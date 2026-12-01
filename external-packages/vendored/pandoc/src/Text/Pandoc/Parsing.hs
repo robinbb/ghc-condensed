@@ -182,10 +182,6 @@ module Text.Pandoc.Parsing ( module Text.Pandoc.Sources,
                              )
 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Text.Pandoc.Sources
 import Text.Parsec
     ( Parsec,

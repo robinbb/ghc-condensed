@@ -23,7 +23,6 @@ import Data.String (String)
 import Text.Show (ShowS, showChar)
 import Prelude (Num((+), (-)))
 
-import Control.Applicative (liftA2)
 import Data.Char           (ord)
 import Data.Void           (Void, vacuous)
 import Test.QuickCheck     (Gen, arbitrary, choose, frequency, oneof)

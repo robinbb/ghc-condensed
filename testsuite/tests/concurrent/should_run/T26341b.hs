@@ -32,7 +32,6 @@ import Prelude (Num((-)), userError)
 import Control.Concurrent
 import Control.Exception
 import Foreign
-import Foreign.C
 import GHC.Exts
 import GHC.IO.Exception (IOErrorType(..), IOException(..))
 import GHC.IO.FD (FD(..), readRawBufferPtr, writeRawBufferPtr)

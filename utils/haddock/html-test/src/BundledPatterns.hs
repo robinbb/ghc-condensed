@@ -3,8 +3,6 @@
              ViewPatterns #-}
 module BundledPatterns (Vec(Nil,(:>)), RTree (LR,BR)) where
 
-import GHC.Records (getField)
-
 import Data.Kind (Type)
 
 import GHC.TypeLits

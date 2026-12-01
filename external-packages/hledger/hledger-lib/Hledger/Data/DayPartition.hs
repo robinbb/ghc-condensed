@@ -22,8 +22,8 @@ module Hledger.Data.DayPartition
 , tests_DayPartition
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromRational, negate)
+import Control.Monad ((>>=), (>>))
+import Prelude (negate)
 
 import Data.List (and, concatMap, map, zip, zipWith)
 import Data.Maybe (Maybe(Just, Nothing), maybe)

@@ -6,7 +6,6 @@ import Data.Int (Int)
 import System.IO (print)
 import Control.Monad.ST 
 import Data.Array.ST
-import Data.Array.MArray
 import Data.Array.Base(unsafeNewArray_)
 main = print (runST (do make_empty_table >> return ()))
 

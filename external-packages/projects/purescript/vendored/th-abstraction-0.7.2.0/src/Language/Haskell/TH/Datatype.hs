@@ -143,7 +143,6 @@ import Prelude (error)
 
 import           Control.Monad
 import           Data.Data (Data)
-import           Data.Foldable (foldMap, foldl')
 import           Data.List (mapAccumL, nub, find, union, (\\))
 import           Data.Map (Map)
 import qualified Data.Map as Map
@@ -155,7 +154,6 @@ import           GHC.Generics (Generic)
 import           Language.Haskell.TH hiding (Extension(..))
 import           Language.Haskell.TH.Datatype.Internal
 import           Language.Haskell.TH.Datatype.TyVarBndr
-import           Language.Haskell.TH.Lib (arrowK, starK) -- needed for th-2.4
 
 -- | Normalized information about newtypes and data types.
 --

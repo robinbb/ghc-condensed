@@ -30,7 +30,6 @@ import Prelude (Double, Float, Fractional(fromRational, (/)), Integer,
                 RealFrac(ceiling, floor, properFraction, round, truncate),
                 error, even, fromIntegral, realToFrac, undefined, (^^), (^))
 
-import           Control.Monad
 import           Data.Int
 import           Data.Word
 import           Data.Scientific                    as Scientific

@@ -18,7 +18,7 @@ module Yesod.Default.Config
 
 import Data.Eq ((==))
 import Control.Monad ((>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (lookup, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

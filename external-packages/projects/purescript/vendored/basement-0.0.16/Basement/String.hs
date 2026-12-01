@@ -121,12 +121,11 @@ import           Basement.UTF8.Table
 import           Basement.UTF8.Helper
 import           Basement.UTF8.Base
 import           Basement.UTF8.Types
-import           Basement.UArray.Base as C (onBackendPrim, onBackend, onBackendPure, offset, ValidRange(..), offsetsValidRange, MUArray(..), MUArrayBackend(..))
+import           Basement.UArray.Base as C (onBackendPrim, onBackend, offset, ValidRange(..), offsetsValidRange, MUArrayBackend(..))
 import           Basement.Alg.Class (Indexable)
 import qualified Basement.Alg.UTF8 as UTF8
 import qualified Basement.Alg.String as Alg
 import           Basement.Types.Char7 (Char7(..), c7Upper, c7Lower)
-import qualified Basement.Types.Char7 as Char7
 import           GHC.Prim
 import           GHC.ST
 import           GHC.Types
@@ -138,7 +137,6 @@ import           GHC.Char
  -- temporary
 import qualified Data.List
 import           Data.Ratio
-import           Data.Char (toUpper, toLower)
 import qualified Prelude
 
 import qualified Basement.String.Encoding.Encoding   as Encoder

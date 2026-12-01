@@ -14,19 +14,12 @@ import Prelude (fromInteger)
 import Data.Function (($))
 import System.IO (print, putStrLn)
 
-import Data.Bits
-import GHC.Int
 import GHC.Exts
-import GHC.Word
 import Control.Monad
-import Control.Concurrent
 import Foreign.Marshal.Alloc
 import Foreign.Storable
-import Data.List (sort)
 
-import GHC.Exts
 import GHC.Types
-import GHC.Ptr
 
 #include "MachDeps.h"
 

@@ -28,9 +28,7 @@ module Logs.Unused (
 	setUnusedKeys,
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Function (flip, ($), (.))
 import Data.Eq (Eq((==)))

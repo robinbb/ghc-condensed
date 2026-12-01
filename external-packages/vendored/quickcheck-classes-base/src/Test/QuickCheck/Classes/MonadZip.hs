@@ -18,16 +18,12 @@ import Data.Eq (Eq)
 import Text.Show (Show)
 import Prelude (Integer)
 
-import Control.Applicative
 import Control.Arrow (Arrow(..))
 import Control.Monad.Zip (MonadZip(mzip))
 import Test.QuickCheck hiding ((.&.))
 import Control.Monad (liftM)
 #if HAVE_UNARY_LAWS
-import Test.QuickCheck.Arbitrary (Arbitrary1(..))
-import Data.Functor.Classes (Eq1,Show1)
 #endif
-import Test.QuickCheck.Property (Property)
 
 import Test.QuickCheck.Classes.Internal
 

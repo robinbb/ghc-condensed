@@ -19,9 +19,8 @@ module Model
        , isSubsetTransaction
        ) where
 
-import Control.Monad (fail, (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, negate)
 
 import Data.Either (Either(Left, Right), either)
 import Data.Tuple (fst, snd)

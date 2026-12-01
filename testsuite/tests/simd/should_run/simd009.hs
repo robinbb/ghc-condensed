@@ -7,10 +7,7 @@
 import Control.Monad ((>>))
 import Prelude (fromInteger)
 import System.IO (IO)
-import Control.Monad ( unless )
-import Data.Foldable ( for_ )
 import GHC.Exts
-import Language.Haskell.TH ( CodeQ )
 
 import Simd009b
 import Simd009c

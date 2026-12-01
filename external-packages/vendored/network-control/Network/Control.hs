@@ -6,8 +6,6 @@ module Network.Control (
     module Network.Control.Rate,
 ) where
 
-import Prelude  -- prelude-imports: no dump; list the names by hand
-
 import Network.Control.Flow
 import Network.Control.LRUCache
 import Network.Control.Rate

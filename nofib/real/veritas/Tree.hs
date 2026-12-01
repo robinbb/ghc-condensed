@@ -10,7 +10,7 @@ import Data.Int (Int)
 import Data.String (String)
 import Prelude (Num((+), (-)))
 
-import Core_datatype
+import Core_datatype ()
 
 import Vtslib
 

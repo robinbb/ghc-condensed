@@ -1,2 +1,2 @@
-Breakpoint 0 activated at B.hs:5:7
-Breakpoint 1 activated at B.hs:5:7
+Cannot set breakpoint on ‘b’: ‘b’ not in scope
+Cannot set breakpoint on ‘b’: ‘b’ not in scope

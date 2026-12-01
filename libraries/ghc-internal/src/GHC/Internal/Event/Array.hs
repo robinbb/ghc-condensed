@@ -25,8 +25,6 @@ module GHC.Internal.Event.Array
     , useAsPtr
     ) where
 
-import GHC.Internal.Num (fromInteger, negate)
-
 import qualified GHC.Internal.Stack.Types as Rebindable
 import GHC.Internal.Base hiding( empty )
 import GHC.Internal.Data.Bits ((.|.), shiftR)

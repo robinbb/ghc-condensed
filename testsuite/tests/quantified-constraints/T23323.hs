@@ -7,7 +7,6 @@ import Data.Eq (Eq)
 import Data.Int (Int)
 import Text.Show (Show(show))
 
-import Data.Kind
 import Data.Proxy
 
 data T a

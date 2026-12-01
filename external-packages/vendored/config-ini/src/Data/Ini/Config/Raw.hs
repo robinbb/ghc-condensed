@@ -47,7 +47,6 @@ import Prelude (fromIntegral)
 
 import Control.Monad (void)
 import qualified Data.Foldable as F
-import Data.Monoid ((<>))
 import Data.Sequence (Seq)
 import qualified Data.Sequence as Seq
 import Data.Text (Text)

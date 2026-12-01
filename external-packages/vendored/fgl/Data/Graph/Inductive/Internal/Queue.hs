@@ -9,8 +9,6 @@ import Data.List (foldl', null, reverse)
 import Data.Bool (Bool, (&&))
 import Data.Function (flip)
 
-import Data.List (foldl')
-
 data Queue a = MkQueue [a] [a]
 
 mkQueue :: Queue a

@@ -55,7 +55,6 @@ import qualified Data.ByteString.Lazy.Char8 as BL8
 import Data.Char (chr)
 import Data.Foldable (toList)
 import Data.Kind (Type)
-import qualified Data.List
 import Data.List.NonEmpty (NonEmpty (..))
 import qualified Data.List.NonEmpty as NE
 import Data.Maybe (fromMaybe)

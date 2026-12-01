@@ -48,7 +48,7 @@ import Prelude
   , ($)
   , fst, return
   )
-import Control.Monad.Fail (MonadFail(fail))
+import Control.Monad.Fail (MonadFail)
 
 import Text.Regex.Base
 import Data.Array((!))

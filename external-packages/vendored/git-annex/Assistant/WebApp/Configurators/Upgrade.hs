@@ -9,10 +9,7 @@
 
 module Assistant.WebApp.Configurators.Upgrade where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Function (($))
 

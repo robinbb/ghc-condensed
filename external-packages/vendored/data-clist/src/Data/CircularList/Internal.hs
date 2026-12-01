@@ -2,7 +2,7 @@ module Data.CircularList.Internal where
 
 import Control.Applicative hiding (empty)
 import Prelude
-import Data.List(find,unfoldr,foldl')
+import Data.List(find,unfoldr)
 import Control.DeepSeq(NFData(..))
 import Control.Monad(join)
 import qualified Data.Traversable as T

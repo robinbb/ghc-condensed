@@ -4,7 +4,6 @@ import Data.Function ((.))
 import Data.Eq (Eq((/=), (==)))
 import Data.String (String)
 import Text.Show (ShowS, showChar, showString, shows)
-import Numbers
 import Vectors
 import EdgePlate
 -- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++

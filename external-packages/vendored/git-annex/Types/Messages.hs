@@ -7,9 +7,7 @@
 
 module Types.Messages where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
 
 import Data.Maybe (Maybe(Nothing))
 import Data.Bool (Bool(False), (||))

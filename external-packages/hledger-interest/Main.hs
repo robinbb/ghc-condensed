@@ -1,8 +1,5 @@
 module Main ( main ) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List (concat, foldl, null, reverse, (++))
 import Data.Either (either)
 import Data.Bool (Bool(False, True), otherwise)

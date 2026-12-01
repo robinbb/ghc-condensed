@@ -38,7 +38,7 @@ module Utility.Process (
 ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (null, reverse, unwords, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

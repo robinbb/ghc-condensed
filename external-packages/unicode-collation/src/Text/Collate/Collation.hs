@@ -42,7 +42,6 @@ import qualified Data.Text as T
 import qualified Data.Text.Read as TR
 import Data.Text (Text)
 import Data.Bits ( Bits((.|.), shiftR, (.&.)) )
-import Data.List (foldl')
 import Text.Collate.UnicodeData (readCodePoints)
 import Data.Maybe
 import Data.Foldable (minimumBy, maximumBy)

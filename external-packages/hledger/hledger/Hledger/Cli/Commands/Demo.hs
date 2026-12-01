@@ -37,9 +37,8 @@ module Hledger.Cli.Commands.Demo (
  ,demo
 ) where
 
-import Control.Monad (fail)
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (concat, drop, length, map, replicate, takeWhile, unlines,
                   unwords, zip, (++))

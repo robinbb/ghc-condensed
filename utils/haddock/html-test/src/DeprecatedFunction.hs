@@ -1,8 +1,6 @@
 {-# LANGUAGE Haskell2010 #-}
 module DeprecatedFunction where
 
-import GHC.Records (getField)
-
 import Prelude
 
 -- | some documentation for foo

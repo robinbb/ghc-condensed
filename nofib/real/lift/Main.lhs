@@ -10,7 +10,6 @@ Main program for lambda lifter
 > import Text.Read (read)
 > import System.IO (print)
 > import LambdaLift
-> import Utilities
 > import Print
 > import Test
 >

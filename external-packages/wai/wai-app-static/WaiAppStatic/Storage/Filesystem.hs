@@ -30,7 +30,6 @@ import Prelude (fromIntegral)
 import Control.Exception (SomeException, try)
 import Control.Monad (forM)
 import Data.ByteString (ByteString)
-import Data.List (foldl')
 import Data.Maybe (catMaybes)
 import Network.Mime
 import qualified Network.Wai as W

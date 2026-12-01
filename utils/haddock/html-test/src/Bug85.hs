@@ -2,10 +2,6 @@
 {-# LANGUAGE GADTs #-}
 module Bug85 where
 
-import GHC.Records (getField)
-
-import Prelude
-
 import Data.Kind (Type)
 
 -- explicitly stated non-trivial kind

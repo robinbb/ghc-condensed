@@ -7,8 +7,7 @@
 
 module Git.Log where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Bool (Bool(True))
 import Data.Function (($), (.))

@@ -324,7 +324,7 @@ instance Diagnostic DriverMessage where
     DriverUnusedPackages{}
       -> WarningWithFlag Opt_WarnUnusedPackages
     DriverUnnecessarySourceImports{}
-      -> WarningWithFlag Opt_WarnUnusedImports
+      -> WarningWithoutFlag
     DriverDuplicatedModuleDeclaration{}
       -> ErrorWithoutFlag
     DriverModuleNotFound{}

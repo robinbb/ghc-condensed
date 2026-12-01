@@ -29,10 +29,8 @@ module Utility.FreeDesktop (
 	userDesktopDir
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromRational)
 
 import Data.Bool (Bool(True), otherwise)
 import Data.Function (($), (.))

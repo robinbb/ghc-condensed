@@ -213,12 +213,9 @@ module Hledger.Utils.Debug (
   )
 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 
-import Data.List (drop, dropWhile, filter, length, lines, map, replicate,
-                  reverse, take, (++))
 import Data.Bool (Bool(False, True), otherwise, (&&))
 import Data.Function (const, id, ($))
 import Control.Monad (Monad(return))

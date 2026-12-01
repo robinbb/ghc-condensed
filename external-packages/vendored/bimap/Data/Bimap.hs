@@ -99,7 +99,7 @@ import           Control.DeepSeq     (NFData)
 import           Control.Monad.Catch
 
 import           Data.Function       (on)
-import           Data.List           (foldl', sort)
+import           Data.List           (sort)
 import qualified Data.Map            as M
 import           Data.Maybe          (fromMaybe)
 import           Data.Typeable

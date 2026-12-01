@@ -1,6 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
 module Bold where
-import GHC.Records (getField)
 import Prelude
 -- | Some __bold text__.
 --

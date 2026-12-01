@@ -6,15 +6,14 @@ import Data.Function ((.))
 import Data.List(nub)
 
 import  MyList                  (minus)
-import  Type                  (TVarId, TConId, MonoType (..), PolyType (All),
+import  Type                  (TVarId, MonoType (..), PolyType (All),
                                arrow, freeTVarMono)
-import  Term                  (VarId, Term (Var, Abs, App, Let))
+import  Term                  (Term (Var, Abs, App, Let))
 import  Substitution          (Sub, applySub, lookupSub, makeSub)
 import  Environment           (Env, lookupEnv, extendLocal, extendGlobal,
                                domEnv, freeTVarEnv)
 import  InferMonad            (Infer, thenI, returnI, guardI, getSubI,
                                freshI, freshesI, unifyI, substituteI)
-import  MaybeM
 
 specialiseI                   :: PolyType -> Infer MonoType
 specialiseI (All xxs tt)      =  freshesI (length xxs) `thenI` (\yys ->

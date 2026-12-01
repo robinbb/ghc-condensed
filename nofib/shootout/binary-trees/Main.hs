@@ -20,7 +20,6 @@ import Text.Show (Show(show))
 import Prelude (Num((*), (+), (-)))
 import System.Environment
 import Control.Monad
-import System.Mem
 import Data.Bits
 import Text.Printf
 import GHC.Conc

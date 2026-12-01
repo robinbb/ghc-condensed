@@ -2,7 +2,7 @@ module TcPluginGHCi where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
-import GHC.Tc.Utils.Monad ( TcPlugin(..), TcPluginSolveResult(..), TcPluginRewriteResult(..) )
+import GHC.Tc.Utils.Monad ( TcPlugin(..), TcPluginSolveResult(..) )
 import GHC.Driver.Plugins ( defaultPlugin, Plugin(..), CommandLineOption )
 import GHC.Types.Unique.FM ( emptyUFM )
 import Debug.Trace

@@ -38,7 +38,6 @@ import Data.Bool (Bool)
 import Data.Function (($), (.))
 import Data.Int (Int)
 
-import Control.Monad.IO.Class (MonadIO, liftIO)
 import System.Posix.Types (Fd)
 import System.Mem.Weak (Weak)
 import Control.Concurrent (ThreadId)

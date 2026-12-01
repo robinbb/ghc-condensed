@@ -5,5 +5,4 @@
 
 module M where 
 
-import Data.List as M
 sort = "foo"

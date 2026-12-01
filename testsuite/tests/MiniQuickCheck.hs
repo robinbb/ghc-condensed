@@ -88,8 +88,6 @@ import System.Exit
   ( die, exitFailure )
 import Text.Read
   ( readMaybe )
-import System.IO.Unsafe
-  ( unsafePerformIO )
 
 -- transformers
 import Control.Monad.Trans.Reader

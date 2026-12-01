@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -fno-warn-unused-imports #-}
 
 -- |
 -- Module      : Codec.Serialise.Tutorial
@@ -44,13 +43,6 @@ module Codec.Serialise.Tutorial
   ) where
 
 -- These are necessary for haddock to properly hyperlink
-
-import Codec.Serialise
-import Codec.Serialise.Decoding
-import Codec.Serialise.Class
-import Codec.CBOR.Term
-import Codec.CBOR.FlatTerm
-import Codec.CBOR.Pretty
 
 {- $introduction
 

@@ -22,10 +22,6 @@ module Annex.LockFile (
 	LockHandle,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Function (const, ($), (.))
 
 import Annex.Common

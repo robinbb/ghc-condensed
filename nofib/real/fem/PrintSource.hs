@@ -16,8 +16,6 @@ import Data.Char (Char)
 import Data.Int (Int)
 import Prelude (Float)
 
-import Database
-
 import DB_interface
 
 import Basics

@@ -22,9 +22,9 @@ TODO:
 -}
 
 module Text.Pandoc.Readers.FB2 ( readFB2 ) where
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 import Data.List (map, null, reverse, (++))
 import Data.Either (Either(Left, Right))
 import Data.Bool (Bool, (&&))

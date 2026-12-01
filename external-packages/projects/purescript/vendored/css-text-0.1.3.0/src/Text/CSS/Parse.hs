@@ -18,7 +18,7 @@ import Data.String (fromString)
 import Prelude hiding (takeWhile, take)
 import Data.Attoparsec.Text
 import Data.Text (Text, strip)
-import Control.Applicative ((<|>), many, (<$>))
+import Control.Applicative ((<|>), many)
 import Data.Char (isSpace)
 
 type CssBlock = (Text, [(Text, Text)])

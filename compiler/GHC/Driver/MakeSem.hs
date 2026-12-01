@@ -18,9 +18,9 @@ module GHC.Driver.MakeSem
   , withAbstractSem
   )
   where
-import Control.Monad (guard)
-
 #if defined(wasm32_HOST_ARCH) || defined(javascript_HOST_ARCH)
+-- used by this branch alone; an unused import is an error
+import Control.Monad (guard)
 
 import System.Semaphore
   ( AbstractSem(..)

@@ -14,9 +14,9 @@ Conversion of 'Pandoc' documents to reStructuredText.
 reStructuredText:  <http://docutils.sourceforge.net/rst.html>
 -}
 module Text.Pandoc.Writers.RST ( writeRST, flatten ) where
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 import Data.List (all, any, break, concat, concatMap, drop, dropWhile, elem,
                   filter, foldl, length, lookup, map, maximum, notElem,
                   null, replicate, reverse, splitAt, sum, take, unwords,

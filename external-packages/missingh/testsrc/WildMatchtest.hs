@@ -14,7 +14,6 @@ import Data.Bool (not)
 import Data.Function (($))
 import Test.HUnit
 import System.Path.WildMatch
-import TestUtils
 
 test_wildCheckCase =
     let f patt name = TestCase $ assertBool (patt ++ "," ++ name ++ " was false")

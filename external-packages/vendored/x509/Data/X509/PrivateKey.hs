@@ -31,9 +31,7 @@ import Data.String (String)
 import Text.Show (Show(show))
 import Prelude (Integer, Num((*), (+), (-)), error, fromIntegral, (^))
 
-import Control.Applicative ((<$>), pure)
 import Data.Maybe (fromMaybe)
-import Data.Word (Word)
 
 import Data.ByteArray (ByteArrayAccess, convert)
 import qualified Data.ByteString as B

@@ -41,8 +41,7 @@ module Logs.Location (
 	parseLoggedLocationsWithoutClusters,
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Tuple (fst)
 import Data.Bool (Bool(False, True), not, otherwise)

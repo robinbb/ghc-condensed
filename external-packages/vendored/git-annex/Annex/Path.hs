@@ -14,10 +14,6 @@ module Annex.Path (
 	cleanStandaloneEnvironment,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Bool (not, otherwise)
 import Data.Function (flip, ($), (.))
 import Data.String (String)

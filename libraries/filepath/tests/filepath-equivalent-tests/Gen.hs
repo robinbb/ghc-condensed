@@ -5,10 +5,6 @@
 
 module Gen where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import System.FilePath
 import Data.List.NonEmpty (NonEmpty(..))
 import GHC.Generics

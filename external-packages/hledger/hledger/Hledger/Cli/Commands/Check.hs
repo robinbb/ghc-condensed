@@ -8,10 +8,6 @@ module Hledger.Cli.Commands.Check (
  ,check
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List (map, unwords, (++))
 import Data.Maybe (Maybe(Just), maybe)
 import Data.Either (Either(Left, Right))

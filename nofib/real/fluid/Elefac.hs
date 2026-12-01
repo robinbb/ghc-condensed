@@ -19,7 +19,6 @@ import Prelude (Fractional((/)), Num(abs, (*), (-)))
 
 import Defs
 import S_Array	-- not needed w/ proper module handling
-import Norm	-- ditto
 
 -----------------------------------------------------------
 -- Calculating linear shape function factor and area     --

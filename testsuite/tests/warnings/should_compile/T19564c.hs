@@ -7,7 +7,7 @@ import Data.Bool (Bool)
 import Data.Functor (Functor)
 import Data.Int (Int)
 
-import Data.Kind (Type, Constraint)
+import Data.Kind (Type)
 
 -- type family
 type family Id (x :: Type) :: Type where

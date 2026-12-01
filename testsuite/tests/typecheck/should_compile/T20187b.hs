@@ -3,7 +3,6 @@
 module T20187b where
 
 import GHC.Exts
-import GHC.Types
 
 type IntU :: UnliftedType
 data IntU = IntU Int#

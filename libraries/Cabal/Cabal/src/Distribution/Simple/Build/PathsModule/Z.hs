@@ -42,7 +42,8 @@ render z_root = execWriter $ do
     tell "{-# LANGUAGE NoRebindableSyntax #-}\n"
     return ()
   else do
-    tell "{-# OPTIONS_GHC -Wno-unused-imports #-}\n"
+    tell "{-# LANGUAGE NoOverloadedStrings #-}\n"
+    tell "{-# LANGUAGE NoOverloadedLists #-}\n"
     return ()
   if (zNot z_root (zAbsolute z_root))
   then do
@@ -103,7 +104,6 @@ render z_root = execWriter $ do
   then do
     return ()
   else do
-    tell "import Data.String (fromString)\n"
     return ()
   tell "\n"
   if (zRelocatable z_root)

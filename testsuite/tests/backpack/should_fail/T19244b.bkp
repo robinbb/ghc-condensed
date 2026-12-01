@@ -5,7 +5,7 @@ unit user where
         import Prelude
         class Key k
         instance Key String
-    module User where import Map
+    module User where import Map ()
 unit ordmap where
     module Map(Key) where import Prelude; type Key = Ord
 unit main where

@@ -57,9 +57,6 @@ module Utility.DataUnits (
 	readSize
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromRational)
-
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (curry)
 import Data.Bool (Bool, otherwise, (||))

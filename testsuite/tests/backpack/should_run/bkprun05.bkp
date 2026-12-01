@@ -4,13 +4,8 @@ unit app where
     signature Map where
         import Prelude
         import Data.Kind (Type)
-        import Data.Typeable
         import Data.Data
-        import Data.Traversable
-        import Data.Foldable
-        import Data.Monoid
         import Control.DeepSeq
-        import Control.Applicative
 
         infixl 9 !,\\
 

@@ -9,9 +9,6 @@ module T14111 where
 
 import GHC.Exts
 import GHC.Types
-import Prelude (undefined)
-import Data.Kind
-import Data.Void
 
 data family Maybe(x :: TYPE (r :: RuntimeRep))
 

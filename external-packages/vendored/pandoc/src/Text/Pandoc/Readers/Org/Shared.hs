@@ -16,9 +16,7 @@ module Text.Pandoc.Readers.Org.Shared
   , exportsCode
   ) where
 
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (any, elem, lookup)
 import Data.Maybe (Maybe(Just, Nothing), maybe)

@@ -9,10 +9,6 @@
 
 module Utility.PID (PID, getPID) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import System.IO (IO)
 
 #ifndef mingw32_HOST_OS

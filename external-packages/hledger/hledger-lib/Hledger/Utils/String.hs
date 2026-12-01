@@ -37,8 +37,7 @@ module Hledger.Utils.String (
  ) where
 
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (any, concatMap, drop, dropWhile, elem, filter, init, last,
                   length, lines, map, null, replicate, reverse, take,

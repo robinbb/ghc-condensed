@@ -7,7 +7,6 @@ import Prelude (fromInteger)
 import Data.Int (Int)
 
 import Data.Tuple  ()
-import Data.Tuple  hiding ()
 
 x :: Int
 x = 1

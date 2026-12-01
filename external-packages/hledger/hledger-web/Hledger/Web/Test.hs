@@ -41,10 +41,6 @@ module Hledger.Web.Test (
   hledgerWebTest
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.String (fromString)
 import Data.Function ((&))
 import Data.Text qualified as T

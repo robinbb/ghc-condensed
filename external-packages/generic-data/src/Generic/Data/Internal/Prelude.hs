@@ -22,7 +22,7 @@ import Data.Eq (Eq((==)))
 import Data.Ord (Ord(compare), Ordering)
 import Data.Monoid (Monoid(mappend, mempty))
 
-import Control.Applicative (liftA2, Alternative(..))
+import Control.Applicative (Alternative(..))
 import Data.Function (on)
 import Data.Functor.Classes
 import Data.Semigroup

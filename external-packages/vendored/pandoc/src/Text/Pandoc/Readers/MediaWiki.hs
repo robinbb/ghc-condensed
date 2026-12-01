@@ -18,7 +18,7 @@ _ parse templates(?) and built-in magic words
 module Text.Pandoc.Readers.MediaWiki ( readMediaWiki ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 
 import Data.List (concat, concatMap, elem, filter, length, lookup, map,
                   notElem, null, replicate, reverse, sum, unzip, zip, (++))

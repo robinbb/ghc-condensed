@@ -26,3 +26,5 @@ g = inlinePerformIO $ return 1
 -- True
 h :: Int
 h = 2
+
+_f = f  -- the script uses T16876A's names through this import

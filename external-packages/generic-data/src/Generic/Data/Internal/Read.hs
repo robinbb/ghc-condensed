@@ -27,7 +27,7 @@ import Data.Functor (Functor(fmap), (<$>))
 import Control.Monad (mapM_)
 import Control.Applicative (Applicative(pure, (<*>)))
 import Data.String (String)
-import Text.Read (Read(readList, readsPrec))
+import Text.Read (Read)
 import Prelude (error, undefined)
 
 import Data.Coerce

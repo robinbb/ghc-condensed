@@ -17,7 +17,6 @@ import System.FileArchive.GZip
 import System.FilePath
 import Data.Compression.Inflate
 import System.IO.Binary
-import System.IO
 import Data.Either.Utils
 import Data.List
 

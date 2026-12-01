@@ -73,8 +73,6 @@ module Network.HTTP2.Server (
     module Network.HTTP.Semantics.Server,
 ) where
 
-import Prelude  -- prelude-imports: no dump; list the names by hand
-
 import Network.HTTP.Semantics.Server
 
 import Network.HTTP2.H2

@@ -32,8 +32,6 @@ module Yesod.EmbeddedStatic.Generators (
   -- $example
 ) where
 
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List (concat, filter, map, notElem, null, (++))
 import Data.Maybe (Maybe(Just))
 import Data.Either (Either(Left, Right), either)

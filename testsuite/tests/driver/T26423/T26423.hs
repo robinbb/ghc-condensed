@@ -2,13 +2,11 @@ import GHC
 import GHC.Data.OsPath
 import GHC.Driver.Env
 import GHC.Driver.Monad
-import GHC.Unit.Env
 import GHC.Plugins
 import GHC.Prelude
 
 import Control.Exception
 import Control.Monad
-import Control.Monad.IO.Class
 import System.Environment
 
 main :: IO ()

@@ -1,5 +1,5 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# OPTIONS_GHC -Wno-unused-imports #-} -- Required since foldl' moves to the prelude
+ -- Required since foldl' moves to the prelude
 
 module General.Intern(
     Intern, Id(..),
@@ -10,7 +10,6 @@ import Development.Shake.Classes
 import Foreign.Storable
 import Data.Word
 import qualified Data.HashMap.Strict as Map
-import Data.List(foldl')
 import Prelude hiding (lookup)
 
 

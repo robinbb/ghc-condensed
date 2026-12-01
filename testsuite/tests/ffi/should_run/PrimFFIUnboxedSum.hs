@@ -14,7 +14,6 @@ import Text.Show (Show(show))
 import System.IO (IO, putStrLn)
 
 import GHC.Exts
-import GHC.Word
 
 foreign import prim "sumWord"
   sumWord# :: Word# -> (# (# #) | Word# #)

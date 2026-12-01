@@ -12,10 +12,7 @@ module Annex.AdjustedBranch.Merge (
 	mergeToAdjustedBranch,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Bool (Bool(False, True))
 import Data.Function (const, ($))

@@ -3,7 +3,6 @@ unit p where
         import Prelude
         data T = T Int
     module I(module H) where
-        import Prelude
         import H
 unit q where
     dependency p[H=<A>]

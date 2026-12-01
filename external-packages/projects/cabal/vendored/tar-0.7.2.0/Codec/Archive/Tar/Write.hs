@@ -45,10 +45,8 @@ import Codec.Archive.Tar.Types
 import Codec.Archive.Tar.Pack (defaultRead)
 
 import Data.Bits
-import Data.Char     (chr,ord)
+import Data.Char     (chr)
 import Data.Int
-import Data.List     (foldl')
-import Data.Monoid   (mempty)
 import Numeric       (showOct)
 import System.IO.Unsafe (unsafeInterleaveIO)
 import System.OsPath
@@ -57,7 +55,6 @@ import System.OsPath
 import qualified Data.ByteString             as BS
 import qualified Data.ByteString.Char8       as BS.Char8
 import qualified Data.ByteString.Lazy        as LBS
-import qualified Data.ByteString.Lazy.Char8  as LBS.Char8
 import "os-string" System.OsString.Posix (PosixString)
 import qualified "os-string" System.OsString.Posix as PS
 

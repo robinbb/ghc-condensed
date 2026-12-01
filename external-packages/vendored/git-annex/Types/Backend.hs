@@ -9,9 +9,6 @@
 
 module Types.Backend where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List ((++))
 import Data.Maybe (Maybe)
 import Data.Bool (Bool)

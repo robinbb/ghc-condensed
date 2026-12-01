@@ -33,8 +33,6 @@ module GHC.Internal.Prim.PtrEq
     eqStableName#
   ) where
 
-import GHC.Internal.Base ((>>=), (>>))
-
 import GHC.Internal.Base -- Also make implicit dependency known to build system
 import GHC.Internal.Prim
 

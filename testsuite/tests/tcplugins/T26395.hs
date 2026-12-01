@@ -17,7 +17,6 @@ import Prelude (fromInteger)
 import Data.Int (Int)
 import Prelude (Num((+)))
 
-import Data.Kind
 import GHC.TypeNats
 import GHC.Exts ( UnliftedType )
 

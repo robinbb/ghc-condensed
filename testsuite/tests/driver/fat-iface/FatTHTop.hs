@@ -1,4 +1,4 @@
 module FatTHTop where
 
-import FatTH1
-import FatTH2
+import FatTH1 ()
+import FatTH2 ()

@@ -58,7 +58,6 @@ module Filesystem.Path
 import           Prelude hiding (FilePath, concat, null)
 import qualified Prelude as Prelude
 
-import           Data.List (foldl')
 import           Data.Maybe (isJust, isNothing)
 import qualified Data.Semigroup as Sem
 import qualified Data.Monoid as M

@@ -146,14 +146,14 @@ module Control.Parallel.Strategies (
   ) where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 
 import Data.List (drop, foldr, map, splitAt, (++))
 import Data.Bool (otherwise)
 import Data.Function (flip, ($), (.))
 import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>=)))
+import Control.Monad (Monad(return))
 import Control.Applicative (Applicative(pure, (<*>)))
 import Data.Traversable (Traversable(traverse))
 import Data.Ord (Ord((<=)))

@@ -16,14 +16,8 @@ module Test.QuickCheck.Classes.MonadFail
 #if HAVE_UNARY_LAWS
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
-import Control.Applicative
 import Test.QuickCheck hiding ((.&.))
-import Control.Monad (ap)
-import Test.QuickCheck.Arbitrary (Arbitrary1(..))
-import Data.Functor.Classes (Eq1,Show1)
 import Prelude hiding (fail)
-import Control.Monad.Fail (MonadFail(..))
-import Test.QuickCheck.Property (Property)
 
 import Test.QuickCheck.Classes.Internal
 

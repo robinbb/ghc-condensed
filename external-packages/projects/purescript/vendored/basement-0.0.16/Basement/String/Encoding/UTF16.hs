@@ -17,7 +17,6 @@ import GHC.Types
 import qualified Prelude
 import Basement.Compat.Base
 import Basement.Compat.Primitive
-import Basement.IntegralConv
 import Basement.Bits
 import Basement.Types.OffsetSize
 import Basement.Monad

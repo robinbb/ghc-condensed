@@ -5,7 +5,6 @@ import Data.Bool (Bool)
 import Data.Function (id)
 
 import Data.Kind
-import GHC.Exts (UnliftedType)
 
 import Data.Coerce
 

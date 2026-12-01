@@ -10,7 +10,6 @@ import GHC.Compact
 import GHC.Int
 import GHC.Exts
 import GHC.IO
-import GHC.Exts
 
 data BA = ByteArray ByteArray#
 

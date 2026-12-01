@@ -7,7 +7,6 @@ import Data.Int (Int)
 import System.IO (IO)
 import Prelude (Num((-)))
 
-import System.Environment
 import Control.Concurrent
 import Control.Monad
 

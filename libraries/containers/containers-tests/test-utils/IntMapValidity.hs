@@ -6,7 +6,7 @@ module IntMapValidity
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
-import Data.Bits (finiteBitSize, testBit, xor, (.&.))
+import Data.Bits (finiteBitSize, testBit, (.&.))
 import Data.List (intercalate, elemIndex)
 import Data.IntSet.Internal.IntTreeCommons (Prefix(..), nomatch)
 import Data.IntMap.Internal

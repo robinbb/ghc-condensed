@@ -35,8 +35,6 @@ module Network.Socks5
     , socksConnectName
     ) where
 
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Function (($))
 import Data.Eq (Eq((==)))
 import Data.String (String)

@@ -27,9 +27,7 @@ import Data.Ord (Ord(max, (<), (<=)))
 import Data.Int (Int)
 import Prelude (Float, Floating(sqrt), Fractional((/)), Num((+), (-)))
 
-import Defs
 import S_Array	-- not needed w/ proper module handling
-import Norm	-- ditto
 import Asb_routs
 import Data.Ix
 infix 1 =:

@@ -1398,21 +1398,22 @@ modNodeMapUnionWith f (ModNodeMap m) (ModNodeMap n) = ModNodeMap (M.unionWith f 
 warnUnnecessarySourceImports :: GhcMonad m => [SCC ModuleNodeInfo] -> m ()
 warnUnnecessarySourceImports sccs = do
   diag_opts <- initDiagOpts <$> getDynFlags
-  when (diag_wopt Opt_WarnUnusedImports diag_opts) $ do
-    let check ms =
-           let mods_in_this_cycle = map moduleNodeInfoModuleName ms in
-           -- NB: source imports can only refer to the current package,
-           -- so these are all home imports.
-           [ warn (ui_mod_name e)
-           | (ModuleNodeCompile m) <- ms
-           , e <- ms_srcimps m
-           , unLoc (ui_mod_name e) `notElem` mods_in_this_cycle
-           ]
+  -- ghc-condensed: no -Wunused-imports gates this any more; the warning
+  -- has no flag (see DriverUnnecessarySourceImports).
+  let check ms =
+         let mods_in_this_cycle = map moduleNodeInfoModuleName ms in
+         -- NB: source imports can only refer to the current package,
+         -- so these are all home imports.
+         [ warn (ui_mod_name e)
+         | (ModuleNodeCompile m) <- ms
+         , e <- ms_srcimps m
+         , unLoc (ui_mod_name e) `notElem` mods_in_this_cycle
+         ]
 
-        warn :: Located ModuleName -> MsgEnvelope GhcMessage
-        warn (L loc mod) = GhcDriverMessage <$> mkPlainMsgEnvelope diag_opts
-                                                  loc (DriverUnnecessarySourceImports mod)
-    logDiagnostics (mkMessages $ listToBag (concatMap (check . flattenSCC) sccs))
+      warn :: Located ModuleName -> MsgEnvelope GhcMessage
+      warn (L loc mod) = GhcDriverMessage <$> mkPlainMsgEnvelope diag_opts
+                                                loc (DriverUnnecessarySourceImports mod)
+  logDiagnostics (mkMessages $ listToBag (concatMap (check . flattenSCC) sccs))
 
 
 -----------------------------------------------------------------------------

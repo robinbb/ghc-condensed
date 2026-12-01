@@ -14,9 +14,7 @@ module Text.Pandoc.Readers.CSV (
   readCSV,
   readTSV
 ) where
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 import Data.List (length, map, null, replicate, zip)
 import Data.Maybe (Maybe(Nothing))
 import Data.Either (Either(Left, Right))

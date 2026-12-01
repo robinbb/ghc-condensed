@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Werror=unused-imports #-}
 
 module T23557 (main) where
 

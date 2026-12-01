@@ -26,9 +26,6 @@
 {-# LANGUAGE CPP #-}
 
 module Utility.LockPool (module X) where
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
 
 #ifndef mingw32_HOST_OS
 

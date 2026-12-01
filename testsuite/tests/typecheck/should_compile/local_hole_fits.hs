@@ -1,4 +1,4 @@
-import Prelude (Show, String, error, IO(), show, Ordering(EQ))
+import Prelude (Show, error, IO())
 
 head :: [a] -> a
 head (x:xs) = _

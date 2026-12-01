@@ -1,5 +1,4 @@
 module RecompExports1_M where
-import Prelude
 
 data T = Bar
 

@@ -1,2 +1,2 @@
 module OverIndirectThisModC where
-import OverIndirectThisModB
+import OverIndirectThisModB ()

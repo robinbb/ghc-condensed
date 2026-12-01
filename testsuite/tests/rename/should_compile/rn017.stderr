@@ -1,0 +1,3 @@
+rn017.hs:8:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘RnAux017’
+

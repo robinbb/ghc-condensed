@@ -4,8 +4,6 @@ module T20443a where
 
 import Data.Int (Int)
 
-import Data.Kind
-
 data Proxy t where
   Proxy :: forall {k} (t :: k) . Proxy t
 

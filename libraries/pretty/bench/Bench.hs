@@ -7,7 +7,6 @@ import Data.String (fromString)
 
 import Prelude hiding ((<>))
 import Criterion.Main
-import Data.List
 import Text.PrettyPrint.HughesPJ
 
 --------------------------------------------------------------------------------

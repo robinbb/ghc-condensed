@@ -13,10 +13,6 @@ import Prelude (Num((*)))
 import Control.Concurrent
 import Control.Exception
 
-import GHC.Exts         ( fork# )
-import GHC.IO           ( IO(..) )
-import GHC.Conc         ( ThreadId(..) )
-
 main = do
   m <- newEmptyMVar
   r <- timeout 5 (tryTakeMVar m) (putStrLn "timed out!" >> return Nothing)

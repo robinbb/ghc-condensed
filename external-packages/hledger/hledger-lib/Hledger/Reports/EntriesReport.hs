@@ -14,10 +14,8 @@ module Hledger.Reports.EntriesReport (
 )
 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (length, map)
 import Data.Maybe (Maybe(Just))

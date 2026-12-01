@@ -2,18 +2,12 @@
 {-# LANGUAGE BangPatterns #-}
 module Main ( main ) where
 
-import Control.Monad (fail, (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>))
 
-import Data.List (lookup, null, reverse, takeWhile, unlines, (++))
-import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
-import Data.Function (flip, id, ($), (.))
-import Data.Functor (Functor(fmap))
+import Data.List (reverse, unlines, (++))
+import Data.Bool (Bool(False))
+import Data.Function (($))
 import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq((==)))
-import Data.String (String)
 import Text.Read (read)
 import Text.Show (Show(show))
 import Prelude (error)

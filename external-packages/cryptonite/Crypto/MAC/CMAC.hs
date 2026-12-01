@@ -30,7 +30,6 @@ import Prelude (Integral(quotRem), Num((*), (-)), error)
 
 import           Data.Word
 import           Data.Bits (setBit, testBit, shiftL)
-import           Data.List (foldl')
 
 import           Crypto.Cipher.Types
 import           Crypto.Internal.ByteArray (ByteArrayAccess, ByteArray, Bytes)

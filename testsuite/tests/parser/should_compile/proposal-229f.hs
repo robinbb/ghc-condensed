@@ -6,7 +6,7 @@ import Control.Monad ((>>))
 import Data.String (fromString)
 import GHC.IsList (fromListN)
 import System.IO
-import Proposal229f_instances
+import Proposal229f_instances ()
 
 -- Testing that we can parse $[...] and $"..."
 main = do

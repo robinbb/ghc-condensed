@@ -12,17 +12,16 @@ module Benchmarks.FileWrite
     ( mkFileWriteBenchmarks
     ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (foldr)
 import Data.Maybe (Maybe(Nothing))
 import Data.Tuple (snd)
 import Data.Function (flip, id, ($), (.))
 import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>)), sequence)
+import Control.Monad (Monad(return), sequence)
 import Control.Applicative (Applicative(pure))
 import Data.Bounded (Bounded(maxBound, minBound))
 import Data.String (String)
@@ -34,7 +33,6 @@ import System.IO (IO)
 import Control.DeepSeq (NFData, deepseq)
 import Data.Bifunctor (first)
 import Data.List (intercalate, intersperse)
-import Data.String (fromString)
 import Data.Text (StrictText)
 import Data.Text.Internal.Lazy (LazyText, defaultChunkSize)
 import System.IO (Handle, Newline(CRLF,LF), NewlineMode(NewlineMode), BufferMode(..), hSetBuffering, hSetNewlineMode)

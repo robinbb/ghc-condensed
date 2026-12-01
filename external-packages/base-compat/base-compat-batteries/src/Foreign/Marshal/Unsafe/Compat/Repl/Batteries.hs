@@ -1,5 +1,5 @@
 {-# LANGUAGE PackageImports #-}
-{-# OPTIONS_GHC -Wno-dodgy-exports -Wno-unused-imports #-}
+{-# OPTIONS_GHC -Wno-dodgy-exports #-}
 -- | Reexports "Foreign.Marshal.Unsafe.Compat"
 -- from a globally unique namespace.
 module Foreign.Marshal.Unsafe.Compat.Repl.Batteries (

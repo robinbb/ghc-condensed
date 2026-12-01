@@ -2,13 +2,11 @@
 
 module Tests.Sum (tests) where
 
-import Control.Applicative ((<$>))
 import Numeric.Sum as Sum
 import Numeric.MathFunctions.Comparison
 import Prelude hiding (sum)
 import Test.Tasty (TestTree, testGroup)
 import Test.Tasty.QuickCheck
-import Test.QuickCheck (Arbitrary(..))
 import qualified Prelude
 
 -- Test that summation result is same as exact sum. That should pass

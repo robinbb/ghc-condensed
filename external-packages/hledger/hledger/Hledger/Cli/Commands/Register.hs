@@ -18,9 +18,9 @@ module Hledger.Cli.Commands.Register (
  ,tests_Register
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 
 import Data.List (concatMap, elem, filter, length, map, unlines, words,
                   (++))

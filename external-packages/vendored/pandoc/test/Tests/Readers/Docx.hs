@@ -12,9 +12,7 @@ Tests for the word docx reader.
 -}
 module Tests.Readers.Docx (tests) where
 
-import Control.Monad (fail)
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (and, unlines, (++))
 import Data.Bool (Bool(True))

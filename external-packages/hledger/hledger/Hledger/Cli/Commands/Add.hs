@@ -18,7 +18,7 @@ module Hledger.Cli.Commands.Add (
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (all, break, drop, dropWhile, elem, filter, init, length,
                   map, notElem, null, repeat, take, unlines, zip, (++),

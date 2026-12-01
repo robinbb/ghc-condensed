@@ -12,9 +12,7 @@ module Hakyll.Core.Compiler.Require
     ) where
 
 
-import Data.Eq ((==))
 import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List ((++))
 import Data.Tuple (fst)

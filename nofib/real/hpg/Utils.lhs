@@ -26,7 +26,6 @@ This module contains useful utility functions needed throughout the \HPG.
 > import Data.Char
 > import NofibUtils
 > import Config
-> import Types
 > import Env
 
 \end{haskell}

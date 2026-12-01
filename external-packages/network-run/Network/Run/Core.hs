@@ -39,9 +39,8 @@ import qualified Control.Exception as E
 import Control.Monad (void, when)
 import Data.List.NonEmpty (NonEmpty)
 import Foreign.C.Types (CInt)
-import GHC.Conc.Sync
 import Network.Socket
-import System.IO.Error (ioeGetErrorType, isFullError)
+import System.IO.Error (isFullError)
 
 resolve
     :: SocketType

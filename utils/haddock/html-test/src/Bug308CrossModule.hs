@@ -3,11 +3,7 @@
 -- from other modules works.
 module Bug308CrossModule where
 
-import GHC.Records (getField)
-
-import Prelude
-
-import Bug308
+import Bug308 ()
 
 {-|
 start "Bug308#startAnchor"

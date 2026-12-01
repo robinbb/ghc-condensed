@@ -20,8 +20,8 @@ module Text.Pandoc.Writers.Roff (
     , escapeString
     , withFontFeature
     ) where
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True), not, otherwise, (||))

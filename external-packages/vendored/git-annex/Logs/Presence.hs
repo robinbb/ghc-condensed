@@ -23,9 +23,6 @@ module Logs.Presence (
 	parseLogInfo,
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Bool (Bool)
 import Data.Function (($), (.))
 import Data.Eq (Eq((==)))

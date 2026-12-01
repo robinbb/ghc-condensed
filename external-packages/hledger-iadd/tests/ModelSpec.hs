@@ -2,7 +2,6 @@
 
 module ModelSpec (spec) where
 
-import Data.Eq ((==))
 import Data.String (fromString)
 import Prelude (fromInteger, fromRational, negate)
 

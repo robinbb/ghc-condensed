@@ -13,7 +13,6 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 --------------------------------------------------------------------------
 -- imports
 
-import Control.Applicative
 import Test.QuickCheck.Gen
 import Test.QuickCheck.Property hiding ( Result( reason, theException, labels, classes, tables ), (.&.) )
 import qualified Test.QuickCheck.Property as P
@@ -40,13 +39,9 @@ import Data.Char
   )
 
 import Data.List
-  ( sort
-  , sortBy
-  , group
-  , intersperse
+  ( sortBy
   )
 
-import Data.Maybe(fromMaybe, isNothing, catMaybes)
 import Data.Ord(comparing)
 import Text.Printf(printf)
 import Control.Monad

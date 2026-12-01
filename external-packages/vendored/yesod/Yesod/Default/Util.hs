@@ -16,9 +16,8 @@ module Yesod.Default.Util
     , wfsHamletSettings
     ) where
 
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (concat, map, (++))
 import Data.Maybe (Maybe(Just, Nothing))

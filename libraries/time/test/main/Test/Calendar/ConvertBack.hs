@@ -2,9 +2,7 @@ module Test.Calendar.ConvertBack (
     convertBack,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (concatMap, unwords, (++))
 import Data.Maybe (Maybe(Just))

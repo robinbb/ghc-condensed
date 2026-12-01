@@ -12,9 +12,8 @@
 Conversion of 'Pandoc' documents to OpenDocument XML.
 -}
 module Text.Pandoc.Writers.OpenDocument ( writeOpenDocument ) where
-import Control.Monad (fail)
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 import Data.List (drop, elem, filter, length, lookup, map, null, reverse,
                   span, sum, unzip, zip, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

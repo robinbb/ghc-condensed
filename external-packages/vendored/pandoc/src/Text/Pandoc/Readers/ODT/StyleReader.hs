@@ -38,9 +38,9 @@ module Text.Pandoc.Readers.ODT.StyleReader
 ) where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 
 import Data.List (map, (++))
 import Data.Tuple (fst)

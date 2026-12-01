@@ -6,7 +6,6 @@ import Control.Monad (mapM_)
 import Data.Int (Int)
 import Text.Show (Show(show))
 import Prelude (Num((+)))
-import Control.Concurrent
 import System.IO
 import System.Mem
 

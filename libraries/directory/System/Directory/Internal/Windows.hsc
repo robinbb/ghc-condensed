@@ -1,9 +1,5 @@
 {-# LANGUAGE CPP #-}
 module System.Directory.Internal.Windows where
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 #include <HsDirectoryConfig.h>
 #if defined(mingw32_HOST_OS)
 ##if defined(i386_HOST_ARCH)
@@ -18,7 +14,10 @@ import Prelude (fromInteger, fromRational, negate)
 #include <HsBaseConfig.h>
 #include <System/Directory/Internal/windows_ext.h>
 
-import Prelude ()
+import Data.Eq ((==))
+import Control.Monad (fail, (>>=), (>>))
+import Data.String (fromString)
+import Prelude (fromInteger, fromRational, negate)
 import System.Directory.Internal.Prelude
 import System.Directory.Internal.Common
 import System.Directory.Internal.Config (exeExtension)

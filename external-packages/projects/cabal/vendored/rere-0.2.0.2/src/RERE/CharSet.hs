@@ -34,7 +34,7 @@ module RERE.CharSet (
 import Prelude hiding (null)
 
 import Data.Char   (chr, ord)
-import Data.List   (foldl', sortBy)
+import Data.List   (sortBy)
 import Data.String (IsString (..))
 
 #if MIN_VERSION_containers(0,5,0)

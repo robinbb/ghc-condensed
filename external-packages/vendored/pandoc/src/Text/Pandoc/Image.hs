@@ -11,9 +11,8 @@ Portability : portable
 Functions for converting images.
 -}
 module Text.Pandoc.Image ( svgToPng ) where
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 import Data.Maybe (Maybe(Nothing))
 import Data.Either (Either(Left, Right))
 import Data.Function (($))

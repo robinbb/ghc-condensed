@@ -33,14 +33,13 @@ import Data.String (String)
 import System.IO (FilePath)
 import Prelude (fromIntegral)
 
-import Control.Applicative   (Alternative (..), (<$), (<$>))
+import Control.Applicative   (Alternative (..))
 import Control.Monad         (unless, void)
 import Data.Char             (isAlphaNum, isSpace)
 import Data.Functor.Identity (Identity, runIdentity)
 import Data.List             (intercalate)
 import Data.Maybe            (catMaybes)
 import Data.Text.Lazy        (Text)
-import Data.Word             (Word)
 import Text.Parsec
        (ParseError, ParsecT, Stream, anyChar, between, char, choice, eof,
        getPosition, getState, label, lookAhead, manyTill, notFollowedBy, oneOf,

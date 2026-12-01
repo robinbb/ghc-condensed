@@ -4,8 +4,6 @@
 -- Used by QuasiQuote. Example taken from the GHC documentation.
 module QuasiExpr where
 
-import GHC.Records (getField)
-
 import Prelude
 
 import Language.Haskell.TH

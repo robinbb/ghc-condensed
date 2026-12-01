@@ -71,7 +71,6 @@ module Yesod.Form.Fields
 
 import Control.Monad ((>>=))
 import Data.String (fromString)
-import Prelude (fromRational, negate)
 
 import Data.List (all, concatMap, drop, dropWhile, elem, filter, foldl,
                   length, map, notElem, zip, zipWith, (++))

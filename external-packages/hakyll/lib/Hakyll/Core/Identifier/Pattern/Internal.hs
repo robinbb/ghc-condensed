@@ -7,8 +7,7 @@ module Hakyll.Core.Identifier.Pattern.Internal
 
 
 import Data.Eq ((==))
-import Control.Monad (fail)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Maybe (Maybe)
 import Data.Functor ((<$>))

@@ -34,7 +34,7 @@ import Prelude (Double, Floating(sqrt), Fractional((/)),
                 Integral(div, divMod), Num(fromInteger, (*), (+), (-)),
                 fromIntegral, type (~), ($!))
 
-import Control.Applicative (Alternative(..), liftA2)
+import Control.Applicative (Alternative(..))
 import Data.Coerce (Coercible, coerce)
 import Data.Kind (Type)
 

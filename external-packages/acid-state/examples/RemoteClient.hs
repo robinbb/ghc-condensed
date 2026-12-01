@@ -1,9 +1,7 @@
 module RemoteClient (main) where
 
 
-import Data.Eq ((==))
-import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List ((++))
 import Data.Function (($))
@@ -14,7 +12,6 @@ import           Control.Monad
 import           Data.Acid
 import           Data.Acid.Advanced
 import           Data.Acid.Remote
-import           Network.Socket (SockAddr(..))
 import           RemoteCommon
 import           System.Environment
 import           System.IO

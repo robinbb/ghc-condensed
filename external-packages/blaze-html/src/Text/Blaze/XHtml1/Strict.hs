@@ -92,7 +92,7 @@ module Text.Blaze.XHtml1.Strict
 import Control.Monad ((>>))
 import Data.String (fromString)
 
-import Prelude ((>>), (.))
+import Prelude ((.))
 
 import Text.Blaze
 import Text.Blaze.Internal

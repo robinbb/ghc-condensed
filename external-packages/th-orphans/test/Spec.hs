@@ -14,13 +14,13 @@ import System.IO (IO)
 import Prelude (Num((*)))
 import Control.Exception (evaluate)
 import Language.Haskell.TH
-import Language.Haskell.TH.Instances
 import Language.Haskell.TH.Lift
 import System.Timeout
 import System.Mem
 import Test.Hspec hiding (runIO)
 import TestUtil
 import qualified Data.ByteString as BS
+import Language.Haskell.TH.Instances ()  -- instances only; an unused import is an error
 
 main :: IO ()
 main = hspec $ do

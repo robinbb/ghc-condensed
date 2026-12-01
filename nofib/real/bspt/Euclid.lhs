@@ -20,7 +20,7 @@
 > import Text.Show (Show)
 > import Prelude (Fractional((/)), Num(abs, negate, (*), (+), (-)),
 >                 fromIntegral)
-> import Stdlib (map2,splitAt_YORK,pair,between,numval)
+> import Stdlib (map2,splitAt_YORK,numval)
 > import GeomNum
 > import MGRlib (line)
 > import Params (mouseDispx,mouseDispy,gap)

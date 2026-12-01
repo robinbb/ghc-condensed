@@ -55,9 +55,7 @@ import Prelude (error)
 #endif
 
 import Control.Monad
-import Data.IORef
 import Control.Exception (SomeException, catch)
-import Data.String (fromString)
 
 import Distribution.Simple
 import Distribution.Simple.BuildPaths
@@ -67,18 +65,14 @@ import qualified Distribution.Simple.Setup as S
 import qualified Distribution.Simple.Program as P
 import Distribution.Simple.Utils (createDirectoryIfMissingVerbose, notice, installOrdinaryFiles)
 import Distribution.Simple.Utils (rewriteFileEx)
-import Distribution.Compiler
 import Distribution.PackageDescription
-import Distribution.Text
 #if MIN_VERSION_Cabal(3,11,0)
 import Distribution.Utils.Path
   (getSymbolicPath, makeSymbolicPath)
 #endif
 
 import System.Environment
-import System.Exit
-import System.FilePath ((</>), splitDirectories,isAbsolute)
-import System.Directory
+import System.FilePath ((</>),isAbsolute)
 import qualified System.FilePath.Posix as Px
 import System.Process
 

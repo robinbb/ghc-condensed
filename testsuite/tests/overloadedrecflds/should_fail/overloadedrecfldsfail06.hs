@@ -1,7 +1,8 @@
 -- Check that unused imports are reported correctly in the presence of
 -- duplicate record fields
 
-{-# OPTIONS_GHC -Werror -fwarn-unused-imports #-}
+-- (an unused import is an error with no flag; the ambiguous updates that
+-- followed the import errors here are overloadedrecfldsfail06b's)
 
 import Control.Monad ((>>))
 import Prelude (fromInteger)

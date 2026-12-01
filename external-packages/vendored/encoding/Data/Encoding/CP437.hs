@@ -518,14 +518,12 @@ module Data.Encoding.CP437(CP437(..)) where
 
 import Data.Encoding.Base
 import Data.Encoding.ByteSource
-import Data.Encoding.ByteSink
 import Data.Encoding.Exception
 import Data.CharMap
 import Data.Array.Static
 import Data.Map.Static
 import Control.Throws
 import Prelude hiding (lookup)
-import Data.Word
 
 import Data.Typeable
 

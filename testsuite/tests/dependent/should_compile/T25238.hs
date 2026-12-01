@@ -2,8 +2,6 @@
 
 module T25238 where
 
-import Data.Kind
-
 data MsgDef = MsgDoThis
 
 type family Msg c

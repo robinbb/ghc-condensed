@@ -17,7 +17,6 @@ import Prelude (Integer)
 import Stream
 import Data.Ratio
 import Control.Concurrent
-import Control.Concurrent.MVar
 import System.IO.Unsafe
 
 

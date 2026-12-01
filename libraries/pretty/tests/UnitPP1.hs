@@ -5,9 +5,7 @@
 
 module UnitPP1 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (foldl1, repeat, take)
 import Data.Function (($))

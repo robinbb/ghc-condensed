@@ -37,9 +37,6 @@ module Utility.FileIO
 	writeFileString,
 	appendFileString,
 ) where
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
 
 #ifdef WITH_OSPATH
 
@@ -115,6 +112,8 @@ import Utility.OsPath
 import Utility.FileSystemEncoding
 import System.IO (IO, Handle, IOMode)
 import Prelude (String, (.), return)
+-- the do block of openTempFile; the OsPath build above has none
+import Control.Monad ((>>=))
 import qualified Prelude as P
 import qualified System.IO
 import qualified Data.ByteString as B

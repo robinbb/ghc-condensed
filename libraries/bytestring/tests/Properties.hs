@@ -15,9 +15,7 @@ import Foreign.Marshal.Alloc
 import Foreign.Marshal.Array
 import GHC.Ptr
 import Test.Tasty.QuickCheck
-import Control.Applicative
 import Control.Monad
-import Control.Concurrent
 import Control.Exception
 import System.Posix.Internals (c_unlink)
 
@@ -32,13 +30,10 @@ import Data.Semigroup
 import GHC.Exts (Int(..), newPinnedByteArray#, unsafeFreezeByteArray#)
 import GHC.ST (ST(..), runST)
 
-import Text.Printf
 import Data.String
 
-import System.Environment
 import System.IO
 
-import Data.ByteString.Lazy (ByteString(..), pack , unpack)
 import qualified Data.ByteString.Lazy as L
 import Data.ByteString.Lazy.Internal (ByteString(..))
 
@@ -51,11 +46,8 @@ import qualified Data.ByteString.Short      as Short
 import qualified Data.ByteString.Lazy.Char8 as LC
 import qualified Data.ByteString.Lazy.Char8 as D
 
-import qualified Data.ByteString.Lazy.Internal as L
-
 import QuickCheckUtils
 import Test.Tasty
-import Test.Tasty.QuickCheck
 
 import qualified Properties.ShortByteString as PropSBS
 import qualified Properties.ByteString as PropBS

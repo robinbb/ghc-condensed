@@ -11,7 +11,6 @@ module Basement.String.Encoding.UTF32
     , UTF32_Invalid
     ) where
 
-import GHC.Prim
 import GHC.Word
 import GHC.Types
 import Basement.Compat.Base

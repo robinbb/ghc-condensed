@@ -34,7 +34,7 @@ import Data.List (all, any, concatMap, elem, filter, foldr, map, repeat,
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
 import Data.Function (const, flip, id, ($), (.))
-import Data.Functor (Functor(fmap), (<$>))
+import Data.Functor ((<$>))
 import Control.Monad (Monad(return), MonadFail)
 import Control.Applicative (Applicative(pure))
 import Data.Eq (Eq((==)))

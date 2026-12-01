@@ -11,8 +11,6 @@ module Data.Bifunctor.Swap (
 
 import Data.Either (Either(Left, Right))
 
-import Data.Bifunctor (Bifunctor (..))
-
 import qualified Data.Tuple
 
 -- | Symmetric 'Bifunctor's.

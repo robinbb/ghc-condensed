@@ -1,6 +1,5 @@
 unit p where
     signature ShouldFail where
-        import Prelude
         data Booly
 unit q where
     dependency p[ShouldFail=ghc-internal:Data.Bool]

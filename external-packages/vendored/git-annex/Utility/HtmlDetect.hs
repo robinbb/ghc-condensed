@@ -12,8 +12,7 @@ module Utility.HtmlDetect (
 	htmlPrefixLength,
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (all, map, take)
 import Data.Bool (Bool(False, True), otherwise, (||))

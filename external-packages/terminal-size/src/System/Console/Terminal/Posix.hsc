@@ -21,7 +21,6 @@ import Prelude hiding (catch)
 #else
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (($), (.))
-import Control.Monad (Monad(return))
 import System.IO (IO)
 import Prelude (IOError, Integral, fromIntegral)
 #endif

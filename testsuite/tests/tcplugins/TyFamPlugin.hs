@@ -28,27 +28,24 @@ import GHC.Core.Predicate
   , classifyPredType
   )
 import GHC.Core.TyCo.Rep
-  ( Type, UnivCoProvenance(PluginProv) )
+  ( UnivCoProvenance(PluginProv) )
 import GHC.Core.TyCo.Compare
   ( eqType )
 import GHC.Core.Type
-  ( mkTyConApp, splitTyConApp_maybe )
+  ( splitTyConApp_maybe )
 import GHC.Plugins
   ( Plugin )
 import GHC.Tc.Plugin
   ( TcPluginM
-  , unsafeTcPluginTcM
   )
 import GHC.Tc.Types
   ( TcPluginSolveResult(..) )
 import GHC.Tc.Types.Constraint
-  ( Ct(..), CanEqLHS(..)
+  ( Ct(..)
   , ctPred
   )
 import GHC.Tc.Types.Evidence
   ( EvBindsVar, EvTerm(EvExpr), Role(Nominal) )
-import GHC.Types.Unique.DSet
-  ( emptyUniqDSet )
 
 -- common
 import Common

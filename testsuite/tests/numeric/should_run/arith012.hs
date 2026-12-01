@@ -13,7 +13,6 @@ import System.IO (IO, putStrLn)
 import Prelude (Double, Float, Integer, realToFrac)
 
 import Numeric
-import Data.Char
 
 main :: IO ()
 main = tst

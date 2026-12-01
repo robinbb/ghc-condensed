@@ -1,0 +1,3 @@
+T26154.hs:4:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘T26154_B’
+

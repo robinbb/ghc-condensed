@@ -17,3 +17,6 @@ h = _only_Prelude
 
 main :: IO ()
 main = return ()
+
+-- the import supplies hole fits; an unused import is an error
+_uses = (head, last)

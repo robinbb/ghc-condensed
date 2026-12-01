@@ -1,0 +1,297 @@
+rn011.hs:2:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:3:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:4:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:5:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:6:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:7:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:8:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:9:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:10:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:11:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:12:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:13:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:14:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:15:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:16:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:17:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:18:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:19:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:20:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:21:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:22:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:23:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:24:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:25:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:26:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:27:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:28:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:29:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:30:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:31:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:32:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:33:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:34:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:35:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:36:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:37:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:38:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:39:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:40:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:41:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:42:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:43:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:44:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:45:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:46:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:47:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:48:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:49:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:50:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:51:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:52:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:53:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:54:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:55:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:56:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:57:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:58:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:59:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:60:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:61:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:62:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:63:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:64:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:65:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:66:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:67:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:68:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:69:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:70:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:71:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:72:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:73:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:74:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:75:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:76:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:77:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:78:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:79:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:80:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:81:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:82:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:83:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:84:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:85:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:86:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:87:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:88:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:89:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:90:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:91:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:92:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:93:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:94:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:95:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:96:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:97:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:98:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:99:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+
+rn011.hs:100:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp100Aux’
+

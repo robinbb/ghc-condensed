@@ -8,11 +8,9 @@
 
 > import Data.Eq (Eq((==)))
 > import BSPT (BSPT(..),Status(..),bsp',bsp'',mkCell,partFaces,foldBSPT)
-> import EuclidGMS (Point,Line,Face(..),Region,Location(..),Partition,Faces,
->		    newRegion,getPart,bisect,location,section,flip_YORK, Segment)
+> import EuclidGMS (Face(..),Location(..),Partition,
+>		    newRegion,getPart,bisect,location,flip_YORK)
 > import Stdlib (mappair)
-> import GeomNum
-> import Libfuns
 
 > -- -------- Type decls ------------------------
 

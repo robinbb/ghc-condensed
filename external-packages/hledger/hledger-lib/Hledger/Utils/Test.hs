@@ -18,10 +18,8 @@ module Hledger.Utils.Test (
 )
 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List ((++))
 import Data.Either (Either(Left, Right), either)

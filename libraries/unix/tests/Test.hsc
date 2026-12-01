@@ -1,29 +1,21 @@
 {-# LANGUAGE CPP #-}
 
 {-# OPTIONS_GHC -fno-warn-deprecations #-}
-{-# OPTIONS_GHC -fno-warn-unused-imports #-}
 
 #include "HsUnix.h"
 
 module Main (main) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
-import Data.List (cycle, filter, length, lines, map, null, splitAt, take,
-                  (++))
+import Data.List (filter, lines, null)
 import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Left, Right))
-import Data.Bool (Bool(False, True), not, otherwise, (&&))
+import Data.Bool (Bool(False, True), not, (&&))
 import Data.Function (($), (.))
-import Data.Functor (Functor(fmap), (<$>))
-import Data.Eq (Eq((/=), (==)))
+import Data.Eq (Eq((/=)))
 import Data.Ord (Ord(max, (<=), (>=)))
 import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Text.Show (Show(show))
-import Prelude (Num((*), (-)), error, fromIntegral)
+import Prelude (Num((-)), fromIntegral)
 
 import Control.Applicative
 import Control.Concurrent

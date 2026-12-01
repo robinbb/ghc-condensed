@@ -25,7 +25,7 @@ module Hledger.Data.Balancing
 )
 where
 
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
 import Prelude (fromInteger, fromRational)
 

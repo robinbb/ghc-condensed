@@ -20,7 +20,7 @@ module DateParser
 
 import Control.Monad ((>>=))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational)
+import Prelude (fromInteger)
 
 import Data.Either (Either(Left, Right))
 import Data.Tuple (snd)
@@ -28,7 +28,6 @@ import Data.Bool (otherwise)
 import Data.Function (flip, id, ($), (.))
 import Data.Functor (Functor(fmap))
 import Control.Monad (Monad(return, (>>)), MonadFail(fail))
-import Control.Applicative (Applicative(pure, (*>), (<*), (<*>)))
 import Data.Eq (Eq((==)))
 import Data.Int (Int)
 import Data.String (String)

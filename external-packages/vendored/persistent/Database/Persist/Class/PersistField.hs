@@ -60,9 +60,8 @@ import qualified Data.Text.Encoding.Error as TERR
 import qualified Data.Text.Lazy as TL
 import Data.Text.Read (double)
 import qualified Data.Vector as V
-import Data.Word (Word, Word16, Word32, Word64, Word8)
+import Data.Word (Word16, Word32, Word64, Word8)
 import GHC.TypeLits
-import Numeric.Natural (Natural)
 import Text.Blaze.Html
 import Text.Blaze.Html.Renderer.Text (renderHtml)
 

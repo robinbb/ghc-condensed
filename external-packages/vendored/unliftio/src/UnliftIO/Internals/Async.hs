@@ -20,7 +20,6 @@ import Data.Eq (Eq((==)))
 import Data.Ord (Ord(compare, (<), (>)), Ordering(EQ, GT, LT))
 import Data.Bounded (Bounded(maxBound))
 import Data.Int (Int)
-import Data.Semigroup (Semigroup((<>)))
 import Data.Monoid (Monoid(mappend, mempty))
 import Text.Show (Show(show))
 import System.IO (IO)
@@ -52,8 +51,8 @@ import           Data.Semigroup
 #else
 import           Data.Monoid              hiding (Alt)
 #endif
-import           Data.Foldable            (Foldable, toList)
-import           Data.Traversable         (Traversable, for, traverse)
+import           Data.Foldable            (toList)
+import           Data.Traversable         (for)
 
 -- | Unlifted 'A.async'.
 --

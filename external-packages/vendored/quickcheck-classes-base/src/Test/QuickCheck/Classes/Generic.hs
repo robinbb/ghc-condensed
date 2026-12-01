@@ -18,7 +18,6 @@ module Test.QuickCheck.Classes.Generic
 import Data.List (map)
 import Data.Function (($), (.))
 import Data.Functor (Functor(fmap))
-import Control.Applicative (Applicative(liftA2, pure))
 import Data.Eq (Eq((==)))
 import Text.Show (Show(showsPrec))
 import Prelude (Integer)
@@ -33,9 +32,8 @@ import Data.Functor.Classes
 #endif
 import Data.Proxy (Proxy(Proxy))
 import Test.QuickCheck
-import Test.QuickCheck.Property (Property)
 
-import Test.QuickCheck.Classes.Internal (Laws(..), Apply(..))
+import Test.QuickCheck.Classes.Internal (Laws(..))
 
 -- | Tests the following properties:
 --

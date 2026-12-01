@@ -21,12 +21,10 @@ import Data.Function (($), (.))
 import Data.Functor (Functor(fmap))
 
 import Blaze.ByteString.Builder (Builder, toByteString)
-import Codec.Binary.UTF8.String (encodeString, decodeString)
 import Data.ByteString          (ByteString)
-import Data.List                (intercalate, intersperse)
 import Data.Text                (Text)
-import Data.Text.Encoding       as Text (encodeUtf8, decodeUtf8)
-import Network.HTTP.Types       (Query, encodePath, decodePath, decodePathSegments, queryTextToQuery, queryToQueryText)
+import Data.Text.Encoding       as Text (decodeUtf8)
+import Network.HTTP.Types       (encodePath, decodePath, decodePathSegments, queryTextToQuery, queryToQueryText)
 
 {-
 

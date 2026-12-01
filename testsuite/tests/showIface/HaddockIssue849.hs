@@ -8,7 +8,11 @@ module HaddockIssue849
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Tuple (curry, fst, snd, uncurry)
 
+import Data.Tuple (swap)
+
 import qualified Data.Functor.Identity
 import qualified Data.Maybe
-import Data.Tuple (swap)
 import qualified Data.Tuple
+
+-- an unused import is an error, and a module re-export is not a use
+_u = (Data.Functor.Identity.Identity, Data.Maybe.fromMaybe, Data.Tuple.getSolo)

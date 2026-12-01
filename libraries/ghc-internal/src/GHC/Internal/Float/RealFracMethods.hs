@@ -59,8 +59,6 @@ module GHC.Internal.Float.RealFracMethods
     , int2Float
     ) where
 
-import GHC.Internal.Base ((>>=), (>>))
-
 import GHC.Internal.Bignum.Integer
 
 import GHC.Internal.Base

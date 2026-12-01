@@ -17,9 +17,7 @@ module Text.Pandoc.Class.Sandbox
   )
 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=), (>>))
 
 import Data.List (filter, length, reverse, take)
 import Data.Either (Either(Left, Right))

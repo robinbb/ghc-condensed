@@ -14,11 +14,9 @@ import Data.Bounded (Bounded(maxBound))
 import System.IO (print)
 
 import GHC.Exts
-import GHC.Float
 import GHC.Int
 import GHC.IO
 import GHC.Word
-import Foreign.C.Types
 
 foreign import capi "T14624_c.h f_char"       c_f_char       :: Char# -> Int#
 foreign import capi "T14624_c.h f_int"        c_f_int        :: Int# -> Int#

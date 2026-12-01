@@ -34,11 +34,6 @@ module Data.Acid
     ) where
 
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Acid.Local
 import Data.Acid.Common
 import Data.Acid.Abstract

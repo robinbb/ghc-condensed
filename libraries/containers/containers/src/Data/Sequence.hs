@@ -1,7 +1,4 @@
 {-# LANGUAGE CPP #-}
-#ifdef __HADDOCK_VERSION__
-{-# OPTIONS_GHC -Wno-unused-imports #-}
-#endif
 
 #include "containers.h"
 
@@ -253,10 +250,6 @@ module Data.Sequence (
 
 import Data.Sequence.Internal
 import Data.Sequence.Internal.Sorting
-#ifdef __HADDOCK_VERSION__
-import Control.Monad (Monad (..))
-import Data.Functor (Functor (..))
-#endif
 
 {- $patterns
 

@@ -15,7 +15,6 @@ import Prelude (Double, realToFrac)
 
 import GHC
 import Unsafe.Coerce
-import Control.Monad.IO.Class
 import System.Environment (getArgs)
 import Control.Monad (unless)
 

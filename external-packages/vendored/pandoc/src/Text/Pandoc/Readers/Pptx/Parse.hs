@@ -18,10 +18,9 @@ module Text.Pandoc.Readers.Pptx.Parse
   , archiveToPptx
   ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (length, lookup, zip, (++))
 import Data.Maybe (Maybe(Just, Nothing))

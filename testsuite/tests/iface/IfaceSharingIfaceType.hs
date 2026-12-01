@@ -7,13 +7,11 @@ import Prelude (fromInteger)
 
 import Data.List (map)
 
-import GHC.Data.FastString
 import GHC.Builtin.Uniques
 import GHC.Builtin.Modules
 import GHC.Builtin.WiredIn.Types
 import GHC.Types.Name
 import GHC.Types.SrcLoc
-import GHC.Iface.Type
 import GHC.CoreToIface
 import GHC.Core.TyCo.Rep
 import GHC

@@ -113,8 +113,6 @@ module Network.HTTP2.Client (
     ),
 ) where
 
-import Prelude  -- prelude-imports: no dump; list the names by hand
-
 import Network.HTTP.Semantics.Client
 
 import Network.HTTP2.Client.Run

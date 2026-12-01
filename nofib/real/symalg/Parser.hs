@@ -12,7 +12,6 @@ import Text.Read (read)
 import Prelude (Num((-)))
 
 import Ast
-import BasicNumber
 import Lexer
 import Op
 

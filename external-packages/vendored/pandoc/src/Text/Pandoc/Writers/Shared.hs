@@ -55,9 +55,8 @@ module Text.Pandoc.Writers.Shared (
                      , renderWithTemplate
                      )
 where
-import Control.Monad (fail)
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 import Data.List (all, any, break, concatMap, drop, dropWhile, elem, filter,
                   length, map, null, replicate, reverse, span, sum, take,
                   unzip, zipWith, (++))

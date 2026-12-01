@@ -6,9 +6,7 @@
 module T10602 where
 
 -- Copy-pasting T10602b.hs into the current module makes the problem go away.
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=))  -- (>>) is T10602b's
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import T10602b
 

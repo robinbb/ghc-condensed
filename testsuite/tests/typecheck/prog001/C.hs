@@ -6,6 +6,6 @@ import Data.Bool (Bool(False, True))
 -- (failed in GHC 5.00.2)
 
 import A
-import B
+import B ()
 
 ct0a = row [True,False,True,False]

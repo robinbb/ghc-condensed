@@ -20,7 +20,6 @@ import Prelude (Double, Float, Fractional((/)), Num((-)),
                   isDenormalized, isInfinite, isNaN, isNegativeZero),
                 asTypeOf, undefined, (^))
 
-import Data.Char
 import Control.Monad.ST
 import Data.Word
 import Data.Array.Unsafe ( castSTUArray )

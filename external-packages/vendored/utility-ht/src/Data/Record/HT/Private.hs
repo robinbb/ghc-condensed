@@ -7,7 +7,6 @@ import Data.Eq (Eq((==)))
 import Data.Ord (Ordering(EQ))
 import Data.Monoid (Monoid(mconcat))
 
-import Data.Monoid (mconcat, )
 import Data.List.HT (switchL, )
 
 {- |

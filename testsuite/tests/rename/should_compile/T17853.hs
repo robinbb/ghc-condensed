@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Werror=unused-imports #-}
 module T17853 where
 
 import Control.Monad ((>>))

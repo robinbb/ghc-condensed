@@ -21,7 +21,6 @@ import Data.Int (Int)
 import Prelude (Float)
 
 import S_Array
-import Norm	-- not needed w/ proper module handling
 
 type Frac_type = Float
 type My_Array a b = S_array b

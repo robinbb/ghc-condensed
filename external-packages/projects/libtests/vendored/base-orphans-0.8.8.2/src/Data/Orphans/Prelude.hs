@@ -20,8 +20,6 @@ Note that this module does not export any modules that could introduce name clas
 module Data.Orphans.Prelude
 #if MIN_VERSION_base(4,18,0)
     () where
-    import Prelude  -- prelude-imports: no dump; list the names by hand
-    import Prelude  -- prelude-imports: no dump; list the names by hand
 #else
     ( module OrphansPrelude
     , realPart

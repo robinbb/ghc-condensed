@@ -27,7 +27,6 @@ import Control.Applicative (Applicative(pure, (<*>)))
 import Data.Eq (Eq((==)))
 import Data.Ord (Ord(compare, (>)))
 import Data.String (String)
-import Text.Read (Read)
 import Text.Show (Show(showsPrec), showParen, showString)
 
 import Data.Aeson

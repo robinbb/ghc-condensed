@@ -18,7 +18,6 @@ import Prelude (Integer, Num((*), (+), (-)), fromIntegral)
 import Data.Bits
 import GHC.Int
 import GHC.Exts
-import GHC.Word
 import Control.Monad
 
 #include "MachDeps.h"

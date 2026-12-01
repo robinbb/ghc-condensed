@@ -24,7 +24,6 @@ import Test.QuickCheck
 import Test.QuickCheck.Function
 
 import Control.Monad
-import System.Environment
 import Text.Printf
 
 import Data.Char

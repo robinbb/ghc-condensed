@@ -45,19 +45,9 @@ where
 
 import Control.Monad (fail, return, (>>=))
 
-import Control.Monad (fail, return, (>>=))
-
-import Control.Monad (fail, return, (>>=))
-
-import Control.Monad (fail, return, (>>=))
-
-import Control.Monad (fail, return, (>>=))
-import Control.Monad (fail, return, (>>=))
-
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
-import Control.Monad (Monad(return), MonadFail(fail))
 import Data.String (String)
 import System.IO (IO)
 import Prelude (($!))

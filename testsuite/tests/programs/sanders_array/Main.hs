@@ -12,7 +12,6 @@ import Data.Int (Int)
 import Text.Show (Show(show))
 import System.IO (putStrLn)
 import Data.Array -- 1.3
-import Data.Ix    -- 1.3
 
 conv_list :: (Ix a, Ix b) => [a] -> [b] -> [[c]] -> Array (a,b) c -> Array (a,b) c
 conv_list [] _ _ ar = ar

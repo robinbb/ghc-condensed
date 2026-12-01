@@ -14,9 +14,6 @@ module Utility.Split (
 	dropFromEnd,
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List (break, drop, zipWith)
 import Data.Function (const, (.))
 import Data.Eq (Eq((==)))

@@ -21,7 +21,7 @@ import Control.Monad
 \$(do forM_ [1..$NUMDEP] $ \i -> addDependentFile $ "foo" ++ show i
      return [])
 EOF
-  echo "import M$i" >> T22744.hs
+  echo "import M$i ()" >> T22744.hs
 done
 
 cat >> T22744.hs << EOF

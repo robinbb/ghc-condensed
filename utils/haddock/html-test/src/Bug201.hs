@@ -3,10 +3,6 @@
 -- from codeblocks
 module Bug201 where
 
-import GHC.Records (getField)
-
-import Prelude
-
 -- |
 -- @
 -- This leading whitespace

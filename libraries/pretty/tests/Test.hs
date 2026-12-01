@@ -22,10 +22,8 @@ import UnitPP1
 import UnitT3911
 import UnitT32
 
-import Control.Monad
 import Data.Char (isSpace)
 import Data.List (intersperse)
-import Debug.Trace
 
 import Test.QuickCheck
 

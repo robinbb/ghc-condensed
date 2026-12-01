@@ -64,7 +64,6 @@ import Data.String (String)
 import Text.Read (Read)
 import Text.Show (Show)
 
-import Control.Applicative ((<$>))
 import Data.Bits ((.&.))
 import Data.Char (chr, ord)
 import Test.QuickCheck hiding ((.&.))

@@ -37,7 +37,7 @@ import Prelude (fromInteger)
 import Prelude (Char, Bool(..), Int,
                 Ord(..),
                 Monad(..), pure,
-                (+), (-), ($), (&&), (||), (==),
+                (+), (-), ($), (&&), (||),
                 not, return, otherwise)
 import Data.Bits ((.&.), shiftR, shiftL)
 import Data.Char (isLetter, isSpace)

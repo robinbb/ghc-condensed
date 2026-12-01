@@ -1,5 +1,5 @@
 {-# LANGUAGE PackageImports #-}
-{-# OPTIONS_GHC -fno-warn-dodgy-exports -fno-warn-unused-imports #-}
+{-# OPTIONS_GHC -fno-warn-dodgy-exports #-}
 -- | Reexports "Data.Tuple.Compat"
 -- from a globally unique namespace.
 module Data.Tuple.Compat.Repl (

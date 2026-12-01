@@ -13,9 +13,8 @@ Entry point to the odt reader.
 
 module Text.Pandoc.Readers.ODT ( readODT, readFODT ) where
 
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right), either)

@@ -1,5 +1,0 @@
-
-module T25901_helper_2 (data MkT) where
-
-data T = MkT
-

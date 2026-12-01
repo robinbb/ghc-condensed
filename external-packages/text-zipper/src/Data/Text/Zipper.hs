@@ -73,10 +73,8 @@ import Data.String (String)
 import Text.Show (Show(show))
 import Prelude (Num((+), (-)))
 
-import Control.Applicative ((<$>))
 import Control.DeepSeq
 import Data.Char (isPrint)
-import Data.List (foldl')
 import Data.Monoid
 import qualified Data.Text as T
 import qualified Data.Vector as V

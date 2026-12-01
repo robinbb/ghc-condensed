@@ -6,7 +6,6 @@
 module AssocTypes where
 
 
-import GHC.Records (getField)
 
 import Prelude
 

@@ -6,7 +6,6 @@
 {-# LANGUAGE TypeApplications             #-}
 {-# LANGUAGE UndecidableInstances         #-}
 {-# OPTIONS_GHC -Wno-missing-signatures   #-}
-{-# OPTIONS_GHC -fno-warn-unused-imports  #-}
 
 module Examples where
 

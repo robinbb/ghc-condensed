@@ -104,13 +104,11 @@ import Data.Foldable
 import Data.Traversable
 import Data.Monoid
 #if defined(HAVE_UNARY_LAWS)
-import Data.Functor.Classes (Eq1(..),Show1(..),showsPrec1)
+import Data.Functor.Classes (Eq1(..),Show1(..))
 import Data.Functor.Compose
 #endif
 #if defined(HAVE_BINARY_LAWS)
-import Data.Functor.Classes (Eq2(..),Show2(..),showsPrec2)
 #endif
-import Data.Semigroup (Semigroup)
 import Test.QuickCheck hiding ((.&.))
 import Test.QuickCheck.Property (Property(..))
 
@@ -133,7 +131,6 @@ import GHC.Exts (isTrue#)
 #endif
 
 #if defined(HAVE_UNARY_LAWS) || defined(HAVE_BINARY_LAWS)
-import qualified Data.Functor.Classes as C
 #endif
 
 -- | A set of laws associated with a typeclass.

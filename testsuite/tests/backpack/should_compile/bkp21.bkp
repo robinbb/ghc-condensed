@@ -1,11 +1,9 @@
 unit p where
     signature H where
-        import Prelude
         data T
 
 unit q where
     signature H where
-        import Prelude
         data T = T
 
 unit pq0 where
@@ -16,12 +14,10 @@ unit pq1 where
     dependency p[H=<H>]
     dependency q[H=<H>]
     signature H where
-        import Prelude
         data T = T
 
 unit pq2 where
     dependency p[H=<H>]
     dependency q[H=<H>]
     signature H where
-        import Prelude
         data T

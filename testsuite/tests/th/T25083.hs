@@ -11,8 +11,6 @@
 
 import Control.Monad ((>>))
 import System.IO (IO, print)
-import Language.Haskell.TH
-import Control.Concurrent
 
 import T25083_A
 import T25083_B

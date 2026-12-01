@@ -13,7 +13,6 @@
 > import Complex_Vectors
 > import Data.Complex
 > import System.Environment
-> import Data.Maybe
 > import Control.Monad (forM_)
 
 

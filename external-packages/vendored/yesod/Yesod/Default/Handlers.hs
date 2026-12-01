@@ -5,10 +5,7 @@ module Yesod.Default.Handlers
     , getRobotsR
     ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Yesod.Core
 

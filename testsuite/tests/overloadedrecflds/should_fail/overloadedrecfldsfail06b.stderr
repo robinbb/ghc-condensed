@@ -1,0 +1,16 @@
+[1 of 3] Compiling OverloadedRecFldsFail06_A ( OverloadedRecFldsFail06_A.hs, OverloadedRecFldsFail06_A.o )
+OverloadedRecFldsFail06_A.hs:12:15: warning: [GHC-40910] [-Wunused-top-binds (in -Wextra, -Wunused-binds)]
+    Defined but not used: data constructor ‘MkUnused’
+
+OverloadedRecFldsFail06_A.hs:12:42: warning: [GHC-40910] [-Wunused-top-binds (in -Wextra, -Wunused-binds)]
+    Defined but not used: record field of MkUnused ‘unused2’
+
+OverloadedRecFldsFail06_A.hs:12:59: warning: [GHC-40910] [-Wunused-top-binds (in -Wextra, -Wunused-binds)]
+    Defined but not used: record field of MkUnused ‘used_locally’
+
+[2 of 3] Compiling Main             ( overloadedrecfldsfail06b.hs, overloadedrecfldsfail06b.o )
+overloadedrecfldsfail06b.hs:16:22: error: [GHC-02256] [-Wambiguous-fields (in -Wdefault), Werror=ambiguous-fields]
+    Ambiguous record update with parent type constructor ‘U’.
+    This type-directed disambiguation mechanism will not be supported in future releases of GHC.
+    Consider disambiguating using module qualification instead.
+

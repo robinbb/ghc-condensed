@@ -20,7 +20,7 @@ import Data.Function (id, (.))
 import Data.Functor (Functor(fmap))
 import Control.Applicative (Applicative(liftA2, pure, (<*>)))
 
-import Control.Applicative (liftA2, liftA3)
+import Control.Applicative (liftA3)
 import ApNormalize.DList
 
 -- | An applicative functor transformer which accumulates @f@-actions (things of type @f x@)

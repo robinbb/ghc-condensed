@@ -20,9 +20,9 @@ module Yesod.Core.Internal.Run
   )
   where
 
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
@@ -65,7 +65,6 @@ import           Yesod.Core.Types
 import           Yesod.Core.Internal.Request  (parseWaiRequest,
                                                tooLargeResponse)
 import           Yesod.Core.Internal.Util     (getCurrentMaxExpiresRFC1123)
-import           Yesod.Routes.Class           (RenderRoute (..))
 import           Control.DeepSeq              (($!!), NFData)
 import           UnliftIO.Exception
 

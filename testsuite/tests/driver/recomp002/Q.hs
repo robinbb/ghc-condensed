@@ -1,5 +1,4 @@
 
 module Q where
 
-import {-# SOURCE #-} W
-
+import {-# SOURCE #-} W ()

@@ -28,8 +28,6 @@ import Prelude (Fractional, Num((*), (+), (-)), Real, realToFrac)
 {- For internal use only:
    Not to be exported from the package -}
 
-import qualified Data.List (sum)
-
 newtype Chan p a = Chan a deriving (Eq)
 
 empty :: (Num a) => Chan p a

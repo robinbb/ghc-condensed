@@ -11,12 +11,10 @@ import System.IO (getContents, print)
 
 import Mgrfuns
 import Progfuns
-import Auxprogfuns
 import Layout
 import Tilefuns
 
 import Control.Monad
-import System.Environment
 import NofibUtils
 
 main = do

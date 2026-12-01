@@ -4,7 +4,7 @@
 
 import System.IO (putStrLn)
 import Prelude (Integer)
-import Data.Monoid (Monoid, Product, Sum)
+import Data.Monoid (Monoid, Sum)
 import ExportMonoidProduct ()
 
 default Monoid (Sum Integer)

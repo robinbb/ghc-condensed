@@ -1,6 +1,5 @@
 unit p where
     signature A(x) where
-        import Prelude
         data T
         x :: T
 unit q where

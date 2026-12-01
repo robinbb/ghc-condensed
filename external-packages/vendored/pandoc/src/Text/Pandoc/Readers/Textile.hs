@@ -37,7 +37,7 @@ TODO : refactor common patterns across readers :
 module Text.Pandoc.Readers.Textile ( readTextile) where
 import Control.Monad (fail)
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 import Data.List (any, length, lookup, map, maximum, minimum, notElem, null,
                   replicate, reverse, zip, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

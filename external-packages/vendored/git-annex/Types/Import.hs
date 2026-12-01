@@ -10,10 +10,6 @@
 
 module Types.Import where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List (all)
 import Data.Maybe (Maybe)
 import Data.Function (($), (.))

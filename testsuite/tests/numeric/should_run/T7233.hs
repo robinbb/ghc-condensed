@@ -4,7 +4,6 @@ import Data.Bounded (Bounded(minBound))
 import System.IO (print)
 import Prelude (Integral(div, quot), Num((+)))
 import Data.Int
-import Data.Word
 
 main = do
   print [5 `div` (minBound+k::Int)    | k <- [0 .. 10]]

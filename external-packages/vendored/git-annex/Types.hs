@@ -18,10 +18,6 @@ module Types (
 	VerifyConfig,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Annex
 import Types.Backend
 import Types.GitConfig

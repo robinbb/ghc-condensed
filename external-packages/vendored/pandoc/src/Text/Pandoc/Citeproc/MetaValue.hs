@@ -6,9 +6,8 @@ module Text.Pandoc.Citeproc.MetaValue
   )
 where
 
-import Control.Monad (fail, (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, negate)
 
 import Data.List (map)
 import Data.Bool (Bool(False, True), otherwise, (||))

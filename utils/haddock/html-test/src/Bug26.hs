@@ -4,10 +4,6 @@
 -- @since 1.2.3
 module Bug26 where
 
-import GHC.Records (getField)
-
-import Prelude
-
 -- | Foo
 --
 -- @since 2.10.7

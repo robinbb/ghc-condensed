@@ -4,10 +4,6 @@
 -- | Doc for: module TypeFamilies
 module TypeFamilies where
 
-import GHC.Records (getField)
-
-import Prelude
-
 import Data.Kind (Type)
 
 import qualified TypeFamilies2 as TF

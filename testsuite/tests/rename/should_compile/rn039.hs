@@ -13,3 +13,5 @@ g = 42 - 1 where f -1 = -1  -- shadows (-), probably by accident!
 
 main :: IO ()
 main = print g
+
+_h = 3 - 2  -- a use of the imported (-), which g's where clause shadows

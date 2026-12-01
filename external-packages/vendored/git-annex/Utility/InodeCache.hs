@@ -44,9 +44,6 @@ module Utility.InodeCache (
 	prop_read_show_inodecache
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromRational, negate)
-
 import Data.Bool (Bool(False, True), not, otherwise, (&&))
 import Data.Function (id, ($), (.))
 import Data.Eq (Eq((/=), (==)))

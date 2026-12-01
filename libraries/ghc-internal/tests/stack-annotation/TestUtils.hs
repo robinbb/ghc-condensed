@@ -9,21 +9,16 @@ module TestUtils (
 )
 where
 
-import GHC.Internal.Classes ((==))
 import GHC.Internal.Base ((>>=), (>>))
-import GHC.Internal.Control.Monad.Fail (fail)
-import GHC.Internal.Num (fromInteger, negate)
-import GHC.Internal.Real (fromRational)
 
 import Data.List ((++))
 import Data.Function (($), (.))
-import Control.Monad (Monad((>>=)), mapM_)
+import Control.Monad (mapM_)
 import Control.Applicative (Applicative(pure))
 import Data.String (String)
 import System.IO (IO, putStrLn)
 
 import Control.Exception
-import GHC.Exts
 import GHC.Exts.Heap.Closures as Closures
 import GHC.Exts.Stack.Decode
 import GHC.Stack.Annotation.Experimental

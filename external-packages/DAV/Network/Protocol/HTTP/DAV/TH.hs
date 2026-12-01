@@ -20,9 +20,6 @@
 
 module Network.Protocol.HTTP.DAV.TH where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Maybe (Maybe)
 import Data.Bool (otherwise)
 import Control.Monad (MonadFail(fail))

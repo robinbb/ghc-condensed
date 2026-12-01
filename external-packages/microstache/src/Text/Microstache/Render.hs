@@ -38,10 +38,7 @@ import Data.Aeson                 (Value (..), encode)
 import Data.Foldable              (asum)
 import Data.List                  (tails)
 import Data.List.NonEmpty         (NonEmpty (..))
-import Data.Monoid                (mempty)
-import Data.Semigroup             ((<>))
 import Data.Text                  (Text)
-import Data.Word                  (Word)
 
 import qualified Data.List.NonEmpty      as NE
 import qualified Data.Map                as Map

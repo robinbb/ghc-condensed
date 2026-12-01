@@ -466,14 +466,14 @@ buildAutogenFiles context = do
           mapM_ (dropNoRebindableSyntax . ((autogenDir ++ "/") ++)) pathsModules
 
 -- The module's literals rebind to whatever is in scope: `import Prelude` has
--- the names, and `fromString` comes along for a package whose
--- default-extensions include OverloadedStrings (unused otherwise, so the
--- warning is off).
+-- the names, and the overloaded literal extensions a package may enable by
+-- default are switched off in the module, so that it needs no `fromString`
+-- or `fromListN` import (an unused import is an error).
 dropNoRebindableSyntax :: FilePath -> IO ()
 dropNoRebindableSyntax file = do
     src <- BS.readFile file
-    let fix l | l == BS.pack "{-# LANGUAGE NoRebindableSyntax #-}" = [BS.pack "{-# OPTIONS_GHC -Wno-unused-imports #-}"]
-              | l == BS.pack "import Prelude" = [l, BS.pack "import Data.String (fromString)"]
+    let fix l | l == BS.pack "{-# LANGUAGE NoRebindableSyntax #-}"
+                = map BS.pack ["{-# LANGUAGE NoOverloadedStrings #-}", "{-# LANGUAGE NoOverloadedLists #-}"]
               | otherwise = [l]
     BS.writeFile file (BS.unlines (concatMap fix (BS.lines src)))
 

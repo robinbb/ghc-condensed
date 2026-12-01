@@ -8,19 +8,11 @@ import Control.Monad (Monad(return))
 
 import Control.Monad.IO.Class
 import Data.List (intercalate)
-import Data.Maybe (isJust)
 import GHC.Driver.Plugins
 import GHC.Driver.Session
 import GHC.Plugins
 import GHC.Tc.Types
-import Language.Haskell.Syntax.Extension
-import GHC.Types.Avail
 import GHC.Hs
-import GHC.Hs.Expr
-import GHC.Utils.Outputable
-import GHC.Hs.ImpExp
-import GHC.Hs.Decls
-import GHC.Hs.Doc
 import System.IO
 
 plugin :: Plugin

@@ -31,7 +31,6 @@ import Control.Applicative (Applicative(liftA2, pure))
 import Data.Foldable (Foldable(foldMap))
 import Data.Traversable (Traversable(sequenceA, traverse))
 
-import Control.Applicative (liftA2)
 import Data.Kind (Type)
 import Data.Monoid
 import GHC.Generics

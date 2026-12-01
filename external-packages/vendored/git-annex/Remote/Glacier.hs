@@ -8,8 +8,7 @@
 
 module Remote.Glacier (remote, jobList, checkSaneGlacierCommand) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Either (either)
 import Data.Bool (Bool(False, True), otherwise)

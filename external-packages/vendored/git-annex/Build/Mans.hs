@@ -9,8 +9,6 @@
 
 module Build.Mans where
 
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Bool (Bool(False), not, otherwise, (||))
 import Data.Function (($), (.))
 import Data.Functor ((<$>))

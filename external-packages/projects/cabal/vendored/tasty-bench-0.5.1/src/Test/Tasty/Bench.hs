@@ -708,17 +708,16 @@ module Test.Tasty.Bench
 
 import Prelude hiding (Int, Integer)
 import qualified Prelude
-import Control.Applicative
 import Control.Arrow (first, second)
 import Control.DeepSeq (NFData, force, rnf)
 import Control.Exception (bracket, bracket_, evaluate)
-import Control.Monad (void, unless, guard, join, (>=>), when)
+import Control.Monad (void, unless, guard, (>=>), when)
 import Control.Monad.Trans.Cont
 import Data.Data (Data)
-import Data.Foldable (foldMap, traverse_)
+import Data.Foldable (traverse_)
 import Data.Int (Int64)
 import Data.IORef
-import Data.List (intercalate, stripPrefix, isPrefixOf, genericLength, genericDrop, foldl1')
+import Data.List (stripPrefix, isPrefixOf, genericLength, foldl1')
 import Data.Maybe (fromMaybe)
 import Data.Monoid (All(..), Any(..))
 import Data.Proxy
@@ -741,14 +740,12 @@ import System.Mem
 import Text.Printf
 
 #ifdef MIN_VERSION_tasty
-import Data.Semigroup (Semigroup(..))
 import qualified Data.IntMap.Strict as IM
 import Data.IntMap (IntMap)
 import Data.Sequence (Seq, (<|))
 import qualified Data.Sequence as Seq
 import qualified Data.Set as S
 import Test.Tasty hiding (defaultMain)
-import qualified Test.Tasty
 import Test.Tasty.Ingredients
 import Test.Tasty.Ingredients.ConsoleReporter
 import Test.Tasty.Options

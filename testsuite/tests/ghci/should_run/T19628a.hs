@@ -8,10 +8,8 @@ module T19628a where
 import Prelude (Num((+)))
 
 import GHC.Exts
-import GHC.Arr
 
 import Data.Kind
-import Control.Exception
 
 -- unlifted but boxed datatypes
 type Strict :: Type -> TYPE ('BoxedRep 'Unlifted)

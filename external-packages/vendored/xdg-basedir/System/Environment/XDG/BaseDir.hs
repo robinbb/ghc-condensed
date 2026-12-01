@@ -25,10 +25,8 @@ import Control.Monad (Monad(return, (>>=)))
 import Data.String (String)
 import System.IO (FilePath, IO)
 
-import Data.Maybe         ( fromMaybe )
 import System.FilePath    ( (</>), splitSearchPath )
-import System.Environment ( getEnvironment, getEnv )
-import Control.Exception    ( try )
+import System.Environment ( getEnvironment )
 import System.Directory   ( getHomeDirectory )
 import Control.Monad      ( liftM2 )
 

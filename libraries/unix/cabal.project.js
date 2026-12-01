@@ -4,7 +4,7 @@ with-compiler: javascript-unknown-ghcjs-ghc
 with-hc-pkg: javascript-unknown-ghcjs-ghc-pkg
 
 package unix
-  ghc-options: -Wno-unused-imports
+  ghc-options:
 
 write-ghc-environment-files: always
 

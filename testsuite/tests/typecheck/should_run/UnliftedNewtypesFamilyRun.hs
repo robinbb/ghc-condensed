@@ -7,9 +7,7 @@ import Control.Monad ((>>))
 import Prelude (fromInteger)
 import System.IO (print)
 import Prelude (Num((+), (-)), fromIntegral)
-import GHC.Int (Int(I#))
-import GHC.Word (Word(W#))
-import GHC.Exts (Int#,Word#)
+import GHC.Exts (Int#)
 import GHC.Types
 
 main :: IO ()

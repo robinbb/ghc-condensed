@@ -38,9 +38,7 @@ import qualified GHC.CmmToAsm.X86 as X86
 import GHC.Driver.Config.Cmm.Parser
 import GHC.Driver.Config.CmmToAsm
 import GHC.Driver.Config.Cmm
-import GHC.Driver.Main
 import GHC.Driver.Env
-import GHC.StgToCmm.CgUtils
 import GHC.CmmToAsm
 import GHC.CmmToAsm.Config
 import GHC.Cmm.Info.Build
@@ -48,7 +46,6 @@ import GHC.Cmm.Pipeline
 import GHC.Cmm.Parser
 import GHC.Cmm.Info
 import GHC.Cmm
-import GHC.Parser.Errors.Ppr
 import GHC.Unit.Module
 import GHC.Cmm.DebugBlock
 import GHC
@@ -59,16 +56,9 @@ import GHC.Types.Unique.Supply
 import GHC.Types.Unique.DSM
 import GHC.Driver.Session
 import GHC.Driver.Errors
-import GHC.Utils.Error
-import GHC.Utils.Logger
-import GHC.Utils.Outputable
 import GHC.Utils.Panic
 import GHC.Types.Basic
 import GHC.Unit.Home
-import GHC.Unit.Finder
-import GHC.Unit.Env
-import GHC.Unit.Home.ModInfo
-import GHC.Driver.Config.Finder
 
 import GHC.Data.Stream as Stream (collect, yield)
 
@@ -76,7 +66,7 @@ import Data.Typeable
 import Data.Maybe
 import Control.Monad
 import Control.Applicative
-import Control.Exception (Exception, throwIO)
+import Control.Exception (throwIO)
 import System.Environment
 import System.IO
 

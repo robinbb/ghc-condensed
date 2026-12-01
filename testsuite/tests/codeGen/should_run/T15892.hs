@@ -18,10 +18,6 @@ import Prelude (Num((-)), seq, ($!))
 
 import Control.Monad
 import Foreign
-import GHC.ForeignPtr
-import GHC.Base (realWorld#)
-import Data.Word (Word8)
-import Foreign.Storable (peek)
 import GHC.IO
 
 data ByteString = PS {-# UNPACK #-} !(ForeignPtr Word8) {-# UNPACK #-} !Int

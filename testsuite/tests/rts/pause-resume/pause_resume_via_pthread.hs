@@ -6,13 +6,11 @@ import Data.Function (($))
 import System.IO (IO)
 import Prelude (Num((+)))
 import Control.Concurrent
-import Control.Concurrent.MVar
 import Control.Monad
 import Foreign.C.Types
 import Foreign.Marshal.Alloc
 import Foreign.Ptr
 import Foreign.Storable
-import GHC.Exts
 
 foreign import ccall safe "pause_resume.h pauseAndResumeViaThread"
     safe_pauseAndResumeViaThread_c :: Ptr CUInt -> IO ()

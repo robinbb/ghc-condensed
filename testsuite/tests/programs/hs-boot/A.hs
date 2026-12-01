@@ -1,6 +1,6 @@
 
 module A where
 
-import C
+import C ()
 -- THIS FIXES IT:
 -- import B

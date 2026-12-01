@@ -2,8 +2,7 @@ module T26642 ( saveClobberedTemps ) where
 
 import Control.Monad ((>>=))
 
-import Prelude   ( IO, Bool(..), Int, (>>=), (==), return )
-import Data.Word ( Word64 )
+import Prelude   ( IO, Bool(..), Int, return )
 
 -------------------------------------------------------------------------------
 

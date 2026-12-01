@@ -21,7 +21,6 @@ import Prelude (Integral(mod), Num((+)))
 --partain:import Libfuns
 import Auxil
 import Key
-import Data.List (intersperse)
 
 prog :: Int -> String
 prog n = show (cichelli n)

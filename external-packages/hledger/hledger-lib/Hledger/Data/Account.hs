@@ -40,9 +40,8 @@ module Hledger.Data.Account
 , tests_Account
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (all, any, concatMap, drop, filter, foldl', iterate,
                   lookup, map, null, takeWhile, unlines)

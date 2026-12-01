@@ -89,9 +89,8 @@ module Hledger.Cli.CliOptions (
 )
 where
 
-import Control.Monad (fail)
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (all, break, concat, drop, dropWhile, elem, filter, init,
                   lines, map, null, reverse, takeWhile, unlines, unwords,

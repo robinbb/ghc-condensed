@@ -23,8 +23,7 @@ module Data.Acid.Log
     ) where
 
 
-import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (drop, length, map, maximum, null, reverse, take,
                   takeWhile, unzip, (++))

@@ -11,6 +11,4 @@ module Main where
 
 import System.IO (IO)
 
-import Foreign.C.Types
-
 foreign import ccall unsafe "test" main :: IO ()

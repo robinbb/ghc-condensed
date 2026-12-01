@@ -18,7 +18,6 @@ module Text.Pandoc.Writers.LaTeX (
     writeLaTeX
   , writeBeamer
   ) where
-import Control.Monad (fail)
 import Data.String (fromString)
 import Prelude (fromInteger, fromRational, negate)
 import Data.List (all, any, break, concat, elem, filter, foldr, init,

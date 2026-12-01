@@ -4,7 +4,6 @@ unit q where
         data T = T { x :: Bool }
 unit r where
     signature H where
-        import Prelude
         data T
 unit p where
     dependency q

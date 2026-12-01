@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wunused-imports #-}
 module T12067 where
 
 import Data.Functor.Identity

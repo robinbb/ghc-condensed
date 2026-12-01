@@ -18,7 +18,7 @@ import Prelude (Integral(div), Num(negate, (-)), fromIntegral)
 
 #include "MachDeps.h"
 
-import GHC.Ptr(Ptr(..), nullPtr, plusPtr, minusPtr)
+import GHC.Ptr(nullPtr, plusPtr, minusPtr)
 import GHC.Stable(
   StablePtr(..), castStablePtrToPtr, castPtrToStablePtr, newStablePtr)
 import GHC.Exts

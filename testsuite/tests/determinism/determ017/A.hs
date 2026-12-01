@@ -56,7 +56,7 @@ import System.IO (print)
 import Prelude (error, type (~))
 
 import Data.Kind (Type)
-import Control.Monad (liftM, liftM2, when, ap)
+import Control.Monad (liftM, liftM2, ap)
 -- import Control.Monad.Identity
 
 import Debug.Trace (trace)

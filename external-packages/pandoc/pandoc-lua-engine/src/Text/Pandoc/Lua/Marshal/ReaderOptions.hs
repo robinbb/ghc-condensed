@@ -17,10 +17,9 @@ module Text.Pandoc.Lua.Marshal.ReaderOptions
   , pushReaderOptionsReadonly
   ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Bool (Bool(False, True))
 import Data.Function (($), (.))

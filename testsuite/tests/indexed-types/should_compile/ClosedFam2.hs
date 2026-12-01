@@ -7,8 +7,7 @@ import Data.Maybe (Maybe)
 import Data.Bool (Bool)
 import Data.Int (Int)
 
-import ClosedFam2a
-
+import ClosedFam2a ()
 type family Foo a where
   Foo Int = Bool
   Foo [a] = Maybe a

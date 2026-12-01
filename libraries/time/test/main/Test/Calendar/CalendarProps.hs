@@ -3,11 +3,8 @@ module Test.Calendar.CalendarProps (
 ) where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Function (($))
-import Data.Eq (Eq((==)))
 
 import Data.Time.Calendar.Month
 import Data.Time.Calendar.Quarter

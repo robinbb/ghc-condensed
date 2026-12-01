@@ -13,10 +13,10 @@ import Data.Int (Int)
 import Text.Show (Show(show))
 import Prelude (Num((+), (-)))
 
-import MaybeM         (Maybe, returnM, eachM, thenM, failM, guardM, theM, existsM, useM)
+import MaybeM         (returnM, eachM, thenM, failM, theM, existsM, useM)
 import StateX         (StateX, returnSX, eachSX, thenSX, toSX, putSX, getSX, useSX)
-import Type           (TVarId, TConId, MonoType (TVar, TCon), freeTVarMono)
-import Substitution   (Sub, applySub, lookupSub, emptySub, extendSub, domSub, unifySub)
+import Type           (MonoType(TVar))
+import Substitution   (Sub, applySub, emptySub, unifySub)
 type  Counter         =  Int
 data  Infer x         =  MkI (StateX Sub (StateX Counter (Maybe ((x, Sub), Counter))))
 rep (MkI xJ)          =  xJ

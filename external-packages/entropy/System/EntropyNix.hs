@@ -32,11 +32,10 @@ import System.IO (FilePath, IO)
 import Prelude (Num((-)), error, fromIntegral)
 
 import Control.Exception
-import Control.Monad (liftM, when)
+import Control.Monad (when)
 import Data.ByteString as B
 import System.IO.Error (mkIOError, eofErrorType, ioeSetErrorString)
 import System.IO.Unsafe
-import Data.Bits (xor)
 
 import Foreign (allocaBytes)
 import Foreign.Ptr

@@ -6,13 +6,11 @@ ROOT=T14697
 # -optP command line flags would be hashed once per file
 for i in $(seq -w 1 $SIZE); do
   echo "module A$i where" > A$i.hs
-  echo "import Prelude" >> A$i.hs
 done
 
 echo "module ${ROOT} where" > $ROOT.hs
-echo "import Prelude" >> $ROOT.hs
 for i in $(seq -w 1 $SIZE); do
-  echo "import A$i" >> $ROOT.hs;
+  echo "import A$i ()" >> $ROOT.hs;
 done
 
 # generate flags

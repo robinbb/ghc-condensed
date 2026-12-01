@@ -19,11 +19,8 @@
 --
 module SpuriousSuperclassConstraints where
 
-import GHC.Records (getField)
-
 import Prelude
 
-import Control.Applicative
 import Data.Kind (Type)
 
 data SomeType (f :: Type -> Type) a

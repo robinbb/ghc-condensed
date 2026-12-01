@@ -1,3 +1,3 @@
 module C where
 
-import B
+import B ()

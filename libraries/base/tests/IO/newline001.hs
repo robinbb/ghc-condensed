@@ -7,7 +7,6 @@ import Data.String (String)
 import Text.Show (Show(show))
 import Prelude (error)
 import System.IO
-import GHC.IO.Handle
 import Control.Monad
 import Data.List (intercalate)
 

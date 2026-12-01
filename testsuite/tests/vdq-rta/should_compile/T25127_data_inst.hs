@@ -10,9 +10,6 @@ import Data.Int (Int)
 import Data.String (String)
 import Prelude (Num((*)), even)
 
-import Data.Kind
-import GHC.TypeLits
-
 data family T a
 data instance T a where
   Typed :: forall a -> a -> T a

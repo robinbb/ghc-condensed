@@ -10,7 +10,6 @@ import Data.Function ((.))
 import System.IO (putStrLn)
 import GHC.Exts
 import Numeric
-import Data.Bits
 
 main = do phex (I# (uncheckedIShiftL#  (negateInt# 5#) 2#))
           phex (I# (uncheckedIShiftRA# (negateInt# 5#) 1#))

@@ -12,7 +12,6 @@ import Data.Ord (Ord)
 import Text.Read (Read)
 import Text.Show (Show)
 
-import Data.Kind
 import GHC.Exts
 
 type D :: forall (l :: Levity) -> TYPE (BoxedRep l)

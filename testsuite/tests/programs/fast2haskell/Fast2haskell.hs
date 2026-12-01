@@ -9,7 +9,6 @@
             import Prelude;
             import Data.Bits;
 --            import Word2;
-            import Data.Word;
             import Data.Complex; -- 1.3
             import Data.Array; -- 1.3
 --          import Data.Int ( Num(fromInt) );

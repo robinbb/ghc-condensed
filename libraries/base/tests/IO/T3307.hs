@@ -4,7 +4,6 @@ import Data.Function (($), (.))
 import Data.Functor (Functor(fmap))
 import Control.Monad (Monad((>>=)))
 import Data.String (String)
-import Control.Exception
 
 import System.Directory
 import System.Environment
@@ -12,8 +11,6 @@ import System.IO
 
 import Data.Char
 import Data.List
-
-import GHC.IO.Encoding
 
 main = do
     hSetBuffering stdout NoBuffering

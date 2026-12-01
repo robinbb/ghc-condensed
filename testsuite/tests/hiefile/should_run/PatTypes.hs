@@ -14,7 +14,6 @@ import System.IO (putStr, putStrLn)
 import Prelude (error)
 
 import TestUtils
-import qualified Data.Map as M
 import Data.Foldable
 
 foo :: Maybe Char -> Char
@@ -26,10 +25,10 @@ foo x = 'b'
 -- 4^
 
 p1,p2,p3,p4 :: (Int,Int)
-p1 = (21,6)
-p2 = (23,5)
-p3 = (23,11)
-p4 = (25,5)
+p1 = (20,6)
+p2 = (22,5)
+p3 = (22,11)
+p4 = (24,5)
 
 selectPoint' :: HieFile -> (Int,Int) -> HieAST Int
 selectPoint' hf loc =

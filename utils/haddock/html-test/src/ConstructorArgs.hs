@@ -3,8 +3,6 @@
 
 module ConstructorArgs (Foo(..), Boo(Foo, Foa, Fo, Fo'), pattern Bo, pattern Bo') where
 
-import GHC.Records (getField)
-
 import Prelude
 
 data Foo

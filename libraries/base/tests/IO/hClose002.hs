@@ -5,10 +5,8 @@ import System.IO
 import Control.Exception
 
 import qualified GHC.IO.Device as IODevice
-import GHC.IO.Handle
 import GHC.IO.Handle.Internals
 import GHC.IO.Handle.Types
-import System.Posix.Internals
 
 main = do
   h <- openFile "hClose002.tmp" WriteMode

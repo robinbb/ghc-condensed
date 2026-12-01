@@ -34,7 +34,6 @@ import Control.Monad (Monad((>>=)))
 import Text.Show (Show(show))
 
 import Data.Maybe (maybeToList)
-import Data.List (foldl')
 import Control.Monad ((>=>))
 
 type DiffCursor node = [Cursor node] -> [Cursor node]

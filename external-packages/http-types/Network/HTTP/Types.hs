@@ -279,8 +279,6 @@ module Network.HTTP.Types (
 )
 where
 
-import Prelude  -- prelude-imports: no dump; list the names by hand
-
 import Network.HTTP.Types.Header
 import Network.HTTP.Types.Method
 import Network.HTTP.Types.QueryLike

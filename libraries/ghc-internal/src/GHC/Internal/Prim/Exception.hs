@@ -1,8 +1,6 @@
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
 
-{-# OPTIONS -Wno-unused-imports #-}
-    -- See wrinkle (TD1)
 
 
 -- | Primitive exceptions.
@@ -17,8 +15,9 @@ where
 
 import GHC.Internal.Prim
 
--- See W1 of Note [Tracking dependencies on primitives] in GHC.Internal.Base
-import GHC.Internal.Types
+-- See W1 of Note [Tracking dependencies on primitives] in GHC.Internal.Base:
+-- the dependency is what matters; no name is used.
+import GHC.Internal.Types ()
 
 -- Note [Arithmetic exceptions]
 -- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~

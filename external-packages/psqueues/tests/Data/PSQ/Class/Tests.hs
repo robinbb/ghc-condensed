@@ -3,10 +3,9 @@ module Data.PSQ.Class.Tests
     ( tests
     ) where
 
-import           Control.Applicative   ((<$>))
 import           Control.DeepSeq       (NFData, rnf)
 import           Data.Char             (isAlphaNum, isPrint, ord, toLower)
-import           Data.Foldable         (Foldable, foldr)
+import           Data.Foldable         (foldr)
 import qualified Data.List             as List
 import           Data.Tagged           (Tagged (..), untag)
 import           Prelude               hiding (foldr, lookup, map, null)

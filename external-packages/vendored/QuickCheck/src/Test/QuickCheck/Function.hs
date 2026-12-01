@@ -91,7 +91,6 @@ import Numeric.Natural
 import qualified Data.Bits as Bits
 import Data.Tuple
 import Data.Ord
-import Data.Functor.Contravariant
 import Text.Printf
 import System.IO
 import System.Exit
@@ -105,10 +104,6 @@ import Control.WrappedMonad
 #endif
 
 #if defined(MIN_VERSION_base)
-import System.IO
-  ( Newline(..)
-  , NewlineMode(..)
-  )
 #endif
 
 #ifndef NO_FIXED

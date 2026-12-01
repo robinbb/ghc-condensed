@@ -12,8 +12,6 @@
 module MightRedBlackGADT where
 
 import Prelude hiding (max)
-import Data.List(nub,sort)
-import Control.Monad(liftM)
 import Data.Type.Equality
 import Data.Kind (Type)
 import Data.Maybe(isJust)

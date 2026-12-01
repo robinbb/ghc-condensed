@@ -13,9 +13,8 @@
 -- Conversion of 'Pandoc' documents to (pandoc specific) xml markup.
 module Text.Pandoc.Writers.XML (writeXML) where
 
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (concatMap, map, null, reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing))

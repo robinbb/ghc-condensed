@@ -10,10 +10,6 @@ module Types.LockCache (
 	LockHandle
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Utility.LockPool (LockHandle)
 
 import qualified Data.Map as M

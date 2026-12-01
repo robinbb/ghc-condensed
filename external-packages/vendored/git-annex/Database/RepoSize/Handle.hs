@@ -7,10 +7,6 @@
 
 module Database.RepoSize.Handle where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Maybe (Maybe)
 
 import qualified Database.Handle as H

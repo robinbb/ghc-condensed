@@ -10,7 +10,7 @@
 > import Prelude (error)
 > import Core_datatype
 
-> import Kernel
+> import Kernel ()
 
 > import Type_defs
 

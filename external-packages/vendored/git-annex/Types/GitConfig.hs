@@ -29,9 +29,8 @@ module Types.GitConfig (
 	annexInsteadOfUrl,
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 
 import Data.Either (either)
 import Data.Tuple (fst)

@@ -1,0 +1,3 @@
+rn009.hs:2:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Imp10Aux’
+

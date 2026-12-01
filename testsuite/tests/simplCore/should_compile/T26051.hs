@@ -11,7 +11,7 @@ import Data.Function (($), (.))
 import Data.String (String)
 import System.IO (print)
 
-import T26051_Import (specMe, MaybeShowNum)
+import T26051_Import (specMe)
 import GHC.Exts
 
 -- We want to see a specialization of `specMe` which doesn't take a dictionary at runtime.

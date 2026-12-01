@@ -9,7 +9,6 @@ import GHC.Exts
 import GHC.IO (IO(..))
 import Foreign.Marshal.Alloc (allocaBytes)
 import Foreign.Marshal.Utils (fillBytes)
-import Foreign.Ptr (Ptr(..))
 import Data.Word (Word8)
 import Numeric (showHex)
 import System.IO

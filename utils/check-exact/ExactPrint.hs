@@ -35,8 +35,8 @@ module ExactPrint
   ) where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 
 import Data.List (break, filter, map, replicate, reverse, splitAt, (++))
 import Data.Maybe (Maybe(Just, Nothing))
@@ -45,10 +45,10 @@ import Data.Tuple (fst, snd)
 import Data.Bool (Bool(False, True), not, otherwise, (&&))
 import Data.Function (const, ($), (.))
 import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (Monad(return, (>>), (>>=)), mapM)
+import Control.Monad (Monad(return), mapM)
 import Control.Applicative (Applicative(pure, (<*), (<*>)))
 import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq((/=), (==)))
+import Data.Eq (Eq((/=)))
 import Data.Ord (Ord(max, (<), (<=), (>), (>=)))
 import Data.Int (Int)
 import Data.String (String)

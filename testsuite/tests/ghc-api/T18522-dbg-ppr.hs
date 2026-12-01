@@ -16,10 +16,8 @@ import GHC.Types.Error
 import GHC.ThToHs
 import GHC.Driver.Session
 import GHC.Core.TyCo.Ppr
-import GHC.Utils.Outputable
 import GHC.Tc.Module
 import GHC.Tc.Zonk.Env
-import GHC.Utils.Error
 import GHC.Driver.Ppr
 import GHC.Driver.Env
 import GHC.Driver.Errors

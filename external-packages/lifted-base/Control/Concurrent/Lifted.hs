@@ -95,7 +95,6 @@ import Data.Function      ( ($) )
 import System.IO          ( IO )
 import System.Posix.Types ( Fd )
 #if MIN_VERSION_base(4,6,0)
-import Control.Monad      ( (>>=) )
 import Data.Either        ( Either )
 import System.Mem.Weak    ( Weak )
 #endif

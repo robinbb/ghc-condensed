@@ -9,9 +9,7 @@
 
 module Command.Recompute where
 
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Either (Either(Left))
 import Data.Bool (Bool(False, True), otherwise, (&&))

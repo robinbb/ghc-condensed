@@ -3,8 +3,6 @@
                                       -- in module Language.Haskell.Syntax.Extension
 module Language.Haskell.Syntax.ImpExp ( module Language.Haskell.Syntax.ImpExp, IsBootInterface(..) ) where
 
-import Data.Eq ((==))
-
 import Language.Haskell.Syntax.Module.Name
 import Language.Haskell.Syntax.Doc (LHsDoc)
 import Language.Haskell.Syntax.Extension

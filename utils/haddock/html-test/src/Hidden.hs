@@ -3,8 +3,6 @@
 
 module Hidden where
 
-import GHC.Records (getField)
-
 import Prelude
 
 hidden :: Int -> Int

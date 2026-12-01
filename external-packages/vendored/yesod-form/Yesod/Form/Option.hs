@@ -1,9 +1,7 @@
 
 module Yesod.Form.Option where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
 
 import Data.List (map)
 import Data.Function (flip, ($))

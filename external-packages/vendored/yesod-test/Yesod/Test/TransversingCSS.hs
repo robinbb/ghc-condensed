@@ -40,10 +40,7 @@ module Yesod.Test.TransversingCSS (
   )
 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (all, concatMap, elem, map, null)
 import Data.Maybe (Maybe(Nothing))

@@ -14,7 +14,6 @@ import Text.Show (Show(show))
 import Prelude (Integral(mod), Num((*), (+), (-)))
 
 import Control.Applicative
-import Control.DeepSeq
 import Control.Monad
 import Language.Haskell.TH
 

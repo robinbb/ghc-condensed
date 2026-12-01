@@ -13,9 +13,6 @@ import Text.Show (Show)
 import System.IO (IO)
 
 import Data.Kind (Type)
-import Control.Arrow
-import Control.Monad.Trans      -- From mtl
-import Control.Monad.Reader     -- Ditto
 import Data.Typeable
 import Data.Maybe
 

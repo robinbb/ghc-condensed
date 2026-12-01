@@ -20,6 +20,4 @@ module Data.Generics.Basics (
         module Data.Data
   ) where
 
-import Prelude  -- prelude-imports: no dump; list the names by hand
-
 import Data.Data

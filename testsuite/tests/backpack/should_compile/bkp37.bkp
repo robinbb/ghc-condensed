@@ -8,7 +8,6 @@ unit p where
         instance Show (K Bool)
 unit q where
     module A where
-        import Prelude
         type K = []
 unit r where
     dependency p[A=q:A]

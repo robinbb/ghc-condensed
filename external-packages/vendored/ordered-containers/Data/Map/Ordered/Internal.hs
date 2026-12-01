@@ -6,14 +6,11 @@ module Data.Map.Ordered.Internal where
 
 import Control.Monad (guard)
 import Data.Data
-import Data.Foldable (Foldable, foldl', foldMap)
 import Data.Function (on)
 import Data.Hashable (Hashable(..))
 import Data.Map (Map)
 import Data.Map.Util
-import Data.Monoid (Monoid(..))
 #if MIN_VERSION_base(4,9,0)
-import Data.Semigroup (Semigroup(..))
 #endif
 #if !(MIN_VERSION_base(4,8,0))
 import Control.Applicative ((<$>))

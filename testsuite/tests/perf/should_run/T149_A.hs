@@ -8,8 +8,6 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 -- but it's delicate.
 
 
-import System.CPUTime
-
 main :: IO ()
 main = print $ playerMostOccur1 [1..m]
 

@@ -8,7 +8,6 @@ import System.IO (IO, print)
 import Prelude (Integer, fromIntegral)
 import Data.IORef
 import GHC.IORef
-import Data.Word
 
 main :: IO ()
 main = do

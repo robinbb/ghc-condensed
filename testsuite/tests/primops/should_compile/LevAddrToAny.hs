@@ -5,16 +5,12 @@ module LevAddrToAny where
 import Data.Int (Int)
 
 import GHC.Exts
-  ( Int#
-  , Int (I#)
-  , addrToAny#
+  ( addrToAny#
   , Addr#
   , ByteArray#
   , UnliftedType
-  , proxy#
   )
 
-import Data.Proxy (Proxy (..))
 import Data.Kind (Type)
 
 

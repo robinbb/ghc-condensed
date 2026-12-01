@@ -4,6 +4,4 @@
 
 module ShouldFail where
 
-import GHC.Base
-
 x = 1#

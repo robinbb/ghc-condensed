@@ -50,7 +50,6 @@ import GHC.Types
 import GHC.Word
 import GHC.Int
 import GHC.Prim
-import qualified GHC.Prim
 import System.Posix.Types (CSsize (..))
 import Data.Bits
 import Basement.Compat.Base
@@ -63,7 +62,6 @@ import Basement.Numerical.Subtractive
 import Basement.Numerical.Multiplicative
 import Basement.Numerical.Conversion (intToWord)
 import Basement.Nat
-import Basement.IntegralConv
 import Data.List (foldl')
 import qualified Prelude
 

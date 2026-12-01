@@ -54,7 +54,7 @@ import Data.Bounded (Bounded)
 import Data.Enum (Enum)
 import Data.Int (Int)
 import Data.Ratio (Rational)
-import Text.Read (Read(readList, readsPrec))
+import Text.Read (Read)
 import Text.Show (Show(show), shows)
 import Prelude (Integral(div, divMod),
                 Num(abs, fromInteger, negate, signum, (*), (+), (-)),

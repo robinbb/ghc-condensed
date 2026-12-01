@@ -11,7 +11,6 @@ import Data.Map qualified as Map
 
 import Control.Monad (forM)
 import Data.Aeson ((.=))
-import Data.Foldable (foldl')
 import Data.Map (Map)
 import Data.Maybe (fromMaybe)
 import Data.Text (Text)

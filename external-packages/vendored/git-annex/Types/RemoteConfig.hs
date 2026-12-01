@@ -9,10 +9,6 @@
 
 module Types.RemoteConfig where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List (filter, map, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either)

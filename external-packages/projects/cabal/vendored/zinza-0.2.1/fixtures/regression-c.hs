@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -fno-warn-unused-imports #-}
 module DemoLicenses (render) where
 import Data.Eq ((==))
 import Control.Monad (fail, (>>=), (>>))

@@ -10,9 +10,7 @@
 module Git.ConfigTypes where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Tuple (fst)
 import Data.Function (($))

@@ -18,9 +18,7 @@ module Git.Fsck (
 	knownMissing,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Either (either)
 import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))

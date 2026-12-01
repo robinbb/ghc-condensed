@@ -3,10 +3,6 @@ module Main where
 import System.IO (print)
 import GHC.Base
 
-import Foreign
-import Foreign.C
-import GHC.Ptr (Ptr(..))
-
 utf8DecodeChar# :: Addr# -> Bool -> Bool
 {-# NOINLINE utf8DecodeChar# #-}
 utf8DecodeChar# a# fred =

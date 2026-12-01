@@ -1,12 +1,10 @@
 unit p where
     signature H where
-        import Prelude
         data H
         f :: H -> H
 
 unit q where
     module H where
-        import Prelude
         data H a = H a
         f :: H a -> H a
         f x = x

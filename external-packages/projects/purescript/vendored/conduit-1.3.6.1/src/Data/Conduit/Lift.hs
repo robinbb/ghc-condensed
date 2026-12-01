@@ -66,7 +66,7 @@ import Data.Tuple (fst, snd)
 import Data.Function (($), (.))
 import Data.Functor (Functor(fmap))
 import Control.Monad (Monad(return))
-import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Data.Monoid (Monoid)
 
 import Data.Conduit
 import Data.Conduit.Internal (ConduitT (..), Pipe (..))

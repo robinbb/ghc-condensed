@@ -30,7 +30,6 @@ import Control.Monad (Monad(return))
 import Data.Eq (Eq((/=), (==)))
 import Data.Int (Int)
 import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mconcat, mempty))
 import Text.Show (Show(show))
 import Prelude (RealFrac(truncate), error, fromIntegral, type (~))
 

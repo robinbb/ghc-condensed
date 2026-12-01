@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -fwarn-unused-imports #-}
 module Test where
 
 import Data.Function (id)

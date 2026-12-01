@@ -7,10 +7,6 @@
 
 module Types.KeySource where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Maybe (Maybe)
 import Text.Show (Show)
 

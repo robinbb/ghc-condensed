@@ -23,8 +23,8 @@ module Hakyll.Web.Html
     ) where
 
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 
 import Data.List (any, concat, drop, dropWhile, elem, filter, map, (++))
 import Data.Maybe (Maybe(Just, Nothing))

@@ -11,9 +11,7 @@ import Prelude (Num((+)))
 
 import GHC.Driver.Session
 import GHC
-import qualified GHC.LanguageExtensions as LangExt
 
-import Control.Monad (forM_)
 import Control.Monad.IO.Class (liftIO)
 import System.Environment (getArgs)
 

@@ -19,9 +19,8 @@ module Hledger.Cli.Commands.Print (
 where
 
 
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational)
+import Prelude (fromInteger)
 
 import Data.List (any, concatMap, elem, filter, length, map, null, repeat,
                   zipWith, (++))

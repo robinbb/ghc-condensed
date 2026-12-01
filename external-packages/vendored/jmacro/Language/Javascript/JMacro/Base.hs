@@ -37,9 +37,8 @@ module Language.Javascript.JMacro.Base (
   ) where
 import Data.String (fromString)
 import Prelude hiding (tail, init, head, last, minimum, maximum, foldr1, foldl1, (!!), read)
-import Control.Applicative hiding (empty)
 import Control.Arrow ((***))
-import Control.Monad (ap, return, liftM2)
+import Control.Monad (ap, liftM2)
 import Control.Monad.State.Strict
 import Control.Monad.Identity
 
@@ -49,8 +48,6 @@ import qualified Data.Map as M
 import qualified Data.Text.Lazy as T
 import qualified Data.Text as TS
 import Data.Generics
-import Data.Monoid(Monoid, mappend, mempty)
-import Data.Semigroup(Semigroup(..))
 
 import Numeric(showHex)
 import Safe

@@ -60,16 +60,12 @@ import Data.Word
 import Foreign.C (withCString)
 import Foreign.C.Types
 import Foreign.ForeignPtr
-import Foreign.Marshal.Alloc
 import Foreign.Ptr
-import Foreign.Storable
 import GHC.Generics (Generic)
-import GHC.Int (Int32)
 import SDL.Input.Joystick (numJoysticks)
 import SDL.Internal.Exception
 import SDL.Internal.Numbered
 import SDL.Internal.Types
-import SDL.Vect
 import qualified Data.ByteString as BS
 import qualified Data.ByteString.Internal as BSI
 import qualified SDL.Raw as Raw

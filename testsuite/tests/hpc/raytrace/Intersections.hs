@@ -18,12 +18,10 @@ import Data.Ord (Ord(max, min, (<), (<=), (>)))
 import Prelude (Double, Floating(sqrt), Fractional((/)), Num((*), (+), (-)),
                 undefined)
 
-import Data.Maybe(isJust)
-
 import Construct
 import Geometry
 import Interval
-import Misc
+import Misc ()
 
 -- This is factored into two bits.  The main function `intersections'
 -- intersects a line with an object.

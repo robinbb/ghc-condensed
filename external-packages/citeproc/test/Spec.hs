@@ -38,7 +38,7 @@ import qualified Data.Set as Set
 import qualified Text.PrettyPrint as Pretty
 import qualified Data.Text as T
 import qualified Data.Text.IO as TIO
-import Data.List (foldl', isInfixOf, intersperse, sortOn, sort)
+import Data.List (isInfixOf, intersperse, sortOn, sort)
 import Data.Containers.ListUtils (nubOrdOn)
 import Data.Char (isDigit, isLetter, toLower)
 import Data.ByteString (ByteString)

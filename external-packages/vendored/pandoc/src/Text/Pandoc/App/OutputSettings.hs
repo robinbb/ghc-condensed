@@ -18,7 +18,6 @@ module Text.Pandoc.App.OutputSettings
   , sandbox'
   ) where
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 import Data.List (dropWhile, elem, map, null, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right))

@@ -12,9 +12,9 @@ module Hledger.Cli.Commands.Diff (
  ,diff
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational)
+import Prelude (fromInteger)
 
 import Data.List (elem, filter, map, zip, (++))
 import Data.Maybe (Maybe(Just))

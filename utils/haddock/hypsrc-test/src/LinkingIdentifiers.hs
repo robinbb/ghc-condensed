@@ -6,8 +6,6 @@
 --
 module LinkingIdentifiers where
 
-import GHC.Records (getField)
-
 import Prelude
 
 ident :: Int -> Int -> Int

@@ -8,7 +8,6 @@ import Data.Function (id)
 import Data.Eq (Eq((==)))
 
 import Language.Haskell.TH
-import Language.Haskell.TH.Lib (wildCardT)
 
 metaType1 :: TypeQ
 metaType1 = wildCardT

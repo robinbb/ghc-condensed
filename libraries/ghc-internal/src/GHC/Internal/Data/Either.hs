@@ -29,10 +29,11 @@ module GHC.Internal.Data.Either (
    partitionEithers,
  ) where
 
-import GHC.Internal.Base ((>>=), (>>))
-
 import GHC.Internal.Base
+#if !defined(__HADDOCK_VERSION__)
+-- used only outside the haddock pass; an unused import is an error
 import GHC.Internal.Err (errorWithoutStackTrace)
+#endif
 import GHC.Internal.Show
 import GHC.Internal.Read
 import GHC.Internal.Num as Rebindable( fromInteger )   -- For known-key names

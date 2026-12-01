@@ -22,7 +22,7 @@ import Protolude (headDef)
 
 import Data.Bifunctor (bimap, first)
 import Data.Char (toLower)
-import Data.Foldable (foldl', toList)
+import Data.Foldable (toList)
 import Data.Functor (($>))
 import Data.List.NonEmpty qualified as NE
 import Data.Maybe (isJust, fromJust, mapMaybe)

@@ -10,7 +10,6 @@ import System.IO (IO, print)
 import Prelude (seq)
 
 import Control.Concurrent
-import Control.Exception as E
 
 choose :: a -> a -> IO a
 choose a b = do

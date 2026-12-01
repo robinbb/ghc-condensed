@@ -12,8 +12,7 @@ import System.IO (IO, print)
 
 #include "capi_ctype_001.h"
 
-import Capi_Ctype_A_001
-
+import Capi_Ctype_A_001 ()
 import Foreign
 import Foreign.C
 

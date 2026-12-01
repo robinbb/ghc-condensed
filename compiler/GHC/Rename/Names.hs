@@ -1442,19 +1442,16 @@ filterImports hsc_env iface decl_spec (Just (want_hiding, import_items))
                   , bad_import_warns ++ export_depr_warns)
 
         IEWholeNamespace x ns_spec -> do
-          let mod_name   = moduleName import_mod
-              names      = map greName gres
+          let names      = map greName gres
               renamed_ie = IEWholeNamespace x { iewn_warning  = Nothing
                                               , iewn_names    = names }
                                             (rnNamespaceSpecifier ns_spec)
               gres = filterByNamespaceSpecifierGREs ns_spec $
                      gresFromAvails hsc_env (Just imp_spec) (mi_exports iface)
               imp_spec = ImpSpec { is_decl = decl_spec, is_item = ImpAll }
-              dodgy_warn
-                | null gres = [DodgyImport (DodgyImportsWildcard mod_name ns_spec)]
-                | otherwise = []
-          return ([(renamed_ie, gres)],
-                  dodgy_warn)
+          -- a wildcard matching nothing leaves the import unused, which is an
+          -- error on its own, so there is no dodgy-import warning for it
+          return ([(renamed_ie, gres)], [])
 
         _other -> failLookupWith IllegalImport
         -- could be IEModuleContents, IEGroup, IEDoc, IEDocNamed...
@@ -1982,6 +1979,8 @@ type ImportDeclUsage
      , [Name]              -- What is imported but *not* used
      , [NamespaceSpecifier GhcRn] )  -- Unused wildcards
 
+-- ghc-condensed: TcRnUnusedImport is an error with no flag, so every
+-- unused import reported here fails the module.
 warnUnusedImportDecls :: TcGblEnv -> HscSource -> RnM ()
 warnUnusedImportDecls gbl_env hsc_src
   = do { uses <- readMutVar (tcg_used_gres gbl_env)

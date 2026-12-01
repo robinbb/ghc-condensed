@@ -10,10 +10,8 @@ Functions to run the pandoc Lua scripting engine.
 -}
 module PandocCLI.Lua (runLuaInterpreter, getEngine) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (($), (.))

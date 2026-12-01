@@ -3,12 +3,10 @@ module Basement.Alg.Mutable
     ) where
 
 import           GHC.Types
-import           GHC.Prim
 import           Basement.Compat.Base
 import           Basement.Numerical.Additive
 import           Basement.Numerical.Multiplicative
 import           Basement.Types.OffsetSize
-import           Basement.PrimType
 import           Basement.Monad
 import           Basement.Alg.Class
 

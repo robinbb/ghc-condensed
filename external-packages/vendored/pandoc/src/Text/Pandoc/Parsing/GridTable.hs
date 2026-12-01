@@ -27,9 +27,9 @@ module Text.Pandoc.Parsing.GridTable
   )
 where
 
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 
 import Data.List (all, drop, length, map, null, repeat, replicate, reverse,
                   splitAt, sum, zip, zip3, zipWith, zipWith3)

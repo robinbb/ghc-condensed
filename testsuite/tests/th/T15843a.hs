@@ -7,8 +7,6 @@ import Prelude (fromInteger)
 
 import Data.Bool (Bool(False))
 
-import Language.Haskell.TH
-
 first_of_2 = [| (909,) |]
 
 second_of_2 = [| (,909) |]

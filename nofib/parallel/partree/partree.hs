@@ -17,7 +17,6 @@ import System.IO (putStrLn)
 import Prelude (Integral(mod, quot), Num((+)), seq)
 
 import System.Environment(getArgs)
-import Control.Parallel
 import Tree
 
 main = do [arg1,arg2] <- getArgs

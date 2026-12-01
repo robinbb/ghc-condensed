@@ -9,7 +9,7 @@ import Data.Int (Int)
 import System.IO (IO)
 import Prelude (undefined)
 
-import Data.IORef (IORef, newIORef, readIORef, writeIORef)
+import Data.IORef (IORef, readIORef, writeIORef)
 import System.IO.Unsafe (unsafePerformIO)
 
 {-# NOINLINE scServerState #-}

@@ -18,9 +18,7 @@ module Hledger.Cli.DocFiles (
 
   ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=), (>>))
 
 import Data.List (lookup, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

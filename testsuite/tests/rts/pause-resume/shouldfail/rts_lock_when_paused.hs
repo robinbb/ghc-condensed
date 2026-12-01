@@ -7,8 +7,6 @@ import System.IO (IO)
 import Control.Concurrent
 import Foreign
 import Foreign.C
-import System.Exit
-import System.Timeout
 
 foreign import ccall safe "rts_pause_lock.h assertDoneAfterOneSecond"
     safe_assertDoneAfterOneSecond_c :: Ptr CInt -> IO ()

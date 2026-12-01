@@ -10,7 +10,6 @@ import Prelude (Num((+)), seq)
 -- This program develops a space leak if sfoldl isn't compiled with some
 -- care.  See comment about polymorphic recursion in TcMonoBinds.lhs
 
-import System.Environment (getArgs)
 import GHC.IO
 
 sfoldl :: (a -> Int -> a) -> a -> [Int] -> a

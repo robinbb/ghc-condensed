@@ -14,8 +14,7 @@ Parses command-line options and calls the appropriate readers and
 writers.
 -}
 module Main where
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
 import Data.List (takeWhile)
 import Data.Maybe (Maybe(Just))
 import Data.Either (Either(Left, Right))

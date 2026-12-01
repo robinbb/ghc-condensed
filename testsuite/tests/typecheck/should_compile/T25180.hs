@@ -92,3 +92,5 @@ usum3_2 = _
 --     (bound at <wired into compiler>)
 usum3_3 :: c -> (# a | b | c #)
 usum3_3 = _
+-- the imports supply hole fits; an unused import is an error
+_uses = (swap, SPEC)

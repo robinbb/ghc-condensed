@@ -69,10 +69,7 @@ module Data.OrdPSQ.Internal
     , valid
     ) where
 
-import Prelude (fromInteger)
-
 import           Control.DeepSeq  (NFData (rnf))
-import           Data.Foldable    (Foldable (foldl'))
 import qualified Data.List        as List
 import           Data.Maybe       (isJust, fromMaybe)
 import           Data.Traversable

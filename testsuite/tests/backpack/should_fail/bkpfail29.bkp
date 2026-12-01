@@ -1,11 +1,9 @@
 unit p where
     signature A where
-        import Prelude
         data S
         type T = S
 unit q where
     signature A where
-        import Prelude
         data T
         type S = T
 unit r where

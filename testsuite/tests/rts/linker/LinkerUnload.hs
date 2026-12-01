@@ -5,9 +5,6 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 import GHC
 import GHC.Unit.State
 import GHC.Driver.Env
-import GHC.Driver.Session
-import GHC.Driver.Backend
-import GHC.Runtime.Interpreter
 import qualified GHC.Linker.Loader as Loader
 import System.Environment
 import GHC.Utils.Monad ( MonadIO(..) )

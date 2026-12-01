@@ -20,10 +20,9 @@
 
 module Database.Persist.TH.ForeignRefSpec where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True))
@@ -33,25 +32,13 @@ import Data.Monoid (Monoid(mconcat))
 import Text.Show (Show(show))
 import Prelude (error)
 
-import Control.Applicative (Const (..))
-import Data.Aeson
 import Data.ByteString.Lazy.Char8 ()
-import Data.Coerce
-import Data.Functor.Identity (Identity (..))
-import Data.Int
-import qualified Data.List as List
 import Data.Proxy
-import Data.Text (Text, pack)
-import GHC.Generics (Generic)
 import Test.Hspec
-import Test.Hspec.QuickCheck
-import Test.QuickCheck.Arbitrary
-import Test.QuickCheck.Gen (Gen)
 
 import Database.Persist
 import Database.Persist.EntityDef.Internal
 import Database.Persist.Sql
-import Database.Persist.Sql.Util
 import Database.Persist.TH
 import TemplateTestImports
 

@@ -1,3 +1,3 @@
 module T14128a where
 
-import {-# SOURCE #-} T14128
+import {-# SOURCE #-} T14128 ()

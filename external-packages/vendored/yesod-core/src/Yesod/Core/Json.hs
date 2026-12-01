@@ -37,9 +37,8 @@ module Yesod.Core.Json
     , contentTypeHeaderIsJson
     ) where
 
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (map, (++))
 import Data.Maybe (Maybe(Just), maybe)

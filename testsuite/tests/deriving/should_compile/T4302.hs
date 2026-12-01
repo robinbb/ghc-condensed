@@ -5,7 +5,6 @@ import Data.Functor (Functor)
 import Data.Eq (Eq)
 import Data.Ord (Ord)
 
-import Data.Ix
 import Data.Typeable
 import Data.Data
 import Data.Foldable

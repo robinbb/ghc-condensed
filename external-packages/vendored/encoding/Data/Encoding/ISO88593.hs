@@ -504,14 +504,12 @@ module Data.Encoding.ISO88593(ISO88593(..)) where
 
 import Data.Encoding.Base
 import Data.Encoding.ByteSource
-import Data.Encoding.ByteSink
 import Data.Encoding.Exception
 import Data.CharMap
 import Data.Array.Static
 import Data.Map.Static
 import Control.Throws
 import Prelude hiding (lookup)
-import Data.Word
 
 import Data.Typeable
 

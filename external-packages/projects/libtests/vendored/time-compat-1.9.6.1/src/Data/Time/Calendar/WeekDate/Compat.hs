@@ -39,9 +39,6 @@ import Data.Time.Calendar.Private
 import Data.Time.Calendar.OrdinalDate
 #endif
 
-import Control.DeepSeq (NFData (..))
-import Data.Hashable (Hashable (..))
-
 
 #if !MIN_VERSION_time(1,11,0)
 data FirstWeekType

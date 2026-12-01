@@ -6,7 +6,6 @@ import Data.String (fromString)
 import Prelude
 
 import Data.Text (Text)
-import Data.List (foldl')
 import Data.Maybe (fromMaybe)
 
 import Language.PureScript.Crash (internalError)

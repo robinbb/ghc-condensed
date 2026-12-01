@@ -6,8 +6,6 @@ import Data.String (String)
 import System.IO (IO, print)
 
 import Data.Proxy (Proxy(..))
-import GHC.Exts (withDict)
-import GHC.TypeLits (Symbol)
 import GHC.Exts
 
 newtype SSymbol (s :: Symbol) = SSymbol String

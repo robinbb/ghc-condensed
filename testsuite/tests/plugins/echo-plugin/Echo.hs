@@ -6,7 +6,6 @@ import GHC.Plugins
 import GHC.Tc.Plugin
 import GHC.Tc.Utils.Monad
 import qualified GHC.Tc.Utils.Monad as Utils
-import GHC.Types.Unique.FM ( emptyUFM )
 import System.IO
 
 plugin :: Plugin

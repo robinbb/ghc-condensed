@@ -17,13 +17,13 @@
 > import Data.String (String)
 > import Text.Show (Show(show))
 > import Prelude (Num((+), (-)), fromIntegral)
-> import BSPT (BSPT(..),Status(..),countLeaves,scanLine,foldBSPT)
-> import EuclidGMS (Point(..),Line,Face(..),Region,getRegion,
->		    Faces,mkFace,section,drawSegment,Segment,Partition)
+> import BSPT (BSPT(..),countLeaves,scanLine,foldBSPT)
+> import EuclidGMS (Point(..),Face(..),getRegion,
+>		    Faces,mkFace,drawSegment)
 > import Stdlib (mapcat,middle,const3)
 > import Params (renderTop,renderHeight,renderLeft,windowWidth)
 > import GeomNum
-> import MGRlib (line,func,movePrintTo,writeVert)
+> import MGRlib (func,movePrintTo,writeVert)
 
  	render - fills in the image with a hashed pattern
  		Algorithm creates scan_line segments from

@@ -9,8 +9,8 @@
 
 module P2P.Http.Url where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False), not, otherwise, (||))

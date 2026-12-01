@@ -2,7 +2,6 @@
 module T21328 where
 
 import GHC.Exts
-import Type.Reflection
 
 type family F x
 type instance F x = x

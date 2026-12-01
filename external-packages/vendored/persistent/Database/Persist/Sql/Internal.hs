@@ -28,7 +28,6 @@ import Data.Monoid (Monoid(mappend, mconcat))
 import Prelude (Integer, error)
 
 import Control.Applicative ((<|>))
-import Data.Monoid (mappend, mconcat)
 import Data.Text (Text)
 import qualified Data.Text as T
 

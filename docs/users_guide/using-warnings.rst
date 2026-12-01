@@ -16,6 +16,8 @@ Use ``-W⟨wflag⟩`` to turn on an individual warning or a collection, or use
 Use ``-Werror`` to make all warnings into fatal errors, or ``-Werror=⟨wflag⟩`` to
 make a specific warning into an error. Reverse this with ``-Wwarn`` to make all
 warnings non-fatal, or ``-Wwarn=⟨wflag⟩`` to make a specific warning non-fatal.
+One former warning is a plain error in this compiler and has no flag: an
+unused import (see :ref:`unused imports <unused-imports>`).
 
 .. note::
    In GHC < 8 the syntax for ``-W⟨wflag⟩`` was ``-fwarn-⟨wflag⟩``
@@ -97,7 +99,6 @@ as ``-Wno-...`` for every individual warning in the group.
         * :ghc-flag:`-Wunused-binds`
         * :ghc-flag:`-Wunused-matches`
         * :ghc-flag:`-Wunused-foralls`
-        * :ghc-flag:`-Wunused-imports`
         * :ghc-flag:`-Wincomplete-patterns`
         * :ghc-flag:`-Wdodgy-exports`
         * :ghc-flag:`-Wdodgy-imports`
@@ -1776,22 +1777,23 @@ of ``-W(no-)*``.
     banged pattern (see :ref:`bang-patterns`) is *not* a no-op, because
     it forces evaluation, and is useful as an alternative to ``seq``.
 
-.. ghc-flag:: -Wunused-imports
-    :shortdesc: warn about unnecessary imports
-    :type: dynamic
-    :reverse: -Wno-unused-imports
-    :category:
+.. _unused-imports:
 
-    :since: at least 5.04
+.. index::
+   single: unused imports
+   single: imports, unused
 
-    .. index::
-       single: unused imports, warning
-       single: imports, unused
-
-    Report any modules that are explicitly imported but never used.
-    However, the form ``import M()`` is never reported as an unused
-    import, because it is a useful idiom for importing instance
-    declarations, which are anonymous in Haskell.
+An import the module makes no use of is an error in this compiler, not a
+warning, and there is no flag for it: ``-Wunused-imports`` and its
+``-Wno-``, ``-Werror=`` and ``-Wwarn=`` forms no longer exist. A module
+that imports a module and uses nothing from it, or lists a name in an
+import list and uses nothing of it, does not compile; a ``{-# SOURCE #-}``
+import that no import cycle requires draws a warning no flag turns off.
+The form ``import M()``
+is never reported, because it is a useful idiom for importing instance
+declarations, which are anonymous in Haskell, and neither is
+``import Prelude hiding (...)``. ``-ddump-minimal-imports`` (see
+:ref:`hi-options`) writes the import lists a module needs.
 
 .. ghc-flag:: -Wunused-matches
     :shortdesc: warn about variables in patterns that aren't used

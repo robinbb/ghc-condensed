@@ -4,7 +4,6 @@ module T27124a where
 
 import Data.Eq ((==))
 import Control.Monad ((>>))
-import Data.String (fromString)
 
 import Data.Bool (Bool(False, True))
 import Data.Function ((.))

@@ -6,7 +6,6 @@ module T14270a where
 import Data.Bool (Bool(True))
 
 import Data.Kind
-import Data.Proxy
 
 data T a = T1 (T a) | T2
 

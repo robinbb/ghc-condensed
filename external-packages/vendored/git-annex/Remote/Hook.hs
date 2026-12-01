@@ -8,9 +8,7 @@
 
 module Remote.Hook (remote) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Bool (Bool(False, True))
 import Data.Function (const, ($), (.))

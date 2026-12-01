@@ -19,9 +19,8 @@ module Text.Pandoc.Translations (
                          , translateTerm
                          )
 where
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 import Data.List (map, null)
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right))

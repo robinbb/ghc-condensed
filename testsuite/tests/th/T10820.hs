@@ -11,7 +11,6 @@ import Control.Monad (Monad((>>=)))
 import System.IO (print)
 
 import Language.Haskell.TH.Syntax
-import GHC.LanguageExtensions
 
 main = do
   print $(isExtEnabled Cpp                  >>= lift)

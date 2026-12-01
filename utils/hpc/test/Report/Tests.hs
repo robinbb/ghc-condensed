@@ -2,8 +2,6 @@ module Report.Tests (reportTests) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
-import System.IO (FilePath, IO)
-
 import qualified System.FilePath as FP
 import Test.Tasty (TestTree, testGroup)
 import qualified Data.ByteString.Lazy.UTF8 as BS

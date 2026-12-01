@@ -7,7 +7,7 @@ module T17904
     , differenceWith
     ) where
 
-import GHC.Exts ( TYPE, Int (..)  )
+import GHC.Exts ( TYPE  )
 import Prelude hiding (lookup)
 
 class Hashable a where

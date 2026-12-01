@@ -5,7 +5,6 @@
 module Yesod.Routes.TH.Internal where
 
 import Prelude hiding (exp)
-import Data.List (foldl')
 import Data.Maybe (mapMaybe)
 -- newName is hidden so the only one in scope is the 'Quote' class method
 -- (re-exported by th-compat); with template-haskell < 2.17 the monomorphic

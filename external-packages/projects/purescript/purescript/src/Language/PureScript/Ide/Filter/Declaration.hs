@@ -8,7 +8,6 @@ import Data.String (fromString)
 
 import Protolude                     hiding (isPrefixOf)
 
-import Control.Monad.Fail (fail)
 import Data.Aeson (FromJSON(..), ToJSON(..), withText)
 
 data DeclarationType

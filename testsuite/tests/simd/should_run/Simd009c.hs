@@ -16,7 +16,6 @@ import Text.Show (Show(show))
 import System.IO (IO, putStrLn)
 
 import Control.Monad ( unless )
-import Data.Foldable ( for_ )
 import GHC.Exts
 import GHC.Prim
 import Language.Haskell.TH ( CodeQ )

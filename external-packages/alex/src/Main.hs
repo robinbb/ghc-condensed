@@ -397,7 +397,8 @@ optNoWarnings =
     [ "missing-signatures"
     , "tabs"
     , "unused-binds"
-    , "unused-imports"
+    -- not unused-imports: this compiler has no such flag (an unused import
+    -- is an error), and the wrapper trims the generated lexer's imports
     ]
 
 importsToInject :: Target -> [CLIFlags] -> String

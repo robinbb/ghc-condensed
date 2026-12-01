@@ -19,7 +19,7 @@ import Prelude (Num((+)))
 import Test.Framework.Utilities
 
 import Text.PrettyPrint.ANSI.Leijen
-    ( (<>), char, empty, fill, hcat, line, text, Doc )
+    ( char, empty, fill, hcat, line, text, Doc )
 
 data Cell = TextCell Doc
           | SeperatorCell

@@ -13,7 +13,6 @@ import qualified Listtest
 import qualified Maptest
 import qualified Pathtest
 import qualified Strtest
-import qualified IOtest
 import qualified Bitstest
 import qualified Eithertest
 import qualified CRC32GZIPtest

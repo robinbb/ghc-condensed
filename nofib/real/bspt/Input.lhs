@@ -5,7 +5,6 @@ import Data.List ((++))
 import Interpret
 import Euclid
 import Params
-import GeomNum
 operationsBatch :: Operations
 -- Using more points makes the benchmark unstable wrt. GC.
 operationsBatch = [(Polygon,temp0++temp1++temp2++temp3++temp4++temp5++[]),

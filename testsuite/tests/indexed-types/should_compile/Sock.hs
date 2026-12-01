@@ -8,7 +8,6 @@ module Sock where
 import System.IO (IO)
 import Prelude (undefined)
 
-import Data.Proxy
 import Data.Kind
 
 data Message

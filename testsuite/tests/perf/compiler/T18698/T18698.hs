@@ -6,7 +6,11 @@ module Blowup (Ps(..)) where
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Data.Coerce
-import Data.Semigroup (Semigroup(..), Last(..))
+import Data.Semigroup (Semigroup(..))
+#if defined(COERCE)
+-- used by the coerce variant alone; an unused import is an error
+import Data.Semigroup (Last(..))
+#endif
 
 -- N.B. This was original Data.Semigroup.Option, which was deprecated
 newtype Option a = Option (Maybe a)

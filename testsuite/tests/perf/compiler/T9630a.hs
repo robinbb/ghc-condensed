@@ -20,7 +20,7 @@ import Data.Monoid (Monoid(mappend, mempty))
 import Data.ByteString.Builder (Builder)
 import Data.ByteString as B
 import GHC.Generics
-import Control.Applicative (Applicative (..), (<$>))
+import Control.Applicative (Applicative (..))
 
 class Serialize t where
     put :: Putter t

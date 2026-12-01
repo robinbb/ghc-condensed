@@ -7,12 +7,9 @@ module Cg008 (hashStr) where
 
 import Data.Bool (otherwise)
 
-import Foreign.C
 import Data.Word
 import Foreign.Ptr
 import GHC.Exts
-
-import Control.Exception
 
 hashStr  :: Ptr Word8 -> Int -> Int
 hashStr (Ptr a#) (I# len#) = loop 0# 0#

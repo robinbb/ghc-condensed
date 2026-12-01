@@ -2,8 +2,6 @@
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import Foreign.C.String
 import Control.Monad
-import System.FilePath
-import Foreign.Ptr
 
 -- Type of paths is different on Windows
 #if defined(mingw32_HOST_OS)

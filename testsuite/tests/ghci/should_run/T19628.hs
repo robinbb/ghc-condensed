@@ -15,7 +15,6 @@ import Prelude (Num((+)), undefined)
 import GHC.Exts
 import GHC.Arr
 
-import Data.Kind
 import Control.Exception
 
 import T19628a

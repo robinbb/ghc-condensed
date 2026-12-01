@@ -7,7 +7,7 @@ import System.IO (print)
 import E
 -- C imports B
 -- In interface file see source module dependencies: B
-import C
+import C ()
 
 -- Instance for B only available from B.hi not B.hi-boot, so tests we load
 -- that.

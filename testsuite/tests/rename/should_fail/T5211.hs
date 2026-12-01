@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -fwarn-unused-imports  #-}
 module RedundantImport where
 
 import Data.Function ((.))

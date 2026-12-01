@@ -56,7 +56,6 @@ import Yesod.Core.Handler
 import Language.Haskell.TH hiding (cxt, instanceD)
 import Language.Haskell.TH.Syntax
 import Data.ByteString.Lazy.Char8 ()
-import Data.List (foldl')
 import Data.Maybe
 import Control.Monad
 import Yesod.Routes.TH

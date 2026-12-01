@@ -10,17 +10,17 @@
 
 > import Sub_Core1
 
-> import Sub_Core2
+> import Sub_Core2 ()
 
 > import Sub_Core3
 
-> import Sub_Core4
+> import Sub_Core4 ()
 
 > import Type_defs
 
 > import Core_datatype
 
-> import Vtslib
+> import Vtslib ()
 
 > build_trm :: Sgn -> Flagged_ITrm -> Trm
 

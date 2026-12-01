@@ -1,3 +1,6 @@
+K.hs:2:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘J’
+
 [ 1 of 13] Compiling A[boot]          ( A.hs-boot, A.o-boot )
 [ 2 of 13] Compiling B                ( B.hs, B.o )
 [ 3 of 13] Compiling C[boot]          ( C.hs-boot, C.o-boot )

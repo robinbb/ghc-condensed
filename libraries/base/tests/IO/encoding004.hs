@@ -10,13 +10,8 @@ import Data.String (String)
 import Text.Show (Show(show))
 import Prelude (Integral(div, mod), Num((*), (+), (-)), error, fromIntegral)
 import System.IO
-import System.Directory
-import Data.Char
-import System.Process
 import Control.Monad
 import qualified Data.ByteString as BS
-import System.Environment
-import System.Exit
 import System.FilePath
 import Data.Maybe
 import qualified Data.Map as M

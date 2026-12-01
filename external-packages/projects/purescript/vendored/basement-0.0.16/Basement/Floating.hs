@@ -15,7 +15,6 @@ module Basement.Floating
 
 import           GHC.Types
 import           GHC.Prim
-import           GHC.Float
 import           GHC.Word
 import           GHC.ST
 import           Basement.Compat.Base

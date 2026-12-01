@@ -12,7 +12,6 @@ import Control.Exception
 import System.Environment
 import System.IO
 import Debug.Trace (trace)
-import Data.Maybe
 import Data.List (isInfixOf)
 
 main = do

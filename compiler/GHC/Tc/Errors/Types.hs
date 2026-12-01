@@ -3707,7 +3707,9 @@ data TcRnMessage where
   TcRnImportLookup :: !ImportLookupReason -- ^ Details about the error
                    -> TcRnMessage
 
-  {-| TcRnUnusedImport is a group of errors about unused imports.
+  {-| TcRnUnusedImport is a group of errors about unused imports. In this
+      fork they are errors with no flag (there is no -Wunused-imports):
+      a module with an unused import does not compile.
   -}
   TcRnUnusedImport :: !(ImportDecl GhcRn) -- ^ The import
                    -> !UnusedImportReason -- ^ Details about the error
@@ -6178,15 +6180,6 @@ data DodgyImportsReason =
       DodgyImports_hiding
   -}
   DodgyImportsHiding !ImportLookupReason
-  |
-  {-| A namespace-specified wildcard @type ..@ or @data ..@ does not match
-      any names in the imported module.
-
-      Test cases:
-        T25901_imp_dodgy_1
-        T25901_imp_dodgy_2
-  -}
-  DodgyImportsWildcard !ModuleName !(NamespaceSpecifier GhcPs)
   deriving (Generic)
 
 -- | Different types of warnings for dodgy exports.

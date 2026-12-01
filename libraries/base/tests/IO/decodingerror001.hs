@@ -5,8 +5,6 @@ import Data.Function (($))
 import Control.Monad
 import System.IO
 import System.IO.Error
-import GHC.IO.Encoding (utf8)
-import GHC.IO.Handle (hSetEncoding)
 
 testfiles = ["decodingerror001.in1", "decodingerror001.in2"]
 

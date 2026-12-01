@@ -16,7 +16,7 @@ import System.IO (IO, print, putStrLn)
 import Control.Concurrent
 import Control.Monad
 import Foreign.C.Types
-import GHC.Conc.Sync (ThreadId(..), forkOn, myThreadId, setNumCapabilities)
+import GHC.Conc.Sync (ThreadId(..))
 import GHC.Exts (ThreadId#)
 
 foreign import ccall unsafe "rts_enableStopNextBreakpoint"

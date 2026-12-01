@@ -1,6 +1,6 @@
 module LookupSub where
 import qualified LookupSubA
-import qualified LookupSubB
+import qualified LookupSubB ()
 
 data FD = FD
 

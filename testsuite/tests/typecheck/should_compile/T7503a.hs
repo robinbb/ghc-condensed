@@ -1,7 +1,6 @@
 {-# LANGUAGE ExistentialQuantification, GADTs #-}
 module T7503a where
     import Data.Kind
-    import GHC.Exts hiding (Any)
 
     data WrappedType = forall a. WrapType a
 

@@ -2,7 +2,6 @@
 {-# LANGUAGE TemplateHaskell #-}
 module TemplateHaskellSplices where
 
-import GHC.Records (getField)
 
 import Prelude
 

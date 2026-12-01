@@ -12,11 +12,8 @@ module Text.Pandoc.Readers.Typst.Parsing
     chunks,
   )
 where
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Data.String (fromString)
-import GHC.IsList (fromList, fromListN, toList)
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=), (>>))
+import GHC.IsList (fromListN, toList)
 import Data.List (drop, reverse, take)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool)

@@ -9,9 +9,6 @@
 
 module Annex.PidLock where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Tuple (fst)
 import Data.Bool (otherwise)
 import Data.Function (const, ($), (.))

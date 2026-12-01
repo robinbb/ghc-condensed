@@ -13,9 +13,7 @@ module Utility.DottedVersion (
 	normalize,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (length, map, replicate, reverse, sum, take, (++))
 import Data.Function (($))

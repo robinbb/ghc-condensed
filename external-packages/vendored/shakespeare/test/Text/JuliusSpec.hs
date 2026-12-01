@@ -17,7 +17,6 @@ import qualified Data.Text.Lazy as T
 import qualified Data.List
 import qualified Data.List as L
 import Data.Text (Text, pack, unpack)
-import Data.Monoid (mappend)
 import Data.Aeson (toJSON)
 
 join :: [String] -> String

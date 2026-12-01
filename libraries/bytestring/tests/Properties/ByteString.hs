@@ -30,7 +30,6 @@
 #if defined(BYTESTRING_SHORT)
 module Properties.ShortByteString (tests) where
 import qualified Data.ByteString.Short as B
-import qualified Data.ByteString.Short.Internal as B
 #define BYTESTRING_TYPE B.ShortByteString
 #elif !(defined BYTESTRING_LAZY)
 module Properties.ByteString (tests) where
@@ -65,11 +64,8 @@ import Text.Read
 import Prelude hiding (head, tail)
 import Control.Arrow
 import Data.Char
-import Data.Data (toConstr, showConstr, Data)
 import Data.Foldable
-import Data.Generics.Text (gread, gshow)
 import qualified Data.List as List
-import qualified Data.List.NonEmpty as NE
 import Data.Semigroup
 import Data.String
 import Data.Tuple
@@ -78,7 +74,17 @@ import Test.Tasty
 import Test.Tasty.QuickCheck
 import QuickCheckUtils
 
-#ifdef BYTESTRING_LAZY
+-- an unused import is an error: the Data and generic-show properties and
+-- the inits/tails against NonEmpty are not run for ShortByteString, and
+-- the Char8 configurations import Data.Int above
+#ifndef BYTESTRING_SHORT
+import Data.Data (toConstr, showConstr)
+import qualified Data.List.NonEmpty as NE
+#ifndef BYTESTRING_CHAR8
+import Data.Generics.Text (gshow)
+#endif
+#endif
+#if defined(BYTESTRING_LAZY) && !defined(BYTESTRING_CHAR8)
 import Data.Int
 #endif
 

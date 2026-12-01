@@ -12,11 +12,8 @@
 
 module Database.Persist.TH.SumSpec where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import GHC.OverloadedLabels (fromLabel)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Bool (Bool(True))
 

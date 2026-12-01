@@ -8,15 +8,12 @@ module TestUtils
   , symlinkOrCopy
   , supportsSymlinks
   ) where
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 import Prelude ()
 import System.Directory.Internal.Prelude
 import System.Directory.Internal
 import System.Directory.OsPath
-import Data.String (IsString(fromString))
+import Data.String (IsString)
 import System.OsPath ((</>), normalise, takeDirectory)
 #if defined(mingw32_HOST_OS)
 import qualified System.Win32 as Win32

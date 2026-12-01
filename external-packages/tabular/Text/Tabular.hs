@@ -14,7 +14,7 @@ import Control.Monad (Monad(return, (>>)), mapM)
 import Text.Show (Show)
 
 import Data.List (intersperse)
-import Control.Monad.State (evalState, State, get, put)
+import Control.Monad.State (evalState, get, put)
 
 data Properties = NoLine | SingleLine | DoubleLine
                 deriving (Show)

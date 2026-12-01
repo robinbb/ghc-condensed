@@ -23,7 +23,6 @@ import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (foldr1)
 
-import Interval
 import Kolor
 import Types
 

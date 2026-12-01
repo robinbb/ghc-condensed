@@ -23,7 +23,7 @@ import Control.Monad ((>>=), (>>))
 import Prelude (fromInteger)
 
 import Control.Monad (when, return)
-import Data.Function (($), (.), const)
+import Data.Function (($), const)
 import Data.IORef (readIORef, writeIORef, IORef, newIORef) -- NB: explicit import list to avoid name clash with modifyIORef'
 import Data.Maybe (Maybe(Nothing, Just))
 import Data.Ord ((>))

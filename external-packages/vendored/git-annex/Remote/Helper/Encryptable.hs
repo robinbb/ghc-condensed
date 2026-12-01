@@ -28,9 +28,6 @@ module Remote.Helper.Encryptable (
 	highRandomQualityField
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Either (Either(Left, Right), either)
 import Data.Tuple (fst)
 import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))

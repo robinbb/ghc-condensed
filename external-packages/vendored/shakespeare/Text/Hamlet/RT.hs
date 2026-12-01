@@ -26,7 +26,6 @@ import Text.Show (Show)
 import Prelude (error)
 
 import Text.Shakespeare.Base
-import Data.Monoid (mconcat)
 import Control.Monad (liftM, forM)
 import Control.Exception (Exception)
 import Data.Typeable (Typeable)

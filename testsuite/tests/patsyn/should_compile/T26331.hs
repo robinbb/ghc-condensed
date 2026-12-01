@@ -9,7 +9,7 @@ module T26331 where
 
 import Prelude (error)
 
-import Data.Kind (Constraint, Type)
+import Data.Kind (Type)
 
 type Apply :: (k1 ~> k2) -> k1 -> k2
 type family Apply (f :: k1 ~> k2) (x :: k1) :: k2

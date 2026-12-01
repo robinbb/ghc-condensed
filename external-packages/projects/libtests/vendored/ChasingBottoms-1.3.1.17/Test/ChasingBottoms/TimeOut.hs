@@ -40,8 +40,6 @@ import Control.Concurrent
 import Data.Dynamic
 import qualified Control.Exception as E
 
-import {-# SOURCE #-} qualified Test.ChasingBottoms.IsBottom as B
-
 data Result a
   = Value a
   | NonTermination

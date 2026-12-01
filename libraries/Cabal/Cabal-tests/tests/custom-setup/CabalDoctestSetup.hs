@@ -126,8 +126,7 @@ import Distribution.Simple.LocalBuildInfo
        compiler, withExeLBI, withLibLBI, withPackageDB, withTestLBI
        )
 import Distribution.Simple.Setup
-       ( CommonSetupFlags(..)
-       , BuildFlags(..)
+       ( BuildFlags(..)
        , HaddockFlags (..)
        , emptyBuildFlags,
        fromFlag)

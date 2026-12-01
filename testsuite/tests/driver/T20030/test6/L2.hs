@@ -1,2 +1,2 @@
 module L2 where
-import L2_2
+import L2_2 ()

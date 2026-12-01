@@ -12,8 +12,7 @@ module Utility.MoveFile (
 	moveFile,
 ) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Either (Either(Left, Right))
 import Data.Bool (Bool(False), otherwise)

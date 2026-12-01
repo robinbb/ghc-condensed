@@ -38,9 +38,8 @@ module Hledger.Read.TimedotReader (
 )
 where
 
-import Data.Eq ((==))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 
 import Data.List (concat, filter, length, lookup, map, (++))
 import Data.Maybe (Maybe(Just, Nothing))

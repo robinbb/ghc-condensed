@@ -1,8 +1,6 @@
 module Main where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=), (>>))
 
 import System.IO (IO)
 

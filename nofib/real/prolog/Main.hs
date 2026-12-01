@@ -25,7 +25,6 @@ import Version
 import Data.List(nub)--1.3
 
 import Control.Monad
-import System.Environment
 import System.IO.Error (catchIOError)
 import NofibUtils
 

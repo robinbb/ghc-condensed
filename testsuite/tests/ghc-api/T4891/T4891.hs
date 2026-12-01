@@ -9,26 +9,16 @@ import Data.Bool (Bool(False))
 import Data.Function (($))
 import System.IO (IO, putStrLn)
 
-import GHC.ByteCode.Linker
 import GHC.Core.Opt.Monad
-import Data.Array
-import GHC.Core.DataCon
 import GHC
 import GHC.Exts.Heap
 import GHC.Driver.Ppr
-import GHC.Linker.Loader
 import GHC.Runtime.Heap.Inspect
 import GHC.Tc.Utils.Env
-import GHC.Core.Type
-import GHC.Tc.Utils.Monad
-import GHC.Tc.Utils.TcType
-import Control.Applicative
 import GHC.Types.Name (getOccString)
 import Unsafe.Coerce
 import Control.Monad
 import Data.Maybe
-import GHC.Data.Bag
-import GHC.Utils.Outputable
 import GHC.Driver.Monad
 import X
 

@@ -39,7 +39,6 @@ module GHC.Internal.System.Environment.Blank
       unsetEnv,
   ) where
 
-import GHC.Internal.Classes ((==))
 import GHC.Internal.Control.Monad ((>>=))
 
 import qualified GHC.Internal.Stack.Types as Rebindable

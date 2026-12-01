@@ -4,7 +4,7 @@ import Data.Maybe (Maybe(Just))
 import Data.Function (($), (.))
 import Control.Monad (Monad(return))
 
-import GHC.Tc.Utils.Monad ( TcPlugin(..), TcPluginSolveResult(..), TcPluginRewriteResult(..) )
+import GHC.Tc.Utils.Monad ( TcPlugin(..), TcPluginSolveResult(..) )
 import GHC.Driver.Plugins ( defaultPlugin, Plugin(..), CommandLineOption )
 import GHC.Types.Unique.FM ( emptyUFM )
 

@@ -29,9 +29,8 @@ module Hakyll.Core.Compiler
     ) where
 
 
-import Data.Eq ((==))
 import Control.Monad ((>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List ((++))
 import Data.Maybe (Maybe)

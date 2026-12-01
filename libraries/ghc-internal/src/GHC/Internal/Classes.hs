@@ -10,8 +10,6 @@
 {-# OPTIONS_GHC -fdefines-known-key-names #-}
     -- Defines Eq, Ord, etc
 
-{-# OPTIONS_GHC -Wno-unused-imports #-}
--- -Wno-unused-imports needed for the GHC.Internal.Tuple import below. Sigh.
 
 {-# OPTIONS_GHC -Wno-unused-top-binds #-}
 -- -Wno-unused-top-binds is there (I hope) to stop Haddock complaining

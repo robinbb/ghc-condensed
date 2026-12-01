@@ -11,10 +11,6 @@ module Utility.Tuple (
 	thd3,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 fst3 :: (a,b,c) -> a
 fst3 (a,_,_) = a
 

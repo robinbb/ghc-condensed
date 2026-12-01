@@ -108,7 +108,7 @@ import Control.Monad.State.Strict
 import GHC.Generics
 import Data.Bifunctor (second)
 import Data.Char (isSpace, ord)
-import Data.List (foldl', intersperse)
+import Data.List (intersperse)
 import Data.List.NonEmpty (NonEmpty((:|)))
 import qualified Data.List.NonEmpty as N
 import qualified Data.IntMap.Strict as IM

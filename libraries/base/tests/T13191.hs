@@ -19,7 +19,6 @@ import System.IO (print)
 import Prelude (Num((-)))
 import Control.Applicative (Applicative (..))
 import Data.Monoid (Sum (..))
-import qualified Data.Array as A
 
 data Tree a = Leaf a a | Node (Tree a) (Tree a)
   deriving (Functor, Foldable, Traversable)

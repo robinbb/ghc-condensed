@@ -77,7 +77,7 @@
 -- prints a Haskell module source code:
 --
 -- @
--- {-# OPTIONS_GHC -fno-warn-unused-imports #-}
+-- 
 -- module DemoLicenses (render) where
 -- import Prelude (String, fst, snd, ($), not, return)
 -- import Control.Monad (forM_)
@@ -283,7 +283,7 @@ simpleConfig
 simpleConfig moduleName imports = ModuleConfig
     { mcRender = "render"
     , mcHeader =
-        [ "{-# OPTIONS_GHC -fno-warn-unused-imports #-}"
+        [ ""
         , "module " ++ moduleName ++ " (render) where"
         , "import Prelude (String, fst, snd, ($), return)"
         , "import Control.Monad (forM_)"

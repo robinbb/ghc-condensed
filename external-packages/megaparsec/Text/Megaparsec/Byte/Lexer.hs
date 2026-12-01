@@ -53,7 +53,6 @@ import Prelude (Integer, Num(fromInteger, negate, (*), (+), (-)), RealFloat,
 
 import Control.Applicative
 import Data.Functor (void)
-import qualified Data.List
 import Data.Proxy
 import Data.Scientific (Scientific)
 import qualified Data.Scientific as Sci

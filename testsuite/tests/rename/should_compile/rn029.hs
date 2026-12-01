@@ -5,7 +5,7 @@ import Prelude (fromInteger)
 
 import Data.Int (Int)
 
-import Data.List ( reverse, sort )
+import Data.List ( reverse )
 
 sort :: Int     -- Clashes with Data.List.sort,
 sort = 4        -- but never used, so OK

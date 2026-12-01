@@ -2,9 +2,7 @@
 -- Tests the basic operation.
 module Main where
 
-import GHC.IsList (fromList, fromListN, toList)
 
-import Data.Char (toUpper)
 import Control.Monad
 import System.Exit
 import System.IO

@@ -13,10 +13,8 @@ import Control.Monad (Monad(return))
 
 import System.IO
 import Language.Haskell.TH
-import Text.PrettyPrint.HughesPJ
 
 import Data.Proxy
-import Data.Kind
 
 $([d| data family F a
       data instance forall a. F (Maybe a) = MkF a |])

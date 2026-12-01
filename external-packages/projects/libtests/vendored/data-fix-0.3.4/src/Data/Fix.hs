@@ -107,7 +107,7 @@ import GHC.Generics         (Generic)
 import Text.Read            (Lexeme (Ident), Read (..), lexP, parens, prec, readS_to_Prec, step)
 
 #if MIN_VERSION_deepseq(1,4,3)
-import Control.DeepSeq (NFData (..), NFData1, rnf1)
+import Control.DeepSeq (NFData (..), NFData1)
 #endif
 
 #if HAS_POLY_TYPEABLE

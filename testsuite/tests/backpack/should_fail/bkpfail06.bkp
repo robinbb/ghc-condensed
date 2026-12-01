@@ -12,7 +12,6 @@ unit qimpl where
         import Prelude
         data T = T Bool
     module H(T(..)) where
-        import Prelude
         import T
 unit q where
     dependency p[H=qimpl:H]

@@ -2,10 +2,6 @@
 
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
-import GHC.Records (getField)
-import Prelude (fromInteger, fromRational, negate)
-import Control.Monad (Monad((>>=)))
-import System.IO (IO)
 import Data.Function
 import System.Environment
 import System.FilePath

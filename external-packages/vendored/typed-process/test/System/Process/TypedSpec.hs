@@ -20,12 +20,10 @@ import System.IO
 import Control.Concurrent.Async (Concurrently (..))
 import Control.Concurrent.STM (atomically)
 import Test.Hspec
-import System.Exit
 import System.IO.Temp
 import qualified Data.ByteString as S
 import qualified Data.ByteString.Lazy as L
 import Data.String (IsString)
-import Data.Monoid ((<>))
 import qualified Data.ByteString.Base64 as B64
 
 #if !MIN_VERSION_base(4, 8, 0)

@@ -15,8 +15,7 @@ module Annex.RemoteTrackingBranch
 	, getRemoteTrackingBranchImportHistory
 	) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Bool (otherwise)
 import Data.Function (($))

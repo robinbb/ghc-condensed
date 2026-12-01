@@ -1,8 +1,6 @@
 {-# LANGUAGE Haskell2010 #-}
 module Examples where
 
-import GHC.Records (getField)
-
 import Prelude
 
 -- | Fibonacci number of given 'Integer'.

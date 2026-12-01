@@ -3,9 +3,6 @@
 
 module Yesod.Core.Internal.LiteApp where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List (null)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (($))

@@ -10,7 +10,7 @@ import Prelude (fromInteger)
 #if MIN_VERSION_base(4,8,0)
 
 import Numeric.Natural
-import Prelude (Integer, abs, fromInteger, toInteger)
+import Prelude (Integer, abs, toInteger)
 
 #else
 

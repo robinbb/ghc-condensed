@@ -1,2 +1,2 @@
 module M where
-import {-# SOURCE #-} L
+import {-# SOURCE #-} L ()

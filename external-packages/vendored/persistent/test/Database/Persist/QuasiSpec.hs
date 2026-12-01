@@ -6,7 +6,7 @@
 module Database.Persist.QuasiSpec where
 
 import Data.String (fromString)
-import GHC.IsList (fromList, fromListN, toList)
+import GHC.IsList (fromListN, toList)
 
 import Prelude hiding (lines)
 

@@ -169,7 +169,6 @@ module Codec.Archive.Tar (
   FormatError(..),
   ) where
 
-import Codec.Archive.Tar.Check
 import Codec.Archive.Tar.Entry
 import Codec.Archive.Tar.Index (hSeekEndEntryOffset)
 import Codec.Archive.Tar.LongNames (decodeLongNames, encodeLongNames, DecodeLongNamesError(..))
@@ -179,8 +178,6 @@ import Codec.Archive.Tar.Types (unfoldEntries, foldlEntries, foldEntries, mapEnt
 import Codec.Archive.Tar.Unpack (unpack, unpackAndCheck)
 import Codec.Archive.Tar.Write (write, writeEntry, write', writeEntry', writeTrailer)
 
-import Control.Applicative ((<|>))
-import Control.Exception (Exception, throw, catch, SomeException(..))
 import qualified Data.ByteString.Lazy as BL
 import System.IO (withFile, IOMode(..))
 import Prelude hiding (read)

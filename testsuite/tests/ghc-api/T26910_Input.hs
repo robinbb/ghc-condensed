@@ -12,13 +12,10 @@
 module T26910_Input where
 
 -- base
-import GHC.IsList (fromList, fromListN, toList)
 
 import Prelude
   hiding ( negate, fromInteger, ifThenElse )  -- the module defines its own
 import qualified Prelude
-import Control.Arrow
-  ( (>>>), arr, first )
 import Data.Kind
   ( Type )
 import Data.Tuple

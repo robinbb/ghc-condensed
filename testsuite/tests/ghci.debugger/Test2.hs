@@ -1,6 +1,6 @@
 module Test2 where
 
-import Prelude  -- prelude-imports: no dump; list the names by hand
+-- the scripts set breakpoints by line number; this line keeps them
 
 f x = g x
 

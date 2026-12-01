@@ -20,7 +20,6 @@ import Data.String (fromString)
 
 import Protolude
 
-import Control.Monad.Fail (fail)
 import Data.Aeson (FromJSON(..), withObject, (.!=), (.:), (.:?))
 import Data.Map qualified as Map
 import Data.Set qualified as Set

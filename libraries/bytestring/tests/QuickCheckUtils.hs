@@ -10,15 +10,15 @@ module QuickCheckUtils
   ) where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
 
 import Data.List (filter, map)
 import Data.Bool (not)
 import Data.Function (($), (.))
 import Data.Functor (Functor(fmap), (<$>))
 import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
+import Data.Eq (Eq)
 import Data.Ord (Ord)
 import Data.Enum (Enum(toEnum))
 import Data.String (String)
@@ -27,13 +27,10 @@ import Prelude (Double, Floating(sqrt), Integral(div), RealFrac(round),
                 error, fromIntegral)
 
 import Test.Tasty.QuickCheck
-import Text.Show.Functions
 
-import Control.Monad        ( liftM2 )
 import Data.Char
 import Data.Word
 import Data.Int
-import System.IO
 import Foreign.C (CChar)
 import GHC.TypeLits (TypeError, ErrorMessage(..))
 import GHC.Stack (withFrozenCallStack, HasCallStack)
@@ -41,9 +38,7 @@ import GHC.Stack (withFrozenCallStack, HasCallStack)
 import qualified Data.ByteString.Short as SB
 import qualified Data.ByteString      as P
 import qualified Data.ByteString.Lazy as L
-
-import qualified Data.ByteString.Char8      as PC
-import qualified Data.ByteString.Lazy.Char8 as LC
+import Text.Show.Functions ()  -- instances only; an unused import is an error
 
 ------------------------------------------------------------------------
 

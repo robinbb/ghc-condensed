@@ -1739,7 +1739,12 @@ packages:
     hunk: the executable's printErr is a String -> ExceptT Status IO (), since
     the point-free binding generalised and every function using it inherited its
     constraint without the monomorphism restriction, which this compiler no longer
-    has
+    has;
+    the six runTests quotations take their QuickCheck arguments from a binding
+    set outside the quotation, since GHC does not count a record field used
+    inside a quotation as a use of its import and an unused import is an error
+    in this compiler
+
 - name: shelly
   version: 1.12.1.1
   tier: 1
@@ -2362,7 +2367,14 @@ packages:
     git: https://github.com/haskell/alex.git
     tag: v3.5.4.2
   tests: true
+  env:
+    # the test Makefile takes alex from PATH, where the nix alex comes first
+    # and writes the pragma of the removed flag; the built one is wanted
+    ALEX: "{bin:alex:exe:alex}"
   patched: >-
+    the test lexers' user code lost the imports GHC reports unused (the
+    rebindable-names blocks of the fork's import pass, GHC.IsList above all),
+    since an unused import is an error here; and
     deliberate exception to the no-modification rule: drops the datatype context
     of Data.Ranged.RangedSet.RSet, which this compiler no longer accepts, and
     indents Main's output block, which began at the indentation of its enclosing
@@ -2370,7 +2382,9 @@ packages:
     is gone. Later hunk: the cabal file names happy as the build tool of the alex
     executable, so that cabal generates its parser with the corpus's happy, whose
     output carries no pragma this compiler rejects, rather than with the one on
-    the PATH
+    the PATH; the generated lexers no longer carry
+    -fno-warn-unused-imports, a flag this compiler lacks
+
 - name: ap-normalize
   version: 0.1.0.1
   tier: 2

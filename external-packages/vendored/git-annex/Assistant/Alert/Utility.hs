@@ -7,8 +7,7 @@
 
 module Assistant.Alert.Utility where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Bool (Bool(True), not, otherwise, (||))
 import Data.Function (id, ($))

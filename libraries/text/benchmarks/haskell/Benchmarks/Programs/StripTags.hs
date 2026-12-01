@@ -15,15 +15,13 @@ module Benchmarks.Programs.StripTags
     ( benchmark
     ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
+import Prelude (fromInteger, negate)
 
 import Data.Tuple (snd)
 import Data.Bool (otherwise, (||))
 import Data.Char (Char)
 import Data.Function (($), (.))
-import Control.Monad (Monad((>>=)))
 import Data.Ord (Ord((>)))
 import Data.Int (Int)
 import System.IO (FilePath)

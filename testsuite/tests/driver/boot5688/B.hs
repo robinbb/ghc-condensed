@@ -2,8 +2,7 @@ module B where
 
 import Text.Show (Show(show))
 
-import D
-
+import D ()
 data B = B
 
 instance Show B where

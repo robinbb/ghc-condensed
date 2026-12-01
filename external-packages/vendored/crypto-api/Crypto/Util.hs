@@ -20,7 +20,7 @@ import qualified Data.ByteString as B
 import qualified Data.ByteString.Lazy as L
 import Data.ByteString.Unsafe (unsafeIndex, unsafeUseAsCStringLen)
 import Data.Bits (shiftL, shiftR)
-import Data.Bits (xor, setBit, shiftR, shiftL)
+import Data.Bits (xor)
 import Control.Exception (Exception, throw)
 import Data.Tagged
 import System.IO.Unsafe

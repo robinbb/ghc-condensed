@@ -24,7 +24,7 @@ module Hledger.Cli.Version (
 where
 
 import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (any, break, concat, drop, length, lookup, map, null,
                   reverse, take, words, (++))

@@ -22,9 +22,7 @@ module Yesod.Persist.Core
     , insert400_
     ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
 
 import Data.List (map)
 import Data.Maybe (Maybe(Just, Nothing))

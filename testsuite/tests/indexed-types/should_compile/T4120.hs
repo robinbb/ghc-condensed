@@ -8,7 +8,6 @@ module Data.Vector.Unboxed where
 import Data.Int (Int)
 import Prelude (error)
 
-import Control.Monad.ST ( ST )
 import Data.Kind (Type)
 
 

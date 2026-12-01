@@ -8,7 +8,6 @@ import GHC.Tc.Types
 import GHC.Tc.Utils.TcType
 import GHC.Tc.Types.Constraint
 import GHC.Core.Predicate
-import GHC.Tc.Solver
 import GHC.Core.Type
 import GHC.Core.Class
 import GHC.Data.Bag

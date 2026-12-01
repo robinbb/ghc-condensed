@@ -3,7 +3,7 @@
 module Main where
 
 import Prelude hiding ((<>))
-import Data.Foldable (for_, traverse_)
+import Data.Foldable (traverse_)
 import Control.Monad (unless)
 import Data.Maybe (listToMaybe)
 import GHC.Data.FastString

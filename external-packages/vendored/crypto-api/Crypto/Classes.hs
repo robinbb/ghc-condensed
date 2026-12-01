@@ -63,28 +63,22 @@ import Prelude (Integral(div, rem), Num((+), (-)), asTypeOf, fromIntegral,
                 undefined)
 
 import Data.Data
-import Data.Typeable
 import Data.Serialize
 import qualified Data.Serialize.Get as SG
 import qualified Data.Serialize.Put as SP
 import qualified Data.ByteString.Lazy as L
 import qualified Data.ByteString as B
-import qualified Data.ByteString.Internal as I
-import Data.ByteString.Unsafe (unsafeUseAsCStringLen)
 import Control.Monad.Trans.Class (lift)
 import Control.Monad.Trans.State (StateT(..), runStateT)
 import Control.Monad (liftM)
 import Data.Bits
-import Data.List (foldl', genericDrop)
-import Data.Word (Word8, Word16, Word64)
+import Data.List (genericDrop)
+import Data.Word (Word8, Word16)
 import Data.Tagged
 import Data.Proxy
 import Crypto.Types
 import Crypto.Random
 import Crypto.Util
-import System.IO.Unsafe (unsafePerformIO)
-import Foreign (Ptr)
-import Foreign.C (CChar(..), CInt(..))
 import System.Entropy
 import {-# SOURCE #-} Crypto.Modes
 

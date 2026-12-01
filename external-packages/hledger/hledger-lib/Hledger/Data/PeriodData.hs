@@ -21,9 +21,7 @@ module Hledger.Data.PeriodData
 , tests_PeriodData
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (foldl, foldl', foldr, length)
 import Data.Maybe (Maybe(Just, Nothing))

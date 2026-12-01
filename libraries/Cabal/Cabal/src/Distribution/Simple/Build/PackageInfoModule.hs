@@ -50,11 +50,6 @@ generatePackageInfoModule pkg_descr lbi =
     supports_rebindable_syntax =
       any ((== EnableExtension RebindableSyntax) . fst) (compilerExtensions (compiler lbi))
 
-    ghc_newer_than minVersion =
-      case compilerCompatVersion GHC (compiler lbi) of
-        Nothing -> False
-        Just version -> version `withinRange` orLaterVersion minVersion
-
 showPkgName :: PackageName -> String
 showPkgName = map fixchar . unPackageName
 

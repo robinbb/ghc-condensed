@@ -9,7 +9,7 @@ import Control.Concurrent
 import Control.Exception
 import Foreign
 
-import System.IO (hFlush,stdout)
+import System.IO (stdout)
 
 -- !!! Try to get two threads into a knot depending on each other.
 

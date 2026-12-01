@@ -11,10 +11,9 @@ module Text.Pandoc.Lua.Module.Structure
   ( documentedModule
   ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))

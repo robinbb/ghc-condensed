@@ -15,7 +15,6 @@ import Control.Applicative (Applicative(pure))
 import Data.Eq (Eq((==)))
 import System.IO (FilePath, IO)
 
-import           Control.Applicative           (pure)
 import           Control.Concurrent            (threadWaitWrite)
 import           Control.Exception             as E (catch, throw)
 import           Control.Monad                 (liftM, when)

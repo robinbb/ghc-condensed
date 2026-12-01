@@ -14,10 +14,6 @@ module Utility.UserInfo (
 	myUserGecos,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List ((++))
 import Data.Maybe (Maybe, maybe)
 import Data.Either (Either(Left, Right), either)

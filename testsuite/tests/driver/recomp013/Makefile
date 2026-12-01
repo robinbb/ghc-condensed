@@ -12,7 +12,7 @@ clean:
 recomp013: clean
 	echo 'module A where { import Prelude (fromInteger); a1 = 5; a2 = 42; a3 = 113 }' > A.hs
 	echo 'module B (module A) where import A hiding (a1)' > B.hs
-	echo 'module C where { import B; import Prelude (fromInteger); a2 = 142 }' > C.hs
+	echo 'module C where { import B; import Prelude (fromInteger); a2 = 142; c = a3 }' > C.hs
 	echo 'first run'
 	'$(TEST_HC)' $(TEST_HC_OPTS) --make C.hs
 	sleep 1

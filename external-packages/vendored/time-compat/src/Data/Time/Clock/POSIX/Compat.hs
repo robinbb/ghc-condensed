@@ -7,4 +7,3 @@ import Data.Time.Orphans ()
 
 import Data.Time
 import Data.Time.Clock.POSIX
-import Data.Time.Clock.System.Compat

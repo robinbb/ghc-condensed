@@ -17,10 +17,6 @@ module Utility.Directory.Stream (
 	isDirectoryPopulated,
 ) where
 
-import Data.Eq ((==))
-import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List (elem)
 import Data.Bool (Bool(False, True), not, otherwise)
 import Data.Function (const, ($))

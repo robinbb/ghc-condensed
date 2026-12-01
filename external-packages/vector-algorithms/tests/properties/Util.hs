@@ -10,9 +10,6 @@ import Prelude (Num((+)))
 import Control.Monad
 import Control.Monad.ST
 
-import Data.Word
-import Data.Int
-
 import qualified Data.ByteString as B
 
 import qualified Data.Vector as V

@@ -13,9 +13,7 @@ module Text.Pandoc.Lua.Marshal.LogMessage
   , typeLogMessage
   ) where
 
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Bool (Bool(False))
 import Data.Function (($), (.))

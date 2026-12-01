@@ -39,9 +39,8 @@ module Text.Pandoc.Templates ( Template
                              ) where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Maybe (Maybe(Nothing))
 import Data.Either (Either(Left, Right))

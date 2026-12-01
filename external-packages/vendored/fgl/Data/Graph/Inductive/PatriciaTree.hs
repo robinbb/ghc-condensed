@@ -44,10 +44,9 @@ import Prelude (Num((+)), error, seq)
 
 import Data.Graph.Inductive.Graph
 
-import           Control.Applicative (liftA2)
 import           Data.IntMap         (IntMap)
 import qualified Data.IntMap         as IM
-import           Data.List           (foldl', sort)
+import           Data.List           (sort)
 import           Data.Maybe          (fromMaybe)
 import           Data.Tuple          (swap)
 

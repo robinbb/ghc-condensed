@@ -24,7 +24,6 @@ import Data.Function (flip, (.))
 import Data.Int (Int)
 import Data.String (String)
 
-import Data.Foldable (foldl')
 import Data.Functor.Classes (Show1(..))
 import Data.Functor.Identity
 import Data.Proxy

@@ -13,9 +13,7 @@ module Text.Pandoc.Writers.LaTeX.Caption
   ( getCaption
   ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=), (>>))
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True))

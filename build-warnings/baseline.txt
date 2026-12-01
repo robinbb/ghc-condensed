@@ -21,6 +21,4 @@ libraries/Cabal/Cabal/src/Distribution/Simple/Setup/Common.hs:38:5: warning: [GH
 libraries/Cabal/Cabal/src/Distribution/Simple/SetupHooks/Rule.hs:163:5: warning: [GHC-68383] [-Wpattern-namespace-specifier] The ‘pattern’ namespace specifier is deprecated.
 libraries/ghc-boot-th/GHC/Boot/TH/Ppr.hs:1:14: warning: [GHC-19244] [-Wtrustworthy-safe] ‘GHC.Boot.TH.Ppr’ is marked as Trustworthy but has been inferred as safe!
 libraries/ghc-internal/src/GHC/Internal/LanguageExtensions.hs:11:34: warning: [GHC-19244] [-Wtrustworthy-safe] ‘GHC.Internal.LanguageExtensions’ is marked as Trustworthy but has been inferred as safe!
-libraries/ghc-internal/src/GHC/Internal/STM.hs:49:1: warning: [GHC-66111] [-Wunused-imports] The import of ‘GHC.Internal.Exception’ is redundant
-libraries/ghc-internal/src/GHC/Internal/STM.hs:50:1: warning: [GHC-66111] [-Wunused-imports] The import of ‘GHC.Internal.IO’ is redundant
 utils/haddock/haddock-api/src/Haddock/Backends/Hyperlinker.hs:19:92: warning: [GHC-68383] [-Wpattern-namespace-specifier] The ‘pattern’ namespace specifier is deprecated.

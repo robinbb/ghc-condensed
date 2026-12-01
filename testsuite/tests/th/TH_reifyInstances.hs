@@ -14,7 +14,6 @@ import Data.Int (Int)
 
 import System.IO
 import Language.Haskell.TH
-import Text.PrettyPrint.HughesPJ
 
 -- classes
 class C1 a where f1 :: a

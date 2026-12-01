@@ -3,14 +3,11 @@
 
 module RemoveEvent (main, test) where
 
-import Data.String (fromString)
-
 import           Data.Acid
 
 import           Control.Monad
 import           Data.SafeCopy
 import           System.Directory
-import           System.Environment
 import           Data.List (isSuffixOf)
 
 import           Control.Exception

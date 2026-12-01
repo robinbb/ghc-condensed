@@ -13,12 +13,10 @@ import Text.Show (Show(show))
 import Prelude (Integer, Integral(div), Num((*), (+), (-)), undefined)
 
 import Data.Data
-import Data.Typeable
 import Language.Haskell.TH as TH
 import Language.Haskell.TH.Quote
 
 import Text.ParserCombinators.Parsec
-import Text.ParserCombinators.Parsec.Char
 
 data Expr  =  IntExpr Integer
            |  AntiIntExpr String

@@ -13,7 +13,7 @@ import Prelude (Integer)
 
 import System.Environment
 
-import LrcPrelude
+import LrcPrelude ()
 import Funcs_Parser_Lazy
 
 import Data_Lazy

@@ -3,11 +3,8 @@ import Data.Function (($), (.))
 import Text.Read (read)
 import System.IO
 import System.Environment
-import System.CPUTime
-import Text.Printf
 import Control.Monad
 import Control.Concurrent
-import Control.Concurrent.MVar
 import Control.Exception
 
 {-

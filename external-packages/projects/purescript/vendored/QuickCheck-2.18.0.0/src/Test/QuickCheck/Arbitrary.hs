@@ -85,15 +85,12 @@ import Data.List (all, concat, drop, filter, iterate, length, map, null,
                   take, takeWhile, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right))
-import Data.Tuple (fst, uncurry)
 import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
 import Data.Char (Char)
 import Data.Function (id, ($), (.))
 import Data.Functor (Functor(fmap))
 import Control.Monad (Monad(return), mapM)
 import Data.Eq (Eq((/=), (==)))
-import Data.Ord (Ord(compare, max, min, (<), (<=), (>), (>=)),
-                 Ordering(EQ, GT, LT))
 import Data.Bounded (Bounded(maxBound, minBound))
 import Data.Enum (Enum(enumFromThen, fromEnum, toEnum))
 import Data.Int (Int)
@@ -189,7 +186,7 @@ import Control.Monad
   )
 
 import Data.Int(Int8, Int16, Int32, Int64)
-import Data.Word(Word, Word8, Word16, Word32, Word64)
+import Data.Word(Word8, Word16, Word32, Word64)
 import System.Exit (ExitCode(..))
 import Foreign.C.Types
 
@@ -222,7 +219,6 @@ import Data.Functor.Product
 #endif
 
 #if defined(MIN_VERSION_base)
-import qualified Data.Semigroup as Semigroup
 import Data.Ord
 
 import System.Console.GetOpt

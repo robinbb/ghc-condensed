@@ -14,7 +14,6 @@ import Data.Functor (Functor, (<$>))
 import Prelude (error)
 
 import Data.Kind
-import Data.Type.Bool
 import Data.Type.Equality
 import GHC.Generics
 import GHC.TypeLits

@@ -13,7 +13,6 @@ import Data.Semigroup (Semigroup((<>)))
 import Text.Show (Show)
 import System.IO (IO, print)
 
-import Data.Semigroup ((<>))
 import Options.Applicative
 
 -- Tests the help page when every option belongs to some group i.e. there are

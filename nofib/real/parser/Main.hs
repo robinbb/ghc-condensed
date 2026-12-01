@@ -21,7 +21,6 @@ import System.IO (getContents, print)
 import Prelude (Integral(mod), Num((*), (+), (-)), error)
 import Control.Monad
 import Data.Char -- 1.3
-import System.Environment
 import NofibUtils
 ----------------------------------------------------------
 -- Lexemes                                              --

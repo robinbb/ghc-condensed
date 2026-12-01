@@ -11,8 +11,7 @@ module Hakyll.Web.Template.Internal.Element
     ) where
 
 
-import Control.Monad (fail)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (map, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

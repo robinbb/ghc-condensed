@@ -50,9 +50,7 @@ module Network.Protocol.HTTP.DAV (
   , module Network.Protocol.HTTP.DAV.TH
 ) where
 
-import Control.Monad (fail)
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (elem, lookup, map, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
@@ -75,7 +73,7 @@ import Network.Protocol.HTTP.DAV.TH
 #if !MIN_VERSION_base(4,8,0)
 import Control.Applicative (Applicative)
 #endif
-import Control.Applicative (liftA2, Alternative)
+import Control.Applicative (Alternative)
 import Control.Monad.Trans.Except (ExceptT(..), throwE, runExceptT)
 import Control.Lens ((^.), (.=), (%=), (.~))
 import Control.Monad (when, MonadPlus)
@@ -98,7 +96,7 @@ import qualified Data.Map as Map
 import Data.Maybe (catMaybes, fromMaybe)
 
 #if MIN_VERSION_http_client(0,5,0)
-import Network.HTTP.Client (defaultRequest, HttpExceptionContent(StatusCodeException), parseUrlThrow, responseTimeoutDefault, responseTimeoutMicro, responseTimeoutNone)
+import Network.HTTP.Client (defaultRequest, HttpExceptionContent(StatusCodeException), parseUrlThrow, responseTimeoutMicro, responseTimeoutNone)
 #else
 import Network.HTTP.Client (parseUrl)
 #endif

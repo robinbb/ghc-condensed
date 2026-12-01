@@ -13,9 +13,9 @@ module Text.Pandoc.App.Input
   , readInput
   ) where
 
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (any, elem, map, null)
 import Data.Maybe (Maybe(Just, Nothing))

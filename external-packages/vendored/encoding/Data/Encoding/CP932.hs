@@ -15,14 +15,11 @@ import Prelude (Num((*), (+), (-)), fromIntegral)
 
 import Control.Throws
 import Data.Encoding.Base
-import Data.Encoding.ByteSink
 import Data.Encoding.ByteSource
 import Data.Encoding.Exception
 import Data.Array.Static
 import Data.Map.Static
 import Data.CharMap
-import Data.Char
-import Data.Word
 import Data.Typeable
 
 data CP932 = CP932

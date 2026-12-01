@@ -1,8 +1,6 @@
 module Tests.Writers.Powerpoint (tests) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (unzip, (++))
 import Data.Maybe (Maybe(Just, Nothing))

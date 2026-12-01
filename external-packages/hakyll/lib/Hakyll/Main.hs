@@ -21,10 +21,6 @@ module Hakyll.Main
     ) where
 
 
-import Data.Eq ((==))
-import Control.Monad (fail)
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List (foldr, (++))
 import Data.Bool (Bool, not)
 import Data.Function (($), (.))

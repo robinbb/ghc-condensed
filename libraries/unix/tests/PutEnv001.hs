@@ -3,16 +3,13 @@
 
 module Main (main) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Maybe (Maybe(Just))
 import Data.Function (($))
 import System.IO (IO, print)
 
-import Data.String ( fromString )
 import System.Mem
 import System.Posix.Env.ByteString
 import Test.Tasty

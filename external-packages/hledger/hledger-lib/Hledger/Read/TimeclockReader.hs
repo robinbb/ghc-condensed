@@ -138,9 +138,7 @@ module Hledger.Read.TimeclockReader (
 )
 where
 
-import Data.Eq ((==))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (reverse)
 import Data.Maybe (maybe)

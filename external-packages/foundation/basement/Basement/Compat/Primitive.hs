@@ -77,8 +77,6 @@ module Basement.Compat.Primitive
 
 import qualified Prelude
 import           GHC.Exts hiding (Word8#, Word16#, Word32#, Int8#, Int16#, Int32#, plusWord8#, plusWord16#, plusInt8#, plusInt16#)
-import           GHC.Prim hiding (Word8#, Word16#, Word32#, Int8#, Int16#, Int32#, plusWord8#, plusWord16#, plusInt8#, plusInt16#)
-import           GHC.Word
 import           GHC.IO
 
 import           Basement.Compat.PrimTypes

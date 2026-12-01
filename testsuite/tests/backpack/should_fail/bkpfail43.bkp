@@ -4,7 +4,7 @@ unit p where
         instance Show (a -> b)
     module B where
         import Prelude
-        import A
+        import A ()
         f = show (\x -> x)
 unit q where
     module A where

@@ -12,9 +12,9 @@
 Conversion of 'Pandoc' documents to TEI XML
 -}
 module Text.Pandoc.Writers.TEI (writeTEI) where
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, negate)
 import Data.List (concatMap, elem, map, null, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (uncurry)

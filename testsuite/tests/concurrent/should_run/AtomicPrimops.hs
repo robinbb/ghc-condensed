@@ -17,7 +17,6 @@ import System.IO (putStrLn)
 import Prelude (Num((*), (+), (-)), fromIntegral, undefined)
 
 import Control.Concurrent
-import Control.Concurrent.MVar
 import Control.Monad (when)
 import Foreign.Marshal.Alloc
 import Foreign.Ptr

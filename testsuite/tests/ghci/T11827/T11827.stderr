@@ -1,2 +1,5 @@
+B.hs:5:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘A’
 
 A.hs:8:3: error: [GHC-76037] Not in scope: data constructor ‘C’
+

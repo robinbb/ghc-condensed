@@ -69,7 +69,7 @@ module Hledger.Read.JournalReader (
 )
 where
 
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 
 import Data.Either (Either(Left, Right), either)
 import Data.Tuple (fst, snd, uncurry)

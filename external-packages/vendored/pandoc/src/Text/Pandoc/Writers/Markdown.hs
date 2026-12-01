@@ -20,9 +20,9 @@ module Text.Pandoc.Writers.Markdown (
   writeCommonMark,
   writeMarkua,
   writePlain) where
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 import Data.List (all, any, elem, foldr, length, lookup, map, maximum, null,
                   replicate, reverse, span, take, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

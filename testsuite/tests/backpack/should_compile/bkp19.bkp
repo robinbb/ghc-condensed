@@ -15,7 +15,6 @@ unit h-impl where
         import Prelude
         newtype Foo = Foo Bool
     module H(Foo(..)) where
-        import Prelude
         import A
 
 unit s where

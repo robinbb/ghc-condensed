@@ -67,7 +67,6 @@ import System.Process
   , StdStream(Inherit)
   , terminateProcess
   , waitForProcess
-  , ProcessHandle
   )
 import Text.Read (readMaybe)
 

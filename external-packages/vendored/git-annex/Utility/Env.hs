@@ -17,9 +17,6 @@ module Utility.Env (
 	delEntry,
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List (foldr, map, reverse)
 import Data.Maybe (Maybe)
 import Data.Tuple (uncurry)

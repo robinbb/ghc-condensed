@@ -7,14 +7,12 @@ import Data.Function (id, ($))
 import Data.Ord (Ord((>=)))
 import Text.Show (Show(show))
 import Prelude (Num((*), (-)), error, fromIntegral)
-import Control.Concurrent
 import Control.Monad
 import GHC.Clock
 import System.Environment
 import System.Exit
 import System.IO
 import System.Process
-import System.Timeout
 
 -- IMPORTANT: Re-run this test _manually_ on windows if/when you change
 -- the code in `libraries/base/cbits/inputReady.c` that mentions

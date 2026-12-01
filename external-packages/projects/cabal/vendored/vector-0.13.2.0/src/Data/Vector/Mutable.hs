@@ -80,8 +80,7 @@ import           Control.Monad.Primitive
 
 import Prelude
   ( Ord, Monad, Bool, Ordering(..), Int, Maybe
-  , compare, return, otherwise, error
-  , (>>=), (+), (-), (*), (<), (>), (>=), (&&), (||), ($), (>>) )
+  , compare, return, otherwise, error, (+), (-), (*), (<), (>), (>=), (&&), (||), ($) )
 
 import Data.Typeable ( Typeable )
 

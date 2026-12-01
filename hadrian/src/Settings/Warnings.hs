@@ -45,34 +45,26 @@ ghcWarningsArgs = do
         , package binary       ? pure [ "-Wno-deprecations" ]
         , package bytestring   ? pure [ "-Wno-inline-rule-shadowing" ]
         , package compiler     ? pure [ "-Wcpp-undef" ]
-        , package directory    ? pure [ "-Wno-unused-imports"
-                                      , "-Wno-deprecations" -- https://gitlab.haskell.org/ghc/ghc/-/issues/24240
+        , package directory    ? pure [ "-Wno-deprecations" -- https://gitlab.haskell.org/ghc/ghc/-/issues/24240
                                       ]
-        , package fileio       ? pure [ "-Wno-unused-imports" ] -- https://github.com/haskell/file-io/issues/30
         , package ghc          ? pure [ "-Wcpp-undef"
                                       , "-Wincomplete-uni-patterns"
                                       , "-Wincomplete-record-updates"
                                       ]
-        , package haddockLibrary ? pure [ "-Wno-unused-imports" ]
-        , package haddockApi     ? pure [ "-Wno-unused-imports"
-                                        , "-Wno-deprecations"
+        , package haddockApi     ? pure [ "-Wno-deprecations"
                                         , "-Wno-x-partial" ]
         , package haskeline    ? pure [ "-Wno-deprecations"
                                       , "-Wno-x-partial"
-                                      , "-Wno-unused-imports"
                                       , "-Wno-redundant-constraints"
                                       , "-Wno-simplifiable-class-constraints"
                                       , "-Wno-deriving-typeable" ]
-        , package pretty       ? pure [ "-Wno-unused-imports" ]
-        , package primitive    ? pure [ "-Wno-unused-imports"
-                                      , "-Wno-deprecations" ]
+        , package primitive    ? pure [ "-Wno-deprecations" ]
         , package rts          ? pure [ "-Wcpp-undef" ]
         , package text         ? pure [ "-Wno-deprecations"
-                                      , "-Wno-deriving-typeable"
-                                      , "-Wno-unused-imports" ]
-        , package terminfo     ? pure [ "-Wno-unused-imports", "-Wno-deriving-typeable" ]
+                                      , "-Wno-deriving-typeable" ]
+        , package terminfo     ? pure [ "-Wno-deriving-typeable" ]
         , package stm          ? pure [ "-Wno-deriving-typeable" ]
-        , package osString     ? pure [ "-Wno-deriving-typeable", "-Wno-unused-imports" ]
+        , package osString     ? pure [ "-Wno-deriving-typeable" ]
         , package parsec       ? pure [ "-Wno-deriving-typeable"
                                       , "-Wno-x-partial"
                                       ]
@@ -87,7 +79,6 @@ ghcWarningsArgs = do
         , package cabalSyntax  ? pure [ "-Wno-deriving-typeable" ]
         , package time         ? pure [ "-Wno-deriving-typeable" ]
         , package transformers ? pure [ "-Wno-unused-matches"
-                                      , "-Wno-unused-imports"
                                       , "-Wno-redundant-constraints"
                                       , "-Wno-orphans" ]
         , package unix         ? pure [ "-Wno-deprecations", "-Wno-deriving-typeable" ]
@@ -95,7 +86,4 @@ ghcWarningsArgs = do
                                       , "-Wno-deprecations" -- https://gitlab.haskell.org/ghc/ghc/-/issues/24240
                                       , "-Wno-deriving-typeable"
                                       ]
-        , package xhtml        ? pure [ "-Wno-unused-imports" ]
-        , package containers   ? pure [ "-Wno-unused-imports" ]
-        , package semaphoreCompat ? pure [ "-Wno-unused-imports" ]
         ] ]

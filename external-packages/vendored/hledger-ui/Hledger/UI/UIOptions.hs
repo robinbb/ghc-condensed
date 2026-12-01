@@ -3,8 +3,7 @@
 
 module Hledger.UI.UIOptions where
 
-import Control.Monad (fail, (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List ((++))
 import Data.Maybe (Maybe(Nothing))

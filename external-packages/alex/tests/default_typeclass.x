@@ -3,11 +3,9 @@
 {-# LANGUAGE TemplateHaskell #-} -- issue #125
 
 module Main (main) where
-import GHC.IsList (fromList, fromListN, toList)
 import System.Exit
 import Prelude hiding (lex)
 import qualified Data.Bits
-import Control.Applicative
 import Control.Monad
 import Data.Word
 import Data.Char

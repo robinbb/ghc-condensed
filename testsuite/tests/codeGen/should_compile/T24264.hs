@@ -9,8 +9,6 @@ import System.IO (IO)
 import Prelude (($!))
 
 import Control.Exception (evaluate)
-import GHC.Exts (seq#, noinline)
-import GHC.IO (IO(..))
 
 fun1 :: a -> IO a
 {-# OPAQUE fun1 #-}

@@ -17,10 +17,8 @@ module Data.Acid.Archive
     ) where
 
 
-import Data.Eq ((==))
-import Control.Monad ((>>=), (>>))
-import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
 
 import Data.List (map, reverse)
 import Data.Bool (otherwise)

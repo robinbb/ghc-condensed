@@ -47,7 +47,7 @@ import Data.Maybe
 import qualified Data.Map as Map
 import qualified Data.Set as Set
 import Test.QuickCheck.All (forAllProperties)
-import Test.QuickCheck.Test (quickCheckWithResult, stdArgs, maxSuccess)
+import Test.QuickCheck.Test (quickCheckWithResult)
 
 data ForShell = ForShell [Shell] (Token -> Analysis)
 
@@ -707,4 +707,5 @@ checkNegatedUnaryOps = ForShell [Bash] f
     msg _ = pleaseReport "unhandled negated unary message"
 
 return []
-runTests =  $( [| $(forAllProperties) (quickCheckWithResult (stdArgs { maxSuccess = 1 }) ) |])
+-- quickCheckArgs comes from ShellCheck.AnalyzerLib (see there)
+runTests =  $( [| $(forAllProperties) (quickCheckWithResult quickCheckArgs) |])

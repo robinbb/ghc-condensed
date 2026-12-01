@@ -41,17 +41,14 @@ import ShellCheck.AnalyzerLib hiding (producesComments)
 import ShellCheck.CFG
 import qualified ShellCheck.CFGAnalysis as CF
 import ShellCheck.Data
-import ShellCheck.Parser
 import ShellCheck.Prelude
 import ShellCheck.Interface
 import ShellCheck.Regex
 
-import Control.Arrow (first)
 import Control.Monad
 import Control.Monad.Identity
 import Control.Monad.State
 import Control.Monad.Writer hiding ((<>))
-import Control.Monad.Reader
 import Data.Char
 import Data.Functor
 import Data.Function (on)
@@ -64,7 +61,7 @@ import qualified Data.List.NonEmpty as NE
 import qualified Data.Map.Strict as Map
 import qualified Data.Set as S
 import Test.QuickCheck.All (forAllProperties)
-import Test.QuickCheck.Test (quickCheckWithResult, stdArgs, maxSuccess)
+import Test.QuickCheck.Test (quickCheckWithResult)
 
 -- Checks that are run on the AST root
 treeChecks :: [Parameters -> Token -> [TokenComment]]
@@ -5254,4 +5251,5 @@ checkUnaryTestA params t =
         _ -> return ()
 
 return []
-runTests =  $( [| $(forAllProperties) (quickCheckWithResult (stdArgs { maxSuccess = 1 }) ) |])
+-- quickCheckArgs comes from ShellCheck.AnalyzerLib (see there)
+runTests =  $( [| $(forAllProperties) (quickCheckWithResult quickCheckArgs) |])

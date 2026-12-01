@@ -25,7 +25,6 @@ import Data.String (String)
 import Text.Show (Show(show, showList, showsPrec))
 import Prelude (Integral(mod), Num((+)), Real, seq)
 
-import           Control.Applicative ((<$>))
 import           Data.Hashable       (Hashable (..))
 import           Control.Exception   (ErrorCall (..), fromException, handle)
 import           Test.HUnit          (Assertion, assertFailure)

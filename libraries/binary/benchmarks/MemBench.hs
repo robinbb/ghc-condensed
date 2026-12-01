@@ -2,15 +2,14 @@
 module MemBench (memBench) where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 
 import Data.List ((++))
 import Data.Maybe (Maybe(Just))
 import Data.Bool (otherwise)
 import Data.Function (($))
 import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
 import Text.Show (Show(show))
 import System.IO (IO, putStrLn)
 import Prelude (Double, Fractional((/)), Integral(div), Num((*), (+), (-)),
@@ -19,7 +18,6 @@ import Prelude (Double, Fractional((/)), Integral(div), Num((*), (+), (-)),
 import Foreign
 import Foreign.C
 
-import Control.Exception
 import System.CPUTime
 import Numeric
 

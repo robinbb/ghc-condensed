@@ -7,8 +7,6 @@ import           Foreign
 import           Foreign.C
 import           Basement.Compat.Base
 import           Basement.Types.OffsetSize
-import           Basement.Numerical.Subtractive
-import           Basement.Numerical.Additive
 import           Prelude (fromIntegral)
 
 #include "foundation_system.h"

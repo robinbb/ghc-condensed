@@ -12,7 +12,6 @@ import Prelude (error, fromIntegral)
 
 import GHC.Exts
 import GHC.Word
-import Data.Word
 import Data.Bits
 import Data.Char
 

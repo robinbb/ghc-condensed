@@ -12,8 +12,6 @@ import Prelude (Num((+)))
 
 import Dcore
 
-import Sub_Core1
-
 import Sub_Core2
 
 import Sub_Core3
@@ -21,8 +19,6 @@ import Sub_Core3
 import Sub_Core4
 
 import Vtslib
-
-import Core_datatype
 
 data Constant_tag
 	= BOOL_TAG | TRUE_TAG | FALSE_TAG | UNIV_TAG deriving (Eq)

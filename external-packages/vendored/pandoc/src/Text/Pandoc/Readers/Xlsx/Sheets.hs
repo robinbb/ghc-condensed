@@ -14,10 +14,8 @@ module Text.Pandoc.Readers.Xlsx.Sheets
   ( xlsxToOutput
   ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (all, concatMap, length, map, maximum, minimum, replicate)
 import Data.Maybe (Maybe(Just, Nothing))

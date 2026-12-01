@@ -12,8 +12,6 @@ import Prelude (Num((+)))
 -- Test for #1648
 
 import Foreign
-import Data.Int
-import Data.Word
 
 f :: Int64 -> IO Int64
 f x = return $ x + 1

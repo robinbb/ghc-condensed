@@ -46,6 +46,13 @@ module Strip
     'RecordPuns' => 'NamedFieldPuns'
   }.freeze
 
+  # Warning flags this compiler has removed: the behaviour is a hard error
+  # (unused imports since 2026-11-30), so the flag that enabled, disabled or
+  # softened it, in every spelling, goes from OPTIONS pragmas and cabal
+  # ghc-options; the compiler would only warn about an unrecognised flag.
+  REMOVED_WARNINGS = %w[unused-imports].freeze
+  REMOVED_WARNING_FLAG = /\s*-(?:W(?:no-|error=|warn=|no-error=)?|f(?:no-)?warn-)(?:#{REMOVED_WARNINGS.join('|')})\b/
+
 
   SOURCE_GLOB = '**/*.{hs,lhs,hsc,hs-boot,hsig,x,y,chs,cpphs,bkp,cabal}'
 
@@ -85,7 +92,7 @@ module Strip
   end
 
   def text(text, names = REMOVED, renamed = RENAMED, cabal: false)
-    return text unless (names + renamed.keys).any? { |n| text.include?(n) }
+    return text unless (names + renamed.keys + REMOVED_WARNINGS).any? { |n| text.include?(n) }
 
     out = cabal ? cabal_text(text, names, renamed) : haskell_text(text, names, renamed)
     drop_marked_lines(out)
@@ -172,10 +179,11 @@ module Strip
     end
   end
 
-  # Removes -XName and -XNoName flags from an OPTIONS body. nil when
-  # nothing is left.
+  # Removes -XName and -XNoName flags, and the removed warning flags, from
+  # an OPTIONS body. nil when nothing is left.
   def drop_flags(body, names)
     names.each { |n| body = body.gsub(/\s*-X(No)?#{n}\b/, '') }
+    body = body.gsub(REMOVED_WARNING_FLAG, '')
     body.match?(/\A\s*\z/) ? nil : body
   end
 

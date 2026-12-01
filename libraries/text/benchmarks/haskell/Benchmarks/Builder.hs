@@ -9,16 +9,13 @@ module Benchmarks.Builder
     ( benchmark
     ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, negate)
 
 import Data.List (cycle, length, map, take)
 import Data.Function (flip, ($), (.))
 import Data.Monoid (Monoid(mconcat, mempty))
 import Text.Show (Show(show))
-import Prelude (Num(negate))
 
 import Test.Tasty.Bench (Benchmark, bgroup, bench, nf)
 import Data.ByteString.Char8 ()

@@ -1,15 +1,12 @@
 unit p where
     signature H where
-        import Prelude
         data H = H
     module A where
-        import Prelude
         import H
         data A = A H
 
 unit q where
     module H where
-        import Prelude
         data S = S
 
 unit r where

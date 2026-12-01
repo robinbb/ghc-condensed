@@ -29,7 +29,7 @@ import qualified Data.Sequences as Seq
 import           Data.Vector (Vector)
 import qualified Prelude
 import           Prelude
-    ((.), ($), (>>=), (=<<), return, id, Maybe(..), Either(..), Monad,
+    ((.), ($), (=<<), return, id, Maybe(..), Either(..), Monad,
      Bool(..), Int, Eq, Show, String, Functor, fst, snd, either)
 import qualified Safe
 import qualified System.IO as IO

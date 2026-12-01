@@ -11,8 +11,8 @@
 -}
 module Tests.Old (tests) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
 
 import Data.List (all, drop, filter, lines, map, replicate, unlines,
                   unwords, zip, (++))

@@ -7,12 +7,8 @@ import Prelude (fromInteger, negate)
 import System.IO (print)
 import Prelude (Integer, Num((+)), (^))
 
-import Data.List (group)
-import Data.Bits
-import Data.Word
 import Control.Monad
 
-import GHC.Word
 import GHC.Base
 import qualified GHC.Num.Integer as I
 

@@ -23,7 +23,6 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import Test.QuickCheck.Gen
 import Control.Monad
-import Control.Applicative
 
 -- | Promotes a monadic generator to a generator of monadic values.
 promote :: Monad m => m (Gen a) -> Gen (m a)

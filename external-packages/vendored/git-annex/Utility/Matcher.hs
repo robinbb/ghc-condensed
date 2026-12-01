@@ -39,8 +39,7 @@ module Utility.Matcher (
 	prop_matcher_sane
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Either (Either(Left, Right))
 import Data.Tuple (fst, uncurry)

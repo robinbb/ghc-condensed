@@ -23,7 +23,6 @@ import Control.Monad (liftM)
 import Control.Monad.ST (runST)
 import GHC.Exts
 import GHC.ST (ST(..))
-import GHC.Types (SPEC(..))
 import Data.Kind
 
 data Value = Unit Double | Number Int

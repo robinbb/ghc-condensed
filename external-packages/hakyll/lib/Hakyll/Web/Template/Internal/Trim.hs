@@ -5,9 +5,6 @@ module Hakyll.Web.Template.Internal.Trim
     ) where
 
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List (dropWhile, foldr, null)
 import Data.Function (($), (.))
 import Data.Functor ((<$>))

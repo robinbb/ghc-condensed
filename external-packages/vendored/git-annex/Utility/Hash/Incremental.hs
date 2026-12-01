@@ -7,9 +7,7 @@
 
 module Utility.Hash.Incremental where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
 
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Bool (Bool)

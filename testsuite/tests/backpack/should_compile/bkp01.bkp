@@ -4,7 +4,6 @@ unit p where
         data T
         x :: Bool
     module A where
-        import Prelude
         import H
         data A = MkA T
         y = x

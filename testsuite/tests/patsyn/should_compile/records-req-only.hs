@@ -1,7 +1,7 @@
 {-# LANGUAGE PatternSynonyms #-}
 module Main where
 
-import Prelude (Maybe(..), Show(..), String, Bool(..), print)
+import Prelude (Maybe(..), Show(..), Bool(..), print)
 
 pattern ReqNoProv :: Show a => a -> Maybe a
 pattern ReqNoProv{j} = Just j

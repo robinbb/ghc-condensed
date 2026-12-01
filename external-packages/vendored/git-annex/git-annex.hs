@@ -7,9 +7,7 @@
 
 {-# LANGUAGE CPP #-}
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=), (>>))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (($))
 import Control.Monad ((=<<))

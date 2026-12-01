@@ -6,7 +6,6 @@ import Test.QuickCheck.Instances.CustomPrelude
 import Data.Word (Word64)
 
 import Test.QuickCheck
-import Test.QuickCheck.Gen (chooseUpTo)
 
 import qualified Data.UUID.Types as UUID
 

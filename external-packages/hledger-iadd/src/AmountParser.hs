@@ -1,8 +1,6 @@
 module AmountParser (parseAmount) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, negate)
 
 import Data.Either (Either(Left, Right))
 import Data.Function (($))

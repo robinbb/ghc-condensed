@@ -25,7 +25,6 @@ import Prelude (Num((+)), undefined, type (~))
 
 import Data.Kind (Type)
 import Data.Typeable
-import Data.Functor
 import Control.Exception
 
 data Attempt α = Success α

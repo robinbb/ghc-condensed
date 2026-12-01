@@ -9,16 +9,6 @@ module Trace.Hpc.Main (main) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
-import Data.List (foldr, lookup, null, repeat, take, unlines, words, (++))
-import Data.Tuple (fst, snd)
-import Data.Bool (not)
-import Data.Function (id, ($), (.))
-import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
-import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import System.IO (FilePath, IO, putStr, putStrLn, readFile)
-
 import Control.Monad
 import Data.Bifunctor
 import Data.List (intercalate, partition, uncons)

@@ -1,3 +1,3 @@
 module W where
 
-import Q
+import Q ()

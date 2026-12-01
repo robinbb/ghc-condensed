@@ -11,7 +11,6 @@ import Control.Monad (Monad(return))
 import Data.Int (Int)
 import System.IO (IO)
 import GHC.Exts (StackSnapshot#, ThreadId#)
-import GHC.Conc.Sync (ThreadId(..))
 import GHC.Stack.CloneStack
 import Control.Concurrent
 import GHC.Conc

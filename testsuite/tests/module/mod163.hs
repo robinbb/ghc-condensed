@@ -3,6 +3,5 @@ module M where
 
 import Data.Int (Int)
 
-import Mod163_A
-
+import Mod163_A ()
 data T = MkT { f :: Int }

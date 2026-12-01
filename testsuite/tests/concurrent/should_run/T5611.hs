@@ -7,7 +7,6 @@ import Data.Int (Int)
 import Prelude (userError)
 import Control.Concurrent
 import Data.Functor
-import Foreign.C
 import System.IO
 
 #if defined(mingw32_HOST_OS)

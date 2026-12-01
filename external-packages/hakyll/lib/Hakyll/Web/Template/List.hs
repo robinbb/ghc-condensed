@@ -19,9 +19,7 @@ module Hakyll.Web.Template.List
     ) where
 
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
 
 import Data.List (concat, map, reverse)
 import Data.Tuple (fst, snd)

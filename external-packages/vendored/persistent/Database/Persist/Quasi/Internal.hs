@@ -52,9 +52,9 @@ import Prelude hiding (lines)
 
 import Control.Applicative (Alternative ((<|>)))
 import Control.Monad
-import Data.Char (isDigit, isLower, isSpace, isUpper, toLower)
+import Data.Char (isDigit, isLower, isSpace, isUpper)
 import Data.Foldable (toList)
-import Data.List (find, foldl')
+import Data.List (find)
 import Data.List.NonEmpty (NonEmpty (..))
 import qualified Data.List.NonEmpty as NEL
 import Data.Maybe (fromMaybe, listToMaybe, mapMaybe)

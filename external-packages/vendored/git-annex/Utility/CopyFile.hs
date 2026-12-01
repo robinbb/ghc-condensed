@@ -12,9 +12,6 @@ module Utility.CopyFile (
 	CopyMetaData(..)
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Tuple (fst, snd)
 import Data.Bool (Bool(False, True), not, otherwise, (&&))
 import Data.Function (const, ($))

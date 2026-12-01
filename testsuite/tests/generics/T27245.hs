@@ -15,7 +15,6 @@ import Text.Show (Show)
 import System.IO (IO, print)
 import Prelude (undefined)
 import GHC.Generics
-import Data.Coerce
 import Data.Semigroup
 import Data.List.NonEmpty qualified as NE
 import Control.Exception

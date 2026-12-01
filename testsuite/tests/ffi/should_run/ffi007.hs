@@ -3,7 +3,6 @@
 import Control.Monad ((>>=), (>>))
 import System.IO (IO, putStrLn)
 import Foreign
-import Foreign.C
 
 import System.Exit
 

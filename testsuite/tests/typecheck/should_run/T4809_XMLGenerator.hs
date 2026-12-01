@@ -35,7 +35,6 @@ import Control.Monad.Reader(MonadReader)
 import Control.Monad.Writer(MonadWriter)
 import Control.Monad.State (MonadState)
 import Control.Monad.RWS   (MonadRWS)
-import Control.Monad (MonadPlus(..),liftM)
 
 ----------------------------------------------
 -- General XML Generation

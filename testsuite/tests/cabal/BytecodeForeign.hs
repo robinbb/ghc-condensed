@@ -8,6 +8,9 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 import Foreign.C
 import Language.Haskell.TH.Syntax
 
+-- the splice's uses are not counted; an unused import is an error
+_u = (addForeignFilePath, LangC)
+
 -- Simple foreign function that adds two integers
 foreign import ccall "add_ints" addInts :: CInt -> CInt -> CInt
 

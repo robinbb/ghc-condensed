@@ -3,8 +3,6 @@
 
 module DataInstanceKindsDefaults where
 
-import Data.Kind
-
 -- This test checks if we default the kind of the data instance correctly without UnliftedNewtypes
 -- or UnliftedDatatypes.
 -- Assumptions:

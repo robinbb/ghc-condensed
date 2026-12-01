@@ -206,13 +206,12 @@ import Text.Show (Show(show))
 import Prelude (undefined)
 import System.Log
 import System.Log.Handler(LogHandler, close)
-import System.Log.Formatter(LogFormatter) -- for Haddock
 import qualified System.Log.Handler(handle)
 import System.Log.Handler.Simple
 import System.IO
 import System.IO.Unsafe
 import Control.Concurrent.MVar
-import Data.List(map, isPrefixOf)
+import Data.List(isPrefixOf)
 import Data.Maybe
 import qualified Data.Map as Map
 import qualified Control.Exception

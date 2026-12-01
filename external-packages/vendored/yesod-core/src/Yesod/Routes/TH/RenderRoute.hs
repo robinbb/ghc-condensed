@@ -29,8 +29,7 @@ module Yesod.Routes.TH.RenderRoute
     , discoveryMode
     ) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (filter, last, map, splitAt, zip, (++))
 import Data.Either (Either(Left, Right), either)

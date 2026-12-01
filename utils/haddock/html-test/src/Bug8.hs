@@ -1,8 +1,6 @@
 {-# LANGUAGE Haskell2010 #-}
 module Bug8 where
 
-import GHC.Records (getField)
-
 import Prelude
 
 infix -->

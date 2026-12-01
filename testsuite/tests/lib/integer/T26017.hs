@@ -8,12 +8,8 @@ import Prelude (fromInteger, negate)
 import System.IO (print)
 import Prelude ((^))
 
-import Data.List (group)
-import Data.Bits
-import Data.Word
 import Control.Monad
 
-import GHC.Word
 import GHC.Base
 import GHC.Num.Natural
 import GHC.Num.Integer

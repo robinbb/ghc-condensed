@@ -9,10 +9,8 @@
 Supports custom parsers written in Lua which produce a Pandoc AST.
 -}
 module Text.Pandoc.Lua.Custom ( loadCustom ) where
-import Data.Eq ((==))
-import Control.Monad (fail)
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (either)
 import Data.Function (($), (.))

@@ -1,9 +1,7 @@
 -- Test from https://github.com/haskell/pretty/issues/32#issuecomment-223073337
 module UnitT32 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (repeat, replicate, take)
 import Data.Function (($))

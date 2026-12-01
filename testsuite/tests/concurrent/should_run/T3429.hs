@@ -2,7 +2,6 @@ import Prelude (fromInteger)
 import Data.Function (($))
 import Control.Monad
 import Control.Concurrent
-import Control.Concurrent.MVar
 import Control.Exception
 import System.IO
 

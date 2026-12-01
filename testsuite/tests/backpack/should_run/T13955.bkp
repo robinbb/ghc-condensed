@@ -2,14 +2,12 @@
 
 unit number-unknown where
   signature NumberUnknown where
-    import Prelude
     import GHC.Types
     data Rep :: RuntimeRep
     data Number :: TYPE Rep
     plus :: Number -> Number -> Number
     multiply :: Number -> Number -> Number
   module NumberStuff where
-    import Prelude
     import NumberUnknown
     funcA :: Number -> Number -> Number
     funcA x y = plus x (multiply x y)
@@ -27,7 +25,6 @@ unit number-int where
 
 unit number-unboxed-int where
   module NumberUnknown where
-    import Prelude
     import GHC.Types
     import GHC.Exts
     type Rep = IntRep

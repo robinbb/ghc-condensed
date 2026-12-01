@@ -6,8 +6,6 @@ import Data.String (String)
 
 import Vtslib
 
-import Core_datatype
-
 {-
 (******************************************************************************)
 (*  memoised lookup table of signatures.                                      *)

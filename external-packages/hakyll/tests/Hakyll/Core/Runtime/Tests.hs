@@ -5,10 +5,9 @@ module Hakyll.Core.Runtime.Tests
     ) where
 
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (concat, elem, length, lines, map, null, reverse, take,
                   (++))

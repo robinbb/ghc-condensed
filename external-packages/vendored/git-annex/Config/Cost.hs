@@ -7,8 +7,7 @@
 
 module Config.Cost where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (length, notElem, splitAt, (++), (!!))
 import Data.Bool (Bool(False), otherwise)

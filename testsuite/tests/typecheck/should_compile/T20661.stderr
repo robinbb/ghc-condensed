@@ -1,0 +1,3 @@
+T20661_aux.hs:8:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘T20661’
+

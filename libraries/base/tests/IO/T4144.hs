@@ -21,7 +21,6 @@ import qualified Data.ByteString.Char8
 import Data.ByteString.Char8()
 import Data.ByteString.Unsafe as B
 import Data.ByteString.Internal (memcpy)
-import Data.Typeable (Typeable)
 import Data.Word
 
 import Foreign

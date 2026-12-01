@@ -22,9 +22,9 @@ module Text.Pandoc.Readers.Pptx.Shapes
   , extractDrawingMLText
   ) where
 
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (any, concatMap, filter, length, lookup, map, null,
                   replicate)

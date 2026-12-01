@@ -37,7 +37,6 @@ import Control.Monad (void)
 import Control.Monad.Catch
 import Control.Retry (constantDelay, limitRetries, recovering)
 import Data.IORef (IORef, modifyIORef, newIORef, readIORef)
-import Data.Word (Word64)
 import GHC.Clock (getMonotonicTime)
 import Test.HUnit (assertBool)
 import Test.HUnit.Lang (HUnitFailure (HUnitFailure))

@@ -7,7 +7,5 @@ import Data.Eq (Eq)
 
 import T17328a ( N1, N2(..) )
 
-import Data.Coerce
-
 deriving newtype instance Eq N1
 

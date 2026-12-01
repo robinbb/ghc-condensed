@@ -9,7 +9,6 @@ import Data.Maybe
 import Control.Monad
 import qualified Data.Set as S
 import Control.Concurrent
-import Data.List (sort)
 import GHC.Conc.Sync
 
 dummyThread :: MVar () -> Int -> IO ()

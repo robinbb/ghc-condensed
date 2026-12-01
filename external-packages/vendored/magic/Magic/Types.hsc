@@ -23,10 +23,6 @@ Written by John Goerzen, jgoerzen\@complete.org
 module Magic.Types(Magic,
                    MagicFlag(..))
 where
-import Foreign.Ptr
-import Data.Word
-import Data.Int
-import Foreign.C.Types
 import Foreign.ForeignPtr
 import Magic.Data
 import Magic.TypesLL

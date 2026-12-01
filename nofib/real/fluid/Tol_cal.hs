@@ -15,8 +15,6 @@ import Data.Ord (Ord((<), (>=)))
 import Prelude (Floating(sqrt), Fractional((/)), Num(abs, (*)), error)
 
 import Defs
-import S_Array	-- not needed w/ proper module handling
-import Norm	-- ditto
 
 tol_cal :: [Frac_type] -> [Frac_type] -> Bool -> Frac_type
 tol_cal x dif jcb_itn =

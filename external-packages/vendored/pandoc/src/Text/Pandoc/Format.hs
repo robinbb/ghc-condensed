@@ -19,9 +19,8 @@ module Text.Pandoc.Format
   ) where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (elem, map)
 import Data.Maybe (Maybe(Just, Nothing))

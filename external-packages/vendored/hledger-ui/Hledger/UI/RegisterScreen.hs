@@ -16,9 +16,8 @@ module Hledger.UI.RegisterScreen
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, negate)
 
-import Data.List (concat, elem, last, length, map, unlines, zipWith, (++))
 import Data.Either (Either(Left, Right))
 import Data.Tuple (curry, snd)
 import Data.Bool (Bool(False, True), not, otherwise, (&&))

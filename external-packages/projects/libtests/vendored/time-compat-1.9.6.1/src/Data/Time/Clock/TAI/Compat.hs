@@ -19,11 +19,8 @@ module Data.Time.Clock.TAI.Compat (
 
 import Data.Time.Orphans ()
 
-import Data.Time.Compat
 import Data.Time.Clock.TAI hiding (utcDayLength,utcToTAITime,taiToUTCTime)
 import qualified Data.Time.Clock.TAI as T
-
-import Data.Fixed (div')
 
 -- | This type is either 'LeapSecondMap' or 'LeapSecondTable', depending
 -- on the version of @time@ (changed in @time-1.7.0@).

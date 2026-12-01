@@ -6,9 +6,7 @@ module T15943 where
 
 import Data.Bool (Bool(False, True))
 
-import Data.Type.Equality
 import Data.Coerce
-import Data.Type.Coercion
 import Data.Kind
 
 newtype WrapFalse a b = WrapFalse (Hom False a b)

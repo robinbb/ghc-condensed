@@ -1,8 +1,6 @@
 module Brick.Widgets.List.Utils where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Tuple (snd)
 import Data.Function (flip, ($), (.))

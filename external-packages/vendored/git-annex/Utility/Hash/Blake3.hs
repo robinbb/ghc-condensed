@@ -15,8 +15,8 @@ module Utility.Hash.Blake3 (
 	blake3File,
 ) where
 
-import Control.Monad (fail, (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 
 import Data.List (length, lines)
 import Data.Maybe (Maybe(Just, Nothing))

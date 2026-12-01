@@ -12,7 +12,6 @@ import Data.Char (Char)
 import Prelude (error)
 
 import T1735_Help.Basics
-import Data.Typeable
 
 charType :: DataType
 charType = mkStringType "Prelude.Char"

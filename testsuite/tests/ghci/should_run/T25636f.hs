@@ -7,9 +7,8 @@ module Main where
 
 import Prelude
 import Control.Monad (unless)
-import Data.Array.Unboxed (UArray, listArray)
+import Data.Array.Unboxed (listArray)
 import qualified Data.ByteString.Char8 as BS
-import Data.Word (Word)
 import GHC.Data.SmallArray (smallArrayFromList)
 import GHC.Exts
 import GHCi.CreateBCO (createBCOs)

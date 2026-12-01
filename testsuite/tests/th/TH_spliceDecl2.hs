@@ -5,8 +5,6 @@ where
 
 import Data.String (String)
 
-import Language.Haskell.TH
-
 -- splice a simple quoted declaration (x 2)
 $([d| data T1 = C1 |])
 

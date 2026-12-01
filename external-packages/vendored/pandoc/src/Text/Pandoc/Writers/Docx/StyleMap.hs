@@ -23,10 +23,6 @@ module Text.Pandoc.Writers.Docx.StyleMap ( StyleMaps(..)
                                          , fromStyleName
                                          ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Maybe (maybe)
 import Data.Bool (Bool, not)
 import Data.Function ((.))

@@ -14,7 +14,6 @@ import Data.Ord (Ord((<=), (>), (>=)))
 import System.IO (print)
 
 import Control.Monad
-import Data.Kind
 import GHC.Exts
 import GHC.IO
 

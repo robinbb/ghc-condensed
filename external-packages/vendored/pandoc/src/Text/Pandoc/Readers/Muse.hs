@@ -18,7 +18,7 @@ TODO:
 module Text.Pandoc.Readers.Muse (readMuse) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (foldr, length, lookup, map, null, reverse, takeWhile,
                   (++))

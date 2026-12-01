@@ -14,10 +14,8 @@ module Text.Pandoc.Readers.Pptx.Slides
   ( pptxToOutput
   ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (concat, filter)
 import Data.Maybe (Maybe(Just, Nothing), maybe)

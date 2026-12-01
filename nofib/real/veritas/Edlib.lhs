@@ -7,7 +7,7 @@
 > import Text.Show (Show(show))
 > import Type_defs
 
-> import Core_datatype
+> import Core_datatype ()
 
 > infixr 9 <:
 

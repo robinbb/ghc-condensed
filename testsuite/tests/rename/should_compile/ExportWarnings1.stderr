@@ -1,4 +1,3 @@
-
 ExportWarnings1.hs:4:28: warning: [GHC-63394] [-Wdeprecations (in -Wextended-warnings)]
     In the use of ‘x’ (imported from ExportWarnings_aux): "warn"
 
@@ -28,3 +27,23 @@ ExportWarnings1.hs:5:39: warning: [GHC-68441] [-Wdeprecations (in -Wextended-war
     In the use of type constructor or class ‘V’
     (imported from ExportWarnings_base):
     Deprecated: ""
+
+ExportWarnings1.hs:7:10: warning: [GHC-63394] [-Wdeprecations (in -Wextended-warnings)]
+    In the use of ‘x’ (imported from ExportWarnings_aux): "warn"
+
+ExportWarnings1.hs:7:55: warning: [GHC-63394] [-Wx-custom (in -Wextended-warnings)]
+    In the use of data constructor ‘S1’
+    (imported from ExportWarnings_aux):
+    "is
+     deprecated"
+
+ExportWarnings1.hs:7:59: warning: [GHC-68441] [-Wdeprecations (in -Wextended-warnings)]
+    In the use of data constructor ‘T1’
+    (imported from ExportWarnings_base):
+    Deprecated: "warn"
+
+ExportWarnings1.hs:8:7: warning: [GHC-68441] [-Wdeprecations (in -Wextended-warnings)]
+    In the use of type constructor or class ‘V’
+    (imported from ExportWarnings_base):
+    Deprecated: ""
+

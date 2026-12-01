@@ -9,8 +9,6 @@ import Data.Bool ((&&))
 import Data.Eq (Eq((==)))
 import Text.Show (Show(show))
 
-import Control.Monad ( unless )
-import Data.Foldable ( for_ )
 import GHC.Exts
 
 data FloatX4  = FX4# FloatX4#

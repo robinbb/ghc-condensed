@@ -133,18 +133,13 @@ module Text.XML.Stream.Parse
     , EventPos
     ) where
 import           Conduit
-import           Control.Applicative          (Alternative (empty, (<|>)),
-                                               Applicative (..), (<$>))
+import           Control.Applicative          (Alternative (empty, (<|>)))
 import qualified Control.Applicative          as A
 import           Control.Arrow                ((***))
 import           Control.Exception            (Exception (..), SomeException)
 import           Control.Monad                (ap, liftM, void)
 import           Control.Monad.Fix            (fix)
-import           Control.Monad.IO.Class       (liftIO)
-import           Control.Monad.Trans.Class    (lift)
 import           Control.Monad.Trans.Maybe    (MaybeT (..))
-import           Control.Monad.Trans.Resource (MonadResource, MonadThrow (..),
-                                               throwM)
 import           Data.Attoparsec.Text         (Parser, anyChar, char, manyTill,
                                                skipWhile, string, takeWhile,
                                                takeWhile1, (<?>),
@@ -158,7 +153,7 @@ import           Data.Char                    (isSpace)
 import           Data.Conduit.Attoparsec      (PositionRange, conduitParser)
 import qualified Data.Conduit.Text            as CT
 import           Data.Default           (Default (..))
-import           Data.List                    (foldl', intercalate)
+import           Data.List                    (intercalate)
 import qualified Data.Map                     as Map
 import           Data.Maybe                   (fromMaybe, isNothing, mapMaybe)
 import           Data.String                  (IsString (..))

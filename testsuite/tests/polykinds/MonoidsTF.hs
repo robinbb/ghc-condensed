@@ -9,7 +9,6 @@
 
 module Main where
 
-import Control.Monad (return, (>>=), (>>))
 import Prelude (fromInteger)
 
 import Data.Tuple (curry)
@@ -21,7 +20,7 @@ import System.IO (print)
 import Prelude (Num((*), (+)), type (~))
 
 import Data.Kind
-import Control.Monad (Monad(..), join, ap, liftM)
+import Control.Monad (Monad(..), join, ap)
 import Data.Monoid (Monoid(..))
 import Data.Semigroup (Semigroup(..))
 

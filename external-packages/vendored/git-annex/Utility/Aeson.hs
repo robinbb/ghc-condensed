@@ -18,10 +18,6 @@ module Utility.Aeson (
 	textKey,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List (map)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))

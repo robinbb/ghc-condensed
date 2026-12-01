@@ -35,7 +35,6 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Generics
 import Test.ChasingBottoms.IsBottom
 import Test.ChasingBottoms.IsType
-import qualified Data.Maybe as Maybe
 import Test.ChasingBottoms.Nat
 import Test.ChasingBottoms.Approx
 

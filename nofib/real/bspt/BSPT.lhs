@@ -21,7 +21,7 @@
 >			 mkPart,getPart,newRegion,location,renderBorder,
 >			 bisect,toBack,findVertices,flip_YORK,
 >			 Point(..),Line,Face(..),Faces,Halfspace(..),
->			 space,convert,triangleArea,Segment )
+>			 space,convert,triangleArea )
 > import GeomNum
 > import Stdlib (mapcat,const3)
 > import Libfuns

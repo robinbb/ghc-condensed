@@ -1,5 +1,5 @@
 -- Avoid some warnings in case the LLVM backend isn't being used
-{-# OPTIONS_GHC -fno-warn-unused-binds -fno-warn-unused-imports #-}
+{-# OPTIONS_GHC -fno-warn-unused-binds #-}
 {-# LANGUAGE CPP #-}
 
 -- Issue #67: Invalid compilation with LLVM backend.

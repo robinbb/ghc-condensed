@@ -14,7 +14,6 @@ import Data.Function ((.))
 import Data.Int (Int)
 import Prelude (Num((*), (+), (-)))
 
-import Mgrfuns
 import Drawfuns
 
 --CR strange instructions here!

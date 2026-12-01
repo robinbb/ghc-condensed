@@ -10,9 +10,7 @@ import Text.Show (Show)
 
 import qualified Control.Exception      as X
 import           Data.Data
-import           Data.Typeable
 import           Data.ByteString        as B
-import           Data.ByteString.Lazy   as L
 
 -- |Initilization Vectors for BlockCipher implementations (IV k) are
 -- used for various modes and guarrenteed to be blockSize bits long.

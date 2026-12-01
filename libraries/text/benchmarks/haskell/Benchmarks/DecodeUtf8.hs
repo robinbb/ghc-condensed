@@ -20,9 +20,7 @@ module Benchmarks.DecodeUtf8
     , benchmarkASCII
     ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
 
 import Data.Function (($), (.))
 import Control.Monad (Monad(return))

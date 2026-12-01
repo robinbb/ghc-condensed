@@ -78,7 +78,7 @@ import Data.List ((++))
 import Data.Function (flip, ($), (.))
 import Data.String (String)
 import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Data.Monoid (Monoid)
 import System.IO (IO, putStr, putStrLn)
 import Prelude (Num((+)))
 
@@ -139,7 +139,6 @@ import Control.Monad
 import Data.Foldable
 import Data.Monoid (Monoid(..))
 import Data.Proxy (Proxy(..))
-import Data.Semigroup (Semigroup)
 import System.Exit (exitFailure)
 import qualified Data.List as List
 import qualified Data.Semigroup as SG

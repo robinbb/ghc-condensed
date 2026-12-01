@@ -53,12 +53,9 @@ import Text.Read (Read, reads)
 import System.Console.Wizard.Internal
 
 import Control.Applicative
-import Control.Monad.Trans.Maybe
 import Control.Monad.Trans
 import Control.Monad.Free
-import Control.Monad.Reader
 import Data.Maybe
-import Data.Monoid
 
 -- $primitives
 -- /Primitives/ are the basic building blocks for @wizards@. Use these functions to produce wizards that

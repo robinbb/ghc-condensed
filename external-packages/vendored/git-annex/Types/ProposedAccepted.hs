@@ -7,9 +7,6 @@
 
 module Types.ProposedAccepted where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Functor ((<$>))
 import Data.Eq (Eq((==)))
 import Data.Ord (Ord(compare))

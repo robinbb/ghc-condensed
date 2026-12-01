@@ -26,10 +26,6 @@ module Hledger (
 )
 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import           Hledger.Data    as X
 import           Hledger.Read    as X
 import           Hledger.Reports as X

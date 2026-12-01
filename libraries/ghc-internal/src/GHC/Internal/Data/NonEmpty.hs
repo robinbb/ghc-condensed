@@ -6,8 +6,6 @@ module GHC.Internal.Data.NonEmpty
   , map
   ) where
 
-import GHC.Internal.Base ((>>=), (>>))
-
 import GHC.Internal.Base hiding( map )
 
 -- The following were moved here from module Data.List.NonEmpty of the base

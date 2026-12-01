@@ -3,7 +3,6 @@
 {-# LANGUAGE FunctionalDependencies #-}
 {-# LANGUAGE TypeFamilies           #-}
 
-{-# OPTIONS_GHC -Wno-unused-imports #-}
 
 {- |
 Module : Control.Newtype

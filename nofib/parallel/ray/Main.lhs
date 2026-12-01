@@ -17,8 +17,7 @@ Michaelson for SML, converted to (parallel) Haskell by Kevin Hammond!
 > import System.IO (putStr)
 > import Prelude (Double, Fractional((/)), Num(abs, (*), (+), (-)),
 >                 fromIntegral)
-> import Control.Parallel
-> import Control.Parallel.Strategies (Strategy, withStrategy, rseq, parBuffer)
+> import Control.Parallel.Strategies (withStrategy, rseq, parBuffer)
 > import System.Environment
 
 > main = do

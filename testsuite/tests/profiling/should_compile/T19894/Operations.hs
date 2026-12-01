@@ -6,7 +6,6 @@ module Operations (unfoldrM, drain, postscan, after_, replicate, fold, unfold,
 
 import Control.Monad.IO.Class (MonadIO(..))
 import Data.Bits (shiftR, shiftL, (.|.), (.&.))
-import Data.Word (Word, Word32)
 import Fold (Fold(..))
 import Foreign.Storable (Storable(..))
 import GHC.Types (SPEC(..))
@@ -22,7 +21,7 @@ import qualified StreamD as D
 import qualified Serial
 import qualified Fold as FL
 import qualified Array as A
-import qualified Ring as RB
+import qualified Ring ()
 import Prelude hiding (replicate)
 
 {-# INLINE [2] unfoldrM #-}

@@ -9,9 +9,8 @@
 
 module Annex.View where
 
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Tuple (fst, snd, uncurry)
 import Data.Bool (Bool(False, True), not, otherwise, (&&))

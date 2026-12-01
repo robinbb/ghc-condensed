@@ -18,12 +18,9 @@ import Prelude (Float, Num((*), (+), (-)))
 
 import Basics
 import Vector
-import Matrix
-import VBmatrix
 import VBlldecomp
 import DB_interface
 import Degrees
-import Pre_assemble
 import Assemble_stiffness
 import Assemble_loadvec
 

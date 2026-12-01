@@ -1,4 +1,4 @@
-T5217.hs:(8,2)-(11,54): Splicing declarations
+T5217.hs:(7,2)-(10,54): Splicing declarations
     [d| data T a b
           where
             T1 :: Int -> T Int Char

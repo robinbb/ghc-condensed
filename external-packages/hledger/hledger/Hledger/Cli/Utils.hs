@@ -27,9 +27,9 @@ module Hledger.Cli.Utils
     )
 where
 
-import Control.Monad (fail, (>>=))
+import Control.Monad ((>>=))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Either (either)
 import Data.Tuple (snd)

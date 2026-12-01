@@ -13,10 +13,8 @@ module Text.Pandoc.Lua.Engine
   , applyFilter
   ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Maybe (maybe)
 import Data.Either (Either(Left, Right))

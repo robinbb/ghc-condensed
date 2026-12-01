@@ -62,7 +62,7 @@ module Hledger.Data.Transaction
 , tests_Transaction
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad (fail, (>>=))
 import Data.String (fromString)
 import Prelude (fromInteger, fromRational, negate)
 

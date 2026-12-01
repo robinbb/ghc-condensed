@@ -7,7 +7,6 @@ import Data.Function (const, id, ($))
 import Data.Functor (Functor(fmap))
 import Data.String (String)
 
-import Data.List (intersperse, transpose)
 import Text.Tabular
 
 render :: String -- ^ delim

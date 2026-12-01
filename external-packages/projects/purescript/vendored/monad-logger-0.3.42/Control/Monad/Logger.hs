@@ -114,7 +114,7 @@ import Data.Function (const, flip, id, ($), (.))
 import Data.Functor (Functor(fmap), (<$>))
 import Control.Monad (Monad(return, (>>), (>>=)), MonadFail(fail),
                       sequence_, (=<<))
-import Control.Applicative (Applicative(liftA2, pure, (*>), (<*), (<*>)))
+import Control.Applicative (Applicative)
 import Data.Eq (Eq)
 import Data.Ord (Ord)
 import Data.Int (Int)
@@ -128,9 +128,6 @@ import qualified Prelude (Read, Show)
 #if WITH_TEMPLATE_HASKELL
 import Language.Haskell.TH.Syntax (Lift (lift), Q, Exp, Loc (..), qLocation)
 #endif
-
-import Data.Functor ((<$>))
-import Data.Monoid (Monoid)
 
 import Control.Applicative (Alternative (..), Applicative (..))
 import Control.Concurrent.Chan (Chan(),writeChan,readChan)
@@ -147,7 +144,6 @@ import Control.Monad.Loops (untilM)
 import Control.Monad.Trans.Control (MonadBaseControl (..), MonadTransControl (..), ComposeSt, defaultLiftBaseWith, defaultRestoreM)
 import qualified Control.Monad.Trans.Class as Trans
 
-import Control.Monad.IO.Class (MonadIO (liftIO))
 import Control.Monad.Trans.Resource (MonadResource (liftResourceT))
 import Control.Monad.Catch (MonadThrow (..), MonadCatch (..), MonadMask (..)
 #if MIN_VERSION_exceptions(0, 10, 0)
@@ -179,7 +175,6 @@ import Data.Text (Text, pack, unpack)
 import qualified Data.Text as T
 import qualified Data.ByteString.Char8 as S8
 
-import Data.Monoid (mappend, mempty)
 import System.Log.FastLogger
 import System.IO (Handle, IOMode(AppendMode), BufferMode(LineBuffering), openFile, hClose, hSetBuffering, stdout, stderr)
 

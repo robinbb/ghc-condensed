@@ -13,8 +13,6 @@ import Data.Eq (Eq((==)))
 import Data.Int (Int)
 import Prelude (Num((-)))
 
-import Control.Monad (unless)
-import Data.Time.Clock
 import System.IO
 
 data AppState = AppState [Int]

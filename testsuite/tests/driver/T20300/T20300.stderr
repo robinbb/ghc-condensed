@@ -1,3 +1,6 @@
+S.hs:4:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘T’
+
 [1 of 4] Compiling T[boot]          ( T.hs-boot, nothing )
 [2 of 4] Compiling T                ( T.hs, nothing )
 [3 of 4] Compiling S                ( S.hs, nothing )

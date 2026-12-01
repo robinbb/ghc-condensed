@@ -59,13 +59,12 @@ import Prelude
   ( Int, fromIntegral
   , Either(Left, Right), either
   , Show(show)
-  , IO, (>>=), return
+  , IO, return
   , Maybe(Nothing, Just)
-  , (.), ($), (==)
+  , (.), ($)
   , (&&), not
   , (++), map
   )
-import Control.Monad.Fail (MonadFail(fail))
 
 import Data.Array(Array)
 import qualified Data.ByteString.Lazy as L (ByteString,null,toChunks,fromChunks,last,snoc)

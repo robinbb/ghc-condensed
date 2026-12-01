@@ -15,9 +15,6 @@ import GHC.Core
 import GHC.Core.TyCo.Compare
 import GHC.Driver.Monad
 import GHC.Plugins
-import GHC.Types.Avail
-import GHC.Types.Var
-import GHC.Types.Id
 import System.IO
 
 -- | Both a core plugin and a late plugin. The Core plugin edits the binding in

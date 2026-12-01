@@ -3,7 +3,6 @@
 > import Data.Bool (otherwise)
 > import Data.Eq (Eq((==)))
 > import Prelude (Num((*)))
-> import Numbers
 > import Vectors
 > import Matrices
 

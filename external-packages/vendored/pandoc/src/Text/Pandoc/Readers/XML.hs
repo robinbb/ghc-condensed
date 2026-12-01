@@ -12,9 +12,9 @@
 -- Conversion of (Pandoc specific) xml to 'Pandoc' document.
 module Text.Pandoc.Readers.XML (readXML) where
 
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 
 import Data.List (concat, concatMap, elem, filter, map, null, replicate,
                   reverse)

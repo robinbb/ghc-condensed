@@ -60,7 +60,6 @@ library
     if flag(dev)
         ghc-options:
             -Wall -Werror -Wpartial-fields -Wunused-packages
-            -Wno-unused-imports
 
     else
         ghc-options: -O2 -Wall

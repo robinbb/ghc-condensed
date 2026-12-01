@@ -3,8 +3,6 @@
 {-# OPTIONS_GHC -Wno-deprecations #-}
 module Test.QuickCheck.Compat where
 
-import Prelude  -- prelude-imports: no dump; list the names by hand
-
 #ifdef __GLASGOW_HASKELL__
 
 #if MIN_VERSION_base(4,16,0)

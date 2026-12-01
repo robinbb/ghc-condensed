@@ -5,6 +5,5 @@ module VersionGraphClient(
 
 import Data.Int (Int)
 
-import ViewType
-
+import ViewType ()
 newtype VersionGraphClient = VersionGraphClient Int

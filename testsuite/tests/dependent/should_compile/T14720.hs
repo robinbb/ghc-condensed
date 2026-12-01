@@ -5,7 +5,7 @@
 module T14720 where
 
 import Data.Kind (Type)
-import Data.Type.Equality ((:~:)(..), sym, trans)
+import Data.Type.Equality ((:~:)(..))
 import Data.Void
 
 data family Sing (z :: k)

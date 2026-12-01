@@ -5,7 +5,7 @@
 
 module T21010B where
 import Data.Coerce ( Coercible)
-import Data.Kind   ( Constraint, Type )
+import Data.Kind   ( Type )
 
 newtype WrapFunctor f (a :: Type) = WrapFunctor {runFunctor :: f a}
 

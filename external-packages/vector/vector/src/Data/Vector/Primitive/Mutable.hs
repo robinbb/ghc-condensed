@@ -85,7 +85,7 @@ import Control.DeepSeq ( NFData(rnf)
 import Prelude
   ( Ord, Bool, Int, Maybe, Ordering(..)
   , otherwise, error, undefined, div, show, maxBound
-  , (+), (*), (<), (>), (>=), (==), (&&), (||), ($), (++) )
+  , (+), (*), (<), (>), (>=), (&&), (||), ($), (++) )
 
 import Data.Typeable ( Typeable )
 import Data.Coerce

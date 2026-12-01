@@ -122,7 +122,6 @@ module Hledger.Read.Common (
 )
 where
 
-import Control.Monad (fail)
 import Data.String (fromString)
 import Prelude (fromRational)
 

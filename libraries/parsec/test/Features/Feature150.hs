@@ -1,8 +1,6 @@
 module Features.Feature150 ( main ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>))
 
 import Data.Either (Either(Left, Right))
 import Data.Function (($))
@@ -10,7 +8,6 @@ import Control.Applicative (Applicative((*>)))
 import Data.String (String)
 import Prelude (error)
 
-import           Control.Applicative ((*>))
 import           Control.Monad.Identity
 import           Test.Tasty
 import           Test.Tasty.HUnit

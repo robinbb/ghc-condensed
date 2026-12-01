@@ -3,10 +3,6 @@
 {-# LANGUAGE GADTs #-}
 {-# OPTIONS_HADDOCK not-home #-}
 
--- Make unused imports warnings instead of errors, because there are seemingly
--- unused imports of `throw`, `throwIO`, and `rethrowIO`, which are actually
--- used for documentation hyperlinking.
-{-# OPTIONS_GHC -Wwarn=unused-imports #-}
 
 module GHC.Internal.STM
         (
@@ -43,9 +39,6 @@ import GHC.Internal.Prim (
 import GHC.Internal.Prim.PtrEq (sameTVar#)
 import GHC.Internal.Stack (HasCallStack, withFrozenCallStack)
 
--- Imports for documentation hyperlinking
-import GHC.Internal.Exception (throw)
-import GHC.Internal.IO (throwIO, rethrowIO)
 
 -- TVars are shared memory locations which support atomic memory
 -- transactions.
@@ -176,7 +169,7 @@ retry = STM $ \s# -> retry# s#
 orElse :: STM a -> STM a -> STM a
 orElse (STM m) e = STM $ \s -> catchRetry# m (unSTM e) s
 
--- | The 'STM' analog of 'throwIO'.
+-- | The 'STM' analog of 'GHC.Internal.IO.throwIO'.
 --
 -- Throwing an exception in @STM@ aborts the transaction and propagates the
 -- exception. If the exception is caught via 'catchSTM', only the changes
@@ -186,8 +179,8 @@ orElse (STM m) e = STM $ \s -> catchRetry# m (unSTM e) s
 -- If the exception is not caught inside of the 'STM', it is re-thrown by
 -- 'atomically', and the entire 'STM' is rolled back.
 --
--- Note that 'throwSTM' is preferable to 'throw', for the same reasons that
--- 'throwIO' is preferable to 'throw'.
+-- Note that 'throwSTM' is preferable to 'GHC.Internal.Exception.throw', for the same reasons that
+-- 'GHC.Internal.IO.throwIO' is preferable to 'GHC.Internal.Exception.throw'.
 throwSTM :: (HasCallStack, Exception e) => e -> STM a
 throwSTM e = do
     -- N.B. Typically use of unsafeIOToSTM is very much frowned upon as this
@@ -196,7 +189,7 @@ throwSTM e = do
     se <- unsafeIOToSTM (withFrozenCallStack $ toExceptionWithBacktrace e)
     STM $ raiseIO# se
 
--- | The 'STM' analog of 'rethrowIO'.
+-- | The 'STM' analog of 'GHC.Internal.IO.rethrowIO'.
 rethrowSTM :: Exception e => ExceptionWithContext e -> STM a
 rethrowSTM e = throwSTM (NoBacktrace e)
 

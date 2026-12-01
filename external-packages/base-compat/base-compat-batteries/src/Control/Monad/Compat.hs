@@ -8,4 +8,3 @@ module Control.Monad.Compat (
 import Control.Monad (fail)
 
 import "base-compat" Control.Monad.Compat as Base hiding (fail)
-import Control.Monad.Fail (fail)

@@ -3,8 +3,6 @@ module T23036 where
 
 import Prelude (undefined)
 
-import Language.Haskell.TH
-
 a, b, c :: ()
 a = $([|let x = undefined in ()|])
 b = $([|let !x = undefined in ()|])

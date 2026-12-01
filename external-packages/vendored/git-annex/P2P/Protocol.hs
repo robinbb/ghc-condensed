@@ -16,7 +16,7 @@ module P2P.Protocol where
 
 import Data.Eq ((==))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (map, reverse)
 import Data.Either (Either(Left, Right), either)

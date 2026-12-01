@@ -23,10 +23,8 @@ module Text.Pandoc.Parsing.Smart
   )
 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=))
+import Control.Monad ((>>=))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Bool (not)
 import Data.Char (Char)

@@ -1,0 +1,3 @@
+T20588b_aux.hs:3:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘T20588b’
+

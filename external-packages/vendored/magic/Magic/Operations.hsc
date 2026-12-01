@@ -40,11 +40,8 @@ import Foreign.C.String
 import Magic.Types
 import Foreign.C.Types
 import Data.Word
-import Foreign.C.String
-import Foreign.C.Error
 import Magic.Utils
 import Magic.TypesLL
-import Foreign.Marshal.Utils
 
 {- | Calls the Magic system on the specified file. -}
 magicFile :: Magic -> FilePath -> IO String

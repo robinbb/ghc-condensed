@@ -127,10 +127,6 @@ module Hedgehog.Internal.Property (
   ) where
 
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import           Control.Applicative (Alternative(..))
 import           Control.DeepSeq (NFData, rnf)
 import           Control.Exception.Safe (MonadThrow, MonadCatch)

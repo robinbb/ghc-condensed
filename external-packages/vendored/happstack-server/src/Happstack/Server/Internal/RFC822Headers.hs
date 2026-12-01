@@ -56,7 +56,6 @@ import Text.Read (Read)
 import Text.Show (Show(show))
 
 import Control.Monad
-import Control.Monad.Fail (MonadFail)
 import Data.Char
 import Data.List
 import Text.ParserCombinators.Parsec

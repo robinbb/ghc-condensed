@@ -6,7 +6,6 @@ import Control.Monad (Monad(return))
 import Data.Eq (Eq((/=)))
 import Text.Show (Show(show))
 import Prelude (error)
-import GHC.IO
 import GHC.IO.Handle
 import GHC.IO.Handle.Types
 import System.IO

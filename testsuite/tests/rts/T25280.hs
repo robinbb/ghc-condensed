@@ -11,7 +11,6 @@ import Text.Show (Show(show))
 import System.IO (FilePath, IO, putStrLn)
 import Prelude (Num((+)))
 
-import Control.Concurrent
 import qualified System.Posix.Process as SPP
 import System.Directory
 import Control.Monad

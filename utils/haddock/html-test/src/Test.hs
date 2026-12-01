@@ -102,13 +102,10 @@ module Test (
   withType, withoutType
    ) where
 
-import GHC.Records (getField)
-
 import Prelude
 
 import Hidden
 import Visible
-import Data.Maybe
 
 bla = Nothing
 

@@ -4,7 +4,6 @@ module RegBig where
 
 import Prelude
 
-import Control.Applicative
 import T10421_Form
 import T10421_Y
 

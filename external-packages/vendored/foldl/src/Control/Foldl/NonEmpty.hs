@@ -58,7 +58,7 @@ module Control.Foldl.NonEmpty (
     , nest
     ) where
 
-import Control.Applicative (liftA2, Const(..))
+import Control.Applicative (Const(..))
 import Control.Arrow (Arrow (..), ArrowChoice (..))
 import Control.Category (Category ())
 import qualified Control.Category

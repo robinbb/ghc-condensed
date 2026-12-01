@@ -15,10 +15,7 @@ module Utility.OSX (
 	genOSXAutoStartFile,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Function (($))
 import Data.String (String)

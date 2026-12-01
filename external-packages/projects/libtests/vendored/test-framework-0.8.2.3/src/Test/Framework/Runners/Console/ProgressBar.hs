@@ -10,7 +10,7 @@ import Data.Semigroup (Semigroup((<>)))
 import Prelude (Double, Fractional((/)), Num((*), (-)), RealFrac(round),
                 fromIntegral)
 
-import Text.PrettyPrint.ANSI.Leijen ( (<>), char, text, Doc )
+import Text.PrettyPrint.ANSI.Leijen ( char, text, Doc )
 
 
 data Progress = Progress Int Int

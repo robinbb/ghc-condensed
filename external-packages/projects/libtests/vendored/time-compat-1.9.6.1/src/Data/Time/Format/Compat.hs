@@ -40,9 +40,6 @@ import Data.Time.Format
 #endif
 #endif
 
-import qualified Control.Monad.Fail as Fail
-import qualified Data.Time.Format
-
 #if !MIN_VERSION_time(1,5,0)
 parseTimeM
     :: (Fail.MonadFail m, ParseTime t)

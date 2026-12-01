@@ -13,11 +13,6 @@
 
 module BenchWindowsString (benchMark) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
-
 import           System.OsString.Windows               (WindowsString, WindowsChar, pstr)
 import qualified System.OsString.Windows               as S
 import           System.OsString.Internal.Types        (WindowsChar(..))

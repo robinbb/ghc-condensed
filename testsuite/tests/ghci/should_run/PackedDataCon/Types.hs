@@ -4,8 +4,6 @@
 module Types where
 
 import GHC.Exts
-import GHC.Int
-import GHC.Word
 
 data D1 = D1w8 Word8#
         | D1i8 Int8#

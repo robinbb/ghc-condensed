@@ -18,8 +18,6 @@ module Text.Pandoc.TeX ( Tok(..)
                        , SourcePos
                        )
 where
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
 import Data.List (map)
 import Data.Maybe (Maybe)
 import Data.Bool (Bool)

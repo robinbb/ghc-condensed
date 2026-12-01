@@ -21,7 +21,6 @@ import Foreign
 import Types
 
 import System.Environment
-import System.Posix.DynamicLinker
 import GHCi.ObjLink
 
 rotateSO

@@ -1,12 +1,12 @@
 [1 of 3] Processing indef
   [1 of 2] Compiling Abstract[sig]    ( indef/Abstract.hsig, nothing )
   [2 of 2] Compiling Util             ( indef/Util.hs, nothing )
-T15379-DataToTag.bkp:25:34: error: [GHC-43085]
+T15379-DataToTag.bkp:24:34: error: [GHC-43085]
     • Overlapping instances for DataToTag DataType
         arising from a use of ‘dataToTag#’
       Matching instance:
         instance [safe] DataToTag DataType
-          -- Defined at T15379-DataToTag.bkp:16:15
+          -- Defined at T15379-DataToTag.bkp:15:15
       There exists a (perhaps superclass) match:
       (To pick the first instance above, mark the other
        instance declarations {-# INCOHERENT #-})

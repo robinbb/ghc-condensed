@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP #-}
 module DirectCodegen where
-import Prelude (fromInteger)
 
 {-
 The standard mode for hsc2hs: generates a C file which is
@@ -14,7 +13,6 @@ import Prelude hiding ( Foldable(..) )
 import Data.List ( foldl' )
 #endif
 import Data.Char                ( isAlphaNum, toUpper )
-import Data.Foldable            ( Foldable(..) )
 import Control.Monad            ( when, forM_ )
 
 import System.Exit              ( ExitCode(..), exitWith )

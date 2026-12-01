@@ -7,9 +7,7 @@
 
 module Assistant.WebApp.Pairing where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Bool (Bool)
 import Data.Function (($))

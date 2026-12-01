@@ -9,9 +9,6 @@ module Hakyll.Core.Util.String
     ) where
 
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List (concatMap, dropWhile, filter, null, reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (not, otherwise)

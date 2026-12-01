@@ -20,8 +20,6 @@ module GHC.Internal.Data.Proxy
       , KProxy(..)
   ) where
 
-import GHC.Internal.Base ((>>=), (>>))
-
 import GHC.Internal.Base
 import GHC.Internal.Err (errorWithoutStackTrace)
 import GHC.Internal.Show

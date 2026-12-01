@@ -15,7 +15,7 @@ module Text.Pandoc.Readers.Man (readMan) where
 
 import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 
 import Data.List (all, break, cycle, elem, length, map, null, repeat,
                   reverse, zip, zipWith)

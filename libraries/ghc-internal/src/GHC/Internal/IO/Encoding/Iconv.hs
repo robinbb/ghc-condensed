@@ -25,7 +25,6 @@ module GHC.Internal.IO.Encoding.Iconv (
    localeEncodingName
 #endif
  ) where
-import GHC.Internal.Num (fromInteger, negate)
 
 #include "MachDeps.h"
 #include "HsBaseConfig.h"

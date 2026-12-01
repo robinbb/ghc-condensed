@@ -8,7 +8,7 @@ module Yesod.EmbeddedStatic.Css.Util where
 
 import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (any, concat, map, reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

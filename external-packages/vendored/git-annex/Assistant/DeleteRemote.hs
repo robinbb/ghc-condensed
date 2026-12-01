@@ -9,10 +9,6 @@
 
 module Assistant.DeleteRemote where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Bool (Bool(True), otherwise)
 import Data.Function (id, ($))
 

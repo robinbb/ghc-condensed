@@ -40,8 +40,8 @@ module Text.Pandoc.Sources
   , alphaNum
   )
 where
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
 import Data.List (dropWhile, elem, filter, map, notElem, reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (snd)

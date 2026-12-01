@@ -21,7 +21,7 @@ where
 
 import Data.String (fromString)
 import GHC.IsList (fromList, fromListN, toList)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (all, foldr, length, map, null, repeat, replicate, reverse,
                   splitAt, sum, zip, (++))

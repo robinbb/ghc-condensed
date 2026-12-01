@@ -1,3 +1,4 @@
 module Q where
-import Prelude  -- prelude-imports: no dump; list the names by hand
-import P
+
+-- the instance of P must be visible to Q2 through this import
+import P ()

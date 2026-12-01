@@ -21,9 +21,8 @@ module Protolude.Partial
 where
 
 import Data.List (foldl, foldl', foldl1, foldr, foldr1, product, sum)
-import Data.Foldable (Foldable)
 
-import Data.Foldable (foldl, foldl', foldl1, foldr, foldr', foldr1, product, sum)
+import Data.Foldable (foldr')
 import Data.List ((!!), cycle, head, init, last, maximum, minimum, tail)
 import Data.Maybe (fromJust)
 import Text.Read (read)

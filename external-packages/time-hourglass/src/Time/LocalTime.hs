@@ -32,7 +32,7 @@ import Data.Functor (Functor(fmap), (<$>))
 import Control.Applicative (Applicative((<*>)))
 import Data.Eq (Eq((==)))
 import Data.Ord (Ord(compare), Ordering(EQ))
-import Text.Read (Read(readList, readsPrec))
+import Text.Read (Read)
 import Text.Show (Show(show))
 import Prelude (Num(negate, (-)))
 

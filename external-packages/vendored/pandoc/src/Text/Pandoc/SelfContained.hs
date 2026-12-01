@@ -14,9 +14,9 @@ offline, by incorporating linked images, CSS, and scripts into
 the HTML using data URIs.
 -}
 module Text.Pandoc.SelfContained ( makeDataURI, makeSelfContained ) where
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 import Data.List (any, dropWhile, elem, lookup, map, notElem, span, take,
                   takeWhile, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

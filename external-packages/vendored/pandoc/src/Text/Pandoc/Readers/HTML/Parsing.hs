@@ -30,9 +30,8 @@ module Text.Pandoc.Readers.HTML.Parsing
   )
 where
 
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (elem, filter, lookup)
 import Data.Maybe (Maybe(Just, Nothing))

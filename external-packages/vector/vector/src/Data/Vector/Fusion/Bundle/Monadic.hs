@@ -102,7 +102,7 @@ import Control.Monad  ( liftM )
 import Prelude
   ( Eq, Ord, Num, Enum, Functor, Monad, Bool(..), Ordering, Char, Int, Word, Integer, Float, Double, Maybe(..), Either(..), Integral, RealFrac
   , return, fmap, otherwise, id, const, seq, max, maxBound, fromIntegral, truncate
-  , (+), (-), (<), (<=), (>), (>=), (==), (/=), (&&), (.), ($), (<$), (/) )
+  , (+), (-), (<), (<=), (>), (>=), (/=), (&&), (.), ($), (<$), (/) )
 
 import Data.Int  ( Int8, Int16, Int32 )
 import Data.Word ( Word8, Word16, Word32, Word64 )

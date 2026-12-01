@@ -20,9 +20,7 @@ module Types.Difference (
 	mkDifferences,
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (all, filter, map)
 import Data.Tuple (snd)

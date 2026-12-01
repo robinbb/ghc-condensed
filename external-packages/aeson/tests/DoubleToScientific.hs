@@ -21,7 +21,6 @@ import Prelude (Double, Integer, Integral(toInteger),
 -- import Data.Ratio ((%))
 
 import Data.Bits
-import Data.Foldable (foldl')
 import Data.Word (Word64)
 import Data.Scientific (Scientific)
 import GHC.Integer (quotRemInteger)

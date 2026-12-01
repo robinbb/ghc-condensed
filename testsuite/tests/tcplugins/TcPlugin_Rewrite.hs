@@ -11,9 +11,6 @@ import Prelude (type (~))
 import Data.Kind
   ( Type )
 
-import Data.Type.Equality
-  ( type (~) )
-
 import Definitions
   ( Add, Nat(..) )
 

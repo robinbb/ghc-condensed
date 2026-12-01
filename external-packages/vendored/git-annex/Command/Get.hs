@@ -7,10 +7,6 @@
 
 module Command.Get where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Either (either)
 import Data.Bool (Bool(False, True), otherwise, (||))
 import Data.Function (const, id, ($), (.))

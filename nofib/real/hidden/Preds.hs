@@ -5,7 +5,6 @@ import Data.Bool (Bool, otherwise, (&&), (||))
 import Data.Eq (Eq((==)))
 import Data.Ord (Ord((<=), (>=)))
 import Prelude (Num((*), (-)))
-import Numbers
 import Vectors
 import EdgePlate
 import Geometric

@@ -20,9 +20,9 @@ TODO:
 -}
 
 module Text.Pandoc.Writers.Ms ( writeMs ) where
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 import Data.List (all, concatMap, elem, length, lookup, map, maximum,
                   notElem, null, take, zip, zipWith, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

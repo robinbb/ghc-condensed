@@ -24,8 +24,7 @@ module Tests.Helpers ( test
                      )
                      where
 
-import Control.Monad (fail, (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (filter, length, lines, map, replicate, take, unlines,
                   (++))

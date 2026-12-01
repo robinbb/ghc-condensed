@@ -10,9 +10,6 @@ module Annex.Branch.Transitions (
 	filterBranch,
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Tuple (fst)
 import Data.Bool (Bool(False), otherwise)
 import Data.Function (const, id, ($), (.))

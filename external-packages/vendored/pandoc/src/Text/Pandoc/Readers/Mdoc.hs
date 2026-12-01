@@ -16,7 +16,7 @@ module Text.Pandoc.Readers.Mdoc (readMdoc) where
 
 import Control.Monad (fail)
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (all, elem, foldl, map, null, reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

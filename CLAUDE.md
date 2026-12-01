@@ -10,7 +10,8 @@ so edits to the libraries are ordinary commits.
 Read first:
 
 - `DELETED-EXTENSIONS.md`: every deletion so far, and at its top the meaning
-  of each field of an entry.
+  of each field of an entry. `DELETED-WARNINGS.md`: the warning flags
+  deleted the same way, their diagnostics hard-coded as errors.
 - `README.md`, section "Nix": the build environment, the testsuite and the
   warnings comparison.
 - `external-packages/README.md`: the corpus driver, its tiers and
@@ -29,8 +30,9 @@ Read first:
 - Commit only when asked. Write the commit message in the style of the
   previous removal commits: behaviour, compiler sites, docs, testsuite,
   corpus, `DELETED-EXTENSIONS.md`, each in its own paragraph.
-- Every removal adds an entry to `DELETED-EXTENSIONS.md` and bumps the count
-  at its top. The Notes field is three lines at most. The Lines field counts
+- Every removal adds an entry to `DELETED-EXTENSIONS.md` (a warning flag's
+  to `DELETED-WARNINGS.md`) and bumps the count at its top. The Notes field
+  is three lines at most. The Lines field counts
   `git diff --numstat` over the whole tree except `hadrian/`,
   `external-packages/` and that file; remove stray build artifacts before
   counting.
@@ -93,7 +95,14 @@ Read first:
   `hadrian/src/Rules/Generate.hs` deletes the removed ones after happy runs,
   and the corpus's two happy-lib copies carry the same deletion in their
   `langExtsToInject`; removing another name from that list means extending
-  both. A corpus package that runs happy at build time must name it in
+  both. alex and happy also write a fixed block of imports into every lexer
+  and parser, and an unused import is an error here:
+  `dropUnusedTemplateImports` beside it holds, per generator and generated
+  file, the lines the build reported unused and alex's
+  `-fno-warn-unused-imports` pragma line (delete the generated file for
+  the table to apply), and the corpus wrapper (`lib/ghcwrap.rb`) trims them
+  from a generated module itself when a compilation fails on nothing else.
+  A corpus package that runs happy at build time must name it in
   `build-tool-depends`, or cabal takes the unpatched happy on the nix PATH
   (alex's cabal file carries the field). alex injects only CPP and
   MagicHash.
@@ -161,7 +170,7 @@ typecheck them against the built compiler's `ghc` package:
 
 ```
 _build-lateccs/stage1/bin/ghc --make -fno-code -package ghc -XGHC2024 \
-    -XNoImplicitPrelude -Wall -Wno-name-shadowing -Wno-missing-fields \
+    -Wall -Wno-name-shadowing -Wno-missing-fields \
     -i<dir> -Icompiler -Irts/include \
     -I_build-lateccs/stage1/compiler/build \
     -I_build-lateccs/stage1/rts/build/include <dir>/*.hs
@@ -239,6 +248,33 @@ regenerate the parser and lexer for the same check.
   compiler wrapper that reports the removed extensions as supported,
   since Hackage's metadata is unstripped; the vendored copies are
   stripped before they build.
+
+## Unused imports
+
+An unused import is an error with no flag (`DELETED-WARNINGS.md`). After an
+edit that can leave imports behind (a strip, an import rewriting, a removal
+that drops uses), find the sites by building and trim them with
+`prelude-imports/unused.rb` (`parse` a log, `trim` the sites; its README
+has the modes and the pitfalls: files compiled under several
+configurations, packages sharing a relative path, a record field used only
+inside a Template Haskell quotation, which GHC does not count). Never
+re-run a trim with sites from an earlier state of a file: the tool refuses
+a site whose quoted source line has moved, and one the log did not quote
+unless the reported line is the import itself, but a repeat still wastes
+a round. Trim the testsuite with `--home-empty`, which keeps a test's own
+module imported as `import M ()`: the import carries the module graph the
+test may be about. `unused-testsuite.rb` maps a testsuite log's failures to
+sites and lists the generated or copied files for hand edits;
+`unused-testsuite-accept.rb` lists the tests whose diff is only import
+diagnostics or shifted positions. For the corpus, the measurement wrapper
+under `baselines/` logs each compilation by its working directory, the
+exact attribution. GHC credits a name to one import (`bestImport` in
+`GHC.Types.Name.Reader`): unqualified over qualified, a whole import
+over an item list, a `T(..)` item over a listed name, then the earlier
+position. So `import Data.Int (Int)` beside a whole `import Prelude` is
+always redundant; a test about two import forms puts each on its own
+module with a use, and one that cannot goes, since the error silences
+the warning it showed.
 
 ## Removing an extension
 

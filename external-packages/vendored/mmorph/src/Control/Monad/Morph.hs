@@ -96,7 +96,6 @@ import qualified Control.Monad.Trans.State.Lazy    as S
 import qualified Control.Monad.Trans.State.Strict  as S'
 import qualified Control.Monad.Trans.Writer.Lazy   as W'
 import qualified Control.Monad.Trans.Writer.Strict as W
-import Data.Monoid (Monoid, mappend)
 import Data.Functor.Compose (Compose (Compose))
 import Data.Functor.Identity (runIdentity)
 import Data.Functor.Product (Product (Pair))
@@ -104,8 +103,6 @@ import Control.Applicative.Backwards (Backwards (Backwards))
 import Control.Applicative.Lift (Lift (Pure, Other))
 
 -- For documentation
-import Control.Exception (try, IOException)
-import Control.Monad ((=<<), (>=>), (<=<), join)
 import Data.Functor.Identity (Identity)
 
 {-| A functor in the category of monads, using 'hoist' as the analog of 'fmap':

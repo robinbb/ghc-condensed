@@ -26,8 +26,6 @@ import Data.Maybe (isJust, fromMaybe, fromJust)
 import Network.HTTP.Client.Internal
 import Network.URI (URI(..), URIAuth(..), parseURI)
 import Test.Hspec
-import Data.Monoid ((<>))
-import Network.HTTP.Client (defaultRequest)
 import Data.List (isInfixOf)
 
 spec :: Spec

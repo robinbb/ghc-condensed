@@ -22,3 +22,5 @@ mapAccumL y = y
 test x = a+b 
   where
     (a,b,c) = x
+
+_m = Data.List.mapAccumL  -- the import is the test; an unused import is an error

@@ -1,16 +1,14 @@
 module Database.Persist.PersistValueSpec where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List ((++))
 import Data.Function (($))
 
 import Data.Aeson
 import qualified Data.ByteString.Char8 as BS8
-import Data.List.NonEmpty (NonEmpty (..), (<|))
 import qualified Data.Text as T
 import Database.Persist.PersistValue
 import Test.Hspec

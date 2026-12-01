@@ -42,7 +42,6 @@ module Data.Vector.Algorithms.Heap
 
 import Prelude hiding (read, length)
 
-import Control.Monad
 import Control.Monad.Primitive
 
 import Data.Bits

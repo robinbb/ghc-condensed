@@ -4,9 +4,7 @@ module Text.Pandoc.Citeproc.Util
  , toIETF )
 where
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 import Data.List (foldr, map, (++))
 import Data.Bool (Bool, not, (||))
 import Data.Char (Char)

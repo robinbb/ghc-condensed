@@ -3,7 +3,7 @@
 module Main where
 
 import Prelude
-import safe M_SafePkg6
+import safe M_SafePkg6 ()
 
 main = putStrLn "test"
 

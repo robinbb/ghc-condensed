@@ -3,6 +3,6 @@
 
 module ShouldCompile (module M) where
 
-import qualified Rn044_A as M  -- M.x
+import qualified Rn044_A ()
 import Rn044_B as M            -- x, M.x
 

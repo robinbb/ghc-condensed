@@ -4,10 +4,6 @@ module Hledger.StockQuotes.Compat
     ( allJournalCommodities
     ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Semigroup (Semigroup((<>)))
 
 import Hledger (CommoditySymbol, Journal (..))

@@ -13,14 +13,14 @@ specMe [InlPrag=INLINABLE] :: forall n a. (Integral n, MaybeShowNum a n) => a ->
                    $dNum :: Num n
                    [LclId, Unf=Unf{Src=<vanilla>, TopLvl=False, Value=False, ConLike=False, WorkFree=False, Expandable=True, Guidance=IF_ARGS [] 20 0}]
                    $dNum = GHC.Internal.Classes.$p1CTuple2 @(Show a) @(Num n) (irred `cast` (Univ(representational (zapped)[] :: MaybeShowNum a n~# (Show a, Num n)) :: MaybeShowNum a n ~R# (Show a, Num n))) } in
-                 case eta of n [Occ=Once1] { __DEFAULT -> (show @a (GHC.Internal.Classes.$p0CTuple2 @(Show a) @(Num n) (irred `cast` (Univ(representational (zapped)[] :: MaybeShowNum a n~# (Show a, Num n)) :: MaybeShowNum a n ~R# (Show a, Num n)))) eta, + @n $dNum n (div @n $dIntegral (GHC.Internal.Num.fromInteger @n $dNum (GHC.Internal.Bignum.Integer.IS 1#)) (GHC.Internal.Num.fromInteger @n $dNum (GHC.Internal.Bignum.Integer.IS 2#)))) }}]
+                 case eta of n [Occ=Once1] { __DEFAULT -> (show @a (GHC.Internal.Classes.$p0CTuple2 @(Show a) @(Num n) (irred `cast` (Univ(representational (zapped)[] :: MaybeShowNum a n~# (Show a, Num n)) :: MaybeShowNum a n ~R# (Show a, Num n)))) eta, + @n $dNum n (div @n $dIntegral (fromInteger @n $dNum (GHC.Internal.Bignum.Integer.IS 1#)) (fromInteger @n $dNum (GHC.Internal.Bignum.Integer.IS 2#)))) }}]
 specMe
   = \ (@n) (@a) ($dIntegral :: Integral n) (irred :: MaybeShowNum a n) (eta :: a) (eta :: n) ->
       let {
         $dNum :: Num n
         [LclId, Unf=Unf{Src=<vanilla>, TopLvl=False, Value=False, ConLike=False, WorkFree=False, Expandable=True, Guidance=IF_ARGS [] 20 0}]
         $dNum = GHC.Internal.Classes.$p1CTuple2 @(Show a) @(Num n) (irred `cast` (Univ(representational (zapped)[] :: MaybeShowNum a n~# (Show a, Num n)) :: MaybeShowNum a n ~R# (Show a, Num n))) } in
-      case eta of n { __DEFAULT -> (show @a (GHC.Internal.Classes.$p0CTuple2 @(Show a) @(Num n) (irred `cast` (Univ(representational (zapped)[] :: MaybeShowNum a n~# (Show a, Num n)) :: MaybeShowNum a n ~R# (Show a, Num n)))) eta, + @n $dNum n (div @n $dIntegral (GHC.Internal.Num.fromInteger @n $dNum (GHC.Internal.Bignum.Integer.IS 1#)) (GHC.Internal.Num.fromInteger @n $dNum (GHC.Internal.Bignum.Integer.IS 2#)))) }
+      case eta of n { __DEFAULT -> (show @a (GHC.Internal.Classes.$p0CTuple2 @(Show a) @(Num n) (irred `cast` (Univ(representational (zapped)[] :: MaybeShowNum a n~# (Show a, Num n)) :: MaybeShowNum a n ~R# (Show a, Num n)))) eta, + @n $dNum n (div @n $dIntegral (fromInteger @n $dNum (GHC.Internal.Bignum.Integer.IS 1#)) (fromInteger @n $dNum (GHC.Internal.Bignum.Integer.IS 2#)))) }
 
 
 
@@ -51,14 +51,14 @@ $sspecMe [InlPrag=INLINABLE[2]] :: Bool -> Int -> (String, Int)
 [LclId,
  Arity=2,
  Unf=Unf{Src=StableSystem, TopLvl=True, Value=True, ConLike=True, WorkFree=True, Expandable=True, Guidance=ALWAYS_IF(arity=2,unsat_ok=True,boring_ok=False)
-         Tmpl= \ (eta [Occ=Once1] :: Bool) (eta1 [Occ=Once1] :: Int) -> case T26051_Import.$wspecMe @Int @Bool GHC.Internal.Real.$fIntegralInt ($dCTuple2 `cast` (Univ(representational (zapped)[] :: (GHC.Internal.Show.Show Bool, GHC.Internal.Num.Num Int)~# MaybeShowNum Bool Int) :: (GHC.Internal.Show.Show Bool, GHC.Internal.Num.Num Int) ~R# MaybeShowNum Bool Int)) eta eta1 of { (# ww [Occ=Once1], ww1 [Occ=Once1] #) -> (ww, ww1) }}]
-$sspecMe = \ (eta [Occ=Once1] :: Bool) (eta1 [Occ=Once1] :: Int) -> case T26051_Import.$wspecMe @Int @Bool GHC.Internal.Real.$fIntegralInt ($dCTuple2 `cast` (Univ(representational (zapped)[] :: (GHC.Internal.Show.Show Bool, GHC.Internal.Num.Num Int)~# MaybeShowNum Bool Int) :: (GHC.Internal.Show.Show Bool, GHC.Internal.Num.Num Int) ~R# MaybeShowNum Bool Int)) eta eta1 of { (# ww [Occ=Once1], ww1 [Occ=Once1] #) -> (ww, ww1) }
+         Tmpl= \ (eta [Occ=Once1] :: Bool) (eta1 [Occ=Once1] :: Int) -> case T26051_Import.$wspecMe @Int @Bool GHC.Internal.Real.$fIntegralInt ($dCTuple2 `cast` (Univ(representational (zapped)[] :: (GHC.Internal.Show.Show Bool, GHC.Internal.Num.Num Int)~# T26051_Import.MaybeShowNum Bool Int) :: (GHC.Internal.Show.Show Bool, GHC.Internal.Num.Num Int) ~R# T26051_Import.MaybeShowNum Bool Int)) eta eta1 of { (# ww [Occ=Once1], ww1 [Occ=Once1] #) -> (ww, ww1) }}]
+$sspecMe = \ (eta [Occ=Once1] :: Bool) (eta1 [Occ=Once1] :: Int) -> case T26051_Import.$wspecMe @Int @Bool GHC.Internal.Real.$fIntegralInt ($dCTuple2 `cast` (Univ(representational (zapped)[] :: (GHC.Internal.Show.Show Bool, GHC.Internal.Num.Num Int)~# T26051_Import.MaybeShowNum Bool Int) :: (GHC.Internal.Show.Show Bool, GHC.Internal.Num.Num Int) ~R# T26051_Import.MaybeShowNum Bool Int)) eta eta1 of { (# ww [Occ=Once1], ww1 [Occ=Once1] #) -> (ww, ww1) }
 end Rec }
 
 -- RHS size: {terms: 6, types: 3, coercions: 9, joins: 0/0}
 foo [InlPrag=OPAQUE] :: Int -> (String, Int)
 [LclIdX, Arity=1, Unf=Unf{Src=<vanilla>, TopLvl=False, Value=True, ConLike=True, WorkFree=True, Expandable=True, Guidance=IF_ARGS [0] 50 0}]
-foo = \ (x :: Int) -> specMe @Int @Bool GHC.Internal.Real.$fIntegralInt ($dCTuple2 `cast` (Univ(representational (zapped)[] :: (GHC.Internal.Show.Show Bool, GHC.Internal.Num.Num Int)~# MaybeShowNum Bool Int) :: (GHC.Internal.Show.Show Bool, GHC.Internal.Num.Num Int) ~R# MaybeShowNum Bool Int)) GHC.Internal.Types.True x
+foo = \ (x :: Int) -> specMe @Int @Bool GHC.Internal.Real.$fIntegralInt ($dCTuple2 `cast` (Univ(representational (zapped)[] :: (GHC.Internal.Show.Show Bool, GHC.Internal.Num.Num Int)~# T26051_Import.MaybeShowNum Bool Int) :: (GHC.Internal.Show.Show Bool, GHC.Internal.Num.Num Int) ~R# T26051_Import.MaybeShowNum Bool Int)) GHC.Internal.Types.True x
 
 -- RHS size: {terms: 37, types: 26, coercions: 0, joins: 0/0}
 main :: State# RealWorld -> (# State# RealWorld, () #)
@@ -72,7 +72,7 @@ main = main `cast` (Sym (GHC.Internal.Types.N:IO <()>_R) :: (State# RealWorld ->
 
 
 ------ Local rules for imported ids --------
-"SPEC/T26051 $wspecMe @Int @Bool" [2] forall ($dIntegral [Occ=Dead] :: GHC.Internal.Real.Integral Int) (irred [Occ=Dead] :: MaybeShowNum Bool Int). T26051_Import.$wspecMe @Int @Bool $dIntegral irred = $s$wspecMe
-"SPEC/T26051 specMe @Int @Bool" [2] forall ($dIntegral [Occ=Dead] :: GHC.Internal.Real.Integral Int) (irred [Occ=Dead] :: MaybeShowNum Bool Int). specMe @Int @Bool $dIntegral irred = $sspecMe
+"SPEC/T26051 $wspecMe @Int @Bool" [2] forall ($dIntegral [Occ=Dead] :: GHC.Internal.Real.Integral Int) (irred [Occ=Dead] :: T26051_Import.MaybeShowNum Bool Int). T26051_Import.$wspecMe @Int @Bool $dIntegral irred = $s$wspecMe
+"SPEC/T26051 specMe @Int @Bool" [2] forall ($dIntegral [Occ=Dead] :: GHC.Internal.Real.Integral Int) (irred [Occ=Dead] :: T26051_Import.MaybeShowNum Bool Int). specMe @Int @Bool $dIntegral irred = $sspecMe
 
 

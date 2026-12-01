@@ -3,8 +3,6 @@
 
 module TypeFamilies3 where
 
-import GHC.Records (getField)
-
 import Prelude
 
 -- | A closed type family

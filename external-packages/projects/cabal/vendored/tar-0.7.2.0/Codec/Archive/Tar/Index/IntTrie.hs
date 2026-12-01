@@ -40,20 +40,13 @@ import qualified Data.Array.Unboxed as A
 import Data.Array.IArray  ((!))
 import qualified Data.Bits as Bits
 import Data.Word (Word32)
-import Data.Bits
-import Data.Monoid (Monoid(..))
-import Data.Monoid ((<>))
 import qualified Data.ByteString        as BS
-import qualified Data.ByteString.Lazy   as LBS
 import qualified Data.ByteString.Unsafe as BS
 import Data.ByteString.Builder          as BS
-import Control.Exception (assert)
 import qualified Data.Map.Strict        as Map
 import qualified Data.IntMap.Strict     as IntMap
 import Data.IntMap.Strict (IntMap)
 
-import Data.List hiding (lookup, insert)
-import Data.Function (on)
 import GHC.IO
 
 import Codec.Archive.Tar.Index.Utils

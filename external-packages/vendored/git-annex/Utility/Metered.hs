@@ -47,9 +47,6 @@ module Utility.Metered (
 	bandwidthMeter,
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromRational, negate)
-
 import Data.Bool (Bool(False, True), otherwise, (&&))
 import Data.Function (const, id, ($), (.))
 import Data.Eq (Eq((/=), (==)))

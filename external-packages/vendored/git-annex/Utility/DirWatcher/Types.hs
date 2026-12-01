@@ -11,10 +11,6 @@ module Utility.DirWatcher.Types (
 	mkWatchHooks,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.String (String)
 
 import Common

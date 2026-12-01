@@ -9,7 +9,6 @@ import Text.Show (Show(show))
 import System.IO (IO, putStrLn)
 import Prelude (Integral(quotRem, toInteger))
 import GHC.Exts
-import GHC.Word
 import Control.Monad
 import Data.Bits
 

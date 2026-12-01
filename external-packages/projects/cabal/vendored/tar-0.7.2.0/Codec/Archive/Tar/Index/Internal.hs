@@ -66,15 +66,11 @@ import Codec.Archive.Tar.Index.IntTrie (IntTrie, IntTrieBuilder)
 import Codec.Archive.Tar.PackAscii
 
 import qualified System.FilePath.Posix as FilePath
-import Data.Monoid (Monoid(..))
-import Data.Monoid ((<>))
 import Data.Word
 import Data.Int
-import Data.Bits
-import qualified Data.Array.Unboxed as A
 import Prelude hiding (lookup)
 import System.IO
-import Control.Exception (assert, throwIO)
+import Control.Exception (throwIO)
 import Control.DeepSeq
 
 import qualified Data.ByteString        as BS

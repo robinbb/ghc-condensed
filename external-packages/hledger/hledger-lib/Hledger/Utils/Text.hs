@@ -50,9 +50,9 @@ module Hledger.Utils.Text
   )
 where
 
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, negate)
 
 import Data.List (any, elem, length, map, reverse, takeWhile, zip, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

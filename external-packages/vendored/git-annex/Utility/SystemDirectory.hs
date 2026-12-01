@@ -34,11 +34,10 @@ module Utility.SystemDirectory (
 	getModificationTime,
 ) where
 
-import Prelude  -- prelude-imports: no dump; list the names by hand
-
 #ifdef WITH_OSPATH
 import System.Directory.OsPath
 #else
+import Prelude
 import qualified System.Directory as X
 import Data.Time.Clock (UTCTime)
 import Utility.OsPath

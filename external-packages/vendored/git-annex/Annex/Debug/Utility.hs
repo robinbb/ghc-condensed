@@ -11,10 +11,6 @@ module Annex.Debug.Utility (
 	DebugSelector,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List (any, map)
 import Data.Maybe (maybe)
 import Data.Bool (Bool)

@@ -5,7 +5,7 @@ module Test.Format.Format (
 ) where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=))
 import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (dropWhile, elem, length, replicate, (++))
@@ -15,13 +15,12 @@ import Data.Function (id, ($))
 import Data.Functor (Functor(fmap))
 import Control.Monad (Monad(return))
 import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
 import Data.Ord (Ord((<=)))
 import Data.String (String)
 import Text.Show (Show(show))
 import System.IO (IO)
 import Prelude (Integer, Integral(toInteger),
-                Num(fromInteger, (*), (+), (-)), RealFrac(floor),
+                Num((*), (+), (-)), RealFrac(floor),
                 fromIntegral)
 
 import Data.Char

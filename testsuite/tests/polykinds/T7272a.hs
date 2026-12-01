@@ -1,4 +1,4 @@
 
 module T7272a where
 
-import {-# SOURCE #-} T7272
+import {-# SOURCE #-} T7272 ()

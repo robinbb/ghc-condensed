@@ -13,7 +13,6 @@
 #ifdef CABAL_PARSEC_DEBUG
 {-# LANGUAGE PatternGuards #-}
 #endif
-{-# OPTIONS_GHC -fno-warn-unused-imports #-}
 module Distribution.Fields.Lexer
   (ltest, lexToken, Token(..), LToken(..)
   ,bol_section, in_section, in_field_layout, in_field_braces

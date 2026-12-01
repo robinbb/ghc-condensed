@@ -14,11 +14,6 @@ module Utility.Url.Parse (
 	parseURIRelaxed,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List (reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Bool (Bool(False))

@@ -9,7 +9,6 @@ module Basement.Numerical.Multiplicative
 import           Basement.Compat.Base
 import           Basement.Compat.C.Types
 import           Basement.Compat.Natural
-import           Basement.Compat.NumLiteral
 import           Basement.Numerical.Number
 import           Basement.Numerical.Additive
 import           Basement.Types.Word128 (Word128)

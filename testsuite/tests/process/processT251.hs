@@ -2,10 +2,8 @@ import Control.Monad ((>>=), (>>))
 import Data.Function (($))
 import Control.Monad (MonadFail(fail))
 import System.IO (IO, putStrLn)
-import Control.Exception
 import GHC.IO.Exception
 import System.Environment
-import System.Exit
 import System.Process
 
 main :: IO ()

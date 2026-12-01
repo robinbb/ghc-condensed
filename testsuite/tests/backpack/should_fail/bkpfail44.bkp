@@ -1,7 +1,6 @@
 {-# LANGUAGE RoleAnnotations #-}
 unit p where
     signature A where
-        import Prelude
         type role T nominal -- redundant, but just be sure!
         data T a
     module B where

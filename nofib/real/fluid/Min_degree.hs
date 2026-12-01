@@ -19,7 +19,6 @@ import Prelude (Num((-)))
 
 import Defs
 import S_Array	-- not needed w/ proper module handling
-import Norm	-- ditto
 import Data.List(nub,partition)--1.3
 
 -- minimum degree ordering

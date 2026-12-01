@@ -31,13 +31,10 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.String (fromString)
 
 import Debug.Trace
-import Control.Monad (replicateM)
 import Data.Attoparsec.Text
-import Data.Char (isDigit,isHexDigit,toLower)
-import Data.Monoid ((<>))
-import Control.Applicative ((<|>),(<*))
+import Data.Char (isDigit)
+import Control.Applicative ((<|>))
 import Data.List (group,isSuffixOf,elemIndex,elemIndices,intersperse)
-import Data.Word (Word32)
 import Numeric (showHex)
 import qualified Data.Text as T
 import qualified Data.Text.Read as R (decimal)

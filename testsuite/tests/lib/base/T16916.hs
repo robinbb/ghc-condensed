@@ -17,7 +17,6 @@ import Prelude (Fractional((/)), Integer, Integral(div),
 
 import Control.Concurrent
 import Foreign.C
-import GHC.Clock
 import GHC.Event
 import System.CPUTime
 import System.Posix.Types

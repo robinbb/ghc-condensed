@@ -13,9 +13,7 @@ module Git.Config.Url (
 	prop_httpConfigKeys_sane,
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Tuple (fst)
 import Data.Bool (Bool(False, True), otherwise, (&&), (||))

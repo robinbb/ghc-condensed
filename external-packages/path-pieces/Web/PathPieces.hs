@@ -32,7 +32,7 @@ import Text.Show (Show(show))
 import Prelude (Integer, Integral(toInteger), Num(fromInteger), asTypeOf)
 
 import Data.Int (Int8, Int16, Int32, Int64)
-import Data.Word (Word, Word8, Word16, Word32, Word64)
+import Data.Word (Word8, Word16, Word32, Word64)
 import qualified Data.Text as S
 import qualified Data.Text.Lazy as L
 import qualified Data.Text.Read

@@ -7,10 +7,6 @@
 
 module Types.AdjustedBranch where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Maybe (Maybe)
 import Data.Bool (Bool(False, True))
 import Data.Functor (Functor(fmap))

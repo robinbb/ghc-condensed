@@ -2,7 +2,6 @@ module Test where
 import Prelude (fromInteger)
 import Data.Bool (Bool(False, True))
 import LambdaLift
-import Utilities
 program =
     (ELet True [("p", ELam ["a", "b"] (ELet False [("p", (EAp (EAp (EConst
     (CFun "-")) (EAp (EAp (EConst (CFun "+")) (EVar "a")) (EVar "b")))

@@ -136,7 +136,7 @@ module Hledger.Read (
 
 import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (any, drop, filter, last, length, map, null, reverse, span,
                   take, unlines, unzip, zip, (++))

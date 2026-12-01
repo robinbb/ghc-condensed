@@ -39,9 +39,7 @@ module Git (
 	relPath,
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Bool (Bool(False, True), otherwise)
 import Data.Function (id, ($), (.))

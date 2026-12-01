@@ -13,8 +13,6 @@ import Prelude (Num((+), (-)), ($!))
 
 import Control.Monad.ST
 
-import System.Environment
-
 data (:*:) a b = !a :*: !b
 
 whileLoop :: Int -> ST s Int

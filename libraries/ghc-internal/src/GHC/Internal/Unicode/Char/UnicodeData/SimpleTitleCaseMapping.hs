@@ -15,8 +15,6 @@ module GHC.Internal.Unicode.Char.UnicodeData.SimpleTitleCaseMapping
 (toSimpleTitleCase)
 where
 
-import GHC.Internal.Base ((>>=), (>>))
-
 import GHC.Internal.Base
 
 {-# NOINLINE toSimpleTitleCase #-}

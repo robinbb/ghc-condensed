@@ -53,8 +53,6 @@ module GHC.Internal.Read
 
 #include "MachDeps.h"
 
-import GHC.Internal.Base ((>>=), (>>))
-
 import qualified GHC.Internal.Text.ParserCombinators.ReadP as P
 
 import GHC.Internal.Text.ParserCombinators.ReadP

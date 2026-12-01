@@ -12,7 +12,6 @@ import Prelude hiding (lex, exp, exponent, lines)
 import Control.Monad (join)
 import Data.Char qualified as Char
 import Data.DList qualified as DList
-import Data.Foldable (foldl')
 import Data.Functor (($>))
 import Data.Scientific qualified as Sci
 import Data.String (fromString)

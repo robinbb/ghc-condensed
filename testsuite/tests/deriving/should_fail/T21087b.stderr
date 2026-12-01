@@ -1,3 +1,6 @@
+T21087b.hs:5:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘T21087b_aux’
+
 [1 of 3] Compiling T21087b_aux[boot] ( T21087b_aux.hs-boot, T21087b_aux.o-boot )
 T21087b_aux.hs-boot:12:25: error: [GHC-97044]
     • Class ‘KnownNat’ does not support user-specified instances.

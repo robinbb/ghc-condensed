@@ -109,9 +109,8 @@ module Text.Pandoc.Readers.Org.Parsing
   , getPosition
   ) where
 
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Control.Monad (guard)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (notElem)
 import Data.Maybe (Maybe(Just, Nothing))

@@ -12,7 +12,6 @@ import Parser
 import Env
 import Print
 import Eval
-import BasicNumber -- partain
 import System.IO
 
 ----------------------------------------------------------------------------

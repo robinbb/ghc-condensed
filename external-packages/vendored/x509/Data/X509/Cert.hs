@@ -25,7 +25,6 @@ import Text.Show (Show(show))
 import Prelude (Integer, fromIntegral)
 
 import Data.ASN1.Types
-import Control.Applicative ((<$>), (<*>))
 import Data.X509.Internal
 import Data.X509.PublicKey
 import Data.X509.AlgorithmIdentifier

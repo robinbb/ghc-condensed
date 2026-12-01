@@ -1,9 +1,7 @@
 
 module Util where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (drop, lines)
 import Data.Either (Either(Left, Right))

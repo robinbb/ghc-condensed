@@ -3,7 +3,6 @@ import Control.Monad ((>>))
 import Data.Function (($))
 import System.IO (IO, putStrLn)
 import GHC.Exts
-import GHC.Word
 import Numeric
 
 main :: IO ()

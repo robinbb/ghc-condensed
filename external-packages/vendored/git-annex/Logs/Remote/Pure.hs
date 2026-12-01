@@ -20,8 +20,7 @@ module Logs.Remote.Pure (
         prop_parse_show_Config,
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Either (Either(Right))
 import Data.Bool (Bool(True), not, otherwise, (&&), (||))

@@ -13,7 +13,7 @@ module Data.Acquire.Internal
 import Data.Function (const, ($))
 import Data.Functor (Functor(fmap))
 import Control.Monad (Monad(return, (>>), (>>=)))
-import Control.Applicative (Applicative(liftA2, pure, (*>), (<*), (<*>)))
+import Control.Applicative (Applicative)
 import Text.Show (Show)
 import System.IO (IO)
 import Prelude (($!))

@@ -3,7 +3,7 @@ module Main ( main ) where
 
 import Data.Eq ((==))
 import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (and, filter, map, (++))
 import Data.Maybe (Maybe(Nothing))
@@ -13,8 +13,8 @@ import Data.Bool (Bool(False, True), not, otherwise, (&&))
 import Data.Char (Char)
 import Data.Function (flip, ($), (.))
 import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return), MonadFail(fail), mapM_)
-import Data.Eq (Eq((/=), (==)))
+import Control.Monad (Monad(return), mapM_)
+import Data.Eq (Eq((/=)))
 import Data.Ord (Ord((<), (>), (>=)), Ordering)
 import Data.Bounded (Bounded(maxBound))
 import Data.Enum (Enum)
@@ -22,7 +22,7 @@ import Data.String (String)
 import Text.Show (Show)
 import System.IO (IO)
 import Prelude (Double, Float, Fractional((/)), Integer, Integral,
-                Num(abs, fromInteger, (*), (+), (-)), RealFrac(truncate),
+                Num(abs, (*), (+), (-)), RealFrac(truncate),
                 error, fromIntegral, undefined)
 
 #if MIN_VERSION_base(4,8,0)

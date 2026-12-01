@@ -1,9 +1,8 @@
 {-# LANGUAGE PackageImports #-}
-{-# OPTIONS_GHC -Wno-dodgy-exports -Wno-unused-imports #-}
+{-# OPTIONS_GHC -Wno-dodgy-exports #-}
 -- | Reexports "Data.Version.Compat"
 -- from a globally unique namespace.
 module Data.Version.Compat.Repl (
   module Data.Version.Compat
 ) where
-import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" Data.Version.Compat

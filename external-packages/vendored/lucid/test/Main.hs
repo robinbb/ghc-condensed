@@ -28,8 +28,6 @@ import Control.Monad.State.Strict
 
 import qualified Data.Text as T
 
-import Example1
-
 import Test.HUnit
 import Test.Hspec
 

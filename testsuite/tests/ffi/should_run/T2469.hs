@@ -4,7 +4,6 @@ import Control.Monad (Monad(return))
 import System.IO (IO)
 import Prelude (Num((*)))
 import Foreign
-import Foreign.C
 
 type IOF = Int -> IO Int
 

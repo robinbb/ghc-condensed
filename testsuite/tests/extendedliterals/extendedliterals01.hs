@@ -11,7 +11,6 @@ import Prelude (fromInteger)
 import Text.Show (Show)
 
 import GHC.Exts
-import GHC.Word
 import GHC.Int
 
 -- Precise 'Int8#'/'Int8' range tests

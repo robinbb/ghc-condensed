@@ -9,12 +9,10 @@ import Data.Function (($))
 import Data.Eq (Eq((/=)))
 import Text.Read (read)
 import	Pic
-import  PicType	-- added by partain
 import Control.Exception(evaluate)
 import Control.Monad(replicateM_)
-import System.IO(hPutStr,stderr)
 import System.Environment(getArgs)
-import NofibUtils (hash,salt)
+import NofibUtils (hash)
 
 main = do
     (n:_) <- getArgs

@@ -2,7 +2,6 @@
 {-# LANGUAGE TypeFamilies #-}
 unit p where
     signature A where
-        import Prelude
         import Data.Kind (Type)
         type family K (a :: Type) :: Type where ..
 

@@ -165,9 +165,6 @@ module Hedgehog.Internal.Gen (
   , Nat(..)
   , subtermMVec
   ) where
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
 
 
 #if !MIN_VERSION_base(4,18,0)

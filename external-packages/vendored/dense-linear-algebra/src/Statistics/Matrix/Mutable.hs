@@ -21,7 +21,6 @@ module Statistics.Matrix.Mutable
     , unsafeBounds
     ) where
 
-import Control.Applicative ((<$>))
 import Control.DeepSeq (NFData(..))
 import Control.Monad.ST (ST)
 import Statistics.Matrix.Types (Matrix(..), MMatrix(..), MVector)

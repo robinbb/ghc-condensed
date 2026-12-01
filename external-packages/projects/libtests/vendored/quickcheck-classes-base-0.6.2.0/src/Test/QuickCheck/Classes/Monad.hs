@@ -24,10 +24,7 @@ import Control.Applicative
 import Test.QuickCheck hiding ((.&.))
 import Control.Monad (ap)
 #if HAVE_UNARY_LAWS
-import Test.QuickCheck.Arbitrary (Arbitrary1(..))
-import Data.Functor.Classes (Eq1,Show1)
 #endif
-import Test.QuickCheck.Property (Property)
 
 import Test.QuickCheck.Classes.Internal
 

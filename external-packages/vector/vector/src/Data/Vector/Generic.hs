@@ -198,8 +198,7 @@ import Control.Monad.ST ( ST, runST )
 import Control.Monad.Primitive
 import Prelude
   ( Eq, Ord, Num, Enum, Monoid, Monad, Read, Show, Bool, Ordering(..), Int, Maybe(..), Either, IO, ShowS, ReadS, String
-  , compare, mempty, mappend, return, fmap, otherwise, id, flip, seq, error, undefined, uncurry, shows, fst, snd, min, max, not
-  , (>>=), (+), (-), (*), (<), (==), (.), ($), (=<<), (>>), (<$>) )
+  , compare, mempty, mappend, return, fmap, otherwise, id, flip, seq, error, undefined, uncurry, shows, fst, snd, min, max, not, (+), (-), (*), (<), (.), ($), (=<<), (<$>) )
 
 import qualified Text.Read as Read
 import qualified Data.List.NonEmpty as NonEmpty

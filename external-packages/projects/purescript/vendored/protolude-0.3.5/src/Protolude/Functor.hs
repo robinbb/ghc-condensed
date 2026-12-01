@@ -21,10 +21,7 @@ import Data.Functor ((<&>))
 
 #if MIN_VERSION_base(4,7,0)
 import Data.Functor (
-    Functor(fmap)
-  , (<$)
-  , ($>)
-  , (<$>)
+    ($>)
   , void
   )
 #else

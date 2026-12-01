@@ -2,8 +2,6 @@
 module Identifiers where
 
 
-import GHC.Records (getField)
-
 import Prelude
 
 foo, bar, baz :: Int -> Int -> Int

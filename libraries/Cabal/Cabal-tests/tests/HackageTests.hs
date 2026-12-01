@@ -6,8 +6,6 @@
 
 module Main where
 
-import Control.Monad (return)
-
 import Distribution.Compat.Semigroup
 import Prelude.Compat
 

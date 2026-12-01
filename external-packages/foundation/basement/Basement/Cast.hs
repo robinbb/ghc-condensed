@@ -16,13 +16,9 @@ module Basement.Cast
 
 import qualified Basement.Block.Base as Block
 import           Basement.Compat.Base
-import           Basement.Compat.Natural
 import           Basement.Compat.Primitive
-import           Basement.Numerical.Number
 import           Basement.Numerical.Conversion
 import           Basement.PrimType
-
-import           Data.Proxy (Proxy(..))
 
 import           GHC.Int
 import           GHC.Prim

@@ -12,9 +12,7 @@ module Annex.Difference (
 	setDifferences,
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Function (($), (.))
 import Data.Eq (Eq((/=), (==)))

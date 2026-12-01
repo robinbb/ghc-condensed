@@ -9,8 +9,7 @@
 
 module Annex.CopyFile where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, negate)
 
 import Data.Either (Either(Left, Right))
 import Data.Bool (Bool(False, True), (||))

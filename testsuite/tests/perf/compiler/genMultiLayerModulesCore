@@ -24,7 +24,6 @@ for i in $(seq -w 1 $WIDTH); do
 done
 
 echo "module MultiLayerModules where" > MultiLayerModules.hs
-echo "import Prelude" >> MultiLayerModules.hs
 for j in $(seq -w 1 $WIDTH); do
-  echo "import DummyLevel$j" >> MultiLayerModules.hs;
+  echo "import DummyLevel$j ()" >> MultiLayerModules.hs;
 done

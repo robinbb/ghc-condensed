@@ -1,2 +1,2 @@
 module Tc266a where
-import {-# SOURCE #-} Tc266
+import {-# SOURCE #-} Tc266 ()

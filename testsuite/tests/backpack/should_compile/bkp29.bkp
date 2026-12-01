@@ -1,17 +1,14 @@
 unit p where
     signature A where
-        import Prelude
         data I
         x :: I
 unit q where
     signature B where
-        import Prelude
         data I
         f :: I -> I
 unit r where
     dependency p[A=<C>]
     dependency q[B=<C>]
     module M where
-        import Prelude
         import C
         g = f x

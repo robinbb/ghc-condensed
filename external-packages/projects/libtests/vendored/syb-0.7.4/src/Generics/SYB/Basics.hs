@@ -14,6 +14,4 @@
 
 module Generics.SYB.Basics (module Data.Generics.Basics) where
 
-import Prelude  -- prelude-imports: no dump; list the names by hand
-
 import Data.Generics.Basics

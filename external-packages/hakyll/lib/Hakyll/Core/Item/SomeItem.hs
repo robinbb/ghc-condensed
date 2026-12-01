@@ -6,9 +6,6 @@ module Hakyll.Core.Item.SomeItem
 
 
 --------------------------------------------------------------------------------
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
 
 import           Data.Binary          (Binary)
 import           Data.Typeable        (Typeable)

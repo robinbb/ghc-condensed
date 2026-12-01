@@ -3,7 +3,6 @@
 module T7947 where
 
 import Data.Data
-import Data.Typeable
 
 import T7947a
 import qualified T7947b as B

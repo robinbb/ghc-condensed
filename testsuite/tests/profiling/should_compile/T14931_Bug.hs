@@ -1,8 +1,6 @@
 {-# LANGUAGE TemplateHaskell #-}
 module T14931_Bug where
 
-import Prelude (fromInteger, negate)
-
 import Prelude (Int, IO, Bool(..), Num(..), Monad(..), not, print)
 import qualified Language.Haskell.TH.Syntax as TH
 import T14931_State

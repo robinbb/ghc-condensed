@@ -2,13 +2,10 @@
 
 module Benchmarks.Concat (benchmark) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Function (($))
-import Control.Monad (Monad((>>)))
 
 import Control.Monad.Trans.Writer
 import Test.Tasty.Bench (Benchmark, bgroup, bench, whnf)

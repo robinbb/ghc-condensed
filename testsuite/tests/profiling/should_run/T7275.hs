@@ -6,11 +6,9 @@ module Main (main) where
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import GHC.Exts
-import GHC.Int
 import GHC.IO
 import Control.Concurrent (threadDelay)
 import System.Mem (performMajorGC)
-import Control.Monad (mapM_, replicateM)
 
 data ByteArray = BA (MutableByteArray# RealWorld)
 

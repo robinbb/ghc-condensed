@@ -14,7 +14,6 @@ import Data.Semigroup (Semigroup((<>)))
 import Text.Show (Show)
 import System.IO (IO, print)
 
-import Data.Semigroup ((<>))
 import Options.Applicative
 
 -- This test demonstrates that duplicate + consecutive groups are merged,

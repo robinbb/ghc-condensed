@@ -19,8 +19,6 @@
 
 module GHC.Internal.Fingerprint.Type (Fingerprint(..)) where
 
-import GHC.Internal.Base ((>>=), (>>))
-
 import GHC.Internal.Base
 import GHC.Internal.List (length, replicate)
 import GHC.Internal.Num

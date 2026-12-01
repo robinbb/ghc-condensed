@@ -32,9 +32,8 @@ module Data.Acid.Local
     ) where
 
 
-import Control.Monad (fail, (>>=), (>>))
-import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

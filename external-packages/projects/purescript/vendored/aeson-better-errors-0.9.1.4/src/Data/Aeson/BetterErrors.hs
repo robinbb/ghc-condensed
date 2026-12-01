@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -fno-warn-unused-imports #-}
 
 -- | A module for decoding JSON, and generating good error messages. Note,
 -- however, that this package only deals with generating good error messages
@@ -101,5 +100,4 @@ module Data.Aeson.BetterErrors
   , jsonTypeOf
   ) where
 
-import Data.Aeson (Value) -- for haddock
 import Data.Aeson.BetterErrors.Internal

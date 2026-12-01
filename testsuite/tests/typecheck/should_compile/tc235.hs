@@ -8,7 +8,6 @@
 
 module Foo where
 
-import Text.PrettyPrint
 import Prelude hiding(head,tail)
 
 class FooBar m k l | m -> k l where

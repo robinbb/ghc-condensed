@@ -5,7 +5,6 @@ module Main where
 import System.IO (print)
 
 import GHC.Exts
-import GHC.Int
 
 -- Test that large unchecked shifts, which constitute undefined behavior, do
 -- not crash the compiler and instead evaluate to 0.

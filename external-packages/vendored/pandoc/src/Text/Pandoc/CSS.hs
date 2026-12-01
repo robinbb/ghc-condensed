@@ -18,9 +18,7 @@ module Text.Pandoc.CSS
   )
 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
 
 import Data.List (elem, filter, lookup)
 import Data.Maybe (Maybe(Just, Nothing))

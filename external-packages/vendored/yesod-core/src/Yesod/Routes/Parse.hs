@@ -19,7 +19,7 @@ module Yesod.Routes.Parse
     ) where
 
 import Control.Monad ((>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (all, break, drop, dropWhile, elem, filter, foldl', foldr,
                   init, last, length, lines, map, null, takeWhile, unlines,
@@ -45,7 +45,7 @@ import Language.Haskell.TH.Quote
 import qualified System.IO as SIO
 import Yesod.Routes.TH
 import Yesod.Routes.Overlap (findOverlapNames)
-import Data.List (foldl', isPrefixOf)
+import Data.List (isPrefixOf)
 import Data.Maybe (mapMaybe)
 import qualified Data.Set as Set
 

@@ -2,7 +2,6 @@
 {-# LANGUAGE QuasiQuotes #-}
 module UsingQuasiquotes where
 
-import GHC.Records (getField)
 
 import Prelude
 

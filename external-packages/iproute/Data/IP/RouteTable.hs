@@ -30,6 +30,4 @@ module Data.IP.RouteTable (
     foldrWithKey,
 ) where
 
-import Prelude  -- prelude-imports: no dump; list the names by hand
-
 import Data.IP.RouteTable.Internal as I

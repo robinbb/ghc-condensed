@@ -15,7 +15,6 @@ import Control.Exception
 import System.Environment
 import System.IO
 import Debug.Trace (trace)
-import Data.Maybe
 import Data.List (isInfixOf)
 
 main = do
@@ -45,5 +44,5 @@ While handling ghc-internal:GHC.Internal.IO.Exception.IOException:
   |   ioException, called at libraries/ghc-internal/src/GHC/Internal/System/Environment.hs:196:26 in ghc-internal:GHC.Internal.System.Environment
 
 HasCallStack backtrace:
-  error, called at cgrun025.hs:31:75 in main:Main
+  error, called at cgrun025.hs:30:75 in main:Main
 

@@ -2,10 +2,8 @@
 
 module AmountParserSpec (spec) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Maybe (Maybe(Just))
 import Data.Either (Either(Right), either)

@@ -16,7 +16,7 @@ module Text.Pandoc.Readers.Org.Meta
 
 import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (concatMap, drop, foldr, map, notElem, reverse, take,
                   unzip, (++))

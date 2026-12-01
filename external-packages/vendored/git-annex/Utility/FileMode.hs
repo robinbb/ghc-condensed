@@ -13,7 +13,7 @@ module Utility.FileMode (
 	FileMode,
 ) where
 
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (foldl)
 import Data.Maybe (Maybe(Just, Nothing))

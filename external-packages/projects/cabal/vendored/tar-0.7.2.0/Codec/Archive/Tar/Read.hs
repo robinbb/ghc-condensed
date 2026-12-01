@@ -22,7 +22,6 @@ module Codec.Archive.Tar.Read
 import Codec.Archive.Tar.PackAscii
 import Codec.Archive.Tar.Types
 
-import Data.Char     (ord)
 import Data.Int      (Int64)
 import Data.Bits     (Bits(shiftL, (.&.), complement))
 import Control.Exception (Exception(..))
@@ -33,11 +32,7 @@ import Control.Monad.Trans.State.Lazy
 
 import qualified Data.ByteString        as BS
 import qualified Data.ByteString.Char8  as BS.Char8
-import qualified Data.ByteString.Unsafe as BS
 import qualified Data.ByteString.Lazy   as LBS
-import System.IO.Unsafe (unsafePerformIO)
-import "os-string" System.OsString.Posix (PosixString, PosixChar)
-import qualified "os-string" System.OsString.Posix as PS
 
 import Prelude hiding (read)
 

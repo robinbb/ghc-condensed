@@ -3,8 +3,6 @@
 
 module DefaultSignatures where
 
-import GHC.Records (getField)
-
 import Prelude
 
 -- | Documentation for Foo.

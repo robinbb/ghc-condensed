@@ -15,8 +15,8 @@
 >		clearText,toNoTextRegion,toTextRegion,reset,clearTree)
 > import Params (Command(..))
 > import Stdlib (mapcat)
-> import Euclid (Point(..),mkPolygon,Face,Faces)
-> import BSPT (BSPT,Status(..),classifyPoint,buildBSPT,area)
+> import Euclid (Point(..),mkPolygon)
+> import BSPT (BSPT,classifyPoint,buildBSPT,area)
 > import Render (render,drawBSPT,partitionedDraw,drawFaces,prettyPrintBSPT)
 > import GeomNum
 > import Merge (union,intersection,subtract_YORK,complement)

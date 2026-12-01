@@ -22,10 +22,6 @@ module Yesod.Form.Types
     , FieldViewFunc
     ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List ((++))
 import Data.Maybe (Maybe(Nothing))
 import Data.Either (Either)

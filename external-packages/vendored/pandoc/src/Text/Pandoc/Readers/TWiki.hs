@@ -14,7 +14,7 @@ module Text.Pandoc.Readers.TWiki ( readTWiki
                                  ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (foldr, length, lookup, map, null, replicate, unzip, (++))
 import Data.Maybe (maybe)

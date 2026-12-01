@@ -28,9 +28,8 @@ module Text.Pandoc.Readers.Roff
   )
 where
 
-import Control.Monad (fail)
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (concat, drop, foldr, lookup, map, repeat, zip)
 import Data.Maybe (Maybe(Just, Nothing))

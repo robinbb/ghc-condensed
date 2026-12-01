@@ -43,14 +43,13 @@ module ConfigParser
        ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (map, (++))
 import Data.Either (Either(Left, Right))
 import Data.Tuple (snd)
 import Data.Bool (otherwise)
 import Data.Function (($), (.))
-import Control.Applicative (Applicative((*>), (<*), (<*>)))
 import Data.Eq (Eq((==)))
 import Data.Ord (Ord)
 import Data.Int (Int)

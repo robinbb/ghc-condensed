@@ -17,10 +17,6 @@ module Text.Pandoc.Readers.ODT.Generic.Namespaces
   , NameSpaceID(..)
   ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Maybe (Maybe)
 import Data.Eq (Eq)
 import Data.Ord (Ord)

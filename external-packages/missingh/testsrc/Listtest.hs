@@ -21,7 +21,6 @@ import Prelude (Double)
 import           Data.List
 import           Data.List.Utils
 import           Test.HUnit
-import           Test.HUnit
 -- import           Test.QuickCheck as QC
 
 test_delFromAL =

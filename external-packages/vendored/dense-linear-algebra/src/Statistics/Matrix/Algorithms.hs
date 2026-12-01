@@ -10,7 +10,6 @@ module Statistics.Matrix.Algorithms
       qr
     ) where
 
-import Control.Applicative ((<$>), (<*>))
 import Control.Monad.ST (ST, runST)
 import Prelude hiding (replicate)
 import Numeric.Sum       (sumVector,kbn)

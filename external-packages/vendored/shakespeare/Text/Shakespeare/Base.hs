@@ -47,13 +47,11 @@ import System.IO (FilePath, IO)
 import Prelude (Double, Integer, Real(toRational), error)
 
 import Language.Haskell.TH.Syntax hiding (makeRelativeToProject)
-import Language.Haskell.TH (appE)
 import Data.Char (isUpper, isSymbol, isPunctuation, isAscii)
 import Data.FileEmbed (makeRelativeToProject)
 import Text.ParserCombinators.Parsec
 import Text.Parsec.Prim (Parsec)
 import Data.List (intercalate)
-import Data.Ratio (Ratio, numerator, denominator, (%))
 import Data.Data (Data)
 import Data.Typeable (Typeable)
 import qualified Data.Text.Lazy as TL

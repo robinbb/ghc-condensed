@@ -21,8 +21,6 @@ module GHC.Internal.Foreign.C.ConstPtr (
     ConstPtr(..)
 ) where
 
-import GHC.Internal.Base ((>>=), (>>))
-
 import GHC.Internal.Base
 import GHC.Internal.Ptr
 import GHC.Internal.Show

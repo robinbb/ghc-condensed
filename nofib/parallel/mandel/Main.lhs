@@ -12,7 +12,7 @@ import Text.Show (Show(show))
 import Prelude (Num)
 
 import Mandel
-import PortablePixmap
+import PortablePixmap ()
 import System.IO
 import System.Environment
 

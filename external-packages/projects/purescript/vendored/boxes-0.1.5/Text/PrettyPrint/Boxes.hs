@@ -77,7 +77,6 @@ module Text.PrettyPrint.Boxes
     , printBox
 
     ) where
-import Prelude (fromInteger)
 
 #if MIN_VERSION_base(4,11,0)
 import Prelude hiding ( (<>), Word )
@@ -90,7 +89,6 @@ import Prelude hiding (foldr)
 import Data.Foldable (toList)
 
 #if MIN_VERSION_base(4,4,0)
-import Data.String (words, unwords)
 #else
 import Data.List (words, unwords)
 #endif
@@ -100,7 +98,7 @@ import Data.String (IsString(..))
 #endif
 
 import Control.Arrow ((***), first)
-import Data.List (foldl', intersperse)
+import Data.List (intersperse)
 
 import Data.List.Split (chunksOf)
 

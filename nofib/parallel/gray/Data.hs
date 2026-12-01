@@ -29,7 +29,7 @@ import Prelude (Double, Floating(acos, asin, cos, sin, sqrt),
 import Data.Array
 
 import CSG
-import Geometry
+import Geometry ()
 import Illumination
 import Primitives
 import Surface

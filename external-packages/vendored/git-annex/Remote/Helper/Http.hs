@@ -9,10 +9,6 @@
 
 module Remote.Helper.Http where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromRational, negate)
-
 import Data.Bool (otherwise)
 import Data.Function (flip, ($))
 import Data.Eq (Eq((/=)))

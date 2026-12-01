@@ -13,12 +13,10 @@ import GHC.Driver.Make
 import GHC.Driver.Session
 import GHC.Driver.Env
 import GHC.Types.Error (mkUnknownDiagnostic)
-import GHC.Unit.Module.Graph
 import GHC.Unit.Finder
 
 import Control.Monad.IO.Class (liftIO)
 import Data.List (sort, stripPrefix)
-import Data.Either
 import Data.Maybe
 
 import System.Environment

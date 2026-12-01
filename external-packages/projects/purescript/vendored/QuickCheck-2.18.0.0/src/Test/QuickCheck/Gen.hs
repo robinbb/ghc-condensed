@@ -48,19 +48,15 @@ import Control.Monad
 import Control.Monad.Fix
   ( MonadFix(..) )
 
-import Control.Applicative
-  ( Applicative(..) )
-
 import Test.QuickCheck.Random
 import Data.List (sortBy)
 import Data.Ord
 import Data.Maybe
 #ifndef NO_SPLITMIX
-import System.Random.SplitMix(bitmaskWithRejection64', nextInteger, nextDouble, nextFloat, SMGen)
+import System.Random.SplitMix(bitmaskWithRejection64', nextInteger, nextDouble, nextFloat)
 #endif
 import Data.Word
 import Data.Int
-import Data.Bits
 import Control.Applicative
 #ifndef NO_CALLSTACK
 import GHC.Stack

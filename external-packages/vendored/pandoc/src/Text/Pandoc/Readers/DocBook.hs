@@ -12,7 +12,6 @@
 Conversion of DocBook XML to 'Pandoc' document.
 -}
 module Text.Pandoc.Readers.DocBook ( readDocBook ) where
-import Control.Monad (fail)
 import Data.String (fromString)
 import Prelude (fromInteger, fromRational, negate)
 import Data.List (any, break, drop, elem, filter, length, map, maximum,

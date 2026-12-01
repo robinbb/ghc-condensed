@@ -9,10 +9,6 @@
 
 module Git.Remote.Remove where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Common
 import Git
 import Git.Types

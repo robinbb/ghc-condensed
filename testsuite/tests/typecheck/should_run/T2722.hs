@@ -4,8 +4,6 @@ import Prelude hiding (id, (.))
 import qualified Prelude
 import Control.Category
 import Control.Arrow
-import System.IO
-import Debug.Trace
 
 
 main = do { xs <- runXIOState arid1        -- Works with arid2

@@ -15,7 +15,6 @@ import Data.Semigroup (Semigroup((<>)))
 import Text.Show (Show)
 import System.IO (IO, print)
 
-import Data.Semigroup ((<>))
 import Options.Applicative
 
 data LogGroup = LogGroup

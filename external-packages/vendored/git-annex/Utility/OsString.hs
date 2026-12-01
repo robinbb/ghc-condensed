@@ -17,9 +17,6 @@ module Utility.OsString (
 	toChar,
 #endif
 ) where
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
 
 #ifdef WITH_OSPATH
 

@@ -12,8 +12,6 @@ import Data.Eq (Eq)
 
 -- Code taken from the tagsoup library, which is BSD-3-licensed.
 
-import Data.Char (isAlpha, isAlphaNum, isDigit, toLower)
-
 data TypeTag = TypeNormal -- <foo
              | TypeXml    -- <?foo
              | TypeDecl   -- <!foo

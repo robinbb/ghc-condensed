@@ -1,7 +1,7 @@
 {-# Language UndecidableInstances #-}
 module T13603 where
 
-import GHC.Exts (TYPE, RuntimeRep)
+import GHC.Exts (TYPE)
 
 class        A (a :: TYPE rep)
 class A a => B (a :: TYPE rep)

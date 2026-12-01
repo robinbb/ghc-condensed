@@ -8,8 +8,7 @@ module Hakyll.Web.CompressCss
 
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (drop, dropWhile, elem, notElem, span, take, (++))
 import Data.Bool (otherwise)

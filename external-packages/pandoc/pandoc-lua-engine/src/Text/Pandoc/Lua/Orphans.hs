@@ -12,10 +12,6 @@ Orphan instances for Lua's Pushable and Peekable type classes.
 -}
 module Text.Pandoc.Lua.Orphans () where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Function ((.))
 import Text.Show (Show(show))
 

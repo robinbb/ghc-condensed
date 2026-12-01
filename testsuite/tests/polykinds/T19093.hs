@@ -3,8 +3,6 @@
 
 module T19093 where
 
-import Data.Proxy
-import Data.Type.Equality
 import Data.Kind
 
 type PolyKinded :: Type -> Type

@@ -1,4 +1,4 @@
 module MissingMod
 where
 
-import MissingMod1
+import MissingMod1 ()

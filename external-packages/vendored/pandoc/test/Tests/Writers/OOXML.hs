@@ -3,9 +3,9 @@
 
 module Tests.Writers.OOXML (ooxmlTest) where
 
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (filter, length, lines, null, unlines, zipWith, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

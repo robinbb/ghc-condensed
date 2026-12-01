@@ -7,9 +7,6 @@
 
 module Assistant.Pushes where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Bool (not, otherwise)
 import Data.Function (($), (.))
 import Data.Eq (Eq((==)))

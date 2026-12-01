@@ -29,9 +29,6 @@ import System.IO (IO)
 
 -- CPP: GHC >= 8 for NonEmpty
 #if __GLASGOW_HASKELL__ >= 800
-import Control.Applicative (liftA2)
-import Data.List.NonEmpty (NonEmpty (..), nonEmpty)
-import Data.Maybe (mapMaybe)
 #endif
 import Test.QuickCheck
 

@@ -11,9 +11,7 @@
 
 module Utility.Directory where
 
-import Data.Eq ((==))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (elem, filter, map, notElem, reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing))

@@ -22,7 +22,6 @@ module Data.Format
     , integerFormat
     , decimalFormat
     ) where
-import Prelude (fromInteger, negate)
 
 #if MIN_VERSION_base(4,9,0)
 import Control.Monad.Fail

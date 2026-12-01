@@ -1,12 +1,11 @@
 -- this should run in constant memory
 module Main (main) where
   
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
 
 import Data.Function (($))
-import Control.Monad (Monad(return, (>>=)))
+import Control.Monad (Monad(return))
 import Text.Read (read)
 import System.IO (IO, print)
 

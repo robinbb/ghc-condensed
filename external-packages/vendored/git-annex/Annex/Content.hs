@@ -70,9 +70,8 @@ module Annex.Content (
 	contentSize,
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Either (Either(Left, Right), either)
 import Data.Tuple (fst)

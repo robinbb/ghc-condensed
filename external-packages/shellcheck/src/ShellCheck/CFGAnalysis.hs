@@ -65,8 +65,8 @@ module ShellCheck.CFGAnalysis (
 
 import Prelude (fromInteger, negate)
 
-import Data.List (all, any, concat, concatMap, elem, filter, foldl, foldl',
-                  length, map, notElem, reverse, take, unzip, (++))
+import Data.List (
+                  map)
 import Data.Tuple (fst, snd, uncurry)
 import Data.Bool (Bool(False, True), not, (&&), (||))
 import Data.Function (const, flip, ($), (.))
@@ -84,11 +84,9 @@ import Control.Monad.ST
 import Data.Array.Unboxed
 import Data.Char
 import Data.Graph.Inductive.Graph
-import Data.Graph.Inductive.Query.DFS
 import Data.List hiding (map)
 import Data.Maybe
 import Data.STRef
-import Debug.Trace -- STRIP
 import GHC.Generics (Generic)
 import qualified Data.Map as M
 import qualified Data.Set as S

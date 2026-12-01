@@ -7,7 +7,6 @@
 import Control.Monad ((>>))
 import System.IO (IO, print, putStrLn)
 import GHC.Exts
-import GHC.Int
 import GHC.Prim
 
 

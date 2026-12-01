@@ -8,7 +8,7 @@ import Data.Functor (Functor(fmap))
 import Control.Monad (Monad((>>=)))
 import Control.Applicative (Applicative(pure, (<*>)))
 
-import Control.Monad ( ap, liftM )
+import Control.Monad ( ap )
 
 newtype FCode a = FCode (StgToCmmConfig -> CgState -> (# a, CgState #))
 

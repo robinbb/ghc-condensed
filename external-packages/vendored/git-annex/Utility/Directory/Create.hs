@@ -13,9 +13,7 @@ module Utility.Directory.Create (
 	createDirectoryUnder',
 ) where
 
-import Data.Eq ((==))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (filter, map, null, reverse, scanl1, unwords, zip, (++))
 import Data.Maybe (Maybe(Just, Nothing))

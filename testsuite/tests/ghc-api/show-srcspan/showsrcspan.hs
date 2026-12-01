@@ -6,16 +6,10 @@ import Prelude (fromInteger)
 import Data.Function (($))
 import Text.Show (Show(show))
 
-import Data.Data
 import System.IO
 import GHC
 import GHC.Data.FastString
 import GHC.Types.SrcLoc
-import GHC.Utils.Monad
-import GHC.Utils.Outputable
-import GHC.Data.Bag (filterBag,isEmptyBag)
-import System.Directory (removeFile)
-import System.Environment( getArgs )
 
 main::IO()
 main = do

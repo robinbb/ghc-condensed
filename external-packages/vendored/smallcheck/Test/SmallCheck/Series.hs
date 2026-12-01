@@ -188,7 +188,7 @@ module Test.SmallCheck.Series (
   ) where
 
 import Control.Applicative (empty, pure, (<$>), (<|>), ZipList(ZipList))
-import Control.Monad (Monad, liftM, guard, mzero, mplus, msum, return, (>>), (>>=))
+import Control.Monad (Monad, guard, mzero, msum, return, (>>), (>>=))
 import Control.Monad.Identity (Identity(Identity), runIdentity)
 import Control.Monad.Logic (MonadLogic, (>>-), interleave, msplit, observeAllT)
 import Control.Monad.Reader (ask, local)

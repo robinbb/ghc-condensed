@@ -3,8 +3,8 @@
 
 import Control.Monad (fail, (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
-import Data.List (lookup, null, reverse, takeWhile, unlines, (++))
+import Prelude (fromInteger)
+import Data.List (lookup, null, takeWhile, unlines, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
 import Data.Bool (Bool(False, True), not, otherwise, (&&))
@@ -18,22 +18,19 @@ import Text.Show (Show(show))
 import System.IO (FilePath, IO, print, putStr, putStrLn)
 import Prelude (error)
 import Control.Exception
-import Control.Monad (guard, unless, void, when)
+import Control.Monad (guard, unless, void)
 import System.Exit
 import System.IO.Error
 import System.Directory (getCurrentDirectory, setCurrentDirectory)
 import System.Process
-import System.Process.Internals (withForkWait, ignoreSigPipe)
 import System.Process.CommunicationHandle
 import Control.Concurrent
-import Control.DeepSeq
 import Data.Char (isDigit)
 import Data.IORef
 import Data.List (isInfixOf)
 import Data.Maybe (isNothing)
-import System.IO (hClose, hFlush, openBinaryTempFile, hGetContents, hPutStr)
+import System.IO (hClose, openBinaryTempFile, hGetContents, hPutStr)
 import qualified Data.ByteString as SBS
-import qualified Data.ByteString.Lazy as LBS
 import qualified Data.ByteString.Char8 as S8
 import System.Directory (getTemporaryDirectory, removeFile, exeExtension)
 import System.FilePath ((<.>))

@@ -14,8 +14,6 @@ import Control.Monad (Monad(return))
 import System.IO
 import GHC
 import GHC.Unit.Types (GenUnit(..), Definite(..))
-import GHC.Utils.Monad
-import GHC.Utils.Outputable
 import System.Directory (removeFile)
 import System.Environment( getArgs )
 

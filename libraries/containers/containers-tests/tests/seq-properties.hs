@@ -14,22 +14,19 @@ import Data.Sequence.Internal
 
 import Data.Sequence
 
-import Control.Applicative (Applicative(..), liftA2)
 import Control.Arrow ((***))
 import Control.Monad.Trans.State.Strict
 import qualified Control.Monad as Monad
 import Data.Array (listArray)
 import Data.Coerce (coerce)
-import Data.Foldable (Foldable(foldl, foldl1, foldr, foldr1, foldMap, fold), all, sum, foldl', foldr')
-import Data.Functor ((<$>), (<$))
+import Data.Foldable (Foldable(foldl, foldl1, foldr, foldr1, fold), all, sum, foldl', foldr')
 import Data.Maybe (listToMaybe)
 import qualified Data.Maybe as Maybe
 import Data.Function (on)
-import Data.Monoid (Monoid(..), All(..), Endo(..), Dual(..))
+import Data.Monoid (Endo(..), Dual(..))
 import Data.Proxy (Proxy(..))
 import Data.Ord (comparing)
 import Data.Semigroup (stimes, stimesMonoid)
-import Data.Traversable (Traversable(traverse), sequenceA)
 import Prelude hiding (
   lookup, null, length, take, drop, splitAt,
   foldl, foldl', foldl1, foldr, foldr1, scanl, scanl1, scanr, scanr1,

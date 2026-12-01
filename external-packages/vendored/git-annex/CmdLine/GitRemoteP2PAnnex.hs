@@ -7,10 +7,6 @@
 
 module CmdLine.GitRemoteP2PAnnex where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Either (Either(Left, Right))
 import Data.Bool (Bool(False))
 import Data.Function (($))

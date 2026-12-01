@@ -19,7 +19,6 @@ import Prelude (fromIntegral)
 import Data.Encoding.Base
 import Data.Encoding.ByteSink
 import Data.Encoding.ByteSource
-import Data.Encoding.Exception
 
 import Data.Char
 import Data.Typeable

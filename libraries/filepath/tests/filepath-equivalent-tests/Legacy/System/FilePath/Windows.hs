@@ -104,8 +104,7 @@ module Legacy.System.FilePath.Windows
     where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (all, any, break, drop, dropWhile, elem, filter, foldr,
                   head, init, last, map, null, reverse, span, tail, take,
@@ -116,7 +115,7 @@ import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
 import Data.Char (Char)
 import Data.Function (($), (.))
 import Data.Functor (Functor(fmap))
-import Data.Eq (Eq((/=), (==)))
+import Data.Eq (Eq((/=)))
 import Data.Ord (Ord((<=), (>=)))
 import Data.String (String)
 import System.IO (FilePath, IO)

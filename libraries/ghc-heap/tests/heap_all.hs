@@ -14,10 +14,8 @@ import Prelude (Num((+)), error)
 import GHC.Exts.Heap
 
 import Control.Concurrent.MVar
-import Control.DeepSeq
 import Control.Monad
 import GHC.Exts
-import GHC.Int
 import GHC.IO
 import GHC.IORef
 import GHC.MVar
@@ -25,9 +23,6 @@ import GHC.Ptr
 import GHC.Stack
 import GHC.STRef
 import GHC.Weak
-import GHC.Word
-import System.Environment
-import System.Mem
 
 exData :: (Int,Int)
 exData = (1,2)

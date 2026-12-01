@@ -11,7 +11,6 @@ import Data.String (String)
 import Text.Show (Show(show))
 
 import Board
-import Wins
 import Tree
 
 type Player = Evaluation -> Evaluation -> Evaluation

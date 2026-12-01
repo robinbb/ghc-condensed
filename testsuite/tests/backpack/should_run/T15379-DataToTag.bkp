@@ -9,7 +9,6 @@
 unit indef where
 
    signature Abstract where
-     import Prelude
      import GHC.Exts (DataToTag)
 
      data DataType

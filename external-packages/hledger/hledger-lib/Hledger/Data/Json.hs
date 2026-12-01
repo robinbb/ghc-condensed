@@ -14,10 +14,9 @@ module Hledger.Data.Json (
   ,readJsonFile
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (map, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

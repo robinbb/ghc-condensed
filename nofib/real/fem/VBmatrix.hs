@@ -21,7 +21,6 @@ import Data.Ord (Ord((<=), (>=)))
 import Data.Int (Int)
 import Prelude (Float, Num((+), (-)))
 
-import Basics
 import Vector
 
 data Vbm a = VBMAT Int (Vec Int) (Vec a)

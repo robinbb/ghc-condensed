@@ -16,9 +16,9 @@ module Hledger.Data.Timeclock (
 )
 where
 
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, negate)
 
 import Data.List (filter, length, map, replicate, reverse, take, unlines,
                   (++))

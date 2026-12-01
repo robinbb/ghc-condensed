@@ -2,14 +2,11 @@
 {-# LANGUAGE GADTs #-}
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=), (>>))
 import Data.List (filter, map, unlines, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
 import Data.Function (($), (.))
-import Control.Monad (Monad((>>)))
-import Data.Eq (Eq((==)))
 import Data.Ord (Ord(compare))
 import Data.String (String)
 import Data.Monoid (Monoid(mempty))

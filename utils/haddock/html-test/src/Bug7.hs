@@ -3,10 +3,6 @@
 -- type.
 module Bug7  where
 
-import GHC.Records (getField)
-
-import Prelude
-
 -- | The Foo datatype
 data Foo = Foo
 

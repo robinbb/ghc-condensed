@@ -10,9 +10,9 @@ module Hledger.Web.Widget.AddForm
   ) where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (elem, filter, foldl, length, map, replicate, zip, (++))
 import Data.Maybe (Maybe(Just, Nothing))

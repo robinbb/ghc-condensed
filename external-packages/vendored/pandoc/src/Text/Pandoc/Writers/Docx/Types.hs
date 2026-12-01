@@ -24,10 +24,9 @@ module Text.Pandoc.Writers.Docx.Types
   , withParaPropM
   ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, negate)
 
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))

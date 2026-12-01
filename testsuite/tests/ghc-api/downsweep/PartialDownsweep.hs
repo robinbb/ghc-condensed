@@ -13,18 +13,14 @@ import GHC
 import GHC.Driver.Make
 import GHC.Driver.Session
 import GHC.Types.Error (mkUnknownDiagnostic)
-import GHC.Utils.Outputable
 import GHC.Utils.Exception (ExceptionMonad)
-import GHC.Data.Bag
-import GHC.Unit.Module.Graph
 
 import Control.Monad
 import Control.Monad.Catch as MC (handle)
 import Control.Monad.IO.Class (liftIO)
 import Control.Exception
 import Data.IORef
-import Data.List (sort, find, stripPrefix, isPrefixOf, isSuffixOf)
-import Data.Either
+import Data.List (sort, find, stripPrefix, isPrefixOf)
 import Data.Maybe
 
 import System.Environment

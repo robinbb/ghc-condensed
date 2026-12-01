@@ -4,14 +4,7 @@ module Simple.Plugin(plugin) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
-import GHC.Types.Unique.FM
 import GHC.Plugins
-import qualified GHC.Utils.Error
-
-import Control.Monad
-import Data.Monoid hiding (Alt)
-import Data.Dynamic
-import qualified Language.Haskell.TH as TH
 
 plugin :: Plugin
 plugin = defaultPlugin {

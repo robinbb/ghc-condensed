@@ -62,10 +62,8 @@ import System.IO (IO)
 import Prelude (Integral(div), Num((*), (+)), fromIntegral, ($!))
 
 import           Control.Monad.ST                  (ST, runST)
-import           Control.Monad.ST.Unsafe           (unsafeIOToST, unsafeSTToIO)
 import           Data.Bits                         ((.|.), shiftL)
 import qualified Data.ByteString                   as B
-import           Data.ByteString.Internal          (ByteString (PS))
 import qualified Data.ByteString.Unsafe            as B
 import           Data.Text                         (Text)
 import qualified Data.Text                         as T
@@ -78,11 +76,8 @@ import           Data.Text.Internal.Unsafe.Char    (unsafeWrite, unsafeChr32,
                                                     unsafeChr8)
 import           Data.Word                         (Word32, Word8)
 import           Foreign.C.Types                   (CSize (..))
-import           Foreign.ForeignPtr                (withForeignPtr)
-import           Foreign.Marshal.Utils             (with)
-import           Foreign.Ptr                       (Ptr, minusPtr, nullPtr,
-                                                    plusPtr)
-import           Foreign.Storable                  (Storable, peek, poke)
+import           Foreign.Ptr                       (Ptr)
+import           Foreign.Storable                  (Storable)
 import           GHC.Base                          (MutableByteArray#)
 
 #if MIN_VERSION_text(2,0,0)

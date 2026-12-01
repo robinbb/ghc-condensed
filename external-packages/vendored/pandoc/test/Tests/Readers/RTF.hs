@@ -11,10 +11,6 @@ Tests for the RTF reader.
 -}
 module Tests.Readers.RTF (tests) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List (map)
 import Data.Maybe (Maybe(Just))
 import Control.Monad (Monad((>>=)))

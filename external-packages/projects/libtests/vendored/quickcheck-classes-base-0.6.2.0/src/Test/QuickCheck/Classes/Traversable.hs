@@ -21,12 +21,9 @@ import Data.Eq (Eq((==)))
 import Text.Show (Show)
 import Prelude (Integer)
 
-import Data.Foldable (foldMap)
-import Data.Traversable (Traversable,fmapDefault,foldMapDefault,sequenceA,traverse)
+import Data.Traversable (fmapDefault,foldMapDefault)
 import Test.QuickCheck hiding ((.&.))
 #if HAVE_UNARY_LAWS
-import Test.QuickCheck.Arbitrary (Arbitrary1(..))
-import Data.Functor.Classes (Eq1,Show1)
 #endif
 import Data.Functor.Compose
 import Data.Functor.Identity

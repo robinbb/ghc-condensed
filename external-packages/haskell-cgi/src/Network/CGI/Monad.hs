@@ -29,7 +29,6 @@ module Network.CGI.Monad (
 import Prelude hiding ( fail )
 
 import Control.Exception as Exception (SomeException)
-import Control.Applicative (Applicative(..))
 import Control.Monad.Catch (MonadCatch, MonadThrow, MonadMask, throwM, catch, try, mask, uninterruptibleMask, generalBracket)
 import Control.Monad.Except (MonadError(..))
 import Control.Monad.Reader (ReaderT(..), asks)

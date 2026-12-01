@@ -1,7 +1,6 @@
 {-# LANGUAGE TypeFamilies #-}
 unit p where
     module M where
-        import Prelude
         import Data.Kind (Type)
         class F a where
             type T a :: Type

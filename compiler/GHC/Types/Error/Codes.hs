@@ -788,7 +788,7 @@ type family GhcDiagnosticCode c = n | n -> c where
 
   -- TcRnDodgyImports/DodgyImportsReason
   GhcDiagnosticCode "DodgyImportsEmptyParent"                       = 99623
-  GhcDiagnosticCode "DodgyImportsWildcard"                          = 52986
+  GhcDiagnosticCode "DodgyImportsWildcard"                          = Outdated 52986
 
   -- TcRnDodgyExports/DodgyExportsReason
   GhcDiagnosticCode "DodgyExportsEmptyParent"                       = 75356

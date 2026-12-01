@@ -13,7 +13,6 @@ import Text.Show (Show(show))
 import Prelude (Float, Fractional((/)), Integral(div, toInteger),
                 Num(fromInteger, (*), (+), (-)), RealFrac(round), error)
 
-import Parse
 import StdLib
 import PSlib
 import GRIP

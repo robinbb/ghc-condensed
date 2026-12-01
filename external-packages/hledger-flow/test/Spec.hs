@@ -3,11 +3,9 @@
 
 module Main where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Data.String (fromString)
-import GHC.IsList (fromList, fromListN, toList)
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
+import GHC.IsList (fromListN)
+import Prelude (fromInteger)
 
 import Data.Bool ((||))
 import Control.Monad (Monad(return))

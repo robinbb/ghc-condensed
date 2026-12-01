@@ -24,9 +24,9 @@ module Git.PktLine (
 	discardUntilFlushPkt,
 ) where
 
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (length, reverse)
 import Data.Maybe (Maybe(Just, Nothing))

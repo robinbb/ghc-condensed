@@ -7,7 +7,6 @@ import Prelude (fromInteger)
 import Data.List (sum)
 import System.IO (print)
 
-import Control.Exception
 import Control.Concurrent
 
 -- the ThreadKilled exception doesn't cause any output by default

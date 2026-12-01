@@ -17,8 +17,7 @@ module Utility.ThreadScheduler (
 	unboundDelay,
 ) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Maybe (Maybe(Nothing))
 import Data.Function (($))

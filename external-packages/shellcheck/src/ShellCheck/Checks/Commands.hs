@@ -45,7 +45,6 @@ import ShellCheck.CFG
 import qualified ShellCheck.CFGAnalysis as CF
 import ShellCheck.Data
 import ShellCheck.Interface
-import ShellCheck.Parser
 import ShellCheck.Prelude
 import ShellCheck.Regex
 
@@ -60,9 +59,7 @@ import qualified Data.List.NonEmpty as NE
 import qualified Data.Map.Strict as M
 import qualified Data.Set as S
 import Test.QuickCheck.All (forAllProperties)
-import Test.QuickCheck.Test (quickCheckWithResult, stdArgs, maxSuccess)
-
-import Debug.Trace -- STRIP
+import Test.QuickCheck.Test (quickCheckWithResult)
 
 data CommandName = Exactly String | Basename String
     deriving (Eq, Ord)
@@ -1485,4 +1482,5 @@ checkBackreferencingDeclaration cmd = CommandCheck (Exactly cmd) check
 
 
 return []
-runTests =  $( [| $(forAllProperties) (quickCheckWithResult (stdArgs { maxSuccess = 1 }) ) |])
+-- quickCheckArgs comes from ShellCheck.AnalyzerLib (see there)
+runTests =  $( [| $(forAllProperties) (quickCheckWithResult quickCheckArgs) |])

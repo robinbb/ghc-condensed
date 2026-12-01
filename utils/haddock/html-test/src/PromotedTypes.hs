@@ -5,8 +5,6 @@
 
 module PromotedTypes where
 
-import GHC.Records (getField)
-
 import Prelude
 
 import Data.Kind (Type)

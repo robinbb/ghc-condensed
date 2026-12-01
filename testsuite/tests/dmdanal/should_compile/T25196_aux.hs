@@ -7,8 +7,6 @@ import Control.Monad (Monad((>>=)))
 import Data.Int (Int)
 
 import Language.Haskell.TH
-import Language.Haskell.TH.Syntax
-import Language.Haskell.TH.Lib
 
 gen :: Int -> Q Exp
 gen n = lamE (replicate n (newName "x" >>= varP)) [| () |]

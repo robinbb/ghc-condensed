@@ -24,8 +24,6 @@ import Prelude (Num((+), (-)), error)
 
 import Vtslib
 
-import Core_datatype
-
 import Sub_Core1
 
 import Sub_Core2

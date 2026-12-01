@@ -67,7 +67,6 @@ import qualified Language.Haskell.TH as TH (Type)
 import           Language.Haskell.TH hiding (Type)
 import           Language.Haskell.TH.Datatype as Datatype
 import           Language.Haskell.TH.Datatype.TyVarBndr
-import           Language.Haskell.TH.Lib (starK)
 
 import           Harness
 import           Types

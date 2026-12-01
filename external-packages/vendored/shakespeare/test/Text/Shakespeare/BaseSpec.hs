@@ -1,9 +1,7 @@
 {-# LANGUAGE TemplateHaskell #-}
 module Text.Shakespeare.BaseSpec (spec) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>))
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Right), either)
@@ -15,7 +13,7 @@ import Prelude (error, undefined)
 import Test.Hspec
 import Text.Shakespeare
 import Text.ParserCombinators.Parsec
-       ((<|>), ParseError, parse, runParser)
+       (ParseError, parse, runParser)
 import Text.Shakespeare.Base
        (Deref(..), Ident(..), parseDeref, parseVarString, parseUrlString,
         parseIntString)

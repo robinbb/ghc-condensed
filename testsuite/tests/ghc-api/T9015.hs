@@ -9,7 +9,6 @@ import Text.Show (Show(show))
 import System.IO (putStrLn)
 
 import GHC
-import GHC.Driver.Session
 import GHC.Driver.Monad
 import GHC.Driver.Config.Parser (initParserOpts)
 import System.Environment

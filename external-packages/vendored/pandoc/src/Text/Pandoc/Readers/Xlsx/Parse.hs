@@ -21,9 +21,8 @@ module Text.Pandoc.Readers.Xlsx.Parse
   , archiveToXlsx
   ) where
 
-import Control.Monad (fail, (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (any, concatMap, filter, lookup, map, zip, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

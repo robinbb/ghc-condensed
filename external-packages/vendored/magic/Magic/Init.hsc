@@ -33,7 +33,6 @@ import Magic.Types
 import Foreign.C.Types
 import Magic.Utils
 import Magic.TypesLL
-import Foreign.Marshal.Utils
 
 {- | Create a Magic object.  You must call either 'magicLoadDefault'
 or 'magicLoad' after this.

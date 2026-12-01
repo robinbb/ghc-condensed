@@ -6,7 +6,6 @@
 
 module UnliftedNewtypesUnassociatedFamily where
 
-import GHC.Int (Int(I#))
 import GHC.Exts (Int#,Word#,RuntimeRep(IntRep,WordRep))
 import GHC.Exts (TYPE)
 

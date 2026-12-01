@@ -26,8 +26,6 @@ module GHC.Internal.ByteOrder
 -- Required for WORDS_BIGENDIAN
 #include <ghcautoconf.h>
 
-import GHC.Internal.Base ((>>=), (>>))
-
 import GHC.Internal.Base as Rebindable   -- For known-key names
 import GHC.Internal.Num  as Rebindable   -- For known-key names
 import GHC.Internal.Enum

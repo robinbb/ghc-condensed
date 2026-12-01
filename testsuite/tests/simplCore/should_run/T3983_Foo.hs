@@ -5,7 +5,6 @@ import Data.Function (($))
 import System.IO (IO)
 
 import Control.Monad (unless)
-import Control.Exception
 import T3983_Bar
 
 foo :: Bool -> Bool -> IO ()

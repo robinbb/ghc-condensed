@@ -1,0 +1,6 @@
+T20217.hs:3:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘T20217A’
+
+T20217.hs:3:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘T20217A’
+

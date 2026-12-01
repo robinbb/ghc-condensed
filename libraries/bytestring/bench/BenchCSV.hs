@@ -14,15 +14,14 @@
 module BenchCSV (benchCSV) where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, negate)
 
 import Data.List (concat, concatMap, cycle, map, take, (++))
 import Data.Char (Char)
 import Data.Function (const, id, ($), (.))
 import Control.Monad (Monad(return))
 import Data.Foldable (Foldable(foldMap))
-import Data.Eq (Eq((==)))
+import Data.Eq (Eq)
 import Data.Ord (Ord)
 import Data.Int (Int)
 import Data.String (String)
@@ -124,13 +123,10 @@ import Text.Show (Show(show))
 -}
 
 import Control.DeepSeq
-import Data.Char (ord)
-import Data.Foldable (foldMap)
 import Data.Monoid
 
 import Test.Tasty.Bench
 
-import qualified Data.ByteString         as S
 import qualified Data.ByteString.Lazy    as L
 import           Data.ByteString.Builder as B
 import           Data.ByteString.Builder.Prim.Internal ( (>*<), (>$<) )

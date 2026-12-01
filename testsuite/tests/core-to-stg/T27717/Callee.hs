@@ -6,7 +6,7 @@ import Prelude (fromInteger)
 import Data.Int (Int)
 
 import Ty
-import Mid
+import Mid ()
 
 instance CB a => CB (T a) where
   opB _ = 2

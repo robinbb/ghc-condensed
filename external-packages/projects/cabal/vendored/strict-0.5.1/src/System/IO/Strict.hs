@@ -27,7 +27,7 @@ module System.IO.Strict (
 
 import Control.Monad ((>>=))
 
-import Prelude ( String, (>>=), seq, return, (.), (=<<), FilePath, length)
+import Prelude ( String, seq, return, (.), (=<<), FilePath, length)
 import System.IO (IO)
 import qualified System.IO as IO
 

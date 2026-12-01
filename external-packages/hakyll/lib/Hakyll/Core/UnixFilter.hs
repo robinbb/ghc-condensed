@@ -8,9 +8,7 @@ module Hakyll.Core.UnixFilter
     ) where
 
 
-import Data.Eq ((==))
 import Control.Monad ((>>=))
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (lines, unwords, (++))
 import Data.Maybe (Maybe(Just))

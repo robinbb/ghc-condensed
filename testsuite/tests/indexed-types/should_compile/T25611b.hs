@@ -5,7 +5,7 @@
 
 module T25611b where
 
-import GHC.Base (Type, TYPE, RuntimeRep (IntRep, BoxedRep), Levity (Unlifted))
+import GHC.Base (Type, TYPE, RuntimeRep(BoxedRep), Levity (Unlifted))
 
 
 -- Enhanced kind inference for data family instance in !13767

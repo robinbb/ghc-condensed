@@ -14,10 +14,6 @@ module Database.Types (
 	FileSize,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List ((++))
 import Data.Maybe (maybe)
 import Data.Either (Either(Left, Right), either)

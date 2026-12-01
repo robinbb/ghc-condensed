@@ -13,7 +13,6 @@ import Data.Eq (Eq((==)))
 import Data.Ord (Ord((>)))
 import Data.Int (Int)
 import Prelude (Num((+), (-)), error)
-import BaseDefs
 
 infixl 9 ##
 

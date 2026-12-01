@@ -10,7 +10,6 @@ import System.IO (IO, print)
 import Prelude (Num((-)))
 
 import Foreign
-import Foreign.C
 
 foreign import ccall unsafe "readBss"
   readBss :: Int -> IO Int

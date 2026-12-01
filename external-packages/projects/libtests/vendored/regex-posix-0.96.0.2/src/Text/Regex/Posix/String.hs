@@ -57,13 +57,10 @@ import Prelude
   , Maybe(Nothing, Just)
   , Show(show)
   , fromIntegral, pred
-  , (.), ($), (==), otherwise
-  , (++), (-)
-  , (>>=), return
+  , (.), ($), otherwise
+  , (++), (-), return
   , length, map
   )
-
-import Control.Monad.Fail (MonadFail(fail))
 
 import Data.Array(listArray, Array)
 import Data.List(genericDrop, genericTake)

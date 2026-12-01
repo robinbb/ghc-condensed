@@ -33,14 +33,12 @@ module Data.Set.Ordered
 
 import Control.Monad (guard)
 import Data.Data
-import Data.Foldable (Foldable, foldl', foldMap, foldr, toList)
+import Data.Foldable (foldr, toList)
 import Data.Function (on)
 import Data.Hashable (Hashable(..))
 import Data.Map (Map)
 import Data.Map.Util
-import Data.Monoid (Monoid(..))
 #if MIN_VERSION_base(4,9,0)
-import Data.Semigroup (Semigroup(..))
 #endif
 import Data.Set (Set) -- so the haddocks link to the right place
 import Prelude hiding (filter, foldr, lookup, null)

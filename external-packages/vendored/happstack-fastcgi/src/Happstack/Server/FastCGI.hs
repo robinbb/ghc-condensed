@@ -35,11 +35,8 @@ import System.IO (IO)
 import Prelude (error)
 
 import Control.Applicative
-import Data.Char (toLower)
 import Data.List (isPrefixOf)
 import Happstack.Server
-import Happstack.Server.Types (Request (..), HttpVersion (HttpVersion))
-import Happstack.Server.Internal.Monads(runServerPartT)
 import Network.CGI.Monad (CGIRequest, cgiVars, cgiRequestBody, cgiGet)
 import Happstack.Server.Internal.Cookie (parseCookies)
 import Control.Concurrent.MVar (newMVar, MVar(..))

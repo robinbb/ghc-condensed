@@ -7,7 +7,6 @@
 {-# OPTIONS_GHC -fno-warn-type-defaults #-}
 -- To allow importing Data.Int and Data.Word indiscriminately on all platforms,
 -- since we can't systematically predict what typedef's expand to.
-{-# OPTIONS_GHC -fno-warn-unused-imports #-}
 
 module System.Clock
   ( Clock(..)
@@ -39,9 +38,7 @@ import Prelude (Integer,
                 Num(abs, fromInteger, negate, signum, (*), (+), (-)),
                 Real(toRational), fromIntegral, ($!), (^))
 
-import Control.Applicative ((<$>), (<*>))
 import Data.Int
-import Data.Word
 import Data.Ratio
 import Data.Typeable (Typeable)
 import Foreign.C

@@ -2,11 +2,9 @@
 -- Tests the basic operation.
 module Main where
 
-import GHC.IsList (fromList, fromListN, toList)
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
-import Data.Char (toUpper)
 import Control.Monad
 import System.Exit
 import System.IO

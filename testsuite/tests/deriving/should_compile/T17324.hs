@@ -2,7 +2,6 @@
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DerivingVia #-}
 {-# LANGUAGE StandaloneDeriving #-}
-{-# OPTIONS_GHC -Wunused-imports #-}
 module T17324 where
 
 import Data.Monoid (Sum(Sum), Product(Product), Dual(Dual))

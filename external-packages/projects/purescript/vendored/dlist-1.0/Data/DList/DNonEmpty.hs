@@ -10,7 +10,6 @@
 
 -- CPP: Ignore unused imports when Haddock is run
 #if defined(__HADDOCK_VERSION__)
-{-# OPTIONS_GHC -Wno-unused-imports #-}
 #endif
 
 -----------------------------------------------------------------------------

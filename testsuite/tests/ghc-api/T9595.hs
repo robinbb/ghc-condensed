@@ -15,8 +15,6 @@ import GHC.Unit.State
 import GHC.Driver.Monad
 import GHC.Driver.Session
 import GHC.Driver.Env
-import GHC.Utils.Outputable
-import GHC.Unit.Module
 import System.Environment
 
 main =

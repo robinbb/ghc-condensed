@@ -1,9 +1,10 @@
 
 module Main where
 
-import Data.List (elem, map, unlines, words, (++))
+import Data.Char (isDigit)
+import Data.List (any, elem, map, unlines, words, (++))
 import Data.Either (Either(Left, Right))
-import Data.Tuple (fst)
+import Data.Tuple (fst, snd)
 import Data.Bool (Bool(False), not)
 import Data.Function (($), (.))
 import Data.Functor ((<$>))
@@ -18,19 +19,12 @@ import Control.Monad.Catch as MC (try)
 import Control.Monad.IO.Class (liftIO)
 import Data.List (intercalate)
 import Data.Maybe
-import Data.Time.Calendar
 import Data.Time.Clock
-import GHC.Utils.Exception
-import GHC.Parser.Header
-import GHC.Types.Target
 import GHC.Types.SourceError
-import GHC.Utils.Outputable
 import GHC.Data.StringBuffer
 import System.Directory
 import System.Environment
-import System.Process
 import System.IO
-import Text.Printf
 
 main :: IO ()
 main = do
@@ -165,8 +159,10 @@ genMod (mod, pragmas, internal, binders, sync) = do
     src = unlines $
       [ pragmas
       , "module " ++ mod ++ " ("++ exports ++") where"
-      , "import Prelude (fromInteger)"
-      ] ++ internal ++ decls
+      ] ++
+      -- a literal needs fromInteger; an unused import is an error
+      [ "import Prelude (fromInteger)" | any (any isDigit) (internal ++ map snd binders) ] ++
+      internal ++ decls
 
 cleanup :: (String, String, [String], [(String, String)], Sync) -> IO ()
 cleanup (mod,_,_,_,OnDisk) = removeFile (mod++".hs")

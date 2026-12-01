@@ -16,10 +16,8 @@ module Web.AlphaVantage
     , getDailyCryptoPrices
     ) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=), (>>))
+import Control.Monad ((>>=))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (dropWhile, takeWhile, (++))
 import Data.Maybe (Maybe(Just, Nothing))

@@ -1,7 +1,6 @@
 {
 
 module Main (main) where
-import GHC.IsList (fromList, fromListN, toList)
 import System.Exit
 import Prelude hiding (lex)
 

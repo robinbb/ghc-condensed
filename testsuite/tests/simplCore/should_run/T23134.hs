@@ -4,7 +4,6 @@ module Main where
 import Data.String (String)
 import System.IO (IO, putStrLn)
 
-import Data.Maybe
 import Data.Kind
 
 main :: IO ()

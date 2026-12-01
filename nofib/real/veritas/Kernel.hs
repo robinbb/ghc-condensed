@@ -22,9 +22,9 @@ import Data.Ord (Ord(max, (<), (>=)))
 import Data.String (String)
 import Prelude (Num((+)), error)
 
-import Core_database
+import Core_database ()
 
-import Dcore
+import Dcore ()
 
 import Sub_Core1
 
@@ -36,7 +36,7 @@ import Sub_Core4
 
 import Vtslib
 
-import Core_datatype
+import Core_datatype ()
 
 {- for tags -- terms and theorems now defined in core_datatype -}
 

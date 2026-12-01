@@ -30,7 +30,6 @@ module Data.Time.Calendar.Julian.Compat (
 import Data.Time.Orphans ()
 
 import Data.Time.Calendar.Julian
-import Data.Time.Calendar.Compat
 
 #if !MIN_VERSION_time(1,11,0)
 import Data.Time.Calendar.Types

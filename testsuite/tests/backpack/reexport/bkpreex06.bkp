@@ -3,7 +3,6 @@ unit p where
         import Prelude
         data A = A { foo :: Int, bar :: Bool }
     signature A2(module A2, foo) where
-        import Prelude
         import A1(foo)
 unit q where
     signature A2 where

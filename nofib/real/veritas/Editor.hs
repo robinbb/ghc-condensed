@@ -5,23 +5,23 @@ import Data.Bool (otherwise)
 import Data.Eq (Eq((==)))
 import Data.String (String)
 
-import Core_datatype
-import Kernel
-import Lookup
+import Core_datatype ()
+import Kernel ()
+import Lookup ()
 
 import Vtslib
 
 import X_interface
 
-import Goals
-import Globals		-- partain
-import Tags		-- partain
+import Goals ()
+import Globals ()
+import Tags ()
 
 import Edlib
 
-import Type_defs
+import Type_defs ()
 
-import Tree
+import Tree ()
 
 
 

@@ -34,8 +34,7 @@ module Hakyll.Core.Compiler.Internal
     ) where
 
 
-import Data.Eq ((==))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (lines, map, unlines, (++))
 import Data.Maybe (maybe)

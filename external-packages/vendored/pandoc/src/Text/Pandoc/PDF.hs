@@ -13,9 +13,9 @@ Conversion of LaTeX documents to PDF.
 -}
 module Text.Pandoc.PDF ( makePDF ) where
 
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (break, concatMap, drop, dropWhile, elem, filter, lookup,
                   map, null, reverse, take, unwords, (++))

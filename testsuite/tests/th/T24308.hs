@@ -8,7 +8,6 @@ import System.IO (putStrLn)
 import Prelude (Num((*), (-)))
 
 import Language.Haskell.TH
-import Language.Haskell.TH.Ppr
 
 main = runQ t1 >>= (putStrLn . pprint)
 

@@ -8,10 +8,8 @@
 
 module BenchIndices (benchIndices) where
 
-import           Data.Foldable                         (foldMap)
 import           Data.Maybe                            (listToMaybe)
 import           Data.Monoid
-import           Data.String
 import           Test.Tasty.Bench
 import           Prelude                               hiding (words, head, tail)
 import           Data.Word                             (Word8)

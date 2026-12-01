@@ -23,7 +23,6 @@ import Prelude (Float, Integral(div, mod), Num((*), (+), (-)))
 
 import Data.Array
 import Basics
-import Vector
 import DB_interface
 
 ndgrs :: (Array Int Int, Array Int Float) -> Int

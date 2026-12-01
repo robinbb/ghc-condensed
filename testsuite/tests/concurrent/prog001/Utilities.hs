@@ -7,7 +7,6 @@ import Data.List ((++))
 import Prelude (Integer, Integral(div, mod))
 
 import Stream
-import Data.Ratio
 
 -- Convert from an Integer to its signed-digit representation
 toBinary :: Integer -> Stream

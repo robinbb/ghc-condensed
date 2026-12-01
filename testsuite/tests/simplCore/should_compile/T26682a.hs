@@ -22,7 +22,6 @@ import Prelude
 
 import GHC.TypeLits ( KnownNat(..), Nat, SNat )
 import Data.Kind ( Type, Constraint )
-import Data.Typeable ( Typeable )
 import Data.Proxy ( Proxy )
 
 import Type.Reflection

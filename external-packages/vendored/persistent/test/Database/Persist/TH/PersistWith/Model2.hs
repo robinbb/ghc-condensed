@@ -11,10 +11,8 @@
 
 module Database.Persist.TH.PersistWith.Model2 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import TemplateTestImports
 

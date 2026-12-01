@@ -7,7 +7,6 @@ module Language.PureScript.CST.Positions where
 
 import Prelude
 
-import Data.Foldable (foldl')
 import Data.List.NonEmpty qualified as NE
 import Data.Maybe (fromMaybe)
 import Data.Text (Text)

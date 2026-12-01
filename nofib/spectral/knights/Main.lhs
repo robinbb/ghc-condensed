@@ -20,7 +20,6 @@ import Data.Int (Int)
 import Text.Show (Show(show))
 import System.IO (IO, print)
 import Prelude (Num((*), (+), (-)), ioError, userError)
-import ChessSetList (Tile) -- partain:for hbc
 import KnightHeuristic
 import Queue
 import Control.Monad

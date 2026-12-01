@@ -41,9 +41,6 @@ module Text.Pandoc.Parsing.Capabilities
   )
 where
 
-import Control.Monad (fail, (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool, not)
 import Data.Function (($), (.))

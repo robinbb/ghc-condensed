@@ -8,7 +8,6 @@
 {-# LANGUAGE UnliftedNewtypes      #-}
 
 module Bug where
-import Data.Coerce
 import Data.Kind
 
 type Cat ob = ob -> ob -> Type

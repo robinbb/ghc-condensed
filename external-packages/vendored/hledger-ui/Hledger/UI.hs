@@ -20,10 +20,6 @@ module Hledger.UI (
 )
 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Hledger.UI.Main
 import Hledger.UI.UIOptions
 import Hledger.UI.Theme

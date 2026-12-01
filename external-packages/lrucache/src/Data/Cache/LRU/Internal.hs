@@ -12,9 +12,8 @@
 -- "Data.Cache.LRU" instead.
 module Data.Cache.LRU.Internal where
 
-import Control.Applicative (Applicative, pure, liftA2)
-import Data.Traversable (Traversable(traverse), foldMapDefault)
-import Data.Foldable (Foldable(foldMap), traverse_)
+import Data.Traversable (foldMapDefault)
+import Data.Foldable (traverse_)
 
 import Prelude hiding (last, lookup)
 

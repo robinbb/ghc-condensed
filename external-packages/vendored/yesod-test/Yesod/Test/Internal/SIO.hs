@@ -10,9 +10,7 @@
 -- @since 1.6.13
 module Yesod.Test.Internal.SIO where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
 
 import Data.Tuple (fst, snd)
 import Data.Function (($), (.))

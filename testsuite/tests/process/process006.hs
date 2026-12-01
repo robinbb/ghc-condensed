@@ -4,7 +4,6 @@ import Data.Either (Either)
 import Data.Function (($))
 import Data.String (String)
 
-import Control.Concurrent
 import System.IO
 import System.Process
 import Control.Monad

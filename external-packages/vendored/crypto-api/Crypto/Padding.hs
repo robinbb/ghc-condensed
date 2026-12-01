@@ -39,9 +39,7 @@ import Prelude (Integral(rem), Num((+), (-)), fromIntegral)
 
 import Data.Serialize.Put
 import Crypto.Classes
-import Crypto.Types
 import qualified Data.ByteString as B
-import qualified Data.ByteString.Lazy as L
 
 -- |PKCS5 (aka RFC1423) padding method.
 -- This method will not work properly for pad modulos > 256

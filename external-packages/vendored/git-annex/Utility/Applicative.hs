@@ -11,10 +11,6 @@ module Utility.Applicative (
 	(<$$>),
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Function ((.))
 import Data.Functor (Functor(fmap))
 

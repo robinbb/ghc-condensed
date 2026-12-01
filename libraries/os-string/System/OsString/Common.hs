@@ -3,7 +3,6 @@
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE TemplateHaskellQuotes #-}
 {-# LANGUAGE ViewPatterns #-}
-{-# OPTIONS_GHC -Wno-unused-imports #-}
 
 -- This template expects CPP definitions for:
 --     MODULE_NAME = Posix | Windows
@@ -144,8 +143,7 @@ where
 
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad (fail, (>>=))
 
 import System.OsString.Internal.Exception
 import System.OsString.Internal.Types (
@@ -165,7 +163,7 @@ import Data.ByteString.Internal
 import Data.ByteString.Short.Internal
     ( ShortByteString )
 import Control.Exception
-    ( SomeException, try, displayException )
+    ( SomeException, displayException )
 import Control.DeepSeq ( force )
 import Data.Bifunctor ( first )
 import GHC.IO
@@ -192,10 +190,15 @@ import GHC.IO.Encoding.UTF8 ( mkUTF8 )
 import qualified System.OsString.Data.ByteString.Short as BSP
 #endif
 import GHC.Stack (HasCallStack)
-import Prelude (Bool(..), Int, Maybe(..), IO, String, Either(..), fmap, ($), (.), mconcat, fromEnum, fromInteger, mempty, fromIntegral, fail, (<$>), show, either, pure, const, flip, error, id)
-import Data.Bifunctor ( bimap )
+import Prelude (Bool(..), Int, Maybe(..), IO, String, Either(..), fmap, ($), (.), mconcat, fromEnum, mempty, fromIntegral, (<$>), show, either, pure, flip, error, id)
+#ifdef WINDOWS
+-- used by the Windows inclusion alone; an unused import is an error
+import Prelude (const)
+#endif
 import qualified System.OsString.Data.ByteString.Short.Word16 as BS16
+#ifdef WINDOWS
 import qualified System.OsString.Data.ByteString.Short as BS8
+#endif
 
 
 

@@ -8,7 +8,6 @@ import Data.Int (Int)
 import System.IO (IO, print)
 
 import Language.Haskell.TH
-import Data.Proxy
 
 timely :: IO Type
 timely = [t| forall a. a |]

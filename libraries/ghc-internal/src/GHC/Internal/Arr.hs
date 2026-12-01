@@ -46,8 +46,6 @@ module GHC.Internal.Arr (
         unsafeFreezeSTArray, unsafeThawSTArray,
     ) where
 
-import GHC.Internal.Base ((>>=), (>>))
-
 import GHC.Internal.Base
 import GHC.Internal.Err (errorWithoutStackTrace)
 import GHC.Internal.Num

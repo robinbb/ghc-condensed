@@ -6,10 +6,7 @@ import Prelude (Num((+)))
 import Control.Concurrent
 import Control.Exception
 import Control.Monad.Fix
-import Data.Array
-import System.Environment
 import Control.Monad
-import GHC.Conc
 import Data.IORef
 
 main = do

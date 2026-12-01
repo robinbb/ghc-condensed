@@ -17,10 +17,6 @@ module Utility.Debug (
 	fastDebug
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Tuple (snd)
 import Data.Bool (Bool, otherwise, (||))
 import Data.Function (($), (.))

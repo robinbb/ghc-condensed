@@ -20,10 +20,8 @@ module Hledger.UI.AccountsScreen
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, negate)
 
-import Data.List (concat, elem, filter, foldr1, length, map, unlines,
-                  unwords, (++))
 import Data.Tuple (snd)
 import Data.Bool (Bool(False, True), not, otherwise, (&&))
 import Data.Function (id, ($), (.))

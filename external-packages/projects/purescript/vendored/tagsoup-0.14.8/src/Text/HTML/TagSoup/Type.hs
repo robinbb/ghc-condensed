@@ -33,7 +33,6 @@ import Data.String (String)
 import Text.Show (Show(show))
 import Prelude (Integral(mod), Num((+), (-)), error)
 
-import Data.List (foldl')
 import Data.Maybe (fromMaybe, mapMaybe)
 import Text.StringLike
 import Data.Data(Data, Typeable)

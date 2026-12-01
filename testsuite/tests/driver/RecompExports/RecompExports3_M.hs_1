@@ -1,4 +1,3 @@
 module RecompExports3_M where
-import Prelude
 
 data T = Foo | Bar

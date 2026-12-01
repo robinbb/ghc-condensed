@@ -77,7 +77,7 @@ import Text.Show (Show)
 import System.IO (FilePath)
 import Prelude (error)
 
-import Control.Applicative                      (Applicative((<*>), pure), Alternative((<|>), empty), WrappedMonad(WrapMonad, unwrapMonad))
+import Control.Applicative                      (Alternative((<|>), empty), WrappedMonad(WrapMonad, unwrapMonad))
 import Control.Monad                            (MonadPlus(mzero, mplus))
 import Control.Monad.Reader                     (ReaderT(ReaderT, runReaderT), MonadReader(ask, local), mapReaderT)
 import qualified Control.Monad.State.Lazy as Lazy      (StateT, mapStateT)
@@ -89,17 +89,14 @@ import qualified Control.Monad.RWS.Strict as Strict    (RWST, mapRWST)
 #if !MIN_VERSION_transformers(0,6,0)
 import qualified Control.Monad.Trans.Error as DeprecatedError
 #endif
-import Control.Monad.Except                     (throwError)
 import Control.Monad.Trans                      (MonadIO(..), lift)
 import Control.Monad.Trans.Except               (ExceptT, mapExceptT)
-import qualified Data.ByteString.Char8          as P
 import qualified Data.ByteString.Lazy.Char8     as L
 import qualified Data.ByteString.Lazy.UTF8      as LU
 import Data.Char                                (toLower)
 import Data.Either                              (partitionEithers)
 import Data.Generics                            (Data)
 import Data.Maybe                               (fromJust)
-import Data.Monoid                              (Monoid(mempty, mappend, mconcat))
 import qualified Data.Semigroup                 as SG
 import           Data.Text                      (Text)
 import qualified Data.Text.Lazy                 as LazyText

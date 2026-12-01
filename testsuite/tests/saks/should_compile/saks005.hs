@@ -5,7 +5,7 @@ module SAKS_005 where
 import Data.Maybe (Maybe)
 import Data.Int (Int)
 
-import Data.Kind (Type, Constraint)
+import Data.Kind (Type)
 
 type TypeRep :: forall k. k -> Type
 data TypeRep a where

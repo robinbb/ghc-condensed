@@ -40,11 +40,10 @@ import Text.Show (Show(show, showsPrec), showString, shows)
 import System.IO (FilePath, IO)
 import Prelude (Double, Float, Integer, Num, error)
 
-import Control.Exception (Exception, SomeException)
+import Control.Exception (Exception)
 #if !MIN_VERSION_transformers(0,6,0)
 import Control.Monad.Trans.Error (Error(strMsg))
 #endif
-import Control.Monad.Fail (MonadFail)
 import Control.Monad.Trans (MonadIO(liftIO))
 import qualified Control.Concurrent.Thread.Group as TG
 import Control.Concurrent.MVar
@@ -59,7 +58,7 @@ import qualified Data.ByteString.Lazy.UTF8  as LU (fromString)
 import Data.Int   (Int8, Int16, Int32, Int64)
 import Data.Maybe
 import Data.List
-import Data.Word  (Word, Word8, Word16, Word32, Word64)
+import Data.Word  (Word8, Word16, Word32, Word64)
 import qualified Data.Text as Text
 import qualified Data.Text.Lazy as Lazy
 import Happstack.Server.SURI

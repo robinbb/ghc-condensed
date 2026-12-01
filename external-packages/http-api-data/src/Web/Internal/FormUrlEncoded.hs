@@ -28,7 +28,7 @@ import Data.Ord (Ord((>)), Ordering)
 import Data.Int (Int)
 import Data.Word (Word)
 import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
+import Data.Semigroup (Semigroup)
 import Data.Monoid (Monoid(mconcat, mempty))
 import Text.Read (Read)
 import Text.Show (Show(show, showsPrec), showParen, showString, shows)
@@ -72,7 +72,6 @@ import           GHC.Exts                   (Constraint, IsList (..))
 import           GHC.Generics
 import           GHC.TypeLits
 import           Network.HTTP.Types.URI     (urlDecode, urlEncodeBuilder)
-import           Numeric.Natural            (Natural)
 import           Web.Internal.HttpApiData
 
 -- $setup

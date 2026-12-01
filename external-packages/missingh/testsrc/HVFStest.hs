@@ -17,10 +17,7 @@ import System.IO.HVIO
 import System.IO.HVFS
 import System.IO.HVFS.InstanceHelpers
 import System.IO.HVFS.Combinators
-import TestUtils
 import System.IO
-import System.IO.Error
-import Control.Exception
 import System.FilePath (pathSeparator)
 
 sep = map (\c -> if c == '/' then pathSeparator else c)

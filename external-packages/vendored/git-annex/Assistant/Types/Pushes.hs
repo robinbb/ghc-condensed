@@ -7,10 +7,6 @@
 
 module Assistant.Types.Pushes where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Annex.Common
 
 import Control.Concurrent.STM

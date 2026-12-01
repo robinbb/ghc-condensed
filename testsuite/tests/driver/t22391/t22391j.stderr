@@ -9,16 +9,6 @@ src/Lib/B.hs:7:1: warning: [GHC-38417] [-Wmissing-signatures (in -Wall)]
     Top-level binding with no type signature:
       warnmeup :: GHC.Internal.Num.Num a => a
 
-src/Lib.hs:7:1: warning: [GHC-66111] [-Wunused-imports (in -Wextra)]
-    The import of ‘Lib.A’ is redundant
-      except perhaps to import instances from ‘Lib.A’
-    To import instances alone, use: import Lib.A()
-
-src/Lib.hs:8:1: warning: [GHC-66111] [-Wunused-imports (in -Wextra)]
-    The import of ‘Lib.B’ is redundant
-      except perhaps to import instances from ‘Lib.B’
-    To import instances alone, use: import Lib.B()
-
 src/Lib.hs:10:1: warning: [GHC-38417] [-Wmissing-signatures (in -Wall)]
     Top-level binding with no type signature: blah :: Num a => a
 

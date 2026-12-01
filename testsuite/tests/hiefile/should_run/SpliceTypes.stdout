@@ -1,9 +1,9 @@
-No types at (25,18)
-At (25,21), got type: Int -> T
-No types at (25,24)
-At (25,29), got type: Int -> Code m Int
+No types at (24,18)
+At (24,21), got type: Int -> T
+No types at (24,24)
+At (24,29), got type: Int -> Code m Int
 forall t (m :: Type -> Type). (Lift t, Quote m) => t -> Code m t
 forall (m :: Type -> Type). Quote m => Int -> Code m Int
-At (25,41), got type: T
+At (24,41), got type: T
 No types at (20,19)
 No types at (20,21)

@@ -26,7 +26,7 @@ import Control.Monad (Monad(return), mapM)
 import Control.Applicative (Applicative(pure, (<*>)))
 import Data.Eq (Eq)
 import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
+import Data.Semigroup (Semigroup)
 import Data.Monoid (Monoid(mappend, mconcat, mempty))
 import Text.Show (Show(show))
 import System.IO (FilePath)
@@ -36,7 +36,6 @@ import Data.List (intersperse, intercalate)
 import Data.Text.Lazy.Builder (Builder, singleton, toLazyText, fromLazyText, fromString)
 import qualified Data.Text.Lazy as TL
 import qualified Data.Text.Lazy.Builder as TLB
-import Data.Monoid (Monoid, mconcat, mappend, mempty)
 import Data.Semigroup (Semigroup(..))
 import Data.Text (Text)
 import qualified Data.Text as T
@@ -45,10 +44,8 @@ import System.IO.Unsafe (unsafePerformIO)
 import Text.ParserCombinators.Parsec (Parser, parse)
 import Text.Shakespeare.Base hiding (Scope)
 import Language.Haskell.TH
-import Control.Applicative ((<$>), (<*>))
 import Control.Arrow ((***), second)
 import Text.IndentToBrace (i2b)
-import Data.Functor.Identity (runIdentity)
 import Text.Shakespeare (VarType (..))
 
 type CssUrl url = (url -> [(T.Text, T.Text)] -> T.Text) -> Css

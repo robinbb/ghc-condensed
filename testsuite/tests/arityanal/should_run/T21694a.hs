@@ -10,7 +10,6 @@ import Prelude (Num((+)), error, ($!))
 
 import GHC.Exts
 import Control.DeepSeq
-import System.Exit
 
 -- If we eta expand the `False` branch will return
 -- a lambda \eta -> z instead of z.

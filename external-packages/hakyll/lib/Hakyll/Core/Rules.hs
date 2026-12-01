@@ -56,10 +56,7 @@ module Hakyll.Core.Rules
     ) where
 
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=))
-import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
 
 import Data.List (filter, map)
 import Data.Maybe (Maybe(Just, Nothing))

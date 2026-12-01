@@ -32,8 +32,6 @@ To use them, simply @import Data.Orphans ()@.
 -}
 module Data.Orphans () where
 
-import Prelude  -- prelude-imports: no dump; list the names by hand
-
 #if __GLASGOW_HASKELL__ >= 701 && !(MIN_VERSION_base(4,12,0))
 import           GHC.Generics as Generics hiding (prec)
 #endif

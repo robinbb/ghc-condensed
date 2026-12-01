@@ -32,7 +32,6 @@ where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
-import Data.Char
 import Data.Data
 import Data.Version
 import qualified Paths_js_chart as Paths

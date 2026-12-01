@@ -12,7 +12,6 @@ module T11523 where
 
 import Data.Kind (Constraint, Type)
 import Data.Type.Equality (type (~))
-import qualified Prelude
 
 type Cat i = i -> i -> Type
 

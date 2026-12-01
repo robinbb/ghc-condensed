@@ -12,9 +12,8 @@ module Utility.TimeStamp (
 	truncateResolution,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger, negate)
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
 
 import Data.Maybe (Maybe)
 import Data.Either (either)

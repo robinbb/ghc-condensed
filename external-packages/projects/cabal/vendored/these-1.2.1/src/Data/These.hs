@@ -53,7 +53,7 @@ import Data.Traversable     (Traversable (..))
 import GHC.Generics         (Generic, Generic1)
 import Prelude
        (Bool (..), Either (..), Eq (..), Functor (..), Int, Monad (..),
-       Ord (..), Ordering (..), Read (..), Show (..), fail, id, lex, readParen,
+       Ord (..), Ordering (..), Read (..), Show (..), id, lex, readParen,
        seq, showParen, showString, ($), (&&), (.))
 
 -- $setup

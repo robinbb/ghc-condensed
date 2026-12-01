@@ -86,7 +86,6 @@ import Prelude (fromInteger)
 
 import Data.Either (Either(Left, Right))
 import Data.Bool (otherwise, (||))
-import Control.Applicative (Applicative(liftA2, pure, (*>), (<*)))
 import Data.Foldable (Foldable)
 import Data.Ord (Ord((<=), (>)))
 import Data.Int (Int)

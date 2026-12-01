@@ -3,7 +3,6 @@ import Data.Function (($))
 import Control.Monad
 import System.IO
 import System.IO.Error
-import GHC.IO.Handle (hSetEncoding)
 
 main = do
   -- Explicitly set stdout encoding so that the UTF8//ROUNDTRIP

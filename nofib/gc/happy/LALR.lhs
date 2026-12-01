@@ -21,7 +21,6 @@ Generation of LALR parsing tables.
 > import Data.Tuple (fst, snd)
 > import Data.Bool (Bool, not, otherwise, (&&), (||))
 > import Data.Function (($), (.))
-> import Control.Monad (Monad(return))
 > import Data.Eq (Eq((/=), (==)))
 > import Data.Ord (Ord(compare, (<), (>), (>=)), Ordering(EQ, GT, LT))
 > import Data.Int (Int)

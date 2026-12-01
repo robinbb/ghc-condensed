@@ -31,8 +31,6 @@ module Data.Semigroup.Compat (
 #endif
   ) where
 
-import Data.Semigroup (Semigroup((<>)))
-
 #if MIN_VERSION_base(4,9,0)
 import Data.Semigroup
 #endif

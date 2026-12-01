@@ -3,18 +3,15 @@
 
 #ifdef STRICT
 import Data.IntMap.Strict as Data.IntMap
-import Data.IntMap.Strict.Internal (traverseMaybeWithKey)
 import Data.IntMap.Merge.Strict
 #else
 import Data.IntMap.Lazy as Data.IntMap
-import Data.IntMap.Internal (traverseMaybeWithKey)
 import Data.IntMap.Merge.Lazy
 #endif
 import Data.IntMap.Internal.Debug (showTree)
-import Data.IntSet.Internal.IntTreeCommons (Prefix(..), nomatch)
+import Data.IntSet.Internal.IntTreeCommons (Prefix(..))
 import IntMapValidity (hasPrefix, hasPrefixSimple, valid)
 
-import Control.Applicative (Applicative(..))
 import Control.Arrow ((&&&))
 import Control.Monad ((<=<))
 import Control.Monad.Trans.Writer.Lazy
@@ -30,7 +27,7 @@ import Data.Function
 import Data.Functor
 import Data.Functor.Identity (runIdentity)
 import Data.Proxy (Proxy(..))
-import Data.Traversable (Traversable(traverse), foldMapDefault)
+import Data.Traversable (foldMapDefault)
 import Prelude hiding (lookup, null, map, filter, foldr, foldl, foldl')
 import qualified Prelude (map, filter)
 

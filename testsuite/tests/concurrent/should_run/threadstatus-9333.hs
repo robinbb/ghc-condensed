@@ -12,7 +12,6 @@ import System.IO (putStrLn)
 
 import Control.Concurrent
 import GHC.Conc
-import GHC.Conc.Sync
 
 main = do
   -- create MVars to block on

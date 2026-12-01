@@ -7,10 +7,10 @@ import Data.Maybe (Maybe)
 import Data.Bool (otherwise)
 import Data.Eq (Eq((==)))
 
-import Type           (TVarId, TConId, MonoType (TVar, TCon), freeTVarMono)
-import FiniteMap      (FM, emptyFM, lookupElseFM, makeFM, extendFM,
-                       thenFM, mapFM, domFM, ranFM)
-import MaybeM         (Maybe, thenM, returnM, failM, guardM)
+import Type           (TVarId, MonoType (TVar, TCon), freeTVarMono)
+import FiniteMap      (FM, emptyFM, lookupElseFM, makeFM,
+                       thenFM, mapFM, domFM)
+import MaybeM         (thenM, returnM, failM, guardM)
 data  Sub  =  MkSub (FM TVarId MonoType)
 rep                           ::  Sub -> FM TVarId MonoType
 rep (MkSub f)                 =   f

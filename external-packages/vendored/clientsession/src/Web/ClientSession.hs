@@ -76,7 +76,6 @@ import System.IO (FilePath, IO, putStrLn)
 import Prelude (error, ($!))
 
 -- from base
-import Control.Applicative ((<$>))
 import Control.Concurrent (forkIO)
 import Control.Monad (guard, when)
 import Data.Bifunctor (first)
@@ -107,7 +106,6 @@ import qualified Data.ByteString.Base64 as B
 import Data.Serialize (encode, Serialize (put, get), getBytes, putByteString)
 
 -- from tagged
-import Data.Tagged (Tagged, untag)
 
 -- from crypto-api
 import Crypto.Classes (constTimeEq)

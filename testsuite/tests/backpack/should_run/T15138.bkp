@@ -4,7 +4,6 @@
 unit indef where
 
    signature Abstract where
-     import Prelude
      import GHC.TypeLits
      data NatType :: Nat
 
@@ -19,7 +18,6 @@ unit indef where
 
 unit concrete where
    module Concrete where
-     import Prelude
      type NatType = 32
 
 

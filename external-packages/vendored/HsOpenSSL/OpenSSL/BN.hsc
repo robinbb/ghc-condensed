@@ -51,12 +51,10 @@ module OpenSSL.BN
     )
     where
 
-import Control.Monad (fmap, (>>))
 import Prelude (fromInteger)
 
 import Data.Bool (Bool(True))
 import Data.Function (const, ($), (.))
-import Control.Monad (Monad(return, (>>=)), MonadFail(fail))
 import Data.Eq (Eq((/=), (==)))
 import Text.Read (read)
 import Text.Show (Show(show))

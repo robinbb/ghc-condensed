@@ -5,7 +5,6 @@ import Text.Read (Read)
 import Text.Show (Show)
 import System.IO (print)
 import Prelude (type (~))
-import GHC.TypeLits
 data Nat1 = Zero | Succ Nat1
 type family Replicate1 (n :: Nat1) (x::a) :: [a]
 type instance Replicate1 n x = Replicate1' '[] n x

@@ -12,10 +12,8 @@ module Utility.Path.Windows (
 	convertToWindowsNativeNamespace
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Bool (otherwise)
 import Data.Function (($))

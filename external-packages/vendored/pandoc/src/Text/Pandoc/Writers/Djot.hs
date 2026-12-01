@@ -13,9 +13,9 @@ Conversion of 'Pandoc' format into Djot markup (<https://djot.net>).
 module Text.Pandoc.Writers.Djot (
     writeDjot
   ) where
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 import Data.List (concat, filter, lookup, map, notElem, null, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (snd)

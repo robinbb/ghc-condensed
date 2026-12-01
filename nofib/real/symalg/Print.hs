@@ -14,10 +14,8 @@ import BasicNumber
 import BasicNumberApprox
 import Ast
 import Op
-import Parser
 import Env
 import Eval
-import Data.Char
 import Data.Ratio
 import NofibUtils
 

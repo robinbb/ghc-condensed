@@ -5,10 +5,6 @@
 
 module Main where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Test.Tasty
 import Test.Tasty.QuickCheck hiding ((==>))
 import TestUtil

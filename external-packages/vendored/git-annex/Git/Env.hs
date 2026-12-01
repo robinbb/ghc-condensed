@@ -7,10 +7,6 @@
 
 module Git.Env where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Function (id, ($), (.))
 import Data.String (String)
 

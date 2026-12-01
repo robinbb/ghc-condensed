@@ -3,7 +3,6 @@
 
 module T14668b where
 
-import Prelude
 import Data.Kind
 
 type family KeyKind (obj :: Type) :: Type

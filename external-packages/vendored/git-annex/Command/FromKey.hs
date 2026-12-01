@@ -9,9 +9,7 @@
 
 module Command.FromKey where
 
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Either (Either(Left, Right), either)
 import Data.Bool (Bool(False, True), not, otherwise, (&&))

@@ -29,8 +29,7 @@ import Prelude (error)
 
 import Data.Graph.Inductive.Graph
 
-import           Control.Applicative (liftA2)
-import           Data.List           (foldl', sort)
+import           Data.List           (sort)
 import           Data.Map            (Map)
 import qualified Data.Map            as M
 import           Data.Maybe          (fromMaybe)

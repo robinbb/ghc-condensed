@@ -19,11 +19,9 @@ import           Control.Concurrent (threadDelay)
 import qualified Data.ByteString.Char8        as BS
 import           Network.HTTP.Client
 import           Network.HTTP.Client.Internal
-import           Network.HTTP.Types        (status200, found302, status405)
 import           Network.HTTP.Types.Status
 import qualified Network.Socket               as NS
 import           Test.Hspec
-import           Control.Applicative       ((<$>))
 import           Data.ByteString.Lazy.Char8 () -- orphan instance
 import           System.Mem (performGC)
 

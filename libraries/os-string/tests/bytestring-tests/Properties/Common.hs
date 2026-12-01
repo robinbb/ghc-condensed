@@ -19,15 +19,16 @@
   -fmax-simplifier-iterations=1 -fsimplifier-phases=0
   -fno-call-arity -fno-case-merge -fno-cmm-elim-common-blocks -fno-cmm-sink
   -fno-cpr-anal -fno-cse -fno-do-eta-reduction -fno-float-in -fno-full-laziness
-  -fno-loopification -fno-specialise -fno-strictness -Wno-unused-imports -Wno-unused-top-binds #-}
+  -fno-loopification -fno-specialise -fno-strictness -Wno-unused-top-binds #-}
 
 #ifdef OSWORD
 module Properties.OsString (tests) where
 import Prelude  -- prelude-imports: no dump; list the names by hand
-import System.OsString.Internal.Types (OsString(..), OsChar(..), getOsChar)
+import System.OsString.Internal.Types (OsString(..), OsChar(..))
 import qualified System.OsString as B
-import qualified System.OsString as BS
-import qualified System.OsString.Data.ByteString.Short.Internal as BSI (_nul, isSpace)
+-- used by this configuration alone; an unused import is an error
+import qualified System.OsString as OBS
+import Data.Type.Coercion (coerceWith, sym)
 
 #else
 
@@ -36,24 +37,26 @@ import qualified System.OsString.Data.ByteString.Short.Internal as BSI (_nul, is
 module Properties.WindowsString (tests) where
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified System.OsString.Windows as B
-import qualified System.OsString.Windows as BS
 #else
 module Properties.ShortByteString.Word16 (tests) where
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import System.OsString.Data.ByteString.Short.Internal (_nul, isSpace)
 import qualified System.OsString.Data.ByteString.Short.Word16 as B
 import qualified System.OsString.Data.ByteString.Short as BS
+-- the C-string round trips below run in this configuration too
+import Test.QuickCheck.Monadic ( monadicIO, run )
 #endif
 #else
 #ifdef POSIX
 module Properties.PosixString (tests) where
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified System.OsString.Posix as B
-import qualified System.OsString.Posix as BS
 #else
 module Properties.ShortByteString (tests) where
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import qualified System.OsString.Data.ByteString.Short as B
+-- the C-string round trips below run in this configuration alone
+import Test.QuickCheck.Monadic ( monadicIO, run )
 #endif
 #endif
 #endif
@@ -67,21 +70,17 @@ import qualified System.OsString.Data.ByteString.Short as B8
 import Data.Word
 
 import Control.Arrow
-import Data.Coerce (coerce)
-import Data.Type.Coercion (Coercion(..), coerceWith, sym)
 import Data.Foldable
 import Data.List as L
 import Data.Semigroup
 import Data.Tuple
 import Test.QuickCheck
-import Test.QuickCheck.Monadic ( monadicIO, run )
 import Text.Show.Functions ()
 
-import System.OsString.Internal.Types (WindowsString(..), WindowsChar(..), getWindowsChar, PosixChar(..), PosixString(..), getPosixChar, OsString(..), OsChar(..), getOsChar)
+import System.OsString.Internal.Types (WindowsString(..), WindowsChar(..), getWindowsChar, PosixChar(..), PosixString(..), getPosixChar)
 import qualified System.OsString.Posix as PBS
 import qualified System.OsString.Windows as WBS
-import qualified System.OsString as OBS
-import qualified System.OsString.Data.ByteString.Short.Internal as BSI (_nul, isSpace)
+import qualified System.OsString.Data.ByteString.Short.Internal as BSI (isSpace)
 
 
 instance Arbitrary PosixString where

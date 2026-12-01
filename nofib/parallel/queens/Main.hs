@@ -9,7 +9,6 @@ import Data.Int (Int)
 import Text.Read (read)
 import System.IO (print)
 import Prelude (Num((+), (-)))
-import Control.Parallel
 import Control.Parallel.Strategies
 import System.Environment
 

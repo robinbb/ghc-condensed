@@ -7,10 +7,6 @@
 
 module Command.SetPresentKey where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Either (Either(Left, Right), either)
 import Data.Tuple (uncurry)
 import Data.Bool (Bool(False, True))

@@ -3,7 +3,6 @@
 module Lib (flip, getInt) where
 
 import GHC.Exts
-import Prelude (Int)
 
 {-# NOINLINE flip #-}
 flip :: (# Int | Int# #) -> (# Int# | Int #)

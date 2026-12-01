@@ -14,7 +14,7 @@
  import Text.Read (read)
  import Prelude (error)
 
- import GenUtils
+ import GenUtils ()
  import DataTypes
  import Data.Char -- 1.3
 

@@ -6,10 +6,9 @@
 
 module Main where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (replicate)
 import Data.Maybe (Maybe(Just, Nothing))
@@ -17,7 +16,7 @@ import Data.Either (Either(Left, Right))
 import Data.Bool (Bool(False, True))
 import Data.Function (flip, ($))
 import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>), (>>=)))
+import Control.Monad (Monad(return))
 import Control.Applicative (Applicative(pure))
 import Data.Eq (Eq((/=)))
 import Data.String (String)

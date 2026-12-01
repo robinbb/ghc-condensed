@@ -18,9 +18,6 @@ module Logs.MetaData.Pure (
 	filterOutEmpty,
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List (length, map)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(True), otherwise)

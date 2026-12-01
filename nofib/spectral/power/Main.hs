@@ -21,7 +21,6 @@ import Prelude (Double, Floating(sqrt), Fractional(recip, (/)), Integer,
                 Num(fromInteger, negate, (*), (+), (-)), error,
                 fromIntegral, seq, (^))
 
-import System.IO
 import Data.Ratio
 import Control.Monad (replicateM_)
 import System.Environment (getArgs)

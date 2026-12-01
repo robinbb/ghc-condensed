@@ -32,9 +32,7 @@ module Annex.Perms (
 	hasThawHook,
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Either (either)
 import Data.Tuple (fst, snd)

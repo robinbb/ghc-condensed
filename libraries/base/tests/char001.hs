@@ -12,8 +12,6 @@ import Data.List ((++))
 import Text.Read (lex)
 import System.IO (print, putStr)
 
-import Data.Char
-
 lex' str = do
   putStr ("lex " ++ str ++ " = ")
   print (lex str)

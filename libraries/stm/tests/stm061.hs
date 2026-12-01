@@ -9,7 +9,6 @@ import Text.Show (Show(show))
 import System.IO (putStr)
 
 import GHC.Conc
-import Control.Concurrent
 import Control.Exception
 
 main = do putStr "Starting\n";

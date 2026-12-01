@@ -9,14 +9,13 @@
 module Pty (runCommandInPty) where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 
 import Data.Maybe (Maybe)
 import Data.Bool (Bool(False, True))
 import Data.Function (($), (.))
-import Control.Monad (Monad(return, (>>)), mapM)
-import Data.Eq (Eq((==)))
+import Control.Monad (Monad(return), mapM)
 import Data.Ord (Ord((>=)))
 import Data.String (String)
 import System.IO (IO)

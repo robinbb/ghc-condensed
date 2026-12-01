@@ -11,9 +11,7 @@ import Data.Ord (Ord((>)))
 import Text.Show (Show(show))
 import Prelude (Num((+)))
 import Control.Exception
-import Control.Exception.Backtrace
 import Control.Concurrent
-import Control.Concurrent.MVar
 import System.Mem
 import System.Mem.Experimental
 import GHC.IO (IO (..))

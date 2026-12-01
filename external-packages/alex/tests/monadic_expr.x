@@ -1,6 +1,5 @@
 {
 module Main (main) where
-import GHC.IsList (fromList, fromListN, toList)
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import {- "containers" -} Data.Set (Set)
 import {- "containers" -} qualified Data.Set as Set
@@ -9,7 +8,6 @@ import {- "text" -} qualified Data.Text as Text
 import {- "text" -} qualified Data.Text.Read as Text
 import {- "base" -} Control.Arrow hiding (arr)
 import {- "base" -} Control.Monad (forM_, when)
-import {- "base" -} Control.Monad.Fail (MonadFail)
 import {- "base" -} qualified Control.Monad.Fail as Fail (MonadFail (..))
 import {- "base" -} Numeric.Natural
 import {- "base" -} System.Exit

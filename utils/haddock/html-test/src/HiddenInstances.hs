@@ -2,8 +2,6 @@
 -- http://trac.haskell.org/haddock/ticket/37
 module HiddenInstances (VisibleClass, VisibleData) where
 
-import GHC.Records (getField)
-
 import Prelude
 
 -- | Should be visible

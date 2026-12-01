@@ -1,12 +1,7 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
 
 import System.IO (IO, putStrLn)
-import Data.Word
-import Data.IORef
-import GHC.Clock
-import Control.Concurrent
 import Foreign.Ptr
-import System.Mem
 import Control.Monad
 
 data Capability

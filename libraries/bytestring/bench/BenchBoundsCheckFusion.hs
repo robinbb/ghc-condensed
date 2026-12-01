@@ -11,22 +11,17 @@
 module BenchBoundsCheckFusion (benchBoundsCheckFusion) where
 
 import Prelude hiding (words)
-import Data.Monoid
-import Data.Foldable (foldMap)
 import Test.Tasty.Bench
 
-import qualified Data.ByteString                  as S
 import qualified Data.ByteString.Lazy             as L
 
 import           Data.ByteString.Builder
 import           Data.ByteString.Builder.Extra
 import           Data.ByteString.Builder.Prim
-                   ( FixedPrim, BoundedPrim, (>$<), (>*<) )
+                   ( (>*<) )
 import qualified Data.ByteString.Builder.Prim          as P
 import qualified Data.ByteString.Builder.Internal      as I
 import qualified Data.ByteString.Builder.Prim.Internal as I
-
-import Foreign
 
 ------------------------------------------------------------------------------
 -- Benchmark support

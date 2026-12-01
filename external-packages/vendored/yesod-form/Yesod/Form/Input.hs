@@ -13,10 +13,7 @@ module Yesod.Form.Input
     , iopt
     ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
 
 import Data.List (map, (++))
 import Data.Maybe (Maybe(Just, Nothing))

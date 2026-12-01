@@ -11,16 +11,11 @@ import System.IO (getContents, print)
 
 import Parse
 import Shows
-import Term
-import Type
 import Environment
 import InferMonad
-import Substitution        ( Sub )
-import MaybeM                ( Maybe )
 import Infer
 
 import Control.Monad
-import System.Environment
 import NofibUtils
 
 main = do

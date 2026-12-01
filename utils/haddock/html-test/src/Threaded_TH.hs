@@ -3,8 +3,6 @@
 -- module where it is defined.
 module Threaded_TH where
 
-import GHC.Records (getField)
-
 import Prelude
 
 import Control.Concurrent (forkOS)

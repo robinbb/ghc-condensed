@@ -36,7 +36,6 @@ import Control.Applicative
 import Control.Monad (forM_, guard, unless, void, when)
 import Control.Monad.IO.Unlift
 import Data.Bits (Bits, (.|.))
-import Data.ByteString (ByteString)
 import Data.Maybe (fromMaybe)
 import Data.Typeable (cast)
 import Foreign (allocaBytes)
@@ -50,7 +49,7 @@ import qualified GHC.IO.Handle.FD as HandleFD
 import qualified GHC.IO.Handle.Types as HandleFD (Handle(..), Handle__(..))
 import System.Directory (removeFile)
 import System.FilePath (takeDirectory, takeFileName)
-import System.IO (Handle, IOMode(..), SeekMode(..), hGetBuf, hPutBuf,
+import System.IO (hGetBuf, hPutBuf,
                   openBinaryTempFile)
 import System.IO.Error (ioeGetErrorType, isAlreadyExistsError,
                         isDoesNotExistError)

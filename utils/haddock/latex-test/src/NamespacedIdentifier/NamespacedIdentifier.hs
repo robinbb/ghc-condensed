@@ -1,10 +1,6 @@
 {-# LANGUAGE Haskell2010 #-}
 module NamespacedIdentifiers where
 
-import GHC.Records (getField)
-
-import Prelude
-
 -- | A link to:
 --
 --   * the type t'Bar'

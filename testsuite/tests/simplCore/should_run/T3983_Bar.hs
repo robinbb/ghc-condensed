@@ -8,7 +8,6 @@ import Text.Show (Show)
 import System.IO (IO)
 import Data.Dynamic
 import Control.Exception
-import Control.Monad (unless)
 
 type Assertion = IO ()
 

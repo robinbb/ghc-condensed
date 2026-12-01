@@ -53,7 +53,6 @@ module Basement.Sized.Block
 
 import           Data.Proxy (Proxy(..))
 import           Basement.Compat.Base
-import           Basement.Numerical.Additive (scale)
 import           Basement.Block (Block, MutableBlock(..), unsafeIndex)
 import qualified Basement.Block as B
 import qualified Basement.Block.Base as B
@@ -61,7 +60,7 @@ import           Basement.Monad (PrimMonad, PrimState)
 import           Basement.Nat
 import           Basement.Types.OffsetSize
 import           Basement.NormalForm
-import           Basement.PrimType (PrimType, PrimSize, primSizeInBytes)
+import           Basement.PrimType (PrimType, PrimSize)
 
 -- | Sized version of 'Block'
 --

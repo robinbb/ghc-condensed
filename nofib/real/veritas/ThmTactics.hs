@@ -8,7 +8,7 @@ import Data.Bool (Bool(False, True), not, otherwise, (&&))
 import Text.Show (Show(show))
 import Prelude (Num((+), (-)))
 
-import Lookup
+import Lookup ()
 
 import Tactics
 
@@ -16,7 +16,7 @@ import Tacticals
 
 import Kernel
 
-import Tree
+import Tree ()
 
 import Core_datatype
 
@@ -36,13 +36,12 @@ import Edlib
 
 import Globals
 
-import Tags		-- partain
 
 import Sub_Core1
 
 import Sub_Core2
 
-import Sub_Core3
+import Sub_Core3 ()
 
 import Sub_Core4
 

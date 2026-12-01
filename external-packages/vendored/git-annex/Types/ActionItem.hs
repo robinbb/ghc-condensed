@@ -11,10 +11,6 @@ module Types.ActionItem (
 	StringContainingQuotedPath(..),
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (uncurry)
 import Data.Function (flip, id, ($))

@@ -1,8 +1,6 @@
 {-# LANGUAGE Haskell2010 #-}
 module Quasiquoter ( string ) where
 
-import GHC.Records (getField)
-
 import Prelude
 
 import Language.Haskell.TH.Quote

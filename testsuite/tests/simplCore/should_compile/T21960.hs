@@ -33,35 +33,15 @@ import Control.Monad (Monad(return, (>>), (>>=)))
 import Data.Ord (Ord(max, min, (<), (>), (>=)))
 import Prelude (Integral(quot), Num((+), (-)))
 
-import Control.Monad.ST.Unsafe (unsafeIOToST, unsafeSTToIO)
-
-import Control.Exception (evaluate, try)
-import Control.Monad.ST (runST, ST)
-import Data.Bits (shiftR, (.&.))
-import Data.ByteString (ByteString)
-import qualified Data.ByteString as B
-import qualified Data.ByteString.Internal as B
-import qualified Data.ByteString.Short.Internal as SBS
-import Data.Text.Encoding.Error (OnDecodeError, UnicodeException, strictDecode, lenientDecode)
-import Data.Text.Internal (Text(..), safe, empty, append)
-import Data.Text.Internal.Unsafe (unsafeWithForeignPtr)
-import Data.Text.Internal.Unsafe.Char (unsafeWrite)
-import Data.Text.Unsafe (unsafeDupablePerformIO)
+import Data.Text.Internal (Text(..))
 import Data.Word (Word8)
-import Foreign.C.Types (CSize(..))
-import Foreign.Ptr (Ptr, minusPtr, plusPtr)
-import Foreign.Storable (poke, peekByteOff)
-import GHC.Exts (byteArrayContents#, unsafeCoerce#)
-import GHC.ForeignPtr (ForeignPtr(..), ForeignPtrContents(PlainPtr))
+import Foreign.Ptr (minusPtr, plusPtr)
+import Foreign.Storable (poke)
 import qualified Data.ByteString.Builder as B
 import qualified Data.ByteString.Builder.Internal as B hiding (empty, append)
 import qualified Data.ByteString.Builder.Prim as BP
 import qualified Data.ByteString.Builder.Prim.Internal as BP
-import Data.Text.Internal.Encoding.Utf8 (utf8DecodeStart, utf8DecodeContinue, DecoderResult(..))
 import qualified Data.Text.Array as A
-import qualified Data.Text.Internal.Encoding.Fusion as E
-import qualified Data.Text.Internal.Fusion as F
-import Data.Text.Internal.ByteStringCompat
 
 
 

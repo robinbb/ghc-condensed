@@ -9,10 +9,6 @@
 
 module Config.Files.AutoStart where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Bool (Bool(True), not)
 import Data.Function (($), (.))
 import Data.Eq (Eq((/=)))

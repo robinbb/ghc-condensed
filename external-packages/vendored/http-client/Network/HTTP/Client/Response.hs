@@ -30,7 +30,6 @@ import qualified Data.ByteString.Lazy as L
 import qualified Data.CaseInsensitive as CI
 import Control.Arrow (second)
 
-import Data.Monoid (mempty)
 import Data.List (nubBy)
 
 import qualified Network.HTTP.Types as W

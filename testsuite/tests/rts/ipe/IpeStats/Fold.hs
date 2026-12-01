@@ -149,8 +149,8 @@ import Data.Functor
 import Control.Monad.State
 import Data.Int (Int64)
 import Data.List (intercalate)
-import Data.Maybe (fromMaybe, Maybe(..))
-import Data.Monoid (First (..), All (..), Any (..), Endo (..), Dual(..), Monoid(..))
+import Data.Maybe (fromMaybe)
+import Data.Monoid (First (..), All (..), Any (..), Endo (..), Dual(..))
 import qualified Data.Monoid as Monoid
 import Data.Ord (Down(..))
 import Data.Functor.Compose
@@ -174,7 +174,6 @@ import qualified Data.IntMap as IntMap
 import qualified Data.Map as Map
 import Data.Map (Map)
 import qualified Control.Monad.State as State
-import Control.Monad.Writer
 import Data.Coerce
 import qualified GHC.Generics as Generics
 import GHC.Generics (K1(..), U1(..), Par1(..), (:.:)(..), Rec1, M1, (:*:)(..))

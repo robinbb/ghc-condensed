@@ -28,14 +28,11 @@ import qualified Prelude (fromInteger, show, Num(..), quot, rem, mod)
 import           Data.Bits hiding (complement, popCount, bit, testBit
                                   , rotateL, rotateR, shiftL, shiftR)
 import qualified Data.Bits as Bits
-import           Data.Function (on)
-import           Foreign.C
 import           Foreign.Ptr
 import           Foreign.Storable
 
 import           Basement.Compat.Base
 import           Basement.Compat.Natural
-import           Basement.Compat.Primitive (bool#)
 import           Basement.Numerical.Conversion
 import           Basement.Numerical.Number
 

@@ -1,8 +1,10 @@
+_u :: GHC.Internal.Base.MonadPlus m => m a -> m a -> m a
 type GHC.Internal.Base.MonadPlus :: (Type -> Type) -> Constraint
 class (GHC.Internal.Base.Alternative m, Monad m) =>
       GHC.Internal.Base.MonadPlus m where
   ...
   mplus :: m a -> m a -> m a
+_u :: GHC.Internal.Base.MonadPlus m => m a -> m a -> m a
 type GHC.Internal.Base.MonadPlus :: (Type -> Type) -> Constraint
 class (GHC.Internal.Base.Alternative m, Monad m) =>
       GHC.Internal.Base.MonadPlus m where

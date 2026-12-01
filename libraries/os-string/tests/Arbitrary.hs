@@ -3,13 +3,11 @@
 module Arbitrary where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Bool (Bool(False, True), not, (&&))
 import Data.Function (($), (.))
 import Data.Functor (Functor(fmap), (<$>))
-import Data.Eq (Eq((==)))
 import Data.String (String)
 import Text.Show (Show)
 

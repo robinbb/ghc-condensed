@@ -6,9 +6,9 @@ module Text.Pandoc.Citeproc
   )
 where
 
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (concatMap, dropWhile, elem, filter, foldr, init, last,
                   map, null, reverse, (++))

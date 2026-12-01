@@ -24,8 +24,6 @@ module GHC.Internal.ST (
         liftST, unsafeInterleaveST, unsafeDupableInterleaveST
     ) where
 
-import GHC.Internal.Base ((>>=), (>>))
-
 import GHC.Internal.Base as Rebindable
 import GHC.Internal.Num  as Rebindable( fromInteger)
 import GHC.Internal.Prim (State#, noDuplicate#)

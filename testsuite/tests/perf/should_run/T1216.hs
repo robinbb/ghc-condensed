@@ -11,11 +11,9 @@ import Data.Int (Int)
 import System.IO (print)
 import Prelude (Double, Num((*), (+), (-)), seq)
 import Data.Array.Base
-import GHC.Arr(unsafeIndex,index)
 import Data.Array.IArray
 import Control.Monad.ST
 import Data.Array.ST
-import System.Environment(getArgs)
 
 type Elem = Double
 type Vector = [Elem]

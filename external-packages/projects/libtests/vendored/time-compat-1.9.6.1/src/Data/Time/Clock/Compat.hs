@@ -37,7 +37,6 @@ import Data.Time.Orphans ()
 import Data.Time.Calendar.Types
 
 import Data.Time.Clock
-import Data.Fixed (Pico)
 
 #if !MIN_VERSION_time(1,9,1)
 

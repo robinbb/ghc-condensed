@@ -2,7 +2,6 @@
 module T13509 where
 
 import GHC.Exts
-import Data.Word
 
 selectPower :: Word# -> (# Word#, Word# #)
 selectPower base = go base

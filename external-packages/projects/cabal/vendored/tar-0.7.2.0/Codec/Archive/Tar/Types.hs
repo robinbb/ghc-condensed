@@ -101,19 +101,17 @@ import Data.Int      (Int64)
 import Data.List.NonEmpty (NonEmpty(..))
 import Data.Monoid   (Monoid(..))
 import Data.Semigroup as Sem
-import qualified Data.ByteString       as BS
-import qualified Data.ByteString.Char8 as BS.Char8
 import qualified Data.ByteString.Lazy  as LBS
 import Control.DeepSeq
 import Control.Exception (Exception, displayException)
 
 import qualified System.FilePath as FilePath.Native
-         ( joinPath, splitDirectories, addTrailingPathSeparator, hasTrailingPathSeparator, pathSeparator, isAbsolute, hasTrailingPathSeparator )
+         ( splitDirectories, hasTrailingPathSeparator, pathSeparator, isAbsolute, hasTrailingPathSeparator )
 import qualified System.FilePath.Posix as FilePath.Posix
-         ( joinPath, splitPath, splitDirectories, hasTrailingPathSeparator
+         ( joinPath, splitPath
          , addTrailingPathSeparator, pathSeparator )
 import qualified System.FilePath.Windows as FilePath.Windows
-         ( joinPath, addTrailingPathSeparator, pathSeparator )
+         ( pathSeparator )
 import System.Posix.Types
          ( FileMode )
 import "os-string" System.OsString.Posix (PosixString, PosixChar)

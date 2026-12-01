@@ -7,7 +7,6 @@ import Text.Show (Show)
 
 import GHC.TypeLits
 import Data.Typeable
-import Data.Proxy
 
 data Foo (n :: Nat) where
   Hey :: KnownNat n => Foo n

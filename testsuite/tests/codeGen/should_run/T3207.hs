@@ -14,7 +14,6 @@ import Control.Monad.ST.Lazy
 import Data.STRef.Lazy
 import Data.Array.ST
 import Data.Int
-import Debug.Trace
 
 data Refs s = Refs
     { memory    :: STArray s Int8 Int8

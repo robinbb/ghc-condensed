@@ -112,7 +112,6 @@ import Data.Conduit
 import qualified Data.Conduit.Combinators as C
 import qualified Data.Conduit.List as CL
 import Data.Foldable (toList)
-import qualified Data.HashMap.Lazy as HashMap
 import Data.IORef (newIORef)
 import Data.Int (Int64)
 import Data.Maybe

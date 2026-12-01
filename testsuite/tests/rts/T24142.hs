@@ -14,7 +14,7 @@ import System.IO (IO, putStrLn)
 import Prelude (Integer, Num((*), (+)), fromIntegral)
 
 import GHC.Conc
-import Control.Concurrent (newMVar, newEmptyMVar, takeMVar, putMVar)
+import Control.Concurrent (newEmptyMVar, takeMVar, putMVar)
 import Control.Monad
 import Control.Concurrent.STM.TArray
 import Data.Array.MArray

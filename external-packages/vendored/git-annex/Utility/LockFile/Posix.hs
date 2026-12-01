@@ -20,8 +20,8 @@ module Utility.LockFile.Posix (
 	openLockFile,
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 
 import Data.Either (Either(Left, Right))
 import Data.Tuple (fst)

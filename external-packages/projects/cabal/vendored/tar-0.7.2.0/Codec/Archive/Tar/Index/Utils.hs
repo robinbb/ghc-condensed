@@ -16,17 +16,13 @@ import Data.ByteString as BS
 import Control.Exception (assert)
 
 import Data.ByteString.Internal (ByteString(..), unsafeWithForeignPtr, accursedUnutterablePerformIO)
-import GHC.Int (Int(..), Int32)
+import GHC.Int (Int32)
 import GHC.Word (Word32(..), byteSwap32)
-import Foreign.Storable (peek)
-import GHC.Ptr (castPtr, plusPtr, Ptr)
+import GHC.Ptr (castPtr)
 import GHC.Exts
-import GHC.IO (IO(..), unsafePerformIO)
+import GHC.IO (IO(..))
 import Data.Array.Base
-import Data.Array.IO.Internals (unsafeFreezeIOUArray)
-import Control.DeepSeq (NFData(..))
 import GHC.Storable
-import GHC.ByteOrder
 
 #include <MachDeps.h>
 

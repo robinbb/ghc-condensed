@@ -18,9 +18,9 @@ module Text.Pandoc.Readers.Metadata (
   yamlMap ) where
 
 
-import Control.Monad (fail, (>>=))
+import Control.Monad ((>>=))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (filter, map, (++))
 import Data.Maybe (Maybe(Just))

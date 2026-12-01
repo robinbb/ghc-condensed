@@ -18,7 +18,6 @@ import Data.Bits
 import Data.Char
 import Data.Sequence
 import Data.Word
-import Data.Foldable (toList)
 import Control.Throws
 import Control.Exception
 import Control.Applicative
@@ -26,7 +25,7 @@ import Control.Monad (ap, liftM)
 import Control.Monad.IO.Class (liftIO)
 import Control.Monad.State (StateT, modify)
 import Control.Monad.Reader (ReaderT, ask)
-import Foreign.Ptr (Ptr,plusPtr,minusPtr)
+import Foreign.Ptr (Ptr,plusPtr)
 import Foreign.Marshal.Alloc (mallocBytes,reallocBytes,free)
 import Foreign.Storable (poke)
 import System.IO

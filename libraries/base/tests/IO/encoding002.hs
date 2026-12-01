@@ -14,7 +14,6 @@ import Foreign.Marshal.Array
 import Foreign.Ptr
 
 import GHC.Foreign
-import GHC.IO.Encoding (TextEncoding, mkTextEncoding)
 
 import Data.Char
 import Data.Word

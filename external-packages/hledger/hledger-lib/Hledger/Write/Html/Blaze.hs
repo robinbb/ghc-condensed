@@ -9,10 +9,9 @@ module Hledger.Write.Html.Blaze (
     formatCell,
     ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (filter, foldl, map, (++))
 import Data.Bool (not)

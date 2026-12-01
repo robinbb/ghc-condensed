@@ -29,10 +29,8 @@ import Data.String (IsString (fromString))
 import Data.ByteString.Builder (Builder)
 import qualified Data.ByteString.Builder.Prim as E
 import Data.ByteString.Builder.Prim ((>*<), (>$<), condB)
-import Data.Monoid (mconcat, mempty, (<>))
 import Data.Map (Map)
 import qualified Data.Set as Set
-import Data.List (foldl')
 import Control.Arrow (first)
 import Data.Word (Word8)
 

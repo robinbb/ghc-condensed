@@ -49,7 +49,6 @@ import qualified Crypto.Classes    as C
 import qualified Control.Exception as X
 import qualified Data.ByteString   as B
 import           Data.Data
-import           Data.Typeable
 
 data CipherError = GenError R.GenError
                  | KeyGenFailure

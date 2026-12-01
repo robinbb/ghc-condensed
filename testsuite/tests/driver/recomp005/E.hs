@@ -2,7 +2,7 @@ module E where
 
 import Prelude (fromInteger)
 
-import D  -- get the RULE from C via D
+import D ()
 import A
 import B
 

@@ -5,9 +5,8 @@ module Hakyll.Core.Store.Tests
     ) where
 
 
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Bool (Bool(False, True))
 import Data.Function (($))

@@ -25,8 +25,7 @@ module Logs.VerifiedRemote (
 	removeVerifyingLog
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Bool (Bool(True), otherwise)
 import Data.Function (const, ($), (.))

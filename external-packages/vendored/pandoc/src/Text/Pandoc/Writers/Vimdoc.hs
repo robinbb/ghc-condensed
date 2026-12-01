@@ -4,7 +4,6 @@
 
 module Text.Pandoc.Writers.Vimdoc (writeVimdoc) where
 
-import Control.Monad (fail)
 import Data.String (fromString)
 import Prelude (fromInteger, fromRational)
 

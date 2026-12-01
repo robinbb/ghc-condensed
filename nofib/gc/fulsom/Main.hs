@@ -32,13 +32,7 @@ import Shapes
 import Raster
 import Quad
 import Oct
-import Csg
-import Interval
 import Types
-import Vector
-import Kolor
-import Matrix
-import Patchlevel
 
 import System.Environment
 import System.IO

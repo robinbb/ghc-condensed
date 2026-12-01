@@ -63,10 +63,6 @@ module Text.Pandoc
                , pandocVersionText
              ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Text.Pandoc.Class
 import Text.Pandoc.Definition
 import Text.Pandoc.Data

@@ -31,9 +31,8 @@ module Git.LsFiles (
 	inodeCaches,
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Bool (Bool, not, otherwise, (&&), (||))
 import Data.Function (($), (.))

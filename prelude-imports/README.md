@@ -115,8 +115,8 @@ offered, so the module's own imports of the same module do not leak in; a
 preamble line whose module the source already imports whole and unqualified
 is dropped as redundant, and so is a name the module imports under its
 parent (`IsString(..)` provides `fromString`; GHC credits that import with
-the use and reports a line naming the method alone as unused, which fails a
-package built with -Werror=unused-imports). Modules without a dump keep the
+the use and reports a line naming the method alone as unused, which is an
+error in this compiler). Modules without a dump keep the
 preamble (`--missing keep`; a supplement block still loses the names the
 module's other imports provide, a whole Prelude import's among them), get
 `import Prelude` with a marker comment for hand work (`--missing bare`), go
@@ -209,3 +209,93 @@ included), dropping it where nothing was.
         --ghc-options "-ddump-minimal-imports -Wno-unused-imports"
     ruby prelude-imports/imports.rb collect --layout cabal --dumps external-packages/dist/<digest> \
         --json ... <manifest paths>
+
+Since 2026-11-30 an unused import is an error with no flag, so the
+`-Wno-unused-imports` of these commands no longer exists. A dump build
+still writes the dumps of the modules it compiles, since GHC writes them
+before the module fails, but the modules after a failing one get none.
+
+## Unused imports (`unused.rb`)
+
+Since 2026-11-30 an unused import is an error with no flag (there is no
+`-Wunused-imports`; see `DELETED-WARNINGS.md`). `unused.rb` is the tool
+that trims them:
+
+    ruby prelude-imports/unused.rb parse --root DIR LOG... --json SITES
+    ruby prelude-imports/unused.rb parse --cwd-logs LOG... --json SITES
+    ruby prelude-imports/unused.rb trim [--dry-run] [--home-empty] SITES
+ruby prelude-imports/unused-testsuite.rb TEST.log --json SITES --skip T,... --unplaced FILE
+ruby prelude-imports/unused-testsuite-accept.rb TEST.log
+
+`parse` reads GHC output, warning or error alike (GHC-66111: a whole import
+is redundant; GHC-38856: listed names are), and attributes each site to a
+file: under `--root` the paths are relative to DIR; under `--cwd-logs` each
+log is named after the directory the compiler ran in (`/` written as `%`),
+which under cabal is the package directory, so the attribution is exact
+even when packages share a relative path (crypton and cryptonite,
+`test/Spec.hs`). The measurement wrapper that writes such logs runs the
+compiler with `-Wunused-imports` and `2> >(tee -a LOGDIR/$(pwd | sed
+'s,/,%,g').log >&2)`; with the flag gone, a build of the real compiler
+reports the same sites as errors. `--corpus` attributes by locating the
+path in the corpus directories instead, with the quoted source line and the
+nearest "Compiling" line for an ambiguous path; it is less reliable and
+kept for old logs.
+
+`trim` deletes what the sites name, bottom-up per file: a whole import
+declaration (its extent found by paren depth and indentation), or the
+listed names from an import list, matching GHC's spelling in both
+directions (`return` listed under `Monad(return)`; a field printed as
+`Args(maxSuccess)` but imported bare). A file compiled more than once
+(an included template, a module shared by components with their own CPP)
+only has a site applied when every compilation reported it: the required
+multiplicity is the largest multiplicity among the file's sites or one
+more than the number of files that `#include` it, since a clean
+compilation reports nothing. A declaration spanning a preprocessor line is
+left alone. Everything not applied is listed.
+
+Two guards refuse a stale site, one from an earlier state of the file:
+the quoted source line has to be at the reported line, and when the log
+quoted none (the testsuite strips the carets and the severity word from
+stderr) the reported line itself has to be the import, or hold one of the
+names. Without them a repeated trim walks up to another import of the same
+module and deletes that (cabal05's used `RP` import went that way once).
+Under `--home-empty` a whole import of a module of the test itself (a source
+file beside the importing one or under the test's directory, or a module
+of the same backpack file) becomes `import M ()` instead of going: the
+import existed for the module graph, which a driver or recompilation test
+is about (t22391 built one module instead of three after a plain trim).
+Use it for every testsuite trim; a package's own unused import is dead
+code and goes.
+
+Which import a use is credited to is GHC's choice (`bestImport` in
+`GHC.Types.Name.Reader`): an unqualified import over a qualified one, a
+whole import over an item list, a `T(..)` item over an explicitly listed
+name, and the earlier position last. A listed import beside a whole import
+providing the same name is therefore always redundant, whatever its
+position, and no use can save it. A test whose point is that pairing puts
+each form on a module of its own with a use (T4489, T1789); where even
+that is impossible the test goes, because the unused-import error also
+silences the warning it showed, so a `compile_fail` conversion would test
+nothing (DodgyImports02, DodgyImports03, the T25901 wildcard tests).
+
+`unused-testsuite.rb` reads a testsuite log: the `unexpected failure`
+blocks (compile failures with raw diagnostics, stderr diffs whose `+`
+lines are normalised diagnostics) and the `framework failure` blocks (a
+`pre_cmd` such as a plugin package's cabal build), and maps each site to
+the test's directory through the `.T` files, with a basename search over
+the testsuite and nofib as the fallback; a site in a file the test
+generates or copies (`cp A1.hs A.hs`, a `gen*` script) is listed as
+unplaced for a hand edit of the source or the generator. `--skip` names
+the tests whose point is the diagnostic. `unused-testsuite-accept.rb`
+lists the tests whose diff is only import diagnostics, only shifted
+positions, or only the flagless `{-# SOURCE #-}` warning, for a
+`--test-accept --only=...` run; a test gaining an import error is accepted
+only when it is one of the diagnostic tests.
+
+Learnt the hard way: GHC does not count a record field used inside a
+Template Haskell quotation as a use of its import (ShellCheck's
+`stdArgs { maxSuccess = 1 }` inside `[| ... |]`), so such a module needs
+the field used outside the quotation; the import of a file included under
+two configurations (os-string's `Common.hs`) needs `#ifdef` guards where
+only one inclusion uses it; and `-F -pgmF hspec-discover` modules report
+positions in the generated text.

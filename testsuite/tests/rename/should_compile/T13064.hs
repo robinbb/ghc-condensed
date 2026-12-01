@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wunused-imports #-}
 module T13064 where
 
 import Control.Applicative

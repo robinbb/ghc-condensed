@@ -11,8 +11,6 @@ import System.IO (putStrLn)
 
 import Properties
 
-import Util
-
 import Test.QuickCheck
 
 import Control.Monad
@@ -24,12 +22,9 @@ import Data.Word
 import qualified Data.ByteString as B
 
 import Data.Vector (Vector)
-import qualified Data.Vector as V
 import qualified Data.Vector.Mutable as BoxedMV
 
-import qualified Data.Vector.Generic as G
 import Data.Vector.Generic.Mutable (MVector)
-import qualified Data.Vector.Generic.Mutable as MV
 
 import qualified Data.Vector.Algorithms.Insertion    as INS
 import qualified Data.Vector.Algorithms.Intro        as INT

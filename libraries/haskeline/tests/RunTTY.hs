@@ -13,7 +13,7 @@ module RunTTY (Invocation(..),
 
 import Data.Eq ((==))
 import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))
@@ -22,7 +22,7 @@ import Data.Bool (Bool, otherwise)
 import Data.Function (($), (.))
 import Data.Functor (Functor(fmap))
 import Control.Monad (Monad(return), mapM)
-import Data.Eq (Eq((/=), (==)))
+import Data.Eq (Eq((/=)))
 import Data.String (String)
 import Text.Show (Show)
 import qualified Prelude (filter)

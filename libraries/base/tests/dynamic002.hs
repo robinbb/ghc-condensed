@@ -14,7 +14,6 @@ import Prelude (Double, Float, Integer, undefined)
 import Data.Dynamic
 import Data.Typeable (TyCon, TypeRep, typeOf)
 import Data.Array
-import Data.Array.MArray
 import Data.Array.ST
 import Data.Array.IO
 import Data.Array.Unboxed

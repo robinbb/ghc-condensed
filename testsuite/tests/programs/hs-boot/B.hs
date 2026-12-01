@@ -1,5 +1,5 @@
 
 module B where
 
-import C
-import {-# SOURCE #-} A
+import C ()
+import {-# SOURCE #-} A ()

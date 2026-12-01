@@ -1,3 +1,3 @@
 module ClosedFam3a where
 
-import {-# SOURCE #-} ClosedFam3
+import {-# SOURCE #-} ClosedFam3 ()

@@ -18,10 +18,6 @@ module Text.Pandoc.Class.CommonState
   )
 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Maybe (Maybe(Nothing))
 import Data.Bool (Bool(False))
 import Data.Monoid (Monoid(mempty))

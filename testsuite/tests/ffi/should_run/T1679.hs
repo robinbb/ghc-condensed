@@ -5,7 +5,6 @@ import Data.List (sum)
 import System.IO (IO, print, putStrLn)
 import System.Mem
 import Foreign
-import Control.Exception
 
 -- Test for #1679.  If there's a GC during a foreign call, the
 -- interpreter could sometimes crash, because it was using the old

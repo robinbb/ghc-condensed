@@ -14,7 +14,6 @@ import Prelude (Integer, Num((*)))
 
 import Control.Monad.Fix
 import Language.Haskell.TH
-import Control.Monad.State
 
 -- Direct variant
 $([d|

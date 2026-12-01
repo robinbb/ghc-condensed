@@ -9,7 +9,6 @@ import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (($))
 import Text.Show (Show(show))
-import System.IO (IO, writeFile)
 
 import Control.Exception.Extra
 import System.FilePath

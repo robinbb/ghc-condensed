@@ -37,7 +37,6 @@ module Linear.V
   , _V, _V'
   ) where
 
-import qualified Data.Kind as K
 import Control.Applicative
 import Control.DeepSeq (NFData)
 import Control.Monad

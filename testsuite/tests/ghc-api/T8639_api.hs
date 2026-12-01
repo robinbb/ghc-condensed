@@ -10,7 +10,6 @@ import Control.Monad (mapM)
 import GHC
 import GHC.Driver.Monad
 import GHC.Driver.Ppr
-import GHC.Utils.Outputable
 import System.IO
 import System.Environment( getArgs )
 

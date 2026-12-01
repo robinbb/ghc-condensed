@@ -18,7 +18,6 @@ import System.IO (IO)
 import qualified Codec.Compression.GZip as GZ
 import qualified Codec.Compression.Zlib as Z
 import Control.Arrow ((&&&))
-import Control.Applicative ((<$>))
 import Control.Concurrent.MVar
 import Control.Monad
 import Data.ByteString.Lazy.Char8     (pack, unpack)

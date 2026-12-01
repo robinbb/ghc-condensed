@@ -57,9 +57,6 @@ module Hakyll.Core.Identifier.Pattern
     ) where
 
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List (break, drop, filter, length, repeat, reverse, zip, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (uncurry)

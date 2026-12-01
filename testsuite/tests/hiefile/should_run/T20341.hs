@@ -21,7 +21,6 @@ import Prelude (error)
 import TestUtils
 import qualified Data.Map as M
 import Data.Tree
-import Data.Foldable
 
 class ToJSON a where
   foo :: a -> String
@@ -41,10 +40,10 @@ h = show (MkT True)
 --   ^ this is point'
 
 point :: (Int, Int)
-point = (36,6)
+point = (35,6)
 
 point' :: (Int, Int)
-point' = (40,6)
+point' = (39,6)
 
 selectPoint' :: HieFile -> (Int,Int) -> HieAST Int
 selectPoint' hf loc =

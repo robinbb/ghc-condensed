@@ -164,7 +164,7 @@ import Control.Monad
   )
 
 import Data.Int(Int8, Int16, Int32, Int64)
-import Data.Word(Word, Word8, Word16, Word32, Word64)
+import Data.Word(Word8, Word16, Word32, Word64)
 import System.Exit (ExitCode(..))
 import Foreign.C.Types
 
@@ -197,7 +197,6 @@ import Data.Functor.Product
 #endif
 
 #if defined(MIN_VERSION_base)
-import qualified Data.Semigroup as Semigroup
 import Data.Ord
 
 import System.Console.GetOpt

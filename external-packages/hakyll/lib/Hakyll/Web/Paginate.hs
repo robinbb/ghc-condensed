@@ -10,9 +10,8 @@ module Hakyll.Web.Paginate
     ) where
 
 
-import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (splitAt, zip, (++))
 import Data.Maybe (Maybe(Just, Nothing))

@@ -13,10 +13,8 @@ Tests for the Man reader.
 -}
 module Tests.Readers.Man (tests) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (map, replicate)
 import Data.Function (($), (.))

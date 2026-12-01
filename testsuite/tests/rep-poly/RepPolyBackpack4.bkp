@@ -3,14 +3,11 @@
 
 unit number-unknown where
   signature NumberUnknown where
-    import Prelude
     import GHC.Types
-    import GHC.Exts
     data Rep :: RuntimeRep
     data Number :: TYPE Rep
     plus :: Number -> Number -> Number
   module NumberStuff where
-    import Prelude
     import NumberUnknown
     funcA :: (# Number, Number #) -> (# Number, Number #) -> Number
     funcA (# x1, x2 #) _ = plus x1 x2
@@ -26,7 +23,6 @@ unit number-int where
 
 unit number-unboxed-int where
   module NumberUnknown where
-    import Prelude
     import GHC.Types
     import GHC.Exts
     type Rep = IntRep

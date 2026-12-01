@@ -1,7 +1,6 @@
 {-# LANGUAGE RecordWildCards #-}
-import Data.Eq ((==))
 import Control.Monad (fail, (>>=))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 import Data.List (concat, drop, dropWhile, lines, reverse, take, takeWhile)
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool(True), not)

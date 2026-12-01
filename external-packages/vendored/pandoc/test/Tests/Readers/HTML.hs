@@ -13,9 +13,8 @@ Tests for the HTML reader.
 -}
 module Tests.Readers.HTML (tests) where
 
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (filter)
 import Data.Bool (Bool, not)

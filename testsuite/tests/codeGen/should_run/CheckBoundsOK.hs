@@ -28,11 +28,7 @@ import Data.Bits
 import Control.Monad
 import GHC.Exts
 import GHC.IO
-import GHC.Word
 import GHC.Int
-import GHC.Float
-import GHC.Stable
-import System.IO
 
 #define TEST_READ_WRITE(CONDITION, READ_OP, INDEX_OP, WRITE_OP) \
   when (CONDITION) $ IO $ \s0 -> \

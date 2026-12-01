@@ -17,10 +17,7 @@ module Hledger.UI.Theme (
 )
 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (map)
 import Data.Tuple (fst, snd)

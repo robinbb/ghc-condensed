@@ -17,7 +17,6 @@ import GHC.Exts
 import Control.Applicative
 import Language.Haskell.TH
 import System.IO
-import Foreign.Ptr
 
 $( do let fi cconv safety lbl name ty =
             ForeignD (ImportF cconv safety lbl name ty)

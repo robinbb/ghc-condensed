@@ -1,6 +1,5 @@
 unit p where
     signature A where
-        import Prelude
         data A
         neg :: A -> A
     module P where

@@ -10,3 +10,4 @@ instance Num Int -- Defined in ‘GHC.Internal.Num’
 instance Real Int -- Defined in ‘GHC.Internal.Real’
 instance Show Int -- Defined in ‘GHC.Internal.Show’
 instance Integral Int -- Defined in ‘GHC.Internal.Real’
+type instance F Int = Bool 	-- Defined at T8469a.hs:9:15

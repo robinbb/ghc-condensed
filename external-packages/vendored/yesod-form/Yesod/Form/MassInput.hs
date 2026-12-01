@@ -12,9 +12,8 @@ module Yesod.Form.MassInput
     ) where
 
 import Data.Eq ((==))
-import Control.Monad (fail)
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (length, map, replicate)
 import Data.Maybe (Maybe(Just, Nothing), maybe)
@@ -37,7 +36,6 @@ import Data.Maybe (fromMaybe)
 import Data.Text.Read (decimal)
 import Control.Monad (liftM)
 import Data.Either (partitionEithers)
-import Data.Traversable (sequenceA)
 import qualified Data.Map as Map
 import Data.Maybe (listToMaybe)
 

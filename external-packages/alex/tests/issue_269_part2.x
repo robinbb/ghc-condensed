@@ -13,7 +13,6 @@
 -- This version of the test fails with the minimizer as implemented
 -- pre 4f0b51b8c370d0dd0f9c65af98282789f1cb035f.
 
-import GHC.IsList (fromList, fromListN, toList)
 import Prelude  -- prelude-imports: no dump; list the names by hand
 import Control.Monad (when)
 import System.Exit

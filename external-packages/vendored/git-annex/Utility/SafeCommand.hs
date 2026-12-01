@@ -21,9 +21,7 @@ module Utility.SafeCommand (
 	segmentXargsUnordered,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (elem, length, map, reverse, (++))
 import Data.Maybe (Maybe)

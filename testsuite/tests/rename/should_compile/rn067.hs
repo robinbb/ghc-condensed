@@ -1,8 +1,7 @@
 
 module ShouldCompile where
 
-import Rn067_A
-
+import Rn067_A ()
 x = 'a'
 
 -- The use of x here should not be reported as ambiguous, as it refers

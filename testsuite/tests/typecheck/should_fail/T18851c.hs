@@ -11,8 +11,6 @@ module T18851c where
 
 -- base
 
-import           Data.Kind (Type)
-
 data Nat
 type Plus1 :: Nat -> Nat
 type family Plus1 n = r | r -> n

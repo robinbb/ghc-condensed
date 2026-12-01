@@ -1,14 +1,12 @@
 module Main (main) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 
 import Data.List (length)
 import Data.Either (Either(Left, Right))
 import Data.Char (Char)
 import Data.Function (($))
-import Control.Monad (Monad((>>)))
 import Text.Show (Show(show))
 import System.IO (IO)
 

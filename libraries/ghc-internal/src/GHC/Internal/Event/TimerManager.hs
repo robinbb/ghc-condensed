@@ -47,10 +47,6 @@ module GHC.Internal.Event.TimerManager
 ------------------------------------------------------------------------
 -- Imports
 
-import GHC.Internal.Num (fromInteger, negate)
-import GHC.Internal.Base ((>>=), (>>))
-import GHC.Internal.Num (fromInteger, negate)
-
 import GHC.Internal.Base
 import GHC.Internal.Control.Exception (finally)
 import GHC.Internal.Data.Foldable (sequence_)

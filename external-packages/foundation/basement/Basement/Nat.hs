@@ -36,12 +36,9 @@ module Basement.Nat
 
 import           GHC.TypeLits
 import           Basement.Compat.Base
-import           Basement.Compat.Natural
 import           Basement.Types.Char7 (Char7)
 import           Basement.Types.Word128 (Word128)
 import           Basement.Types.Word256 (Word256)
-import           Data.Int (Int8, Int16, Int32, Int64)
-import           Data.Word (Word8, Word16, Word32, Word64)
 import qualified Prelude (fromIntegral)
 
 #if __GLASGOW_HASKELL__ >= 800

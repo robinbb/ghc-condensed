@@ -16,7 +16,6 @@ import System.IO (IO, putStrLn)
 
 import Control.Concurrent
 import Control.Exception
-import Control.Concurrent.MVar
 import Control.Monad (when)
 import System.Exit
 

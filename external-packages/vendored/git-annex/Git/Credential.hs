@@ -9,9 +9,7 @@
 
 module Git.Credential where
 
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Bool (Bool(False, True))
 import Data.Function (const, flip, ($), (.))

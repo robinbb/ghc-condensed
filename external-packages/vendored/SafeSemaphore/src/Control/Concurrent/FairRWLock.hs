@@ -63,7 +63,6 @@ import Text.Show (Show(show))
 import System.IO (IO)
 import Prelude (error)
 
-import Control.Applicative(liftA2)
 import Control.Concurrent
 import Control.Exception(Exception,bracket_,onException,evaluate,uninterruptibleMask_,mask_,throw)
 import Control.Monad((>=>),join,forM_)

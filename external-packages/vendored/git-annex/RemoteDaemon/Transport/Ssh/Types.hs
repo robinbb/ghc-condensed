@@ -14,10 +14,6 @@ module RemoteDaemon.Transport.Ssh.Types (
 	Proto.formatMessage,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import qualified Utility.SimpleProtocol as Proto
 import Annex.ChangedRefs (ChangedRefs)
 

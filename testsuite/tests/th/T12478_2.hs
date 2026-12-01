@@ -11,8 +11,6 @@ import Data.Int (Int)
 import Data.String (String)
 import System.IO (IO, print)
 
-import Language.Haskell.TH
-
 main :: IO ()
 main = case bar () of
        (# a |   #) -> print a

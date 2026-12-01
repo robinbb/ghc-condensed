@@ -7,9 +7,6 @@
 
 module Types.WorkerPool where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List (all, concat, length, map, repeat, replicate, take,
                   unwords, (++))
 import Data.Maybe (Maybe(Just, Nothing))

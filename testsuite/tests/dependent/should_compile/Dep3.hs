@@ -3,7 +3,6 @@
 module Dep3 where
 
 import Data.Kind
-import GHC.Exts ( Constraint )
 
 type Star1 = Type
 

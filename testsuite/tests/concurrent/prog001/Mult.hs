@@ -11,7 +11,7 @@ import Text.Show (Show(show))
 import System.IO (IO, putStrLn)
 
 import Arithmetic
-import Trit
+import Trit ()
 import Converter
 import System.IO.Unsafe
 import Data.Ratio

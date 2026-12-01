@@ -57,8 +57,6 @@ import qualified Data.ByteString as S
 import           Data.Functor.Identity
 import qualified Data.Map.Strict as M
 import           Data.Hashable (Hashable(..))
-import           Data.Semigroup (Semigroup (..))
-import           Data.Monoid (Monoid (..))
 import           Data.String
 import           Data.Text (Text)
 import qualified Data.Text.Lazy as LT

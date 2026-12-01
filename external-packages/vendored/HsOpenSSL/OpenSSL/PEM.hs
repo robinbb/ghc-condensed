@@ -38,7 +38,6 @@ module OpenSSL.PEM
     , readDHParams
     )
     where
-import Prelude (fromInteger)
 import           Control.Exception hiding (try)
 import           Control.Monad
 import qualified Data.ByteString.Char8 as B8

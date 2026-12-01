@@ -280,8 +280,6 @@
 -- Suggestions to add more modifiers or otherwise improve this tutorial are welcome!
 -- <https://github.com/Lysxia/generic-random/issues The issue tracker is this way.>
 
-{-# OPTIONS_GHC -Wno-unused-imports #-}
 
 module Generic.Random.Tutorial () where
 
-import Generic.Random

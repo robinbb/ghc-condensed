@@ -12,7 +12,6 @@ import Prelude (Integral(rem), Num((*)), fromIntegral)
 
 import Data.Proxy
 import GHC.TypeNats
-import Numeric.Natural
 
 newtype Foo (m :: Nat) = Foo { getVal :: Word }
 

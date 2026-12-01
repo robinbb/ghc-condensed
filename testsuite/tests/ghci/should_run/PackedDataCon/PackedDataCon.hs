@@ -19,9 +19,6 @@ import System.IO (IO, putStrLn)
 import qualified Obj      as O
 import qualified ByteCode as B
 
-import GHC.Exts
-import GHC.Word
-
 main :: IO ()
 main = do
 

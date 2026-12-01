@@ -1,6 +1,6 @@
 module Y where
 
 import                D ()
-import {-# SOURCE #-} E
+import {-# SOURCE #-} E ()
 
 class Y o

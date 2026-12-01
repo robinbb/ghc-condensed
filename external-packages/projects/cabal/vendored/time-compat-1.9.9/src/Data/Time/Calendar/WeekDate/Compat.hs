@@ -34,9 +34,6 @@ import GHC.Generics (Generic)
 import qualified Language.Haskell.TH.Syntax as TH
 #endif
 
-import Control.DeepSeq (NFData (..))
-import Data.Hashable (Hashable (..))
-
 
 #if !MIN_VERSION_time(1,11,0)
 data FirstWeekType

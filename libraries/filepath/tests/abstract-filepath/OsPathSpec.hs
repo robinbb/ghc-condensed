@@ -6,14 +6,13 @@ module OsPathSpec where
 
 import Data.Eq ((==))
 import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (map, (++))
 import Data.Either (Either(Right))
 import Data.Bool (otherwise)
 import Data.Function (($), (.))
 import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
 import Prelude (even, fromIntegral)
 
 import Data.Maybe

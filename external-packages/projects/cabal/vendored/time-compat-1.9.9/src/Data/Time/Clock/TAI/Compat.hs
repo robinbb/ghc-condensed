@@ -13,6 +13,5 @@ module Data.Time.Clock.TAI.Compat (
 
 import Data.Time.Orphans ()
 
-import Data.Time.Compat
 import Data.Time.Clock.TAI hiding (utcDayLength,utcToTAITime,taiToUTCTime)
 import qualified Data.Time.Clock.TAI as T

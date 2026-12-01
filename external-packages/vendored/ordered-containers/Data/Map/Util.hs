@@ -24,7 +24,6 @@ import Text.Show (Show, ShowS, showParen, showString, shows)
 
 import Data.Data (Data, Typeable)
 import Data.Map (Map)
-import Data.Monoid -- so that the docs for Monoid link to the right place
 import qualified Data.Map as M
 
 #if !(MIN_VERSION_base(4,8,0))

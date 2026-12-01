@@ -11,22 +11,13 @@ import System.IO (putStrLn)
 
 import GHC.Driver.Env
 import GHC.Driver.Session
-  (extractDynFlags, parseDynamicFlagsCmdLine, defaultFatalMessager, defaultFlushOut)
+  (defaultFatalMessager, defaultFlushOut)
 import GHC.Driver.Plugins
 import GHC.Driver.Monad
 
-import GHC.Types.Avail
-import Control.Monad.IO.Class
 import GHC
 import GHC.Fingerprint.Type
-import GHC.Hs.Decls
-import GHC.Hs.Doc
-import GHC.Hs.Expr
-import Language.Haskell.Syntax.Extension
-import GHC.Hs.ImpExp
-import GHC.Utils.Outputable
 import System.Environment
-import GHC.Tc.Types
 
 import Simple.SourcePlugin (plugin)
 

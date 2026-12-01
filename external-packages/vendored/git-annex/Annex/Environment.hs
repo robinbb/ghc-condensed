@@ -13,9 +13,7 @@ module Annex.Environment (
 	ensureCommit,
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Either (either)
 import Data.Bool (Bool(False), (||))

@@ -3,7 +3,6 @@
 module Main where
 
 import Prelude
-import qualified Prelude as P
 
 pattern MyNothing :: Maybe a
 pattern MyNothing <- Nothing where MyNothing = Nothing

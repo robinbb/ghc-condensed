@@ -38,7 +38,7 @@ import Control.Monad (foldM, foldM_, zipWithM, when, unless)
 import qualified Data.Map as M
 import qualified Data.Set as Set
 import Data.Coerce (coerce)
-import Data.List (find, intersperse, sortBy, sortOn, groupBy, foldl', transpose,
+import Data.List (find, intersperse, sortBy, sortOn, groupBy, transpose,
                   partition, sort, (\\))
 import Data.Text (Text)
 import qualified Data.Text as T

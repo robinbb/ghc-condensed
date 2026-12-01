@@ -33,7 +33,7 @@ module Data.ListTrie.Base
 import Control.Arrow       ((***), first)
 import qualified Data.DList as DL
 import Data.DList          (DList)
-import Data.Foldable       (foldr, foldl')
+import Data.Foldable       (foldr)
 import Data.List           (partition)
 import Data.Maybe          (fromJust)
 import Prelude hiding      (lookup, filter, foldr, null)

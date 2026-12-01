@@ -9,10 +9,6 @@ module Types.UrlContents (
 	UrlContents(..),
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Maybe (Maybe)
 import Prelude (Integer)
 

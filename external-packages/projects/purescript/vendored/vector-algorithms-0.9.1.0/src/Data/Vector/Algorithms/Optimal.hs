@@ -41,7 +41,6 @@ import Data.Vector.Generic.Mutable
 import Data.Vector.Algorithms.Common (Comparison)
 
 #if MIN_VERSION_vector(0,13,0)
-import qualified Data.Vector.Internal.Check as Ck
 # define CHECK_INDEX(name, i, n) Ck.checkIndex Ck.Unsafe (i) (n)
 #else
 # define CHECK_INDEX(name, i, n) UNSAFE_CHECK(checkIndex) name (i) (n)

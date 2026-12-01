@@ -30,8 +30,8 @@ module Types.NumCopies (
 	SafeDropAnalysis(..),
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
 
 import Data.List (filter, length, map, minimum, zip)
 import Data.Maybe (Maybe(Just, Nothing))

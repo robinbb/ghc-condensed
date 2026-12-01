@@ -1,7 +1,7 @@
 packages: .
 
 package unix
-  ghc-options: -Wno-unused-imports
+  ghc-options:
 
 write-ghc-environment-files: always
 

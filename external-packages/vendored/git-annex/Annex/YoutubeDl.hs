@@ -21,9 +21,8 @@ module Annex.YoutubeDl (
 ) where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational)
+import Prelude (fromInteger)
 
 import Data.Tuple (snd)
 import Data.Bool (Bool(False, True), not, otherwise)

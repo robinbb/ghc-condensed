@@ -5,7 +5,6 @@ module T17021 where
 
 import Prelude (fromInteger)
 
-import Data.Kind
 import GHC.Exts
 
 type family Id (x :: a) :: a where

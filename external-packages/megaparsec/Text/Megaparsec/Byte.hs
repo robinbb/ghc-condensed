@@ -53,7 +53,6 @@ import Prelude (fromInteger)
 
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool(False, True), otherwise, (&&), (||))
-import Data.Char (Char)
 import Data.Function (($), (.))
 import Data.Eq (Eq((==)))
 import Data.Ord (Ord((<), (<=), (>=)))

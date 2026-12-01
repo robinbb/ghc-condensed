@@ -1,7 +1,6 @@
 {-# LANGUAGE Haskell2010 #-}
 unit p where
     signature H where
-        import Prelude
         data T a
     module M where
         import Prelude
@@ -11,7 +10,6 @@ unit p where
 
 unit q where
     module H where
-        import Prelude
         -- The type synonym is not eta reduced, so we reject it.
         -- This test will start passing if GHC automatically eta
         -- reduces type synonyms when it can, see #12701

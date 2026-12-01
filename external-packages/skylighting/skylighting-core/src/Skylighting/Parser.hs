@@ -8,7 +8,6 @@ module Skylighting.Parser ( parseSyntaxDefinition
                           , missingIncludes
                           ) where
 
-import Control.Monad ((>>))
 import Data.String (fromString)
 import Prelude (fromInteger)
 
@@ -20,7 +19,6 @@ import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
 import Data.Char (Char)
 import Data.Function (($), (.))
 import Data.Functor ((<$>))
-import Control.Monad (Monad(return, (>>=)), mapM)
 import Data.Eq (Eq((/=), (==)))
 import Data.Ord (Ord)
 import Data.Int (Int)

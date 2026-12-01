@@ -15,8 +15,6 @@ import Data.Monoid (Monoid(mconcat, mempty))
 
 import Data.Text (Text)
 import Data.Text.Lazy.Builder (Builder, fromText, singleton)
-import Data.Monoid (mempty, mconcat)
-import Data.Semigroup ((<>))
 import Text.CSS.Parse
 
 renderAttr :: (Text, Text) -> Builder

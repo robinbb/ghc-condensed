@@ -70,8 +70,6 @@ module GHC.Internal.Text.ParserCombinators.ReadP
   )
  where
 
-import GHC.Internal.Base ((>>=), (>>))
-
 import GHC.Internal.Unicode ( isSpace )
 import GHC.Internal.List ( replicate, null )
 import GHC.Internal.Base hiding( many )

@@ -9,7 +9,6 @@ import Control.Monad (Monad(return))
 import Data.Eq (Eq)
 
 import Language.Haskell.TH
-import Language.Haskell.TH.Ppr
 import System.IO
 
 $(do insts <- reifyInstances ''Eq [ListT `AppT` VarT (mkName "a")]

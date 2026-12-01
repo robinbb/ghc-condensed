@@ -4,9 +4,6 @@
 module Data.Acid.TemplateHaskell where
 
 
-import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List (concat, filter, foldl, length, lookup, map, unlines, zip,
                   zipWith, (++))
 import Data.Maybe (Maybe(Just, Nothing))

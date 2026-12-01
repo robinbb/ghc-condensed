@@ -10,7 +10,6 @@ import Data.Int (Int)
 import System.IO (IO)
 
 import Control.Concurrent
-import Control.Concurrent.MVar
 import Stream
 import Converter
 

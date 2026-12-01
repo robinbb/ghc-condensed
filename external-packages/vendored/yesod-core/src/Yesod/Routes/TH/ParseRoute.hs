@@ -11,9 +11,6 @@ module Yesod.Routes.TH.ParseRoute
     , generateParseRouteClause
     ) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List (concat, map, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (flip, id, ($), (.))

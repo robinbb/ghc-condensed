@@ -13,10 +13,8 @@ module Text.Pandoc.Lua.Module.Types
   ( documentedModule
   ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Control.Monad (Monad(return))
 import Control.Applicative (Applicative(pure))

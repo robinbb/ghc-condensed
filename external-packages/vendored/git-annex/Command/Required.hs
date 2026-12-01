@@ -7,10 +7,6 @@
 
 module Command.Required where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Command
 import Logs.PreferredContent
 import qualified Command.Wanted

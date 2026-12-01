@@ -10,10 +10,6 @@
 
 module Utility.OpenFd where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Maybe (Maybe)
 import Data.Bool (Bool)
 import System.IO (IO)

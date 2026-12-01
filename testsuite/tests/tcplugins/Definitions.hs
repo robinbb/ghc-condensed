@@ -4,13 +4,9 @@
 
 module Definitions where
 
-import Prelude  -- prelude-imports: no dump; list the names by hand
-
 -- base
 import Data.Kind
   ( Type, Constraint )
-import Numeric.Natural
-  ( Natural )
 
 --------------------------------------------------------------------------------
 

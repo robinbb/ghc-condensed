@@ -14,7 +14,6 @@ import System.IO (IO, putStrLn)
 
 import Data.Char
 import Data.Foldable
-import Numeric
 
 header :: String
 header = "Code C P S U L A D"

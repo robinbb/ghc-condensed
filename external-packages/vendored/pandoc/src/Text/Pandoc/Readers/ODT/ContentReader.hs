@@ -21,9 +21,9 @@ module Text.Pandoc.Readers.ODT.ContentReader
 , read_body
 ) where
 
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, negate)
 
 import Data.List (any, concat, concatMap, elem, filter, foldr, length, map,
                   maximum, replicate, sum, (++))

@@ -8,7 +8,6 @@ import Data.Function (($))
 import Data.Eq (Eq((/=)))
 import Text.Show (Show(show))
 import System.IO (IO, putStrLn)
-import qualified Data.ByteString as BS
 import Type.Reflection
 import Data.Binary
 import GHCi.TH.Binary ()

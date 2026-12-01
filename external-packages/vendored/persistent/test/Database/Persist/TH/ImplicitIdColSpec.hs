@@ -11,10 +11,9 @@
 
 module Database.Persist.TH.ImplicitIdColSpec where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Maybe (Maybe(Nothing))
 import Data.Function (id, ($))
@@ -23,8 +22,6 @@ import Data.String (String)
 import System.IO (IO)
 
 import TemplateTestImports
-
-import Data.Text (Text)
 
 import Database.Persist.ImplicitIdDef
 import Database.Persist.ImplicitIdDef.Internal (fieldTypeFromTypeable)

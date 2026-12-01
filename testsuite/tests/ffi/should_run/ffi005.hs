@@ -3,7 +3,6 @@
 
 import Foreign hiding ( unsafePerformIO )
 import Foreign.C
-import Control.Exception
 import System.IO.Unsafe
 import Prelude hiding (read)
 import System.IO (hFlush, stdout)

@@ -3,8 +3,6 @@ module T18264 where
 import Data.Bool ((||))
 
 import Data.Char (isDigit)
-import Data.Maybe (isJust)
-import Data.Char (isPrint)
 import Data.List (sortOn)
 import Data.Char (isLetter)
 import Data.Maybe hiding (isNothing)

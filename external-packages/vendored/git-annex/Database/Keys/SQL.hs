@@ -14,9 +14,8 @@
 
 module Database.Keys.SQL where
 
-import Data.Eq ((==))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (map)
 import Data.Bool (Bool, otherwise)

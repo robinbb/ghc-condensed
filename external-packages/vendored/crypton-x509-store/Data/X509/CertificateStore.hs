@@ -24,13 +24,12 @@ import Data.Function (const, ($), (.))
 import Data.Functor ((<$>))
 import Control.Monad (Monad(return, (>>=)), mapM)
 import Data.Eq (Eq((==)))
-import Data.Semigroup (Semigroup((<>)))
 import Data.Monoid (Monoid(mempty))
 import System.IO (FilePath, IO)
 
 import Data.Char (isDigit, isHexDigit)
 import Data.Either (rights)
-import Data.List (foldl', isPrefixOf)
+import Data.List (isPrefixOf)
 #if MIN_VERSION_base(4,9,0)
 import           Data.Semigroup
 #else

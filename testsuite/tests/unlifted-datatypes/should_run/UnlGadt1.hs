@@ -6,7 +6,6 @@ import Prelude (fromInteger)
 import System.IO (print, putStrLn)
 import Prelude (error)
 import GHC.Exts
-import GHC.Types
 
 data T a :: UnliftedType where
   TInt :: T Int

@@ -11,7 +11,6 @@ import Data.String (String)
 import Text.Show (Show(show))
 import System.IO (IO, putStrLn)
 
-import Control.Monad (unless)
 import qualified Data.Map as M
 import Data.Map (Map)
 import T21575b_aux (Given(..), give, unsafeGive)

@@ -8,8 +8,6 @@
 --
 module PruneWithWarning (foo, bar) where
 
-import GHC.Records (getField)
-
 import Prelude
 
 foo :: Int

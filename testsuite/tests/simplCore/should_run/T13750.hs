@@ -12,8 +12,6 @@ import System.IO (IO, print)
 import T13750a
 
 import GHC.Exts (Constraint)
-import Unsafe.Coerce
-import Data.Proxy
 
 class MyShow a where
   myShow :: a -> String

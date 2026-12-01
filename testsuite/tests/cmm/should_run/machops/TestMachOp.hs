@@ -18,7 +18,6 @@ module Main where
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import GHC.Exts
-import GHC.Ptr
 import qualified Data.ByteString as BS
 import qualified Data.ByteString.Unsafe as BS
 

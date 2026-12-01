@@ -76,7 +76,7 @@ import Control.Applicative ((<|>))
 import Control.Monad (guard, (>=>))
 import Data.ByteString (ByteString)
 import qualified Data.ByteString.Char8 as BS
-import Data.Foldable (find, foldl', maximumBy)
+import Data.Foldable (find, maximumBy)
 import Data.Function (on)
 import Data.Maybe (fromMaybe)
 import Data.Proxy (Proxy (Proxy))

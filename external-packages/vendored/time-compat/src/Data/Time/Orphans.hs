@@ -9,18 +9,8 @@ import Prelude (Real(toRational))
 
 import Data.Orphans ()
 
-import Control.DeepSeq (NFData (..))
-import Data.Ix (Ix)
-import Data.Typeable (Typeable)
-import Data.Data (Data)
 import Data.Time
-import Data.Time.Clock
-import Data.Time.Clock.TAI
-import Data.Time.Format
 import Data.Hashable (Hashable (..))
-
-import Data.Time.Format (TimeLocale (..))
-import Data.Time.Clock.System
 
 #if !MIN_VERSION_time(1,11,0)
 import Data.Fixed (Pico)
@@ -30,10 +20,8 @@ import Text.ParserCombinators.ReadPrec
 #endif
 
 #if MIN_VERSION_time(1,11,0)
-import Data.Ix (Ix (..))
 import Data.Time.Calendar.Month
 import Data.Time.Calendar.Quarter
-import Data.Time.Calendar.WeekDate
 #endif
 
 #if !MIN_VERSION_time(1,15,0)

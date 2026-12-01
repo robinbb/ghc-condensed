@@ -14,7 +14,6 @@ import System.IO (putStr, putStrLn)
 import Prelude (error)
 
 import TestUtils
-import qualified Data.Map as M
 import Data.Foldable
 import Language.Haskell.TH.Syntax
 
@@ -33,11 +32,11 @@ top_level = $$([|| () ||])
 --               1  2
 
 p1,p2, p3, p4:: (Int,Int)
-p1 = (25,18)
-p2 = (25,21)
-p3 = (25,24)
-p4 = (25,29)
-p5 = (25,41)
+p1 = (24,18)
+p2 = (24,21)
+p3 = (24,24)
+p4 = (24,29)
+p5 = (24,41)
 
 q1 = (20, 19)
 q2 = (20, 21)

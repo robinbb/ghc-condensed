@@ -7,7 +7,7 @@ import Control.Applicative (Applicative(liftA2, (<*>)))
 
 import qualified Data.Tuple.HT as Tuple
 
-import Control.Applicative (Applicative, liftA2, liftA3, (<$>), (<*>), )
+import Control.Applicative (liftA3)
 
 mapPair :: (Applicative f) => (a -> f c, b -> f d) -> (a,b) -> f (c,d)
 mapPair fg = uncurry (liftA2 (,)) . Tuple.mapPair fg

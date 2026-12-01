@@ -22,8 +22,7 @@ module Hakyll.Core.Provider
     , Internal.resourceBody
     ) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=), (>>))
 
 import Data.List (concat, filter)
 import Data.Maybe (Maybe(Just, Nothing))

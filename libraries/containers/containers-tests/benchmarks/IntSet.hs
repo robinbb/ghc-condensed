@@ -26,7 +26,7 @@ import Control.DeepSeq (rnf)
 import Control.Exception (evaluate)
 import Test.Tasty.Bench (bench, bgroup, defaultMain, whnf)
 import Data.List (foldl')
-import Data.Monoid (Sum(..), All(..))
+import Data.Monoid (Sum(..))
 import qualified Data.IntSet as IS
 -- benchmarks for "instance Ord IntSet"
 -- uses IntSet as keys of maps, and elements of sets
@@ -34,7 +34,7 @@ import qualified Data.Set as S
 import qualified Data.IntMap as IM
 import qualified Data.Map.Strict as M
 import Data.Word (Word8)
-import System.Random (StdGen, mkStdGen, randoms, random, randomRs)
+import System.Random (StdGen, mkStdGen, randoms, random)
 
 import Utils.Fold (foldBenchmarks)
 

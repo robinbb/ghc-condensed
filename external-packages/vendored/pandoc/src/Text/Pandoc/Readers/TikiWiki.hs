@@ -16,7 +16,7 @@ module Text.Pandoc.Readers.TikiWiki ( readTikiWiki
                                     ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (filter, length, lookup, map, notElem, null, replicate,
                   span, take, (++))

@@ -7,13 +7,13 @@ import Data.Bool (Bool(False, True), otherwise)
 import Data.Int (Int)
 import Prelude (Num((+)))
 
-import Type_defs
+import Type_defs ()
 
 import Kernel
 
 import Core_datatype
 
-import Build_Tm
+import Build_Tm ()
 
 import Edlib
 
@@ -23,9 +23,9 @@ import Sub_Core1
 
 import Sub_Core2
 
-import Sub_Core3
+import Sub_Core3 ()
 
-import Sub_Core4
+import Sub_Core4 ()
 
 import Vtslib
 

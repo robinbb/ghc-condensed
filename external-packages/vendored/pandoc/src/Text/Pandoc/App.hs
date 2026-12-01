@@ -26,9 +26,9 @@ module Text.Pandoc.App (
           , applyFilters
           , versionInfo
           ) where
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 import Data.List (any, elem, filter, map, notElem, null, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right))

@@ -28,9 +28,7 @@ import Data.Int (Int)
 import Prelude (Floating(sqrt), Integral(div, divMod), Num((*), (+)),
                 RealFrac(round), (^))
 
-import Interval
 import Kolor
-import Quad
 import Types
 
 {-

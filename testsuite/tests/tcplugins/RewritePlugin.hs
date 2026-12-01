@@ -10,48 +10,32 @@ import Data.String (String)
 -- Rewriting type family applications.
 
 -- base
-import Data.Maybe
-  ( catMaybes )
 
 -- ghc
-import GHC.Builtin.WiredIn.Types
-  ( unitTy )
-import GHC.Core
-  ( Expr(Coercion) )
 import GHC.Core.Coercion
   ( Coercion, mkUnivCo )
-import GHC.Core.Predicate
-  ( EqRel(NomEq), Pred(EqPred)
-  , classifyPredType
-  )
 import GHC.Core.Reduction
   ( Reduction(..) )
 import GHC.Core.TyCo.Rep
   ( Type, UnivCoProvenance(PluginProv) )
 import GHC.Core.TyCon
   ( TyCon )
-import GHC.Core.TyCo.Compare
-  ( eqType )
 import GHC.Core.Type
   ( mkTyConApp, splitTyConApp_maybe )
 import GHC.Plugins
   ( Plugin )
 import GHC.Tc.Plugin
   ( TcPluginM
-  , unsafeTcPluginTcM
   )
 import GHC.Tc.Types
   ( RewriteEnv
   , TcPluginRewriter, TcPluginRewriteResult(..)
   )
 import GHC.Tc.Types.Constraint
-  ( Ct(..), CanEqLHS(..)
-  , ctPred
+  ( Ct(..)
   )
 import GHC.Tc.Types.Evidence
-  ( EvTerm(EvExpr), Role(Nominal) )
-import GHC.Types.Unique.DSet
-  ( emptyUniqDSet )
+  ( Role(Nominal) )
 import GHC.Types.Unique.FM
   ( UniqFM, listToUFM )
 

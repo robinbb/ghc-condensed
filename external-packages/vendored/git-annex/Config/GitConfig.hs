@@ -7,10 +7,6 @@
 
 module Config.GitConfig where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Annex.Common
 import qualified Annex
 import Types.GitConfig

@@ -11,7 +11,6 @@ import Data.Monoid as Base
   hiding ((<>))
 #endif
 #if MIN_VERSION_base(4,9,0)
-import Data.Semigroup ((<>))
 #endif
 
 #if !(MIN_VERSION_base(4,5,0)) && !(MIN_VERSION_base(4,9,0))

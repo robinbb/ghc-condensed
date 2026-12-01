@@ -1,7 +1,7 @@
-At (25,20), got type: PartialFieldSelector -> Bool
+At (24,20), got type: PartialFieldSelector -> Bool
 Bool
 PartialFieldSelector
-At (30,7), got type: PartialFieldSelector -> Bool
-At (35,7), got type: PartialFieldSelector
-At (35,8), got type: PartialFieldSelector
-At (35,9), got type: Bool
+At (29,7), got type: PartialFieldSelector -> Bool
+At (34,7), got type: PartialFieldSelector
+At (34,8), got type: PartialFieldSelector
+At (34,9), got type: Bool

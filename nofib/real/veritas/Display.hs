@@ -9,13 +9,13 @@ import Data.Eq (Eq((==)))
 import Data.Int (Int)
 import Prelude (Num((+)), error)
 
-import Core_datatype
+import Core_datatype ()
 
 import Edlib
 
 import X_interface
 
-import Kernel
+import Kernel ()
 
 import Parse
 
@@ -25,7 +25,7 @@ import Vtslib
 
 import Type_defs
 
-import Lookup
+import Lookup ()
 
 import Globals
 

@@ -18,17 +18,17 @@ itrm building functions used by parser
 
 > import Unparse  -- for debugging purposes only
 
-> import Kernel
+> import Kernel ()
 
-> import Sub_Core1
+> import Sub_Core1 ()
 
 > import Sub_Core2
 
-> import Sub_Core3
+> import Sub_Core3 ()
 
 > import Sub_Core4
 
-> import Vtslib
+> import Vtslib ()
 
 rewrite for continuation based version of read?
 

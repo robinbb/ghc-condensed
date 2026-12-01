@@ -10,9 +10,8 @@ module Hledger.Cli.Commands.Rewrite (
 )
 where
 
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (concatMap, drop, foldl', init, last, lookup, map, null,
                   take, unwords, zip)

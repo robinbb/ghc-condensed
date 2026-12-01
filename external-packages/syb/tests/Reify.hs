@@ -26,7 +26,6 @@ import Test.Tasty.HUnit
 
 import Data.Maybe
 import Data.Generics
-import Control.Monad.State
 import CompanyDatatypes
 
 

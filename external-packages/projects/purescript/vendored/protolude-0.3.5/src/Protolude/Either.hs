@@ -15,7 +15,6 @@ module Protolude.Either (
 import Data.Monoid (Monoid(mempty))
 
 import Data.Function (const)
-import Data.Monoid (Monoid, mempty)
 import Data.Maybe (Maybe(Nothing, Just), maybe)
 import Data.Either (Either(Left, Right), either)
 #if MIN_VERSION_base(4,10,0)

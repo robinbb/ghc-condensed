@@ -19,10 +19,6 @@ module Utility.LockPool.Posix (
 	checkSaneLock,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Maybe (Maybe(Just))
 import Data.Tuple (fst)
 import Data.Bool (Bool(True))

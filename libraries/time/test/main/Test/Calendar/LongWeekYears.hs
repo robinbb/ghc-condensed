@@ -3,8 +3,7 @@ module Test.Calendar.LongWeekYears (
 ) where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (map, unlines, unwords, (++))
 import Data.Bool (Bool(False, True))

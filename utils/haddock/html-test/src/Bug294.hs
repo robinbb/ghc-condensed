@@ -10,10 +10,6 @@
 module Bug294 ( A, problemField, problemField', gadtField
               , TP(ProblemCtor), DP(ProblemCtor'), TO'(PolyCtor)) where
 
-import GHC.Records (getField)
-
-import Prelude
-
 import Data.Kind (Type)
 
 data A

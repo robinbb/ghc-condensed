@@ -3,9 +3,7 @@ module Yesod.Core.Types.HandlerContents
     HandlerContents (..)
   ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List ((++))
 import Data.Function (($))

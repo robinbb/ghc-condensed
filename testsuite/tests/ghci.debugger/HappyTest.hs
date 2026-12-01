@@ -5,9 +5,7 @@ import Data.Array
 import GHC.Exts
 import System.IO
 import System.IO.Unsafe
-import Debug.Trace
 
-import Control.Applicative (Applicative(..))
 import Control.Monad (liftM, ap)
 
 -- parser produced by Happy Version 1.16

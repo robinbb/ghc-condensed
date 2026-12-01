@@ -48,8 +48,6 @@ import qualified Data.ByteString as B
 import Data.Vector.Generic.Mutable
 import qualified Data.Vector.Primitive.Mutable as PV
 
-import qualified Data.Vector.Unboxed.Mutable as U
-
 import Data.Vector.Algorithms.Common
 
 import qualified Data.Vector.Algorithms.Insertion as I

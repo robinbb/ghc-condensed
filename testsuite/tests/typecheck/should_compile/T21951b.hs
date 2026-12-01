@@ -4,7 +4,6 @@
 
 module Wibble where
 
-import Data.Kind
 import GHC.Exts
 
 type U :: UnliftedType

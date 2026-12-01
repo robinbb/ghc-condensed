@@ -21,8 +21,7 @@ module CheckpointCutsEvent (main) where
 
 
 -- import           Control.Concurrent
-import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List ((++))
 import Data.Function (($))
@@ -39,7 +38,6 @@ import           Data.Acid
 import           Data.List            ( sort )
 import           Data.SafeCopy
 import           System.Directory
-import           System.Environment
 
 ------------------------------------------------------
 -- The Haskell structure that we want to encapsulate

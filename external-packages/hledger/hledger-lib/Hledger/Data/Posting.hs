@@ -83,9 +83,9 @@ module Hledger.Data.Posting (
 )
 where
 
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational)
+import Prelude (fromInteger)
 
 import Data.List (any, concatMap, elem, filter, foldl', length, map, null,
                   replicate, zip, (++))

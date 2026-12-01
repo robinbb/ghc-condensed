@@ -44,17 +44,13 @@ import Data.Semigroup (Semigroup((<>)))
 import Data.Monoid (Monoid(mempty))
 import Prelude (Num((*), (+), (-)), error)
 
-import           Control.Applicative          ((<$>))
-import           Control.Monad.Trans.Resource (MonadThrow)
 import           Data.ByteString              (ByteString)
 import           Data.ByteString.Builder      (Builder)
 import           Conduit
 import           Data.Default           (Default (def))
-import           Data.List                    (foldl')
 import           Data.Map                     (Map)
 import qualified Data.Map                     as Map
 import           Data.Maybe                   (fromMaybe, mapMaybe)
-import           Data.Monoid                  (Monoid, mappend, mempty)
 import qualified Data.Set                     as Set
 import           Data.Text                    (Text)
 import qualified Data.Text                    as T

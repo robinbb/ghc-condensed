@@ -32,13 +32,10 @@ import Test.QuickCheck hiding ((.&.))
 import Control.Exception (ErrorCall,try,evaluate)
 import Control.Monad.Trans.Class (lift)
 #if HAVE_UNARY_LAWS
-import Test.QuickCheck.Arbitrary (Arbitrary1(..))
 #endif
 import Test.QuickCheck.Monadic (monadicIO)
 #if HAVE_UNARY_LAWS
-import Data.Functor.Classes (Eq1,Show1)
 #endif
-import Test.QuickCheck.Property (Property)
 
 import qualified Data.Foldable as F
 import qualified Data.Semigroup as SG

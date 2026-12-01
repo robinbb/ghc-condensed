@@ -25,8 +25,6 @@ import Prelude (Num(negate, (+), (-)))
 
 import Vtslib
 
-import Core_datatype
-
 import Sub_Core1
 
 mk_smsl :: [IDec] -> Int -> [ITrm] -> [ITrm]

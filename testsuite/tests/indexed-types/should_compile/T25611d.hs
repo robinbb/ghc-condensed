@@ -4,9 +4,7 @@
 
 module T25611d where
 
-import GHC.Int (Int(I#))
-import GHC.Word (Word(W#))
-import GHC.Exts (Int#,Word#)
+import GHC.Exts (Int#)
 import GHC.Types
 
 -- | A data family with a kind signature

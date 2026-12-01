@@ -25,9 +25,7 @@ import Data.Enum (Enum)
 import System.IO (IO, print)
 
 import GHC.Generics
-import Data.Typeable
 import Data.Binary
-import qualified Data.ByteString.Lazy as BL
 import qualified Data.ByteString as BS
 
 data PathTemplateVariable =

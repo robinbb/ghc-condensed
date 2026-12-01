@@ -85,11 +85,8 @@ module Data.Reflection
     , sequenceBy
     ) where
 
-import Control.Monad (fmap, (>>=))
-
 import Data.Bool (otherwise)
 import Data.Function (const, ($), (.))
-import Control.Monad (Monad(return))
 import Data.Foldable (Foldable(foldMap))
 import Data.Traversable (Traversable(traverse))
 import Data.Eq (Eq((==)))

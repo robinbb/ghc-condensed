@@ -17,10 +17,9 @@ import Data.Maybe
 import GHC.Driver.Session    ( defaultFatalMessager, defaultFlushOut )
 import GHC.Types.Annotations ( AnnTarget(..), CoreAnnTarget )
 import GHC.Serialized  ( deserializeWithData )
-import GHC.Utils.Panic
 
 import Config
-import Annrun01_Help
+import Annrun01_Help ()
 
 import qualified Language.Haskell.TH as TH
 import Data.List (sortBy)

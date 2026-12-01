@@ -5,9 +5,8 @@ module Text.Pandoc.Readers.LaTeX.Table
 where
 
 import Data.Eq ((==))
-import Control.Monad (fail)
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (break, map, repeat, replicate, unzip3, zip, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

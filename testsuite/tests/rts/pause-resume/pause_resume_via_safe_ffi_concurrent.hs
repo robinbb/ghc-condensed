@@ -7,7 +7,6 @@ import Data.Function (($))
 import System.IO (IO, putStrLn)
 import Prelude (Num((*), (+)))
 import Control.Concurrent
-import Control.Concurrent.MVar
 import Control.Monad
 import Foreign.C.Types
 import Foreign.Marshal.Alloc

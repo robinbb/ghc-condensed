@@ -10,7 +10,6 @@ import Prelude hiding (sum)
 import Statistics.Distribution
 import Statistics.Distribution.ChiSquared
 import Statistics.Function        (square)
-import Statistics.Sample.Internal (sum)
 import Statistics.Test.Types
 import Statistics.Types
 import qualified Data.Vector as V

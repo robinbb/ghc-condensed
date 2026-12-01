@@ -14,8 +14,6 @@ module Hash (
   Hash(..),
  ) where
 
-import GHC.Records (getField)
-
 import Data.Array
 import Prelude hiding (lookup)
 

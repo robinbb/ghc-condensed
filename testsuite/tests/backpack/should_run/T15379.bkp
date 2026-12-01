@@ -4,7 +4,6 @@
 unit indef where
 
    signature Abstract where
-     import Prelude
      import GHC.TypeLits
      import Data.Typeable
      data NatType :: Nat
@@ -46,7 +45,6 @@ unit main where
 
    module Main where
      import Prelude
-     import Data.Proxy
      import MyUtil
 
      main :: IO ()

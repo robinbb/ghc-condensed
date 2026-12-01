@@ -1,6 +1,5 @@
 unit impl where
     module A where
-        import Prelude
         data T = T
     module B(module A, module B) where
         import Prelude

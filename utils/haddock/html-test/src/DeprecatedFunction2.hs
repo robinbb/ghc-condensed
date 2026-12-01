@@ -2,8 +2,6 @@
 module DeprecatedFunction2 where
 
 
-import GHC.Records (getField)
-
 import Prelude
 
 foo :: Int

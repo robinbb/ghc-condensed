@@ -14,9 +14,9 @@ module Text.Pandoc.Parsing.Math
   )
 where
 
-import Control.Monad (fail, (>>=))
+import Control.Monad ((>>=))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List ((++))
 import Data.Bool (Bool(False, True), not, (||))

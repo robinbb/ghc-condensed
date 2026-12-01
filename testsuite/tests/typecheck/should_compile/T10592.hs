@@ -4,7 +4,7 @@
 module T10592 where
 
 import Data.Kind (Type)
-import Prelude (Bool(True,False),Integer,Ordering)
+import Prelude (Bool(True,False),Integer)
 import qualified Prelude
 
 --------------------

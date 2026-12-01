@@ -4,7 +4,6 @@ module T7532 where
 
 import Data.Bool (Bool)
 
-import Language.Haskell.TH
 import T7532a
 
 instance C Bool where

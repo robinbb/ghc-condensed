@@ -60,7 +60,6 @@ import System.IO (IO, putStrLn)
 import Prelude (Double, Floating(cos, pi, sin, sqrt, (**)), Fractional((/)),
                 Num(abs, (*), (+), (-)), fromIntegral, seq, (^))
 import Data.Array
-import Data.Ix
 import System.Environment (getArgs)
 infixr 1 =:
 type Assoc a b = (a,b)

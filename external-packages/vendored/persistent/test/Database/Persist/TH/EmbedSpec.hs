@@ -11,10 +11,9 @@
 
 module Database.Persist.TH.EmbedSpec where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (length)
 import Data.Maybe (Maybe(Just, Nothing))
@@ -30,14 +29,9 @@ import System.IO (IO)
 import TemplateTestImports
 
 import qualified Data.Map as M
-import Data.Text (Text)
 import qualified Data.Text as T
 
-import Database.Persist.EntityDef
 import Database.Persist.EntityDef.Internal (toEmbedEntityDef)
-import Database.Persist.ImplicitIdDef
-import Database.Persist.ImplicitIdDef.Internal (fieldTypeFromTypeable)
-import Database.Persist.Types
 
 mkPersist
     sqlSettings

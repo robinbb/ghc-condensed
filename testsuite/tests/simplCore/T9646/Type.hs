@@ -10,7 +10,6 @@ import Control.Monad (Monad(return))
 import Prelude (Integral(div), Num((*)))
 
 import GHC.Exts
-import GHC.Types
 
 import StrictPrim
 

@@ -7,8 +7,6 @@ module Basement.Numerical.Number
 import           Basement.Compat.Base
 import           Basement.Compat.C.Types
 import           Basement.Compat.Natural
-import           Basement.Compat.NumLiteral
-import           Data.Bits
 import qualified Prelude
 
 -- | Number literals, convertible through the generic Integer type.

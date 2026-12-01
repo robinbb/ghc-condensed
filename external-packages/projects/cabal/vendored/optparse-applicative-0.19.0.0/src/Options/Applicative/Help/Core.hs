@@ -22,7 +22,7 @@ module Options.Applicative.Help.Core (
 import           Control.Applicative
 import           Control.Monad (guard)
 
-import           Data.Foldable (any, foldl')
+import           Data.Foldable (any)
 import           Data.Function (on)
 import qualified Data.List as List
 import           Data.List.NonEmpty (NonEmpty ((:|)))

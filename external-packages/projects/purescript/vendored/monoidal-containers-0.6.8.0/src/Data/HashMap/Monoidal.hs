@@ -38,9 +38,6 @@ module Data.HashMap.Monoidal
 
 import Prelude hiding (lookup, map)
 import Data.Maybe (fromMaybe)
-import Data.Semigroup
-import Data.Foldable (Foldable)
-import Control.Applicative (pure)
 import Data.Data (Data)
 import Data.Typeable (Typeable)
 
@@ -62,7 +59,6 @@ import Control.Lens
 import Control.Newtype
 import Data.Align
 #ifdef MIN_VERSION_semialign
-import Data.Semialign (Unalign)
 #if MIN_VERSION_semialign(1,4,0)
 import Data.Semialign (Unzip)
 #endif

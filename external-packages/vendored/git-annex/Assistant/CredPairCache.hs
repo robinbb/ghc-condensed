@@ -13,10 +13,6 @@ module Assistant.CredPairCache (
 	expireCachedCred,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Function (($))
 
 import Assistant.Types.CredPairCache

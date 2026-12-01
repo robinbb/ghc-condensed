@@ -1,3 +1,3 @@
 module M where
 
-import L1_1
+import L1_1 ()

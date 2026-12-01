@@ -20,10 +20,8 @@ import System.IO (IO, putStrLn)
 
 import LargeBCO_A
 
-import Data.Binary.Get (runGet, Get, getWord32be)
+import Data.Binary.Get (runGet)
 import qualified Data.ByteString.Lazy as B
-import Data.Bits (Bits(..))
-import Data.Word (Word32)
 
 import Language.Haskell.TH.Lib
 

@@ -2,7 +2,6 @@ import Control.Monad ((>>))
 import Data.Function (($))
 import Control.Monad (Monad((>>=)))
 import System.IO
-import Foreign
 import Foreign.C
 
 -- !!! this test failed to write anything in GHC 5.00.2

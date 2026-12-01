@@ -18,7 +18,7 @@ import qualified Data.Map as M
 import qualified Data.Text as T
 import qualified Data.Text.Read as TR
 import Data.Text (Text)
-import Data.List (foldl', intersperse, isPrefixOf, sortOn)
+import Data.List (intersperse, isPrefixOf, sortOn)
 import qualified Data.Text.Internal as TI
 import qualified Data.Text.Unsafe as TU
 import System.FilePath

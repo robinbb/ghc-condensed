@@ -11,9 +11,6 @@ module Hledger.Cli.Script
 ) 
 where
 
-import Data.Eq ((==))
-import Prelude (fromInteger, fromRational, negate)
-
 import Control.Applicative as M
 import Control.Concurrent as M
 import Control.Monad as M

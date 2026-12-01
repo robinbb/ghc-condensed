@@ -22,7 +22,6 @@ module Main (main) where
 
 import Prelude hiding((*>), (<*))
 import Foreign.C
-import Unsafe.Coerce
 
 foreign import ccall unsafe "sqrt" call_sqrt :: CDouble -> CDouble
 

@@ -5,7 +5,7 @@
 #endif
 #if __GLASGOW_HASKELL__ < 710
 #endif
-{-# OPTIONS -Wall -fno-warn-implicit-prelude -fno-warn-unused-imports #-}
+{-# OPTIONS -Wall -fno-warn-implicit-prelude #-}
 
 -----------------------------------------------------------------------------
 -- |
@@ -42,7 +42,7 @@ import Data.Either (Either(Left, Right), either)
 import Data.Bool (not, otherwise)
 import Data.Function (flip, id, ($), (.))
 import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq((==)))
+import Data.Eq (Eq)
 import Data.Ord (Ord(compare, (>), (>=)))
 import Data.Bounded (Bounded(maxBound))
 import Data.Semigroup (Semigroup((<>)))
@@ -63,7 +63,6 @@ import Data.Typeable
 import Data.Bifunctor
 #endif
 #if MIN_VERSION_base(4,9,0)
-import Data.Semigroup (Semigroup((<>)))
 #endif
 
 import Data.IORef

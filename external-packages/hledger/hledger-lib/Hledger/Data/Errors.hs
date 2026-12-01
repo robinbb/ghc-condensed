@@ -16,9 +16,9 @@ module Hledger.Data.Errors (
 )
 where
 
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (drop, dropWhile, elem, length, map, maximum, reverse,
                   splitAt, sum, take, zip)

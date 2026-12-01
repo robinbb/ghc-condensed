@@ -5,7 +5,6 @@ module T12088mm2 where
 
 import Data.Bool (Bool(True))
 
-import Data.Kind
 import T12088mm2_helper
 
 data Q

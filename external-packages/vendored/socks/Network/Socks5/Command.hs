@@ -21,9 +21,7 @@ module Network.Socks5.Command
     , waitSerialized
     ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Basement.Compat.Base hiding (fromInteger, fromRational, negate)
 import Data.ByteString (ByteString)

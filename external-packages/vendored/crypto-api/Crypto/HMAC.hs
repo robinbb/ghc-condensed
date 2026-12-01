@@ -22,7 +22,6 @@ import Prelude (Integral(div), Num((-)))
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Lazy as L
 import Crypto.Classes
-import Data.Serialize (encode)
 import Data.Bits (xor)
 
 -- | A key carrying phantom types @c@ and @d@, forcing the key data to only be used

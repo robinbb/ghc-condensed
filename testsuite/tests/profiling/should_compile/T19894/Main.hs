@@ -5,9 +5,8 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 import Data.Char (ord)
 import Data.Word (Word8)
 import System.IO (openFile, IOMode(..), Handle)
-import StreamK (IsStream, MonadAsync)
 import qualified Operations
-import qualified StreamK
+import qualified StreamK ()
 import qualified Fold
 import qualified Handle
 import qualified Array

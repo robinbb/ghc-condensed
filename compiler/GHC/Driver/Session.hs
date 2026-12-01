@@ -2409,7 +2409,6 @@ wWarningFlagsDeps = [minBound..maxBound] >>= \x -> case x of
   Opt_WarnUntickedPromotedConstructors -> warnSpec x
   Opt_WarnUnusedDoBind -> warnSpec x
   Opt_WarnUnusedForalls -> warnSpec x
-  Opt_WarnUnusedImports -> warnSpec x
   Opt_WarnUnusedLocalBinds -> warnSpec x
   Opt_WarnUnusedMatches -> warnSpec x
   Opt_WarnUnusedPatternBinds -> warnSpec x

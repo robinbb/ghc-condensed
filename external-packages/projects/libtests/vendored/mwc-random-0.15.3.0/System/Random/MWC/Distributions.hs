@@ -43,7 +43,6 @@ module System.Random.MWC.Distributions
 import Prelude hiding (mapM)
 import Control.Monad.Primitive (PrimMonad, PrimState)
 import Data.Bits ((.&.))
-import Data.Foldable (foldl')
 import Data.Traversable (mapM)
 import Data.Word (Word32)
 import System.Random.Stateful (StatefulGen(..),Uniform(..),UniformRange(..),uniformDoublePositive01M, uniformDouble01M)

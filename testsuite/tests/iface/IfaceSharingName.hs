@@ -7,8 +7,7 @@ import Prelude (fromInteger)
 
 import Data.List (map)
 
-import Lib
-import GHC.Data.FastString
+import Lib ()
 import GHC.Builtin.Uniques
 import GHC.Builtin.Modules
 import GHC.Types.Name

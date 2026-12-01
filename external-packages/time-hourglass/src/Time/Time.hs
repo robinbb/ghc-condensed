@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wno-unused-imports    #-}
 {-# LANGUAGE ExistentialQuantification #-}
 
 {- |
@@ -44,8 +43,7 @@ import           Time.Diff
                    )
 import           Time.Internal ( dateTimeFromUnixEpoch, dateTimeFromUnixEpochP )
 import           Time.Types
-                   ( Date (..), DateTime (..), Elapsed (..), ElapsedP (..)
-                   , Month (..), NanoSeconds (..), Seconds (..)
+                   ( Date (..), DateTime (..), Elapsed (..), ElapsedP (..), NanoSeconds (..), Seconds (..)
                    , TimeInterval (..), TimeOfDay (..)
                    )
 

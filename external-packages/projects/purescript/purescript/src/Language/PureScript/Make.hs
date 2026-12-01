@@ -27,7 +27,7 @@ import Control.Monad.Writer.Class (MonadWriter(..), censor)
 import Control.Monad.Writer.Strict (runWriterT)
 import Data.Function (on)
 import Data.Foldable (fold, for_)
-import Data.List (foldl', sortOn)
+import Data.List (sortOn)
 import Data.List.NonEmpty qualified as NEL
 import Data.Maybe (fromMaybe)
 import Data.Map qualified as M

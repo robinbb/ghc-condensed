@@ -1,3 +1,3 @@
 module D where
 
-import {-# SOURCE #-} B
+import {-# SOURCE #-} B ()

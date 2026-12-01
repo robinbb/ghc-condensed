@@ -2,8 +2,6 @@
 {-# LANGUAGE UnboxedTuples, MagicHash #-}
 module Obj where
 
-import Prelude  -- prelude-imports: no dump; list the names by hand
-
 import GHC.Exts
 
 -- Compiled to object code; returns a large unboxed tuple, so the return

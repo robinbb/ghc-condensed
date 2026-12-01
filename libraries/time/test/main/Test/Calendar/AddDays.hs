@@ -2,9 +2,8 @@ module Test.Calendar.AddDays (
     addDaysTest,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
+import Prelude (fromInteger, negate)
 
 import Data.List (unlines, (++))
 import Data.Function (($))

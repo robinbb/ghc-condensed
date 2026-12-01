@@ -1,4 +1,4 @@
-At (21,6), got type: Maybe Char
-At (23,5), got type: Maybe Char
-At (23,11), got type: Char
-At (25,5), got type: Maybe Char
+At (20,6), got type: Maybe Char
+At (22,5), got type: Maybe Char
+At (22,11), got type: Char
+At (24,5), got type: Maybe Char

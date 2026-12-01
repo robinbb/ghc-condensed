@@ -15,7 +15,6 @@ import Data.Eq (Eq((/=), (==)))
 import Data.Ord (Ord((>)))
 import Data.String (String)
 
-import Data.Foldable (foldl')
 import Data.Bits (xor, (.|.))
 import Data.Maybe (fromMaybe)
 import Control.Monad                             (MonadPlus(mzero, mplus))

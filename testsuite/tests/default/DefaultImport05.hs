@@ -3,7 +3,7 @@
 {-# LANGUAGE Haskell2010 #-}
 
 import System.IO (print)
-import ExportBitsInt
+import ExportBitsInt ()
 import Data.Bits (zeroBits)
 
 main = print zeroBits

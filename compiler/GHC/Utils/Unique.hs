@@ -16,7 +16,7 @@ module GHC.Utils.Unique (sameUnique, anyOfUnique) where
 
 import Data.Eq ((==))
 
-import GHC.Prelude.Basic (Bool, Eq((==)), Foldable(elem))
+import GHC.Prelude.Basic (Bool, Foldable(elem))
 import GHC.Types.Unique (Unique, Uniquable (getUnique))
 
 

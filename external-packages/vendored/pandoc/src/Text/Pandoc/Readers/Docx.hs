@@ -56,9 +56,9 @@ module Text.Pandoc.Readers.Docx
        ( readDocx
        ) where
 
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (all, any, break, concat, concatMap, drop, elem, filter,
                   foldr, length, map, notElem, null, repeat, replicate,

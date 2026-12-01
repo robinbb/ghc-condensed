@@ -1,2 +1,2 @@
 module T10182a where
-import {-# SOURCE #-} T10182
+import {-# SOURCE #-} T10182 ()

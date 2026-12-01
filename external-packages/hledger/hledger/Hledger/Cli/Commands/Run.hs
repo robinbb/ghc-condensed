@@ -16,9 +16,8 @@ module Hledger.Cli.Commands.Run (
  ,runOrReplStub
 ) where
 
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (any, elem, lines, map, takeWhile, unwords, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

@@ -7,13 +7,9 @@ import Prelude (fromInteger)
 
 import Data.Function (id)
 
-import Language.Haskell.TH.Lib
-
 import T18170c
 
-import Data.Proxy
 import GHC.Exts
-import GHC.Types
 
 
 -- Generating a monomorphic program is sound, and hence a workaround for

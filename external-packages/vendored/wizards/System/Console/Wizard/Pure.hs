@@ -18,10 +18,7 @@ import Prelude (seq)
 
 import System.Console.Wizard
 import System.Console.Wizard.Internal 
-import Control.Monad.Trans
 import Control.Monad.State.Lazy
-import Control.Monad.Trans.Maybe
-import Control.Applicative((<$>))
 import Data.Typeable
 import Data.Sequence(Seq, (|>), (><), fromList, empty)
 import Control.Monad

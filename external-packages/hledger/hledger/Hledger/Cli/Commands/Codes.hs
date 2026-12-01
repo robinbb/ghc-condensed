@@ -14,10 +14,7 @@ module Hledger.Cli.Commands.Codes (
  ,codes
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (filter, map)
 import Data.Maybe (Maybe(Just))

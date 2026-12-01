@@ -4,9 +4,7 @@ module Hakyll.Web.Html.Tests
     ) where
 
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (concat, map)
 import Data.Bool (Bool(False, True))

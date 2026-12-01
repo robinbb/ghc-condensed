@@ -1,2 +1,2 @@
 module T9263 where
-  import T9263a
+  import T9263a ()

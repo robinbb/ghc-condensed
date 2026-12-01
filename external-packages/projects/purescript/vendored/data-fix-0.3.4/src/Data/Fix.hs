@@ -101,13 +101,13 @@ import Control.Monad        (liftM)
 import Data.Function        (on)
 import Data.Functor.Classes (Eq1, Ord1, Read1, Show1, readsPrec1, showsPrec1)
 import Data.Hashable        (Hashable (..))
-import Data.Hashable.Lifted (Hashable1, hashWithSalt1)
+import Data.Hashable.Lifted (Hashable1)
 import Data.Typeable        (Typeable)
 import GHC.Generics         (Generic)
 import Text.Read            (Lexeme (Ident), Read (..), lexP, parens, prec, readS_to_Prec, step)
 
 #if MIN_VERSION_deepseq(1,4,3)
-import Control.DeepSeq (NFData (..), NFData1, rnf1)
+import Control.DeepSeq (NFData (..), NFData1)
 #endif
 
 #if HAS_POLY_TYPEABLE

@@ -5,7 +5,7 @@ module Test.Format.ISO8601 (
 ) where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=))
 import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (filter, (++))
@@ -15,12 +15,12 @@ import Data.Function (($), (.))
 import Data.Functor (Functor(fmap))
 import Control.Monad (Monad(return))
 import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
+import Data.Eq (Eq)
 import Data.Ord (Ord((>=)))
 import Data.Int (Int)
 import Data.String (String)
 import Text.Show (Show(show))
-import Prelude (Fractional(fromRational), Integer, Num(negate, (*), (+)),
+import Prelude (Integer, Num((*), (+)),
                 asTypeOf, (^))
 
 import Data.Coerce

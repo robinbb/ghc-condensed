@@ -12,11 +12,11 @@ docs:
           fα -> [text:
                    -- ^ Documentation for 'R'\'s 'fα' field.
                  identifiers:
-                   {EpAnn EpaSpan NoExportList.hs:19:38 NameAnnTrailing [] EpaComments []}
+                   {EpAnn EpaSpan NoExportList.hs:17:38 NameAnnTrailing [] EpaComments []}
                    R
-                   {EpAnn EpaSpan NoExportList.hs:19:38 NameAnnTrailing [] EpaComments []}
+                   {EpAnn EpaSpan NoExportList.hs:17:38 NameAnnTrailing [] EpaComments []}
                    R
-                   {EpAnn EpaSpan NoExportList.hs:19:45-46 NameAnnTrailing [] EpaComments []}
+                   {EpAnn EpaSpan NoExportList.hs:17:45-46 NameAnnTrailing [] EpaComments []}
                    fα]]
        arg docs:
          []

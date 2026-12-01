@@ -16,7 +16,6 @@ module Test.QuickCheck.Classes.Bifoldable
 
 import Data.Function (id, ($), (.))
 import Data.Eq (Eq((==)))
-import Data.Monoid (Monoid(mappend, mempty))
 import Text.Show (Show)
 import Prelude (Integer)
 
@@ -24,8 +23,6 @@ import Prelude (Integer)
 import Data.Bifoldable(Bifoldable(..))
 import Data.Bifunctor (Bifunctor(..))
 import Test.QuickCheck hiding ((.&.))
-import Data.Functor.Classes (Eq2,Show2)
-import Test.QuickCheck.Property (Property)
 import Data.Monoid
 import Test.QuickCheck.Classes.Internal
 #endif

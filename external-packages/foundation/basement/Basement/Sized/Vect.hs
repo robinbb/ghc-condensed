@@ -37,7 +37,6 @@ import           Basement.Nat
 import           Basement.NormalForm
 import           Basement.Types.OffsetSize
 import           Basement.Monad
-import           Basement.PrimType (PrimType)
 import qualified Basement.BoxedArray as A
 --import qualified Basement.BoxedArray.Mutable as A hiding (sub)
 import           Data.Proxy

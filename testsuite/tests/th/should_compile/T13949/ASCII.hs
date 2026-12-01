@@ -4,7 +4,7 @@ module ASCII () where
 
 import Data.Bool (Bool)
 
-import Tree
+import Tree ()
 import PatternGenerator
 
 type EP g = Bool

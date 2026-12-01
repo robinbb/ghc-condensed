@@ -18,9 +18,7 @@ import System.IO (print)
 import Prelude (fromIntegral)
 
 import Data.Word
-import Foreign.Storable
 import GHC.Exts
-import GHC.Ptr
 import GHC.Types
 import System.IO.Unsafe
 

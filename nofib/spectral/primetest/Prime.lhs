@@ -27,7 +27,6 @@
 > import Prelude (Integer, Integral(divMod, mod, toInteger),
 >                 Num(fromInteger, (*), (+), (-)), even)
 > import IntLib
-> import MyRandom
 
 The function @multiTest@ tests the integer @n@ for primality @k@ times
 using the random numbers supplied in @rs@; it returns a @Bool@ and a

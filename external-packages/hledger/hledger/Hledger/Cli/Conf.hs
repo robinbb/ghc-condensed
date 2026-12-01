@@ -21,8 +21,7 @@ module Hledger.Cli.Conf (
 )
 where
 
-import Control.Monad (fail)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (concatMap, elem, length, map, notElem)
 import Data.Maybe (Maybe(Just, Nothing), maybe)

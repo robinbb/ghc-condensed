@@ -29,8 +29,6 @@ import Data.Time.Calendar.Julian hiding (diffJulianDurationRollOver)
 import Data.Time.Calendar.Julian
 #endif
 
-import Data.Time.Calendar.Compat
-
 #if !MIN_VERSION_time(1,11,0)
 import Data.Time.Calendar.Types
 #endif

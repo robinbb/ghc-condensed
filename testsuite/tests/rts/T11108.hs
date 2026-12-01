@@ -12,7 +12,6 @@ import Prelude (Num((+)))
 import Control.Monad.Fix
 import Data.IORef
 import System.Mem.Weak
-import System.Mem
 
 import Control.Monad
 import Data.Foldable

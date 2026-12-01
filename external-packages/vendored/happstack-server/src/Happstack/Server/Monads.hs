@@ -48,7 +48,7 @@ import Data.String (String)
 import Data.Monoid (Monoid)
 import System.IO (IO)
 
-import Control.Applicative               (Alternative, Applicative)
+import Control.Applicative               (Alternative)
 import Control.Monad                     (MonadPlus(mzero))
 #if !MIN_VERSION_transformers(0,6,0)
 import Control.Monad.Trans.Error         (Error, ErrorT)
@@ -63,7 +63,6 @@ import qualified Control.Monad.State.Strict  as Strict (StateT)
 import qualified Control.Monad.RWS.Lazy      as Lazy   (RWST)
 import qualified Control.Monad.RWS.Strict    as Strict (RWST)
 import qualified Data.ByteString.Char8       as B
-import Data.Monoid                       (Monoid)
 import Happstack.Server.Internal.Monads
 import Happstack.Server.Types            (Response, addHeader, getHeader, setHeader)
 import Happstack.Server.RqData           (HasRqData)

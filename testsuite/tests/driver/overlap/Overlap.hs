@@ -1,2 +1,2 @@
 module Overlap where
-import List
+import List ()

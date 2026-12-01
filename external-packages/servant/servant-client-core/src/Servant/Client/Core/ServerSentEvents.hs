@@ -2,7 +2,6 @@
 {-# LANGUAGE DeriveGeneric              #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE OverloadedStrings          #-}
-{-# OPTIONS_GHC -Wno-error=unused-imports #-}
 
 -- | Server-sent events
 --
@@ -58,7 +57,6 @@ import           Servant.Types.SourceT
                  transformStepWithAtto)
 
 -- For compatibility with GHC <= 8.2
-import           Data.Semigroup             (Semigroup (..))
 
 -- | Line (or frame) of an event stream
 newtype EventStreamLine = EventStreamLine

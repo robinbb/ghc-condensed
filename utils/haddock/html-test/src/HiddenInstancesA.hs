@@ -2,10 +2,6 @@
 {-# OPTIONS_HADDOCK hide #-}
 module HiddenInstancesA where
 
-import GHC.Records (getField)
-
-import Prelude
-
 -- | Should be visible
 class Foo a
 

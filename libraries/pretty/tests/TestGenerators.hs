@@ -6,8 +6,7 @@ module TestGenerators (
     ) where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (length, map, repeat, take)
 import Data.Function (const, flip, ($), (.))
@@ -15,7 +14,6 @@ import Data.Ord (Ord((<=)))
 import Data.Enum (Enum(pred))
 import Prelude (Integral(div), Num((-)))
 
-import PrettyTestVersion
 import TestStructures
 
 import Control.Monad

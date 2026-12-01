@@ -94,8 +94,7 @@ import Control.Monad.Primitive ( PrimMonad(..), RealWorld, stToPrim )
 
 import Prelude
   ( Ord, Monad, Bool(..), Int, Maybe(..), Either(..), Ordering(..)
-  , return, otherwise, flip, const, seq, min, max, not, pure
-  , (>>=), (+), (-), (<), (<=), (>), (>=), (==), (/=), (.), ($), (=<<), (>>), (<$>) )
+  , return, otherwise, flip, const, seq, min, max, not, pure, (+), (-), (<), (<=), (>), (>=), (/=), (.), ($), (=<<), (<$>) )
 import Data.Bits ( Bits(shiftR) )
 
 #include "vector.h"

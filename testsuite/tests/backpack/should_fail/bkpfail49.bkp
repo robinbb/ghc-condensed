@@ -6,7 +6,6 @@ unit p where
 unit q where
     dependency signature p[A=<A>]
     signature A (module Data.Bool) where
-        import Prelude
         import Data.Bool ()
     module M where
         import Prelude

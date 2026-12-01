@@ -21,7 +21,6 @@ import GHC.Builtin.WiredIn.Types
 import GHC.Types.Unique.Set
 import GHC.Types.Unique
 
-import qualified Control.Exception as E
 import Control.Monad
 import Data.Foldable
 import System.Environment (getArgs)

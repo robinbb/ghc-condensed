@@ -22,7 +22,6 @@ module Matrix where
 import Prelude (Fractional, Num((*), (+)), realToFrac)
 
 import Types
-import Interval -- not used.
 
 mat4x1 :: (Fractional a) => Arr -> R3 a -> R3 a
 mat4x1 (r1,r2,r3) xyz = (x,y,z)

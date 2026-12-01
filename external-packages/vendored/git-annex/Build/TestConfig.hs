@@ -5,10 +5,8 @@
 
 module Build.TestConfig where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (map, unlines, unzip, (++))
 import Data.Maybe (Maybe(Just, Nothing))

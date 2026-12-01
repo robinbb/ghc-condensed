@@ -12,8 +12,6 @@ import Data.Function (($), (.))
 import Data.Functor (Functor(fmap), (<$>))
 import Data.String (String)
 
-import Control.Applicative ((<$>))
-
 import Language.JavaScript.Parser.AST
 import Language.JavaScript.Parser.SrcLocation
 import Language.JavaScript.Parser.Token

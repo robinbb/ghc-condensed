@@ -45,7 +45,7 @@ import Data.Word (Word8)
 import Foreign.Ptr (Ptr)
 import Foreign.Storable (pokeByteOff)
 #if MIN_VERSION_base(4,5,0)
-import Data.Monoid ((<>), First (..))
+import Data.Monoid (First (..))
 #else
 import Data.Monoid (mappend)
 #endif

@@ -2,9 +2,7 @@
 
 module NofibUtils where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Control.Applicative (Applicative(pure))
 import Data.Int (Int)
@@ -14,8 +12,6 @@ import Prelude (Num((*), (+)))
 
 import Data.Char (ord)
 import Data.List (foldl')
-
-import System.Environment (getArgs)
 
 -- | A very simple hash function so that we don't have to store and compare
 -- huge output files.

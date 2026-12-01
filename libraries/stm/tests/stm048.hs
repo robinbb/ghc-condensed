@@ -11,7 +11,6 @@ import Text.Show (Show(show))
 import Prelude (Num((+), (-)))
 
 import GHC.Conc
-import Control.Concurrent
 import Control.Exception
 import Foreign.StablePtr
 import System.IO

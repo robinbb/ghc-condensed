@@ -65,7 +65,6 @@ import Prelude (fromInteger, fromRational, negate)
 import Data.List ((++))
 import Data.Bool (Bool(False, True), not)
 import Data.Function (($))
-import Control.Monad (Monad(return))
 import Data.Ord (Ord((<), (>)))
 import Data.Int (Int)
 import Text.Read (read)
@@ -81,7 +80,6 @@ import Data.Array.Unboxed
 import System.Environment
 
 import Control.Parallel.Strategies
-import Control.DeepSeq
 import Future
 
 -- #define fptype float

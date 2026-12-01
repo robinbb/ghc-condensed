@@ -19,8 +19,8 @@ module Utility.AuthToken (
 	isAllowedAuthToken,
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
 
 import Data.List (all, map, take, (++))
 import Data.Either (Either(Left, Right))

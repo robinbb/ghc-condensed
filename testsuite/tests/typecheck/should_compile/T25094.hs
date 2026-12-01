@@ -14,8 +14,6 @@ import Data.Int (Int)
 import Prelude (undefined)
 
 ------------------------------------------------------------------------------
-import           Control.Monad.ST                     (ST)
-import           Data.Maybe                           (fromMaybe)
 import           Data.STRef
 import           GHC.Exts (Any, reallyUnsafePtrEquality#, (==#), isTrue#)
 import           Unsafe.Coerce

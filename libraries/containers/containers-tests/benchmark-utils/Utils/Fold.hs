@@ -12,7 +12,7 @@ import Data.Semigroup (Semigroup((<>)))
 #endif
 import Data.Monoid (Any(..))
 import Prelude hiding (Foldable(..))
-import Test.Tasty.Bench (Benchmark, bench, defaultMain, whnf, nf)
+import Test.Tasty.Bench (Benchmark, bench, whnf)
 import qualified GHC.Exts
 
 -- | Benchmarks for folds on a structure of @Int@s.

@@ -19,7 +19,6 @@ import Data.Ord (Ord)
 import Data.Int (Int)
 import Text.Show (Show)
 
-import           Control.Applicative (pure, (<$>), (<*>))
 import           Test.QuickCheck     (Gen, Arbitrary (..), frequency, choose,
                                       elements)
 import           Control.Monad       (foldM, replicateM)

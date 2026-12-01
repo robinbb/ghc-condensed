@@ -1,5 +1,4 @@
 {-# LANGUAGE ForeignFunctionInterface #-}
-{-# OPTIONS_GHC -fwarn-unused-imports #-}
 
 -- #1386
 -- We do not want a warning about unused imports

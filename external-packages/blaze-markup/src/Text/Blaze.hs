@@ -98,8 +98,7 @@ import Text.Show (Show(show))
 import Prelude (Double, Float, Integer)
 
 import           Data.Int               (Int32, Int64)
-import           Data.Monoid            (mconcat)
-import           Data.Word              (Word, Word32, Word64)
+import           Data.Word              (Word32, Word64)
 #if MIN_VERSION_base(4,8,0)
 import           Numeric.Natural        (Natural)
 #endif

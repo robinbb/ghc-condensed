@@ -24,7 +24,6 @@ import Prelude (Double, Floating(pi, sqrt), Fractional((/)),
 
 import Geometry
 import CSG
-import Misc
 
 -- the surface gets passed face then u then v.
 data SurfaceFn c v = SFun (Int -> Double -> Double -> Properties c v)

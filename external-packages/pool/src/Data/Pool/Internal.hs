@@ -35,7 +35,7 @@ import Data.List qualified as L
 import Data.Primitive.SmallArray
 import Data.Text qualified as T
 import GHC.Clock (getMonotonicTime)
-import GHC.Conc (labelThread, unsafeIOToSTM)
+import GHC.Conc (unsafeIOToSTM)
 
 -- | Striped resource pool based on "Control.Concurrent.QSem".
 data Pool a = Pool

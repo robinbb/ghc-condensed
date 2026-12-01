@@ -7,8 +7,6 @@
 module Instances where
 
 
-import GHC.Records (getField)
-
 import Prelude
 
 newtype (<~~) a b = Xyzzy (b -> (a, a))

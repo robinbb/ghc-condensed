@@ -10,7 +10,6 @@
 
 module T26805a where
 
-import GHC.Exts (Constraint)
 import Data.Kind
 
 data Dict :: Constraint -> Type where

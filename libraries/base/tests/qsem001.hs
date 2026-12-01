@@ -9,7 +9,7 @@ import Prelude (error)
 import Control.Concurrent.QSem as OldQ
 
 import Control.Concurrent.Chan
-import Control.Concurrent (forkIO, threadDelay, killThread, yield)
+import Control.Concurrent (forkIO, threadDelay, killThread)
 import Control.Concurrent.MVar
 import Control.Exception
 import Control.Monad

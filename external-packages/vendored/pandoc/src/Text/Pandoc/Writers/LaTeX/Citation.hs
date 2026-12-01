@@ -13,9 +13,8 @@ module Text.Pandoc.Writers.LaTeX.Citation
     citationsToBiblatex
   ) where
 
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (all, dropWhile, map, null, reverse)
 import Data.Maybe (Maybe(Just, Nothing), maybe)

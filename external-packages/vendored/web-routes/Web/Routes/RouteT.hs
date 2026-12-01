@@ -14,7 +14,7 @@
 module Web.Routes.RouteT where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
-import Control.Applicative (Applicative((<*>), pure), Alternative((<|>), empty))
+import Control.Applicative (Alternative((<|>), empty))
 import Control.Monad (MonadPlus(mzero, mplus))
 import Control.Monad.Catch (MonadCatch(catch), MonadThrow(throwM))
 import Control.Monad.Cont(MonadCont(callCC))

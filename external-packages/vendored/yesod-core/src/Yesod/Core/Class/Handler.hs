@@ -11,10 +11,6 @@ module Yesod.Core.Class.Handler
     , liftWidgetT
     ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Function (id, ($), (.))
 import Data.Functor (Functor(fmap))
 import Data.Monoid (Monoid)

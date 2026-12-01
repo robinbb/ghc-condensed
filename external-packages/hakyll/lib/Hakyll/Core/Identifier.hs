@@ -21,10 +21,6 @@ module Hakyll.Core.Identifier
     ) where
 
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function ((.))

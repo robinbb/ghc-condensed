@@ -12,10 +12,8 @@ import           Blaze.ByteString.Builder           (Builder, fromWord8,
                                                      toByteString)
 import           Blaze.ByteString.Builder.Char.Utf8 (fromText)
 import qualified Data.ByteString                    as BS
-import           Data.Foldable                      (foldMap)
 import           Data.Map                           (Map)
 import qualified Data.Map                           as Map
-import           Data.Monoid                        (mappend)
 import qualified Data.Text                          as T
 import qualified Data.Text.Encoding                 as TE
 

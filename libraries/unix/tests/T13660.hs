@@ -5,17 +5,15 @@
 module Main where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad (fail, (>>=))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Either (Either(Left, Right))
 import Data.Bool (Bool(True), otherwise)
 import Data.Function (($), (.))
 import Data.Functor (Functor(fmap), (<$>))
-import Control.Monad (MonadFail(fail))
 import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
 import Data.Semigroup (Semigroup((<>)))
 import Text.Show (Show(show))
 import System.IO (IO)

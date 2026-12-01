@@ -8,8 +8,7 @@ module Hledger.UI.Editor (
   )
 where
 
-import Control.Monad (fail, (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, negate)
 
 import Data.List (elem, unwords, (++))
 import Data.Maybe (Maybe(Just, Nothing))

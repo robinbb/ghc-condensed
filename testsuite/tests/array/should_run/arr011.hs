@@ -12,7 +12,6 @@ import System.IO (print)
 import Prelude (Num((+)), odd)
 
 import Data.Array
-import Data.Ix
 
 hist :: (Ix a, Num b) => (a,a) -> [a] -> Array a b
 hist bnds is = accumArray (+) 0 bnds [(i,1) | i <- is , inRange bnds i]

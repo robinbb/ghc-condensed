@@ -23,17 +23,12 @@ import System.IO (IO)
 import Prelude (error)
 
 import Control.Monad.IO.Class
-import Data.Array.Byte
-import Data.Foldable
-import Debug.Trace
 import GHC.Exts
 import GHC.Exts.Heap
 import GHC.Exts.Heap.Closures
 import GHC.Exts.Stack.Decode
-import GHC.Records
 import GHC.Stack (HasCallStack)
 import GHC.Stack.CloneStack
-import Unsafe.Coerce (unsafeCoerce)
 
 getDecodedStack :: IO (StackSnapshot, [StackFrame])
 getDecodedStack = do

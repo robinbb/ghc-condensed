@@ -11,9 +11,9 @@
 Conversion of 'Pandoc' documents to ODT.
 -}
 module Text.Pandoc.Writers.ODT ( writeODT, writeFODT ) where
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 import Data.List (any, elem, filter, foldr, length, map, notElem, null,
                   takeWhile, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

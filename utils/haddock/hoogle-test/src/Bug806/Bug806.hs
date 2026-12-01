@@ -3,7 +3,6 @@
 {-# LANGUAGE UndecidableInstances #-}
 module Bug806 where
 
-import GHC.Records (getField)
 
 import Prelude
 

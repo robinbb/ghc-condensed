@@ -1,8 +1,6 @@
 
 module T20531_defs where
 
-import Prelude  -- prelude-imports: no dump; list the names by hand
-
 -- Definitions to be used in GHCi scripts
 data T = MkT
 type L0 = '[] :: [T]

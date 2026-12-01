@@ -5,11 +5,10 @@ unit p where
         a :: Bool
     module B where
         import Prelude
-        import A
+        import A ()
         f = show (\x -> x)
     signature H where
-        import Prelude
-        import A
+        import A ()
 unit q where
     module A where
         import Prelude
@@ -18,24 +17,24 @@ unit q where
         a = True
     module A2 where
         import Prelude
-        import A
+        import A ()
         a = False
 unit r1 where
     dependency p[A=q:A,H=<H>]
     module C where
         import Prelude
-        import B
+        import B ()
         g = show (\x -> x)
 unit r2 where
     dependency p[A=q:A2,H=<H>]
     module C where
         import Prelude
-        import B
+        import B ()
         g = show (\x -> x)
 unit r3 where
     dependency p[A=<X>,H=<H>]
     module D where
         import Prelude
-        import X
-        import B
+        import X ()
+        import B ()
         g = show (\x -> x)

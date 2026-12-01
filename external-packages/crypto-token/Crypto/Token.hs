@@ -53,7 +53,6 @@ import qualified Data.ByteString as BS
 import qualified Data.IORef as I
 import Data.Word
 import GHC.Clock (getMonotonicTimeNSec)
-import GHC.Conc.Sync (labelThread)
 import Network.ByteOrder
 
 ----------------------------------------------------------------

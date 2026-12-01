@@ -22,7 +22,7 @@ Generation of LALR parsing tables.
 > import Data.Tuple (fst, snd)
 > import Data.Bool (Bool, not, otherwise, (&&), (||))
 > import Data.Function (id, ($), (.))
-> import Control.Monad (Monad(return), mapM_)
+> import Control.Monad (mapM_)
 > import Data.Eq (Eq((==)))
 > import Data.Ord (Ord(compare, (<), (<=), (>), (>=)), Ordering(EQ, GT, LT))
 > import Data.Int (Int)
@@ -42,7 +42,7 @@ Generation of LALR parsing tables.
 > import Control.Monad.ST
 > import Data.Array.ST
 > import Data.Array as Array
-> import Data.List (nub,foldl',groupBy,sortBy)
+> import Data.List (nub,groupBy,sortBy)
 > import Data.Function (on)
 > import Data.Maybe (listToMaybe, maybeToList)
 

@@ -49,9 +49,7 @@ module Text.Pandoc.Readers.ODT.Generic.XMLConverter
 , matchContent
 ) where
 
-import Control.Monad (fail)
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (elem, lookup)
 import Data.Either (Either(Left, Right), either)

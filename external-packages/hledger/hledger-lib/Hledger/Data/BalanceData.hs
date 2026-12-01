@@ -14,9 +14,7 @@ module Hledger.Data.BalanceData
 ) where
 
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, negate)
 
 import Data.Function (($), (.))
 import Data.Ord (Ord((>)))

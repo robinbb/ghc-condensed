@@ -12,7 +12,6 @@ import Text.Show (Show)
 import Prelude (error, type (~))
 
 import Control.Applicative
-import Data.Traversable (for)
 import Data.Kind (Type, Constraint)
 
 -----------------------------------

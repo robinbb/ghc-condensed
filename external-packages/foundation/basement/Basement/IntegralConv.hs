@@ -23,7 +23,7 @@ import GHC.Prim hiding (word64ToWord#)
 import qualified GHC.Prim
 import GHC.Int
 import GHC.Word
-import Prelude (Integer, fromIntegral)
+import Prelude (fromIntegral)
 import Basement.Compat.Base
 import Basement.Compat.Natural
 import Basement.Compat.Primitive

@@ -16,7 +16,6 @@ import Control.Monad.IO.Class (liftIO)
 import System.Environment
 import GHC.Parser.Header
 import GHC.Types.SourceError (initSourceErrorContext)
-import GHC.Utils.Outputable
 import GHC.Data.StringBuffer
 
 main :: IO ()

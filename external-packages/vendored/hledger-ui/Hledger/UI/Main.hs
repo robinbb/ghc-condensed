@@ -23,9 +23,9 @@ If not, see <https://www.gnu.org/licenses/>.
 
 module Hledger.UI.Main where
 
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (elem, map, (++))
 import Data.Maybe (Maybe(Just, Nothing))

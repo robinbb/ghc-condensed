@@ -373,9 +373,9 @@ mkDecoratedError hints docs = DiagnosticMessage (mkDecorated docs) ErrorWithoutF
 -- can be completely statically-computed (i.e. this is an error or a warning
 -- no matter what), or influenced by the specific state of the 'DynFlags' at
 -- the moment of the creation of a new 'Diagnostic'. For example, a parsing
--- error is /always/ going to be an error, whereas a 'WarningWithoutFlag
--- Opt_WarnUnusedImports' might turn into an error due to '-Werror' or
--- '-Werror=warn-unused-imports'. Interpreting a 'DiagnosticReason' together
+-- error is /always/ going to be an error, whereas a 'WarningWithFlag
+-- Opt_WarnUnusedTopBinds' might turn into an error due to '-Werror' or
+-- '-Werror=unused-top-binds'. Interpreting a 'DiagnosticReason' together
 -- with its associated 'Severity' gives us the full picture.
 data DiagnosticReason
   = WarningWithoutFlag

@@ -78,7 +78,7 @@ import           Text.PrettyPrint.Leijen.Text (Doc, Pretty(..), SimpleDoc(..),
                                                renderPretty)
 import qualified Text.PrettyPrint.Leijen.Text as PP
 
-import           Control.Applicative (liftA2, liftA3)
+import           Control.Applicative (liftA3)
 import qualified Data.Text           as TS
 import           Data.Text.Lazy      (Text)
 

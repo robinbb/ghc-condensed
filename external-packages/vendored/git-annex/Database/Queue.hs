@@ -18,9 +18,7 @@ module Database.Queue (
 	queueDb,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Either (Either(Left, Right))
 import Data.Bool (Bool)

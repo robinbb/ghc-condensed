@@ -127,10 +127,7 @@ import Prelude hiding (Foldable(..), lookup, map, filter)
 
 import Data.Coerce (coerce)
 import Data.IntSet (IntSet)
-import Data.Semigroup
 import Data.Foldable (Foldable)
-import Data.Traversable (Traversable)
-import Control.Applicative (Applicative, pure)
 import Data.Data (Data)
 import Data.Typeable (Typeable)
 
@@ -146,7 +143,6 @@ import Data.Aeson(FromJSON, ToJSON, FromJSON1, ToJSON1)
 import Data.Functor.Classes
 import Data.Align
 #ifdef MIN_VERSION_semialign
-import Data.Semialign (Unalign)
 #if MIN_VERSION_semialign(1,4,0)
 import Data.Semialign (Unzip)
 #endif

@@ -37,7 +37,6 @@ import qualified Obj      as O
 import qualified ByteCode as B
 
 import GHC.Exts
-import GHC.Word
 import Control.Exception (try, evaluate, catch, SomeException)
 import Control.Concurrent
 import System.IO.Unsafe (unsafePerformIO)

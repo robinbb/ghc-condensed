@@ -11,10 +11,9 @@
 
 module Database.Persist.TH.MigrationOnlySpec where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (length, map)
 import Data.Either (Either(Right))
@@ -26,12 +25,6 @@ import Text.Show (Show)
 import System.IO (IO)
 
 import TemplateTestImports
-
-import Data.Text (Text)
-
-import Database.Persist.ImplicitIdDef
-import Database.Persist.ImplicitIdDef.Internal (fieldTypeFromTypeable)
-import Database.Persist.Types
 
 mkPersist
     sqlSettings

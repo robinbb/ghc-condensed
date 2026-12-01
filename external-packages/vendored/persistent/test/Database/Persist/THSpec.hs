@@ -20,9 +20,8 @@
 
 module Database.Persist.THSpec where
 
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromRational, negate)
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True))
@@ -47,7 +46,7 @@ import Data.Functor.Identity (Identity (..))
 import Data.Int
 import qualified Data.List as List
 import Data.Proxy
-import Data.Text (Text, pack)
+import Data.Text (pack)
 import Data.Time
 import GHC.Generics (Generic)
 import qualified Language.Haskell.TH.Syntax as TH
@@ -82,7 +81,6 @@ import qualified Database.Persist.TH.NestedSymbolsInTypeSpec as NestedSymbolsInT
 import qualified Database.Persist.TH.NoFieldSelectorsSpec as NoFieldSelectorsSpec
 import qualified Database.Persist.TH.OverloadedLabelSpec as OverloadedLabelSpec
 import qualified Database.Persist.TH.PersistWithSpec as PersistWithSpec
-import qualified Database.Persist.TH.RequireOnlyPersistImportSpec as RequireOnlyPersistImportSpec
 import qualified Database.Persist.TH.SharedPrimaryKeyImportedSpec as SharedPrimaryKeyImportedSpec
 import qualified Database.Persist.TH.SharedPrimaryKeySpec as SharedPrimaryKeySpec
 import qualified Database.Persist.TH.SumSpec as SumSpec

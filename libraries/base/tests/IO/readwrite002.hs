@@ -7,7 +7,6 @@ import System.IO
 import System.IO.Error
 import System.Directory (removeFile, doesFileExist)
 import Control.Monad
-import System.Cmd
 
 -- This test is weird, full marks to whoever dreamt it up!
 

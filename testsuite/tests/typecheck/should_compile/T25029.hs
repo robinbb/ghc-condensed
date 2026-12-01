@@ -7,7 +7,6 @@ module T25029 where
 import Prelude (Double, Floating(sin), type (~))
 
 import           Data.Kind    (Type)
-import           GHC.TypeLits (Nat)
 
 type family RankedOf2 (f :: Type -> Type) :: Type -> Type
 type family PrimalOf2 (f :: Type -> Type) :: Type -> Type

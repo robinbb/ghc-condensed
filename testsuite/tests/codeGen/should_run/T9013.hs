@@ -3,7 +3,6 @@
 import Data.Bounded (Bounded(maxBound))
 import System.IO (print)
 import GHC.Exts
-import GHC.Word
 
 big :: Word
 big = maxBound

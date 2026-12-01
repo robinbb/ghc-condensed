@@ -22,7 +22,7 @@ import Control.Monad
 import Data.IORef
   ( newIORef, readIORef, writeIORef )
 import GHC.Exts
-  ( Float(..), Float#, Double(..), Double#
+  ( Float(..), Double(..)
   , fmaddFloat# , fmsubFloat# , fnmaddFloat# , fnmsubFloat#
   , fmaddDouble#, fmsubDouble#, fnmaddDouble#, fnmsubDouble#
   )

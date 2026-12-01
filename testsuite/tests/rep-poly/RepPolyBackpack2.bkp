@@ -6,7 +6,6 @@
 unit prel where
 
   module UnboxedPrelude where
-    import Prelude
     import Data.Kind
     import GHC.Exts
     type Num# :: forall (r :: RuntimeRep). TYPE r -> Constraint
@@ -18,13 +17,11 @@ unit prel where
       mul# = (*#)
 
   module IntRep where
-    import Prelude
     import GHC.Exts
     type Rep :: RuntimeRep
     type Rep = 'IntRep
 
   module NilReps where
-    import Prelude
     import GHC.Exts
     type Reps :: [RuntimeRep]
     type Reps = '[]
@@ -35,12 +32,10 @@ unit rep where
   dependency prel
 
   signature Rep where
-    import Prelude
     import GHC.Exts
     data Rep :: RuntimeRep
 
   module Defs where
-    import Prelude
     import GHC.Exts
     import Rep
     import UnboxedPrelude
@@ -53,18 +48,15 @@ unit rep where
 unit reps where
 
   signature Reps where
-    import Prelude
     import GHC.Exts
     data Reps :: [RuntimeRep]
 
   module TupleRep where
-    import Prelude
     import GHC.Exts
     import Reps
     type Rep = 'TupleRep Reps
 
   module SumRep where
-    import Prelude
     import GHC.Exts
     import Reps
     type Rep = 'SumRep Reps
@@ -73,17 +65,14 @@ unit reps where
 unit cons where
 
   signature Head where
-    import Prelude
     import GHC.Exts
     data Rep :: RuntimeRep
 
   signature Tail where
-    import Prelude
     import GHC.Exts
     data Reps :: [RuntimeRep]
 
   module ConsRep where
-    import Prelude
     import GHC.Exts
     import qualified Head
     import qualified Tail
@@ -96,11 +85,9 @@ unit unit0 where
   dependency reps [Reps = prel:NilReps] (TupleRep as TupleRep0_ )
 
   module Reps1.IntRep ( module Reps1.IntRep_ ) where
-    import Prelude
     import Reps1.IntRep_
 
   module TupleRep0 ( module TupleRep0_ ) where
-    import Prelude
     import TupleRep0_
 
 unit unit1 where
@@ -109,7 +96,6 @@ unit unit1 where
   dependency cons [Head = unit0:TupleRep0, Tail = unit0:Reps1.IntRep] (ConsRep as Reps2.TupleRep0.IntRep_)
 
   module Reps2.TupleRep0.IntRep ( module Reps2.TupleRep0.IntRep_ ) where
-    import Prelude
     import Reps2.TupleRep0.IntRep_
 
 unit unit2 where
@@ -118,7 +104,6 @@ unit unit2 where
   dependency reps [Reps = unit1:Reps2.TupleRep0.IntRep] (SumRep as Sum2.TupleRep0.IntRep_)
 
   module Sum2.TupleRep0.IntRep ( module Sum2.TupleRep0.IntRep_ ) where
-    import Prelude
     import Sum2.TupleRep0.IntRep_
 
 unit main where

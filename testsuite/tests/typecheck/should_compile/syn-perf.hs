@@ -14,7 +14,6 @@ import Text.Read (Read)
 import Text.Show (Show)
 
 import Data.Word
-import Data.Int
 import Data.Typeable
 
 data HNil      = HNil      deriving (Eq,Show,Read)

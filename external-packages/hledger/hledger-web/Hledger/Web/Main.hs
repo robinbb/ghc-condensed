@@ -24,8 +24,8 @@ If not, see <https://www.gnu.org/licenses/>.
 
 module Hledger.Web.Main where
 
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
 
 import Data.List (filter, notElem, unlines, (++))
 import Data.Maybe (Maybe(Just, Nothing))

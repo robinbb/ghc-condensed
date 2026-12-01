@@ -87,7 +87,7 @@ library tar-internal
     PatternGuards
 
 
-  ghc-options: -Wall -fno-warn-unused-imports
+  ghc-options: -Wall
 
 test-suite properties
   type:          exitcode-stdio-1.0

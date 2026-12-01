@@ -1,9 +1,8 @@
 {-# LANGUAGE PackageImports #-}
-{-# OPTIONS_GHC -Wno-dodgy-exports -Wno-unused-imports #-}
+{-# OPTIONS_GHC -Wno-dodgy-exports #-}
 -- | Reexports "Data.Foldable1.Compat"
 -- from a globally unique namespace.
 module Data.Foldable1.Compat.Repl (
   module Data.Foldable1.Compat
 ) where
-import Prelude  -- prelude-imports: no dump; list the names by hand
 import "this" Data.Foldable1.Compat

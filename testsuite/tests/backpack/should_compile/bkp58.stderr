@@ -4,6 +4,9 @@
 [2 of 3] Processing consumer-impl
   Instantiating consumer-impl
   [1 of 1] Including common
+bkp58.bkp:23:27: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘Impl’
+
   [1 of 3] Compiling Impl[boot]       ( consumer-impl/Impl.hs-boot, bkp58.out/consumer-impl/Impl.o-boot )
   [2 of 3] Compiling Impl             ( consumer-impl/Impl.hs, bkp58.out/consumer-impl/Impl.o )
   [3 of 3] Compiling Downstream       ( consumer-impl/Downstream.hs, bkp58.out/consumer-impl/Downstream.o )

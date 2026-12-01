@@ -293,7 +293,7 @@ import GHC.Internal.System.IO (fixIO)
 #else
 import GHC.Internal.Control.Monad.Fix (fixIO)
 #endif
-import Control.Monad (return, (>>=))
+import Control.Monad (return)
 import Control.Exception (ioError)
 import Data.Ord ((<))
 import Data.Bits ((.|.))

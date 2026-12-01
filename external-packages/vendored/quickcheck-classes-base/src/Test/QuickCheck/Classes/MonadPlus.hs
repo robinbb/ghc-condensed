@@ -20,13 +20,10 @@ import Text.Show (Show)
 import Prelude (Integer)
 
 import Test.QuickCheck hiding ((.&.))
-import Test.QuickCheck.Property (Property)
 import Test.QuickCheck.Classes.Internal
 import Control.Monad (MonadPlus(mzero,mplus))
 
 #if HAVE_UNARY_LAWS
-import Test.QuickCheck.Arbitrary (Arbitrary1(..))
-import Data.Functor.Classes (Eq1,Show1)
 #endif
 
 #if HAVE_UNARY_LAWS

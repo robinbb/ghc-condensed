@@ -169,8 +169,6 @@ module GHC.Internal.Float
     , stgWord32ToFloat
     ) where
 
-import GHC.Internal.Base ((>>=), (>>))
-
 import GHC.Internal.Base
 import GHC.Internal.Data.Maybe
 

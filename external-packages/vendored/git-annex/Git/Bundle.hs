@@ -9,9 +9,7 @@
 
 module Git.Bundle where
 
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Bool (Bool, not)
 import Data.Function (($), (.))

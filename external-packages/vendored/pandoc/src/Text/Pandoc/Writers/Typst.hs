@@ -15,9 +15,9 @@ Conversion of 'Pandoc' format into Typst markup
 module Text.Pandoc.Writers.Typst (
     writeTypst
   ) where
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 import Data.List (all, elem, filter, foldr, length, lookup, map, null,
                   takeWhile, unzip, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

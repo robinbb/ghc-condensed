@@ -14,7 +14,7 @@ import Data.String (fromString)
 import Prelude
 import Protolude (ordNub)
 
-import Data.List (sort, find, foldl')
+import Data.List (sort, find)
 import Data.Maybe (fromMaybe, mapMaybe)
 import Data.Map qualified as M
 import Data.Set qualified as S

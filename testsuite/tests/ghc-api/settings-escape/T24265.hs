@@ -19,7 +19,6 @@ import System.IO (IO, writeFile)
 import Prelude (Num((+)))
 
 import GHC
-import GHC.ResponseFile (unescapeArgs)
 import GHC.Settings
 import GHC.Settings.IO
 import GHC.Driver.DynFlags
@@ -27,7 +26,6 @@ import GHC.Driver.Session
 import GHC.Driver.Env
 
 import Control.Monad.Trans.Except (runExceptT)
-import qualified Data.Set as Set
 import Data.List (intercalate)
 import System.Directory
 import System.Environment
@@ -36,9 +34,6 @@ import System.Exit (exitWith, ExitCode(ExitFailure))
 
 import GHC.Toolchain
 import GHC.Toolchain.Program
-import GHC.Toolchain.Tools.Cc
-import GHC.Toolchain.Tools.Cpp
-import GHC.Toolchain.Tools.Cxx
 import GHC.Toolchain.Lens
 
 -- Precondition: this test case must be executed in a directory with a space.

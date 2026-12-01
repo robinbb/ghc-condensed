@@ -1,3 +1,6 @@
+T14365A.hs:5:23: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘T14365B’
+
 [1 of 3] Compiling T14365B[boot]    ( T14365B.hs-boot, T14365B.o-boot )
 T14365B.hs-boot:7:13: error: [GHC-30903]
     • Can't make a derived instance of ‘Functor Foo’:

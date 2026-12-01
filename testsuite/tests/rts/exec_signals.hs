@@ -8,7 +8,6 @@ import Text.Read (Read, read)
 import Text.Show (Show(show))
 import System.IO (putStrLn)
 import System.Process
-import System.Posix.Signals
 import Control.Monad(when)
 
 data SigState = Ignored | Default | Handled

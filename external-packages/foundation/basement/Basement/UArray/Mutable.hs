@@ -41,7 +41,6 @@ module Basement.UArray.Mutable
 
 import           GHC.Prim
 import           GHC.Exts
-import           GHC.Types
 import           GHC.Ptr
 import           Basement.Compat.Base
 import           Basement.Compat.Primitive
@@ -51,7 +50,6 @@ import           Basement.Monad
 import           Basement.PrimType
 import           Basement.FinalPtr
 import           Basement.Exception
-import qualified Basement.Block         as BLK
 import qualified Basement.Block.Mutable as MBLK
 import           Basement.Block         (MutableBlock(..))
 import           Basement.UArray.Base hiding (empty)

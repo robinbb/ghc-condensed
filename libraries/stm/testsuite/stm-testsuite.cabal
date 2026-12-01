@@ -72,5 +72,5 @@ test-suite stm
   if impl(ghc==7.6.1)
     cpp-options: "-DGHC_7_6_1"
 
-  ghc-options: -Wall -fno-warn-unused-imports
+  ghc-options: -Wall
   ghc-options: -threaded

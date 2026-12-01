@@ -4,7 +4,6 @@ import Data.Function (($))
 import Control.Concurrent
 import Control.Monad
 import Control.Exception
-import System.Mem
 
 -- caused an assertion failure with -debug in 7.0.1 (#4813)
 

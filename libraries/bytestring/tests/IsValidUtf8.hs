@@ -1,8 +1,8 @@
 module IsValidUtf8 (testSuite) where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 
 import Data.List (cycle, filter, foldr, init, map, replicate, take, (++))
 import Data.Bool (Bool, not, otherwise)
@@ -12,7 +12,7 @@ import Data.Functor ((<$>))
 import Control.Applicative (Applicative(pure, (<*>)))
 import Data.Foldable (Foldable(foldMap))
 import Data.Traversable (Traversable(traverse))
-import Data.Eq (Eq((==)))
+import Data.Eq (Eq)
 import Data.Ord (Ord(max, (<), (<=)))
 import Data.Int (Int)
 import Data.String (String)
@@ -29,7 +29,7 @@ import Data.Word (Word8)
 import Control.Monad (guard)
 import Numeric (showHex)
 import GHC.Exts (fromList, fromListN, toList)
-import Test.QuickCheck (Property, forAll, (===), forAllShrinkShow)
+import Test.QuickCheck (Property, forAll, forAllShrinkShow)
 import Test.QuickCheck.Arbitrary (Arbitrary (arbitrary, shrink))
 import Test.QuickCheck.Gen (oneof, Gen, choose, vectorOf, listOf1, sized, resize,
                             elements, choose)

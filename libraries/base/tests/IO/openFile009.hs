@@ -1,8 +1,4 @@
 import System.IO
-import System.Cmd
-import System.FilePath
-import Text.Printf
-import System.Directory
 import Control.Monad
 
 testfile = "openFile009_testfile"

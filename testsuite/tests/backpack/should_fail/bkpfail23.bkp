@@ -2,7 +2,6 @@
 {-# LANGUAGE GADTs, TypeOperators, RoleAnnotations #-}
 unit p where
     signature H where
-        import Prelude
         type role F phantom
         data F a
     module M where
@@ -13,7 +12,6 @@ unit p where
         f x = x
 unit h where
     module H where
-        import Prelude
         -- But this is an invalid implementation of F
         type F a = ()
 unit r where

@@ -46,7 +46,6 @@ import Control.Applicative
 import Data.Aeson                       (FromJSON(..), ToJSON, Value(..), (.:))
 import Data.Binary                      (Binary(..))
 import Data.Data                        (Data, Typeable)
-import Data.Foldable                    (foldl')
 import GHC.Generics                     (Generic)
 import Numeric.SpecFunctions            (incompleteBeta, log1p)
 import Numeric.SpecFunctions.Extra      (logChooseFast)

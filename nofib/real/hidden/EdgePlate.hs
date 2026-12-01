@@ -4,7 +4,6 @@ import Prelude (fromInteger)
 import Data.List (drop, reverse, take, zipWith, (++))
 import Data.Int (Int)
 import Prelude (Num((*), (+), (-)))
-import Numbers
 import Vectors
 {- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 -- section 3: Lines and edges

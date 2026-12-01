@@ -110,7 +110,6 @@ import           GHC.Ptr
 import           GHC.ForeignPtr (ForeignPtr)
 import           Foreign.Marshal.Utils (copyBytes)
 import           Basement.Compat.Base
-import           Basement.Compat.Primitive
 import           Data.Proxy
 import           Basement.Types.OffsetSize
 import           Basement.Compat.MonadTrans
@@ -123,7 +122,7 @@ import           Basement.UArray.Base
 import           Basement.Bits
 import           Basement.Block (Block(..), MutableBlock(..))
 import qualified Basement.Block as BLK
-import qualified Basement.Block.Base as BLK (withPtr, unsafeWrite)
+import qualified Basement.Block.Base as BLK (unsafeWrite)
 import           Basement.UArray.Mutable hiding (sub, copyToPtr)
 import           Basement.Numerical.Additive
 import           Basement.Numerical.Subtractive
@@ -133,7 +132,6 @@ import           Basement.Bindings.Memory (sysHsMemFindByteBa, sysHsMemFindByteA
 import qualified Basement.Compat.ExtList as List
 import qualified Basement.Base16 as Base16
 import qualified Basement.Alg.Mutable as Alg
-import qualified Basement.Alg.Class as Alg
 import qualified Basement.Alg.PrimArray as Alg
 
 -- | Return the element at a specific index from an array.

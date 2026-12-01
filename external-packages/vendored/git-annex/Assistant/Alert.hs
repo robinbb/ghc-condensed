@@ -9,8 +9,7 @@
 
 module Assistant.Alert where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Either (Either, either)
 import Data.Bool (Bool(False, True), not, otherwise)

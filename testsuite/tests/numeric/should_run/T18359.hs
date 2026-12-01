@@ -4,7 +4,6 @@ import Control.Monad ((>>))
 import System.IO (IO, print, putStrLn)
 import GHC.Num.BigNat
 import GHC.Num.Primitives
-import GHC.Prim.Exception
 import GHC.Exts
 import Control.Exception
 

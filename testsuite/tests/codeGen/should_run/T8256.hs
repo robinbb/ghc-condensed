@@ -13,8 +13,6 @@ import Prelude (error)
 import GHC.Exts
 import GHC.Types
 import Foreign
-import Foreign.Ptr
-import GHC.Ptr
 
 wrapFetch :: (a -> State# RealWorld -> State# RealWorld) -> (a -> IO ())
 wrapFetch prefetch  a = IO (\ s -> (# prefetch a s, ()#))

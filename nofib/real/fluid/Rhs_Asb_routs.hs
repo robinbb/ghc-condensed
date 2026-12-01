@@ -28,7 +28,6 @@ import Prelude (Fractional((/)), Num((*), (+)))
 
 import Defs
 import S_Array	-- not needed w/ proper module handling
-import Norm	-- ditto
 import S_matrix
 import C_matrix
 import L_matrix

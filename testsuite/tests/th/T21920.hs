@@ -7,8 +7,6 @@ import Data.Function (const)
 import System.IO (print)
 import Prelude (Num((+)))
 
-import Language.Haskell.TH.Syntax
-
 p :: Bool
 p = $(const [| True |] ('a' + 'a'))
 

@@ -50,7 +50,6 @@ import Data.Int (Int)
 import Prelude (Float, Floating(sqrt), Fractional((/)), Num((*), (+), (-)))
 
 import Basics
-import Vector
 import Matrix
 import DB_interface
 

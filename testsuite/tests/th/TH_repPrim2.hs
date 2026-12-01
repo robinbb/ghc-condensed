@@ -10,9 +10,7 @@ import Control.Monad (Monad(return))
 import Text.Show (Show(show))
 
 import GHC.Exts
-import GHC.Float
 import Language.Haskell.TH
-import Text.PrettyPrint
 import System.IO
 
 main :: IO ()

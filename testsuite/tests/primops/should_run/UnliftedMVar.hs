@@ -10,7 +10,6 @@ import Control.Monad ((>>=))
 
 import System.IO (print)
 
-import Data.Kind
 import GHC.Exts
 import GHC.IO
 

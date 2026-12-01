@@ -27,7 +27,7 @@ import Data.Either (Either, either)
 import Data.Function (const, flip, ($), (.))
 import Data.Functor (Functor(fmap))
 import Control.Monad (Monad(return, (>>), (>>=)), MonadFail, mapM_)
-import Control.Applicative (Applicative(liftA2, pure, (*>), (<*), (<*>)))
+import Control.Applicative (Applicative)
 import Data.Eq (Eq((==)))
 import Data.Bounded (Bounded(minBound))
 import Data.Int (Int)
@@ -68,7 +68,6 @@ import qualified Control.Monad.Trans.RWS.Strict    as Strict ( RWST   )
 import qualified Control.Monad.Trans.State.Strict  as Strict ( StateT )
 import qualified Control.Monad.Trans.Writer.Strict as Strict ( WriterT )
 
-import Control.Monad.IO.Class (MonadIO (..))
 import Control.Monad.Primitive (PrimMonad (..))
 import qualified Control.Exception as E
 
@@ -78,7 +77,6 @@ import Data.IntMap (IntMap)
 import qualified Data.IntMap as IntMap
 import qualified Data.IORef as I
 import Data.Typeable
-import Data.Word(Word)
 import Data.Acquire.Internal (ReleaseType (..))
 
 -- | A @Monad@ which allows for safe resource allocation. In theory, any monad

@@ -4,7 +4,6 @@ import Data.List ((++))
 import Data.Bool ((&&))
 import Data.Ord (Ord((<=)))
 import Prelude (Num((+), (-)))
-import Numbers
 import Vectors
 import EdgePlate
 import Solve

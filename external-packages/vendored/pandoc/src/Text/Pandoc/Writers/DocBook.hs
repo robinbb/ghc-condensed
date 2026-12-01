@@ -12,9 +12,9 @@
 Conversion of 'Pandoc' documents to DocBook XML.
 -}
 module Text.Pandoc.Writers.DocBook ( writeDocBook4, writeDocBook5 ) where
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, negate)
 import Data.List (all, concatMap, elem, filter, last, length, map, null,
                   take, zipWith)
 import Data.Maybe (Maybe(Just, Nothing))

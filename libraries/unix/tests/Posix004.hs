@@ -2,13 +2,12 @@ module Main where
 
 import Data.Eq ((==))
 import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True))
 import Data.Function (($))
 import Control.Monad (Monad(return))
-import Data.Eq (Eq((==)))
 import System.IO (IO)
 import Prelude (error)
 

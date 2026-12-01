@@ -20,8 +20,7 @@ import qualified Data.Map.Strict as M
 import qualified Data.Set as S
 import Data.Either
 import Data.Maybe
-import GHC.Plugins (nameStableString, nameOccName, occNameString, isDerivedOccName)
-import GHC.Iface.Ext.Types
+import GHC.Plugins (nameOccName, occNameString, isDerivedOccName)
 import Language.Haskell.Syntax.Module.Name (hsModuleNameString)
 -- data EntityInfo
 --   =
@@ -50,7 +49,7 @@ type TypeSynonymFoo = Int
 data RecordFoo = RecordFoo { recordFoo :: Int }
 
 points :: [(Int,Int)]
-points = [(29,1), (31,9), (33,1), (35,6), (37,6), (39,7), (41,2), (43,9), (45,13), (46,13), (48,6), (50,30)]
+points = [(28,1), (30,9), (32,1), (34,6), (36,6), (38,7), (40,2), (42,9), (44,13), (45,13), (47,6), (49,30)]
 
 getIdentifierEntityInfo :: HieFile -> Identifier -> S.Set EntityInfo
 getIdentifierEntityInfo hf (Right ident) = M.findWithDefault S.empty ident (hie_entity_infos hf)

@@ -6,7 +6,6 @@ import Text.Show (Show)
 import System.IO (IO, print)
 import Prelude (error)
 
-import Data.List (isPrefixOf)
 import Data.Dynamic
 import Control.Exception as E
 

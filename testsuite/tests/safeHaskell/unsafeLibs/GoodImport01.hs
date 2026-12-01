@@ -11,10 +11,9 @@ import Data.Int (Int)
 import Text.Show (Show(show))
 import System.IO (IO, putStrLn)
 
-import Data.Typeable
-import Data.Dynamic
-import Data.Data
-
+import Data.Typeable ()
+import Data.Dynamic ()
+import Data.Data ()
 f :: Int
 f = 2
 

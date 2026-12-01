@@ -6,7 +6,6 @@ module T14554 where
 import Prelude (undefined)
 
 import Data.Kind
-import Data.Proxy
 
 type a ~> b = (a, b) -> Type
 

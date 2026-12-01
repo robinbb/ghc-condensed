@@ -8,10 +8,7 @@ module Hledger.Web.Handler.AddR
   , putAddR
   ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Aeson.Types (Result(..))
 import Data.List (intersperse)

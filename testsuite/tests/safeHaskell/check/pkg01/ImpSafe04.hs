@@ -8,7 +8,7 @@ module ImpSafe04 ( MyWord ) where
 -- like this if I can.
 
 import safe Data.Word
-import System.IO.Unsafe
+import System.IO.Unsafe ()
 
 type MyWord = Word
 

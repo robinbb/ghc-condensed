@@ -20,15 +20,12 @@ import Text.Show (Show(show))
 import System.IO (IO)
 import Prelude (error)
 
-import           Control.Applicative ((<*>))
 import           Data.ByteString.Builder
 import qualified Data.ByteString.Lazy as BSL
 import           Data.Foldable (forM_)
-import           Data.Functor ((<$>))
 import           Data.Traversable (forM)
 import qualified Data.ByteString as B
 import           Data.Maybe
-import           Data.Monoid (mconcat)
 import qualified Data.Text as T
 import           System.Directory
 import           Test.Hspec

@@ -12,9 +12,9 @@
 Conversion of 'Pandoc' documents to Ansi terminal output.
 -}
 module Text.Pandoc.Writers.ANSI ( writeANSI ) where
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 import Data.List (filter, foldr, length, lookup, map, notElem, null,
                   reverse, splitAt, sum, take, zipWith)
 import Data.Maybe (Maybe(Just, Nothing), maybe)

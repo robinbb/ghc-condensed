@@ -26,13 +26,8 @@ module Codec.Archive.Tar.Index.StringTable (
 
 import Prelude   hiding (lookup, id)
 import Data.List hiding (lookup, insert)
-import Data.Function (on)
 import Data.Word (Word32)
 import Data.Int  (Int32)
-import Data.Bits
-import Data.Monoid (Monoid(..))
-import Data.Monoid ((<>))
-import Control.Exception (assert)
 
 import qualified Data.Array.Unboxed as A
 import qualified Data.Array.Base as A
@@ -41,12 +36,10 @@ import qualified Data.Map.Strict        as Map
 import           Data.Map.Strict (Map)
 import qualified Data.ByteString        as BS
 import qualified Data.ByteString.Unsafe as BS
-import qualified Data.ByteString.Lazy   as LBS
 import Data.ByteString.Builder          as BS
 import Data.ByteString.Builder.Extra    as BS (byteStringCopy)
 import GHC.IO (unsafePerformIO)
 
-import Unsafe.Coerce (unsafeCoerce)
 import Codec.Archive.Tar.Index.Utils
 
 -- | An efficient mapping from strings to a dense set of integers.

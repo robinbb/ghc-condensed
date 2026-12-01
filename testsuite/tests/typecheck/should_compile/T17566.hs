@@ -1,7 +1,6 @@
 {-# LANGUAGE TypeFamilies #-}
 module T17566 where
 
-import Data.Kind
 import Data.Proxy
 import T17566a
 

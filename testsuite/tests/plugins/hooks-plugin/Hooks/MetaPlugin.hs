@@ -3,7 +3,6 @@ module Hooks.MetaPlugin (plugin) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
-import GHC.Types.SourceText
 import GHC.Plugins
 import GHC.Hs.Expr
 import Language.Haskell.Syntax.Extension

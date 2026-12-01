@@ -23,7 +23,7 @@ import qualified Data.Maybe
 import           Data.Monoid (Monoid(..))
 import           Data.Semigroup (Semigroup(..))
 import           Prelude
-    ((.), ($), (>>=), (=<<), return, (==), Int, id, Maybe(..), Monad,
+    ((.), ($), (=<<), return, Int, id, Maybe(..), Monad,
      Eq, Show, String, Functor, fst, snd)
 import qualified Prelude
 import qualified Safe

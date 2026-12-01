@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -fwarn-unused-imports #-}
 
 module T7454 where
 

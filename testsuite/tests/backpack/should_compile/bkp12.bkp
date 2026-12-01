@@ -6,7 +6,6 @@ unit p where
 unit r where
     dependency p[H=<H>]
     module M where
-        import Prelude
         import H
         a = x
 unit h-impl where

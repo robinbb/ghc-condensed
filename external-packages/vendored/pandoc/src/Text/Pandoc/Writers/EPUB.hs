@@ -12,9 +12,9 @@
 Conversion of 'Pandoc' documents to EPUB.
 -}
 module Text.Pandoc.Writers.EPUB ( writeEPUB2, writeEPUB3 ) where
-import Control.Monad (fail, (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 import Data.List (any, concat, concatMap, elem, filter, foldr, lookup, map,
                   null, takeWhile, zip, zipWith, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

@@ -30,7 +30,6 @@ import GHC.Word
 import GHC.Int
 import Data.Bits
 import Control.Monad
-import Unsafe.Coerce
 
 foreign import prim "test_lt" lt_s :: Int64# -> Int64# -> Int#
 foreign import prim "test_gt" gt_s :: Int64# -> Int64# -> Int#

@@ -6,8 +6,7 @@ module Hakyll.Web.Redirect
     , createRedirects
     ) where
 
-import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>))
 
 import Data.List (map, (++))
 import Data.Tuple (fst)

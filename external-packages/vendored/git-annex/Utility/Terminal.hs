@@ -13,9 +13,7 @@ module Utility.Terminal (
 	checkIsTerminal,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
 
 import Data.Bool (Bool)
 import Control.Monad (Monad(return))

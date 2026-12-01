@@ -3,7 +3,6 @@
 -- Import of the 'Data.Algorithm.Diff.Refinement' module is required for the
 -- LiquidHaskell specifications in this module, but is unused in the actual code.
 -- The following GHC option suppresses the unused import warning.
-{-# OPTIONS_GHC -Wno-unused-imports #-}
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  Data.Algorithm.DiffContext
@@ -43,7 +42,6 @@ import Text.Show (Show(show))
 import Prelude (Num((*), (-)))
 
 import Data.Algorithm.Diff (PolyDiff(..), Diff, getGroupedDiff)
-import Data.Algorithm.Diff.Refinement (noStuttering, noFFSS, headIsFirst, headIsSecond)
 import Data.Bifunctor
 import Text.PrettyPrint (Doc, text, empty, hcat)
 

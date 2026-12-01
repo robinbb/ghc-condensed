@@ -7,9 +7,6 @@
 
 module Assistant.WebApp.RepoId where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Bool (Bool)
 import Data.Eq (Eq((==)))
 import Data.Ord (Ord)

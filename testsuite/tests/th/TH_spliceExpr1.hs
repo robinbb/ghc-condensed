@@ -9,8 +9,6 @@ import Data.Function (($))
 import Data.Int (Int)
 import Prelude (Num((+)))
 
-import Language.Haskell.TH
-
 foo :: Int
 foo = $( [| ((+) $ 2) $ 2 |] )
 

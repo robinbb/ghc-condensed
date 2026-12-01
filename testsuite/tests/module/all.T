@@ -243,8 +243,8 @@ test('mod173', [extra_files(['Mod173_Aux.hs'])], multimod_compile, ['mod173', '-
 # mod174 has been deleted
 # mod175 is a sub-directory
 
-test('mod176', normal, compile, ['-fwarn-unused-imports'])
-test('mod177', normal, compile, ['-fwarn-unused-imports'])
+test('mod176', normal, compile_fail, [''])
+test('mod177', normal, compile_fail, [''])
 test('mod178', [extra_files(['Mod178_2.hs'])], multimod_compile_fail, ['mod178', '-v0'])
 
 test('mod179', [extra_files(['Mod179_A.hs'])], multimod_compile, ['mod179', '-v0'])
@@ -260,7 +260,7 @@ test('mod184', normal, compile, ['-Wprepositive-qualified-module'])
 test('mod185', normal, compile, ['-ddump-parsed-ast'])
 
 test('T1148', normal, compile, [''])
-test('T1074', normal, compile, [''])
+test('T1074', normal, compile_fail, [''])
 test('T1074a', normal, compile, [''])
 test('T414', normal, compile_fail, [''])
 test('T414a', normal, compile, [''])
@@ -274,7 +274,7 @@ test('T11432', normal, compile_fail, [''])
 test('T11432a', normal, compile_fail, [''])
 test('T12026', normal, compile_fail, [''])
 test('T11970', normal, compile_fail, [''])
-test('T11970A', [], multimod_compile, ['T11970A','-Wunused-imports'])
+test('T11970A', [], multimod_compile_fail, ['T11970A',''])
 test('T11970B', normal, compile_fail, [''])
 test('MultiExport', normal, compile, [''])
 test('T13528', normal, compile, [''])

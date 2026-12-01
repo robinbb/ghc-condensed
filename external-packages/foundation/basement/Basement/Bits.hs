@@ -43,11 +43,8 @@ import qualified Data.Bits as OldBits
 import Data.Maybe (fromMaybe)
 import Data.Proxy
 import GHC.Base hiding ((.))
-import GHC.Prim
-import GHC.Types
 import GHC.Word
 import GHC.Int
-import Basement.Compat.Primitive
 
 #if WORD_SIZE_IN_BITS < 64
 import GHC.IntWord64

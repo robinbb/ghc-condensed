@@ -63,7 +63,7 @@ module Data.Boring (
 
 import Prelude (Either (..), Functor (..), Maybe (..), const, (.))
 
-import Control.Applicative   (Const (..), (<$))
+import Control.Applicative   (Const (..))
 import Data.Functor.Compose  (Compose (..))
 import Data.Functor.Identity (Identity (..))
 import Data.Functor.Product  (Product (..))

@@ -15,7 +15,6 @@ import Data.Ord (Ord((>=)))
 import Data.Int (Int)
 import Prelude (Num((+), (-)))
 
-import Control.Arrow
 import Control.Monad
 
 import qualified Data.List as List

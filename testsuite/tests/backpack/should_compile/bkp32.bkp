@@ -2,13 +2,11 @@
 {-# LANGUAGE RoleAnnotations #-}
 unit prelude-sig where
     signature Prel where
-        import Prelude
         data List a = Nil | Cons a (List a)
 
 unit arrays-sig where
     dependency prelude-sig[Prel=<Prel>]
     signature Array where
-        import Prelude
         import Data.Kind (Type)
         import Prel
         data Arr (i :: Type) (e :: Type)
@@ -17,24 +15,21 @@ unit arrays-sig where
 unit structures where
     dependency arrays-sig[Prel=<Prel>, Array=<Array>]
     module Set where
-        import Prelude
         import Prel
         data S a = S (List a)
     module Graph where
         import Prelude
-        import Prel
+        import Prel ()
         import Array
         data G = G (Arr Int [Int])
     module Tree where
-        import Prelude
-        import Prel
+        import Prel ()
         import Graph
         data T = T G
 
 unit arrays-a where
     dependency prelude-sig[Prel=<Prel>]
     module Array where
-        import Prelude
         import Data.Kind (Type)
         import qualified Prel as P
         type role Arr representational representational
@@ -45,7 +40,6 @@ unit arrays-a where
 unit arrays-b where
     dependency prelude-sig[Prel=<Prel>]
     module Array where
-        import Prelude
         import Prel
         data Arr i e = ANil | ACons i e (Arr i e)
         -- NB: If you uncomment this, GHC decides to order the
@@ -99,7 +93,6 @@ unit applic-bot where
     dependency applic-left[Prel=<Prel>]
     dependency applic-right[Prel=<Prel>]
     module Bot where
-        import Prelude
         import Left
         import Right
         g = f x

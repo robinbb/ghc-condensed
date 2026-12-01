@@ -18,10 +18,6 @@ module Hakyll.Core.Provider.Internal
     ) where
 
 
-import Data.Eq ((==))
-import Control.Monad (fail)
-import Prelude (fromInteger, negate)
-
 import Data.List (map, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Bool (Bool(False, True), (||))

@@ -25,8 +25,6 @@ import PortablePixmap
 import Control.Parallel
 import Control.Parallel.Strategies
 -- import qualified NewStrategies as NS
-import Debug.Trace
-import Text.Printf
 default ()
 \end{code}
 \end{onlystandalone}

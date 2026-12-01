@@ -15,10 +15,6 @@ module Utility.Tense (
 	tenseWords,
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List (map, reverse)
 import Data.Bool (otherwise)
 import Data.Function (($), (.))

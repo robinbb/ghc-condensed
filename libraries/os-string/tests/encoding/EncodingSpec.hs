@@ -4,9 +4,8 @@
 
 module EncodingSpec where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 
 import Data.List (head, length)
 import Data.Maybe (Maybe(Nothing))

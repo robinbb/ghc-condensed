@@ -13,7 +13,6 @@ import Data.Eq (Eq((/=)))
 import System.IO (IO, print)
 import Prelude (type (~))
 
-import Data.Function (on)
 import Language.Haskell.TH.Syntax
 
 data a :~: b where

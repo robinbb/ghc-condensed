@@ -10,14 +10,13 @@ module TestUtil(
     ) where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Either (either)
 import Data.Bool (Bool, not, (&&), (||))
 import Data.Function (id, ($), (.))
 import Data.Functor ((<$>))
-import Data.Eq (Eq((/=), (==)))
+import Data.Eq (Eq((/=)))
 import Data.Ord (Ord((<), (>)))
 import Data.String (String)
 import Text.Show (Show(show))

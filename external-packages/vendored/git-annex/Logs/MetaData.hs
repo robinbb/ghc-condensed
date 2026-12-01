@@ -35,8 +35,7 @@ module Logs.MetaData (
 	copyMetaData,
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Bool (Bool(False, True), not, otherwise)
 import Data.Function (const, flip, ($))

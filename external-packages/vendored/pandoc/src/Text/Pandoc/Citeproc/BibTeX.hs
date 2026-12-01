@@ -20,9 +20,8 @@ module Text.Pandoc.Citeproc.BibTeX
     )
     where
 
-import Control.Monad (fail)
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (any, elem, filter, foldr, lookup, map, null, takeWhile,
                   (++))

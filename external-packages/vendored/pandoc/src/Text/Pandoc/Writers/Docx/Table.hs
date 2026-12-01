@@ -15,8 +15,8 @@ module Text.Pandoc.Writers.Docx.Table
   , RowType (..)
   ) where
 
-import Control.Monad (fail, (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>))
+import Prelude (fromInteger, fromRational)
 
 import Data.List (all, any, length, lookup, map, null, replicate, reverse,
                   sum, (++))

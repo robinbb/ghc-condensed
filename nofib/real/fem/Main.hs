@@ -13,7 +13,6 @@ import Data.String (String)
 import Text.Read (read)
 import System.IO (getContents)
 import Database
-import Vector
 import Displacement
 import Elemforce
 import PrintSource

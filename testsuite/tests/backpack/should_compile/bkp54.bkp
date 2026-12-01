@@ -8,7 +8,6 @@ unit p where
         import Prelude
         import Data.Word
     module M where
-        import Prelude
         import qualified A
         x = A.otherwise
         type T = A.Word

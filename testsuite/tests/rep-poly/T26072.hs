@@ -11,8 +11,6 @@
 module T26072 where
 
 import GHC.Exts
-import Data.Proxy
-import Data.Kind
 
 type UnboxedRep :: TYPE r -> RuntimeRep
 type family UnboxedRep b

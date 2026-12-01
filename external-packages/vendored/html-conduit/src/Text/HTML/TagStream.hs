@@ -26,7 +26,6 @@ import Text.Show (Show(show))
 import Prelude (Num((-)), error)
 
 import           Control.Applicative
-import           Control.Monad (unless)
 import           Control.Monad.Trans.Resource (MonadThrow)
 import           Data.Char
 import qualified Data.Conduit.List as CL
@@ -35,7 +34,6 @@ import           Data.Attoparsec.Text
 import           Data.Conduit
 import qualified Data.Conduit.Attoparsec as CA
 import           Data.Maybe (fromMaybe, isJust)
-import           Data.Monoid ((<>))
 import           Data.Text (Text)
 import qualified Data.Text as T
 import qualified Data.Text.Lazy as L

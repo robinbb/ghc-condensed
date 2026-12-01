@@ -19,7 +19,6 @@ import Data.String (String)
 import Prelude (Double)
 
 import Language.Haskell.TH
-import Language.Haskell.TH.Syntax
 import DocsInHiFileTHExternal
 
 f :: Int

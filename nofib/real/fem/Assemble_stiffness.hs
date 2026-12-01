@@ -20,7 +20,6 @@ import Data.Int (Int)
 import Prelude (Float, Num((-)))
 
 import Basics
-import Vector
 import Matrix
 import VBmatrix
 import DB_interface

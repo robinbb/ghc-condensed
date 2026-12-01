@@ -98,7 +98,6 @@ import           Control.Monad.IO.Class as MIO
 import           Control.Monad.Trans.Class as TC
 import           Control.Monad.Trans.Maybe
 import           Control.Monad.Trans.State
-import           Data.List (foldl')
 import           Data.Maybe
 import           GHC.Generics
 import           GHC.Prim

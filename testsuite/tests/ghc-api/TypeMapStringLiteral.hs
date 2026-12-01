@@ -14,14 +14,12 @@ import System.IO (IO)
 import Prelude (error, fromIntegral)
 
 import Control.Monad (unless)
-import qualified Data.ByteString.Char8 as BSC
 import qualified Data.ByteString.Short as SBS
 import Data.Char (ord)
 import Data.List (foldl')
 import GHC.Core.Map.Type (TypeMap, emptyTypeMap, extendTypeMap, foldTypeMap)
 import GHC.Core.Type (Type, mkStrLitTy)
-import GHC.Data.FastString (FastString (..), FastZString (..))
-import GHC.Utils.Encoding (zEncodeString)
+import GHC.Data.FastString (FastString (..))
 
 main :: IO ()
 main = do

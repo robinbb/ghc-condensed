@@ -19,7 +19,7 @@ module Text.Pandoc.Readers.Markdown (
   yamlToRefs ) where
 
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 
 import Data.List (all, concat, drop, elem, filter, foldr, init, length,
                   lookup, map, notElem, null, repeat, replicate, reverse,

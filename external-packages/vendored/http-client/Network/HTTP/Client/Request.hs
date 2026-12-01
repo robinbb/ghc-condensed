@@ -61,7 +61,6 @@ import Prelude (Num((+)), fromIntegral)
 
 import Data.Int (Int64)
 import Data.Maybe (fromMaybe, isNothing)
-import Data.Monoid (mempty, mappend, (<>))
 import Data.String (IsString(..))
 import Data.Char (toLower)
 import Control.Applicative as A ((<$>))

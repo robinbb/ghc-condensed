@@ -18,9 +18,6 @@ module Utility.LockPool.PidLock (
 	checkSaneLock,
 ) where
 
-import Data.Eq ((==))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Tuple (fst)
 import Data.Bool (Bool(False, True))
 import Data.Function (const, ($), (.))

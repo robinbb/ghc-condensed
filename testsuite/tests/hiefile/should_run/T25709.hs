@@ -15,13 +15,7 @@ import Data.String (String)
 import Text.Show (Show(show))
 
 import TestUtils
-import qualified Data.Map.Strict as M
-import qualified Data.Set as S
-import Data.Either
 import Data.Maybe
-import Data.Bifunctor (first)
-import GHC.Plugins (moduleNameString, nameStableString, nameOccName, occNameString, isDerivedOccName)
-import GHC.Iface.Ext.Types
 
 
 import Data.Typeable
@@ -43,7 +37,7 @@ useQC :: forall c a. (c a, forall x. c x => Show x) => a -> String
 useQC x = show x
 
 points :: [(Int,Int)]
-points = [(33,26),(40,5), (43,13)]
+points = [(27,26),(34,5), (37,13)]
 
 main = do
   (df, hf) <- readTestHie "T25709.hie"

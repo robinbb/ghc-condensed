@@ -29,7 +29,6 @@ import           Data.Bits hiding (complement, popCount, bit, testBit
                                   , rotateL, rotateR, shiftL, shiftR)
 import qualified Data.Bits as Bits
 import           Data.Function (on)
-import           Foreign.C
 import           Foreign.Ptr
 import           Foreign.Storable
 

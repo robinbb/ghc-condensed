@@ -13,7 +13,6 @@ import System.IO (IO, print)
 import Prelude (Integer, Num((*), (+)), error)
 import Data.STRef.Lazy
 import Control.Monad.ST.Lazy as L
-import Control.Monad.ST.Strict as S
 import qualified Data.STRef as S
 import Data.Function (fix)
 import System.IO (hPutStrLn, stderr)

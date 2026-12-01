@@ -43,8 +43,6 @@ import Data.Time.Orphans ()
 import Data.Time.Calendar.Types
 
 import Data.Time.Clock
-import Data.Fixed (Pico, Fixed (MkFixed))
-import Debug.Trace
 
 #if !MIN_VERSION_time(1,15,0)
 pattern Picoseconds :: Integer -> DiffTime

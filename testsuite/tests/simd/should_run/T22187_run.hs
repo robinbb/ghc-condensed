@@ -14,8 +14,6 @@ import Prelude (Integer, fromIntegral)
 
 import GHC.Exts
 import GHC.Int
-import GHC.Word
-import GHC.Float
 
 foo :: (# Int64X2# | Bool | DoubleX2# #)
     -> (# Integer | (# FloatX4#, Int64#, Int64# #) | Char #)

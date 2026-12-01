@@ -4,10 +4,8 @@
 module KeyValue (main) where
 
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))
@@ -16,14 +14,11 @@ import Control.Monad (Monad(return))
 import Data.String (String)
 
 import           Data.Acid
-import           Data.Acid.Remote
 
-import           Control.Applicative
 import           Control.Monad.Reader
 import           Control.Monad.State
 import           Data.SafeCopy
 import           System.Environment
-import           System.Exit
 import           System.IO
 
 import qualified Data.Map             as Map

@@ -24,7 +24,6 @@ SPJ note: the type signature on "multiply" should be
 
 module ShouldSucceed( Group, Ring ) where
 
-import qualified Prelude( Ord(..), Eq(..), Num(..) )
 import Prelude hiding( Ord(..), Eq(..), Num(..) )
 -- The class method below was called fromInteger: with the syntax rebindable
 -- it would capture the module's own literals, so the Prelude's is imported

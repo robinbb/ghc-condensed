@@ -24,8 +24,6 @@ import Prelude (Integral, Num, type (~))
 
 import Data.Int (Int64)
 import Data.MonoTraversable
-import Data.Monoid (Monoid)
-import Control.Applicative (Applicative)
 
 -- | Synonym for 'ofoldMap'
 --

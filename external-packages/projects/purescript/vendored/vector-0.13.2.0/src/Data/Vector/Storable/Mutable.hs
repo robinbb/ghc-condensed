@@ -105,7 +105,7 @@ import GHC.Ptr (Ptr(..))
 import Prelude
   ( Ord, Bool, Maybe, IO, Ordering(..)
   , return, otherwise, error, undefined, max, div, quot, maxBound, show
-  , (-), (*), (<), (>), (>=), (==), (&&), (||), (.), ($), (++) )
+  , (-), (*), (<), (>), (>=), (&&), (||), (.), ($), (++) )
 
 import Data.Typeable ( Typeable )
 

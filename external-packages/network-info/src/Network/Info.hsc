@@ -22,7 +22,7 @@ import Text.Show (Show(show))
 import System.IO (IO)
 import Prelude (Num((+)), fromIntegral)
 
-import Data.Bits ((.&.), shiftR, shiftL)
+import Data.Bits (shiftR, shiftL)
 import Data.List (intersperse)
 import Data.Word
 import Foreign.C.String

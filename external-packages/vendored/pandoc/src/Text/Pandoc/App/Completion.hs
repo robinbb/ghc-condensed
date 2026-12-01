@@ -18,9 +18,8 @@ so no call to pandoc is made while completing.
 -}
 module Text.Pandoc.App.Completion ( generateCompletion ) where
 
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (concat, concatMap, map, take, unwords, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

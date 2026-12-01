@@ -4,7 +4,6 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import GHC.Hs
 import GHC.Plugins
-import GHC.Types.Fixity
 import qualified GHC.Types.Name.Occurrence as NameSpace
 
 plugin :: Plugin

@@ -15,7 +15,6 @@ import Prelude (Integral(div, divMod, mod, quot, quotRem, rem, toInteger),
 
 import Data.Proxy (Proxy)
 import Test.QuickCheck hiding ((.&.))
-import Test.QuickCheck.Property (Property)
 
 import Test.QuickCheck.Classes.Internal (Laws(..), myForAllShrink)
 

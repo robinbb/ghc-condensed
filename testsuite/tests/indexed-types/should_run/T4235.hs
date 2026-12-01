@@ -12,8 +12,6 @@ import Data.Int (Int)
 import Text.Show (Show)
 import System.IO (print)
 
-import Data.Ix
-
 -- Deriving Enum with phantom type parameter
 data T a = R | S | T deriving( Enum, Show )
 

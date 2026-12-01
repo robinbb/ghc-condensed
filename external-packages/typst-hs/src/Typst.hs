@@ -6,10 +6,6 @@ module Typst
   )
 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Typst.Evaluate
 import Typst.Parse
 import Typst.Syntax

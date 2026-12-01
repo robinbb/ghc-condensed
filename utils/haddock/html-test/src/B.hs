@@ -1,6 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
 module B ( module A, test, reExport, X(..) ) where
-import GHC.Records (getField)
 import Prelude
 import A ( A(..), test2, reExport, X(..) )
 

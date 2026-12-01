@@ -13,7 +13,7 @@ import Data.List (concat, foldr, (++))
 import Data.Tuple (snd)
 import Data.Functor (Functor(fmap))
 import Control.Monad (Monad(return, (>>=)), sequence_)
-import Control.Applicative (Applicative(liftA2, pure, (*>), (<*), (<*>)))
+import Control.Applicative (Applicative)
 import Data.Int (Int)
 import Prelude (Num((-)), undefined)
 

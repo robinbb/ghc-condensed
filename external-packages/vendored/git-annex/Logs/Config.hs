@@ -14,10 +14,6 @@ module Logs.Config (
 	loadGlobalConfig,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Bool (Bool(True), not)
 import Data.Function (($), (.))
 import Data.Eq (Eq((/=)))

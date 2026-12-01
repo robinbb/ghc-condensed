@@ -13,7 +13,6 @@ import Text.Show (Show(show))
 import Prelude (Num((+)))
 
 import System.IO
-import Control.Concurrent
 import System.Mem
 
 main :: IO ()

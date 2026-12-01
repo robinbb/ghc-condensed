@@ -8,3 +8,6 @@ data T = A | B | C
 
 t :: T
 t = A
+
+-- the hiding import above is the test; an unused import is an error
+_u = helperUsed

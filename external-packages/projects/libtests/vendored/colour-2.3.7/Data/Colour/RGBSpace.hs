@@ -58,7 +58,6 @@ import Data.Monoid (Monoid(mempty))
 import Prelude (Floating((**)), Fractional(recip), Num((*)), Real,
                 realToFrac)
 
-import Data.Colour.CIE.Chromaticity
 import Data.Colour.Matrix
 import Data.Colour.RGB
 import Data.Colour.SRGB.Linear

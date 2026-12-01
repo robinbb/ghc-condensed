@@ -45,8 +45,6 @@ module Text.Pandoc.Readers.Docx.Parse.Styles (
   , defaultRunStyle
   , checkOnOff
   ) where
-import Control.Monad (fail, (>>))
-import Prelude (fromRational, negate)
 import Data.List (concatMap, map, (++))
 import Data.Either (Either(Left, Right))
 import Data.Bool (Bool(False, True), otherwise)

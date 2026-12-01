@@ -1,7 +1,6 @@
 -- !!! Open a non-existent file for writing
 
 import Control.Monad
-import Data.Char
 import System.Directory
 import System.IO
 

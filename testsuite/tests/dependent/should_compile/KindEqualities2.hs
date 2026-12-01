@@ -13,7 +13,6 @@ import Data.Int (Int)
 import System.IO (print)
 
 import Data.Kind
-import GHC.Exts ( Any )
 
 data Kind = Star | Arr Kind Kind
 

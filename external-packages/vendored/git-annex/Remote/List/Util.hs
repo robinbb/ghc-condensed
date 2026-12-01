@@ -7,10 +7,6 @@
 
 module Remote.List.Util where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Tuple (fst)
 import Data.Bool (Bool, not)
 import Data.Function (($), (.))

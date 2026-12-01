@@ -18,9 +18,7 @@ module Text.Pandoc.Data ( readDefaultDataFile
                         , getDataFileNames
                         , defaultUserDataDir
                         ) where
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
 import Data.List (foldr, lookup, map, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (fst)

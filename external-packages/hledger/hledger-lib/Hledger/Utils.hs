@@ -74,8 +74,8 @@ module Hledger.Utils (
 )
 where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational)
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
 
 import Data.List (all, break, concat, dropWhile, foldl', foldr, iterate,
                   length, map, null, unlines, (++), (!!))

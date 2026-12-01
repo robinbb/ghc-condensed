@@ -13,9 +13,7 @@
 
 module CmdLine.Seek where
 
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Tuple (fst, snd)
 import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))

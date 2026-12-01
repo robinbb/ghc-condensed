@@ -13,9 +13,7 @@ module Benchmarks.Stream
     , benchmark
     ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
 
 import Data.Char (Char)
 import Data.Function (($))

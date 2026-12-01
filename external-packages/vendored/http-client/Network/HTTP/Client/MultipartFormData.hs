@@ -64,7 +64,6 @@ import Data.Ord (Ord((>=)))
 import Data.Int (Int)
 import Data.String (String)
 import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mconcat, mempty))
 import Text.Show (Show(showsPrec), showParen, showString)
 import Prelude (Num(fromInteger), fromIntegral)
 import qualified Prelude (concat, filter)
@@ -72,8 +71,6 @@ import qualified Prelude (concat, filter)
 import Network.HTTP.Client hiding (streamFile)
 import Network.Mime
 import Network.HTTP.Types (hContentType, methodPost, Header())
-import Data.Monoid ((<>))
-import Data.Foldable (foldMap)
 
 import Blaze.ByteString.Builder
 

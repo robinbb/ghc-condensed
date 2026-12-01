@@ -8,7 +8,7 @@ import Tags
 
 import Core_datatype
 
-import Type_defs
+import Type_defs ()
 
 type Global_state = ( Int , [Attribute] , Tag_table )
 

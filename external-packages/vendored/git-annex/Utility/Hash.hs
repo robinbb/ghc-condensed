@@ -9,9 +9,7 @@
 
 module Utility.Hash (module X, props_hashes_stable) where
 
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (map, (++))
 import Data.Bool (Bool)

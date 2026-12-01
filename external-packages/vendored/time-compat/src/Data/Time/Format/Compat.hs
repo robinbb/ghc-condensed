@@ -34,9 +34,6 @@ import Data.Time.Format hiding (parseTimeM)
 import Data.Time.Format
 #endif
 
-import qualified Control.Monad.Fail as Fail
-import qualified Data.Time.Format
-
 -- parseTimeM has always Fail.MonadFail constraint
 #if !MIN_VERSION_time(1,9,0)
 -- | Parses a time value given a format string.

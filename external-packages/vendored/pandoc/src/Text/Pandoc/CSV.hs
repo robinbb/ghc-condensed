@@ -16,9 +16,7 @@ module Text.Pandoc.CSV (
   ParseError
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either)

@@ -12,25 +12,15 @@
 
 module Database.Persist.TH.SharedPrimaryKeyImportedSpec where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Maybe (Maybe(Just))
 import Data.Function (($))
 import Data.String (String)
 
 import TemplateTestImports
-
-import Control.Monad.IO.Class
-import Data.Proxy
-import Database.Persist
-import Database.Persist.Sql
-import Database.Persist.Sql.Util
-import Database.Persist.TH
-import Language.Haskell.TH
-import Test.Hspec
 
 import Database.Persist.TH.SharedPrimaryKeySpec (User, UserId)
 

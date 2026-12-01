@@ -11,7 +11,6 @@ import Data.Int (Int)
 import Prelude (Num((+)))
 
 import Data.Kind (Type)
-import Language.Haskell.TH hiding (Type)
 
 -- We recognize different inputs from the user
 data Inputs = A | B

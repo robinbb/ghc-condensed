@@ -21,8 +21,6 @@ import Data.Bool (otherwise)
 import Data.Function (($), (.))
 import Data.Eq (Eq((==)))
 
-import           Data.List (foldl')
-
 import           Crypto.Data.Padding (pad, Format (ZERO))
 import           Crypto.Cipher.Types
 import           Crypto.Error (throwCryptoError)

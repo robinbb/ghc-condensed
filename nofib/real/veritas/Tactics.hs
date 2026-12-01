@@ -4,8 +4,8 @@ import Data.List (map, zip)
 import Data.Bool (Bool(True))
 import Data.String (String)
 
-import Core_datatype
-import X_interface
+import Core_datatype ()
+import X_interface ()
 
 import Vtslib
 
@@ -19,7 +19,7 @@ import Edlib
 
 import Goals
 
-import Tags	-- partain
+import Tags ()
 
 import Tree
 

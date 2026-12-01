@@ -6,7 +6,6 @@
 
 module Ifoldl (module Ifoldl) where
 
-import Data.Kind (Type)
 import Data.Type.Equality
 import Prelude hiding (reverse)
 

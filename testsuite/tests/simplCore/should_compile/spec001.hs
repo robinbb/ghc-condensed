@@ -89,7 +89,6 @@ import GHC.IO (IO(..))
 import Foreign
 import Data.Typeable
 import Data.Char
-import qualified Data.List
 import System.IO
 
 -- -----------------------------------------------------------------------------

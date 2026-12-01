@@ -7,10 +7,6 @@
 
 module Assistant.Types.CredPairCache where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import System.IO (IO)
 
 import Types.Creds

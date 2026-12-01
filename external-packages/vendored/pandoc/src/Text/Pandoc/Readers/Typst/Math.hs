@@ -8,8 +8,8 @@ where
 
 import Control.Monad ((>>))
 import Data.String (fromString)
-import GHC.IsList (fromList, fromListN, toList)
-import Prelude (fromInteger, fromRational, negate)
+import GHC.IsList (fromListN, toList)
+import Prelude (fromInteger)
 
 import Data.List (any, cycle, init, length, map, maximum, null, replicate,
                   reverse, take)

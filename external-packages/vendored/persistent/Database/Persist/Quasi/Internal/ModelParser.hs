@@ -62,7 +62,6 @@ import Control.Monad.Writer
 import Data.Char (isSpace)
 import Data.Either (partitionEithers)
 import Data.Foldable (fold)
-import Data.Functor.Identity
 import Data.List (intercalate)
 import Data.List.NonEmpty (NonEmpty (..))
 import qualified Data.List.NonEmpty as NEL

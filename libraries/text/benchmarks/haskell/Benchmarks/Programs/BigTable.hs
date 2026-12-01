@@ -12,9 +12,9 @@ module Benchmarks.Programs.BigTable
     ) where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (map, replicate)
 import Data.Function (($), (.))

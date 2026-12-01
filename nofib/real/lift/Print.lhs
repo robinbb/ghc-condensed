@@ -11,7 +11,6 @@
 > import Text.Show (Show(show))
 > import Prelude (Integer, Num((+), (-)))
 > import LambdaLift
-> import Utilities
 
 This section gives a small pretty-printer for the language.
 

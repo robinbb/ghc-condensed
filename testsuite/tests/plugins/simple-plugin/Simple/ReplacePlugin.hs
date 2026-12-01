@@ -4,16 +4,12 @@ module Simple.ReplacePlugin(plugin) where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
-import GHC.Types.Unique.FM
 import GHC.Plugins
-import qualified GHC.Utils.Error
 import GHC.Types.TyThing
 import GHC.Tc.Utils.Env (lookupGlobal)
 
 import Debug.Trace
 import Data.Bifunctor (second)
-import Control.Monad
-import qualified Language.Haskell.TH as TH
 import Data.List (isSuffixOf)
 
 woz :: Int -> Int

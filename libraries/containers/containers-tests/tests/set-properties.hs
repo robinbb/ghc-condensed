@@ -1,6 +1,6 @@
 import qualified Data.IntSet as IntSet
 import Data.Coerce (coerce)
-import Data.List (nub, sort, sortBy)
+import Data.List (nub, sort)
 import qualified Data.List as List
 import Data.Maybe (isJust, fromJust)
 import qualified Data.Maybe as Maybe
@@ -18,8 +18,7 @@ import Control.Monad.Trans.Class
 import Data.Functor.Identity
 import Data.Foldable (all)
 import Data.Proxy (Proxy(..))
-import Data.Ord (Down(..), comparing)
-import Control.Applicative (liftA2)
+import Data.Ord (Down(..))
 import Data.List.NonEmpty (NonEmpty(..))
 import qualified Data.List.NonEmpty as NE
 

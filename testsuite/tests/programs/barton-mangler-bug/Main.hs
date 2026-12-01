@@ -4,7 +4,7 @@ import Data.List ((++))
 import System.IO (putStrLn)
 import Physical
 import Basic
-import TypesettingTricks
+import TypesettingTricks ()
 import PlotExample
 import Expected
 sinExample:: SignalRep Time Voltage

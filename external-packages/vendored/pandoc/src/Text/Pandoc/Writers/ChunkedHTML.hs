@@ -14,9 +14,9 @@ linked HTML documents, split by sections.
 module Text.Pandoc.Writers.ChunkedHTML (
   writeChunkedHTML
   ) where
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 import Data.List (foldr, map, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right), either)

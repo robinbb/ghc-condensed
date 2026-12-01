@@ -10,7 +10,6 @@ import Data.Int (Int)
 import System.IO (print, putStrLn)
 
 import Numeric
-import Data.Char
 
 --showDec :: Integral a => a -> ShowS
 showDec = showInt

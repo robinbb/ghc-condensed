@@ -22,10 +22,7 @@ module Text.Pandoc.Readers.HTML.TagCategories
   )
 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Set (Set, fromList, unions)
 import Data.Text (Text)

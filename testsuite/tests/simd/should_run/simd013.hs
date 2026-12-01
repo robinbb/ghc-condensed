@@ -10,7 +10,6 @@ import Control.Monad ((>>))
 import System.IO (IO, print)
 
 import GHC.Exts
-import GHC.Prim
 
 foreign import ccall unsafe "sub"
   sub :: DoubleX2# -> DoubleX2# -> DoubleX2#

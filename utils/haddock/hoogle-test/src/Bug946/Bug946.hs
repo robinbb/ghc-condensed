@@ -5,8 +5,6 @@ module Bug946 (
   pattern TwoPointFive,
 ) where
 
-import GHC.Records (getField)
-
 import Prelude
 
 -- | A wrapper around 'Int'

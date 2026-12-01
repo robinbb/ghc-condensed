@@ -5,7 +5,6 @@ module SAKS_033 where
 import Data.Bool (Bool(True))
 
 import Data.Kind
-import Data.Proxy
 
 type C :: i -> Constraint
 class C (a :: zzz) where

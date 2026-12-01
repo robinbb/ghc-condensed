@@ -20,9 +20,7 @@ module Text.Pandoc.Citeproc.Name
     )
     where
 
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (break, init, last, map, null, span)
 import Data.Maybe (Maybe(Just, Nothing))

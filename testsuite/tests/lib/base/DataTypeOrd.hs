@@ -7,7 +7,6 @@ import Control.Monad ((>>))
 import Data.Function (($))
 import System.IO (IO, print)
 
-import Data.Type.Ord
 import GHC.TypeLits
 
 data Prox t = Prox

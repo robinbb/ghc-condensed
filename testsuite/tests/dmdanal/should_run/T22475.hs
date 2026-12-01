@@ -10,7 +10,6 @@ import Data.Int (Int)
 import System.IO (IO)
 import Prelude (Integer, Num((+)), seq)
 import Control.Monad
-import Control.Exception
 import GHC.Conc
 import System.Timeout
 

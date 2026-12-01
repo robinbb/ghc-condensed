@@ -11,7 +11,6 @@ import Data.Function ((.))
 import Data.Int (Int)
 import Text.Show (Show(show))
 
-import Geomfuns
 import Auxprogfuns
 
 concrep :: Int -> [a] -> [a]

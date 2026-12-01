@@ -34,9 +34,7 @@ module Hledger.Reports.ReportTypes
 , prrAdd
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (last, map, unwords)
 import Data.Maybe (Maybe(Just, Nothing))

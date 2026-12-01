@@ -48,7 +48,7 @@ import           Test.Tasty (TestTree, TestName, testGroup)
 import           Test.Tasty.QuickCheck
                    ( Arbitrary(..), oneof, choose, listOf, elements
                    , counterexample, ioProperty, Property, testProperty
-                   , (===), (.&&.), conjoin, forAll, forAllShrink
+                   , (===), (.&&.), conjoin, forAllShrink
                    , UnicodeString(..), NonNegative(..), Positive(..)
                    , mapSize, (==>)
                    )

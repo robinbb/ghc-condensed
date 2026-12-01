@@ -12,7 +12,6 @@ import Data.Word
 import Foreign.Marshal.Alloc
 import Foreign.Storable
 import Numeric
-import GHC.Ptr
 
 main :: IO ()
 main = do

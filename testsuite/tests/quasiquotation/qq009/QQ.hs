@@ -6,7 +6,6 @@ import Prelude (undefined)
 
 import Language.Haskell.TH.Quote
 import Language.Haskell.TH.Syntax
-import Language.Haskell.TH
 
 pq = QuasiQuoter { quoteDec = \_ -> return [sig],
                    quoteType = \_ -> undefined,

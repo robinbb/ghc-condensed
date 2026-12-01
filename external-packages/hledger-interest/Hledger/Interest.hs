@@ -9,8 +9,6 @@ module Hledger.Interest
   )
   where
 
-import Prelude (fromRational)
-
 import Data.List ((++))
 import Data.Tuple (fst)
 import Data.Bool (not, (&&))

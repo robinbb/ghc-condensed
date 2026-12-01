@@ -91,8 +91,7 @@ import qualified Data.Vector.Fusion.Stream.Monadic as S
 
 import Prelude
   ( Eq, Ord, Num, Enum, Monad, Bool, Ordering, Int, Maybe
-  , compare, return, seq
-  , (==), (.) )
+  , compare, return, seq, (.) )
 
 import Data.Functor.Classes (Eq1 (..), Ord1 (..))
 import GHC.Base ( build )

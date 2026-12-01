@@ -20,11 +20,7 @@ import Data.String (String)
 import Prelude (error)
 
 import GHC
-import GHC.Driver.Session
-import GHC.Driver.Backend
 import GHC.Utils.Monad ( MonadIO(..) )
-import GHC.Types.Basic ( failed )
-import GHC.Data.Bag        ( bagToList )
 import System.Environment
 import Control.Monad
 import System.IO

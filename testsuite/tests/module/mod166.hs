@@ -2,7 +2,7 @@
 module M where
 
 import Mod164_A as A
-import Mod164_B
+import Mod164_B ()
 
 f x = 
   case x of

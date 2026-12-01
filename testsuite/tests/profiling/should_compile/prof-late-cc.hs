@@ -2,7 +2,6 @@
 module Test where
 
 import GHC.Exts
-import GHC.Types
 
 -- This caused problems during implementation.
 -- See #20938

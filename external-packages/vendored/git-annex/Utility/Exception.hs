@@ -26,8 +26,6 @@ module Utility.Exception (
 	catchPermissionDenied,
 ) where
 
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right), either)
 import Data.Bool (Bool(False), otherwise)

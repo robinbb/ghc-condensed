@@ -29,9 +29,7 @@ module Yesod.Routes.TH.Types
     , flatten
     ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (concatMap, foldl', map)
 import Data.Maybe (Maybe(Just, Nothing))
@@ -47,7 +45,6 @@ import Data.String (String)
 import Text.Show (Show)
 
 import Language.Haskell.TH.Syntax
-import Data.List (foldl')
 import Data.List.NonEmpty (NonEmpty (..))
 import qualified Data.List.NonEmpty as NonEmpty
 import Data.Set (Set)

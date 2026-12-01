@@ -46,9 +46,7 @@ module Hakyll.Web.Meta.JSONLD
   ) where
 
 import Data.Eq ((==))
-import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (either)

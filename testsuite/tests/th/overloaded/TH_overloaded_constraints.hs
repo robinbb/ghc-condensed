@@ -7,8 +7,6 @@ import Prelude (Num((+)))
 -- Test that constraints are collected properly from nested splices
 
 import Language.Haskell.TH
-import Language.Haskell.TH.Syntax
-import Data.Functor.Identity
 
 class C m where
   cid :: m a -> m a

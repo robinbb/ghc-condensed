@@ -2,7 +2,7 @@
 module Cheapskate.Html (renderDoc, renderBlocks, renderInlines) where
 import Data.String (fromString)
 import Prelude (fromInteger)
-import Data.List (length, map, null, span, (++), (!!))
+import Data.List (map, span, (++), (!!))
 import Data.Bool (Bool(..), not, otherwise, (&&), (||))
 import Data.Function (id, ($), (.))
 import Control.Monad (mapM_)
@@ -22,7 +22,6 @@ import Data.Monoid
 #if !(MIN_VERSION_base(4,8,0))
 import Data.Foldable (foldMap)
 #endif
-import Data.Foldable (toList)
 import qualified Data.Text as T
 import qualified Data.Text.Lazy as TL
 import Data.List (intersperse)

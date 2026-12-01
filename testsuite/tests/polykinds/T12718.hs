@@ -6,7 +6,6 @@ module Main where
 import Prelude hiding (Eq (..), Num(..))
 import qualified Prelude as P
 import GHC.Exts
-import GHC.Types
 
 class XNum (a :: TYPE rep) where
   (+) :: a -> a -> a

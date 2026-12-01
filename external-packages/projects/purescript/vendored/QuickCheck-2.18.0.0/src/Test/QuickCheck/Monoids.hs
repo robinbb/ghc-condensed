@@ -9,7 +9,7 @@ module Test.QuickCheck.Monoids
 
 import Data.Bool (Bool(False, True))
 import Data.Function ((.))
-import Data.Semigroup (Semigroup((<>)))
+import Data.Semigroup (Semigroup)
 import Data.Monoid (Monoid(mappend, mconcat, mempty))
 
 #ifndef NO_SEMIGROUP

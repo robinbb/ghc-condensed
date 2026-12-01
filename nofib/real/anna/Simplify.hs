@@ -9,7 +9,6 @@ import Data.List (foldl, foldr1, map, null, (++))
 import Data.Eq (Eq((==)))
 import BaseDefs
 import Utils
-import MyUtils
 import AbstractVals2
 import AbstractEval2
 import Apply

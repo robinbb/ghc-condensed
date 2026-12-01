@@ -6,7 +6,6 @@
 
 module Main where
 
-import Data.Kind
 import GHC.Exts
 import GHC.IO
 

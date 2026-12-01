@@ -4,8 +4,6 @@
 -- example taken from the GHC documentation
 module QuasiQuote where
 
-import GHC.Records (getField)
-
 import Prelude
 
 import QuasiExpr

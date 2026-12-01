@@ -3,7 +3,6 @@
 import Control.Monad ((>>=), (>>))
 import System.IO (IO, print)
 import Foreign
-import Foreign.C.Types
 
 main = do
     wprint <- wrap8 print

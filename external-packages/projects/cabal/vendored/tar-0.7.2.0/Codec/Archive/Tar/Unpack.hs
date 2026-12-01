@@ -30,8 +30,6 @@ import Codec.Archive.Tar.PackAscii (filePathToOsPath)
 import Data.Bits
          ( testBit )
 import Data.List (partition, nub)
-import Data.Maybe ( fromMaybe )
-import qualified Data.ByteString.Char8 as Char8
 import qualified Data.ByteString.Lazy as BS
 import Prelude hiding (writeFile)
 import System.File.OsPath
@@ -55,11 +53,10 @@ import System.Directory.OsPath
       setOwnerSearchable )
 import Control.Exception
          ( Exception, throwIO, handle )
-import System.IO ( stderr, hPutStr )
-import System.IO.Error ( ioeGetErrorType, isPermissionError )
+import System.IO.Error ( ioeGetErrorType )
 import GHC.IO (unsafeInterleaveIO)
 import Data.Foldable (traverse_)
-import GHC.IO.Exception (IOErrorType(InappropriateType, IllegalOperation, PermissionDenied, InvalidArgument))
+import GHC.IO.Exception (IOErrorType(IllegalOperation, PermissionDenied, InvalidArgument))
 import Data.Time.Clock.POSIX
          ( posixSecondsToUTCTime )
 import Control.Exception as Exception

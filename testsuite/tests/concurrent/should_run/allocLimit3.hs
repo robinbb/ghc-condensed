@@ -10,7 +10,6 @@ import System.IO (print)
 import Prelude (Num((*)))
 
 import GHC.Conc
-import Control.Concurrent
 import Control.Exception
 
 main = do

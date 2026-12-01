@@ -71,7 +71,7 @@ test('T4042', normal, compile_fail, [''])
 
 test('mc13', normal, compile_fail, [''])
 test('mc14', normal, compile_fail, [''])
-test('T5211', normal, compile, [''])  # Warnings only
+test('T5211', normal, compile_fail, [''])  # Warnings only
 test('T1595a', normal, compile_fail, [''])
 test('T5281', normal, multimod_compile, ['T5281', '-v0'])  # Warnings only
 test('T5372', [], multimod_compile_fail, ['T5372', '-v0'])
@@ -93,12 +93,12 @@ test('T6148d', normal, compile_fail, [''])
 test('T7164', normal, compile_fail, [''])
 test('T7338', normal, compile_fail, [''])
 test('T7338a', normal, compile_fail, [''])
-test('T7454', normal, compile, [''])
+test('T7454', normal, compile_fail, [''])
 test('T7906', normal, compile_fail, [''])
 test('T7937', normal, compile_fail, [''])
 test('T7943', normal, compile_fail, [''])
 test('T8448', normal, compile_fail, [''])
-test('T8149', normal, compile, [''])
+test('T8149', normal, compile_fail, [''])
 test('RnStaticPointersFail01', [], compile_fail, [''])
 test('RnStaticPointersFail02', [], compile_fail, [''])
 test('RnStaticPointersFail03', [], compile_fail, ['-dsuppress-uniques'])

@@ -10,10 +10,8 @@
 
 module Remote.External.AsyncExtension (runRelayToExternalAsync) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Bool (Bool(True))
 import Data.Function (($), (.))

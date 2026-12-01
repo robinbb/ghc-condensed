@@ -16,7 +16,6 @@ import Data.Monoid (Monoid(mappend, mempty))
 import           Blaze.ByteString.Builder
 import           Data.ByteString (ByteString)
 import qualified Data.ByteString.Char8 as B
-import           Data.Monoid (mappend, mempty)
 import           Data.String
 import           Data.Text (Text)
 import qualified Data.Text.Encoding as T

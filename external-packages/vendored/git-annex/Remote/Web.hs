@@ -7,9 +7,6 @@
 
 module Remote.Web (remote, getWebUrls) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Either (Either(Right), either)
 import Data.Tuple (fst, snd)
 import Data.Bool (Bool(False, True), not, otherwise, (&&))

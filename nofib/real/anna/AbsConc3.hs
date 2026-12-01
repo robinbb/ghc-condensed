@@ -12,7 +12,6 @@ import Data.Ord (Ord((<)))
 import Data.Int (Int)
 import Prelude (Num((+)))
 import BaseDefs
-import Utils
 import MyUtils
 import AbstractVals2
 import SuccsAndPreds2

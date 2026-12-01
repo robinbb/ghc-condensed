@@ -3,12 +3,10 @@ module Test.Calendar.Year (
 ) where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Bool (Bool(False), (&&))
 import Data.Function (id, ($))
-import Data.Eq (Eq((==)))
 import Data.Ord (Ord((>=)))
 import Data.Enum (Enum(succ))
 

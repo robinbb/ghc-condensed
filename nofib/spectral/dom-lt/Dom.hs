@@ -34,7 +34,6 @@ module Dom (
   ,parents,ancestors
 ) where
 
-import Data.Monoid(Monoid(..))
 import Data.Bifunctor
 import Data.Tuple (swap)
 

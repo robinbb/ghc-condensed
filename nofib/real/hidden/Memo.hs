@@ -8,8 +8,6 @@ import Data.Enum (Enum)
 import Data.Int (Int)
 import Text.Show (Show)
 import Prelude (Integral(div), Num((*), (+), (-)))
-import Numbers
-import Vectors
 import EdgePlate
 import Comparing(above)
 import Data.Ix

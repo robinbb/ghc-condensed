@@ -40,10 +40,8 @@ module Text.XML.Unresolved
     ) where
 
 import           Conduit
-import           Control.Applicative          ((<$>), (<*>))
 import           Control.Exception            (Exception, SomeException, throw)
 import           Control.Monad                (when)
-import           Control.Monad.Trans.Class    (lift)
 import           Data.ByteString              (ByteString)
 import           Data.ByteString.Builder      (Builder)
 import qualified Data.ByteString.Lazy         as L
@@ -52,7 +50,6 @@ import qualified Data.Conduit.Binary          as CB
 import           Data.Conduit.Lazy            (lazyConsume)
 import qualified Data.Conduit.List            as CL
 import           Data.Maybe                   (isJust, mapMaybe)
-import           Data.Monoid                  (mconcat)
 import           Data.Text                    (Text)
 import qualified Data.Text                    as T
 import qualified Data.Text.Lazy               as TL

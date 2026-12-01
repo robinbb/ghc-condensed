@@ -36,7 +36,6 @@ module Data.Time.Calendar.Compat (
     ) where
 
 import Data.Time.Calendar
-import Data.Time.Format
 import Data.Time.Orphans ()
 
 #if !MIN_VERSION_time(1,11,0)
@@ -50,11 +49,6 @@ import Data.Time.Calendar.WeekDate.Compat
 #if !MIN_VERSION_time(1,5,0)
 import System.Locale (TimeLocale (..))
 #endif
-
-import Control.DeepSeq (NFData (..))
-import Data.Data       (Data, Typeable)
-import Data.Monoid     (Monoid (..))
-import Data.Semigroup  (Semigroup (..))
 
 -------------------------------------------------------------------------------
 -- CalendarDiffTime

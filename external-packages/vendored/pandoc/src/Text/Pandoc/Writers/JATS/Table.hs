@@ -14,9 +14,9 @@ Conversion of 'Pandoc' tables to JATS XML.
 module Text.Pandoc.Writers.JATS.Table
   ( tableToJATS
   ) where
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 import Data.List (all, elem, filter, map, null, zipWith)
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Tuple (fst, snd)

@@ -20,17 +20,11 @@ import System.Environment
   ( getArgs )
 
 -- directory
-import System.Directory
-  ( removeFile )
 
 -- ghc
 import GHC
-import GHC.Data.Bag
-  ( bagToList )
 import GHC.Driver.Ppr
   ( showSDoc )
-import GHC.Driver.Session
-import GHC.Hs
 import GHC.Hs.Syn.Type
   ( hsExprType )
 import GHC.Types.Name

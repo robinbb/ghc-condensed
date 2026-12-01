@@ -9,7 +9,6 @@ import System.IO (print)
 import Prelude (Floating(sqrt), Fractional((/)), Num((*), (+)),
                 fromIntegral)
 import Data.Array
-import System.Environment (getArgs)
 
 main = do
         --[arg] <- getArgs

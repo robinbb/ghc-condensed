@@ -15,7 +15,6 @@ import Distribution.Types.UnqualComponentName
 import Distribution.Utils.Path (getSymbolicPath, makeSymbolicPath)
 import Distribution.Verbosity
 
-import Data.List (intercalate)
 import System.Directory
 import System.FilePath
 

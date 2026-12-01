@@ -21,8 +21,6 @@
 
 module GHC.Internal.Float.ConversionUtils ( elimZerosInteger, elimZerosInt# ) where
 
-import GHC.Internal.Base ((>>=), (>>))
-
 import GHC.Internal.Base
 import GHC.Internal.Bignum.Integer
 import GHC.Internal.Prim (

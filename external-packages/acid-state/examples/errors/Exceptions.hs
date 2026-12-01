@@ -4,8 +4,6 @@
 
 module Exceptions (main, test) where
 
-import Data.String (fromString)
-
 import           Data.Acid
 import           Data.Acid.Local     (createCheckpointAndClose)
 

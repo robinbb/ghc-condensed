@@ -20,9 +20,6 @@ module Control.Concurrent.Async.Warden
   , WardenException(..)
   ) where
 
-import Control.Monad (return, (>>=))
-
-import Control.Concurrent (forkIO)
 import Control.Concurrent.Async (Async)
 import qualified Control.Concurrent.Async as Async
 import Control.Concurrent.MVar
@@ -39,7 +36,6 @@ import Data.Foldable(mapM_)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (($), (.))
 import Data.Functor ((<$>))
-import Control.Monad (Monad(return), mapM_)
 import Data.String (String)
 import Data.Monoid (Monoid(mempty))
 import Text.Show (Show)

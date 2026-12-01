@@ -26,7 +26,6 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 
 import qualified Utility.FileIO.CloseOnExec as I
 import Utility.OsPath (OsPath)
-import Prelude (String, IO, (>>=))
 import System.IO (IOMode(..), hGetContents, hPutStr)
 
 readFileString :: OsPath -> IO String

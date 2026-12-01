@@ -39,3 +39,6 @@ myCons = _
 
 main :: IO ()
 main = _ "hello, world"
+
+-- the imports supply hole fits; an unused import is an error
+_uses = (System.IO.putStr, System.IO.putStrLn, fromMaybe, catMaybes)

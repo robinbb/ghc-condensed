@@ -3,7 +3,6 @@ module Main where
 
 import GHC.TypeLits
 import Prelude hiding ((++), (**))
-import GHC.Types
 
 data Proxy a = P
 

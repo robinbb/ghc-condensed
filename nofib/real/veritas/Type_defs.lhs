@@ -5,7 +5,7 @@
 > import Text.Show (Show)
 > import Core_datatype
 
-> import Kernel
+> import Kernel ()
 
 > data MayBe a b = Ok a | Bad b deriving ( Eq )
 

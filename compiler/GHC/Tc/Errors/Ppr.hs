@@ -203,15 +203,6 @@ instance Diagnostic TcRnMessage where
     TcRnDodgyImports (DodgyImportsHiding reason)
       -> mkSimpleDecorated $
          pprImportLookup reason
-    TcRnDodgyImports (DodgyImportsWildcard mod_name ns_spec)
-      -> mkDecorated
-          [ text "The wildcard import" <+> quotes ppr_wc <+> text "does not bring any names into scope"
-          , let hdr = text "The module" <+> quotes (ppr mod_name) <+> text "does not export any"
-            in fsep $ hdr : pprNamespaceItems ns_spec
-          ]
-      where
-        ppr_wc = ppr ns_spec <+> text ".."
-
     TcRnDodgyExports (DodgyExportsEmptyParent ie ns_spec gre)
       -> mkDecorated [dodgy_msg (text "export") gre ie ns_spec]
     TcRnDodgyExports (DodgyExportsNullModule mod)
@@ -2483,7 +2474,7 @@ instance Diagnostic TcRnMessage where
     TcRnImportLookup{}
       -> ErrorWithoutFlag
     TcRnUnusedImport{}
-      -> WarningWithFlag Opt_WarnUnusedImports
+      -> ErrorWithoutFlag
     TcRnDuplicateDecls{}
       -> ErrorWithoutFlag
     TcRnPackageImportsDisabled

@@ -4,7 +4,6 @@ import System.IO (IO, print)
 import Prelude (Double)
 import T16282A
 
-import Data.Map (Map)
 -- The purpose of this test is simple to trigger
 -- a missed specialization and check if GHC puts
 -- out a warning.

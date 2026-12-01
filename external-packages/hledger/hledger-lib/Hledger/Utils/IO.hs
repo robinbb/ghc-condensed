@@ -120,11 +120,8 @@ module Hledger.Utils.IO (
 where
 
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 
-import Data.List (any, break, concatMap, drop, dropWhile, elem, filter,
-                  last, length, lines, map, notElem, null, reverse, splitAt,
-                  take, unlines, unwords, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
 import Data.Either (Either(Left, Right), either)
 import Data.Tuple (fst, snd)

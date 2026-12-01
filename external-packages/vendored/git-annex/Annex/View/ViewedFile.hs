@@ -18,9 +18,8 @@ module Annex.View.ViewedFile (
 	prop_viewedFile_roundtrips,
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Bool (Bool(True), otherwise, (||))
 import Data.Char (Char)

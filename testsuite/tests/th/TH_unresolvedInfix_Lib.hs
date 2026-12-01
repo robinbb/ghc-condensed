@@ -8,7 +8,6 @@ import Text.Show (Show(show))
 import Prelude (undefined)
 
 import Language.Haskell.TH
-import Language.Haskell.TH.Lib
 import Language.Haskell.TH.Quote
 
 infixl 6 :+

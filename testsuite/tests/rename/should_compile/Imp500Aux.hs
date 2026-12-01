@@ -1,6 +1,5 @@
 
 module Imp500Aux where
-import Imp500
 
 data T1 a 
 data T2 a b 

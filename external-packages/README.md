@@ -181,9 +181,9 @@ haddock-library 1.11.0 for pandoc while the tree ships 1.12.0).
   every generated `Paths_<pkg>` and `PackageInfo_<pkg>` module, which this
   compiler rejects, and the wrapper rewrites the generated modules in the
   autogen directories a compilation names before running the compiler: the
-  pragma becomes `-Wno-unused-imports` and `import Data.String (fromString)`
-  follows the Prelude import, since the module's literals rebind to what is
-  in scope (the in-tree Cabal writes them that way itself).
+  pragma becomes `NoOverloadedStrings` and `NoOverloadedLists`, so that the
+  module's literals, which rebind to what is in scope, need no `fromString`
+  or `fromListN` import (the in-tree Cabal writes them that way itself).
 - `add.rb`: adds packages. `lib/hackage.rb` reads the local Hackage
   index (cached in `dist/hackage-index.cache`); `lib/manifest.rb` reads
   and writes the manifest.

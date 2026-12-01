@@ -13,9 +13,9 @@ Output LaTeX formatted tables.
 module Text.Pandoc.Writers.LaTeX.Table
   ( tableToLaTeX
   ) where
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 import Data.List (all, concatMap, elem, length, lookup, map, null,
                   replicate, sum, unzip, zipWith, (++))
 import Data.Maybe (Maybe(Nothing), maybe)

@@ -11,25 +11,15 @@ import Prelude (error)
 -- Testing performance of rewriting type-family applications.
 
 -- ghc
-import GHC.Core
-  ( Expr(Coercion) )
-import GHC.Core.Coercion
-  ( mkUnivCo )
 import GHC.Core.TyCo.Rep
-  ( Type, UnivCoProvenance(PluginProv) )
+  ( Type )
 import GHC.Core.TyCon
   ( TyCon )
-import GHC.Core.TyCo.Compare
-  ( eqType )
-import GHC.Core.Type
-  ( mkTyConApp, splitTyConApp_maybe )
 import GHC.Plugins
   ( Plugin(..), defaultPlugin, purePlugin )
 import GHC.Tc.Plugin
   ( TcPluginM
-  , findImportedModule, lookupOrig
-  , tcLookupClass, tcLookupDataCon, tcLookupTyCon
-  , unsafeTcPluginTcM
+  , findImportedModule, lookupOrig, tcLookupTyCon
   )
 import GHC.Tc.Types
   ( TcPlugin(..)
@@ -37,8 +27,7 @@ import GHC.Tc.Types
   , TcPluginRewriter, RewriteEnv
   )
 import GHC.Tc.Types.Constraint
-  ( Ct(..), CanEqLHS(..)
-  , ctPred
+  ( Ct(..)
   )
 import GHC.Types.Name.Occurrence
   ( mkTcOcc )

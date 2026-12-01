@@ -24,7 +24,6 @@ import Text.Show (Show)
 import Prelude (Num((*), (+), (-)), error)
 
 import Data.Ix
-import Basics
 
 import Vector
 

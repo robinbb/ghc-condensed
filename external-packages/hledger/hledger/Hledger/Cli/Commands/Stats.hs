@@ -15,9 +15,9 @@ module Hledger.Cli.Commands.Stats (
 )
 where
 
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, negate)
 
 import Data.List (concatMap, drop, filter, init, last, length, map, maximum,
                   null, replicate, sum, unlines, unzip, (++))

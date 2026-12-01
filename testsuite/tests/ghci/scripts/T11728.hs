@@ -4,10 +4,7 @@ module T11728 where
 
 import Data.List (length)
 
-import Data.Kind
 import Data.Int
-import GHC.TypeLits
-import Text.Show.Functions
 
 data Ty ty where
   I  :: Ty Int

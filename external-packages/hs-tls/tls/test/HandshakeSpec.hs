@@ -47,7 +47,7 @@ import Data.IORef
 import Data.List
 import Data.Maybe
 import Data.Word (Word16, Word64, Word8)
-import Data.X509 (ExtKeyUsageFlag (..), ExtKeyUsagePurpose (..))
+import Data.X509 (ExtKeyUsageFlag (..))
 import Data.X509.Validation (FailedReason (..))
 import Network.TLS
 import Network.TLS.Extra.Cipher

@@ -7,7 +7,6 @@ import System.IO (IO, print)
 import Prelude (Num((+)))
 
 import Data.Array.Unboxed
-import System.Environment
 
 main :: IO ()
 main = print (yan 30 + yan 40)

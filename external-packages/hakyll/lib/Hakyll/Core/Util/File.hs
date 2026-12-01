@@ -9,9 +9,7 @@ module Hakyll.Core.Util.File
     ) where
 
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
 
 import Data.List (concat, elem)
 import Data.Bool (Bool(False, True), not, otherwise)

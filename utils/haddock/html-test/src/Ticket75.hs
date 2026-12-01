@@ -2,8 +2,6 @@
 {-# LANGUAGE TypeOperators #-}
 module Ticket75 where
 
-import GHC.Records (getField)
-
 import Prelude
 
 data a :- b = Q

@@ -1,6 +1,5 @@
 unit p where
     signature A where
-        import Prelude
         data A
         neg :: A -> A
     module P where
@@ -11,7 +10,6 @@ unit p where
 
 unit r where
     module A where
-        import Prelude
         data B = X | Y
         type A = B
         neg :: B -> B
@@ -22,7 +20,6 @@ unit q where
     dependency p[A=r:A]
     dependency r
     module M where
-        import Prelude
         import P
         import A
         g :: B

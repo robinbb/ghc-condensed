@@ -7,8 +7,8 @@
 
 module Assistant.Gpg where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
 
 import Data.List (filter, map, (++))
 import Data.Either (either)

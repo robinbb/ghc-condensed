@@ -13,7 +13,6 @@ import GHC.Core.TyCo.Rep
 import GHC.Core.Coercion
 import GHC.Core.Type hiding( substTyVarBndr, substTy, extendTCvSubst )
 import GHC.Core.TyCo.Compare
-import GHC.Core.InstEnv
 import GHC.Core.Coercion.Axiom
 import GHC.Tc.Utils.TcType       ( exactTyCoVarsOfType )
 import GHC.Types.Var.Set

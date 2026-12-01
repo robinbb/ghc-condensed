@@ -9,11 +9,8 @@
 
 module Database.Persist.TH.MaybeFieldDefsSpec where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import GHC.OverloadedLabels (fromLabel)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Maybe (Maybe)
 import Data.Bool (Bool(True))

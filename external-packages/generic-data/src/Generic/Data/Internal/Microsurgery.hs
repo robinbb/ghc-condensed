@@ -27,7 +27,7 @@ import GHC.Generics
 import GHC.TypeLits (ErrorMessage(..), Symbol, TypeError)
 
 import Generic.Data.Types (Data)
-import Generic.Data.Internal.Generically (Generically(..), GenericProduct(..))
+import Generic.Data.Internal.Generically (GenericProduct(..))
 
 -- * Surgery
 

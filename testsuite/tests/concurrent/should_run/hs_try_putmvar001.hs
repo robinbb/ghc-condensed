@@ -13,7 +13,6 @@ import Control.Exception
 import Foreign
 import Foreign.C
 import GHC.Conc
-import GHC.Exts
 
 -- Sample code demonstrating proper use of hs_try_putmvar()
 

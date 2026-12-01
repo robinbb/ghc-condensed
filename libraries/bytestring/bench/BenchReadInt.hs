@@ -11,9 +11,7 @@
 
 module BenchReadInt (benchReadInt) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (($))
@@ -26,13 +24,10 @@ import qualified Data.ByteString.Builder               as B
 import qualified Data.ByteString.Char8                 as S
 import qualified Data.ByteString.Lazy.Char8            as L
 import Test.Tasty.Bench
-import Data.Int
 import Data.Word
-import Numeric.Natural
 #if !(MIN_VERSION_base(4,11,0))
 import Data.Semigroup (Semigroup((<>)))
 #endif
-import Data.Monoid (mconcat)
 
 ------------------------------------------------------------------------------
 -- Benchmark

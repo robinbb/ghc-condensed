@@ -7,10 +7,9 @@ import Prelude (fromInteger)
 
 import Data.Int (Int)
 
-import safe qualified Data.Word as DW
-import System.IO
-import Data.Word
-
+import safe qualified Data.Word as DW ()
+import System.IO ()
+import Data.Word ()
 f :: Int
 f = 1
 

@@ -19,21 +19,18 @@ module Control.Monad.Trans.Compose (
    ) where
 
 import Control.Applicative (
-    Applicative(pure, (<*>), (*>), (<*)), Alternative(empty, (<|>)) )
-import Control.Monad (MonadPlus(mzero, mplus), liftM)
-import Control.Monad.Cont.Class (MonadCont(callCC))
-import Control.Monad.Error.Class (MonadError(throwError, catchError))
-import Control.Monad.Fail (MonadFail(..))
+    Alternative )
+import Control.Monad (MonadPlus)
+import Control.Monad.Cont.Class (MonadCont)
+import Control.Monad.Error.Class (MonadError)
 import Control.Monad.Morph (MFunctor(hoist))
 import Control.Monad.RWS.Class (MonadRWS)
-import Control.Monad.Reader.Class (MonadReader(ask, local, reader))
-import Control.Monad.State.Class (MonadState(get, put, state))
+import Control.Monad.Reader.Class (MonadReader)
+import Control.Monad.State.Class (MonadState)
 import Control.Monad.Trans.Class (MonadTrans(lift))
-import Control.Monad.Writer.Class (MonadWriter(writer, tell, listen, pass))
-import Control.Monad.IO.Class (MonadIO(liftIO))
-import Data.Foldable (Foldable(fold, foldMap, foldr, foldl, foldr1, foldl1))
+import Control.Monad.Writer.Class (MonadWriter)
+import Control.Monad.IO.Class (MonadIO)
 import Data.Kind (Type)
-import Data.Traversable (Traversable(traverse, sequenceA, mapM, sequence))
 import Prelude hiding (foldr, foldl, foldr1, foldl1, mapM, sequence)
 
 infixr 9 `ComposeT`

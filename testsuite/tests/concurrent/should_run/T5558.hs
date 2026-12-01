@@ -1,7 +1,6 @@
 import Data.Function (($))
 import System.IO (IO)
 import Control.Concurrent
-import Control.Exception
 import Control.Monad
 import System.IO.Unsafe
 

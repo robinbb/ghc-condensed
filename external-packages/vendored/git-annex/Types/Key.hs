@@ -29,9 +29,9 @@ module Types.Key (
 	parseKeyVariety,
 ) where
 
-import Control.Monad ((>>=), (>>))
+import Control.Monad ((>>=))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (snd)

@@ -5,9 +5,7 @@ module Hakyll.Preview.Poll
     ) where
 
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
 
 import Data.List (drop, dropWhile, elem, length)
 import Data.Maybe (Maybe(Just, Nothing))

@@ -31,7 +31,6 @@ import Prelude (Num((*), (-)))
 
 import Data.Algorithm.Diff (PolyDiff(..), Diff, getGroupedDiff)
 import Data.List (groupBy)
-import Data.Monoid (mappend)
 import Text.PrettyPrint (Doc, text, empty, hcat)
 
 type ContextDiff c = [[Diff [c]]]

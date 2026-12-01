@@ -7,8 +7,7 @@ module Text.Hamlet.XML
     , ToAttributes (..)
     ) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad (fail, (>>=))
 
 import Data.List (all, concat, filter, map, notElem, unzip, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

@@ -24,7 +24,5 @@ module GHC.Internal.Data.Coerce
           coerce, Coercible
         ) where
 
-import GHC.Internal.Base ((>>=), (>>))
-
 import GHC.Internal.Base
 import GHC.Internal.Prim (coerce)

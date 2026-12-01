@@ -3,15 +3,13 @@
 {-# LANGUAGE GADTs #-}
 module BDD where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
 
 import Data.List (reverse)
 import Data.Tuple (fst)
 import Data.Function (($), (.))
 import Data.Functor (Functor(fmap))
-import Control.Monad (Monad(return, (>>=)))
+import Control.Monad (Monad(return))
 import Control.Applicative (Applicative(pure, (<*>)))
 import Data.Eq (Eq)
 import Text.Show (Show)
@@ -26,7 +24,6 @@ import Control.Applicative (Applicative (..))
 #endif
 
 #if MIN_VERSION_base(4,9,0)
-import GHC.Stack (HasCallStack)
 #define HASCALLSTACK , HasCallStack
 #else
 #define HASCALLSTACK

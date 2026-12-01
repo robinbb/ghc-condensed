@@ -26,7 +26,6 @@ import Prelude (fromInteger, fromRational)
 import Data.List (concat, foldl, map)
 import Data.Bool (otherwise)
 import Data.Function (($))
-import Control.Monad (Monad(return), mapM)
 import Data.Eq (Eq((==)))
 import Data.Ord (Ord(min, (>)))
 import Text.Read (read)
@@ -42,7 +41,6 @@ import GHC.Exts
 import GHC.Conc (numCapabilities)
 import Control.Seq as Seq
 
-import qualified Data.List as List
 import qualified Data.Array as Array
 
 import Future

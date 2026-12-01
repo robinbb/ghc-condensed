@@ -19,7 +19,6 @@ import Data.Eq (Eq((==)))
 import Data.Int (Int)
 import Data.String (String)
 
-import           Control.Exception
 #if !MIN_VERSION_base(4,7,0)
 import           Control.Exception.ErrorCall.EqInstance
 #endif

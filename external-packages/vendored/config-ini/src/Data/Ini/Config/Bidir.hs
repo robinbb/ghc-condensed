@@ -221,7 +221,6 @@ import           Data.Function ((&))
 #endif
 
 import Data.Ini.Config.Raw
-import Data.Monoid ((<>))
 import Data.Sequence (Seq, ViewL (..), ViewR (..), (<|))
 import qualified Data.Sequence as Seq
 import Data.Text (Text)

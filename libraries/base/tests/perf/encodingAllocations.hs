@@ -15,7 +15,6 @@ import System.IO
 import Data.Bits
 import GHC.Int
 import GHC.Exts
-import System.Environment
 import Distribution.Simple.Utils
 
 

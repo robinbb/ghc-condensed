@@ -39,12 +39,10 @@ import Data.List (genericLength)
 import Data.List.NonEmpty (NonEmpty (..))
 import Data.Map ((!), fromList)
 import Data.Proxy (Proxy (..))
-import Data.Ratio (Ratio, numerator, denominator, (%))
-import Data.Tagged (Tagged (..), retag)
+import Data.Ratio (Ratio, numerator, denominator)
 import Data.Void (Void)
 import Data.Word  (Word, Word8, Word16, Word32, Word64)
 import GHC.Real (Ratio (..))
-import Numeric.Natural (Natural)
 
 import qualified Data.Monoid as Mon
 import qualified Data.Semigroup as Semi

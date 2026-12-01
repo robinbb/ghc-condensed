@@ -29,8 +29,6 @@ module GHC.Internal.Unicode (
         toUpper, toLower, toTitle
     ) where
 
-import GHC.Internal.Base ((>>=), (>>))
-
 import GHC.Internal.Base
 import GHC.Internal.Real
 import GHC.Internal.Enum

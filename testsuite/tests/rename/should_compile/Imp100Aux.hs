@@ -1,6 +1,5 @@
 
 module Imp100Aux where
-import Imp100
 
 data T1 a 
 data T2 a b 

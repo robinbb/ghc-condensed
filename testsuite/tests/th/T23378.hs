@@ -6,7 +6,6 @@ import Control.Monad ((>>))
 import Data.Function (($))
 import Control.Monad (Monad(return))
 
-import Foreign.C.String
 import Language.Haskell.TH
 import System.IO
 

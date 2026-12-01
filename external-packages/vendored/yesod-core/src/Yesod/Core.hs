@@ -133,8 +133,7 @@ module Yesod.Core
     , renderCssUrl
     ) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromRational, negate)
+import Control.Monad ((>>=))
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either)

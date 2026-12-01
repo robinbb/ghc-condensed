@@ -7,7 +7,6 @@ import Data.Eq (Eq((/=), (==)))
 import Data.String (String)
 
 import Ast
-import BasicNumber
 
 -- environment is a list of variable bindings.
 type Env = [(String, BasicExp)]

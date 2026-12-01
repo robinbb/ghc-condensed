@@ -58,8 +58,8 @@ import Data.Bounded (Bounded)
 import Data.Enum (Enum)
 import Data.Int (Int)
 import Data.String (String)
-import Data.Semigroup (Semigroup((<>)))
-import Data.Monoid (Monoid(mappend, mconcat, mempty))
+import Data.Semigroup (Semigroup)
+import Data.Monoid (Monoid)
 import Text.Read (Read)
 import Text.Show (Show(show))
 import System.IO (IO)
@@ -73,12 +73,10 @@ import qualified Data.ByteString as S
 import qualified Data.ByteString.Lazy as L
 import Blaze.ByteString.Builder (Builder, fromLazyByteString, fromByteString, toLazyByteString)
 import Data.Int (Int64)
-import Data.Foldable (Foldable)
 import Data.Monoid (Monoid(..))
 import Data.Semigroup (Semigroup(..))
 import Data.String (IsString, fromString)
 import Data.Time (UTCTime)
-import Data.Traversable (Traversable)
 import qualified Data.List as DL
 import Network.Socket (HostAddress)
 import Data.IORef

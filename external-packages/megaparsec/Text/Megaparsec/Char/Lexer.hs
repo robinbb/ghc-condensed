@@ -79,7 +79,6 @@ import Prelude (Integer, Num(fromInteger, negate, (*), (+), (-)), RealFloat,
 import Control.Applicative
 import Control.Monad (void)
 import qualified Data.Char as Char
-import qualified Data.List
 import Data.List.NonEmpty (NonEmpty (..))
 import Data.Maybe (fromMaybe, isJust, listToMaybe)
 import Data.Proxy

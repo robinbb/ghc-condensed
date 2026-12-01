@@ -16,8 +16,8 @@ module Utils
   where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 
 import Data.List (break, concatMap, length, map, reverse, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
@@ -26,7 +26,7 @@ import Data.Bool (Bool(False, True), (&&))
 import Data.Functor ((<$>))
 import Control.Monad (Monad(return))
 import Control.Applicative (Applicative((<*>)))
-import Data.Eq (Eq((/=), (==)))
+import Data.Eq (Eq((/=)))
 import Data.Ord (Ord(compare, (<), (<=), (>), (>=)), Ordering)
 import Data.Int (Int)
 import Data.String (String)

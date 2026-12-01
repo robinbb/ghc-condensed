@@ -83,12 +83,10 @@ import Prelude (fromInteger)
 
 import qualified Prelude
 import Prelude
-    ( ($), return, (==), (-), Int
+    ( ($), return, (-), Int
     , (.), id, Maybe (..), Monad
     , Either (..)
     , Bool (..)
-    , (>>)
-    , (>>=)
     , seq
     , otherwise
     , Enum, Eq

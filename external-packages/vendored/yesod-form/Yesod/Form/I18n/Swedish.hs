@@ -2,10 +2,7 @@
 
 module Yesod.Form.I18n.Swedish where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Monoid (Monoid(mappend))
 

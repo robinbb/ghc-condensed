@@ -24,9 +24,6 @@ module Utility.MagicWormhole (
 	isInstalled,
 ) where
 
-import Control.Monad (fail)
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True), not, otherwise, (||))
 import Data.Function (const, ($), (.))

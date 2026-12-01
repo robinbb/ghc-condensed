@@ -33,7 +33,6 @@ import           Data.Maybe
 import           Language.Haskell.TH
 import           Language.Haskell.TH.Datatype
 import           Language.Haskell.TH.Datatype.TyVarBndr
-import           Language.Haskell.TH.Lib (starK)
 
 validateDI :: DatatypeInfo -> DatatypeInfo -> ExpQ
 validateDI = validate equateDI

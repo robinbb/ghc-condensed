@@ -12,10 +12,7 @@ Conversion of XLSX (Excel spreadsheet) documents to 'Pandoc' document.
 -}
 module Text.Pandoc.Readers.Xlsx (readXlsx) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Either (Either(Left, Right))
 import Data.Function (($))

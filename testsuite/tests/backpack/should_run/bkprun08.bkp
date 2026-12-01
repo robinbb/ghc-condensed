@@ -23,7 +23,6 @@ unit main where
     dependency p[ASig1=a:A,ASig2=a:A]
     dependency a
     module Main where
-        import Prelude
         import App
         import A
         main = app (MkT, MkT)

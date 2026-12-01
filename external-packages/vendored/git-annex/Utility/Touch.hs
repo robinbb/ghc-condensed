@@ -12,10 +12,6 @@ module Utility.Touch (
 	touch
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Bool (Bool, otherwise)
 import System.IO (IO)
 

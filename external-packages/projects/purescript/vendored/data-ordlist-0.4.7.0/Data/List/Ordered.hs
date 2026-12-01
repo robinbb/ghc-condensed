@@ -74,7 +74,7 @@ import Data.Function (($), (.))
 import Data.Ord (Ord(compare, (<), (<=)), Ordering(EQ, GT, LT))
 import Prelude (error, seq)
 
-import Data.List(sort,sortBy,intersect)
+import Data.List(sort,sortBy)
 #if  MIN_VERSION_base(4,7,1)
 import Data.List(sortOn)
 #endif

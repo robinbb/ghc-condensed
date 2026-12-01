@@ -6,8 +6,6 @@ import Data.Maybe (Maybe)
 import Data.Int (Int)
 import Data.String (String)
 
-import Language.Haskell.TH
-
 import T23220_aux ( makeExtendingDatatype )
 
 type Uri = String

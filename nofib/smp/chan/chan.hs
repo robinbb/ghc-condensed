@@ -11,7 +11,6 @@ import Prelude (fromInteger)
 import Data.Function (($))
 import Text.Read (read)
 import Control.Concurrent
-import Control.Concurrent.Chan
 import System.Environment
 import Control.Monad
 

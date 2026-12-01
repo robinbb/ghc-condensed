@@ -12,7 +12,6 @@ import System.IO (IO, print)
 import Prelude (Num((*)), error)
 
 import GHC.Stack.Annotation.Experimental
-import Control.Exception
 import Control.Exception.Backtrace
 
 main :: IO ()

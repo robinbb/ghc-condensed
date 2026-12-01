@@ -2,12 +2,10 @@
 
 unit p where
     signature H where
-        import Prelude
         type family Elem c
 
 unit q where
     signature H where
-        import Prelude
         type family Elem c
 
 unit r where
@@ -20,7 +18,6 @@ unit r where
 
 unit h-impl where
     module H where
-        import Prelude
         type family Elem c
 unit s where
     dependency r[H=h-impl:H]

@@ -63,16 +63,12 @@ module Data.IntPSQ.Internal
     , validMask
     ) where
 
-import           Control.Applicative ((<$>), (<*>))
 import           Control.DeepSeq     (NFData (rnf))
 import           Data.Bits
 import           Data.BitUtil
-import           Data.Foldable       (Foldable)
-import           Data.List           (foldl')
 import qualified Data.List           as List
 import           Data.Maybe          (isJust)
 import           Data.Traversable
-import           Data.Word           (Word)
 import           Prelude             hiding (filter, foldl, foldr, lookup, map,
                                       null)
 

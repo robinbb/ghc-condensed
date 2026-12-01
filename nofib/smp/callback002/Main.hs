@@ -6,11 +6,9 @@ module Main where
 import Text.Read (read)
 import Prelude (fromIntegral)
 
-import Control.Concurrent
 import Control.Monad
 import Foreign
 import Foreign.C
-import Data.IORef
 import System.Environment
 import System.IO
 

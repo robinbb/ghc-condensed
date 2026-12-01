@@ -16,8 +16,8 @@ import Text.Show (Show(show))
 import System.IO (IO)
 import Prelude (Num((+), (-)), error, fromIntegral)
 
-import Data.Int (Int32, Int64)    -- Int64 is imported on 64-bit systems
-import Data.Word (Word32, Word64) -- Word64 is imported on 64-bit systems
+import Data.Int (Int64)    -- Int64 is imported on 64-bit systems
+import Data.Word (Word64) -- Word64 is imported on 64-bit systems
 import Foreign.C (CInt(..))
 import Foreign.C.Error (eAGAIN, getErrno, throwErrno)
 import Foreign.Marshal (alloca)

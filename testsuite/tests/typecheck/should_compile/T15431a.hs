@@ -4,7 +4,6 @@ module T15431a where
 import Data.Int (Int)
 
 import Data.Coerce
-import Data.Functor.Identity
 
 g1 :: Coercible (t a) Int => t a -> Int
 g1 = coerce

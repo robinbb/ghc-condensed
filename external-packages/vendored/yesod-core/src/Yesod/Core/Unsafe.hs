@@ -5,10 +5,6 @@
 -- This serves as a reminder that the functions are unsafe to use in many situations.
 module Yesod.Core.Unsafe (runFakeHandler, fakeHandlerGetLogger) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Either (either)
 import Data.Function ((.))
 import Control.Monad (Monad(return, (>>=)))

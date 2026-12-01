@@ -4,7 +4,7 @@ module Text.Pandoc.Readers.LaTeX.SIunitx
 where
 import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 import Data.List (init, last, lookup, map, repeat, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))

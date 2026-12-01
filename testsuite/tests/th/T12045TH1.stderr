@@ -1,4 +1,4 @@
-T12045TH1.hs:(12,2)-(15,53): Splicing declarations
+T12045TH1.hs:(11,2)-(14,53): Splicing declarations
     [d| type F :: k -> Type
         
         type family F a where
@@ -9,13 +9,13 @@ T12045TH1.hs:(12,2)-(15,53): Splicing declarations
     type family F a where
       F @Type Int = Bool
       F @(Type -> Type) Maybe = Char
-T12045TH1.hs:18:2-32: Splicing declarations
+T12045TH1.hs:17:2-32: Splicing declarations
     [d| data family D (a :: k) |] ======> data family D (a :: k)
-T12045TH1.hs:20:2-41: Splicing declarations
+T12045TH1.hs:19:2-41: Splicing declarations
     [d| data instance D @Type a = DBool |]
   ======>
     data instance D @Type a = DBool
-T12045TH1.hs:22:2-51: Splicing declarations
+T12045TH1.hs:21:2-51: Splicing declarations
     [d| data instance D @(Type -> Type) b = DChar |]
   ======>
     data instance D @(Type -> Type) b = DChar

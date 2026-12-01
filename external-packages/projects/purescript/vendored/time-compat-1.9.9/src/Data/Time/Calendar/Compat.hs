@@ -68,7 +68,6 @@ import Data.Time.Calendar hiding (diffGregorianDurationRollOver)
 import Data.Time.Calendar
 #endif
 
-import Data.Time.Format
 import Data.Time.Orphans ()
 
 #if !MIN_VERSION_time(1,9,0)
@@ -84,16 +83,6 @@ import Data.Time.Calendar.Types
 import Data.Time.Calendar.Month.Compat
 import Data.Time.Calendar.Quarter.Compat
 #endif
-
-import Data.Time.Calendar.Types
-import Data.Time.Calendar.DayPeriod
-
-import Control.DeepSeq (NFData (..))
-import Data.Data       (Data, Typeable)
-import GHC.Generics   (Generic)
-import Data.Monoid     (Monoid (..))
-import Data.Semigroup  (Semigroup (..))
-import qualified Language.Haskell.TH.Syntax as TH
 
 
 -------------------------------------------------------------------------------

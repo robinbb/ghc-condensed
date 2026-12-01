@@ -9,10 +9,6 @@
 
 module P2P.Generic where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Either (Either(Left, Right))
 import Data.Bool (not, otherwise)
 import Data.Function (id, ($))

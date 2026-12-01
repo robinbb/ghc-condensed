@@ -6,7 +6,6 @@ module T14556 where
 import Prelude (undefined)
 
 import Data.Kind
-import Data.Proxy
 
 data Fn a b where
   IdSym :: Fn Type Type

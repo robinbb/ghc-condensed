@@ -60,9 +60,7 @@ module Text.Coffee
 #endif
     ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
 
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool(False))

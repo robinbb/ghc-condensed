@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -Wno-unused-imports #-}
 
 -----------------------------------------------------------------------------
 -- |
@@ -105,7 +104,7 @@ import Prelude (fromInteger, negate)
 import Prelude
   ( Bool(True, False), otherwise
   , Either(Left, Right)
-  , Eq, (==), (/=), (>=)
+  , Eq, (/=), (>=)
   , IO, return, mapM
   , Int, Num, (+), (*), (-), fromIntegral, pred, succ, toEnum
   , Maybe(Nothing, Just)
@@ -120,7 +119,6 @@ import Control.Monad(liftM)
 import Data.Array(Array,listArray)
 import Data.Bits(Bits(..))
 import Data.Int(Int32,Int64)   -- need whatever RegeOffset or #regoff_t type will be
-import Data.Word(Word32,Word64) -- need whatever RegeOffset or #regoff_t type will be
 import Foreign(Ptr, FunPtr, nullPtr, newForeignPtr,
                Storable(peekByteOff), allocaArray,
                allocaBytes, withForeignPtr,ForeignPtr,plusPtr,peekElemOff)

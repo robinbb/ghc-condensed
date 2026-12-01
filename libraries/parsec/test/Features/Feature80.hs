@@ -1,8 +1,7 @@
 module Features.Feature80 ( main ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>))
+import Prelude (fromInteger)
 
 import Data.Either (Either(Left, Right))
 import Data.Char (Char)
@@ -14,7 +13,6 @@ import Data.String (String)
 import Data.Monoid (Monoid(mconcat, mempty))
 import Prelude (error)
 
-import           Control.Applicative            (pure)
 import           Control.Monad.Identity
 import           Data.List.NonEmpty
 import           Data.Semigroup

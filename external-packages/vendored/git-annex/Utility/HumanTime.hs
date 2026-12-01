@@ -16,8 +16,8 @@ module Utility.HumanTime (
 	prop_duration_roundtrips
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
 
 import Data.List (concatMap, dropWhile, null, reverse, take, (++))
 import Data.Maybe (Maybe, maybe)

@@ -43,15 +43,13 @@ module Text.Show.Pretty
   , ppValue
   ) where
 
-import Prelude (fromInteger)
-
 import Data.Char(isHexDigit)
 import Text.PrettyPrint
 import qualified Text.Show.Parser as P
 import Text.Show.Value
 import Text.Show.PrettyVal
 import Text.Show.Html
-import Data.Foldable(Foldable,toList)
+import Data.Foldable(toList)
 import Language.Haskell.Lexer(rmSpace,lexerPass0,Token(..))
 import Paths_pretty_show (getDataDir)
 

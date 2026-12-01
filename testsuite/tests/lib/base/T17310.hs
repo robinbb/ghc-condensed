@@ -7,7 +7,6 @@ import Data.Bool (Bool(False, True))
 
 import Data.Type.Equality
 import GHC.TypeLits
-import GHC.TypeNats
 
 data A (t :: Nat)    = A
 data B (t :: Nat)    = B

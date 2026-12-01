@@ -7,8 +7,7 @@
 
 module Utility.HumanNumber (showImprecise) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (dropWhile, length, replicate, reverse, (++))
 import Data.Bool (otherwise, (||))

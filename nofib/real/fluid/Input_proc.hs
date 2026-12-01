@@ -29,7 +29,6 @@ import Prelude (Num((+), (-)))
 
 import Defs
 import S_Array	-- not needed w/ proper module handling
-import Norm	-- ditto
 (=:) a b = (a,b)
 
 -----------------------------------------------------------

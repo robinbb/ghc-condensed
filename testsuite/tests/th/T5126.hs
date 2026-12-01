@@ -5,7 +5,6 @@ import Data.Int (Int)
 import Prelude (undefined)
 
 import Language.Haskell.TH
-import Language.Haskell.TH.Syntax
 
 f :: Q [Dec]
 f =

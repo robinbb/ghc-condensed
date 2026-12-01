@@ -7,7 +7,6 @@ module T16518 where
 
 import Data.Maybe (Maybe)
 
-import Data.Coerce
 import Data.Kind
 import Data.Type.Equality
 

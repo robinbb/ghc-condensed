@@ -4,10 +4,6 @@ module Hakyll.Web.CompressCss.Tests
     ) where
 
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List (concat)
 import Data.Function (($))
 

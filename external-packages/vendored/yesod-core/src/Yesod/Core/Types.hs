@@ -17,10 +17,6 @@ module Yesod.Core.Types (
   , module Yesod.Core.TypeCache
   ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail)
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List (map)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left), either)
@@ -41,7 +37,6 @@ import Prelude (seq, type (~))
 import Data.Aeson (ToJSON)
 import qualified Data.ByteString.Builder            as BB
 import           Control.Arrow                      (first)
-import           Control.Exception                  (Exception)
 import           Control.Monad                      (ap)
 import           Control.Monad.IO.Class             (MonadIO (liftIO))
 import           Control.Monad.Logger               (LogLevel, LogSource,
@@ -51,7 +46,7 @@ import           Control.Monad.Trans.Resource       (MonadResource (..), Interna
 import           Data.ByteString                    (ByteString)
 import qualified Data.ByteString.Lazy               as L
 import           Data.CaseInsensitive               (CI)
-import           Data.Conduit                       (Flush, ConduitT)
+import           Data.Conduit                       (ConduitT)
 import           Data.IORef                         (IORef, modifyIORef')
 import           Data.Map                           (Map, unionWith)
 import qualified Data.Map                           as Map
@@ -61,14 +56,11 @@ import           Data.Serialize                     (Serialize (..),
 import           Data.String                        (IsString (fromString))
 import           Data.Text                          (Text)
 import qualified Data.Text                          as T
-import           Data.Text.Encoding
 import qualified Data.Text.Lazy.Builder             as TBuilder
 import           Data.Time                          (UTCTime)
-import           GHC.Generics                       (Generic)
-import qualified GHC.Int                            as I
 import           Language.Haskell.TH.Syntax         (Loc)
 import qualified Network.HTTP.Types                 as H
-import           Network.Wai                        (FilePart,
+import           Network.Wai                        (
                                                      RequestBodyLength)
 import qualified Network.Wai                        as W
 import qualified Network.Wai.Parse                  as NWP

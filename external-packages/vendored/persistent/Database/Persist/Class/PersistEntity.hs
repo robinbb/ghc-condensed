@@ -63,7 +63,6 @@ import Text.Show (Show(show))
 import Prelude (asTypeOf, error)
 
 import Data.Functor.Apply (Apply)
-import Data.Functor.Constant
 
 import Data.Aeson
     ( FromJSON (..)
@@ -98,7 +97,6 @@ import qualified Data.Text.Lazy as LT
 import qualified Data.Text.Lazy.Builder as TB
 import GHC.Generics
 import GHC.OverloadedLabels
-import GHC.Records
 import GHC.TypeLits
 
 import Database.Persist.Class.PersistField

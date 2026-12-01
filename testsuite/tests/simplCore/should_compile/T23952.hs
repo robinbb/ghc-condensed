@@ -15,7 +15,6 @@ import Data.Int (Int)
 import Prelude (Num((+)))
 
 import T23952a
-import Data.Proxy
 import Data.Kind
 
 type Filter :: Type -> Type

@@ -35,7 +35,7 @@ import Control.Arrow       ((***), first)
 import Control.Exception   (assert)
 import qualified Data.DList as DL
 import Data.DList          (DList)
-import Data.Foldable       (foldr, foldl')
+import Data.Foldable       (foldr)
 import Data.List           (foldl1', partition)
 import Data.Maybe          (fromJust, isJust)
 import Prelude hiding      (lookup, filter, foldr, null)

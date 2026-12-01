@@ -2,8 +2,6 @@
 {-# LANGUAGE CPP #-}
 module CPP where
 
-import GHC.Records (getField)
-
 import Prelude
 
 #define SOMETHING1

@@ -1,10 +1,10 @@
 module Auto where	
 
-import Core_datatype
-import Edlib
-import Lookup
-import Tree
-import X_interface
+import Core_datatype ()
+import Edlib ()
+import Lookup ()
+import Tree ()
+import X_interface ()
 
 import Vtslib
 
@@ -15,10 +15,10 @@ import Parse
 import Type_defs
 
 import Goals
-import Globals		-- partain
-import Tags		-- partain
+import Globals ()
+import Tags ()
 
-import Kernel
+import Kernel ()
 
 
 auto_tac = Tactic "Auto" null_arg_fn auto

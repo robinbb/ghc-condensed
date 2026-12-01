@@ -2,7 +2,7 @@
 {-# OPTIONS_GHC -Wprepositive-qualified-module #-}
 -- Negative control for #27380: with the extension explicitly disabled,
 -- the ImportQualifiedPost suggestion must still appear.
-import System.IO (IO, print)
 import qualified System.IO
+import System.IO (IO)
 main :: IO ()
 main = System.IO.print "hi"

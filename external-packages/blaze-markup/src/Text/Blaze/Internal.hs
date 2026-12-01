@@ -76,9 +76,7 @@ module Text.Blaze.Internal
     , null
     ) where
 
-import           Control.Applicative    (Applicative (..))
 import qualified Data.List              as List
-import           Data.Monoid            (Monoid, mappend, mconcat, mempty)
 import           Prelude                hiding (null)
 
 import qualified Data.ByteString        as B

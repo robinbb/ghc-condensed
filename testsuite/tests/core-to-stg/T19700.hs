@@ -4,7 +4,7 @@
 {-# LANGUAGE UnboxedTuples #-}
 module T19700 where
 
-import GHC.Exts (Int(..), Int#, SmallArray#, SmallMutableArray#, State#,
+import GHC.Exts (Int(..), SmallArray#, SmallMutableArray#,
                  indexSmallArray#, newSmallArray#, sizeofSmallArray#, unsafeFreezeSmallArray#, writeSmallArray#)
 import GHC.ST (ST(..), runST)
 import Prelude hiding (length)

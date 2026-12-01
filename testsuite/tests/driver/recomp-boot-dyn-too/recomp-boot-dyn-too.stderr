@@ -1,0 +1,6 @@
+B.hs:3:24: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘A’
+
+B.hs:3:24: warning: [GHC-88907]
+    {-# SOURCE #-} unnecessary in import of  ‘A’
+

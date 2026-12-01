@@ -27,7 +27,7 @@ import Prelude (Floating(pi), Fractional((/)), Num((*), (-)), error, seq)
 import Data.Array
 
 import Geometry
-import CSG
+import CSG ()
 import Surface
 import Data
 import Parse (rayParse, rayParseF)

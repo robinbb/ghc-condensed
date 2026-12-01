@@ -10,7 +10,6 @@ unit blub where
         import Prelude
         x :: Int
     module M (y) where
-        import Prelude
         import A
         y = x
 

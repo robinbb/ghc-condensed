@@ -18,7 +18,6 @@ import Encode
 import WriteRoutines
 import Control.Monad
 import System.IO
-import System.Environment
 import NofibUtils (hash)
 
 main = do

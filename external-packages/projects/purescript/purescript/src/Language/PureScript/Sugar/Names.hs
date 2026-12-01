@@ -12,7 +12,7 @@ module Language.PureScript.Sugar.Names
 import Data.String (fromString)
 
 import Prelude
-import Protolude (sortOn, swap, foldl')
+import Protolude (sortOn, swap)
 
 import Control.Arrow (first, second, (&&&))
 import Control.Monad (foldM, when, (>=>))

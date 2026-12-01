@@ -10,8 +10,7 @@ module Annex.Concurrent (
 	module Annex.Concurrent.Utility
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Tuple (uncurry)
 import Data.Bool (otherwise)

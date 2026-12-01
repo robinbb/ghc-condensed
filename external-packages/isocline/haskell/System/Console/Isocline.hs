@@ -193,9 +193,9 @@ import System.IO (FilePath, IO)
 import Prelude (fromIntegral)
 
 import Data.List( intersperse, isPrefixOf )
-import Control.Monad( when, foldM )
+import Control.Monad( when )
 import Control.Exception( bracket )
-import Foreign.C.String( CString, peekCString, peekCStringLen, withCString, castCharToCChar )
+import Foreign.C.String( CString, peekCStringLen, castCharToCChar )
 import Foreign.Ptr
 import Foreign.C.Types
 

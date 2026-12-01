@@ -7,9 +7,6 @@
 
 module Annex.Wanted where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Bool (Bool)
 import Data.Function (id, (.))
 import Data.Eq (Eq((/=), (==)))

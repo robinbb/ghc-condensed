@@ -6,10 +6,7 @@ import Data.Functor (Functor(fmap))
 import Control.Monad (Monad(return))
 import System.IO (print)
 import GHC.Conc
-import GHC.IO
-import GHC.IO.FD as FD
 import System.Posix.IO
-import System.Posix.Types
 
 main = do
   (rfd,wfd) <- createPipe

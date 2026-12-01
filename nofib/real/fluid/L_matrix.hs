@@ -19,7 +19,6 @@ import Prelude (Num((+)))
 
 import Defs
 import S_Array	-- not needed w/ proper module handling
-import Norm	-- ditto
 
 -----------------------------------------------------------
 -- Element matrix L.                                     --

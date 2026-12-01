@@ -9,8 +9,6 @@
 
 module Math where
 
-import GHC.Records (getField)
-
 import Prelude
 
 -- | Math (inline) for 'normalDensity'

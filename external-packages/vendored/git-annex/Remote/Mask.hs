@@ -8,9 +8,6 @@
 
 module Remote.Mask (remote) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Either (Either(Right))
 import Data.Bool (Bool(False, True), otherwise, (&&))
 import Data.Function (const, ($), (.))

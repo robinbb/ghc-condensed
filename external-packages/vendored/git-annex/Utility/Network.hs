@@ -9,10 +9,6 @@
 
 module Utility.Network (getHostname) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.List (takeWhile)
 import Data.Maybe (Maybe)
 import Data.Functor ((<$>))

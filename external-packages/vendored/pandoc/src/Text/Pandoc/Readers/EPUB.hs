@@ -17,9 +17,8 @@ module Text.Pandoc.Readers.EPUB
   (readEPUB)
   where
 
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (elem, filter, foldr, lookup, map, null, or)
 import Data.Maybe (Maybe(Just, Nothing), maybe)

@@ -13,7 +13,6 @@ module Data.Cache.LRU.IO.Internal where
 
 import Prelude hiding ( lookup, mod, take )
 
-import Control.Applicative ( (<$>) )
 import Control.Concurrent.MVar ( MVar )
 import qualified Control.Concurrent.MVar as MV
 

@@ -47,7 +47,6 @@ import Text.Show (Show(show))
 import Prelude (Integer, Integral, undefined)
 
 import Blaze.ByteString.Builder (Builder, toByteString)
-import Control.Applicative ((<$>), (<*))
 import Control.Monad (msum)
 import Data.ByteString (ByteString)
 import qualified Data.ByteString.Char8 as B
@@ -57,7 +56,7 @@ import Data.Text as Text (Text, pack, unpack, null, tails, stripPrefix)
 import Data.Text.Encoding (decodeUtf8)
 import Data.Text.Read (decimal, signed)
 import Data.Maybe (fromJust)
-import Data.Word (Word, Word8, Word16, Word32, Word64)
+import Data.Word (Word8, Word16, Word32, Word64)
 import Network.HTTP.Types
 import Text.ParserCombinators.Parsec.Combinator (notFollowedBy)
 import Text.ParserCombinators.Parsec.Error (ParseError, errorPos, errorMessages, showErrorMessages)
@@ -67,7 +66,7 @@ import Web.Routes.Base (decodePathInfoParams, decodePathInfo, encodePathInfo)
 import Web.Routes.Site (Site(..))
 
 #if __GLASGOW_HASKELL__ > 702
-import Control.Applicative ((<$), (<*>), (<|>), pure)
+import Control.Applicative ((<|>))
 import Data.Char (toLower, isUpper)
 import Data.List (intercalate)
 import Data.List.Split (split, dropInitBlank, keepDelimsL, whenElt)

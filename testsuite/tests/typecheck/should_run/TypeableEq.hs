@@ -18,7 +18,6 @@ import Text.Show (Show(show))
 import System.IO (IO, putStrLn)
 
 import Type.Reflection
-import Data.Kind
 import Data.Maybe
 import Data.Proxy
 import Data.Functor.Const

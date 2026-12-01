@@ -19,7 +19,6 @@ import Data.Coerce (coerce)
 
 import Data.Functor.Compose (Compose(..))
 import Data.Functor.Const (Const(..))
-import Data.Foldable (sequence_)
 import Data.Monoid (Ap(..))
 
 -- Original example from #21003

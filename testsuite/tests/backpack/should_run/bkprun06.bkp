@@ -4,13 +4,8 @@ unit sigs where
     signature Map where
         import Prelude
         import Data.Kind (Type)
-        import Data.Typeable
         import Data.Data
-        import Data.Traversable
-        import Data.Foldable
-        import Data.Monoid
         import Control.DeepSeq
-        import Control.Applicative
 
         infixl 9 !,\\
 
@@ -164,6 +159,5 @@ unit app where
 unit main where
     dependency app[Map=containers:Data.Map.Lazy]
     module Main where
-        import Prelude
         import App
         main = app

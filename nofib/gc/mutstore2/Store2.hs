@@ -5,7 +5,6 @@ import Control.Monad ((>>=))
 import Prelude (fromInteger)
 import Data.Int (Int)
 import System.IO (IO)
-import Data.IORef
 import Data.Array.IO
 
 type Store = IOArray Int [Int]

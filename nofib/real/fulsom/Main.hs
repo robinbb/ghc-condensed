@@ -31,13 +31,7 @@ import Shapes
 import Raster
 import Quad
 import Oct
-import Csg
-import Interval
 import Types
-import Vector
-import Kolor
-import Matrix
-import Patchlevel
 
 import Control.Monad
 import System.Environment

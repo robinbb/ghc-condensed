@@ -16,10 +16,7 @@ module Hledger.Cli.Commands.Cashflow (
  ,cashflow
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool(True))

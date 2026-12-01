@@ -1,4 +1,4 @@
 module M where
 
-import A
-import C
+import A ()
+import C ()

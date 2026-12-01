@@ -32,7 +32,7 @@ import Data.String (String)
 import System.IO (FilePath)
 import Prelude (fromIntegral)
 
-import Control.Applicative   (Alternative (..), (<$), (<$>))
+import Control.Applicative   (Alternative (..))
 import Control.Monad         (unless, void)
 import Data.Char             (isAlphaNum, isSpace)
 import Data.Functor.Identity (Identity, runIdentity)

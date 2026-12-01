@@ -9,7 +9,7 @@ import Data.Int (Int)
 import Prelude (Num((+)))
 
 import Ty
-import {-# SOURCE #-} Callee
+import {-# SOURCE #-} Callee ()
 
 -- $fCATa calls Callee's $fxCBT, and that calls this one back.  The cycle runs
 -- through the hs-boot import, so both dfuns are NonRec in their own module and

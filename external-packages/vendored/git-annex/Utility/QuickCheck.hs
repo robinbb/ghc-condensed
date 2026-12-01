@@ -18,8 +18,8 @@ module Utility.QuickCheck
 	, positive
 	) where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, negate)
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
 
 import Data.List (any, filter, null)
 import Data.Bool (not)

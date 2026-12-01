@@ -9,7 +9,6 @@ import System.IO (IO)
 
 -- base
 import Data.Coerce ( coerce )
-import Data.Foldable ( foldMap )
 
 --------------------------------------------------------------------------------
 

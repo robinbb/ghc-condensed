@@ -1,3 +1,3 @@
 module RnFail059_aux where
 
-import {-# SOURCE #-} RnFail059
+import {-# SOURCE #-} RnFail059 ()

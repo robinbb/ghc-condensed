@@ -1,8 +1,6 @@
 {-# LANGUAGE MagicHash, BangPatterns, UnboxedTuples #-}
 module ShouldCompile where
 
-import Data.Word
-import GHC.Ptr
 import GHC.Exts
 
 f# :: Int# -> (# Char#, Int# #)

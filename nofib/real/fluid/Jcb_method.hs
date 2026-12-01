@@ -24,7 +24,6 @@ import Prelude (Fractional((/)), Num((*), (-)))
 
 import Defs
 import S_Array	-- not needed w/ proper module handling
-import Norm	-- ditto
 import Asb_routs
 import Tol_cal
 import Data.Ix

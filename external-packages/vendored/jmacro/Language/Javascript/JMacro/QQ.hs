@@ -14,15 +14,12 @@ Simple EDSL for lightweight (untyped) programmatic generation of Javascript.
 
 module Language.Javascript.JMacro.QQ(jmacro,jmacroE,parseJM,parseJME) where
 import Prelude hiding (tail, init, head, last, minimum, maximum, foldr1, foldl1, (!!), read)
-import Control.Applicative hiding ((<|>),many,optional)
 import Control.Arrow(first)
-import Control.Monad (ap, return, liftM2, liftM3, when, mzero, guard)
-import Control.Monad.State.Strict
+import Control.Monad (liftM2, liftM3, when, mzero, guard)
 import Data.Char(digitToInt, toLower, isUpper)
 import Data.List(isPrefixOf, sort)
 import Data.Generics(extQ,Data)
 import Data.Maybe(fromMaybe)
-import Data.Monoid
 import qualified Data.Map as M
 
 --import Language.Haskell.Meta.Parse

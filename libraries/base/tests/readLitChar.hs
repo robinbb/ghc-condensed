@@ -7,7 +7,7 @@ import Data.Function (($))
 import Text.Show (Show(show))
 import System.IO (IO, putStrLn)
 
-import Data.Char (digitToInt, lexLitChar, readLitChar)
+import Data.Char (lexLitChar, readLitChar)
 
 main :: IO ()
 main =

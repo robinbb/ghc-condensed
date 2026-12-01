@@ -13,9 +13,8 @@ module TestSuite.Util
     ) where
 
 
-import Data.Eq ((==))
 import Control.Monad ((>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (any, lines, map, zipWith, (++))
 import Data.Bool (Bool(False, True))

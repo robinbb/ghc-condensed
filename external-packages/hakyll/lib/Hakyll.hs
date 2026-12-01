@@ -38,9 +38,6 @@ module Hakyll
 
 
 --------------------------------------------------------------------------------
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
 
 import           Hakyll.Core.Compiler
 import           Hakyll.Core.Configuration

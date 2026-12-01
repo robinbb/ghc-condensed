@@ -1,4 +1,4 @@
 module Top where
 
-import S
-import T
+import S ()
+import T ()

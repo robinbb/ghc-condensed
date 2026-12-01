@@ -9,11 +9,6 @@ A.hs:10:1: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
 A.hs:13:15: warning: [GHC-40910] [-Wunused-matches (in -Wextra)]
     Defined but not used: ‘x’
 
-B.hs:7:1: warning: [GHC-66111] [-Wunused-imports (in -Wextra)]
-    The import of ‘Data.Tuple’ is redundant
-      except perhaps to import instances from ‘Data.Tuple’
-    To import instances alone, use: import Data.Tuple()
-
 C.hs:10:7: error: [GHC-88464]
     Variable not in scope: variableNotInScope :: ()
 

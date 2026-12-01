@@ -19,10 +19,7 @@
 
 module Quad(quadoct) where
 
-import Oct
-import Csg
 import Types
-import Interval
 
 quadoct o = qo o Q_Empty
 

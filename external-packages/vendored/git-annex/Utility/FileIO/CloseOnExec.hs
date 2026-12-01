@@ -29,9 +29,8 @@ module Utility.FileIO.CloseOnExec
 	openTempFile,
 #endif
 ) where
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
 
 #ifdef WITH_OSPATH
 
@@ -39,7 +38,7 @@ import System.File.OsPath.Internal (withOpenFile', augmentError)
 import qualified System.File.OsPath.Internal as I
 import System.IO (IO, Handle, IOMode(..))
 import System.OsPath (OsPath, OsString)
-import Prelude (Bool(..), pure, either, (.), (>>=), ($))
+import Prelude (Bool(..), pure, either, (.), ($))
 import Control.Exception
 import qualified Data.ByteString as BS
 import qualified Data.ByteString.Lazy as BSL

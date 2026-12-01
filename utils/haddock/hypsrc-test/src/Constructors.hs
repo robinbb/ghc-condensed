@@ -2,8 +2,6 @@
 module Constructors where
 
 
-import GHC.Records (getField)
-
 import Prelude
 
 data Foo

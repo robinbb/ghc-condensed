@@ -9,10 +9,6 @@
 
 module Utility.DebugLocks (debugLocks) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Control.Monad.Catch
 import Control.Monad.IO.Class
 #ifdef DEBUGLOCKS

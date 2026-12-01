@@ -3,15 +3,15 @@ module Test.Calendar.DayPeriod (
 ) where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
+import Prelude (fromInteger, negate)
 
 import Data.List (all, map)
 import Data.Bool ((&&))
 import Data.Function (($))
 import Data.Functor (Functor(fmap))
 import Control.Applicative (Applicative(pure))
-import Data.Eq (Eq((==)))
+import Data.Eq (Eq)
 import Data.Ord (Ord((<=), (>=)))
 import Text.Show (Show)
 

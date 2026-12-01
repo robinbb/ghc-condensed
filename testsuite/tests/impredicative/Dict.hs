@@ -14,7 +14,6 @@ module Dict where
 import Data.Maybe (Maybe)
 
 import Data.Kind (Type)
-import Data.Maybe (isJust, isNothing)
 import Data.Type.Equality ((:~:))
 
 data LoT k where

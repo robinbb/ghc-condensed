@@ -13,9 +13,8 @@ Programmatically modifications of pandoc documents via JSON filters.
 module Text.Pandoc.Filter.JSON (apply) where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (map)
 import Data.Maybe (Maybe(Just))

@@ -11,7 +11,6 @@ import Data.Function ((.))
 import Data.Eq (Eq((==)))
 import Data.Int (Int)
 import BaseDefs
-import Utils
 import MyUtils
 import AbstractVals2
 import SuccsAndPreds2

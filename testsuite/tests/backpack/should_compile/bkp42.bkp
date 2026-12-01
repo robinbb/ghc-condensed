@@ -1,6 +1,5 @@
 unit impl where
     module A where
-        import Prelude
         data T = T
     module B(module A, module B) where
         import Prelude
@@ -8,7 +7,6 @@ unit impl where
         instance Show T where
             show T = "T"
     module C(module B) where
-        import Prelude
         import B
 
 unit sig where

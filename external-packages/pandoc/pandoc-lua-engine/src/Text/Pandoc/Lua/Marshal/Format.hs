@@ -18,9 +18,7 @@ module Text.Pandoc.Lua.Marshal.Format
   , peekFlavoredFormat
   ) where
 
-import Control.Monad (fail, (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (filter, map, (++))
 import Data.Maybe (Maybe(Just, Nothing))

@@ -6,7 +6,6 @@ unit number-unknown where
   signature NumberUnknown where
     import Prelude
     import GHC.Types
-    import GHC.Exts
     data Rep (l :: Levity) :: RuntimeRep
     data Number l :: TYPE (Rep l)
     fromInt :: Int -> Number l

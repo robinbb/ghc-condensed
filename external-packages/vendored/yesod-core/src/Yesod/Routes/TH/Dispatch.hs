@@ -34,7 +34,6 @@ import Prelude hiding (exp)
 import Yesod.Routes.TH.Internal
 import Control.Monad
 import Control.Monad.Reader (ReaderT, runReaderT, asks, local, lift)
-import Data.List (foldl')
 import Yesod.Routes.TH.Types
 import Data.Char (toLower)
 import Yesod.Core.Internal.Run

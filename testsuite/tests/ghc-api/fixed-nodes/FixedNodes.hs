@@ -20,15 +20,8 @@ import GHC.Driver.Session
 import GHC.Driver.Monad
 import GHC.Driver.Make (load', summariseFile)
 import GHC.Unit.Module.Graph
-import GHC.Unit.Module.ModSummary
 import GHC.Unit.Types
-import GHC.Unit.Module.ModIface
-import GHC.Unit.Module
-import GHC.Unit.Module.ModNodeKey
-import GHC.Types.SourceFile
 import System.Environment
-import Control.Monad (void)
-import Data.Maybe (fromJust)
 import GHC.Driver.Main
 import GHC.Types.Error
 import GHC.Unit.Home

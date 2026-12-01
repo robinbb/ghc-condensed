@@ -132,6 +132,51 @@ dropRemovedPragmas file = do
         kept = filter (`notElem` removed) (BS.lines src)
     liftIO $ BS.writeFile file (BS.unlines kept)
 
+-- | alex and happy write a fixed block of imports into every lexer and
+-- parser they generate, and an unused import is an error in this compiler
+-- (DELETED-WARNINGS.md), so the imports the generated code never uses go.
+-- alex 3.5 leaves the same ones unused in every lexer of this tree; happy's
+-- depend on the grammar and are listed per generated file. Both are filled
+-- from what the build reports; a changed grammar or generator version shows
+-- up the same way.
+dropUnusedTemplateImports :: Builder -> FilePath -> Action ()
+dropUnusedTemplateImports builder file = do
+    let edits = [ (BS.pack old, BS.pack new)
+                | (b, suffix, es) <- table, b == builder, suffix `isSuffixOf` file
+                , (old, new) <- es ]
+    unless (null edits) $ do
+        src <- liftIO $ BS.readFile file
+        let fix l = case lookup l edits of
+                      Nothing -> [l]
+                      Just new | BS.null new -> []
+                               | otherwise   -> [new]
+        liftIO $ BS.writeFile file (BS.unlines (concatMap fix (BS.lines src)))
+  where
+    table =
+      [ ( Alex, ""
+        , [ ("{-# OPTIONS_GHC -fno-warn-unused-imports #-}", "") -- the flag is gone
+          , ("import qualified Data.Char", "")
+          , ( "import GHC.Exts (Addr#,Int#,Int(I#),(*#),(+#),(-#),(==#),(>=#),indexCharOffAddr#,indexInt16OffAddr#,indexInt32OffAddr#,int2Word#,narrow16Int#,narrow32Int#,negateInt#,or#,ord#,uncheckedShiftL#,word2Int#)"
+            , "import GHC.Exts (Addr#,Int#,Int(I#),(+#),(==#),(>=#),indexInt16OffAddr#,indexInt32OffAddr#)" ) ] )
+      , ( Happy, "compiler/build/GHC/Parser.hs"
+        , [ ("import qualified Control.Monad as Happy_Prelude", "")
+          , ("import qualified Data.Function as Happy_Prelude", "")
+          , ("import qualified Data.Tuple as Happy_Prelude", "")
+          , ("import qualified Data.Bits as Bits", "")
+          , ("import Control.Applicative(Applicative(..))", "")
+          , ("import Control.Monad (ap)", "") ] )
+      , ( Happy, "compiler/build/GHC/Cmm/Parser.hs"
+        , [ ("import qualified Control.Monad as Happy_Prelude", "")
+          , ("import qualified Data.Function as Happy_Prelude", "")
+          , ("import qualified Data.Tuple as Happy_Prelude", "")
+          , ("import qualified Data.Bits as Bits", "")
+          , ("import Control.Applicative(Applicative(..))", "")
+          , ("import Control.Monad (ap)", "") ] )
+      , ( Happy, "utils/hpc/build/Trace/Hpc/Parser.hs"
+        , [ ("import qualified Data.Tuple as Happy_Prelude", "")
+          , ("import qualified Data.Bits as Bits", "") ] )
+      ]
+
 generatePackageCode :: Context -> Rules ()
 generatePackageCode context@(Context stage pkg _ _) = do
     root <- buildRootRules
@@ -146,6 +191,7 @@ generatePackageCode context@(Context stage pkg _ _) = do
         need [src, pkg_setup]
         build $ target context builder [src] [file]
         when (builder == Happy) $ dropRemovedPragmas file
+        when (builder == Happy || builder == Alex) $ dropUnusedTemplateImports builder file
         let boot = src -<.> "hs-boot"
         whenM (doesFileExist boot) $ do
             let target = file -<.> "hs-boot"

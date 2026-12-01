@@ -17,7 +17,7 @@ module Text.Pandoc.Lua.Module.Utils
 
 import Control.Monad ((>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (map, null, zipWith)
 import Data.Maybe (Maybe(Just, Nothing), maybe)

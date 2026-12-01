@@ -9,7 +9,6 @@
 {-# LANGUAGE UnicodeSyntax #-}
 
 module Main where
-import Control.Monad (return, (>>=), (>>))
 import Prelude (fromInteger)
 import Data.Tuple (curry)
 import Data.Function (($), (.))

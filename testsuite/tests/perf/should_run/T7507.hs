@@ -9,7 +9,6 @@ import System.IO (print)
 import Prelude (Integral(divMod), Num((+), (-)), (^))
 
 import Data.Int
-import System.Environment
 
 bitcount x = if x > 0 
     then let (d,m) = divMod x 2 in  bitcount d + m

@@ -1,5 +1,5 @@
 :shell echo module A where {} >A.hs
-:shell echo module B where { import A } >B.hs
+:shell echo 'module B where { import A () }' >B.hs
 
 -- Workaround for #16201. We use "touch -r" to set modification
 -- timestamps, which leads to precision loss on Darwin. For example,

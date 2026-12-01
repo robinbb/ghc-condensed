@@ -3,10 +3,6 @@ module Bugs.Bug2
        ( main
        ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import Data.Either (Either(Left, Right))
 import Data.Function (($))
 import Data.String (String)

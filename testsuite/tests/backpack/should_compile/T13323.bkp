@@ -4,8 +4,7 @@ unit p where
         data A = A { foo :: Int }
         data B = B { foo :: Bool }
     module P where
-        import Prelude
-        import A
+        import A ()
 unit q where
     module A where
         import Prelude
@@ -14,5 +13,4 @@ unit q where
 unit r where
     dependency p[A=q:A]
     module R where
-        import Prelude
-        import P
+        import P ()

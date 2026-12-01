@@ -12,7 +12,6 @@ import Text.Show (Show(show))
 import System.IO (putStrLn)
 
 import Language.Haskell.TH
-import Language.Haskell.TH.Ppr
 
 main = do
   runQ t1 >>= p

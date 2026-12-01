@@ -95,8 +95,6 @@ module Data.Acid.Remote
     , processRemoteState
     ) where
 
-import Data.String (fromString)
-
 import Prelude                                hiding ( catch )
 import Control.Concurrent.STM                        ( atomically )
 import Control.Concurrent.STM.TMVar                  ( newEmptyTMVar, readTMVar, takeTMVar, tryTakeTMVar, putTMVar )
@@ -122,7 +120,7 @@ import Data.IORef                                    ( newIORef, readIORef, writ
 import Data.Serialize
 import Data.Set                                      ( Set, member )
 import GHC.IO.Exception                              ( IOErrorType(..) )
-import Network.BSD                                   ( PortNumber, getProtocolNumber, getHostByName, hostAddress )
+import Network.BSD                                   ( getProtocolNumber, getHostByName, hostAddress )
 import Network.Socket
 import Network.Socket.ByteString                     as NSB ( recv, sendAll )
 import System.Directory                              ( removeFile )

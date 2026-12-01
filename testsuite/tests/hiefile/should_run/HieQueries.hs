@@ -11,7 +11,6 @@ import Data.String (String)
 import Text.Show (Show(show))
 
 import TestUtils
-import Data.Tree
 
 class C a where
   f :: a -> Char
@@ -26,13 +25,13 @@ foo :: C a => a -> Char
 foo x = f [x]
 --      ^ this is the point
 point :: (Int,Int)
-point = (26,9)
+point = (25,9)
 
 bar :: Show x => x -> String
 bar x = show [(1,x,A)]
 --      ^ this is the point'
 point' :: (Int,Int)
-point' = (32,9)
+point' = (31,9)
 
 data A = A deriving Show
 

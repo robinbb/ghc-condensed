@@ -15,7 +15,6 @@ import Language.Haskell.TH.Syntax
 import qualified Data.Map as Map
 import Control.Monad.State
 import Control.Monad.Writer
-import Language.Haskell.TH
 import qualified Control.Monad.Writer as W
 import Data.Functor.Identity
 

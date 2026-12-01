@@ -145,7 +145,6 @@ import Database.Persist
 import Database.Persist.Class.PersistEntity
 import Database.Persist.Quasi
 import Database.Persist.Quasi.Internal
-import Database.Persist.Quasi.PersistSettings
 import Database.Persist.Sql
     ( Migration
     , PersistFieldSql

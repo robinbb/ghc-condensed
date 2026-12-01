@@ -7,10 +7,9 @@ import Data.Function (($))
 import Data.Functor (Functor(fmap))
 import Data.String (String)
 
-import Data.ByteString
 import Data.Monoid
 import Data.Text (Text)
-import Web.Routes.Base (decodePathInfo, encodePathInfo)
+import Web.Routes.Base (encodePathInfo)
 
 {-|
 

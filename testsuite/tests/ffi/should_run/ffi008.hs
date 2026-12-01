@@ -4,9 +4,6 @@ import Control.Monad ((>>=))
 import System.IO (IO)
 import Prelude (error)
 import Foreign
-import Foreign.C
-
-import System.Exit
 
 type IOF = IO ()
 foreign import ccall "wrapper" wrap_f_io :: IOF -> IO (FunPtr IOF)

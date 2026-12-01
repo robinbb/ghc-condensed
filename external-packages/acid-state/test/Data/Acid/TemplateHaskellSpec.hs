@@ -6,10 +6,8 @@
 module Data.Acid.TemplateHaskellSpec where
 
 
-import Data.Eq ((==))
 import Control.Monad (fail, (>>=), (>>))
-import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (map)
 import Data.Maybe (Maybe)
@@ -25,11 +23,9 @@ import Text.Show (Show(show))
 
 import Test.Hspec hiding (context)
 
-import Data.SafeCopy (SafeCopy)
 import Control.DeepSeq (force)
 import Control.Exception (evaluate)
 import Language.Haskell.TH
-import Language.Haskell.TH.Quote
 import Control.Monad.Reader
 import Control.Monad.State
 

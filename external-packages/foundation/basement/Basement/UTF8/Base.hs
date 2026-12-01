@@ -37,7 +37,6 @@ import qualified Basement.UArray           as Vec
 import qualified Basement.UArray           as C
 import qualified Basement.UArray.Mutable   as MVec
 import           Basement.UArray.Base   as Vec (offset, pureST, onBackend, ValidRange(..), offsetsValidRange)
-import           GHC.CString                        (unpackCString#, unpackCStringUtf8#)
 
 import           Data.Data
 import           Basement.Compat.ExtList as List

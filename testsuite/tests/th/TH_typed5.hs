@@ -10,7 +10,6 @@ import Control.Monad ((=<<))
 import System.IO (putStrLn)
 
 import Language.Haskell.TH
-import Language.Haskell.TH.Ppr
 
 main = do
     putStrLn =<< fmap pprint (typedSpliceE $ typedBracketE [| 'z' |])

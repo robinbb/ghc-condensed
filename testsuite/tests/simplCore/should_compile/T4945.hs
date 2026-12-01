@@ -12,7 +12,6 @@ import Prelude (Num((+), (-)))
 
 import Data.Int
 import Data.Array.Base
-import Data.Array.ST
 import Control.Monad.ST
 import System.Environment
 

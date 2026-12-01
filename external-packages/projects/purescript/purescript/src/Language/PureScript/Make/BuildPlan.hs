@@ -19,7 +19,6 @@ import Control.Monad.Base (liftBase)
 import Control.Monad (foldM)
 import Control.Monad.Trans.Control (MonadBaseControl(..))
 import Control.Monad.Trans.Maybe (MaybeT(..), runMaybeT)
-import Data.Foldable (foldl')
 import Data.Map qualified as M
 import Data.Maybe (fromMaybe, mapMaybe)
 import Data.Time.Clock (UTCTime)

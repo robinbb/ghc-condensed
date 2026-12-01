@@ -25,7 +25,6 @@ import qualified Data.Text as Text
 
 import Data.Set              (Set)
 import Data.Text             (Text)
-import System.IO             (BufferMode (NoBuffering), hSetBuffering, stdout)
 import GHC.Generics          (Generic)
 import Control.DeepSeq       (force, NFData)
 import Control.Exception     (evaluate)

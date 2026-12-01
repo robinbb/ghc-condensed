@@ -2,7 +2,6 @@
 -- Import of the 'Data.Algorithm.Diff.Refinement' module is required for LiquidHaskell
 -- specifications in this module, but is unused in the actual code.
 -- The following GHC option suppresses the unused import warning.
-{-# OPTIONS_GHC -Wno-unused-imports #-}
 -----------------------------------------------------------------------------
 -- |
 -- Module      :  Data.Algorithm.Diff
@@ -76,8 +75,6 @@ module Data.Algorithm.Diff
 import Prelude hiding (pi)
 import Data.Array (listArray, (!))
 import Data.Algorithm.Diff.Type
-import Data.Algorithm.Diff.Refinement (fst3, snd3, thd3, headIsFirst,
-                                        headIsSecond, headIsBoth, noStuttering)
 import Data.Foldable (find)
 
 -- | /Diff Instruction/ — an internal enum recording the direction of a single

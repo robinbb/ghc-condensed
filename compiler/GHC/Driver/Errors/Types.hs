@@ -165,7 +165,8 @@ data DriverMessage where
   -}
   DriverUnusedPackages :: [(UnitId, PackageName, Version, PackageArg)] -> DriverMessage
 
-  {-| DriverUnnecessarySourceImports (controlled with -Wunused-imports) occurs if there
+  {-| DriverUnnecessarySourceImports (a warning no flag controls, since this
+      fork has no -Wunused-imports) occurs if there
       are {-# SOURCE #-} imports which are not necessary. See 'warnUnnecessarySourceImports'
       in 'GHC.Driver.Make'.
 

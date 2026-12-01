@@ -56,12 +56,11 @@ import Prelude
   , Int, (-), fromEnum, fromIntegral, pred
   , Show(show)
   , Either(Left, Right), either
-  , IO, (>>), (>>=), return
+  , IO, return
   , Maybe(Nothing, Just)
-  , ($), (.), (==), otherwise
+  , ($), (.), otherwise
   , (++), length, map
   )
-import Control.Monad.Fail (MonadFail(fail))
 
 import Data.Array(listArray, Array)
 import System.IO.Unsafe(unsafePerformIO)

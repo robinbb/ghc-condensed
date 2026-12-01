@@ -10,7 +10,6 @@ import Data.String (String)
 import System.IO (IO, print, putStrLn)
 import Prelude (Double, Float)
 import Data.Hashable
-import Data.Hashable.Lifted
 import GHC.Generics (Generic)
 
 data Foo

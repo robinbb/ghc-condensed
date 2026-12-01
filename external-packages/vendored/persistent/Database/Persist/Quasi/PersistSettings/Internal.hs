@@ -11,13 +11,12 @@ import Data.String (String)
 import Data.Semigroup (Semigroup((<>)))
 import Text.Show (Show)
 
-import Data.Char (isDigit, isLower, isSpace, isUpper, toLower)
+import Data.Char (isUpper, toLower)
 import Data.List.NonEmpty (NonEmpty (..))
 import Data.Text (Text)
 import qualified Data.Text as T
 import Data.Void (Void)
 import Database.Persist.Names
-import Database.Persist.Types
 import Text.Megaparsec
     ( ParseError
     , ParseErrorBundle (..)

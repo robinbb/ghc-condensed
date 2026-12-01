@@ -1,16 +1,11 @@
 import           Control.DeepSeq                       (force)
-import           Data.Foldable                         (foldMap)
 import           Data.Maybe                            (listToMaybe, fromJust)
 import           Data.Monoid
 import           Data.String
 import           Prelude                               hiding (words, head, tail)
 
 import           Test.Tasty.Bench
-import           Data.ByteString.Builder
-import           Data.ByteString.Builder.Extra         (byteStringCopy, byteStringInsert, intHost)
-import           Data.ByteString.Builder.Internal      (ensureFree)
-import           Data.ByteString.Builder.Prim          (BoundedPrim, FixedPrim, (>$<))
-import qualified Data.ByteString.Builder.Prim          as P
+import           Data.ByteString.Builder.Prim          (BoundedPrim)
 import qualified Data.ByteString.Builder.Prim.Internal as PI
 
 import           Foreign

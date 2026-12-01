@@ -25,7 +25,6 @@ import Data.String (String)
 import Prelude (error, fromIntegral, seq)
 
 import Control.Monad (join, replicateM, unless)
-import Data.List (foldl')
 import Data.Maybe (fromMaybe)
 import Data.Proxy
 
@@ -33,7 +32,6 @@ import Data.Proxy
 import Language.Haskell.TH.Datatype.TyVarBndr
 import Language.Haskell.TH
 import Language.Haskell.TH.Datatype as TH
-import Language.Haskell.TH.Datatype.TyVarBndr
 
 import Generics.SOP.BasicFunctors
 import qualified Generics.SOP.Metadata as SOP

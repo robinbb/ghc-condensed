@@ -7,28 +7,21 @@ import Data.Int (Int)
 import Data.String (String)
 import Prelude (Integer)
 import GHC.Core
-import GHC.Core.Utils
 import GHC.Types.Id
 import GHC.Core.Type
-import GHC.Core.Multiplicity ( data ManyTy )
 import GHC.Core.Make
 import GHC.Core.Opt.CallArity (callArityRHS)
-import GHC.Types.Id.Make
-import GHC.SysTools
 import GHC.Driver.Config.Core.Lint
 import GHC.Driver.Session
 import GHC.Utils.Error
 import GHC.Utils.Outputable as Outputable
 import GHC.Builtin.WiredIn.Types
 import GHC.Builtin.Uniques
-import GHC.Types.Literal
 import GHC
 import Control.Monad
 import Control.Monad.IO.Class
 import System.Environment( getArgs )
 import GHC.Types.Var.Set
-import GHC.Core.Ppr
-import GHC.Types.Unique
 import GHC.Types.Unique.Set
 import GHC.Core.Lint
 import GHC.Data.FastString

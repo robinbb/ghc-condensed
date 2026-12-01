@@ -25,7 +25,6 @@ import Data.String (fromString)
 
 import Protolude
 
-import Control.Monad.Fail (fail)
 import Data.Aeson (FromJSON(..), withObject, (.:), (.:?))
 import Data.Text qualified as T
 import Data.Text.Encoding qualified as TE

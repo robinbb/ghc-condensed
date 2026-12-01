@@ -43,7 +43,6 @@ import Text.Read (Read)
 import Text.Show (Show)
 import System.IO (FilePath, IO)
 
-import Data.Char
 import Data.Data
 import Data.Version
 import qualified Paths_js_chart as Paths

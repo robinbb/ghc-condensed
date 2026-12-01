@@ -2,14 +2,14 @@
 module Main (main) where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 
 import Data.Bool (Bool(False), otherwise)
 import Data.Function (($), (.))
 import Data.Functor (Functor(fmap))
 import Control.Monad (Monad(return), sequence_)
-import Data.Eq (Eq((==)))
+import Data.Eq (Eq)
 import Data.Ord (Ord)
 import Data.Int (Int)
 import Text.Show (Show(show))
@@ -24,7 +24,6 @@ import Data.Binary.Get
 
 import Control.Exception
 import System.CPUTime
-import Numeric
 import Text.Printf
 import System.Environment
 

@@ -19,7 +19,7 @@ Mangler converts AbsSyn to Grammar
 > import Data.Bool (Bool(False), otherwise, (&&))
 > import Data.Char (Char)
 > import Data.Function (flip, ($))
-> import Control.Monad (Monad(return, (>>)), mapM)
+> import Control.Monad (Monad((>>)), mapM)
 > import Data.Eq (Eq((==)))
 > import Data.Int (Int)
 > import Data.String (String)

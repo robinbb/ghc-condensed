@@ -14,9 +14,7 @@ module Utility.Hash.HMAC (
 	props_macs_stable,
 ) where
 
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (map, (++))
 import Data.Bool (Bool)

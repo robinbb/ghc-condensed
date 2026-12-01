@@ -2,8 +2,6 @@
 
 module Te where
 
-import Language.Haskell.TH
-
 
 $(
   [d|

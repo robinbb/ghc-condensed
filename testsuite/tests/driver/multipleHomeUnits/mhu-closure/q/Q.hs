@@ -1,2 +1,2 @@
 module Q where
-import P
+import P ()

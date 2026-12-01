@@ -6,8 +6,6 @@ import Prelude (fromInteger)
 import Data.Char (Char)
 import Data.Int (Int)
 
-import Language.Haskell.TH
-
 class C1 a where c1 :: a
 class C2 a where c2 :: a
 class C3 a where c3 :: a

@@ -30,8 +30,6 @@ import Prelude (Integer, Integral(divMod, quotRem, toInteger),
                 Real(toRational), error, subtract)
 
 import Test.QuickCheck
-import Test.QuickCheck.Arbitrary (CoArbitrary(..))
-import qualified Data.Generics as G
 import Data.Ratio ((%))
 import Data.Typeable
 

@@ -19,10 +19,7 @@ import Data.Maybe
 import Data.Traversable
 
 -- ghc
-import GHC.Core.Class
 import GHC.Core.Coercion
-import GHC.Core.DataCon
-import GHC.Core.Make
 import GHC.Core.Predicate
 import GHC.Core.TyCo.Rep
 import GHC.Plugins
@@ -30,7 +27,6 @@ import GHC.Tc.Plugin
 import GHC.Tc.Types
 import GHC.Tc.Types.Constraint
 import GHC.Tc.Types.Evidence
-import GHC.Types.Unique.DSet
 
 -- common
 import Common

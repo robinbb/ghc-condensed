@@ -7,9 +7,9 @@ module Hakyll.Check
     ) where
 
 
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (all, break, elem, map, takeWhile, words, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
@@ -53,7 +53,6 @@ import qualified Text.HTML.TagSoup            as TS
 import           Data.List                    (intercalate)
 import           Data.Typeable                (cast)
 import           Data.Version                 (versionBranch)
-import           GHC.Exts                     (fromString)
 import qualified Network.HTTP.Conduit         as Http
 import qualified Network.HTTP.Types           as Http
 import qualified Paths_hakyll                 as Paths_hakyll

@@ -1,13 +1,10 @@
 import Control.Applicative (Const(..))
-import Data.Bits ((.&.), popCount)
 import Data.Coerce (coerce)
-import Data.Word (Word)
 import Data.IntSet
 import Data.List (nub,sort)
 import qualified Data.List as List
 import Data.Maybe (listToMaybe)
 import qualified Data.Maybe as Maybe
-import Data.Monoid (mempty)
 import Data.Ord (Down(..))
 import Data.Proxy (Proxy(..))
 import Data.List.NonEmpty (NonEmpty(..))

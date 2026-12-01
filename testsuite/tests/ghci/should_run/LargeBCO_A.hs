@@ -8,12 +8,9 @@ import Control.Monad (Monad(return))
 import Text.Show (Show)
 import Prelude (Num((+)), ($!))
 
-import Data.Binary.Get (runGet, Get, getWord32be)
-import qualified Data.ByteString.Lazy as B
 import Data.Binary.Get (Get, getWord32be)
 import Data.Bits (Bits(..))
 import Data.Word (Word32)
-import System.Environment
 
 data SHA256Sched = SHA256Sched !Word32 !Word32 !Word32 !Word32 !Word32 -- 00-04
                                !Word32 !Word32 !Word32 !Word32 !Word32 -- 05-09

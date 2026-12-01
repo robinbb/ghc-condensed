@@ -12,11 +12,10 @@
 
 module Database.Persist.TH.OverloadedLabelSpec where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>))
 import Data.String (fromString)
 import GHC.OverloadedLabels (fromLabel)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Function (($))
 import Control.Applicative (Applicative(pure))

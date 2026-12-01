@@ -34,7 +34,7 @@ module Text.Pandoc.ImageSize ( ImageType(..)
                              , showFl
                              ) where
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 import Data.List (dropWhile, elem, lookup, notElem, reverse, takeWhile,
                   (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)

@@ -17,8 +17,6 @@ import Data.Eq (Eq((==)))
 import Data.Ord (Ord((>=)))
 import Prelude (Float, Floating(sqrt), Fractional((/)), Num((*), (+), (-)))
 
-import Basics
-
 import Vector
 
 import VBmatrix

@@ -13,10 +13,7 @@ module Hledger.Cli.Commands.Payees (
  ,payees
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (filter, map, (++))
 import Data.Maybe (Maybe(Just, Nothing))

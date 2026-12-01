@@ -18,7 +18,6 @@ import System.IO (putStr, putStrLn)
 import Prelude (Integer, error)
 
 import TestUtils
-import qualified Data.Map as M
 import Data.Foldable
 
 data MyRecord = MyRecord
@@ -37,11 +36,11 @@ y = x.a ++ show x.b ++ x.c.z
 --  1             2    3  45
 
 p1,p2,p3,p4 :: (Int,Int)
-p1 = (35,6)
-p2 = (35,20)
-p3 = (35,25)
-p4 = (35,28)
-p5 = (35,29)
+p1 = (34,6)
+p2 = (34,20)
+p3 = (34,25)
+p4 = (34,28)
+p5 = (34,29)
 
 selectPoint' :: HieFile -> (Int,Int) -> HieAST Int
 selectPoint' hf loc =

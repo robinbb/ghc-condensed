@@ -74,7 +74,6 @@ cat > "${MODNAME}".hs << EOF
 module ${MODNAME} where
 
 import Language.Haskell.TH.Syntax (Lift(..))
-import Control.Concurrent (threadDelay)
 
 -- Import all generated modules
 ${imports}

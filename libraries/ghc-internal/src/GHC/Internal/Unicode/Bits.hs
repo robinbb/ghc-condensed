@@ -29,10 +29,6 @@ module GHC.Internal.Unicode.Bits
     )
     where
 
-import GHC.Internal.Classes ((==))
-
-import GHC.Internal.Base ((>>=), (>>))
-
 import GHC.Internal.Bits (finiteBitSize, popCount)
 import GHC.Internal.Classes (Eq(..))
 import GHC.Internal.ByteOrder

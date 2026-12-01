@@ -38,7 +38,7 @@ import Data.Maybe
 import Geometry
 import CSG
 import Surface
-import Misc
+import Misc ()
 
 type Object = CSG (SurfaceFn Color Double)
 

@@ -9,8 +9,7 @@
 
 module Annex.SpecialRemote.Config where
 
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.Either (Either(Left, Right), either)
 import Data.Tuple (fst, snd, uncurry)

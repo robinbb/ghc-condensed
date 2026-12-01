@@ -8,7 +8,6 @@ import System.IO (IO, print)
 import Control.Concurrent
 import Control.Monad
 import GHC.Compact
-import qualified Data.Map as Map
 import Data.Maybe
 import System.Environment
 

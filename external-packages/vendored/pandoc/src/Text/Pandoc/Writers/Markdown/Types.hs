@@ -17,9 +17,7 @@ module Text.Pandoc.Writers.Markdown.Types (
   MD,
   evalMD
   ) where
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 import Data.Bool (Bool(False, True))
 import Data.Eq (Eq)
 import Data.Int (Int)

@@ -9,8 +9,7 @@ import Prelude (fromInteger)
 
 import Data.Int (Int)
 
-import System.IO.Unsafe
-
+import System.IO.Unsafe ()
 f :: Int
 f = 1
 

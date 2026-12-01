@@ -2,15 +2,14 @@
 module Action where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (concat, map, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Either (Either(Left, Right))
 import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
 import Data.Function (($), (.))
-import Data.Eq (Eq((/=), (==)))
+import Data.Eq (Eq((/=)))
 import Data.Ord (Ord(max, min, (<), (<=), (>), (>=)))
 import Data.Bounded (Bounded(maxBound))
 import Data.Int (Int)

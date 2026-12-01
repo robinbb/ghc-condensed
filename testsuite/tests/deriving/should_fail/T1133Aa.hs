@@ -1,3 +1,3 @@
 module T1133Aa where
 
-import {-# SOURCE #-} T1133A
+import {-# SOURCE #-} T1133A ()

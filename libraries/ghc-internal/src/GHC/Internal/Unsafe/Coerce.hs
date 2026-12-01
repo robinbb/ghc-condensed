@@ -18,8 +18,6 @@ module GHC.Internal.Unsafe.Coerce
   , unsafeCoerce#
   ) where
 
-import GHC.Internal.Base ((>>=), (>>))
-
 import GHC.Internal.Base
 import GHC.Internal.Arr (amap) -- For amap/unsafeCoerce rule
 import GHC.Internal.Err (error)

@@ -26,8 +26,6 @@ import Prelude (Num((+), (-)), error)
 
 import Vtslib
 
-import Core_datatype
-
 
 {-
  * Equality on trms, decs and sgns is just on the important parts, ie ignore

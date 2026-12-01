@@ -11,7 +11,6 @@ unit sig where
 
 unit mod where
     module A where
-        import Prelude
         data X = X -- no Show instance
         type T = [X]
 

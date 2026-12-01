@@ -10,7 +10,6 @@ types implementation.
 module Data.OldList where
 
 import GHC.Base
-import GHC.Types (Multiplicity)
 
 sortBy :: forall a . (a -> a -> Ordering) -> [a]
 sortBy cmp = []

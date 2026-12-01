@@ -2,9 +2,7 @@
 
 module Benchmarks.Micro (benchmark) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger, fromRational)
 
 import Data.List (map, replicate, (++))
 import Data.Function (($), (.))

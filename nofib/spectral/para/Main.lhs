@@ -173,7 +173,6 @@ style.
 
 >module Main where
 
->import Data.Char
 >import Control.Monad
 >import System.IO
 >import System.Environment

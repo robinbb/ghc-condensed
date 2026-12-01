@@ -10,7 +10,6 @@ import System.IO (IO, putStrLn)
 -- This test-case demonstrates that cpeApp's collect_args can
 -- be invoked on a literal
 
-import Foreign.C
 import Foreign
 import GHC.Exts
 

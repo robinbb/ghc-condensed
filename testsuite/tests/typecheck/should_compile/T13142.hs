@@ -20,7 +20,6 @@ import Data.Int (Int)
 import Data.String (String)
 import Prelude (Num((*), (+)), error, undefined)
 
-import Data.Foldable (foldl')
 import Data.Proxy
 import Data.Word
 import Foreign.Storable (Storable, sizeOf)

@@ -27,11 +27,9 @@ import System.IO (IO)
 import Prelude (Num((*), (-)))
 
 import Network.Wai
-import Network.Wai.Internal
 import Network.HTTP.Types
 import qualified Network.Wai.Handler.Warp as Warp
 import Data.IORef
-import Data.Monoid (mappend)
 import Data.String (fromString)
 import Control.Concurrent (forkIO, threadDelay, newEmptyMVar, putMVar, takeMVar)
 import Control.Concurrent.Async (race)

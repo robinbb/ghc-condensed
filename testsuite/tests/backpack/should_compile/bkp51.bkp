@@ -4,40 +4,38 @@ unit p where
         instance Show (a -> b) where
             show _ = "<function>"
     module A where
-        import Prelude
-        import A0
+        import A0 ()
     module AA where
 unit q where
     dependency p
     signature B where
-        import Prelude
-        import A
+        import A ()
     signature H where
     module C where
         import Prelude
-        import B
+        import B ()
         x = show id
 unit r where
     dependency q[B=<B>,H=<H>]
     module D where
         import Prelude
-        import B
+        import B ()
         y = show id
 unit s where
     dependency r[B=p:A,H=<H>]
     module E where
         import Prelude
-        import D
+        import D ()
         z = show id
 unit t where
     dependency r[B=s[H=<H>]:E,H=<H>]
     module F where
         import Prelude
-        import D
+        import D ()
         a = show id
 unit u where
     dependency q[B=p:AA,H=<H>]
     module G where
         import Prelude
-        import C
+        import C ()
         b = show id

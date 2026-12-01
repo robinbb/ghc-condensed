@@ -8,7 +8,6 @@ import Data.Time.Orphans ()
 
 import Data.Time
 import Data.Time.Clock.POSIX
-import Data.Time.Clock.System.Compat
 
 #if !MIN_VERSION_time(1,8,0)
 systemToPOSIXTime :: SystemTime -> POSIXTime

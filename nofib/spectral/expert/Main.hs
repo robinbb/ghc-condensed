@@ -23,7 +23,6 @@ import Data.Eq (Eq((/=), (==)))
 import Text.Read (read)
 import Text.Show (Show(show))
 import Prelude (Num((+)))
-import Result
 import Table
 import Knowledge
 import Match

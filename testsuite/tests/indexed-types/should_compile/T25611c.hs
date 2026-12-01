@@ -8,10 +8,8 @@ module T25611c where
 
 import Prelude (fromInteger)
 
-import GHC.Int (Int(I#))
-import GHC.Word (Word(W#))
 import GHC.Exts (Int#,Word#)
-import GHC.Exts (TYPE,RuntimeRep(IntRep,WordRep,TupleRep))
+import GHC.Exts (TYPE,RuntimeRep(IntRep))
 
 data family DF :: TYPE (r :: RuntimeRep)
 

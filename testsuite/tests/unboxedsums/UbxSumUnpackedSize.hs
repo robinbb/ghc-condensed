@@ -16,7 +16,7 @@ import System.IO (IO, print, putStrLn)
 import GHC.Exts.Heap.Closures
 import Control.Exception (evaluate)
 import Data.Word (Word32)
-import Data.Int (Int8, Int16)
+import Data.Int (Int8)
 
 -- this should get a Word8 tag
 data E1

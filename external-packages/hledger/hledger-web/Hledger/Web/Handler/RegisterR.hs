@@ -8,10 +8,7 @@
 
 module Hledger.Web.Handler.RegisterR where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (intersperse, nub, partition)
 import Data.Text qualified as T

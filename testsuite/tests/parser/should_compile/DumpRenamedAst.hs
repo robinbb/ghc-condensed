@@ -6,8 +6,6 @@ import Data.Either (Either)
 import System.IO (putStrLn)
 import Data.Kind
 
-import Data.Kind (Type)
-
 data Peano = Zero | Succ Peano
 
 type Length :: [k] -> Peano

@@ -15,9 +15,7 @@ module Utility.LinuxMkLibs (
 	inTop,
 ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>))
 
 import Data.List (concat, dropWhile, lines, map, words, (++))
 import Data.Either (Either(Left, Right))

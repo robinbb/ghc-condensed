@@ -2,8 +2,6 @@
 {-# OPTIONS_HADDOCK ignore-exports #-}
 module IgnoreExports (Foo, foo) where
 
-import GHC.Records (getField)
-
 import Prelude
 
 -- | documentation for Foo

@@ -13,11 +13,10 @@ unit q where
         type S = Bool
     module N where
         import Prelude
-        import H2
+        import H2 ()
         type T = Int
 unit badimpl where
     module H2 where
-        import Prelude
         type S = ()
 unit check where
     dependency q[H2=badimpl:H2]

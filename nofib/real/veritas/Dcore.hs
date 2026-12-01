@@ -13,18 +13,6 @@ import Data.Int (Int)
 import Data.String (String)
 import Prelude (Num((*), (+), (-)), error)
 
-import Sub_Core1
-
-import Sub_Core2
-
-import Sub_Core3
-
-import Sub_Core4
-
-import Vtslib
-
-import Core_datatype
-
 int_to_str :: Int -> String
 
 int_to_str i

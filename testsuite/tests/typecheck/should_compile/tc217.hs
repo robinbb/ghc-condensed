@@ -13,8 +13,6 @@ import Data.Eq (Eq((==)))
 import Text.Show (Show(show))
 import Prelude (Num, error)
 
-import Control.Monad.Reader
-
 instance Eq (a -> b) where
      _ == _ = error "whoops"
 

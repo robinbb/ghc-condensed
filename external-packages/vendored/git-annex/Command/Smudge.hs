@@ -9,9 +9,7 @@
 
 module Command.Smudge where
 
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.Either (Either(Left, Right))
 import Data.Bool (Bool(False, True), not)

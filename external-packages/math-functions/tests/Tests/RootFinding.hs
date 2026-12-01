@@ -9,7 +9,6 @@ import Prelude (Floating(cos, pi, sin), Fractional((/)), Num((*), (-)))
 
 import Data.Default.Class
 import Test.Tasty
-import Test.Tasty.HUnit
 
 import Numeric.RootFinding
 import Tests.Helpers

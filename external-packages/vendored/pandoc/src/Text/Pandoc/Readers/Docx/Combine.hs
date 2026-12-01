@@ -58,9 +58,7 @@ module Text.Pandoc.Readers.Docx.Combine ( combineBlocks
                                         )
        where
 
-import Control.Monad (fail, (>>=), (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
 
 import Data.List (any, elem, filter, length, null, reverse, splitAt)
 import Data.Maybe (Maybe(Just, Nothing))

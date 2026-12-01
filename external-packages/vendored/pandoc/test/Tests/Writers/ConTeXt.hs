@@ -1,10 +1,8 @@
 {-# LANGUAGE OverloadedStrings #-}
 module Tests.Writers.ConTeXt (tests) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 
 import Data.List (elem, map, notElem, null, unlines)
 import Data.Maybe (Maybe(Just, Nothing))

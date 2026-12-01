@@ -2,12 +2,6 @@
 {-# LANGUAGE TypeOperators #-}
 module Identifiers where
 
-import GHC.Records (getField)
-
-import Prelude
-
-import Data.List (elem, (++))
-
 data Id = Id
 data a :* b = a :* b
 

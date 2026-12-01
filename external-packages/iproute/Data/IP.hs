@@ -42,8 +42,6 @@ module Data.IP (
     ipv4RangeToIPv6,
 ) where
 
-import Prelude  -- prelude-imports: no dump; list the names by hand
-
 import Data.IP.Addr
 import Data.IP.Op
 import Data.IP.Range

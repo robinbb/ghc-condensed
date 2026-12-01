@@ -1,8 +1,6 @@
 {-# LANGUAGE Haskell2010 #-}
 module DuplicateRecordFields (RawReplay(..)) where
 
-import GHC.Records (getField)
-
 import Prelude hiding (Int)
 
 data Int = Int

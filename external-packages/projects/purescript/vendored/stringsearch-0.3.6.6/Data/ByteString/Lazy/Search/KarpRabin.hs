@@ -45,7 +45,6 @@ import Data.Array.Base (unsafeAt)
 import Data.Word (Word8)
 import Data.Int (Int64)
 import Data.Bits
-import Data.List (foldl')
 
 -- $overview
 --

@@ -7,7 +7,6 @@ import Data.Bool (Bool)
 import Data.Char (Char)
 import Data.Int (Int)
 import Data.Kind
-import Language.Haskell.TH hiding (Type)
 
 $([d| type F :: k -> Type
       type family F a where

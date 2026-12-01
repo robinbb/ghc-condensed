@@ -13,8 +13,6 @@ import Prelude (Integer)
 import GHC.StaticPtr
 
 import Control.Concurrent
-import Data.Maybe (fromJust)
-import GHC.Fingerprint
 import System.Mem
 import System.Mem.Weak
 import Unsafe.Coerce (unsafeCoerce)

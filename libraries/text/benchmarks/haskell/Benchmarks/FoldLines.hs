@@ -10,9 +10,8 @@ module Benchmarks.FoldLines
     ( benchmark
     ) where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 
 import Data.Maybe (Maybe(Just))
 import Data.Function (($))

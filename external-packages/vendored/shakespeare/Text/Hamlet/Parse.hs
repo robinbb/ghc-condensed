@@ -28,7 +28,7 @@ import Data.Tuple (fst, snd, uncurry)
 import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
 import Data.Function (flip, ($), (.))
 import Data.Functor ((<$>))
-import Control.Applicative (Applicative(pure, (*>), (<*), (<*>)))
+import Control.Applicative (Applicative)
 import Data.Eq (Eq((/=), (==)))
 import Data.Ord (Ord((>)))
 import Data.Int (Int)
@@ -38,7 +38,7 @@ import Text.Show (Show(show))
 import Prelude (error)
 
 import Text.Shakespeare.Base
-import Control.Applicative ((<$>), Applicative (..))
+import Control.Applicative (Applicative (..))
 import Control.Monad
 import Control.Arrow
 import Data.Char (GeneralCategory(..), generalCategory, isUpper)

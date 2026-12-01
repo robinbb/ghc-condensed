@@ -17,7 +17,7 @@ import Control.Arrow (first, second)
 import Control.Monad (unless)
 import Control.Monad.Writer.Class (MonadWriter(..))
 
-import Data.List (foldl', sortOn)
+import Data.List (sortOn)
 import Data.Maybe (fromMaybe)
 import Data.Map qualified as M
 import Data.Text qualified as T

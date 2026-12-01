@@ -33,9 +33,9 @@ XWiki Syntax:  <http://www.xwiki.org/xwiki/bin/view/Documentation/UserGuide/Feat
 -}
 
 module Text.Pandoc.Writers.XWiki ( writeXWiki ) where
-import Control.Monad (fail, (>>=), (>>))
+import Control.Monad ((>>=))
 import Data.String (fromString)
-import Prelude (fromInteger, fromRational, negate)
+import Prelude (fromInteger)
 import Data.List (filter, foldr, length, map, repeat, take, zip, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (uncurry)

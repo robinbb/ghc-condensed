@@ -3,8 +3,8 @@ module Test.Clock.Resolution (
 ) where
 
 import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=), (>>))
+import Prelude (fromInteger)
 
 import Data.List (foldr, (++))
 import Data.Maybe (Maybe(Just, Nothing))

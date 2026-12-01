@@ -1,12 +1,11 @@
 module Data.List.HT.Private where
 
 import Data.List  as List  (find, transpose, unfoldr, isPrefixOf,
-                            findIndices, foldl', mapAccumL, )
+                            findIndices, mapAccumL)
 import Data.Maybe as Maybe (fromMaybe, catMaybes, isJust, mapMaybe, )
 import Data.Maybe.HT       (toMaybe, )
 import Control.Monad.HT    ((<=<), )
 import Control.Monad       (guard, msum, mplus, liftM2, )
-import Control.Applicative ((<$>), (<*>), )
 import Data.Tuple.HT       (mapPair, mapFst, mapSnd, forcePair, swap, )
 
 import qualified Control.Functor.HT as Func

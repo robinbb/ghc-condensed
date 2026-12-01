@@ -2,10 +2,6 @@
 {-# LANGUAGE DeriveGeneric #-}
 module Hakyll.Web.Pandoc.Binary where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
-
 import           Data.Binary        (Binary (..))
 
 import           Text.Pandoc

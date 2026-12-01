@@ -3,7 +3,6 @@
 
 module T17021a where
 
-import Data.Kind
 import GHC.Exts
 
 type family Id x where

@@ -18,7 +18,6 @@
 
  import GenUtils
  import Data.Array -- 1.3
- import Data.Ix
  import Data.Char
  infix 1 =: -- 1.3
  (=:) a b = (a,b)

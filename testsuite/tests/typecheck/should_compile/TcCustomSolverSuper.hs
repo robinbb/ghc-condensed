@@ -1,7 +1,6 @@
 module TcCustomSolverSuper where
 
 import GHC.TypeLits
-import Data.Typeable
 
 {-
 

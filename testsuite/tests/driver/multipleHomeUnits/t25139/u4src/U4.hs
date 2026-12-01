@@ -1,6 +1,6 @@
 module U4 where
 
 import B
-import E
+import E ()
 
 u4 = a

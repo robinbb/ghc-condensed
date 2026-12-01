@@ -2,7 +2,6 @@
 module Data.Vector.Algorithms where
 
 import Prelude hiding (length)
-import Control.Monad
 import Control.Monad.Primitive
 import Control.Monad.ST (runST)
 

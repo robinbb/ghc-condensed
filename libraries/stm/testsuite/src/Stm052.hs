@@ -12,17 +12,12 @@ import Text.Show (Show(show))
 import Prelude (Num((+), (-)))
 
 import           Control.Concurrent
-import           Control.Exception
 import           Control.Monad      (mapM_, when)
 import           Data.Array
 import           Data.List
 import           Foreign
-import           Foreign.C
 import           GHC.Conc
-import           GHC.Conc           (unsafeIOToSTM)
-import           System.Environment
 import           System.IO
-import           System.IO.Unsafe
 import           System.Random
 
 -- | The number of array elements

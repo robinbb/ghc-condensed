@@ -53,7 +53,6 @@ import Text.Show (Show)
 import Prelude (Integral(div), Num((+), (-)), error)
 
 import Data.Array -- 1.3
-import Data.Ix    -- 1.3
 
 import Debug.Trace ( trace )
 

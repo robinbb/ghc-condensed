@@ -94,7 +94,7 @@ import Data.Text (Text, pack, unpack)
 import System.Directory
 import Data.FileEmbed (makeRelativeToProject)
 import Data.Maybe (catMaybes)
-import Data.List (isSuffixOf, sortBy, foldl')
+import Data.List (isSuffixOf, sortBy)
 import qualified Data.Map as Map
 import qualified Data.ByteString as S
 import Data.Text.Encoding (decodeUtf8)

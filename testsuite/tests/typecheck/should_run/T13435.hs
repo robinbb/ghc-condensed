@@ -8,7 +8,6 @@ import Data.String (String)
 import Text.Show (Show(show))
 import System.IO (putStrLn)
 
-import Data.Kind
 import GHC.Exts
 
 class Shw (a :: TYPE rep) where

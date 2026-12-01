@@ -1,3 +1,3 @@
 module Use where
 
-import TestLib
+import TestLib ()

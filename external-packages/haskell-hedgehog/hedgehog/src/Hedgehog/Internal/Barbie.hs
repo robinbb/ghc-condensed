@@ -9,8 +9,6 @@ module Hedgehog.Internal.Barbie (
   , Rec(..)
   ) where
 
-import Prelude  -- prelude-imports: no dump; list the names by hand
-
 -- Hide CPP in here instead of the State.hs file.
 
 #if MIN_VERSION_barbies(2,0,0)

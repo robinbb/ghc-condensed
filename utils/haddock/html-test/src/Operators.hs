@@ -5,10 +5,6 @@
 -- | Test operators with or without fixity declarations
 module Operators where
 
-import GHC.Records (getField)
-
-import Prelude
-
 import Data.Kind (Type)
 
 -- | Operator with no fixity
