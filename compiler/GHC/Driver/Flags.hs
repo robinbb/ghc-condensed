@@ -896,7 +896,6 @@ data WarningFlag =
    | Opt_WarnMissingMonadFailInstances               -- since 8.0, has no effect since 8.8
    | Opt_WarnSemigroup                               -- since 8.0, has no effect since 9.8
    | Opt_WarnDodgyExports
-   | Opt_WarnDodgyImports
    | Opt_WarnOrphans
    | Opt_WarnAutoOrphans
    | Opt_WarnIdentities
@@ -999,7 +998,6 @@ warnFlagNames wflag = case wflag of
   Opt_WarnDerivingTypeable                        -> "deriving-typeable" :| []
   Opt_WarnDodgyExports                            -> "dodgy-exports" :| []
   Opt_WarnDodgyForeignImports                     -> "dodgy-foreign-imports" :| []
-  Opt_WarnDodgyImports                            -> "dodgy-imports" :| []
   Opt_WarnEmptyEnumerations                       -> "empty-enumerations" :| []
   Opt_WarnDuplicateConstraints                    -> "duplicate-constraints" :| []
   Opt_WarnRedundantConstraints                    -> "redundant-constraints" :| []
@@ -1255,7 +1253,6 @@ minusWOpts
         Opt_WarnUnusedForalls,
         Opt_WarnIncompletePatterns,
         Opt_WarnDodgyExports,
-        Opt_WarnDodgyImports,
         Opt_WarnUnbangedStrictPatterns
       ]
 

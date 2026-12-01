@@ -47,7 +47,7 @@ import qualified Data.Map                        as Map
 import           Data.Maybe
 import           Data.Monoid
 import           Data.Semigroup                  (Semigroup (..))
-import           Prelude                         hiding (catch)
+import           Prelude
 import           System.Console.GetOpt
 import           System.Directory
 import           System.Environment

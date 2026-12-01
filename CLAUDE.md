@@ -276,6 +276,15 @@ always redundant; a test about two import forms puts each on its own
 module with a use, and one that cannot goes, since the error silences
 the warning it showed.
 
+A dodgy import is an error with no flag too (`DELETED-WARNINGS.md`): a
+`hiding` clause naming something the module does not export (the old
+`import Prelude hiding (catch)`), a child the hidden type lacks, or a
+`T(..)` item for a `T` with no constructors, fields or methods to bring
+along (a synonym, an abstract type). Found by building, or beforehand
+from export lists: the interface dumps of the built libraries and the
+corpus dist, as `dodgy-corpus.rb` did on 2026-11-30 (in
+`baselines/dodgy-imports-2026-11-30/`).
+
 ## Removing an extension
 
 The inventory of sites, from the removals done so far:

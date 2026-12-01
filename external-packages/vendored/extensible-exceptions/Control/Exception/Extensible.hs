@@ -21,7 +21,7 @@
 #ifdef USE_NEW_EXCEPTIONS
 module Control.Exception.Extensible (module Control.Exception) where
 
-import Control.Exception hiding (blocked)
+import Control.Exception
 
 #else
 module Control.Exception.Extensible (

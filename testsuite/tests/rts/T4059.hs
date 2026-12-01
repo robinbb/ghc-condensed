@@ -7,7 +7,7 @@ import Data.Function (($))
 import Control.Monad (Monad(return))
 import System.IO (IO, print)
 import Prelude (Num((*), (+)))
-import Foreign hiding ( unsafePerformIO )
+import Foreign
 import Foreign.C
 import System.IO.Unsafe
 

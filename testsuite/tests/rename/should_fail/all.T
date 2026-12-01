@@ -221,7 +221,7 @@ test('T23982b', [extra_files(['T23982b_aux.hs'])], multimod_compile_fail, ['T239
 test('T25056', [extra_files(['T25056a.hs', 'T25056b.hs'])], multimod_compile_fail, ['T25056', '-v0'])
 test('Or3', normal, compile_fail, [''])
 test('T23570', [extra_files(['T23570_aux.hs'])], multimod_compile_fail, ['T23570', '-v0'])
-test('T23570b', [extra_files(['T23570_aux.hs'])], multimod_compile, ['T23570b', '-v0'])
+test('T23570b', [extra_files(['T23570_aux.hs'])], multimod_compile_fail, ['T23570b', '-v0'])
 test('T17594b', normal, compile_fail, [''])
 test('T17594b_th', req_th, compile_fail, [''])
 test('T14032f', normal, compile_fail, [''])

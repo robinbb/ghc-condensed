@@ -1982,7 +1982,7 @@ instance Diagnostic TcRnMessage where
     TcRnUnusedPatternBinds{}
       -> WarningWithFlag Opt_WarnUnusedPatternBinds
     TcRnDodgyImports{}
-      -> WarningWithFlag Opt_WarnDodgyImports
+      -> ErrorWithoutFlag
     TcRnDodgyExports{}
       -> WarningWithFlag Opt_WarnDodgyExports
     TcRnMissingImportList{}

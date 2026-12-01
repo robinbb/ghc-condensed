@@ -21,7 +21,7 @@ module Test.ChasingBottoms.IsBottom
   , isBottomTimeOutIO
   ) where
 
-import Prelude hiding (catch)
+import Prelude
 import qualified Control.Exception as E
 import System.IO.Unsafe (unsafePerformIO)
 import qualified Test.ChasingBottoms.TimeOut as T

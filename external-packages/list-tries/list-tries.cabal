@@ -45,7 +45,7 @@ Library
                 , containers >= 0.4  && < 0.8
                 , dlist      >= 0.4  && < 1.1
 
-   ghc-options: -Wall -Wextra -Wno-dodgy-imports
+   ghc-options: -Wall -Wextra
 
    Exposed-Modules: Data.ListTrie.Base.Map
                     Data.ListTrie.Map

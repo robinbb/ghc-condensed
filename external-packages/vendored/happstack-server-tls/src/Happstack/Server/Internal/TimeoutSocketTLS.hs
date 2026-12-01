@@ -15,7 +15,7 @@ import           Network.Socket                (Socket, close)
 import           Network.Socket.SendFile (ByteCount, Offset)
 import           OpenSSL.Session               (SSL)
 import qualified OpenSSL.Session               as SSL
-import           Prelude                       hiding (catch)
+import           Prelude
 import           System.IO (IOMode(ReadMode), SeekMode(AbsoluteSeek), hSeek, withBinaryFile)
 import           System.IO.Unsafe (unsafeInterleaveIO)
 

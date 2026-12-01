@@ -1,6 +1,6 @@
 # Deleted warning flags
 
-**1 warning flag deleted.**
+**2 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
@@ -93,3 +93,85 @@ what a later edit has to live with.
   (1,797), whose hundreds of `{-# SOURCE #-}` imports of one module each
   now draw the flagless warning. Hadrian (4 files, +58 -25) and the corpus
   (2,976 files, +2,050 -7,159) are outside the count.
+
+## dodgy-imports
+
+- Deleted: 2026-11-30. `-Wdodgy-imports`, `-Wno-dodgy-imports`,
+  `-Werror=dodgy-imports`, `-Wwarn=dodgy-imports`,
+  `-Wno-error=dodgy-imports`, `-fwarn-dodgy-imports` and
+  `-fno-warn-dodgy-imports` are unrecognised; `Opt_WarnDodgyImports` is gone
+  from `GHC.Driver.Flags` and from the `-W` group.
+- Now: `TcRnDodgyImports` is an error with no flag. An import item `T(..)`
+  with nothing to bring along (GHC-99623: a type synonym, an abstract type,
+  an associated type, a class without methods, a namespace wildcard the
+  thing lacks) and a `hiding` clause naming what the module does not export
+  (GHC-61689) or a constructor, field or method the hidden parent lacks
+  (GHC-10237; the codes a plain import's error uses) stop the module.
+  Haskell 2010 already made the hiding case an error (report 5.3.1), which
+  GHC had relaxed. The constructors, codes and messages stay those of the
+  warning.
+- Tree: the compiler's `GHC.Data.List.NonEmpty` carried `-Wno-dodgy-imports`
+  for hiding `unzip3`, which the bootstrap compiler's base 4.21 does not
+  export and the in-tree base 4.23 does; its hiding list now follows the
+  base in use through CPP. The libraries built without `-Wall` (base,
+  ghc-internal, ghc-boot, ghci, transformers) typecheck clean with the flag
+  forced; the rest show no site in the warnings baseline. Hadrian untouched.
+- Testsuite: a sweep of the 12,738 sources of the test roots and the haddock
+  fixtures with the still-flagged built compiler
+  (`-fno-code -w -Wdodgy-imports`, one file at a time; 180 stopped by a
+  parse error and 657 by a missing module, so a lower bound) found 14 silent
+  sites, each losing the name or the clause: `Prelude hiding (catch)`
+  (conc036, ghci015), `hiding (toList)` (T22710),
+  `Foreign hiding (unsafePerformIO)` (cg005, ffi005, T4059),
+  `Data.Array.ST hiding (castSTUArray)` (T7600_A), `System.IO hiding (try)`
+  (the Pixmap.hs of hpc/raytrace and galois_raytrace), `join` in spec001's
+  Prelude hiding list, and in nofib `Button(..)` for a synonym (bspt's Init
+  and Interpret) and `Data.ByteString.Internal hiding (inlinePerformIO)`
+  (reverse-complement). The flag's own tests become `compile_fail` with the
+  warning's text as an error: DodgyImports, DodgyImports_hiding,
+  DodgyImports04 (GHC-99623), T7167 (GHC-61689), T25983a to T25983g and
+  T25984a (GHC-10237), T25901_sub_g and T23570b (`multimod_compile_fail`).
+  `dodgy` gets back the `X(..)` import of a data family that the
+  unused-imports trim had removed, with a use, since that import is its
+  point and is not dodgy. DodgyImports03_helper.hs, orphaned when
+  DodgyImports03 went, is deleted. The run found five more tests whose point
+  the error preempts: GenCannotDoRep0_0 hid `P`, which GHC.Generics does not
+  export, and T25984b hid a constructor `X` that `Bool` lacks beside the
+  real `True`, so each drops the bogus name and keeps its deriving errors or
+  its hint under test; T23570 imports its associated type as `T` instead of
+  `T(..)` and keeps its "add C to the import list" hint; mod120 (`T(..)` of
+  an abstract type, the Haskell 98 case) and T25901_sub_a
+  (`Proxy (type ..)`) have the error as their subject and take it as their
+  output. The suite then passes but for
+  tso_and_stack_closures(profthreaded), failing since before this change.
+- Corpus: measured from export lists, not by building (`dodgy-corpus.rb` in
+  `baselines/dodgy-imports-2026-11-30/`): every import list of the corpus
+  sources checked against the `exports:` of `--show-iface` on the interface
+  files of the last corpus dist and the built compiler's package database, a
+  site under a CPP condition kept only if it survives preprocessing with the
+  package's cabal macros. 92 sites in 71 files of 34 packages; the 30 source
+  files in the 12 packages the corpus builds are edited
+  (optparse-applicative's four copies, acid-state, ShellCheck, shake,
+  happstack-server, happstack-server-tls, happstack-fastcgi, sendfile,
+  fastcgi, yesod-core, extensible-exceptions, ChasingBottoms) and noted in
+  the manifest's `patched` field; the rest sit in benchmarks, example
+  programs, packages no root needs, tagsoup's `dead/` and `servant/doc`,
+  which the run does not compile. Thirty sites are the old
+  `import Prelude hiding (catch)`, most under a `MIN_VERSION_base` guard
+  that CPP removes. The strip's `REMOVED_WARNINGS` gains the flag;
+  acid-state's and list-tries's cabal files lose `-Wno-dodgy-imports`. The
+  tiers then built and tested in 722 s, 1,528 s and 1,315 s of wall time
+  (the previous fresh-dist run: 739, 1,311, 1,210), every package passing
+  after one more site the check had missed: the live branch of
+  extensible-exceptions, selected by a `cpp-options` define that
+  `cabal_macros.h` does not carry, hid `blocked` from Control.Exception; the
+  check now passes those defines.
+- Build: 10m53s, incremental after the flag table changed; no warning above
+  the baseline (eight below it are sites of modules the build did not
+  recompile). Hand check: `hiding (catch)` on Prelude, `ArgMin(..)`,
+  `Bool(X)` and an associated type's `T(..)` are errors under `-w` and
+  `-Wwarn` too, GHCi reports and continues, the seven flag spellings draw
+  the unrecognised-flag warning, and legitimate hidings
+  (`Data.List hiding (sort)`, a bare constructor) compile under `-Wall`.
+- Lines: +133 -131 in 64 tracked files; the corpus (34 files, +82 -42) is
+  outside the count.

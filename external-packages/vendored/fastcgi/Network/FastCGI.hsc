@@ -53,7 +53,7 @@ import qualified Data.ByteString.Base as BSB
 
 -- For debugging
 import Control.Concurrent ( myThreadId )
-import Prelude hiding     ( log, catch )
+import Prelude hiding     ( log )
 import System.IO          ( hPutStrLn, stderr )
 
 #include <fcgiapp.h>

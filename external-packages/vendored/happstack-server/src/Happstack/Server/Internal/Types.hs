@@ -50,7 +50,7 @@ import Control.Concurrent.MVar
 import qualified Data.Map as M
 import Data.Data (Data)
 import Data.String (fromString)
-import Data.Time.Format (FormatTime(..))
+import Data.Time.Format (FormatTime)
 import qualified Data.ByteString.Char8 as P
 import Data.ByteString.Char8 (ByteString,pack)
 import qualified Data.ByteString.Lazy.Char8 as L

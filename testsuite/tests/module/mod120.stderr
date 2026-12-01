@@ -1,3 +1,5 @@
+mod120.hs:6:17: error: [GHC-99623]
+    The import item ‘T(..)’ suggests that
+    ‘Mod120_A.T’ has (in-scope) constructors or record fields,
+    but it has none
 
-mod120.hs:6:5: error: [GHC-88464]
-    Data constructor not in scope: Foo

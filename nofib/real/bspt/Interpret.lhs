@@ -16,7 +16,7 @@
 > import Data.Ord (Ord((<), (>)))
 > import Data.String (String)
 > import Prelude (Num((+)), fromIntegral)
-> import Params (Button(..),Command(..),delimiter,buttonIndent,buttonWidth,buttons,
+> import Params (Button,Command(..),delimiter,buttonIndent,buttonWidth,buttons,
 >		 buttonHeight)
 > import EuclidGMS (inScreen,Point(..),mkPoint)
 > import GeomNum

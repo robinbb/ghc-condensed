@@ -16,8 +16,9 @@ Use ``-W⟨wflag⟩`` to turn on an individual warning or a collection, or use
 Use ``-Werror`` to make all warnings into fatal errors, or ``-Werror=⟨wflag⟩`` to
 make a specific warning into an error. Reverse this with ``-Wwarn`` to make all
 warnings non-fatal, or ``-Wwarn=⟨wflag⟩`` to make a specific warning non-fatal.
-One former warning is a plain error in this compiler and has no flag: an
-unused import (see :ref:`unused imports <unused-imports>`).
+Two former warnings are plain errors in this compiler and have no flag: an
+unused import (see :ref:`unused imports <unused-imports>`) and a dodgy
+import (see :ref:`dodgy imports <dodgy-imports>`).
 
 .. note::
    In GHC < 8 the syntax for ``-W⟨wflag⟩`` was ``-fwarn-⟨wflag⟩``
@@ -101,7 +102,6 @@ as ``-Wno-...`` for every individual warning in the group.
         * :ghc-flag:`-Wunused-foralls`
         * :ghc-flag:`-Wincomplete-patterns`
         * :ghc-flag:`-Wdodgy-exports`
-        * :ghc-flag:`-Wdodgy-imports`
         * :ghc-flag:`-Wunbanged-strict-patterns`
 
 .. ghc-flag:: -Wextra
@@ -776,21 +776,24 @@ of ``-W(no-)*``.
     Also causes a warning to be emitted when a module is re-exported,
     but that module exports nothing.
 
-.. ghc-flag:: -Wdodgy-imports
-    :shortdesc: warn about dodgy imports
-    :type: dynamic
-    :reverse: -Wno-dodgy-imports
-    :category:
+.. _dodgy-imports:
 
-    :since: 6.8
+.. index::
+   single: dodgy imports
+   single: imports, dodgy
 
-    Causes a warning to be emitted in the following cases:
+An import item that cannot mean what it says is an error in this compiler,
+not a warning, and there is no flag for it: ``-Wdodgy-imports`` and its
+``-Wno-``, ``-Werror=`` and ``-Wwarn=`` forms no longer exist. The two
+cases are:
 
-    -  When a datatype ``T`` is imported with all constructors, i.e.
-       ``T(..)``, but has been exported abstractly, i.e. ``T``.
+-  A datatype ``T`` imported with all constructors, i.e. ``T(..)``, when
+   ``T`` has been exported abstractly, i.e. as ``T``, or is a type synonym,
+   so that the item brings nothing but ``T`` itself into scope.
 
-    -  When an ``import`` statement hides an entity that is not
-       exported.
+-  An ``import`` statement that hides an entity the module does not
+   export (see :ref:`hiding-unexported`), or names a constructor, field or
+   method that the hidden type or class does not have.
 
 .. ghc-flag:: -Woverflowed-literals
     :shortdesc: warn about literals that will overflow their type

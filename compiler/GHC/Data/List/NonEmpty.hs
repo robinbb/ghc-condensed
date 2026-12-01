@@ -1,11 +1,18 @@
-{-# OPTIONS_GHC -Wno-dodgy-imports #-}
+{-# LANGUAGE CPP #-}
 module GHC.Data.List.NonEmpty (module Data.List.NonEmpty, module GHC.Data.List.NonEmpty, toList) where
 
 import Prelude (Bool, (.))
 import Control.Applicative
 import qualified Control.Monad as List (zipWithM)
 import Data.Foldable (Foldable (toList))
+-- base 4.23 exports unzip3 from Data.List.NonEmpty and the bootstrap
+-- compiler's base does not; hiding a name a module does not export is an
+-- error in this fork, so the list follows the base in use
+#if MIN_VERSION_base(4,23,0)
 import Data.List.NonEmpty hiding (toList, unzip, unzip3)
+#else
+import Data.List.NonEmpty hiding (toList, unzip)
+#endif
 import qualified Data.List as List
 import qualified GHC.Data.List as List
 

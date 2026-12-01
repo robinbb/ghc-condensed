@@ -7,7 +7,7 @@ module CannotDoRep0_0 where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand
 
-import GHC.Generics hiding (P, D)
+import GHC.Generics hiding (D)
 
 -- We do not support existential quantification
 data Dynamic = forall a. Dynamic a deriving Generic

@@ -26,7 +26,7 @@ module ShellCheck.Checks.ControlFlow (checker, optionalChecks, ShellCheck.Checks
 
 import Data.Function (const, ($))
 
-import ShellCheck.CFG hiding (cfgAnalysis)
+import ShellCheck.CFG
 import ShellCheck.CFGAnalysis
 import ShellCheck.AnalyzerLib
 import ShellCheck.Interface

@@ -4,7 +4,7 @@ module Main where
 
 import Control.Concurrent
 import Control.Exception
-import Prelude hiding (catch)
+import Prelude
 import Foreign
 import System.IO
 

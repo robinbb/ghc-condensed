@@ -488,9 +488,11 @@ data TcRnMessage where
     -> HsTyVarBndrExistentialFlag -- ^ tyVar binder.
     -> TcRnMessage
 
-  {-| TcRnDodgyImports is a group of warnings (controlled with -Wdodgy-imports).
+  {-| TcRnDodgyImports is a group of errors about import items that cannot
+      mean what they say. In this fork they are errors with no flag (there is
+      no -Wdodgy-imports): a module with such an import does not compile.
 
-      See 'DodgyImportsReason' for the different warnings.
+      See 'DodgyImportsReason' for the different cases.
   -}
   TcRnDodgyImports :: !DodgyImportsReason -> TcRnMessage
   {-| TcRnDodgyExports is a group of warnings (controlled with -Wdodgy-exports).
@@ -6163,7 +6165,7 @@ instance Outputable HsTyVarBndrExistentialFlag where
 type TySynCycleTyCons =
   [Either TyCon (LTyClDecl GhcRn)]
 
--- | Different types of warnings for dodgy imports.
+-- | The kinds of dodgy import, each an error with no flag in this fork.
 data DodgyImportsReason =
   {-| An import of the form 'T(..)' or 'f(..)' does not actually import anything beside
       'T'/'f' itself.
@@ -6174,7 +6176,8 @@ data DodgyImportsReason =
   DodgyImportsEmptyParent !(IE GhcPs) !(NamespaceSpecifier GhcPs) !GlobalRdrElt
   |
   {-| A 'hiding' clause contains something that would be reported as an error in a
-    regular import, but is relaxed to a warning.
+    regular import. Upstream relaxes it to a warning; this fork reports the
+    same error.
 
     Test cases:
       DodgyImports_hiding

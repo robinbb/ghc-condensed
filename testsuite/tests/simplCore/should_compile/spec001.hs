@@ -80,8 +80,7 @@ import Prelude hiding (
         lines,
         unlines,
         words,
-        unwords,
-        join
+        unwords
  )
 
 import GHC.Exts

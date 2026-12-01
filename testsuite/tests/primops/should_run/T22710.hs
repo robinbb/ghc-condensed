@@ -7,7 +7,7 @@ import GHC.Exts (newByteArray#, indexWord8Array#, writeWord8Array#,
                  ByteArray#, MutableByteArray#, Int(I#))
 import GHC.Word
 import GHC.ST
-import Prelude hiding (toList)
+import Prelude
 
 main :: IO ()
 main = do

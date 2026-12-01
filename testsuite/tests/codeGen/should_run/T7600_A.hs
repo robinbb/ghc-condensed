@@ -14,7 +14,7 @@ import Prelude (realToFrac)
 
 import Control.Monad.ST
 import Data.Array.Unsafe( castSTUArray )
-import Data.Array.ST hiding( castSTUArray )
+import Data.Array.ST
 import Data.Char
 import Data.Word
 import Numeric

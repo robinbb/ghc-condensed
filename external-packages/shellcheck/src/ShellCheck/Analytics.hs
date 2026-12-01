@@ -48,7 +48,7 @@ import ShellCheck.Regex
 import Control.Monad
 import Control.Monad.Identity
 import Control.Monad.State
-import Control.Monad.Writer hiding ((<>))
+import Control.Monad.Writer
 import Data.Char
 import Data.Functor
 import Data.Function (on)

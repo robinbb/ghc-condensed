@@ -1,7 +1,7 @@
 -- !!! test for foreign import dynamic/wrapper, originally by Alastair Reid,
 -- with a few changes to get it to run on GHC by Simon Marlow.
 
-import Foreign hiding ( unsafePerformIO )
+import Foreign
 import Foreign.C
 import System.IO.Unsafe
 import Prelude hiding (read)

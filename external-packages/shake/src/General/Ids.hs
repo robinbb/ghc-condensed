@@ -10,7 +10,7 @@ module General.Ids(
     ) where
 
 import Data.IORef.Extra
-import Data.Primitive.Array hiding (fromList)
+import Data.Primitive.Array
 import Control.Exception
 import General.Intern(Id(..))
 import Control.Monad.Extra

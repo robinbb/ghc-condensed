@@ -282,7 +282,7 @@ import qualified Yesod.Core.TypeCache as Cache
 import qualified Data.Word8 as W8
 import qualified Data.Foldable as Fold
 import           Control.Monad.Logger (MonadLogger, logWarnS)
-import Yesod.Routes.Class (WithParentArgs(..), ParentSite(..))
+import Yesod.Routes.Class (WithParentArgs(..), ParentSite)
 import Yesod.Core.Class.Dispatch.ToParentRoute (ToParentRoute(..))
 
 type HandlerT site (m :: Type -> Type) = HandlerFor site

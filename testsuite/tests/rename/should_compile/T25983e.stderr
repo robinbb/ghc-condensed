@@ -1,4 +1,4 @@
-T25983e.hs:5:24: warning: [GHC-10237] [-Wdodgy-imports (in -Wextra)]
+T25983e.hs:3:24: error: [GHC-10237]
     In the import of ‘Prelude’:
       a class called ‘Num’ is exported, but it does not export
       any class methods called ‘f’, ‘g’.

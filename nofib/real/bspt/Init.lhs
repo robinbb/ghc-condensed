@@ -19,7 +19,7 @@
 > import Data.Int (Int)
 > import Data.String (String)
 > import Prelude (Num((+), (-)))
-> import Params (Command(..),Button(..),delimiter,renderHeight,windowWidth,
+> import Params (Command(..),Button,delimiter,renderHeight,windowWidth,
 >		 windowHeight,renderLeft,buttons,mouseCaptionAcross,
 >		 mouseCaptionDown,button1TextOrigin,button,button1Box,
 >		 button2Box,button3Box,mouseBox,

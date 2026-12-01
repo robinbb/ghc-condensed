@@ -7,7 +7,7 @@ import Data.Function (($), (.))
 import Data.Ord (Ord((<)))
 import Prelude (Num((+)), error, fromIntegral)
 
-import Foreign hiding ( unsafePerformIO )
+import Foreign
 import Data.Char
 import System.IO.Unsafe
 

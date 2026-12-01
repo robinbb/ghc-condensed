@@ -276,7 +276,7 @@ data IEWholeNamespaceExt pass =
     iewn_tok_wc  :: EpToken "..",
     iewn_names   :: [IdP pass]
       -- ^ The list @[Name]@ stores the names that the @..@ expands to;
-      -- it determines whether to emit @-Wunused-imports@ and/or @-Wdodgy-imports@
+      -- it determines whether the import is reported as unused or as dodgy
   }
 
 type instance XIEWholeNamespace  (GhcPass p) = IEWholeNamespaceExt (GhcPass p)

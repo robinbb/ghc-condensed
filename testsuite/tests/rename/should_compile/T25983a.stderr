@@ -1,4 +1,4 @@
-T25983a.hs:5:24: warning: [GHC-10237] [-Wdodgy-imports (in -Wextra)]
+T25983a.hs:3:24: error: [GHC-10237]
     In the import of ‘Prelude’:
       a data type called ‘Bool’ is exported, but it does not export
       any constructors called ‘X’, ‘Y’.

@@ -1297,7 +1297,8 @@ filterImports hsc_env iface decl_spec (Just (want_hiding, import_items))
              return [ (L loc ie, gres) | (ie,gres) <- stuff ]
         where
 
-            -- Warn when importing T(..) and no children are brought in scope
+            -- Importing T(..) when no children are brought in scope is an error
+            -- in this fork, which has no -Wdodgy-imports (DELETED-WARNINGS.md)
             warning_msg (DodgyImport reason) =
               pure (TcRnDodgyImports reason)
             warning_msg MissingImportList =

@@ -5,7 +5,7 @@ module Test where
 import Control.Concurrent.STM 
 import Control.Concurrent 
 import Control.Exception 
-import Prelude hiding (catch) 
+import Prelude
  
  
 runTest loop = do 

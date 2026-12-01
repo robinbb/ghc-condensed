@@ -11,7 +11,7 @@ import           System.Directory
 import           Data.List (isSuffixOf)
 
 import           Control.Exception
-import           Prelude             hiding (catch)
+import           Prelude
 
 ------------------------------------------------------
 -- The Haskell structure that we want to encapsulate

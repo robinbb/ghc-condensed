@@ -2347,7 +2347,6 @@ wWarningFlagsDeps = [minBound..maxBound] >>= \x -> case x of
   Opt_WarnDerivingTypeable -> warnSpec x
   Opt_WarnDodgyExports -> warnSpec x
   Opt_WarnDodgyForeignImports -> warnSpec x
-  Opt_WarnDodgyImports -> warnSpec x
   Opt_WarnEmptyEnumerations -> warnSpec x
   Opt_WarnDuplicateConstraints
     -> subWarnSpec "duplicate-constraints" x "it is subsumed by -Wredundant-constraints"

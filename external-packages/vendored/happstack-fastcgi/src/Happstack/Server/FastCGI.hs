@@ -39,7 +39,7 @@ import Data.List (isPrefixOf)
 import Happstack.Server
 import Network.CGI.Monad (CGIRequest, cgiVars, cgiRequestBody, cgiGet)
 import Happstack.Server.Internal.Cookie (parseCookies)
-import Control.Concurrent.MVar (newMVar, MVar(..))
+import Control.Concurrent.MVar (newMVar, MVar)
 import Network.CGI.Protocol (maybeRead)
 import Network.FastCGI
 import qualified Data.ByteString.Lazy as BS

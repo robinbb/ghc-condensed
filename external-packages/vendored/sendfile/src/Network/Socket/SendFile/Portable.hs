@@ -19,7 +19,7 @@ module Network.Socket.SendFile.Portable
 import Data.ByteString.Char8 (hGet, hPut, length, ByteString)
 import qualified Data.ByteString.Char8 as C
 import Network.Socket.ByteString (send)
-import Network.Socket (Socket(..), fdSocket)
+import Network.Socket (Socket, fdSocket)
 import Network.Socket.SendFile.Iter (Iter(..), runIter)
 import Network.Socket.SendFile.Util (wrapSendFile')
 import Prelude hiding (length)

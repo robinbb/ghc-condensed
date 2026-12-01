@@ -1,4 +1,4 @@
-DodgyImports_hiding.hs:3:31: warning: [GHC-99623] [-Wdodgy-imports (in -Wextra)]
+DodgyImports_hiding.hs:3:31: error: [GHC-99623]
     The import item ‘ArgMin(..)’ suggests that
     ‘Data.Semigroup.ArgMin’ has (in-scope) constructors or record fields,
                                 but it has none
