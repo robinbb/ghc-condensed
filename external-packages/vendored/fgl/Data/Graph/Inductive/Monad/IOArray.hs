@@ -85,7 +85,7 @@ instance GraphM IO SGr where
                           if b then return (Nothing,g') else
                              do s  <- removeDel m su
                                 p' <- removeDel m pr
-                                let p = filter ((/=v).snd) p'
+                                let p = filter ((/=v) . snd) p'
                                 writeArray m v True
                                 return (Just (p,v,l,s),SGr (n-1,a,m))
   mkGraphM vs es = do m <- newArray (1,n) False

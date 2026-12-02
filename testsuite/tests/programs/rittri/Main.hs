@@ -15,7 +15,7 @@ g u v w (x:y:z) = i(v x y)(u x y (w z) z)(x:w(y:z))
 g u v w [x]     = [x,512]
 q u v w nil     = u : 95 : z v : w
 
-long = several.length
+long = several . length
 ((->!),(=\))=(map,($))
 a           = g q f
 y           = (-)32
@@ -27,7 +27,7 @@ justRight   = (==)95
 notTooBig   = (<)96
 veryBig     = (>)123
 goodSize x  =foldr(&&)
-  otherwise =\($x)->![notTooBig,veryBig]
+  otherwise =\($ x)->![notTooBig,veryBig]
 f y z       =fairlySmall(z)&&goodSize(y)&&notTooSmall(z)
 i cond th el=if(cond)then(th)else(el)
 toBeIsToDoAndToDoIsToBeSaidConFuTse
@@ -35,7 +35,7 @@ toBeIsToDoAndToDoIsToBeSaidConFuTse
 -- main functions ----------------------------------------------------------
 
   g  =  interact$map
-            toEnum.g.map
+            toEnum . g . map
             fromEnum
 main =
  toBeIsToDoAndToDoIsToBeSaidConFuTse(let h=a;t=x where x x=i(long x)x(h t x)

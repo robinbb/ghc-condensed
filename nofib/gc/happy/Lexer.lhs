@@ -143,7 +143,7 @@ followed by a special identifier.
 >       'a':'t':'t':'r':'i':'b':'u':'t':'e':rest ->
 >               returnToken cont (TokenKW TokSpecId_Attribute) rest
 >	_ -> lexError ("unrecognised directive: %" ++
->				takeWhile (not.isSpace) s) s
+>				takeWhile (not . isSpace) s) s
 
 > lexColon cont (':':rest) = returnToken cont (TokenKW TokDoubleColon) rest
 > lexColon cont rest       = returnToken cont (TokenKW TokColon) rest

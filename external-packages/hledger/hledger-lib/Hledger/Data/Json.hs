@@ -147,7 +147,7 @@ postingKV Posting{..} =
     , "pbalanceassertion" .= pbalanceassertion
     -- To avoid a cycle, show just the parent transaction's index number
     -- in a dummy field. When re-parsed, there will be no parent.
-    , "ptransaction_"     .= maybe "" (show.tindex) ptransaction
+    , "ptransaction_"     .= maybe "" (show . tindex) ptransaction
     -- This is probably not wanted in json, we discard it.
     , "poriginal"         .= (Nothing :: Maybe Posting)
     ]

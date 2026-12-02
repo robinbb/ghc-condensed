@@ -1983,7 +1983,7 @@ checkUnitId ipi db_stack update = do
   when (not update && not (null dups)) $
     verror CannotForce $
         "package(s) with this id already exist: " ++
-         unwords (map (display.installedUnitId) dups)
+         unwords (map (display . installedUnitId) dups)
 
 checkDuplicates :: PackageDBStack -> InstalledPackageInfo
                 -> Bool -> Bool-> Validate ()
@@ -2163,7 +2163,7 @@ checkModule field_name db_stack pkg
                                        display definingPkgId)
 
         | otherwise
-        -> case find ((==definingModule).exposedName)
+        -> case find ((==definingModule) . exposedName)
                      (exposedModules definingPkg) of
             Nothing ->
               verror ForceAll (field_name ++ " refers to a module " ++

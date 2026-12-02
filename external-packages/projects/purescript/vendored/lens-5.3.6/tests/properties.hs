@@ -71,7 +71,7 @@ prop_8                               = isLens (_8 :: Lens' ((),(),(),(),(),(),In
 prop_9                               = isLens (_9 :: Lens' ((),(),(),(),(),(),(),Int,Bool) Bool)
 prop_10                               = isLens (_10 :: Lens' ((),(),(),(),(),(),(),(),Int,Bool) Bool)
 
-prop_2_2                             = isLens (_2._2 :: Lens' (Int,(Int,Bool),Double) Bool)
+prop_2_2                             = isLens (_2 . _2 :: Lens' (Int,(Int,Bool),Double) Bool)
 
 -- prop_illegal_lens                    = expectFailure $ isLens bad
 -- prop_illegal_traversal               = expectFailure $ isTraversal bad
@@ -80,7 +80,7 @@ prop_2_2                             = isLens (_2._2 :: Lens' (Int,(Int,Bool),Do
 
 -- Control.Lens.Setter
 prop_mapped                          = isSetter (mapped :: Setter' [Int] Int)
-prop_mapped_mapped                   = isSetter (mapped.mapped :: Setter' [Maybe Int] Int)
+prop_mapped_mapped                   = isSetter (mapped . mapped :: Setter' [Maybe Int] Int)
 
 prop_both                            = isTraversal (both           :: Traversal' (Int,Int) Int)
 prop_traverseLeft                    = isTraversal (_Left          :: Traversal' (Either Int Bool) Int)
@@ -97,7 +97,7 @@ prop__Just                           = isPrism (_Just :: Prism' (Maybe Int) Int)
 prop_prefixed s                      = isPrism (prefixed s :: Prism' String String)
 
 -- Data.Text.Lens
-prop_text s                          = s^.Text.packed.from Text.packed == s
+prop_text s                          = s^.Text.packed . from Text.packed == s
 --prop_text                           = isIso packed
 
 -- Numeric.Lens

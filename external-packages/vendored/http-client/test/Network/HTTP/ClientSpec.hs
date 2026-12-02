@@ -112,7 +112,7 @@ spec = describe "Client" $ do
             settings = defaultManagerSettings { managerModifyResponse = modify }
         man <- newManager settings
         res <- httpLbs "http://httpbin.org" man
-        (statusCode.responseStatus) res `shouldBe` 201
+        (statusCode . responseStatus) res `shouldBe` 201
 
       it "modifies the response body" $ do
         let modify :: Response BodyReader -> IO (Response BodyReader)

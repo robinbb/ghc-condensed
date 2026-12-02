@@ -47,10 +47,10 @@ instance Testable EncodingTest where
 
 charGen :: Gen Char
 charGen = let
-    ascii = choose (0x00,0x7F) >>= return.chr
-    oneByte = choose (0x80,0xFF) >>= return.chr
-    twoByte = choose (0x0100,0xFFFF) >>= return.chr
-    threeByte = choose (0x010000,0x10FFFF) >>= return.chr
+    ascii = choose (0x00,0x7F) >>= return . chr
+    oneByte = choose (0x80,0xFF) >>= return . chr
+    twoByte = choose (0x0100,0xFFFF) >>= return . chr
+    threeByte = choose (0x010000,0x10FFFF) >>= return . chr
     in frequency [(40,ascii),(30,oneByte),(20,twoByte),(10,threeByte)]
 
 quickCheckEncoding :: Encoding enc => enc -> IO ()

@@ -24,7 +24,7 @@ xs = [\x -> x]
 foo = id xs
 
 -- Annotation resolves impredicative instantiation
-bar = ((:)::(forall a.a ->a) -> [forall a. a->a] -> [forall a. a ->a])
+bar = ((:)::(forall a. a ->a) -> [forall a. a->a] -> [forall a. a ->a])
                (head foo) foo
 
 -- result type resolves everything! really neat
@@ -80,7 +80,7 @@ xs2 = (Cons :: ((forall a. a->a)
 foo2 :: forall a. List a -> a -> a
 foo2 x y = y
 
-bar4 = (foo2 :: List (forall a. a->a) -> (forall a. a->a) -> (forall a.a->a))
+bar4 = (foo2 :: List (forall a. a->a) -> (forall a. a->a) -> (forall a. a->a))
            xs1 (\x -> x)
 
 

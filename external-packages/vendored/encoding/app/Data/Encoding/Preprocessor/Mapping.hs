@@ -24,7 +24,7 @@ data MappingType
 readTranslation :: Int -> FilePath -> IO ([(Integer,Maybe Char)],[String])
 readTranslation offset file = do
   cont <- fmap parseTranslationTable $ readFile file
-  let docstr = mapMaybe snd (takeWhile (null.fst) cont)
+  let docstr = mapMaybe snd (takeWhile (null . fst) cont)
   let trans =  mapMaybe (\(ln,comm) -> case drop offset ln of
                                         [src] -> Just (src,Nothing)
                                         [src,trg] -> Just (src,Just $ chr $ fromIntegral trg)

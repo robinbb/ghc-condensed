@@ -215,7 +215,7 @@ instance XmlAttrType ByteSequence where
 parseByteSequence :: String -> Maybe ByteSequence
 parseByteSequence str = do
   seq <- mapM (\w -> do
-                (res,_) <- find (null.snd) (readHex w)
+                (res,_) <- find (null . snd) (readHex w)
                 return res
              ) (words str)
   return $ BS seq
@@ -232,7 +232,7 @@ instance XmlAttrType CodePoints where
 parseCodePoints :: String -> Maybe CodePoints
 parseCodePoints str = do
   seq <- mapM (\w -> do
-                (res,_) <- find (null.snd) (readHex w)
+                (res,_) <- find (null . snd) (readHex w)
                 return (chr res)
              ) (words str)
   return $ CP seq

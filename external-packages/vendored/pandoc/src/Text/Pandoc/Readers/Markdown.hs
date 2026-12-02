@@ -1297,7 +1297,7 @@ simpleTableHeader headless = try $ do
                      else rawHeads
   heads <- fmap sequence
            $
-            mapM (parseFromString' (mconcat <$> many plain).trim) rawHeads'
+            mapM (parseFromString' (mconcat <$> many plain) . trim) rawHeads'
   return (fmap (:[]) heads, aligns, indices)
 
 -- Returns an alignment type for a table, based on a list of strings

@@ -91,10 +91,10 @@ setter_set_set :: Eq s => Setter' s a -> s -> a -> a -> Bool
 setter_set_set l s a b = set l b (set l a s) == set l b s
 
 iso_hither :: Eq s => AnIso' s a -> s -> Bool
-iso_hither l s = s ^.cloneIso l.from l == s
+iso_hither l s = s ^.cloneIso l . from l == s
 
 iso_yon :: Eq a => AnIso' s a -> a -> Bool
-iso_yon l a = a^.from l.cloneIso l == a
+iso_yon l a = a^.from l . cloneIso l == a
 
 prism_yin :: Eq a => Prism' s a -> a -> Bool
 prism_yin l a = preview l (review l a) == Just a

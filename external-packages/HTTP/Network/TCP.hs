@@ -149,7 +149,7 @@ setStreamHooks :: HandleStream ty -> StreamHooks ty -> IO ()
 setStreamHooks h sh = modifyMVar_ (getRef h) (\ c -> return c{connHooks=Just sh})
 
 getStreamHooks :: HandleStream ty -> IO (Maybe (StreamHooks ty))
-getStreamHooks h = readMVar (getRef h) >>= return.connHooks
+getStreamHooks h = readMVar (getRef h) >>= return . connHooks
 
 -- | @HStream@ overloads the use of 'HandleStream's, letting you
 -- overload the handle operations over the type that is communicated
@@ -224,7 +224,7 @@ instance HStream String where
 -- host, using 'getHostByName' which possibly queries the DNS system, hence
 -- may trigger a network connection.
 openTCPPort :: String -> Int -> IO Connection
-openTCPPort uri port = openTCPConnection uri port >>= return.Connection
+openTCPPort uri port = openTCPConnection uri port >>= return . Connection
 
 -- Add a "persistent" option?  Current persistent is default.
 -- Use "Result" type for synchronous exception reporting?
@@ -407,7 +407,7 @@ bufferGetBlock ref n = onNonClosedDo ref $ \ conn -> do
       modifyMVar_ (getRef ref) (\ co -> return co{connInput=Just b})
       return (return a)
     _ -> do
-      catchIO (buf_hGet (connBuffer conn) (connHandle conn) n >>= return.return)
+      catchIO (buf_hGet (connBuffer conn) (connHandle conn) n >>= return . return)
               (\ e ->
                        if isEOFError e
                         then do

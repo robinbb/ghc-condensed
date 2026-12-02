@@ -19,7 +19,7 @@ import qualified Data.ByteString.Lazy.Char8 as LB
 import qualified Data.Text as T
 import qualified Data.Text.Lazy as LT
 
-gToSElem :: forall a b.(Data a, Stringable b) => a -> SElem b
+gToSElem :: forall a b. (Data a, Stringable b) => a -> SElem b
 gToSElem = (\x ->
             case (map stripInitUnder (constrFields . toConstr $ x)) of
               [] -> LI (STR (showConstr (toConstr x)) :

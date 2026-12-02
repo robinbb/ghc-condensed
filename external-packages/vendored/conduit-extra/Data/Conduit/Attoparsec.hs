@@ -119,7 +119,7 @@ sinkParser = fmap snd . sinkParserPosErr (Position 1 1 0)
 --
 -- Since 1.1.5
 sinkParserEither :: (AttoparsecInput a, Monad m) => A.Parser a b -> ConduitT a o m (Either ParseError b)
-sinkParserEither = (fmap.fmap) snd . sinkParserPos (Position 1 1 0)
+sinkParserEither = (fmap . fmap) snd . sinkParserPos (Position 1 1 0)
 
 
 -- | Consume a stream of parsed tokens, returning both the token and

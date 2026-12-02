@@ -63,7 +63,7 @@ works.
 >     take n $
 >     ("2."++) $
 >     tail . concat $
->     map (show.head) $
+>     map (show . head) $
 >     iterate (carryPropagate 2 . map (10*) . tail) $
 >     take (2*n) $ -- an upper bound on what the pipeline might consume
 >     2:[1,1..]

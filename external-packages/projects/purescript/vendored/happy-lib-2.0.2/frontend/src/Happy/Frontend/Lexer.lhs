@@ -150,7 +150,7 @@ followed by a special identifier.
 >       'a':'t':'t':'r':'i':'b':'u':'t':'e':rest ->
 >               cont (TokenKW TokSpecId_Attribute) rest
 >       _ -> lexError ("unrecognised directive: %" ++
->                               takeWhile (not.isSpace) s) s
+>                               takeWhile (not . isSpace) s) s
 
 > lexColon :: (Token -> Pfunc a) -> [Char] -> Int -> ParseResult a
 > lexColon cont (':':rest) = cont (TokenKW TokDoubleColon) rest

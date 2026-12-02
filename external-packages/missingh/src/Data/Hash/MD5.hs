@@ -342,7 +342,7 @@ string_to_word32s :: String -> [Word32]
 string_to_word32s "" = []
 string_to_word32s ss = this:string_to_word32s ss'
  where (s, ss') = splitAt 4 ss
-       this = foldr (\c w -> shiftL w 8 + (fromIntegral.ord) c) 0 s
+       this = foldr (\c w -> shiftL w 8 + (fromIntegral . ord) c) 0 s
 
 
 -- Used to convert a list of 512 bools to 16 32bit words

@@ -233,7 +233,7 @@ responseMessage x   = (show x ++ "\r\n")
 
 -- | Splits a list by character, the resulting lists don't have the character in them.
 split :: Char -> String -> [String]
-split c cs = filter (not.null) $ worker [] cs
+split c cs = filter (not . null) $ worker [] cs
     where worker acc [] = [reverse acc]
           worker acc (c':cs) | c==c' = reverse acc:worker [] cs
           worker acc (c':cs) = worker (c':acc) cs

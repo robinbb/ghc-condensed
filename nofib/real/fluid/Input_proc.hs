@@ -161,7 +161,7 @@ read_data f =
 			[ i =:
 				if x_fixed!^i
 				then
-					(fst.snd.head) (dropWhile (\t->(fst t)/=i) bry_xys)
+					(fst . snd . head) (dropWhile (\t->(fst t)/=i) bry_xys)
 				else fst v
 				| (i,v) <- v_init
 			],
@@ -169,7 +169,7 @@ read_data f =
 			[ i =:
 				if y_fixed!^i
 				then
-					(snd.snd.head) (dropWhile (\t->(fst t)/=i) bry_xys)
+					(snd . snd . head) (dropWhile (\t->(fst t)/=i) bry_xys)
 				else snd v
 				| (i,v) <- v_init
 			]
@@ -180,7 +180,7 @@ read_data f =
 		[ i =:
 			(
 				if i `elem` p_fixed
-				then (snd.head) (dropWhile (\t->(fst t)/=i) p_cond)
+				then (snd . head) (dropWhile (\t->(fst t)/=i) p_cond)
 				else
 					if ( line_size == 5 )
 					then head y

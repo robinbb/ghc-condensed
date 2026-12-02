@@ -83,12 +83,12 @@ writeCapOp :: CapOp -> Eval ()
 writeCapOp (Bytes !offset !count) = do
     !cap <- evalExpression <$> get
     let bytes = Vector.take count $ Vector.drop offset (capBytes cap)
-    Vector.forM_ bytes $ tell.writeWord8
+    Vector.forM_ bytes $ tell . writeWord8
 writeCapOp DecOut = do
     p <- pop
-    forM_ (show p) $ tell.writeWord8.toEnum.fromEnum
+    forM_ (show p) $ tell . writeWord8 . toEnum . fromEnum
 writeCapOp CharOut = do
-    pop >>= tell.writeWord8.toEnum.fromEnum
+    pop >>= tell . writeWord8 . toEnum . fromEnum
 writeCapOp (PushParam pn) = do
     readParam pn >>= push
 writeCapOp (PushValue v) = do

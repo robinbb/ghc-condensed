@@ -268,7 +268,7 @@ cantFindErrorX pkg_hidden_hint may_show_locations mod_or_interface (CantFindInst
           then [text "package" <+> ppr (moduleUnit m)]
           else [] ++
       map ((text "a reexport in package" <+>)
-                .ppr.mkUnit) res ++
+                . ppr . mkUnit) res ++
       if f then [text "a package flag"] else []
       )
     pkg_hidden :: UnitInfo -> SDoc

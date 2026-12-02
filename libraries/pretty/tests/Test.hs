@@ -385,10 +385,10 @@ prop_restrict_ol :: (Testable a) => ([Doc ()] -> a) -> ([Doc ()] -> Property)
 prop_restrict_ol p ds = (all isOneLiner . map normalize $ ds) ==> p ds
 
 prop_restrict_no_nest_start :: (Testable a) => ([Doc ()] -> a) -> ([Doc ()] -> Property)
-prop_restrict_no_nest_start p ds = (all (not .isNest) ds) ==> p ds
+prop_restrict_no_nest_start p ds = (all (not . isNest) ds) ==> p ds
 
 fillDef :: Bool -> [Doc ()] -> Doc ()
-fillDef g = normalize . fill' 0 . filter (not.isEmpty) . map reduceDoc
+fillDef g = normalize . fill' 0 . filter (not . isEmpty) . map reduceDoc
   where
     fill' _ [] = Empty
     fill' _ [x] = x    
@@ -413,7 +413,7 @@ fillDef g = normalize . fill' 0 . filter (not.isEmpty) . map reduceDoc
               | otherwise    = p $$  ps
 
 fillDefOld :: Bool -> [Doc ()] -> Doc ()
-fillDefOld g = normalize . fill' . filter (not.isEmpty) . map normalize where 
+fillDefOld g = normalize . fill' . filter (not . isEmpty) . map normalize where 
     fill' [] = Empty
     fill' [p1] = p1
     fill' (p1:p2:ps) = (normalize (oneLiner p1 `append` nest (firstLineLength p1) 
@@ -705,7 +705,7 @@ check_non_prims = do
             `deq` 
         (text ";,:=()[]{}")
     myAssert "quoting" $
-        (quotes . doubleQuotes . parens . brackets .braces $ (text "a" $$ text "b"))
+        (quotes . doubleQuotes . parens . brackets . braces $ (text "a" $$ text "b"))
             `deq`
         (text "'\"([{" <> (text "a" $$ text "b") <> text "}])\"'")
     myAssert "numbers" $
@@ -762,12 +762,12 @@ c c c
     b
 -}
 prop_fill_empty_reduce :: [Doc ()] -> Bool
-prop_fill_empty_reduce ds = fill True ds `deq` fillOld True (filter (not.isEmpty.reduceDoc) ds)
+prop_fill_empty_reduce ds = fill True ds `deq` fillOld True (filter (not . isEmpty . reduceDoc) ds)
 
 check_improvements :: IO ()
 check_improvements = do
     myTest "fill = fillOld . filter (not.isEmpty) [if no argument starts with nest]" 
-           (prop_fill_empty_reduce . filter (not .isNest) . buildDocList)
+           (prop_fill_empty_reduce . filter (not . isNest) . buildDocList)
 
 -- old implementation of fill
 fillOld :: Bool -> [Doc ()] -> RDoc ()
@@ -905,7 +905,7 @@ mergeTexts = merge where
     merge NoDoc = NoDoc
     merge Empty = Empty
     merge (NilAbove d) = NilAbove (merge d)
-    merge (TextBeside t1 (TextBeside t2 doc)) = (merge.normalize) (TextBeside (mergeText t1 t2) doc)
+    merge (TextBeside t1 (TextBeside t2 doc)) = (merge . normalize) (TextBeside (mergeText t1 t2) doc)
     merge (TextBeside s d) = TextBeside s (merge d)
     merge (Nest k d) = Nest k (merge d)
     merge (Union d1 d2) = Union (merge d1) (merge d2)

@@ -72,16 +72,19 @@ instance Diagnostic PsMessage where
                  then text ""
                  else text ", and in" <+> speakNOf (fromIntegral (tc - 1)) (text "further location"))
              <> text "."
-    PsWarnOperatorWhitespaceExtConflict sym
-      -> let mk_prefix_msg extension_name syntax_meaning =
-                  text "The prefix use of a" <+> quotes (pprOperatorWhitespaceSymbol sym)
+    PsErrOperatorWhitespaceExtConflict sym
+      -> let mk_msg occurrence extension_name syntax_meaning =
+                  text "The" <+> text occurrence <+> text "use of a" <+> quotes (pprOperatorWhitespaceSymbol sym)
                     <+> text "would denote" <+> syntax_meaning
                $$ nest 2 (text "were the" <+> extension_name <+> text "enabled.")
+             mk_prefix_msg = mk_msg "prefix"
          in mkSimpleDecorated $
          case sym of
            OperatorWhitespaceSymbol_PrefixPercent -> mk_prefix_msg (text "Modifiers or LinearTypes extensions") (text "a multiplicity annotation")
            OperatorWhitespaceSymbol_PrefixDollar -> mk_prefix_msg (text "TemplateHaskell extension") (text "an untyped splice")
            OperatorWhitespaceSymbol_PrefixDollarDollar -> mk_prefix_msg (text "TemplateHaskell extension") (text "a typed splice")
+           OperatorWhitespaceSymbol_PrefixDot -> mk_prefix_msg (text "OverloadedRecordDot extension") (text "a record field selector")
+           OperatorWhitespaceSymbol_TightInfixDot -> mk_msg "tight infix" (text "OverloadedRecordDot extension") (text "a record field selection")
     PsWarnOperatorWhitespace sym occ_type
       -> let mk_msg occ_type_str =
                   text "The" <+> text occ_type_str <+> text "use of a" <+> quotes (ftext sym)
@@ -493,7 +496,7 @@ instance Diagnostic PsMessage where
     PsHeaderMessage  m                            -> psHeaderMessageReason m
     PsWarnBidirectionalFormatChars{}              -> WarningWithFlag Opt_WarnUnicodeBidirectionalFormatCharacters
     PsWarnTab{}                                   -> WarningWithFlag Opt_WarnTabs
-    PsWarnOperatorWhitespaceExtConflict{}         -> WarningWithFlag Opt_WarnOperatorWhitespaceExtConflict
+    PsErrOperatorWhitespaceExtConflict{}          -> ErrorWithoutFlag
     PsWarnOperatorWhitespace{}                    -> WarningWithFlag Opt_WarnOperatorWhitespace
     PsWarnHaddockInvalidPos                       -> WarningWithFlag Opt_WarnInvalidHaddock
     PsWarnHaddockIgnoreMulti                      -> WarningWithFlag Opt_WarnInvalidHaddock
@@ -596,7 +599,9 @@ instance Diagnostic PsMessage where
     PsHeaderMessage  m                            -> psHeaderMessageHints m
     PsWarnBidirectionalFormatChars{}              -> noHints
     PsWarnTab{}                                   -> [SuggestUseSpaces]
-    PsWarnOperatorWhitespaceExtConflict sym       -> [SuggestUseWhitespaceAfter sym]
+    PsErrOperatorWhitespaceExtConflict OperatorWhitespaceSymbol_TightInfixDot
+                                                  -> [SuggestUseWhitespaceAround "." OperatorWhitespaceOccurrence_TightInfix]
+    PsErrOperatorWhitespaceExtConflict sym        -> [SuggestUseWhitespaceAfter sym]
     PsWarnOperatorWhitespace sym occ              -> [SuggestUseWhitespaceAround (unpackFS sym) occ]
     PsWarnHaddockInvalidPos                       -> noHints
     PsWarnHaddockIgnoreMulti                      -> noHints

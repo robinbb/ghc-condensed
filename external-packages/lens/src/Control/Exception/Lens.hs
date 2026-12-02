@@ -691,7 +691,7 @@ class AsAssertionFailed t where
 #endif
   -}
   _AssertionFailed :: Prism' t String
-  _AssertionFailed = __AssertionFailed._AssertionFailed
+  _AssertionFailed = __AssertionFailed . _AssertionFailed
   {-# INLINE _AssertionFailed #-}
 
 instance AsAssertionFailed AssertionFailed where
@@ -838,7 +838,7 @@ class AsNonTermination t where
   -- '_NonTermination' :: 'Prism'' 'SomeException'  ()
   -- @
   _NonTermination :: Prism' t ()
-  _NonTermination = __NonTermination._NonTermination
+  _NonTermination = __NonTermination . _NonTermination
   {-# INLINE _NonTermination #-}
 
 instance AsNonTermination NonTermination where
@@ -881,7 +881,7 @@ class AsNestedAtomically t where
   -- '_NestedAtomically' :: 'Prism'' 'SomeException'    ()
   -- @
   _NestedAtomically :: Prism' t ()
-  _NestedAtomically = __NestedAtomically._NestedAtomically
+  _NestedAtomically = __NestedAtomically . _NestedAtomically
   {-# INLINE _NestedAtomically #-}
 
 instance AsNestedAtomically NestedAtomically where
@@ -925,7 +925,7 @@ class AsBlockedIndefinitelyOnMVar t where
   -- '_BlockedIndefinitelyOnMVar' :: 'Prism'' 'SomeException'             ()
   -- @
   _BlockedIndefinitelyOnMVar :: Prism' t ()
-  _BlockedIndefinitelyOnMVar = __BlockedIndefinitelyOnMVar._BlockedIndefinitelyOnMVar
+  _BlockedIndefinitelyOnMVar = __BlockedIndefinitelyOnMVar . _BlockedIndefinitelyOnMVar
   {-# INLINE _BlockedIndefinitelyOnMVar #-}
 
 instance AsBlockedIndefinitelyOnMVar BlockedIndefinitelyOnMVar where
@@ -969,7 +969,7 @@ class AsBlockedIndefinitelyOnSTM t where
   -- '_BlockedIndefinitelyOnSTM' :: 'Prism'' 'SomeException'            ()
   -- @
   _BlockedIndefinitelyOnSTM :: Prism' t ()
-  _BlockedIndefinitelyOnSTM = __BlockedIndefinitelyOnSTM._BlockedIndefinitelyOnSTM
+  _BlockedIndefinitelyOnSTM = __BlockedIndefinitelyOnSTM . _BlockedIndefinitelyOnSTM
   {-# INLINE _BlockedIndefinitelyOnSTM #-}
 
 instance AsBlockedIndefinitelyOnSTM BlockedIndefinitelyOnSTM where
@@ -1012,7 +1012,7 @@ class AsDeadlock t where
   -- '_Deadlock' :: 'Prism'' 'SomeException' ()
   -- @
   _Deadlock :: Prism' t ()
-  _Deadlock = __Deadlock._Deadlock
+  _Deadlock = __Deadlock . _Deadlock
   {-# INLINE _Deadlock #-}
 
 instance AsDeadlock Deadlock where
@@ -1055,7 +1055,7 @@ class AsNoMethodError t where
   -- '_NoMethodError' :: 'Prism'' 'SomeException' 'String'
   -- @
   _NoMethodError :: Prism' t String
-  _NoMethodError = __NoMethodError._NoMethodError
+  _NoMethodError = __NoMethodError . _NoMethodError
   {-# INLINE _NoMethodError #-}
 
 instance AsNoMethodError NoMethodError where
@@ -1097,7 +1097,7 @@ class AsPatternMatchFail t where
   -- '_PatternMatchFail' :: 'Prism'' 'SomeException'    'String'
   -- @
   _PatternMatchFail :: Prism' t String
-  _PatternMatchFail = __PatternMatchFail._PatternMatchFail
+  _PatternMatchFail = __PatternMatchFail . _PatternMatchFail
   {-# INLINE _PatternMatchFail #-}
 
 instance AsPatternMatchFail PatternMatchFail where
@@ -1140,7 +1140,7 @@ class AsRecConError t where
   -- '_RecConError' :: 'Prism'' 'SomeException' 'String'
   -- @
   _RecConError :: Prism' t String
-  _RecConError = __RecConError._RecConError
+  _RecConError = __RecConError . _RecConError
   {-# INLINE _RecConError #-}
 
 instance AsRecConError RecConError where
@@ -1184,7 +1184,7 @@ class AsRecSelError t where
   -- '_RecSelError' :: 'Prism'' 'SomeException' 'String'
   -- @
   _RecSelError :: Prism' t String
-  _RecSelError = __RecSelError._RecSelError
+  _RecSelError = __RecSelError . _RecSelError
   {-# INLINE _RecSelError #-}
 
 instance AsRecSelError RecSelError where
@@ -1228,7 +1228,7 @@ class AsRecUpdError t where
   -- '_RecUpdError' :: 'Prism'' 'SomeException' 'String'
   -- @
   _RecUpdError :: Prism' t String
-  _RecUpdError = __RecUpdError._RecUpdError
+  _RecUpdError = __RecUpdError . _RecUpdError
   {-# INLINE _RecUpdError #-}
 
 instance AsRecUpdError RecUpdError where
@@ -1275,7 +1275,7 @@ class AsErrorCall t where
   -- '_ErrorCall' :: 'Prism'' 'SomeException' 'String'
   -- @
   _ErrorCall :: Prism' t String
-  _ErrorCall = __ErrorCall._ErrorCall
+  _ErrorCall = __ErrorCall . _ErrorCall
   {-# INLINE _ErrorCall #-}
 
 instance AsErrorCall ErrorCall where
@@ -1318,7 +1318,7 @@ class AsAllocationLimitExceeded t where
   -- '_AllocationLimitExceeded' :: 'Prism'' 'SomeException'           ()
   -- @
   _AllocationLimitExceeded :: Prism' t ()
-  _AllocationLimitExceeded = __AllocationLimitExceeded._AllocationLimitExceeded
+  _AllocationLimitExceeded = __AllocationLimitExceeded . _AllocationLimitExceeded
   {-# INLINE _AllocationLimitExceeded #-}
 
 instance AsAllocationLimitExceeded AllocationLimitExceeded where
@@ -1361,7 +1361,7 @@ class AsTypeError t where
   -- '_TypeError' :: 'Prism'' 'SomeException' 'String'
   -- @
   _TypeError :: Prism' t String
-  _TypeError = __TypeError._TypeError
+  _TypeError = __TypeError . _TypeError
   {-# INLINE _TypeError #-}
 
 instance AsTypeError TypeError where
@@ -1405,7 +1405,7 @@ class AsCompactionFailed t where
   -- '_CompactionFailed' :: 'Prism'' 'SomeException'    'String'
   -- @
   _CompactionFailed :: Prism' t String
-  _CompactionFailed = __CompactionFailed._CompactionFailed
+  _CompactionFailed = __CompactionFailed . _CompactionFailed
   {-# INLINE _CompactionFailed #-}
 
 instance AsCompactionFailed CompactionFailed where
@@ -1449,7 +1449,7 @@ class AsHandlingException t where
   -- '_HandlingException' :: 'Prism'' 'SomeException'     ()
   -- @
   _HandlingException :: Prism' t ()
-  _HandlingException = __HandlingException._HandlingException
+  _HandlingException = __HandlingException . _HandlingException
   {-# INLINE _HandlingException #-}
 
 instance AsHandlingException HandlingException where

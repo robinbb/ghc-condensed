@@ -316,7 +316,7 @@ amountValueAtDate priceoracle styles mto d a =
       -- unnormalised (don't strip trailing zeros);
       -- but if it looks like an infinite decimal, limit the precision to 8.
       & amountSetFullPrecisionUpTo Nothing
-      & dbg9With (lbl "calculated value".showAmount)
+      & dbg9With (lbl "calculated value" . showAmount)
 
 -- | Calculate the gain of each component amount, that is the difference
 -- between the valued amount and the value of the cost basis (see
@@ -467,8 +467,8 @@ pricesShortestPath :: CommoditySymbol -> CommoditySymbol -> [Edge] -> Maybe Path
 pricesShortestPath start end edges =
   -- at --debug=2 +, print the pretty path and also the detailed prices
   let label = printf "shortest path from %s to %s: " (showCommoditySymbol start) (showCommoditySymbol end) in
-  fmap (dbg2With (("price chain:\n"++).showMarketPrices)) $
-  dbg2With ((label++).(maybe "none" (pshowpath ""))) $
+  fmap (dbg2With (("price chain:\n"++) . showMarketPrices)) $
+  dbg2With ((label++) . (maybe "none" (pshowpath ""))) $
   find [([],edges)]
 
   where
@@ -497,7 +497,7 @@ pricesShortestPath start end edges =
       let
         pathnodes = start : map mpto path
         pathend = maybe start mpto $ lastMay path
-        (nextedges,remainingedges) = partition ((==pathend).mpfrom) unusededges
+        (nextedges,remainingedges) = partition ((==pathend) . mpfrom) unusededges
       in
         [ (path', remainingedges')
         | e <- nextedges

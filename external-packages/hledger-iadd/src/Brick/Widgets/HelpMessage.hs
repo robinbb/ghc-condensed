@@ -51,8 +51,8 @@ center :: Widget n -> Widget n
 center w = Widget Fixed Fixed $ do
   c <- getContext
   res <- render w
-  let rWidth = res^.imageL.to imageWidth
-      rHeight = res^.imageL.to imageHeight
+  let rWidth = res^.imageL . to imageWidth
+      rHeight = res^.imageL . to imageHeight
       x = (c^.availWidthL `div` 2) - (rWidth `div` 2)
       y = (c^.availHeightL `div` 2) - (rHeight `div` 2)
 

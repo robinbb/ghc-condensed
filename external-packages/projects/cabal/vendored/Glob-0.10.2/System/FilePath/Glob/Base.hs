@@ -488,7 +488,7 @@ charRange opts zs =
 
    run :: ExceptT String (Writer CharRange) String
        -> (Either String CharRange, String)
-   run m = case runWriter.runExceptT $ m of
+   run m = case runWriter . runExceptT $ m of
                 (Left   err,  _) -> (Left err, [])
                 (Right rest, cs) -> (Right cs, rest)
 

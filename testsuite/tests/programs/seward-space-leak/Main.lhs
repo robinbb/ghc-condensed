@@ -611,7 +611,7 @@ first need to count the @Magic@s.
 > count_magic :: CDS -> Int
 > 
 > count_magic Magic             = 1
-> count_magic (Case sels alts)  = sum (map (count_magic.snd) alts)
+> count_magic (Case sels alts)  = sum (map (count_magic . snd) alts)
 
 We don't expect to see anything else at this stage.
 Now make $2^n$ lists, each of length $n$, each with a different

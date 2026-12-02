@@ -81,7 +81,7 @@ execMatch (Regex { regex_dfa =  DFA {d_id=didIn,d_dt=dtIn}
   !b_tags = b_tags_all
 
   orbitTags :: [Tag]
-  !orbitTags = map fst . filter ((Orbit==).snd) . assocs $ aTags
+  !orbitTags = map fst . filter ((Orbit==) . snd) . assocs $ aTags
 
   test :: WhichTest -> Index -> Char -> text -> Bool
   !test = mkTest newline

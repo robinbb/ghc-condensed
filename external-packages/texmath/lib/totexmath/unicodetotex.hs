@@ -92,7 +92,7 @@ main :: IO ()
 main = do
   f <- readFile "unimathsymbols.txt"
   let applyUpdates = foldr (.) id updates
-  let r = applyUpdates . recordsMap $ (either (error .show) id (parse document "" f))
+  let r = applyUpdates . recordsMap $ (either (error . show) id (parse document "" f))
   let header = "records :: [Record]\nrecords =\n  [ "
   let footer = "]"
   writeFile "UnicodeToLatex.hs" (header ++ concat (intersperse "\n  , " (map show (map snd $ M.toAscList r))) ++ footer)

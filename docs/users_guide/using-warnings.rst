@@ -16,9 +16,11 @@ Use ``-W⟨wflag⟩`` to turn on an individual warning or a collection, or use
 Use ``-Werror`` to make all warnings into fatal errors, or ``-Werror=⟨wflag⟩`` to
 make a specific warning into an error. Reverse this with ``-Wwarn`` to make all
 warnings non-fatal, or ``-Wwarn=⟨wflag⟩`` to make a specific warning non-fatal.
-Two former warnings are plain errors in this compiler and have no flag: an
-unused import (see :ref:`unused imports <unused-imports>`) and a dodgy
-import (see :ref:`dodgy imports <dodgy-imports>`).
+Three former warnings are plain errors in this compiler and have no flag:
+an unused import (see :ref:`unused imports <unused-imports>`), a dodgy
+import (see :ref:`dodgy imports <dodgy-imports>`) and an operator spelling
+that some extension reads as syntax (see
+:ref:`operator whitespace <operator-whitespace-ext-conflict>`).
 
 .. note::
    In GHC < 8 the syntax for ``-W⟨wflag⟩`` was ``-fwarn-⟨wflag⟩``
@@ -73,7 +75,6 @@ as ``-Wno-...`` for every individual warning in the group.
         * :ghc-flag:`-Wtabs`
         * :ghc-flag:`-Wunrecognised-warning-flags`
         * :ghc-flag:`-Winaccessible-code`
-        * :ghc-flag:`-Woperator-whitespace-ext-conflict`
         * :ghc-flag:`-Wambiguous-fields`
         * :ghc-flag:`-Wunicode-bidirectional-format-characters`
         * :ghc-flag:`-Wgadt-mono-local-binds`
@@ -2157,31 +2158,27 @@ declarations, which are anonymous in Haskell, and neither is
     This warning informs you about discarded documentation comments.
     It has no effect when :ghc-flag:`-haddock` is disabled.
 
-.. ghc-flag:: -Woperator-whitespace-ext-conflict
-    :shortdesc: warn on uses of infix operators that would be parsed differently
-                were a particular GHC extension enabled
-    :type: dynamic
-    :reverse: -Wno-operator-whitespace-ext-conflict
-    :category:
+.. _operator-whitespace-ext-conflict:
 
-    :since: 9.2
+.. index::
+   single: operator whitespace; extension conflict
 
-    When :extension:`TemplateHaskell` is enabled, ``f $x`` is parsed as ``f``
-    applied to an untyped splice. But when the extension is disabled, the
-    expression is parsed as a use of the ``$`` infix operator.
+A prefix or tight infix occurrence of an operator that some extension reads
+as syntax is an error in this compiler, not a warning, and there is no flag
+for it: ``-Woperator-whitespace-ext-conflict`` and its ``-Wno-``,
+``-Werror=`` and ``-Wwarn=`` forms no longer exist. The spellings are:
 
-    To make it easy to read ``f $x`` without checking the enabled extensions,
-    one could rewrite it as ``f $ x``, which is what this warning suggests.
+* ``$x`` and ``$$x``, an untyped or typed splice under
+  :extension:`TemplateHaskell`;
+* ``%m``, a multiplicity annotation under :extension:`LinearTypes`;
+* ``f.g`` and ``(.f)``, record field selection under
+  :extension:`OverloadedRecordDot`.
 
-    Currently, it detects the following cases:
-
-    * ``$x`` could mean an untyped splice under :extension:`TemplateHaskell`
-    * ``$$x`` could mean a typed splice under :extension:`TemplateHaskell`
-    * ``%m`` could mean a multiplicity annotation under :extension:`LinearTypes`
-
-    It only covers extensions that currently exist. If you want to enforce a
-    stricter policy and always require whitespace around all infix operators,
-    use :ghc-flag:`-Woperator-whitespace`.
+Each is accepted with the extension that gives it its meaning and rejected
+without it; written with whitespace (``f $ x``, ``f . g``, ``(. f)``) the
+operator is read the same way under every extension. The occurrence types
+are those of :ghc-flag:`-Woperator-whitespace`, which covers every other
+operator.
 
 .. ghc-flag:: -Woperator-whitespace
     :shortdesc: warn on prefix, suffix, and tight infix uses of infix operators

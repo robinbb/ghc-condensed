@@ -157,8 +157,8 @@ readDemo content = Demo title content
 findDemo :: [Demo] -> String -> Maybe Demo
 findDemo ds s =
       (readMay s >>= atMay ds . subtract 1)         -- try to find by number
-  <|> find ((sl `isPrefixOf`).lowercase.dtitle) ds  -- or by title prefix (ignoring case)
-  <|> find ((sl `isInfixOf`) .lowercase.dtitle) ds  -- or by title substring (ignoring case)
+  <|> find ((sl `isPrefixOf`) . lowercase . dtitle) ds  -- or by title prefix (ignoring case)
+  <|> find ((sl `isInfixOf`) . lowercase . dtitle) ds  -- or by title substring (ignoring case)
   where
     sl = lowercase s
 
@@ -176,7 +176,7 @@ runAsciinemaPlay speed idlelimit content args = do
     -- don't add an extra newline here, it breaks asciinema 2.3.0 (#2094).
     -- XXX we could try harder and strip excess newlines/carriage returns+linefeeds here
     B.hPutStr h content >> hClose h
-    callProcess "asciinema" (dbg8With (("asciinema: "++).unwords) $ concat [
+    callProcess "asciinema" (dbg8With (("asciinema: "++) . unwords) $ concat [
        ["play"]
       ,["-s"<> showwithouttrailingzero speed]
       ,if idlelimit == 0 then [] else ["-i"<>showwithouttrailingzero idlelimit]

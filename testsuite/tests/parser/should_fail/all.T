@@ -107,6 +107,8 @@ test('NumericUnderscoresFail0',
      grep_errmsg(r'^NumericUnderscoresFail0.hs:'), compile_fail, [''])
 test('NumericUnderscoresFail1',
      grep_errmsg(r'^NumericUnderscoresFail1.hs:'), compile_fail, [''])
+test('NumericUnderscoresFail1b',
+     grep_errmsg(r'^NumericUnderscoresFail1b.hs:'), compile_fail, [''])
 
 test('InfixAppPatErr', normal, compile_fail, [''])
 
@@ -216,3 +218,4 @@ test('T12488d', normal, compile_fail, [''])
 test('T26860ppr', normal, compile_fail, [''])
 test('T26860ppr_overloaded', normal, compile_fail, [''])
 test('T26860ppr_tylit', normal, compile_fail, [''])
+test('OpWsDot', normal, compile_fail, [''])

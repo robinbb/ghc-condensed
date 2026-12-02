@@ -48,7 +48,7 @@ instance Encoding UTF8 where
                | otherwise = throwException (HasNoRepresentation c)
                where
                  n = ord c
-                 p8 = pushWord8.fromIntegral
+                 p8 = pushWord8 . fromIntegral
     encodeable _ c = c <= '\x10FFFF'
     decodeChar UTF8 = do
       w1 <- fetchWord8

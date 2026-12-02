@@ -30,7 +30,7 @@
 > lit   = literal
 > star  = rpt
 > anyC  = satisfy (const True)
-> butC cs = satisfy (not.(`elem` cs))
+> butC cs = satisfy (not . (`elem` cs))
 > noC   "" = [("","")]
 > noC   _  = []
 

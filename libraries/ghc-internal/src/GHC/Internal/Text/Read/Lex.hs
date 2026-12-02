@@ -404,7 +404,7 @@ lexString =
   body f =
     do (c,esc) <- lexStrItem
        if c /= '"' || esc
-         then body (f.(c:))
+         then body (f . (c:))
          else let s = f "" in
               return (String s)
 
@@ -483,7 +483,7 @@ lexDigits base =
      return xs
  where
   scan (c:cs) f = case valDig base c of
-                    Just n  -> do _ <- get; scan cs (f.(n:))
+                    Just n  -> do _ <- get; scan cs (f . (n:))
                     Nothing -> return (f [])
   scan []     f = return (f [])
 

@@ -238,7 +238,7 @@ entriesReportAsBeancount atags ts =
       -- Actually that seems to be required by hledger right now.
       , let isredundantconvp p =
               matchesPosting (Tag (toRegex' "conversion-posting") Nothing) p
-              && any (any (isJust.acost) . amounts . pamount) (tpostings t)
+              && any (any (isJust . acost) . amounts . pamount) (tpostings t)
       ]
 
     -- https://fava.pythonanywhere.com/example-beancount-file/help/beancount_syntax
@@ -286,7 +286,7 @@ entriesReportAsBeancount atags ts =
           T.intercalate "\n" $
             firstdate <> " open " <> accountNameToBeancount a :
             mdlines
-          | a <- nubSort $ concatMap (map paccount.tpostings) ts3
+          | a <- nubSort $ concatMap (map paccount . tpostings) ts3
           , let mds      = tagsToBeancountMetadata $ fromMaybe [] $ Map.lookup a atags
           , let maxwidth = maximum' $ map (T.length . fst) mds
           , let mdlines  = map (postingIndent . showBeancountMetadata (Just maxwidth)) mds

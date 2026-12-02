@@ -88,7 +88,7 @@ stateToHaskell' (ccfun,Just allClasses) (iedges@(_:_),oedges) =
   where
     (_,iedge'):iedges' = sortBy order $
                   collectBySnd [(c,lookup c iedges)|c<-allClasses]
-    order x y = let f = negate.length.fst in compare (f x) (f y)
+    order x y = let f = negate . length . fst in compare (f x) (f y)
     iedges'' = [(c,st)|(cs,st)<-iedges',c<-cs]
 
     opt_iedgeToHaskell' = maybe ("err"&"as"&"iis") iedgeToHaskell'

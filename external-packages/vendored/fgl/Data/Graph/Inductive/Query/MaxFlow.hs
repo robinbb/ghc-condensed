@@ -112,7 +112,7 @@ mfmg g s t
   | null augPath = g
   | otherwise    = mfmg (updateFlow augPath minC g) s t
   where
-    minC        = minimum (map ((\(_,_,z)->z).snd)(tail augLPath))
+    minC        = minimum (map ((\(_,_,z)->z) . snd)(tail augLPath))
     augPath     = map fst augLPath
     LP augLPath = lesp s t gf
     gf          = elfilter (\(_,_,z)->z/=0) g

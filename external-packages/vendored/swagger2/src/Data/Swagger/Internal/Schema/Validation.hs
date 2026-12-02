@@ -428,11 +428,11 @@ validateEnum value = do
 inferSchemaTypes :: Schema -> [SwaggerType 'SwaggerKindSchema]
 inferSchemaTypes sch = inferParamSchemaTypes (sch ^. paramSchema) ++
   [ SwaggerObject | any ($ sch)
-       [ has (additionalProperties._Just)
-       , has (maxProperties._Just)
-       , has (minProperties._Just)
-       , has (properties.folded)
-       , has (required.folded) ] ]
+       [ has (additionalProperties . _Just)
+       , has (maxProperties . _Just)
+       , has (minProperties . _Just)
+       , has (properties . folded)
+       , has (required . folded) ] ]
 
 -- | Infer schema type based on used properties.
 --
@@ -450,20 +450,20 @@ inferSchemaTypes sch = inferParamSchemaTypes (sch ^. paramSchema) ++
 inferParamSchemaTypes :: ParamSchema t -> [SwaggerType t]
 inferParamSchemaTypes sch = concat
   [ [ SwaggerArray | any ($ sch)
-        [ has (items._Just)
-        , has (maxItems._Just)
-        , has (minItems._Just)
-        , has (uniqueItems._Just) ] ]
+        [ has (items . _Just)
+        , has (maxItems . _Just)
+        , has (minItems . _Just)
+        , has (uniqueItems . _Just) ] ]
   , [ SwaggerInteger | any ($ sch)
-        [ has (exclusiveMaximum._Just)
-        , has (exclusiveMinimum._Just)
-        , has (maximum_._Just)
-        , has (minimum_._Just)
-        , has (multipleOf._Just) ] ]
+        [ has (exclusiveMaximum . _Just)
+        , has (exclusiveMinimum . _Just)
+        , has (maximum_ . _Just)
+        , has (minimum_ . _Just)
+        , has (multipleOf . _Just) ] ]
   , [ SwaggerString | any ($ sch)
-        [ has (maxLength._Just)
-        , has (minLength._Just)
-        , has (pattern._Just) ] ]
+        [ has (maxLength . _Just)
+        , has (minLength . _Just)
+        , has (pattern . _Just) ] ]
   ]
 
 validateSchemaType :: Value -> Validation Schema ()

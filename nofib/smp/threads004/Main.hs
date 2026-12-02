@@ -24,7 +24,7 @@ spawn cur n = do next <- newEmptyMVar
                  forkOnIO (if (n <= 1000) then 0 else 1) $ thread cur next
                  return next
 
-main = do n <- getArgs >>= readIO.head
+main = do n <- getArgs >>= readIO . head
           s <- newEmptyMVar
           e <- foldM spawn s [1..2000]
           f <- newEmptyMVar

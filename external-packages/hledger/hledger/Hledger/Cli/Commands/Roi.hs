@@ -152,7 +152,7 @@ roi CliOpts{rawopts_=rawopts, reportspec_=rspec@ReportSpec{_rsReportOpts=ReportO
                                             , Date spn ] )
 
           spanCommodities = dbg3 "spanCommodities" $
-            S.unions $ (maCommodities valueBefore) : (maCommodities valueAfter) : map (maCommodities.snd) (cashFlow ++ pnl)
+            S.unions $ (maCommodities valueBefore) : (maCommodities valueAfter) : map (maCommodities . snd) (cashFlow ++ pnl)
 
           thisSpan = dbg3 "processing span" $
                      OneSpan b e valueBefore valueAfter cashFlow pnl
@@ -228,7 +228,7 @@ timeWeightedReturn _styles showCashFlow prettyTables investmentsQuery trans mixe
       -- filter span is (-infinity, date+1), which gives us effectively (-infinity, date]
       valueAfterDate date = unMix $ mixedAmountValue end date $ totalInvestmentPostingsTill (addDays 1 date)
 
-      pnlOn date = unMix $ maNegate $ sum $ map snd $ filter ((==date).fst) pnls
+      pnlOn date = unMix $ maNegate $ sum $ map snd $ filter ((==date) . fst) pnls
 
   -- We are dividing the period [begin, end) into subperiods on each cashflow, and then compute
   -- the rate of return for each subperiod. For this we need to know the value of the investment

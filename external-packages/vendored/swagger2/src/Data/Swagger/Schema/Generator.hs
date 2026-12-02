@@ -49,7 +49,7 @@ schemaGen defns schema =
         , Just max <- schema ^. maximum_ ->
             Number . fromFloatDigits <$>
                    choose (toRealFloat min, toRealFloat max :: Double)
-        | otherwise -> Number .fromFloatDigits <$> (arbitrary :: Gen Double)
+        | otherwise -> Number . fromFloatDigits <$> (arbitrary :: Gen Double)
       Just SwaggerInteger
         | Just min <- schema ^. minimum_
         , Just max <- schema ^. maximum_ ->

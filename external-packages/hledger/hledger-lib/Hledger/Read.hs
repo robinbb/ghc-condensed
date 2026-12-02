@@ -548,8 +548,8 @@ journalFilterSinceLatestDates :: LatestDates -> Journal -> (Journal, LatestDates
 journalFilterSinceLatestDates [] j       = (j,  latestDates $ map tdate $ jtxns j)
 journalFilterSinceLatestDates ds@(d:_) j = (j', ds')
   where
-    samedateorlaterts     = filter ((>= d).tdate) $ jtxns j
-    (samedatets, laterts) = span ((== d).tdate) $ sortBy (comparing tdate) samedateorlaterts
+    samedateorlaterts     = filter ((>= d) . tdate) $ jtxns j
+    (samedatets, laterts) = span ((== d) . tdate) $ sortBy (comparing tdate) samedateorlaterts
     newsamedatets         = drop (length ds) samedatets
     j'                    = j{jtxns=newsamedatets++laterts}
     ds'                   = latestDates $ map tdate $ samedatets++laterts

@@ -197,17 +197,17 @@ flatten2 _ Empty        els = els
 flatten2 _ Null         els = els
 flatten2 i (Value cell) els = (i,cell):els
 
-flatten2 i@(x,y) (Above t1 t2 _) els   = (f1.f2) els
+flatten2 i@(x,y) (Above t1 t2 _) els   = (f1 . f2) els
   where
     f1 = flatten2 i t1
     f2 = flatten2 (x,y + height t1) t2
 
-flatten2 i@(x,y) (Beside t1 t2 _) els  = (f1.f2) els
+flatten2 i@(x,y) (Beside t1 t2 _) els  = (f1 . f2) els
   where
     f1 = flatten2 i t1
     f2 = flatten2 (x + width t1, y) t2
 
-flatten2 i (Overlay t1 t2 _) els = (f1.f2) els
+flatten2 i (Overlay t1 t2 _) els = (f1 . f2) els
   where
     f1 = flatten2 i t1
     f2 = flatten2 i t2

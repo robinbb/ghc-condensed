@@ -363,7 +363,7 @@ headerMap =
 
 instance Show HeaderName where
     show (HdrCustom s) = s
-    show x = case filter ((==x).snd) headerMap of
+    show x = case filter ((==x) . snd) headerMap of
                 [] -> error "headerMap incomplete"
                 (h:_) -> fst h
 

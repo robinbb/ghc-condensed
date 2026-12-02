@@ -56,7 +56,7 @@ test_floatToDouble = do
   test_banner "doubleToFloat"
   putStrLn (show doubles)
   putStrLn (show $ map doubleToFloat doubles)
-  putStrLn (show $ map (floatToDouble.doubleToFloat) doubles)
+  putStrLn (show $ map (floatToDouble . doubleToFloat) doubles)
 
 test_showHex :: IO ()
 test_showHex = do

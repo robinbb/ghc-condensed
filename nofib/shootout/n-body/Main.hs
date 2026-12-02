@@ -32,7 +32,7 @@ import System.IO.Unsafe (unsafePerformIO)
 import Text.Printf
 
 main = do
-    n <- getArgs >>= readIO.head
+    n <- getArgs >>= readIO . head
     initialize
     offset_momentum
     energy 0 planets >>= printf "%.9f\n"

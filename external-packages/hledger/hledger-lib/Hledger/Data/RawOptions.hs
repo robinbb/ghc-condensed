@@ -72,7 +72,7 @@ overRawOpts :: ([(String,String)] -> [(String,String)]) -> RawOpts -> RawOpts
 overRawOpts f = RawOpts . f . unRawOpts
 
 dropRawOpt :: String -> RawOpts -> RawOpts
-dropRawOpt a = overRawOpts $ filter (not.(==a).fst)
+dropRawOpt a = overRawOpts $ filter (not . (==a) . fst)
 
 setopt :: String -> String -> RawOpts -> RawOpts
 setopt name val = overRawOpts (++ [(name, val)])
@@ -81,7 +81,7 @@ setboolopt :: String -> RawOpts -> RawOpts
 setboolopt name = overRawOpts (++ [(name,"")])
 
 unsetboolopt :: String -> RawOpts -> RawOpts
-unsetboolopt name = overRawOpts (filter ((/=name).fst))
+unsetboolopt name = overRawOpts (filter ((/=name) . fst))
 
 appendopts :: [(String,String)] -> RawOpts -> RawOpts
 appendopts new = overRawOpts (++new)

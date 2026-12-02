@@ -18,7 +18,7 @@ csv = do
   (A.double `A.sepBy` A.char ',') `A.sepBy` A.endOfLine
 
 main = do
-  waits <- (either error (U.fromList . map last . filter (not.null)) .
+  waits <- (either error (U.fromList . map last . filter (not . null)) .
             A.parseOnly csv) <$> B.readFile "data/faithful.csv"
   let xs = map (\(a,b) -> [a,b]) . U.toList . uncurry U.zip . kde 64 $ waits
       context "data" = MuVariable . show $ xs

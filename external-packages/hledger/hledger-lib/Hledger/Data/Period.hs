@@ -348,7 +348,7 @@ mondayBefore d = addDays (1 - toInteger wd) d
   where
     (_,_,wd) = toWeekDate d
 
-thursdayOfWeekContaining = (addDays 3).mondayBefore
+thursdayOfWeekContaining = (addDays 3) . mondayBefore
 
 yearMonthContainingWeekStarting weekstart = (y,m)
   where

@@ -146,7 +146,7 @@ setDefaultCharSet = BS8.pack "\ESC%@"
 
 xtermInlineHack :: Output -> IO ()
 xtermInlineHack t = do
-    let writeReset = foldMap (writeWord8.toEnum.fromEnum) "\ESC[K"
+    let writeReset = foldMap (writeWord8 . toEnum . fromEnum) "\ESC[K"
     outputByteBuffer t $ writeToByteString writeReset
 
 -- This function emits an Xterm-compatible escape sequence that we

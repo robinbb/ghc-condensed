@@ -287,7 +287,7 @@ uncons = simply preview _Cons
 -- '_head' :: 'Traversal'' ('Vector' a) a
 -- @
 _head :: Cons s s a a => Traversal' s a
-_head = _Cons._1
+_head = _Cons . _1
 {-# INLINE _head #-}
 
 -- | A 'Traversal' reading and writing to the 'tail' of a /non-empty/ container.
@@ -336,7 +336,7 @@ _head = _Cons._1
 -- '_tail' :: 'Traversal'' ('Vector' a) ('Vector' a)
 -- @
 _tail :: Cons s s a a => Traversal' s s
-_tail = _Cons._2
+_tail = _Cons . _2
 {-# INLINE _tail #-}
 
 -- | Modify the target(s) of a 'Lens'', 'Iso', 'Setter' or 'Traversal' using @('<|')@.
@@ -505,7 +505,7 @@ instance Snoc LazyT.Text LazyT.Text Char Char where
 -- '_init' :: 'Traversal'' ('Vector' a) ('Vector' a)
 -- @
 _init :: Snoc s s a a => Traversal' s s
-_init = _Snoc._1
+_init = _Snoc . _1
 {-# INLINE _init #-}
 
 -- | A 'Traversal' reading and writing to the last element of a /non-empty/ container.
@@ -548,7 +548,7 @@ _init = _Snoc._1
 -- '_last' :: 'Traversal'' ('Vector' a) a
 -- @
 _last :: Snoc s s a a => Traversal' s a
-_last = _Snoc._2
+_last = _Snoc . _2
 {-# INLINE _last #-}
 
 -- | 'snoc' an element onto a container.

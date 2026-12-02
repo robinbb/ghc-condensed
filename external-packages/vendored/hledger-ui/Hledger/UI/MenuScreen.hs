@@ -291,5 +291,5 @@ msSetSelectedScreen _ s = s
 
 isBlankElement mel = ((msItemScreenName . snd) <$> mel) == Just ""
 
-msListSize = V.length . V.takeWhile ((/="").msItemScreenName) . listElements
+msListSize = V.length . V.takeWhile ((/="") . msItemScreenName) . listElements
 

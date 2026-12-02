@@ -425,17 +425,17 @@ journalFinalise iopts@InputOpts{auto_,balancingopts_,infer_costs_,infer_equity_,
       -- XXX how to force debug output here ?
        -- >>= Right . dbg0With (concatMap (T.unpack.showTransaction).jtxns)
        -- >>= \j -> deepseq (concatMap (T.unpack.showTransaction).jtxns $ j) (return j)
-      <&> dbg9With (lbl "amounts after styling, forecasting, auto-posting".showJournalPostingAmountsDebug)
+      <&> dbg9With (lbl "amounts after styling, forecasting, auto-posting" . showJournalPostingAmountsDebug)
       >>= (\j -> if checkordereddates then journalCheckOrdereddates j $> j else Right j)  -- check ordereddates before assertions. The outer parentheses are needed.
       >>= (\j -> journalBalanceTransactions balancingopts_{ignore_assertions_=not checkassertions, account_types_ = jaccounttypes j} j)  -- infer balance assignments and missing amounts, and maybe check balance assertions.
-      <&> dbg9With (lbl "amounts after transaction-balancing".showJournalPostingAmountsDebug)
+      <&> dbg9With (lbl "amounts after transaction-balancing" . showJournalPostingAmountsDebug)
       -- <&> dbg9With (("journalFinalise amounts after styling, forecasting, auto postings, transaction balancing"<>).showJournalPostingAmountsDebug)
       >>= journalInferCommodityStyles                    -- infer commodity styles once more now that all posting amounts are present
       -- >>= Right . dbg0With (pshow.journalCommodityStyles)
       <&> (if auto_posting_tags_ then journalPostingsAddCommodityTags else id)  -- Maybe propagate commodity tags to postings (after amounts are inferred)
       >>= (if infer_costs_  then journalTagCostsAndEquityAndMaybeInferCosts verbose_tags_ True else pure)  -- With --infer-costs, infer costs from equity postings where possible
       <&> (if infer_equity_ then journalInferEquityFromCosts verbose_tags_ else id)          -- With --infer-equity, infer equity postings from costs where possible
-      <&> dbg9With (lbl "amounts after equity-inferring".showJournalPostingAmountsDebug)
+      <&> dbg9With (lbl "amounts after equity-inferring" . showJournalPostingAmountsDebug)
       <&> journalInferMarketPricesFromTransactions       -- infer market prices from commodity-exchanging transactions
       -- <&> dbg6Msg fname  -- debug logging
       <&> dbgJournalAcctDeclOrder (fname <> ": acct decls           : ")
@@ -1374,7 +1374,7 @@ emptyorcommentlinep2 cs =
     void newline <|> void commentp
     where
       commentp = do
-        choice (map (some.char) cs)
+        choice (map (some . char) cs)
         takeWhileP Nothing (/='\n') <* optional newline
 
 -- | Is this a character that, as the first non-whitespace on a line,
@@ -1563,8 +1563,8 @@ postingcommentp
 postingcommentp mYear = do
   (commentText, (tags, dateTags)) <-
     followingcommentpWith (commenttagsanddatesp mYear)
-  let mdate  = snd <$> find ((=="date") .fst) dateTags
-      mdate2 = snd <$> find ((=="date2").fst) dateTags
+  let mdate  = snd <$> find ((=="date") . fst) dateTags
+      mdate2 = snd <$> find ((=="date2") . fst) dateTags
   pure (commentText, tags, mdate, mdate2)
 {-# INLINABLE postingcommentp #-}
 
@@ -1575,7 +1575,7 @@ commenttagsanddatesp mYear = do
   (txt, dateTags) <- match $ readUpTo ':'
   -- next char is either ':' or '\n' (or EOF)
   let tagName = last (T.split isSpace txt)
-  (fmap.second) (dateTags++) (atColon tagName) <|> pure ([], dateTags) -- if not ':', then either '\n' or EOF
+  (fmap . second) (dateTags++) (atColon tagName) <|> pure ([], dateTags) -- if not ':', then either '\n' or EOF
 
   where
     readUpTo :: Char -> TextParser m [DateTag]

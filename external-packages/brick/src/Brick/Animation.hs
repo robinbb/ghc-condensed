@@ -434,7 +434,7 @@ clearStateAction a = animationFrameUpdater a .= Nothing
 
 frameUpdateAction :: AnimationState s n -> EventM n s ()
 frameUpdateAction a =
-    animationFrameUpdater a._Just %=
+    animationFrameUpdater a . _Just %=
         (\an -> an { animationFrameIndex = a^.animationCurrentFrame })
 
 updateAnimationState :: C.Time -> AnimationState s n -> AnimationState s n

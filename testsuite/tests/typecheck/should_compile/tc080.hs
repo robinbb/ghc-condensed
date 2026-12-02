@@ -25,8 +25,8 @@ class Parse a where
 
        parseFile string | all forced x = x
                        where x = map parseLine (lines' string)
-       parseLine = pl.parse where pl (a,_) = a
-       parse = parseType.whiteSpace
+       parseLine = pl . parse where pl (a,_) = a
+       parse = parseType . whiteSpace
        forced x = True
 
 instance Parse Int where

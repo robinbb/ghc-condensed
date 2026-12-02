@@ -107,7 +107,10 @@ data PsMessage
    -- | Pre qualified import with 'WarnPrepositiveQualifiedModule' enabled
    | PsWarnImportPreQualified !Bool -- is 'ImportQualifiedPost' enabled?
 
-   | PsWarnOperatorWhitespaceExtConflict !OperatorWhitespaceSymbol
+   -- | An operator spelling that some extension reads as syntax: a prefix
+   -- @$@, @$$@ or @%@, a prefix or tight infix @.@. An error with no flag in
+   -- this compiler; the former -Woperator-whitespace-ext-conflict.
+   | PsErrOperatorWhitespaceExtConflict !OperatorWhitespaceSymbol
 
    | PsWarnOperatorWhitespace !FastString !OperatorWhitespaceOccurrence
 

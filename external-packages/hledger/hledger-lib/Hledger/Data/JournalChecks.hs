@@ -208,7 +208,7 @@ journalCheckTags j = do
   mapM_ checkaccttags $ jdeclaredaccounts j
   mapM_ checktxntags  $ jtxns j
   where
-    checkaccttags (a, adi) = mapM_ (checkaccttag.fst) $ aditags adi
+    checkaccttags (a, adi) = mapM_ (checkaccttag . fst) $ aditags adi
       where
         checkaccttag tagname
           | tagname `elem` declaredtags = Right ()
@@ -297,10 +297,10 @@ journalCheckRecentAssertions j =
 findRecentAssertionError :: [Posting] -> Maybe String
 findRecentAssertionError ps = do
   let rps = sortOn (Data.Ord.Down . postingDate) ps
-  let (afterlatestassertrps, untillatestassertrps) = span (isNothing.pbalanceassertion) rps
+  let (afterlatestassertrps, untillatestassertrps) = span (isNothing . pbalanceassertion) rps
   latestassertdate <- postingDate <$> headMay untillatestassertrps
   let withinlimit date = diffDays date latestassertdate <= maxlag
-  firsterrorp <- lastMay $ dropWhileEnd (withinlimit.postingDate) afterlatestassertrps
+  firsterrorp <- lastMay $ dropWhileEnd (withinlimit . postingDate) afterlatestassertrps
   let lag = diffDays (postingDate firsterrorp) latestassertdate
   let acct = paccount firsterrorp
   let (f,l,_mcols,ex) = makePostingAccountErrorExcerpt firsterrorp

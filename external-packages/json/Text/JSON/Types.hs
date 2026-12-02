@@ -81,4 +81,4 @@ get_field (JSONObject xs) x = lookup x xs
 
 -- | Set the value of a field.  Previous values are overwritten.
 set_field :: JSObject a -> String -> a -> JSObject a
-set_field (JSONObject xs) k v = JSONObject ((k,v) : filter ((/= k).fst) xs)
+set_field (JSONObject xs) k v = JSONObject ((k,v) : filter ((/= k) . fst) xs)

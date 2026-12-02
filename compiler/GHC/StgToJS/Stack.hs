@@ -270,7 +270,7 @@ pushOptimized xs = do
     go True = inlinePush
     go _
      | all snd xs                  = adjSp' l
-     | all (not.snd) xs && l <= 32 =
+     | all (not . snd) xs && l <= 32 =
         ApplStat (pushN' ! l) (map fst xs)
      | l <= 8 && not (snd $ last xs) =
         ApplStat (pushNN' ! sig) [ e | (e,False) <- xs ]

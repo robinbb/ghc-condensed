@@ -662,7 +662,7 @@ data MarketPrice = MarketPrice {
   } deriving (Eq,Ord,Generic, Show)
 
 showMarketPrice MarketPrice{..} = unwords [show mpdate, T.unpack mpfrom <> ">" <> T.unpack mpto, show mprate]
-showMarketPrices = intercalate "\n" . map ((' ':).showMarketPrice) . sortBy (comparing mpdate)
+showMarketPrices = intercalate "\n" . map ((' ':) . showMarketPrice) . sortBy (comparing mpdate)
 
 -- additional valuation-related types in Valuation.hs
 

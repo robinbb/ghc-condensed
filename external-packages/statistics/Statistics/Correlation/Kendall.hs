@@ -61,7 +61,7 @@ kendall xy'
     let n_0 = (fromIntegral n * (fromIntegral n-1)) `shiftR` 1 :: Integer
         n_c = n_0 - n_d - tieX - tieY + tieXY
     return $ fromIntegral (n_c - n_d) /
-             (sqrt.fromIntegral) ((n_0 - tieX) * (n_0 - tieY))
+             (sqrt . fromIntegral) ((n_0 - tieX) * (n_0 - tieY))
 {-# INLINE kendall #-}
 
 -- calculate number of tied pairs in a sorted vector

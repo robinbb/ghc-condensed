@@ -151,11 +151,11 @@ transactionCheckBalanced BalancingOpts{commodity_styles_=_mglobalstyles, txn_bal
       where
         signsOk ps = length nonzeros < 2 || length nonzerosigns > 1
           where
-            nonzeros = filter (not.lookszero) $ map postingBalancingAmount ps
+            nonzeros = filter (not . lookszero) $ map postingBalancingAmount ps
             nonzerosigns = nubSort $ mapMaybe isNegativeMixedAmount nonzeros
 
     -- Generate error messages if any. Show amounts with their original precisions.
-    errs = filter (not.null) [rmsg, bvmsg]
+    errs = filter (not . null) [rmsg, bvmsg]
       where
         rmsg
           | rsumok        = ""
@@ -215,9 +215,9 @@ balanceTransactionHelper bopts t = do
   let lbl = lbl_ "balanceTransactionHelper"
   (t', inferredamtsandaccts) <- t
     & (if infer_balancing_costs_ bopts then transactionInferBalancingCosts else id)
-    & dbg9With (lbl "amounts after balancing-cost-inferring".show.map showMixedAmountOneLine.transactionAmounts)
+    & dbg9With (lbl "amounts after balancing-cost-inferring" . show . map showMixedAmountOneLine . transactionAmounts)
     & transactionInferBalancingAmount (fromMaybe M.empty $ commodity_styles_ bopts) (account_types_ bopts)
-    <&> dbg9With (lbl "balancing amounts inferred".show.map (second showMixedAmountOneLine).snd)
+    <&> dbg9With (lbl "balancing amounts inferred" . show . map (second showMixedAmountOneLine) . snd)
   case transactionCheckBalanced bopts t' of
     []   -> Right (txnTieKnot t', inferredamtsandaccts)
     errs -> Left $ transactionBalanceError t' errs'
@@ -318,8 +318,8 @@ transactionInferBalancingAmount styles _atypes t@Transaction{tpostings=ps}
                                 -- these had hard rounding set to help with balanced-checking;
                                 -- set no rounding now to avoid excessive display precision in output
                                 & amountStylesSetRounding NoRounding
-                                & dbg9With (lbl "balancing amount styles".show))
-                & dbg9With (lbl "balancing amount styled".showMixedAmountOneLine)
+                                & dbg9With (lbl "balancing amount styles" . show))
+                & dbg9With (lbl "balancing amount styled" . showMixedAmountOneLine)
 
 -- | Infer costs for this transaction's posting amounts, if needed to make
 -- the postings balance, and if permitted. This is done once for the real
@@ -372,7 +372,7 @@ costInferrerFor :: Transaction -> PostingType -> (Posting -> Posting)
 costInferrerFor t pt = maybe id infercost inferFromAndTo
   where
     lbl = lbl_ "costInferrerFor"
-    postings     = filter ((==pt).ptype) $ tpostings t
+    postings     = filter ((==pt) . ptype) $ tpostings t
     pcommodities = map acommodity $ concatMap (amounts . pamount) postings
     sumamounts   = amounts $ sumPostings postings  -- amounts normalises to one amount per commodity & price
 
@@ -396,7 +396,7 @@ costInferrerFor t pt = maybe id infercost inferFromAndTo
     infercost (fromamount, toamount) p
         | [a] <- amounts (pamount p), ptype p == pt, acommodity a == acommodity fromamount
             = p{ pamount   = mixedAmount a{acost=Just conversionprice}
-                  & dbg9With (lbl "inferred cost".showMixedAmountOneLine)
+                  & dbg9With (lbl "inferred cost" . showMixedAmountOneLine)
                , poriginal = Just $ originalPosting p }
         | otherwise = p
       where
@@ -491,7 +491,7 @@ setInclusiveRunningBalanceB acc newibal = withRunningBalance $ \BalancingState{b
   oldebal  <- fromMaybe nullmixedamt <$> H.lookup bsBalances acc
   allebals <- H.toList bsBalances
   let subsibal =  -- sum of any subaccounts' running balances
-        maSum . map snd $ filter ((acc `isAccountNamePrefixOf`).fst) allebals
+        maSum . map snd $ filter ((acc `isAccountNamePrefixOf`) . fst) allebals
   let newebal = maMinus newibal subsibal
   H.insert bsBalances acc newebal
   return $ maMinus newebal oldebal
@@ -589,7 +589,7 @@ balanceTransactionAndCheckAssertionsB (Right t@Transaction{tpostings=ps}) = do
   -- 3. check the balance assertion if any.
   ps' <- ps
     & zip [1..]                 -- attach original positions
-    & sortOn (postingDate.snd)  -- sort by date
+    & sortOn (postingDate . snd)  -- sort by date
     & mapM addOrAssignAmountAndCheckAssertionB  -- infer amount, check assertion on each one
     <&> sortOn fst              -- restore original order
     <&> map snd                 -- discard positions
@@ -658,7 +658,7 @@ checkBalanceAssertionB p@Posting{pbalanceassertion=Just (BalanceAssertion{baamou
   where
     assertedcomm = acommodity baamount
     otheramts | batotal   = map (\a -> a{aquantity=0}) . amountsRaw
-                          $ filterMixedAmount ((/=assertedcomm).acommodity) actualbal
+                          $ filterMixedAmount ((/=assertedcomm) . acommodity) actualbal
               | otherwise = []
 checkBalanceAssertionB _ _ = return ()
 

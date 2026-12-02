@@ -40,8 +40,8 @@ main  = do
   putStr ("arr==arrS "++show (arr==arrS)++"\n")
   putStr ("arrS==arr "++show (arrS==arr)++"\n")
   putStr ("bnds arr arrS "++show ((bounds arr)==(bounds arrS))++"\n")
-  putStr ("bnds +id arr arrS "++show (((bounds.id) arr)==((bounds) arrS))++"\n")
-  putStr ("id +bnds arr arrS "++show (((id.bounds) arr)==((bounds) arrS))++"\n")
+  putStr ("bnds +id arr arrS "++show (((bounds . id) arr)==((bounds) arrS))++"\n")
+  putStr ("id +bnds arr arrS "++show (((id . bounds) arr)==((bounds) arrS))++"\n")
 
 
 foo :: RD -> Array (Int,Int) (CM Double)

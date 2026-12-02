@@ -655,9 +655,9 @@ journalApplyValuationFromOptsWith :: ReportSpec -> Journal -> PriceOracle -> Jou
 journalApplyValuationFromOptsWith rspec@ReportSpec{_rsReportOpts=ropts} j priceoracle =
   costfn j
   & journalMapPostings (\p -> p
-    & dbg9With (lbl "before calc".showMixedAmountOneLine.pamount)
+    & dbg9With (lbl "before calc" . showMixedAmountOneLine . pamount)
     & postingTransformAmount (calcfn p)
-    & dbg9With (lbl (show calc).showMixedAmountOneLine.pamount)
+    & dbg9With (lbl (show calc) . showMixedAmountOneLine . pamount)
     )
   where
     lbl = lbl_ "journalApplyValuationFromOptsWith"
@@ -958,27 +958,27 @@ class HasReportOptsNoUpdate a => HasReportOpts a where
     -- XXX these names are a bit clashy
 
     period :: ReportableLens' a Period
-    period = reportOpts.periodNoUpdate
+    period = reportOpts . periodNoUpdate
     {-# INLINE period #-}
 
     statuses :: ReportableLens' a [Status]
-    statuses = reportOpts.statusesNoUpdate
+    statuses = reportOpts . statusesNoUpdate
     {-# INLINE statuses #-}
 
     depth :: ReportableLens' a DepthSpec
-    depth = reportOpts.depthNoUpdate
+    depth = reportOpts . depthNoUpdate
     {-# INLINE depth #-}
 
     date2 :: ReportableLens' a Bool
-    date2 = reportOpts.date2NoUpdate
+    date2 = reportOpts . date2NoUpdate
     {-# INLINE date2 #-}
 
     real :: ReportableLens' a Bool
-    real = reportOpts.realNoUpdate
+    real = reportOpts . realNoUpdate
     {-# INLINE real #-}
 
     querystring :: ReportableLens' a [T.Text]
-    querystring = reportOpts.querystringNoUpdate
+    querystring = reportOpts . querystringNoUpdate
     {-# INLINE querystring #-}
 
 instance HasReportOpts ReportOpts

@@ -521,7 +521,7 @@ renderStackedLayouts (StackedLayouts{_slayouts_layouts=[]}) = emptyRenderable
 renderStackedLayouts slp@(StackedLayouts{_slayouts_layouts=sls@(sl1:_)}) = gridToRenderable g
   where
     g = fullOverlayUnder (fillBackground bg emptyRenderable)
-      $ foldr (above.mkGrid) nullt (zip sls [0,1..])
+      $ foldr (above . mkGrid) nullt (zip sls [0,1..])
 
     mkGrid :: (StackedLayout x, Int) -> Grid (Renderable ())
     mkGrid (sl, i)
@@ -581,7 +581,7 @@ renderStackedLayouts slp@(StackedLayouts{_slayouts_layouts=sls@(sl1:_)}) = gridT
 
     all_xvals = concatMap getXVals sls
 
-    allLegendItems = (concatMap (fst.legendItems) sls, concatMap (snd.legendItems) sls)
+    allLegendItems = (concatMap (fst . legendItems) sls, concatMap (snd . legendItems) sls)
 
     legendItems :: StackedLayout x -> ([LegendItem], [LegendItem])
     legendItems (StackedLayout l)   = (getLegendItems l, [])
@@ -615,7 +615,7 @@ titleToRenderable lm fs s = addMargins (lm/2,0,0,0) (mapPickFn LayoutPick_Title 
 mkLegend :: Maybe LegendStyle -> Double -> [LegendItem] -> Renderable (LayoutPick x yl yr)
 mkLegend mls lm vals = case mls of
     Nothing -> emptyRenderable
-    Just ls ->  case filter ((/="").fst) vals of
+    Just ls ->  case filter ((/="") . fst) vals of
         []  -> emptyRenderable ;
         lvs -> addMargins (0,lm,lm,lm) $
                    mapPickFn LayoutPick_Legend $ legendToRenderable (Legend ls lvs)

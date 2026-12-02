@@ -204,7 +204,7 @@ selectPackages prec_map arg pkgs unusable
   = let matches = matching arg
         (ps,rest) = partition matches pkgs
     in if null ps
-        then Left (filter (matches.fst) (nonDetEltsUniqMap unusable))
+        then Left (filter (matches . fst) (nonDetEltsUniqMap unusable))
         else Right (sortByPreference prec_map ps, rest)
 
 -- -----------------------------------------------------------------------------

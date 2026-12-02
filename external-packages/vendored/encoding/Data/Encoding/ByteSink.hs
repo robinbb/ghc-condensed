@@ -203,7 +203,7 @@ instance Functor StrictSinkExplicit where
   fmap = liftM
 
 instance Applicative StrictSinkExplicit where
-  pure = (StrictSinkExplicit).return.Right
+  pure = (StrictSinkExplicit) . return . Right
   (<*>) = ap
 
 instance Monad StrictSinkExplicit where

@@ -983,7 +983,7 @@ handleFormFieldEvent ev n = do
                             formFieldStatesL .= prev <> [newFieldState] <> es
                             case maybeSt of
                               Nothing -> return ()
-                              Just s  -> formStateL.stLens .= s
+                              Just s  -> formStateL . stLens .= s
 
     states <- gets formFieldStates
     findFieldState [] states

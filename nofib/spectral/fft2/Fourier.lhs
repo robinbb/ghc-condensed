@@ -105,10 +105,10 @@
 
 > sct:: [Double] -> [Double]  -- time=O(n^2) algorithm
 > sct xs                    -- computes n^2 cosines
->  = [xs_dot (map (cos.((fromInt k)*)) (thetas n))| k<-[0 .. n-1]]
+>  = [xs_dot (map (cos . ((fromInt k)*)) (thetas n))| k<-[0 .. n-1]]
 >  where
 >    n = length xs
->    xs_dot = sum.(zipWith (*) xs)
+>    xs_dot = sum . (zipWith (*) xs)
 >    fromInt = fromInteger . toInteger -- partain addition
 
 
@@ -118,7 +118,7 @@
 > times = zipWith (*)
 > replikate = cycle
 > repl n = concat . take n . repeat
-> everyNth n = (map head).(takeWhile (/=[])).(iterate (drop n))
+> everyNth n = (map head) . (takeWhile (/=[])) . (iterate (drop n))
 
 > toThe:: [ComplexF] -> Int -> [ComplexF]
 > rootsOfUnity `toThe` k = everyNth k rootsOfUnity

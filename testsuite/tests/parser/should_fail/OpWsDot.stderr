@@ -1,0 +1,11 @@
+
+OpWsDot.hs:8:15: error: [GHC-47082]
+    The tight infix use of a ‘.’ would denote a record field selection
+      were the OverloadedRecordDot extension enabled.
+    Suggested fix: Add whitespace around ‘.’.
+
+OpWsDot.hs:11:15: error: [GHC-47082]
+    The prefix use of a ‘.’ would denote a record field selector
+      were the OverloadedRecordDot extension enabled.
+    Suggested fix: Add whitespace after the ‘.’.
+

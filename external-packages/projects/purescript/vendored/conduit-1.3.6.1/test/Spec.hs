@@ -492,14 +492,14 @@ spec = do
         let f i accum | i < highest = Right (i + accum, 2 * i :: Int)
                       | otherwise   = Left accum
             res = runConduitPure $ yieldMany input .| do
-                (s, x) <- fuseBoth (mapAccumWhileMC ((return.).f) 0) sinkList
+                (s, x) <- fuseBoth (mapAccumWhileMC ((return.) . f) 0) sinkList
                 y <- sinkList
                 return (s, x, y)
             (taken, dropped) = span (< highest) input
          in res `shouldBe` (sum taken, map (* 2) taken, tailSafe dropped)
     prop "concatMapAccumM" $ \(input :: [Int]) ->
         let f a accum = (a + accum, [a, accum])
-            res = runConduitPure $ yieldMany input .| concatMapAccumMC ((return.).f) 0 .| sinkList
+            res = runConduitPure $ yieldMany input .| concatMapAccumMC ((return.) . f) 0 .| sinkList
             expected = concat $ snd $ mapAccumL (flip f) 0 input
          in res `shouldBe` expected
     prop "encode UTF8" $ \(map T.pack -> inputs) -> do

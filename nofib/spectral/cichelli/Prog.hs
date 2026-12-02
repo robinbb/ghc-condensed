@@ -51,7 +51,7 @@ cichelli n = findhash hashkeys
                 where
 -- #ifdef SORTED
 		attribkeys' = attribkeys (keys ++ take (n `mod` 2) keys)
-                hashkeys = (blocked.freqsorted) attribkeys'
+                hashkeys = (blocked . freqsorted) attribkeys'
 -- #else
 --                hashkeys = blocked attribkeys
 -- #endif

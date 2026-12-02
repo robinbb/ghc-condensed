@@ -102,7 +102,7 @@ hPrint :: (Encoding e,Show a,?enc :: e) => Handle -> a -> IO ()
 hPrint h x = hPutStrLn h (show x)
 
 readFile :: (Encoding e,?enc :: e) => FilePath -> IO String
-readFile fn = LBS.readFile fn >>= return.(decodeLazyByteString ?enc)
+readFile fn = LBS.readFile fn >>= return . (decodeLazyByteString ?enc)
 
 writeFile :: (Encoding e,?enc :: e) => FilePath -> String -> IO ()
 writeFile fn str = LBS.writeFile fn $ encodeLazyByteString ?enc str

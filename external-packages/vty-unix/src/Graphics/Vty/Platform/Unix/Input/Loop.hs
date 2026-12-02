@@ -115,8 +115,8 @@ readFromDevice :: InputM ByteString
 readFromDevice = do
     fd <- use deviceFd
 
-    bufferPtr <- use $ inputBuffer.ptr
-    maxBytes  <- use $ inputBuffer.size
+    bufferPtr <- use $ inputBuffer . ptr
+    maxBytes  <- use $ inputBuffer . size
     stringRep <- liftIO $ do
         -- The killThread used in shutdownInput will not interrupt the
         -- foreign call fdReadBuf uses this provides a location to be

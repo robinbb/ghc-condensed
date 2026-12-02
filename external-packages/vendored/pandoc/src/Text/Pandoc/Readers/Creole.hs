@@ -173,7 +173,7 @@ list c f n =
 
 listItem :: PandocMonad m => Char -> Int -> CRLParser m B.Blocks
 listItem c n =
-  fmap (B.plain . B.trimInlines .mconcat) (listStart >> many1Till inline itemEnd)
+  fmap (B.plain . B.trimInlines . mconcat) (listStart >> many1Till inline itemEnd)
   where
     listStart = try $ skipSpaces >> optional newline >> skipSpaces
                 >> count n (char c)

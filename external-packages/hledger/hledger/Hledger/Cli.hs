@@ -640,7 +640,7 @@ generalFlagNames = concatMap flagNames generalFlags
 
 -- | All hledger's builtin subcommand-specific flags.
 commandFlags :: [Flag RawOpts]
-commandFlags = concatMap (groupUnnamed.modeGroupFlags) commandModes
+commandFlags = concatMap (groupUnnamed . modeGroupFlags) commandModes
   where
     commandModes = concatMap snd groupNamed <> groupUnnamed <> groupHidden
       where Group{..} = modeGroupModes $ mainmode []

@@ -165,7 +165,7 @@ makePostingErrorExcerpt p findpostingerrorcolumns =
         (SourcePos f tl _) = fst $ tsourcepos t
         -- p had cost removed in balanceTransactionAndCheckAssertionsB,
         -- must remove them from t's postings too (#2083)
-        mpindex = transactionFindPostingIndex ((==p).postingStripCosts) t
+        mpindex = transactionFindPostingIndex ((==p) . postingStripCosts) t
         errrelline = case mpindex of
           Nothing -> 0
           Just pindex ->
@@ -204,7 +204,7 @@ decoratePostingErrorExcerpt absline relline mcols txt =
 -- satisfying the given predicate.
 transactionFindPostingIndex :: (Posting -> Bool) -> Transaction -> Maybe Int
 transactionFindPostingIndex ppredicate = 
-  fmap fst . find (ppredicate.snd) . zip [1..] . tpostings
+  fmap fst . find (ppredicate . snd) . zip [1..] . tpostings
 
 -- | From the given posting, make an error excerpt showing the transaction with
 -- this posting's account part highlighted.

@@ -143,7 +143,7 @@ formatString leftJustified minwidth maxwidth s = intercalate "\n" $ map (printf 
     where
       justify = if leftJustified then "-" else ""
       minwidth' = maybe "" show minwidth
-      maxwidth' = maybe "" (("."++).show) maxwidth
+      maxwidth' = maybe "" (("."++) . show) maxwidth
       fmt = "%" ++ justify ++ minwidth' ++ maxwidth' ++ "s"
 
 underline :: String -> String

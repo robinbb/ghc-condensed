@@ -21,7 +21,7 @@ main = do
   let size  = 10000
       block = 512
   (rd,wr) <- createPipe
-  let bytes = take size (map (fromIntegral.ord) (cycle ['a'..'z']))
+  let bytes = take size (map (fromIntegral . ord) (cycle ['a'..'z']))
   void $ forkIO $ allocaBytes size $ \p -> do
         pokeArray p bytes
         r <- fdWriteBuf wr p (fromIntegral size)

@@ -12,4 +12,4 @@ import Prelude (Num((+)))
 main :: IO ()
 main = print $ map (+1) (map (+1) [1, 2, 3])
 
-{-# RULES "map/map"    forall f g xs.  map f (map g xs) = map (f.g) xs #-}
+{-# RULES "map/map"    forall f g xs.  map f (map g xs) = map (f . g) xs #-}

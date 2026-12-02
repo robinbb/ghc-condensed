@@ -109,7 +109,7 @@ fn << arg = fn (toHtml arg)
 
 
 concatHtml :: (HTML a) => [a] -> Html
-concatHtml as = Html (concat (map (getHtmlElements.toHtml) as))
+concatHtml as = Html (concat (map (getHtmlElements . toHtml) as))
 
 (+++) :: (HTML a,HTML b) => a -> b -> Html
 a +++ b = Html (getHtmlElements (toHtml a) ++ getHtmlElements (toHtml b))
@@ -843,7 +843,7 @@ treeHtml colors h = table ! [
         where
               -- This stops a column of colors being the same
               -- color as the immeduately outside nesting bar.
-              morecolors = filter ((/= c).head) (manycolors cs)
+              morecolors = filter ((/= c) . head) (manycolors cs)
               bar = td ! [bgcolor c,width "10"] << spaceHtml
               hd = td ! [bgcolor c] << hopen
               tl = td ! [bgcolor c] << hclose

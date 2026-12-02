@@ -131,9 +131,9 @@ pieToRenderable p = fillBackground (_pie_background p) (
 extraSpace :: PieChart -> BackendProgram (Double, Double)
 extraSpace p = do
     textSizes <- mapM (textDimension . _pitem_label) (_pie_data p)
-    let maxw  = foldr (max.fst) 0 textSizes
-    let maxh  = foldr (max.snd) 0 textSizes
-    let maxo  = foldr (max._pitem_offset) 0 (_pie_data p)
+    let maxw  = foldr (max . fst) 0 textSizes
+    let maxh  = foldr (max . snd) 0 textSizes
+    let maxo  = foldr (max . _pitem_offset) 0 (_pie_data p)
     let extra = label_rgap + label_rlength + maxo
     return (extra + maxw, extra + maxh )
 

@@ -173,7 +173,7 @@ mapFree eta = foldFree pure (impure . eta)
 
 mapFreeM :: (Monoid ann, Measured a ann, Traversable f, Functor f', Foldable f', Monad m) =>
            (forall a. f a -> m(f' a)) -> Free ann f a -> m(Free ann f' a)
-mapFreeM eta = foldFreeM (return.pure) (liftM impure . eta)
+mapFreeM eta = foldFreeM (return . pure) (liftM impure . eta)
 
 {-# INLINE evalFree #-}
 evalFree :: (a -> b) -> (f(Free ann f a) -> b) -> Free ann f a -> b

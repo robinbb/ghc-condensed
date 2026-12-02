@@ -656,10 +656,10 @@ addMaybeProxy p req = req { proxy = p }
 
 
 insertMap :: Eq a => a -> b -> [(a,b)] -> [(a,b)]
-insertMap key val = ((key,val):) . filter ((/=key).fst)
+insertMap key val = ((key,val):) . filter ((/=key) . fst)
 
 deleteMap :: Eq a => a -> [(a,b)] -> [(a,b)]
-deleteMap k = filter ((/=k).fst)
+deleteMap k = filter ((/=k) . fst)
 
 
 toStrict :: BSL.ByteString -> BS.ByteString

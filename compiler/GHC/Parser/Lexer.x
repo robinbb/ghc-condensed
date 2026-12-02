@@ -659,11 +659,12 @@ $unigraphic / { isSmartQuote } { smart_quote_error }
 --            |               |   e.g.  xs ~ 3, (~ x), Int ~ Bool
 --  ----------+---------------+------------------------------------------
 --    .       |  prefix       | ITproj True
---            |               |   field projection,
---            |               |   e.g.  .x
+--            |               |   field projection, e.g.  .x
+--            |               |   (an error without OverloadedRecordDot:
+--            |               |   PsErrOperatorWhitespaceExtConflict)
 --            |  tight infix  | ITproj False
---            |               |   field projection,
---            |               |   e.g. r.x
+--            |               |   field projection, e.g. r.x
+--            |               |   (likewise an error without the extension)
 --            |  suffix       | ITdot
 --            |               |   function composition,
 --            |               |   e.g. f. g
@@ -1692,30 +1693,28 @@ errSuffixAt span = do
 -- See Note [Whitespace-sensitive operator parsing]
 varsym :: OpWs -> Action
 varsym opws@OpWsPrefix = sym $ \span exts s ->
-  let warnExtConflict errtok =
-        do { addPsMessage (mkSrcSpanPs span) (PsWarnOperatorWhitespaceExtConflict errtok)
-           ; return (ITvarsym s) }
+  let extConflict errtok = errExtConflict span errtok (ITvarsym s)
   in
   if | s == fsLit "@" ->
          return ITtypeApp  -- regardless of TypeApplications for better error messages
      | s == fsLit "%" ->
          if xtest ModifiersBit exts || xtest LinearTypesBit exts
          then return ITpercent
-         else warnExtConflict OperatorWhitespaceSymbol_PrefixPercent
+         else extConflict OperatorWhitespaceSymbol_PrefixPercent
      | s == fsLit "$" ->
          if xtest ThQuotesBit exts
          then return ITdollar
-         else warnExtConflict OperatorWhitespaceSymbol_PrefixDollar
+         else extConflict OperatorWhitespaceSymbol_PrefixDollar
      | s == fsLit "$$" ->
          if xtest ThQuotesBit exts
          then return ITdollardollar
-         else warnExtConflict OperatorWhitespaceSymbol_PrefixDollarDollar
+         else extConflict OperatorWhitespaceSymbol_PrefixDollarDollar
      | s == fsLit "-" ->
          return ITprefixminus -- Only when LexicalNegation is on, otherwise we get ITminus
                               -- and don't hit this code path. See Note [Minus tokens]
      | s == fsLit ".", OverloadedRecordDotBit `xtest` exts ->
          return (ITproj True) -- e.g. '(.x)'
-     | s == fsLit "." -> return ITdot
+     | s == fsLit "." -> errExtConflict span OperatorWhitespaceSymbol_PrefixDot ITdot
      | s == fsLit "!" -> return ITbang
      | s == fsLit "~" -> return ITtilde
      | otherwise ->
@@ -1730,7 +1729,7 @@ varsym opws@OpWsSuffix = sym $ \span _ s ->
 varsym opws@OpWsTightInfix = sym $ \span exts s ->
   if | s == fsLit "@" -> return ITat
      | s == fsLit ".", OverloadedRecordDotBit `xtest` exts  -> return (ITproj False)
-     | s == fsLit "." -> return ITdot
+     | s == fsLit "." -> errExtConflict span OperatorWhitespaceSymbol_TightInfixDot ITdot
      | otherwise ->
          do { warnOperatorWhitespace opws span s
             ; return (ITvarsym s) }
@@ -1751,6 +1750,16 @@ warnOperatorWhitespace opws span s =
     addPsMessage
       (mkSrcSpanPs span)
       (PsWarnOperatorWhitespace s opws')
+
+-- An operator spelling that some extension reads as syntax (a prefix $, $$
+-- or %, a prefix or tight infix .) is an error without that extension: the
+-- former -Woperator-whitespace-ext-conflict warning, hard-coded. The token
+-- is still returned, so that parsing goes on and every site in the module
+-- is reported at once.
+errExtConflict :: PsSpan -> OperatorWhitespaceSymbol -> Token -> P Token
+errExtConflict span sym tok = do
+  addError (mkPlainErrorMsgEnvelope (mkSrcSpanPs span) (PsErrOperatorWhitespaceExtConflict sym))
+  return tok
 
 -- Check an operator occurrence for unusual whitespace (prefix, suffix, tight infix).
 -- This determines if -Woperator-whitespace is triggered.

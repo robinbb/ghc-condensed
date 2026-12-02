@@ -19,7 +19,7 @@ findAllCap' :: MonadParsec e s m => m a -> m [Either (Tokens s) (Tokens s, a)]
 findAllCap' sep = sepCap (match sep)
 
 findAll' :: MonadParsec e s f => f b -> f [Either (Tokens s) (Tokens s)]
-findAll' sep = (fmap.fmap) (second fst) $ sepCap (match sep)
+findAll' sep = (fmap . fmap) (second fst) $ sepCap (match sep)
 
 tests :: SpecWith ()
 tests = describe "input String" do

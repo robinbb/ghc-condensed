@@ -19,7 +19,7 @@ main = do
     print
       . length
       . session initial []
-      . filter (not.null)
+      . filter (not . null)
       . map (words . trim)
       . take (i `mod` 20)
       . lines

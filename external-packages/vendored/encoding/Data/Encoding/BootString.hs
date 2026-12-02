@@ -92,7 +92,7 @@ adapt bs delta numpoints firsttime = let
 		else delta `div` 2
 	delta2 = delta1 + (delta1 `div` numpoints)
 	(rd,rk) = head
-		$ filter ((<=((base bs - tmin bs) * (tmax bs)) `div` 2).fst)
+		$ filter ((<=((base bs - tmin bs) * (tmax bs)) `div` 2) . fst)
 		$ iterate (\(d,k) -> (d `div` (base bs - tmin bs),k+(base bs))) (delta2,0)
 	in rk + (((base bs - tmin bs +1) * rd) `div` (rd + skew bs))
 
@@ -134,7 +134,7 @@ punyDecode :: ByteSource m => [Word8] -> [Word8] -> m String
 punyDecode base ext = do
   pvals <- mapM punyValue ext
   vals <- decodeValues punycode (length base) pvals
-  return $ insertDeltas vals (map (chr.fromIntegral) base)
+  return $ insertDeltas vals (map (chr . fromIntegral) base)
   
 encodeValue :: BootString -> Int -> Int -> Int -> Int -> [Int]
 encodeValue bs bias delta n c = unfoldr (\(q,k,out) -> let
@@ -189,7 +189,7 @@ instance Encoding BootString where
                     in do
                       res <- mapM punyChar $ encodeValues bs b (length str) b (init_bias bs) 0 (init_n bs) (map ord str)
                       when (not $ null base) $ do
-                               mapM_ (pushWord8.fromIntegral.ord) base
+                               mapM_ (pushWord8 . fromIntegral . ord) base
                                pushWord8 (fromIntegral $ ord '-')
                       mapM_ pushWord8 res
     decode bs = do

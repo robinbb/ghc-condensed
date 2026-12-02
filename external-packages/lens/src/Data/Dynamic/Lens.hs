@@ -42,7 +42,7 @@ instance AsDynamic Dynamic where
   {-# INLINE _Dynamic #-}
 
 instance AsDynamic SomeException where
-  _Dynamic = exception.prism' toDyn fromDynamic
+  _Dynamic = exception . prism' toDyn fromDynamic
   {-# INLINE _Dynamic #-}
 
 pattern Dynamic :: (AsDynamic s, Typeable a) => a -> s

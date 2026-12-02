@@ -131,7 +131,7 @@ s_amap f (Mk_t_Array b default_v b_trie) =
 	new_def_v =
 		if undefinedd default_v
 		then Nothing
-		else Just ((f.get_just_v) default_v)
+		else Just ((f . get_just_v) default_v)
 	-- function for replacing leaves with new values
 	do_replace br =
 		case br of

@@ -27,7 +27,7 @@ isRange (SingleMapping _ _) = False
 isRange (RangeMapping _ _ _ _) = True
 
 buildCharMap :: [BuildingBlock] -> String
-buildCharMap lst = let slst = sortBy (comparing (fst.charRange)) lst
+buildCharMap lst = let slst = sortBy (comparing (fst . charRange)) lst
                        grps = groupBy (\x y -> (not (isRange x || isRange y))
                                               && mappingLength x == mappingLength y
                                       ) slst

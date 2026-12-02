@@ -188,9 +188,9 @@ upon field f s = case lookupon template field s of
   Just (i, Context k0 a0) ->
     let
       go :: [Int] -> Traversal' s a -> (a -> s) -> a -> f s
-      go is l k a = case lookupon (l.uniplate) field s of
+      go is l k a = case lookupon (l . uniplate) field s of
         Nothing                 -> k <$> indexed f (reverse is) a
-        Just (j, Context k' a') -> go (j:is) (l.elementOf uniplate j) k' a'
+        Just (j, Context k' a') -> go (j:is) (l . elementOf uniplate j) k' a'
     in go [i] (elementOf template i) k0 a0
 {-# INLINE upon #-}
 
@@ -209,9 +209,9 @@ upon' field f s = let
       Nothing -> (error "upon': no index, not a member", const s)
       Just (i, Context k0 _) -> go [i] (elementOf template i) k0
     go :: [Int] -> Traversal' s a -> (a -> s) -> ([Int], a -> s)
-    go is l k = case lookupon (l.uniplate) field s of
+    go is l k = case lookupon (l . uniplate) field s of
       Nothing                -> (reverse is, k)
-      Just (j, Context k' _) -> go (j:is) (l.elementOf uniplate j) k'
+      Just (j, Context k' _) -> go (j:is) (l . elementOf uniplate j) k'
   in kn <$> indexed f isn (field s)
 {-# INLINE upon' #-}
 

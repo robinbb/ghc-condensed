@@ -2546,7 +2546,7 @@ mkMultiBranch maybe_ncons raw_ways = do
      instrs <- mkTree notd_ways init_lo init_hi
      return (instrs `appOL` the_default)
   where
-         (defaults, not_defaults) = partition (isNoDiscr.fst) raw_ways
+         (defaults, not_defaults) = partition (isNoDiscr . fst) raw_ways
          notd_ways = sortBy (comparing fst) not_defaults
 
          testLT (DiscrI i) fail_label = TESTLT_I i fail_label

@@ -212,7 +212,7 @@ saGroups statics beta ((True, defs):rest)
          defRhss
             = map second defs
          hrhss
-            = map (siVectorise.optFunc.sa statics beta) defRhss
+            = map (siVectorise . optFunc . sa statics beta) defRhss
          defDexprs
             = map (utSureLookup (utSCdexprs statics) "sa(3)") defNames
          defDomains

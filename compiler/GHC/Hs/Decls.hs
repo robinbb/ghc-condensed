@@ -611,13 +611,13 @@ pp_vanilla_decl_head thing (HsQTvs { hsq_explicit = tyvars }) fixity context
       | fixity == Infix, varr:varsr'@(_:_) <- varsr
          -- If varsr has at least 2 elements, parenthesize.
          = hsep [char '(',ppr (unLoc varl), pprInfixOcc (unLoc thing)
-                , (ppr.unLoc) varr, char ')'
-                , hsep (map (ppr.unLoc) varsr')]
+                , (ppr . unLoc) varr, char ')'
+                , hsep (map (ppr . unLoc) varsr')]
       | fixity == Infix
          = hsep [ppr (unLoc varl), pprInfixOcc (unLoc thing)
-         , hsep (map (ppr.unLoc) varsr)]
+         , hsep (map (ppr . unLoc) varsr)]
       | otherwise = hsep [ pprPrefixOcc (unLoc thing)
-                  , hsep (map (ppr.unLoc) (varl:varsr))]
+                  , hsep (map (ppr . unLoc) (varl:varsr))]
     pp_tyvars [] = pprPrefixOcc (unLoc thing)
 
 tyClDeclFlavour :: TyClDecl (GhcPass p) -> TyConFlavour tc

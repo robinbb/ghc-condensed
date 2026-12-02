@@ -115,7 +115,7 @@ import qualified Prelude             as P
 
 infixr 9 .:
 (.:) :: (c -> d) -> (a -> b -> c) -> a -> b -> d
-(.:) = (.).(.)
+(.:) = (.) . (.)
 
 {-|
 A bidirectional map between values of types @a@ and @b@.

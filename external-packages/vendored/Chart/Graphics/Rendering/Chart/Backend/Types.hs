@@ -179,7 +179,7 @@ bitmapAlignmentFns = AlignmentFns (adjfn 0.5) (adjfn 0.0)
         -- avoid messages about Integer default
         rnd :: Double -> Integer
         rnd = round
-        adj v = (fromIntegral.rnd) v +offset
+        adj v = (fromIntegral . rnd) v +offset
 
 -- | Alignment to render on vector based graphics.
 vectorAlignmentFns :: AlignmentFns

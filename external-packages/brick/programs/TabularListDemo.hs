@@ -85,13 +85,13 @@ appEvent :: T.BrickEvent () e -> T.EventM () AppState ()
 appEvent (T.VtyEvent e) =
     case e of
         V.EvKey (V.KChar '+') [] -> do
-            els <- use (tabularList.L.listElementsL)
+            els <- use (tabularList . L.listElementsL)
             let el = Row (show pos) (show $ pos * 3) (show $ pos * 9)
                 pos = Vec.length els
             tabularList %= L.listInsert pos el
 
         V.EvKey (V.KChar '-') [] -> do
-            sel <- use (tabularList.L.listSelectedL)
+            sel <- use (tabularList . L.listSelectedL)
             case sel of
                 Nothing -> return ()
                 Just i -> tabularList %= L.listRemove i

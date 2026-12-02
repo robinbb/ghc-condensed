@@ -125,7 +125,7 @@ pandocToTexinfo options (Pandoc meta blocks') = do
                       $ docTitle meta : docDate meta : docAuthors meta
   metadata <- metaToContext options
               blockListToTexinfo
-              (fmap chomp .inlineListToTexinfo)
+              (fmap chomp . inlineListToTexinfo)
               meta
   body <- blockListToTexinfo blocks
   st <- get

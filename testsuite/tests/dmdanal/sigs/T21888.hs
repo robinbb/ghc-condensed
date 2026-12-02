@@ -34,7 +34,7 @@ instance (HasTrie a, HasTrie b) => HasTrie (Either a b) where
   enumerate (EitherTrie s t) = enum' Left s `weave` enum' Right t
 
 enum' :: (HasTrie a) => (a -> a') -> (a :->: b) -> [(a', b)]
-enum' f = (fmap.first) f . enumerate
+enum' f = (fmap . first) f . enumerate
 
 weave :: [a] -> [a] -> [a]
 [] `weave` as = as

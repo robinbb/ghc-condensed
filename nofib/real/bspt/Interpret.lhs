@@ -46,7 +46,7 @@
 > interpret (head:residue) = (operation:interpret residue' )
 >				where
 >				(operation,residue') = toOperation command residue
->				command = (toCommand.mkPoint) head
+>				command = (toCommand . mkPoint) head
 
 	toOperation: Produces an operation from a command and a string
 		this involves interpreting a returning any list of points
@@ -80,7 +80,7 @@
 		the screen away.
 
 > mkPoints :: [String] -> Points
-> mkPoints = filter inScreen.map mkPoint
+> mkPoints = filter inScreen . map mkPoint
 
 
 	toCommand: Return the button associated with the point given.

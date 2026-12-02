@@ -279,7 +279,7 @@ dcd (h:t)
 -- Principal encoding and decoding functions.
 
 encode :: [Octet] -> String
-encode = enc . char3_int4 . (map (chr .fromIntegral))
+encode = enc . char3_int4 . (map (chr . fromIntegral))
 
 {-
 prop_base64 os =

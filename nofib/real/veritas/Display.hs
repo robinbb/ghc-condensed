@@ -364,7 +364,7 @@ show_args t@(Tree (Goal (SOME tac) op_args _ uid _ _ _ _) _ _ _ _)
 	  where
 	  concat_args = case op_args of
 		             NONE      -> "NONE"
-		 	     SOME args -> foldr ((++).(\s->s++ "\n\n")) "" args
+		 	     SOME args -> foldr ((++) . (\s->s++ "\n\n")) "" args
 	  title = "Node: " ++ uid ++ "\nTactic: " ++ tac ++ "\nArguments:"
 
 show_args t@(Tree (Goal _ _ _ _ _ _ _ _) _ _ _ _)

@@ -37,7 +37,7 @@ data Coyoneda f a where
   Coyoneda :: (a -> b) -> f b -> Coyoneda f a
 
 instance Contravariant (Coyoneda f) where
-  contramap f (Coyoneda g m) = Coyoneda (g.f) m
+  contramap f (Coyoneda g m) = Coyoneda (g . f) m
   {-# INLINE contramap #-}
 
 instance Representable f => Representable (Coyoneda f) where

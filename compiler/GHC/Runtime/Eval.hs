@@ -682,7 +682,7 @@ rttiEnvironment hsc_env@HscEnv{hsc_IC=ic} = do
        incompletelyTypedIds =
            [id | id <- tmp_ids
                , not $ noSkolems id
-               , (occNameFS.nameOccName.idName) id /= result_fs]
+               , (occNameFS . nameOccName . idName) id /= result_fs]
    foldM improveTypes hsc_env (map idName incompletelyTypedIds)
     where
      noSkolems = noFreeVarsOfType . idType

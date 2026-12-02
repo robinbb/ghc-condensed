@@ -91,9 +91,9 @@ renderAreaSpots p pmap =
           )
   where
     scaleMax :: PlotValue z => Double -> [(x,y,z)] -> [(x,y,Double)]
-    scaleMax n points = let largest  = maximum (map (^._3.to toValue) points)
+    scaleMax n points = let largest  = maximum (map (^._3 . to toValue) points)
                             scale v  = n * toValue v / largest
-                        in over (mapped._3) scale points
+                        in over (mapped . _3) scale points
 
 renderSpotLegend :: AreaSpots z x y -> Rect -> BackendProgram ()
 renderSpotLegend p (Rect p1 p2) = do
@@ -163,9 +163,9 @@ renderAreaSpots4D p pmap =
   where
     scaleMax :: (PlotValue z, PlotValue t, Show t) =>
                 Double -> Int -> [(x,y,z,t)] -> [(x,y,Double,Int)]
-    scaleMax n c points = let largest  = maximum (map (^._3.to toValue) points)
+    scaleMax n c points = let largest  = maximum (map (^._3 . to toValue) points)
                               scale v  = n * toValue v / largest
-                              colVals  = map (^._4.to toValue) points
+                              colVals  = map (^._4 . to toValue) points
                               colMin   = minimum colVals
                               colMax   = maximum colVals
                               select t = min (c-1) $ 

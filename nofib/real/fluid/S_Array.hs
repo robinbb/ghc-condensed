@@ -148,7 +148,7 @@ s_def_listArray b def_v vs =
 
 s_bounds (Mk_t_Array b _ _ _) = b
 
-s_indices = range.s_bounds
+s_indices = range . s_bounds
 
 s_elems (Mk_t_Array b sz default_v b_trie) =
 	-- flatten a radix trie
@@ -256,7 +256,7 @@ s_amap f (Mk_t_Array b sz default_v b_trie) =
 	new_def_v =
 		if undefinedd default_v
 		then default_v
-		else Just ((f.get_just_v) default_v)
+		else Just ((f . get_just_v) default_v)
 	-- function for replacing leaves with new values
 	do_replace br =
 		case br of

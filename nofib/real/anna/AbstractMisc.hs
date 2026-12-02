@@ -52,7 +52,7 @@ amPushDownFF d xs = nub (concat (map (amIBelows d) xs))
 amAllUpSlices :: Domain -> [[Route]]
 
 amAllUpSlices d
-   = takeWhile (not.null) (iterate (amPushUpFF d) [avBottomR d])
+   = takeWhile (not . null) (iterate (amPushUpFF d) [avBottomR d])
 
 
 -- ==========================================================--
@@ -60,7 +60,7 @@ amAllUpSlices d
 amAllDownSlices :: Domain -> [[Route]]
 
 amAllDownSlices d
-   = takeWhile (not.null) (iterate (amPushDownFF d) [avTopR d])
+   = takeWhile (not . null) (iterate (amPushDownFF d) [avTopR d])
 
 
 -- ==========================================================--

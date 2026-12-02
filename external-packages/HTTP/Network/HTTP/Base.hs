@@ -563,7 +563,7 @@ setHttpVersion r v =
      getHeaders r
 
 dropHttpVersion :: [Header] -> [Header]
-dropHttpVersion hs = filter (not.isHttpVersion) hs
+dropHttpVersion hs = filter (not . isHttpVersion) hs
 
 isHttpVersion :: Header -> Bool
 isHttpVersion (Header (HdrCustom "X-HTTP-Version") _) = True

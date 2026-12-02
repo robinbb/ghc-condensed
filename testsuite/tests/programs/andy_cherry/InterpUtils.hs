@@ -77,8 +77,8 @@
                else head correct_move
 
        correct_move = 
-               filter (sameQueening queen.extractSpecialFromPlayMove)
-               (filter (compExBPandBP move_dest.extractDestFromPlayMove)
+               filter (sameQueening queen . extractSpecialFromPlayMove)
+               (filter (compExBPandBP move_dest . extractDestFromPlayMove)
                        correct_src)
        sameQueening (Just p) (Queening p') = p == p'
        sameQueening Nothing  (Queening p') = Queen == p'
@@ -130,10 +130,10 @@
 
 
        correct_dest = filter
-               (compExBPandBP move_dest.extractDestFromPlayMove)
+               (compExBPandBP move_dest . extractDestFromPlayMove)
                        all_moves
        correct_move = filter
-               (compExBPandBP move_src.extractSrcFromPlayMove)
+               (compExBPandBP move_src . extractSrcFromPlayMove)
                        correct_dest
        the_correct_move = if (length correct_move /= 1)
                           then error ("\nAmbiguous move:"

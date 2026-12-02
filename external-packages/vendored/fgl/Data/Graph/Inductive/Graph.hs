@@ -321,7 +321,7 @@ delNode v = delNodes [v]
 delEdge :: (DynGraph gr) => Edge -> gr a b -> gr a b
 delEdge (v,w) g = case match v g of
                     (Nothing,_)          -> g
-                    (Just (p,v',l,s),g') -> (p,v',l,filter ((/=w).snd) s) & g'
+                    (Just (p,v',l,s),g') -> (p,v',l,filter ((/=w) . snd) s) & g'
 
 -- | Remove an 'LEdge' from the 'Graph'.
 --
@@ -591,10 +591,10 @@ mcontext :: (Graph gr) => gr a b -> Node -> MContext a b
 mcontext = fst .: flip match
 
 context1l' :: Context a b -> Adj b
-context1l' (p,v,_,s) = p++filter ((==v).snd) s
+context1l' (p,v,_,s) = p++filter ((==v) . snd) s
 
 context4l' :: Context a b -> Adj b
-context4l' (p,v,_,s) = s++filter ((==v).snd) p
+context4l' (p,v,_,s) = s++filter ((==v) . snd) p
 
 ----------------------------------------------------------------------
 -- PRETTY PRINTING

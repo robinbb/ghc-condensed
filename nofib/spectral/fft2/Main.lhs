@@ -47,16 +47,16 @@ Only print the results of requested.
 > tstdft zs  = distance zs (dftinv(dft zs))
 > valdft zs  = distance (dft zs) (sft zs)
 
-> tstsct = sum.sct
+> tstsct = sum . sct
 
 > squareWave n = take n (repeat 1)
-> sqwC = (map (:+0)).squareWave
+> sqwC = (map (:+0)) . squareWave
 
 > rampWave n = [0 .. n-1]
-> rmwC = (map (:+0)).rampWave
+> rmwC = (map (:+0)) . rampWave
 
-> sineWave = (map sin).thetas
-> snwC = (map (:+0)).sineWave
+> sineWave = (map sin) . thetas
+> snwC = (map (:+0)) . sineWave
 
 
   Haskell timings (in seconds)    hbc running on a SparcStation 1+

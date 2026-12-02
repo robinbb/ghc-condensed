@@ -112,7 +112,7 @@ match' o (CharRange b rng :xs) (c:cs) =
 
 match' o (OpenRange lo hi :xs) path =
    let getNumChoices n =
-          tail . takeWhile (not.null.snd) . map (`splitAt` n) $ [0..]
+          tail . takeWhile (not . null . snd) . map (`splitAt` n) $ [0..]
        (lzNum,cs) = span isDigit path
        num        = dropLeadingZeroes lzNum
        numChoices = getNumChoices num
@@ -145,7 +145,7 @@ match' o (AnyDirectory:xs) path =
       then hasMatch
       --  **/baz shouldn't match foo/.bar/baz, so check that none of the
       -- directories matched by **/ start with .
-      else hasMatch && all (not.isExtSeparator.head) matchedDirs
+      else hasMatch && all (not . isExtSeparator . head) matchedDirs
  where parts   = pathParts (dropWhile isPathSeparator path)
        matchIndex = findIndex (match' o xs) parts
        hasMatch = isJust matchIndex

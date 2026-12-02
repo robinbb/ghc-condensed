@@ -2942,7 +2942,7 @@ parseCImport :: LocatedA CCallConv -> LocatedA Safety -> HText -> String
              -> Located SourceText
              -> Maybe (ForeignImport GhcPs)
 parseCImport cconv safety nm str sourceText =
- listToMaybe $ map fst $ filter (null.snd) $
+ listToMaybe $ map fst $ filter (null . snd) $
      readP_to_S parse str
  where
    parse = do

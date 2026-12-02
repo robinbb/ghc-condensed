@@ -440,7 +440,7 @@ makeElfNote platform sectionName noteName typ contents = hcat [
     text "\t.balign 4\n"]
   where
     escape :: String -> String
-    escape = concatMap (charToC.fromIntegral.ord)
+    escape = concatMap (charToC . fromIntegral . ord)
 
     asWord32 :: Show a => a -> SDoc
     asWord32 x = hcat [

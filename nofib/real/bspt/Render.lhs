@@ -54,7 +54,7 @@
 	drawFaces - draws a list of faces
 
 > drawFaces :: Faces -> String
-> drawFaces = mapcat drawSegment.map faceToSection
+> drawFaces = mapcat drawSegment . map faceToSection
 >		where
 >		faceToSection (Fc section _) = section
 

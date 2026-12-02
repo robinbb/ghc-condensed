@@ -1290,7 +1290,7 @@ Nothing
 This package only lets you use '_head' on lists, but if you use <http://hackage.haskell.org/package/microlens-ghc microlens-ghc> you get instances for @ByteString@ and @Seq@, and if you use <http://hackage.haskell.org/package/microlens-platform microlens-platform> you additionally get instances for @Text@ and @Vector@.
 -}
 _head :: Cons s s a a => Traversal' s a
-_head = _Cons._1
+_head = _Cons . _1
 {-# INLINE _head #-}
 
 {- |
@@ -1320,7 +1320,7 @@ If you want to traverse each /element/ of the tail, use '_tail' with 'each':
 This package only lets you use '_tail' on lists, but if you use <http://hackage.haskell.org/package/microlens-ghc microlens-ghc> you get instances for @ByteString@ and @Seq@, and if you use <http://hackage.haskell.org/package/microlens-platform microlens-platform> you additionally get instances for @Text@ and @Vector@.
 -}
 _tail :: Cons s s a a => Traversal' s s
-_tail = _Cons._2
+_tail = _Cons . _2
 {-# INLINE _tail #-}
 
 {- |
@@ -1332,7 +1332,7 @@ _tail = _Cons._2
 See documentation for '_tail', as '_init' and '_tail' are pretty similar.
 -}
 _init :: Snoc s s a a => Traversal' s s
-_init = _Snoc._1
+_init = _Snoc . _1
 {-# INLINE _init #-}
 
 {- |
@@ -1344,7 +1344,7 @@ _init = _Snoc._1
 See documentation for '_head', as '_last' and '_head' are pretty similar.
 -}
 _last :: Snoc s s a a => Traversal' s a
-_last = _Snoc._2
+_last = _Snoc . _2
 {-# INLINE _last #-}
 
 

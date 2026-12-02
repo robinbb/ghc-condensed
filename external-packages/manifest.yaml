@@ -45,6 +45,10 @@ packages:
     tag: v0.8
   tests: false
   reason: test suite main needs inspection-testing
+  patched: >-
+    deliberate exception to the no-modification rule: the 2 tight or prefix
+    dots (f.g, (.f)) of one file take spaces, since this compiler rejects a
+    prefix or tight infix dot outside OverloadedRecordDot
 - name: ansi-terminal
   version: 1.1.5
   tier: 1
@@ -223,7 +227,10 @@ packages:
     deliberate exception to the no-modification rule: the test suite's Util imports
     Blaze.ByteString.Builder.Char.Utf8 qualified and names its fromString so,
     since the syntax is now rebindable and the module has OverloadedStrings: the
-    monomorphic fromString beside the class method made every string literal ambiguous
+    monomorphic fromString beside the class method made every string literal ambiguous.
+    Later hunk: the one tight or prefix dot (f.g, (.f)) of one file takes
+    spaces, since this compiler rejects a prefix or tight infix dot outside
+    OverloadedRecordDot
 - name: boring
   version: 0.2.2.1
   tier: 1
@@ -377,7 +384,10 @@ packages:
   tests: false
   patched: >-
     deliberate exception to the no-modification rule: kind annotations written
-    with * are spelt Type, since this compiler no longer reads * as a kind
+    with * are spelt Type, since this compiler no longer reads * as a kind.
+    Later hunk: the one tight or prefix dot (f.g, (.f)) of one file takes
+    spaces, since this compiler rejects a prefix or tight infix dot outside
+    OverloadedRecordDot
 - name: data-fix
   version: 0.3.4
   tier: 1
@@ -478,6 +488,10 @@ packages:
     git: https://github.com/ndmitchell/extra.git
     tag: v1.8.1
   tests: true
+  patched: >-
+    deliberate exception to the no-modification rule: the one tight or
+    prefix dot (f.g, (.f)) of one file takes spaces, since this compiler
+    rejects a prefix or tight infix dot outside OverloadedRecordDot
 - name: fgl
   version: 5.8.3.1
   tier: 1
@@ -488,6 +502,10 @@ packages:
     sdist: fgl-5.8.3.1
   note: no tag for 5.8.3.1 in https://github.com/haskell/fgl.git
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: the 8 tight or prefix
+    dots (f.g, (.f)) of 5 files take spaces, since this compiler rejects a
+    prefix or tight infix dot outside OverloadedRecordDot
 - name: file-embed
   version: 0.0.16.0
   tier: 1
@@ -588,7 +606,10 @@ packages:
     * are spelt Type, since this compiler no longer reads * as a kind, and the
     kind-indexed closed family Indexed gets a standalone kind signature, since the
     complete user-supplied kind signature it relied on for polymorphic recursion is
-    no longer detected
+    no longer detected.
+    Later hunk: the one tight or prefix dot (f.g, (.f)) of one file takes
+    spaces, since this compiler rejects a prefix or tight infix dot outside
+    OverloadedRecordDot
 - name: generic-random
   version: 1.5.0.1
   tier: 1
@@ -718,7 +739,10 @@ packages:
     this compiler no longer has. Later hunk: Happy.Backend.LALR no longer injects
     TypeSynonymInstances and FlexibleInstances into the LANGUAGE pragma of the
     parsers it generates, since this compiler rejects the names; PureScript's 2.0.2 copy
-    carries the same edit
+    carries the same edit.
+    Later hunk: the 16 tight or prefix dots (f.g, (.f)) of 2 files take
+    spaces, since this compiler rejects a prefix or tight infix dot outside
+    OverloadedRecordDot
 - name: hashable
   version: 1.5.1.0
   tier: 1
@@ -755,6 +779,10 @@ packages:
     git: https://github.com/yav/haskell-lexer.git
     tag: 1.2.1
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: the 5 tight or prefix
+    dots (f.g, (.f)) of 4 files take spaces, since this compiler rejects a
+    prefix or tight infix dot outside OverloadedRecordDot
 - name: haskell-src-exts
   version: 1.24.0
   tier: 1
@@ -791,7 +819,10 @@ packages:
     ListTuplePuns and the deprecated aliases) to or from template-haskell, whose
     Extension type lost those constructors, and Language.Haskell.Meta.Syntax.Translate
     builds a DoE without the module qualifier field that template-haskell dropped
-    with QualifiedDo
+    with QualifiedDo.
+    Later hunk: the one tight or prefix dot (f.g, (.f)) of one file takes
+    spaces, since this compiler rejects a prefix or tight infix dot outside
+    OverloadedRecordDot
 - name: heaps
   version: 0.4.1
   tier: 1
@@ -1023,6 +1054,10 @@ packages:
     sdist: html-1.0.1.2
   note: no source repository listed
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: the 2 tight or prefix
+    dots (f.g, (.f)) of one file take spaces, since this compiler rejects a
+    prefix or tight infix dot outside OverloadedRecordDot
 - name: HUnit
   version: 1.6.2.0
   tier: 1
@@ -1126,6 +1161,10 @@ packages:
     git: https://github.com/ekmett/kan-extensions.git
     tag: v5.2.8
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: the 2 tight or prefix
+    dots (f.g, (.f)) of 2 files take spaces, since this compiler rejects a
+    prefix or tight infix dot outside OverloadedRecordDot
 - name: lens
   version: 5.3.6
   tier: 1
@@ -1143,7 +1182,10 @@ packages:
     T917GadtOne and T917GadtTwo standalone kind signatures, their complete user-supplied
     kinds no longer being detected; Language.Haskell.TH.Lens drops the _MDoE and
     _RecS prisms and gives _DoE the one-field DoE, since template-haskell lost
-    those constructors and DoE's module qualifier with this compiler
+    those constructors and DoE's module qualifier with this compiler.
+    Later hunk: the 100 tight or prefix dots (f.g, (.f)) of 10 files take
+    spaces, since this compiler rejects a prefix or tight infix dot outside
+    OverloadedRecordDot
 - name: lifted-async
   version: 0.11.0
   tier: 1
@@ -1179,6 +1221,10 @@ packages:
     git: https://github.com/arybczak/list-tries.git
     tag: 0.6.7.1
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: the 39 tight or prefix
+    dots (f.g, (.f)) of 6 files take spaces, since this compiler rejects a
+    prefix or tight infix dot outside OverloadedRecordDot
 - name: logict
   version: 0.8.2.0
   tier: 1
@@ -1469,7 +1515,10 @@ packages:
   tests: false
   patched: >-
     deliberate exception to the no-modification rule: kind annotations written
-    with * are spelt Type, since this compiler no longer reads * as a kind
+    with * are spelt Type, since this compiler no longer reads * as a kind.
+    Later hunk: the one tight or prefix dot (f.g, (.f)) of one file takes
+    spaces, since this compiler rejects a prefix or tight infix dot outside
+    OverloadedRecordDot
 - name: QuickCheck
   version: 2.19.0.0
   tier: 1
@@ -1573,6 +1622,10 @@ packages:
     git: https://github.com/haskell-hvr/regex-posix.git
     tag: v0.96.0.2
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: the 5 tight or prefix
+    dots (f.g, (.f)) of 5 files take spaces, since this compiler rejects a
+    prefix or tight infix dot outside OverloadedRecordDot
 - name: regex-tdfa
   version: 1.3.2.7
   tier: 1
@@ -1591,7 +1644,10 @@ packages:
     and .TNFA tie their knots with mfix, since this compiler has no recursive
     do-notation. Later hunks: Text.Regex.TDFA.ReadRegex reads its bound counts
     at Int, since the let-bound reads generalised into Read ambiguity without
-    the monomorphism restriction, which this compiler no longer has
+    the monomorphism restriction, which this compiler no longer has.
+    Later hunk: the 9 tight or prefix dots (f.g, (.f)) of 5 files take
+    spaces, since this compiler rejects a prefix or tight infix dot outside
+    OverloadedRecordDot
 - name: safe
   version: 0.3.21
   tier: 1
@@ -1733,7 +1789,10 @@ packages:
     the same Builder. The test TextSpec imports GHC.Records (getField), since
     a record-dot interpolation in a quasi-quote splices a getField the renamer
     now resolves through the scope. the monomorphism restriction, which this compiler
-    no longer has
+    no longer has.
+    Later hunk: the one tight or prefix dot (f.g, (.f)) of one file takes
+    spaces, since this compiler rejects a prefix or tight infix dot outside
+    OverloadedRecordDot
 - name: ShellCheck
   version: 0.11.0
   tier: 1
@@ -2340,6 +2399,10 @@ packages:
     sdist: xml-1.3.14
   note: no tag for 1.3.14 in https://github.com/GaloisInc/xml.git
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: the 2 tight or prefix
+    dots (f.g, (.f)) of one file take spaces, since this compiler rejects a
+    prefix or tight infix dot outside OverloadedRecordDot
 - name: zlib
   version: 0.7.1.1
   tier: 1
@@ -2498,6 +2561,10 @@ packages:
     git: https://github.com/yesodweb/authenticate.git
     tag: authenticate-1.3.5.2
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: the 2 tight or prefix
+    dots (f.g, (.f)) of one file take spaces, since this compiler rejects a
+    prefix or tight infix dot outside OverloadedRecordDot
 - name: auto-update
   version: 0.2.8
   tier: 2
@@ -2591,6 +2658,10 @@ packages:
     sdist: bimap-0.5.0
   note: no tag for 0.5.0 in https://github.com/joelwilliamson/bimap.git
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: the 2 tight or prefix
+    dots (f.g, (.f)) of 2 files take spaces, since this compiler rejects a
+    prefix or tight infix dot outside OverloadedRecordDot
 - name: binary-orphans
   version: 1.0.6
   tier: 2
@@ -2636,6 +2707,10 @@ packages:
     git: https://github.com/jtdaugherty/brick.git
     tag: '3.0'
   tests: true
+  patched: >-
+    deliberate exception to the no-modification rule: the 116 tight or
+    prefix dots (f.g, (.f)) of 16 files take spaces, since this compiler
+    rejects a prefix or tight infix dot outside OverloadedRecordDot
 - name: bsb-http-chunked
   version: 0.0.0.4
   tier: 2
@@ -2967,6 +3042,10 @@ packages:
     sdist: Chart-1.9.5
   note: no tag for 1.9.5 in https://github.com/timbod7/haskell-chart.git
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: the 26 tight or prefix
+    dots (f.g, (.f)) of 8 files take spaces, since this compiler rejects a
+    prefix or tight infix dot outside OverloadedRecordDot
 - name: citeproc
   version: 0.14.2
   tier: 2
@@ -3079,7 +3158,10 @@ packages:
     mtl-instance conduits of main their monads, ConduitT () Int (Either DummyError)
     () and ConduitT () Void (W.Writer [Int]) (), since the let-bound conduits
     generalised into ambiguity without the monomorphism restriction, which this
-    compiler no longer has
+    compiler no longer has.
+    Later hunk: the 2 tight or prefix dots (f.g, (.f)) of one file take
+    spaces, since this compiler rejects a prefix or tight infix dot outside
+    OverloadedRecordDot
 - name: conduit-extra
   version: 1.3.8
   tier: 2
@@ -3090,6 +3172,10 @@ packages:
     sdist: conduit-extra-1.3.8
   note: 'not a git repository: git://github.com/snoyberg/conduit.git'
   tests: true
+  patched: >-
+    deliberate exception to the no-modification rule: the one tight or
+    prefix dot (f.g, (.f)) of one file takes spaces, since this compiler
+    rejects a prefix or tight infix dot outside OverloadedRecordDot
 - name: config-ini
   version: 0.2.7.0
   tier: 2
@@ -3110,6 +3196,10 @@ packages:
     git: https://github.com/pepeiborra/control-monad-free.git
     tag: 0.6.2
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: the 10 tight or prefix
+    dots (f.g, (.f)) of 3 files take spaces, since this compiler rejects a
+    prefix or tight infix dot outside OverloadedRecordDot
 - name: convertible
   version: 1.1.1.1
   tier: 2
@@ -3150,6 +3240,10 @@ packages:
     sdist: Crypto-4.2.5.2
   note: no source repository listed
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: the one tight or
+    prefix dot (f.g, (.f)) of one file takes spaces, since this compiler
+    rejects a prefix or tight infix dot outside OverloadedRecordDot
 - name: crypto-api
   version: 0.13.3
   tier: 2
@@ -3588,7 +3682,10 @@ packages:
     hides Data.Sequence.toList, which containers 0.8 (shipped with GHC 10.1) newly
     exports and which clashed with the Data.Foldable import. Later hunk: the UTF-8
     decoders give their code points the type Int, since the bindings generalised
-    without the monomorphism restriction, which this compiler no longer has
+    without the monomorphism restriction, which this compiler no longer has.
+    Later hunk: the 24 tight or prefix dots (f.g, (.f)) of 10 files take
+    spaces, since this compiler rejects a prefix or tight infix dot outside
+    OverloadedRecordDot
 - name: entropy
   version: 0.4.1.11
   tier: 2
@@ -3755,6 +3852,10 @@ packages:
     git: https://github.com/Deewiant/glob.git
     tag: 0.10.2
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: the 11 tight or prefix
+    dots (f.g, (.f)) of 3 files take spaces, since this compiler rejects a
+    prefix or tight infix dot outside OverloadedRecordDot
 - name: gridtables
   version: 0.1.1.1
   tier: 2
@@ -3840,7 +3941,10 @@ packages:
   tests: false
   patched: >-
     a dodgy import is an error in this compiler, so MVar(..) is imported as
-    MVar in FastCGI.hs, the type being abstract
+    MVar in FastCGI.hs, the type being abstract.
+    Later hunk: the one tight or prefix dot (f.g, (.f)) of one file takes
+    spaces, since this compiler rejects a prefix or tight infix dot outside
+    OverloadedRecordDot
 - name: happstack-hamlet
   version: 7.0.4
   tier: 2
@@ -3964,7 +4068,10 @@ packages:
     report's header row get their types (IO () and String, (Int, Int), [Spr.Cell
     Spr.NumLines T.Text]), since the pattern-bound pairs and the shared row generalised
     into ambiguity without the monomorphism restriction, which this compiler no
-    longer has
+    longer has.
+    Later hunk: the 22 tight or prefix dots (f.g, (.f)) of 13 files take
+    spaces, since this compiler rejects a prefix or tight infix dot outside
+    OverloadedRecordDot
 - name: hledger-flow
   version: 0.18.0
   tier: 2
@@ -3995,7 +4102,10 @@ packages:
     deliberate exception to the no-modification rule: ConfigParser.option gives
     its pattern-bound parser the type OParser a, since the class-method pair generalised
     into OptionArgument ambiguity without the monomorphism restriction, which
-    this compiler no longer has
+    this compiler no longer has.
+    Later hunk: the 6 tight or prefix dots (f.g, (.f)) of 3 files take
+    spaces, since this compiler rejects a prefix or tight infix dot outside
+    OverloadedRecordDot
 - name: hledger-interest
   version: 1.6.7
   tier: 2
@@ -4024,7 +4134,10 @@ packages:
     ambiguity without the monomorphism restriction, which this compiler no longer
     Text.Tabular.AsciiWide imports Data.Text.Lazy.Builder without its monomorphic
     fromString, for the same reason under OverloadedStrings: the class method
-    gives the same Builder. has
+    gives the same Builder. has.
+    Later hunk: the 89 tight or prefix dots (f.g, (.f)) of 28 files take
+    spaces, since this compiler rejects a prefix or tight infix dot outside
+    OverloadedRecordDot
 - name: hledger-stockquotes
   version: 0.1.3.2
   tier: 2
@@ -4048,7 +4161,10 @@ packages:
   patched: >-
     Hledger/UI/ErrorScreen.hs imports Brick hiding (char): brick 3.0 added a char
     widget that clashes with the megaparsec char the module uses; hledger-ui 1.52.4
-    bounds brick below 3 while hledger-iadd 1.3.23 requires 3
+    bounds brick below 3 while hledger-iadd 1.3.23 requires 3.
+    Later hunk: the 15 tight or prefix dots (f.g, (.f)) of 5 files take
+    spaces, since this compiler rejects a prefix or tight infix dot outside
+    OverloadedRecordDot
 - name: hledger-web
   version: 1.52.4
   tier: 2
@@ -4206,6 +4322,10 @@ packages:
     sdist: HStringTemplate-0.8.8
   note: 'not a git repository: http://hub.darcs.net/sterlingclover/hstringtemplate'
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: the 2 tight or prefix
+    dots (f.g, (.f)) of 2 files take spaces, since this compiler rejects a
+    prefix or tight infix dot outside OverloadedRecordDot
 - name: html-conduit
   version: 1.3.2.2
   tier: 2
@@ -4230,7 +4350,10 @@ packages:
     deliberate exception to the no-modification rule: the let-bound code point
     of twoBytes in Network.HTTP.Utils is annotated Int, since without the monomorphism
     restriction, which this compiler no longer has, it generalises over Bits and
-    its comparison is ambiguous
+    its comparison is ambiguous.
+    Later hunk: the 7 tight or prefix dots (f.g, (.f)) of 5 files take
+    spaces, since this compiler rejects a prefix or tight infix dot outside
+    OverloadedRecordDot
 - name: http-api-data
   version: '0.7'
   tier: 2
@@ -4254,6 +4377,10 @@ packages:
     sdist: http-client-0.7.19
   note: no source repository listed
   tests: true
+  patched: >-
+    deliberate exception to the no-modification rule: the one tight or
+    prefix dot (f.g, (.f)) of one file takes spaces, since this compiler
+    rejects a prefix or tight infix dot outside OverloadedRecordDot
 - name: http-client-tls
   version: 0.4.0
   tier: 2
@@ -4443,6 +4570,10 @@ packages:
     git: https://github.com/GaloisInc/json.git
     tag: json-0.11
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: the one tight or
+    prefix dot (f.g, (.f)) of one file takes spaces, since this compiler
+    rejects a prefix or tight infix dot outside OverloadedRecordDot
 - name: JuicyPixels
   version: 3.3.9
   tier: 2
@@ -4513,7 +4644,10 @@ packages:
     deliberate exception to the no-modification rule: Linear.V0.V0 declares its
     phantom element parameter at kind Type, which its Ixed instance requires,
     and Linear.V spells its kind annotations K.Type, since this compiler no longer
-    reads * as a kind
+    reads * as a kind.
+    Later hunk: the 12 tight or prefix dots (f.g, (.f)) of 3 files take
+    spaces, since this compiler rejects a prefix or tight infix dot outside
+    OverloadedRecordDot
 - name: lpeg
   version: 1.1.0.1
   tier: 2
@@ -4611,7 +4745,10 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: Lens.Micro.Internal.foldring
     quantifies the two result-side type variables of its signature at kind Type;
-    generalised, phantom could not retag them
+    generalised, phantom could not retag them.
+    Later hunk: the 4 tight or prefix dots (f.g, (.f)) of one file take
+    spaces, since this compiler rejects a prefix or tight infix dot outside
+    OverloadedRecordDot
 - name: microlens-ghc
   version: 0.4.15.2
   tier: 2
@@ -4655,7 +4792,10 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: test/T917.hs writes Type
     for * in five kind annotations and test/templates.hs in one, since StarIsType
-    is off
+    is off.
+    Later hunk: the one tight or prefix dot (f.g, (.f)) of one file takes
+    spaces, since this compiler rejects a prefix or tight infix dot outside
+    OverloadedRecordDot
 - name: mime-mail
   version: 0.5.2
   tier: 2
@@ -4689,7 +4829,10 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: Data.BinPacking drops the
     datatype context of BinPackerError and System.IO.HVFS.Combinators those of
-    HVFSReadOnly and HVFSChroot, since DatatypeContexts is removed
+    HVFSReadOnly and HVFSChroot, since DatatypeContexts is removed.
+    Later hunk: the one tight or prefix dot (f.g, (.f)) of one file takes
+    spaces, since this compiler rejects a prefix or tight infix dot outside
+    OverloadedRecordDot
 - name: mmorph
   version: 1.2.2
   tier: 2
@@ -4924,7 +5067,10 @@ packages:
     string literal the definition would re-encode, and the modules with OverloadedStrings
     that imported it unqualified beside the class method (Readers.Ipynb, the Docx,
     Pptx and Xlsx reader tests) hide or qualify it. without the monomorphism restriction,
-    which this compiler no longer has
+    which this compiler no longer has.
+    Later hunk: the 5 tight or prefix dots (f.g, (.f)) of 4 files take
+    spaces, since this compiler rejects a prefix or tight infix dot outside
+    OverloadedRecordDot
 - name: pandoc-cli
   version: '3.13'
   tier: 2
@@ -5195,6 +5341,10 @@ packages:
     git: https://github.com/jamesdbrock/replace-megaparsec.git
     tag: v1.5.0.1
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: the 4 tight or prefix
+    dots (f.g, (.f)) of 3 files take spaces, since this compiler rejects a
+    prefix or tight infix dot outside OverloadedRecordDot
 - name: req
   version: 3.13.4
   tier: 2
@@ -5268,7 +5418,10 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: Data.SafeCopy.Instances
     fixes the SafeCopy (Fixed a) instance and the typeName helpers at kind Type,
-    which PolyKinds, always on in this compiler, would otherwise generalise
+    which PolyKinds, always on in this compiler, would otherwise generalise.
+    Later hunk: the one tight or prefix dot (f.g, (.f)) of one file takes
+    spaces, since this compiler rejects a prefix or tight infix dot outside
+    OverloadedRecordDot
 - name: sdl2
   version: 2.5.6.1
   tier: 2
@@ -5305,7 +5458,10 @@ packages:
   patched: >-
     base 4.23 replaced the KindRepTYPE RuntimeRep constructor by a nullary KindRepType
     and added KindRepConstraint; the Serialise KindRep instance gets a CPP branch
-    for base >= 4.23
+    for base >= 4.23.
+    Later hunk: the 2 tight or prefix dots (f.g, (.f)) of one file take
+    spaces, since this compiler rejects a prefix or tight infix dot outside
+    OverloadedRecordDot
 - name: servant
   version: 0.20.3.0
   tier: 2
@@ -5525,6 +5681,10 @@ packages:
     git: https://github.com/juhp/sourcemap.git
     tag: v0.1.7
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: the one tight or
+    prefix dot (f.g, (.f)) of one file takes spaces, since this compiler
+    rejects a prefix or tight infix dot outside OverloadedRecordDot
 - name: split
   version: 0.2.5.1
   tier: 2
@@ -5600,6 +5760,10 @@ packages:
     sdist: swagger2-2.9.1
   note: no tag for 2.9.1 in https://github.com/GetShopTV/swagger2.git
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: the 53 tight or prefix
+    dots (f.g, (.f)) of 6 files take spaces, since this compiler rejects a
+    prefix or tight infix dot outside OverloadedRecordDot
 - name: syb-with-class
   version: 0.6.1.14
   tier: 2
@@ -5670,6 +5834,10 @@ packages:
     git: https://github.com/jgm/texmath.git
     tag: 0.13.3.4
   tests: true
+  patched: >-
+    deliberate exception to the no-modification rule: the 2 tight or prefix
+    dots (f.g, (.f)) of 2 files take spaces, since this compiler rejects a
+    prefix or tight infix dot outside OverloadedRecordDot
 - name: text-ansi
   version: 0.3.0.1
   tier: 2
@@ -5971,6 +6139,10 @@ packages:
     sdist: utility-ht-0.0.17.2
   note: no tag for 0.0.17.2 in https://code.haskell.org/~thielema/utility.git
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: the one tight or
+    prefix dot (f.g, (.f)) of one file takes spaces, since this compiler
+    rejects a prefix or tight infix dot outside OverloadedRecordDot
 - name: vault
   version: 0.3.2.0
   tier: 2
@@ -6044,6 +6216,10 @@ packages:
     git: https://github.com/jtdaugherty/vty-unix.git
     tag: 0.5.0.0
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: the 12 tight or prefix
+    dots (f.g, (.f)) of 4 files take spaces, since this compiler rejects a
+    prefix or tight infix dot outside OverloadedRecordDot
 - name: wai
   version: 3.2.5
   tier: 2
@@ -6379,6 +6555,10 @@ packages:
     sdist: yesod-form-1.7.11
   note: no tag for 1.7.11 in https://github.com/yesodweb/yesod.git
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: the 4 tight or prefix
+    dots (f.g, (.f)) of one file take spaces, since this compiler rejects a
+    prefix or tight infix dot outside OverloadedRecordDot
 - name: yesod-persistent
   version: 1.6.0.9
   tier: 2
@@ -6412,7 +6592,10 @@ packages:
   patched: >-
     deliberate exception to the no-modification rule: the type variable of simpleConfig
     is given kind Type, since PolyKinds is always on in this compiler and Typeable
-    of a poly-kinded variable is rejected
+    of a poly-kinded variable is rejected.
+    Later hunk: the one tight or prefix dot (f.g, (.f)) of one file takes
+    spaces, since this compiler rejects a prefix or tight infix dot outside
+    OverloadedRecordDot
 - name: zip-archive
   version: '0.5'
   tier: 2
@@ -6445,7 +6628,10 @@ packages:
     a newtype constructor, and valErr's Typeable argument is quantified at kind
     Aws.Ec2.InstanceMetadata imports Data.ByteString.Lazy.UTF8 qualified, since
     the syntax is now rebindable and its monomorphic fromString stood beside the
-    class method for the module's string literals. Type
+    class method for the module's string literals. Type.
+    Later hunk: the one tight or prefix dot (f.g, (.f)) of one file takes
+    spaces, since this compiler rejects a prefix or tight infix dot outside
+    OverloadedRecordDot
 - name: bencode
   version: 0.6.1.1
   tier: 3
@@ -6884,7 +7070,10 @@ packages:
     deliberate exception to the no-modification rule: Statistics.Sample.KernelDensity
     gives its where-bound histogram and transform the type v Double, since the
     where-bound vectors generalised into ambiguity without the monomorphism restriction,
-    which this compiler no longer has
+    which this compiler no longer has.
+    Later hunk: the 3 tight or prefix dots (f.g, (.f)) of 3 files take
+    spaces, since this compiler rejects a prefix or tight infix dot outside
+    OverloadedRecordDot
 - name: tasty-rerun
   version: 1.1.20
   tier: 3

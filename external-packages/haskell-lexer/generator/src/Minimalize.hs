@@ -16,7 +16,7 @@ equalStates ((st,fin),states) =
     (eqclasses,((sren st,usort $ map sren fin),states'))
   where
      eqstates = collectBySnd states
-     eqclasses = filter ((>1).length) . map fst $ eqstates
+     eqclasses = filter ((>1) . length) . map fst $ eqstates
      smap = [(s',s)|s:ss<-eqclasses,s'<-ss]
      sren s = fromMaybe s (lookup s smap)
 

@@ -15,6 +15,6 @@ data X = X String deriving (Show, Typeable)
 
 instance Exception X
 
-throwX = throw.X
+throwX = throw . X
 
 catchX action = do { action; return True; } `catches` [Handler (\(X _) -> return False)]

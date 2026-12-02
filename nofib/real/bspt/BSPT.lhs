@@ -187,7 +187,7 @@
 			classification most differ for each subtree.
 
 > updateFaces :: BSPT -> BSPT -> Faces -> Faces
-> updateFaces left right = mapcat (rubout right).classifyFace left
+> updateFaces left right = mapcat (rubout right) . classifyFace left
 
 
 	classifyFace : produces a list of face-classification pairs
@@ -284,7 +284,7 @@
 	areaRegion - calculates the area of an convex region.
 
 > areaRegion :: Region -> Numb
-> areaRegion = sum.map triangleArea.triangles.findVertices
+> areaRegion = sum . map triangleArea . triangles . findVertices
 
 	triangles - splits a convex region into triangles
 

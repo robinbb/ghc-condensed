@@ -595,7 +595,7 @@ csv_show_results (r:rs) f stat _result_ok norm stddev
 
         result_line (prog,boxes)
           | stddev    = interleave "," (str prog : concat (map stddevbox boxes))
-          | otherwise = interleave "," (str prog : map (str.showBox) boxes)
+          | otherwise = interleave "," (str prog : map (str . showBox) boxes)
 
         stddevbox (BoxStdDev b s) = [str (showBox b), str (printf "%.3f" s)]
         stddevbox b = [str (showBox b), str "0"]
@@ -627,7 +627,7 @@ csv_show_multi_results (r:rs) f _result_ok norm stddev
  where
         result_line prog mod boxes
           | stddev    = interleave "," $ str prog : str mod : concat (map stddevbox boxes)
-          | otherwise = interleave "," $ str prog : str mod : map (str.showBox) boxes
+          | otherwise = interleave "," $ str prog : str mod : map (str . showBox) boxes
 
         stddevbox (BoxStdDev b s) = [str (showBox b), str (printf "%.3f" s)]
         stddevbox b = [str (showBox b), str "0"]

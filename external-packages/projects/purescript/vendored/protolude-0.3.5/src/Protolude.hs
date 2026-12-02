@@ -1010,7 +1010,7 @@ liftIO1 = (.) liftIO
 
 -- | Lift an 'IO' operation with 2 arguments into another monad
 liftIO2 :: MonadIO m => (a -> b -> IO c) -> a -> b -> m c
-liftIO2 = ((.).(.)) liftIO
+liftIO2 = ((.) . (.)) liftIO
 
 show :: (Show a, Conv.StringConv String b) => a -> b
 show x = Conv.toS (PBase.show x)

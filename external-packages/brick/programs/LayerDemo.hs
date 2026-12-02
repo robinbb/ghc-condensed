@@ -103,22 +103,22 @@ bottomLayer l =
 
 appEvent :: T.BrickEvent Name e -> T.EventM Name St ()
 appEvent (T.VtyEvent (V.EvKey V.KDown []))  =
-    middleLayerLocation.locationRowL %= (+ 1)
+    middleLayerLocation . locationRowL %= (+ 1)
 appEvent (T.VtyEvent (V.EvKey V.KUp []))    =
-    middleLayerLocation.locationRowL %= (subtract 1)
+    middleLayerLocation . locationRowL %= (subtract 1)
 appEvent (T.VtyEvent (V.EvKey V.KRight [])) =
-    middleLayerLocation.locationColumnL %= (+ 1)
+    middleLayerLocation . locationColumnL %= (+ 1)
 appEvent (T.VtyEvent (V.EvKey V.KLeft []))  =
-    middleLayerLocation.locationColumnL %= (subtract 1)
+    middleLayerLocation . locationColumnL %= (subtract 1)
 
 appEvent (T.VtyEvent (V.EvKey V.KDown  [V.MCtrl])) =
-    bottomLayerLocation.locationRowL %= (+ 1)
+    bottomLayerLocation . locationRowL %= (+ 1)
 appEvent (T.VtyEvent (V.EvKey V.KUp    [V.MCtrl])) =
-    bottomLayerLocation.locationRowL %= (subtract 1)
+    bottomLayerLocation . locationRowL %= (subtract 1)
 appEvent (T.VtyEvent (V.EvKey V.KRight [V.MCtrl])) =
-    bottomLayerLocation.locationColumnL %= (+ 1)
+    bottomLayerLocation . locationColumnL %= (+ 1)
 appEvent (T.VtyEvent (V.EvKey V.KLeft  [V.MCtrl])) =
-    bottomLayerLocation.locationColumnL %= (subtract 1)
+    bottomLayerLocation . locationColumnL %= (subtract 1)
 
 appEvent (T.VtyEvent (V.EvKey V.KEsc [])) = M.halt
 appEvent _ = return ()

@@ -283,7 +283,7 @@ unlines pss = join (pack "\n") pss
 
 -- | The 'words' function is analogous to the 'words' function.
 words :: PackedString -> [PackedString]
-words ps = Prelude.filter (not.null) (splitWith isSpace ps)
+words ps = Prelude.filter (not . null) (splitWith isSpace ps)
 
 -- | The 'unwords' function is analogous to the 'unwords' function.
 unwords :: [PackedString] -> PackedString

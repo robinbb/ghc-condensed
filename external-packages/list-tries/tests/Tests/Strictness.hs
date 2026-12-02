@@ -93,12 +93,12 @@ $(makeFunc mapsOnly ["size","singleton","adjust'"] [d|
 -- So we have to be careful about the case we test.
 $(makeFunc mapsOnly ["member","fromList","alter"] [d|
    alter member fromList alter =
-      not.isBottom.member "foob" . alter undefined "foo" $
+      not . isBottom . member "foob" . alter undefined "foo" $
          (fromList [("foo",1),("foob",2),("fooz",3)] :: TrieType)
  |])
 $(makeFunc mapsOnly ["member","fromList","alter'"] [d|
    alter' member fromList alter' =
-      isBottom.member "foob" . alter' undefined "foo" $
+      isBottom . member "foob" . alter' undefined "foo" $
          (fromList [("foo",1),("foob",2),("fooz",3)] :: TrieType)
  |])
 

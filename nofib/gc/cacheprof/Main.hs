@@ -304,7 +304,7 @@ mkAnnC comment = SomeAnns [AnnC comment]
 mkNoAnns = SomeAnns []
 
 hasRealAnns (Insn ann _ _)
-   = (not . null . filter (not.isAnnC) . getAnns) ann
+   = (not . null . filter (not . isAnnC) . getAnns) ann
 
 data Anns
    = DontAnnMe
@@ -745,7 +745,7 @@ annotate_insn insn@(Insn old_ann opcode operands)
    | isDontAnnMe old_ann
    = insn
    | otherwise
-   = Insn (SomeAnns (filter (isMemOp.getAnnOp)
+   = Insn (SomeAnns (filter (isMemOp . getAnnOp)
                             (annsOf opcode operands)))
           opcode operands
 
@@ -950,7 +950,7 @@ addCCs_wrk inm lno fnm (l:ls)
                  (filenm:"100":_) | last filenm /= '/'
                                   -> (Stated (deQuote filenm), lno, fnm)
                  (filenm:"132":_) -> (Stated (deQuote filenm), lno, fnm)
-                 (fnnm:"36":_)    |  (not.null.deQuote) fnnm
+                 (fnnm:"36":_)    |  (not . null . deQuote) fnnm
                                   -> (inm, lno,
                                       Stated (deQuote
                                                 (takeWhile (/=':') fnnm)))
@@ -1064,7 +1064,7 @@ synth_2 ccd_assy
 makeCCdescriptors :: [CC] -> ([String],[String],[String],[(Int,Int,Int)])
 makeCCdescriptors allCcs
    = let -- interesting ccs
-         ccs = filter (not.isNoCC) allCcs
+         ccs = filter (not . isNoCC) allCcs
 
          -- the filenames
          filenames = nub (map ccGetFileNm ccs)
@@ -1081,7 +1081,7 @@ makeCCdescriptors allCcs
          canonicalise [] = []
          canonicalise ((fn,file):rest)
             = (fn,fn++"("++file++")")
-              : canonicalise (filter ((/= fn).fst) rest)
+              : canonicalise (filter ((/= fn) . fst) rest)
 
          toSrcPoint :: CC -> (Int,Int,Int)
          toSrcPoint cc
@@ -1184,7 +1184,7 @@ useCCdescriptors (debugging_text, filenames, funcnames, points)
          mk_byte i      = "\t.byte " ++ show i
          mk_comment s   = "\t# " ++ s
          mk_string s    = [mk_comment (show s)]
-                          ++ map (mk_byte.ord) s
+                          ++ map (mk_byte . ord) s
                           ++ [mk_byte 0]
          mk_dataSeg     = ["\t.data"]
          mk_align       = ["\t.align 4"]
@@ -1400,7 +1400,7 @@ incs_a_counter insn1 insn2
 -- section-main
 final_cleanup :: [Line] -> String
 final_cleanup
-   = unlines . map ppu . filter (not.isStabLine)
+   = unlines . map ppu . filter (not . isStabLine)
      where
         isStabLine (Pseudo ln s)
            = take 5 (dropWhile isSpace s) == ".stab"

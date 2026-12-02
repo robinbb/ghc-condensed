@@ -12,7 +12,7 @@ data Strategy a where
   Strategy :: (a -> b) -> Strategy a
 
 instance Contravariant Strategy where
-  contramap f (Strategy g) = Strategy (g.f)
+  contramap f (Strategy g) = Strategy (g . f)
 
 -- r0 = conquer
 instance Divisible Strategy where

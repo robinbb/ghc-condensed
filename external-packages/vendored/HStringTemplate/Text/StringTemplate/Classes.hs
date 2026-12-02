@@ -67,7 +67,7 @@ class (Show a) => StringTemplateShows a where
 stShowsToSE :: (StringTemplateShows a, Stringable b) => a -> SElem b
 stShowsToSE = STSH . STShow
 
-data STShow = forall a.(StringTemplateShows a) => STShow a
+data STShow = forall a. (StringTemplateShows a) => STShow a
 
 -- | The Stringable class should be instantiated with care.
 -- Generally, the provided instances should be enough for anything.

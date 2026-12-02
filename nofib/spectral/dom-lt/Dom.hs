@@ -77,7 +77,7 @@ pdom = ancestors . pdomTree
 -- Complexity as for @idom@.
 domTree :: Rooted -> Tree Node
 domTree a@(r,_) =
-  let is = filter ((/=r).fst) (idom a)
+  let is = filter ((/=r) . fst) (idom a)
       tg = fromEdges (fmap swap is)
   in asTree (r,tg)
 
@@ -85,7 +85,7 @@ domTree a@(r,_) =
 -- Complexity as for @idom@.
 pdomTree :: Rooted -> Tree Node
 pdomTree a@(r,_) =
-  let is = filter ((/=r).fst) (ipdom a)
+  let is = filter ((/=r) . fst) (ipdom a)
       tg = fromEdges (fmap swap is)
   in asTree (r,tg)
 

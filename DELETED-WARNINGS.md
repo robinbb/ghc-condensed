@@ -1,6 +1,6 @@
 # Deleted warning flags
 
-**2 warning flags deleted.**
+**3 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
@@ -175,3 +175,88 @@ what a later edit has to live with.
   (`Data.List hiding (sort)`, a bare constructor) compile under `-Wall`.
 - Lines: +133 -131 in 64 tracked files; the corpus (34 files, +82 -42) is
   outside the count.
+
+## operator-whitespace-ext-conflict
+
+- Deleted: 2026-12-01. `-Woperator-whitespace-ext-conflict`,
+  `-Wno-operator-whitespace-ext-conflict`,
+  `-Werror=operator-whitespace-ext-conflict`,
+  `-Wwarn=operator-whitespace-ext-conflict`,
+  `-Wno-error=operator-whitespace-ext-conflict`,
+  `-fwarn-operator-whitespace-ext-conflict` and
+  `-fno-warn-operator-whitespace-ext-conflict` are unrecognised;
+  `Opt_WarnOperatorWhitespaceExtConflict` is gone from `GHC.Driver.Flags`
+  and from the default set.
+- Now: the diagnostic, renamed `PsErrOperatorWhitespaceExtConflict`
+  (GHC-47082, the warning's code), is an error with no flag and covers two
+  more spellings. A prefix `$` or `$$` without TemplateHaskell, a prefix
+  `%` without LinearTypes or Modifiers and, new here, a prefix `.`
+  (`(.f)`) or a tight infix `.` (`f.g`) without OverloadedRecordDot stop
+  the module. The lexer still returns the operator token, so parsing goes
+  on and every site is reported at once (`errExtConflict` in
+  `GHC.Parser.Lexer`); the `.` cases are the two `varsym` branches that
+  returned `ITdot` silently. `-Woperator-whitespace` is unchanged and
+  still exempts `.`. The message keeps the warning's wording ("would
+  denote ... were the ... extension enabled"); the tight infix case
+  suggests whitespace around the dot.
+- Measured first, without a build: `lexdots` in
+  `baselines/operator-whitespace-dot-2026-12-01/` lexes every tracked
+  source with the built compiler's `ghc` library and the
+  OverloadedRecordDot bit forced on, so the sites are exactly the `ITproj`
+  tokens; `fix-dots.rb` there inserts the spaces from that list and shifts
+  the columns of the expectation files that point at an edited line. 1,193
+  sites in 371 files outside modules that already enable the extension
+  (1,475 more sit in such modules, yamlet and the extension's own tests);
+  a first pass that skipped fixture directories case-insensitively missed
+  the 180 under module directories named `Data`, which the build found.
+  Prefix `%`, `$` and `$$` outside TemplateHaskell tests that get the flag
+  from `all.T`: none in compiled code.
+- Tree: 307 sites in 112 files take spaces, `f . g`, `(. f)` and
+  `forall a. (..)`: nofib 152 in 46 files, the compiler 33 in 19,
+  ghc-internal 17 in 6 (RULES and `forall b.(..)` types in
+  `GHC.Internal.List`, `GHC.Internal.Data.OldList` and
+  `GHC.Internal.Base`), array's and pretty's test suites 18 in 2,
+  `ghc/GHCi/UI.hs` 4, unix 3, bytestring 3, os-string 1, ghci, ghc-pkg,
+  binary and haskeline 6. Win32's four sites in `DebugApi.hsc` stay, the
+  library being unbuildable here. The generated parsers and lexers of the
+  build root have no site. Hadrian untouched.
+- Testsuite: 70 sites in 28 sources take spaces, one expectation
+  (T5853.stderr) its shifted columns, and rittri's `\($x)` becomes
+  `\($ x)`. T18834a, the flag's own test, becomes `compile_fail` with its
+  three warnings as errors; ParserNoTH1 and ParserNoTH2 keep their parse
+  error and gain the error where the warning was, the parse error first
+  (two errors at one span print in reverse order of insertion into the
+  error bag); LinearNoExt gains it after its linear-types error.
+  ModifiersNoExt, whose `%()` is the first token after the import list,
+  shows the new error alone: the dependency scan (`parseHeaderImports` in
+  `GHC.Parser.Header`) lexes that one token past the imports, throws any
+  error it finds and never reaches the parse that reported the parse error
+  before, a limit every error on that token has. NumericUnderscoresFail1
+  gives its two spellings with a dot against an underscore to
+  NumericUnderscoresFail1b, where the new error is their output, and its
+  remaining positions move up; OpWsDot (parser/should_fail) shows the two
+  dot cases. T7253's GHCi script spells its RULES composition with spaces.
+  The suite then passes but for tso_and_stack_closures(profthreaded),
+  failing since before this change.
+- Corpus: 644 sites in 189 files of 54 manifest packages (brick 116, lens
+  100, hledger-lib 89, swagger2 53, list-tries 39, Chart 26, encoding 24,
+  hledger 22, happy-lib 16, hledger-ui 15, vty-unix and linear 12, Glob,
+  control-monad-free and 40 more), each noted in the manifest's `patched`
+  field, and the same edits in 69 files of 26 vendored copies under
+  `projects/*/vendored/`. Fixture
+  directories (haskell-src-exts's parser examples above all), the Cabal
+  templates and unbuilt siblings are left alone. The strip's
+  `REMOVED_WARNINGS` gains the flag. network-uri's CHANGELOGs mention the
+  flag as history and stay. On a fresh dist the tiers then built and tested
+  in 789 s, 1,509 s and 1,417 s of wall time (the previous fresh-dist run:
+  722, 1,528, 1,315), every package passing.
+- Build: 5m49s to the first library failure (the 180 sites under `Data`
+  directories), then 7m19s incremental and clean; no warning above the
+  baseline (three below it are modules the build did not recompile).
+  Hand check: `f.g`, `(.f)`, `$x` and `%1` are errors under `-w` and
+  `-Wwarn` too, all sites of a module reported at once; under
+  OverloadedRecordDot, TemplateHaskell and LinearTypes the same spellings
+  compile and a record-dot program runs; `f . g`, `(. f)`, `f. g`, `f $ x`
+  and `1 % 2` pass `-Wall` clean; the seven flag spellings draw the
+  unrecognised-flag warning; GHCi reports the error and keeps its session.
+  Testsuite 8m01s of test time, 11 minutes of wall time.

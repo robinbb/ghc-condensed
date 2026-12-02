@@ -49,7 +49,7 @@ noCustomHandler _ _ = return Nothing
 trace :: String -> IO ()
 trace s = getProgName >>= \name -> hPrintf stderr "[%20s] %s\n" name s
 
-serv :: Bool -> MessageHook -> Pipe -> (forall a .IO a -> IO a) -> IO ()
+serv :: Bool -> MessageHook -> Pipe -> (forall a . IO a -> IO a) -> IO ()
 serv verbose hook pipe restore =
   servWithCustom verbose hook pipe restore noCustomHandler
 
@@ -57,7 +57,7 @@ servWithCustom
   :: Bool
   -> MessageHook
   -> Pipe
-  -> (forall a .IO a -> IO a)
+  -> (forall a . IO a -> IO a)
   -> CustomMessageHandler
   -> IO ()
 servWithCustom verbose hook pipe restore customHandler = loop

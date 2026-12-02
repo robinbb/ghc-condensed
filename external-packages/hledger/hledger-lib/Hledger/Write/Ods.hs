@@ -123,8 +123,8 @@ printFods encoding tables =
 
     in  TL.unlines $ map (TL.fromStrict . T.pack) $
         fileOpen
-          (let styles = cellStyles (foldMap (concat.snd) tables) in
-           (numberConfig =<< Set.toList (foldMap (numberParams.snd) styles))
+          (let styles = cellStyles (foldMap (concat . snd) tables) in
+           (numberConfig =<< Set.toList (foldMap (numberParams . snd) styles))
            ++
            (cellConfig =<< Set.toList styles)) ++
         tableConfig (fmap fst tables) ++

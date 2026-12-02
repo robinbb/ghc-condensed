@@ -34,7 +34,7 @@ bigTable rows = fromJust $ hamletToText undefined [$hamlet|
     $forall rows row
         %tr
             $forall row cell
-                %td $showInt'.cell$
+                %td $showInt' . cell$
 |]
   where
     showInt' i = Encoded $ T.pack $ showInt i ""

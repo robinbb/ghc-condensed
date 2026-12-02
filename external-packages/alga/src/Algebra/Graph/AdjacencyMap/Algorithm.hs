@@ -388,7 +388,7 @@ gabowSCC g =
     -- vertex has a larger preorder number than p_v.
     popBoundary p_v = modify'
       (\(SCC pre scc bnd pth pres sccs gs es_i es_o) ->
-         SCC pre scc (dropWhile ((>p_v).fst) bnd) pth pres sccs gs es_i es_o)
+         SCC pre scc (dropWhile ((>p_v) . fst) bnd) pth pres sccs gs es_i es_o)
 
     -- called when exiting vertex v. if v is the bottom of a scc
     -- boundary, we add a new SCC, otherwise v is part of a larger scc
@@ -405,7 +405,7 @@ gabowSCC g =
       (\(SCC pre scc _oldBoundaryStack pth pres sccs gs es_i es_o) ->
          let (curr,v_pth') = span (/=v) pth
              pth' = drop 1 v_pth' -- Here we know that v_pth' starts with v
-             (es,es_i') = span ((>=p_v).fst) es_i
+             (es,es_i') = span ((>=p_v) . fst) es_i
              g_i | null es = vertex v
                  | otherwise = edges (snd <$> es)
              scc' = scc + 1

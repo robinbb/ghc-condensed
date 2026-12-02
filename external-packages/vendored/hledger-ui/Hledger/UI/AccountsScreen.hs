@@ -432,7 +432,7 @@ asSetSelectedAccount acct scr =
 
 isBlankItem mitem = ((asItemAccountName . snd) <$> mitem) == Just ""
 
-asListSize = V.length . V.takeWhile ((/="").asItemAccountName) . listElements
+asListSize = V.length . V.takeWhile ((/="") . asItemAccountName) . listElements
 
 
 

@@ -1,0 +1,11 @@
+
+NumericUnderscoresFail1b.hs:16:15: error: [GHC-47082]
+    The tight infix use of a ‘.’ would denote a record field selection
+      were the OverloadedRecordDot extension enabled.
+    Suggested fix: Add whitespace around ‘.’.
+
+NumericUnderscoresFail1b.hs:17:14: error: [GHC-47082]
+    The tight infix use of a ‘.’ would denote a record field selection
+      were the OverloadedRecordDot extension enabled.
+    Suggested fix: Add whitespace around ‘.’.
+

@@ -78,7 +78,7 @@ instance ToPlot PlotErrBars where
 
 renderPlotErrBars :: PlotErrBars x y -> PointMapFn x y -> BackendProgram ()
 renderPlotErrBars p pmap =
-    mapM_ (drawErrBar.epmap) (_plot_errbars_values p)
+    mapM_ (drawErrBar . epmap) (_plot_errbars_values p)
   where
     epmap (ErrPoint (ErrValue xl x xh) (ErrValue yl y yh)) =
         ErrPoint (ErrValue xl' x' xh') (ErrValue yl' y' yh')

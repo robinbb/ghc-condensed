@@ -231,7 +231,7 @@ genericAlter ($$) seeq f = go
 --
 -- Test the strict field last for maximal laziness
 null :: (Boolable (st a), Trie trie st map k) => trie map k a -> Bool
-null tr = Map.null (tMap tr) && (noValue.tVal $ tr)
+null tr = Map.null (tMap tr) && (noValue . tVal $ tr)
 
 -- O(n m)
 size :: (Boolable (st a), Trie trie st map k, Num n) => trie map k a -> n
@@ -454,7 +454,7 @@ genericIntersectionWith ($$) valIntersection seeq = go
    go tr1 tr2 =
       tr seeq
          (onVals ($$) valIntersection tr1 tr2)
-         (onMaps ($$) (Map.filter (not.null) .: Map.intersectionWith go)
+         (onMaps ($$) (Map.filter (not . null) .: Map.intersectionWith go)
                  tr1 tr2)
 
    tr seeq' v m =
@@ -497,7 +497,7 @@ genericIntersectionWithKey ($$) valIntersection seeq f = go DL.empty
    go k tr1 tr2 =
       tr
          (onVals ($$) (valIntersection (f $ DL.toList k)) tr1 tr2)
-         (onMaps ($$) (Map.filter (not.null) .:
+         (onMaps ($$) (Map.filter (not . null) .:
                           Map.intersectionWithKey (go . (k `DL.snoc`)))
                  tr1 tr2)
 

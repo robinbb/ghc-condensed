@@ -115,7 +115,7 @@ instance Distributive (ReifiedGetter s) where
   distribute as = Getter $ to $ \s -> fmap (\(Getter l) -> view l s) as
 
 instance Functor (ReifiedGetter s) where
-  fmap f l = Getter (runGetter l.to f)
+  fmap f l = Getter (runGetter l . to f)
   {-# INLINE fmap #-}
 
 instance Semigroup s => Extend (ReifiedGetter s) where
@@ -171,11 +171,11 @@ instance MonadReader s (ReifiedGetter s) where
   {-# INLINE local #-}
 
 instance Profunctor ReifiedGetter where
-  dimap f g l = Getter $ to f.runGetter l.to g
+  dimap f g l = Getter $ to f . runGetter l . to g
   {-# INLINE dimap #-}
-  lmap g l    = Getter $ to g.runGetter l
+  lmap g l    = Getter $ to g . runGetter l
   {-# INLINE lmap #-}
-  rmap f l    = Getter $ runGetter l.to f
+  rmap f l    = Getter $ runGetter l . to f
   {-# INLINE rmap #-}
 
 instance Closed ReifiedGetter where
@@ -216,7 +216,7 @@ instance Choice ReifiedGetter where
 
 instance Cat.Category ReifiedGetter where
   id = Getter id
-  l . r = Getter (runGetter r.runGetter l)
+  l . r = Getter (runGetter r . runGetter l)
   {-# INLINE (.) #-}
 
 instance Arrow ReifiedGetter where
@@ -278,7 +278,7 @@ instance Strong (ReifiedIndexedGetter i) where
   {-# INLINE second' #-}
 
 instance Functor (ReifiedIndexedGetter i s) where
-  fmap f l = IndexedGetter (runIndexedGetter l.to f)
+  fmap f l = IndexedGetter (runIndexedGetter l . to f)
   {-# INLINE fmap #-}
 
 instance Semigroup i => Apply (ReifiedIndexedGetter i s) where
@@ -364,7 +364,7 @@ instance ArrowApply ReifiedFold where
   {-# INLINE app #-}
 
 instance Functor (ReifiedFold s) where
-  fmap f l = Fold (runFold l.to f)
+  fmap f l = Fold (runFold l . to f)
   {-# INLINE fmap #-}
 
 instance Apply (ReifiedFold s) where

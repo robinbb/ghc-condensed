@@ -45,7 +45,7 @@ showMove :: Move -> String
 showMove (b,e) = show e ++ "\n" ++ showBoard b
 
 bestMove :: Piece -> Player -> Player -> Board -> Evaluation
-bestMove p f g = (mise f g).cropTree.mapTree static.searchTree p
+bestMove p f g = (mise f g) . cropTree . mapTree static . searchTree p
 
 cropTree :: (Tree Evaluation) -> (Tree Evaluation)
 cropTree (Branch a []) = (Branch a [])

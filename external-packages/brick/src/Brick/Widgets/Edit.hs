@@ -244,7 +244,7 @@ renderEditor draw foc e =
         z = e^.editContentsL
         toLeft = Z.take (cp^._2) (Z.currentLine z)
         cursorLoc = Location (textWidth toLeft, cp^._1)
-        limit = case e^.editContentsL.to Z.getLineLimit of
+        limit = case e^.editContentsL . to Z.getLineLimit of
             Nothing -> id
             Just lim -> vLimit lim
         atChar = charAtCursor $ e^.editContentsL

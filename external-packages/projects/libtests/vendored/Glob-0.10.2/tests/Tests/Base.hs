@@ -32,21 +32,21 @@ instance Arbitrary PString where
              ]
 
       s <- mapM (const $ frequency xs) [1..size]
-      return.PatString $ concat s
+      return . PatString $ concat s
 
    shrink (PatString s) = map PatString (shrink s)
 
 instance Arbitrary Path where
    arbitrary = sized $ \size -> do
       s <- mapM (const $ plain alpha) [1..size `mod` 16]
-      return.Path $ concat s
+      return . Path $ concat s
 
    shrink (Path s) = map Path (shrink s)
 
 instance Arbitrary COpts where
    arbitrary = do
       (a,b,c,d,e,f) <- arbitrary
-      return.COpts $ CompOptions a b c d e f False
+      return . COpts $ CompOptions a b c d e f False
 
 
 plain :: String -> Gen String
@@ -67,12 +67,12 @@ openRange = do
    probA <- choose (0,1) :: Gen Float
    probB <- choose (0,1) :: Gen Float
    a <- if probA > 0.4
-           then fmap (Just .abs) arbitrary
+           then fmap (Just . abs) arbitrary
            else return Nothing
    b <- if probB > 0.4
-           then fmap (Just .abs) arbitrary
+           then fmap (Just . abs) arbitrary
            else return Nothing
-   return.concat $
+   return . concat $
       [ "<"
       , maybe "" show (a :: Maybe Int)
       , "-"

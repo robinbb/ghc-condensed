@@ -185,10 +185,10 @@ toggleAnimationFromConfig config = do
 startMouseClickAnimation :: Location -> EventM () St ()
 startMouseClickAnimation l = do
     mgr <- use stAnimationManager
-    a <- use (clickAnimations.at l)
+    a <- use (clickAnimations . at l)
     case a of
         Just {} -> return ()
-        Nothing -> A.startAnimation mgr mouseClickClip 100 A.Once (clickAnimations.at l)
+        Nothing -> A.startAnimation mgr mouseClickClip 100 A.Once (clickAnimations . at l)
 
 appEvent :: BrickEvent () CustomEvent -> EventM () St ()
 appEvent e = do

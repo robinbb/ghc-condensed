@@ -382,14 +382,14 @@ transactionTagCostsAndEquityAndMaybeInferCosts verbosetags1 addcosts conversiona
       let 
         -- All costful postings whose cost is equivalent to the conversion postings' amounts.
         matchingCostfulPs =
-          dbg7With (label "matched costful postings".show.length) $ 
+          dbg7With (label "matched costful postings" . show . length) $ 
           mapMaybe (mapM $ costfulPostingIfMatchesBothAmounts ca1 ca2) costps
 
         -- In dry run mode: all other costless, single-commodity postings.
         -- In add costs mode: all other costless, single-commodity postings whose amount matches at least one of the conversion postings,
         -- with the equivalent cost added to one of them. (?)
         matchingCostlessPs =
-          dbg7With (label "matched costless postings".show.length) $
+          dbg7With (label "matched costless postings" . show . length) $
           if addcosts'
           then mapMaybe (mapM $ addCostIfMatchesOneAmount ca1 ca2) otherps
           else [(n,(p, a)) | (n,p) <- otherps, let Just a = postingSingleAmount p]

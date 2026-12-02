@@ -144,10 +144,10 @@ instance (Traversable m, Traversable f) => Foldable (FreeT f m) where foldMap = 
 instance (Traversable m, Traversable f) => Traversable (FreeT f m) where
   traverse f (FreeT a) = FreeT <$> ( traverse f' a) where
       f' (Left  x) = Left  <$> f x
-      f' (Right x) = Right <$> (traverse.traverse) f x
+      f' (Right x) = Right <$> (traverse . traverse) f x
 
 instance (Functor f, Functor m) => Functor (FreeT f m) where
-    fmap f = FreeT . fmap (bimap f ((fmap.fmap) f)) . unFreeT
+    fmap f = FreeT . fmap (bimap f ((fmap . fmap) f)) . unFreeT
 
 instance (Functor f, Functor a, Monad a) => Applicative (FreeT f a) where
     pure = FreeT . return . Left
@@ -192,7 +192,7 @@ foldFreeT' p i (FreeT m) = m >>= f where
 
 
 mapFreeT :: (Functor f, Functor m) => (forall a. m a -> m' a) -> FreeT f m a -> FreeT f m' a
-mapFreeT f (FreeT m) = FreeT (f ((fmap.fmap.fmap) (mapFreeT f) m))
+mapFreeT f (FreeT m) = FreeT (f ((fmap . fmap . fmap) (mapFreeT f) m))
 
 
 untrans :: (Traversable f, Monad m) => FreeT f m a -> m(Free f a)

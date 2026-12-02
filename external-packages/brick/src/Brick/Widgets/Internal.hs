@@ -194,10 +194,10 @@ cropCursors ctx cs = mapMaybe cropCursor cs
         cropCursor c | outOfContext c = Nothing
                      | otherwise      = Just c
         outOfContext c =
-            or [ c^.cursorLocationL.locationRowL    < 0
-               , c^.cursorLocationL.locationColumnL < 0
-               , c^.cursorLocationL.locationRowL    >= ctx^.availHeightL
-               , c^.cursorLocationL.locationColumnL >= ctx^.availWidthL
+            or [ c^.cursorLocationL . locationRowL    < 0
+               , c^.cursorLocationL . locationColumnL < 0
+               , c^.cursorLocationL . locationRowL    >= ctx^.availHeightL
+               , c^.cursorLocationL . locationColumnL >= ctx^.availWidthL
                ]
 
 cropExtents :: Context n -> [Extent n] -> [Extent n]

@@ -143,10 +143,10 @@ hpcModuleName this_mod =  full_name_str
     = module_name
     | otherwise
     = package_name <> char '/' <> module_name
-  module_name  = hcat (map (text.charToC) $ BS.unpack $
+  module_name  = hcat (map (text . charToC) $ BS.unpack $
                     bytesFS (moduleNameFS (moduleName this_mod)))
 
-  package_name = hcat (map (text.charToC) $ BS.unpack $
+  package_name = hcat (map (text . charToC) $ BS.unpack $
                         bytesFS (unitFS  (moduleUnit this_mod)))
 
 hpcTickBoxes :: Platform -> Module -> SDoc

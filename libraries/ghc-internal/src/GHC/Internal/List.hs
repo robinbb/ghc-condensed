@@ -99,7 +99,7 @@ badHead = errorEmptyList "head"
 -- This rule is useful in cases like
 --      head [y | (x,y) <- ps, x==t]
 {-# RULES
-"head/build"    forall (g::forall b.(a->b->b)->b->b) .
+"head/build"    forall (g::forall b. (a->b->b)->b->b) .
                 head (build g) = g (\x _ -> x) badHead
 "head/augment"  forall xs (g::forall b. (a->b->b) -> b -> b) .
                 head (augment g xs) = g (\x _ -> x) (head xs)
@@ -1386,7 +1386,7 @@ and (x:xs)      =  x && and xs
 {-# NOINLINE [1] and #-}
 
 {-# RULES
-"and/build"     forall (g::forall b.(Bool->b->b)->b->b) .
+"and/build"     forall (g::forall b. (Bool->b->b)->b->b) .
                 and (build g) = g (&&) True
  #-}
 
@@ -1419,7 +1419,7 @@ or (x:xs)       =  x || or xs
 {-# NOINLINE [1] or #-}
 
 {-# RULES
-"or/build"      forall (g::forall b.(Bool->b->b)->b->b) .
+"or/build"      forall (g::forall b. (Bool->b->b)->b->b) .
                 or (build g) = g (||) False
  #-}
 
@@ -1452,7 +1452,7 @@ any p (x:xs)    = p x || any p xs
 {-# NOINLINE [1] any #-}
 
 {-# RULES
-"any/build"     forall p (g::forall b.(a->b->b)->b->b) .
+"any/build"     forall p (g::forall b. (a->b->b)->b->b) .
                 any p (build g) = g ((||) . p) False
  #-}
 
@@ -1485,7 +1485,7 @@ all p (x:xs)    =  p x && all p xs
 {-# NOINLINE [1] all #-}
 
 {-# RULES
-"all/build"     forall p (g::forall b.(a->b->b)->b->b) .
+"all/build"     forall p (g::forall b. (a->b->b)->b->b) .
                 all p (build g) = g ((&&) . p) True
  #-}
 
@@ -1700,7 +1700,7 @@ foldr2_left  k _z  x  r (y:ys) = k x y (r ys)
 
 -- foldr2 k z xs ys = foldr (foldr2_left k z)  (\_ -> z) xs ys
 {-# RULES   -- See Note [Fusion for foldrN]
-"foldr2/left"   forall k z ys (g::forall b.(a->b->b)->b->b) .
+"foldr2/left"   forall k z ys (g::forall b. (a->b->b)->b->b) .
                   foldr2 k z (build g) ys = g (foldr2_left  k z) (\_ -> z) ys
  #-}
 
@@ -1721,7 +1721,7 @@ foldr3_left _  z _ _  _      _     = z
 
 -- foldr3 k n xs ys zs = foldr (foldr3_left k n) (\_ _ -> n) xs ys zs
 {-# RULES   -- See Note [Fusion for foldrN]
-"foldr3/left"   forall k z (g::forall b.(a->b->b)->b->b).
+"foldr3/left"   forall k z (g::forall b. (a->b->b)->b->b).
                   foldr3 k z (build g) = g (foldr3_left k z) (\_ _ -> z)
  #-}
 

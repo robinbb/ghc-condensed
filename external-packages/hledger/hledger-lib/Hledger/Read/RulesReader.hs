@@ -622,7 +622,7 @@ mkrules rules =
     rcsvfieldindexes=rcsvfieldindexes rules,
     rassignments=reverse $ rassignments rules,
     rconditionalblocks=conditionalblocks,
-    rblocksassigning = maybeMemo (\f -> filter (any ((==f).fst) . cbAssignments) conditionalblocks)
+    rblocksassigning = maybeMemo (\f -> filter (any ((==f) . fst) . cbAssignments) conditionalblocks)
     }
 
 --- *** rules parsers
@@ -1022,7 +1022,7 @@ hledgerFieldValue rules record f = (flip fmap) (getEffectiveAssignment rules rec
       in renderTemplate r record t
 
 lastCBAssignmentTemplate :: HledgerFieldName -> ConditionalBlock -> FieldTemplate
-lastCBAssignmentTemplate f = snd . last . filter ((==f).fst) . cbAssignments
+lastCBAssignmentTemplate f = snd . last . filter ((==f) . fst) . cbAssignments
 
 maybeNegate :: MatcherPrefix -> Bool -> Bool
 maybeNegate Not origbool = not origbool
@@ -1045,7 +1045,7 @@ getEffectiveAssignment rules record f = lastMay assignments
     -- all active assignments to field f, in order
     assignments = toplevelassignments ++ conditionalassignments
     -- all top level field assignments
-    toplevelassignments    = map (Left . snd) $ filter ((==f).fst) $ rassignments rules
+    toplevelassignments    = map (Left . snd) $ filter ((==f) . fst) $ rassignments rules
     -- all conditional blocks assigning to field f and active for the current csv record
     conditionalassignments = map Right
                            $ filter (any (==f) . map fst . cbAssignments)
@@ -1238,7 +1238,7 @@ readJournalFromCsv rules csvfile csvtext sep = do
     mtzin <- case getDirective "timezone" rules of
               Nothing -> return Nothing
               Just s  ->
-                maybe (throwError $ "could not parse time zone: " ++ T.unpack s) (return.Just) $
+                maybe (throwError $ "could not parse time zone: " ++ T.unpack s) (return . Just) $
                 parseTimeM False defaultTimeLocale "%Z" $ T.unpack s
     let
       -- convert CSV records to transactions, saving the CSV line numbers for error positions
@@ -1342,7 +1342,7 @@ validateCsv rs@(_first:_) =
     Just r  -> Left $ printf "CSV record %s has less than two fields" (show r)
     Nothing -> Right rs
   where
-    lessthan2 = headMay $ filter ((<2).length) rs
+    lessthan2 = headMay $ filter ((<2) . length) rs
 
 -- -- | The highest (0-based) field index referenced in the field
 -- -- definitions, or -1 if no fields are defined.

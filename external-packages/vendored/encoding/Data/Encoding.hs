@@ -110,7 +110,7 @@ encodeString :: Encoding enc => enc -> String -> String
 encodeString e str = toList $ viewl $ execState (encode e str) empty
 
 encodeStringExplicit :: Encoding enc => enc -> String -> Either EncodingException String
-encodeStringExplicit e str = execStateT (encode e str) empty >>= return.toList.viewl
+encodeStringExplicit e str = execStateT (encode e str) empty >>= return . toList . viewl
 
 decodeString :: Encoding enc => enc -> String -> String
 decodeString e str = evalState (decode e) str

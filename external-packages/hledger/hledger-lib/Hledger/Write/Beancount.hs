@@ -76,7 +76,7 @@ showTransactionBeancount t =
   -- https://beancount.github.io/docs/beancount_language_syntax.html
   -- similar to showTransactionHelper, but I haven't bothered with Builder
      firstline <> nl
-  <> foldMap ((<> nl).postingIndent.showBeancountMetadata (Just maxmdnamewidth)) mds
+  <> foldMap ((<> nl) . postingIndent . showBeancountMetadata (Just maxmdnamewidth)) mds
   <> foldMap ((<> nl)) newlinecomments
   <> foldMap ((<> nl)) (postingsAsLinesBeancount $ tpostings t)
   <> nl
@@ -115,7 +115,7 @@ showBeancountMetadata mmaxnamewidth (n,v) =
 -- Encode and lengthen names, encode values, and combine repeated tags into one.
 -- Metadatas will be sorted by (encoded) name and then value.
 tagsToBeancountMetadata :: [Tag] -> [BMetadata]
-tagsToBeancountMetadata = sort . map (first toBeancountMetadataName) . uniquifyTags . filter (not.isHiddenTagName.fst)
+tagsToBeancountMetadata = sort . map (first toBeancountMetadataName) . uniquifyTags . filter (not . isHiddenTagName . fst)
 
 -- | In a list of tags, replace each tag that appears more than once
 -- with a single tag with all of the values combined into one, comma-and-space-separated.
@@ -232,7 +232,7 @@ postingAsLinesBeancount elideamount acctwidth amtwidth p =
       where
         shownAssertions = replicate (length shownAmounts - 1) mempty ++ [assertion]
           where
-            assertion = maybe mempty ((WideBuilder (TB.singleton ' ') 1 <>).showBalanceAssertion) $ pbalanceassertion p
+            assertion = maybe mempty ((WideBuilder (TB.singleton ' ') 1 <>) . showBalanceAssertion) $ pbalanceassertion p
 
     -- pad to the maximum account name width, plus 2 to leave room for status flags, to keep amounts aligned
     statusandaccount = postingIndent . fitText (Just $ 2 + acctwidth) Nothing False True $ pstatusandacct p

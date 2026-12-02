@@ -40,7 +40,7 @@ newtype Curried g h a =
   Curried { runCurried :: forall r. g (a -> r) -> h r }
 
 instance Functor g => Functor (Curried g h) where
-  fmap f (Curried g) = Curried (g . fmap (.f))
+  fmap f (Curried g) = Curried (g . fmap (. f))
   {-# INLINE fmap #-}
 
 instance (Functor g, g ~ h) => Apply (Curried g h) where

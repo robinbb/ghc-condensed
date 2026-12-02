@@ -92,7 +92,7 @@ tags opts@CliOpts{rawopts_=rawopts, reportspec_=rspec@ReportSpec{_rsQuery=_q, _r
         alltags = declared' <> used
         allnames = dbg5 "allnames" $ nubSort $ map fst alltags
         foundname = dbg5 "foundname" $ findMatchedByArgument rawopts "tag name" allnames
-        foundtag = find ((==foundname).fst) alltags
+        foundtag = find ((==foundname) . fst) alltags
           & fromMaybe (error' "tags: could not find a tag's first occurrence")  -- PARTIAL: should not happen because allnames and alltags correspond
 
     tags' =

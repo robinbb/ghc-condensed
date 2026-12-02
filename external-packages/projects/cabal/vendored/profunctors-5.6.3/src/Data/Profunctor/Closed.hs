@@ -208,7 +208,7 @@ instance ProfunctorMonad Environment where
   proreturn p = Environment ($ ()) p const
   projoin (Environment l (Environment m n o) p) = Environment (lm . curry) n op where
     op a (b, c) = o (p a b) c
-    lm zr = l (m.zr)
+    lm zr = l (m . zr)
 
 instance ProfunctorAdjunction Environment Closure where
   counit (Environment g (Closure p) f) = dimap f g p

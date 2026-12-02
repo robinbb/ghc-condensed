@@ -426,7 +426,7 @@ genericUnionWith seeq = go
 
                       -- safeMkTrie not needed: if pre1 is not null then m1 or
                       -- v won't be and hence the union won't be.
-                   in v `seeq` (tryCompress.mkTrie v pre1 $
+                   in v `seeq` (tryCompress . mkTrie v pre1 $
                                                mapUnion valUnion m1 m2)
 
                PostFix remainder ->
@@ -491,13 +491,13 @@ genericUnionWithKey seeq = go DL.empty
                   let k' = DL.toList $ k `DL.append` DL.fromList pre1
                       v  = valUnion (j k') v1 v2
                    in v `seeq`
-                         (tryCompress.mkTrie v pre1 $
+                         (tryCompress . mkTrie v pre1 $
                             mapUnion valUnion j k pre1 m1 m2)
 
                PostFix remainder ->
                   tryCompress $
                      either
-                        (mk v2 pre2 . mapUnion (flip.valUnion) j k pre2 m2
+                        (mk v2 pre2 . mapUnion (flip . valUnion) j k pre2 m2
                            . decompress m1 v1)
                         (mk v1 pre1 . mapUnion       valUnion  j k pre1 m1
                            . decompress m2 v2)
@@ -568,7 +568,7 @@ differenceWith j = go
 
    mk v v' p m m' =
       let vd = differenceVals j v v'
-       in tryCompress.mkTrie vd p $ Map.differenceWith dw m m'
+       in tryCompress . mkTrie vd p $ Map.differenceWith dw m m'
 
    -- See the comment in 'intersection' for a longish example of the idea
    -- behind this, which is basically that if we see two prefixes like "foo"
@@ -641,7 +641,7 @@ differenceWithKey j = go DL.empty
    mk k v v' p m m' =
       let k' = k `DL.append` DL.fromList p
           vd = differenceVals (j $ DL.toList k') v v'
-       in tryCompress.mkTrie vd p $
+       in tryCompress . mkTrie vd p $
              Map.differenceWithKey (dw . (k' `DL.snoc`)) m m'
 
    goRight k left rightMap (x:xs) =
@@ -734,12 +734,12 @@ genericIntersectionWith seeq = go0
                          remainder
 
    mapIntersect valIsect =
-      Map.filter (not.null) .:
+      Map.filter (not . null) .:
          Map.intersectionWith (go0 valIsect)
 
    mk valIsect v v' p m m' =
       let vi = valIsect v v'
-       in vi `seeq` (tryCompress.mkTrie vi p $ mapIntersect valIsect m m')
+       in vi `seeq` (tryCompress . mkTrie vi p $ mapIntersect valIsect m m')
 
    -- Polymorphic recursion in 'go' (valIsect :: st a -> st b -> st c ---> st b
    -- -> st a -> st c) means that it has to be explicitly typed in order to
@@ -862,17 +862,17 @@ genericIntersectionWithKey seeq = main DL.empty
                       prer' = DL.fromList prer
                    in either
                          (go k       valIsect        j  mr vl ml prel')
-                         (go k (flop valIsect) (flip.j) ml vr mr prer')
+                         (go k (flop valIsect) (flip . j) ml vr mr prer')
                          remainder
 
    mk k valIsect j v v' p m m' =
       let k' = k `DL.append` DL.fromList p
           vi = valIsect (j $ DL.toList k') v v'
-       in vi `seeq` (tryCompress.mkTrie vi p $
+       in vi `seeq` (tryCompress . mkTrie vi p $
                                     mapIntersect k' valIsect j m m')
 
    mapIntersect k valIsect j =
-      Map.filter (not.null) .:
+      Map.filter (not . null) .:
          Map.intersectionWithKey (\x -> main (k `DL.snoc` x) valIsect j)
 
    flop :: ((x -> y -> z) -> st x -> st y -> st z)
@@ -901,7 +901,7 @@ genericIntersectionWithKey seeq = main DL.empty
                           mk k valIsect j v v' (DL.toList pre) mb m'
                        PostFix (Right ys) ->
                           let nextPre = pre `DL.append` DL.fromList ys
-                           in go k (flop valIsect) (flip.j) mb v' m' nextPre ys
+                           in go k (flop valIsect) (flip . j) mb v' m' nextPre ys
                        PostFix (Left  ys) ->
                               go k        valIsect       j  m' v  mb pre     ys
 
@@ -1086,12 +1086,12 @@ fromListWithKey' f = foldl' (\tr (k,v) -> insertWith' (f k) k v tr) empty
 -- O(m)
 minView :: (Alt st a, Boolable (st a), Trie trie st map k, OrdMap map k)
         => trie map k a -> (Maybe ([k], a), trie map k a)
-minView = minMaxView (hasValue.tVal) (fst . Map.minViewWithKey)
+minView = minMaxView (hasValue . tVal) (fst . Map.minViewWithKey)
 
 -- O(m)
 maxView :: (Alt st a, Boolable (st a), Trie trie st map k, OrdMap map k)
         => trie map k a -> (Maybe ([k], a), trie map k a)
-maxView = minMaxView (Map.null.tMap) (fst . Map.maxViewWithKey)
+maxView = minMaxView (Map.null . tMap) (fst . Map.maxViewWithKey)
 
 minMaxView :: (Alt st a, Boolable (st a), Trie trie st map k)
            => (trie map k a -> Bool)

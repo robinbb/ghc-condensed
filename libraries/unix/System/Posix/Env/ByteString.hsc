@@ -91,7 +91,7 @@ getEnvironmentPrim = Internal.getEnvironmentPrim >>= mapM B.packCString
 getEnvironment :: IO [(ByteString,ByteString)] {- ^ @[(key,value)]@ -}
 getEnvironment = do
   env <- getEnvironmentPrim
-  return $ map (dropEq.(BC.break ((==) '='))) env
+  return $ map (dropEq . (BC.break ((==) '='))) env
  where
    dropEq (x,y)
       | BC.head y == '=' = (x,B.tail y)

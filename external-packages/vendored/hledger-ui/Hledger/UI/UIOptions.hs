@@ -146,16 +146,16 @@ instance HasCliOpts UIOpts where
     cliOpts f uiopts = (\x -> uiopts{uoCliOpts=x}) <$> f (uoCliOpts uiopts)
 
 instance HasInputOpts UIOpts where
-    inputOpts = cliOpts.inputOpts
+    inputOpts = cliOpts . inputOpts
 
 instance HasBalancingOpts UIOpts where
-    balancingOpts = cliOpts.balancingOpts
+    balancingOpts = cliOpts . balancingOpts
 
 instance HasReportSpec UIOpts where
-    reportSpec = cliOpts.reportSpec
+    reportSpec = cliOpts . reportSpec
 
 instance HasReportOptsNoUpdate UIOpts where
-    reportOptsNoUpdate = cliOpts.reportOptsNoUpdate
+    reportOptsNoUpdate = cliOpts . reportOptsNoUpdate
 
 instance HasReportOpts UIOpts where
-    reportOpts = cliOpts.reportOpts
+    reportOpts = cliOpts . reportOpts

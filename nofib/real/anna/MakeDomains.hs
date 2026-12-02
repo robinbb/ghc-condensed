@@ -51,7 +51,7 @@ mdTypeDependancy :: [TypeDef] ->    -- all type definitions
                     TypeDependancy  -- list of groups & rec flag
 
 mdTypeDependancy tdl
-   = map (singleRec.utSetToList) (deScc ins outs roots)
+   = map (singleRec . utSetToList) (deScc ins outs roots)
      where
         edges = mdMakeEdges tdl
         ins  v = [u | (u, w) <- edges, v==w]

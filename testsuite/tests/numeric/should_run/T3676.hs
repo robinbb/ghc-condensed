@@ -10,18 +10,18 @@ import Text.Show (Show(show))
 import System.IO (putStrLn)
 import Prelude (Double, Float, Fractional((/)), realToFrac)
 main = mapM_ putStrLn $ concat $
-  [map (show.d2d) doubles1,
-   map (show.d2f) doubles1,
-   map (show.d2r) doubles1,
-   map (show.f2d) floats1,
-   map (show.f2f) floats1,
-   map (show.f2r) floats1,
-   map (show.d2d) doubles2,
-   map (show.d2f) doubles2,
-   map (show.d2r) doubles2,
-   map (show.f2d) floats2,
-   map (show.f2f) floats2,
-   map (show.f2r) floats2
+  [map (show . d2d) doubles1,
+   map (show . d2f) doubles1,
+   map (show . d2r) doubles1,
+   map (show . f2d) floats1,
+   map (show . f2f) floats1,
+   map (show . f2r) floats1,
+   map (show . d2d) doubles2,
+   map (show . d2f) doubles2,
+   map (show . d2r) doubles2,
+   map (show . f2d) floats2,
+   map (show . f2f) floats2,
+   map (show . f2r) floats2
   ]
 
 d2d = realToFrac :: Double -> Double

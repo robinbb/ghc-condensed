@@ -135,7 +135,7 @@
 > section :: Region -> Line -> Segment
 > section region line = f x
 >	where
->	x = [x| x <- map (solve line.getPart) (getRegion region), inRegion region x]
+>	x = [x| x <- map (solve line . getPart) (getRegion region), inRegion region x]
 >	f [pta,ptb] = (pta,ptb)
 >	f a = f (mkset a)
 
@@ -159,4 +159,4 @@
 	inRegion - predicate - true if the point given is in the region
 
 > inRegion :: Region -> Point -> Bool
-> inRegion region pt = all_YORK (map (toBack pt.getPart) (getRegion region))
+> inRegion region pt = all_YORK (map (toBack pt . getPart) (getRegion region))

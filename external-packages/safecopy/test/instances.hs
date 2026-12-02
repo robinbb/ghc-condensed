@@ -85,7 +85,7 @@ do let a = conT ''Int
 
        defaulting (VarT _) = def
        defaulting t = t
-       defaulted = transformOn (traverse.traverse) defaulting types
+       defaulted = transformOn (traverse . traverse) defaulting types
        wanted = transformOn traverse defaulting $ instances safecopy
 
        common = foldl1 intersect defaulted

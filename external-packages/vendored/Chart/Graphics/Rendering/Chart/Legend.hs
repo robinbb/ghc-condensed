@@ -69,8 +69,8 @@ legendToRenderable (Legend ls lvs) = gridToRenderable grid
         LOCols n -> mkGrid n besideG aboveG 
 
     aboveG, besideG :: [Grid (Renderable String)] -> Grid (Renderable String)
-    aboveG = aboveN.intersperse ggap1
-    besideG = besideN.intersperse ggap1
+    aboveG = aboveN . intersperse ggap1
+    besideG = besideN . intersperse ggap1
 
     mkGrid :: Int
               -> ([Grid (Renderable String)] -> Grid (Renderable String))

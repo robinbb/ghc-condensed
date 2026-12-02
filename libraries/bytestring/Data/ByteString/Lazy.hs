@@ -1243,7 +1243,7 @@ elemIndexEnd = findIndexEnd . (==)
 elemIndices :: Word8 -> ByteString -> [Int64]
 elemIndices w = elemIndices' 0
   where elemIndices' _ Empty        = []
-        elemIndices' n (Chunk c cs) = List.map ((+n).fromIntegral) (S.elemIndices w c)
+        elemIndices' n (Chunk c cs) = List.map ((+n) . fromIntegral) (S.elemIndices w c)
                              ++ elemIndices' (n + fromIntegral (S.length c)) cs
 
 -- | count returns the number of times its argument appears in the ByteString
@@ -1300,7 +1300,7 @@ find f = find'
 findIndices :: (Word8 -> Bool) -> ByteString -> [Int64]
 findIndices k = findIndices' 0
   where findIndices' _ Empty        = []
-        findIndices' n (Chunk c cs) = List.map ((+n).fromIntegral) (S.findIndices k c)
+        findIndices' n (Chunk c cs) = List.map ((+n) . fromIntegral) (S.findIndices k c)
                              ++ findIndices' (n + fromIntegral (S.length c)) cs
 {-# INLINE findIndices #-}
 

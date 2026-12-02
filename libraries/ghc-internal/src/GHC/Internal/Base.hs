@@ -1963,7 +1963,7 @@ The rules for map work like this.
 {-# RULES
 "map"       [~1] forall f xs.   map f xs                = build (\c n -> foldr (mapFB c f) n xs)
 "mapList"   [1]  forall f.      foldr (mapFB (:) f) []  = map f
-"mapFB"     forall c f g.       mapFB (mapFB c f) g     = mapFB c (f.g)
+"mapFB"     forall c f g.       mapFB (mapFB c f) g     = mapFB c (f . g)
 "mapFB/id"  forall c.           mapFB c (\x -> x)       = c
   #-}
 

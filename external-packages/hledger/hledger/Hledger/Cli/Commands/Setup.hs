@@ -436,7 +436,7 @@ setupJournal meconf = do
       let
         accttypes = [Asset, Liability, Equity, Revenue, Expense, Cash, Conversion]
         typesdeclaredorinferred = nub $ M.elems jaccounttypes
-        typesnotfound = filter (not.(`elem` typesdeclaredorinferred)) accttypes
+        typesnotfound = filter (not . (`elem` typesdeclaredorinferred)) accttypes
         acctswithdeclaredorinferredtype = nub (M.keys jaccounttypes)
         numaccts = length $ journalAccountNames j
         untypedaccts = journalAccountNames j \\ acctswithdeclaredorinferredtype

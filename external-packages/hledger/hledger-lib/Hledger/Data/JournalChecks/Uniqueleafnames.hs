@@ -43,7 +43,7 @@ journalCheckUniqueleafnames j = do
     -- pick the first duplicated leafname and show the transactions of
     -- the first two postings using it, highlighting the second as the error.
     (leaf,fulls):_ ->
-      case filter ((`elem` fulls).paccount) $ journalPostings j of
+      case filter ((`elem` fulls) . paccount) $ journalPostings j of
         ps@(p:p2:_) -> Left $ chomp $ printf
           ("%s:%d:\n%s\nChecking for unique account leaf names is enabled, and\n"
           ++"account leaf name %s is not unique.\n"

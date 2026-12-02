@@ -53,7 +53,7 @@ tests = do
     testGen "\\(x :: Maybe ()) -> unit x == x" $ \(x :: Maybe ()) -> unit x == x
     testGen "guarded even 2 == [2]" $ guarded even 2 == [2]
     testGen "guarded odd 2 == Nothing" $ guarded odd 2 == Nothing
-    testGen "guarded (not.null) \"My Name\" == Just \"My Name\"" $ guarded (not.null) "My Name" == Just "My Name"
+    testGen "guarded (not.null) \"My Name\" == Just \"My Name\"" $ guarded (not . null) "My Name" == Just "My Name"
     testGen "guardedA (return . even) 42    == Just [42]" $ guardedA (return . even) 42    == Just [42]
     testGen "guardedA (return . odd) 42     == Just []" $ guardedA (return . odd) 42     == Just []
     testGen "guardedA (const Nothing) 42    == (Nothing :: Maybe [Int])" $ guardedA (const Nothing) 42    == (Nothing :: Maybe [Int])

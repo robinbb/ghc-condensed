@@ -1189,7 +1189,7 @@ mkTickish boxLabel countEntries topOnly pos fvs decl_path = do
       me = Tick
         { tick_loc   = pos
         , tick_path  = decl_path
-        , tick_ids   = map (nameOccName.idName) ids
+        , tick_ids   = map (nameOccName . idName) ids
         , tick_label = boxLabel
         }
 

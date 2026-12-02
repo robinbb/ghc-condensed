@@ -37,7 +37,7 @@ fromBounds :: (Int,Int)     -- ^ (lower,upper) range of keys, lower<=upper
 fromBounds (start,stop) keysToValue = build id start where
   build keys low = TrieSet { value = keysToValue (keys [])
                            , next = listArray (low,stop)
-                                    [build (keys.(x:)) (succ x) | x <- [low..stop] ] }
+                                    [build (keys . (x:)) (succ x) | x <- [low..stop] ] }
 
 -- | This is a Trie constructor for a complete range of keys that uses
 -- a function from single values and a merge operation on values to

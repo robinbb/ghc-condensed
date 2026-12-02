@@ -93,7 +93,7 @@ decode = fromVlgSigned . go (0,0) . B.map decodeBase64 where
 
 -- | Base 64 characters.
 base64Chars :: [Word8]
-base64Chars = map (fromIntegral.fromEnum) "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+base64Chars = map (fromIntegral . fromEnum) "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
 
 -- | Encode the given number to a base 64 character.
 encodeBase64 :: Word8 -> Word8

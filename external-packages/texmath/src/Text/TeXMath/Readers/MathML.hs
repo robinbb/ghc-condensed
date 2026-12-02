@@ -540,7 +540,7 @@ table :: Element -> MML Exp
 table e = do
   defAlign <- maybe AlignCenter toAlignment <$> (findAttrQ "columnalign" e)
   rs <- mapM (tableRow defAlign) (elChildren e)
-  let (onlyAligns, exprs) = (map .map) fst &&& (map . map) snd $ rs
+  let (onlyAligns, exprs) = (map . map) fst &&& (map . map) snd $ rs
   let rs' = map (pad (maximum (map length rs))) exprs
   let aligns = map findAlign (transpose onlyAligns)
   return $ EArray aligns rs'

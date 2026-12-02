@@ -133,7 +133,7 @@ randomInput 0 = return L.empty
 randomInput n = do
   m <- choose (1, min n 10)
   s <- vectorOf m $ choose ('a', 'z')
-  let b = B.pack $ map (fromIntegral.ord) s
+  let b = B.pack $ map (fromIntegral . ord) s
   rest <- randomInput (n-m)
   return (L.append (L.fromChunks [b]) rest)
 

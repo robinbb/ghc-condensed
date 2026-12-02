@@ -12,5 +12,5 @@ instance Ord a => Ord (forall s. T s a)
 
 
 
-g :: T s (forall b.b)
+g :: T s (forall b. b)
 g = error "urk"

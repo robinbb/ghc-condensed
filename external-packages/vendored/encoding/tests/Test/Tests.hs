@@ -196,15 +196,15 @@ utf16Tests = TestList $ map test $
 punycodeTests :: Test
 punycodeTests = TestList $ map test $
     [EncodingTest punycode "abcdef"
-        (map (fromIntegral.ord) "abcdef-")
+        (map (fromIntegral . ord) "abcdef-")
     ,EncodingTest punycode "abæcdöef"
-        (map (fromIntegral.ord) "abcdef-qua4k")
+        (map (fromIntegral . ord) "abcdef-qua4k")
     ,EncodingTest punycode "schön"
-        (map (fromIntegral.ord) "schn-7qa")
+        (map (fromIntegral . ord) "schn-7qa")
     ,EncodingTest punycode "ยจฆฟคฏข"
-        (map (fromIntegral.ord) "22cdfh1b8fsa")
+        (map (fromIntegral . ord) "22cdfh1b8fsa")
     ,EncodingTest punycode "☺"
-        (map (fromIntegral.ord) "74h")
+        (map (fromIntegral . ord) "74h")
     -- taken from http://tools.ietf.org/html/rfc3492#section-7
     -- Arabic (Egyptian)
     ,punyTest "ليهمابتكلموشعربي؟"
@@ -244,7 +244,7 @@ punycodeTests = TestList $ map test $
         \baz\xEF\xB8\x80\xEF\xB8\x88\xEF\xB8\x8F\xEF\xBB\xBF"
         "foobarbaz"-}
     ]
-    where punyTest str outp = EncodingTest punycode str (map (fromIntegral.ord) outp)
+    where punyTest str outp = EncodingTest punycode str (map (fromIntegral . ord) outp)
 
 isoTests :: Test
 isoTests = TestList $ map test $

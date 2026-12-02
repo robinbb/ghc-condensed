@@ -159,7 +159,7 @@ life1 :: Int -> L (L Int) -> L Char
 life1 n xss
   = foldr_1 (glue1 (copy3 (n+2) '\VT')) N
             (map5 disp1
-              (zip1_ (map6 (string_ListChar.show) (ints 0))
+              (zip1_ (map6 (string_ListChar . show) (ints 0))
                     gens))
     where
     gens = take3 (100 {-740-}::Int) (iterate1 (gen1 n) (initial1 n xss))

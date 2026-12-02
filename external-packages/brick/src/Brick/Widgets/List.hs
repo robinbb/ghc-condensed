@@ -515,7 +515,7 @@ listMoveByPages pages = do
     case v of
         Nothing -> return ()
         Just vp -> do
-            let nElems = round $ pages * fromIntegral (vp^.vpSize._2) /
+            let nElems = round $ pages * fromIntegral (vp^.vpSize . _2) /
                                  fromIntegral (theList^.listItemHeightL)
             modify $ listMoveBy nElems
 

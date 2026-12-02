@@ -708,7 +708,7 @@ setOutputHi      f d = d { outputHi       = f}
 setDynOutputHi   f d = d { dynOutputHi    = f}
 
 parseUnitInsts :: String -> Instantiations
-parseUnitInsts str = case filter ((=="").snd) (readP_to_S parse str) of
+parseUnitInsts str = case filter ((=="") . snd) (readP_to_S parse str) of
     [(r, "")] -> r
     _ -> throwGhcException $ CmdLineError ("Can't parse -instantiated-with: " ++ str)
   where parse = sepBy parseEntry (R.char ',')
@@ -2431,7 +2431,6 @@ wWarningFlagsDeps = [minBound..maxBound] >>= \x -> case x of
   Opt_WarnCompatUnqualifiedImports ->
     depWarnSpec x "This warning no longer does anything; see GHC #24904"
   Opt_WarnInvalidHaddock -> warnSpec x
-  Opt_WarnOperatorWhitespaceExtConflict -> warnSpec x
   Opt_WarnOperatorWhitespace -> warnSpec x
   Opt_WarnImplicitLift -> warnSpec x
   Opt_WarnMissingExportedPatternSynonymSignatures -> warnSpec x
@@ -3108,7 +3107,7 @@ parsePackageFlag :: String                 -- the flag
                  -> String                 -- string to parse
                  -> PackageFlag
 parsePackageFlag flag arg_parse str
- = case filter ((=="").snd) (readP_to_S parse str) of
+ = case filter ((=="") . snd) (readP_to_S parse str) of
     [(r, "")] -> r
     _ -> throwGhcException $ CmdLineError ("Can't parse package flag: " ++ str)
   where doc = flag ++ " " ++ str
@@ -3214,7 +3213,7 @@ addReexportedModule p =
 parseReexportedModule :: String                 -- string to parse
                       -> ReexportedModule
 parseReexportedModule str
- = case filter ((=="").snd) (readP_to_S parseItem str) of
+ = case filter ((=="") . snd) (readP_to_S parseItem str) of
     [(r, "")] -> r
     _ -> throwGhcException $ CmdLineError ("Can't parse reexported module flag: " ++ str)
   where

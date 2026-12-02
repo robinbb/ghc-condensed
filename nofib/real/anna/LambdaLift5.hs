@@ -194,7 +194,7 @@ llEqns (_, AAp a1 a2)      = llEqns a1 ++ llEqns a2
 llEqns (_, ALam _ e)       = llEqns e
 
 llEqns (_, ACase sw alts)
-   = llEqns sw ++ concat (map (llEqns.second.second) alts)
+   = llEqns sw ++ concat (map (llEqns . second . second) alts)
 
 llEqns (_, ALet rf defs body)
    = let binders  = [n | (n, rhs) <- defs]
@@ -436,7 +436,7 @@ llMain builtInNames expr doPretty =
              llMergeLams                 .
              deDependancy) expr
 
-       builtInFns = filter ((=='_').head) builtInNames
+       builtInFns = filter ((=='_') . head) builtInNames
        initFreeEnv = [(n, utSetEmpty) | n <- builtInNames]
        initialRenamer = map (\n -> (tail n, n)) builtInFns
        eqns = llEqns fvAnnoTree

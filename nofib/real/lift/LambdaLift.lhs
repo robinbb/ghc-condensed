@@ -1575,7 +1575,7 @@ that all variables bound by a single
 >   (_,thisLevel) = head args		-- Extract level of abstraction
 >   (floatedDefns, body') = float_e body
 >   thisLevelDefns  = filter groupIsThisLevel       floatedDefns
->   outerLevelDefns = filter (not.groupIsThisLevel) floatedDefns
+>   outerLevelDefns = filter (not . groupIsThisLevel) floatedDefns
 >   groupIsThisLevel (level,isRec,defns) = level >= thisLevel
 
 The case for a let(rec) expression adds its definition group

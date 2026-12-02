@@ -14,7 +14,7 @@ data Vertex = V Int deriving (Read, Show)
 
 main = do
     userInput <- getContents
-    (parseVertex.lines) userInput report
+    (parseVertex . lines) userInput report
 
 report::Vertex -> IO ()
 report int = putStr (show int)

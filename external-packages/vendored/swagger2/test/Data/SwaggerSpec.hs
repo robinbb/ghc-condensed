@@ -566,9 +566,9 @@ swaggerExample = mempty
       & version .~ "1.0"
       & title .~ "Todo API"
       & license ?~ "MIT"
-      & license._Just.url ?~ URL "http://mit.com"
+      & license . _Just . url ?~ URL "http://mit.com"
       & description ?~ "This is a an API that tests servant-swagger support for a Todo API")
-  & paths.at "/todo/{id}" ?~ (mempty & get ?~ ((mempty :: Operation)
+  & paths . at "/todo/{id}" ?~ (mempty & get ?~ ((mempty :: Operation)
       & at 200 ?~ Inline (mempty
           & description .~ "OK"
           & schema ?~ Inline (mempty

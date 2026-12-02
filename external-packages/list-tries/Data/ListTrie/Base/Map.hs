@@ -227,7 +227,7 @@ instance Foldable (AList k) where
 
 instance Traversable (AList k) where
    traverse f (AL xs) =
-      fmap AL . traverse (liftM2 fmap ((,).fst) snd . second f) $ xs
+      fmap AL . traverse (liftM2 fmap ((,) . fst) snd . second f) $ xs
 
 instance Eq k => Map AList k where
    eqCmp = const (==)
@@ -240,7 +240,7 @@ instance Eq k => Map AList k where
    lookup x (AL xs) = Prelude.lookup x xs
 
    alter f k (AL xs) =
-      let (old, ys) = deleteAndGetBy ((== k).fst) xs
+      let (old, ys) = deleteAndGetBy ((== k) . fst) xs
        in case f (fmap snd old) of
                Nothing -> AL ys
                Just v  -> AL $ (k,v) : ys
@@ -261,7 +261,7 @@ instance Eq k => Map AList k where
     where
       go _ [] _ = []
       go f ((k,x):xs) ys =
-         let (my,ys') = deleteAndGetBy ((== k).fst) ys
+         let (my,ys') = deleteAndGetBy ((== k) . fst) ys
           in case my of
                   Just (_,y) -> (k, f k x y) : go f xs ys'
                   Nothing    ->                go f xs ys
@@ -290,7 +290,7 @@ instance Eq k => Map AList k where
     where
       go _ []         _  = True
       go f ((k,x):xs) ys =
-         let (my,ys') = deleteAndGetBy ((== k).fst) ys
+         let (my,ys') = deleteAndGetBy ((== k) . fst) ys
           in case my of
                   Just (_,y) -> f x y && go f xs ys'
                   Nothing    -> False
@@ -302,8 +302,8 @@ instance Ord k => OrdMap AList k where
    toDescList = sortBy (flip $ comparing fst) . toListKV
 
    splitLookup k (AL xs) =
-      let (ls,gs)  = partition ((< k).fst) xs
-          (mx,gs') = deleteAndGetBy ((== k).fst) gs
+      let (ls,gs)  = partition ((< k) . fst) xs
+          (mx,gs') = deleteAndGetBy ((== k) . fst) gs
        in (AL ls, fmap snd mx, AL gs')
 
 deleteAndGetBy :: (a -> Bool) -> [a] -> (Maybe a, [a])

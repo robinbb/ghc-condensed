@@ -570,9 +570,9 @@ journalTransactionsSimilarTo Journal{jtxns} desc q similaritythreshold n =
     ("up to 30 transactions above description similarity threshold "<>show similaritythreshold<>" ordered by recency-weighted similarity:":) .
     take 30 .
     map ( \(w,a,s,Transaction{..}) -> printf "weighted:%8.3f  age:%4d similarity:%5.3f  %s %s" w a s (show tdate) tdescription )) $
-  sortBy (comparing (negate.first4)) $
+  sortBy (comparing (negate . first4)) $
   map (\(s,t) -> (weightedScore (s,t), age t, s, t)) $
-  filter ((> similaritythreshold).fst)
+  filter ((> similaritythreshold) . fst)
   [(compareDescriptions desc $ tdescription t, t) | t <- jtxns, q `matchesTransaction` t]
   where
     latest = lastDef nulldate $ sort $ map tdate jtxns
@@ -596,7 +596,7 @@ compareDescriptions a b =
   (if a `T.isInfixOf` b then (0.5+) else id) $
   compareStrings (simplify a) (simplify b)
   where
-    simplify = T.unpack . T.filter (not.isDigit)
+    simplify = T.unpack . T.filter (not . isDigit)
 
 -- | Return a similarity score from 0 to 1 for two strings.  This
 -- was based on Simon White's string similarity algorithm

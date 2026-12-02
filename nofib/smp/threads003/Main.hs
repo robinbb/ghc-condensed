@@ -31,7 +31,7 @@ spawn cur n = do next <- newEmptyMVar
                  forkIO $ thread cur next
                  return next
 
-main = do n <- getArgs >>= readIO.head
+main = do n <- getArgs >>= readIO . head
           s <- newEmptyMVar
           e <- foldM spawn s [1..500]
           f <- newEmptyMVar

@@ -160,7 +160,7 @@ kendallBruteForce xy = (n_c - n_d) / sqrt ((n_0 - n_1) * (n_0 - n_2))
   where
     allPairs = f xy
     (n_c, n_d, n_1, n_2) = foldl g (0,0,0,0) allPairs
-    n_0 = fromIntegral.length $ allPairs
+    n_0 = fromIntegral . length $ allPairs
     g (!nc, !nd, !n1, !n2) ((x1, y1), (x2, y2))
       | (x2 - x1) * (y2 - y1) > 0 = (nc+1, nd, n1, n2)
       | (x2 - x1) * (y2 - y1) < 0 = (nc, nd+1, n1, n2)

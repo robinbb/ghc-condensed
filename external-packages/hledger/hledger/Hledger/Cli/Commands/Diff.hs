@@ -90,7 +90,7 @@ greedyMaxMatching' alreadyUsed ((l,r):rest)
 greedyMaxMatching' _ [] = []
 
 dateCloseness :: (PostingWithPath, PostingWithPath) -> Integer
-dateCloseness = negate . uncurry (diffDays `on` tdate.pptxn)
+dateCloseness = negate . uncurry (diffDays `on` tdate . pptxn)
 
 type Matching = [(PostingWithPath, PostingWithPath)]
 

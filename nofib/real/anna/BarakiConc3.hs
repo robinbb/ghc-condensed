@@ -321,9 +321,9 @@ bcMakeInstance
        -------------------------------------------------------
 
        barakiApplicable
-          = myAll (not.amContainsFunctionSpace)      bigInstanceDomains &&
-                  (not.dxContainsFnSpace)            result_g_functor &&
-            myAll (not.dxContainsSubsidiaryFnSpace)  args_f_functors
+          = myAll (not . amContainsFunctionSpace)      bigInstanceDomains &&
+                  (not . dxContainsFnSpace)            result_g_functor &&
+            myAll (not . dxContainsSubsidiaryFnSpace)  args_f_functors
 
        -----------------------------------------------------
        -- Find out if we can use Baraki's first order     --
@@ -334,7 +334,7 @@ bcMakeInstance
        -----------------------------------------------------
 
        canUseOpt
-          = all (not.dxContainsFnSpace) args_f_functors
+          = all (not . dxContainsFnSpace) args_f_functors
 
        -----------------------------------------------------------
        -- the set of points over which we have to take the meet --

@@ -23,7 +23,7 @@ borderLeft wrapped = Widget (hSize wrapped) (vSize wrapped) $ do
                        $ wrapped
 
   let withBorder = vBorder <+> (Widget Fixed Fixed $ return wrappedRes)
-      width = wrappedRes^.imageL.to imageWidth + 1
-      height = wrappedRes^.imageL.to imageHeight
+      width = wrappedRes^.imageL . to imageWidth + 1
+      height = wrappedRes^.imageL . to imageHeight
 
   render $ hLimit width $ vLimit height $ withBorder

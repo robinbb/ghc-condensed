@@ -18,5 +18,5 @@ mapFB :: (elt -> lst -> lst) -> (a -> elt) -> a -> lst -> lst
 mapFB c f = \x ys -> c (f x) ys
 
 {-# RULES
-"my-mapFB" forall c a b. mapFB (mapFB c a) b = mapFB c (a.b)
+"my-mapFB" forall c a b. mapFB (mapFB c a) b = mapFB c (a . b)
   #-}

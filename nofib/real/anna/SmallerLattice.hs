@@ -141,7 +141,7 @@ slMakeSequence :: AList Domain Int -> -- lattice size table
 slMakeSequence table scaleup_ratio dss lowlimit highlimit
    = let
          -- magic the individual domains, then reverse the list
-         initially = map (reverse.map clean.slMakeOneSequence table scaleup_ratio)
+         initially = map (reverse . map clean . slMakeOneSequence table scaleup_ratio)
                          dss
 
          -- remove path costs
@@ -154,7 +154,7 @@ slMakeSequence table scaleup_ratio dss lowlimit highlimit
          -- outer list: one elem per function
          -- inner list: the sequence for a particular function
          equalLengths :: [[OneFuncSize]]
-         equalLengths = map (reverse.take limit) initially
+         equalLengths = map (reverse . take limit) initially
 
          -- transpose, to get it round the way we need it
          -- outer list: the sequence, one elem contains all functions at a
@@ -222,7 +222,7 @@ slMakeOneSequence table scaleup_ratio ds
             = if    null unsizables
               then  sizes
               else  myFail ( "\n\nNo size for:\n\n" ++
-                           (layn.map show) (nub unsizables))
+                           (layn . map show) (nub unsizables))
 
          -- recover the iaboves relation
          iaboves :: AList DInt [DInt]
@@ -302,7 +302,7 @@ slDijkstra_aux roads end considered
         (best, bestcost, bestback) = foldl1 take_min considered
         take_min (x1,c1,b1) (x2,c2,b2) = if c1 < c2 then (x1,c1,b1) else (x2,c2,b2)
         bigY = [(y,c+bestcost,best) | (x,y,c) <- roads, x == best]
-        removeBest = filter ((/= best).first3) considered
+        removeBest = filter ((/= best) . first3) considered
 
         upd (pl, newco, bak) [] = [(pl, newco, bak)]
         upd (pl, newco, bak) ((pl2, oldco, oldbak):rest)

@@ -306,20 +306,20 @@ errorWrongScreenType lbl =
 uioptslens f ui = (\x -> ui{aopts=x}) <$> f (aopts ui)
 
 instance HasCliOpts UIState where
-    cliOpts = uioptslens.cliOpts
+    cliOpts = uioptslens . cliOpts
 
 instance HasInputOpts UIState where
-    inputOpts = uioptslens.inputOpts
+    inputOpts = uioptslens . inputOpts
 
 instance HasBalancingOpts UIState where
-    balancingOpts = uioptslens.balancingOpts
+    balancingOpts = uioptslens . balancingOpts
 
 instance HasReportSpec UIState where
-    reportSpec = uioptslens.reportSpec
+    reportSpec = uioptslens . reportSpec
 
 instance HasReportOptsNoUpdate UIState where
-    reportOptsNoUpdate = uioptslens.reportOptsNoUpdate
+    reportOptsNoUpdate = uioptslens . reportOptsNoUpdate
 
 instance HasReportOpts UIState where
-    reportOpts = uioptslens.reportOpts
+    reportOpts = uioptslens . reportOpts
 

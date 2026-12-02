@@ -313,7 +313,7 @@ paNumval cs
         powers n (h:t) = n*h : powers ((10 :: Int) *n) t
 
 -- ================================================--
-paIsNum = isDigit.head
+paIsNum = isDigit . head
 
 -- ================================================--
 paWithTrailingSemi p = paThen2 const p (paLit ";")
@@ -520,11 +520,11 @@ paValidTypeDefs tds rda
         allCNames = concat (map f tds)
                     where
                        f (tname, tvs, cal) = map first cal
-        uniqueTNames = length allTNames == ((length.nub) allTNames)
+        uniqueTNames = length allTNames == ((length . nub) allTNames)
         uniqueParNames = and (map f tds)
                          where
-                            f (tname, tvs, cal) = length tvs == ((length.nub) tvs)
-        uniqueCNames = length allCNames == ((length.nub) allCNames)
+                            f (tname, tvs, cal) = length tvs == ((length . nub) tvs)
+        uniqueCNames = length allCNames == ((length . nub) allCNames)
         balanced = and (map isBalanced tds)
                    where
                       tvsIn (TDefVar n) = [n]
@@ -532,13 +532,13 @@ paValidTypeDefs tds rda
                       g tDefExprList = concat (map tvsIn tDefExprList)
                       isBalanced (tname, tvs, cal)
                          = (utSetFromList tvs) ==
-                           (utSetFromList (concat (map (g.second) cal)))
+                           (utSetFromList (concat (map (g . second) cal)))
         allDefined = utSetSubsetOf
                         (utSetFromList (concat (map mdFreeTVarsIn tds)))
                         (utSetFromList allTNames)
         rightArity = and (map f tds)
                      where
-                        f (tname, tvs, cal) = and (map (g.second) cal)
+                        f (tname, tvs, cal) = and (map (g . second) cal)
                         g tDefExprList = and (map rArity tDefExprList)
                         rArity (TDefVar v) = True
                         rArity (TDefCons n tel)

@@ -45,7 +45,7 @@ entriesReport rspec@ReportSpec{_rsReportOpts=ropts} =
     . map  (if invert_ ropts then transactionNegate else id)
     . jtxns
     . journalApplyValuationFromOpts (setDefaultConversionOp NoConversionOp rspec)
-    . filterJournalTransactions (filterQuery (not.queryIsDepth) $ _rsQuery rspec)
+    . filterJournalTransactions (filterQuery (not . queryIsDepth) $ _rsQuery rspec)
 
 tests_EntriesReport = testGroup "EntriesReport" [
   testGroup "entriesReport" [

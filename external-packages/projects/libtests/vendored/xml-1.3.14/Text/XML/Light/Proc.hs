@@ -48,7 +48,7 @@ filterChildren p e    = filter p (onlyElems (elContent e))
 
 -- | Filter all immediate children wrt a given predicate over their names.
 filterChildrenName      :: (QName -> Bool) -> Element -> [Element]
-filterChildrenName p e   = filter (p.elName) (onlyElems (elContent e))
+filterChildrenName p e   = filter (p . elName) (onlyElems (elContent e))
 
 
 -- | Find an immediate child with the given name.
@@ -93,7 +93,7 @@ filterElements p e
 -- (i.e., once we have found an element, we do not search
 -- for more occurances among the element's children).
 filterElementsName       :: (QName -> Bool) -> Element -> [Element]
-filterElementsName p e = filterElements (p.elName) e
+filterElementsName p e = filterElements (p . elName) e
 
 -- | Lookup the value of an attribute.
 findAttr          :: QName -> Element -> Maybe String

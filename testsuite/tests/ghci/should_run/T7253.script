@@ -53,7 +53,7 @@ instance HasString Foo where
 
 upcase foo
 
-{-# RULES "map/map" forall f g xs. map f (map g xs) = map (f.g) xs #-}
+{-# RULES "map/map" forall f g xs. map f (map g xs) = map (f . g) xs #-}
 {-# ANN foo (Just "Hello") #-}
 
 :seti -XRoleAnnotations

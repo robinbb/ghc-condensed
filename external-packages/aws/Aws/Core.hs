@@ -664,7 +664,7 @@ authorizationV4 sd ah region service headers canonicalRequest = do
     let createNewKey = atomicModifyIORef ref $ \keylist ->
             let kSigning = signingKeyV4 sd ah region service
                 lstK     = (region,service)
-                keylist' = (lstK,(date,kSigning)) : filter ((lstK/=).fst) keylist
+                keylist' = (lstK,(date,kSigning)) : filter ((lstK/=) . fst) keylist
              in (keylist', kSigning)
 
     -- finally, return the header

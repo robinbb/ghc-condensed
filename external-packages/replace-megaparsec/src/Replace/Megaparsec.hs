@@ -433,7 +433,7 @@ sepCap
     :: forall e s m a. (MonadParsec e s m)
     => m a -- ^ The pattern matching parser @sep@
     -> m [Either (Tokens s) a] -- ^ parser
-sepCap sep = (fmap.fmap) (first $ tokensToChunk (Proxy::Proxy s))
+sepCap sep = (fmap . fmap) (first $ tokensToChunk (Proxy::Proxy s))
              $ fmap sequenceLeft
              $ many $ fmap Right (try nonZeroSep) <|> fmap Left anySingle
   where
@@ -518,6 +518,6 @@ findAll
     :: MonadParsec e s m
     => m a -- ^ The pattern matching parser @sep@
     -> m [Either (Tokens s) (Tokens s)] -- ^ parser
-findAll sep = (fmap.fmap) (second fst) $ sepCap (match sep)
+findAll sep = (fmap . fmap) (second fst) $ sepCap (match sep)
 {-# INLINABLE findAll #-}
 {-# DEPRECATED findAll "replace with `findAll sep = (fmap.fmap) (second fst) $ sepCap (match sep)`" #-}

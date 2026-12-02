@@ -28,6 +28,12 @@ Example:
 
 You may also write ``(.b)`` to mean a function that "projects the ``b`` field from its argument". For example, ``(.b) a`` means the same thing as ``a.b``).
 
+Without the extension this compiler rejects both spellings rather than
+reading them as function composition: a tight infix ``.`` (``f.g``) or a
+prefix ``.`` (``(.f)``) is an error, since its meaning would change with
+the extension. Composition is written with whitespace, ``f . g`` and
+``(. f)``. See :ref:`operator-whitespace-ext-conflict`.
+
 ``OverloadedRecordDot`` is implemented by desugaring record ``.`` expressions to applications of whatever ``getField`` is in scope (the syntax is rebindable, see :ref:`rebindable-syntax`): ``GHC.Records.getField`` when the module imports it, or a ``getField`` implementation of your own.
 
 When considering ``a.b``, the ``b`` field that is meant is determined by solving ``HasField`` constraints. See :ref:`solving-hasfield-constraints`.

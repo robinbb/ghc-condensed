@@ -25,9 +25,9 @@ e=4998372704153806867349631861645896723396264061670520817438963311707989737197
 n=6133011105483442903214719346445720362447680717496623906453276570566830154479
 
 a=g
-  (concat.map(map(chr.fromIntegral).de.p(d,n).read).lines)
+  (concat . map(map(chr . fromIntegral) . de . p(d,n) . read) . lines)
 main=interact
-  (unlines.map(show.p(e,n).cox.map(fromIntegral.ord)).coll)
+  (unlines . map(show . p(e,n) . cox . map(fromIntegral . ord)) . coll)
 b=g
 --p::(Integer,Integer)->Integer->Integer
 default (Integer)

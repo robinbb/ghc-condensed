@@ -988,7 +988,7 @@ terminalColor = unsafePerformIO . getLayerColor'
 -- or in a non-colour-supporting terminal.
 getLayerColor' :: ConsoleLayer -> IO (Maybe (RGB Float))
 getLayerColor' l = do
-  inemacs       <- not.null <$> lookupEnv "INSIDE_EMACS"
+  inemacs       <- not . null <$> lookupEnv "INSIDE_EMACS"
   interactive   <- hIsTerminalDevice stdout
   supportscolor <- hSupportsANSIColor stdout
   if inemacs || not interactive || not supportscolor then return Nothing

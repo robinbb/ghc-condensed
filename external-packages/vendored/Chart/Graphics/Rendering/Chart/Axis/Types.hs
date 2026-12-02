@@ -164,7 +164,7 @@ axisGridAtTicks ad    = ad{ _axis_grid = map fst (_axis_ticks ad) }
 axisGridAtBigTicks   :: AxisData x -> AxisData x
 axisGridAtBigTicks ad = ad{ _axis_grid =
                             map fst $
-                            filter ((> minimum (map (abs.snd) (_axis_ticks ad))).snd) $
+                            filter ((> minimum (map (abs . snd) (_axis_ticks ad))) . snd) $
                             _axis_ticks ad }
 
 -- | Modifier to position grid lines to line up with the labels
@@ -191,11 +191,11 @@ minsizeAxis (AxisT at as _ ad) = do
     let ag      = _axis_label_gap as
     let tsize   = maximum (0 : [ max 0 (-l) | (_,l) <- ticks ])
 
-    let hw = maximum0 (map (maximum0.map fst) labelSizes)
-    let hh = ag + tsize + (sum . intersperse ag . map (maximum0.map snd) $ labelSizes)
+    let hw = maximum0 (map (maximum0 . map fst) labelSizes)
+    let hh = ag + tsize + (sum . intersperse ag . map (maximum0 . map snd) $ labelSizes)
 
-    let vw = ag + tsize + (sum . intersperse ag . map (maximum0.map fst) $ labelSizes)
-    let vh = maximum0 (map (maximum0.map snd) labelSizes)
+    let vw = ag + tsize + (sum . intersperse ag . map (maximum0 . map fst) $ labelSizes)
+    let vh = maximum0 (map (maximum0 . map snd) labelSizes)
 
     let sz      = case at of
                     E_Top    -> (hw,hh)
@@ -244,7 +244,7 @@ renderAxis at@(AxisT et as _ ad) sz = do
   when (_axis_show_labels vis) $ 
     withFontStyle (_axis_label_style as) $ do
       labelSizes <- mapM (mapM textDimension) (labelTexts ad)
-      let sizes = map ((+ag).maximum0.map coord) labelSizes
+      let sizes = map ((+ag) . maximum0 . map coord) labelSizes
       let offsets = scanl (+) ag sizes
       mapM_ drawLabels (zip offsets  (_axis_labels ad))
   return pickfn

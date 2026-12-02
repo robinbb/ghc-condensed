@@ -737,9 +737,9 @@ flattenOptionList ol = ol
 -- | @since 1.4.6
 instance Functor OptionList where
     fmap f (OptionList options readExternal) =
-      OptionList ((fmap.fmap) f options) (fmap f . readExternal)
+      OptionList ((fmap . fmap) f options) (fmap f . readExternal)
     fmap f (OptionListGrouped options readExternal) =
-      OptionListGrouped (map (\(g, os) -> (g, (fmap.fmap) f os)) options) (fmap f . readExternal)
+      OptionListGrouped (map (\(g, os) -> (g, (fmap . fmap) f os)) options) (fmap f . readExternal)
 
 -- | Creates an 'OptionList', using a 'Map' to implement the 'olReadExternal' function.
 mkOptionList :: [Option a] -> OptionList a
@@ -800,7 +800,7 @@ optionsPairsGrouped opts = do
 enumerateSublists :: forall a b. [(a, [b])] -> [(a, [(Int, b)])]
 enumerateSublists xss =
   let yss :: [(Int, (a, [b]))]
-      yss = snd $ foldl (\(i, res) xs -> (i + (length.snd) xs, res ++ [(i, xs)])) (1, []) xss
+      yss = snd $ foldl (\(i, res) xs -> (i + (length . snd) xs, res ++ [(i, xs)])) (1, []) xss
    in map (\(i, (x, ys)) -> (x, zip [i :: Int ..] ys)) yss
 
 -- | Creates an 'OptionList' from an 'Enum', using its 'Show' instance for the user-facing value.
@@ -914,7 +914,7 @@ selectFieldHelper outside onOpt inside grpHdr opts' = Field
         return $ selectParser opts x
     , fieldView = \theId name attrs val isReq -> do
         outside theId name attrs $ do
-          optsFlat <- fmap (olOptions.flattenOptionList) $ handlerToWidget opts'
+          optsFlat <- fmap (olOptions . flattenOptionList) $ handlerToWidget opts'
           unless isReq $ onOpt theId name $ render optsFlat val `notElem` map optionExternalValue optsFlat
           opts'' <- handlerToWidget opts'
           case opts'' of

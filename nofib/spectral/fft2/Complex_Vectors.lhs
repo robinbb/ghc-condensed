@@ -22,7 +22,7 @@
 >     fromInt i = fromInteger (toInteger i)
 
 > norm:: [ComplexF] -> Double
-> norm = sqrt.sum.map((^2).magnitude)
+> norm = sqrt . sum . map((^2) . magnitude)
 
 > distance:: [ComplexF] -> [ComplexF] -> Double
 > distance z w = norm(zipWith (-) z w)

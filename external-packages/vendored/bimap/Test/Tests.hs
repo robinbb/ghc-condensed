@@ -10,7 +10,7 @@ import Control.Applicative((<$>))
 import Data.Bimap
 
 
-(.:) = (.).(.)
+(.:) = (.) . (.)
 
 instance (Ord a, Arbitrary a, Ord b, Arbitrary b)
     => Arbitrary (Bimap a b) where

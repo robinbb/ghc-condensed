@@ -220,7 +220,7 @@ rsHandle ev = do
         mtxns :: Maybe ([NumberedTransaction], NumberedTransaction)
         mtxns = case numberedtxns of
           []        -> Nothing
-          nts@(_:_) -> Just (nts, maybe (last nts) (bimap ((+1).fromIntegral) rsItemTransaction) $
+          nts@(_:_) -> Just (nts, maybe (last nts) (bimap ((+1) . fromIntegral) rsItemTransaction) $
                               listSelectedElement _rssList)  -- PARTIAL: last won't fail
       case mode of
         Minibuffer _ ed ->
@@ -359,7 +359,7 @@ rsHandle ev = do
 
 isBlankElement mel = ((rsItemDate . snd) <$> mel) == Just ""
 
-rsListSize = V.length . V.takeWhile ((/="").rsItemDate) . listElements
+rsListSize = V.length . V.takeWhile ((/="") . rsItemDate) . listElements
 
 rsSetAccount :: AccountName -> Bool -> Screen -> Screen
 rsSetAccount a forceinclusive (RS st@RSS{}) =

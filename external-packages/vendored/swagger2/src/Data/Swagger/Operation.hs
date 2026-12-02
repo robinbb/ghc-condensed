@@ -81,7 +81,7 @@ prependPath path = paths %~ InsOrdHashMap.mapKeys (path </>)
 
 -- | All operations of a Swagger spec.
 allOperations :: Traversal' Swagger Operation
-allOperations = paths.traverse.template
+allOperations = paths . traverse . template
 
 -- | @'operationsOf' sub@ will traverse only those operations
 -- that are present in @sub@. Note that @'Operation'@ is determined
@@ -95,7 +95,7 @@ allOperations = paths.traverse.template
 -- >>> encode $ api & operationsOf sub . at 404 ?~ "Not found"
 -- "{\"swagger\":\"2.0\",\"info\":{\"title\":\"\",\"version\":\"\"},\"paths\":{\"/user\":{\"get\":{\"responses\":{\"200\":{\"description\":\"OK\"},\"404\":{\"description\":\"Not found\"}}},\"post\":{\"responses\":{\"200\":{\"description\":\"OK\"}}}}}}"
 operationsOf :: Swagger -> Traversal' Swagger Operation
-operationsOf sub = paths.itraversed.withIndex.subops
+operationsOf sub = paths . itraversed . withIndex . subops
   where
     -- | Traverse operations that correspond to paths and methods of the sub API.
     subops :: Traversal' (FilePath, PathItem) Operation
@@ -204,7 +204,7 @@ setResponseForWith ops f code dres swag = swag
   where
     (defs, new) = runDeclare dres mempty
 
-    combine (Just (Ref (Reference n))) = case swag ^. responses.at n of
+    combine (Just (Ref (Reference n))) = case swag ^. responses . at n of
       Just old -> f old new
       Nothing  -> new -- response name can't be dereferenced, replacing with new response
     combine (Just (Inline old)) = f old new

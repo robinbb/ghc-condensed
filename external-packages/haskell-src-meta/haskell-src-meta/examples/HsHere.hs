@@ -126,7 +126,7 @@ oneP s
   | '$':'(':s <- s  = skip 2 >> go 1 [] s
   | c:s <- s        = do skip 1
                          (TextH . (c:))
-                          `fmap` munch (not.(`elem`"\\$"))
+                          `fmap` munch (not . (`elem`"\\$"))
   where go :: Int -> String -> String -> ReadP Here
         go _ acc  []         = return (TextH (reverse acc))
         go 1 []  (')':_) = skip 1 >> return (TextH "$()")

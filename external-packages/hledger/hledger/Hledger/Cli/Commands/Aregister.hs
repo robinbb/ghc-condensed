@@ -242,7 +242,7 @@ accountTransactionsReportAsText copts reportq thisacctq items = TB.toLazyText $
           where
             hasextraquery =
               length (querystring_ $ _rsReportOpts $ reportspec_ copts) > 1
-              && not (queryIsNull $ filterQuery (not.(\q->queryIsDepth q || queryIsDateOrDate2 q)) reportq)
+              && not (queryIsNull $ filterQuery (not . (\q->queryIsDepth q || queryIsDateOrDate2 q)) reportq)
 
 headingopt :: CliOpts -> Bool
 headingopt = fromMaybe True . maybeynopt "heading" . rawopts_

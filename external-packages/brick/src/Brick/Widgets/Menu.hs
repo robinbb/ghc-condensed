@@ -324,7 +324,7 @@ suffixLenses ''Menu
 setMenuOrientation :: MenuOrientation -> Menu s n k -> Menu s n k
 setMenuOrientation o m =
     m & menuOrientationL .~ o
-      & menuItemsL.each._Submenu %~ setMenuOrientation o
+      & menuItemsL . each . _Submenu %~ setMenuOrientation o
 
 -- | Set this menu entry's function used to check for its enabled state.
 -- This is equivalent to 'id' for non-entry items.
@@ -588,7 +588,7 @@ closeMenu m =
 
 closeSubmenus :: Menu s n k -> Menu s n k
 closeSubmenus m =
-    m & menuItemsL.each._Submenu %~ closeMenu
+    m & menuItemsL . each . _Submenu %~ closeMenu
 
 -- | Open a menu.
 openMenu :: Menu s n k -> Menu s n k
@@ -846,7 +846,7 @@ resolveMenuEventTarget' m = fromMaybe [] $ do
                then return []
                else do
                    let rest = maybe [] resolveMenuEventTarget' $
-                              m^?menuItemsL.ix idx._Submenu
+                              m^?menuItemsL . ix idx . _Submenu
 
                    return $ idx : rest
         _ -> return []
@@ -857,7 +857,7 @@ targetMenu :: Traversal' s (Menu s n k)
 targetMenu which path = which . go path
     where
         go [] = id
-        go (idx:rest) = menuItemsL.ix idx._Submenu . go rest
+        go (idx:rest) = menuItemsL . ix idx . _Submenu . go rest
 
 -- | Handle an event for this menu and return @True@, or return @False@
 -- if the event was not handled (e.g. because the event was not a menu
@@ -957,7 +957,7 @@ handleMenuEventCommon which path (MouseDown n _ _ (Location (_, row))) = do
         let mkRegionName = m^.menuRegionNameBuilderL
 
         if | mkRegionName MenuTitle == n -> do
-               (targetMenu which path).menuIsOpenL %= not
+               (targetMenu which path) . menuIsOpenL %= not
                return True
            | mkRegionName MenuBody == n ->
                -- Map the location to the clicked menu entry; since each
@@ -999,7 +999,7 @@ maybeOpenSubmenu which path = do
                 let is = m^.menuItemsL
                 case is V.!? idx of
                     Just (MISubmenu sm) | not (sm^.menuIsOpenL) -> do
-                        (targetMenu which path).menuItemsL.ix idx._Submenu %= (selectNextEntry . openMenu)
+                        (targetMenu which path) . menuItemsL . ix idx . _Submenu %= (selectNextEntry . openMenu)
                         return True
                     _ -> return False
 
@@ -1027,8 +1027,8 @@ activateMenuItem which path idx =
                 -- If the submenu entry isn't the selected one, select
                 -- it.
                 when (Just idx /= (m^.menuSelectedIndexL)) $
-                    (targetMenu which path).menuSelectedIndexL .= Just idx
+                    (targetMenu which path) . menuSelectedIndexL .= Just idx
 
-                (targetMenu which path).menuItemsL.ix idx._Submenu %= openMenu
+                (targetMenu which path) . menuItemsL . ix idx . _Submenu %= openMenu
                 return True
             _ -> return False

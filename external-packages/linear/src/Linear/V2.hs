@@ -263,7 +263,7 @@ class R1 t => R2 t where
   -- V2 1 3
   --
   _y :: Lens' (t a) a
-  _y = _xy._y
+  _y = _xy . _y
   {-# INLINE _y #-}
 
   _xy :: Lens' (t a) (V2 a)

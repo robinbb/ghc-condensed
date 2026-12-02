@@ -79,7 +79,7 @@ tcTreeToEnv tree
         t2e' (ALet rf dl me)
            = (concat (map aFN dl)) ++ (t2e me)
         t2e' (ACase sw alts)
-           = (t2e sw) ++ (concat (map (t2e.second.second) alts))
+           = (t2e sw) ++ (concat (map (t2e . second . second) alts))
 
         aFN (naam, (tijp, body))
           = (naam, tijp):(t2e' body)
@@ -580,7 +580,7 @@ tcConstrTypeSchemes ns (tn, stvs, cal)
         cAltsCurried = map2nd (foldr TArr tdSignature) cAltsXLated
         cAltsXLated = map2nd (map (tcTDefSubst newTVs)) cal
         tdSignature = TCons tn (map TVar tVs)
-        enScheme texp = Scheme ((nub.tcTvars_in) texp) texp
+        enScheme texp = Scheme ((nub . tcTvars_in) texp) texp
 
         -- the revised name supply
         finalNameSupply = applyNtimes ( length tVs + 2) tcDeplete ns

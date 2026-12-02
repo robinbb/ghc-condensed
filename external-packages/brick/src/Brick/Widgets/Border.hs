@@ -118,8 +118,8 @@ border_ label wrapped =
           middle = vBorder <+> (Widget Fixed Fixed $ return middleResult) <+> vBorder
           total = top <=> middle <=> bottom
 
-      render $ hLimit (middleResult^.imageL.to imageWidth + 2)
-             $ vLimit (middleResult^.imageL.to imageHeight + 2)
+      render $ hLimit (middleResult^.imageL . to imageWidth + 2)
+             $ vLimit (middleResult^.imageL . to imageHeight + 2)
              $ total
 
 -- | A horizontal border. Fills all horizontal space. Draws using

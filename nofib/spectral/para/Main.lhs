@@ -1053,8 +1053,8 @@ satisfy predicate~\verb"p".
 >par2''
 > = last . fold1 step start
 >   where
->     step w ps = trim(droptail (not.fitH) (new w (last ps) `add` map (glue w) ps))
->     start w   = droptail (not.fitH) [ [[w]] ]
+>     step w ps = trim(droptail (not . fitH) (new w (last ps) `add` map (glue w) ps))
+>     start w   = droptail (not . fitH) [ [[w]] ]
 >     droptail p []              = []
 >     droptail p xsx | p x       = droptail p xs
 >                    | otherwise = xsx
@@ -1230,7 +1230,7 @@ lists, defined in the appendix.)
 
 >par3 :: Txt -> Paragraph
 >par3 ws
-> = tile ws (map (len_tl.last'.fst3) zs, thd3 (head zs))
+> = tile ws (map (len_tl . last' . fst3) zs, thd3 (head zs))
 >   where zs = scan1 stepr startr (map length ws)
 
 \end{mcode}

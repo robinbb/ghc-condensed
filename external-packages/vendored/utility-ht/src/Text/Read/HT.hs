@@ -20,7 +20,7 @@ readsInfixPrec opStr opPrec prec cons =
      (prec >= opPrec)
      ((\s -> [(const . cons, s)]) .>
       readsPrec opPrec .>
-      (filter ((opStr==).fst) . lex) .>
+      (filter ((opStr==) . fst) . lex) .>
       readsPrec opPrec)
 
 {-| Compose two parsers sequentially. -}

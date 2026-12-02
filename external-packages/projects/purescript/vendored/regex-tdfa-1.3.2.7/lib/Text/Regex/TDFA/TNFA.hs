@@ -784,10 +784,10 @@ qToNFA compOpt qTop = (q_id startingQNFA
       toMap dest | caseSensitive compOpt = CharMap . IMap.fromDistinctAscList . map (\c -> (ord c,dest))
                  | otherwise = CharMap . IMap.fromList . ($ [])
                                . foldr (\c dl -> if isAlpha c
-                                                   then (dl.((ord (toUpper c),dest):)
-                                                           .((ord (toLower c),dest):)
+                                                   then (dl . ((ord (toUpper c),dest):)
+                                                           . ((ord (toLower c),dest):)
                                                         )
-                                                   else (dl.((ord c,dest):))
+                                                   else (dl . ((ord c,dest):))
                                        ) id
       addNewline | multiline compOpt = S.insert '\n'
                  | otherwise = id

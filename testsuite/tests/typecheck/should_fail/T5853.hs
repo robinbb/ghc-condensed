@@ -16,5 +16,5 @@ class (Subst fa (Elem fa) ~ fa) => F fa where
                          (a -> b) -> (fa -> fb)
 
 {-# RULES
- "map/map" forall f g xs. f <$> (g <$> xs) = (f.g) <$> xs
+ "map/map" forall f g xs. f <$> (g <$> xs) = (f . g) <$> xs
         #-}

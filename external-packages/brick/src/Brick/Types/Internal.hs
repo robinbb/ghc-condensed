@@ -516,9 +516,9 @@ suffixLenses ''BorderSegment
 makeLenses ''Viewport
 
 instance TerminalLocation (CursorLocation n) where
-    locationColumnL = cursorLocationL._1
+    locationColumnL = cursorLocationL . _1
     locationColumn = locationColumn . cursorLocation
-    locationRowL = cursorLocationL._2
+    locationRowL = cursorLocationL . _2
     locationRow = locationRow . cursorLocation
 
 -- | Add a 'Location' offset to the specified 'CursorLocation'.
@@ -553,10 +553,10 @@ addResultOffset off =
     addExtraLayersOffset off
 
 addVisibilityOffset :: Location -> Result n -> Result n
-addVisibilityOffset off r = r & visibilityRequestsL.each.vrPositionL %~ (off <>)
+addVisibilityOffset off r = r & visibilityRequestsL . each . vrPositionL %~ (off <>)
 
 addExtentOffset :: Location -> Result n -> Result n
-addExtentOffset off r = r & extentsL.each %~ (\(Extent n l sz) -> Extent n (off <> l) sz)
+addExtentOffset off r = r & extentsL . each %~ (\(Extent n l sz) -> Extent n (off <> l) sz)
 
 addDynBorderOffset :: Location -> Result n -> Result n
 addDynBorderOffset off r = r & bordersL %~ BM.translate off

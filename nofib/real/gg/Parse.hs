@@ -21,8 +21,8 @@
 			-- has no monomorphism restriction: unannotated it generalises
 			-- and `forced` becomes ambiguous.
 			where x = map parseLine (lines' string) :: [a]
-	parseLine = pl.parse where pl (a,_) = a
- 	parse = parseType.whiteSpace
+	parseLine = pl . parse where pl (a,_) = a
+ 	parse = parseType . whiteSpace
 	forced x = True
 
  instance Parse Int where

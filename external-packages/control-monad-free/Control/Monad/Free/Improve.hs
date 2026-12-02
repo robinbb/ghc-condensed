@@ -29,7 +29,7 @@ improve :: Monad mu => C mu a -> mu a
 improve (C p) = p return
 
 instance Functor (C mu) where
-  fmap f (C m) = C (\h -> m (h.f))
+  fmap f (C m) = C (\h -> m (h . f))
 --  fmap f (C m) = C (m . (.f))
 
 instance Monad (C mu) where
@@ -42,11 +42,11 @@ instance Applicative (C mu) where
 
 instance Functor f => MonadFree f (C (Free f)) where
   wrap t = C (\h -> wrap (fmap (\(C p) -> p h) t))
-  free   = rep . (fmap.fmap.fmap) rep . free . improve
+  free   = rep . (fmap . fmap . fmap) rep . free . improve
 
 instance (Monad m, Functor f) => MonadFree f (C (FreeT f m)) where
   wrap t = C (\h -> wrap (fmap (\(C p) -> p h) t))
-  free   = rep . (liftM.fmap.fmap) rep . free . improve
+  free   = rep . (liftM . fmap . fmap) rep . free . improve
 
 instance MonadPlus mu => MonadPlus (C mu) where
   mzero       = rep mzero

@@ -95,7 +95,7 @@ hitPos (x,y) (u,v) = ypos
 
 -- Difficulty function
 accuracy :: Pong -> Float
-accuracy p = g . f . fromIntegral $ p^.score._1 - p^.score._2
+accuracy p = g . f . fromIntegral $ p^.score . _1 - p^.score . _2
   where
     -- Scaling function
     f x = 0.04 * x + 0.5
@@ -117,7 +117,7 @@ updateBall time = do
   ballPos %= (Pt.+ (time * u, time * v))
 
   -- Make sure it doesn't leave the playing area
-  ballPos.both %= clamp ballRadius
+  ballPos . both %= clamp ballRadius
 
 -- Update the paddles
 updatePaddles :: Float -> State Pong ()
@@ -125,7 +125,7 @@ updatePaddles time = do
   p <- get
 
   let paddleMovement = time * paddleSpeed
-      keyPressed key = p^.keys.contains (SpecialKey key)
+      keyPressed key = p^.keys . contains (SpecialKey key)
 
   -- Update the player's paddle based on keys
   when (keyPressed KeyUp)   $ paddle1 += paddleMovement
@@ -134,7 +134,7 @@ updatePaddles time = do
   -- Calculate the optimal position
   let optimal = hitPos (p^.ballPos) (p^.ballSpeed)
       acc     = accuracy p
-      target  = optimal * acc + (p^.ballPos._y) * (1 - acc)
+      target  = optimal * acc + (p^.ballPos . _y) * (1 - acc)
       dist    = target - p^.paddle2
 
   -- Move the CPU's paddle towards this optimal position as needed
@@ -160,16 +160,16 @@ checkBounds = do
 
   -- Check for collisions with the top or bottom
   when (abs y >= edge) $
-    ballSpeed._y %= negate
+    ballSpeed . _y %= negate
 
   -- Check for collisions with paddles
   let check paddle other
         | y >= p^.paddle - paddleHeight/2 && y <= p^.paddle + paddleHeight/2 = do
-            ballSpeed._x   %= negate
-            ballSpeed._y   += 3*(y - p^.paddle) -- add english
-            ballSpeed.both *= speedIncrease
+            ballSpeed . _x   %= negate
+            ballSpeed . _y   += 3*(y - p^.paddle) -- add english
+            ballSpeed . both *= speedIncrease
         | otherwise = do
-          score.other += 1
+          score . other += 1
           reset
 
   when (x >=  edge) $ check paddle2 _1
@@ -219,7 +219,7 @@ drawScore (x, y) = scale textSize textSize . text $ show x ++ " " ++ show y
 -- Handle input by simply updating the keys set
 
 handle :: Event -> Pong -> Pong
-handle (EventKey k s _ _) = keys.contains k .~ (s == Down)
+handle (EventKey k s _ _) = keys . contains k .~ (s == Down)
 handle _ = id
 
 -- The main program action

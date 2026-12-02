@@ -51,7 +51,7 @@ hCenterLayer p =
     Widget Greedy (vSize p) $ do
         result <- render p
         c <- getContext
-        let rWidth = result^.imageL.to imageWidth
+        let rWidth = result^.imageL . to imageWidth
             leftPaddingAmount = max 0 $ (c^.availWidthL - rWidth) `div` 2
             off = Location (leftPaddingAmount, 0)
         render $ translateLayer off $ Widget Fixed Fixed $ return result
@@ -65,8 +65,8 @@ hCenterWith mChar p =
     in Widget Greedy (vSize p) $ do
            result <- render p
            c <- getContext
-           let rWidth = result^.imageL.to imageWidth
-               rHeight = result^.imageL.to imageHeight
+           let rWidth = result^.imageL . to imageWidth
+               rHeight = result^.imageL . to imageHeight
                remainder = max 0 $ c^.availWidthL - (rWidth + (leftPaddingAmount * 2))
                leftPaddingAmount = max 0 $ (c^.availWidthL - rWidth) `div` 2
                rightPaddingAmount = max 0 $ leftPaddingAmount + remainder
@@ -96,7 +96,7 @@ vCenterLayer p =
     Widget (hSize p) Greedy $ do
         result <- render p
         c <- getContext
-        let rHeight = result^.imageL.to imageHeight
+        let rHeight = result^.imageL . to imageHeight
             topPaddingAmount = max 0 $ (c^.availHeightL - rHeight) `div` 2
             off = Location (0, topPaddingAmount)
         render $ translateLayer off $ Widget Fixed Fixed $ return result
@@ -110,8 +110,8 @@ vCenterWith mChar p =
     in Widget (hSize p) Greedy $ do
            result <- render p
            c <- getContext
-           let rWidth = result^.imageL.to imageWidth
-               rHeight = result^.imageL.to imageHeight
+           let rWidth = result^.imageL . to imageWidth
+               rHeight = result^.imageL . to imageHeight
                remainder = max 0 $ c^.availHeightL - (topPaddingAmount * 2)
                topPaddingAmount = max 0 $ (c^.availHeightL - rHeight) `div` 2
                bottomPaddingAmount = max 0 $ topPaddingAmount + remainder

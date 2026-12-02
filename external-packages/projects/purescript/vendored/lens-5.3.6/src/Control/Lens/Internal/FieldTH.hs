@@ -449,7 +449,7 @@ makeFieldInstance defType className decs =
 
     -- We want to catch type families, but not *data* families. See #799.
     _TypeFamilyD :: Getting Any Dec ()
-    _TypeFamilyD = _OpenTypeFamilyD.united <> _ClosedTypeFamilyD.united
+    _TypeFamilyD = _OpenTypeFamilyD . united <> _ClosedTypeFamilyD . united
 
   pickInstanceDec hasFamilies
     | hasFamilies = do

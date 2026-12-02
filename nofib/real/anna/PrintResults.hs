@@ -53,7 +53,7 @@ prCrossList (a:b:abs) = prCross a (prCrossList (b:abs))
 prAllPoints :: Domain -> [Char]
 
 prAllPoints d
-   = "{" ++ interleave " " ((h.g.f) d) ++ "}"
+   = "{" ++ interleave " " ((h . g . f) d) ++ "}"
      where
 	-- f creates the numbered version of a domain
 	f Two = [ [(-1) :: Int], [0 :: Int] ]
@@ -168,7 +168,7 @@ prPrintFunction mi statics fName (fDomain@(Func dss dt), Rep rep)
      prettyOutDomain ++
      "\n\n   Output  |  Lower frontier" ++
        "\n   --------+----------------\n" ++
-        concat (map f ((reverse.sort.amAllRoutes) dt)) ++ "\n\n"
+        concat (map f ((reverse . sort . amAllRoutes) dt)) ++ "\n\n"
      where
         pseudoParams
           = utSureLookup (utSCfreevars statics)

@@ -173,10 +173,10 @@ addPred :: Node -> b -> Context' a b -> Context' a b
 addPred v l (p,l',s) = ((l,v):p,l',s)
 
 clearSucc :: Node -> b -> Context' a b -> Context' a b
-clearSucc v _ (p,l,s) = (p,l,filter ((/=v).snd) s)
+clearSucc v _ (p,l,s) = (p,l,filter ((/=v) . snd) s)
 
 clearPred :: Node -> b -> Context' a b -> Context' a b
-clearPred v _ (p,l,s) = (filter ((/=v).snd) p,l,s)
+clearPred v _ (p,l,s) = (filter ((/=v) . snd) p,l,s)
 
 updAdj :: Adj b -> (b -> Context' a b -> Context' a b) -> GraphRep a b -> GraphRep a b
 updAdj adj f g = foldl' (\g' (l,v) -> M.adjust (f l) v g') g adj

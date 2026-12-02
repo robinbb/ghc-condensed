@@ -51,8 +51,8 @@ get_rh1
 
 get_rh1 el_det_fac asb_table v_steer p_steer (p,(u1,u2)) =
 	(
-		s_listArray n_bnds (map (sum.(map fst)) pair_list),
-		s_listArray n_bnds (map (sum.(map snd)) pair_list)
+		s_listArray n_bnds (map (sum . (map fst)) pair_list),
+		s_listArray n_bnds (map (sum . (map snd)) pair_list)
 	)
 	where
 	pair_list =
@@ -147,9 +147,9 @@ get_rh3
 get_rh3 el_det_fac asb_table p_steer del_p =
 	(
 		s_amap (\x->x/3)
-		(s_listArray n_bnds (map (sum.(map fst)) pair_list)),
+		(s_listArray n_bnds (map (sum . (map fst)) pair_list)),
 		s_amap (\x->x/3)
-		(s_listArray n_bnds (map (sum.(map snd)) pair_list))
+		(s_listArray n_bnds (map (sum . (map snd)) pair_list))
 	)
 	where
 	pair_list =

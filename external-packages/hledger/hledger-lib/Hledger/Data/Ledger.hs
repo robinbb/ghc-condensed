@@ -97,7 +97,7 @@ ledgerTopAccounts = asubs . headDef nullacct . laccounts
 
 -- | List a ledger's bottom-level (subaccount-less) accounts, in tree order.
 ledgerLeafAccounts :: Ledger -> [Account BalanceData]
-ledgerLeafAccounts = filter (null.asubs) . laccounts
+ledgerLeafAccounts = filter (null . asubs) . laccounts
 
 -- | List a ledger's postings, in the order parsed.
 ledgerPostings :: Ledger -> [Posting]

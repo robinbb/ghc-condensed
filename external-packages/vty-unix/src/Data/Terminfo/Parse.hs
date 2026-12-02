@@ -127,7 +127,7 @@ constructCapExpression capString buildResults =
                 { capOps = outCapOps buildResults
                 -- The cap bytes are the lower 8 bits of the input
                 -- string's characters.
-                , capBytes = Vector.fromList $ map (toEnum.fromEnum) capString
+                , capBytes = Vector.fromList $ map (toEnum . fromEnum) capString
                 , sourceString = capString
                 , paramCount = outParamCount buildResults
                 , paramOps = outParamOps buildResults

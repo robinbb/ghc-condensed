@@ -137,7 +137,7 @@ mapFlipped f (FlippedSeal x) = FlippedSeal (f x)
 headPermutationsRL :: Commute p => RL p x y -> [RL p x y]
 headPermutationsRL NilRL = []
 headPermutationsRL (p:<:ps) =
-    (p:<:ps) : mapMaybe (swapfirstRL.(p:<:)) (headPermutationsRL ps)
+    (p:<:ps) : mapMaybe (swapfirstRL . (p:<:)) (headPermutationsRL ps)
         where swapfirstRL (p1:<:p2:<:xs) = do p1':>p2' <- commute (p2:>p1)
                                               Just $ p2':<:p1':<:xs
               swapfirstRL _ = Nothing

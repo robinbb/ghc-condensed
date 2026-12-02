@@ -217,7 +217,7 @@ journalAddBudgetGoalTransactions bopts ropts reportspan j =
 --
 journalWithBudgetAccountNames :: S.Set AccountName -> Bool -> Journal -> Journal
 journalWithBudgetAccountNames budgetedaccts showunbudgeted j =
-  dbg5With (("budget account names: "++).pshow.journalAccountNamesUsed) $
+  dbg5With (("budget account names: "++) . pshow . journalAccountNamesUsed) $
   j { jtxns = remapTxn <$> jtxns j }
   where
     remapTxn = txnTieKnot . transactionTransformPostings remapPosting

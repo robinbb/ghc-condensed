@@ -340,7 +340,7 @@ postingAsLines elideamount onelineamounts acctwidth amtwidth p =
       where
         shownAssertions = replicate (length shownAmounts - 1) mempty ++ [assertion]
           where
-            assertion = maybe mempty ((WideBuilder (TB.singleton ' ') 1 <>).showBalanceAssertion) $ pbalanceassertion p
+            assertion = maybe mempty ((WideBuilder (TB.singleton ' ') 1 <>) . showBalanceAssertion) $ pbalanceassertion p
 
     -- pad to the maximum account name width, plus 2 to leave room for status flags, to keep amounts aligned
     statusandaccount = postingIndent . fitText (Just $ 2 + acctwidth) Nothing False True $ pstatusandacct p

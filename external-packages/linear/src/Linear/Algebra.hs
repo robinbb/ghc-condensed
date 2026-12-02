@@ -121,7 +121,7 @@ instance Num r => Coalgebra r (E V4) where
   counital f = f ex + f ey + f ez + f ew
 
 instance Num r => Coalgebra r (E Complex) where
-  comult f = \i j -> c^.el i.el j where
+  comult f = \i j -> c^.el i . el j where
     c = (f ee :+ 0) :+ (0 :+ f ei)
   counital f = f ee + f ei
 

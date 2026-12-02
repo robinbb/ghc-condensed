@@ -808,7 +808,7 @@ makeClassyClass ::
   [(DefName, (OpticType, OpticStab, [(Name, Int, [Int])]))] ->
   DecQ
 makeClassyClass className methodName s defs = do
-  let ss   = map (stabToS . (^. _2._2)) defs
+  let ss   = map (stabToS . (^. _2 . _2)) defs
   (sub,s') <- unifyTypes (s : ss)
   c <- newName "c"
   let vars     = D.freeVariablesWellScoped [s']

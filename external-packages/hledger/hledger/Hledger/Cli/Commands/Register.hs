@@ -286,7 +286,7 @@ similarPosting :: [Posting] -> String -> Maybe Posting
 similarPosting ps desc =
   let matches =
           sortBy compareRelevanceAndRecency
-                     $ filter ((> threshold).fst)
+                     $ filter ((> threshold) . fst)
                      [(maybe 0 (\t -> compareDescriptions desc (T.unpack $ tdescription t)) (ptransaction p), p) | p <- ps]
               where
                 compareRelevanceAndRecency (n1,p1) (n2,p2) = compare (n2,postingDate p2) (n1,postingDate p1)

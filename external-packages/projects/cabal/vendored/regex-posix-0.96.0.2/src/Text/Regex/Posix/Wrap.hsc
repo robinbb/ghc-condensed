@@ -484,7 +484,7 @@ wrapMatchAll regex@(Regex regex_fptr compileOptions flags) cstr = do
                 case result of
                   Right Nothing -> return (Right (acc []))
                   Right (Just parts@(whole:_)) -> let ma = toMA pos parts
-                                                 in loop (acc.(ma:)) pos whole
+                                                 in loop (acc . (ma:)) pos whole
                   Left err -> return (Left err)
                   Right (Just []) -> return (Right (acc [(toMA pos [])])) -- should never happen
           result <- doMatch regex_ptr cstr nsub p_match flags

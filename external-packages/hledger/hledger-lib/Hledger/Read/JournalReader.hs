@@ -450,7 +450,7 @@ includedirectivep iopts = do
       let
         files3 =
           dbg6 (parentf <> " include: matched files (excluding current file)") $
-          filter (not.(`elem` cparentf)) files2
+          filter (not . (`elem` cparentf)) files2
 
       return files3
 

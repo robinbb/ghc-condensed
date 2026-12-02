@@ -251,7 +251,7 @@ gather (R m)
   = R (\k -> gath id (m (\a -> return (\s -> k (s,a)))))
  where
   gath :: (String -> String) -> P (String -> P b) -> P b
-  gath l (Get f)      = Get (\c -> gath (l.(c:)) (f c))
+  gath l (Get f)      = Get (\c -> gath (l . (c:)) (f c))
   gath _ Fail         = Fail
   gath l (Look f)     = Look (\s -> gath l (f s))
   gath l (Result k p) = k (l []) <|> gath l p

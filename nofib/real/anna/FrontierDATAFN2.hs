@@ -41,7 +41,7 @@ fdImprove :: (Route -> Route) ->    -- coercion function
 fdImprove coerce memo dss naive max0_super min1_super
    = let
          (zero_result_pairs, one_result_pairs)
-            = splitList (fdIsZero.coerce.second) memo
+            = splitList (fdIsZero . coerce . second) memo
          zero_nodes_max
             = avMaxfrel (map (MkFrel . first) zero_result_pairs)
          one_nodes_min
@@ -92,14 +92,14 @@ fdFind s_or_l hexpr (Func dss (Lift1 dts)) small_argds big_argds
        coerce naive min1_ilf memo
    = let
          (better_lf_max0, better_lf_min1)
-            = fdImprove (fdLo1.coerce) memo small_argds naive
+            = fdImprove (fdLo1 . coerce) memo small_argds naive
                         max0_prev_lf min1_prev_lf
          (lofact, lofact_memo_additions)
             = fdFs2 s_or_l hexpr small_argds big_argds
                     ( {-min1_ilf `avGLBmin1frontier`-} better_lf_min1)
-                       better_lf_max0 (fdLo1.coerce)
+                       better_lf_max0 (fdLo1 . coerce)
          useful_lofact_memo
-            = filter (not.fdIsZero.fdLo1.coerce.second)
+            = filter (not . fdIsZero . fdLo1 . coerce . second)
                      (lofact_memo_additions ++ memo)
 
          min1_lofact
@@ -119,28 +119,28 @@ fdFind s_or_l hexpr (Func dss (Lift2 dts)) small_argds big_argds
        coerce naive min1_ilf memo
    = let
          (better_lf_max0, better_lf_min1)
-            = fdImprove (fdLo2.coerce) memo small_argds naive
+            = fdImprove (fdLo2 . coerce) memo small_argds naive
                         max0_prev_lf min1_prev_lf
          (lofact, lofact_memo_additions)
             = fdFs2 s_or_l hexpr small_argds big_argds
                     ( {-min1_ilf `avGLBmin1frontier`-} better_lf_min1)
-                                         better_lf_max0 (fdLo2.coerce)
+                                         better_lf_max0 (fdLo2 . coerce)
          useful_lofact_memo
-            = filter (not.fdIsZero.fdLo2.coerce.second)
+            = filter (not . fdIsZero . fdLo2 . coerce . second)
                      (lofact_memo_additions ++ memo)
 
          min1_lofact
             = case lofact of {Min1Max0 lf_ar lf_f1 lf_f0 -> lf_f1}
 
          (better_mf_max0, better_mf_min1)
-            = fdImprove (fdMid2.coerce) useful_lofact_memo small_argds naive
+            = fdImprove (fdMid2 . coerce) useful_lofact_memo small_argds naive
                         max0_prev_mf min1_prev_mf
          (midfact, midfact_memo_additions)
             = fdFs2 s_or_l hexpr small_argds big_argds
                     ( {-min1_lofact `avGLBmin1frontier`-} better_mf_min1)
-                                          better_mf_max0 (fdMid2.coerce)
+                                          better_mf_max0 (fdMid2 . coerce)
          useful_midfact_memo
-            = filter (not.fdIsZero.fdMid2.coerce.second)
+            = filter (not . fdIsZero . fdMid2 . coerce . second)
                      (midfact_memo_additions ++ useful_lofact_memo)
 
          min1_midfact

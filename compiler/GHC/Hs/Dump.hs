@@ -282,7 +282,7 @@ showAstData bs ba a0 = blankLine $$ showAstData' a0
             annotationTypedBracket :: BracketAnn (EpToken "[||") (EpToken "[e||") -> SDoc
             annotationTypedBracket = annotationBracket
 
-            annotationBracket ::forall n h .(Data n, Data h, Typeable n, Typeable h)
+            annotationBracket ::forall n h . (Data n, Data h, Typeable n, Typeable h)
               => BracketAnn n h -> SDoc
             annotationBracket a = case ba of
              BlankEpAnnotations -> parens
@@ -375,7 +375,7 @@ showAstData bs ba a0 = blankLine $$ showAstData' a0
             annotationNoEpAnns :: EpAnn NoEpAnns -> SDoc
             annotationNoEpAnns = annotation' (text "EpAnn NoEpAnns")
 
-            annotation' :: forall a .(Data a, Typeable a)
+            annotation' :: forall a . (Data a, Typeable a)
                        => SDoc -> EpAnn a -> SDoc
             annotation' tag anns = case ba of
              BlankEpAnnotations -> parens (text "blanked:" <+> tag)

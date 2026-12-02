@@ -35,7 +35,7 @@ placePiece new board pos
 empty :: (Int,Int) -> Board -> Bool
 empty (x,y) board = isEmpty ((board !! (y-1)) !! (x-1))
 
-fullBoard b = all (not.isEmpty) (concat b)
+fullBoard b = all (not . isEmpty) (concat b)
 
 newPositions :: Piece -> Board -> [Board]
 newPositions piece board =

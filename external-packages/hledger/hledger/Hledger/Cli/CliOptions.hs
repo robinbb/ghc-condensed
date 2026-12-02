@@ -529,7 +529,7 @@ parseCommandHelp t =
           then (drop 1 $ init l3, ls)
           else ([], l3:ls)
         (preamblels, rest2) = break (== "Flags:") $ dropWhile null rest
-        postamblels = dropWhile null $ dropWhile (not.null) rest2
+        postamblels = dropWhile null $ dropWhile (not . null) rest2
         preamble = unlines $ reverse $ dropWhile null $ reverse preamblels
         postamble = unlines postamblels
     _ -> Nothing  -- error' "misformatted command help text file"
@@ -929,14 +929,14 @@ instance HasInputOpts CliOpts where
     inputOpts = inputopts
 
 instance HasBalancingOpts CliOpts where
-    balancingOpts = inputOpts.balancingOpts
+    balancingOpts = inputOpts . balancingOpts
 
 instance HasReportSpec CliOpts where
     reportSpec = reportspec
 
 instance HasReportOptsNoUpdate CliOpts where
-    reportOptsNoUpdate = reportSpec.reportOptsNoUpdate
+    reportOptsNoUpdate = reportSpec . reportOptsNoUpdate
 
 instance HasReportOpts CliOpts where
-    reportOpts = reportSpec.reportOpts
+    reportOpts = reportSpec . reportOpts
 

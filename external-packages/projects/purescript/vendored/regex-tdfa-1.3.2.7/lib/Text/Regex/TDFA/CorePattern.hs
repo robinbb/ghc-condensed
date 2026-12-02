@@ -193,7 +193,7 @@ tagWrapNullView a b oldNV =
 -- For PGroup, need to prepend reset tasks before others in nullView
 addGroupResetsToNullView :: [Tag] -> Tag -> NullView -> NullView
 addGroupResetsToNullView groupResets groupSet nv = [ (test, prepend (append tags) ) | (test,tags) <- nv ]
-  where prepend = foldr (\h t -> (h:).t) id . map (\tag->(tag,PreUpdate ResetGroupStopTask)) $ groupResets
+  where prepend = foldr (\h t -> (h:) . t) id . map (\tag->(tag,PreUpdate ResetGroupStopTask)) $ groupResets
         append = (++[(groupSet,PreUpdate SetGroupStopTask)])
 
 -- For PStar, need to put in the orbit TagTasks
@@ -205,7 +205,7 @@ orbitWrapNullView mOrbit orbitResets oldNV =
                       return (oldTests,prepend oldTasks)
     (Just o,_) -> do (oldTests,oldTasks) <- oldNV
                      return (oldTests,prepend $ [(o,PreUpdate EnterOrbitTask)] ++ oldTasks ++ [(o,PreUpdate LeaveOrbitTask)])
-  where prepend = foldr (\h t -> (h:).t) id . map (\tag->(tag,PreUpdate ResetOrbitTask)) $ orbitResets
+  where prepend = foldr (\h t -> (h:) . t) id . map (\tag->(tag,PreUpdate ResetOrbitTask)) $ orbitResets
 
 -- The NullViews are ordered, and later test sets that contain the
 -- tests from any earlier entry will never be chosen.  This function
@@ -396,7 +396,7 @@ patternToQ compOpt (pOrig,(maxGroupIndex,_)) = (tnfa,aTags,aGroups) where
                 children :: [GroupIndex]
                 children = norep . sort . map thisIndex
                            -- filter to get only immediate children (efficiency)
-                           . filter ((this==).parentIndex) $ gs
+                           . filter ((this==) . parentIndex) $ gs
             in concatMap (map flagTag . (aGroups!)) (this:children)
 
   -- combineConcat is a partial function: Must not pass in an empty list

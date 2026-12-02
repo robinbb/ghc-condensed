@@ -68,7 +68,7 @@ instance Show HaskellChar where
       UniLarge  -> showString "UU"
       UniSmall  -> showString "UL"
 
-  showList s = showChar '"' . foldr ((.).shC) id s . showChar '"'
+  showList s = showChar '"' . foldr ((.) . shC) id s . showChar '"'
     where
       shC h =
         case h of

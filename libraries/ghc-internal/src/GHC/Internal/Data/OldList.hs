@@ -1242,13 +1242,13 @@ foldr7_left _  z _ _ _      _      _      _      _      _      = z
 
 {-# RULES
 
-"foldr4/left"   forall k z (g::forall b.(a->b->b)->b->b).
+"foldr4/left"   forall k z (g::forall b. (a->b->b)->b->b).
                   foldr4 k z (build g) = g (foldr4_left k z) (\_ _ _ -> z)
-"foldr5/left"   forall k z (g::forall b.(a->b->b)->b->b).
+"foldr5/left"   forall k z (g::forall b. (a->b->b)->b->b).
                   foldr5 k z (build g) = g (foldr5_left k z) (\_ _ _ _ -> z)
-"foldr6/left"   forall k z (g::forall b.(a->b->b)->b->b).
+"foldr6/left"   forall k z (g::forall b. (a->b->b)->b->b).
                   foldr6 k z (build g) = g (foldr6_left k z) (\_ _ _ _ _ -> z)
-"foldr7/left"   forall k z (g::forall b.(a->b->b)->b->b).
+"foldr7/left"   forall k z (g::forall b. (a->b->b)->b->b).
                   foldr7 k z (build g) = g (foldr7_left k z) (\_ _ _ _ _ _ -> z)
 
 "zipWith4" [~1] forall f as bs cs ds.

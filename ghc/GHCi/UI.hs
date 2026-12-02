@@ -3065,7 +3065,7 @@ browseModule bang modl exports_only = do
                       compare `on` (map (fmap (map (unpackFS . moduleNameFS))) . fst)
             grp []            = []
             grp mts@((m,_):_) = (m,map snd g) : grp ng
-              where (g,ng) = partition ((==m).fst) mts
+              where (g,ng) = partition ((==m) . fst) mts
 
         let prettyThings, prettyThings' :: [SDoc]
             prettyThings = map pretty things
@@ -3225,7 +3225,7 @@ setGHCContextFromGHCiState = do
       -- until such time as the module reappears again.  So we ignore
       -- the actual exception thrown by checkAdd, using tryBool to
       -- turn it into a Bool.
-  iidecls <- filterM (tryBool.checkAdd) (transient_ctx st ++ remembered_ctx st)
+  iidecls <- filterM (tryBool . checkAdd) (transient_ctx st ++ remembered_ctx st)
 
   prel_iidecls <- getImplicitPreludeImports iidecls
   valid_prel_iidecls <- filterM (tryBool . checkAdd) prel_iidecls
@@ -3481,7 +3481,7 @@ setLocalConfigBehaviour s
   | otherwise = reportError (GhciCommandSyntaxError "set local-config { source | ignore }")
 
 setStop str@(c:_) | isDigit c
-  = do let (nm_str,rest) = break (not.isDigit) str
+  = do let (nm_str,rest) = break (not . isDigit) str
            nm = read nm_str
        st <- getGHCiState
        let old_breaks = breaks st
@@ -3776,7 +3776,7 @@ unsetOptions str
      in case rest3 of
           opt:_ -> liftIO (putStrLn ("unknown option: '" ++ opt ++ "'"))
           [] -> do
-             mapM_ (fromJust.flip lookup defaulters) other_opts
+             mapM_ (fromJust . flip lookup defaulters) other_opts
 
              mapM_ unsetOpt plus_opts
 

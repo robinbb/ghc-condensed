@@ -202,7 +202,7 @@ handleMenuBarEvent which e@(VtyEvent (Vty.EvKey Vty.KLeft [])) = do
     -- Since this key might be handled by the open menu, try that first
     -- and only switch menus if it wasn't handled by the menu.
     handled <- withOpenMenu which $ \(idx, _) ->
-        handleMenuEvent (which.menuBarMenusL.ix idx) e
+        handleMenuEvent (which . menuBarMenusL . ix idx) e
 
     when (not handled) $
         which %= openPreviousMenu
@@ -212,7 +212,7 @@ handleMenuBarEvent which e@(VtyEvent (Vty.EvKey Vty.KRight [])) = do
     -- Since this key might be handled by the open menu, try that first
     -- and only switch menus if it wasn't handled by the menu.
     handled <- withOpenMenu which $ \(idx, _) ->
-        handleMenuEvent (which.menuBarMenusL.ix idx) e
+        handleMenuEvent (which . menuBarMenusL . ix idx) e
 
     when (not handled) $
         which %= openNextMenu
@@ -222,9 +222,9 @@ handleMenuBarEvent which e@(MouseDown n _ _ _) = do
     mb <- use which
     case getMenuTitleMatch mb n of
         Nothing -> withOpenMenu which $ \(idx, _) ->
-            handleMenuEvent (which.menuBarMenusL.ix idx) e
+            handleMenuEvent (which . menuBarMenusL . ix idx) e
         Just (i, _) -> do
-            mMatchingMenu <- preuse (which.menuBarMenusL.ix i)
+            mMatchingMenu <- preuse (which . menuBarMenusL . ix i)
             case mMatchingMenu of
                 Nothing -> return ()
                 Just matchingMenu ->
@@ -234,7 +234,7 @@ handleMenuBarEvent which e@(MouseDown n _ _ _) = do
             return True
 handleMenuBarEvent which e =
     withOpenMenu which $ \(idx, _) ->
-        handleMenuEvent (which.menuBarMenusL.ix idx) e
+        handleMenuEvent (which . menuBarMenusL . ix idx) e
 
 -- | Given a menu bar with an open menu, switch the open menu to the one
 -- preceding the currently open one, or do nothing if no menu is open.
@@ -258,18 +258,18 @@ openNextMenu mb = fromMaybe mb $ do
 
 -- | Close all open menus in this menu bar.
 closeAllMenus :: MenuBar s n k -> MenuBar s n k
-closeAllMenus mb = mb & menuBarMenusL.each %~ closeMenu
+closeAllMenus mb = mb & menuBarMenusL . each %~ closeMenu
 
 -- | Open the menu at the specified index, closing any other open menus
 -- in the menu bar. If the index is invalid, this does nothing.
 openMenuAtIndex :: Int -> MenuBar s n k -> MenuBar s n k
-openMenuAtIndex i mb = (closeAllMenus mb) & menuBarMenusL.ix i %~ openMenu
+openMenuAtIndex i mb = (closeAllMenus mb) & menuBarMenusL . ix i %~ openMenu
 
 -- | Set the menu orientation of the menu bar and all of its menus. For
 -- details, see 'setMenuOrientation'.
 setMenuBarOrientation :: MenuOrientation -> MenuBar s n k -> MenuBar s n k
 setMenuBarOrientation o mb = mb & menuBarOrientationL .~ o
-                                & menuBarMenusL.each %~ setMenuOrientation o
+                                & menuBarMenusL . each %~ setMenuOrientation o
 
 -- | Toggle the open state of the menu at the specified index. If
 -- toggling to open, this will close any other open menus in the menu

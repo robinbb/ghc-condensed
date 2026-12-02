@@ -1365,10 +1365,10 @@ pkgDescrFieldDescrs :: [FieldDescr PackageDescription]
 pkgDescrFieldDescrs =
     [ simpleField "name"
            disp                   parse
-           (pkgName.package)      (\name pkg -> pkg{package=(package pkg){pkgName=name}})
+           (pkgName . package)      (\name pkg -> pkg{package=(package pkg){pkgName=name}})
  , simpleField "version"
            disp                   parse
-           (pkgVersion.package)   (\ver pkg -> pkg{package=(package pkg){pkgVersion=ver}})
+           (pkgVersion . package)   (\ver pkg -> pkg{package=(package pkg){pkgVersion=ver}})
  , simpleField "cabal-version"
            (either disp disp)     (liftM Left parse +++ liftM Right parse)
            specVersionRaw         (\v pkg -> pkg{specVersionRaw=v})

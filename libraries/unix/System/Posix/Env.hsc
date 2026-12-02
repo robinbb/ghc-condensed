@@ -82,7 +82,7 @@ getEnvironmentPrim = Internal.getEnvironmentPrim >>= mapM peekFilePath
 getEnvironment :: IO [(String,String)] {- ^ @[(key,value)]@ -}
 getEnvironment = do
   env <- getEnvironmentPrim
-  return $ map (dropEq.(break ((==) '='))) env
+  return $ map (dropEq . (break ((==) '='))) env
  where
    dropEq (x,'=':ys) = (x,ys)
    dropEq (x,_)      = error $ "getEnvironment: insane variable " ++ x

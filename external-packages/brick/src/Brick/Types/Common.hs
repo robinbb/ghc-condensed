@@ -46,10 +46,10 @@ newtype Location = Location { loc :: (Int, Int)
 suffixLenses ''Location
 
 instance Field1 Location Location Int Int where
-    _1 = locL._1
+    _1 = locL . _1
 
 instance Field2 Location Location Int Int where
-    _2 = locL._2
+    _2 = locL . _2
 
 -- | The origin (upper-left corner).
 origin :: Location

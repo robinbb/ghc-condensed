@@ -245,8 +245,8 @@ reportExtent n p =
     Widget (hSize p) (vSize p) $ do
         result <- render p
         let ext = Extent n (Location (0, 0)) sz
-            sz = ( result^.imageL.to V.imageWidth
-                 , result^.imageL.to V.imageHeight
+            sz = ( result^.imageL . to V.imageWidth
+                 , result^.imageL . to V.imageHeight
                  )
         -- If the reported extent also has a visibility request
         -- from EventM via makeVisible, add a visibility request to
@@ -416,7 +416,7 @@ padLeft padding p =
               Max -> c^.availWidthL
               Pad i -> c^.availWidthL - i
         result <- render $ hLimit lim p
-        render $ (f $ vLimit (result^.imageL.to V.imageHeight) $ fill ' ') <+>
+        render $ (f $ vLimit (result^.imageL . to V.imageHeight) $ fill ' ') <+>
                  (Widget Fixed Fixed $ return result)
 
 -- | Pad the specified widget on the right. If max padding is used,
@@ -434,7 +434,7 @@ padRight padding p =
               Pad i -> c^.availWidthL - i
         result <- render $ hLimit lim p
         render $ (Widget Fixed Fixed $ return result) <+>
-                 (f $ vLimit (result^.imageL.to V.imageHeight) $ fill ' ')
+                 (f $ vLimit (result^.imageL . to V.imageHeight) $ fill ' ')
 
 -- | Pad the specified widget on the top. If max padding is used, this
 -- grows greedily vertically; otherwise it defers to the padded widget.
@@ -449,7 +449,7 @@ padTop padding p =
               Max -> c^.availHeightL
               Pad i -> c^.availHeightL - i
         result <- render $ vLimit lim p
-        render $ (f $ hLimit (result^.imageL.to V.imageWidth) $ fill ' ') <=>
+        render $ (f $ hLimit (result^.imageL . to V.imageWidth) $ fill ' ') <=>
                  (Widget Fixed Fixed $ return result)
 
 -- | Pad the specified widget on the bottom. If max padding is used,
@@ -467,7 +467,7 @@ padBottom padding p =
               Pad i -> c^.availHeightL - i
         result <- render $ vLimit lim p
         render $ (Widget Fixed Fixed $ return result) <=>
-                 (f $ hLimit (result^.imageL.to V.imageWidth) $ fill ' ')
+                 (f $ hLimit (result^.imageL . to V.imageWidth) $ fill ' ')
 
 -- | Pad a widget on the left and right. Defers to the padded widget for
 -- growth policy.
@@ -685,7 +685,7 @@ renderBox br ws =
           renderHi prim = do
             remainingPrimary <- get
             result <- lift $ render $ limitPrimary br remainingPrimary prim
-            result <$ (put $! remainingPrimary - (result^.imageL.(to $ imagePrimary br)))
+            result <$ (put $! remainingPrimary - (result^.imageL . (to $ imagePrimary br)))
 
       (renderedHis, remainingPrimary) <-
         runStateT (traverse (traverse renderHi) his) (c ^. contextPrimary br)
@@ -762,8 +762,8 @@ cropExtraLayerToContext :: Result n -> RenderM n (Result n)
 cropExtraLayerToContext r = do
     ctx <- getContext
 
-    let hOff = r^.translationOffsetL.locationColumnL
-        vOff = r^.translationOffsetL.locationRowL
+    let hOff = r^.translationOffsetL . locationColumnL
+        vOff = r^.translationOffsetL . locationRowL
         leftCropAmt = abs $ min 0 hOff
         topCropAmt = abs $ min 0 vOff
         iWidth = V.imageWidth $ r^.imageL
@@ -798,10 +798,10 @@ catDynBorder towardsA towardsB a b
     -- horizontal border's 'BorderStyle'.
     |  dbStyle a == dbStyle b
     && dbAttr  a == dbAttr  b
-    && a ^. dbSegmentsL.towardsB.bsAcceptL
-    && b ^. dbSegmentsL.towardsA.bsOfferL
-    && not (a ^. dbSegmentsL.towardsB.bsDrawL) -- don't bother doing an update if we don't need to
-    = Just (a & dbSegmentsL.towardsB.bsDrawL .~ True)
+    && a ^. dbSegmentsL . towardsB . bsAcceptL
+    && b ^. dbSegmentsL . towardsA . bsOfferL
+    && not (a ^. dbSegmentsL . towardsB . bsDrawL) -- don't bother doing an update if we don't need to
+    = Just (a & dbSegmentsL . towardsB . bsDrawL .~ True)
     | otherwise = Nothing
 
 catDynBorders :: Lens' (Edges BorderSegment) BorderSegment
@@ -1664,7 +1664,7 @@ viewport vpname typ p =
       reqs <- lift $ gets (^.rsScrollRequestsL)
       let relevantRequests = snd <$> filter (\(n, _) -> n == vpname) reqs
       when (not $ null relevantRequests) $ do
-          mVp <- lift $ gets (^.viewportMapL.to (M.lookup vpname))
+          mVp <- lift $ gets (^.viewportMapL . to (M.lookup vpname))
           case mVp of
               Nothing -> error $ "BUG: viewport: viewport name " <> show vpname <> " absent from viewport map"
               Just vp -> do
@@ -1682,7 +1682,7 @@ viewport vpname typ p =
       -- If the sub-rendering requested visibility, update the scroll
       -- state accordingly
       when (not $ null $ initialResult^.visibilityRequestsL) $ do
-          mVp <- lift $ gets (^.viewportMapL.to (M.lookup vpname))
+          mVp <- lift $ gets (^.viewportMapL . to (M.lookup vpname))
           case mVp of
               Nothing -> error $ "BUG: viewport: viewport name " <> show vpname <> " absent from viewport map"
               Just vp -> do
@@ -1695,16 +1695,16 @@ viewport vpname typ p =
 
       -- If the size of the rendering changes enough to make the
       -- viewport offsets invalid, reset them
-      mVp <- lift $ gets (^.viewportMapL.to (M.lookup vpname))
+      mVp <- lift $ gets (^.viewportMapL . to (M.lookup vpname))
       vp <- case mVp of
           Nothing -> error $ "BUG: viewport: viewport name " <> show vpname <> " absent from viewport map"
           Just v -> return v
 
       let img = initialResult^.imageL
-          fixTop v = if V.imageHeight img < v^.vpSize._2
+          fixTop v = if V.imageHeight img < v^.vpSize . _2
                    then v & vpTop .~ 0
                    else v
-          fixLeft v = if V.imageWidth img < v^.vpSize._1
+          fixLeft v = if V.imageWidth img < v^.vpSize . _1
                    then v & vpLeft .~ 0
                    else v
           updateContentSize v = v & vpContentSize .~ (V.imageWidth img, V.imageHeight img)
@@ -1737,9 +1737,9 @@ viewport vpname typ p =
                                                         vpname
                                                         vsbClickableConstr
                                                         showVHandles
-                                                        (vpFinal^.vpSize._2)
+                                                        (vpFinal^.vpSize . _2)
                                                         (vpFinal^.vpTop)
-                                                        (vpFinal^.vpContentSize._2)
+                                                        (vpFinal^.vpContentSize . _2)
                       combine = case orientation of
                           OnLeft -> (<+>)
                           OnRight -> flip (<+>)
@@ -1751,9 +1751,9 @@ viewport vpname typ p =
                                                           vpname
                                                           hsbClickableConstr
                                                           showHHandles
-                                                          (vpFinal^.vpSize._1)
+                                                          (vpFinal^.vpSize . _1)
                                                           (vpFinal^.vpLeft)
-                                                          (vpFinal^.vpContentSize._1)
+                                                          (vpFinal^.vpContentSize . _1)
                       combine = case orientation of
                           OnTop -> (<=>)
                           OnBottom -> flip (<=>)
@@ -1761,8 +1761,8 @@ viewport vpname typ p =
 
       -- Return the translated result with the visibility requests
       -- discarded
-      let translatedSize = ( translated^.imageL.to V.imageWidth
-                           , translated^.imageL.to V.imageHeight
+      let translatedSize = ( translated^.imageL . to V.imageWidth
+                           , translated^.imageL . to V.imageHeight
                            )
       case translatedSize of
           (0, 0) -> do
@@ -1770,8 +1770,8 @@ viewport vpname typ p =
               return $ emptyResult & imageL .~ spaceFill
           _ -> render $ addVScrollbar
                       $ addHScrollbar
-                      $ vLimit (vpFinal^.vpSize._2)
-                      $ hLimit (vpFinal^.vpSize._1)
+                      $ vLimit (vpFinal^.vpSize . _2)
+                      $ hLimit (vpFinal^.vpSize . _1)
                       $ padBottom Max
                       $ padRight Max
                       $ Widget Fixed Fixed $
@@ -2044,24 +2044,24 @@ scrollTo :: ViewportType -> ScrollRequest -> V.Image -> Viewport -> Viewport
 scrollTo Both _ _ _ = error "BUG: called scrollTo on viewport type 'Both'"
 scrollTo Vertical req img vp = vp & vpTop .~ newVStart
     where
-        newVStart = clamp 0 (V.imageHeight img - vp^.vpSize._2) adjustedAmt
+        newVStart = clamp 0 (V.imageHeight img - vp^.vpSize . _2) adjustedAmt
         adjustedAmt = case req of
             VScrollBy amt -> vp^.vpTop + amt
-            VScrollPage Up -> vp^.vpTop - vp^.vpSize._2
-            VScrollPage Down -> vp^.vpTop + vp^.vpSize._2
+            VScrollPage Up -> vp^.vpTop - vp^.vpSize . _2
+            VScrollPage Down -> vp^.vpTop + vp^.vpSize . _2
             VScrollToBeginning -> 0
-            VScrollToEnd -> V.imageHeight img - vp^.vpSize._2
+            VScrollToEnd -> V.imageHeight img - vp^.vpSize . _2
             SetTop i -> i
             _ -> vp^.vpTop
 scrollTo Horizontal req img vp = vp & vpLeft .~ newHStart
     where
-        newHStart = clamp 0 (V.imageWidth img - vp^.vpSize._1) adjustedAmt
+        newHStart = clamp 0 (V.imageWidth img - vp^.vpSize . _1) adjustedAmt
         adjustedAmt = case req of
             HScrollBy amt -> vp^.vpLeft + amt
-            HScrollPage Up -> vp^.vpLeft - vp^.vpSize._1
-            HScrollPage Down -> vp^.vpLeft + vp^.vpSize._1
+            HScrollPage Up -> vp^.vpLeft - vp^.vpSize . _1
+            HScrollPage Down -> vp^.vpLeft + vp^.vpSize . _1
             HScrollToBeginning -> 0
-            HScrollToEnd -> V.imageWidth img - vp^.vpSize._1
+            HScrollToEnd -> V.imageWidth img - vp^.vpSize . _1
             SetLeft i -> i
             _ -> vp^.vpLeft
 
@@ -2070,10 +2070,10 @@ scrollToView Both _ _ = error "BUG: called scrollToView on 'Both' type viewport"
 scrollToView Vertical rq vp = vp & vpTop .~ newVStart
     where
         curStart = vp^.vpTop
-        curEnd = curStart + vp^.vpSize._2
-        reqStart = rq^.vrPositionL.locationRowL
+        curEnd = curStart + vp^.vpSize . _2
+        reqStart = rq^.vrPositionL . locationRowL
 
-        reqEnd = rq^.vrPositionL.locationRowL + rq^.vrSizeL._2
+        reqEnd = rq^.vrPositionL . locationRowL + rq^.vrSizeL . _2
         newVStart :: Int
         newVStart = if reqStart < vStartEndVisible
                    then reqStart
@@ -2084,10 +2084,10 @@ scrollToView Vertical rq vp = vp & vpTop .~ newVStart
 scrollToView Horizontal rq vp = vp & vpLeft .~ newHStart
     where
         curStart = vp^.vpLeft
-        curEnd = curStart + vp^.vpSize._1
-        reqStart = rq^.vrPositionL.locationColumnL
+        curEnd = curStart + vp^.vpSize . _1
+        reqStart = rq^.vrPositionL . locationColumnL
 
-        reqEnd = rq^.vrPositionL.locationColumnL + rq^.vrSizeL._1
+        reqEnd = rq^.vrPositionL . locationColumnL + rq^.vrSizeL . _1
         newHStart :: Int
         newHStart = if reqStart < hStartEndVisible
                    then reqStart
@@ -2109,8 +2109,8 @@ visible :: Widget n -> Widget n
 visible p =
     Widget (hSize p) (vSize p) $ do
       result <- render p
-      let imageSize = ( result^.imageL.to V.imageWidth
-                      , result^.imageL.to V.imageHeight
+      let imageSize = ( result^.imageL . to V.imageWidth
+                      , result^.imageL . to V.imageHeight
                       )
       -- The size of the image to be made visible in a viewport must have
       -- non-zero size in both dimensions.

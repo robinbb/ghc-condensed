@@ -46,7 +46,7 @@ data Invocation = Invocation {
 
 setEnv :: String -> String -> Invocation -> Invocation
 setEnv var val Invocation {..} = Invocation{
-        environment = (var,val) : Prelude.filter ((/=var).fst) environment
+        environment = (var,val) : Prelude.filter ((/=var) . fst) environment
         ,..
         }
 

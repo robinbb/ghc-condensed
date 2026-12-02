@@ -91,7 +91,7 @@ eaMakeApChain (((v, vtype), vaptype):rest) app
 eaMakeNewArgs :: Int -> [Naam] -> [Naam]
 
 eaMakeNewArgs n vs
-   = let leadingvs = filter (not.null) (map (takeWhile (== 'v')) vs)
+   = let leadingvs = filter (not . null) (map (takeWhile (== 'v')) vs)
          root = last (sort ("":leadingvs)) ++ "v"
          newNames = map f (1 `myIntsFromTo` n)
          f n = root ++ show (n :: Int)

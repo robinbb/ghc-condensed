@@ -272,7 +272,7 @@ dotquantityp :: TextParser m Hours
 dotquantityp = do
   -- dp "dotquantityp"
   char '.'
-  dots <- many (oneOf ['.', ' ']) <&> filter (not.isSpace)
+  dots <- many (oneOf ['.', ' ']) <&> filter (not . isSpace)
   return $ fromIntegral (1 + length dots) / 4
 
 -- | Parse a quantity written as a line of one or more letters,
@@ -283,7 +283,7 @@ letterquantitiesp =
   -- dp "letterquantitiesp"
   do
     letter1 <- letterChar
-    letters <- many (letterChar <|> spacenonewline) <&> filter (not.isSpace)
+    letters <- many (letterChar <|> spacenonewline) <&> filter (not . isSpace)
     let groups =
           [ (fromIntegral (length t) / 4, T.singleton c)
           | t@(c:_) <- group $ sort $ letter1:letters

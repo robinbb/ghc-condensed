@@ -202,7 +202,7 @@ mkMessageOpts opts@(MkMakeMessageOpts {mmGenType = genType, mmTypeSuffix = postf
     files <- qRunIO $ getDirectoryContents folder
     let files' = filter (`notElem` [".", ".."]) files
     (filess, contents) <- qRunIO $ unzip . catMaybes <$> mapM (loadLang folder) files'
-    (mapM_.mapM_) addDependentFile filess
+    (mapM_ . mapM_) addDependentFile filess
     let contents' = Map.toList $ Map.fromListWith (++) contents
     sdef <-
         case lookup lang contents' of

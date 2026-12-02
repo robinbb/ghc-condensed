@@ -387,7 +387,7 @@ accountDeclarationOrderAndName a = (adeclarationorder', aname a)
 
 -- | Search an account list by name.
 lookupAccount :: AccountName -> [Account a] -> Maybe (Account a)
-lookupAccount a = find ((==a).aname)
+lookupAccount a = find ((==a) . aname)
 
 -- debug helpers
 

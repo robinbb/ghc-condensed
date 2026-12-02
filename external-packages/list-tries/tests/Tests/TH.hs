@@ -190,7 +190,7 @@ modularName name modu =
 testName :: TestType -> String -> String
 testName Case test = test
 testName Property test =
-   let (s,num) = break isDigit.tail.dropWhile (/= '_') $ test
+   let (s,num) = break isDigit . tail . dropWhile (/= '_') $ test
     in concat
           [ s
           , if null num

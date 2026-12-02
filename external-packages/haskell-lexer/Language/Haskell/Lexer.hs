@@ -31,7 +31,7 @@ lexerPass1Only = layoutPre . rmSpace
 
 -- | Remove token that are not meaningful (e.g., white space and comments).
 rmSpace :: [PosToken] -> [PosToken]
-rmSpace = filter (notWhite.fst)
+rmSpace = filter (notWhite . fst)
 
 notWhite :: Token -> Bool
 notWhite t = t/=Whitespace &&

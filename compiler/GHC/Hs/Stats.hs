@@ -67,7 +67,7 @@ ppSourceStats short (L _ (HsModule{ hsmodExports = exports, hsmodImports = impor
       | not short   = hcat [text str, int n]
       | otherwise   = hcat [text (trim str), equals, int n, semi]
 
-    trim ls    = takeWhile (not.isSpace) (dropWhile isSpace ls)
+    trim ls    = takeWhile (not . isSpace) (dropWhile isSpace ls)
 
     (fixity_sigs, bind_tys, bind_specs, bind_inlines, generic_sigs)
         = count_sigs [d | SigD _ d <- decls]

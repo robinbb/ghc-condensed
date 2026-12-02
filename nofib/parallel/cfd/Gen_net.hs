@@ -61,7 +61,7 @@ get_node_list p_total v_total coord v_steer (all_bry,(x_fixed,y_fixed)) p_fixed 
 		where
 		get_mat_diag = \f22 -> sum (map f22 e_list)
 		f_s = \e_id@((_,(det,fac)),id) ->
-			det * (sum (map ((/ 6).abs) (((s_mat ())!^id) fac)))
+			det * (sum (map ((/ 6) . abs) (((s_mat ())!^id) fac)))
 		f_m ((_,(det,_)),id) = det * (get_m_r_sum id)
 
 ----------------------------------------------------------

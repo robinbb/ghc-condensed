@@ -97,18 +97,18 @@ type instance IxValue SecurityDefinitions = SecurityScheme
 instance Ixed SecurityDefinitions where ix n = (coerced :: Lens' SecurityDefinitions (Definitions SecurityScheme)). ix n
 instance At   SecurityDefinitions where at n = (coerced :: Lens' SecurityDefinitions (Definitions SecurityScheme)). at n
 
-instance HasParamSchema NamedSchema (ParamSchema 'SwaggerKindSchema) where paramSchema = schema.paramSchema
+instance HasParamSchema NamedSchema (ParamSchema 'SwaggerKindSchema) where paramSchema = schema . paramSchema
 
 -- HasType instances
-instance HasType Header (Maybe (SwaggerType ('SwaggerKindNormal Header))) where type_ = paramSchema.type_
-instance HasType Schema (Maybe (SwaggerType 'SwaggerKindSchema)) where type_ = paramSchema.type_
-instance HasType NamedSchema (Maybe (SwaggerType 'SwaggerKindSchema)) where type_ = paramSchema.type_
-instance HasType ParamOtherSchema (Maybe (SwaggerType 'SwaggerKindParamOtherSchema)) where type_ = paramSchema.type_
+instance HasType Header (Maybe (SwaggerType ('SwaggerKindNormal Header))) where type_ = paramSchema . type_
+instance HasType Schema (Maybe (SwaggerType 'SwaggerKindSchema)) where type_ = paramSchema . type_
+instance HasType NamedSchema (Maybe (SwaggerType 'SwaggerKindSchema)) where type_ = paramSchema . type_
+instance HasType ParamOtherSchema (Maybe (SwaggerType 'SwaggerKindParamOtherSchema)) where type_ = paramSchema . type_
 
 -- HasDefault instances
-instance HasDefault Header (Maybe Value) where default_ = paramSchema.default_
-instance HasDefault Schema (Maybe Value) where default_ = paramSchema.default_
-instance HasDefault ParamOtherSchema (Maybe Value) where default_ = paramSchema.default_
+instance HasDefault Header (Maybe Value) where default_ = paramSchema . default_
+instance HasDefault Schema (Maybe Value) where default_ = paramSchema . default_
+instance HasDefault ParamOtherSchema (Maybe Value) where default_ = paramSchema . default_
 
 -- OVERLAPPABLE instances
 
@@ -116,60 +116,60 @@ instance
   {-# OVERLAPPABLE #-}
   HasParamSchema s (ParamSchema t)
   => HasFormat s (Maybe Format) where
-  format = paramSchema.format
+  format = paramSchema . format
 
 instance
   {-# OVERLAPPABLE #-}
   HasParamSchema s (ParamSchema t)
   => HasItems s (Maybe (SwaggerItems t)) where
-  items = paramSchema.items
+  items = paramSchema . items
 
 instance
   {-# OVERLAPPABLE #-}
   HasParamSchema s (ParamSchema t)
   => HasMaximum s (Maybe Scientific) where
-  maximum_ = paramSchema.maximum_
+  maximum_ = paramSchema . maximum_
 
 instance {-# OVERLAPPABLE #-} HasParamSchema s (ParamSchema t)
   => HasExclusiveMaximum s (Maybe Bool) where
-  exclusiveMaximum = paramSchema.exclusiveMaximum
+  exclusiveMaximum = paramSchema . exclusiveMaximum
 
 instance {-# OVERLAPPABLE #-} HasParamSchema s (ParamSchema t)
   => HasMinimum s (Maybe Scientific) where
-  minimum_ = paramSchema.minimum_
+  minimum_ = paramSchema . minimum_
 
 instance {-# OVERLAPPABLE #-} HasParamSchema s (ParamSchema t)
   => HasExclusiveMinimum s (Maybe Bool) where
-  exclusiveMinimum = paramSchema.exclusiveMinimum
+  exclusiveMinimum = paramSchema . exclusiveMinimum
 
 instance {-# OVERLAPPABLE #-} HasParamSchema s (ParamSchema t)
   => HasMaxLength s (Maybe Integer) where
-  maxLength = paramSchema.maxLength
+  maxLength = paramSchema . maxLength
 
 instance {-# OVERLAPPABLE #-} HasParamSchema s (ParamSchema t)
   => HasMinLength s (Maybe Integer) where
-  minLength = paramSchema.minLength
+  minLength = paramSchema . minLength
 
 instance {-# OVERLAPPABLE #-} HasParamSchema s (ParamSchema t)
   => HasPattern s (Maybe Text) where
-  pattern = paramSchema.pattern
+  pattern = paramSchema . pattern
 
 instance {-# OVERLAPPABLE #-} HasParamSchema s (ParamSchema t)
   => HasMaxItems s (Maybe Integer) where
-  maxItems = paramSchema.maxItems
+  maxItems = paramSchema . maxItems
 
 instance {-# OVERLAPPABLE #-} HasParamSchema s (ParamSchema t)
   => HasMinItems s (Maybe Integer) where
-  minItems = paramSchema.minItems
+  minItems = paramSchema . minItems
 
 instance {-# OVERLAPPABLE #-} HasParamSchema s (ParamSchema t)
   => HasUniqueItems s (Maybe Bool) where
-  uniqueItems = paramSchema.uniqueItems
+  uniqueItems = paramSchema . uniqueItems
 
 instance {-# OVERLAPPABLE #-} HasParamSchema s (ParamSchema t)
   => HasEnum s (Maybe [Value]) where
-  enum_ = paramSchema.enum_
+  enum_ = paramSchema . enum_
 
 instance {-# OVERLAPPABLE #-} HasParamSchema s (ParamSchema t)
   => HasMultipleOf s (Maybe Scientific) where
-  multipleOf = paramSchema.multipleOf
+  multipleOf = paramSchema . multipleOf

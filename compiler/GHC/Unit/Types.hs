@@ -337,7 +337,7 @@ instance Binary InstantiatedUnit where
     return $! InstantiatedUnit {
                 instUnitInstanceOf = cid,
                 instUnitInsts = insts,
-                instUnitHoles = unionManyUniqDSets (map (moduleFreeHoles.snd) insts),
+                instUnitHoles = unionManyUniqDSets (map (moduleFreeHoles . snd) insts),
                 instUnitFS = fs,
                 instUnitKey = getUnique fs
               }
@@ -416,7 +416,7 @@ mkInstantiatedUnit cid insts =
     InstantiatedUnit {
         instUnitInstanceOf = cid,
         instUnitInsts = sorted_insts,
-        instUnitHoles = unionManyUniqDSets (map (moduleFreeHoles.snd) insts),
+        instUnitHoles = unionManyUniqDSets (map (moduleFreeHoles . snd) insts),
         instUnitFS = fs,
         instUnitKey = getUnique fs
     }

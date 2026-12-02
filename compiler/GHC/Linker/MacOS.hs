@@ -51,7 +51,7 @@ runInjectRPaths :: Logger -> OtoolConfig -> InstallNameConfig -> [FilePath] -> F
 runInjectRPaths logger otool_opts install_name_opts lib_paths dylib = do
   info <- lines <$> askOtool logger otool_opts Nothing [Option "-L", Option dylib]
   -- filter the output for only the libraries. And then drop the @rpath prefix.
-  let libs = fmap (drop 7) $ filter (isPrefixOf "@rpath") $ fmap (head.words) $ info
+  let libs = fmap (drop 7) $ filter (isPrefixOf "@rpath") $ fmap (head . words) $ info
   -- find any pre-existing LC_PATH items
   info <- lines <$> askOtool logger otool_opts Nothing [Option "-l", Option dylib]
   let paths = mapMaybe get_rpath info

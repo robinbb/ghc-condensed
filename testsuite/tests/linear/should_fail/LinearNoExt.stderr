@@ -1,5 +1,10 @@
-
 LinearNoExt.hs:5:14: error: [GHC-31574]
     Illegal use of linear functions
     Suggested fix:
       Perhaps you intended to use the ‘LinearTypes’ extension
+
+LinearNoExt.hs:5:14: error: [GHC-47082]
+    The prefix use of a ‘%’ would denote a multiplicity annotation
+      were the Modifiers or LinearTypes extensions enabled.
+    Suggested fix: Add whitespace after the ‘%’.
+

@@ -444,7 +444,7 @@ instance ToSchema Word64  where declareNamedSchema = plain . paramSchemaToSchema
 
 instance ToSchema Char where
   declareNamedSchema proxy = plain (paramSchemaToSchema proxy)
-    & mapped.Swagger.schema.example ?~ toJSON '?'
+    & mapped . Swagger.schema . example ?~ toJSON '?'
 
 instance ToSchema Scientific  where declareNamedSchema = plain . paramSchemaToSchema
 instance ToSchema Double      where declareNamedSchema = plain . paramSchemaToSchema
@@ -828,7 +828,7 @@ gdeclareNamedSumSchema opts proxy s
 
     toStringTag schema = mempty
       & type_ ?~ SwaggerString
-      & enum_ ?~ map toJSON  (schema ^.. properties.ifolded.asIndex)
+      & enum_ ?~ map toJSON  (schema ^.. properties . ifolded . asIndex)
 
 type AllNullary = All
 

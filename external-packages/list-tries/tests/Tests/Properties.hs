@@ -172,7 +172,7 @@ $(makeFunc mapsOnly ["alter","lookup"] [d|
 -- Avoids #2956
 $(makeFunc mapsOnly ["updateLookup","lookup","delete","toList","null"] [d|
    prop_updateLookup1 updateLookup lookup delete toList null k_ m =
-      check (unArb k_) && (null m || check (getKey.head.toList $ m))
+      check (unArb k_) && (null m || check (getKey . head . toList $ m))
     where
       check k =
          updateLookup (const Nothing) k (m :: TrieType)
@@ -185,7 +185,7 @@ $(makeFunc mapsOnly ["updateLookup","lookup","delete","toList","null"] [d|
 -- Avoids #2956
 $(makeFunc mapsOnly ["updateLookup","lookup","adjust","toList","null"] [d|
    prop_updateLookup2 updateLookup lookup adjust toList null k_ m =
-      check (unArb k_) && (null m || check (getKey.head.toList $ m))
+      check (unArb k_) && (null m || check (getKey . head . toList $ m))
     where
       check k =
          updateLookup (Just . (+) 1) k (m :: TrieType)
@@ -256,7 +256,7 @@ $(makeFunc allTries ["union","difference","intersection"] [d|
 $(makeFunc mapsOnly ["filter","partition"] [d|
    prop_partition1 filter partition m =
       let (a,b) = partition p (m :: TrieType)
-       in a == filter p m && b == filter (not.p) m
+       in a == filter p m && b == filter (not . p) m
     where
       p = (==) 0 . flip mod 2
  |])
@@ -371,14 +371,14 @@ $(makeFunc allTries ["findSuccessor","findMin","notMember","null"] [d|
 $(makeFunc allTries ["findPredecessor","findMin","null"] [d|
    prop_findPredecessor2 findPredecessor findMin null m =
       not (null m) ==>
-         isNothing $ findPredecessor (getKey.fromJust.findMin $ m)
+         isNothing $ findPredecessor (getKey . fromJust . findMin $ m)
                                      (m :: TrieType)
  |])
 -- The maximum has no successor
 $(makeFunc allTries ["findSuccessor","findMax","null"] [d|
    prop_findSuccessor2 findSuccessor findMax null m =
       not (null m) ==>
-         isNothing $ findSuccessor (getKey.fromJust.findMax $ m)
+         isNothing $ findSuccessor (getKey . fromJust . findMax $ m)
                                    (m :: TrieType)
  |])
 
@@ -478,7 +478,7 @@ $(makeFunc mapsOnly [] [d|
    prop_functorLaw1 x = fmap id x == (x :: TrieType)
  |])
 $(makeFunc mapsOnly [] [d|
-   prop_functorLaw2 x = fmap (f.g) x == (fmap f . fmap g) (x :: TrieType)
+   prop_functorLaw2 x = fmap (f . g) x == (fmap f . fmap g) (x :: TrieType)
     where
       f = (+) 10; g = (*) 2;
  |])
@@ -496,7 +496,7 @@ $(makeFunc mapsOnly [] [d|
 
 -- (read.show) is the identity function
 $(makeFunc allTries [] [d|
-   prop_showRead1 x = (read.show) (x :: TrieType) == x
+   prop_showRead1 x = (read . show) (x :: TrieType) == x
  |])
 
 -- (compare `on` toAscList) should be equivalent to compare
@@ -507,7 +507,7 @@ $(makeFunc allTries ["toAscList"] [d|
 
 -- serialization followed by deserialization should not alter the trie
 $(makeFunc allTries [] [d|
-   prop_serializeDeserialize x = (decode.encode) (x :: TrieType) == x
+   prop_serializeDeserialize x = (decode . encode) (x :: TrieType) == x
  |])
 
 tests = testGroup "QuickCheck properties"
