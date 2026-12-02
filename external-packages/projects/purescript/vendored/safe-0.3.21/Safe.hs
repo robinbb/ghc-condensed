@@ -1,6 +1,6 @@
 {-# LANGUAGE ConstraintKinds  #-}
 
-{-# OPTIONS_GHC -Wno-x-partial -Wno-unrecognised-warning-flags #-}
+{-# OPTIONS_GHC -Wno-x-partial #-}
 
 {- |
 A module wrapping @Prelude@/@Data.List@ functions that can throw exceptions, such as @head@ and @!!@.

@@ -77,7 +77,7 @@ library
     exposed-modules:
       Data.Constraint.Char
 
-  ghc-options: -Wall -Wno-star-is-type
+  ghc-options: -Wall
 
 test-suite spec
   type: exitcode-stdio-1.0

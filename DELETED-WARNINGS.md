@@ -1,6 +1,6 @@
 # Deleted warning flags
 
-**3 warning flags deleted.**
+**4 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
@@ -260,3 +260,73 @@ what a later edit has to live with.
   and `1 % 2` pass `-Wall` clean; the seven flag spellings draw the
   unrecognised-flag warning; GHCi reports the error and keeps its session.
   Testsuite 8m01s of test time, 11 minutes of wall time.
+
+## unrecognised-warning-flags
+
+- Deleted: 2026-12-01. `-Wunrecognised-warning-flags`,
+  `-Wno-unrecognised-warning-flags`, `-Werror=unrecognised-warning-flags`,
+  `-Wwarn=unrecognised-warning-flags`,
+  `-Wno-error=unrecognised-warning-flags`,
+  `-fwarn-unrecognised-warning-flags` and
+  `-fno-warn-unrecognised-warning-flags` are unrecognised, and say so;
+  `Opt_WarnUnrecognisedWarningFlags` is gone from `GHC.Driver.Flags` and
+  from the default set.
+- Now: `DriverUnrecognisedFlag` (GHC-93741) is an error with no flag,
+  `ErrorWithoutFlag` in `GHC.Driver.Errors.Ppr`, emitted unconditionally
+  by `customOrUnrecognisedWarningAction` in `GHC.Driver.Session`, which
+  used to consult the flag first: a stale `-Wno-...` on the command line,
+  in a cabal file or in an `OPTIONS_GHC` pragma stops the compilation. A
+  `-Wx-...` category name is always recognised. The constructor, code and
+  message are unchanged.
+- Tree: the compiler's `GHC.Data.Bag` and `GHC.HsToCore.Match.Constructor`
+  lose the flag from the pragma that silences `x-data-list-nonempty-unzip`
+  for old bootstrap compilers; text's RealFloat module and three of its
+  tests lose a pragma that held only this flag; ghc-internal's `GHC.List`
+  haddock comments no longer recommend it beside `-Wno-x-partial`. Hadrian
+  untouched, the warnings baseline unaffected (the tree passes no deleted
+  flag).
+- Testsuite: T11429a becomes `compile_fail`, its `-Wfoobar` warning now
+  the error; T12056a, which showed `-w` silencing the warning for `-Wfoo
+  -Wbar`, becomes `compile_fail` showing that `-w` does not silence the
+  error and both flags are reported; T11429b (the flag off), T11429c
+  (`-Werror` on it) and T21682 (`-Werror=` on it) go, their point gone with
+  the flag. The suite then passes but for
+  tso_and_stack_closures(profthreaded), failing since before this change.
+- Corpus: the strip's `REMOVED_WARNINGS` grows from the three deleted
+  warning flags to ten, adding the warning flags that went with deleted
+  extensions (`star-is-type`, `star-binder`, `implicit-prelude`,
+  `monomorphism-restriction`, `data-kinds-tc`,
+  `alternative-layout-rule-transitional`) and this one. Applied to the
+  manifest paths and the vendored copies it removes 69 flag occurrences
+  from 65 files (47 cabal files) in 54 units: `-Wno-star-is-type` 42
+  (adjunctions, bifunctors, contravariant, constraints, profunctors,
+  reflection, th-abstraction and the rest of that family),
+  `-Wno-unrecognised-warning-flags` 14, implicit-prelude 9,
+  monomorphism-restriction 3 (purescript), and the `-Werror=unused-imports`
+  of the generated haddock-library-tests wrapper. Those were the 39
+  packages whose every compile began with the unrecognised-flag warning in
+  the last corpus run. `.ghci` files, Makefiles, comments and unbuilt
+  examples that still name old spellings are left, since nothing compiles
+  them. Nine cabal files that had come out CRLF are LF again, as at HEAD.
+  One site no strip reaches: alex's own lexer is generated at build time
+  by the alex on the PATH (alex cannot be its own build tool), whose output
+  carries `{-# OPTIONS_GHC -fno-warn-unused-imports #-}`, a warning before
+  and an error now, which stopped alex and, behind it, hakyll and typst in
+  tier 2. The corpus compiler wrapper (`lib/ghcwrap.rb`), which already
+  trims the unused template imports of generated modules, now also drops
+  a removed warning flag from a generated module's pragma and compiles
+  again (`HEALED` codes 66111, 38856, 93741; only files alex or happy
+  wrote). CLAUDE.md notes it beside the import trimming. With that, tier 1
+  built and tested in 758 s on a fresh dist, tier 3 in 1,529 s (the
+  previous fresh-dist run: 722 and 1,417); tier 2 took four runs: the
+  fresh one stopped at alex after 1,094 s, two warm reruns hit the cabal
+  configure-step race (HUnit and replace-megaparsec, then hashtables,
+  each building alone on `--only`), and the last, warm, passed in 952 s
+  (previously 1,509 s fresh). Every package passes; no log of the new dist
+  carries GHC-93741.
+- Build: 11m18s incremental and clean, no warning above the baseline. Hand
+  check: `-Wfoo`, `-Wno-unrecognised-warning-flags` and `-Wno-star-is-type`
+  on the command line and `-Wno-foo` in an OPTIONS_GHC pragma are errors,
+  the pragma one at the pragma's position; `-Wno-x-partial` and a made-up
+  `-Wx-custom` pass; GHCi reports `:set -Wfoo` and keeps its session.
+  Testsuite 7m33s of test time, 10 minutes of wall time.

@@ -49,7 +49,6 @@ library
     Text.Lazy.Builder.ANSI
   ghc-options:
     -Weverything
-    -Wno-implicit-prelude
     -Wno-missing-import-lists
     -Wno-missing-local-signatures
     -Wno-unsafe

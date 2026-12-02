@@ -16,11 +16,13 @@ Use ``-W⟨wflag⟩`` to turn on an individual warning or a collection, or use
 Use ``-Werror`` to make all warnings into fatal errors, or ``-Werror=⟨wflag⟩`` to
 make a specific warning into an error. Reverse this with ``-Wwarn`` to make all
 warnings non-fatal, or ``-Wwarn=⟨wflag⟩`` to make a specific warning non-fatal.
-Three former warnings are plain errors in this compiler and have no flag:
+Four former warnings are plain errors in this compiler and have no flag:
 an unused import (see :ref:`unused imports <unused-imports>`), a dodgy
-import (see :ref:`dodgy imports <dodgy-imports>`) and an operator spelling
+import (see :ref:`dodgy imports <dodgy-imports>`), an operator spelling
 that some extension reads as syntax (see
-:ref:`operator whitespace <operator-whitespace-ext-conflict>`).
+:ref:`operator whitespace <operator-whitespace-ext-conflict>`) and an
+unrecognised ``-W`` flag (see
+:ref:`unrecognised warning flags <unrecognised-warning-flags>`).
 
 .. note::
    In GHC < 8 the syntax for ``-W⟨wflag⟩`` was ``-fwarn-⟨wflag⟩``
@@ -73,7 +75,6 @@ as ``-Wno-...`` for every individual warning in the group.
         * :ghc-flag:`-Wunsupported-llvm-version`
         * :ghc-flag:`-Wmissed-extra-shared-lib`
         * :ghc-flag:`-Wtabs`
-        * :ghc-flag:`-Wunrecognised-warning-flags`
         * :ghc-flag:`-Winaccessible-code`
         * :ghc-flag:`-Wambiguous-fields`
         * :ghc-flag:`-Wunicode-bidirectional-format-characters`
@@ -279,19 +280,17 @@ command line. For backwards compatibility with GHC versions prior to 8.0,
 all these warnings can still be controlled with ``-f(no-)warn-*`` instead
 of ``-W(no-)*``.
 
-.. ghc-flag:: -Wunrecognised-warning-flags
-    :shortdesc: throw a warning when an unrecognised ``-W...`` flag is
-        encountered on the command line.
-    :type: dynamic
-    :reverse: -Wno-unrecognised-warning-flags
-    :category:
+.. _unrecognised-warning-flags:
 
-    :since: 8.0
+.. index::
+   single: unrecognised warning flags
 
-    :default: on
-
-    Enables warnings when the compiler encounters a ``-W...`` flag that is not
-    recognised.
+A ``-W...`` flag the compiler does not recognise is an error, not a
+warning, and there is no flag for it: ``-Wunrecognised-warning-flags`` and
+its ``-Wno-``, ``-Werror=`` and ``-Wwarn=`` forms no longer exist, and are
+themselves rejected this way, on the command line, in a cabal file's
+``ghc-options`` or in an ``OPTIONS_GHC`` pragma alike. A flag naming a
+custom warning category (``-Wx-...``) is always recognised.
 
 .. ghc-flag:: -Wcompat-unqualified-imports
     :shortdesc: *(deprecated)*

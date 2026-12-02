@@ -51,8 +51,15 @@ module Strip
   # enabled, disabled or softened it, in every spelling, goes from OPTIONS
   # pragmas and cabal ghc-options; the compiler would only warn about an
   # unrecognised flag.
+  # The three warning flags deleted on their own, then the warning flags
+  # that went with a deleted extension, then the unrecognised-flag warning
+  # itself, which has no flag any more.
   REMOVED_WARNINGS = %w[unused-imports dodgy-imports
-                        operator-whitespace-ext-conflict].freeze
+                        operator-whitespace-ext-conflict
+                        star-is-type star-binder implicit-prelude
+                        monomorphism-restriction data-kinds-tc
+                        alternative-layout-rule-transitional
+                        unrecognised-warning-flags].freeze
   REMOVED_WARNING_FLAG = /\s*-(?:W(?:no-|error=|warn=|no-error=)?|f(?:no-)?warn-)(?:#{REMOVED_WARNINGS.join('|')})\b/
 
 

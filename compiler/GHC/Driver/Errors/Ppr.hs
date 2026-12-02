@@ -371,7 +371,7 @@ instance Diagnostic DriverMessage where
     DriverPackageTrustIgnored {}
       -> WarningWithoutFlag
     DriverUnrecognisedFlag {}
-      -> WarningWithFlag Opt_WarnUnrecognisedWarningFlags
+      -> ErrorWithoutFlag
     DriverDeprecatedFlag {}
       -> WarningWithFlag Opt_WarnDeprecatedFlags
     DriverModuleGraphCycle {}

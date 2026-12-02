@@ -2,7 +2,7 @@
 -- See Generate.hs for details of how to generate
 
 {-# LANGUAGE ExtendedDefaultRules, TypeApplications, ViewPatterns #-}
-{-# OPTIONS_GHC -Wno-x-partial -Wno-unrecognised-warning-flags #-}
+{-# OPTIONS_GHC -Wno-x-partial #-}
 module TestGen(tests) where
 import Prelude (fromInteger, fromRational, negate)
 import Data.Bool (Bool(False, True), not, (&&))

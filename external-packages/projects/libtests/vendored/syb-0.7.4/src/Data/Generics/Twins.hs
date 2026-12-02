@@ -16,7 +16,7 @@
 --
 -----------------------------------------------------------------------------
 
-{-# OPTIONS_GHC -Wno-unrecognised-warning-flags -Wno-x-partial #-}
+{-# OPTIONS_GHC -Wno-x-partial #-}
 
 module Data.Generics.Twins (
 

@@ -4,7 +4,6 @@
 {-# LANGUAGE Trustworthy #-}
 #endif
 
-{-# OPTIONS -fno-warn-implicit-prelude #-}
 
 -----------------------------------------------------------------------------
 -- |

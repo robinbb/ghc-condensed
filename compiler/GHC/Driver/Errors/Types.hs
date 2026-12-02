@@ -381,6 +381,8 @@ data DriverMessage where
 
   DriverPackageTrustIgnored :: DriverMessage
 
+  -- | A @-W@ flag the compiler does not know. An error with no flag in this
+  -- compiler, the former -Wunrecognised-warning-flags warning.
   DriverUnrecognisedFlag :: String -> DriverMessage
 
   DriverDeprecatedFlag :: String -> String -> DriverMessage

@@ -39,7 +39,7 @@ common ghc-options
     -Wall -Wcompat -Widentities -Wincomplete-record-updates
     -Wincomplete-uni-patterns -Wredundant-constraints
     -fhide-source-paths -Wno-unused-do-bind -fshow-hole-constraints
-    -Wno-unticked-promoted-constructors -Werror=unused-imports
+    -Wno-unticked-promoted-constructors
     -fdicts-strict -Wunused-packages -funbox-strict-fields
     -Wnoncanonical-monad-instances -Wmissing-home-modules
 

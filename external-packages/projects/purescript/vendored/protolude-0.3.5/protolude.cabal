@@ -64,7 +64,7 @@ library
   default-extensions:
     OverloadedStrings
 
-  ghc-options:        -Wall -fwarn-implicit-prelude
+  ghc-options:        -Wall
   build-depends:
       array                >=0.4  && <0.6
     , async                >=2.0  && <2.3

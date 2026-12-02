@@ -2103,8 +2103,10 @@ flagW =
       customOrUnrecognisedWarningAction "W" setCustomWarningFlag suffix
 
 -- | This is where we handle unrecognised warning flags. If the flag is valid as
--- an extended warning category, we call the supplied action. Otherwise, issue a
--- warning if -Wunrecognised-warning-flags is set. See #11429 for context.
+-- an extended warning category, we call the supplied action. Otherwise, report
+-- an error: in this compiler an unrecognised warning flag has no flag of its
+-- own (the former -Wunrecognised-warning-flags) and stops the compilation.
+-- See #11429 for context.
 -- See Note [Warning categories] in GHC.Unit.Module.Warnings.
 customOrUnrecognisedWarning :: String -> (WarningCategory -> DynP ()) -> Flag (CmdLineP DynFlags)
 customOrUnrecognisedWarning prefix custom =
@@ -2117,12 +2119,7 @@ customOrUnrecognisedWarningAction prefix custom flag
   where
     cat = mkWarningCategory (packHText flag)
 
-    unrecognised flag = do
-      -- #23402 and #12056
-      -- for unrecognised flags we consider current dynflags, not the final one.
-      -- But if final state says to not report unrecognised flags, they won't anyway.
-      f <- wopt Opt_WarnUnrecognisedWarningFlags <$> liftEwM getCmdLineState
-      when f $ addFlagWarn (DriverUnrecognisedFlag (prefix ++ flag))
+    unrecognised flag = addFlagWarn (DriverUnrecognisedFlag (prefix ++ flag))
 
 -- See Note [Supporting CLI completion]
 package_flags_deps :: [(Deprecation, Flag (CmdLineP DynFlags))]
@@ -2422,7 +2419,6 @@ wWarningFlagsDeps = [minBound..maxBound] >>= \x -> case x of
   Opt_WarnMissingDerivingStrategies -> warnSpec x
   Opt_WarnSimplifiableClassConstraints -> warnSpec x
   Opt_WarnMissingHomeModules -> warnSpec x
-  Opt_WarnUnrecognisedWarningFlags -> warnSpec x
   Opt_WarnSpaceAfterBang
     -> depWarnSpec x "bang patterns can no longer be written with a space"
   Opt_WarnPartialFields -> warnSpec x

@@ -1,0 +1,6 @@
+on the commandline: error: [GHC-93741]
+    unrecognised warning flag: -Wbar
+
+on the commandline: error: [GHC-93741]
+    unrecognised warning flag: -Wfoo
+

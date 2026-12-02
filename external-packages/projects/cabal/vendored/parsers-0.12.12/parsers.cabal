@@ -70,7 +70,7 @@ library
 
   hs-source-dirs: src
 
-  ghc-options: -Wall -Wno-wrong-do-bind -Wmonomorphism-restriction -Wincomplete-record-updates -Widentities -Wincomplete-uni-patterns -Wno-trustworthy-safe
+  ghc-options: -Wall -Wno-wrong-do-bind -Wincomplete-record-updates -Widentities -Wincomplete-uni-patterns -Wno-trustworthy-safe
 
   build-depends:
     base                 >= 4.9      && < 5,

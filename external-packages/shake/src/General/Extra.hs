@@ -1,5 +1,5 @@
 {-# LANGUAGE CPP, ConstraintKinds, GeneralizedNewtypeDeriving #-}
-{-# OPTIONS_GHC -Wno-x-partial -Wno-unrecognised-warning-flags #-}
+{-# OPTIONS_GHC -Wno-x-partial #-}
 
 module General.Extra(
     getProcessorCount,

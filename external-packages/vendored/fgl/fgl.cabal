@@ -104,7 +104,7 @@ test-suite fgl-tests
 
     ghc-options:      -Wall
     if impl(ghc >= 8.0)
-      ghc-options:    -Wall -Wno-star-is-type
+      ghc-options:    -Wall
 
 benchmark fgl-benchmark
     if flag(containers042)

@@ -925,7 +925,6 @@ data WarningFlag =
    | Opt_WarnNonCanonicalMonadFailInstances          -- ^ @since 8.0, has no effect since 8.8
    | Opt_WarnNonCanonicalMonoidInstances             -- ^ @since 8.0
    | Opt_WarnMissingPatternSynonymSignatures         -- ^ @since 8.0
-   | Opt_WarnUnrecognisedWarningFlags                -- ^ @since 8.0
    | Opt_WarnSimplifiableClassConstraints            -- ^ @since 8.2
    | Opt_WarnCPPUndef                                -- ^ @since 8.2
    | Opt_WarnUnbangedStrictPatterns                  -- ^ @since 8.2
@@ -1060,7 +1059,6 @@ warnFlagNames wflag = case wflag of
   Opt_WarnMissingDerivingStrategies               -> "missing-deriving-strategies" :| []
   Opt_WarnSimplifiableClassConstraints            -> "simplifiable-class-constraints" :| []
   Opt_WarnMissingHomeModules                      -> "missing-home-modules" :| []
-  Opt_WarnUnrecognisedWarningFlags                -> "unrecognised-warning-flags" :| []
   Opt_WarnSpaceAfterBang                          -> "missing-space-after-bang" :| []
   Opt_WarnPartialFields                           -> "partial-fields" :| []
   Opt_WarnPrepositiveQualifiedModule              -> "prepositive-qualified-module" :| []
@@ -1217,7 +1215,6 @@ standardWarnings -- see Note [Documenting warning flags]
         Opt_WarnUnsupportedLlvmVersion,
         Opt_WarnMissedExtraSharedLib,
         Opt_WarnTabs,
-        Opt_WarnUnrecognisedWarningFlags,
         Opt_WarnSimplifiableClassConstraints,
         Opt_WarnInaccessibleCode,
         Opt_WarnSpaceAfterBang,

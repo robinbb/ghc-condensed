@@ -15,7 +15,11 @@ require 'rbconfig'
 # and an unused import is an error in this compiler, so when a compilation
 # fails with nothing but unused-import errors in a generated module, the
 # wrapper trims those imports from the generated file (prelude-imports/
-# unused.rb) and compiles once more. The other tools of the compiler's bin
+# unused.rb) and compiles once more; and the alex on the PATH, which
+# generates alex's own lexer, writes an OPTIONS_GHC pragma with
+# -fno-warn-unused-imports, a flag this compiler rejects, so a removed
+# warning flag in a generated module's pragma is dropped the same way.
+# The other tools of the compiler's bin
 # directory are linked beside it, since cabal looks for hsc2hs and the rest
 # next to ghc.
 module GhcWrap
@@ -48,8 +52,9 @@ module GhcWrap
       # Written by external-packages/lib/ghcwrap.rb (see there): replaces the
       # NoRebindableSyntax pragma cabal writes into the generated modules of
       # the autogen directories named below, runs the compiler, and when the
-      # compilation fails with unused-import errors in an alex- or
-      # happy-generated module alone, trims those imports and runs it again.
+      # compilation fails with nothing but unused-import errors or removed
+      # warning flags in alex- or happy-generated modules, heals those files
+      # and runs it again.
       require 'open3'
       PRAGMA = /^\\{-#\\s*LANGUAGE\\s+NoRebindableSyntax\\s*#-\\}[ \\t]*\\n/
       words = ARGV.flat_map do |a|
@@ -88,28 +93,48 @@ module GhcWrap
         [status, err]
       end
 
+      # A file alex or happy wrote: only those are healed.
+      def generated?(f)
+        File.file?(f) && ((text = File.read(f)).include?('alex_tab_size') || text.include?('-- parser produced by Happy'))
+      end
+
       # Up to five rounds: a module that waited on a failing one gets its
       # turn only after that one is healed.
+      HEALED = %w[66111 38856 93741].freeze
       5.times do
         status, err = run(#{real.inspect})
         exit(status.exitstatus || 1) if status.success?
-        exit(status.exitstatus || 1) unless err.include?('[GHC-66111]') || err.include?('[GHC-38856]')
-        # unused-import errors: heal them when every failing file is generated
-        require #{unused.inspect}
-        sites = parse_lines(err.lines(chomp: true), 'ghc-wrapper', root: Dir.pwd)
-        files = sites.map { |s| File.expand_path(s['path'].start_with?('/') ? s['path'] : File.join(s['dir'], s['path'])) }.uniq
-        generated = files.select do |f|
-          File.file?(f) && ((text = File.read(f)).include?('alex_tab_size') || text.include?('-- parser produced by Happy'))
+        codes = err.scan(/^\\S+:\\d+:\\d+(?:-\\d+)?: error: \\[GHC-(\\d+)\\]/).flatten
+        exit(status.exitstatus || 1) if codes.empty? || !(codes - HEALED).empty?
+        healed = []
+        # a warning flag this compiler lacks, in the OPTIONS_GHC pragma of a
+        # generated module: the alex on the PATH writes -fno-warn-unused-imports
+        err.scan(/^(\\S+):(\\d+):\\d+(?:-\\d+)?: error: \\[GHC-93741\\]\\n[ \\t]*unrecognised warning flag: (\\S+)/).each do |path, line, flag|
+          f = File.expand_path(path, Dir.pwd)
+          next unless generated?(f)
+          lines = File.readlines(f)
+          i = line.to_i - 1
+          next unless lines[i]&.include?(flag)
+          l = lines[i].sub(/[ \\t]*\#{Regexp.escape(flag)}(?=[ \\t#])/, '')
+          l = "\\n" if l.match?(/\\A\\{-#\\s*OPTIONS_GHC\\s*#-\\}\\s*\\z/)
+          lines[i] = l
+          File.write(f, lines.join)
+          healed << "\#{flag} from \#{File.basename(f)}"
         end
-        other_errors = err.scan(/^\\S+:\\d+:\\d+(?:-\\d+)?: error: \\[GHC-(\\d+)\\]/).flatten.reject { |c| %w[66111 38856].include?(c) }
-        exit(status.exitstatus || 1) if generated.empty? || generated.size != files.size || !other_errors.empty?
-        changed = false
-        sites.group_by { |s| File.expand_path(s['path'].start_with?('/') ? s['path'] : File.join(s['dir'], s['path'])) }.each do |f, ss|
-          c, _report = trim_file(f, ss, false)
-          changed ||= c
+        if codes.include?('66111') || codes.include?('38856')
+          # unused-import errors: trim them when every failing file is generated
+          require #{unused.inspect}
+          sites = parse_lines(err.lines(chomp: true), 'ghc-wrapper', root: Dir.pwd)
+          by_file = sites.group_by { |s| File.expand_path(s['path'].start_with?('/') ? s['path'] : File.join(s['dir'], s['path'])) }
+          if !by_file.empty? && by_file.keys.all? { |f| generated?(f) }
+            by_file.each do |f, ss|
+              c, _report = trim_file(f, ss, false)
+              healed << "the unused template imports of \#{File.basename(f)}" if c
+            end
+          end
         end
-        exit(status.exitstatus || 1) unless changed
-        $stderr.puts "ghc-wrapper: trimmed the unused template imports of \#{generated.map { |f| File.basename(f) }.join(', ')}; compiling again"
+        exit(status.exitstatus || 1) if healed.empty?
+        $stderr.puts "ghc-wrapper: dropped \#{healed.join(', ')}; compiling again"
       end
       exec(#{real.inspect}, *ARGV)
     RUBY

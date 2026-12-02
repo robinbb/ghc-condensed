@@ -79,7 +79,6 @@ common defaults
     -Wno-missing-local-signatures
 
     -- Don’t warn if the monomorphism restriction is used
-    -Wno-monomorphism-restriction
 
     -- Remaining options don't come from the above blog post
     -Wno-missing-deriving-strategies

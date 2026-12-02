@@ -101,7 +101,11 @@ Read first:
   file, the lines the build reported unused and alex's
   `-fno-warn-unused-imports` pragma line (delete the generated file for
   the table to apply), and the corpus wrapper (`lib/ghcwrap.rb`) trims them
-  from a generated module itself when a compilation fails on nothing else.
+  from a generated module itself when a compilation fails on nothing else,
+  and likewise drops a removed warning flag from a generated module's
+  OPTIONS_GHC pragma (the alex on the PATH, which generates alex's own
+  lexer, writes `-fno-warn-unused-imports`; an unrecognised flag is an
+  error).
   A corpus package that runs happy at build time must name it in
   `build-tool-depends`, or cabal takes the unpatched happy on the nix PATH
   (alex's cabal file carries the field). alex injects only CPP and

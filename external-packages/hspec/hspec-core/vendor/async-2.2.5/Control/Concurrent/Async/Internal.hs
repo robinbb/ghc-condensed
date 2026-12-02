@@ -5,7 +5,7 @@
 #endif
 #if __GLASGOW_HASKELL__ < 710
 #endif
-{-# OPTIONS -Wall -fno-warn-implicit-prelude #-}
+{-# OPTIONS -Wall #-}
 
 -----------------------------------------------------------------------------
 -- |

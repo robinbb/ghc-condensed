@@ -70,10 +70,10 @@ infix  4 `elem`, `notElem`
 
 -- | \(\mathcal{O}(1)\). Extract the first element of a list, which must be non-empty.
 --
--- To disable the warning about partiality put @{-# OPTIONS_GHC -Wno-x-partial -Wno-unrecognised-warning-flags #-}@
+-- To disable the warning about partiality put @{-# OPTIONS_GHC -Wno-x-partial #-}@
 -- at the top of the file. To disable it throughout a package put the same
 -- options into @ghc-options@ section of Cabal file. To disable it in GHCi
--- put @:set -Wno-x-partial -Wno-unrecognised-warning-flags@ into @~/.ghci@ config file.
+-- put @:set -Wno-x-partial@ into @~/.ghci@ config file.
 -- See also the [migration guide](https://github.com/haskell/core-libraries-committee/blob/main/guides/warning-for-head-and-tail.md).
 --
 -- ===== __Examples__
@@ -171,10 +171,10 @@ unsnoc = foldr (\x -> Just . maybe ([], x) (\(~(a, b)) -> (x : a, b))) Nothing
 -- | \(\mathcal{O}(1)\). Extract the elements after the head of a list, which
 -- must be non-empty.
 --
--- To disable the warning about partiality put @{-# OPTIONS_GHC -Wno-x-partial -Wno-unrecognised-warning-flags #-}@
+-- To disable the warning about partiality put @{-# OPTIONS_GHC -Wno-x-partial #-}@
 -- at the top of the file. To disable it throughout a package put the same
 -- options into @ghc-options@ section of Cabal file. To disable it in GHCi
--- put @:set -Wno-x-partial -Wno-unrecognised-warning-flags@ into @~/.ghci@ config file.
+-- put @:set -Wno-x-partial@ into @~/.ghci@ config file.
 -- See also the [migration guide](https://github.com/haskell/core-libraries-committee/blob/main/guides/warning-for-head-and-tail.md).
 --
 -- ==== __Examples__
@@ -197,10 +197,10 @@ tail []                 =  errorEmptyList "tail"
 -- finite and non-empty.
 --
 -- To disable the warning about partiality put
--- @{-# OPTIONS_GHC -Wno-x-partial -Wno-unrecognised-warning-flags #-}@
+-- @{-# OPTIONS_GHC -Wno-x-partial #-}@
 -- at the top of the file. To disable it throughout a package put the same
 -- options into @ghc-options@ section of Cabal file. To disable it in GHCi
--- put @:set -Wno-x-partial -Wno-unrecognised-warning-flags@ into @~/.ghci@
+-- put @:set -Wno-x-partial@ into @~/.ghci@
 -- config file. See also the
 -- [migration guide](https://github.com/haskell/core-libraries-committee/blob/main/guides/warning-for-init-and-last.md).
 --
@@ -231,10 +231,10 @@ lastError = errorEmptyList "last"
 -- The list must be non-empty.
 --
 -- To disable the warning about partiality put
--- @{-# OPTIONS_GHC -Wno-x-partial -Wno-unrecognised-warning-flags #-}@
+-- @{-# OPTIONS_GHC -Wno-x-partial #-}@
 -- at the top of the file. To disable it throughout a package put the same
 -- options into @ghc-options@ section of Cabal file. To disable it in GHCi
--- put @:set -Wno-x-partial -Wno-unrecognised-warning-flags@ into  @~/.ghci@
+-- put @:set -Wno-x-partial@ into  @~/.ghci@
 -- config file. See also the
 -- [migration guide](https://github.com/haskell/core-libraries-committee/blob/main/guides/warning-for-init-and-last.md).
 --

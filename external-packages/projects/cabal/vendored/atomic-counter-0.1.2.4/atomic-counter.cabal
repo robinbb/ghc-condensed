@@ -81,7 +81,6 @@ common ghc-options
   ghc-options:
     -Weverything
     -Wno-all-missed-specialisations
-    -Wno-implicit-prelude
     -Wno-missed-specialisations
     -Wno-missing-import-lists
     -Wno-missing-local-signatures
