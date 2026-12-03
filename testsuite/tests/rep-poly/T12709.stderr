@@ -1,18 +1,14 @@
 T12709.hs:28:13: error: [GHC-55287]
-    • The argument ‘1 + 2 + 3’ of ‘(+)’
+    • The argument ‘1’ of ‘(+)’
       does not have a fixed runtime representation.
       Its type is:
-        a0 :: TYPE rep0
+        a :: TYPE rep0
       When unifying:
-        • a0
-        • a
+        • TYPE rep
+        • Type
       Cannot unify ‘rep’ with the type variable ‘rep0’
       because the former is not a concrete ‘RuntimeRep’.
-    • In the expression: 1 + 2 + 3 + 4
-      In an equation for ‘u’: u = 1 + 2 + 3 + 4
-      In the expression:
-        let
-          u :: Num (a :: TYPE rep) => a
-          u = ... + 3 + 4
-        in BUB u u
+    • In the first argument of ‘(+)’, namely ‘1’
+      In the first argument of ‘(+)’, namely ‘1 + 2’
+      In the first argument of ‘(+)’, namely ‘1 + 2 + 3’
 

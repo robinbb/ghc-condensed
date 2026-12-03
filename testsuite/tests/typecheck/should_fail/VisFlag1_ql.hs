@@ -1,4 +1,3 @@
-{-# LANGUAGE ImpredicativeTypes #-}
 
 module VisFlag1_ql where
 

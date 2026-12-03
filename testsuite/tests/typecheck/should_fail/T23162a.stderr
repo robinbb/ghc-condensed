@@ -1,4 +1,4 @@
-T23162a.hs:35:30: error: [GHC-25897]
+T23162a.hs:35:29: error: [GHC-25897]
     • Couldn't match expected type ‘a’ with actual type ‘Maybe a’
       ‘a’ is a rigid type variable bound by
         the type signature for:

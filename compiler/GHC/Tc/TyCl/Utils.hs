@@ -74,7 +74,6 @@ import GHC.Types.Var.Env
 import GHC.Types.Var.Set
 import GHC.Types.Unique.Set
 import GHC.Types.TyThing
-import qualified GHC.LanguageExtensions as LangExt
 
 import Control.Monad
 
@@ -843,8 +842,6 @@ tcRecSelBinds :: [(Id, LHsBind GhcRn)] -> TcM TcGblEnv
 tcRecSelBinds sel_bind_prs
   = tcExtendGlobalValEnv [sel_id | (L _ (XSig (IdSig sel_id))) <- sigs] $
     do { (rec_sel_binds, tcg_env) <- discardWarnings $
-                                       -- See Note [Impredicative record selectors]
-                                     setXOptM LangExt.ImpredicativeTypes $
                                      tcValBinds TopLevel binds sigs getGblEnv
        ; return (tcg_env `addTypecheckedBinds` map snd rec_sel_binds) }
   where
@@ -1141,24 +1138,4 @@ The selector we want for fld looks like this:
 The scrutinee of the case has type :R7T (Maybe b), which can be
 gotten by applying the eq_spec to the univ_tvs of the data con.
 
-Note [Impredicative record selectors]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-There are situations where generating code for record selectors requires the
-use of ImpredicativeTypes. Here is one example (adapted from #18005):
-
-  type S = (forall b. b -> b) -> Int
-  data T = MkT {unT :: S}
-         | Dummy
-
-We want to generate HsBinds for unT that look something like this:
-
-  unT :: S
-  unT (MkT x) = x
-  unT _       = recSelError "unT"#
-
-Note that the type of recSelError is `forall r (a :: TYPE r). Addr# -> a`.
-Therefore, when used in the right-hand side of `unT`, GHC attempts to
-instantiate `a` with `(forall b. b -> b) -> Int`, which is impredicative.
-To make sure that GHC is OK with this, we enable ImpredicativeTypes internally
-when typechecking these HsBinds so that the user does not have to.
 -}

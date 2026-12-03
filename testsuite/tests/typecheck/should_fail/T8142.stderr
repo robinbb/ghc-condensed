@@ -2,7 +2,7 @@ T8142.hs:15:10: error: [GHC-83865]
     • Couldn't match type: Nu f0
                      with: c -> f c
       Expected: (c -> f c) -> c -> f c
-        Actual: Nu ((,) a0) -> Nu f0
+        Actual: (c -> f c) -> Nu f0
       The type variable ‘f0’ is ambiguous
     • In the expression: h
       In an equation for ‘tracer’:
@@ -14,13 +14,14 @@ T8142.hs:15:10: error: [GHC-83865]
         tracer :: (c -> f c) -> c -> f c (bound at T8142.hs:15:1)
 
 T8142.hs:15:57: error: [GHC-83865]
-    • Couldn't match type: Nu ((,) a)
-                     with: f1 (Nu ((,) a))
-      Expected: Nu ((,) a) -> (a, f1 (Nu ((,) a)))
-        Actual: Nu ((,) a) -> (a, Nu ((,) a))
+    • Couldn't match type: Nu ((,) a0)
+                     with: f1 a
+      Expected: Nu ((,) a0) -> (a0, f1 a)
+        Actual: Nu ((,) a0) -> (a0, Nu ((,) a0))
+      The type variable ‘a0’ is ambiguous
     • In the second argument of ‘(.)’, namely ‘out’
       In the expression: (\ (_, b) -> ((outI . fmap h) b)) . out
       In an equation for ‘h’: h = (\ (_, b) -> ((outI . fmap h) b)) . out
     • Relevant bindings include
-        h :: Nu ((,) a) -> Nu f1 (bound at T8142.hs:15:18)
+        h :: a -> Nu f1 (bound at T8142.hs:15:18)
 

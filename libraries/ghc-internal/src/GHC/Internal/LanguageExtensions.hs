@@ -95,7 +95,6 @@ data Extension
    | TupleSections
    | PatternGuards
    | LiberalTypeSynonyms
-   | ImpredicativeTypes
    | TypeOperators
    | PackageImports
    | RelaxedLayout

@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -XImpredicativeTypes -fno-warn-deprecated-flags #-}
+{-# OPTIONS_GHC -fno-warn-deprecated-flags #-}
 {-# OPTIONS_GHC -Wno-x-partial #-}
 
 module PList2 where

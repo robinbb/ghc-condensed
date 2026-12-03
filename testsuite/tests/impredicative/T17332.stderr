@@ -1,4 +1,4 @@
-T17332.hs:15:7: error: [GHC-05617]
+T17332.hs:14:7: error: [GHC-05617]
     • Could not solve: a
         arising (via a quantified constraint) from a use of ‘MkDict’
       When trying to solve the quantified constraint

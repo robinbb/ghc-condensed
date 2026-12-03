@@ -1855,7 +1855,7 @@ instance Indexable i (->) where
 -----------------------------------------------------------------------------
 
 -- | A function with access to a index. This constructor may be useful when you need to store
--- an 'Indexable' in a container to avoid @ImpredicativeTypes@.
+-- an 'Indexable' in a container to avoid impredicative types.
 --
 -- @index :: Indexed i a b -> i -> a -> b@
 newtype Indexed i a b = Indexed { runIndexed :: i -> a -> b }

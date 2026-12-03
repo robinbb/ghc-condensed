@@ -6,7 +6,6 @@
 {-# LANGUAGE Safe #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE ConstraintKinds #-}
-{-# LANGUAGE ImpredicativeTypes #-}
 
 module T9858a where
 

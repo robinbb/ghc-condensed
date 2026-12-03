@@ -1,4 +1,3 @@
-{-# LANGUAGE ImpredicativeTypes #-}
 
 module T12644 where
 

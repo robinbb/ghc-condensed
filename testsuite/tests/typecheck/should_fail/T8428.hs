@@ -1,4 +1,3 @@
-{-# LANGUAGE ImpredicativeTypes #-}
 
 module T8428 where
 

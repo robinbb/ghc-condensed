@@ -49,24 +49,24 @@ c4 :: forall a b a1. C a b => a1 -> b
 -- test :browse! <target> relative to different contexts
 :browse! Ghci025C -- from *Ghci025C>
 -- defined locally
-g :: forall {a}. Num a => a -> a
-h :: forall {a}. Integral a => a -> a
+g :: forall {p}. Num p => p -> p
+h :: forall {p}. Integral p => p -> p
 -- imported via Ghci025D
-f :: forall {a}. Num a => a -> a
+f :: forall {p}. Num p => p -> p
 :browse! Ghci025C -- from *Ghci025B>, after :add Ghci025B
 -- imported via Ghci025C
-g :: forall {a}. Num a => a -> a
-h :: forall {a}. Integral a => a -> a
-f :: forall {a}. Num a => a -> a
+g :: forall {p}. Num p => p -> p
+h :: forall {p}. Integral p => p -> p
+f :: forall {p}. Num p => p -> p
 :browse! Ghci025C -- from *Ghci025C>, after :m *Ghci025C
 -- defined locally
-g :: forall {a}. Num a => a -> a
-h :: forall {a}. Integral a => a -> a
+g :: forall {p}. Num p => p -> p
+h :: forall {p}. Integral p => p -> p
 -- imported via Ghci025D
-f :: forall {a}. Num a => a -> a
+f :: forall {p}. Num p => p -> p
 :browse! Ghci025C -- from *Ghci025D>, after :m *Ghci025D
 -- not currently imported
-Ghci025C.g :: forall {a}. Num a => a -> a
-Ghci025C.h :: forall {a}. Integral a => a -> a
+Ghci025C.g :: forall {p}. Num p => p -> p
+Ghci025C.h :: forall {p}. Integral p => p -> p
 -- defined locally
-f :: forall {a}. Num a => a -> a
+f :: forall {p}. Num p => p -> p

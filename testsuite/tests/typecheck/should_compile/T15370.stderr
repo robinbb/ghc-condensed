@@ -19,15 +19,15 @@ T15370.hs:20:13: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
     • Couldn't match type ‘S r’ with ‘()’
       Expected: ()
         Actual: S r
-    • In the first argument of ‘(+)’, namely ‘no’
-      In the expression: no + _
+    • In the expression: no + _
       In a case alternative: Refl -> no + _
+      In the expression: case mkRefl @x @y of Refl -> no + _
     • Relevant bindings include
         no :: S r (bound at T15370.hs:18:7)
         right :: S r -> () (bound at T15370.hs:18:1)
 
 T15370.hs:20:16: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
-    • Could not deduce ‘Num ()’ arising from a use of ‘+’
+    • Could not deduce ‘Num (S r)’ arising from a use of ‘+’
       from the context: y ~ x
         bound by a pattern with constructor:
                    Refl :: forall {k} (a :: k). a :~: a,
@@ -38,7 +38,11 @@ T15370.hs:20:16: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
       In the expression: case mkRefl @x @y of Refl -> no + _
 
 T15370.hs:20:18: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
-    • Found hole: _ :: ()
+    • Found hole: _ :: S r
+      Where: ‘x’, ‘y’, ‘r’ are rigid type variables bound by
+               the type signature for:
+                 right :: forall x y (r :: Either x y). S r -> ()
+               at T15370.hs:(16,1)-(17,18)
     • In the second argument of ‘(+)’, namely ‘_’
       In the expression: no + _
       In a case alternative: Refl -> no + _
@@ -46,5 +50,4 @@ T15370.hs:20:18: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
         no :: S r (bound at T15370.hs:18:7)
         right :: S r -> () (bound at T15370.hs:18:1)
       Constraints include y ~ x (from T15370.hs:20:5-8)
-      Valid hole fits include () :: ()
 

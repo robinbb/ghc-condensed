@@ -1,4 +1,4 @@
-VisFlag1_ql.hs:16:16: error: [GHC-83865]
+VisFlag1_ql.hs:15:16: error: [GHC-83865]
     • Expecting one more argument to ‘V’
       Expected kind ‘forall j. j -> Type’,
         but ‘V’ has kind ‘forall k -> k -> Type’
@@ -6,14 +6,14 @@ VisFlag1_ql.hs:16:16: error: [GHC-83865]
       In the expression: f @V MkV
       In an equation for ‘bad_tyapp’: bad_tyapp = f @V MkV
 
-VisFlag1_ql.hs:19:15: error: [GHC-91028]
+VisFlag1_ql.hs:18:15: error: [GHC-91028]
     • Expected kind ‘forall j. j -> Type’, but ‘_’ has kind ‘k0’
       Cannot instantiate unification variable ‘k0’
       with a kind involving polytypes: forall j. j -> Type
     • In the expression: f @_ MkV
       In an equation for ‘bad_wild’: bad_wild = f @_ MkV
 
-VisFlag1_ql.hs:22:15: error: [GHC-83865]
+VisFlag1_ql.hs:21:15: error: [GHC-83865]
     • Expecting one more argument to ‘V’
       Expected kind ‘forall j. j -> Type’,
         but ‘V’ has kind ‘forall k -> k -> Type’

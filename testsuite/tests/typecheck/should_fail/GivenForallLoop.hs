@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, ImpredicativeTypes #-}
+{-# LANGUAGE TypeFamilies #-}
 
 module GivenForallLoop where
 

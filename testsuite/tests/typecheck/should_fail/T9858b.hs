@@ -1,4 +1,3 @@
-{-# LANGUAGE ImpredicativeTypes #-}
 
 module T9858b where
 import Data.Eq ((==))

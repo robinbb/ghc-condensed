@@ -1,11 +1,11 @@
-RepPolyArgument.hs:16:18: error: [GHC-55287]
+RepPolyArgument.hs:16:17: error: [GHC-55287]
     • The argument ‘(undefined @(R @RuntimeRep))’ of ‘undefined’
       does not have a fixed runtime representation.
       Its type is:
-        t0 :: TYPE cx0
+        q0 :: TYPE cx0
       When unifying:
-        • a0
-        • t0
+        • Type
+        • TYPE R
       Cannot unify ‘R’ with the type variable ‘cx0’
       because the former is not a concrete ‘RuntimeRep’.
     • In the first argument of ‘undefined’, namely

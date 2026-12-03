@@ -1,6 +1,5 @@
 {-# LANGUAGE OverloadedStrings,
-             TypeFamilies, ExistentialQuantification,
-             ImpredicativeTypes #-}
+             TypeFamilies, ExistentialQuantification #-}
 {-# OPTIONS_GHC -fno-warn-orphans #-}
 
 -- | A module for shell-like programming in Haskell.

@@ -1,6 +1,5 @@
-
-Forall1Bad.hs:16:13: error: [GHC-83865]
+Forall1Bad.hs:16:8: error: [GHC-83865]
     • Couldn't match expected type ‘Char’ with actual type ‘Bool’
-    • In the first argument of ‘fall’, namely ‘True’
-      In the expression: fall True
+    • In the expression: fall True
       In an equation for ‘test’: test = fall True
+

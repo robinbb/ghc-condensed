@@ -15,10 +15,9 @@ tcfail140.hs:15:10: error: [GHC-83865]
     • Relevant bindings include
         rot :: p -> t (bound at tcfail140.hs:15:1)
 
-tcfail140.hs:17:15: error: [GHC-83865]
+tcfail140.hs:17:14: error: [GHC-83865]
     • Couldn't match expected type ‘a -> b’ with actual type ‘Int’
-    • Possible cause: ‘f’ is applied to too many arguments
-      In the first argument of ‘map’, namely ‘(3 `f`)’
+    • In the first argument of ‘map’, namely ‘(3 `f`)’
       In the expression: map (3 `f`) xs
       In an equation for ‘bot’: bot xs = map (3 `f`) xs
     • Relevant bindings include

@@ -1,4 +1,3 @@
-{-# LANGUAGE ImpredicativeTypes #-}
 module T2846 where
 
 import Prelude (fromInteger)

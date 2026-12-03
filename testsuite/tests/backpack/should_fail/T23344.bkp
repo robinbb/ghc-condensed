@@ -1,5 +1,4 @@
 {-# LANGUAGE TypeFamilies #-}
-{-# LANGUAGE ImpredicativeTypes #-}
 
 unit p where
   module M where

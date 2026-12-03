@@ -1,4 +1,3 @@
-{-# LANGUAGE ImpredicativeTypes #-}
 
 import Control.Monad ((>>))
 import Prelude (fromInteger)

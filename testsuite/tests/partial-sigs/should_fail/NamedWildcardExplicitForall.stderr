@@ -1,4 +1,3 @@
-
 NamedWildcardExplicitForall.hs:10:7: error: [GHC-25897]
     • Couldn't match type ‘_a’ with ‘Bool’
       Expected: _a -> _a
@@ -22,14 +21,14 @@ NamedWildcardExplicitForall.hs:15:26: error: [GHC-88464]
       To use the inferred type, enable PartialTypeSignatures
     • In the type signature: baz :: forall _a. _a -> _b -> (_a, _b)
 
-NamedWildcardExplicitForall.hs:16:12: error: [GHC-25897]
-    • Couldn't match expected type ‘_a’ with actual type ‘Bool’
+NamedWildcardExplicitForall.hs:16:16: error: [GHC-25897]
+    • Couldn't match expected type ‘Bool’ with actual type ‘_a’
       ‘_a’ is a rigid type variable bound by
         the inferred type of baz :: _a -> Bool -> (_a, Bool)
         at NamedWildcardExplicitForall.hs:15:15-16
-    • In the expression: not x
+    • In the first argument of ‘not’, namely ‘x’
+      In the expression: not x
       In the expression: (not x, not y)
-      In an equation for ‘baz’: baz x y = (not x, not y)
     • Relevant bindings include
         x :: _a (bound at NamedWildcardExplicitForall.hs:16:5)
         baz :: _a -> Bool -> (_a, Bool)
@@ -39,3 +38,4 @@ NamedWildcardExplicitForall.hs:18:8: error: [GHC-88464]
     • Found type wildcard ‘_a’ standing for ‘Bool’
       To use the inferred type, enable PartialTypeSignatures
     • In the type signature: qux :: _a -> (forall _a. _a -> _a) -> _a
+

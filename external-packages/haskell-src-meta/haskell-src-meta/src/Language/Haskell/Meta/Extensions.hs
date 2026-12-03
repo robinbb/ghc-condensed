@@ -94,7 +94,6 @@ toExtension e = case e of
   Exts.PackageImports             -> Just TH.PackageImports
   Exts.LambdaCase                 -> Nothing
   Exts.EmptyCase                  -> Just TH.EmptyCase
-  Exts.ImpredicativeTypes         -> Just TH.ImpredicativeTypes
   Exts.NewQualifiedOperators      -> Nothing
   Exts.PostfixOperators           -> Just TH.PostfixOperators
   Exts.QuasiQuotes                -> Just TH.QuasiQuotes
@@ -253,7 +252,6 @@ fromExtension e = case e of
   TH.TupleSections                     -> Just Exts.TupleSections
   TH.PatternGuards                     -> Just Exts.PatternGuards
   TH.LiberalTypeSynonyms               -> Just Exts.LiberalTypeSynonyms
-  TH.ImpredicativeTypes                -> Just Exts.ImpredicativeTypes
   TH.TypeOperators                     -> Just Exts.TypeOperators
   TH.PackageImports                    -> Just Exts.PackageImports
   TH.RelaxedLayout                     -> Nothing

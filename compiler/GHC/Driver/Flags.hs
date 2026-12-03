@@ -155,7 +155,6 @@ extensionName = \case
   LangExt.TupleSections -> "TupleSections"
   LangExt.PatternGuards -> "PatternGuards"
   LangExt.LiberalTypeSynonyms -> "LiberalTypeSynonyms"
-  LangExt.ImpredicativeTypes -> "ImpredicativeTypes"
   LangExt.TypeOperators -> "TypeOperators"
   LangExt.PackageImports -> "PackageImports"
   LangExt.RelaxedLayout -> "RelaxedLayout"

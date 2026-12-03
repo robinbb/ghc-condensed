@@ -2703,7 +2703,6 @@ instance Diagnostic TcRnMessage where
       -> noHints
     TcRnForAllRankErr rank _
       -> case rank of
-           MonoTypeTyConArg   -> [suggestExtension LangExt.ImpredicativeTypes]
            MonoTypeSynArg     -> [suggestExtension LangExt.LiberalTypeSynonyms]
            MonoTypeConstraint -> [suggestExtension LangExt.QuantifiedConstraints]
            _                  -> noHints

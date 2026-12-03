@@ -1,4 +1,4 @@
-{-# LANGUAGE ImpredicativeTypes, NoTypeAbstractions #-}
+{-# LANGUAGE NoTypeAbstractions #-}
 {-# LANGUAGE TemplateHaskell #-}
 
 module T17594b_th where

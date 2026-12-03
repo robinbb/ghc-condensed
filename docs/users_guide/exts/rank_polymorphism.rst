@@ -42,9 +42,8 @@ including a type-class context, is legal:
 In particular, in ``data`` and ``newtype`` declarations the constructor
 arguments may be polymorphic types of any rank; see examples in
 :ref:`univ`. Note that the declared types are nevertheless always
-monomorphic. This is important because by default GHC will not
-instantiate type variables to a polymorphic type
-(:ref:`impredicative-polymorphism`).
+monomorphic, so a value of such a type is passed around without any
+impredicative instantiation (:ref:`impredicative-polymorphism`).
 
 A ``forall`` or context may also appear to the right of an arrow. For
 example: ::

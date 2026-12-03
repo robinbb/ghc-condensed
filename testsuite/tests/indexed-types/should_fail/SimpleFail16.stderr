@@ -1,5 +1,4 @@
-
-SimpleFail16.hs:12:12: error: [GHC-83865]
+SimpleFail16.hs:12:11: error: [GHC-83865]
     • Couldn't match expected type: p0 a0
                   with actual type: F ()
     • In the first argument of ‘foo’, namely ‘(undefined :: F ())’
@@ -7,3 +6,4 @@ SimpleFail16.hs:12:12: error: [GHC-83865]
       In an equation for ‘bar’: bar = foo (undefined :: F ())
     • Relevant bindings include
         bar :: p0 a0 (bound at SimpleFail16.hs:12:1)
+

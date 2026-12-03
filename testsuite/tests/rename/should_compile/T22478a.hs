@@ -1,4 +1,3 @@
-{-# LANGUAGE ImpredicativeTypes #-}
 {-# LANGUAGE LinearTypes #-}
 {-# LANGUAGE UnboxedSums #-}
 {-# LANGUAGE ImplicitParams #-}

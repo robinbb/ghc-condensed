@@ -1,15 +1,16 @@
-T3613.hs:22:20: error: [GHC-83865]
-    • Couldn't match type ‘IO’ with ‘Maybe’
-      Expected: Maybe ()
-        Actual: IO ()
-    • In the first argument of ‘(>>)’, namely ‘bar’
-      In the first argument of ‘fooThen’, namely ‘(bar >> undefined)’
+T3613.hs:22:19: error: [GHC-83865]
+    • Couldn't match expected type: Maybe b
+                  with actual type: IO b
+    • In the first argument of ‘fooThen’, namely ‘(bar >> undefined)’
       In the expression: fooThen (bar >> undefined)
+      In the expression:
+        let fooThen m = foo >> m in fooThen (bar >> undefined)
+    • Relevant bindings include
+        fun1 :: Maybe b (bound at T3613.hs:21:1)
 
 T3613.hs:25:24: error: [GHC-83865]
-    • Couldn't match type ‘IO’ with ‘Maybe’
-      Expected: Maybe ()
-        Actual: IO ()
+    • Couldn't match expected type: Maybe b
+                  with actual type: IO b
     • In a stmt of a 'do' block: bar
       In the first argument of ‘fooThen’, namely
         ‘(do bar
@@ -18,4 +19,6 @@ T3613.hs:25:24: error: [GHC-83865]
         fooThen
           (do bar
               undefined)
+    • Relevant bindings include
+        fun2 :: Maybe b (bound at T3613.hs:24:1)
 

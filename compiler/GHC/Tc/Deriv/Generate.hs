@@ -1588,9 +1588,6 @@ The use of type applications is crucial here. We have to instantiate
 both type args of (coerce :: Coercible a b => a -> b) to polytypes,
 and we can only do that with VTA or Quick Look. Here VTA seems more
 appropriate for machine generated code: it's simple and robust.
-
-However, to allow VTA with polytypes we must switch on
--XImpredicativeTypes locally in GHC.Tc.Deriv.genInst.
 See #8503 for more discussion.
 
 The following Notes describe further nuances of GeneralizedNewtypeDeriving:
@@ -1764,10 +1761,9 @@ generate the following code instead:
                      join
 
 Now the visible type arguments are both monotypes, so we don't need any of this
-funny quantified constraint instantiation business. While this particular
-example no longer uses impredicative instantiation, we still need to enable
-ImpredicativeTypes to typecheck GND-generated code for class methods with
-higher-rank types. See Note [Newtype-deriving instances].
+funny quantified constraint instantiation business, though GND-generated code
+for class methods with higher-rank types still instantiates `coerce`
+impredicatively. See Note [Newtype-deriving instances].
 
 You might think that that second @(T m (T m a) -> T m a) argument is redundant
 with the type information provided by the class, but in fact leaving it off

@@ -29,12 +29,33 @@ DoExpansion3.hs:29:28: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefaul
       In the expression: getChar 2
       In an equation for ‘y’: y = getChar 2
 
-DoExpansion3.hs:36:20: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
-    • Couldn't match expected type ‘Int’
-                  with actual type ‘GHC.Internal.Types.Char’
-    • In the first argument of ‘(+)’, namely ‘x’
-      In the first argument of ‘return’, namely ‘(x + y)’
+DoExpansion3.hs:36:12: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
+    • Couldn't match type ‘GHC.Internal.Types.Char’ with ‘Int’
+      Expected: IO Int
+        Actual: IO GHC.Internal.Types.Char
+    • In a stmt of a 'do' block: return (x + y)
+      In the expression:
+        do x <- getChar
+           let y = 2
+           z <- getChar
+           return (x + y)
+      In an equation for ‘gggg3’:
+          gggg3
+            = do x <- getChar
+                 let y = 2
+                 z <- getChar
+                 return (x + y)
+
+DoExpansion3.hs:36:22: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
+    • No instance for ‘Num GHC.Internal.Types.Char’
+        arising from a use of ‘+’
+    • In the first argument of ‘return’, namely ‘(x + y)’
       In a stmt of a 'do' block: return (x + y)
+      In the expression:
+        do x <- getChar
+           let y = 2
+           z <- getChar
+           return (x + y)
 
 DoExpansion3.hs:38:12: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
     • Couldn't match expected type ‘GHC.Internal.Types.Char’

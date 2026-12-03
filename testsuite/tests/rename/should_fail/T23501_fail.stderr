@@ -1,35 +1,35 @@
-T23501_fail.hs:11:14: error: [GHC-65507]
+T23501_fail.hs:10:14: error: [GHC-65507]
     • Wildcard binder ‘_’ not allowed in a forall telescope
     • In the type signature for ‘f1’
 
-T23501_fail.hs:11:16: error: [GHC-65507]
+T23501_fail.hs:10:16: error: [GHC-65507]
     • Wildcard binder ‘_’ not allowed in a forall telescope
     • In the type signature for ‘f1’
 
-T23501_fail.hs:14:15: error: [GHC-65507]
+T23501_fail.hs:13:15: error: [GHC-65507]
     • Wildcard binder ‘_’ not allowed in a forall telescope
     • In the type signature for ‘f2’
 
-T23501_fail.hs:14:17: error: [GHC-65507]
+T23501_fail.hs:13:17: error: [GHC-65507]
     • Wildcard binder ‘_’ not allowed in a forall telescope
     • In the type signature for ‘f2’
 
-T23501_fail.hs:17:14: error: [GHC-65507]
+T23501_fail.hs:16:14: error: [GHC-65507]
     • Wildcard binder ‘_’ not allowed in a forall telescope
     • In the type signature for ‘f3’
 
-T23501_fail.hs:17:18: error: [GHC-65507]
+T23501_fail.hs:16:18: error: [GHC-65507]
     • Wildcard binder ‘_’ not allowed in a forall telescope
     • In the type signature for ‘f3’
 
-T23501_fail.hs:21:17: error: [GHC-65507]
+T23501_fail.hs:20:17: error: [GHC-65507]
     • Wildcard binder ‘_’ not allowed in a forall telescope
     • In a type argument
 
-T23501_fail.hs:21:41: error: [GHC-65507]
+T23501_fail.hs:20:41: error: [GHC-65507]
     • Wildcard binder ‘_’ not allowed in a forall telescope
     • In a type argument
 
-T23501_fail.hs:23:20: error: [GHC-65507]
+T23501_fail.hs:22:20: error: [GHC-65507]
     Wildcard binder ‘_’ not allowed in a type family result
 

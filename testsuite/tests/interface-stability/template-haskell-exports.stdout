@@ -193,7 +193,6 @@ module Language.Haskell.TH where
     | TupleSections
     | PatternGuards
     | LiberalTypeSynonyms
-    | ImpredicativeTypes
     | TypeOperators
     | PackageImports
     | RelaxedLayout
@@ -751,7 +750,6 @@ module Language.Haskell.TH.LanguageExtensions where
     | TupleSections
     | PatternGuards
     | LiberalTypeSynonyms
-    | ImpredicativeTypes
     | TypeOperators
     | PackageImports
     | RelaxedLayout
@@ -1443,7 +1441,6 @@ module Language.Haskell.TH.Syntax where
     | TupleSections
     | PatternGuards
     | LiberalTypeSynonyms
-    | ImpredicativeTypes
     | TypeOperators
     | PackageImports
     | RelaxedLayout

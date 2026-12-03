@@ -1,5 +1,4 @@
 {-# LANGUAGE LinearTypes #-}
-{-# LANGUAGE ImpredicativeTypes #-}
 
 module T25185 where
 

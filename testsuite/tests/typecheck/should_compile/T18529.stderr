@@ -1,5 +1,5 @@
 TYPE SIGNATURES
-  foo :: forall {a} {b}. (C a b, GHC.Internal.Num.Num b) => a -> ()
+  foo :: forall {p} {a}. (C p a, GHC.Internal.Num.Num a) => p -> ()
   op :: forall a b. C a b => a -> b -> ()
 TYPE CONSTRUCTORS
   class C{2} :: Type -> Type -> Constraint
@@ -39,13 +39,13 @@ Bug.$trModule [InlPrag=[~]]
   = GHC.Internal.Types.Module
       (GHC.Internal.Types.TrNameS "main"#)
       (GHC.Internal.Types.TrNameS "Bug"#)
-AbsBinds [a, b] [$dC, $dNum]
+AbsBinds [p, a] [$dC, $dNum]
   {Exports: [foo <= foo
                wrap: <>]
    Exported types: foo
-                     :: forall {a} {b}. (C a b, GHC.Internal.Num.Num b) => a -> ()
+                     :: forall {p} {a}. (C p a, GHC.Internal.Num.Num a) => p -> ()
                    [LclId]
-   Binds: foo x = op @a @b $dC x 3
+   Binds: foo x = op @p @a $dC x 3
    Evidence: [EvBinds{[W] $dC = $dC
                       [W] $dNum = $dNum}]}
 

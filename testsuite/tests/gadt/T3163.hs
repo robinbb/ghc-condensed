@@ -1,5 +1,5 @@
 {-# LANGUAGE Haskell2010 #-}
-{-# LANGUAGE GADTs, ImpredicativeTypes #-}
+{-# LANGUAGE GADTs #-}
 
 -- Test #3163
 

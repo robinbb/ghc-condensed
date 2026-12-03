@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeApplications, ImpredicativeTypes,
+{-# LANGUAGE TypeApplications,
              QuantifiedConstraints, StandaloneDeriving, GeneralizedNewtypeDeriving #-}
 
 module T15290 where

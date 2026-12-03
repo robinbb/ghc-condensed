@@ -1,4 +1,4 @@
-{-# LANGUAGE ImpredicativeTypes, GADTs #-}
+{-# LANGUAGE GADTs #-}
 {-# OPTIONS_GHC -Wno-x-partial #-}
 
 -- Nov 2014: impredicative types are very dodgy so I am

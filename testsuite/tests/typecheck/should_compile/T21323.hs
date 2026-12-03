@@ -1,6 +1,5 @@
 {-# Language ConstraintKinds          #-}
 {-# Language GADTs                    #-}
-{-# Language ImpredicativeTypes       #-}
 {-# Language QuantifiedConstraints    #-}
 {-# Language TypeApplications         #-}
 {-# Language TypeFamilies             #-}

@@ -3,10 +3,10 @@ UnliftedNewtypesLevityBinder.hs:16:7: error: [GHC-55287]
       The argument of the newtype constructor ‘IdentC’
       does not have a fixed runtime representation.
       Its type is:
-        a0 :: TYPE r0
+        a :: TYPE r0
       When unifying:
-        • a
-        • a0
+        • TYPE r
+        • Type
       Cannot unify ‘r’ with the type variable ‘r0’
       because the former is not a concrete ‘RuntimeRep’.
     • In the expression: IdentC

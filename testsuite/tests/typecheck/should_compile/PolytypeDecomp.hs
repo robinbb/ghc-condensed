@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeFamilies, LiberalTypeSynonyms, ImpredicativeTypes #-}
+{-# LANGUAGE TypeFamilies, LiberalTypeSynonyms #-}
 module PolyTypeDecomp where
 
 

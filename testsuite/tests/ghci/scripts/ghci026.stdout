@@ -13,5 +13,5 @@ type T :: Type
 data T = A Int | B Float
 f :: Double -> Double
 g :: Double -> Double
-h :: Integral a => a -> a
+h :: Integral p => p -> p
 f :: Double -> Double

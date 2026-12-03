@@ -1,4 +1,4 @@
-{-# LANGUAGE ImplicitParams, TypeApplications, QuantifiedConstraints, ImpredicativeTypes #-}
+{-# LANGUAGE ImplicitParams, TypeApplications, QuantifiedConstraints #-}
 
 module Foo where
 

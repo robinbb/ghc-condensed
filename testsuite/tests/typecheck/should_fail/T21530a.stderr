@@ -1,10 +1,5 @@
-T21530a.hs:21:7: error: [GHC-18872]
-    • Couldn't match kind ‘Constraint’ with ‘Type’
-      When matching types
-        a0 :: Type
-        Eq Int :: Constraint
-      Expected: Proxy @{Type} a0
-        Actual: Proxy @{Constraint} (Eq Int)
+T21530a.hs:21:7: error: [GHC-83865]
+    • Expected a type, but ‘Eq Int’ is a constraint
     • In the first argument of ‘f’, namely ‘g’
       In the expression: f g
       In an equation for ‘h’: h = f g

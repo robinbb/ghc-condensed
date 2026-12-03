@@ -1,4 +1,4 @@
-{-# LANGUAGE LinearTypes, ImpredicativeTypes #-}
+{-# LANGUAGE LinearTypes #-}
 
 module T24159_type_syntax_rn_fail where
 

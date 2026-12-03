@@ -17,7 +17,8 @@
     `TraditionalRecordSyntax`, `MonomorphismRestriction`,
     `FlexibleContexts`, `FlexibleInstances`, `TypeSynonymInstances`,
     `ExplicitLevelImports`, `ImplicitStagePersistence`, `ListTuplePuns`,
-    `ImplicitPrelude` and `RebindableSyntax` constructors of `Extension`.
+    `ImplicitPrelude`, `RebindableSyntax` and `ImpredicativeTypes`
+    constructors of `Extension`.
     GHC no longer has those extensions: there is one layout rule, every type
     has a `Typeable` instance, a data type declaration never has a context
     (a `DataD` or `NewtypeD` with one is refused), class methods may always
@@ -69,7 +70,9 @@
     modifier: every import is at level zero, and an imported or top-level
     name may be used at any Template Haskell level, as it always could, and
     list, tuple and sum syntax in a type always denotes the type
-    constructors, a tick the data constructors.
+    constructors, a tick the data constructors, and a polymorphic function
+    is instantiated at a polymorphic type as readily as at a monomorphic
+    one, by Quick Look.
 
   * Remove the `MDoE` constructor of `Exp`, the `RecS` constructor of `Stmt`
     and the `mdoE` and `recS` functions of `Language.Haskell.TH.Lib`. With

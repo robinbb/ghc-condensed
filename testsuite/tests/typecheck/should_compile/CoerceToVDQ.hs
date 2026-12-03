@@ -1,4 +1,4 @@
-{-# LANGUAGE ImpredicativeTypes, TypeFamilies, UndecidableInstances #-}
+{-# LANGUAGE TypeFamilies, UndecidableInstances #-}
 module CoerceToVDQ where
 
 import Data.Bool (Bool)

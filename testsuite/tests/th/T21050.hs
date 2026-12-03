@@ -1,4 +1,4 @@
-{-# LANGUAGE TemplateHaskell, ImpredicativeTypes #-}
+{-# LANGUAGE TemplateHaskell #-}
 module T21050 where
 
 import Data.Eq ((==))

@@ -1,7 +1,6 @@
-{-# LANGUAGE ImpredicativeTypes #-}
 
 -- Should be rejected via an occurs-check in the kinds,
--- but was erroneously accpeted with ImpredicativeTypes
+-- but was erroneously accepted by Quick Look
 -- See !16566
 
 module T26543a where

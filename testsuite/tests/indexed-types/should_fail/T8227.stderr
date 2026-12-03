@@ -1,7 +1,9 @@
-T8227.hs:30:27: error: [GHC-83865]
-    • Couldn't match expected type: Scalar (V a)
-                  with actual type: Scalar (V p0) -> Scalar (V p0)
-    • In the expression: arcLengthToParam eps eps
+T8227.hs:30:44: error: [GHC-83865]
+    • Couldn't match expected type: Scalar (V (Scalar (V a)))
+                  with actual type: Scalar (V a)
+      Note: ‘Scalar’ is a non-injective type family.
+    • In the first argument of ‘arcLengthToParam’, namely ‘eps’
+      In the expression: arcLengthToParam eps eps
       In an equation for ‘absoluteToParam’:
           absoluteToParam eps seg = arcLengthToParam eps eps
     • Relevant bindings include

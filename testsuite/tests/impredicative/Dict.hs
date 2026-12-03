@@ -2,7 +2,6 @@
 
 {-# Language ConstraintKinds       #-}
 {-# Language GADTs                 #-}
-{-# Language ImpredicativeTypes    #-}
 {-# Language QuantifiedConstraints #-}
 {-# Language TypeOperators         #-}
 {-# Language UndecidableInstances  #-}

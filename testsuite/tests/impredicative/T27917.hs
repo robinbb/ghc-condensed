@@ -1,4 +1,3 @@
-{-# LANGUAGE ImpredicativeTypes #-}
 module T27917 where
 
 import Data.Maybe (Maybe(Just))

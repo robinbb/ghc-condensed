@@ -204,7 +204,8 @@ regenerate the parser and lexer for the same check.
   reason.
 - `dist/` grows by one directory per compiler build. `check.rb --clean`
   removes the other compilers' dists but then runs a tier; to clean alone,
-  recompute the digest (SHA-256 of `stage1/bin/ghc` followed by
+  recompute the digest (SHA-256 of `stage1/bin/ghc`, the `libHSghc` shared
+  library beside the package database, then
   `package.conf.d/package.cache`, first 12 hex digits) and remove the rest.
 - The package sources are in the tree since 2026-11-30 (a pristine commit,
   then the fork's edits; `external-packages/upstream.txt` records each

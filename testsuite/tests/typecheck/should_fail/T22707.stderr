@@ -1,21 +1,21 @@
-T22707.hs:16:72: error: [GHC-25897]
-    • Couldn't match type ‘i2’ with ‘a -> i1’
-      Expected: Cont
-                  ((a -> i1) -> m0 (a -> i1) (a -> i1) (m0 (a -> i1) (a -> i1) b0))
-                  i1
-                  a
-        Actual: Cont (i2 -> o) i1 a
-      ‘i2’ is a rigid type variable bound by
+T22707.hs:16:59: error: [GHC-25897]
+    • Couldn't match expected type ‘m0
+                                      GHC.Internal.Types.LiftedRep
+                                      GHC.Internal.Types.LiftedRep
+                                      (m0
+                                         GHC.Internal.Types.LiftedRep
+                                         GHC.Internal.Types.LiftedRep
+                                         b0)’
+                  with actual type ‘o’
+      ‘o’ is a rigid type variable bound by
         the type signature for:
           t1 :: forall i2 o i1 a. Cont (i2 -> o) i1 a -> Cont o i2 (a -> i1)
         at T22707.hs:15:1-47
-    • In the first argument of ‘t1’, namely ‘c’
-      In the first argument of ‘evalCont’, namely ‘(t1 c)’
-      In the first argument of ‘(>>==)’, namely ‘evalCont (t1 c)’
+    • In the first argument of ‘(>>==)’, namely ‘evalCont (t1 c)’
+      In the expression: evalCont (t1 c) >>== \ ati1 -> return ati1 xa
+      In the second argument of ‘($)’, namely
+        ‘\ xa -> evalCont (t1 c) >>== \ ati1 -> return ati1 xa’
     • Relevant bindings include
-        xa :: a (bound at T22707.hs:16:53)
-        ati1tti2 :: (a -> m0 (a -> i1) (a -> i1) b0) -> a -> i1
-          (bound at T22707.hs:16:16)
         c :: Cont (i2 -> o) i1 a (bound at T22707.hs:16:4)
         t1 :: Cont (i2 -> o) i1 a -> Cont o i2 (a -> i1)
           (bound at T22707.hs:16:1)

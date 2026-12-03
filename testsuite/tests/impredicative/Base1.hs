@@ -1,4 +1,3 @@
-{-# LANGUAGE ImpredicativeTypes #-}
 
 -- Sept 16: now failing, because I've further reduced the scop
 --          of impredicative types

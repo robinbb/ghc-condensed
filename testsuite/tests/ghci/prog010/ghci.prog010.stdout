@@ -1,7 +1,7 @@
 f :: a -> [a]
-g :: a -> Maybe a
+g :: p -> Maybe p
 f :: a -> [a]
 f :: a -> [a]
-g :: a -> Maybe a
+g :: p -> Maybe p
 f :: a -> [a]
-g :: a -> Maybe a
+g :: p -> Maybe p

@@ -1,0 +1,22 @@
+RuleLhsCast.hs:16:11: warning: [GHC-69441]
+    RULE left-hand side too complicated to desugar
+      Optimised lhs: (f
+                      `cast` ($r$dCoercible :: Coercible (Age -> Age) (Int -> Int)))
+                       x
+      Orig lhs: let {
+                  $dCoercible :: Coercible (Age -> Age) (Int -> Int)
+                  [LclId]
+                  $dCoercible
+                    = GHC.Internal.Types.MkCoercible
+                        @Type
+                        @(Age -> Age)
+                        @(Int -> Int)
+                        @~($r$dCoercible :: Coercible (Age -> Age) (Int -> Int)) } in
+                coerce
+                  @GHC.Internal.Types.LiftedRep
+                  @(Age -> Age)
+                  @(Int -> Int)
+                  $dCoercible
+                  f
+                  x
+

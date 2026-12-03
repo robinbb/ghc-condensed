@@ -24,7 +24,7 @@ T2494.hs:16:14: error: [GHC-25897]
 
 T2494.hs:16:30: error: [GHC-25897]
     • Couldn't match type ‘b’ with ‘a’
-      Expected: Maybe (m a) -> Maybe (m a)
+      Expected: Maybe (m b) -> Maybe (m a)
         Actual: Maybe (m b) -> Maybe (m b)
       ‘b’ is a rigid type variable bound by
         the RULE "foo/foo"

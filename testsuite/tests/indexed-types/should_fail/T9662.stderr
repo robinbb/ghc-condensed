@@ -1,21 +1,17 @@
-T9662.hs:56:8: error: [GHC-25897]
-    • Couldn't match type ‘m’ with ‘Int’
-      Expected: Exp (((sh :. k) :. m) :. n)
-                -> Exp (((sh :. m) :. n) :. k)
-        Actual: Exp
+T9662.hs:55:4: error: [GHC-25897]
+    • Couldn't match type ‘k’ with ‘Int’
+      Expected: Shape (((sh :. k) :. m) :. n)
+                -> Shape (((sh :. m) :. n) :. k)
+        Actual: Shape
                   (Tuple (((Atom a0 :. Atom Int) :. Atom Int) :. Atom Int))
-                -> Exp
+                -> Shape
                      (Plain (((Unlifted (Atom a0) :. Exp Int) :. Exp Int) :. Exp Int))
-      ‘m’ is a rigid type variable bound by
+      ‘k’ is a rigid type variable bound by
         the type signature for:
           test :: forall sh k m n.
                   Shape (((sh :. k) :. m) :. n) -> Shape (((sh :. m) :. n) :. k)
         at T9662.hs:53:1-50
-    • In the first argument of ‘backpermute’, namely
-        ‘(modify
-            (atom :. atom :. atom :. atom)
-            (\ (sh :. k :. m :. n) -> (sh :. m :. n :. k)))’
-      In the expression:
+    • In the expression:
         backpermute
           (modify
              (atom :. atom :. atom :. atom)

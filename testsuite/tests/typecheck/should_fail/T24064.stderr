@@ -1,16 +1,7 @@
-T24064.hs:50:3: error: [GHC-25897]
-    • Could not deduce ‘m ~ X H’
-      from the context: (C2 m, F2 m ~ Y)
-        bound by the type signature for:
-                   test :: forall (m :: Type -> Type). (C2 m, F2 m ~ Y) => m ()
-        at T24064.hs:48:1-32
-      Expected: m ()
-        Actual: X H ()
-      ‘m’ is a rigid type variable bound by
-        the type signature for:
-          test :: forall (m :: Type -> Type). (C2 m, F2 m ~ Y) => m ()
-        at T24064.hs:48:1-32
-    • In a stmt of a 'do' block: fun1
+T24064.hs:51:3: error: [GHC-83865]
+    • Couldn't match expected type: X e0 ()
+                  with actual type: S ()
+    • In a stmt of a 'do' block: fun2
       In the expression:
         do fun1
            fun2
@@ -22,5 +13,20 @@ T24064.hs:50:3: error: [GHC-25897]
                  fun2
                  g fun3
                  fun4 undefined
-    • Relevant bindings include test :: m () (bound at T24064.hs:49:1)
+
+T24064.hs:52:3: error: [GHC-83865]
+    • Expected kind ‘(Type -> Type) -> Type -> Type’,
+        but ‘S’ has kind ‘forall {k}. k -> Type’
+    • In a stmt of a 'do' block: g fun3
+      In the expression:
+        do fun1
+           fun2
+           g fun3
+           fun4 undefined
+      In an equation for ‘test’:
+          test
+            = do fun1
+                 fun2
+                 g fun3
+                 fun4 undefined
 

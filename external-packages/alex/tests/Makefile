@@ -126,7 +126,7 @@ ALL_TESTS   = $(BASIC_TESTS) $(DEBUG_TESTS)
 	./$<
 
 %$(HS_PROG_EXT) : %.hs
-	$(HC) $(if $(findstring .i.,$@),-XImpredicativeTypes,) $(HC_OPTS) -package array -package bytestring $(TEXT_DEP) $($*_LD_OPTS) $< -o $@
+	$(HC) $(HC_OPTS) -package array -package bytestring $(TEXT_DEP) $($*_LD_OPTS) $< -o $@
 
 all :: $(ALL_TESTS)
 

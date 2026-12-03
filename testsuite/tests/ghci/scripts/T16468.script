@@ -1,4 +1,4 @@
-:set -XLinearTypes -XImpredicativeTypes
+:set -XLinearTypes
 import GHC.Types (RuntimeRep (..), Levity (..), TYPE, Multiplicity, Type, LiftedRep)
 import Data.Proxy
 

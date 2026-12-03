@@ -331,11 +331,11 @@ we can't "look" at the tycons/classes yet.  Also, the checks are rather
 diverse, and used to really mess up the other code.
 
 One thing we check for is 'rank'. A forall or a context may appear under
-a function arrow at any depth, but a polytype may not be the argument of
-a type constructor (without ImpredicativeTypes), of a type synonym
-(without LiberalTypeSynonyms) or of a constraint (without
-QuantifiedConstraints), and a few positions must be monotypes whatever
-the flags; see Rank in GHC.Tc.Types.Rank.
+a function arrow or as the argument of a type constructor at any depth,
+but a polytype may not be the argument of a type synonym (without
+LiberalTypeSynonyms) or of a constraint (without QuantifiedConstraints),
+and a few positions must be monotypes whatever the flags; see Rank in
+GHC.Tc.Types.Rank.
 
 Another thing is to check that type synonyms are saturated.
 This might not necessarily show up in kind checking.
@@ -352,7 +352,6 @@ checkValidType :: UserTypeCtxt -> Type -> TcM ()
 -- Not used for instance decls; checkValidInstance instead
 checkValidType ctxt ty
   = do { traceTc "checkValidType" (ppr ty <+> text "::" <+> ppr (typeKind ty))
-       ; impred_flag <- xoptM LangExt.ImpredicativeTypes
        ; let rank
                = case ctxt of
                  DefaultDeclCtxt-> MustBeMonoType
@@ -362,11 +361,7 @@ checkValidType ctxt ty
                  ExprSigCtxt {} -> ArbitraryRank
                  KindSigCtxt    -> ArbitraryRank
                  StandaloneKindSigCtxt{} -> ArbitraryRank
-                 TypeAppCtxt | impred_flag -> ArbitraryRank
-                             | otherwise   -> MonoTypeTyConArg
-                    -- Normally, ImpredicativeTypes is handled in check_arg_type,
-                    -- but visible type applications don't go through there.
-                    -- So we do this check here.
+                 TypeAppCtxt    -> ArbitraryRank
 
                  FunSigCtxt {}  -> ArbitraryRank
                  InfSigCtxt {}  -> ArbitraryRank
@@ -652,24 +647,18 @@ that case, the solution is to vary the `ExpandMode`s! In more detail:
      type A = forall a. a
 
    And you define the following in a separate module *without*
-   ImpredicativeTypes enabled:
+   LiberalTypeSynonyms enabled:
 
      module B where
 
      import A
 
      type Const a b = a
-     f :: Maybe (Const Int A) -> Int
+     f :: Const Int A -> Int
 
    Then `f` will be accepted, even though `A` (a polytype) appears as the
-   argument of a type constructor in its type. We view this as an acceptable
-   compromise, since `A` never appears in the type of `f` post-expansion. If
-   `A` _did_ appear in a type post-expansion, such as in the following
-   variant:
-
-     g :: Maybe (Const A A) -> Int
-
-   Then that would be rejected unless ImpredicativeTypes were enabled.
+   argument of a type synonym in its type. We view this as an acceptable
+   compromise, since `A` never appears in the type of `f` post-expansion.
 -}
 
 -- | When validity-checking an application of a type synonym, should we
@@ -884,12 +873,10 @@ check_ubx_tuple_or_sum tup_or_sum (ve@ValidityEnv{ve_tidy_env = env}) ty tys
         ; checkTcM ub_thing_allowed
             (env, TcRnUnboxedTupleOrSumTypeFuncArg tup_or_sum (tidyType env ty))
 
-        ; impred <- xoptM LangExt.ImpredicativeTypes
-        ; let rank' = if impred then ArbitraryRank else MonoTypeTyConArg
-                -- c.f. check_arg_type
-                -- However, args are allowed to be unlifted, or
-                -- more unboxed tuples or sums, so can't use check_arg_ty
-        ; mapM_ (check_type (ve{ve_rank = rank'})) tys }
+          -- c.f. check_arg_type
+          -- However, args are allowed to be unlifted, or
+          -- more unboxed tuples or sums, so can't use check_arg_ty
+        ; mapM_ (check_type (ve{ve_rank = ArbitraryRank})) tys }
 
 ----------------------------------------
 check_arg_type
@@ -897,15 +884,13 @@ check_arg_type
   -> ValidityEnv -> KindOrType -> TcM ()
 -- The sort of type that can instantiate a type variable,
 -- or be the argument of a type constructor.
--- Not an unboxed tuple, but now *can* be a forall (since impredicativity)
+-- Not an unboxed tuple, but it *can* be a forall (impredicativity)
 -- Other unboxed types are very occasionally allowed as type
 -- arguments depending on the kind of the type constructor
 --
--- For example, we want to reject things like:
+-- For example, we still want to reject things like:
 --
 --      instance Ord a => Ord (forall s. T s a)
--- and
---      g :: T s (forall b.b)
 --
 -- NB: unboxed tuples can have polymorphic or unboxed args.
 --     This happens in the workers for functions returning
@@ -916,18 +901,14 @@ check_arg_type
 check_arg_type _ _ (CoercionTy {}) = return ()
 
 check_arg_type type_syn (ve@ValidityEnv{ve_ctxt = ctxt, ve_rank = rank}) ty
-  = do  { impred <- xoptM LangExt.ImpredicativeTypes
-        ; let rank' = case rank of          -- Predictive => must be monotype
+  = do  { let rank' = case rank of
                         -- Rank-n arguments to type synonyms are OK, provided
                         -- that LiberalTypeSynonyms is enabled.
                         _ | type_syn       -> MonoTypeSynArg
                         MustBeMonoType     -> MustBeMonoType  -- Monotype, regardless
-                        _other | impred    -> ArbitraryRank
-                               | otherwise -> MonoTypeTyConArg
+                        _other             -> ArbitraryRank
                         -- Make sure that MustBeMonoType is propagated,
-                        -- so that we don't suggest -XImpredicativeTypes in
-                        --    (Ord (forall a.a)) => a -> a
-                        -- and so that if it Must be a monotype, we check that it is!
+                        -- so that if it Must be a monotype, we check that it is!
               ctxt' :: UserTypeCtxt
               ctxt'
                 | GhciCtxt _ <- ctxt = GhciCtxt False

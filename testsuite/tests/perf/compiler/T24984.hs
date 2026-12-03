@@ -3,7 +3,7 @@
 -- build an exponentiallyy-sized coercion.
 
 {-# LANGUAGE TypeFamilies #-}
-{-# LANGUAGE ImpredicativeTypes #-}  -- ImpredicativeTypes is vital to trigger the perf problem
+-- Impredicative instantiation is vital to trigger the perf problem
 module Standalone where
 
 import Data.Bool (Bool(False, True))

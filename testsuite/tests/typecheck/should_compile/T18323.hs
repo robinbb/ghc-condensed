@@ -1,11 +1,10 @@
-{-# LANGUAGE ImpredicativeTypes #-}
 {-# OPTIONS_GHC -Wno-x-partial #-}
 
 -- Tests SPECIAL CASE 2 in GHC.Tc.Gen.Bind.tcMonoBinds
 -- See Note [Special case for non-recursive pattern bindings]
 --
--- Doesn't have any useful effect until we have
--- ImpredicativeTypes, but does no harm either
+-- Only has a useful effect with impredicative
+-- instantiation, but does no harm either
 
 module T18323 where
 

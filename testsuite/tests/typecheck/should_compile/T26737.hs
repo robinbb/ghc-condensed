@@ -1,4 +1,4 @@
-{-# LANGUAGE ImpredicativeTypes, ImplicitParams #-}
+{-# LANGUAGE ImplicitParams #-}
 
 module T26737 where
 

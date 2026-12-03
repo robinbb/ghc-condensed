@@ -1,4 +1,4 @@
-{-# LANGUAGE ImpredicativeTypes, TypeApplications #-}
+{-# LANGUAGE TypeApplications #-}
 {-# OPTIONS_GHC -Wno-x-partial #-}
 
 module ShouldCompile where

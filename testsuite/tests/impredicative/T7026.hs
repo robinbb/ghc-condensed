@@ -1,4 +1,4 @@
-{-# LANGUAGE ImplicitParams, ImpredicativeTypes #-}
+{-# LANGUAGE ImplicitParams #-}
 
 module Bug where
 

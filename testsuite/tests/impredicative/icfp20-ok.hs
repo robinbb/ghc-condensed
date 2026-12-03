@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeApplications, ImpredicativeTypes #-}
+{-# LANGUAGE TypeApplications #-}
 {-# OPTIONS_GHC -Wno-x-partial #-}
 
 module ICFP20 where

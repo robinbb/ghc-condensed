@@ -1,10 +1,7 @@
-T7696.hs:16:6: error: [GHC-18872]
+T7696.hs:16:6: error: [GHC-83865]
     • Couldn't match kind ‘Type’ with ‘k0 -> Type’
-      When matching types
-        m0 :: k0 -> Type
-        () :: Type
-      Expected: ((), w ())
-        Actual: (m0 a0, t0 m0)
+      Expected kind ‘(k0 -> Type) -> Type’,
+        but ‘w’ has kind ‘Type -> Type’
     • In the expression: f1
       In an equation for ‘f2’: f2 = f1
 

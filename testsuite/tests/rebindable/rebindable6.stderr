@@ -1,14 +1,14 @@
 rebindable6.hs:105:17: error: [GHC-39999]
-    • Ambiguous type variable ‘t0’ arising from a do statement
+    • Ambiguous type variable ‘q0’ arising from a do statement
       prevents the constraint ‘(HasSeq
-                                  (IO a -> t0 -> IO b))’ from being solved.
+                                  (IO a -> q0 -> IO b))’ from being solved.
       (maybe you haven't applied a function to enough arguments?)
       Relevant bindings include
         g :: IO (Maybe b) (bound at rebindable6.hs:103:19)
         f :: IO a (bound at rebindable6.hs:103:17)
         test_do :: IO a -> IO (Maybe b) -> IO b
           (bound at rebindable6.hs:103:9)
-      Probable fix: use a type annotation to specify what ‘t0’ should be.
+      Probable fix: use a type annotation to specify what ‘q0’ should be.
       Potentially matching instance:
         instance HasSeq (IO a -> IO b -> IO b)
           -- Defined at rebindable6.hs:51:18
@@ -24,16 +24,16 @@ rebindable6.hs:105:17: error: [GHC-39999]
                  return b
 
 rebindable6.hs:106:17: error: [GHC-39999]
-    • Ambiguous type variables ‘t1’, ‘t0’ arising from a do statement
+    • Ambiguous type variables ‘t0’, ‘q0’ arising from a do statement
       prevents the constraint ‘(HasBind
-                                  (IO (Maybe b) -> (Maybe b -> t1) -> t0))’ from being solved.
+                                  (IO (Maybe b) -> (Maybe b -> t0) -> q0))’ from being solved.
       (maybe you haven't applied a function to enough arguments?)
       Relevant bindings include
         g :: IO (Maybe b) (bound at rebindable6.hs:103:19)
         test_do :: IO a -> IO (Maybe b) -> IO b
           (bound at rebindable6.hs:103:9)
-      Probable fix: use a type annotation to specify what ‘t1’,
-                                                          ‘t0’ should be.
+      Probable fix: use a type annotation to specify what ‘t0’,
+                                                          ‘q0’ should be.
       Potentially matching instance:
         instance HasBind (IO a -> (a -> IO b) -> IO b)
           -- Defined at rebindable6.hs:46:18
@@ -49,15 +49,15 @@ rebindable6.hs:106:17: error: [GHC-39999]
                  return b
 
 rebindable6.hs:107:17: error: [GHC-39999]
-    • Ambiguous type variable ‘t1’ arising from a use of ‘return’
-      prevents the constraint ‘(HasReturn (b -> t1))’ from being solved.
+    • Ambiguous type variable ‘t0’ arising from a use of ‘return’
+      prevents the constraint ‘(HasReturn (b -> t0))’ from being solved.
       (maybe you haven't applied a function to enough arguments?)
       Relevant bindings include
         b :: b (bound at rebindable6.hs:106:23)
         g :: IO (Maybe b) (bound at rebindable6.hs:103:19)
         test_do :: IO a -> IO (Maybe b) -> IO b
           (bound at rebindable6.hs:103:9)
-      Probable fix: use a type annotation to specify what ‘t1’ should be.
+      Probable fix: use a type annotation to specify what ‘t0’ should be.
       Potentially matching instance:
         instance HasReturn (a -> IO a) -- Defined at rebindable6.hs:41:18
     • In a stmt of a 'do' block: return b

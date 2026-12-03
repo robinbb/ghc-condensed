@@ -63,7 +63,6 @@ runCA action = runCtxM (runCAT (unCA action))
 runCtxM :: (forall c. CtxM c v) -> IO v
 runCtxM action = runReaderT (unResourceT action) Ctx
 
-{-
 
 test4 :: IO ()
 test4 = runCA(newRgn(newRgn(newRgn(newRgn(return())))))
@@ -89,7 +88,6 @@ test28 = runCA(newRgn(newRgn(newRgn(newRgn(newRgn(newRgn(newRgn(newRgn(
                newRgn(newRgn(newRgn(newRgn(
                newRgn(newRgn(newRgn(newRgn(newRgn(newRgn(newRgn(newRgn(
                newRgn(newRgn(newRgn(newRgn(return())))))))))))))))))))))))))
--}
 
 test56 :: IO ()
 test56 = runCA(newRgn(newRgn(newRgn(newRgn(newRgn(newRgn(newRgn(newRgn(

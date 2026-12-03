@@ -1,11 +1,10 @@
 {-# Language TypeApplications #-}
-{-# Language ImpredicativeTypes #-}
 -- This isn't a test for impredicative types; it's
 -- just that visible type application on a for-all type
 -- is an easy way to provoke the error.
 --
 -- The ticket #14605 has a much longer example that
--- also fails; it does not use ImpredicativeTypes
+-- also fails; it does not use impredicative types
 --
 -- The error message is not great; but it's an obscure program
 

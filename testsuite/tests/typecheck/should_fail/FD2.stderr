@@ -1,6 +1,5 @@
-
-FD2.hs:25:34: error: [GHC-25897]
-    • Couldn't match expected type ‘e1’ with actual type ‘e’
+FD2.hs:25:36: error: [GHC-25897]
+    • Couldn't match expected type ‘e’ with actual type ‘e1’
       ‘e1’ is a rigid type variable bound by
         the type signature for:
           mf :: forall e1. Elem a e1 => e1 -> Maybe e1 -> Maybe e1
@@ -9,12 +8,13 @@ FD2.hs:25:34: error: [GHC-25897]
         the type signature for:
           foldr1 :: forall e. Elem a e => (e -> e -> e) -> a -> e
         at FD2.hs:20:13-47
-    • In the first argument of ‘Just’, namely ‘(f x y)’
+    • In the first argument of ‘f’, namely ‘x’
+      In the first argument of ‘Just’, namely ‘(f x y)’
       In the expression: Just (f x y)
-      In an equation for ‘mf’: mf x (Just y) = Just (f x y)
     • Relevant bindings include
         y :: e1 (bound at FD2.hs:25:23)
         x :: e1 (bound at FD2.hs:25:15)
         mf :: e1 -> Maybe e1 -> Maybe e1 (bound at FD2.hs:24:12)
         f :: e -> e -> e (bound at FD2.hs:21:10)
         foldr1 :: (e -> e -> e) -> a -> e (bound at FD2.hs:21:3)
+

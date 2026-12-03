@@ -1,4 +1,3 @@
-{-# LANGUAGE ImpredicativeTypes #-}
 
 module SystemF where
 import Prelude (fromInteger)

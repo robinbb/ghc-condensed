@@ -1,12 +1,11 @@
-tcfail153.hs:8:7: error: [GHC-25897]
-    • Couldn't match type ‘a’ with ‘Bool’
-      Expected: [a]
-        Actual: [Bool]
+tcfail153.hs:8:9: error: [GHC-25897]
+    • Couldn't match expected type ‘Bool’ with actual type ‘a’
       ‘a’ is a rigid type variable bound by
         the type signature for:
           f :: forall a. a -> [a]
         at tcfail153.hs:7:1-13
-    • In the expression: g x
+    • In the first argument of ‘g’, namely ‘x’
+      In the expression: g x
       In an equation for ‘f’:
           f x
             = g x

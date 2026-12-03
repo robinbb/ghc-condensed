@@ -205,9 +205,9 @@ what the programmer has written. In practice, however, this didn't work very wel
 
   Typechecking the term `(>>=) e1 (\x -> e2)` deals with all of this automatically.
 
-* With `ImpredicativeTypes` the programmer will expect Quick Look to instantiate
-  the quantifiers impredicatively (#18324). Again, that happens automatically if
-  you typecheck the expanded expression.
+* The programmer will expect Quick Look to instantiate the quantifiers
+  impredicatively (#18324). Again, that happens automatically if you
+  typecheck the expanded expression.
 
 Historical note END
 -------------------

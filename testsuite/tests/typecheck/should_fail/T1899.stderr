@@ -1,5 +1,4 @@
-
-T1899.hs:21:29: error: [GHC-25897]
+T1899.hs:21:28: error: [GHC-25897]
     • Couldn't match expected type ‘a’
                   with actual type ‘Proposition a0’
       ‘a’ is a rigid type variable bound by
@@ -12,3 +11,4 @@ T1899.hs:21:29: error: [GHC-25897]
     • Relevant bindings include
         varSet :: [a] (bound at T1899.hs:19:11)
         transRHS :: [a] -> Int -> Constraint a (bound at T1899.hs:19:2)
+

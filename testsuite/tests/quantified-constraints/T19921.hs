@@ -4,7 +4,6 @@
   , GADTs
   , ConstraintKinds
   , UndecidableInstances
-  , ImpredicativeTypes
 #-}
 module Typelevel.Constraint.Repro where
 

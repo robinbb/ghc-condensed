@@ -1,5 +1,4 @@
-
-rw.hs:25:47: error: [GHC-25897]
+rw.hs:25:46: error: [GHC-25897]
     • Couldn't match expected type ‘a’ with actual type ‘Int’
       ‘a’ is a rigid type variable bound by
         the type signature for:
@@ -13,18 +12,19 @@ rw.hs:25:47: error: [GHC-25897]
         v :: T a (bound at rw.hs:24:10)
         writeInt :: T a -> IORef a -> IO () (bound at rw.hs:24:1)
 
-rw.hs:30:51: error: [GHC-25897]
+rw.hs:30:42: error: [GHC-25897]
     • Couldn't match type ‘a’ with ‘Bool’
-      Expected: a -> Bool
-        Actual: Bool -> Bool
+      Expected: a -> IO ()
+        Actual: Bool -> IO ()
       ‘a’ is a rigid type variable bound by
         the type signature for:
           readBool :: forall a. T a -> IORef a -> IO ()
         at rw.hs:27:1-34
-    • In the second argument of ‘(.)’, namely ‘not’
-      In the second argument of ‘(>>=)’, namely ‘(print . not)’
+    • In the second argument of ‘(>>=)’, namely ‘(print . not)’
       In the expression: readIORef ref >>= (print . not)
+      In a case alternative: ~(Lb x) -> readIORef ref >>= (print . not)
     • Relevant bindings include
         ref :: IORef a (bound at rw.hs:28:12)
         v :: T a (bound at rw.hs:28:10)
         readBool :: T a -> IORef a -> IO () (bound at rw.hs:28:1)
+

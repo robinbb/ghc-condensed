@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP
-           , ImpredicativeTypes
  #-}
 
 #if __GLASGOW_HASKELL__ >= 701

@@ -1,4 +1,4 @@
-{-# LANGUAGE TypeApplications, ImpredicativeTypes #-}
+{-# LANGUAGE TypeApplications #-}
 
 module ICFP20 where
 

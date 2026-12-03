@@ -1,4 +1,4 @@
-{-# LANGUAGE ImpredicativeTypes, TemplateHaskell, TypeAbstractions, BlockArguments #-}
+{-# LANGUAGE TemplateHaskell, TypeAbstractions, BlockArguments #-}
 module T17594a where
 
 import Data.Tuple (fst, snd)

@@ -1,6 +1,6 @@
 # Deleted language extensions
 
-**56 language extensions deleted.**
+**57 language extensions deleted.**
 
 This fork deletes language extensions rather than deprecating them: the flag
 disappears from the compiler, its behaviour is hard-coded, and the tests,
@@ -289,6 +289,17 @@ The entries below are alphabetical. For each extension it gives:
 - Notes: An imported or top-level name may be used at any Template Haskell
   level, as it always could; only the off switch is gone. No corpus package
   disabled it.
+
+`ImpredicativeTypes`
+
+- Category: Types.
+- Hard-coded: On.
+- Editions: none.
+- Lines: +1255 −1722, net −467.
+- Stability: Experimental.
+- Notes: Quick Look runs on every application, and a forall may sit under
+  any type constructor or in a type application. Experimental in proposal
+  669, but unchanged since 9.2 and conservative: it only accepts more.
 
 `IncoherentInstances`
 

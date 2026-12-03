@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -XImpredicativeTypes -fno-warn-deprecated-flags -XEmptyDataDecls -XGADTs #-}
+{-# OPTIONS_GHC -fno-warn-deprecated-flags -XEmptyDataDecls -XGADTs #-}
 
 -- #1118
 

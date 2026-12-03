@@ -5,7 +5,6 @@ import GHC.Utils.Outputable (Outputable, ppr, text)
 data Rank = ArbitraryRank -- Any rank ok
 
           -- Monotypes that could be a polytype through an extension
-          | MonoTypeTyConArg   -- ImpredicativeTypes
           | MonoTypeSynArg     -- LiberalTypeSynonyms
           | MonoTypeConstraint -- QuantifiedConstraints
           --
@@ -14,7 +13,6 @@ data Rank = ArbitraryRank -- Any rank ok
 
 instance Outputable Rank where
   ppr ArbitraryRank      = text "ArbitraryRank"
-  ppr MonoTypeTyConArg   = text "MonoTypeTyConArg"
   ppr MonoTypeSynArg     = text "MonoTypeSynArg"
   ppr MonoTypeConstraint = text "MonoTypeConstraint"
   ppr MustBeMonoType     = text "MustBeMonoType"

@@ -1,12 +1,12 @@
-T2538.hs:11:6: error: [GHC-91510]
-    • Illegal qualified type: Eq a => a -> a
-    • In the type signature: g :: [Eq a => a -> a] -> Int
-    Suggested fix:
-      Perhaps you intended to use the ‘ImpredicativeTypes’ extension
-
-T2538.hs:14:6: error: [GHC-91510]
-    • Illegal qualified type: Eq a => a -> a
-    • In the type signature: h :: Ix (Eq a => a -> a) => Int
-    Suggested fix:
-      Perhaps you intended to use the ‘ImpredicativeTypes’ extension
+T2538.hs:14:6: error: [GHC-39999]
+    • Could not deduce ‘Ix (Eq a0 => a0 -> a0)’
+      from the context: Ix (Eq a => a -> a)
+        bound by the type signature for:
+                   h :: forall a. Ix (Eq a => a -> a) => Int
+        at T2538.hs:14:6-31
+      (maybe you haven't applied a function to enough arguments?)
+      The type variable ‘a0’ is ambiguous
+    • In the ambiguity check for ‘h’
+      To defer the ambiguity check to use sites, enable AllowAmbiguousTypes
+      In the type signature: h :: Ix (Eq a => a -> a) => Int
 

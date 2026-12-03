@@ -9,7 +9,7 @@
 -}
 
 module GHC.Tc.Gen.Head
-       ( HsExprArg(..), HsExprLoc, TcPass(..), QLFlag(..), EWrap(..)
+       ( HsExprArg(..), HsExprLoc, TcPass(..), EWrap(..)
        , splitHsApps, rebuildHsApps
        , addArgWrap, isHsValArg, getFunSrcSpan
        , leadingValArgs, isVisibleArg
@@ -106,11 +106,9 @@ is a very local type, used only within this module and GHC.Tc.Gen.App
 
 Invariants:
 
-1. With QL switched off, all arguments are ValArg; no ValArgQL
-
-2. With QL switched on, tcInstFun converts some ValArgs to ValArgQL,
-   under the conditions when quick-look should happen (eg the argument
-   type is guarded) -- see quickLookArg
+1. tcInstFun converts some ValArgs to ValArgQL, under the conditions
+   when quick-look should happen (eg the argument type is guarded) --
+   see quickLookArg
 
 Note [EValArgQL]
 ~~~~~~~~~~~~~~~~
@@ -191,16 +189,9 @@ type family XEVAType (p :: TcPass) where   -- Value arguments
   XEVAType 'TcpInst = Scaled TcSigmaTypeFRR
   XEVAType _        = NoExtField
 
-data QLFlag = DoQL | NoQL
-
 data EWrap = EPar    HsExprLoc
            | EExpand HsExprLoc HsCtxt
            | EHsWrap HsWrapper
-
-
-instance Outputable QLFlag where
-  ppr DoQL = text "DoQL"
-  ppr NoQL = text "NoQL"
 
 type family XPass (p :: TcPass) where
   XPass 'TcpRn   = 'Renamed

@@ -1246,16 +1246,9 @@ data TcRnMessage where
         foo p x = p
 
       Test cases:
-        - ghci/should_run/T15806
-        - typecheck/should_fail/T11355
-        - typecheck/should_fail/T2538
         - typecheck/should_fail/T7019
         - typecheck/should_fail/T7019a
-        - typecheck/should_fail/T7809
         - typecheck/should_fail/T9196
-        - typecheck/should_fail/tcfail127
-        - typecheck/should_fail/tcfail196
-        - typecheck/should_fail/tcfail197
   -}
   TcRnForAllRankErr :: !Rank -> !Type -> TcRnMessage
 

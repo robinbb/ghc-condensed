@@ -9,7 +9,7 @@ T5358.hs:10:1: error: [GHC-83865]
         but its type ‘Int’ has none
 
 T5358.hs:12:13: error: [GHC-83865]
-    • Couldn't match expected type ‘t -> a0’ with actual type ‘Int’
+    • Couldn't match expected type ‘t -> t2’ with actual type ‘Int’
     • The function ‘t1’ is applied to one visible argument,
         but its type ‘Int’ has none
       In the first argument of ‘(==)’, namely ‘t1 x’
@@ -19,7 +19,7 @@ T5358.hs:12:13: error: [GHC-83865]
         prop_x1 :: t -> Bool (bound at T5358.hs:12:1)
 
 T5358.hs:12:21: error: [GHC-83865]
-    • Couldn't match expected type ‘t -> a0’ with actual type ‘Int’
+    • Couldn't match expected type ‘t -> t2’ with actual type ‘Int’
     • The function ‘t2’ is applied to one visible argument,
         but its type ‘Int’ has none
       In the second argument of ‘(==)’, namely ‘t2 x’

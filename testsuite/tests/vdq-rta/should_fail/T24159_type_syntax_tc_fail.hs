@@ -1,4 +1,4 @@
-{-# LANGUAGE RequiredTypeArguments, LinearTypes, ImpredicativeTypes #-}
+{-# LANGUAGE RequiredTypeArguments, LinearTypes #-}
 
 module T24159_type_syntax_tc_fail where
 

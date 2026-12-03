@@ -2,13 +2,13 @@ T12538.hs:45:8: error: [GHC-25897]
     • Could not deduce ‘a' ~ Tagged Int a’
       from the context: (TagImpl a a', b ~ DF a')
         bound by the instance declaration at T12538.hs:44:10-46
-      Expected: b
-        Actual: DF (Tagged Int a)
+      Expected: a -> b
+        Actual: a -> DF (Tagged Int a)
       ‘a'’ is a rigid type variable bound by
         the instance declaration
         at T12538.hs:44:10-46
-    • In the first argument of ‘(.)’, namely ‘DF’
-      In the expression: DF . tag
+    • In the expression: DF . tag
       In an equation for ‘df’: df = DF . tag
+      In the instance declaration for ‘ToDF a b’
     • Relevant bindings include df :: a -> b (bound at T12538.hs:45:3)
 

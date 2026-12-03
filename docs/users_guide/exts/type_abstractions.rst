@@ -186,7 +186,7 @@ At the moment, an ``@``-binder is valid only in a limited set of circumstances:
     f4 = h (\ @a x @b y -> (x :: a, y :: b))     -- OK
 
 * In a lambda used as a field of a data structure (e.g. a list item), whose type
-  is impredicative (see :extension:`ImpredicativeTypes`)::
+  is impredicative (see :ref:`impredicative-polymorphism`)::
 
     f5 :: [forall a. a -> a -> a]
     f5 = [ \ @a x _ -> x :: a,

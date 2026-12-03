@@ -3,10 +3,10 @@ RepPolyDoBody1.hs:25:3: error: [GHC-55287]
         arising from a do statement
       does not have a fixed runtime representation.
       Its type is:
-        ma0 :: TYPE rep0
+        ma :: TYPE rep0
       When unifying:
-        • mc0
-        • ma
+        • TYPE rep
+        • Type
       Cannot unify ‘rep’ with the type variable ‘rep0’
       because the former is not a concrete ‘RuntimeRep’.
     • In a stmt of a 'do' block: undefined :: ma

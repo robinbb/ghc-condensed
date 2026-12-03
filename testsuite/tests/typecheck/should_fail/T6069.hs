@@ -1,9 +1,8 @@
 
 module T6069 where
 
-import Data.Eq ((==))
-import Control.Monad (fail, (>>=), (>>))
-import Prelude (fromInteger, fromRational, negate)
+import Control.Monad ((>>=))
+import Prelude (fromInteger)
 
 import Data.Function (($), (.))
 import Data.Int (Int)

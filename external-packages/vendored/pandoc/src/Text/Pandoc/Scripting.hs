@@ -1,5 +1,4 @@
 {-# LANGUAGE OverloadedStrings    #-}
-{-# LANGUAGE ImpredicativeTypes   #-}
 {- |
 Module      : Text.Pandoc.Scripting
 Copyright   : © 2022-2024 Albert Krewinkel

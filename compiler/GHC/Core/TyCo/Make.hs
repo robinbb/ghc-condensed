@@ -324,9 +324,9 @@ Here's an example (#9858) of how you might do it:
    i p = typeRep p
 
    j = i (Proxy :: Proxy (Eq Int => Int))
-The type (Proxy (Eq Int => Int)) is only accepted with -XImpredicativeTypes,
-but suppose we want that.  But then in the call to 'i', we end
-up decomposing (Eq Int => Int), and we definitely don't want that.
+The type (Proxy (Eq Int => Int)) is impredicative, and accepted.  But
+then in the call to 'i', we end up decomposing (Eq Int => Int), and
+we definitely don't want that.
 
 We are willing to split (t1 -=> t2) because the argument is still of
 kind Type, not Constraint.  So the criterion is isVisibleFunArg.

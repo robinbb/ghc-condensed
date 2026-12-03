@@ -1,5 +1,4 @@
-
-T14765.hs:13:29: error: [GHC-55287]
+T14765.hs:13:28: error: [GHC-55287]
     • The argument ‘(k proxy#)’ of ‘f’
       does not have a fixed runtime representation.
       Its type is:
@@ -8,3 +7,4 @@ T14765.hs:13:29: error: [GHC-55287]
       In the expression: fold f (f (k proxy#) x) xs
       In an equation for ‘fold’:
           fold f k (x : xs) = fold f (f (k proxy#) x) xs
+

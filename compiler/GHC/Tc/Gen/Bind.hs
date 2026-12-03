@@ -1377,18 +1377,8 @@ against that type.  For example (#18323)
 
   (x,y) = combine head ids
 
-with -XImpredicativeTypes we can infer a good type for
-(combine head ids), and use that to tell us the polymorphic
-types of x and y.
-
-We don't need to check -XImpredicativeTypes because without it
-these types like [forall a. a->a] are illegal anyway, so this
-special case code only really has an effect if -XImpredicativeTypes
-is on.  Small exception:
-  (x) = e
-is currently treated as a pattern binding so, even absent
--XImpredicativeTypes, we will get a small improvement in behaviour.
-But I don't think it's worth an extension flag.
+Quick Look infers a good type for (combine head ids), and we use
+that to tell us the polymorphic types of x and y.
 
 Why do we require no type signatures on /any/ of the binders?
 Consider

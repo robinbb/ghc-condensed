@@ -115,3 +115,5 @@ test('T27383',
      [collect_compiler_stats('bytes allocated', 10)],
      compile,
      ['-Wincomplete-patterns'])
+
+test('RuleLhsCast', normal, compile, ['-dsuppress-uniques'])

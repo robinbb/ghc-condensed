@@ -1,4 +1,3 @@
-{-# OPTIONS -XImpredicativeTypes #-}
 
 module Foo where
 

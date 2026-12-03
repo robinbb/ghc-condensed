@@ -1,5 +1,4 @@
 {-# OPTIONS_GHC -fdefer-type-errors #-}
-{-# LANGUAGE ImpredicativeTypes #-}
 
 module T9834 where
 import Data.Function ((.))

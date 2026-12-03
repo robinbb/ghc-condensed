@@ -1,5 +1,4 @@
 {-# LANGUAGE GADTs              #-}
-{-# LANGUAGE ImpredicativeTypes #-}
 {-# LANGUAGE TypeData           #-}
 module T26805( interpret )  where
 

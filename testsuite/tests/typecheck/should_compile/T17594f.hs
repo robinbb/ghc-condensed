@@ -1,7 +1,6 @@
 {-# LANGUAGE TypeFamilies,
              BlockArguments,
              RequiredTypeArguments,
-             ImpredicativeTypes,
              TypeAbstractions #-}
 
 module Main where

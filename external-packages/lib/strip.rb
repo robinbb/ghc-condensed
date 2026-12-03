@@ -27,7 +27,8 @@ module Strip
     DisambiguateRecordFields DoRec DuplicateRecordFields ExplicitForAll
     ExplicitLevelImports ExplicitNamespaces FlexibleContexts
     FlexibleInstances HexFloatLiterals ImplicitPrelude
-    ImplicitStagePersistence IncoherentInstances InstanceSigs KindSignatures
+    ImplicitStagePersistence ImpredicativeTypes IncoherentInstances
+    InstanceSigs KindSignatures
     LambdaCase ListTuplePuns MonomorphismRestriction MultilineStrings
     MultiParamTypeClasses NondecreasingIndentation NPlusKPatterns
     NullaryTypeClasses NumDecimals NumericUnderscores OverlappingInstances

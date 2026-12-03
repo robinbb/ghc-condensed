@@ -1,4 +1,3 @@
-{-# LANGUAGE ImpredicativeTypes #-}
 {-# LANGUAGE TypeApplications #-}
 module T16326_Fail9 where
 

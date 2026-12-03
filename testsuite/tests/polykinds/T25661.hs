@@ -3,7 +3,7 @@
 module T25661 where
 
 import Data.Kind
-import Control.Category (Category(id, (.)))
+import Control.Category (Category)
 import Prelude hiding (id, (.))
 
 type Cat :: Type -> Type

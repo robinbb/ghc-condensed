@@ -1,5 +1,4 @@
-
-ExpandSynsFail3.hs:23:8: error: [GHC-83865]
+ExpandSynsFail3.hs:23:7: error: [GHC-83865]
     • Couldn't match type ‘Bool’ with ‘Int’
       Expected: T (T3, T5, Int)
         Actual: T (T5, T3, Bool)
@@ -10,3 +9,4 @@ ExpandSynsFail3.hs:23:8: error: [GHC-83865]
         ‘(undefined :: T (T5, T3, Bool))’
       In the expression: f (undefined :: T (T5, T3, Bool))
       In an equation for ‘a’: a = f (undefined :: T (T5, T3, Bool))
+

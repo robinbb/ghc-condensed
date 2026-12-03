@@ -13,14 +13,10 @@ VisFlag1.hs:17:15: error: [GHC-91028]
     • In the expression: f @_ MkV
       In an equation for ‘bad_wild’: bad_wild = f @_ MkV
 
-VisFlag1.hs:20:15: error: [GHC-18872]
-    • Couldn't match kind: forall k -> k -> Type
-                     with: forall j. j -> Type
-      When matching types
-        hk0 :: forall j. j -> Type
-        V :: forall k -> k -> Type
-      Expected: hk0 @k1 a0
-        Actual: V k1 a0
+VisFlag1.hs:20:15: error: [GHC-83865]
+    • Expecting one more argument to ‘V’
+      Expected kind ‘forall j. j -> Type’,
+        but ‘V’ has kind ‘forall k -> k -> Type’
     • In the first argument of ‘f’, namely ‘MkV’
       In the expression: f MkV
       In an equation for ‘bad_infer’: bad_infer = f MkV

@@ -816,7 +816,7 @@ packages:
     BinaryLiterals, HexFloatLiterals, NumDecimals, NumericUnderscores, MultilineStrings,
     Arrows, LambdaCase, TraditionalRecordSyntax, MonomorphismRestriction, FlexibleContexts,
     FlexibleInstances, TypeSynonymInstances, ExplicitLevelImports, ImplicitStagePersistence,
-    ListTuplePuns and the deprecated aliases) to or from template-haskell, whose
+    ListTuplePuns, ImpredicativeTypes and the deprecated aliases) to or from template-haskell, whose
     Extension type lost those constructors, and Language.Haskell.Meta.Syntax.Translate
     builds a DoE without the module qualifier field that template-haskell dropped
     with QualifiedDo.
@@ -2469,7 +2469,9 @@ packages:
     executable, so that cabal generates its parser with the corpus's happy, whose
     output carries no pragma this compiler rejects, rather than with the one on
     the PATH; the generated lexers no longer carry
-    -fno-warn-unused-imports, a flag this compiler lacks
+    -fno-warn-unused-imports, a flag this compiler lacks, and the test Makefile
+    no longer passes -XImpredicativeTypes for the .i. lexers, since the extension
+    is gone and its behaviour always on
 
 - name: ap-normalize
   version: 0.1.0.1

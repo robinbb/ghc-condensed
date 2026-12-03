@@ -1,4 +1,3 @@
-{-# LANGUAGE ImpredicativeTypes  #-}
 
 -- Sept 16: now scraping through with -XImpredicateTypes
 

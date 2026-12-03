@@ -43,18 +43,16 @@ After expanding type synonyms, GHC does validity checking on types,
 looking for the following malformedness which isn't detected simply by
 kind checking:
 
--  Type constructor applied to a type involving for-alls (if
-   :extension:`ImpredicativeTypes` is off)
-
 -  Partially-applied type synonym.
 
 So, for example, this will be rejected: ::
 
-      type Pr = forall a. a
+      type Generic i o = forall x. i x -> o x
 
-      h :: [Pr]
+      h :: Generic []
       h = ...
 
-because GHC does not allow type constructors applied to for-all types.
+because ``Generic`` is not applied to enough arguments, even after
+expansion.
 
 

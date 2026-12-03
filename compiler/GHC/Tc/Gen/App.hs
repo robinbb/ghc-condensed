@@ -44,7 +44,7 @@ import GHC.Core.Coercion
 
 import GHC.Builtin.WiredIn.Types ( multiplicityTy, runtimeRepTy )
 import GHC.Builtin.PrimOps( tagToEnumKey )
-import GHC.Builtin.KnownKeys
+import GHC.Builtin.KnownKeys( hasKey )
 
 import GHC.Types.Var
 import GHC.Types.Var.FV
@@ -276,56 +276,25 @@ tcApp works on the application chain by:
    variables", written using \kappa in the paper.
    See Note [Instantiating type variables in QuickLook]
 
-Now we split into two cases:
+3. Use `quickLookResultType` to take a quick look at the result type,
+   when in checking mode.  This is the shaded part of APP-Downarrow
+   in Fig 4.  It also implements the key part of
+   Note [Unify with expected type before typechecking arguments]
 
-3. Case NoQL: no Quick Look
+4. Check the arguments with `tcValArgs`. Importantly, this will
+   monomorphise all the instantiation variables of the call.
+   See Note [Monomorphise instantiation variables].
 
-   3.1 Use checkResultTy to connect the the result type.
-       Do this /before/ checking the arguments; see
-       Note [Unify with expected type before typechecking arguments]
+5. Use `zonkTcType` to expose the polymophism hidden under instantiation
+   variables in `app_res_rho`, and the monomorphic versions of any
+   un-unified instantiation variables.
 
-   3.2 Check the arguments with `tcValArgs`.
+6. Use `checkResTy` to do the subsumption check as usual
 
-   3.3 Use `finishApp` to wrap up.
-
-4. Case DoQL: use Quick Look
-
-   4.1 Use `quickLookResultType` to take a quick look at the result type,
-       when in checking mode.  This is the shaded part of APP-Downarrow
-       in Fig 4.  It also implements the key part of
-       Note [Unify with expected type before typechecking arguments]
-
-   4.2 Check the arguments with `tcValArgs`. Importantly, this will
-       monomorphise all the instantiation variables of the call.
-       See Note [Monomorphise instantiation variables].
-
-   4.3 Use `zonkTcType` to expose the polymophism hidden under instantiation
-       variables in `app_res_rho`, and the monomorphic versions of any
-       un-unified instantiation variables.
-
-   4.4 Use `checkResTy` to do the subsumption check as usual
-
-   4.5 Use `finishApp` to wrap up
+7. Use `finishApp` to wrap up
 
 The funcion `finishApp` mainly calls `rebuildHsApps` to rebuild the
 application; but it also has a horrile special case for `tagToEnum`.
-
-Note [Quick Look for particular Ids]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-We switch on Quick Look (regardless of -XImpredicativeTypes) for certain
-particular Ids:
-
-* ($): For a long time GHC has had a special typing rule for ($), that
-  allows it to type (runST $ foo), which requires impredicative instantiation
-  of ($), without language flags.  It's a bit ad-hoc, but it's been that
-  way for ages.  Using quickLookKeys is the only special treatment ($) needs
-  now, which is a lot better.
-
-* leftSection, rightSection: these are introduced by the expansion step in
-  the renamer (Note [Handling overloaded and rebindable constructs] in
-  GHC.Rename.Expr), and we want them to be instantiated impredicatively
-  so that (f `op`), say, will work OK even if `f` is higher rank.
-  See Note [Left and right sections] in GHC.Rename.Expr.
 
 Note [Unify with expected type before typechecking arguments]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -386,49 +355,32 @@ tcApp rn_expr rn_fun rn_args exp_res_ty
                                   IIF_Sigma      -> False
 
        -- Step 2: Instantiate the function type (taking a quick look at args)
-       -- See Note [Quick Look for particular Ids]
-       ; do_ql <- wantQuickLook rn_fun
-
        ; traceTc "tcApp:inferAppHead" $
          vcat [ text "tc_fun:" <+> ppr tc_fun
-              , text "fun_sigma:" <+> ppr fun_sigma
-              , text "do_ql:" <+> ppr do_ql]
+              , text "fun_sigma:" <+> ppr fun_sigma ]
        ; (inst_args, app_res_rho)
-              <- tcInstFun do_ql inst_final rn_head tc_fun fun_sigma rn_args
+              <- tcInstFun inst_final rn_head tc_fun fun_sigma rn_args
          -- See (TCAPP1) and (TCAPP2) in
          -- Note [tcApp: typechecking applications]
 
-       ; case do_ql of
-            NoQL -> do { traceTc "tcApp:NoQL" (ppr rn_fun $$ ppr app_res_rho)
+       ; traceTc "tcApp:inst" (ppr rn_fun $$ ppr app_res_rho)
 
-                         -- Step 3.1: subsumption check against expected result type
-                         -- See Note [Unify with expected type before typechecking arguments]
-                       ; res_wrap <- checkResultTy rn_expr tc_head inst_args
-                                                   app_res_rho exp_res_ty
-                         -- Step 3.2: typecheck the  arguments
-                       ; tc_args <- tcValArgs NoQL rn_head inst_args
+         -- Step 3: Take a quick look at the result type
+       ; quickLookResultType app_res_rho exp_res_ty
 
-                         -- Step 3.3: wrap up
-                       ; finishApp tc_fun tc_args app_res_rho res_wrap }
+         -- Step 4: typecheck the arguments, and monomorphise
+         --         any un-unified instantiation variables
+       ; tc_args <- tcValArgs rn_head inst_args
 
-            DoQL -> do { traceTc "tcApp:DoQL" (ppr rn_fun $$ ppr app_res_rho)
+         -- Step 5: zonk to expose the polymorphism hidden under
+         --         QuickLook instantiation variables in `app_res_rho`
+       ; app_res_rho <- liftZonkM $ zonkTcType app_res_rho
 
-                         -- Step 4.1: Take a quick look at the result type
-                       ; quickLookResultType app_res_rho exp_res_ty
-
-                         -- Step 4.2: typecheck the arguments, and monomorphise
-                         --           any un-unified instantiation variables
-                       ; tc_args <- tcValArgs DoQL rn_head inst_args
-
-                         -- Step 4.3: zonk to expose the polymorphism hidden under
-                         --           QuickLook instantiation variables in `app_res_rho`
-                       ; app_res_rho <- liftZonkM $ zonkTcType app_res_rho
-
-                         -- Step 4.4: subsumption check against the expected type
-                       ; res_wrap <- checkResultTy rn_expr tc_head inst_args
-                                                    app_res_rho exp_res_ty
-                         -- Step 4.5: wrap up
-                       ; finishApp tc_fun tc_args app_res_rho res_wrap } }
+         -- Step 6: subsumption check against the expected type
+       ; res_wrap <- checkResultTy rn_expr tc_head inst_args
+                                   app_res_rho exp_res_ty
+         -- Step 7: wrap up
+       ; finishApp tc_fun tc_args app_res_rho res_wrap }
 
 quickLookResultType :: TcRhoType -> ExpRhoType -> TcM ()
 -- This function implements the shaded bit of rule APP-Downarrow in
@@ -475,20 +427,19 @@ checkResultTy rn_expr (tc_fun, fun_loc) inst_args app_res_rho res_ty
         thing_inside
 
 ----------------
-tcValArgs :: QLFlag
-          -> (HsExpr GhcRn, SrcSpan) -- Head of the application chain (used only for error message generation)
+tcValArgs :: (HsExpr GhcRn, SrcSpan) -- Head of the application chain (used only for error message generation)
           -> [HsExprArg 'TcpInst]
           -> TcM [HsExprArg 'TcpTc]
 -- Importantly, tcValArgs works left-to-right, so that by the time we
 -- encounter an argument, we have monomorphised all the instantiation
 -- variables that its type contains.  All that is left to do is an ordinary
 -- zonkTcType.  See Note [Monomorphise instantiation variables].
-tcValArgs do_ql rn_head args = go do_ql 0 args
+tcValArgs rn_head args = go 0 args
   where
-    go _ _ [] = return []
-    go do_ql pos (arg : args)
-      = do { arg'  <- tcValArg do_ql pos' rn_head arg
-           ; args' <- go do_ql pos' args
+    go _ [] = return []
+    go pos (arg : args)
+      = do { arg'  <- tcValArg pos' rn_head arg
+           ; args' <- go pos' args
            ; return (arg' : args') }
       where
         -- Increment position if the argument is user-written type or value argument
@@ -500,21 +451,20 @@ tcValArgs do_ql rn_head args = go do_ql 0 args
     user_visible (ETypeArg{ ea_loc_span = l }) = not (isGeneratedSrcSpan (locA l))
     user_visible _                             = False
 
-tcValArg :: QLFlag                  -- ^ Are we typechecking with Quick Look turned on?
-         -> Int                     -- ^ Argument position (used only for error message generation)
+tcValArg :: Int                     -- ^ Argument position (used only for error message generation)
          -> (HsExpr GhcRn, SrcSpan) -- ^ Head of the application chain (used only for error message generation)
          -> HsExprArg 'TcpInst      -- ^ Actual argument
          -> TcM (HsExprArg 'TcpTc)  -- ^ Resulting argument
-tcValArg _     _ _ (EPrag l p)         = return (EPrag l (tcExprPrag p))
-tcValArg _     _ _ (ETypeArg l hty ty) = return (ETypeArg l hty ty)
-tcValArg do_ql _ _ (EWrap (EHsWrap w)) = do { whenQL do_ql $ qlMonoHsWrapper w
-                                            ; return (EWrap (EHsWrap w)) }
+tcValArg _ _ (EPrag l p)         = return (EPrag l (tcExprPrag p))
+tcValArg _ _ (ETypeArg l hty ty) = return (ETypeArg l hty ty)
+tcValArg _ _ (EWrap (EHsWrap w)) = do { liftZonkM $ qlMonoHsWrapper w
+                                      ; return (EWrap (EHsWrap w)) }
   -- qlMonoHsWrapper: see Note [Monomorphise instantiation variables]
-tcValArg _     _ _ (EWrap ew)          = return (EWrap ew)
+tcValArg _ _ (EWrap ew)          = return (EWrap ew)
 
-tcValArg do_ql pos rn_fun_head (EValArg { ea_loc_span  = lspan
-                            , ea_arg    = larg@(L arg_loc arg)
-                            , ea_arg_ty = sc_arg_ty })
+tcValArg pos rn_fun_head (EValArg { ea_loc_span  = lspan
+                      , ea_arg    = larg@(L arg_loc arg)
+                      , ea_arg_ty = sc_arg_ty })
   = addArgCtxt pos rn_fun_head larg $
     do { -- Crucial step: expose QL results before checking exp_arg_ty
          -- So far as the paper is concerned, this step applies
@@ -525,9 +475,7 @@ tcValArg do_ql pos rn_fun_head (EValArg { ea_loc_span  = lspan
          -- Then Theta = [p :-> forall a. a->a], and we want
          -- to check 'e' with expected type (forall a. a->a)
          -- See Note [Instantiation variables are short lived]
-         Scaled mult exp_arg_ty <- case do_ql of
-              DoQL -> liftZonkM $ zonkScaledTcType sc_arg_ty
-              NoQL -> return sc_arg_ty
+         Scaled mult exp_arg_ty <- liftZonkM $ zonkScaledTcType sc_arg_ty
        ; traceTc "tcValArg {" $
          vcat [ text "arg lspan:" <+> ppr lspan
               , text "rn_head" <+> ppr rn_fun_head
@@ -546,7 +494,7 @@ tcValArg do_ql pos rn_fun_head (EValArg { ea_loc_span  = lspan
                          , ea_arg = L arg_loc arg'
                          , ea_arg_ty = noExtField }) }
 
-tcValArg _ pos rn_fun_head (EValArgQL {
+tcValArg pos rn_fun_head (EValArgQL {
                         eaql_wanted   = wanted
                       , eaql_loc_span = lspan
                       , eaql_arg_ty   = sc_arg_ty
@@ -583,7 +531,7 @@ tcValArg _ pos rn_fun_head (EValArgQL {
                   ; unless arg_influences_enclosing_call $  -- Don't repeat
                     qlUnify app_res_rho exp_arg_rho         -- the qlUnify
 
-                  ; tc_args <- tcValArgs DoQL (rn_arg_head, arg_head_loc) inst_args
+                  ; tc_args <- tcValArgs (rn_arg_head, arg_head_loc) inst_args
                   ; app_res_rho <- liftZonkM $ zonkTcType app_res_rho
                   ; res_wrap <- checkResultTy rn_expr tc_arg_head inst_args
                                               app_res_rho (mkCheckExpType exp_arg_rho)
@@ -597,25 +545,13 @@ tcValArg _ pos rn_fun_head (EValArgQL {
                          , ea_arg_ty = noExtField }) }
 
 
---------------------
-wantQuickLook :: HsExpr GhcRn -> TcM QLFlag
-wantQuickLook (HsVar _ (L _ (WithUserRdr _ f)))
-  | getUnique f `elem` quickLookKeys = return DoQL
-wantQuickLook _                      = do { impred <- xoptM LangExt.ImpredicativeTypes
-                                          ; if impred then return DoQL else return NoQL }
-
-quickLookKeys :: [Unique]
--- See Note [Quick Look for particular Ids]
-quickLookKeys = [dollarIdKey, leftSectionKey, rightSectionKey]
-
 {- *********************************************************************
 *                                                                      *
               Instantiating the call
 *                                                                      *
 ********************************************************************* -}
 
-tcInstFun :: QLFlag
-          -> Bool   -- False <=> Instantiate only /top-level, inferred/ variables;
+tcInstFun :: Bool   -- False <=> Instantiate only /top-level, inferred/ variables;
                     --           so may return a sigma-type
                     -- True  <=> Instantiate /top-level, invisible/ type variables;
                     --           always return a rho-type (but not a deep-rho type)
@@ -629,13 +565,12 @@ tcInstFun :: QLFlag
 -- This crucial function implements the |-inst judgement in Fig 4,
 -- plus the modification in Fig 5, of the QL paper:
 -- "A quick look at impredicativity" (ICFP'20).
-tcInstFun do_ql inst_final rn_head@(_, fun_lspan) tc_fun fun_sigma rn_args
+tcInstFun inst_final rn_head@(_, fun_lspan) tc_fun fun_sigma rn_args
   = do { lvl <- getTcLevel
        ; traceTc "tcInstFun" (vcat [ text "tc_fun" <+> ppr tc_fun
                                    , text "rn_fun" <+> ppr rn_head
                                    , text "fun_sigma" <+> ppr fun_sigma
                                    , text "args:" <+> ppr rn_args
-                                   , text "do_ql" <+> ppr do_ql
                                    , text "lvl:" <+> ppr lvl ])
        ; fun_origin <- mk_origin rn_head
        ; res@(_, fun_ty) <- go fun_origin 1 [] fun_sigma rn_args
@@ -739,7 +674,7 @@ tcInstFun do_ql inst_final rn_head@(_, fun_lspan) tc_fun fun_sigma rn_args
                 -- setSrcSpan of the function: important for the class constraints
                 -- that may be emitted from instantiating fun_sigma
                 setSrcSpan fun_lspan $
-                instantiateSigmaQL do_ql fun_orig fun_conc_tvs tvs theta body2
+                instantiateSigmaQL fun_orig fun_conc_tvs tvs theta body2
 
                   -- See Note [Representation-polymorphism checking built-ins]
                   -- in GHC.Tc.Utils.Concrete.
@@ -818,7 +753,7 @@ tcInstFun do_ql inst_final rn_head@(_, fun_lspan) tc_fun fun_sigma rn_args
         --     not defer in any way, because this is a QL instantiation variable.
         -- It's easier just to do the job directly here.
         do { arg_tys <- zipWithM (new_arg_ty fun_orig) (leadingValArgs args) [pos..]
-           ; res_ty  <- newOpenFlexiTyVarTyQL do_ql TauTv
+           ; res_ty  <- newOpenFlexiTyVarTyQL TauTv
            ; let fun_ty' = mkScaledFunTys arg_tys res_ty
 
            -- Fill in kappa := nu_1 -> .. -> nu_n -> res_nu
@@ -850,19 +785,19 @@ tcInstFun do_ql inst_final rn_head@(_, fun_lspan) tc_fun fun_sigma rn_args
                 matchActualFunTy herald
                   (Just $ HsExprTcThing tc_fun)
                   (n_val_args, fun_sigma) fun_ty
-           ; arg' <- quickLookArg do_ql pos ctxt rn_head arg arg_ty
+           ; arg' <- quickLookArg pos ctxt rn_head arg arg_ty
            ; let acc' = arg' : addArgWrap (mkWpCastN fun_co) acc
            ; go fun_orig (pos+1) acc' res_ty rest_args }
 
     new_arg_ty :: CtOrigin -> LHsExpr GhcRn -> Int -> TcM (Scaled TcType)
     -- Make a fresh nus for each argument in rule IVAR
     new_arg_ty fun_orig (L _ arg) i
-      = do { arg_nu <- newArgTyVarTyQL do_ql $
+      = do { arg_nu <- newArgTyVarTyQL $
                        FRRExpectedFunTy (mk_herald fun_orig tc_fun arg) i
                -- Following matchActualFunTy, we create nu_i :: TYPE kappa_i[conc],
                -- thereby ensuring that the arguments have concrete runtime representations
 
-            ; mult_ty <- newFlexiTyVarTyQL do_ql (mkTyVarOccFS (fsLit "m")) TauTv multiplicityTy
+            ; mult_ty <- newFlexiTyVarTyQL (mkTyVarOccFS (fsLit "m")) TauTv multiplicityTy
                -- mult_ty: e need variables for argument multiplicities (#18731)
                -- Otherwise, 'undefined x' wouldn't be linear in x
 
@@ -940,10 +875,9 @@ addArgCtxt arg_no (app_head, app_head_lspan) (L arg_loc arg) thing_inside
 *                                                                      *
               Instantiating fresh type variables
 
-      Functions in here use getTcLevelQL to decide what level
-      to put on fresh unification variables.  If do_ql = DoQL, we
-      ignore the level in the monad, and use QLInstVar instead,
-      thereby giving birth to a Quick Look instantiation varaible
+      Functions in here ignore the level in the monad and put fresh
+      unification variables at level QLInstVar, thereby giving birth
+      to Quick Look instantiation variables
 *                                                                      *
 ********************************************************************* -}
 
@@ -958,8 +892,7 @@ So `tcInstFun` uses a family of specialised functions, defined below, like
    newFlexiTyVarTyQL
    etc
 that create fresh instantiation variables rather than regular unification
-variables.   But only if QuickLook is on!  So they all take a `QLFlag` to
-tell them what to do; that flag is ultimately used in `getTcLevelQL`.
+variables.
 
 There is some code duplication between these functions and their friends
 in GHC.Tc.Utils.TcMType, but that's just too bad.
@@ -972,48 +905,42 @@ case (h x).  And so on recursively.  Key point: all these instantiations make
 instantiation variables.
 -}
 
-getTcLevelQL :: QLFlag -> TcM TcLevel
--- If Quick Look is on, instantiate all fresh unification variables
--- at level QLInstVar; they are instantiation variables
+newFlexiTyVarQL :: OccName -> MetaInfo -> TcKind -> TcM TcTyVar
+-- Instantiate all fresh unification variables at level QLInstVar;
+-- they are instantiation variables
 -- See Note [Instantiating type variables in QuickLook]
-getTcLevelQL DoQL = return QLInstVar
-getTcLevelQL NoQL = getTcLevel
-
-newFlexiTyVarQL :: QLFlag -> OccName -> MetaInfo -> TcKind -> TcM TcTyVar
-newFlexiTyVarQL do_ql occ info kind
-  = do { lvl  <- getTcLevelQL do_ql
-       ; ref  <- newMutVar Flexi
+newFlexiTyVarQL occ info kind
+  = do { ref  <- newMutVar Flexi
        ; name <- newSysName occ -- See Note [Name of a unification variable]
                                 -- in GHC.Tc.Utils.TcMType
        ; let details = MetaTv { mtv_info  = info
                               , mtv_ref   = ref
-                              , mtv_tclvl = lvl }
+                              , mtv_tclvl = QLInstVar }
        ; return (mkTcTyVar name kind details) }
 
-newFlexiTyVarTyQL :: QLFlag -> OccName -> MetaInfo -> TcKind -> TcM TcType
-newFlexiTyVarTyQL do_ql occ info kind
-  = mkTyVarTy <$> newFlexiTyVarQL do_ql occ info kind
+newFlexiTyVarTyQL :: OccName -> MetaInfo -> TcKind -> TcM TcType
+newFlexiTyVarTyQL occ info kind
+  = mkTyVarTy <$> newFlexiTyVarQL occ info kind
 
-newOpenFlexiTyVarTyQL :: QLFlag -> MetaInfo -> TcM TcType
-newOpenFlexiTyVarTyQL do_ql rr_info
+newOpenFlexiTyVarTyQL :: MetaInfo -> TcM TcType
+newOpenFlexiTyVarTyQL rr_info
   = do { let rr_occ = mkTyVarOccFS (fsLit "cx")
              tv_occ = mkTyVarOccFS (fsLit "q")
-        ; rr_ty  <- newFlexiTyVarTyQL do_ql rr_occ rr_info runtimeRepTy
-        ; arg_nu <- newFlexiTyVarTyQL do_ql tv_occ TauTv   (mkTYPEapp rr_ty)
+        ; rr_ty  <- newFlexiTyVarTyQL rr_occ rr_info runtimeRepTy
+        ; arg_nu <- newFlexiTyVarTyQL tv_occ TauTv   (mkTYPEapp rr_ty)
         ; return arg_nu }
 
-newArgTyVarTyQL :: QLFlag -> FixedRuntimeRepContext -> TcM TcType
-newArgTyVarTyQL do_ql frr_ctxt
+newArgTyVarTyQL :: FixedRuntimeRepContext -> TcM TcType
+newArgTyVarTyQL frr_ctxt
   = fixM $ \ arg_nu ->   -- The origin mentions the type variable it is for
     do { let conc_orig = ConcreteFRR $
                          FixedRuntimeRepOrigin
                            { frr_context = frr_ctxt
                            , frr_type    = arg_nu }
        ; rr_info <- mkConcreteInfo conc_orig
-       ; newOpenFlexiTyVarTyQL do_ql rr_info }
+       ; newOpenFlexiTyVarTyQL rr_info }
 
-instantiateSigmaQL :: QLFlag
-                   -> CtOrigin
+instantiateSigmaQL :: CtOrigin
                    -> ConcreteTyVars -- ^ concreteness information
                    -> [TyVar]
                    -> TcThetaType -> TcSigmaType
@@ -1022,7 +949,7 @@ instantiateSigmaQL :: QLFlag
 --     instantiates the type variables tvs, emits the (instantiated)
 --     constraints theta, and returns the (instantiated) type ty
 -- See Note [Instantiating type variables in QuickLook]
-instantiateSigmaQL do_ql orig concs tvs theta body_ty
+instantiateSigmaQL orig concs tvs theta body_ty
   = do { (subst, inst_tvs) <- fixM $ \ ~(subst, _) ->   -- new_meta wants the final subst
                               mapAccumLM (new_meta subst) empty_subst tvs
        ; let inst_theta  = substTheta subst theta
@@ -1049,7 +976,7 @@ instantiateSigmaQL do_ql orig concs tvs theta body_ty
       = do { let occ = getOccName tv
                  substd_kind = substTy subst (tyVarKind tv)
            ; info   <- get_info final_subst tv
-           ; new_tv <- newFlexiTyVarQL do_ql occ info substd_kind
+           ; new_tv <- newFlexiTyVarQL occ info substd_kind
            ; let new_subst   = extendTvSubstWithClone subst tv new_tv
            ; return (new_subst, new_tv) }
 
@@ -1841,16 +1768,14 @@ This turned out to be more subtle than I expected.  Wrinkles:
 
 -}
 
-quickLookArg :: QLFlag -> Int
+quickLookArg :: Int
              -> HsExprLoc -- ^ location span of the whole application
              -> (HsExpr GhcRn, SrcSpan) -- ^ Head of the application chain and its source span
              -> LHsExpr GhcRn          -- ^ Argument
              -> Scaled TcSigmaTypeFRR  -- ^ Type expected by the function
              -> TcM (HsExprArg 'TcpInst)
 -- See Note [Quick Look at value arguments]
-quickLookArg NoQL _ app_lspan _ larg orig_arg_ty
-  = skipQuickLook app_lspan larg orig_arg_ty
-quickLookArg DoQL pos app_lspan fun_and_lspan larg orig_arg_ty
+quickLookArg pos app_lspan fun_and_lspan larg orig_arg_ty
   = do { is_rho <- qlArgHasRhoType (scaledThing orig_arg_ty)
        ; traceTc "qla" (ppr orig_arg_ty $$ ppr is_rho)
        ; if not is_rho
@@ -1863,10 +1788,6 @@ skipQuickLook app_lspan larg arg_ty
   = return (EValArg { ea_loc_span   = app_lspan
                     , ea_arg    = larg
                     , ea_arg_ty = arg_ty })
-
-whenQL :: QLFlag -> ZonkM () -> TcM ()
-whenQL DoQL thing_inside = liftZonkM thing_inside
-whenQL NoQL _            = return ()
 
 qlArgHasRhoType :: TcType -> TcM Bool
 -- `qlArgHasRhoType` checks that the expected argument type in rule
@@ -1938,11 +1859,9 @@ quickLookArg1 pos app_lspan rn_head larg@(L _ arg) sc_arg_ty@(Scaled _ orig_arg_
 
        -- step 2: use |-inst to instantiate the head applied to the arguments
     do { let arg_tc_head = (tc_fun_arg_head, fun_lspan_arg)
-       ; do_ql <- wantQuickLook rn_fun_arg
-
        ; ((inst_args, app_res_rho), wanted)
              <- captureConstraints $
-                tcInstFun do_ql True (rn_fun_arg, fun_lspan_arg) tc_fun_arg_head fun_sigma_arg_head rn_args
+                tcInstFun True (rn_fun_arg, fun_lspan_arg) tc_fun_arg_head fun_sigma_arg_head rn_args
                 -- We must capture type-class and equality constraints here, but
                 -- not usage information.  See (QLA6) in Note [Quick Look at
                 -- value arguments]
@@ -2254,6 +2173,9 @@ qlUnify ty1 ty2
       = return ()
       | anyFreeVarsOfType (== kappa) ty2
       = return ()  -- Occurs check.  See (UQL10) in Note [QuickLook unification]
+      | not (isFamFreeTy ty2), isTauTy ty2, not (is_fam_app ty2)
+      = return ()  -- A monotype with a type family application inside it is
+                   -- left to the solver.  See (UQL11) in Note [QuickLook unification]
       | otherwise
       = do { co <- unifyKind (Just (TypeThing ty2)) ty2_kind kappa_kind
                    -- unifyKind: see (UQL2) in Note [QuickLook unification]
@@ -2266,6 +2188,9 @@ qlUnify ty1 ty2
       where
         kappa_kind = tyVarKind kappa
         ty2_kind   = typeKind ty2
+        is_fam_app ty = case tcSplitTyConApp_maybe ty of
+                          Just (tc, _) -> isTypeFamilyTyCon tc
+                          Nothing      -> False
 
     monomorphise :: TcType -> TcM ()
     monomorphise ty  -- See (UQL8)
@@ -2395,6 +2320,24 @@ That is the entire point of qlUnify!   Wrinkles:
   all it can do is look at the free vars of the hole's type.
   See Note [Occurs check and coercions] in GHC.Tc.Utils.Unify
 
+(UQL11) `go_kappa` does not fill an instantiation variable with a /monotype/ that
+  contains a type family application, such as (ResourceT [Ch] (s, CtxLabel m) m).
+  Filling it would substitute the unreduced family application into every type
+  that mentions kappa.  In perf/compiler/T3064 each nested call does this to the
+  previous level's binding, which holds that binding twice, so the types double
+  in size at every level and the compile never finishes.  The on-the-fly unifier
+  refuses such a unification for the same reason: see Note [Prevent unification
+  with type families] in GHC.Tc.Utils.Unify.  If Quick Look leaves kappa alone
+  it is monomorphised (Note [Monomorphise instantiation variables]) and the
+  equality reaches the constraint solver, which rewrites the family application
+  before solving it.  Nothing is lost: a monotype is what the solver would find
+  anyway.  A /polytype/ containing a type family application is still filled in,
+  since only Quick Look can instantiate impredicatively; so is a type whose
+  head is itself a family application, such as the nullary (S) of
+  typecheck/should_compile/CoerceToVDQ, which reduces to a polytype: the
+  substitution duplicates no family argument there, and the solver could not
+  instantiate the variable at a polytype at all.
+
 Sadly discarded design alternative
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 It is very tempting to use `unifyType` rather than `qlUnify`, killing off the
@@ -2453,7 +2396,10 @@ tcTagToEnum :: HsExpr GhcTc -> [HsExprArg 'TcpTc] -> TcRhoType
 -- tagToEnum# :: forall a. Int# -> a
 -- See Note [tagToEnum#]   Urgh!
 tcTagToEnum tc_fun tc_args res_ty
-  | [val_arg] <- dropWhile (not . isHsValArg) tc_args
+  | [val_arg] <- filter isHsValArg tc_args
+      -- filter, not dropWhile: Quick Look typechecks a parenthesised
+      -- argument (tagToEnum# x) as an application in its own right,
+      -- so an EPar wrapper may follow the value argument
   = do { res_ty <- liftZonkM $ zonkTcType res_ty
 
        -- Check that the type is algebraic

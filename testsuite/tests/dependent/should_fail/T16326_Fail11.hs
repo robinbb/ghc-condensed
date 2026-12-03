@@ -1,5 +1,4 @@
 {-# LANGUAGE DefaultSignatures #-}
-{-# LANGUAGE ImpredicativeTypes #-}
 module T16326_Fail11 where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

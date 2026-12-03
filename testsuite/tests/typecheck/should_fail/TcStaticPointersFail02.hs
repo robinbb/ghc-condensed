@@ -1,5 +1,4 @@
 {-# LANGUAGE StaticPointers     #-}
-{-# LANGUAGE ImpredicativeTypes #-}
 
 module StaticPointersFail02 where
 

@@ -3,10 +3,10 @@ TYPE SIGNATURES
   emptyL :: forall a. ListColl a
   insert :: forall c. Coll c => Elem c -> c -> c
   test2 ::
-    forall {c} {a} {b}.
-    (Elem c ~ (a, b), Coll c, GHC.Internal.Num.Num a,
+    forall {p} {a} {b}.
+    (Elem p ~ (a, b), Coll p, GHC.Internal.Num.Num a,
      GHC.Internal.Num.Num b) =>
-    c -> c
+    p -> p
 TYPE CONSTRUCTORS
   class Coll{1} :: Type -> Constraint
   associated type family Elem{1} :: Type -> Type

@@ -70,21 +70,21 @@ SplicesUsed.hs:15:13: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefa
 
 SplicesUsed.hs:18:2: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
     • Found extra-constraints wildcard standing for
-        ‘GHC.Internal.Classes.Eq a’
-      Where: ‘a’ is a rigid type variable bound by
+        ‘GHC.Internal.Classes.Eq t’
+      Where: ‘t’ is a rigid type variable bound by
                the inferred type of
-                 foo :: GHC.Internal.Classes.Eq a =>
-                        a -> a -> GHC.Internal.Types.Bool
+                 foo :: GHC.Internal.Classes.Eq t =>
+                        t -> t -> GHC.Internal.Types.Bool
                at SplicesUsed.hs:18:2-11
     • In the type signature: foo :: _ => _
 
 SplicesUsed.hs:18:2: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
     • Found type wildcard ‘_’
-        standing for ‘a -> a -> GHC.Internal.Types.Bool’
-      Where: ‘a’ is a rigid type variable bound by
+        standing for ‘t -> t -> GHC.Internal.Types.Bool’
+      Where: ‘t’ is a rigid type variable bound by
                the inferred type of
-                 foo :: GHC.Internal.Classes.Eq a =>
-                        a -> a -> GHC.Internal.Types.Bool
+                 foo :: GHC.Internal.Classes.Eq t =>
+                        t -> t -> GHC.Internal.Types.Bool
                at SplicesUsed.hs:18:2-11
     • In the type signature: foo :: _ => _
 

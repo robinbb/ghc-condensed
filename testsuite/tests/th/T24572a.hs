@@ -1,4 +1,4 @@
-{-# LANGUAGE TemplateHaskell, RequiredTypeArguments, ImpredicativeTypes #-}
+{-# LANGUAGE TemplateHaskell, RequiredTypeArguments #-}
 
 module T24572a where
 

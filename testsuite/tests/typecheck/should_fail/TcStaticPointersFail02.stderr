@@ -1,11 +1,11 @@
-TcStaticPointersFail02.hs:16:6: error: [GHC-39999]
+TcStaticPointersFail02.hs:15:6: error: [GHC-39999]
     • No instance for ‘GHC.Internal.Data.Typeable.Internal.Typeable b’
         arising from a static form
     • In the expression: static (undefined :: (forall a. a -> a) -> b)
       In an equation for ‘f1’:
           f1 = static (undefined :: (forall a. a -> a) -> b)
 
-TcStaticPointersFail02.hs:19:6: error: [GHC-39999]
+TcStaticPointersFail02.hs:18:6: error: [GHC-39999]
     • No instance for ‘GHC.Internal.Data.Typeable.Internal.Typeable
                          (Monad m => a -> m a)’
         arising from a static form

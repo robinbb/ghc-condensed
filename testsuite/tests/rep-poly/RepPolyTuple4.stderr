@@ -4,15 +4,15 @@ RepPolyTuple4.hs:12:7: error: [GHC-55287]
         Its type is:
           a1 :: TYPE k0
         When unifying:
-          • a
-          • a0
+          • TYPE r
+          • Type
       • The second component of the unboxed tuple
         does not have a fixed runtime representation.
         Its type is:
           b :: TYPE k1
         When unifying:
-          • a
-          • b0
+          • TYPE r
+          • Type
     • In the expression: (#,#) @_ @_
       In an equation for ‘bar’: bar = (#,#) @_ @_
 

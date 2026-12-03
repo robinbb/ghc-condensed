@@ -1,5 +1,5 @@
 
-{-# LANGUAGE ImplicitParams, ImpredicativeTypes #-}
+{-# LANGUAGE ImplicitParams #-}
 
 module T20654b where
 

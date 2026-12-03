@@ -1,4 +1,4 @@
-T19709b.hs:13:15: error: [GHC-55287]
+T19709b.hs:13:14: error: [GHC-55287]
     • The argument ‘(error @Any "e2")’ of ‘levfun’
       does not have a fixed runtime representation.
       Its type is:
