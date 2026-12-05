@@ -42,12 +42,7 @@ testManyQueue'1P1C = do
 
   mq <- newMQueue bufferSize
 
-  let writer _ 0 = putMVar finished ()
-      writer q x = do
-                  q' <- writeMQueue q x
-                  writer q' (x-1)
-
-      writer' _ [] = putMVar finished ()
+  let writer' _ [] = putMVar finished ()
       writer' q (x:xs) = do
                   q' <- writeMQueue q x
                   writer' q' xs

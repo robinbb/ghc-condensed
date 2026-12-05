@@ -214,7 +214,6 @@ radixLoop :: (PrimMonad m, MVector v e)
           -> m ()
 radixLoop passes rdx src dst count = go False 0
  where
- len = length src
  go swap k
    | k < passes = if swap
                     then body rdx dst src count k >> go (not swap) (k+1)

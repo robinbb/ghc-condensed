@@ -32,7 +32,7 @@ instance Wrapper (Y a) where
 
 fromTicket3018 :: Eq [a] => a -> ()
 -- Weird test case: (Eq [a]) is simplifiable
-fromTicket3018 x = let {g :: Int -> Int; g = [x]==[x] `seq` id} in ()
+fromTicket3018 x = let {_g :: Int -> Int; _g = [x]==[x] `seq` id} in ()
 
 main = undefined
 

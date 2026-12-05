@@ -10,5 +10,5 @@ import Data.Kind
 data T a where C :: forall {k} (a::k). Proxy a -> T a
 
 bar :: ()
-bar = let x = C @Type @Int Proxy
+bar = let _x = C @Type @Int Proxy
       in ()

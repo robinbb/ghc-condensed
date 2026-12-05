@@ -139,7 +139,7 @@ Produce a file of parser information, useful for debugging the parser.
 >		. interleave " " (map showName afterDot))
 >	. str "   (rule " . shows rule . str ")"
 >	where
->		(nt, toks, sem, prec) = lookupProd rule
+>		(nt, toks, _, _) = lookupProd rule
 >		(beforeDot, afterDot) = splitAt dot toks
 
 >   showAction (t, LR'Fail)

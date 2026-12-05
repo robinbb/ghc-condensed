@@ -580,7 +580,6 @@ $case num
                 |]
 
     it "runtime Hamlet with caret interpolation" $ do
-        let toInclude render = render (5, [("hello", "world")])
         let renderer x y = pack $ show (x :: Int, y :: [(Text, Text)])
             template1 = "@?{url}"
             template2 = "foo^{toInclude}bar"
@@ -1065,7 +1064,6 @@ instance Show Url where
 
 caseDiffBindNames :: Assertion
 caseDiffBindNames = do
-    let list = words "1 2 3"
     -- FIXME helper "123123" $(hamletFileReload "test/hamlets/external-debug3.hamlet")
     error "test has been disabled"
 

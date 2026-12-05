@@ -80,7 +80,7 @@ toCIEXYZ x = cieXYZView x
 luminance :: (Fractional a) => Colour a -> a
 luminance c = y
  where
-  (x,y,z) = toCIEXYZ c
+  (_,y,_) = toCIEXYZ c
 
 instance AffineSpace Chromaticity where
  affineCombo l z =

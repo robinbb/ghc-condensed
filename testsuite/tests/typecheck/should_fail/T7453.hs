@@ -26,7 +26,7 @@ cast2 v = z ()
 cast3 v = z
     where z :: t
           z = v
-              where aux = const v
+              where _aux = const v
 
 cast1' :: a -> b
 cast1' = cast1

@@ -53,16 +53,16 @@ f :: Int -> Pair Int Int
 f x = P x x
 
 h0 :: (forall a. a -> a) -> Int
-h0 g = let y = P (g 3) (g (P 3 4))
+h0 g = let _y = P (g 3) (g (P 3 4))
       in 3
 
 
 h1 (g::(forall a. a ->a))
-   = let y = P (g 3) (g (P 3 4))
+   = let _y = P (g 3) (g (P 3 4))
      in 3
 
 h2 :: (forall a. a -> a) -> Int
-h2 (g::(forall a. a ->a)) = let y = P (g 3) (g (P 3 4))
+h2 (g::(forall a. a ->a)) = let _y = P (g 3) (g (P 3 4))
                             in 3
 
 xs1 :: List (forall a. a ->a)

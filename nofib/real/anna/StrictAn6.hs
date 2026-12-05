@@ -168,8 +168,6 @@ saGroups statics beta [] = []
 saGroups statics beta ((False, [(defname, defrhs)]): rest)
    = let hrhs
             = siVectorise (optFunc (sa statics beta defrhs))
-         defDexpr
-            = utSureLookup (utSCdexprs statics) "sa(1)" defname
          defDomain
             = saCAFkludge (utSureLookup (utSCdomains statics) "sa(2)" defname)
          optFunc
@@ -213,8 +211,6 @@ saGroups statics beta ((True, defs):rest)
             = map second defs
          hrhss
             = map (siVectorise . optFunc . sa statics beta) defRhss
-         defDexprs
-            = map (utSureLookup (utSCdexprs statics) "sa(3)") defNames
          defDomains
             = map (utSureLookup (utSCdomains statics) "sa(4)") defNames
          callFixResult
@@ -255,7 +251,7 @@ saFixStartup
      let
          final_arg_dss
             = map saGetArgs domains
-         (poly_limit, mono_limit, low_limit, high_limit, scale_ratio)
+         (_, _, low_limit, high_limit, scale_ratio)
             = utSClims statics
          sequence
             = slMakeSequence (utSCsizes statics) scale_ratio
@@ -266,8 +262,6 @@ saFixStartup
             = map saGetRes domains
          init_domains
             = myZipWith2 saMkFunc init_arg_dss targ_ds
-         final_domains
-            = myZipWith2 saMkFunc final_arg_dss targ_ds
          safe_and_live_bottoms
             = map avBottomR init_domains
          result
@@ -306,7 +300,7 @@ saNonRecStartup
      let
          final_arg_ds
             = saGetArgs domain
-         (poly_limit, mono_limit, low_limit, high_limit, scale_ratio)
+         (_, _, low_limit, high_limit, scale_ratio)
             = utSClims statics
          sequence
             = slMakeSequence (utSCsizes statics) scale_ratio
@@ -317,8 +311,6 @@ saNonRecStartup
             = saGetRes domain
          init_domain
             = saMkFunc init_arg_ds targ_d
-         final_domains
-            = saMkFunc final_arg_ds targ_d
          max0_init_safe
             = avBottomR init_domain
          min1_init_live
@@ -697,7 +689,7 @@ saFinalExpansion
      let
         use_baraki
            = False --NoBaraki `notElem` (utSCflags statics)
-        (poly_limit, mono_limit, lower_limit, upper_limit, scale_ratio)
+        (_, mono_limit, _, _, _)
            = utSClims statics
         (dexprs, dsubsts)
            = unzip2 (myZipWith2 dxDiff final_domains curr_domains)
@@ -911,7 +903,7 @@ sa statics beta (dtau, AVar v)
             = case v_lookup_result of {HPoint p -> p}
          use_baraki
             = NoBaraki `notElem` (utSCflags statics)
-         (pLim, mLim, lLim, uLim, scale_ratio)
+         (pLim, _, _, _, _)
             = utSClims statics
          f_at_instance
             = bcMakeInstance use_baraki pLim Safe

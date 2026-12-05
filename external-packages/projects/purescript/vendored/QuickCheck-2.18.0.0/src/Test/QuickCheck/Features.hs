@@ -5,9 +5,7 @@
 {-# OPTIONS_HADDOCK hide #-}
 module Test.QuickCheck.Features where
 
-import Data.Eq ((==))
 import Control.Monad ((>>=))
-import Prelude (fromInteger)
 
 import Data.List (concat, filter, map, (++))
 import Data.Tuple (fst, snd)
@@ -114,5 +112,3 @@ labelledExamplesWithResult args prop = loop Set.empty $ replay args
           out <- terminalOutput nullterm
           putStr out
           return res
-    at0 f s 0 0 = s
-    at0 f s n d = f n d

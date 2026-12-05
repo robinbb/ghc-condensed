@@ -12,5 +12,5 @@ example :: forall (v :: Levity) (a :: TYPE ('BoxedRep v)).
      (Int -> a)
   -> Bool
 example f =
-  let x = f 42
+  let _x = f 42
    in undefined

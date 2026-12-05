@@ -1,11 +1,11 @@
-
-T23740j.hs:11:10: error: [GHC-45510]
+T23740j.hs:11:11: error: [GHC-45510]
     • Term variable ‘a’ cannot be used here
         (term variables cannot be promoted)
-    • In the type signature: f :: a -> a
+    • In the type signature: _f :: a -> a
       In an equation for ‘x’:
-          x = ()
+          x = a
             where
-                a = a
-                f :: a -> a
-                f = f
+                a = ()
+                _f :: a -> a
+                _f = _f
+

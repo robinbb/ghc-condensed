@@ -3,7 +3,6 @@
 
 import Prelude (negate)
 import Data.List (map)
-import Data.Int (Int)
 import Text.Show (shows)
 import System.IO (putStr)
 import Prelude (Integer, Num(fromInteger, (*)))
@@ -12,10 +11,7 @@ f x y z = x y z
 main = do
   putStr (shows integer_list "\n")
  where
-    int_list :: [Int]
     integer_list :: [Integer]
-
-    int_list = (map fromInteger integer_list)
 
     integer_list = (map (* 2)
         [1,3,5,7,9,

@@ -831,10 +831,6 @@ getReferencedVariables parents t =
                 getVariablesFromLiteralToken word
         else []
 
-    literalizer t = case t of
-        T_Glob _ s -> return s    -- Also when parsed as globs
-        _          -> []
-
     getIfReference context token = maybeToList $ do
             str <- getVariableForTestDashV token
             return (context, token, getBracedReference str)
@@ -889,7 +885,6 @@ whenShell l c = do
 filterByAnnotation asSpec params =
     filter (not . shouldIgnore)
   where
-    token = asScript asSpec
     shouldIgnore note =
         any (shouldIgnoreFor (getCode note)) $
             getPath parents (T_Bang $ tcId note)

@@ -22,5 +22,5 @@ main = do
 churn :: UniqSupply -> Word64 -> Word64
 churn !us 0 = getKey $ uniqFromSupply us
 churn us n =
-  let (!x,!us') = takeUniqFromSupply us
+  let (!_x,!us') = takeUniqFromSupply us
   in churn us' (n-1)

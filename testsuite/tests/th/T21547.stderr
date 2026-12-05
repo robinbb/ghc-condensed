@@ -1,4 +1,4 @@
-T21547.hs:10:14: error: [GHC-28914]
+T21547.hs:10:15: error: [GHC-28914]
     • Level error:
       instance for ‘GHC.Internal.Data.Typeable.Internal.Typeable
                       T’ is used at level -1

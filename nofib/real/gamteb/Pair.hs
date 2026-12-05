@@ -24,7 +24,7 @@ pair (Part pos dir w e eIndx cell seed) =
 	    else (Part pos dir' w' e' eIndx' cell seed', prob', False)
 	where
 	    (seed', r2) = genRand seed
-	    (r3, r4) = genRand r2
+	    (r3, _) = genRand r2
 	    e' = 0.511008
 	    (eIndx', prob') = xsectInterp e'
 	    w' = 2*w
@@ -38,7 +38,7 @@ isos :: Random -> Point
 isos r =
 	isos' t1 t2 (t1*t1 + t2*t2)
 	where
-	    (r1, r2) = genRand r
+	    (_, r2) = genRand r
 	    (r3, r4) = genRand r2
 	    t1 = 2*r4 - 1
 	    t2 = 2*r3 - 1

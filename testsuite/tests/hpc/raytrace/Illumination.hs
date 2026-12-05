@@ -70,15 +70,6 @@ render (m,m') amb ls obj dep fov wid ht file
 -}
     obj' = transform (m',m) obj
     ls'  = [ transformLight m' l | l <- ls ]
-    pixelA = listArray ((1,1), (ht,wid))
-                       [ illumination cxt (start,pixel i j)
-                       | j <- take ht  [0.5..]
-                       , i <- take wid [0.5..] ]
-    antiA  = pixelA //
-             [ (ix, superSample ix (pixelA ! ix))
-             | j <- [2 .. ht - 1], i <- [2 .. wid - 1]
-             , let ix = (j, i)
-             , contrast ix pixelA ]
     pixels = [ [ illumination cxt (start,pixel i j) | i<- take wid [0.5..] ]
              | j <- take ht [0.5..]
              ]
@@ -90,11 +81,6 @@ render (m,m') amb ls obj dep fov wid ht file
     left   = - width / 2
     top    = - left * aspect
     pixel i j = vector (left + i*delta) (top - j*delta) 1
-
-    superSample (y, x) col = avg $ col:
-      [ illumination cxt (start, pixel (fromIntegral x - 0.5 + xd) (fromIntegral y - 0.5 + yd))
-      | (xd, yd) <- [(-0.333, 0.0), (0.333, 0.0), (0.0, -0.333), (0.0, 0.333)]
-      ]
 
 avg cs = divN (fromIntegral (length cs)) (uncolor (sumCC cs))
   where divN n (r,g,b) = color (r / n) (g / n) (b / n)
@@ -121,7 +107,6 @@ illum cxt (pos,normV,(col,kd,ks,n)) v
   = ambTerm `addCC` difTerm `addCC` spcTerm `addCC` recTerm
   where
     visibleLights = unobscured pos (object cxt) (lights cxt) normV
-    d = depth cxt
     amb = ambient cxt
     newV = subVV v (multSV (2 * dot normV v) normV)
 
@@ -165,8 +150,6 @@ showBitmap' wid ht pss
   = concat [ concat [  [scalePixel' r,scalePixel' g,scalePixel' b]
                     | (r,g,b) <- map uncolor ps]
            | ps <- pss ]
-  where
-    header = "P3\n#Galois\n" ++ show wid ++ " " ++ show ht ++ "\n255\n"
 showBitmap' _ _ _ = error "incorrect length of bitmap string"
 
 scalePixel' :: Double -> Int

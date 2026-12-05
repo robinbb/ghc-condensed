@@ -37,9 +37,7 @@ convertToFixed :: ModuleNodeInfo -> ModuleNodeInfo
 convertToFixed (ModuleNodeCompile ms) =
   -- Simulate having a pre-compiled module by creating a ModuleNodeFixed
   -- with the module summary information
-  let modName = ms_mod_name ms
-      modLoc = ms_location ms
-  in ModuleNodeFixed (msKey ms) (ms_location ms) { ml_hs_file_ospath = Nothing }
+  ModuleNodeFixed (msKey ms) (ms_location ms) { ml_hs_file_ospath = Nothing }
 
 
 -- | Load a module graph and report the result
@@ -93,10 +91,6 @@ main = do
           modNameB = mkModName "T1B"
           modNameC = mkModName "T1C"
 
-      -- Create modules
-      let modA = mkModule mainUnit modNameA
-          modB = mkModule mainUnit modNameB
-          modC = mkModule mainUnit modNameC
       -- Create ModSummary for each module
       -- Parse the imports from the module file
       liftIO $ putStrLn "Getting ModSummary for T1A.hs..."

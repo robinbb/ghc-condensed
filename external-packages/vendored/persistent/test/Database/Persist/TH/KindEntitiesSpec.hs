@@ -36,11 +36,11 @@ spec :: Spec
 spec = describe "KindEntities" $ do
     it "should support DataKinds in entity definition" $ do
         let
-            mkTransfer
+            _mkTransfer
                 :: CustomerId -> MoneyAmount 'CustomerOwned 'Debit -> CustomerTransfer
-            mkTransfer = CustomerTransfer
-            getAmount :: CustomerTransfer -> MoneyAmount 'CustomerOwned 'Debit
-            getAmount = customerTransferMoneyAmount
+            _mkTransfer = CustomerTransfer
+            _getAmount :: CustomerTransfer -> MoneyAmount 'CustomerOwned 'Debit
+            _getAmount = customerTransferMoneyAmount
         compiles
 
 compiles :: Expectation

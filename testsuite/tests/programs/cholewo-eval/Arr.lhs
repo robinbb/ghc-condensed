@@ -197,7 +197,7 @@ trMatrix (Matrix x) = matrix ((l,l'),(u',u)) [((j,i), x!(i,j)) | j <- range (l',
          where ((l,l'),(u,u')) = bounds x
 
 row :: (Ix a, Ix b) => a -> Array (a,b) c -> Array b c
-row i x = ixmap (l',u') (\j->(i,j)) x where ((l,l'),(u,u')) = bounds x
+row i x = ixmap (l',u') (\j->(i,j)) x where ((_,l'),(_,u')) = bounds x
 
 zipArr :: (Ix a) => String -> (b -> c -> d) -> Array a b -> Array a c -> Array a d
 zipArr s f a b | bounds a == bounds b = array (bounds a) [(i, f (a!i) (b!i)) | i <- indices a]

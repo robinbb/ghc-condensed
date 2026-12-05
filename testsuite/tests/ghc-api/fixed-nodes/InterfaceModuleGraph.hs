@@ -62,9 +62,7 @@ main = do
 
 
       -- Create ModNodeKeys with unit IDs
-      let keyA = msKey msA
-          keyB = msKey msB
-          keyC = msKey msC
+      let keyC = msKey msC
 
       let mkGraph s = do
             summ_cache <- newIORef mempty

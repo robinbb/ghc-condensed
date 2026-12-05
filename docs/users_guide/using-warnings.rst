@@ -1679,7 +1679,7 @@ cases are:
 
 .. ghc-flag:: -Wunused-binds
     :shortdesc: warn about bindings that are unused. Alias for
-        :ghc-flag:`-Wunused-top-binds`, :ghc-flag:`-Wunused-local-binds` and
+        :ghc-flag:`-Wunused-top-binds` and
         :ghc-flag:`-Wunused-pattern-binds`
     :type: dynamic
     :reverse: -Wno-unused-binds
@@ -1691,11 +1691,9 @@ cases are:
        single: unused binds, warning
        single: binds, unused
 
-    Report any function definitions (and local bindings) which are
-    unused. An alias for
+    Report any function definitions which are unused. An alias for
 
     -  :ghc-flag:`-Wunused-top-binds`
-    -  :ghc-flag:`-Wunused-local-binds`
     -  :ghc-flag:`-Wunused-pattern-binds`
 
 .. ghc-flag:: -Wunused-top-binds
@@ -1733,24 +1731,6 @@ cases are:
         h = rhs2                     -- Warning: h is only used in the
                                      -- right-hand side of another unused binding
         _w = True                    -- No warning: _w starts with an underscore
-
-.. ghc-flag:: -Wunused-local-binds
-    :shortdesc: warn about local bindings that are unused
-    :type: dynamic
-    :reverse: -Wno-unused-local-binds
-    :category:
-
-    :since: 8.0
-
-    .. index::
-       single: unused binds, warning
-       single: binds, unused
-
-    Report any local definitions which are unused. For example: ::
-
-        module A (f) where
-        f = let (p,q) = rhs1 in t p  -- Warning: q is unused
-        g = h x                      -- No warning: g is unused, but is a top-level binding
 
 .. ghc-flag:: -Wunused-pattern-binds
     :shortdesc: warn about pattern match bindings that are unused

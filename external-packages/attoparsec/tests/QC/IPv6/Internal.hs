@@ -103,7 +103,6 @@ isIPv6Addr tks =
                         AllZeros     -> True
                         _            -> False
                 countDoubleColon l = length $ elemIndices DoubleColon l
-                tok1 = "1"
 
 countIPv4Addr = foldr oneMoreIPv4Addr 0
   where

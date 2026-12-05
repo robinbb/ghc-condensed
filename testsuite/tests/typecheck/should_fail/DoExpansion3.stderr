@@ -4,20 +4,21 @@ DoExpansion3.hs:25:21: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefaul
       In a stmt of a 'do' block: putStrLn x
       In the expression:
         do let x = 1
-           let y = 2
+           let _y = 2
            putStrLn x
            return (x + 1)
 
-DoExpansion3.hs:29:20: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
+DoExpansion3.hs:29:21: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
     • Couldn't match expected type: t0 -> t
                   with actual type: IO GHC.Internal.Types.Char
     • The function ‘getChar’ is applied to one visible argument,
         but its type ‘IO GHC.Internal.Types.Char’ has none
       In the expression: getChar 2
-      In an equation for ‘y’: y = getChar 2
-    • Relevant bindings include y :: t (bound at DoExpansion3.hs:29:16)
+      In an equation for ‘_y’: _y = getChar 2
+    • Relevant bindings include
+        _y :: t (bound at DoExpansion3.hs:29:16)
 
-DoExpansion3.hs:29:28: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
+DoExpansion3.hs:29:29: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
     • Ambiguous type variable ‘t0’ arising from the literal ‘2’
       prevents the constraint ‘(Num t0)’ from being solved.
       Probable fix: use a type annotation to specify what ‘t0’ should be.
@@ -27,7 +28,7 @@ DoExpansion3.hs:29:28: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefaul
         (use -fprint-potential-instances to see them all)
     • In the first argument of ‘getChar’, namely ‘2’
       In the expression: getChar 2
-      In an equation for ‘y’: y = getChar 2
+      In an equation for ‘_y’: _y = getChar 2
 
 DoExpansion3.hs:36:12: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault)]
     • Couldn't match type ‘GHC.Internal.Types.Char’ with ‘Int’
@@ -72,12 +73,12 @@ DoExpansion3.hs:44:3: warning: [GHC-83865] [-Wdeferred-type-errors (in -Wdefault
         Actual: IO ()
     • In a stmt of a 'do' block: putStrLn $ a + ""
       In the expression:
-        do let z :: Int = 3
+        do let _z :: Int = 3
            let a = 1
            putStrLn $ a + ""
       In an equation for ‘gggg5’:
           gggg5
-            = do let z :: Int = 3
+            = do let _z :: Int = 3
                  let a = 1
                  putStrLn $ a + ""
 

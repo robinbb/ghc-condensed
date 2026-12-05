@@ -114,10 +114,12 @@ packages:
     continuation bytes as 2-byte leaders and reads past the array, so the two
     buffers decode different garbage. Passes with text 2.1.2 on GHC 9.12.2
   patched: >-
-    deliberate exception to the no-modification rule: the new-generation counter
-    of Data.Attoparsec.ByteString.Buffer is written 1 :: Int: a let-bound literal
-    is generalised and its poke ambiguous without the monomorphism restriction,
-    which this compiler no longer has
+    deliberate exception to the no-modification rule: the new-generation
+    counter of Data.Attoparsec.ByteString.Buffer is written 1 :: Int: a
+    let-bound literal is generalised and its poke ambiguous without the
+    monomorphism restriction, which this compiler no longer has. Later hunk:
+    an unused local binding is an error in this compiler, so
+    tests/QC/IPv6/Internal.hs drops its unused tok1
 - name: base-compat
   version: 0.15.0
   tier: 1
@@ -303,7 +305,10 @@ packages:
   tests: false
   patched: >-
     a dodgy import is an error in this compiler, so the Prelude import of
-    IsBottom.hs loses its hiding of catch, which Prelude no longer exports
+    IsBottom.hs loses its hiding of catch, which Prelude no longer exports.
+    Later hunk: an unused local binding is an error in this compiler, so
+    Test.ChasingBottoms.ContinuousFunctions drops its unused noArgs; the
+    libtests copy carries the same edit
 - name: clock
   version: 0.8.4
   tier: 1
@@ -329,10 +334,15 @@ packages:
   note: no source repository listed
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: Data.Colour.Internal.quantize
-    gives its where-bound minBound and maxBound the result type and Data.Colour.SRGB.toSRGBBounded
-    its where-bound scale the component type: they generalised into ambiguity
-    without the monomorphism restriction, which this compiler no longer has
+    deliberate exception to the no-modification rule:
+    Data.Colour.Internal.quantize gives its where-bound minBound and
+    maxBound the result type and Data.Colour.SRGB.toSRGBBounded its
+    where-bound scale the component type: they generalised into ambiguity
+    without the monomorphism restriction, which this compiler no longer has.
+    Later hunk: an unused local binding is an error in this compiler, so
+    Data.Colour.CIE, CIE.Chromaticity and RGB replace the unused components
+    of three tuple and list patterns by wildcards; the three private copies
+    carry the same edit
 - name: comonad
   version: 5.0.10
   tier: 1
@@ -420,6 +430,10 @@ packages:
     git: https://github.com/seereason/Diff.git
     tag: 2.0.1
   tests: false
+  patched: >-
+    an unused local binding is an error in this compiler, so the two
+    LiquidHaskell lemma bindings of Data.Algorithm.DiffContext are spelt
+    _lemma
 - name: directory-tests
   version: 1.3.10.1
   tier: 1
@@ -733,16 +747,21 @@ packages:
   note: no tag for 2.2 in https://github.com/haskell/happy.git
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: two do blocks that began
-    at the indentation of their enclosing block are indented further, as the Haskell
-    2010 layout rule requires; the package is Haskell 98, whose NondecreasingIndentation
-    this compiler no longer has. Later hunk: Happy.Backend.LALR no longer injects
-    TypeSynonymInstances and FlexibleInstances into the LANGUAGE pragma of the
-    parsers it generates, since this compiler rejects the names; PureScript's 2.0.2 copy
-    carries the same edit.
-    Later hunk: the 16 tight or prefix dots (f.g, (.f)) of 2 files take
-    spaces, since this compiler rejects a prefix or tight infix dot outside
-    OverloadedRecordDot
+    deliberate exception to the no-modification rule: two do blocks that
+    began at the indentation of their enclosing block are indented further,
+    as the Haskell 2010 layout rule requires; the package is Haskell 98,
+    whose NondecreasingIndentation this compiler no longer has. Later hunk:
+    Happy.Backend.LALR no longer injects TypeSynonymInstances and
+    FlexibleInstances into the LANGUAGE pragma of the parsers it generates,
+    since this compiler rejects the names; PureScript's 2.0.2 copy carries
+    the same edit. Later hunk: the 16 tight or prefix dots (f.g, (.f)) of 2
+    files take spaces, since this compiler rejects a prefix or tight infix
+    dot outside OverloadedRecordDot. Later hunk: an unused local binding is
+    an error in this compiler, so the template's happy_list_to_list, which
+    only DEBUG_TRACE uses, sits under the HAPPY_DEBUG conditional in
+    data/HappyTemplate.hs and in the two checked-in parsers of the frontend;
+    the copies of the cabal and libtests projects carry the same edit
+    (PureScript's 2.0.2 copy has no such binding)
 - name: hashable
   version: 1.5.1.0
   tier: 1
@@ -795,6 +814,11 @@ packages:
   tests: true
   note: >-
     needs happy 2.2; happy 2.2.1 (deprecated on Hackage) rejects its %expect directive
+  patched: >-
+    an unused local binding is an error in this compiler, so the
+    toppragmas action of InternalParser.ly drops the unused component of
+    its tuple pattern: happy regenerates the parser at build time under an
+    OPTIONS_GHC -w that no longer hides it
 - name: haskell-src-meta
   version: 0.8.16
   tier: 1
@@ -1528,6 +1552,11 @@ packages:
   source:
     sdist: QuickCheck-2.19.0.0
   tests: false
+  patched: >-
+    an unused local binding is an error in this compiler, so
+    Test.QuickCheck.Features drops its unused at0; the libtests and
+    PureScript copies carry the same edit and lose the two imports at0
+    alone used
   reason: test suite test-quickcheck-instances needs hint
 - name: quickcheck-classes-base
   version: 0.6.2.0
@@ -1779,20 +1808,23 @@ packages:
   note: no tag for 2.2.0 in https://github.com/yesodweb/shakespeare.git
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: Text.Hamlet builds a DoE
-    without the module qualifier field that template-haskell dropped with QualifiedDo.
-    Later hunks: Text.Shakespeare.Base.parseDeref gives its six where-bound sub-parsers
-    UserParser signatures, since they generalised into Stream constraints without
-    Text.Julius imports Data.Text.Lazy.Builder without its monomorphic fromString,
-    since the syntax is now rebindable and the module has OverloadedStrings: beside
-    the class method every string literal was ambiguous, and the method gives
-    the same Builder. The test TextSpec imports GHC.Records (getField), since
-    a record-dot interpolation in a quasi-quote splices a getField the renamer
-    now resolves through the scope. the monomorphism restriction, which this compiler
-    no longer has.
-    Later hunk: the one tight or prefix dot (f.g, (.f)) of one file takes
-    spaces, since this compiler rejects a prefix or tight infix dot outside
-    OverloadedRecordDot
+    deliberate exception to the no-modification rule: Text.Hamlet builds a
+    DoE without the module qualifier field that template-haskell dropped
+    with QualifiedDo. Later hunks: Text.Shakespeare.Base.parseDeref gives
+    its six where-bound sub-parsers UserParser signatures, since they
+    generalised into Stream constraints without Text.Julius imports
+    Data.Text.Lazy.Builder without its monomorphic fromString, since the
+    syntax is now rebindable and the module has OverloadedStrings: beside
+    the class method every string literal was ambiguous, and the method
+    gives the same Builder. The test TextSpec imports GHC.Records
+    (getField), since a record-dot interpolation in a quasi-quote splices a
+    getField the renamer now resolves through the scope. the monomorphism
+    restriction, which this compiler no longer has. Later hunk: the one
+    tight or prefix dot (f.g, (.f)) of one file takes spaces, since this
+    compiler rejects a prefix or tight infix dot outside
+    OverloadedRecordDot. Later hunk: an unused local binding is an error in
+    this compiler, so the test BaseSpec drops its six unused parser helpers
+    and the import items they alone used, and HamletSpec two unused lets
 - name: ShellCheck
   version: 0.11.0
   tier: 1
@@ -1804,25 +1836,28 @@ packages:
     tag: v0.11.0
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: eight do blocks that began
-    at the indentation of their enclosing block are indented further, as the Haskell
-    2010 layout rule requires; the package is Haskell 98, whose NondecreasingIndentation
-    this compiler no longer has. Later hunks: ShellCheck.Formatter.TTY's line
-    bounds are Int and ShellCheck.CFG.findPostDominators' arrays are Array Node
-    [Node], since the bindings generalised into ambiguity or an IArray constraint
-    without the monomorphism restriction, which this compiler no longer has. Later
-    hunk: the executable's printErr is a String -> ExceptT Status IO (), since
-    the point-free binding generalised and every function using it inherited its
-    constraint without the monomorphism restriction, which this compiler no longer
-    has;
-    the six runTests quotations take their QuickCheck arguments from a binding
-    set outside the quotation, since GHC does not count a record field used
-    inside a quotation as a use of its import and an unused import is an error
-    in this compiler;
-    a dodgy import is an error in this compiler, so the Prelude import
-    hiding catch, the Control.Monad.Writer import hiding (<>) and the
-    ShellCheck.CFG import hiding cfgAnalysis lose their hiding clauses, none
-    of those modules exporting the name
+    deliberate exception to the no-modification rule: eight do blocks that
+    began at the indentation of their enclosing block are indented further,
+    as the Haskell 2010 layout rule requires; the package is Haskell 98,
+    whose NondecreasingIndentation this compiler no longer has. Later hunks:
+    ShellCheck.Formatter.TTY's line bounds are Int and
+    ShellCheck.CFG.findPostDominators' arrays are Array Node [Node], since
+    the bindings generalised into ambiguity or an IArray constraint without
+    the monomorphism restriction, which this compiler no longer has. Later
+    hunk: the executable's printErr is a String -> ExceptT Status IO (),
+    since the point-free binding generalised and every function using it
+    inherited its constraint without the monomorphism restriction, which
+    this compiler no longer has; the six runTests quotations take their
+    QuickCheck arguments from a binding set outside the quotation, since GHC
+    does not count a record field used inside a quotation as a use of its
+    import and an unused import is an error in this compiler; a dodgy import
+    is an error in this compiler, so the Prelude import hiding catch, the
+    Control.Monad.Writer import hiding (<>) and the ShellCheck.CFG import
+    hiding cfgAnalysis lose their hiding clauses, none of those modules
+    exporting the name. Later hunk: an unused local binding is an error in
+    this compiler, so twelve unused where- and let-bindings go from
+    Analytics, AnalyzerLib, CFG, Checker, Fixer, Formatter.TTY and Parser,
+    and two unused tuple components in CFG are wildcards
 
 - name: shelly
   version: 1.12.1.1
@@ -1910,11 +1945,14 @@ packages:
     tag: syb-0.7.4
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: Data.Generics.Text.gread
-    gives its where-bound allButString parser the result type, and the unit tests'
-    where-bound workers (Bits, GenUpTo, Perm, Polymatch, Tree, XML) theirs: it
-    generalised and the dataTypeOf of its argument went ambiguous without the
-    monomorphism restriction, which this compiler no longer has
+    deliberate exception to the no-modification rule:
+    Data.Generics.Text.gread gives its where-bound allButString parser the
+    result type, and the unit tests' where-bound workers (Bits, GenUpTo,
+    Perm, Polymatch, Tree, XML) theirs: it generalised and the dataTypeOf of
+    its argument went ambiguous without the monomorphism restriction, which
+    this compiler no longer has. Later hunk: an unused local binding is an
+    error in this compiler, so the unit test GenUpTo drops its unused cons';
+    the libtests and PureScript copies carry the same edit
 - name: system-filepath
   version: 0.4.14.1
   tier: 1
@@ -2102,11 +2140,18 @@ packages:
     tag: v0.7.2.0
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: in the test suite, kind
-    annotations written with * are spelt Type, since this compiler no longer reads
-    * as a kind. Later hunk, in the library: Language.Haskell.TH.Datatype's let-bound
-    renamedTyvars is a [TyVarBndrUnit], since it generalised over the binder flag
-    without the monomorphism restriction, which this compiler no longer has
+    deliberate exception to the no-modification rule: in the test suite,
+    kind annotations written with * are spelt Type, since this compiler no
+    longer reads * as a kind. Later hunk, in the library:
+    Language.Haskell.TH.Datatype's let-bound renamedTyvars is a
+    [TyVarBndrUnit], since it generalised over the binder flag without the
+    monomorphism restriction, which this compiler no longer has. Later hunk:
+    an unused local binding is an error in this compiler, so
+    Language.Haskell.TH.Datatype drops dataFamiliesOnOldGHCsError,
+    normalizeDataInstDPreTH2'15 and subst_tvbs, and the test suite spells
+    four unused list-pattern binders with a leading underscore and drops an
+    unused vars@; the cabal, libtests and PureScript copies of the library
+    carry the same edit
 - name: th-compat
   version: 0.1.7
   tier: 1
@@ -2428,11 +2473,13 @@ packages:
     tag: v0.17.0
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: test/Data/Acid/StateMachineTest.hs
-    writes Type for * in four kind annotations, since StarIsType is off;
-    a dodgy import is an error in this compiler, so the Prelude imports of
-    Remote.hs and the examples Exceptions.hs and RemoveEvent.hs lose their
-    hiding of catch, which Prelude does not export
+    deliberate exception to the no-modification rule:
+    test/Data/Acid/StateMachineTest.hs writes Type for * in four kind
+    annotations, since StarIsType is off; a dodgy import is an error in this
+    compiler, so the Prelude imports of Remote.hs and the examples
+    Exceptions.hs and RemoveEvent.hs lose their hiding of catch, which
+    Prelude does not export. Later hunk: an unused local binding is an error
+    in this compiler, so the test TemplateHaskellSpec drops its unused nameT
 - name: aeson-pretty
   version: 0.8.11
   tier: 2
@@ -2645,11 +2692,14 @@ packages:
     tag: basement-v0.0.16
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: Basement.Block.Base.Block
-    declares its phantom element parameter at kind Type, which the Eq, Ord and
-    other instances that BlockN derives through it require, and Basement.Monad
-    spells a kind annotation written with * as Type, since this compiler no longer
-    reads * as a kind
+    deliberate exception to the no-modification rule:
+    Basement.Block.Base.Block declares its phantom element parameter at kind
+    Type, which the Eq, Ord and other instances that BlockN derives through
+    it require, and Basement.Monad spells a kind annotation written with *
+    as Type, since this compiler no longer reads * as a kind. Later hunk: an
+    unused local binding is an error in this compiler, so the two unused
+    unboxed as-pattern binders of Basement.UArray.Mutable are spelt _bytes#
+    and _od#; PureScript's 0.0.16 copy carries the same edit
 - name: bimap
   version: 0.5.0
   tier: 2
@@ -2861,6 +2911,14 @@ packages:
   source:
     tree: libraries/Cabal/cabal-install
   tests: true
+  patched: >-
+    an unused local binding is an error in this compiler, so the project's
+    private tasty-expected-failure-0.12.3 drops its unused append and the
+    two imports it alone used; the libtests copy carries the same edit.
+    Later hunk: in Cabal-tests (tree files) the custom-setup fixture
+    IdrisSetup underscores the type-fixing binder of its catch handler and
+    drops its unused version, and UnitTests.Distribution.Version drops its
+    unused upper and dispWild
   flags: "-git-rev"
   note: >-
     git-rev off: the fork's Cabal is not a git checkout of its own; semaphore-compat
@@ -3257,11 +3315,14 @@ packages:
   note: no tag for 0.13.3 in https://github.com/TomMD/crypto-api.git
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: Crypto.Classes gives its
-    where-bound digests, initialisation vectors and key lengths their types, Crypto.Modes
-    its CMAC subkeys and Crypto.HMAC its digest res :: d, since they generalised
-    into ambiguity without the monomorphism restriction, which this compiler no
-    longer has
+    deliberate exception to the no-modification rule: Crypto.Classes gives
+    its where-bound digests, initialisation vectors and key lengths their
+    types, Crypto.Modes its CMAC subkeys and Crypto.HMAC its digest res ::
+    d, since they generalised into ambiguity without the monomorphism
+    restriction, which this compiler no longer has. Later hunk: an unused
+    local binding is an error in this compiler, so Crypto.Classes drops its
+    unused a (two type-fixing bindings) and bSize (two) with the two
+    Prelude items they alone used, and Crypto.Modes two unused bSizeb
 - name: crypto-pubkey-types
   version: 0.4.3
   tier: 2
@@ -3681,13 +3742,15 @@ packages:
   note: no tag for 0.10.3 in https://github.com/dmwit/encoding.git
   tests: true
   patched: >-
-    hides Data.Sequence.toList, which containers 0.8 (shipped with GHC 10.1) newly
-    exports and which clashed with the Data.Foldable import. Later hunk: the UTF-8
-    decoders give their code points the type Int, since the bindings generalised
-    without the monomorphism restriction, which this compiler no longer has.
-    Later hunk: the 24 tight or prefix dots (f.g, (.f)) of 10 files take
-    spaces, since this compiler rejects a prefix or tight infix dot outside
-    OverloadedRecordDot
+    hides Data.Sequence.toList, which containers 0.8 (shipped with GHC 10.1)
+    newly exports and which clashed with the Data.Foldable import. Later
+    hunk: the UTF-8 decoders give their code points the type Int, since the
+    bindings generalised without the monomorphism restriction, which this
+    compiler no longer has. Later hunk: the 24 tight or prefix dots (f.g,
+    (.f)) of 10 files take spaces, since this compiler rejects a prefix or
+    tight infix dot outside OverloadedRecordDot. Later hunk: an unused local
+    binding is an error in this compiler, so Data.Encoding.BootString's
+    encode replaces its unused nbase by a wildcard
 - name: entropy
   version: 0.4.1.11
   tier: 2
@@ -4717,9 +4780,11 @@ packages:
     tag: 0.3.4.4
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: tests/Tests/Helpers.hs fixes
-    the phantom parameter of T at kind Type, which PolyKinds, always on in this
-    compiler, would otherwise generalise
+    deliberate exception to the no-modification rule: tests/Tests/Helpers.hs
+    fixes the phantom parameter of T at kind Type, which PolyKinds, always
+    on in this compiler, would otherwise generalise. Later hunk: an unused
+    local binding is an error in this compiler, so
+    tests/Tests/SpecFunctions.hs drops its unused ok
 - name: memory
   version: 0.18.0
   tier: 2
@@ -4829,12 +4894,14 @@ packages:
     tag: v1.6.0.3
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: Data.BinPacking drops the
-    datatype context of BinPackerError and System.IO.HVFS.Combinators those of
-    HVFSReadOnly and HVFSChroot, since DatatypeContexts is removed.
+    deliberate exception to the no-modification rule: Data.BinPacking drops
+    the datatype context of BinPackerError and System.IO.HVFS.Combinators
+    those of HVFSReadOnly and HVFSChroot, since DatatypeContexts is removed.
     Later hunk: the one tight or prefix dot (f.g, (.f)) of one file takes
     spaces, since this compiler rejects a prefix or tight infix dot outside
-    OverloadedRecordDot
+    OverloadedRecordDot. Later hunk: an unused local binding is an error in
+    this compiler, so testsrc/Listtest.hs spells its two type-fixing types
+    bindings _types
 - name: mmorph
   version: 1.2.2
   tier: 2
@@ -4866,6 +4933,10 @@ packages:
     sdist: monad-logger-0.3.42
   note: no tag for 0.3.42 in https://github.com/snoyberg/monad-logger.git
   tests: false
+  patched: >-
+    an unused local binding is an error in this compiler, so
+    Control.Monad.Logger drops the unused toBS of defaultLogStrBS;
+    PureScript's copy carries the same edit
 - name: monad-loops
   version: 0.4.3
   tier: 2
@@ -5200,16 +5271,25 @@ packages:
   note: no tag for 2.18.1.0 in https://github.com/yesodweb/persistent.git
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: Database.Persist.TH.Internal
-    no longer lists MultiParamTypeClasses, DataKinds or FlexibleInstances among
-    the extensions it requires, and its JSON instances no longer require FlexibleInstances,
-    since template-haskell lost those constructors with this compiler; Database.Persist.Class.PersistStore.PersistCore
-    and Database.Persist.Compatible.Types.Compatible declare their backend parameter
-    at kind Type, which Compatible's standalone-derived instances require. Later
-    hunk: the RawSql pair instance gives its let-bound x and colCountFst the types
-    (a, b) and Int, and PersistFieldSql (Fixed a) its n the type Fixed a, since
-    they generalised into ambiguity without the monomorphism restriction, which
-    this compiler no longer has
+    deliberate exception to the no-modification rule:
+    Database.Persist.TH.Internal no longer lists MultiParamTypeClasses,
+    DataKinds or FlexibleInstances among the extensions it requires, and its
+    JSON instances no longer require FlexibleInstances, since
+    template-haskell lost those constructors with this compiler;
+    Database.Persist.Class.PersistStore.PersistCore and
+    Database.Persist.Compatible.Types.Compatible declare their backend
+    parameter at kind Type, which Compatible's standalone-derived instances
+    require. Later hunk: the RawSql pair instance gives its let-bound x and
+    colCountFst the types (a, b) and Int, and PersistFieldSql (Fixed a) its
+    n the type Fixed a, since they generalised into ambiguity without the
+    monomorphism restriction, which this compiler no longer has. Later hunk:
+    an unused local binding is an error in this compiler, so
+    Database.Persist.Quasi.Internal.ModelParser drops an unused
+    attachSourcePos binding, and the test suite spells its typecheck-only
+    bindings with a leading underscore, replaces unused pattern components,
+    drops the unused definitions of ForeignRefSpec, and TypeLitFieldDefsSpec
+    and NestedSymbolsInTypeSpec lose their -Wno-unused-local-binds pragma, a
+    flag this compiler lacks
 - name: persistent-template
   version: 2.12.0.0
   tier: 2
@@ -5786,6 +5866,10 @@ packages:
     git: https://github.com/bgamari/tabular.git
     tag: 0.2.2.8
   tests: false
+  patched: >-
+    an unused local binding is an error in this compiler, so
+    Text.Tabular.Latex and SimpleText drop their unused texRows, rhStrings
+    and cells2 and the zipWith import
 - name: tagsoup
   version: 0.14.8
   tier: 2
@@ -6168,6 +6252,10 @@ packages:
     git: https://github.com/erikd/vector-algorithms.git
     tag: v0.9.1.0
   tests: true
+  patched: >-
+    an unused local binding is an error in this compiler, so
+    Data.Vector.Algorithms.Radix and the properties test drop their unused
+    len; the three private copies carry the library edit
 - name: vector-th-unbox
   version: 0.2.2
   tier: 2
@@ -6994,12 +7082,14 @@ packages:
     accepts any happy, so one copy serves both
   constraints: any.happy ==2.0.2
   patched: >-
-    deliberate exception to the no-modification rule, for two private copies whose
-    versions differ from the corpus: aeson-2.2.5.1 takes the kind edits of aeson
-    and optparse-applicative-0.18.1.0 the combinator-form example of
-    optparse-applicative; cryptonite-0.30 is the corpus version and takes
-    cryptonite's edit like any
-    same-version copy
+    deliberate exception to the no-modification rule, for two private copies
+    whose versions differ from the corpus: aeson-2.2.5.1 takes the kind
+    edits of aeson and optparse-applicative-0.18.1.0 the combinator-form
+    example of optparse-applicative; cryptonite-0.30 is the corpus version
+    and takes cryptonite's edit like any same-version copy. Later hunk: the
+    private alex-3.5.4.2 copy's checked-in Parser.hs, produced by happy 2.2,
+    carries happy-lib's template edit (happy_list_to_list under
+    HAPPY_DEBUG), since an unused local binding is an error in this compiler
 - name: SafeSemaphore
   version: 0.10.1
   tier: 3

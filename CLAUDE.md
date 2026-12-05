@@ -292,6 +292,34 @@ from export lists: the interface dumps of the built libraries and the
 corpus dist, as `dodgy-corpus.rb` did on 2026-11-30 (in
 `baselines/dodgy-imports-2026-11-30/`).
 
+An unused local binding is an error with no flag as well: a let- or
+where-bound function or variable, or a variable of a local pattern
+binding, that nothing uses stops the module, under `-w` too. A name
+beginning with an underscore is never reported, which is how a binding a
+test exists to show is kept. The renamer reports it, so a module with one
+shows none of its typechecker diagnostics. The GHCi prompt counts a
+statement's binders as used (`tcUserStmt`). happy writes
+`{-# OPTIONS_GHC -w #-}` into every parser, which hides nothing now:
+`dropUnusedTemplateImports` puts the template's debug-only
+`happy_list_to_list` under its `HAPPY_DEBUG` conditional, and the corpus
+happy-lib templates carry the same guard; a grammar's own unused
+bindings are found by typechecking the regenerated parser with
+`-Wunused-local-binds` forced on a still-flagged compiler (the cheap
+check above, after the nix happy and the same fix-ups).
+
+Use is transitive from the body (`findUses` in `rnLocalValBindsAndThen`): a
+binding nothing uses marks nothing used, so `_x = f y` leaves a let-bound
+`y` reported, and `!_ = e` or `_ = e` keeps none of the names in `e` alive;
+a bang-let kept for its effect goes into the body (``e `seq` ...``). A
+compile_fail test whose subject is a dead binding loses its typechecker
+error to the renamer: underscore the binding and accept the shifted
+positions. A deleted dead binding may have fixed a type (T3207) or carried
+an import item's last use, and a multi-module program reports only its first
+failing module, so typecheck every edited program whole, under its all.T
+flags, before the run. The measurement of the testsuite with the flags in
+EXTRA_HC_OPTS under-counted this flag by half (66 tests of 109): the build
+and the testsuite run are the count.
+
 ## Removing an extension
 
 The inventory of sites, from the removals done so far:

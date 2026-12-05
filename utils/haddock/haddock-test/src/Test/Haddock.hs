@@ -210,7 +210,6 @@ checkFile cfg file = do
     Nothing -> return NoRef
   where
     ccfg = cfgCheckConfig cfg
-    dcfg = cfgDirConfig cfg
 
 -- We use readFile' here to ensure that no lazy I/O is performed.
 -- This way to ensure that the reference file isn't held open in

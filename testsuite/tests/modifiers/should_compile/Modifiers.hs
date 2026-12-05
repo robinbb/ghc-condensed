@@ -69,7 +69,7 @@ patBind :: ()
 
 pat :: ()
 (%1 pat) = () -- without parens, this would be a linear binding, forbidden here
-  where x = \(%() y) -> y
+  where _x = \(%() y) -> y
 
 f1 :: forall (m :: Bool) a b . a %m -> b
 f1 = undefined

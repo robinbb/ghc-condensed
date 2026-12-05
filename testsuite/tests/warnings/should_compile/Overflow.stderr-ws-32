@@ -1,5 +1,5 @@
 
-Overflow.hs:11:15: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
+Overflow.hs:11:16: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]
     Literal 10000000000000000000000000000000 is out of the Int# range -2147483648..2147483647
 
 Overflow.hs:16:1: warning: [GHC-97441] [-Woverflowed-literals (in -Wdefault)]

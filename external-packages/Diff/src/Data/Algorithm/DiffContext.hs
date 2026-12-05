@@ -70,11 +70,11 @@ splitBothBoth = go []
     go :: Hunk c -> [Diff [c]] -> [Hunk c]
     go g (x@Both{} : y@Both{} : xs) = reverse (x:g) : go [] (y:xs)
       where
-        lemma = lemmaReverseStuttering (x:g)
+        _lemma = lemmaReverseStuttering (x:g)
     go g (x : xs) = go (x:g) xs
     go g [] = [reverse g]
       where
-        lemma = lemmaReverseStuttering g
+        _lemma = lemmaReverseStuttering g
 
 {-@ type ContextSize = Nat @-}
 type ContextSize = Int

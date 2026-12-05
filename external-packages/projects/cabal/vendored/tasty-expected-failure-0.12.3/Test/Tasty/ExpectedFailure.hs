@@ -3,13 +3,12 @@ module Test.Tasty.ExpectedFailure (expectFail, expectFailBecause, ignoreTest, ig
 
 import Prelude (fromInteger)
 
-import Data.List (foldr, last, map, (++))
+import Data.List (foldr, map, (++))
 import Data.Either (Either(Left, Right))
 import Data.Bool (otherwise)
 import Data.Function (const, ($), (.))
 import Data.Functor (Functor(fmap))
 import Control.Monad (Monad(return, (>>=)))
-import Data.Eq (Eq((==)))
 import Data.String (String)
 import System.IO (IO)
 import Prelude (fromIntegral, seq)
@@ -152,9 +151,6 @@ expectFail' reason = wrapTest (fmap change)
             , resultDescription = resultDescription r <> " (expected failure)"
             , resultShortDescription = resultShortDescription r <> " (expected" <> comment <> ")"
             }
-    "" `append` s = s
-    t  `append` s | last t == '\n' = t ++ s ++ "\n"
-                  | otherwise      = t ++ "\n" ++ s
     comment = maybe "" (mappend ": ") reason
 
 -- | Prevents the tests from running and reports them as succeeding.

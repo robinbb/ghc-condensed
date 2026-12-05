@@ -188,13 +188,6 @@ orded_mat p_total el_det_fac p_steer fixed =
 		block_ends =
 			[ i | (i,j)<-s_assocs new_e_tree, j/=(i+1) ]
 		block_bnds = zip (1:(map ((+) 1) (init block_ends))) block_ends
-		-- descendants of nodes of elimination tree
-		decnd :: My_Array Int [Int]
-		decnd =
-			s_listArray n_bnds
-			[ chn_n ++ concat [ decnd!^i | i <- chn_n ]
-				| chn_n <- s_elems (chldrn new_e_tree)
-			]
 	-- rows of the K matrix (before ordering)
 	old_rows =
 		s_accumArray (++) [] n_bnds

@@ -46,14 +46,14 @@ spec =
     HS.describe "RequireOnlyPersistImport" $ do
         HS.it "Plain" $ do
             let
-                typeSigPlain :: String -> Int -> Plain
-                typeSigPlain = Plain
+                _typeSigPlain :: String -> Int -> Plain
+                _typeSigPlain = Plain
             compiles
 
         HS.it "JsonEncoded" $ do
             let
-                typeSigJsonEncoded :: String -> Int -> JsonEncoded
-                typeSigJsonEncoded = JsonEncoded
+                _typeSigJsonEncoded :: String -> Int -> JsonEncoded
+                _typeSigJsonEncoded = JsonEncoded
             compiles
 
 compiles :: HS.Expectation

@@ -49,5 +49,4 @@ main = do
   let b = myQuux
   print @Quux $ b.quux2
 
-  let c = Foo { foo = Bar{ bar = Baz { baz = myQuux } } }
   print @Bool $ a.foo.bar.baz.quux3.wob

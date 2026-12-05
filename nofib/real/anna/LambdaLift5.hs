@@ -197,8 +197,7 @@ llEqns (_, ACase sw alts)
    = llEqns sw ++ concat (map (llEqns . second . second) alts)
 
 llEqns (_, ALet rf defs body)
-   = let binders  = [n | (n, rhs) <- defs]
-         eqnsHere = [case llSplitSet fv of (facc, vacc) -> EqnNVC n vacc facc
+   = let eqnsHere = [case llSplitSet fv of (facc, vacc) -> EqnNVC n vacc facc
                      | (n, (fv, rhsa)) <- defs]
          innerEqns = concat [llEqns rhs | (n, rhs@(fv, rhsa)) <- defs]
          nextEqns = llEqns body
@@ -437,7 +436,6 @@ llMain builtInNames expr doPretty =
              deDependancy) expr
 
        builtInFns = filter ((=='_') . head) builtInNames
-       initFreeEnv = [(n, utSetEmpty) | n <- builtInNames]
        initialRenamer = map (\n -> (tail n, n)) builtInFns
        eqns = llEqns fvAnnoTree
        eqns_with_builtins_zapped = map (llZapBuiltins builtInFns) eqns

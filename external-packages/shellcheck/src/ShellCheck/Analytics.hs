@@ -1475,8 +1475,6 @@ checkConstantNullary _ (TC_Nullary _ _ t) | isConstant t =
         "true" -> style (getId t) 2160 "Instead of '[ true ]', just use 'true'."
         "1" -> style (getId t) 2161 "Instead of '[ 1 ]', use 'true'."
         _ -> err (getId t) 2078 "This expression is constant. Did you forget a $ somewhere?"
-  where
-    string = onlyLiteralString t
 
 checkConstantNullary _ _ = return ()
 
@@ -2043,7 +2041,6 @@ checkSshHereDoc _ (T_Redirecting _ redirs cmd)
         | cmd `isCommand` "ssh" =
     mapM_ checkHereDoc redirs
   where
-    hasVariables = mkRegex "[`$]"
     checkHereDoc (T_FdRedirect _ _ (T_HereDoc id _ Unquoted token tokens))
         | not (all isConstant tokens) =
         warn id 2087 $ "Quote '" ++ (e4m token) ++ "' to make here document expansions happen on the server side rather than on the client."
@@ -3780,11 +3777,6 @@ checkPipeToNowhere params t =
             "Multiple redirections compete for " ++ str n ++ ". Use cat, tee, or pass filenames instead."
     warnAboutDupes _ = return ()
 
-    alternative =
-        if shellType params `elem` [Bash, Ksh]
-        then "process substitutions or temp files"
-        else "temporary files"
-
     str n =
         case n of
             0 -> "stdin"
@@ -4504,11 +4496,6 @@ checkEqualsInCommand params originalToken =
             _ -> err id 2280 "$0 can't be assigned this way, and there is no portable alternative."
     leadingNumberMsg id =
         err id 2282 "Variable names can't start with numbers, so this is interpreted as a command."
-
-    isExpansion t =
-        case t of
-            T_Arithmetic {} -> True
-            _ -> isQuoteableExpansion t
 
     isConflictMarker cmd = fromMaybe False $ do
         str <- getUnquotedLiteral cmd

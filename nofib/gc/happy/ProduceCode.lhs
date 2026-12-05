@@ -391,7 +391,6 @@ The token conversion function.
 >	    	_ ->  str "action "	. eofTok . strspace . eofTok
 >		    . strspace . str tk . str " (HappyState action)")
 >	     . str " sts stk"
->	  eofError = str " (error \"reading EOF!\")"
 >	  eofTok = showInt (tokIndex eof)
 >
 >	  doAction = case target of

@@ -40,7 +40,6 @@ output nbits stillToGo r_off prev (NewWordSize : cs)
     = (fst rest, 0 : snd rest)
       where
       rest = output (nbits + 1) 8 0 0 cs
-      outBits = if stillToGo /= 8 then nbits else 0
 
 output nbits stillToGo r_off prev (Clear : cs)
     = ((prev : 1 : take' padBits padding) ++ fst rest, outBits : snd rest)

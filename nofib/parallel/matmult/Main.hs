@@ -204,12 +204,7 @@ main = do
 	      opt   = if length args < 2 then 0 else read (args!!1)
 	      chunk = if length args < 3 then 1
                                          else read (args!!2)
-	      a = "Matrices of size " ++ show size ++
-                  " with skeleton " ++ ((names++repeat "UNDEF")!!opt) ++
-                  " using chunk parameter " ++ show chunk ++ "\n"
 	      res = mult opt (mA size) (mB size) chunk
-	      b = multMatricesTr (mA size) (transpose (mB size))
-       -- putStrLn a
 #ifdef OUTPUT
        putStrLn "Output wanted, checking result for correctness..."
        let computed = map (map fromJust) res

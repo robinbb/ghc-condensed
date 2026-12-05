@@ -7,6 +7,6 @@ data T a = T a deriving (Show)
 
 main :: IO ()
 main = do
-  let x = $$(foo [|| T () ||])
-  let y = $$(foo [|| F () ||])
+  let _x = $$(foo [|| T () ||])
+  let _y = $$(foo [|| F () ||])
   return ()

@@ -66,12 +66,12 @@ T7453.hs:28:15: error: [GHC-25897]
         at T7453.hs:27:11-16
       ‘p’ is a rigid type variable bound by
         the inferred type of cast3 :: p -> t
-        at T7453.hs:(26,1)-(29,33)
+        at T7453.hs:(26,1)-(29,34)
     • In the expression: v
       In an equation for ‘z’:
           z = v
             where
-                aux = const v
+                _aux = const v
       In an equation for ‘cast3’:
           cast3 v
             = z
@@ -79,9 +79,9 @@ T7453.hs:28:15: error: [GHC-25897]
                 z :: t
                 z = v
                   where
-                      aux = const v
+                      _aux = const v
     • Relevant bindings include
-        aux :: forall {b}. b -> p (bound at T7453.hs:29:21)
+        _aux :: forall {b}. b -> p (bound at T7453.hs:29:21)
         z :: t1 (bound at T7453.hs:28:11)
         v :: p (bound at T7453.hs:26:7)
         cast3 :: p -> t (bound at T7453.hs:26:1)

@@ -32,12 +32,12 @@ data QDiagram b n = QD
 renderColourBar :: forall n b. TickLabels b n -> n -> ()
 renderColourBar cbTickLabels bnds = ()
   where
-  f :: a -> a
-  f x = x
+  _f :: a -> a
+  _f x = x
 
-  tickLabelXs :: String
-  tickLabelXs = view tickLabelFunction cbTickLabels bnds
+  _tickLabelXs :: String
+  _tickLabelXs = view tickLabelFunction cbTickLabels bnds
 
-  drawTickLabel :: n -> QDiagram b n
-  drawTickLabel x = view tickLabelTextFunction cbTickLabels
-     where v = f x
+  _drawTickLabel :: n -> QDiagram b n
+  _drawTickLabel x = view tickLabelTextFunction cbTickLabels
+     where _v = _f x

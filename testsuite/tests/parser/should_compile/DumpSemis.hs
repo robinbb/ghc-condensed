@@ -41,7 +41,7 @@ class LiftingMonad2  ((trans :: Type)) where
 f :: ((Eq a, Ord a)) => a -> a
 f x = x
 ;
-     ;;x=let{;;;;;y=2;;z=3;;;;}in y;
+     ;;x=let{;;;;;y=2;;_z=3;;;;}in y;
 ;
 fot x =
   case x of

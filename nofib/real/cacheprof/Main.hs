@@ -92,7 +92,6 @@ preparseLine (line_number,s)
 
      where
         cleaned    = dropWhile isSpace s
-        untabbed x = not (null x) && head x /= '\t'
 
         looks_like_label :: String -> Bool
         looks_like_label x

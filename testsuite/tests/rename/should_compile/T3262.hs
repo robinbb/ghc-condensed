@@ -6,7 +6,7 @@ module T3262 where
 
 import Prelude (fromInteger)
 
-import Control.Monad (Monad(return))
+import Control.Monad (Monad(return, (>>=)))
 import Prelude (Num((+)))
 
 f x = let _ignored = 10 in
@@ -14,13 +14,14 @@ f x = let _ignored = 10 in
       x + _ignored
 
 g x = let not_ignored = 10 in
-      let not_ignored = 20 in
-      x + not_ignored
+      not_ignored + (let not_ignored = 20 in
+                     x + not_ignored)
 
 mf x = do let _ignored = 10
           let _ignored = 20
           return (x + _ignored)
 
 mg x = do let not_ignored = 10
+          y <- return not_ignored
           let not_ignored = 20
-          return (x + not_ignored)
+          return (x + y + not_ignored)

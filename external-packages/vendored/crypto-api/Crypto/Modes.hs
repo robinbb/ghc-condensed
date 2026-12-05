@@ -108,7 +108,6 @@ cMacStar :: BlockCipher k => k -> [L.ByteString] -> L.ByteString
 cMacStar k l = go (lcmac (L.replicate bSize 0)) l
   where
         bSize = fromIntegral $ blockSizeBytes `for` k
-        bSizeb = fromIntegral $ blockSize `for` k
         lcmac = cMacWithSubK k (cMacSubk k)
         go s [] = s
         go s [x] | (L.length x) >= bSize = lcmac $ zwp x $ L.unfoldr (xorend $ fromIntegral bSize) (fromIntegral $ L.length x,L.unpack s)
@@ -120,7 +119,6 @@ cMacStar' :: BlockCipher k => k -> [B.ByteString] -> B.ByteString
 cMacStar' k s = go (lcmac (B.replicate bSize 0)) s
   where
        bSize = fromIntegral $ blockSizeBytes `for` k
-       bSizeb = fromIntegral $ blockSize `for` k
        lcmac = cMacWithSubK' k (cMacSubk k)
        go s [] = s
        go s [x] | (B.length x) >= bSize = lcmac $ zwp' x $ fst $ B.unfoldrN (B.length x) (xorend bSize) (fromIntegral $ B.length x,B.unpack s)

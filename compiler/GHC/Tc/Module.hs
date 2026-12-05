@@ -2484,9 +2484,13 @@ But for naked expressions, you will have
 
 tcUserStmt rdr_stmt@(L loc _)
   = do { (([rn_stmt], fix_env), fvs) <- checkNoErrs $
-           rnStmts (HsDoStmt GhciStmtCtxt) rnExpr [rdr_stmt] $ \_ -> do
+           rnStmts (HsDoStmt GhciStmtCtxt) rnExpr [rdr_stmt] $ \bndrs -> do
              fix_env <- getFixityEnv
-             return (fix_env, emptyFNs)
+             -- The statement's binders go into the interactive context, so
+             -- they count as used: an unused local binding is an error
+             -- with no flag (DELETED-WARNINGS.md), and `let x = e` at the
+             -- prompt must not be one.
+             return (fix_env, mkFNs bndrs)
             -- Don't try to typecheck if the renamer fails!
        ; traceRn "tcRnStmt" (vcat [ppr rdr_stmt, ppr rn_stmt, ppr fvs])
        ; rnDump rn_stmt ;

@@ -11,5 +11,5 @@ works x y = first (const x) <$> y
 
 main :: IO ()
 main = do
-  let fails x y = first (const x) <$> y
+  let _fails x y = first (const x) <$> y
   return ()

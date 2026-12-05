@@ -138,7 +138,10 @@ dropRemovedPragmas file = do
 -- alex 3.5 leaves the same ones unused in every lexer of this tree; happy's
 -- depend on the grammar and are listed per generated file. Both are filled
 -- from what the build reports; a changed grammar or generator version shows
--- up the same way.
+-- up the same way. happy's template also binds @happy_list_to_list@ under
+-- @happyResume@ for its @DEBUG_TRACE@ output alone, and an unused local
+-- binding is an error here too, so that binding goes under the template's
+-- own @HAPPY_DEBUG@ conditional in every parser.
 dropUnusedTemplateImports :: Builder -> FilePath -> Action ()
 dropUnusedTemplateImports builder file = do
     let edits = [ (BS.pack old, BS.pack new)
@@ -175,6 +178,11 @@ dropUnusedTemplateImports builder file = do
       , ( Happy, "utils/hpc/build/Trace/Hpc/Parser.hs"
         , [ ("import qualified Data.Tuple as Happy_Prelude", "")
           , ("import qualified Data.Bits as Bits", "") ] )
+      , ( Happy, ""
+        , [ ( "    happy_list_to_list :: Happy_IntList -> [Happy_Prelude.Int]"
+            , "#if defined(HAPPY_DEBUG)\n    happy_list_to_list :: Happy_IntList -> [Happy_Prelude.Int]" )
+          , ( "      = (Happy_GHC_Exts.I# st) : happy_list_to_list sts"
+            , "      = (Happy_GHC_Exts.I# st) : happy_list_to_list sts\n#endif" ) ] )
       ]
 
 generatePackageCode :: Context -> Rules ()

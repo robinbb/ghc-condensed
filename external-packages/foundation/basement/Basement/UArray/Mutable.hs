@@ -152,8 +152,8 @@ copyFromPtr src@(Ptr src#) count marr
     ofs = mutableOffset marr
 
     sz = primSizeInBytes (Proxy :: Proxy ty)
-    !count'@(CountOf bytes@(I# bytes#)) = sizeOfE sz count
-    !off'@(Offset od@(I# od#)) = offsetOfE sz ofs
+    !count'@(CountOf bytes@(I# _bytes#)) = sizeOfE sz count
+    !off'@(Offset od@(I# _od#)) = offsetOfE sz ofs
 
     copyNative mba = MBLK.unsafeCopyBytesPtr mba off' src count'
     copyPtr fptr = withFinalPtr fptr $ \dst ->

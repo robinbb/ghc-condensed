@@ -428,7 +428,7 @@ ind_subgoal gst sg lt args (ThmSpec (Binder Forall dc tm _ attL))
 	  where
 	  tm1 = Binder Lambda dc tm [] attL
 	  ( Symbol_dec st attL ) = dc
-	  (i,j,spec,dcL,parmL) = get_datatype_info (internal_Sgn sg) st
+	  (i,j,spec,_,_) = get_datatype_info (internal_Sgn sg) st
 	  specL = map (trm_to_Trm sg) spec
 	  ind_thm = foldl specialise (induction (constructor sg i j 0)) specL
 	  (Binder _ dec tm2 _ _ , _) = internal_Thm ind_thm

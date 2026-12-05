@@ -88,7 +88,6 @@ hashInt x = iterate step x !! 10
             c = b + (b `shiftL` 3)
             d = c `xor` (c `shiftR` 4)
             e = d * 0x27d4eb2d
-            f = e `xor` (e `shiftR` 15)
 
 w :: Int -> Word8
 w = fromIntegral

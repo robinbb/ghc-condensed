@@ -7,4 +7,4 @@ f :: forall (x :: TYPE 'IntRep). x -> x
 f x = x
 
 g = ()
-    where h = f 0#
+    where _h = f 0#

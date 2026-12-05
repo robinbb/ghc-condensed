@@ -208,13 +208,10 @@ testEnumChar = do
   printTest ((take 7 ['a','a'..]))
   printTest ((take 7 ['z','y'..]))
   printTest ((take 7 ['z','v'..]))
-  let x = '\1'
   -- printTest ((take 7 ['\1', '\0' ..]))
   do{ putStr ( "    " ++ "(take 7 ['\\1', '\\0' ..])" ++ " = " ) ; print (take 7 ['\1', '\0' ..]) }
-  let x = '\5'
   -- printTest ((take 7 ['\5', '\4' ..]))
   do{ putStr ( "    " ++ "(take 7 ['\\5', '\\4' ..])" ++ " = " ) ; print (take 7 ['\5', '\4' ..]) }
-  let x = (maxBound::Int) - 5
   -- printTest ((take 7 ['\250', '\251' ..]))
   do{ putStr ( "    " ++ "(take 7 ['\\250', '\\251' ..])" ++ " = " ) ; print (take 7 ['\250', '\251' ..]) }
 

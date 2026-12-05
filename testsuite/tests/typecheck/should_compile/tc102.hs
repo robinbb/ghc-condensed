@@ -9,4 +9,4 @@
 module ShouldCompile where
 
 p :: forall a. a -> a
-p = let y = p in \ (x::a) -> x
+p = let _y = p in \ (x::a) -> x

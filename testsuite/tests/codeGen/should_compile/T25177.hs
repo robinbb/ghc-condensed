@@ -30,6 +30,6 @@ bar !x = do
   -- GHC should detect that `17# +# x` is absent. Then it should lift `d` to the
   -- top-level. This is checked by dumping Core with -ddump-simpl.
   let d = D 10## (17# +# x)
-  let !r1 = foo d -- luckily CSE doesn't kick in before floating-out `d`...
-  let !r2 = foo d -- otherwise, pass a additional dummy argument to `foo`
+  let !_r1 = foo d -- luckily CSE doesn't kick in before floating-out `d`...
+  let !_r2 = foo d -- otherwise, pass a additional dummy argument to `foo`
   pure ()

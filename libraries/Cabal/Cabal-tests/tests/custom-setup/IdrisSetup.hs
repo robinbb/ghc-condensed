@@ -175,7 +175,7 @@ idrisClean _ flags _ _ = cleanStdLib
 
 gitHash :: IO String
 gitHash = do h <- Control.Exception.catch (readProcess "git" ["rev-parse", "--short", "HEAD"] "")
-                  (\e -> let e' = (e :: SomeException) in return "PRE")
+                  (\e -> let _e = (e :: SomeException) in return "PRE")
              return $ takeWhile (/= '\n') h
 
 -- Put the Git hash into a module for use in the program
@@ -251,7 +251,6 @@ idrisConfigure _ flags pkgdesc local = do
                   generateToolchainModule verbosity libAutogenDir Nothing
     where
       verbosity = S.fromFlag $ S.configVerbosity flags
-      version   = pkgVersion . package $ localPkgDescr local
 
       -- This is a hack. I don't know how to tell cabal that a data file needs
       -- installing but shouldn't be in the distribution. And it won't make the

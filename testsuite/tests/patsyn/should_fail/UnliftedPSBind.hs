@@ -9,4 +9,4 @@ import GHC.Exts
 pattern P x = I# x
 
 x = ()
-  where P x = P 4#
+  where P _x = P 4#

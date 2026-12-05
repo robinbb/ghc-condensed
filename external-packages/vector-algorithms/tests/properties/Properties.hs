@@ -195,7 +195,6 @@ prop_search_inrange algo (Sorted arr) e = forAll (ixRanges arr) $ \(i, j) ->
   let k = runST (mfromList (V.toList arr) >>= \marr -> algo marr e i j)
   in property $ i <= k && k <= j
  where
- len = V.length arr
 
 prop_search_insert :: (e -> e -> Bool) -> (e -> e -> Bool)
                    -> (forall s. MVector s e -> e -> ST s Int)

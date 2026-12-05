@@ -1,10 +1,10 @@
-T20179.hs:6:18: error: [GHC-83865]
+T20179.hs:6:19: error: [GHC-83865]
     • Expecting one more argument to ‘Maybe’
       Expected a type, but ‘Maybe’ has kind ‘Type -> Type’
-    • In the type signature: slurmp :: [Maybe]
+    • In the type signature: _slurmp :: [Maybe]
       In the expression:
         let
-          slurmp :: [Maybe]
-          slurmp = []
+          _slurmp :: [Maybe]
+          _slurmp = []
         in pure []
 

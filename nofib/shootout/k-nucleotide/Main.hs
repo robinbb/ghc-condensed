@@ -74,10 +74,9 @@ printFreqsBySize genome keySize = do
 printFreqsSpecific :: S.ByteString -> S.ByteString -> IO [String]
 printFreqsSpecific genome seq = do
     let keySize = S.length seq
-        genomeLen = S.length genome
     ht0 <- htNew keySize
     ht <- hashGenome genome keySize ht0
-    let (fp, offset, len) = toForeignPtr seq
+    let (fp, offset, _) = toForeignPtr seq
     count <- withForeignPtr fp $ \p_ -> do
         htGet ht (p_ `plusPtr` offset)
     htFree ht

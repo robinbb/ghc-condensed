@@ -5,7 +5,7 @@
 -- missing type sig warning (type checker)
 import System.IO (putStrLn)
 main = do
-        let main = main -- shadowing warning (renamer)
+        let _main = _main
 	putStrLn "hello" -- tab warning (lexer)
 
 f [] = []

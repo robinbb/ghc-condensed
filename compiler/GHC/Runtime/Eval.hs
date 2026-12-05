@@ -213,11 +213,9 @@ execStmt' stmt stmt_text ExecOptions{..} = do
     hsc_env <- getSession
     let interp = hscInterp hsc_env
 
-    -- Turn off -fwarn-unused-local-binds when running a statement, to hide
-    -- warnings about the implicit bindings we introduce.
     let ic       = hsc_IC hsc_env -- use the interactive dflags
-        idflags' = ic_dflags ic `wopt_unset` Opt_WarnUnusedLocalBinds
-        hsc_env' = mkInteractiveHscEnv (hsc_env{ hsc_IC = ic{ ic_dflags = idflags' }})
+        idflags' = ic_dflags ic
+        hsc_env' = mkInteractiveHscEnv hsc_env
 
     r <- liftIO $ hscParsedStmt hsc_env' stmt
 

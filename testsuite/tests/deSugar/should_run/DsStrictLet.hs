@@ -13,12 +13,12 @@ import Debug.Trace
 
 main = let False = trace "no binders" False -- evaluated
 
-           a :: a -> a
-           a = trace "polymorphic" id -- evaluated
+           _a :: a -> a
+           _a = trace "polymorphic" id -- evaluated
 
-           f :: Eq a => a -> a -> Bool
-           f = trace "overloaded" (==) -- not evaluated
+           _f :: Eq a => a -> a -> Bool
+           _f = trace "overloaded" (==) -- not evaluated
 
-           xs :: [Int]
-           xs = (trace "recursive" (:) 1 xs) -- evaluated
+           _xs :: [Int]
+           _xs = (trace "recursive" (:) 1 _xs) -- evaluated
        in return ()

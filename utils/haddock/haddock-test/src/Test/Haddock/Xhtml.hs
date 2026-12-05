@@ -156,7 +156,7 @@ stripVersions xs (Xml body) = Xml $ foldr id body $ map go xs
       Just ('-':rest)
         | (version,'-':rest') <- span (/= '-') rest
         , all (`elem` ('.':['0'..'9'])) version
-        , let (hash, rest'') = span isAlphaNum rest'
+        , let (_, rest'') = span isAlphaNum rest'
         -> pkg ++ go pkg rest''
       _ -> x:go pkg body'
 

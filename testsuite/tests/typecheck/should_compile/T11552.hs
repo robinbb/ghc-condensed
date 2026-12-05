@@ -20,6 +20,6 @@ instance forall f . (Applicative f) => Applicative (MaybeT f) where
 
   (<*>) :: forall a b . Applicative f => MaybeT f (a -> b) -> MaybeT f a -> MaybeT f b
   (MaybeT fab) <*> (MaybeT mma) =
-   let fab' :: f (Maybe (a -> b))
-       fab' = fab
+   let _fab' :: f (Maybe (a -> b))
+       _fab' = fab
    in MaybeT $ undefined

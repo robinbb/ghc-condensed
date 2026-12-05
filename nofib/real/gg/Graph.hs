@@ -151,7 +151,7 @@ movetofloat x y = show x ++ " " ++ show y ++ " moveto\n"
 
 determineScale :: [Point] -> (Int,Int)
 determineScale pts = (axisScale x, axisScale y)
-	where	(min,Pt x y) = minandmax pts
+	where	(_,Pt x y) = minandmax pts
 
 axisScale :: Int -> Int
 axisScale x = axisScale' x 1

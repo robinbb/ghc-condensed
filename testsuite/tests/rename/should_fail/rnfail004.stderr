@@ -1,10 +1,22 @@
+rnfail004.hs:8:5: error: [GHC-40910] Defined but not used: ‘a’
 
-rnfail004.hs:8:5: [GHC-10498]
+rnfail004.hs:8:5: error: [GHC-10498]
     Conflicting definitions for ‘a’
     Bound at: rnfail004.hs:8:5
               rnfail004.hs:9:10
 
-rnfail004.hs:9:6: [GHC-10498]
+rnfail004.hs:9:6: error: [GHC-40910] Defined but not used: ‘b’
+
+rnfail004.hs:9:6: error: [GHC-10498]
     Conflicting definitions for ‘b’
     Bound at: rnfail004.hs:9:6
               rnfail004.hs:10:8
+
+rnfail004.hs:9:8: error: [GHC-40910] Defined but not used: ‘c’
+
+rnfail004.hs:9:10: error: [GHC-40910] Defined but not used: ‘a’
+
+rnfail004.hs:10:6: error: [GHC-40910] Defined but not used: ‘d’
+
+rnfail004.hs:10:8: error: [GHC-40910] Defined but not used: ‘b’
+

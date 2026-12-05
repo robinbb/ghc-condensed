@@ -36,8 +36,6 @@ renderUsing cols fr fc f (Table rh ch cells) =
   --
   row (cs,h) = texCols $ label h : map f cs
   texCols  = concat . intersperse " & "
-  texRows  = map addTableNl
-  rhStrings = headerContents rh
 
 
 hline :: String

@@ -16,7 +16,7 @@ f'' :: a %1 -> a
 f'' x = let y = x in y
 
 g :: a -> (a, a, a)
-g x = let %'Many y = x in (x, x, x)
+g x = let %'Many _y = x in (x, x, x)
 
 h :: a %1 -> a
 h x = y

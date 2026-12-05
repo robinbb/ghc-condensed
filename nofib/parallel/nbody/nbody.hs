@@ -65,8 +65,6 @@ compute vecList tag =
 --             multTriple :: Float# -> UFloat3D -> UFloat3D
 --             multTriple c (# x,y,z #) = (# c*x,c*y,c*z #)
 
-             multTriple :: Float -> Float3D -> Float3D
-             multTriple c ( x,y,z ) = ( c*x,c*y,c*z )
 
 -- #define OLD_VER
 #ifdef OLD_VER

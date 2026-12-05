@@ -70,7 +70,7 @@ fstclvbmat (VBMAT n addiag elems) i =
 addrvbmat vbm  (i,j) =
 	vecsub addiag i + j -  i
 	where
-	(VBMAT n addiag elementlist) = vbm
+	(VBMAT _ addiag _) = vbm
 
 boundvbmat (VBMAT bounds addiag elementlist) = bounds
 
@@ -105,7 +105,7 @@ updvbmat vbm updates =
 vbmatsub vbm (i,j) =
 	vecsub elements (addrvbmat vbm (i,j))
         where
-        VBMAT n addiag elements = vbm
+        VBMAT _ _ elements = vbm
 
 displayvbmati vbm =
 	"<  \n" ++

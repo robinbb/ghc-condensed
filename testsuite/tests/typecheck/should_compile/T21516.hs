@@ -4,6 +4,6 @@ import Prelude (error)
 
 import GHC.Exts
 
-a = let x :: forall (a :: TYPE IntRep). a
-        x = error ""
+a = let _x :: forall (a :: TYPE IntRep). a
+        _x = error ""
     in ()

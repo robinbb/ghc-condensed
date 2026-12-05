@@ -9,4 +9,4 @@ import Prelude (fromInteger)
 import GHC.Base
 
 fail10 = 'a'
-    where !(b, ~(c, (I# x))) = (True, (False, 5))
+    where !(_b, ~(_c, (I# _x))) = (True, (False, 5))

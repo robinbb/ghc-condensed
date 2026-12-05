@@ -53,7 +53,7 @@ spec = describe "MultiBlockSpec" $ do
                 entityDef $ Proxy @MBBar
         describe "Foreign Key Works" $ do
             let
-                [n, a, userRef, thingRef, thingAutoRef, profileRef] =
+                [_n, _a, userRef, thingRef, thingAutoRef, profileRef] =
                     getEntityFields edef
             it "User reference works" $ do
                 fieldReference userRef

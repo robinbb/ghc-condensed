@@ -221,7 +221,7 @@ type
             r_s1_k=[a_s|(F_Caf (a_v:[]) (F_Cons a_p a_s a_x))<-r_conses];
             r_x1_k=[a_x|(F_Caf (a_v:[]) (F_Cons a_p a_s a_x))<-r_conses];
             r_u1_h=f_uniqsort_names ((++) (f_free ((++) r_conses ((++) r_tails r_maps))) (f_bound r_tails));
-            (r_conses,r_tails,r_maps,r_rest)=f_conses_tails_maps_rest (f_use a_prog)
+            (r_conses,r_tails,r_maps,_)=f_conses_tails_maps_rest (f_use a_prog)
          } in  (++) ((:) (F_Caf ((:) "output1" []) (F_Map (1 :: Int) r_sel_k ((:)
             (F_Maps (1 :: Int) r_id_h' "nextstate" (F_Tuple r_s1_k) (f_map F_Var r_u1_h)) []))) []) ((++) ((:) (F_Def "nextstate" ((:) "s" r_u1_h)
             (F_Tuple r_x1_k) (F_Where ((++) ((:) (F_Caf r_v1_k (F_Var "s")) []) [F_Caf
@@ -529,7 +529,7 @@ type
     f_lab::T_program -> T_program;
     f_lab a_prog=
         let {
-            (r_prog',r_q')=f_labdeflist a_prog (1 :: Int)
+            (r_prog',_)=f_labdeflist a_prog (1 :: Int)
          } in  r_prog';
     f_labdef::T_def -> Int -> T_lab_tuple T_def;
     f_labdef (F_Caf a_vs a_e) a_q=
@@ -648,7 +648,7 @@ type
     f_eqldef (F_Def a_f a_vs a_e C_NoWhere)=F_Def a_f a_vs a_e C_NoWhere;
     f_eqldef (F_Def a_f a_vs a_e (F_Where a_ews))=
         let {
-            (r_reps,r_outs,r_rest)=f_replacements a_ews
+            (r_reps,_,r_rest)=f_replacements a_ews
          } in  F_Def a_f a_vs (f_subexpr a_e r_reps) (F_Where (f_sub r_rest r_reps));
     f_replacements::T_program -> ([(T_var,T_expr)],[(T_var,T_expr)],T_program);
     f_replacements a_defs=
@@ -807,7 +807,7 @@ type
     f_parse::[T_token] -> T_program;
     f_parse a_ts=
         let {
-            (r_ps,r_rs)=head (f_patenum c_p_program a_ts)
+            (r_ps,_)=head (f_patenum c_p_program a_ts)
          } in  r_ps;
     c_p_program::T_program_pattern;
     c_p_program=f_patrep1 (f_patalts ((:) c_p_caf ((:) c_p_def [])));

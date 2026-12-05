@@ -144,7 +144,7 @@ tcCheck baseTypes ns (tdefs, expr)
         good (Ok x) = True
         good (Fail x2) = False
 
-        (rootSubst, rootType, annoTree) = f tcResult where f (Ok x) = x
+        (rootSubst, _, annoTree) = f tcResult where f (Ok x) = x
 
         rootTree = tcSubstAnnTree rootSubst annoTree
 
@@ -1111,7 +1111,6 @@ tcletrec2 tds gamma ns xs nbvs e (Ok phi) rhsAnnExprs
         gamma' = tcSub_te phi gamma
         gamma'' = tcAdd_decls gamma' ns0 (map first nbvs) ts
         (ns0, ns1) = tcSplit ns
-        subnames = map first nbvs
 
 
 -- ==========================================================--

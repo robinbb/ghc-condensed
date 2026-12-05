@@ -24,14 +24,14 @@ type family TFn a :: Type
 f :: Maybe ()
 f = do
   let Just x = undefined :: Maybe (TFn a)
-  let n = fst x + fst x
+  let _n = fst x + fst x
   return ()
 
 f2 :: Maybe ()
 f2 = do
   let x :: TFn a
       x = undefined 
-  let n = fst x + snd x
+  let _n = fst x + snd x
   return ()
 
 -- Close to the original report
@@ -42,5 +42,5 @@ g _ = undefined
 
 h :: Maybe ()
 h = do pvs <- mapM g undefined
-       let n = (map pvrX pvs) `min` (map pvrX pvs)
+       let _n = (map pvrX pvs) `min` (map pvrX pvs)
        undefined

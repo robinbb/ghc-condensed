@@ -69,7 +69,7 @@ read_n_val rd_f n in_str =
 		| null i = []
 		| n == 0	= i
 		| otherwise = dropval (n-1) rest
-		where (x,rest) = (rd_f i)
+		where (_,rest) = (rd_f i)
 
 -----------------------------------------------------------
 -- reading a number of Int                               --
@@ -139,7 +139,7 @@ read_data f =
 	(init_vals,rest7) =
 		read_n_val (rd_pair rd_int (read_n_flt line_size)) n_total rest6
 	rest8 = skip_lines 2 rest7
-	(bry_vals,rest9) =
+	(bry_vals,_) =
 		read_n_val (rd_pair rd_int (read_n_val
 		(rd_pair rd_int rd_flt) line_size)) bnd_total rest8
 	-- velocity steering vector

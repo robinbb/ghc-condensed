@@ -54,7 +54,7 @@ spec = describe "ImplicitIdColSpec" $ do
     describe "UserKey" $ do
         it "has type Text -> Key User" $ do
             let
-                userKey = UserKey "Hello"
+                _userKey = UserKey "Hello"
                 _ = UserKey :: Text -> UserId
             pass
 

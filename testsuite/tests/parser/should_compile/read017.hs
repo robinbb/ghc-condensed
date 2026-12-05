@@ -15,5 +15,5 @@ y = 3
 
 instance Foo Int where
 
-f = f where g = g where
+f = f where _g = _g where
 type T = Int

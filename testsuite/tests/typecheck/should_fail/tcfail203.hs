@@ -10,46 +10,46 @@ import Prelude (fromInteger)
 import GHC.Base
 
 pass1 = 'a'
-    where !x = 5#
+    where !_x = 5#
 
 pass2 = 'a'
-    where !(I# x) = 5
+    where !(I# _x) = 5
 
 pass3 = 'a'
-    where !(b, I# x) = (True, 5)
+    where !(_b, I# _x) = (True, 5)
 
 pass4 = 'a'
-    where !(# b, I# x #) = (# True, 5 #)
+    where !(# _b, I# _x #) = (# True, 5 #)
 
 pass5 = 'a'
-    where !(# b, x #) = (# True, 5# #)
+    where !(# _b, _x #) = (# True, 5# #)
 
 fail1 = 'a'
-    where x = 5#
+    where _x = 5#
 
 fail2 = 'a'
-    where (I# x) = 5
+    where (I# _x) = 5
 
 fail3 = 'a'
-    where (b, I# x) = (True, 5)
+    where (_b, I# _x) = (True, 5)
 
 fail4 = 'a'
-    where (# b, I# x #) = (# True, 5 #)
+    where (# _b, I# _x #) = (# True, 5 #)
 
 fail5 = 'a'
-    where (# b, x #) = (# True, 5# #)
+    where (# _b, _x #) = (# True, 5# #)
 
 fail6 = 'a'
-    where (I# !x) = 5
+    where (I# !_x) = 5
 
 fail7 = 'a'
-    where (b, !(I# x)) = (True, 5)
+    where (_b, !(I# _x)) = (True, 5)
 
 fail8 = 'a'
-    where (# b, !(I# x) #) = (# True, 5 #)
+    where (# _b, !(I# _x) #) = (# True, 5 #)
 
 fail9 = 'a'
-    where (# b, !x #) = (# True, 5# #)
+    where (# _b, !_x #) = (# True, 5# #)
 {-
 -- Now in tcfail203a.hs, because it's an error
 fail10 = 'a'

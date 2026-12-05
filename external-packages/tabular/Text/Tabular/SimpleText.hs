@@ -1,6 +1,6 @@
 module Text.Tabular.SimpleText where
 
-import Data.List (concatMap, map, unlines, zipWith, (++))
+import Data.List (concatMap, map, unlines, (++))
 import Data.Either (either)
 import Data.Tuple (fst)
 import Data.Function (const, id, ($))
@@ -22,13 +22,10 @@ render delim fr fc f (Table rh ch cells) =
  where
   -- ch2 and cell2 include the row and column labels
   ch2 = Group DoubleLine [Header "", fmap fc ch]
-  cells2 = headerContents ch2
-         : zipWith (\h cs -> h : map f cs) rhStrings cells
   --
   renderR (cs,h) = renderColumns delim $ Group DoubleLine
                     [ Header h
                     , fmap fst $ zipHeader "" (map f cs) ch]
-  rhStrings = map fr $ headerContents rh
   renderRs (Header s)   = [s]
   renderRs (Group _ hs) = concatMap renderRs hs
 

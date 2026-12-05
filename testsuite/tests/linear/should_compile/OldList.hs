@@ -14,23 +14,23 @@ import GHC.Base
 sortBy :: forall a . (a -> a -> Ordering) -> [a]
 sortBy cmp = []
   where
-    sequences (a:b:xs)
-      | a `cmp` b == GT = descending b [a]  xs
-      | otherwise       = ascending  b (a:) xs
-    sequences xs = [xs]
+    _sequences (a:b:xs)
+      | a `cmp` b == GT = _descending b [a]  xs
+      | otherwise       = _ascending  b (a:) xs
+    _sequences xs = [xs]
 
---    descending :: a -> [a] -> [a] -> [[a]]
-    descending a as (b:bs)
-      | a `cmp` b == GT = descending b (a:as) bs
-    descending a as bs  = (a:as): sequences bs
+--    _descending :: a -> [a] -> [a] -> [[a]]
+    _descending a as (b:bs)
+      | a `cmp` b == GT = _descending b (a:as) bs
+    _descending a as bs  = (a:as): _sequences bs
 
-    ascending :: a -> (forall (i :: Multiplicity) . [a] %i -> [a]) -> [a] -> [[a]]
-    ascending a as (b:bs)
-      | a `cmp` b /= GT = ascending b foo bs
+    _ascending :: a -> (forall (i :: Multiplicity) . [a] %i -> [a]) -> [a] -> [[a]]
+    _ascending a as (b:bs)
+      | a `cmp` b /= GT = _ascending b foo bs
       where
         foo :: [a] %(k :: Multiplicity) -> [a]
         foo ys = as (a:ys)
-    ascending a as bs   = let !x = as [a]
-                          in x : sequences bs
+    _ascending a as bs   = let !x = as [a]
+                          in x : _sequences bs
 
 

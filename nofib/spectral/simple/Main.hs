@@ -157,13 +157,13 @@ pHbounds ((x_low,x_high),(y_low,y_high)) = ((x_low,y_low),(x_high,y_high))
 
 simple :: Int -> State
 simple step_count = let {
-              (totals,state) = simple_loop (compute_initial_state ()) step_count
+              (_,state) = simple_loop (compute_initial_state ()) step_count
             } in state
 
 simple_total :: Int -> Totals
 simple_total step_count =
             let {
-                 (totals,state) = simple_loop (compute_initial_state ()) step_count
+                 (totals,_) = simple_loop (compute_initial_state ()) step_count
                 } in totals
 
 simple_loop ::  (Totals,State) -> Int -> (Totals,State)
@@ -209,7 +209,7 @@ compute_next_state state =
    let {
        state' = (v', x', alpha', s', rho', p', q',
                 epsilon', theta', deltat', c') ;
-       (v, x, alpha, s, rho, p, q, epsilon, theta, deltat, c) =
+       (v, x, alpha, s, rho, p, q, epsilon, theta, deltat, _) =
           state ;
        v' = make_velocity v x p q alpha rho deltat ;
        x' = make_position x deltat v' ;
@@ -225,7 +225,7 @@ compute_next_state state =
                                        rho' ;
        c' = compute_energy_error v' x' p' q' epsilon'
                theta' rho' alpha' gamma_k gamma_l deltat ;
-       (deltat', delta_t_c, delta_t_h) =
+       (deltat', _, _) =
           compute_time_step d theta_hat theta'
        } in (total_state state', state')
 

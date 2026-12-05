@@ -16,6 +16,6 @@ isSafe alts = isSafeAlts alts
 isSafeAlts :: forall m . Int -> m Int
 isSafeAlts x = error "urk"
   where
-    isSafeAlt :: Int -> m Int
-    isSafeAlt alt = isSafe `seq` error "urk"
+    _isSafeAlt :: Int -> m Int
+    _isSafeAlt alt = isSafe `seq` error "urk"
 

@@ -15,6 +15,6 @@ matchReflK :: forall ka kb (a :: ka) (b :: kb) (r :: Type).
 
 matchReflK2 :: forall ka kb (a :: ka) (b :: kb) (r :: Type).
                ('WrapType a :~: 'WrapType b) ->  r
-matchReflK2 x = let foo :: ('WrapType a ~ 'WrapType b) => r
-                    foo = undefined
+matchReflK2 x = let _foo :: ('WrapType a ~ 'WrapType b) => r
+                    _foo = undefined
                 in undefined

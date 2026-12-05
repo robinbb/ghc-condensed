@@ -8,8 +8,8 @@
  data Val v sm = Val
  foo :: forall v sm. Val v sm
  foo = undefined
-   where foo1 :: Val v sm
-         foo1 = bar
+   where _foo1 :: Val v sm
+         _foo1 = bar
  -- Correct type signature: bar :: forall v sm. Val v sm
  bar :: forall v. Val v
  bar = undefined foo

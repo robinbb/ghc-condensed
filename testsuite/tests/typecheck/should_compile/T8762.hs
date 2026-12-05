@@ -9,5 +9,5 @@ type Ty a = Int
 bug :: Ty a -> (# Ty a, () #)
 bug ty = (# ty, () #)
 
-foo = let (# a, b #) = bug undefined
+foo = let (# _a, _b #) = bug undefined
       in ()

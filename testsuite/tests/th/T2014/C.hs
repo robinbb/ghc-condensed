@@ -7,4 +7,4 @@ import B
 
 foo :: a
 foo = undefined
-  where second = $( expQ )
+  where _second = $( expQ )

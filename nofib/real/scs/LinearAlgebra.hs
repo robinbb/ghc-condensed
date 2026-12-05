@@ -76,8 +76,7 @@ m_inv :: Matrix Exact -> Matrix Exact
 m_inv m			| l == []	= i
 			| otherwise	= error "m_inv: matrix isn't invertible"
   where
-  	(l, u, i)			= gauss_jordan m
-  	((1,1), (r, c))			= bounds m
+  	(l, _, i)			= gauss_jordan m
 
 gauss_jordan :: Matrix Exact -> ([Index], Matrix Exact, Matrix Exact)
 gauss_jordan m		| m_is_square m	= (foldr1 (.) [step c | c <- reverse [1 .. size]]) ([1 .. size], m, m_unit size)

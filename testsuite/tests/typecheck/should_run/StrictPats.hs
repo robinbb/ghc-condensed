@@ -30,13 +30,13 @@ bad x = do
 
 -- OK
 a = True
-  where x :: Num a => a
-        !x = undefined   -- x is a function. Should be OK.
+  where _x :: Num a => a
+        !_x = undefined   -- x is a function. Should be OK.
 
 -- should fail
 b = True
-  where x :: a
-        !x = undefined
+  where _x :: a
+        !_x = undefined
 
 -- OK
 c = True
@@ -104,7 +104,7 @@ r = True
 
 -- bad
 s = True
-  where !(# x #) = undefined
+  where !(# _x #) = undefined
 
 main :: IO ()
 main = do

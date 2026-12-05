@@ -16,5 +16,5 @@ data T a where
 -- This funcion should be rejected:
 -- we should not infer a non-principal type for `f`
 f w e = case e of
-  T1 -> let y = not w in False
+  T1 -> let _y = not w in False
   T2 -> True

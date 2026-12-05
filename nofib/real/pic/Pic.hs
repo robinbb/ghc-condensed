@@ -48,7 +48,7 @@ pic nPart =
 	    partHeap = initParticles nPart
 	    dt = 0.001
 	    phi = initPhi partHeap
-	    (dt', phi', partHeap') = timeStep partHeap phi dt 0 nStep
+	    (dt', _, _) = timeStep partHeap phi dt 0 nStep
 
 
 -- during each time step perform the following calculations

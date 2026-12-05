@@ -1,4 +1,3 @@
-
 tc141.hs:13:12: error: [GHC-46131]
     • You cannot bind scoped type variable ‘a’
         in a pattern binding signature
@@ -27,10 +26,10 @@ tc141.hs:13:31: error: [GHC-25897]
 tc141.hs:15:13: error: [GHC-46131]
     • You cannot bind scoped type variable ‘a’
         in a pattern binding signature
-    • In the pattern: y :: a
-      In a pattern binding: y :: a = a
+    • In the pattern: _y :: a
+      In a pattern binding: _y :: a = a
       In the expression:
-        let y :: a = a in
+        let _y :: a = a in
         let
           v :: a
           v = b
@@ -56,3 +55,4 @@ tc141.hs:17:18: error: [GHC-25897]
         v :: a1 (bound at tc141.hs:17:14)
         b :: p2 (bound at tc141.hs:15:5)
         g :: p1 -> p2 -> a (bound at tc141.hs:15:1)
+

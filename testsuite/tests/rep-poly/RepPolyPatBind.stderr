@@ -7,16 +7,16 @@ RepPolyPatBind.hs:17:5: error: [GHC-55287]
         • p0
       Cannot unify ‘TupleRep [rep, rep]’ with the type variable ‘c0’
       because the former is not a concrete ‘RuntimeRep’.
-    • In the pattern: (# x, y #)
-      In a pattern binding: (# x, y #) = undefined
+    • In the pattern: (# x, _y #)
+      In a pattern binding: (# x, _y #) = undefined
       In the expression:
         let
-          x, y :: a
-          (# x, y #) = undefined
+          x, _y :: a
+          (# x, _y #) = undefined
         in x
 
 RepPolyPatBind.hs:17:5: error: [GHC-55287]
-    • • The binder ‘y’ does not have a fixed runtime representation.
+    • • The binder ‘_y’ does not have a fixed runtime representation.
         Its type is:
           a :: TYPE rep
       • The binder ‘x’ does not have a fixed runtime representation.
@@ -24,13 +24,13 @@ RepPolyPatBind.hs:17:5: error: [GHC-55287]
           a :: TYPE rep
     • In the expression:
         let
-          x, y :: a
-          (# x, y #) = undefined
+          x, _y :: a
+          (# x, _y #) = undefined
         in x
       In an equation for ‘foo’:
           foo _
             = let
-                x, y :: a
-                (# x, y #) = undefined
+                x, _y :: a
+                (# x, _y #) = undefined
               in x
 

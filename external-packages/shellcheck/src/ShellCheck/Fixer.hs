@@ -179,7 +179,6 @@ multiToSingleLine fixes lines =
     shiftTree =
         foldl (\t (n,s) -> addPSValue (n+1) (length s + 1) t) newPSTree $
             assocs lines
-    singleString = unlines $ elems lines
     adjust pos =
         pos {
             posLine = 1,

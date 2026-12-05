@@ -5,7 +5,7 @@ ScopedNamedWildcardsBad.hs:17:15: error: [GHC-83865]
       In the expression: g 'x'
       In the expression:
         let
-          v = not x
+          _v = not x
           g :: _a -> _a
           g x = x
         in (g 'x')

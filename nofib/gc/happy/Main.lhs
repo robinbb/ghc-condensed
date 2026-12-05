@@ -110,7 +110,7 @@ Mangle the syntax into something useful.
 >       let first  	= sCC "First" (mkFirst g)
 >	    closures    = sCC "Closures" (precalcClosure0 g)
 >	    sets  	= sCC "LR0_Sets" (genLR0items g closures)
->	    lainfo@(spont,prop) = sCC "Prop" (propLookaheads g sets first)
+>	    (spont,prop) = sCC "Prop" (propLookaheads g sets first)
 >	    la 		= sCC "Calc" (calcLookaheads (length sets) spont prop)
 >	    items2	= sCC "Merge" (mergeLookaheadInfo la sets)
 >           goto   	= sCC "Goto" (genGotoTable g sets)
@@ -232,8 +232,6 @@ Branch off to GLR parser production
 %---------------------------------------
 Resume normal (ie, non-GLR) processing
 
->	let
->	    template = template_file template' target cli opt_coerce in
 
 Read in the template file for this target:
 
@@ -526,7 +524,7 @@ Extract various command-line options.
 > getOutputFileName ip_file cli
 > 	= case [ s | (OptOutputFile s) <- cli ] of
 >		[]   -> return (base ++ ".hs")
->			 where (base,ext) = break (== '.') ip_file
+>			 where (base,_) = break (== '.') ip_file
 >		f:fs -> return (last (f:fs))
 
 > getInfoFileName base cli

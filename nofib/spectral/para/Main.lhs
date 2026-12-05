@@ -520,7 +520,7 @@ The program resulting from this data refinement is as follows.
 >     step w ps = filter fitH (new w (minWith cost ps):map (glue w) ps)
 >     start w   = filter fitH [([[w]], length w,0)]
 >     new w ([l],n,0)   = ([w]:[l], length w, 0)
->     new w p           = ([w]:ls , length w, cost p) where (ls,n,m) = p
+>     new w p           = ([w]:ls , length w, cost p) where (ls,_,_) = p
 >     glue w (l:ls,n,m) = ((w:l):ls, length w + 1 + n, m)
 >     the (ls,n,m)      = ls
 >     width_hd (ls,n,m) = n
@@ -672,7 +672,6 @@ respectively; we omit the details.
 >       where q   = last pspq
 >             psp = init pspq
 >             p   = last psp
->             ps  = init psp
 
 \end{mcode}
 \fi
@@ -937,7 +936,7 @@ In outline, the program now is
 >       | single q  = rqh
 >       | otherwise = ceildiv (cost p - cost q) (2*(wqh-wph)) `min` rqh
 >         where ph:pt = p
->               qh:qt = q
+>               qh:_ = q
 >               wph   = width ph
 >               wqh   = width qh
 >               rqh   = maxw - wqh + 1
@@ -949,7 +948,6 @@ In outline, the program now is
 >       where q   = last pspq
 >             psp = init pspq
 >             p   = last psp
->             ps  = init psp
 
 \end{mcode}
 \fi
@@ -1070,7 +1068,7 @@ satisfy predicate~\verb"p".
 >       | single q  = rqh
 >       | otherwise = ceildiv (cost p - cost q) (2*(wqh-wph)) `min` rqh
 >         where ph:pt = p
->               qh:qt = q
+>               qh:_ = q
 >               wph   = width ph
 >               wqh   = width qh
 >               rqh   = maxw - wqh + 1
@@ -1082,7 +1080,6 @@ satisfy predicate~\verb"p".
 >       where q   = last pspq
 >             psp = init pspq
 >             p   = last psp
->             ps  = init psp
 
 \end{mcode}
 \fi

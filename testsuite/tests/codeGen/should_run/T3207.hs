@@ -27,7 +27,7 @@ main = do
     m = do
       m <- newArray_ (0,30)
       p <- newSTRef 0
-      let r = Refs m p
+      let _r = Refs m p  -- fixes the element types of m and p
       writeArray m 0 0x4
       v <- readSTRef p
       modifySTRef p (+1)

@@ -210,8 +210,6 @@ instance AddT FLog where
     addT (FLog x b) y
          | isLog y && b == logBase y = Just (mkLog (mkPro [x,logExp y]) b)
          | otherwise                 = Nothing
-         where
-         merge = (++)
 
 isLog x = ty x == LOG
 

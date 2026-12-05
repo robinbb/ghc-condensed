@@ -19,19 +19,19 @@ type family FB t where FB X = 2
 foo :: forall p (t :: T). p t
 foo = undefined
  where
-  a :: SNat 5
-  a = b
+  _a :: SNat 5
+  _a = _b
 
-  b :: SNat (FA t)
-  b = undefined
+  _b :: SNat (FA t)
+  _b = undefined
 
-  c :: SNat 3
-  c = d
+  _c :: SNat 3
+  _c = _d
 
-  d :: SNat (FB t)
-  d = undefined
+  _d :: SNat (FB t)
+  _d = undefined
 
-  x = bar @t
+  _x = bar @t
 
 bar :: FA t <= FB t => p t
 bar = undefined

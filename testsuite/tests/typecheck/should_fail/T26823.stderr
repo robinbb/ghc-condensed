@@ -1,8 +1,8 @@
 T26823.hs:21:14: error: [GHC-25897]
-    • Couldn't match expected type ‘t3 -> t4 -> t5’
-                  with actual type ‘t5’
-      ‘t5’ is a rigid type variable bound by
-        the inferred type of rem :: t3 -> t4 -> t5
+    • Couldn't match expected type ‘t6 -> t7 -> t8’
+                  with actual type ‘t8’
+      ‘t8’ is a rigid type variable bound by
+        the inferred type of rem :: t6 -> t7 -> t8
         at T26823.hs:21:5-29
     • In the expression: off `rem` vecAli
       In an equation for ‘rem’: !rem = off `rem` vecAli
@@ -13,5 +13,5 @@ T26823.hs:21:14: error: [GHC-25897]
             !rem = off `rem` vecAli
             !start = if rem == 0 then off else off + (vecAli - rem)
     • Relevant bindings include
-        rem :: t3 -> t4 -> t5 (bound at T26823.hs:21:6)
+        rem :: t6 -> t7 -> t8 (bound at T26823.hs:21:6)
 

@@ -2488,12 +2488,12 @@ instance Diagnostic TcRnMessage where
     TcRnUnusedRecordWildcard{}
       -> WarningWithFlag Opt_WarnUnusedRecordWildcards
     TcRnUnusedName _ prov
-      -> WarningWithFlag $ case prov of
-        UnusedNameTopDecl -> Opt_WarnUnusedTopBinds
-        UnusedNameImported _ -> Opt_WarnUnusedTopBinds
-        UnusedNameTypePattern -> Opt_WarnUnusedTypePatterns
-        UnusedNameMatch -> Opt_WarnUnusedMatches
-        UnusedNameLocalBind -> Opt_WarnUnusedLocalBinds
+      -> case prov of
+        UnusedNameTopDecl -> WarningWithFlag Opt_WarnUnusedTopBinds
+        UnusedNameImported _ -> WarningWithFlag Opt_WarnUnusedTopBinds
+        UnusedNameTypePattern -> WarningWithFlag Opt_WarnUnusedTypePatterns
+        UnusedNameMatch -> WarningWithFlag Opt_WarnUnusedMatches
+        UnusedNameLocalBind -> ErrorWithoutFlag
     TcRnQualifiedBinder{}
       -> ErrorWithoutFlag
     TcRnTypeApplicationsDisabled{}

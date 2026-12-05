@@ -1,4 +1,4 @@
-T13610.hs:15:15: error: [GHC-18872]
+T13610.hs:14:15: error: [GHC-18872]
     • Couldn't match a lifted type with an unlifted type
       When matching types
         a :: Type

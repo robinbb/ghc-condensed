@@ -18,9 +18,9 @@ d = 0.00
 
 blah = x
   where
-    charH = '\x41'#
-    intH = 0004#
-    wordH = 005##
-    floatH = 3.20#
-    doubleH = 04.16##
+    _charH = '\x41'#
+    _intH = 0004#
+    _wordH = 005##
+    _floatH = 3.20#
+    _doubleH = 04.16##
     x = 1

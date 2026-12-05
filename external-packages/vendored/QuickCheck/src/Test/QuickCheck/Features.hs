@@ -102,5 +102,3 @@ labelledExamplesWithResult args prop = loop Set.empty $ replay args
           out <- terminalOutput nullterm
           putStr out
           return res
-    at0 f s 0 0 = s
-    at0 f s n d = f n d

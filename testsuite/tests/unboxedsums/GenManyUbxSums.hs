@@ -93,8 +93,6 @@ main = do
     out <- openFile "ManyUbxSums.hs" WriteMode
     hPutStrLn out header
 
-    let combo:_ = combos
-    -- putStrLn $ mkFun 1 combo
     hPutStrLn out $ mkFuns 0 combos
 
     hPutStrLn out $ mkTests 0 combos

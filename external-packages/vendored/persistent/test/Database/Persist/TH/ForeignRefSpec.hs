@@ -117,11 +117,6 @@ spec = describe "ForeignRefSpec" $ do
         True `shouldBe` True
 
     describe "ForeignPrimarySource" $ do
-        let
-            fpsDef =
-                entityDef $ Proxy @ForeignPrimarySource
-            [foreignDef] =
-                entityForeigns fpsDef
         it "has the right type" $ do
             foreignPrimarySourceFk_name_target (ForeignPrimarySource "asdf")
                 `shouldBe` ForeignPrimaryKey "asdf"
@@ -129,12 +124,8 @@ spec = describe "ForeignRefSpec" $ do
     describe "Unspecified" $ do
         describe "Explicit" $ do
             let
-                parentDef =
-                    entityDef $ Proxy @ParentExplicit
                 childDef =
                     entityDef $ Proxy @ChildExplicitUnspecified
-                childForeigns =
-                    entityForeigns childDef
             it "should have a single foreign reference defined" $ do
                 case entityForeigns childDef of
                     [ForeignDef{..}] ->
@@ -152,8 +143,6 @@ spec = describe "ForeignRefSpec" $ do
 
         describe "Implicit" $ do
             let
-                parentDef =
-                    entityDef $ Proxy @ParentImplicit
                 childDef =
                     entityDef $ Proxy @ChildImplicitUnspecified
                 childFields =
@@ -179,12 +168,8 @@ spec = describe "ForeignRefSpec" $ do
     describe "NoAction" $ do
         describe "Explicit" $ do
             let
-                parentDef =
-                    entityDef $ Proxy @ParentExplicit
                 childDef =
                     entityDef $ Proxy @ChildExplicitNoAction
-                childForeigns =
-                    entityForeigns childDef
             it "should have a single foreign reference defined" $ do
                 case entityForeigns childDef of
                     [ForeignDef{..}] ->
@@ -202,8 +187,6 @@ spec = describe "ForeignRefSpec" $ do
 
         describe "Implicit" $ do
             let
-                parentDef =
-                    entityDef $ Proxy @ParentImplicit
                 childDef =
                     entityDef $ Proxy @ChildImplicitNoAction
                 childFields =
@@ -229,8 +212,6 @@ spec = describe "ForeignRefSpec" $ do
     describe "Cascade" $ do
         describe "Explicit" $ do
             let
-                parentDef =
-                    entityDef $ Proxy @ParentExplicit
                 childDef =
                     entityDef $ Proxy @ChildExplicit
                 childForeigns =
@@ -274,8 +255,6 @@ spec = describe "ForeignRefSpec" $ do
 
         describe "Implicit" $ do
             let
-                parentDef =
-                    entityDef $ Proxy @ParentImplicit
                 childDef =
                     entityDef $ Proxy @ChildImplicit
                 childFields =

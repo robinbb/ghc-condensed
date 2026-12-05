@@ -3,6 +3,7 @@ module Main where
 
 import Data.Function (id, ($))
 import Data.Int (Int)
+import Prelude (seq)
 import System.IO (IO, putStrLn)
 
 import GHC.Types (Type)
@@ -23,5 +24,4 @@ main :: IO ()
 main = let
   pb :: ProxyBox (TDWrapperCon Int)
   pb = ProxyBox UGPInt
-  !_ = shouldBeExhaustive pb
-  in putStrLn "OK"
+  in shouldBeExhaustive pb `seq` putStrLn "OK"

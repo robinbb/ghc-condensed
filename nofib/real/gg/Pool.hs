@@ -26,7 +26,7 @@ poolGraph selectpes statFile =
 	(pes,ticks,orderedStats) = getParameters stats
 	height = axisScale h
 	stats = parseFile statFile
-	(traces,((sparks,used,resumed),_,h,width))
+	(traces,((_,_,_),_,h,width))
 		= akkumulate processSparks nullstate (gatherSp (Sp 0 0 0 0 0) (getSp selectpes orderedStats))
 
 

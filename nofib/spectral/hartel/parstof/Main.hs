@@ -127,7 +127,7 @@ data
                     else
                         (f_do_printtok a_tfun_tl a_tok);
             f_do_printtok_SWI_112 []="Unknown token in ptoken !?!\n";
-            (r_rtokdef,r_tok_val,r_lineno)=a_tok
+            (r_rtokdef,r_tok_val,_)=a_tok
          } in  f_do_printtok_SWI_112 a_tfun;
     f_smatch a_stri a_li=
         let {
@@ -193,11 +193,11 @@ data
          } in  f_maketoken_SWI_9 (a_dolex a_prog);
     f_lexer a_lexitem a_stream=
         let {
-            (r_frst_chars,r_pattfun)=a_lexitem
+            (_,r_pattfun)=a_lexitem
          } in  r_pattfun a_stream;
     f_lalt_getstart a_stfuntup=
         let {
-            (r_st,r_fun)=a_stfuntup
+            (r_st,_)=a_stfuntup
          } in  r_st;
     f_lalt_uniq_do a_chl a_prev=
         let {
@@ -305,7 +305,7 @@ data
         let {
             f_lalt_stree_split_SWI_76 (a_chf:a_chfli_tl)=
                 let {
-                    (r_ch,r_fli)=a_chf;
+                    (r_ch,_)=a_chf;
                     (r_onehalf,r_pivot,r_twohalf)=f_lalt_stree_split (((-) :: (Int -> Int -> Int)) a_len (1 :: Int)) a_chfli_tl
                  } in
                     if (((==) :: (Int -> Int -> Bool)) a_len (1 :: Int))
@@ -363,7 +363,7 @@ data
          } in  f_lexseq_do_SWI_57 (a_fst a_stream);
     f_lexseq a_join a_fst a_scnd=
         let {
-            (r_scnd_start,r_scnd_fun)=a_scnd;
+            (_,r_scnd_fun)=a_scnd;
             (r_fst_start,r_fst_fun)=a_fst
          } in  (r_fst_start,f_lexseq_do a_join r_fst_fun r_scnd_fun);
     f_flex_sel2 a_a a_b=a_b;
@@ -681,7 +681,7 @@ data
         let {
             f_parlit_SWI_18 (a_tok:a_tokli_tl)=
                 let {
-                    (r_tok_id,r_tok_val,r_line)=a_tok
+                    (r_tok_id,r_tok_val,_)=a_tok
                  } in
                     if (((==) :: (Int -> Int -> Bool)) r_tok_id a_tokiden)
                     then (F_Par_succ (a_cvtf r_tok_val) a_tokli_tl)
@@ -748,7 +748,7 @@ data
         let {
             f_fparerr_SWI_83 (a_tok:a_tokli_tl)=
                 let {
-                    (r_tok_id,r_tokval,r_line)=a_tok
+                    (_,_,r_line)=a_tok
                  } in  (++) "line " ((++) (f_i2str r_line) ((++) ((:) ',' ((:) ' '
                     ((:) '\o042' []))) ((++) (f_first (25 :: Int) (f_printtoklist a_tokli)) ((++) ((:) '.' ((:) '.'
                     ((:) '.' ((:) '\o042' ": ")))) ((++) a_errmes ((:) '\o012' []))))))
@@ -868,7 +868,7 @@ data
             f_parfail_SWI_15 (F_Emess_known a_reason a_line)=r_parres;
             f_parfail_SWI_14 (a_tok:a_tokli_tl)=
                 let {
-                    (r_tok_id,r_tok_val,r_line)=a_tok
+                    (_,_,r_line)=a_tok
                  } in  F_Par_fail (F_Emess_known (a_errfun a_tokli) r_line);
             r_parres=a_patt a_tokli
          } in  f_parfail_SWI_16 r_parres;

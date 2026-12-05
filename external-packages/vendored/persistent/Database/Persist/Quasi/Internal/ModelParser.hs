@@ -251,8 +251,6 @@ tryOrRegisterError p l r = do
     delayedError posState err = do
         if p err
             then do
-                let
-                    (pairs, _) = attachSourcePos errorOffset [err] posState
                 registerParseError err
                 r
             else parseError err

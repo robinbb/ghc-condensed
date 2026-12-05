@@ -4,7 +4,7 @@ import Control.Monad (fail, (>>=), (>>))
 import Prelude (fromInteger)
 
 import Data.List (any, elem, foldr, length, map, (++))
-import Data.Maybe (Maybe(Just, Nothing))
+import Data.Maybe (Maybe(Just))
 import Data.Either (Either(Left, Right))
 import Data.Tuple (snd)
 import Data.Bool (Bool(False, True))
@@ -96,19 +96,6 @@ main = do
               $ "=== '" <> label <> "' contains " ++ show numberOfExtraArgs ++ " new entries: "
               ++ show (length opts == length origOpts + numberOfExtraArgs)
           hPutStrLn stderr $ "    Contains spaces: " ++ show containsSpaces
-
-        recordSettingM :: String -> (Settings -> Maybe [a]) -> IO ()
-        recordSettingM label selector = do
-          let optsM = selector ghc_settings
-              origOptsM = selector originalSettings
-          hPutStrLn stderr
-              $ "=== '" <> label <> "' contains expected entries: "
-              ++ show (case (optsM, origOptsM) of
-                  (Just opts, Just origOpts) -> length opts == length origOpts + numberOfExtraArgs
-                  (Nothing, Nothing) -> True
-                  (Just _, Nothing) -> False
-                  (Nothing, Just _) -> False
-              )
 
         recordFpSetting :: String -> (Settings -> String) -> IO ()
         recordFpSetting label selector = do

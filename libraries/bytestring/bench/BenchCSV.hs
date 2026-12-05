@@ -433,8 +433,6 @@ benchCSV = bgroup "CSV"
       , benchBuilderUtf8
       , benchBuilderEncodingUtf8
       ]
-  where
-    encodeUtf8CSV = B.toLazyByteString . renderTableBE
 
 
 {- On a Core 2 Duo 2.2 GHz running a 32-bit Linux:

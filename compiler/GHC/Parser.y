@@ -55,7 +55,6 @@ import GHC.Data.BooleanFormula ( BooleanFormula(..), LBooleanFormula, mkTrue )
 import GHC.Data.FastString
 import GHC.Data.Maybe          ( orElse )
 
-import GHC.Utils.Outputable
 import GHC.Utils.Error
 import GHC.Utils.Misc          ( looksLikePackageName, fstOf3, sndOf3, thdOf3 )
 import GHC.Prelude hiding ( head, init, last, tail )
@@ -1019,8 +1018,7 @@ export  :: { LIE GhcPs }
         : maybe_warning_pragma qcname_ext export_subspec {% do { let { span = (maybe comb2 comb3 $1) $2 $> }
                                                           ; impExp <- mkModuleExp $1 (fst $ unLoc $3) $2 (snd $ unLoc $3)
                                                           ; return $ reLoc $ sL span $ impExp } }
-        | maybe_warning_pragma 'module' hsmodid          {% do { let { span = (maybe comb2 comb3 $1) $2 $>
-                                                                     ; anchor = (maybe glR (\loc -> spanAsAnchor . comb2 loc) $1) $2 }
+        | maybe_warning_pragma 'module' hsmodid          {% do { let { span = (maybe comb2 comb3 $1) $2 $> }
                                                           ; locImpExp <- return (sL span (IEModuleContents ($1, (epTok $2)) $3))
                                                           ; return $ reLoc $ locImpExp } }
         | maybe_warning_pragma 'pattern' qcon            {% do { warnPatternNamespaceSpecifier (getLoc $2)
@@ -1033,8 +1031,7 @@ export  :: { LIE GhcPs }
                                                           in reLoc (mkWholeTypeWcImpExp span $1 (epTok $2) (epTok $3)) }
         | maybe_warning_pragma 'data' '..'               { let { span = (maybe comb2 comb3 $1) $2 $> }
                                                           in reLoc (mkWholeDataWcImpExp span $1 (epTok $2) (epTok $3)) }
-        | maybe_warning_pragma '..'                      {% do { let { span = (maybe comb2 comb3 $1) $2 $> }
-                                                          ; addError $ mkPlainErrorMsgEnvelope (comb2 $1 $2) PsErrPlainWildcardExport
+        | maybe_warning_pragma '..'                      {% do { addError $ mkPlainErrorMsgEnvelope (comb2 $1 $2) PsErrPlainWildcardExport
                                                           ; locImpExp <- mkPlainWcImpExp $1 (epTok $2)
                                                           ; return $ reLoc locImpExp } }
 
@@ -1692,10 +1689,8 @@ capi_ctype : '{-# CTYPE' STRING STRING '#-}'
 -- Glasgow extension: stand-alone deriving declarations
 stand_alone_deriving :: { LDerivDecl GhcPs }
   : 'deriving' deriv_standalone_strategy 'instance' maybe_warning_pragma overlap_pragma inst_type
-                {% do { let { err = text "in the stand-alone deriving instance"
-                                    <> colon <+> quotes (ppr $6) }
-                      ; amsA' (sLL $1 $>
-                                 (DerivDecl ($4, (epTok $1, epTok $3)) (mkHsWildCardBndrs $6) $2 $5)) }}
+                {% amsA' (sLL $1 $>
+                            (DerivDecl ($4, (epTok $1, epTok $3)) (mkHsWildCardBndrs $6) $2 $5)) }
 
 -----------------------------------------------------------------------------
 -- Role annotations
@@ -1787,8 +1782,6 @@ decl_cls  : at_decl_cls                 { $1 }
           | 'default' infixexp '::' sigtype
                     {% runPV (unECP $2) >>= \ $2 ->
                        do { v <- checkValSigLhs $2
-                          ; let err = text "in default signature" <> colon <+>
-                                      quotes (ppr $2)
                           ; amsA' (sLL $1 $> $ SigD noExtField $ ClassOpSig (AnnSig (epUniTok $3) Nothing (Just (epTok $1))) True [v] $4) }}
 
 decls_cls :: { Located ([EpToken ";"],OrdList (LHsDecl GhcPs)) }  -- Reversed
@@ -2813,12 +2806,10 @@ explicit_activation :: { (ActivationAnn, ActivationGhc) }  -- In brackets
 -- Expressions
 
 quasiquote :: { Located (HsUntypedSplice GhcPs) }
-        : TH_QUASIQUOTE   { let { loc = getLoc $1
-                                ; ITquasiQuote (quoter, quoterSpan, quote, quoteSpan) = unLoc $1
+        : TH_QUASIQUOTE   { let { ITquasiQuote (quoter, quoterSpan, quote, quoteSpan) = unLoc $1
                                 ; quoterId = L (noAnnSrcSpan (mkSrcSpanPs quoterSpan)) (mkUnqual varName quoter) }
                             in sL1 $1 (HsQuasiQuote noExtField quoterId (L (noAnnSrcSpan (mkSrcSpanPs quoteSpan)) quote)) }
-        | TH_QQUASIQUOTE  { let { loc = getLoc $1
-                                ; ITqQuasiQuote (qual, quoter, quoterSpan, quote, quoteSpan) = unLoc $1
+        | TH_QQUASIQUOTE  { let { ITqQuasiQuote (qual, quoter, quoterSpan, quote, quoteSpan) = unLoc $1
                                 ; quoterId = L (noAnnSrcSpan (mkSrcSpanPs quoterSpan)) (mkQual varName (qual, quoter)) }
                             in sL1 $1 (HsQuasiQuote noExtField quoterId (L (noAnnSrcSpan (mkSrcSpanPs quoteSpan)) quote)) }
 
@@ -3615,7 +3606,6 @@ fbind   :: { forall b. DisambECP b => PV (Fbind b) }
                                 ((L lf (DotFieldOcc _ f)):t) = reverse (unLoc $3)
                                 lf' = comb2 $2 (L lf ())
                                 fields = top :| L (noAnnSrcSpan lf') (DotFieldOcc (AnnFieldLabel (Just $ epTok $2))  f) : t
-                                final = last fields
                                 l = comb2 $1 $3
                                 isPun = False
                             $5 <- unECP $5
@@ -4599,8 +4589,6 @@ addTrailingAnnA (L anns a) tok ta = do
 -- Mostly use to add AnnComma, special case it to NOP if adding a zero-width annotation
 addTrailingCommaN :: MonadP m => LocatedN a -> SrcSpan -> m (LocatedN a)
 addTrailingCommaN (L anns a) span = do
-  let cs = emptyComments
-  -- AZ:TODO: generalise updating comments into an annotation
   let anns' = if isZeroWidthSpan span
                 then anns
                 else addTrailingCommaToN anns (srcSpan2e span)

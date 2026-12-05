@@ -13,5 +13,5 @@ foo xs ys m n = go 0# 0#
             True  -> go (i +# 1#) (j +# 1#)
           True -> False
       True -> case isTrue# (j >=# n) of
-        False -> let !y = indexIntArray# ys i in False
+        False -> let !_y = indexIntArray# ys i in False
         True -> True

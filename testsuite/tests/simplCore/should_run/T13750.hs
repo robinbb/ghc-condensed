@@ -40,5 +40,4 @@ type All2 f = All (All f)
 
 main :: IO ()
 main = do
-  let t = 'x' :* Nil
   print (gshowS (Z ('x' :* Nil) :: NS '[ '[ Char ] ]))

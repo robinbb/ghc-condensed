@@ -9,7 +9,7 @@ import Control.Monad (Monad(return))
 import Data.Eq (Eq((==)))
 import Data.Int (Int)
 import System.IO (IO)
-import Prelude (Num((+), (-)))
+import Prelude (Num((+), (-)), seq)
 
 allocArray :: Int -> IO ()
 allocArray n = do
@@ -21,4 +21,4 @@ allocArray n = do
     !rem   = off `rem` vecAli
     !start = if rem == 0 then off else off + ( vecAli - rem )
 
-  return ()
+  start `seq` return ()

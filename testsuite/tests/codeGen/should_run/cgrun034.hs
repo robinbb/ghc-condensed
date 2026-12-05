@@ -168,6 +168,6 @@ rationalToRealFloat x   =  x'
 --              result, because of an accumulation of three rounding
 --              errors.
 
-              (s,e) = decodeFloat (fromInteger (numerator x) `asTypeOf` x'
+              (_,e) = decodeFloat (fromInteger (numerator x) `asTypeOf` x'
                                         / fromInteger (denominator x))
 

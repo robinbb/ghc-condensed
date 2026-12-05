@@ -22,7 +22,9 @@ import GHC.Conc -- hiding (pseq,par)
 --import Random
 import Control.Monad
 import TransClos
+#if defined(TRANSCL_SET)
 import qualified Data.Set
+#endif
 
 
 {-
@@ -62,17 +64,16 @@ main = do
 #else
          when (length args < 5) $
            error "Usage: Main <version> <buffer size> <chunk size> <value> <delay>"
-         let [v,n,z,m,d] = (map read args) :: [Int]
+         let [v,n,_,m,d] = (map read args) :: [Int]
 --         g <- newStdGen
          let seeds = [1..10] -- take 10 $ randomRs (0::Int,m) g
-         let rel_one = \ n -> nfib d `pseq` n+1
          let rel_list = \ n -> nfib ((d-1) `min` (n `max` d)) `pseq` [n+1..n+11]
-         let rel_set = \n -> nfib d `pseq` Data.Set.fromList [n+1..n+11]
 #if defined(TRANSCL)
          let zs  = {- take n $ -} transcl      rel_list seeds  -- list-based with 1-to-n rel
 #elif defined(TRANSCL_NESTED)
          let zs  = {- take n $ -} transcl_nested rel_list seeds  -- list-based with 1-to-n rel; main PARALLEL version
 #elif defined(TRANSCL_SET)
+         let rel_set = \n -> nfib d `pseq` Data.Set.fromList [n+1..n+11]
          let zs  = Data.Set.toList $ {- take n $ -} transcl_set  rel_set (Data.Set.fromList seeds)   -- set-based  with 1-to-n rel
 #else
          let zs  = {- take n $ -} transcl      rel_list seeds -- default: seq, circular, with a 1-to-n list-based relation
@@ -80,7 +81,11 @@ main = do
          -- let zs  = {- take n $ -} transcl_dup  rel_one seeds   -- no elim of duplicates; good parallelism but stupid
          -- let zs  = {- take n $ -} transcl_simp rel_one seeds       -- list-based with 1-to-1 rel
 #endif
+#if defined(TRANSCL_NESTED)
          let (strat, str) = case v of
+#else
+         let (_, str) = case v of
+#endif
                  {- temp out of order
                  1 -> (\ _ -> parListN n rnf (drop (length seeds) zs), "parListN with n = "++(show n))
                  2 -> (\ _ -> parListChunkK z rnf (drop (length seeds) zs), "parListChunkK with z = "++(show z))

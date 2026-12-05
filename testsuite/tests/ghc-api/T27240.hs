@@ -46,25 +46,25 @@ testLocalBindingsDesugaring = do
           , "f :: ()"
           , "f = ()"
           , "  where"
-          , "    w = ()"
-          , "    z = ()"
+          , "    _w = ()"
+          , "    _z = ()"
           ]
 
         isExpectedDesugaring p = case findExpr "f" p of
           Just (Let (NonRec b _) _)
-            -> isIdNamed "z" b
+            -> isIdNamed "_z" b
           _ -> False
 
         isIdNamed name v = occNameString (occName v) == name
 
     coreProgram <-
        compileToCore
-         (not . isIdNamed "z")
+         (not . isIdNamed "_z")
          "LocalDeadBindingsDesugaring"
          inputSource
     unless (isExpectedDesugaring coreProgram) $
       fail $ unlines $
-        "Unexpected desugaring: No local binding for `z` found in the Core program."
+        "Unexpected desugaring: No local binding for `_z` found in the Core program."
         : map showPprQualified coreProgram
 
 -- | Find the Core expression bound to the given name.

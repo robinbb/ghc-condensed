@@ -31,7 +31,7 @@ main = do
  -- Allocate 1000 byte arrays, to get a high watermark before only keeping
  -- 100 of them.
  ba <- take 100 <$> replicateM 1000 mkBA
- let !n = (length ba)
+ let !_ = (length ba)
  -- Each major GC should free some amount of memory, 100 is just a large
  -- number
  replicateM 100 performMajorGC

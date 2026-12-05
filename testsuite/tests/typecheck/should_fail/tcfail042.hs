@@ -16,8 +16,8 @@ instance Num a => Foo [a] where
 
 instance (Eq a, Show a) => Bar [a] where
     bar []     = []
-    bar (x:xs) = foo xs where u = x==x
-                              v = show x
+    bar (x:xs) = foo xs where _u = x==x
+                              _v = show x
 
 ------------------------------------------
 

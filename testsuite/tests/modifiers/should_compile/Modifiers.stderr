@@ -141,13 +141,13 @@ Modifiers.hs:71:2: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)
         (%1 pat)
           = ()
           where
-              x = \ (%() y) -> y
+              _x = \ (%() y) -> y
 
-Modifiers.hs:72:15: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
+Modifiers.hs:72:16: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
     • Unrecognised modifier %()
     • In the pattern: %() y
       In the expression: \ (%() y) -> y
-      In an equation for ‘x’: x = \ (%() y) -> y
+      In an equation for ‘_x’: _x = \ (%() y) -> y
 
 Modifiers.hs:74:32: warning: [GHC-49969] [-Wunrecognised-modifiers (in -Wdefault)]
     • Unrecognised modifier %m

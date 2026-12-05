@@ -6,7 +6,6 @@
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE TemplateHaskell #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# OPTIONS_GHC -Wno-unused-local-binds #-}
 
 module Database.Persist.TH.NestedSymbolsInTypeSpec where
 
@@ -36,19 +35,19 @@ spec :: Spec
 spec = describe "NestedSymbolsInType" $ do
     it "should support nested parens" $ do
         let
-            mkPathEntitySimple :: Maybe (SomePath ReadOnly) -> PathEntitySimple
-            mkPathEntitySimple = PathEntitySimple
-            pathEntitySimpleReadOnly' :: PathEntitySimple -> Maybe (SomePath ReadOnly)
-            pathEntitySimpleReadOnly' = pathEntitySimpleReadOnly
+            _mkPathEntitySimple :: Maybe (SomePath ReadOnly) -> PathEntitySimple
+            _mkPathEntitySimple = PathEntitySimple
+            _pathEntitySimpleReadOnly' :: PathEntitySimple -> Maybe (SomePath ReadOnly)
+            _pathEntitySimpleReadOnly' = pathEntitySimpleReadOnly
         compiles
 
     it "should support deeply nested parens + square brackets" $ do
         let
-            mkPathEntityNested :: Maybe (Map Text [SomePath ReadWrite]) -> PathEntityNested
-            mkPathEntityNested = PathEntityNested
-            pathEntityNestedPaths'
+            _mkPathEntityNested :: Maybe (Map Text [SomePath ReadWrite]) -> PathEntityNested
+            _mkPathEntityNested = PathEntityNested
+            _pathEntityNestedPaths'
                 :: PathEntityNested -> Maybe (Map Text [SomePath ReadWrite])
-            pathEntityNestedPaths' = pathEntityNestedPaths
+            _pathEntityNestedPaths' = pathEntityNestedPaths
         compiles
 
 compiles :: Expectation

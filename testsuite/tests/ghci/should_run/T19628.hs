@@ -39,14 +39,14 @@ x3 = case test of Force2 y z -> y + z
 x4 :: Int
 x4 = 40
   where
-    test :: Maybe Int
-    test = undefined
+    _test :: Maybe Int
+    _test = undefined
 
 x5 :: Int
 x5 = 45
   where
-    test :: Strict Int
-    test = undefined
+    _test :: Strict Int
+    _test = undefined
 
 x6 :: Int
 x6 = case test of Force y -> y

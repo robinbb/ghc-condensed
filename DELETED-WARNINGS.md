@@ -1,6 +1,6 @@
 # Deleted warning flags
 
-**4 warning flags deleted.**
+**5 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
@@ -100,3 +100,21 @@ The entries below are alphabetical. For each flag it gives:
 - Notes: `import M ()` and `import Prelude hiding (..)` are never reported.
   `prelude-imports/unused.rb` trims the sites a build log reports; Hadrian
   and the corpus wrapper fix up generated modules.
+
+`-Wunused-local-binds`
+
+- Deleted: 2026-12-04.
+- Now: Error, no flag.
+- Codes: GHC-40910, `TcRnUnusedName` with the `UnusedNameLocalBind`
+  provenance (the code stays live for the others): a let- or where-bound
+  function or variable, or a variable of a local pattern binding, that
+  nothing uses. A name beginning with an underscore is never reported; the
+  GHCi prompt counts a statement's binders as used (`tcUserStmt`).
+- Groups: `-W`, `-Wunused-binds` (which now means the top-level and pattern
+  flags).
+- Files: compiler 6, libraries 8, utils 2, nofib 70, testsuite 227, docs 1,
+  Hadrian 1, CLAUDE.md; corpus 80.
+- Lines: +805 −1,058, net −253.
+- Notes: Use is transitive from the body: `_x = f y` leaves `y` reported and
+  `!_ = e` keeps nothing in `e` alive. A test's dead subject takes an
+  underscore, as the renamer error preempts the typechecker's.

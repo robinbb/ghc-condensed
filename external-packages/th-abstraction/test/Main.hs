@@ -582,8 +582,8 @@ polyTest =
 gadtFamTest :: IO ()
 gadtFamTest =
   $(do info <- reifyDatatype 'MkGadtFam1
-       let names@[c,d,e,q]       = map mkName ["c","d","e","q"]
-           [cTvb,dTvb,eTvb,qTvb] = map (\v -> kindedTV v starK) names
+       let names@[_c,_d,e,q]       = map mkName ["c","d","e","q"]
+           [cTvb,dTvb,_eTvb,_qTvb] = map (\v -> kindedTV v starK) names
            [cTy,dTy,eTy,qTy]     = map VarT names
            [cSig,dSig]           = map (\v -> SigT v starK) [cTy,dTy]
        validateDI info
@@ -670,7 +670,7 @@ famLocalDecTest2 =
        info <- normalizeDec dec
        let names            = map mkName ["a", "b"]
            [aTvb,bTvb]      = map plainTV names
-           vars@[aVar,bVar] = map (VarT . mkName) ["a", "b"]
+           [aVar,bVar]      = map (VarT . mkName) ["a", "b"]
        validateDI info
          DatatypeInfo
            { datatypeName      = ''FamLocalDec2

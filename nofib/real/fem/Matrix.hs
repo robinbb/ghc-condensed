@@ -80,7 +80,7 @@ incrmat m s =
 matsub m (i,j) =
 	vecsub elements ((i-1)*nc+j)
 	where
-	MAT (nr,nc) elements = m
+	MAT (_,nc) elements = m
 
 mmatvec m v =
         makevec nr ( \ i -> sum [ (matsub m (i,j)) * (vecsub v j)

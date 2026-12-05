@@ -2,39 +2,39 @@
 tcfail203.hs:31:11: warning: [GHC-21030] [-Wunbanged-strict-patterns (in -Wextra)]
     Pattern bindings containing unlifted types should use
     an outermost bang pattern:
-      (I# x) = 5
+      (I# _x) = 5
 
 tcfail203.hs:34:11: warning: [GHC-21030] [-Wunbanged-strict-patterns (in -Wextra)]
     Pattern bindings containing unlifted types should use
     an outermost bang pattern:
-      (b, I# x) = (True, 5)
+      (_b, I# _x) = (True, 5)
 
 tcfail203.hs:37:11: warning: [GHC-21030] [-Wunbanged-strict-patterns (in -Wextra)]
     Pattern bindings containing unlifted types should use
     an outermost bang pattern:
-      (# b, I# x #) = (# True, 5 #)
+      (# _b, I# _x #) = (# True, 5 #)
 
 tcfail203.hs:40:11: warning: [GHC-21030] [-Wunbanged-strict-patterns (in -Wextra)]
     Pattern bindings containing unlifted types should use
     an outermost bang pattern:
-      (# b, x #) = (# True, 5# #)
+      (# _b, _x #) = (# True, 5# #)
 
 tcfail203.hs:43:11: warning: [GHC-21030] [-Wunbanged-strict-patterns (in -Wextra)]
     Pattern bindings containing unlifted types should use
     an outermost bang pattern:
-      (I# !x) = 5
+      (I# !_x) = 5
 
 tcfail203.hs:46:11: warning: [GHC-21030] [-Wunbanged-strict-patterns (in -Wextra)]
     Pattern bindings containing unlifted types should use
     an outermost bang pattern:
-      (b, !(I# x)) = (True, 5)
+      (_b, !(I# _x)) = (True, 5)
 
 tcfail203.hs:49:11: warning: [GHC-21030] [-Wunbanged-strict-patterns (in -Wextra)]
     Pattern bindings containing unlifted types should use
     an outermost bang pattern:
-      (# b, !(I# x) #) = (# True, 5 #)
+      (# _b, !(I# _x) #) = (# True, 5 #)
 
 tcfail203.hs:52:11: warning: [GHC-21030] [-Wunbanged-strict-patterns (in -Wextra)]
     Pattern bindings containing unlifted types should use
     an outermost bang pattern:
-      (# b, !x #) = (# True, 5# #)
+      (# _b, !_x #) = (# True, 5# #)

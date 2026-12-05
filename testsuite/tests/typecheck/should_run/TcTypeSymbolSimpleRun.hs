@@ -1,7 +1,6 @@
 {-# LANGUAGE TypeOperators, TypeFamilies #-}
 module Main(main) where
 import Data.Eq (Eq((==)))
-import Text.Show (Show(show))
 import System.IO (IO, print)
 import GHC.TypeLits
 import Data.Proxy
@@ -21,5 +20,3 @@ main = print [ symbolVal (tappend (Proxy :: Proxy "abc") (Proxy :: Proxy "ab"))
              , let (p, q) = tappend2 (Proxy :: Proxy "")
                in (symbolVal p, symbolVal q) == ("", "")
              ]
-  where
-  sh x = show (natVal x)

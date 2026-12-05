@@ -3,4 +3,4 @@ module M where
 
 f = case () of
   () -> ()
-  where x = x
+  where _x = _x

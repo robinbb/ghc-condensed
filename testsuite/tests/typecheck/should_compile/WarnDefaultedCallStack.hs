@@ -32,8 +32,8 @@ topLevelExplicitEmptyCallStackNoWarning = withEmptyCallStack $ do
     localWarns = intCs + localNoWarning
 
     -- Implicit parameters of type CallStack also default.
-    implicitWarns :: CallStack
-    implicitWarns = ?other
+    _implicitWarns :: CallStack
+    _implicitWarns = ?other
 
     localNoWarning :: HasCallStack => Int
     localNoWarning = intCs + nestedNoWarning

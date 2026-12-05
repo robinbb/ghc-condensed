@@ -23,5 +23,5 @@ newtype instance DF = MkDF3a (# Int#, Word# #)
 
 go = 1
   where
-    x :: DF @IntRep
-    x = MkDF1a 3#
+    _x :: DF @IntRep
+    _x = MkDF1a 3#

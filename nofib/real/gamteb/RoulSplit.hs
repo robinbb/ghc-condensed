@@ -29,7 +29,7 @@ roulet (Part pos dir w e eIndx cell seed) =
 		[(nr,1), (nrk,1), (wrl,w)], True)
 	where
 	    (r1, r2) = genRand seed
-	    (seed', r3) = genRand r2
+	    (seed', _) = genRand r2
 
 
 -- split a particle into two

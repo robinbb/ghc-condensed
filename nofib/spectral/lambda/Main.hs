@@ -208,10 +208,6 @@ simpleEval env (Add u v) =
     do {u' <- simpleEvalCon env u;
 	v' <- simpleEvalCon env v;
 	return (Con (u' + v'))}
-    where
-    addCons (Con a) (Con b) = return (Con (a+b))
-    addCons (Con _) b = error ("type error in second arg of Add: " ++ pp b)
-    addCons a (Con _) = error ("type error in first arg of Add: " ++ pp a)
 simpleEval env f@(Lam x b) =
     return (Thunk f env)  -- return a closure!
 simpleEval env (App u v) =

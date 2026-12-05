@@ -294,8 +294,8 @@ test0 xxxx = tautp (apply_subst subst0 theorem)
                   (append (append x y) z,       append x (append y z))]
         cons a b
                 = Fun CONS [a,b] []
-        consp a = Fun CONSP [a] [
-                  (consp (cons x y),            true)]
+        _consp a = Fun CONSP [a] [
+                  (_consp (cons x y),            true)]
         difference a b                  -- natural numbers
                 = Fun DIFFERENCE [a,b] [
                   (difference x x,                      zero),
@@ -305,9 +305,9 @@ test0 xxxx = tautp (apply_subst subst0 theorem)
                   (difference (plus y (plus x z)) x,    plus y z),
                   (difference (add1 (plus y z)) z,      add1 y),
                   (difference (add1 (add1 x)) two,      x)]
-        divides a b
+        _divides a b
                 = Fun DIVIDES [a,b] [
-                  (divides x y,                 zerop (remainder y x))]
+                  (_divides x y,                 zerop (remainder y x))]
         equal a b
                 = Fun EQUAL [a,b] [
                   (equal (plus x y) zero,       and_ (zerop x) (zerop y)),
@@ -332,32 +332,32 @@ test0 xxxx = tautp (apply_subst subst0 theorem)
                   (equal (lessp x y) z,         if_ (lessp x y)
                                                     (equal true z)
                                                     (equal false z))]
-        even_ a = Fun EVEN [a] [
-                  (even_ x,                     if_ (zerop x)
+        _even_ a = Fun EVEN [a] [
+                  (_even_ x,                     if_ (zerop x)
                                                     true
-                                                    (odd_ (sub1 x)))]
-        exp_ a b
+                                                    (_odd_ (_sub1 x)))]
+        _exp_ a b
                 = Fun EXP [a,b] [
-                  (exp_ x (plus y z),           times (exp_ x y) (exp_ x z)),
-                  (exp_ x (times y z),          exp_ (exp_ x y) z)]
+                  (_exp_ x (plus y z),           times (_exp_ x y) (_exp_ x z)),
+                  (_exp_ x (times y z),          _exp_ (_exp_ x y) z)]
         f a     = Fun F [a] []
         four    = Fun FOUR [] [
                   (four,                        add1 (add1 two))]
-        gcd_ a b
+        _gcd_ a b
                 = Fun GCD [a,b] [
-                  (gcd_ x y,                     gcd_ y x),
-                  (gcd_ (times x z) (times y z), times z (gcd_ x y))]
-        greatereqp a b
+                  (_gcd_ x y,                     _gcd_ y x),
+                  (_gcd_ (times x z) (times y z), times z (_gcd_ x y))]
+        _greatereqp a b
                 = Fun GREATEREQP [a,b] [
-                  (greatereqp x y,              not_ (lessp x y))]
-        greaterp a b
+                  (_greatereqp x y,              not_ (lessp x y))]
+        _greaterp a b
                 = Fun GREATERP [a,b] [
-                  (greaterp x y,                lessp y x)]
+                  (_greaterp x y,                lessp y x)]
         if_ a b c
                 = Fun IF [a,b,c] [
                   (if_ (if_ x y z) u w,         if_ x (if_ y u w) (if_ z u w))]
-        iff a b = Fun IFF [a,b] [
-                  (iff x y,                     and_ (implies x y)
+        _iff a b = Fun IFF [a,b] [
+                  (_iff x y,                     and_ (implies x y)
                                                      (implies y x))]
         implies a b
                 = Fun IMPLIES [a,b] [
@@ -368,9 +368,9 @@ test0 xxxx = tautp (apply_subst subst0 theorem)
                   (length_ (cons x (cons y (cons z (cons u w)))),
                                                 plus four (length_
                                                 w))]
-        lesseqp a b
+        _lesseqp a b
                 = Fun LESSEQP [a,b] [
-                  (lesseqp x y,                 not_ (lessp y x))]
+                  (_lesseqp x y,                 not_ (lessp y x))]
         lessp a b
                 = Fun LESSP [a,b] [
                   (lessp (remainder x y) y,     not_ (zerop y)),
@@ -381,21 +381,21 @@ test0 xxxx = tautp (apply_subst subst0 theorem)
                                                 and_ (not_ (zerop z))
                                                      (lessp x y)),
                   (lessp y (plus x y),          not_ (zerop x))]
-        listp a = Fun LISTP [a] [
-                  (listp x,                     or_ (nilp x) (consp x))]
+        _listp a = Fun LISTP [a] [
+                  (_listp x,                     or_ (_nilp x) (_consp x))]
         member a b
                 = Fun MEMBER [a,b] [
                   (member x (append y z),       or_ (member x y) (member x z)),
                   (member x (reverse_ y),       member x y)]
-        nilp a  = Fun NILP [a] [
-                  (nilp x,                      equal x nil)]
-        nlistp a
+        _nilp a  = Fun NILP [a] [
+                  (_nilp x,                      equal x nil)]
+        _nlistp a
                 = Fun NLISTP [a] [
-                  (nlistp x,                    not_ (listp x))]
+                  (_nlistp x,                    not_ (_listp x))]
         not_ a  = Fun NOT [a] [
                   (not_ x,                      if_ x false true)]
-        odd_ a  = Fun ODD [a] [
-                  (odd_ x,                      even_ (sub1 x))]
+        _odd_ a  = Fun ODD [a] [
+                  (_odd_ x,                      _even_ (_sub1 x))]
         one     = Fun ONE [] [
                   (one,                         add1 zero)]
         or_ a b = Fun OR [a,b] [
@@ -422,8 +422,8 @@ test0 xxxx = tautp (apply_subst subst0 theorem)
                 = Fun REVERSE [a] [
                   (reverse_ (append x y),       append (reverse_ y)
                                                        (reverse_ x))]
-        sub1 a  = Fun SUB1 [a] [
-                  (sub1 (add1 x),               x)]
+        _sub1 a  = Fun SUB1 [a] [
+                  (_sub1 (add1 x),               x)]
         times a b
                 = Fun TIMES [a,b] [
                   (times x (plus y z),          plus (times x y) (times x z)),
@@ -581,16 +581,16 @@ or a truth value.  Haskell's strong typing is a great bonus here.
            (equal (eqp x y)
                   (equal (fix x)
                          (fix y)))
-           (equal (greaterp x y)
+           (equal (_greaterp x y)
                   (lessp y x))
-           (equal (lesseqp x y)
+           (equal (_lesseqp x y)
                   (not (lessp y x)))
-           (equal (greatereqp x y)
+           (equal (_greatereqp x y)
                   (not (lessp x y)))
            (equal (boolean x)
                   (or (equal x (t))
                       (equal x (f))))
-           (equal (iff x y)
+           (equal (_iff x y)
                   (and (implies x y)
                        (implies y x)))
            (equal (even1 x)
@@ -603,7 +603,7 @@ or a truth value.  Haskell's strong typing is a great bonus here.
                   (fact-loop i 1))
            (equal (reverse- x)
                   (reverse-loop x (nil)))
-           (equal (divides x y)
+           (equal (_divides x y)
                   (zerop (remainder y x)))
            (equal (assume-true var alist)
                   (cons (cons var (t))
@@ -811,10 +811,10 @@ or a truth value.  Haskell's strong typing is a great bonus here.
                   (value x a))
            (equal (equal (flatten x)
                          (cons y (nil)))
-                  (and (nlistp x)
+                  (and (_nlistp x)
                        (equal x y)))
-           (equal (listp (gopher x))
-                  (listp x))
+           (equal (_listp (gopher x))
+                  (_listp x))
            (equal (samefringe x y)
                   (equal (flatten x)
                          (flatten y)))
@@ -912,9 +912,9 @@ or a truth value.  Haskell's strong typing is a great bonus here.
                       (nil)
                       (zero)))
            (equal (last (append a b))
-                  (if (listp b)
+                  (if (_listp b)
                       (last b)
-                      (if (listp a)
+                      (if (_listp a)
                           (cons (car (last a))
                                 b)
                           b)))
@@ -928,11 +928,11 @@ or a truth value.  Haskell's strong typing is a great bonus here.
                       (assignment x a)
                       (assignment x b)))
            (equal (car (gopher x))
-                  (if (listp x)
+                  (if (_listp x)
                       (car (flatten x))
                       (zero)))
            (equal (flatten (cdr (gopher x)))
-                  (if (listp x)
+                  (if (_listp x)
                       (cdr (flatten x))
                       (cons (zero)
                             (nil))))

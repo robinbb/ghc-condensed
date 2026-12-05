@@ -465,7 +465,6 @@ digammaTestIntegers :: Double -> Bool
 digammaTestIntegers eps
   = all (uncurry $ eq eps) $ take 3000 digammaInt
   where
-    ok approx exact = approx
     -- Harmonic numbers starting from 0
     harmN = scanl (\a n -> a + 1/n) 0 [1::Rational .. ]
     gam   = 0.57721566490153286060

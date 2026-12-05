@@ -1489,7 +1489,7 @@ the work:
 >   (ns1, ELam args' body')
 >   where
 >   (ns1, args') = mapAccuml newBinder ns args
->   (ns2, body') = rename_e (assocBinders args args' ++ env) ns1 body
+>   (_, body') = rename_e (assocBinders args args' ++ env) ns1 body
 
 > rename_e env ns (ELet isRec defns body) =
 >   (ns3, ELet isRec (zip binders' rhss') body')

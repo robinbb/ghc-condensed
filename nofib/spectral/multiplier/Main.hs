@@ -152,7 +152,7 @@ traceMult width wordsize limit xs =
 
 runMult :: Int -> Int -> [(Int,Int)] -> String
 runMult wordsize limit xs = show dummy ++ "\n"
-  where (as,bs,ready,ra,rb,prod) = multsys wordsize xs
+  where (_,_,ready,_,_,_) = multsys wordsize xs
         dummy = (sum (take limit ready)) :: Int
 
 -------------------------------------------------------------------
@@ -184,7 +184,7 @@ multiplier :: Int -> B -> W -> W -> (B,W,W,W)
 multiplier k start a b = (ready, regA, regB, regP)
   where
     regP = wlat (2*k) (wmux1 (2*k) start sum (rept (2*k) zerO))
-    (ovfl,sum) = add (2*k) regP (wmux1 (2*k) lsbB
+    (_,sum) = add (2*k) regP (wmux1 (2*k) lsbB
                    (rept (2*k) zerO) regA) zerO
     regA = wlat (2*k) (wmux1 (2*k) start (shl (2*k) regA)
                    (rept k zerO ++ a))

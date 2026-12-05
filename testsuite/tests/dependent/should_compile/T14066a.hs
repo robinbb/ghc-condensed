@@ -44,8 +44,8 @@ data S (a :: Type -> Type) where
   MkS :: S a
 
 f :: forall k (a :: k). Proxy a -> T a -> ()
-f _ MkT = let y :: S a
-              y = MkS
+f _ MkT = let _y :: S a
+              _y = MkS
           in ()
 
 -- This is questionable. Should we use the RHS to determine dependency? It works

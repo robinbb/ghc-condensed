@@ -365,7 +365,7 @@ map_fn map_symbol map_const
 	  map_data n (dc:dcL) tmLL inf
 		= (map_dec n dc:dcL,tmLL1,inf1)
 		  where
-		  (dcL1,tmLL1,inf1) = map_data (n+1) dcL tmLL inf
+		  (_,tmLL1,inf1) = map_data (n+1) dcL tmLL inf
 
 
 

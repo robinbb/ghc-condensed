@@ -24,8 +24,8 @@ main :: IO ()
 main = print (f 1 "", g 'a' 2, h True 3)
   where
     f xf yf = ( xf :: Int
-              , let ff $(do printTypeOf("yf")
-                            [p| z |]
+              , let _ff $(do printTypeOf("yf")
+                             [p| z |]
                         ) = z :: $(do printTypeOf("z")
                                       [t| () |]
                                   )

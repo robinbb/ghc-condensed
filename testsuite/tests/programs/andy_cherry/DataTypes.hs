@@ -543,7 +543,6 @@
                 Nothing -> ""
                 Just p -> "EnPassant:" ++ userFormatFile p ])
     where
-       make n str = take n (str ++ repeat ' ')
        lookupPlace :: Int -> Int -> BoardSquare
        lookupPlace x' y' = arr ! (x',y')
 

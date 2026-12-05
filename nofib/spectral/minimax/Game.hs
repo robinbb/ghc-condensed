@@ -24,7 +24,7 @@ alternate _ _ _ b | static b == XWin = []
 alternate _ _ _ b | static b == OWin = []
 alternate player f g board = move:alternate opposition g f board'
 	where
-	move@(board',eval) = best f possibles scores
+	move@(board',_) = best f possibles scores
 	scores = map (bestMove opposition g f) possibles
 	possibles = newPositions player board
 	opposition = opposite player

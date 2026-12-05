@@ -272,12 +272,10 @@ get_tree dset thy styp spec errmesg
                   	  tr  = Tree gl [] NONE ( \ x y -> y ) NONE
                   	  gl  = Goal NONE NONE NONE uid obj True sg lt
                   	  lt = [] --create_lookup_table isg
-                  	  at = [] --defaults
                   	  gst = ( 0 , [] , default_tag_tbl )
 
 	  exp _ = error "unimplemented in get_tree"
           sg  = empty --erestore_Sgn (ds,ty)
-	  isg = internal_Sgn sg
 
 {-
                     handle

@@ -68,7 +68,7 @@ happyReduce_1 = happySpecReduce_1 1 reduction where {    -- ##
   reduction
         (HappyAbsSyn2  happy_var_1)
          =  HappyAbsSyn1
-                 (\p -> let q = map (\(x,y) -> (x,y p)) happy_var_1 in  (10.1))
+                 (\p -> let _q = map (\(x,y) -> (x,y p)) happy_var_1 in  (10.1))
 ;
   reduction _  = notHappyAtAll }
 

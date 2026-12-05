@@ -33,8 +33,8 @@ instance (Generic a, ForallAuxCoercible a rep) => Generic (ViaRep a rep) where
   co :: Coercion (Rep a x) (rep x) -> Rep a x -> rep x
   co = undefined
 
-  c :: Dict (ForallAuxCoercible a rep)
-  c = Dict
+  _c :: Dict (ForallAuxCoercible a rep)
+  _c = Dict
 
 -- This caused a Core Lint error on GHC 9.0:
 --

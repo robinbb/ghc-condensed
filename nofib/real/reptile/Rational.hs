@@ -33,7 +33,7 @@ rdiv (x,y) (u,v) = norm (x * v, y * u)
 
 --CR removed unnecessary normalisation, renamed as rmin
 rmin (x,y) (u,v) = if a > 0 then (u,v) else (x,y)
-                   where (a,b) = rsub (x,y) (u,v)
+                   where (a,_) = rsub (x,y) (u,v)
 
 --CR removed unnecessary normalisation
 rabs :: (Int, Int) -> (Int, Int)

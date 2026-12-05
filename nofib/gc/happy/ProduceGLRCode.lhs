@@ -203,7 +203,7 @@ the driver and data strs (large template).
 >     . table_text
 
 >   lib_content imps opts lib_text
->    = let (pre,drop_me:post) = break (== "fakeimport DATA") $ lines lib_text
+>    = let (pre,_:post) = break (== "fakeimport DATA") $ lines lib_text
 >      in
 >      unlines [ "{-# OPTIONS " ++ opts ++ " #-}\n"
 >	       , comment "driver" ++ "\n"
@@ -323,7 +323,6 @@ It also shares identical reduction values as CAFs
 >       LR'Multiple rs r@(LR'Reduce{})
 >	                 -> "Reduce " ++ mkReds (r:rs)
 >    where
->     rule r  = lookupProdNo g r
 >     mkReds rs = "[" ++ tail (concat [ "," ++ mkRed r | LR'Reduce r _ <- rs ]) ++ "]"
 
 >   mkRed r = "red_" ++ show r

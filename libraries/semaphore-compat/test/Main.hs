@@ -871,8 +871,7 @@ robustnessTests = testGroup "robustness"
           awaitPoolValue srv 1
     , testCase "cancel-vs-complete race: no token leak" $
         withFreshSemaphore 1 $ \srv -> do
-          let sem = serverClientSemaphore srv
-              name = semaphoreIdentifier (clientSemaphoreName (serverClientSemaphore srv))
+          let name = semaphoreIdentifier (clientSemaphoreName (serverClientSemaphore srv))
           forM_ [1..10 :: Int] $ \_ -> do
             conn <- openSemaphore name >>= unwrapSem
             connTok <- waitOnSemaphore conn

@@ -85,12 +85,6 @@
        sameQueening _ _ = True
 
        move_txt = createShortMove the_correct_move "" brd
-       corr_txt = 
-           userFormatBoardPos 
-               (extractSrcFromPlayMove the_correct_move) ++
-           userFormatBoardPos
-               (extractDestFromPlayMove the_correct_move) 
-               {- queening ?? -}
        new_brd = makeAMove brd the_correct_move
 
 
@@ -109,8 +103,6 @@
    where
 
 
-
-       move_colour = getMoveColour mv
 
        debug   = {- trace (
                {- userFormat brd ++ -}
@@ -148,12 +140,6 @@
                     (map (extractSrcFromPlayMove) correct_dest)
 
        move_txt = createShortMove the_correct_move disamb brd
-       corr_txt = 
-           userFormatBoardPos 
-               (extractSrcFromPlayMove the_correct_move) ++
-           userFormatBoardPos
-               (extractDestFromPlayMove the_correct_move) 
-               {- queening -}
        new_brd = makeAMove brd the_correct_move
  --partain: findAMove _ _ _ brd = error ("strange move: ")
 

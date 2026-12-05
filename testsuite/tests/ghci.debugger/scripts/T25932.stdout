@@ -6,7 +6,7 @@ _result :: IO () = _
 Stopped in Main.main, T25932.hs:10:3-12
 _result :: IO () = _
 args :: [String] = []
-Stopped in Main.main, T25932.hs:11:3-16
+Stopped in Main.main, T25932.hs:11:3-17
 _result :: IO () = _
 args :: [String] = []
 y :: String = _

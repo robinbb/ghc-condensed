@@ -12,5 +12,5 @@ type All :: Type -> Type -> Constraint
 class All T1 xs => All c xs
 repo :: forall (a :: Type). All T2 a => a -> a
 repo x =
-    let y = undefined @a
+    let _y = undefined @a
     in x

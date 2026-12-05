@@ -1,8 +1,8 @@
 module T23740j where
 
 x :: ()
-x = ()
+x = a
   where
-    a = a
-    f :: a -> a
-    f = f
+    a = ()
+    _f :: a -> a
+    _f = _f

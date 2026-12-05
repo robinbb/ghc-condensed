@@ -110,7 +110,7 @@ data PieceCont a b = Windows [FunctionWindow a b]
 instance Signal PieceCont where
   mapSignal (Windows []) t = toPhysical 0.0
   mapSignal (Windows wl) t = (mapSignal s) (toPhysical t')
-      where (t', (Window z e s), wl') = getWindow 0.0 (fromPhysical t) wl
+      where (t', (Window _ _ s), _) = getWindow 0.0 (fromPhysical t) wl
   toSig = PieceContRep
 getWindow:: (Physical a, Physical b) =>
             Float -> Float -> [ FunctionWindow a b ] ->
@@ -121,7 +121,7 @@ getWindow st t [] = (t, Window LocalZero e f, [])
 getWindow st t (w:wl) = if t' <= wt then (t',w,w:wl)
                         else getWindow (st+wt) t wl
     where wt = eventOccurs e t'
-          (Window z e s) = w
+          (Window z e _) = w
           t' = if z == LocalZero then t-st else t
 (|>) :: (Physical a, Physical b) => FunctionWindow a b ->
         PieceCont a b -> PieceCont a b

@@ -76,20 +76,6 @@ genUpTo d = result
      recurse con = gmapM (\_ -> genUpTo (d-1))
                          (fromConstr con)
 
-     -- We could also deal with primitive types easily.
-     -- Then we had to use cons' instead of cons.
-     --
-     cons' :: [Constr]
-     cons' = case dataTypeRep ty of
-              AlgRep cons'' -> cons''
-              IntRep        -> [mkIntegralConstr ty 0]
-              FloatRep      -> [mkIntegralConstr ty 0]
-              CharRep       -> [mkCharConstr ty 'x']
-              NoRep         -> []
-      where
-        ty = dataTypeOf (head result)
-
-
 -- For silly tests
 data T0 = T0 T1 T2 T3 deriving (Show, Eq, Data)
 data T1 = T1a | T1b   deriving (Show, Eq, Data)

@@ -222,14 +222,14 @@ test_spanList =
 
 prop_merge xs ys =
     merge (sort xs) (sort ys) == sort (xs ++ ys)
-          where types = xs :: [Int]
+          where _types = xs :: [Int]
 
 -- test_mergeBy =
 --     qctest "test_mergeBy" prop_mergeBy
 
 prop_mergeBy xs ys =
     mergeBy cmp (sortBy cmp xs) (sortBy cmp ys) == sortBy cmp (xs ++ ys)
-          where types = xs :: [Int]
+          where _types = xs :: [Int]
                 cmp = compare
 
 tests = TestList [-- test_merge,

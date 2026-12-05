@@ -31,8 +31,8 @@ spec :: Spec
 spec = describe "MaybeFieldDefs" $ do
     it "should support literal `Maybe` declaration in entity definition" $ do
         let
-            mkAccount :: Maybe String -> String -> Account
-            mkAccount = Account
+            _mkAccount :: Maybe String -> String -> Account
+            _mkAccount = Account
         compiles
 
 compiles :: Expectation

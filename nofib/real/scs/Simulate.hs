@@ -95,12 +95,12 @@ prepare circuit dt = (v_map circa initial, m_map circa solve, m_map circa integr
 	derivative				= matrix deriv
 	initial					= vector init
 
-	(l1, u1, i1)				= gauss_jordan               elements
-	(l2, u2, i2)				= gauss_jordan (m_transpose  elements)
+	(l1, _, i1)				= gauss_jordan               elements
+	(l2, _, i2)				= gauss_jordan (m_transpose  elements)
 	constraint				=                            m_select_rows l1 i1
 	freedom					=               m_transpose (m_select_rows l2 i2)
 
-	(l3, u3, i3)				= gauss_jordan (m_mul constraint (m_mul derivative freedom))
+	(l3, _, i3)				= gauss_jordan (m_mul constraint (m_mul derivative freedom))
 	inverse3		| l3 == []	= i3
 				| otherwise	= error "illegal circuit"
 	correct			| l1 == []	= m_zero size
@@ -111,7 +111,7 @@ prepare circuit dt = (v_map circa initial, m_map circa solve, m_map circa integr
 	solve					= m_mul correct_output (m_mul i1 correct_state)
 
 	scaled_derivative			= m_map (* (dt / 2)) (m_mul derivative solve)
-	(l4, u4, i4)				= gauss_jordan (m_sub (m_unit size) scaled_derivative)
+	(l4, _, i4)				= gauss_jordan (m_sub (m_unit size) scaled_derivative)
 	integrate		| l4 == []	= m_mul i4     (m_add (m_unit size) scaled_derivative)
 				| otherwise	= error "unlucky choice of dt - try a smaller one"
 

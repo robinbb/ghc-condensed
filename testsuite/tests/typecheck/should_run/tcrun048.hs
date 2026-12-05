@@ -7,7 +7,7 @@ import System.IO (IO, putStrLn)
 import GHC.Exts (Int#, Double#)
 
 main :: IO ()
-main = let f = int2Integer# 0# in putStrLn ""
+main = let _f = int2Integer# 0# in putStrLn ""
 
 
 {-# NOINLINE int2Integer# #-}

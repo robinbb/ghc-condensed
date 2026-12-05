@@ -12,7 +12,7 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 
 f x = let (p::a,q::a) = x in (q::a,p)
 
-g a b = let y::a = a in
+g a b = let _y::a = a in
         let  v :: a
              v = b
          in v

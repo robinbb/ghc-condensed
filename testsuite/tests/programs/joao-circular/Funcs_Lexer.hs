@@ -112,8 +112,7 @@ lexSTR cs =
       ("print",rest) -> Tprint : lexer rest
       (var,rest)     -> TIdent var : lexer rest
 
-isLegalChar c = let x = ord c
-                in (isAlpha c) || (isDigit c) || (c == '_') 
+isLegalChar c = (isAlpha c) || (isDigit c) || (c == '_')
 
 runScan = do s <- readFile "input"
              let t = lexer s

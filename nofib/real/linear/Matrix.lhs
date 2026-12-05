@@ -290,8 +290,8 @@ zero_block :: Int -> Int -> Matrix -> Block
 zero_block i j m
    = mkblock (rep nrows (rep ncols 0))
      where
-       (nrows,junk1) = block_size (head (getrow i m))
-       (junk2,ncols) = block_size (head (getcol j m))
+       (nrows,_) = block_size (head (getrow i m))
+       (_,ncols) = block_size (head (getcol j m))
        block_size (r,c,b) = bsize b
 
 \end{code}

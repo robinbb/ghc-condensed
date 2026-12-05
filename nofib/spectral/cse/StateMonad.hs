@@ -56,7 +56,7 @@ mif c t f         = c               `bind` \cond ->
 -- Specific utilities for state monads ---------------------------------------
 
 startingWith      :: SM s a -> s -> a
-m `startingWith` v = answer where (final,answer) = m v
+m `startingWith` v = answer where (_,answer) = m v
 
 fetch             :: SM s s
 fetch              = \s -> (s,s)

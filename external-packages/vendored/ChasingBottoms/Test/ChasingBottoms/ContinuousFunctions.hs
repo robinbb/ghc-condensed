@@ -450,7 +450,7 @@ makeResult = transform (frequency' $ (1, return bottom) : others)
 
   handle noConstrs con =
     (freq, fromConstrM makeResult con :: MakeResult a)
-    where noArgs = glength (fromConstr con :: a)
+    where
           -- Aim for at most 10% bottoms (on average).
           freq = 1 `max` ceiling (9 / noConstrs)
 

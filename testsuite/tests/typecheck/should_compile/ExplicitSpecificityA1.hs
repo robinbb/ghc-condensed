@@ -38,11 +38,11 @@ foo5 :: forall {a} b. a -> b -> b
 foo5 _ x = x
 
 bar1 :: ()
-bar1 = let { x1 = foo1 42
-           ; x2 = foo2 @Int 42
-           ; x3 = foo3 42
-           ; x4 = foo4 @Bool True 42
-           ; x5 = foo5 @Int True 42
+bar1 = let { _x1 = foo1 42
+           ; _x2 = foo2 @Int 42
+           ; _x3 = foo3 42
+           ; _x4 = foo4 @Bool True 42
+           ; _x5 = foo5 @Int True 42
            }
        in ()
 
@@ -60,12 +60,12 @@ data T5 k (a :: k) where C5 :: forall k (a::k). Proxy a -> T5 k a
 data T6 k a where C6 :: forall {k} (a::k). Proxy a -> T6 k a
 
 bar2 :: ()
-bar2 = let { x1 = C1 @Int 42
-           ; x2 = C2 @Type @Int Proxy
-           ; x3 = C3 @Type @Int Proxy
-           ; x4 = C4 @Int Proxy
-           ; x5 = C5 @Type @Int Proxy
-           ; x6 = C6 @Int Proxy
+bar2 = let { _x1 = C1 @Int 42
+           ; _x2 = C2 @Type @Int Proxy
+           ; _x3 = C3 @Type @Int Proxy
+           ; _x4 = C4 @Int Proxy
+           ; _x5 = C5 @Type @Int Proxy
+           ; _x6 = C6 @Int Proxy
            }
        in ()
 

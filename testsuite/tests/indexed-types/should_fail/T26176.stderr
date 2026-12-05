@@ -1,15 +1,15 @@
-T26176.hs:34:7: error: [GHC-64725]
+T26176.hs:34:8: error: [GHC-64725]
     • Cannot satisfy: FA t <= FB t
     • In the expression: bar @t
-      In an equation for ‘x’: x = bar @t
+      In an equation for ‘_x’: _x = bar @t
       In an equation for ‘foo’:
           foo
             = undefined
             where
-                a :: SNat 5
-                a = b
-                b :: SNat (FA t)
-                b = undefined
-                c :: SNat 3
+                _a :: SNat 5
+                _a = _b
+                _b :: SNat (FA t)
+                _b = undefined
+                _c :: SNat 3
                 ...
 

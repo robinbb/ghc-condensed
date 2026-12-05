@@ -1,6 +1,6 @@
 
-rn063.hs:12:9: warning: [GHC-40910] [-Wunused-local-binds (in -Wextra, -Wunused-binds)]
+rn063.hs:12:9: error: [GHC-40910]
     Defined but not used: ‘x’
 
-rn063.hs:15:9: warning: [GHC-40910] [-Wunused-local-binds (in -Wextra, -Wunused-binds)]
+rn063.hs:15:9: error: [GHC-40910]
     Defined but not used: ‘y’

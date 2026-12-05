@@ -8,5 +8,5 @@ doBye = return "bye"
 main = do
   args <- getArgs
   y <- doBye
-  let x = y:args
+  let _x = y:args
   doSomething

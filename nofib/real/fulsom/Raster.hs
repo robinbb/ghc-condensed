@@ -70,7 +70,7 @@ cout xy w       (Q_Full a ) = \ints -> (coutlines xy w a) ints
 cout (x,y) w (Q_Sub a l) = e . f . g . h
   where
     (l0:ll1) = l   ; (l1:ll2) = ll1
-    (l2:ll3) = ll2 ; (l3:ll4) = ll3
+    (l2:ll3) = ll2 ; (l3:_) = ll3
     e = cout (x  ,y  ) n (l0)
     f = cout (x+n,y  ) n (l1)
     g = cout (x  ,y+n) n (l2)
@@ -97,7 +97,7 @@ out xy w       (Q_Full a ) = \ints -> (outlines xy w a) ints
 out (x,y) w (Q_Sub a l) = e . f . g . h
   where
     (l0:ll1) = l   ; (l1:ll2) = ll1
-    (l2:ll3) = ll2 ; (l3:ll4) = ll3
+    (l2:ll3) = ll2 ; (l3:_) = ll3
     e = out (x  ,y  ) n (l0)
     f = out (x+n,y  ) n (l1)
     g = out (x  ,y+n) n (l2)

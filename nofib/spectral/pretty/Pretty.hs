@@ -54,7 +54,7 @@ data PrettyRep
   deriving ()
 ppShow width p
  = cShow seq
- where (MkPrettyRep seq ll emp sl) = p width False
+ where (MkPrettyRep seq _ _ _) = p width False
 {- !!! this seems to tickle an nhc bug (works w/ hbc)
  = case (p width False) of
       MkPrettyRep seq sl ll -> cShow seq
@@ -62,7 +62,7 @@ ppShow width p
 
 ppUnformatted p
  = cShow seq
- where (MkPrettyRep seq ll emp sl) = p 80 False
+ where (MkPrettyRep seq _ _ _) = p 80 False
       -- ToDo: ppUnformatted doesn't do anything yet
 ppNil    width is_vert = MkPrettyRep cNil 0 True (width >= 0)
 			 -- Doesn't fit if width < 0, otherwise, ppNil
@@ -123,8 +123,8 @@ ppAbove p1 p2 width is_vert
 	       False
  where
   nl = if emp1 `orL` emp2 then cNil else cNL
-  MkPrettyRep seq1 ll1 emp1 sl1 = p1 width True
-  MkPrettyRep seq2 ll2 emp2 sl2 = p2 width True
+  MkPrettyRep seq1 _ emp1 _ = p1 width True
+  MkPrettyRep seq2 ll2 emp2 _ = p2 width True
       -- ToDo: ditto about passing is_vert if empties
 ppAboves [] = ppNil
 ppAboves ps = foldr1 ppAbove ps
@@ -153,10 +153,10 @@ ppHang p1 n p2 width is_vert  -- This is a little bit stricter than it could
 		False
  where
   MkPrettyRep seq1 ll1 emp1 sl1 = p1 width      False
-  MkPrettyRep seq2 ll2 emp2 sl2 = p2 (width-(ll1+1)) False
+  MkPrettyRep seq2 ll2 _ sl2 = p2 (width-(ll1+1)) False
       -- ToDo: more "is_vert if empty" stuff
 
-  MkPrettyRep seq2' ll2' emp2' sl2' = p2 (width-n) False      -- ToDo: True?
+  MkPrettyRep seq2' ll2' _ _ = p2 (width-n) False      -- ToDo: True?
 ppSep []  width is_vert = ppNil width is_vert
 ppSep [p] width is_vert = p     width is_vert
 ppSep ps  width is_vert
@@ -165,7 +165,7 @@ ppSep ps  width is_vert
    else
       ppAboves ps width is_vert       -- Takes several lines
  where
-  pr@(MkPrettyRep seq ll emp sl) = ppCat ps width is_vert
+  pr@(MkPrettyRep _ _ _ sl) = ppCat ps width is_vert
 
 {- !!! suspected on same nhc-bug grounds
  = case (ppBesides ps width is_vert) of

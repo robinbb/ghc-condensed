@@ -24,7 +24,6 @@ import Prelude (fromInteger)
 
 import Data.List (iterate, (++))
 import Data.Char (Char)
-import Data.Eq (Eq((/=)))
 import Data.Int (Int)
 import Text.Show (Show(show))
 import Prelude (Fractional((/)), Num((+)))
@@ -111,10 +110,6 @@ showcg_state soln (Cg_stateC x r p q cnt)
      rjustify 25 (show (norm r)) ++ "\n"
      where
         err = vsub x soln
-        alpha = if qq /= 0 then rq / qq
-               else  0
-        rq = vdot r q
-        qq = vdot q q
 
 \end{code}
 

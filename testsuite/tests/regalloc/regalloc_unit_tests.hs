@@ -166,7 +166,7 @@ compileCmmForRegAllocStats logger home_unit dflags cmmFile ncgImplF us = do
                 $ zip [0.. (length collectedCmms)] collectedCmms
 
     where
-          [usa, usb, usc, usd] = take 4 . listSplitUniqSupply $ us
+          [_, _, usc, usd] = take 4 . listSplitUniqSupply $ us
           -- don't need debugging information
           dwarfFileIds = emptyUFM
           dbgMap = debugToMap []

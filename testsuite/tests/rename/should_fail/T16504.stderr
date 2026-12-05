@@ -1,4 +1,3 @@
-
 T16504.hs:7:1: error: [GHC-44432]
     The type signature for ‘simpleFuntcion’
       lacks an accompanying binding
@@ -13,6 +12,10 @@ T16504.hs:13:9: error: [GHC-44432]
     Suggested fix:
       Perhaps use ‘anotherFuntcion’ (Defined at T16504.hs:14:9)
 
+T16504.hs:14:9: error: [GHC-40910]
+    Defined but not used: ‘anotherFuntcion’
+
 T16504.hs:17:1: error: [GHC-44432]
     The type signature for ‘nonexistentFuntcion’
       lacks an accompanying binding
+

@@ -15,7 +15,7 @@ data P = P (MVar Bool)
 -- deadlocked.
 
 main = do
---  gcThread  -- with this thread enabled, no error
+--  _gcThread  -- with this thread enabled, no error
   mv <- newEmptyMVar
   let p = P mv
   addFinalizer p (set p)
@@ -26,7 +26,7 @@ main = do
     --
     -- this is just to demonstrate that it is only about the GC timing
     --
-    gcThread = forkIO $ let gc = do
+    _gcThread = forkIO $ let gc = do
                                    putStrLn "delay"
                                    threadDelay 100000
                                    putStrLn "gc"

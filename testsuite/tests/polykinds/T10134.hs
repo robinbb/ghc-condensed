@@ -13,7 +13,7 @@ data Dummy n d = Dummy { vec :: Vec n (Vec d Bool) }
 
 nextDummy :: Positive (2 L.* (n+d)) => Dummy n d -> Dummy n d
 nextDummy d = Dummy { vec = vec dFst }
-   where (dFst,dSnd) = nextDummy' d
+   where (dFst,_) = nextDummy' d
 
 nextDummy' :: Positive (2 L.* (n+d)) => Dummy n d -> ( Dummy n d, Bool )
 nextDummy' _ = undefined

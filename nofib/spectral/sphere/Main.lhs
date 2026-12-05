@@ -318,7 +318,7 @@ Transmit a ray through an object
 >           else (False, vecadd (vecmult newcol intens) colour)
 >       where
 >       newcontrib         = vecmult intens contrib
->       (is_tir, newdir)   = refractray index dir norm
+>       (_, newdir)        = refractray index dir norm
 >       nearpos            = vecadd pos (vecscale newdir epsilon)
 >       (is_hit, dist, sp) = trace world nearpos newdir
 >       newcol | is_hit    = shade lights sp nearpos newdir dist newcontrib
@@ -368,7 +368,7 @@ contribution to the object's colour
 > lightray :: Light -> Vector -> Vector -> Vector -> [Surfspec] -> Vector
 > lightray l pos norm refl surf =
 >      let
->        (ldir, dist) = lightdirection l pos
+>        (ldir, _) = lightdirection l pos
 >        cosangle = vecdot ldir norm      -- lightray is this far off normal
 >        (is_inshadow, lcolour) = shadowed pos ldir (lightcolour l)
 >      in
@@ -408,7 +408,7 @@ need to offset just a bit
 >                             then (False, lcolour)
 >                             else (True, lcolour)              -- for now
 >     where
->       (is_hit, dist, sp) = trace world (vecadd pos (vecscale dir epsilon)) dir
+>       (is_hit, _, _) = trace world (vecadd pos (vecscale dir epsilon)) dir
 
 --------------------------------------------------------------------------------
 sphere specific items

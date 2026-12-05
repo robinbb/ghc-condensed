@@ -102,43 +102,43 @@
 
 (LiteralsTest.hs:21:5,ITvocurly,[]),
 
-(LiteralsTest.hs:21:5-9,ITvarid "charH",[charH]),
+(LiteralsTest.hs:21:5-10,ITvarid "_charH",[_charH]),
 
-(LiteralsTest.hs:21:11,ITequal,[=]),
+(LiteralsTest.hs:21:12,ITequal,[=]),
 
-(LiteralsTest.hs:21:13-19,ITprimchar (SourceText "'\\x41'#") 'A',['\x41'#]),
+(LiteralsTest.hs:21:14-20,ITprimchar (SourceText "'\\x41'#") 'A',['\x41'#]),
 
 (LiteralsTest.hs:22:5,ITsemi,[]),
 
-(LiteralsTest.hs:22:5-8,ITvarid "intH",[intH]),
+(LiteralsTest.hs:22:5-9,ITvarid "_intH",[_intH]),
 
-(LiteralsTest.hs:22:10,ITequal,[=]),
+(LiteralsTest.hs:22:11,ITequal,[=]),
 
-(LiteralsTest.hs:22:12-16,ITprimint (SourceText "0004#") 4,[0004#]),
+(LiteralsTest.hs:22:13-17,ITprimint (SourceText "0004#") 4,[0004#]),
 
 (LiteralsTest.hs:23:5,ITsemi,[]),
 
-(LiteralsTest.hs:23:5-9,ITvarid "wordH",[wordH]),
+(LiteralsTest.hs:23:5-10,ITvarid "_wordH",[_wordH]),
 
-(LiteralsTest.hs:23:11,ITequal,[=]),
+(LiteralsTest.hs:23:12,ITequal,[=]),
 
-(LiteralsTest.hs:23:13-17,ITprimword (SourceText "005##") 5,[005##]),
+(LiteralsTest.hs:23:14-18,ITprimword (SourceText "005##") 5,[005##]),
 
 (LiteralsTest.hs:24:5,ITsemi,[]),
 
-(LiteralsTest.hs:24:5-10,ITvarid "floatH",[floatH]),
+(LiteralsTest.hs:24:5-11,ITvarid "_floatH",[_floatH]),
 
-(LiteralsTest.hs:24:12,ITequal,[=]),
+(LiteralsTest.hs:24:13,ITequal,[=]),
 
-(LiteralsTest.hs:24:14-18,ITprimfloat SourceText "3.20" False 320 % 1 -2 Base10,[3.20#]),
+(LiteralsTest.hs:24:15-19,ITprimfloat SourceText "3.20" False 320 % 1 -2 Base10,[3.20#]),
 
 (LiteralsTest.hs:25:5,ITsemi,[]),
 
-(LiteralsTest.hs:25:5-11,ITvarid "doubleH",[doubleH]),
+(LiteralsTest.hs:25:5-12,ITvarid "_doubleH",[_doubleH]),
 
-(LiteralsTest.hs:25:13,ITequal,[=]),
+(LiteralsTest.hs:25:14,ITequal,[=]),
 
-(LiteralsTest.hs:25:15-21,ITprimdouble SourceText "04.16" False 416 % 1 -2 Base10,[04.16##]),
+(LiteralsTest.hs:25:16-22,ITprimdouble SourceText "04.16" False 416 % 1 -2 Base10,[04.16##]),
 
 (LiteralsTest.hs:26:5,ITsemi,[]),
 

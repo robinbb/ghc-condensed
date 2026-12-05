@@ -95,8 +95,6 @@ test cases fast slow = case failing of
   where
     failing = dropWhile ( \(b,_,_,_) -> b)
               . map (\ x -> (slow x == fast x, slow x, fast x, x)) $ cases
-    expected = map slow cases
-    actual = map fast cases
 
 {-# NOINLINE test' #-}
 test' :: (Eq a, Show a, Num a) => [a] -> (a -> a) -> (a -> a) -> String

@@ -354,7 +354,7 @@ TODO: Yuck, this is messy, needs fixing in the AST!
 
 
 > toppragmas :: { ([ModulePragma L],[S],L) }
->           : open toppragmasaux close          { let (os,ss,ml) = $2 in (os,$1:ss++[$3],$1 <^^> $3) }
+>           : open toppragmasaux close          { let (os,ss,_) = $2 in (os,$1:ss++[$3],$1 <^^> $3) }
 
 > toppragmasaux :: { ([ModulePragma L],[S],Maybe L) }
 >               : toppragma optsemis toppragmasaux      { let (os,ss,ml) = $3;

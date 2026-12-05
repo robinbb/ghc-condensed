@@ -58,26 +58,26 @@ spec = describe "OverloadedLabels" $ do
 
     it "works for polymorphic labels" $ do
         let
-            name :: (_) => EntityField rec a
-            name = #name
+            _name :: (_) => EntityField rec a
+            _name = #name
 
-            UserName = name
-            OrganizationName = name
-            DogName = name
+            UserName = _name
+            OrganizationName = _name
+            DogName = _name
 
         compiles
 
     it "works for id labels" $ do
         let
             UserId = #id
-            orgId = #id :: EntityField Organization OrganizationId
+            _orgId = #id :: EntityField Organization OrganizationId
 
         compiles
 
     it "works for Primary labels" $ do
         let
             StudentId = #id
-            studentId = #id :: EntityField Student StudentId
+            _studentId = #id :: EntityField Student StudentId
 
         compiles
 

@@ -1,4 +1,4 @@
-import Prelude (fromInteger, negate)
+import Prelude (fromInteger)
 import Data.List (foldr, length, map)
 import Data.Bool (otherwise, (&&))
 import Data.Function (($), (.))
@@ -39,10 +39,6 @@ toBeIsToDoAndToDoIsToBeSaidConFuTse
             fromEnum
 main =
  toBeIsToDoAndToDoIsToBeSaidConFuTse(let h=a;t=x where x x=i(long x)x(h t x)
-                                                       q v w x z = - y w:x
-                                                       a = g q f
-                                                       f x y = justRight x
-                                                             && goodSize y
                                      in t)
 
 -- rittri@cs.chalmers.se ---------------------------------------------------

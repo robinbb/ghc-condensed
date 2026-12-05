@@ -51,7 +51,7 @@ do
   ty3 <- [t| D '(True, False) |]
   ty4 <- [t| D (False, True)  |]
   ClassI _ insts <- reify ''D
-  let [ty3', ty4'] = map (withoutSig . getType) insts
+  let [ty3', _] = map (withoutSig . getType) insts
 
   when (ty3 /= ty3') $ failMsg "C" ty3 ty3'
   -- The following won't work. See https://gitlab.haskell.org/ghc/ghc/issues/12853

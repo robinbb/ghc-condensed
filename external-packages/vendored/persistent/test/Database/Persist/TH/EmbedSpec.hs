@@ -140,8 +140,8 @@ spec = describe "EmbedSpec" $ do
     describe "EmbedThing" $ do
         it "generates the right constructor" $ do
             let
-                embedThing :: EmbedThing
-                embedThing = EmbedThing (Thing "asdf")
+                _embedThing :: EmbedThing
+                _embedThing = EmbedThing (Thing "asdf")
             pass
 
     describe "SelfEmbed" $ do
@@ -150,7 +150,7 @@ spec = describe "EmbedSpec" $ do
                 entityDef $ Proxy @SelfEmbed
         describe "fieldReference" $ do
             let
-                [nameField, selfField] = getEntityFields edef
+                [_nameField, selfField] = getEntityFields edef
             it "has self reference" $ do
                 fieldReference selfField
                     `shouldBe` NoReference

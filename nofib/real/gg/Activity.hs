@@ -44,7 +44,7 @@ processAct :: [Activities->Int] -> State -> Activities -> (Trace,State)
 processAct extractors (i,r,g,f,t) a@(Act n i' r' g' f' t')
                         = (trace, (i'+i,r'+r,g'+g,f'+f,t+t'))
 		where
-		trace@(T _ (m:_)) = makeTrace extractors n a
+		trace@(T _ (_:_)) = makeTrace extractors n a
 
 makeTrace fs n s = T n (f fs)
 	where

@@ -412,11 +412,10 @@ split_def (Def tm1 tm2 _)
 split_def (Decpair dc1 dc2 _)
 	= (Decpair dc3 dc4 [] , Pair tm1 tm6 tm5 [] [] , tm5)
 	  where	
-	  (dc3,tm1,tm2) = split_def dc1
+	  (dc3,tm1,_) = split_def dc1
 	  (dc4,tm3,tm4) = split_def dc2
 	  tm5 = shift_trm [] 1 (subst_trm dc1 tm4 tm1)
 	  tm6 = subst_trm dc1 tm3 tm1
-	  tm7 = Binder Sigma dc3 tm5 [] []
 
 --split_def _ = error "VTS_ERROR" -- ** exn
 

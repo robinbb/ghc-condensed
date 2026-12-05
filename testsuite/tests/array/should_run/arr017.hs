@@ -15,7 +15,7 @@ main = do
         --let n = (read arg) - 1 
         let n = 80
         let init = listArray (0,n) (repeat 1.0)
-        let (v:u:rest) = drop 19 $ iterate (eval_AtA_times_u n) init
+        let (v:u:_) = drop 19 $ iterate (eval_AtA_times_u n) init
         let vBv = sum [(u!i)*(v!i) |i<-[0..n]]
         let vv  = sum [(v!i)*(v!i) |i<-[0..n]]
         print $ sqrt (vBv/vv)

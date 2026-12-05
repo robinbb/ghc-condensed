@@ -113,7 +113,6 @@ checkScript sys spec = do
          cSeverity comment,
          cCode comment,
          cMessage comment)
-    getPosition = pcStartPos
 
 
 getErrors sys spec =

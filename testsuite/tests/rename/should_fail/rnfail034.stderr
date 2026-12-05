@@ -1,3 +1,5 @@
+rnfail034.hs:5:11: error: [GHC-40910] Defined but not used: ‘y’
+
 rnfail034.hs:5:11: error: [GHC-28329]
     Qualified name in binding position: M.y
 

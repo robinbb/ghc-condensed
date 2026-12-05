@@ -44,5 +44,5 @@ postInlineUnconditionally
 -- Alas!
 
   where
-    x = id
+    _x = id
 

@@ -8,6 +8,7 @@ import Control.Monad ((>>))
 import Prelude (fromInteger, negate)
 import Data.Bool (Bool(True))
 import System.IO (print)
+import Data.Function (const)
 import Prelude (Num((*), (+), (-)), undefined, (^))
 negatedExpression = - (3 + 4)
 
@@ -43,7 +44,7 @@ subtractionNotNegationPattern =
     let { 3 -4 = True } in (3 - 4)
 
 precedenceOfNegationCantBeChanged =
-    let { (-) = undefined; infix 9 - } in (- 3 * 4)
+    let { (-) = undefined; infix 9 - } in const (- 3 * 4) (-)
 
 negationCantBeQualified =
     (Prelude.-3) 4

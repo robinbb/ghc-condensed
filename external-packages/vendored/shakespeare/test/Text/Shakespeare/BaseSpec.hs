@@ -4,19 +4,15 @@ module Text.Shakespeare.BaseSpec (spec) where
 import Control.Monad ((>>))
 
 import Data.Maybe (Maybe(Just, Nothing))
-import Data.Either (Either(Right), either)
+import Data.Either (Either(Right))
 import Data.Bool (Bool(True))
-import Data.Function (id, ($), (.))
-import Text.Show (Show(show))
-import Prelude (error, undefined)
+import Data.Function (($))
+import Prelude (undefined)
 
 import Test.Hspec
 import Text.Shakespeare
-import Text.ParserCombinators.Parsec
-       (ParseError, parse, runParser)
-import Text.Shakespeare.Base
-       (Deref(..), Ident(..), parseDeref, parseVarString, parseUrlString,
-        parseIntString)
+import Text.ParserCombinators.Parsec (runParser)
+import Text.Shakespeare.Base (Deref(..), Ident(..), parseDeref)
 import Language.Haskell.TH.Syntax (Exp (VarE))
 import Data.Text.Lazy.Builder (toLazyText, fromLazyText)
 import Data.Text.Lazy (pack)
@@ -88,9 +84,6 @@ spec = do
     helper "here2" `shouldBe` pack "here2\n"
 
   where
-    varString = parseVarString '%'
-    urlString = parseUrlString '@' '?'
-    intString = parseIntString '^'
 
     preConversionSettings = defaultShakespeareSettings {
       preConversion = Just PreConvert {
@@ -110,9 +103,4 @@ spec = do
     template  = "unchanged #{var} @{url} ^{int}"
     templateQuote = "unchanged '#{var}' @{url} '^{int}'"
     templateCommented = "unchanged & '#{var}' @{url} '^{int}'"
-
-    run parser str = eShowErrors $ parse parser str str
-
-    eShowErrors :: Either ParseError c -> c
-    eShowErrors = either (error . show) id
 

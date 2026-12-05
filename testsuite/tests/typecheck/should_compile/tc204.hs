@@ -24,7 +24,6 @@ data Arg = E Integer | T Bool deriving (Eq, Show)
 
 foo :: Integer -> [Arg] -> IO String
 foo 1 as = do { let ?err = "my custom error"
-               ; let ws = (show (firstE as))
                ; return (show (firstE as)) }
 
 firstE :: (?err :: String) => [Arg] -> Integer

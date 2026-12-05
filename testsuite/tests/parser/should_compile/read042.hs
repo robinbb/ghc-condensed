@@ -23,7 +23,7 @@ main3 = do
 
 main4 = return () >>= \ (!c) -> return ()
 
-main5 = let !x = 1 in return ()
+main5 = let !_x = 1 in return ()
 
 main6 = do
     ~c <- return ()

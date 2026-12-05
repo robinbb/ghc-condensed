@@ -67,8 +67,7 @@ calc (Object (Sphere a b c r)) rgb xyz
 calc (Object (Cube a b c r)) rgb xyz
     = (ans,newc',rgb,bool)
       where
-       newc'' = if bool then newc else newc'
-       (ans,newc,_,bool) = calc newc' rgb xyz
+       (ans,_,_,bool) = calc newc' rgb xyz
        newc' = Inter xx (Inter yy zz)
        xx = Inter x1 x2
        yy = Inter y1 y2

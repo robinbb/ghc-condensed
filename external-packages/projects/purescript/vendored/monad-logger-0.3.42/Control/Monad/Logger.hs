@@ -742,8 +742,6 @@ defaultLogStrBS :: Loc
                 -> S8.ByteString
 defaultLogStrBS a b c d =
     fromLogStr $ defaultLogStr a b c d
-  where
-    toBS = fromLogStr
 
 defaultLogLevelStr :: LogLevel -> LogStr
 defaultLogLevelStr level = case level of

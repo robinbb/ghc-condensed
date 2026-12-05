@@ -10,7 +10,7 @@ import Data.Ord (Ord((<), (>=)))
 import Text.Read (read)
 import Text.Show (Show(show))
 import Prelude (Integral(div), Num((*), (+)), RealFrac(truncate), error,
-                fromIntegral, (^))
+                fromIntegral)
 
 import GHC.Exts
 import GHC.IO
@@ -60,7 +60,6 @@ checkStats lower_bound upper_bound n = do
                                   -- size of each object
                              * 8            -- word size
   let bytes_used = gcdetails_mem_in_use_bytes (gc stats)
-      mblocks = bytes_used  `div` (2 ^ 20)
   when (truncate (expected_live_memory * upper_bound) < bytes_used) $
     error ("Upper Memory bound failed: " ++ show (truncate expected_live_memory, upper_bound, bytes_used))
   when (truncate (expected_live_memory * lower_bound) >= bytes_used) $

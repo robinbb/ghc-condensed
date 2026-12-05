@@ -67,7 +67,7 @@ instance (Fractional a, Show a) => Show (Chromaticity a) where
    where
     showStr = showString "mkChromaticity " . (showsPrec (app_prec+1) x)
             . showString " "          . (showsPrec (app_prec+1) y)
-    (x,y,z) = chromaCoords c
+    (x,y,_) = chromaCoords c
 
 instance (Fractional a, Read a) => Read (Chromaticity a) where
   readsPrec d r = readParen (d > app_prec)

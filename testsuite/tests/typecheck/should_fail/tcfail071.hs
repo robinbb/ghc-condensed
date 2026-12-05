@@ -18,4 +18,4 @@ f c = g c
 
 g :: e -> e
 g c = c
-  where p = f (1 :: Int)
+  where _p = f (1 :: Int)

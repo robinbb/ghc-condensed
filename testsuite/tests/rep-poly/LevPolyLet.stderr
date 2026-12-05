@@ -1,7 +1,8 @@
 LevPolyLet.hs:15:7: error: [GHC-55287]
-    • The binder ‘x’ does not have a fixed runtime representation.
+    • The binder ‘_x’ does not have a fixed runtime representation.
       Its type is:
         a :: TYPE (BoxedRep v)
-    • In the expression: let x = f 42 in undefined
-      In an equation for ‘example’: example f = let x = f 42 in undefined
+    • In the expression: let _x = f 42 in undefined
+      In an equation for ‘example’:
+          example f = let _x = f 42 in undefined
 

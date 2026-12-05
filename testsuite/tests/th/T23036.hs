@@ -4,13 +4,13 @@ module T23036 where
 import Prelude (undefined)
 
 a, b, c :: ()
-a = $([|let x = undefined in ()|])
-b = $([|let !x = undefined in ()|])
-c = $([|let ~x = undefined in ()|])
+a = $([|let _x = undefined in ()|])
+b = $([|let !_x = undefined in ()|])
+c = $([|let ~_x = undefined in ()|])
 
 -- Test strictness annotations are also correctly handled in function and pattern binders
 d, e, f:: ()
-d = $([|let !(x,y) = undefined in ()|])
-e = $([|let (!x,y,~z) = undefined in ()|])
-f = $([|let f !x ~y z = undefined in ()|])
+d = $([|let !(_x,_y) = undefined in ()|])
+e = $([|let (!_x,_y,~_z) = undefined in ()|])
+f = $([|let _f !x ~y z = undefined in ()|])
 

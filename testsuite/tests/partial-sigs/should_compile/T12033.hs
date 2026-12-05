@@ -7,7 +7,6 @@ tripleStoreToRuleSet :: v -> v
 tripleStoreToRuleSet getAtom
  = makeTuple getAtom
  where
-   makeRule v = makeExpression v
    makeTuple v = makeExpression v
    makeExpression :: _
    makeExpression v = makeTuple getAtom

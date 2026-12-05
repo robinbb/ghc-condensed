@@ -12,7 +12,7 @@ data Entity record where
   Entity :: PersistEntity record => record -> Entity record
 
 fn1 :: (Entity Muse, Entity Message) -> Message
-fn1 cluster = let (Entity foo, Entity msg) = cluster
+fn1 cluster = let (Entity _foo, Entity msg) = cluster
               in msg
 -- fn1 (Entity foo, Entity msg) = msg
 

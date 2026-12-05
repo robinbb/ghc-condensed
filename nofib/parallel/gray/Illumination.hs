@@ -21,7 +21,7 @@ import Data.List (any, concat, concatMap, length, map, take, unlines,
                   unwords, (++))
 import Data.Bool (Bool(False, True), otherwise, (||))
 import Data.Char (Char)
-import Data.Function (($), (.))
+import Data.Function ((.))
 import Control.Monad (Monad(return))
 import Data.Ord (Ord((<), (<=), (>)))
 import Data.Int (Int)
@@ -70,15 +70,6 @@ render (m,m') amb ls obj dep fov wid ht file
 -}
     obj' = transform (m',m) obj
     ls'  = [ transformLight m' l | l <- ls ]
-    pixelA = listArray ((1,1), (ht,wid))
-                       [ illumination cxt (start,pixel i j)
-                       | j <- take ht  [0.5..]
-                       , i <- take wid [0.5..] ]
-    antiA  = pixelA //
-             [ (ix, superSample ix (pixelA ! ix))
-             | j <- [2 .. ht - 1], i <- [2 .. wid - 1]
-             , let ix = (j, i)
-             , contrast ix pixelA ]
     pixels = [ [ illumination cxt (start,pixel i j) | i<- take wid [0.5..] ]
              | j <- take ht [0.5..]
              ]
@@ -91,10 +82,6 @@ render (m,m') amb ls obj dep fov wid ht file
     top    = - left * aspect
     pixel i j = vector (left + i*delta) (top - j*delta) 1
 
-    superSample (y, x) col = avg $ col:
-      [ illumination cxt (start, pixel (fromIntegral x - 0.5 + xd) (fromIntegral y - 0.5 + yd))
-      | (xd, yd) <- [(-0.333, 0.0), (0.333, 0.0), (0.0, -0.333), (0.0, 0.333)]
-      ]
 
 seqList :: [a] -> ()
 seqList [] = ()
@@ -125,7 +112,6 @@ illum cxt (pos,normV,(col,kd,ks,n)) v
   = ambTerm `addCC` difTerm `addCC` spcTerm `addCC` recTerm
   where
     visibleLights = unobscured pos (object cxt) (lights cxt) normV
-    d = depth cxt
     amb = ambient cxt
     newV = subVV v (multSV (2 * dot normV v) normV)
 

@@ -93,8 +93,6 @@ test name fast slow = case failing of
   where
     failing = dropWhile ( \(b,_,_,_) -> b)
               . map (\ x -> (slow x == fast x, slow x, fast x, x)) $ cases
-    expected = map slow cases
-    actual = map fast cases
 #if SIZEOF_HSWORD == 4
     cases = [0, 1, 2, 1480294021,1626858410,2316287658,1246556957,3806579062,65945563,
              1521588071,791321966,1355466914,2284998160]

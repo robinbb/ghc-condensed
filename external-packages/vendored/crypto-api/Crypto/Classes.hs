@@ -59,8 +59,7 @@ import Data.Ord (Ord((<), (>), (>=)))
 import Data.Int (Int)
 import Data.String (String)
 import System.IO (IO)
-import Prelude (Integral(div, rem), Num((+), (-)), asTypeOf, fromIntegral,
-                undefined)
+import Prelude (Integral(div, rem), Num((+), (-)), fromIntegral)
 
 import Data.Data
 import Data.Serialize
@@ -128,7 +127,6 @@ hashFunc :: Hash c d => d -> (L.ByteString -> d)
 hashFunc d = f
   where
   f = hash
-  a = f undefined `asTypeOf` d
 
 -- |Obtain a strict hash function whose result is the same type
 -- as the given digest, which is discarded.  If the type is already inferred then
@@ -137,7 +135,6 @@ hashFunc' :: Hash c d => d -> (B.ByteString -> d)
 hashFunc' d = f
   where
   f = hash'
-  a = f undefined `asTypeOf` d
 
 {-# INLINABLE makeBlocks #-}
 makeBlocks :: L.ByteString -> ByteLength -> ([B.ByteString], B.ByteString)
@@ -378,7 +375,6 @@ modeSiv k1 k2 xs m
                 . ctrLazy k2 (IV . sivMask . B.concat . L.toChunks $ iv)
                 $ m
   where
-       bSize = fromIntegral $ blockSizeBytes `for` k1
        bSizeb = fromIntegral $ blockSize `for` k1
        iv = cMacStar k1 $ xs ++ [m]
 
@@ -406,7 +402,6 @@ modeSiv' :: BlockCipher k => k -> k -> [B.ByteString] -> B.ByteString -> Maybe B
 modeSiv' k1 k2 xs m | length xs > bSizeb - 1 = Nothing
                 | otherwise = Just $ B.append iv $ fst $ Crypto.Classes.ctr k2 (IV $ sivMask iv) m
   where
-       bSize = fromIntegral $ blockSizeBytes `for` k1
        bSizeb = fromIntegral $ blockSize `for` k1
        iv = cMacStar' k1 $ xs ++ [m]
 

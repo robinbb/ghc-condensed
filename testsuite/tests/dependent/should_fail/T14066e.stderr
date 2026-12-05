@@ -1,15 +1,15 @@
-
-T14066e.hs:17:65: error: [GHC-25897]
+T14066e.hs:17:66: error: [GHC-25897]
     • Expected a type, but ‘c'’ has kind ‘k1’
       ‘k1’ is a rigid type variable bound by
         the type signature for:
-          j :: forall {k1} {k2} (c :: k1) (b :: k2).
-               Proxy a -> Proxy b -> Proxy c -> Proxy b
-        at T14066e.hs:16:5-61
+          _j :: forall {k1} {k2} (c :: k1) (b :: k2).
+                Proxy a -> Proxy b -> Proxy c -> Proxy b
+        at T14066e.hs:16:5-62
     • In the kind ‘c'’
       In the first argument of ‘Proxy’, namely ‘(b' :: c')’
       In an expression type signature: Proxy (b' :: c')
     • Relevant bindings include
-        p2 :: Proxy c (bound at T14066e.hs:17:27)
-        j :: Proxy a -> Proxy b -> Proxy c -> Proxy b
+        p2 :: Proxy c (bound at T14066e.hs:17:28)
+        _j :: Proxy a -> Proxy b -> Proxy c -> Proxy b
           (bound at T14066e.hs:17:5)
+

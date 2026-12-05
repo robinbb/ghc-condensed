@@ -58,6 +58,6 @@ ascii_to_codes (x:y:z:ns)
 ascii_to_codes [x,y]
         = [(x * 16) + y_rem]
           where
-          (y_div, y_rem) = divRem y 16
+          (_, y_rem) = divRem y 16
 
 divRem x y = (x `div` y, x `rem` y) -- missing from PreludeCore ?

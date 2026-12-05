@@ -31,6 +31,6 @@ prog rawinp =
   initialise ++ modeller (buildBSPT []) operations
  where 	
   initialise = initialiseMouse ++ initialiseScreen
-  lined@(head:rest) = lines rawinp
+  lined@(head:_) = lines rawinp
   operations =
     if (head=="batch") then operationsBatch else interpret lined

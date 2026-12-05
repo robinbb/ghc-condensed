@@ -46,7 +46,6 @@ control input args = form (graph input)
     (S orderSp) = lookUp (S []) args
     (E sizeX sizeY) = lookUp (E 0 0) args
     (PS processors) = lookUp (PS []) args
-    (IO (from,into)) = lookUp (IO ("stdin","stdout")) args
 
 condenseArgs :: [String] -> [String]
 condenseArgs [] = []
@@ -102,13 +101,11 @@ instance Parse Args where
 		(x,y) = if (whiteSpace string) == "" then defaultSize
 				else (p,q)
 		(p,'x':a) = parse string
-		(q,more) = parse a
+		(q,_) = parse a
 	parseType ('-':'F':string) = (F,string)
 	parseType ('-':'G':string) = (G,string)
 	parseType ('-':'p':string) = (PS processors,more)
                 where
-                order = if (whiteSpace string=="") then defaultPS
-                                 else processors
                 (processors,more) = parse string
 	parseType ('-':string) = error("Illegal flag to GRIP-graph : -" ++ string ++ "\n")
 	parseType string = (IO files,"")

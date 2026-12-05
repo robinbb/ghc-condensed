@@ -13,6 +13,6 @@ import GHC.Exts
 foo :: forall rep (a :: TYPE rep). () -> a
 foo _ =
   let
-    x, y :: a
-    (# x, y #) = undefined
+    x, _y :: a
+    (# x, _y #) = undefined
   in x

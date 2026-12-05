@@ -39,7 +39,7 @@ type
     f_el23 ((a_a,a_b,a_c,a_r):a_row:a_rest)=
         let {
             r_g'=((-) :: (Double -> Double -> Double)) a_r (((*) :: (Double -> Double -> Double)) r_fact r_s);
-            (r_e,r_f,r_g,r_s)=head r_res;
+            (_,r_f,_,r_s)=head r_res;
             r_res=f_el23 ((:) a_row a_rest);
             r_fact=((/) :: (Double -> Double -> Double)) a_c r_f
          } in  (:) (a_a,a_b,(0.00000 :: Double),r_g') r_res;
@@ -60,7 +60,7 @@ type
     f_el31 ((a_e,a_f,a_g,a_s):a_m) a_brow=
         let {
             r_gy=((*) :: (Double -> Double -> Double)) (((/) :: (Double -> Double -> Double)) a_g r_by) r_ry;
-            (r_ay,r_by,r_cy,r_ry)=a_brow
+            (_,r_by,_,r_ry)=a_brow
          } in  (:) (((/) :: (Double -> Double -> Double)) a_f (((-) :: (Double -> Double -> Double)) a_s r_gy)) (f_el31 a_m a_brow);
     f_el3::(T_tuple,[T_tuple],T_tuple) -> [Double];
     f_el3 (a_arow,[],(a_ay,a_by,a_cy,a_ry))=(:) (((/) :: (Double -> Double -> Double)) a_ry a_by) [];
@@ -68,8 +68,8 @@ type
         let {
             r_ex=((*) :: (Double -> Double -> Double)) (((/) :: (Double -> Double -> Double)) a_e r_bx) r_rx;
             r_gy=((*) :: (Double -> Double -> Double)) (((/) :: (Double -> Double -> Double)) a_g r_by) r_ry;
-            (r_ax,r_bx,r_cx,r_rx)=a_arow;
-            (r_ay,r_by,r_cy,r_ry)=a_brow
+            (_,r_bx,_,r_rx)=a_arow;
+            (_,r_by,_,r_ry)=a_brow
          } in  (:) (((/) :: (Double -> Double -> Double)) a_f (((-) :: (Double -> Double -> Double)) (((-) :: (Double -> Double -> Double)) a_s r_ex) r_gy)) (f_el3 (a_arow,a_m,a_brow));
     f_solution::[[T_tuple]] -> [[Double]];
     f_solution a_x=

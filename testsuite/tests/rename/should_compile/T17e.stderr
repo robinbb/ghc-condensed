@@ -4,6 +4,3 @@ T17e.hs:13:1: warning: [GHC-40910] [-Wunused-top-binds (in -Wextra, -Wunused-bin
 
 T17e.hs:16:11: warning: [GHC-61367] [-Wunused-pattern-binds (in -Wextra, -Wunused-binds)]
     This pattern-binding binds no variables: True = True
-
-T17e.hs:22:12: warning: [GHC-40910] [-Wunused-local-binds (in -Wextra, -Wunused-binds)]
-    Defined but not used: ‘local’

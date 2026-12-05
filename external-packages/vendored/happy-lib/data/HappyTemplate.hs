@@ -366,12 +366,14 @@ happyResume i tk st sts stk = pop_items [] st sts stk
   where
     !(Happy_GHC_Exts.I# n_starts) = happy_n_starts   -- this is to test whether we have a start token
     !(Happy_GHC_Exts.I# eof_i) = happy_n_terms Happy_Prelude.- 1   -- this is the token number of the EOF token
+#if defined(HAPPY_DEBUG)
     happy_list_to_list :: Happy_IntList -> [Happy_Prelude.Int]
     happy_list_to_list (HappyCons st sts)
       | LT(st, n_starts)
       = [(Happy_GHC_Exts.I# st)]
       | Happy_Prelude.otherwise
       = (Happy_GHC_Exts.I# st) : happy_list_to_list sts
+#endif
 
     -- See (1) of Note [happyResume]
     pop_items catch_frames st sts stk

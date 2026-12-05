@@ -25,9 +25,9 @@ photoElec p prob =
 	      else (Part pos dir w'' e eIndx cell seed', absorb, False)
 	where
 	    (Part pos dir w e eIndx cell seed) = p
-	    (pComp,pPair,pPhot,pTot) = prob
+	    (_,_,pPhot,pTot) = prob
 	    (seed', r2) = genRand seed
-	    (r1, r3) = genRand r2
+	    (r1, _) = genRand r2
 	    w' = w * (1 - pPhot/pTot)
 	    w'' = wgtCut/fromIntegral cell
 	    absorb = w - w'

@@ -266,10 +266,6 @@ prop_foldVersionRange range =
       IntersectVersionRanges (expandVR v1) (expandVR v2)
     expandVR v = v
 
-    upper = alterVersion $ \numbers -> case unsnoc numbers of
-      Nothing      -> []
-      Just (xs, x) -> xs ++ [x + 1]
-
 prop_isAnyVersion1 :: VersionRange -> Version -> Property
 prop_isAnyVersion1 range version =
   isAnyVersion range ==> withinRange version range
@@ -413,8 +409,3 @@ displayRaw =
     alg (MajorBoundVersionF v)          = Disp.text "^>=" <<>> pretty v
     alg (UnionVersionRangesF r1 r2)     = r1 <+> Disp.text "||" <+> r2
     alg (IntersectVersionRangesF r1 r2) = r1 <+> Disp.text "&&" <+> r2
-
-    dispWild v =
-           Disp.hcat (Disp.punctuate (Disp.char '.')
-                                     (map Disp.int (versionNumbers v)))
-        <<>> Disp.text ".*"

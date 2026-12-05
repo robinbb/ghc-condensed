@@ -275,5 +275,4 @@ merger :: String -> Patch x y -> Patch x z -> Sealed (Patch y)
 merger "0.0" p1 p2 = Sealed $ Merger undoit unwindings p1 p2
     where fake_p = Merger identity NilRL p1 p2
           unwindings = unsafeUnseal (trueUnwind fake_p)
-          p = undefined
           undoit = undefined

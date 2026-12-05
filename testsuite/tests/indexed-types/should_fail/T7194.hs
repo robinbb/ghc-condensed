@@ -22,7 +22,7 @@ foo x = error "urk"
 h :: (b -> ()) -> Int
 h = error "urk"
 
-f = h (\x -> let g :: C (F a) => a -> Int
-                 g y = length [x, foo y]
+f = h (\x -> let _g :: C (F a) => a -> Int
+                 _g y = length [x, foo y]
              in ())
 

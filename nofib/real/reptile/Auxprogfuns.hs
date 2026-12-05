@@ -187,7 +187,7 @@ wline = line .
 showoris :: [[Int]] -> Int -> [Char]
 showoris coords n = place x y (((orient xymax) n . map (map wscale)) coords)
                     where
-                    [x,y,w,h] = picbox n
+                    [x,y,_,_] = picbox n
 
 
 

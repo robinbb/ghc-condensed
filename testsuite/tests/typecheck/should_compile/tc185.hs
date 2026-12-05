@@ -7,4 +7,4 @@ import Prelude (fromInteger)
 import Prelude (Num((*)))
 import GHC.Base
 
-foo v = let !(I# x#) = 7 * 7 in "Forty-Two"
+foo v = let !(I# _x#) = 7 * 7 in "Forty-Two"

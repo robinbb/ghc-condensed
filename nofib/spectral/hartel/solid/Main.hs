@@ -398,7 +398,7 @@ data
                             (r_f_Gd__n_list,r_f_Gd__rest2)=f_f_Misc_getstring r_f_Gd__rest1 r_f_Gd__n_cnt;
                             r_wC_Gd_15_=
                                 let {
-                                    (r_f_Gd__t_cnt,r_f_Gd__rest3)=f_f_Misc_getinteger r_f_Gd__rest2;
+                                    (_,r_f_Gd__rest3)=f_f_Misc_getinteger r_f_Gd__rest2;
                                     r_wC_Gd_16_=f_f_Gd_make_gdt r_f_Gd__f [] r_f_Gd__rest3 r_f_Gd__n_list a_f_Gd__read_leaf
                                  } in  f_id_THEPRIME r_wC_Gd_16_
                          } in  f_id_THEPRIME r_wC_Gd_15_
@@ -512,7 +512,7 @@ data
                     (r_f_Csg__t_list,r_f_Csg__rest2)=f_f_Misc_getstring r_f_Csg__rest1 r_f_Csg__t_cnt;
                     r_wC_Csg_61_=
                         let {
-                            (r_wC_Csg_63_,r_f_Csg__rest3)=f_f_Misc_getinteger r_f_Csg__rest2;
+                            (_,r_f_Csg__rest3)=f_f_Misc_getinteger r_f_Csg__rest2;
                             r_wC_Csg_62_=f_f_Csg_make_csg [] r_f_Csg__rest3 r_f_Csg__t_list a_f_Csg__read_prim a_f_Csg__read_rop
                          } in  f_id_THEPRIME r_wC_Csg_62_
                  } in  f_id_THEPRIME r_wC_Csg_61_
@@ -1003,7 +1003,7 @@ type
     f_f_main_area a_f_main__sdsm=f_f_Gd_GDTtraverse a_f_main__sdsm f_f_main_quad_area f_f_main_add_areas;
     f_f_main_test a_f_main__maxdepth=
         let {
-            (r_f_main__tree,r_wC_area_70_)=f_f_Csg_CSGget (f_f_StandardEnviron_fromfile "aap") f_f_Hs2_geths f_f_Hs2_getrop;
+            (r_f_main__tree,_)=f_f_Csg_CSGget (f_f_StandardEnviron_fromfile "aap") f_f_Hs2_geths f_f_Hs2_getrop;
             r_wC_area_69_=
                 let {
                     r_f_main__sdsm=f_f_main_create_sdsm c_f_main_UNIV r_f_main__tree a_f_main__maxdepth;

@@ -8,6 +8,3 @@ T1972.hs:18:3: warning: [GHC-63397] [-Wname-shadowing (in -Wall)]
       imported from ‘Data.List’ at T1972.hs:11:19-27
       (and originally defined in ‘GHC.Internal.Data.Traversable’)
       defined at T1972.hs:20:1
-
-T1972.hs:24:10: warning: [GHC-40910] [-Wunused-local-binds (in -Wextra, -Wunused-binds)]
-    Defined but not used: ‘c’

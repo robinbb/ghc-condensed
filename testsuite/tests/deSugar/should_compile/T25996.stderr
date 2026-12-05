@@ -1,9 +1,9 @@
-T25996.hs:16:7: warning: [GHC-81995] [-Wunused-do-bind (in -Wall)]
+T25996.hs:15:7: warning: [GHC-81995] [-Wunused-do-bind (in -Wall)]
     A do-notation statement discarded a result of type ‘Integer’
     Suggested fix:
       Suppress this warning by saying ‘_ <- pure (10 :: Integer)’
 
-T25996.hs:21:3: warning: [GHC-81995] [-Wunused-do-bind (in -Wall)]
+T25996.hs:20:3: warning: [GHC-81995] [-Wunused-do-bind (in -Wall)]
     A do-notation statement discarded a result of type ‘Integer’
     Suggested fix:
       Suppress this warning by saying ‘_ <- pure (10 :: Integer)’

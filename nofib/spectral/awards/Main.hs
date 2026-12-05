@@ -56,7 +56,7 @@ awards scores =
 -- Find all possible awards for a list of scores, counting each score once only
 findawards scores | null theawards = []
   	          | otherwise = firstaward : findawards (scores \\ perm)
-	where firstaward@(award,(sum,perm)) = head theawards
+	where firstaward@(_,(_,perm)) = head theawards
 	      theawards = awards scores
 
 -- Find the awards for all competitors, each competitor is a pair of

@@ -192,7 +192,7 @@
        take 20 (ljustify 20 black) ++ " " ++ 
        take 26 (ljustify 28 site) ++ " " ++ result ]
    where
-       (date,site,game_no,res,white,black,opening) = getHeaderInfo tags
+       (_,site,game_no,res,white,black,_) = getHeaderInfo tags
        gameno = case game_no of
                  Nothing -> ""
                  Just n -> show n

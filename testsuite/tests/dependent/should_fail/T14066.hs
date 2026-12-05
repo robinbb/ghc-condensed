@@ -12,6 +12,6 @@ import GHC.Exts
 
 data SameKind :: k -> k -> Type
 
-f (x :: Proxy a) = let g :: forall k (b :: k). SameKind a b
-                       g = undefined
+f (x :: Proxy a) = let _g :: forall k (b :: k). SameKind a b
+                       _g = undefined
                    in ()

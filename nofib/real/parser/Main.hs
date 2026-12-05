@@ -1276,7 +1276,7 @@ hsDoExpr stack env toks =
                 -> (True, toks1, item1, panic "hsDoExpr(1)")
              PFail err
                 -> (False, panic "hsDoExpr(2)", panic "hsDoExpr(3)", err)
-     (opIn, valueIn, nameIn)
+     (opIn, _, nameIn)
         = parseIn
      (assocIn, priorIn)
         = utLookupDef env nameIn (InfixL, 9)
@@ -1299,9 +1299,9 @@ hsDoExpr stack env toks =
            | not validIn && opS2
               -> reduce
              where
-               (opS1, valueS1, nameS1) = s1
+               (_, valueS1, _) = s1
                (opS2, valueS2, nameS2) = s2
-               (opS3, valueS3, nameS3) = s3
+               (_, valueS3, _) = s3
                (assocS2, priorS2) = utLookupDef env nameS2 (InfixL, 9)
                reduce = hsDoExpr ((False, ExprApp (ExprApp valueS2 valueS3)
                                                   valueS1, [])
@@ -1310,15 +1310,15 @@ hsDoExpr stack env toks =
            | validIn && (opS1 || opS2) -> shift
            | otherwise -> reduce
              where
-                (opS1, valueS1, nameS1) = s1
-                (opS2, valueS2, nameS2) = s2
+                (opS1, valueS1, _) = s1
+                (opS2, valueS2, _) = s2
                 reduce = hsDoExpr ((False, ExprApp valueS2 valueS1, []) : ss)
                                   env toks
         (s1:[])
            | validIn -> shift
            | otherwise -> POk env toks valueS1
              where
-                (opS1, valueS1, nameS1) = s1
+                (_, valueS1, _) = s1
         []
            | validIn -> shift
            | otherwise -> PFail err

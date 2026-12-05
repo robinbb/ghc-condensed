@@ -10,6 +10,6 @@ f t = x
   where
     x :: [a]
     y :: b
-    (x,y,z,r) = ([y,z], z, head x, t)
+    (x,y,z,_r) = ([y,z], z, head x, t)
 
 

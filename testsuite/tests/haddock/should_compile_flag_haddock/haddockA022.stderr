@@ -7,8 +7,8 @@ main
   = print (test :: Int)
   where
       test = 0
-      test2 = 1
-      test3 = 2
+      _test2 = 1
+      _test3 = 2
 
 
 haddockA022.hs:7:5: warning: [GHC-94458] [-Winvalid-haddock]

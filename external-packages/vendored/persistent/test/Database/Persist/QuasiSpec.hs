@@ -57,7 +57,7 @@ warningSpecs =
       describe "psTabErrorLevel parser setting" $ do
           let
               definitions = T.pack "User\n\tId Text\n\tname String"
-              (warnings, [user]) =
+              (warnings, [_user]) =
                 defsWithWarnings lowerCaseSettings { psTabErrorLevel = Just LevelWarning
                                                    }
                                  definitions
@@ -69,7 +69,7 @@ warningSpecs =
       describe "psQuotedArgumentErrorLevel parser setting" $ do
           let
               definitions = T.pack "User\n Id \"Text\"\n name String\n deriving \"Eq\""
-              (warnings, [user]) =
+              (warnings, [_user]) =
                 defsWithWarnings lowerCaseSettings { psQuotedArgumentErrorLevel = Just LevelWarning
                                                    }
                                  definitions
@@ -494,14 +494,14 @@ spec = describe "Quasi" $ do
 
         describe "when configured to permit tabs" $ do
             let
-                (warnings, [user]) = defsWithWarnings lowerCaseSettings{psTabErrorLevel = Nothing} definitions
+                (_warnings, [user]) = defsWithWarnings lowerCaseSettings{psTabErrorLevel = Nothing} definitions
 
             it "permits tab indentation" $
                 getUnboundEntityNameHS user `shouldBe` EntityNameHS "User"
 
         describe "when configured to warn on tabs" $ do
             let
-                (warnings, [user]) =
+                (_warnings, [user]) =
                     defsWithWarnings
                         lowerCaseSettings{psTabErrorLevel = Just LevelWarning}
                         definitions
@@ -526,7 +526,7 @@ spec = describe "Quasi" $ do
 
         describe "when configured to warn on quoted attributes" $ do
             let
-                (warnings, [user]) =
+                (_warnings, [user]) =
                     defsWithWarnings
                         lowerCaseSettings{psQuotedArgumentErrorLevel = Just LevelWarning}
                         definitions
@@ -536,7 +536,7 @@ spec = describe "Quasi" $ do
 
         describe "when configured to disallow quoted attributes" $ do
             let
-                (warnings, [user]) =
+                (_warnings, [user]) =
                     defsWithWarnings
                         lowerCaseSettings{psQuotedArgumentErrorLevel = Just LevelError}
                         definitions
@@ -548,7 +548,7 @@ spec = describe "Quasi" $ do
             describe "and the definition has quotation marks in the type" $ do
                 let
                     definitionsWithTypeLevelString = T.pack "User\n name \"String\"\n deriving Show"
-                    (warnings2, [user]) =
+                    (_warnings2, [user]) =
                         defsWithWarnings
                             lowerCaseSettings{psQuotedArgumentErrorLevel = Just LevelError}
                             definitionsWithTypeLevelString
@@ -561,7 +561,7 @@ spec = describe "Quasi" $ do
 
         describe "when configured to warn on quoted arguments" $ do
             let
-                (warnings, [user]) =
+                (_warnings, [user]) =
                     defsWithWarnings
                         lowerCaseSettings{psQuotedArgumentErrorLevel = Just LevelWarning}
                         definitions
@@ -571,7 +571,7 @@ spec = describe "Quasi" $ do
 
         describe "when configured to disallow quoted arguments" $ do
             let
-                (warnings, [user]) =
+                (_warnings, [user]) =
                     defsWithWarnings
                         lowerCaseSettings{psQuotedArgumentErrorLevel = Just LevelError}
                         definitions

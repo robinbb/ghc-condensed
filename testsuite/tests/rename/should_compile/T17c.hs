@@ -19,5 +19,4 @@ bar :: Int -> Int
 bar match = 1
 
 quux :: Int
-quux = let local = True
-       in 2
+quux = 2

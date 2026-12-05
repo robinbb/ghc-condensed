@@ -1,5 +1,4 @@
 {-# OPTIONS_GHC -Wall #-}
-{-# OPTIONS_GHC -Wno-unused-local-binds #-}
 {-# OPTIONS_GHC -Wno-unused-top-binds #-}
 
 import Control.Monad ((>>))
@@ -11,8 +10,8 @@ main :: IO ()
 main = do
   pure ()
   where
-    biz :: IO ()
-    biz = do
+    _biz :: IO ()
+    _biz = do
       pure (10 :: Integer)
       pure ()
 

@@ -11,5 +11,5 @@ import GHC.Exts
 
 main :: IO ()
 main = do
-  let a = throw $ toException ExitSuccess :: Int#
+  let _a = throw $ toException ExitSuccess :: Int#
   return ()

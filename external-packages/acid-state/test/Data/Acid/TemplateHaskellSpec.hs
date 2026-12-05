@@ -35,7 +35,6 @@ import Data.Acid.TemplateHaskell
 spec :: Spec
 spec = do
     let name = mkName "foo"
-        nameT = ConT name
         upperName = mkName "Foo"
         upperNameT = ConT upperName
 

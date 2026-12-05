@@ -19,8 +19,8 @@ upLinSolvRing :: LinSolvRing a => a -> ()
 upLinSolvRing = undefined
 
 moduloBasisx :: (LinSolvRing (Pol a), CommutativeRing a) => Pol a -> ()
-moduloBasisx p = let x :: ()
-                     x = upLinSolvRing p
+moduloBasisx p = let _x :: ()
+                     _x = upLinSolvRing p
                  in ()
 
   -- This is very delicate!  The constraint (LinSolvRing (Pol a))

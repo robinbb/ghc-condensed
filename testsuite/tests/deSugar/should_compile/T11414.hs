@@ -5,4 +5,4 @@ import Data.Function (($))
 import System.IO (IO, print)
 import Prelude (undefined)
 main :: IO ()
-main = print $ let x = undefined in True
+main = print $ let _x = undefined in True

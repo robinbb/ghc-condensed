@@ -16,7 +16,7 @@ duplicateDecl sigs
  = do { newSpan <- return typeSig
 
          -- **** commenting out the next three lines causes the original warning to disappear
-       ; let rowOffset = case typeSig of {  _  -> 1 }
+       ; let _rowOffset = case typeSig of {  _  -> 1 }
 
        ; undefined }
    where

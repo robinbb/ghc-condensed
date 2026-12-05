@@ -7,8 +7,8 @@ import Prelude (fromInteger, negate)
 import GHC.Exts
 
 -- Overflow an 'Int#' expression
-f x = let y :: Int#
-          y = 10000000000000000000000000000000#
+f x = let _y :: Int#
+          _y = 10000000000000000000000000000000#
       in 9
 
 -- Overflow an 'Int#' pattern

@@ -37,7 +37,7 @@ force_2d_bar  db  uvw element =
 	(ea / length) * ( (ur-ul)*c + (vr-vl)*s )
 	where
 	(nodel,noder) = getenlr db  element
-	(ea,ei)       = getmpro db  ( getemat db  element)
+	(ea,_)        = getmpro db  ( getemat db  element)
 	(xl,yl)       = getnxy db  nodel
 	(xr,yr)       = getnxy db  noder
 	c             = det_x / length
@@ -45,7 +45,7 @@ force_2d_bar  db  uvw element =
         det_x         = xr - xl
 	det_y         = yr - yl
 	length        = sqrt (det_x * det_x + det_y * det_y)
-	(ul,vl,thetal) = getnuvw db  nodel uvw
-	(ur,vr,thetar) = getnuvw db  noder uvw
+	(ul,vl,_)      = getnuvw db  nodel uvw
+	(ur,vr,_)      = getnuvw db  noder uvw
 
 

@@ -9,5 +9,5 @@ import System.IO (print)
 
 main = print ()
   where
-    foo :: Int
-    foo = "abc"
+    _foo :: Int
+    _foo = "abc"

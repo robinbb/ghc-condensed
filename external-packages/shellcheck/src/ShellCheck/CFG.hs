@@ -198,7 +198,7 @@ data CFGResult = CFGResult {
 buildGraph :: CFGParameters -> Token -> CFGResult
 buildGraph params root =
     let
-        (nextNode, base) = execRWS (buildRoot root) (newCFContext params) 0
+        (_, base) = execRWS (buildRoot root) (newCFContext params) 0
         (nodes, edges, mapping, association) =
 --            renumberTopologically $
                 removeUnnecessaryStructuralNodes
@@ -630,7 +630,7 @@ build t = do
 
             let neighbors = zip (NE.toList branches) $ NE.tail branches
             let (_, firstCond, _) = NE.head branches
-            let (_, lastCond, lastBody) = NE.last branches
+            let (_, _, lastBody) = NE.last branches
 
             linkRange start token
             linkRange token firstCond
@@ -1038,7 +1038,6 @@ handleCommand cmd vars args literalCmd = do
         array = "a" `elem` opts || associative
         associative = "A" `elem` opts
         integer = "i" `elem` opts
-        func = "f" `elem` opts || "F" `elem` opts
         global = "g" `elem` opts
         export = "x" `elem` opts
         writer isFunc =

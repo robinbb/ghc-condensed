@@ -1,9 +1,8 @@
-
 Linear13.hs:8:14: error: [GHC-18872]
     • Couldn't match type ‘Many’ with ‘One’
         arising from multiplicity of ‘a’
     • In an equation for ‘incorrectLet’:
-          incorrectLet a = let x = a in ()
+          incorrectLet a = let _x = a in ()
 
 Linear13.hs:11:27: error: [GHC-18872]
     • Couldn't match type ‘Many’ with ‘One’
@@ -11,18 +10,19 @@ Linear13.hs:11:27: error: [GHC-18872]
     • In an equation for ‘incorrectLetWithSignature’:
           incorrectLetWithSignature x
             = let
-                y :: Bool -> Bool
-                y = x
+                _y :: Bool -> Bool
+                _y = x
               in ()
 
 Linear13.hs:14:20: error: [GHC-18872]
     • Couldn't match type ‘Many’ with ‘One’
         arising from multiplicity of ‘x’
     • In an equation for ‘incorrectLazyMatch’:
-          incorrectLazyMatch x = let (a, b) = x in b
+          incorrectLazyMatch x = let (_a, b) = x in b
 
 Linear13.hs:17:24: error: [GHC-18872]
     • Couldn't match type ‘Many’ with ‘One’
         arising from multiplicity of ‘x’
     • In an equation for ‘incorrectCasePromotion’:
           incorrectCasePromotion x = case x of (a, b) -> b
+

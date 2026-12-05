@@ -44,7 +44,7 @@ transPort p prob =
 		  (res, [nnc=:1]++stat))
 	where
 	    (Part pos dir w e eIndx cell seed) = p
-	    (pComp,pPair,pPhot,pTot) = prob
+	    (pComp,_,pPhot,pTot) = prob
 	    (r, r1) = genRand seed
 	    (dSurf, surf) = distSurf pos dir
 	    dColl = -((log r)/ pTot)
@@ -103,9 +103,7 @@ collision p prob doCompton =
 		    then ([], [nek=:1])
 		    else transPort p'' prob')
 	where
-	    (Part pos dir w e eIndx cell seed) = p
-	    (pComp,pPair,pPhot,pTot) = prob
-	    (p', absorb, wgtKill) = photoElec p prob
+	    (p', _, wgtKill) = photoElec p prob
 
 
 -- translate a particle position

@@ -21,12 +21,6 @@ getFilename success inp =
 		[] -> fromInp inp
 		_ -> usage
   where
-	test filename inp ('t':'r':_) = success filename inp
-	test filename inp ('f':'r':_) = success filename inp
-	test filename inp _ =
-		hPutStr stderr ("Can not read: "++filename++"\n") >>
-		hPutStr stderr "Give the filename of an object: " >>
-		fromInp inp
 	fromInp = error "fromInp"
 {-OLD:
 	fromInp [] = return ()

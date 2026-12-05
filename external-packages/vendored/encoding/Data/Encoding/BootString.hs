@@ -184,7 +184,7 @@ breakLast p xs = do
 instance Encoding BootString where
     encodeChar _ c = error "Data.Encoding.BootString.encodeChar: Please use 'encode' for encoding BootStrings"
     decodeChar _ = error "Data.Encoding.BootString.decodeChar: Please use 'decode' for decoding BootStrings"
-    encode bs str = let (base,nbase) = partition (\c -> ord c < init_n bs) str
+    encode bs str = let (base,_) = partition (\c -> ord c < init_n bs) str
 	                b = length base
                     in do
                       res <- mapM punyChar $ encodeValues bs b (length str) b (init_bias bs) 0 (init_n bs) (map ord str)

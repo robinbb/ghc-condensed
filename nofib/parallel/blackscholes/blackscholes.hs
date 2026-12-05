@@ -142,7 +142,6 @@ cndf :: FpType -> FpType
 cndf inputX = if sign then 1.0 - xLocal else xLocal
   where
     sign = inputX < 0.0
-    inputX' = if sign then -inputX else inputX
 
     -- Compute NPrimeX term common to both four & six decimal accuracy calcs
     xNPrimeofX = inv_sqrt_2xPI * exp(-0.5 * inputX * inputX);
@@ -173,7 +172,6 @@ blkSchlsEqEuroNoDiv sptprice strike rate volatility time otype timet =
    xPowerTerm = 0.5 * volatility * volatility
    xDen = volatility * sqrt(time)
    xD1  = (((rate + xPowerTerm) * time) + logValues) / xDen
-   xD2  = xD1 -  xDen
 
    nofXd1 = cndf xD1
    nofXd2 = cndf xD1

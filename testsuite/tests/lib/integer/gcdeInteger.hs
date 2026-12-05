@@ -20,7 +20,7 @@ main = do
 
    let test a b = do
          putStrLn $ "GCDE " ++ show a ++ " " ++ show b
-         let r@(g,x,y) = integerGcde a b
+         let (g,x,y) = integerGcde a b
          putStrLn $ "   -> g = " ++ show g
          putStrLn $ "   -> x = " ++ show x
          putStrLn $ "   -> y = " ++ show y

@@ -10,8 +10,8 @@ import System.IO (IO)
 f :: IO ()
 f
  | True = do
- let x = ()
-     y = ()
+ let _x = ()
+     _y = ()
  return ()
  | True = return ()
 

@@ -497,10 +497,6 @@ reifyParentWith prefix p n =
               Nothing   -> panic "lost the instance"
        _ -> panic "unexpected parent"
   where
-    dataFamiliesOnOldGHCsError :: Q a
-    dataFamiliesOnOldGHCsError = fail $
-      prefix ++ ": Data family instances can only be reified with GHC 7.4 or later"
-
     panic :: String -> Q a
     panic message = fail $ "PANIC: " ++ prefix ++ " " ++ message
 
@@ -711,13 +707,6 @@ normalizeDecFor isReified dec =
                      instTys mbKind' cons variant
         _ -> fail $ "Unexpected " ++ what ++ " instance head: " ++ pprint nameInstTys
 
-    normalizeDataInstDPreTH2'15
-      :: Cxt -> Name -> [Type] -> Maybe Kind
-      -> [Con] -> DatatypeVariant -> Q DatatypeInfo
-    normalizeDataInstDPreTH2'15 context name instTys mbKind cons variant = do
-      mbKind' <- normalizeMbKind name instTys mbKind
-      normalize' context name (freeVariablesWellScoped instTys)
-                 instTys mbKind' cons variant
 
     -- The main worker of this function.
     normalize' :: Cxt -> Name -> [TyVarBndr_ flag] -> [Type] -> Maybe Kind
@@ -1960,9 +1949,6 @@ instance TypeSubstitution Type where
                          = PromotedUInfixT (go l) c (go r)
 #endif
       go t               = t
-
-      subst_tvbs :: [TyVarBndr_ flag] -> (Map Name Type -> a) -> a
-      subst_tvbs tvs k = k $ foldl' (flip Map.delete) subst (map tvName tvs)
 
   freeVariables t =
     case t of

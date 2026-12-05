@@ -8,5 +8,5 @@ import Prelude (undefined)
 import Language.Haskell.TH
 
 x :: Int
-x = let args = [| show $(varE (mkName "x")) |]
+x = let _args = [| show $(varE (mkName "x")) |]
     in undefined

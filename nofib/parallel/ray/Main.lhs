@@ -114,7 +114,7 @@ in_poly_test (p,q,r) (A,B,C) Vs
 
 > in_poly_test (p,q,r) (a,b,c) vs = if b1 || b2 || b3 || b4 || b5 || b6 then False else in_poly
 >	where (b1,b2,b3,b4,b5,b6) = in_poly_range (p,q,r) vs
->	      (in_poly,s) = 	    really_in_poly (p,q,r) (a,b,c) vs
+>	      (in_poly,_) = 	    really_in_poly (p,q,r) (a,b,c) vs
 
 (*** following functions are after Kelly's ray-tracing example in
   'Functional Programming for Loosely Coupled Multiprocessors' ***)
