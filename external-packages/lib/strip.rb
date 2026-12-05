@@ -60,7 +60,8 @@ module Strip
                         star-is-type star-binder implicit-prelude
                         monomorphism-restriction data-kinds-tc
                         alternative-layout-rule-transitional
-                        unrecognised-warning-flags unused-local-binds].freeze
+                        unrecognised-warning-flags unused-local-binds
+                        inaccessible-code].freeze
   REMOVED_WARNING_FLAG = /\s*-(?:W(?:no-|error=|warn=|no-error=)?|f(?:no-)?warn-)(?:#{REMOVED_WARNINGS.join('|')})\b/
 
 

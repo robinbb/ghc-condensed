@@ -1499,7 +1499,8 @@ data Implication
 
       ic_warn_inaccessible :: Bool,
                                  -- True <=> we should report inaccessible code
-                                 -- Note [Avoid -Winaccessible-code when deriving]
+                                 -- (an error with no flag in this compiler)
+                                 -- Note [Avoid inaccessible-code errors when deriving]
                                  -- in GHC.Tc.TyCl.Instance
 
       ic_env   :: !CtLocEnv,

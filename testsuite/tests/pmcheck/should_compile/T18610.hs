@@ -10,7 +10,6 @@ import Prelude (fromInteger)
 import Data.Bool (otherwise)
 
 import GHC.Exts
-import Data.Type.Equality
 
 f :: Bool -> Int
 f x = case (x, x) of
@@ -48,13 +47,6 @@ j :: Bool -> Int
 j x = case (x, x) of
   (True,  True)  | considerAccessible -> 1
   (False, False) -> 2
-
--- | The 'Refl' makes the second clause inaccessible (even a bang would do).
--- The marker prevents a warning. Unfortunately, it has no effect on
--- @-Winaccessible-code@.
-k :: Int :~: Bool -> Bool -> Int
-k _    False                      = 1
-k Refl _     | considerAccessible = 2
 
 -- | Compared to 'g', the marked inaccessible clause comes first. It has no
 -- impact on checking the other equations.

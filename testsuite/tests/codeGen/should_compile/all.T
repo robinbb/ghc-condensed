@@ -107,7 +107,6 @@ test('T14373d',
 test('T17648', js_broken(22370), makefile_test, [])
 test('T17904', normal, compile, ['-O'])
 test('T18227A', normal, compile, [''])
-test('T18227B', normal, compile, [''])
 
 # runRW#-related
 test('T18291', normal, compile, ['-O0'])

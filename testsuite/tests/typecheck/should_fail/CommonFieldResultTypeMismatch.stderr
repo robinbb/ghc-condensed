@@ -1,4 +1,13 @@
-CommonFieldResultTypeMismatch.hs:5:1: [GHC-31004]
-     Constructors A1 and A2 have a common field ‘fld’,
+CommonFieldResultTypeMismatch.hs:5:1: error: [GHC-31004]
+    • Constructors A1 and A2 have a common field ‘fld’,
         but have different result types
-     In the data type declaration for ‘A’
+    • In the data type declaration for ‘A’
+
+CommonFieldResultTypeMismatch.hs:6:11: error: [GHC-40564]
+    • Inaccessible code in
+        a pattern with constructor: A2 :: Int -> A Double,
+        in an equation for ‘fld’
+      Couldn't match type ‘Int’ with ‘Double’
+    • In the pattern: A2 {fld = fld}
+      In an equation for ‘fld’: fld A2 {fld = fld} = fld
+

@@ -16,18 +16,6 @@ Defer01.hs:27:9: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
     • In the expression: x == x
       In an equation for ‘b’: b x = x == x
 
-Defer01.hs:34:1: warning: [GHC-94210] [-Woverlapping-patterns (in -Wdefault)]
-    Pattern match has inaccessible right hand side
-    In an equation for ‘c’: c (C2 x) = ...
-
-Defer01.hs:34:4: warning: [GHC-40564] [-Winaccessible-code (in -Wdefault)]
-    • Inaccessible code in
-        a pattern with constructor: C2 :: Bool -> C Bool,
-        in an equation for ‘c’
-      Couldn't match type ‘Int’ with ‘Bool’
-    • In the pattern: C2 x
-      In an equation for ‘c’: c (C2 x) = True
-
 Defer01.hs:37:5: warning: [GHC-39999] [-Wdeferred-type-errors (in -Wdefault)]
     • No instance for ‘GHC.Internal.Num.Num (a -> a)’
         arising from the literal ‘1’
@@ -215,4 +203,3 @@ HasCallStack backtrace:
 
 HasCallStack backtrace:
   throw, called at libraries/ghc-internal/src/GHC/Internal/Control/Exception/Base.hs:438:30 in ghc-internal:GHC.Internal.Control.Exception.Base
-

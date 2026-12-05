@@ -31,7 +31,7 @@ data C a where
   C2 :: Bool -> C Bool
 
 c :: C Int -> Bool
-c (C2 x) = True
+c C1 = True
 
 d :: a -> a
 d = 1

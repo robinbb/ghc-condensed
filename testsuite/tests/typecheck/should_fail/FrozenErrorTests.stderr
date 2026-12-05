@@ -1,3 +1,11 @@
+FrozenErrorTests.hs:21:12: error: [GHC-40564]
+    • Inaccessible code in
+        a pattern with constructor: MkT3 :: forall a. (a ~ Bool) => T a,
+        in a case alternative
+      Couldn't match type ‘Int’ with ‘Bool’
+    • In the pattern: MkT3
+      In a case alternative: MkT3 -> ()
+      In the expression: case x of MkT3 -> ()
 
 FrozenErrorTests.hs:35:9: error: [GHC-25897]
     • Couldn't match type ‘a’ with ‘[a]’ arising from a use of ‘goo1’
@@ -40,3 +48,4 @@ FrozenErrorTests.hs:55:9: error: [GHC-18872]
       In an equation for ‘test5’: test5 = goo3 False (goo4 undefined)
     • Relevant bindings include
         test5 :: T2 (T2 c c) c (bound at FrozenErrorTests.hs:55:1)
+

@@ -404,8 +404,11 @@ data TcRnMessage where
                               -- for other users of the GHC API.)
                            -> TcRnMessage
 
-  {-| TcRnInaccessibleCode is a warning that is emitted when the RHS of a pattern
-      match is inaccessible, because the constraint solver has detected a contradiction.
+  {-| TcRnInaccessibleCode is an error with no flag (it was the -Winaccessible-code
+      warning) that is emitted when the RHS of a pattern match is inaccessible,
+      because the constraint solver has detected a contradiction. Derived
+      instances are exempt; see Note [Avoid inaccessible-code errors when deriving]
+      in GHC.Tc.TyCl.Instance.
 
       Example:
 
@@ -420,7 +423,8 @@ data TcRnMessage where
   TcRnInaccessibleCode :: Implication          -- ^ The implication containing a contradiction.
                        -> SolverReportWithCtxt -- ^ The contradiction.
                        -> TcRnMessage
-  {-| TcRnInaccessibleCoAxBranch is a warning that is emitted when a closed type family has a
+  {-| TcRnInaccessibleCoAxBranch is an error with no flag (it was the
+      -Winaccessible-code warning) that is emitted when a closed type family has a
       branch which is inaccessible due to a more general, prior branch.
 
       Example:

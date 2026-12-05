@@ -328,16 +328,16 @@ predTypeOccName ty = case classifyPredType ty of
 -- after creation.
 --
 -- This is monadic to look up the 'TcLclEnv', which is used to initialize
--- 'ic_env', and to set the -Winaccessible-code flag. See
--- Note [Avoid -Winaccessible-code when deriving] in "GHC.Tc.TyCl.Instance".
+-- 'ic_env', and to decide whether inaccessible code is reported. See
+-- Note [Avoid inaccessible-code errors when deriving] in "GHC.Tc.TyCl.Instance".
 newImplication :: TcM Implication
 newImplication
   = do env <- getLclEnv
-       warn_inaccessible <- woptM Opt_WarnInaccessibleCode
-       let in_gen_code = lclEnvInGeneratedCode env
+       let report_inaccessible = lclEnvReportInaccessible env
+           in_gen_code = lclEnvInGeneratedCode env
        return $
          (implicationPrototype (mkCtLocEnv env))
-           { ic_warn_inaccessible = warn_inaccessible && not in_gen_code }
+           { ic_warn_inaccessible = report_inaccessible && not in_gen_code }
 
 newCoercionHole :: TcPredType -> TcM CoercionHole
 -- For the Bool, see (EIK2) in Note [Equalities with heterogeneous kinds]

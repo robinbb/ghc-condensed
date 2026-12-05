@@ -7,7 +7,6 @@
 {-# OPTIONS_GHC -fplugin=T26395_Plugin #-}
 
 {-# OPTIONS_GHC -Wincomplete-patterns #-}
-{-# OPTIONS_GHC -Winaccessible-code #-}
 {-# OPTIONS_GHC -Woverlapping-patterns #-}
 
 module T26395 where

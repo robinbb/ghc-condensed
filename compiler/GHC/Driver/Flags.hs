@@ -929,7 +929,6 @@ data WarningFlag =
    | Opt_WarnMissingHomeModules                      -- ^ @since 8.2
    | Opt_WarnPartialFields                           -- ^ @since 8.4
    | Opt_WarnMissingExportList
-   | Opt_WarnInaccessibleCode
    | Opt_WarnImplicitKindVars                        -- ^ @since 8.6
    | Opt_WarnSpaceAfterBang
    | Opt_WarnMissingDerivingStrategies               -- ^ @since 8.8
@@ -999,7 +998,6 @@ warnFlagNames wflag = case wflag of
   Opt_WarnRedundantConstraints                    -> "redundant-constraints" :| []
   Opt_WarnDuplicateExports                        -> "duplicate-exports" :| []
   Opt_WarnHiShadows                               -> "hi-shadowing" :| []
-  Opt_WarnInaccessibleCode                        -> "inaccessible-code" :| []
   Opt_WarnImplicitKindVars                        -> "implicit-kind-vars" :| []
   Opt_WarnIncompletePatterns                      -> "incomplete-patterns" :| []
   Opt_WarnIncompletePatternsRecUpd                -> "incomplete-record-updates" :| []
@@ -1213,7 +1211,6 @@ standardWarnings -- see Note [Documenting warning flags]
         Opt_WarnMissedExtraSharedLib,
         Opt_WarnTabs,
         Opt_WarnSimplifiableClassConstraints,
-        Opt_WarnInaccessibleCode,
         Opt_WarnSpaceAfterBang,
         Opt_WarnNonCanonicalMonadInstances,
         Opt_WarnNonCanonicalMonoidInstances,

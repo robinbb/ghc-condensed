@@ -1,9 +1,5 @@
 
-T7558.hs:12:1: warning: [GHC-94210] [-Woverlapping-patterns (in -Wdefault)]
-    Pattern match has inaccessible right hand side
-    In an equation for ‘f’: f (MkT x y) = ...
-
-T7558.hs:12:4: warning: [GHC-40564] [-Winaccessible-code (in -Wdefault)]
+T7558.hs:12:4: error: [GHC-40564]
     • Inaccessible code in
         a pattern with constructor:
           MkT :: forall a b. (a ~ Maybe b) => a -> Maybe b -> T a b,

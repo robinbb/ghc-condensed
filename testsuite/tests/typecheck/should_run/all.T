@@ -129,7 +129,7 @@ test('T12809', normal, compile_and_run, [''])
 test('EtaExpandLevPoly', normal, compile_and_run, [''])
 
 test('TestTypeableBinary', normal, compile_and_run, [''])
-test('Typeable1', normal, compile_fail, ['-Werror'])
+test('Typeable1', normal, compile_fail, [''])
 test('TypeableEq', normal, compile_and_run, [''])
 test('T13435', normal, compile_and_run, [''])
 test('T11647', normal, ghci_script, ['T11647.script'])

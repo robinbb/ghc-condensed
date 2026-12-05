@@ -1,6 +1,6 @@
 # Deleted warning flags
 
-**5 warning flags deleted.**
+**6 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
@@ -118,3 +118,20 @@ The entries below are alphabetical. For each flag it gives:
 - Notes: Use is transitive from the body: `_x = f y` leaves `y` reported and
   `!_ = e` keeps nothing in `e` alive. A test's dead subject takes an
   underscore, as the renamer error preempts the typechecker's.
+
+`-Winaccessible-code`
+
+- Deleted: 2026-12-05.
+- Now: Error, no flag.
+- Codes: GHC-40564, `TcRnInaccessibleCode` (a pattern match whose
+  constructor brings a contradiction into scope) and GHC-28129,
+  `TcRnInaccessibleCoAxBranch` (an equation of a closed type family that
+  earlier equations overlap), errors with the warning's messages. Derived
+  instances stay exempt through a local-environment bit in place of the
+  flag.
+- Groups: `-Wdefault`.
+- Files: compiler 11, testsuite 41, docs 1, CLAUDE.md; corpus 1.
+- Lines: +230 −303, net −73.
+- Notes: `-fdefer-type-errors` does not defer it (a given error outside the
+  deferral path) and `considerAccessible` does not silence it. A pmcheck
+  test about such a branch loses its point to the typechecker.

@@ -106,20 +106,6 @@ type family Bak a = r | r -> a where
      Bak Char = Int
      Bak a    = a
 
--- This is similar, except that the last equation contains concrete type.  Since
--- it is overlapped it should be dropped with a warning
-type family Foo a = r | r -> a where
-    Foo Int  = Bool
-    Foo Bool = Int
-    Foo Bool = Bool
-
--- this one was tricky in the early implementation of injectivity.  Now it is
--- identical to the above but we still keep it as a regression test.
-type family Bar a = r | r -> a where
-    Bar Int  = Bool
-    Bar Bool = Int
-    Bar Bool = Char
-
 -- Now let's use declared type families. All the below definitions should work
 
 -- No ambiguity for any of the arguments - all are injective
@@ -164,21 +150,6 @@ bakapp2 = bak 1.0
 
 bakapp3 :: ()
 bakapp3 = bak ()
-
-foo :: Foo a -> Foo a
-foo x = x
-
-fooapp1 :: Bool
-fooapp1 = foo True
-
-bar :: Bar a -> Bar a
-bar x = x
-
-barapp1 :: Bool
-barapp1 = bar True
-
-barapp2 :: Int
-barapp2 = bar 1
 
 -- Declarations below test more liberal RHSs of injectivity annotations:
 -- permitting variables to appear in different order than the one in which they

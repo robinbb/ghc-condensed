@@ -320,6 +320,19 @@ flags, before the run. The measurement of the testsuite with the flags in
 EXTRA_HC_OPTS under-counted this flag by half (66 tests of 109): the build
 and the testsuite run are the count.
 
+Inaccessible code is an error with no flag as well: a pattern match whose
+constructor brings a contradiction into scope, or an equation of a closed
+type family that earlier equations overlap, stops the module, under `-w`
+too. Derived instances are exempt through a bit of the local typechecker
+environment (`tcl_report_inaccessible`, cleared in `tcMethods` for a derived
+instance and copied into each implication), since deriving `Eq` or `Ord` on
+an indexed GADT produces such branches; the generated-code bit cannot serve,
+as `setSrcSpan` resets it at every real span. `-fdefer-type-errors` does not
+defer the error, a given error reported outside the deferral path, and
+`considerAccessible` does not silence it. A test whose point was the
+pattern-match checker's treatment of such a branch loses it to the
+typechecker: the branch goes, or the test becomes `compile_fail`.
+
 ## Removing an extension
 
 The inventory of sites, from the removals done so far:

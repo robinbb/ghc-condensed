@@ -10,9 +10,9 @@ import Data.Bool (Bool)
 import Data.Char (Char)
 import Data.Int (Int)
 
--- this one is a strange beast. Last equation is unreachable and thus it is
--- removed. It is then impossible to typecheck barapp and thus we generate an
--- error
+-- this one is a strange beast. Last equation is unreachable, an error here
+-- reported before barapp is typechecked; the ambiguity error barapp would
+-- draw once the equation is removed stays hidden behind it.
 type family Bar a = r | r -> a where
     Bar Int  = Bool
     Bar Bool = Int

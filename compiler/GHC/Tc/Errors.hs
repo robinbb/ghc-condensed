@@ -1245,8 +1245,8 @@ mkGivenErrorReporter ctxt items@(item:|_)
       | PatSkol {} <- ic_info implic
       , ic_given_eqs implic /= NoGivenEqs
       , ic_warn_inaccessible implic
-          -- Don't bother doing this if -Winaccessible-code isn't enabled.
-          -- See Note [Avoid -Winaccessible-code when deriving] in GHC.Tc.TyCl.Instance.
+          -- Not inside derived instance methods.
+          -- See Note [Avoid inaccessible-code errors when deriving] in GHC.Tc.TyCl.Instance.
       = True
       | otherwise
       = False

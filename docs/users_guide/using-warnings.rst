@@ -16,13 +16,16 @@ Use ``-W⟨wflag⟩`` to turn on an individual warning or a collection, or use
 Use ``-Werror`` to make all warnings into fatal errors, or ``-Werror=⟨wflag⟩`` to
 make a specific warning into an error. Reverse this with ``-Wwarn`` to make all
 warnings non-fatal, or ``-Wwarn=⟨wflag⟩`` to make a specific warning non-fatal.
-Four former warnings are plain errors in this compiler and have no flag:
+Six former warnings are plain errors in this compiler and have no flag:
 an unused import (see :ref:`unused imports <unused-imports>`), a dodgy
 import (see :ref:`dodgy imports <dodgy-imports>`), an operator spelling
 that some extension reads as syntax (see
-:ref:`operator whitespace <operator-whitespace-ext-conflict>`) and an
+:ref:`operator whitespace <operator-whitespace-ext-conflict>`), an
 unrecognised ``-W`` flag (see
-:ref:`unrecognised warning flags <unrecognised-warning-flags>`).
+:ref:`unrecognised warning flags <unrecognised-warning-flags>`), an
+unused local binding (see
+:ref:`unused local bindings <unused-local-binds>`) and inaccessible code
+(see :ref:`inaccessible code <inaccessible-code>`).
 
 .. note::
    In GHC < 8 the syntax for ``-W⟨wflag⟩`` was ``-fwarn-⟨wflag⟩``
@@ -75,7 +78,6 @@ as ``-Wno-...`` for every individual warning in the group.
         * :ghc-flag:`-Wunsupported-llvm-version`
         * :ghc-flag:`-Wmissed-extra-shared-lib`
         * :ghc-flag:`-Wtabs`
-        * :ghc-flag:`-Winaccessible-code`
         * :ghc-flag:`-Wambiguous-fields`
         * :ghc-flag:`-Wunicode-bidirectional-format-characters`
         * :ghc-flag:`-Wgadt-mono-local-binds`
@@ -1520,47 +1522,49 @@ cases are:
     is inexhaustive. Put ``considerAccessible`` last to avoid such
     confusions.
 
-    Note that due to technical limitations, ``considerAccessible`` will not
-    suppress :ghc-flag:`-Winaccessible-code` warnings.
+    Note that due to technical limitations, ``considerAccessible`` does not
+    make inaccessible code acceptable: that is an error (see
+    :ref:`inaccessible code <inaccessible-code>`).
 
-.. ghc-flag:: -Winaccessible-code
-    :shortdesc: warn about inaccessible code
-    :type: dynamic
-    :reverse: -Wno-inaccessible-code
-    :category:
+.. _inaccessible-code:
 
-    :since: 8.6
+.. index::
+   single: inaccessible code
+   single: inaccessible
 
-    .. index::
-       single: inaccessible code, warning
-       single: inaccessible
+Code that types make inaccessible is an error in this compiler, not a
+warning, and there is no flag for it: ``-Winaccessible-code`` and its
+``-Wno-``, ``-Werror=`` and ``-Wwarn=`` forms no longer exist. A pattern
+match whose constructor brings a contradiction into scope, which
+generally requires GADTs or similar extensions, and an equation of a
+closed type family that earlier equations overlap, stop the module.
+Derived instances are exempt, since deriving ``Eq`` or ``Ord`` for a GADT
+produces such branches by construction; ``-fdefer-type-errors`` does not
+defer the error, and ``considerAccessible`` does not silence it.
 
-    By default, the compiler will warn you if types make a branch inaccessible.
-    This generally requires GADTs or similar extensions.
+Take, for example, the following program ::
 
-    Take, for example, the following program ::
+    {-# LANGUAGE GADTs #-}
 
-        {-# LANGUAGE GADTs #-}
+    data Foo a where
+     Foo1 :: Foo Char
+     Foo2 :: Foo Int
 
-        data Foo a where
-         Foo1 :: Foo Char
-         Foo2 :: Foo Int
+    data TyEquality a b where
+            Refl :: TyEquality a a
 
-        data TyEquality a b where
-                Refl :: TyEquality a a
+    checkTEQ :: Foo t -> Foo u -> Maybe (TyEquality t u)
+    checkTEQ x y = error "unimportant"
 
-        checkTEQ :: Foo t -> Foo u -> Maybe (TyEquality t u)
-        checkTEQ x y = error "unimportant"
+    step2 :: Bool
+    step2 = case checkTEQ Foo1 Foo2 of
+             Just Refl -> True -- Inaccessible code
+             Nothing -> False
 
-        step2 :: Bool
-        step2 = case checkTEQ Foo1 Foo2 of
-                 Just Refl -> True -- Inaccessible code
-                 Nothing -> False
-
-    The ``Just Refl`` case in ``step2`` is inaccessible, because in order for
-    ``checkTEQ`` to be able to produce a ``Just``, ``t ~ u`` must hold, but
-    since we're passing ``Foo1`` and ``Foo2`` here, it follows that ``t ~
-    Char``, and ``u ~ Int``, and thus ``t ~ u`` cannot hold.
+The ``Just Refl`` case in ``step2`` is inaccessible, because in order for
+``checkTEQ`` to be able to produce a ``Just``, ``t ~ u`` must hold, but
+since we're passing ``Foo1`` and ``Foo2`` here, it follows that ``t ~
+Char``, and ``u ~ Int``, and thus ``t ~ u`` cannot hold.
 
 .. ghc-flag:: -Wsimplifiable-class-constraints
     :shortdesc: Warn about class constraints in a type signature that can
@@ -1759,6 +1763,21 @@ cases are:
     they can be useful to add a type constraint, e.g. ``_ = x::Int``. A
     banged pattern (see :ref:`bang-patterns`) is *not* a no-op, because
     it forces evaluation, and is useful as an alternative to ``seq``.
+
+.. _unused-local-binds:
+
+.. index::
+   single: unused local bindings
+   single: binds, unused
+
+A local binding that nothing uses is an error in this compiler, not a
+warning, and there is no flag for it: ``-Wunused-local-binds`` and its
+``-Wno-``, ``-Werror=`` and ``-Wwarn=`` forms no longer exist, and
+``-Wunused-binds`` means the top-level and pattern flags alone. A let- or
+where-bound function or variable, or a variable of a local pattern
+binding, that nothing uses stops the module. A name beginning with an
+underscore is never reported, which is the way to keep such a binding; at
+the GHCi prompt a statement's binders count as used.
 
 .. _unused-imports:
 

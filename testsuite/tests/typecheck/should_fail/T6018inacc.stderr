@@ -1,0 +1,8 @@
+
+T6018inacc.hs:20:5: error: [GHC-28129]
+    Type family instance equation is overlapped:
+      Foo Bool = Bool -- Defined at T6018inacc.hs:20:5
+
+T6018inacc.hs:27:5: error: [GHC-28129]
+    Type family instance equation is overlapped:
+      Bar Bool = Char -- Defined at T6018inacc.hs:27:5

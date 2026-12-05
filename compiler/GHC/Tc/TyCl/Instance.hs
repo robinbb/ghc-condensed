@@ -1839,10 +1839,10 @@ tcMethods _skol_info dfun_id clas tyvars dfun_ev_vars inst_tys
     set_exts :: [LangExt.Extension] -> TcM a -> TcM a
     set_exts es thing = foldr setXOptM thing es
 
-    -- See Note [Avoid -Winaccessible-code when deriving]
+    -- See Note [Avoid inaccessible-code errors when deriving]
     unset_warnings_deriving :: TcM a -> TcM a
     unset_warnings_deriving
-      | is_derived = unsetWOptM Opt_WarnInaccessibleCode
+      | is_derived = updLclEnv (setLclEnvReportInaccessible False)
       | otherwise  = id
 
     hs_sig_fn = mkHsSigFun sigs
@@ -1976,10 +1976,11 @@ case, Template Haskell will provide fully resolved names (e.g.,
 on. For this reason, we also put an extra validity check for this in the
 typechecker as a last resort.
 
-Note [Avoid -Winaccessible-code when deriving]
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
--Winaccessible-code can be particularly noisy when deriving instances for
-GADTs. Consider the following example (adapted from #8128):
+Note [Avoid inaccessible-code errors when deriving]
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Inaccessible code is an error with no flag in this compiler (see
+TcRnInaccessibleCode), and derived instances for GADTs produce it by
+construction. Consider the following example (adapted from #8128):
 
   data T a where
     MkT1 :: Int -> T Int
@@ -2001,8 +2002,7 @@ In the derived Ord instance, GHC will generate the following code:
           ...
 
 However, that MkT1 is unreachable, since the type indices for MkT1 and MkT2
-differ, so if -Winaccessible-code is enabled, then deriving this instance will
-result in unwelcome warnings.
+differ, so deriving this instance would be rejected.
 
 One conceivable approach to fixing this issue would be to change `deriving Ord`
 such that it becomes smarter about not generating unreachable cases. This,
@@ -2013,8 +2013,11 @@ a lot of work for minimal gain, so we have opted not to go for this approach.
 
 Instead, we take the following approach:
 
-1. In tcMethods (which typechecks method bindings), use 'setInGeneratedCode'.
-2. When creating Implications during typechecking, record this flag
+1. In tcMethods (which typechecks method bindings), clear the
+   tcl_report_inaccessible bit of the local environment for a derived
+   instance (setLclEnvReportInaccessible). The generated-code bit cannot
+   serve, since setSrcSpan resets it at every real span.
+2. When creating Implications during typechecking, record this bit
    (in ic_warn_inaccessible) at the time of creation.
 3. After typechecking comes error reporting, where GHC must decide how to
    report inaccessible code to the user, on an Implication-by-Implication

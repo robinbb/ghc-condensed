@@ -1,17 +1,9 @@
 
-T18610.hs:19:3: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+T18610.hs:18:3: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
     Pattern match is redundant
     In a case alternative: (True, False) -> ...
 
-T18610.hs:28:7: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+T18610.hs:27:7: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
     Pattern match(es) are non-exhaustive
     In a case alternative:
         Patterns of type ‘(Bool, Bool)’ not matched: _
-
-T18610.hs:57:3: warning: [GHC-40564] [-Winaccessible-code (in -Wdefault)]
-    • Inaccessible code in
-        a pattern with constructor: Refl :: forall {k} (a :: k). a :~: a,
-        in an equation for ‘k’
-      Couldn't match type ‘Bool’ with ‘Int’
-    • In the pattern: Refl
-      In an equation for ‘k’: k Refl _ | considerAccessible = 2

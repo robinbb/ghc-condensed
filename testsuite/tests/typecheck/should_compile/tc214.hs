@@ -12,9 +12,3 @@ data Foo a b where F :: a -> Foo () a
 
 bar :: Foo () (forall a. a) -> ()
 bar (F _) = ()
-
-------------------
-data Foo2 a where F2 :: a -> Foo2 [a]
-
-bar2 :: Foo2 [forall a. a] -> ()
-bar2 (F2 _) = ()

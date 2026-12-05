@@ -23,4 +23,3 @@ test('T18824', [ grep_errmsg(r'JoinId[^\n]*Cpr') ], compile, ['-ddump-exitify -d
 
 test('T20539', [], compile, ['']) # simply should not crash
 
-test('T23862', [], compile, ['']) # simply should not crash

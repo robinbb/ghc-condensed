@@ -23,6 +23,8 @@ module GHC.Tc.Types.LclEnv (
   , setLclEnvHsCtxt
   , setLclCtxtHsCtxt
   , lclEnvInGeneratedCode
+  , lclEnvReportInaccessible
+  , setLclEnvReportInaccessible
 
   , addLclEnvErrCtxt
 
@@ -92,6 +94,9 @@ data TcLclCtxt
   = TcLclCtxt {
         tcl_loc         :: RealSrcSpan,     -- Source span
         tcl_in_gen_code :: Bool,            -- Are we type checking a generated expression?
+        tcl_report_inaccessible :: Bool,    -- Report inaccessible code? False inside derived
+                                            -- instance methods; see Note [Avoid inaccessible-code
+                                            -- errors when deriving] in GHC.Tc.TyCl.Instance
         tcl_err_ctxt    :: ErrCtxtStack,
         tcl_tclvl       :: TcLevel,
         tcl_bndrs       :: TcBinderStack,   -- Used for reporting relevant bindings,
@@ -176,6 +181,12 @@ setLclCtxtHsCtxt ec lclCtxt
 
 lclEnvInGeneratedCode :: TcLclEnv -> Bool
 lclEnvInGeneratedCode =  tcl_in_gen_code . tcl_lcl_ctxt
+
+lclEnvReportInaccessible :: TcLclEnv -> Bool
+lclEnvReportInaccessible = tcl_report_inaccessible . tcl_lcl_ctxt
+
+setLclEnvReportInaccessible :: Bool -> TcLclEnv -> TcLclEnv
+setLclEnvReportInaccessible b = modifyLclCtxt (\env -> env { tcl_report_inaccessible = b })
 
 getLclEnvBinderStack :: TcLclEnv -> TcBinderStack
 getLclEnvBinderStack = tcl_bndrs . tcl_lcl_ctxt

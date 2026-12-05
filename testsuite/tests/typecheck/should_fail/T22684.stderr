@@ -11,6 +11,17 @@ T22684.hs:17:7: error: [GHC-88464]
       Constraints include Int ~ Bool (from T22684.hs:17:7)
       Valid hole fits include q :: r (bound at T22684.hs:17:1)
 
+T22684.hs:28:9: error: [GHC-40564]
+    • Inaccessible code in
+        a pattern with constructor:
+          Prod :: forall {k} (p :: k) a b c. Free p a (b, c),
+        in an equation for ‘.’
+      Couldn't match type: Either a1 b1
+                     with: (b2, c1)
+    • In the pattern: Prod
+      In an equation for ‘.’: Sum . Prod = _
+      In the instance declaration for ‘Category (Free p)’
+
 T22684.hs:28:16: error: [GHC-88464]
     • Found hole: _ :: Free p a c
       Where: ‘k’, ‘p’ are rigid type variables bound by

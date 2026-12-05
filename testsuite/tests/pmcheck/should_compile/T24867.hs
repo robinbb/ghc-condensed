@@ -1,5 +1,5 @@
 {-# LANGUAGE TypeFamilies, GADTs #-}
-{-# OPTIONS_GHC -Winaccessible-code -Werror #-}
+{-# OPTIONS_GHC -Werror #-}
 
 module T24867 where
 

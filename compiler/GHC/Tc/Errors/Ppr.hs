@@ -1972,9 +1972,9 @@ instance Diagnostic TcRnMessage where
     TcRnRedundantConstraints {}
       -> WarningWithFlag Opt_WarnRedundantConstraints
     TcRnInaccessibleCode {}
-      -> WarningWithFlag Opt_WarnInaccessibleCode
+      -> ErrorWithoutFlag
     TcRnInaccessibleCoAxBranch {}
-      -> WarningWithFlag Opt_WarnInaccessibleCode
+      -> ErrorWithoutFlag
     TcRnTypeDoesNotHaveFixedRuntimeRep{}
       -> ErrorWithoutFlag
     TcRnImplicitLift{}

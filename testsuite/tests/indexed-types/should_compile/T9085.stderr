@@ -1,4 +1,4 @@
 
-T9085.hs:10:3: warning: [GHC-28129] [-Winaccessible-code (in -Wdefault)]
+T9085.hs:10:3: error: [GHC-28129]
     Type family instance equation is overlapped:
       F Bool = Bool -- Defined at T9085.hs:10:3
