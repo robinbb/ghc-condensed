@@ -83,7 +83,11 @@ invocations can omit `--flavour`.
 
 To run the full testsuite:
 
-    $ hadrian/build test -j --skip-test=mostly-static
+    $ hadrian/build test -j --skip-test=mostly-static \
+          --summary=_build/testsuite_summary.txt
+
+`--summary` puts the driver's summary file in the build root; without it
+hadrian writes `testsuite_summary.txt` into the repository root.
 
 `mostly-static` is skipped because it links against `libzstd.a`, and the
 zstd package that ghc.nix supplies ships only the shared library. With that

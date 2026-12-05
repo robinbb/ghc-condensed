@@ -121,7 +121,8 @@ hadrian/build -j --flavour=default+late_ccs --build-root=_build-lateccs \
 ruby build-warnings/warnings.rb compare build-warnings/baseline.txt \
     build.log
 hadrian/build test -j --flavour=default+late_ccs \
-    --build-root=_build-lateccs --skip-test=mostly-static
+    --build-root=_build-lateccs --skip-test=mostly-static \
+    --summary=_build-lateccs/testsuite_summary.txt
 hadrian/build test ... --test-accept --only="T1 T2"
 ruby external-packages/check.rb --tier N --build-root _build-lateccs
 ```
@@ -132,7 +133,8 @@ ruby external-packages/check.rb --tier N --build-root _build-lateccs
   shows in one pass.
 - Spell `--skip-test=` out: `--skip=` is ambiguous with `--skip-perf` and
   `--skip-depends`. Pass `--build-root` consistently; the flavour is cached
-  per root and the wrong one is silently reused.
+  per root and the wrong one is silently reused. Pass `--summary` too:
+  without it the driver writes `testsuite_summary.txt` into the repo root.
 - After changing an interface-format `Binary` instance (anything stored in
   `.hi` files: `GHC.Iface.Syntax`, `FieldLabel`, and so on) wipe
   `_build-lateccs/stage1` first. Stale `.hi` files pass the version check
