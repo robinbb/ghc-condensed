@@ -28,7 +28,7 @@ test('empty_sum', only_ways(['normal']), compile_and_run, [''])
 test('sum_rr', normal, compile, [''])
 test('T12711', normal, ghci_script, ['T12711.script'])
 
-test('UbxSumLevPoly', normal, compile, ['-Wno-overlapping-patterns'])
+test('UbxSumLevPoly', normal, compile, [''])
 test('T14051', normal, multi_compile, ['T14051.hs', [('T14051a.hs', '')], '-O2 -v0'])
 test('T19645', normal, compile_and_run, [''])
 test('T20858', normal, ghci_script, ['T20858.script'])

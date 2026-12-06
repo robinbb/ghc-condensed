@@ -85,10 +85,14 @@ data DsMessage
   -- 'SrcInfo' gives us an 'SDoc' to begin with.
   | DsRedundantBangPatterns !HsMatchContextRn !SDoc
 
+  -- A clause that earlier clauses make unreachable: an error with no flag
+  -- (it was the -Woverlapping-patterns warning).
   -- FIXME(adn) Use a proper type instead of 'SDoc', but unfortunately
   -- 'SrcInfo' gives us an 'SDoc' to begin with.
   | DsOverlappingPatterns !HsMatchContextRn !SDoc
 
+  -- A right-hand side the checker proves inaccessible: an error with no
+  -- flag (it was the -Woverlapping-patterns warning too).
   -- FIXME(adn) Use a proper type instead of 'SDoc'
   | DsInaccessibleRhs !HsMatchContextRn !SDoc
 

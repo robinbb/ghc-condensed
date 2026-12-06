@@ -227,22 +227,18 @@ class JMacro a where
 instance JMacro Ident where
     jtoGADT = JMGId
     jfromGADT (JMGId x) = x
-    jfromGADT _ = error "impossible"
 
 instance JMacro JStat where
     jtoGADT = JMGStat
     jfromGADT (JMGStat x) = x
-    jfromGADT _ = error "impossible"
 
 instance JMacro JExpr where
     jtoGADT = JMGExpr
     jfromGADT (JMGExpr x) = x
-    jfromGADT _ = error "impossible"
 
 instance JMacro JVal where
     jtoGADT = JMGVal
     jfromGADT (JMGVal x) = x
-    jfromGADT _ = error "impossible"
 
 -- | Union type to allow regular traversal by compos.
 data JMGadt a where

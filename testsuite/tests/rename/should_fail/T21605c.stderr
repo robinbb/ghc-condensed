@@ -1,3 +1,7 @@
+T21605c.hs:5:13: warning: [GHC-63394] [-Wx-partial (in -Wextended-warnings)]
+    In the use of ‘head’
+    (imported from Prelude, but defined in GHC.Internal.List):
+    "This is a partial function, it throws an error on empty lists. Use pattern matching, 'Data.List.uncons' or 'Data.Maybe.listToMaybe' instead. Consider refactoring to use "Data.List.NonEmpty"."
 
 T21605c.hs:5:13: error: [GHC-37479]
     ‘Prelude.head’ is a term-level binding
@@ -7,3 +11,4 @@ T21605c.hs:5:13: error: [GHC-37479]
         type constructor or class ‘Prelude.Read’ (imported from Prelude),
         type constructor or class ‘Prelude.Real’ (imported from Prelude),
         type constructor or class ‘Prelude.ReadS’ (imported from Prelude)
+

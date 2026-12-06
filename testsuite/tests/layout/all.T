@@ -8,7 +8,7 @@ test('layout004', [], compile, [''])
 
 test('layout005', [], compile, [''])
 
-test('layout006', [], compile, [''])
+test('layout006', [], compile_fail, [''])
 
 test('layout007', [req_th], compile, [''])
 

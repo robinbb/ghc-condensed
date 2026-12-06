@@ -1,5 +1,4 @@
 {-# LANGUAGE PatternGuards, RecordWildCards, ViewPatterns #-}
-{-# OPTIONS_GHC -fno-warn-overlapping-patterns #-}
 
 module Supercompile(supercompiler) where
 

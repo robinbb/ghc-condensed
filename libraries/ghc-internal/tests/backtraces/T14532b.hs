@@ -1,6 +1,6 @@
 import GHC.Internal.Base ((>>))
 import Data.List (unlines)
-import Data.Maybe (Maybe(Just, Nothing))
+import Data.Maybe (Maybe(Just))
 import Data.Function (($))
 import Data.Functor ((<$>))
 import System.IO (IO, putStrLn)
@@ -33,8 +33,7 @@ whileHandlingThrowIO :: IO ()
 whileHandlingThrowIO =
   handleJust
     (\e -> case e of
-      ErrorCall{} -> Just e
-      _ -> Nothing)
+      ErrorCall{} -> Just e)
     (\_ -> throwIO $ ErrorCall "Error in Exception Handler")
     (throwIO $ ErrorCall "Main Error")
 
@@ -42,7 +41,6 @@ whileHandlingError :: IO ()
 whileHandlingError = do
   handleJust
     (\e -> case e of
-      ErrorCall{} -> Just e
-      _ -> Nothing)
+      ErrorCall{} -> Just e)
     (\_ -> error "Error in Exception Handler")
     (error "Main Error")

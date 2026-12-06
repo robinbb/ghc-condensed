@@ -13,3 +13,40 @@ T23154.hs:9:1: error: [GHC-52083]
     cannot be assigned a fixed runtime representation, not even by defaulting.
     Suggested fix: Add a type signature.
 
+T23154.hs:9:13: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+    • Found type wildcard ‘_’ standing for ‘p :: TYPE (w1 w0)’
+      Where: ‘k0’ is an ambiguous type variable
+             ‘w1’ is an ambiguous type variable
+             ‘w0’ is an ambiguous type variable
+             ‘p’ is a rigid type variable bound by
+               the inferred type of f :: p -> p
+               at T23154.hs:9:1-30
+    • In an expression type signature: (_ :: (TYPE (_ _)))
+      In the expression: x :: (_ :: (TYPE (_ _)))
+      In an equation for ‘f’: f x = x :: (_ :: (TYPE (_ _)))
+    • Relevant bindings include
+        x :: p (bound at T23154.hs:9:3)
+        f :: p -> p (bound at T23154.hs:9:1)
+
+T23154.hs:9:25: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+    • Found type wildcard ‘_’ standing for ‘w1 :: k0 -> RuntimeRep’
+      Where: ‘k0’ is an ambiguous type variable
+             ‘w1’ is an ambiguous type variable
+    • In the first argument of ‘TYPE’, namely ‘(_ _)’
+      In the kind ‘(TYPE (_ _))’
+      In an expression type signature: (_ :: (TYPE (_ _)))
+    • Relevant bindings include
+        x :: p (bound at T23154.hs:9:3)
+        f :: p -> p (bound at T23154.hs:9:1)
+
+T23154.hs:9:27: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+    • Found type wildcard ‘_’ standing for ‘w0 :: k0’
+      Where: ‘k0’ is an ambiguous type variable
+             ‘w0’ is an ambiguous type variable
+    • In the first argument of ‘_’, namely ‘_’
+      In the first argument of ‘TYPE’, namely ‘(_ _)’
+      In the kind ‘(TYPE (_ _))’
+    • Relevant bindings include
+        x :: p (bound at T23154.hs:9:3)
+        f :: p -> p (bound at T23154.hs:9:1)
+

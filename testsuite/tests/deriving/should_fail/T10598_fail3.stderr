@@ -1,4 +1,8 @@
+T10598_fail3.hs:11:36: warning: [GHC-08585] [-Wmissing-methods (in -Wdefault)]
+    • No explicit associated type or default declaration for ‘Rep’
+    • In the instance declaration for ‘Generic T’
 
 T10598_fail3.hs:11:36: error: [GHC-07214]
     • Generic instances can only be derived in Safe Haskell using the stock strategy.
     • In the instance declaration for ‘Generic T’
+

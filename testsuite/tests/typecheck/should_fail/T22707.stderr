@@ -20,3 +20,23 @@ T22707.hs:16:59: error: [GHC-25897]
         t1 :: Cont (i2 -> o) i1 a -> Cont o i2 (a -> i1)
           (bound at T22707.hs:16:1)
 
+T22707.hs:55:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
+    • No explicit implementation for
+        ‘GHC.Internal.Base.fmap’
+    • In the instance declaration for ‘Functor (Cont p p)’
+
+T22707.hs:56:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
+    • No explicit implementation for
+        ‘GHC.Internal.Base.pure’ and (either ‘GHC.Internal.Base.<*>’
+                                             or
+                                             ‘GHC.Internal.Base.liftA2’)
+    • In the instance declaration for ‘Applicative (Cont p p)’
+
+T22707.hs:59:3: warning: [GHC-22705] [-Wnoncanonical-monad-instances (in -Wdefault)]
+    Noncanonical ‘return’ definition detected
+    in the instance declaration for ‘Monad (Cont p p)’.
+    ‘return’ will eventually be removed in favour of ‘pure’
+    Suggested fix:
+      Either remove definition for ‘return’ (recommended) or define as ‘return = pure’
+      See also: https://gitlab.haskell.org/ghc/ghc/-/wikis/proposal/monad-of-no-return
+

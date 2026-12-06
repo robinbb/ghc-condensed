@@ -1,4 +1,3 @@
-
 TooManyDeltas.hs:14:1: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
     Pattern match(es) are non-exhaustive
     In an equation for ‘f’: Patterns of type ‘T’, ‘T’ not matched: _ _
@@ -19,10 +18,11 @@ TooManyDeltas.hs:19:1: warning: [GHC-61505]
     Suggested fix:
       Increase the limit or resolve the warnings to suppress this message.
 
-TooManyDeltas.hs:20:1: warning: [GHC-94210] [-Woverlapping-patterns (in -Wdefault)]
+TooManyDeltas.hs:20:1: error: [GHC-94210]
     Pattern match has inaccessible right hand side
     In an equation for ‘g’: g A A = ...
 
-TooManyDeltas.hs:21:1: warning: [GHC-94210] [-Woverlapping-patterns (in -Wdefault)]
+TooManyDeltas.hs:21:1: error: [GHC-94210]
     Pattern match has inaccessible right hand side
     In an equation for ‘g’: g A A = ...
+

@@ -1,3 +1,7 @@
+T25950.hs:11:10: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+    • Found extra-constraints wildcard standing for ‘() :: Constraint’
+    • In the type signature: fails :: _ => a
+
 T25950.hs:12:9: error: [GHC-25897]
     • Couldn't match expected type ‘a’ with actual type ‘()’
       ‘a’ is a rigid type variable bound by

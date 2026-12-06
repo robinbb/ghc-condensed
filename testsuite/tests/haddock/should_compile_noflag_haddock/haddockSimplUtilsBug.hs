@@ -1,7 +1,7 @@
 module ShouldCompile where
 
 import Data.Maybe (Maybe(Just))
-import Data.Bool (Bool(False, True))
+import Data.Bool (Bool(True))
 import Data.Function (id)
 
 postInlineUnconditionally
@@ -29,7 +29,6 @@ postInlineUnconditionally
                         -- PRINCIPLE: when we've already simplified an expression once,
                         -- make sure that we only inline it if it's reasonably small.
 
-      _ -> False
 
 -- Here's an example that we don't handle well:
 --      let f = if b then Left (\x.BIG) else Right (\y.BIG)

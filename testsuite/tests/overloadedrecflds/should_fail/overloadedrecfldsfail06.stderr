@@ -26,3 +26,13 @@ overloadedrecfldsfail06.hs:14:50: error: [GHC-38856]
     The qualified import of ‘U, U(x)’
     from module ‘OverloadedRecFldsFail06_A’ is redundant
 
+overloadedrecfldsfail06.hs:19:22: warning: [GHC-02256] [-Wambiguous-fields (in -Wdefault)]
+    Ambiguous record update with parent type constructor ‘U’.
+    This type-directed disambiguation mechanism will not be supported in future releases of GHC.
+    Consider disambiguating using module qualification instead.
+
+overloadedrecfldsfail06.hs:22:28: warning: [GHC-02256] [-Wambiguous-fields (in -Wdefault)]
+    Ambiguous record update with parent type constructor ‘V’.
+    This type-directed disambiguation mechanism will not be supported in future releases of GHC.
+    Consider disambiguating using module qualification instead.
+

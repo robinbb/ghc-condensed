@@ -1,5 +1,18 @@
+T11274.hs:14:12: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
+    • Found hole: _asd :: p
+      Where: ‘p’ is a rigid type variable bound by
+               the inferred type of someHole :: p
+               at T11274.hs:14:1-15
+      Or perhaps ‘_asd’ is mis-spelled, or not in scope
+    • In an equation for ‘someHole’: someHole = _asd
+    • Relevant bindings include someHole :: p (bound at T11274.hs:14:1)
+      Valid hole fits include
+        someHole :: forall {p}. p
+          with someHole
+          (defined at T11274.hs:14:1)
 
 T11274.hs:17:25: error: [GHC-39999]
     • No instance for ‘Eq Asd’ arising from a use of ‘==’
     • In the expression: x == y
       In an equation for ‘missingInstance’: missingInstance x y = x == y
+

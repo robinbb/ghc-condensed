@@ -613,7 +613,7 @@ reportWarnings dflags report_mode (DsMatchContext kind loc) vars
       when exists_u $
         maybePutSrcSpanDs loc (diagnosticDs (DsNonExhaustivePatterns kind check_type maxPatterns vars unc_examples))
   where
-    flag_i = overlapping dflags kind
+    flag_i = overlapping kind
     flag_u = exhaustive dflags kind
     flag_b = redundantBang dflags
     check_type = ExhaustivityCheckType (exhaustiveWarningFlag kind)
@@ -662,12 +662,11 @@ addTyCs :: Origin -> Bag EvVar -> DsM a -> DsM a
 addTyCs origin ev_vars thing_inside
   | isEmptyBag ev_vars
   = thing_inside  -- Very common fast path
+  | needToRunPmCheck origin
+  = locallyExtendPmNablas thing_inside $ \nablas ->
+      addPhiCtsNablas nablas (PhiTyCt . evVarPred <$> ev_vars)
   | otherwise
-  = do { dflags <- getDynFlags
-       ; if needToRunPmCheck dflags origin
-         then locallyExtendPmNablas thing_inside $ \nablas ->
-              addPhiCtsNablas nablas (PhiTyCt . evVarPred <$> ev_vars)
-         else thing_inside }
+  = thing_inside
 
 -- | Add equalities for the 'CoreExpr' scrutinees to the local 'DsM' environment,
 -- e.g. when checking a case expression:

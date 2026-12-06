@@ -58,6 +58,13 @@ CaretDiagnostics1.hs:28:7-8: error: [GHC-83865]
 28 | fóo = ()
    |       ^^
 
+CaretDiagnostics1.hs:31:10-16: warning: [GHC-94817] [-Wtabs (in -Wdefault)]
+    Tab character found here, and in two further locations.
+    Suggested fix: Please use spaces instead.
+   |
+31 | tabby =         ()
+   |          ^^^^^^^
+
 CaretDiagnostics1.hs:31:17-18: error: [GHC-83865]
     • Couldn't match expected type ‘Int’ with actual type ‘()’
     • In the expression: ()

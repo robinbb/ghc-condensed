@@ -3599,7 +3599,6 @@ happyNewToken action sts stk (tk:tks) =
         TokenRCurl -> cont 13#;
         TokenLRect -> cont 14#;
         TokenRRect -> cont 15#;
-        _ -> happyError' ((tk:tks), [])
         }
 
 happyError_ explist 16# tk tks = happyError' (tks, explist)

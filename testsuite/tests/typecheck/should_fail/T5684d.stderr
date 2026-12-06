@@ -1,3 +1,8 @@
+T5684d.hs:17:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
+    • No explicit implementation for
+        ‘op’
+    • In the instance declaration for ‘B Bool b’
+
 T5684d.hs:19:12: error: [GHC-39999]
     • No instance for ‘B GHC.Internal.Types.Char b0’
         arising from a use of ‘op’

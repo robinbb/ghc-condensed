@@ -1,3 +1,7 @@
+T13784.hs:32:1: warning: [GHC-08585] [-Wmissing-methods (in -Wdefault)]
+    • No explicit associated type or default declaration for ‘Divide’
+    • In the instance declaration for ‘Divideable a (a : as)’
+
 T13784.hs:36:28: error: [GHC-25897]
     • Could not deduce ‘as ~ (a : Divide a as)’
       from the context: (a : as) ~ (a1 : as1)

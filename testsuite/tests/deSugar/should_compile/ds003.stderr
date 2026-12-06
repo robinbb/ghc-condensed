@@ -1,8 +1,8 @@
 
-ds003.hs:9:1: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+ds003.hs:9:1: error: [GHC-53633]
     Pattern match is redundant
     In an equation for ‘f’: f (x : x1 : x2 : x3) ~(y, ys) z = ...
 
-ds003.hs:10:1: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+ds003.hs:10:1: error: [GHC-53633]
     Pattern match is redundant
     In an equation for ‘f’: f x y True = ...

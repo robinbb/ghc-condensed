@@ -374,7 +374,6 @@ happyNewToken action sts stk
 	AgTok_SubRef _ -> cont 7#;
 	AgTok_RightmostRef _ -> cont 8#;
 	AgTok_Unknown _ -> cont 9#;
-	_ -> happyError' (tk, [])
 	})
 
 happyError_ explist 10# tk = happyError' (tk, explist)

@@ -33,13 +33,13 @@ f2 x = if | even x
 -- - If we shift, we get a non-exhaustive pattern error when argument is odd.
 -- - If we reduce, we run the unreachable code when argument is odd.
 f3 x = case x of
-         x' | even x'   -> if | even x' -> 1 | otherwise -> error "should be unreachable"
+         x' | even x'   -> if | x' /= 0 -> 1 | otherwise -> error "should be unreachable"
             | otherwise -> 3
 
 -- Testing line breaks
 f4 x = case x of
          x' | even x'   -> if
-             | even x' -> 1
+             | x' /= 0 -> 1
              | otherwise -> error "should be unreachable"
             | otherwise -> 3
 

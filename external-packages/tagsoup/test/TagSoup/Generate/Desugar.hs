@@ -1,5 +1,4 @@
 {-# LANGUAGE ViewPatterns, PatternGuards #-}
-{-# OPTIONS_GHC -fno-warn-overlapping-patterns #-}
 
 module Desugar(
     records, untyped, irrefutable, core, core2, singleCase

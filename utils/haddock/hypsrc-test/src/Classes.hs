@@ -37,5 +37,3 @@ class Plugh p where
 instance Plugh Either where
     plugh (Left a) _ = Right $ const a
     plugh (Right a) _ = Right $ const a
-    plugh _ (Left b) = Left $ const b
-    plugh _ (Right b) = Left $ const b

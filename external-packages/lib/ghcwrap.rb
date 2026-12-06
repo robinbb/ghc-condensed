@@ -19,6 +19,10 @@ require 'rbconfig'
 # generates alex's own lexer, writes an OPTIONS_GHC pragma with
 # -fno-warn-unused-imports, a flag this compiler rejects, so a removed
 # warning flag in a generated module's pragma is dropped the same way.
+# happy also ends the token case of every parser with a wildcard
+# alternative, and a redundant match is an error in this compiler, so
+# when a grammar's token patterns cover every token the wrapper deletes
+# that alternative (purescript's CST parser).
 # The other tools of the compiler's bin
 # directory are linked beside it, since cabal looks for hsc2hs and the rest
 # next to ghc.
@@ -52,9 +56,9 @@ module GhcWrap
       # Written by external-packages/lib/ghcwrap.rb (see there): replaces the
       # NoRebindableSyntax pragma cabal writes into the generated modules of
       # the autogen directories named below, runs the compiler, and when the
-      # compilation fails with nothing but unused-import errors or removed
-      # warning flags in alex- or happy-generated modules, heals those files
-      # and runs it again.
+      # compilation fails with nothing but unused-import errors, removed
+      # warning flags or happy's unreachable wildcard alternative in alex- or
+      # happy-generated modules, heals those files and runs it again.
       require 'open3'
       PRAGMA = /^\\{-#\\s*LANGUAGE\\s+NoRebindableSyntax\\s*#-\\}[ \\t]*\\n/
       words = ARGV.flat_map do |a|
@@ -100,7 +104,7 @@ module GhcWrap
 
       # Up to five rounds: a module that waited on a failing one gets its
       # turn only after that one is healed.
-      HEALED = %w[66111 38856 93741].freeze
+      HEALED = %w[66111 38856 93741 53633].freeze
       5.times do
         status, err = run(#{real.inspect})
         exit(status.exitstatus || 1) if status.success?
@@ -120,6 +124,19 @@ module GhcWrap
           lines[i] = l
           File.write(f, lines.join)
           healed << "\#{flag} from \#{File.basename(f)}"
+        end
+        # the wildcard alternative happy writes at the end of the token case,
+        # redundant when the grammar's token patterns cover every token: a
+        # redundant match is an error in this compiler
+        err.scan(/^(\\S+):(\\d+):\\d+(?:-\\d+)?: error: \\[GHC-53633\\]/).each do |path, line|
+          f = File.expand_path(path, Dir.pwd)
+          next unless generated?(f)
+          lines = File.readlines(f)
+          i = line.to_i - 1
+          next unless lines[i]&.match?(/\\A\\s*_ -> happyError' \\((?:tk|\\(tk:tks\\)), \\[\\]\\)\\s*\\z/)
+          lines.delete_at(i)
+          File.write(f, lines.join)
+          healed << "the wildcard token alternative of \#{File.basename(f)}"
         end
         if codes.include?('66111') || codes.include?('38856')
           # unused-import errors: trim them when every failing file is generated

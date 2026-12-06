@@ -26,6 +26,7 @@ module GHC.Driver.Main.Hsc
 
     , handleWarnings
     , logWarningsReportErrors
+    , throwErrorsWithWarnings
     , handleWarningsThrowErrors
     , ioMsgMaybe
     , ioMsgMaybe'
@@ -161,6 +162,13 @@ clearDiagnostics = Hsc $ \_ _ -> return ((), emptyMessages)
 logDiagnostics :: Messages GhcMessage -> Hsc ()
 logDiagnostics w = Hsc $ \_ w0 -> return ((), w0 `unionMessages` w)
 
+-- | Throw a failing pass's errors together with every warning the module
+-- has logged so far. The exception skips 'runHsc', which prints the logged
+-- warnings, so without this a module that fails to compile reported no
+-- warnings at all.
+throwErrorsWithWarnings :: SourceErrorContext -> Messages GhcMessage -> Hsc a
+throwErrorsWithWarnings sec errs = Hsc $ \_ w -> throwErrors sec (w `unionMessages` errs)
+
 handleWarnings :: Hsc ()
 handleWarnings = do
     diag_opts <- initDiagOpts <$> getDynFlags
@@ -209,7 +217,7 @@ logWarningsReportErrors :: (Messages PsWarning, Messages PsError) -> Hsc ()
 logWarningsReportErrors (warnings,errors) = do
     sec <- getSourceErrorContext
     logDiagnostics (GhcPsMessage <$> warnings)
-    when (not $ isEmptyMessages errors) $ throwErrors sec (GhcPsMessage <$> errors)
+    when (not $ isEmptyMessages errors) $ throwErrorsWithWarnings sec (GhcPsMessage <$> errors)
 
 -- | Log warnings and throw errors, assuming the messages
 -- contain at least one error (e.g. coming from PFailed)
@@ -246,7 +254,7 @@ ioMsgMaybe ioA = do
     sec <- getSourceErrorContext
     logDiagnostics warns
     case mb_r of
-        Nothing -> throwErrors sec errs
+        Nothing -> throwErrorsWithWarnings sec errs
         Just r  -> assert (isEmptyMessages errs ) return r
 
 -- | like ioMsgMaybe, except that we ignore error messages and return

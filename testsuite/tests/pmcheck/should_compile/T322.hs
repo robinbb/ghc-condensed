@@ -1,4 +1,4 @@
-{-# OPTIONS -fwarn-incomplete-patterns -fwarn-overlapping-patterns -Werror #-}
+{-# OPTIONS -fwarn-incomplete-patterns -Werror #-}
 
 module T322 where
 

@@ -1,3 +1,7 @@
+ExtraConstraintsWildcardNotPresent.hs:11:15: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+    • Found type wildcard ‘_’ standing for ‘GHC.Internal.Base.String’
+    • In the type signature: show' :: a -> _
+
 ExtraConstraintsWildcardNotPresent.hs:12:11: error: [GHC-39999]
     • No instance for ‘Show a’ arising from a use of ‘show’
       Possible fix:

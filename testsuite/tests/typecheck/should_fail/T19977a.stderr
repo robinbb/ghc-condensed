@@ -1,3 +1,9 @@
+T19977a.hs:16:6: warning: [GHC-62412] [-Wsimplifiable-class-constraints (in -Wdefault)]
+    • The constraint ‘Show [a]’ matches
+        instance Show a => Show [a] -- Defined in ‘GHC.Internal.Show’
+      This makes type inference for inner bindings fragile;
+        either use MonoLocalBinds, or simplify it using the instance
+    • In the type signature: g :: Show [a] => a -> String
 
 T19977a.hs:17:7: error: [GHC-39999]
     • Could not deduce ‘Show a’ arising from a use of ‘f’
@@ -11,3 +17,4 @@ T19977a.hs:17:7: error: [GHC-39999]
             g :: forall a. Show [a] => a -> String
     • In the expression: f x
       In an equation for ‘g’: g x = f x
+

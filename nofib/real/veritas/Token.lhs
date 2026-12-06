@@ -6,7 +6,6 @@
 > import Data.Eq (Eq((==)))
 > import Data.Ord (Ord((<=), (>), (>=)))
 > import Data.String (String)
-> import Text.Show (Show(show))
 > import Prelude (error)
 > import Core_datatype
 
@@ -70,7 +69,6 @@
 
 > denull [] = []
 
-> denull x = error ( show x )
 
 
 

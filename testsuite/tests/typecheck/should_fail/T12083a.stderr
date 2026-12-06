@@ -6,6 +6,12 @@ T12083a.hs:14:26: error: [GHC-25709]
     Suggested fix:
       Enable any of the following extensions: ‘ExistentialQuantification’ or ‘GADTs’
 
+T12083a.hs:16:9: warning: [GHC-58520] [-Wtype-equality-requires-operators (in -Wdefault)]
+    The use of ‘~’ without TypeOperators
+    will become an error in a future GHC release.
+    Suggested fix:
+      Perhaps you intended to use the ‘TypeOperators’ extension
+
 T12083a.hs:19:5: error: [GHC-27958]
     • Could not deduce ‘ATF2 (p0, p1) ~ p1’
         arising from a superclass required to satisfy ‘TC (p0, p1)’,

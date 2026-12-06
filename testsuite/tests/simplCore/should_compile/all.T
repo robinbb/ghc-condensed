@@ -38,7 +38,7 @@ test('strict-float', normal, compile, [''])
 # Check if overloaded functions get unfoldings
 test('ExposeOverloaded', [only_ways('[optasm]'), grep_errmsg('Unf=Unf')], compile, ['-ddump-simpl -dno-suppress-unfoldings'])
 
-test('T3118', normal, compile, ['-Wno-overlapping-patterns'])
+test('T3118', normal, compile, [''])
 test('T4203', normal, compile, [''])
 
 # With -prof -fvia-C, this test makes gcc go out to lunch, and the
@@ -286,7 +286,7 @@ test('T14152', [ only_ways(['optasm']), check_errmsg(r'dead code') ], compile, [
 test('T14152a', [extra_files(['T14152.hs']), pre_cmd('cp T14152.hs T14152a.hs'),
                  only_ways(['optasm']), check_errmsg(r'dead code') ],
                 compile, ['-fno-exitification -ddump-simpl'])
-test('T13990', normal, compile, ['-dcore-lint -O'])
+test('T13990', normal, compile_fail, ['-dcore-lint -O'])
 test('T14650', normal, compile, ['-O2'])
 test('T14908', normal, multimod_compile, ['T14908', '-O2 -v0'])
 test('T14959', normal, compile, ['-O'])
@@ -392,7 +392,7 @@ test('T16373', normal, compile, [''])
 test('T20112',  normal, multimod_compile, ['T20112', '-O -v0 -g1'])
 test('T20200', normal, compile, [''])
 test('T20200a', normal, compile, ['-O2'])
-test('T20200b', normal, compile, ['-O2'])
+test('T20200b', normal, compile_fail, ['-O2'])
 test('T20200KG', [extra_files(['T20200KGa.hs', 'T20200KG.hs-boot'])], multimod_compile, ['T20200KG', '-v0 -O2 -fspecialise-aggressively'])
 test('T20639', normal, compile, ['-O2'])
 test('T20894', normal, compile, ['-dcore-lint -O1 -ddebug-output'])

@@ -1,5 +1,5 @@
 {-# LANGUAGE TypeFamilies #-}
-{-# OPTIONS_GHC -Wincomplete-patterns -Woverlapping-patterns #-}
+{-# OPTIONS_GHC -Wincomplete-patterns #-}
 
 module T11303b where
 

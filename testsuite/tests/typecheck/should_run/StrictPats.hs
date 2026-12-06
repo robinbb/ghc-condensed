@@ -8,6 +8,7 @@ import Control.Monad ((>>), (>>=))
 
 import Data.Either (Either(Left, Right))
 import Data.Function (($))
+import Data.Bool (not)
 import System.IO (IO, putStrLn)
 import Prelude (Num, undefined)
 
@@ -68,19 +69,19 @@ i = True
 
 -- bad
 j = True
-  where !True = False
+  where !True = not True
 
 -- OK
 k = True
-  where True = False
+  where True = not True
 
 -- OK
 l = True
-  where 3# = 4#
+  where 3# = 4# +# 0#
 
 -- bad
 m = True
-  where !3# = 4#
+  where !3# = 4# +# 0#
 
 -- bad
 n = True
@@ -92,19 +93,25 @@ o = True
 
 -- OK
 p = True
-  where (# _ | #) = (# | True #)
+  where (# _ | #) = mkRight True
 
 -- bad
 q = True
-  where (# _x | #) = (# | True #) :: (# Int# | Bool #)
+  where (# _x | #) = mkRight True :: (# Int# | Bool #)
 
 -- OK
 r = True
-  where (# _x | #) = (# | True #)
+  where (# _x | #) = mkRightAny True -- generalised, so lazy
 
 -- bad
 s = True
   where !(# _x #) = undefined
+
+mkRight :: Bool -> (# Int# | Bool #)
+mkRight b = (# | b #)
+
+mkRightAny :: Bool -> (# a | Bool #)
+mkRightAny b = (# | b #)
 
 main :: IO ()
 main = do

@@ -73,7 +73,6 @@ instance ToAbstract LetDef [ALetBinding] where
                           foldM lambda undefined (undefined :: [a])
               lambda _ _ = do x <- freshNoName undefined
                               return undefined
-              lambda _ _ = typeError $ NotAValidLetBinding d
 
 instance HasFresh NameId FreshThings where
     nextFresh = undefined

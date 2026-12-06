@@ -1,3 +1,8 @@
+T3731.hs:92:11: warning: [GHC-63394] [-Wx-partial (in -Wextended-warnings)]
+    In the use of ‘head’
+    (imported from Data.List, but defined in GHC.Internal.List):
+    "This is a partial function, it throws an error on empty lists. Use pattern matching, 'Data.List.uncons' or 'Data.Maybe.listToMaybe' instead. Consider refactoring to use "Data.List.NonEmpty"."
+
 T3731.hs:131:23: error: [GHC-39999]
     • Could not deduce ‘Default a’ arising from a use of ‘res’
       from the context: Data DefaultD a
@@ -17,4 +22,12 @@ T3731.hs:131:23: error: [GHC-39999]
                   = case datarep $ dataTypeOf defaultProxy res of
                       AlgRep (c : _) -> fromConstrB defaultProxy (defaultValueD dict) c
                       AlgRep [] -> error "defaultDefaultValue: Bad DataRep"
+
+T3731.hs:150:59: warning: [GHC-90584] [-Wderiving-typeable (in -Wall)]
+    • Deriving(Typeable) has no effect: all types now auto-derive Typeable
+    • In the data type declaration for ‘Proposition’
+
+T3731.hs:151:60: warning: [GHC-90584] [-Wderiving-typeable (in -Wall)]
+    • Deriving(Typeable) has no effect: all types now auto-derive Typeable
+    • In the data type declaration for ‘Expression’
 

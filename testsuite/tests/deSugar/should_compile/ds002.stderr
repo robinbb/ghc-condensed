@@ -1,28 +1,28 @@
 
-ds002.hs:10:1: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+ds002.hs:10:1: error: [GHC-53633]
     Pattern match is redundant
     In an equation for ‘f’: f y = ...
 
-ds002.hs:11:1: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+ds002.hs:11:1: error: [GHC-53633]
     Pattern match is redundant
     In an equation for ‘f’: f z = ...
 
-ds002.hs:14:11: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+ds002.hs:14:11: error: [GHC-53633]
     Pattern match is redundant
     In an equation for ‘g’: g x y z | True = ...
 
-ds002.hs:15:11: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+ds002.hs:15:11: error: [GHC-53633]
     Pattern match is redundant
     In an equation for ‘g’: g x y z | True = ...
 
-ds002.hs:16:11: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+ds002.hs:16:11: error: [GHC-53633]
     Pattern match is redundant
     In an equation for ‘g’: g x y z | True = ...
 
-ds002.hs:17:11: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+ds002.hs:17:11: error: [GHC-53633]
     Pattern match is redundant
     In an equation for ‘g’: g x y z | True = ...
 
-ds002.hs:18:11: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+ds002.hs:18:11: error: [GHC-53633]
     Pattern match is redundant
     In an equation for ‘g’: g x y z | True = ...

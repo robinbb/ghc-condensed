@@ -1,3 +1,6 @@
+<interactive>:5:1: warning: [GHC-08585] [-Wmissing-methods (in -Wdefault)]
+    • No explicit associated type or default declaration for ‘ListableElem’
+    • In the instance declaration for ‘Listable (a, a)’
 
 <interactive>:5:49: error: [GHC-25897]
     • Couldn't match expected type ‘ListableElem (a, a)’
@@ -13,3 +16,4 @@
         a :: a (bound at <interactive>:5:41)
         asList :: (a, a) -> [ListableElem (a, a)]
           (bound at <interactive>:5:33)
+

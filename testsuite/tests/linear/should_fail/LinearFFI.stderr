@@ -1,9 +1,15 @@
-
 LinearFFI.hs:8:1: error: [GHC-57396]
     • Unacceptable argument type in foreign declaration:
         Linear types are not supported in FFI declarations, see #18472
     • When checking declaration:
         foreign import ccall safe "exp" c_exp :: Double %1 -> Double
+
+LinearFFI.hs:9:1: warning: [GHC-01245] [-Wunsupported-calling-conventions (in -Wdefault)]
+    • the 'stdcall' calling convention is unsupported on this platform,
+      treating as ccall
+    • When checking declaration:
+        foreign import stdcall safe "dynamic" d8
+          :: FunPtr (IO Int) %1 -> IO Int
 
 LinearFFI.hs:9:1: error: [GHC-57396]
     • Unacceptable argument type in foreign declaration:
@@ -18,3 +24,4 @@ LinearFFI.hs:10:1: error: [GHC-57396]
     • When checking declaration:
         foreign import ccall safe "wrapper" mkF
           :: IO () %1 -> IO (FunPtr (IO ()))
+

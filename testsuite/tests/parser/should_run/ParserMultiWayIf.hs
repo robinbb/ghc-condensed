@@ -4,7 +4,7 @@ module Main where
 
 import Prelude (fromInteger)
 
-import Data.Bool (Bool(False, True), otherwise, (&&))
+import Data.Bool (Bool(True), otherwise, (&&))
 import Data.Function (($))
 import Data.Eq (Eq((==)))
 import Data.Ord (Ord((<)))
@@ -17,10 +17,10 @@ x2 = if | x < 10 -> "< 10"
 x3 = if | x < 10 -> "< 10"
         | otherwise -> ""
 x4 = if | True -> "yes"
-x5 = if | True -> if | False -> 1 | True -> 2
+x5 = if | True -> if | x < 0 -> 1 | True -> 2
 
-x6 = if | x < 10 -> if | True -> "yes"
-                       | False -> "no"
+x6 = if | x < 10 -> if | x < 20 -> "yes"
+                       | x < 0 -> "no"
         | otherwise -> "maybe"
 
 x7 = (if | True -> 0)

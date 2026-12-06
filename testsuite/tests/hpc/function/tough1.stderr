@@ -1,7 +1,0 @@
-tough.hs:31:5: warning: [GHC-53633] [-Woverlapping-patterns]
-    Pattern match is redundant
-    In a case alternative: _ -> ...
-   |
-31 |     _              -> error "Bad Thing Happened"
-   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-

@@ -44,4 +44,3 @@ testMe (HsUntypedBracket xb hb) = _
 testMe (HsTypedSplice xs hs) = _
 testMe (HsUntypedSplice xs hs) = _
 testMe (HsStatic xs gl) = _
-testMe (XExpr xe) = _

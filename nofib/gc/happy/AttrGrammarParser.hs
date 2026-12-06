@@ -556,7 +556,6 @@ happyNewToken action sts stk
         AgTok_SubRef _ -> cont 15;
         AgTok_RightmostRef _ -> cont 16;
         AgTok_Unknown _ -> cont 17;
-        _ -> happyError' tk
         })
 
 happyError_ tk = happyError' tk

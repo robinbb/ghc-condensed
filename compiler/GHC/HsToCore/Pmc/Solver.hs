@@ -858,7 +858,18 @@ addCoreCt nabla x e = do
     -- their representation TyCon, though (which are not visible in source
     -- syntax). See Note [COMPLETE sets on data families]
     -- core_expr x e | pprTrace "core_expr" (ppr x $$ ppr e) False = undefined
-    core_expr x (Cast e _co) = core_expr x e
+    core_expr x (Cast e co)
+      -- A newtype cast is not looked through: the representation's
+      -- constructors are not the newtype's, and recording them for x made
+      -- a match on the newtype constructor look redundant (the TODO above;
+      -- `case C "abc" of C v -> v` with `newtype T = C String`). Now that a
+      -- redundant match is an error, the cast is opaque instead.
+      | is_newtype (coercionLKind co) || is_newtype (coercionRKind co)
+      = equate_with_similar_expr x (Cast e co)
+      | otherwise
+      = core_expr x e
+      where
+        is_newtype ty = maybe False isNewTyCon (tyConAppTyCon_maybe ty)
     core_expr x (Tick _t e) = core_expr x e
     core_expr x e
       | Just (pmLitAsStringLit -> Just s) <- coreExprAsPmLit e

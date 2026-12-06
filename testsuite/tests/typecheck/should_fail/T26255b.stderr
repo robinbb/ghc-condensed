@@ -1,3 +1,8 @@
+T26255b.hs:54:51: warning: [GHC-63394] [-Wx-partial (in -Wextended-warnings)]
+    In the use of ‘head’
+    (imported from Data.List, but defined in GHC.Internal.List):
+    "This is a partial function, it throws an error on empty lists. Use pattern matching, 'Data.List.uncons' or 'Data.Maybe.listToMaybe' instead. Consider refactoring to use "Data.List.NonEmpty"."
+
 T26255b.hs:54:58: error: [GHC-83865]
     • Couldn't match expected type: [Proxy era0]
                   with actual type: Proxy BarEra

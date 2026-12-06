@@ -159,7 +159,6 @@ happyNewToken action sts stk (tk:tks) =
 	TokenDiv -> cont 9#;
 	TokenOB -> cont 10#;
 	TokenCB -> cont 11#;
-	_ -> happyError' (tk:tks)
 	}
 
 happyError_ tk tks = happyError' (tk:tks)

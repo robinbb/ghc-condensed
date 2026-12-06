@@ -144,7 +144,6 @@ headPermutationsRL (p:<:ps) =
 
 is_filepatch :: Prim x y -> Maybe FileName
 is_filepatch (FP f _) = Just f
-is_filepatch _ = Nothing
 
 toFwdCommute :: (Commute p, Commute q, Monad m)
              => ((p :< q) x y -> m ((q :< p) x y))

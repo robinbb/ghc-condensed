@@ -11,12 +11,9 @@ main = do
     case "" of
         [] -> putStrLn "x"
     case "ab" of
-        [] -> putStrLn "y"
         (x:y:[]) -> putStrLn "z"
     case str of
         (x:xs) -> putStrLn xs
-    case "ab" of
-        "" -> putStrLn "fail"
     case "\0abc" of
         (x:xs) -> putStrLn xs
     case "zażółćz" of

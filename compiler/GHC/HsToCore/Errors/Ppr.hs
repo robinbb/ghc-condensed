@@ -256,8 +256,8 @@ instance Diagnostic DsMessage where
     DsIdentitiesFound{}         -> WarningWithFlag Opt_WarnIdentities
     DsOverflowedLiterals{}      -> WarningWithFlag Opt_WarnOverflowedLiterals
     DsRedundantBangPatterns{}   -> WarningWithFlag Opt_WarnRedundantBangPatterns
-    DsOverlappingPatterns{}     -> WarningWithFlag Opt_WarnOverlappingPatterns
-    DsInaccessibleRhs{}         -> WarningWithFlag Opt_WarnOverlappingPatterns
+    DsOverlappingPatterns{}     -> ErrorWithoutFlag
+    DsInaccessibleRhs{}         -> ErrorWithoutFlag
     DsMaxPmCheckModelsReached{} -> WarningWithoutFlag
     DsNonExhaustivePatterns _ (ExhaustivityCheckType mb_flag) _ _ _
       -> maybe WarningWithoutFlag WarningWithFlag mb_flag

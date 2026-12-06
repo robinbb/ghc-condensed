@@ -27,7 +27,7 @@ main = do
   print (D# (negateDouble# (-3.0## -## -4.0##)))
   print (I# (-3# ^# 4#)) --different from (boxed) Haskell98 (-3 ^ 4)
   print ( case -1# of { -1# -> True } )
-  print ( case 1# of { -1# -> True; _ -> False } )
+  print ( isMinusOne 1# )
   print ( case -0# of { 0# -> True } )
 
 infixr 8  ^#  --just like ^, binds tighter than - (which is infixl 6)
@@ -35,3 +35,6 @@ infixr 8  ^#  --just like ^, binds tighter than - (which is infixl 6)
 base ^# 0# = 1#
 base ^# exponent = base *# (base ^# ( exponent -# 1# ))
 
+
+isMinusOne :: Int# -> Bool
+isMinusOne i = case i of { -1# -> True; _ -> False }

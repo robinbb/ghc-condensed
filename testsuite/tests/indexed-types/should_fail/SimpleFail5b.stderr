@@ -1,3 +1,12 @@
+SimpleFail5b.hs:28:1: warning: [GHC-08585] [-Wmissing-methods (in -Wdefault)]
+    • No explicit associated type or default declaration for ‘S3n’
+    • In the instance declaration for ‘C3 Char’
+
+SimpleFail5b.hs:28:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
+    • No explicit implementation for
+        ‘foo3n’ and ‘bar3n’
+    • In the instance declaration for ‘C3 Char’
+
 SimpleFail5b.hs:38:12: error: [GHC-83865]
     • Couldn't match type ‘Char’ with ‘Int’
       Expected: S3 Int

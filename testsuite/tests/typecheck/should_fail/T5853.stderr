@@ -1,3 +1,43 @@
+T5853.hs:13:27: warning: [GHC-12003] [-Wtype-equality-out-of-scope (in -Wdefault)]
+    • The ‘~’ operator is out of scope.
+      Assuming it to stand for an equality constraint.
+    • Note: ‘~’ used to be built-in syntax but now is a regular type operator
+            exported from Data.Type.Equality and Prelude.
+            If you are using a custom Prelude, consider re-exporting it.
+    • This will become an error in a future GHC release.
+
+T5853.hs:14:27: warning: [GHC-12003] [-Wtype-equality-out-of-scope (in -Wdefault)]
+    • The ‘~’ operator is out of scope.
+      Assuming it to stand for an equality constraint.
+    • Note: ‘~’ used to be built-in syntax but now is a regular type operator
+            exported from Data.Type.Equality and Prelude.
+            If you are using a custom Prelude, consider re-exporting it.
+    • This will become an error in a future GHC release.
+
+T5853.hs:14:40: warning: [GHC-12003] [-Wtype-equality-out-of-scope (in -Wdefault)]
+    • The ‘~’ operator is out of scope.
+      Assuming it to stand for an equality constraint.
+    • Note: ‘~’ used to be built-in syntax but now is a regular type operator
+            exported from Data.Type.Equality and Prelude.
+            If you are using a custom Prelude, consider re-exporting it.
+    • This will become an error in a future GHC release.
+
+T5853.hs:15:30: warning: [GHC-12003] [-Wtype-equality-out-of-scope (in -Wdefault)]
+    • The ‘~’ operator is out of scope.
+      Assuming it to stand for an equality constraint.
+    • Note: ‘~’ used to be built-in syntax but now is a regular type operator
+            exported from Data.Type.Equality and Prelude.
+            If you are using a custom Prelude, consider re-exporting it.
+    • This will become an error in a future GHC release.
+
+T5853.hs:15:47: warning: [GHC-12003] [-Wtype-equality-out-of-scope (in -Wdefault)]
+    • The ‘~’ operator is out of scope.
+      Assuming it to stand for an equality constraint.
+    • Note: ‘~’ used to be built-in syntax but now is a regular type operator
+            exported from Data.Type.Equality and Prelude.
+            If you are using a custom Prelude, consider re-exporting it.
+    • This will become an error in a future GHC release.
+
 T5853.hs:19:54: error: [GHC-25897]
     • Could not deduce ‘Subst t (Elem fb) ~ fb’
         arising from a use of ‘<$>’

@@ -39,7 +39,6 @@ f :: Int -> (Int,Int)
 f y = case x of
          Red -> (y, y)
          xx -> let v = case xx of
-                          Red -> 1
                           Green -> 2
                           Blue  -> 3
                  in (v, 5)

@@ -1,4 +1,4 @@
-layout006.hs:16:4: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+layout006.hs:16:4: error: [GHC-53633]
     Pattern match is redundant
     In an equation for ‘f’: f | True = ...
 

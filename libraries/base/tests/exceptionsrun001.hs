@@ -44,15 +44,13 @@ noMethodTest = do r <- try (evaluate (Just () + Just ()))
 patMatchTest :: IO ()
 patMatchTest = catch (case test1 [1..10] of () -> return ())
   (\ex -> case ex of
-          PatternMatchFail err -> putStr err
-          _                    -> error "help!")
+          PatternMatchFail err -> putStr err)
 
 test1 [] = ()
 
 guardTest = catch (case test2 of () -> return ())
                   (\ex -> case ex of
-                          PatternMatchFail err -> putStr err
-                          _                    -> error "help!")
+                          PatternMatchFail err -> putStr err)
 
 test2 | all (==0) [1] = ()
 

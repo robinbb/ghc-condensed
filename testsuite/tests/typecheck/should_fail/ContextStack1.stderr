@@ -1,3 +1,8 @@
+ContextStack1.hs:9:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
+    • No explicit implementation for
+        ‘meth’
+    • In the instance declaration for ‘Cls a’
+
 ContextStack1.hs:12:5: error: [GHC-40404]
     • Reduction stack overflow; size = 11
       When simplifying the following constraint:

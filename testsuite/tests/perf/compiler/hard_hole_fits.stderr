@@ -323,16 +323,3 @@ hard_hole_fits.hs:46:27: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
         xs :: Language.Haskell.Syntax.Extension.XStatic GhcPs
           (bound at hard_hole_fits.hs:46:18)
         testMe :: HsExpr GhcPs -> Int (bound at hard_hole_fits.hs:16:1)
-
-hard_hole_fits.hs:47:1: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
-    Pattern match is redundant
-    In an equation for ‘testMe’: testMe (XExpr xe) = ...
-
-hard_hole_fits.hs:47:21: warning: [GHC-88464] [-Wtyped-holes (in -Wdefault)]
-    • Found hole: _ :: Int
-    • In an equation for ‘testMe’: testMe (XExpr xe) = _
-    • Relevant bindings include
-        xe :: Language.Haskell.Syntax.Extension.XXExpr GhcPs
-          (bound at hard_hole_fits.hs:47:15)
-        testMe :: HsExpr GhcPs -> Int (bound at hard_hole_fits.hs:16:1)
-

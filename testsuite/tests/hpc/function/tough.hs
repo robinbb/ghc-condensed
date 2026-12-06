@@ -28,7 +28,6 @@ main = do
     _             -> error "Bad Thing Happened"
   t <- case () of
     _ | otherwise -> return "Hello"
-    _              -> error "Bad Thing Happened"
   t <- case () of
     _ | otherwise 
       , False      -> error "Bad Thing Happened"

@@ -1,3 +1,8 @@
+T24090a.hs:11:19: warning: [GHC-16382] [-Wimplicit-rhs-quantification (in -Wdefault)]
+    The variable ‘a’ occurs free on the RHS of the type declaration
+    The next version of GHC will reject this program, no longer implicitly quantify over ‘a’
+    Suggested fix: Bind ‘a’ on the LHS of the type declaration
+
 T24090a.hs:11:19: error: [GHC-84925]
     • The arity of ‘Foo’ is insufficiently high to accommodate
       an implicit binding for the ‘a’ type variable.

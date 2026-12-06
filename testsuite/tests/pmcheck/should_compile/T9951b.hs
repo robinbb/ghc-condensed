@@ -1,5 +1,5 @@
 {-# LANGUAGE OverloadedStrings #-}
-{-# OPTIONS_GHC -fwarn-incomplete-patterns -fwarn-overlapping-patterns #-}
+{-# OPTIONS_GHC -fwarn-incomplete-patterns #-}
 
 module T9951b where
 

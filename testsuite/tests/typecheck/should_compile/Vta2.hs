@@ -14,6 +14,6 @@ checkIf _ = if True
             else \f -> (f False, f @Int 3)
 
 checkCase :: Bool -> (forall a. a -> a) -> (Bool, Int)
-checkCase _ = case True of
+checkCase b = case b of
                 True -> \f -> (f True, f 5)
                 False -> \f -> (f False, f @Int 3)

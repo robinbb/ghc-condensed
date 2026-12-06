@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -XGADTs -fwarn-incomplete-patterns -fwarn-overlapping-patterns #-}
+{-# OPTIONS_GHC -XGADTs -fwarn-incomplete-patterns #-}
 
 module T366 where
 

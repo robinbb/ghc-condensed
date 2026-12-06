@@ -29,7 +29,7 @@ import Data.String (String)
 import Text.Show (Show(show))
 import System.IO (IO, putStrLn)
 import Prelude (Double, Floating(acos, tan, (**)), Fractional((/)),
-                Num(abs, (*), (+), (-)), RealFrac(floor), error,
+                Num(abs, (*), (+), (-)), RealFrac(floor),
                 fromIntegral)
 
 import Control.Parallel
@@ -144,7 +144,6 @@ showBitmap wid ht pss
                       | ps <- pss, (r,g,b) <- map uncolor ps]
   where
     header = "P6\n#Galois\n" ++ show wid ++ " " ++ show ht ++ "\n255\n"
-showBitmap _ _ _ = error "incorrect length of bitmap string"
 
 scalePixel :: Double -> Char
 scalePixel p = chr (floor (clampf p * 255))
@@ -158,7 +157,6 @@ showBitmap' wid ht pss
             | ps <- pss ]
   where
     header = "P3\n#Galois\n" ++ show wid ++ " " ++ show ht ++ "\n255\n"
-showBitmap' _ _ _ = error "incorrect length of bitmap string"
 
 scalePixel' :: Double -> String
 scalePixel' p = show (floor (clampf p * 255))

@@ -1,3 +1,11 @@
+T6001.hs:13:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
+    • No explicit implementation for
+        ‘GHC.Internal.Num.+’, ‘GHC.Internal.Num.*’, ‘GHC.Internal.Num.abs’,
+        ‘GHC.Internal.Num.signum’, and (either ‘negate’
+                                               or
+                                               ‘GHC.Internal.Num.-’)
+    • In the instance declaration for ‘Num DayKind’
+
 T6001.hs:14:18: error: [GHC-83865]
     • Couldn't match type ‘Int’
                      with ‘GHC.Internal.Bignum.Integer.Integer’

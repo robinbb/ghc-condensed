@@ -1,17 +1,9 @@
-T9400.hs:14:9: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
-    Pattern match is redundant
-    In a case alternative: [] -> ...
-
-T9400.hs:19:9: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
-    Pattern match is redundant
-    In a case alternative: "" -> ...
-
 
 ==================== Tidy Core ====================
 Result size of Tidy Core
-  = {terms: 34, types: 23, coercions: 0, joins: 0/0}
+  = {terms: 29, types: 17, coercions: 0, joins: 0/0}
 
--- RHS size: {terms: 33, types: 21, coercions: 0, joins: 0/0}
+-- RHS size: {terms: 28, types: 15, coercions: 0, joins: 0/0}
 main :: IO ()
 [GblId]
 main
@@ -44,18 +36,10 @@ main
                   GHC.Internal.Base.$fMonadIO
                   @()
                   @()
-                  (case GHC.Internal.Control.Exception.Base.patError
-                          @LiftedRep @() "T9400.hs:(18,5)-(19,29)|case"#
-                   of {})
-                  (>>
-                     @IO
-                     GHC.Internal.Base.$fMonadIO
-                     @()
-                     @()
-                     (putStrLn (unpackCStringUtf8# "abc"#))
-                     (putStrLn
-                        (unpackCStringUtf8#
-                           "a\\197\\188\\195\\179\\197\\130\\196\\135z"#)))))))
+                  (putStrLn (unpackCStringUtf8# "abc"#))
+                  (putStrLn
+                     (unpackCStringUtf8#
+                        "a\\197\\188\\195\\179\\197\\130\\196\\135z"#))))))
 
 
 

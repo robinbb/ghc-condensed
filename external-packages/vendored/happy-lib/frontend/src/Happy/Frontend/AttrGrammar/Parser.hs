@@ -371,7 +371,6 @@ happyTerminalToTok term = case term of {
         AgTok_SubRef _ -> 8#;
         AgTok_RightmostRef _ -> 9#;
         AgTok_Unknown _ -> 10#;
-        _ -> -1#;
         }
 {-# NOINLINE happyTerminalToTok #-}
 

@@ -10,8 +10,8 @@ import Prelude
 
 ident :: Int -> Int -> Int
 x `ident` 2 = (x `ident` 2) + (x `LinkingIdentifiers.ident` 2)
-ident x 2 = ident x 2 + LinkingIdentifiers.ident x 2
+ident x 3 = ident x 2 + LinkingIdentifiers.ident x 2
 
 (++:++) :: Int -> Int -> Int
 x ++:++ 2 = (x ++:++ 2) + (x LinkingIdentifiers.++:++ 2)
-(++:++) x 2 = (++:++) x 2 + (LinkingIdentifiers.++:++) x 2
+(++:++) x 3 = (++:++) x 2 + (LinkingIdentifiers.++:++) x 2

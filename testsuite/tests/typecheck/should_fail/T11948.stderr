@@ -1,3 +1,17 @@
+T11948.hs:20:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
+    • No explicit implementation for
+        ‘bar’
+    • In the instance declaration for ‘Bar (Foo a) (Foo b)’
+
+T11948.hs:22:8: warning: [GHC-62412] [-Wsimplifiable-class-constraints (in -Wdefault)]
+    • The constraint ‘Bar (Foo (F zq)) (Foo zq)’ matches
+        instance Bar a b => Bar (Foo a) (Foo b)
+          -- Defined at T11948.hs:20:10
+      This makes type inference for inner bindings fragile;
+        either use MonoLocalBinds, or simplify it using the instance
+    • In the type signature:
+        bug :: forall zq. (Bar (Foo (F zq)) (Foo zq)) =>
+                          Foo (F zq) -> Foo zq
 
 T11948.hs:24:18: error: [GHC-39999]
     • Could not deduce ‘Bar (F zq) zq’ arising from a use of ‘bar’
@@ -8,3 +22,4 @@ T11948.hs:24:18: error: [GHC-39999]
     • In the expression: bar sk :: Foo zq
       In an equation for ‘x’: x = bar sk :: Foo zq
       In the expression: let x = bar sk :: Foo zq in x
+

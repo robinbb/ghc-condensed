@@ -1,3 +1,15 @@
+T24064.hs:45:15: warning: [GHC-58520] [-Wtype-equality-requires-operators (in -Wdefault)]
+    The use of ‘~’ without TypeOperators
+    will become an error in a future GHC release.
+    Suggested fix:
+      Perhaps you intended to use the ‘TypeOperators’ extension
+
+T24064.hs:48:21: warning: [GHC-58520] [-Wtype-equality-requires-operators (in -Wdefault)]
+    The use of ‘~’ without TypeOperators
+    will become an error in a future GHC release.
+    Suggested fix:
+      Perhaps you intended to use the ‘TypeOperators’ extension
+
 T24064.hs:51:3: error: [GHC-83865]
     • Couldn't match expected type: X e0 ()
                   with actual type: S ()

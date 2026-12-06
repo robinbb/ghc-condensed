@@ -1,5 +1,5 @@
 {-# LANGUAGE TypeFamilies, GADTs #-}
-{-# OPTIONS_GHC -fwarn-incomplete-patterns -fwarn-overlapping-patterns #-}
+{-# OPTIONS_GHC -fwarn-incomplete-patterns #-}
 
 module PMC001 where
 

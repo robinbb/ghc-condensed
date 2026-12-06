@@ -23,7 +23,6 @@ module Data.Streaming.Zlib.Lowlevel
     , c_call_inflate_set_dictionary
     ) where
 
-import Prelude (fromInteger)
 
 import Data.Function (($))
 import Data.Eq (Eq)
@@ -113,5 +112,4 @@ foreign import ccall unsafe "streaming_commons_inflate_set_dictionary"
 
 wbToInt :: WindowBits -> CInt
 wbToInt (WindowBits i) = fromIntegral i
-wbToInt _ = 15
 

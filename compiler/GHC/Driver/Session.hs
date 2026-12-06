@@ -2384,7 +2384,6 @@ wWarningFlagsDeps = [minBound..maxBound] >>= \x -> case x of
   Opt_WarnNonCanonicalMonoidInstances -> warnSpec x
   Opt_WarnOrphans -> warnSpec x
   Opt_WarnOverflowedLiterals -> warnSpec x
-  Opt_WarnOverlappingPatterns -> warnSpec x
   Opt_WarnMissedSpecs -> warnSpec x
   Opt_WarnAllMissedSpecs -> warnSpec x
   Opt_WarnSafe -> warnSpec' x setWarnSafe

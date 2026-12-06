@@ -2,7 +2,7 @@
 module GHC.HsToCore.Pmc.Utils (
 
         tracePm, traceWhenFailPm, mkPmId,
-        allPmCheckWarnings, overlapping, exhaustive, redundantBang,
+        overlapping, exhaustive, redundantBang,
         exhaustiveWarningFlag,
         isMatchContextPmChecked, isMatchContextPmChecked_SinglePat,
         needToRunPmCheck
@@ -50,21 +50,13 @@ mkPmId ty = getUniqueM >>= \unique ->
   in  return (mkUserLocalOrCoVar occname unique ManyTy ty noSrcSpan)
 {-# NOINLINE mkPmId #-} -- We'll CPR deeply, that should be enough
 
--- | All warning flags that need to run the pattern match checker.
-allPmCheckWarnings :: [WarningFlag]
-allPmCheckWarnings =
-  [ Opt_WarnIncompletePatterns
-  , Opt_WarnIncompleteUniPatterns
-  , Opt_WarnIncompletePatternsRecUpd
-  , Opt_WarnOverlappingPatterns
-  , Opt_WarnIncompleteRecordSelectors
-  ]
-
--- | Check whether the redundancy checker should run (redundancy only)
-overlapping :: DynFlags -> HsMatchContext fn -> Bool
+-- | Check whether the redundancy checker should run (redundancy only). It
+-- always does, since a redundant clause is an error with no flag (it was
+-- the -Woverlapping-patterns warning), except for record updates.
+overlapping :: HsMatchContext fn -> Bool
 -- See Note [Inaccessible warnings for record updates]
-overlapping _      RecUpd = False
-overlapping dflags _      = wopt Opt_WarnOverlappingPatterns dflags
+overlapping RecUpd = False
+overlapping _      = True
 
 -- | Check whether the exhaustiveness checker should run (exhaustiveness only)
 exhaustive :: DynFlags -> HsMatchContext fn -> Bool
@@ -100,13 +92,13 @@ exhaustiveWarningFlag StmtCtxt{}         = Nothing
 isMatchContextPmChecked :: DynFlags -> Origin -> HsMatchContext fn -> Bool
 isMatchContextPmChecked dflags origin ctxt
   =  requiresPMC origin
-  && (overlapping dflags ctxt || exhaustive dflags ctxt)
+  && (overlapping ctxt || exhaustive dflags ctxt)
 
 -- | Check whether exhaustivity checks are enabled for this 'HsMatchContext',
 -- when dealing with a single pattern (using the 'matchSinglePatVar' function).
 isMatchContextPmChecked_SinglePat :: DynFlags -> Origin -> HsMatchContext fn -> LPat GhcTc -> Bool
 isMatchContextPmChecked_SinglePat dflags origin ctxt pat
-  | not (needToRunPmCheck dflags origin)
+  | not (needToRunPmCheck origin)
   = False
   | StmtCtxt {} <- ctxt
   -- For @StmtCtxt@, we are interested in propagating pattern-match information
@@ -115,14 +107,12 @@ isMatchContextPmChecked_SinglePat dflags origin ctxt pat
   -- (This is done purely for runtime performance.)
   = not (isBoringHsPat pat) -- See Note [Boring patterns] in GHC.Hs.Pat.
   | otherwise
-  = overlapping dflags ctxt || exhaustive dflags ctxt
+  = overlapping ctxt || exhaustive dflags ctxt
 
--- | Return True when any of the pattern match warnings ('allPmCheckWarnings')
--- are enabled, in which case we need to run the pattern match checker.
-needToRunPmCheck :: DynFlags -> Origin -> Bool
-needToRunPmCheck dflags origin
-  =  requiresPMC origin
-  && any (`wopt` dflags) allPmCheckWarnings
+-- | Return True when the pattern match checker must run: for every origin
+-- that requires it, since the redundancy check is always on.
+needToRunPmCheck :: Origin -> Bool
+needToRunPmCheck = requiresPMC
 
 {- Note [Inaccessible warnings for record updates]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

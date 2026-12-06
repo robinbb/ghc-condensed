@@ -1,4 +1,4 @@
-T15753d.hs:81:5: warning: [GHC-94210] [-Woverlapping-patterns (in -Wdefault)]
+T15753d.hs:81:5: error: [GHC-94210]
     Pattern match has inaccessible right hand side
     In an equation for ‘mapInsertWithNonEmpty1’:
         mapInsertWithNonEmpty1 sf
@@ -16,7 +16,7 @@ T15753d.hs:83:5: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
                             (MapInsertWith f new_k new_v (MkMap xs))’ not matched:
             SMkMap _
 
-T15753d.hs:93:5: warning: [GHC-94210] [-Woverlapping-patterns (in -Wdefault)]
+T15753d.hs:93:5: error: [GHC-94210]
     Pattern match has inaccessible right hand side
     In an equation for ‘mapInsertWithNonEmpty2’:
         mapInsertWithNonEmpty2 sf

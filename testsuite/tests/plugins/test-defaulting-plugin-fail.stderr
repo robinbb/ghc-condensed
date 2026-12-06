@@ -1,6 +1,25 @@
+test-defaulting-plugin-fail.hs:26:11: warning: [GHC-18042] [-Wtype-defaults (in -Wall)]
+    • Defaulting the type variable ‘a0’ to type ‘0’ in the following constraint
+        KnownNat a0 arising from a use of ‘q’
+    • In the first argument of ‘(+)’, namely ‘q’
+      In the first argument of ‘(+)’, namely ‘q + w’
+      In the second argument of ‘($)’, namely ‘q + w + e’
+
+test-defaulting-plugin-fail.hs:26:15: warning: [GHC-18042] [-Wtype-defaults (in -Wall)]
+    • Defaulting the type variable ‘a0’ to type ‘2’ in the following constraints
+        (KnownNat a0)
+          arising from a use of ‘w’ at test-defaulting-plugin-fail.hs:26:15
+        (GHC.Internal.TypeError.Assert
+           (GHC.Internal.Data.Type.Ord.OrdCond (CmpNat 2 a0) True True False)
+           (TypeError ...))
+          arising from a use of ‘w’ at test-defaulting-plugin-fail.hs:26:15
+    • In the second argument of ‘(+)’, namely ‘w’
+      In the first argument of ‘(+)’, namely ‘q + w’
+      In the second argument of ‘($)’, namely ‘q + w + e’
 
 test-defaulting-plugin-fail.hs:26:19: error: [GHC-64725]
     • Cannot satisfy: 5 <= a0
     • In the second argument of ‘(+)’, namely ‘e’
       In the second argument of ‘($)’, namely ‘q + w + e’
       In a stmt of a 'do' block: print $ q + w + e
+

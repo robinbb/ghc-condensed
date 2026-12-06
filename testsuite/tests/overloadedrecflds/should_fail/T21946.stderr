@@ -6,3 +6,8 @@ T21946.hs:13:7: error: [GHC-33238]
     • In the expression: (r :: Int) {fld = undefined}
       In an equation for ‘f’: f r = (r :: Int) {fld = undefined}
 
+T21946.hs:13:20: warning: [GHC-02256] [-Wambiguous-fields (in -Wdefault)]
+    Ambiguous record update with parent type constructor ‘Int’.
+    This type-directed disambiguation mechanism will not be supported in future releases of GHC.
+    Consider disambiguating using module qualification instead.
+

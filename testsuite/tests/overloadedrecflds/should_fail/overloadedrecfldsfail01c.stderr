@@ -1,4 +1,3 @@
-
 overloadedrecfldsfail01c.hs:14:10: error: [GHC-33238]
     • No data constructor of type constructor ‘U’
       has all of the fields:
@@ -6,3 +5,9 @@ overloadedrecfldsfail01c.hs:14:10: error: [GHC-33238]
     • In the expression: r {w = True, x = 3, y = True} :: U
       In an equation for ‘upd3’:
           upd3 r = r {w = True, x = 3, y = True} :: U
+
+overloadedrecfldsfail01c.hs:14:14: warning: [GHC-02256] [-Wambiguous-fields (in -Wdefault)]
+    Ambiguous record update with parent type constructor ‘U’.
+    This type-directed disambiguation mechanism will not be supported in future releases of GHC.
+    Consider disambiguating using module qualification instead.
+

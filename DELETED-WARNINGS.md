@@ -1,6 +1,6 @@
 # Deleted warning flags
 
-**6 warning flags deleted.**
+**7 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
@@ -135,3 +135,21 @@ The entries below are alphabetical. For each flag it gives:
 - Notes: `-fdefer-type-errors` does not defer it (a given error outside the
   deferral path) and `considerAccessible` does not silence it. A pmcheck
   test about such a branch loses its point to the typechecker.
+
+`-Woverlapping-patterns`
+
+- Deleted: 2026-12-05.
+- Now: Error, no flag.
+- Codes: GHC-53633, `DsOverlappingPatterns` (a clause that earlier clauses
+  make unreachable) and GHC-94210, `DsInaccessibleRhs` (a right-hand side
+  the checker proves inaccessible), errors with the warning's messages. The
+  checker now runs on every module; record updates and derived code stay
+  exempt.
+- Groups: `-Wdefault`.
+- Files: compiler 10, libraries 3, utils 5, nofib 5, testsuite 241, docs 1,
+  CLAUDE.md; corpus 22.
+- Lines: +1,483 −1,393, net +90 (99 compile_fail expectations gain the
+  warnings their modules always had, a driver change).
+- Notes: Correct a flagged match; never guard it with `considerAccessible`.
+  The checker sees literal scrutinees and bound values, a function result is
+  opaque. A failing module reports its warnings now, a driver change.

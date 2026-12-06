@@ -1,4 +1,4 @@
 
-CaseOfKnownCon.hs:10:3: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+CaseOfKnownCon.hs:10:3: error: [GHC-53633]
     Pattern match is redundant
     In a case alternative: (True, True) -> ...

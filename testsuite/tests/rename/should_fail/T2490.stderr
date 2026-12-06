@@ -1,15 +1,20 @@
+T2490.hs:8:10: warning: [GHC-63394] [-Wx-partial (in -Wextended-warnings)]
+    In the use of ‘head’
+    (imported from Prelude, but defined in GHC.Internal.List):
+    "This is a partial function, it throws an error on empty lists. Use pattern matching, 'Data.List.uncons' or 'Data.Maybe.listToMaybe' instead. Consider refactoring to use "Data.List.NonEmpty"."
 
-T2490.hs:8:10: [GHC-95880]
+T2490.hs:8:10: error: [GHC-95880]
     A section must be enclosed in parentheses thus: (`head` x)
 
-T2490.hs:9:10: [GHC-95880]
+T2490.hs:9:10: error: [GHC-95880]
     A section must be enclosed in parentheses thus: (+ x)
 
-T2490.hs:10:14: [GHC-95880]
+T2490.hs:10:14: error: [GHC-95880]
     A section must be enclosed in parentheses thus: (+ x)
 
-T2490.hs:11:14: [GHC-95880]
+T2490.hs:11:14: error: [GHC-95880]
     A section must be enclosed in parentheses thus: (+ x)
 
-T2490.hs:12:14: [GHC-95880]
+T2490.hs:12:14: error: [GHC-95880]
     A section must be enclosed in parentheses thus: (x +)
+

@@ -1,33 +1,32 @@
-
-T14546a.hs:11:7: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+T14546a.hs:11:7: error: [GHC-53633]
     Pattern match is redundant
     In a case alternative: 1 -> ...
 
-T14546a.hs:12:7: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+T14546a.hs:12:7: error: [GHC-53633]
     Pattern match is redundant
     In a case alternative: _ -> ...
 
-T14546a.hs:16:7: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+T14546a.hs:16:7: error: [GHC-53633]
     Pattern match is redundant
     In a case alternative: 1 -> ...
 
-T14546a.hs:17:7: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+T14546a.hs:17:7: error: [GHC-53633]
     Pattern match is redundant
     In a case alternative: 2 -> ...
 
-T14546a.hs:21:7: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+T14546a.hs:21:7: error: [GHC-53633]
     Pattern match is redundant
     In a case alternative: 1 -> ...
 
-T14546a.hs:22:7: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+T14546a.hs:22:7: error: [GHC-53633]
     Pattern match is redundant
     In a case alternative: _ -> ...
 
-T14546a.hs:26:7: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+T14546a.hs:26:7: error: [GHC-53633]
     Pattern match is redundant
     In a case alternative: 1 -> ...
 
-T14546a.hs:27:7: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+T14546a.hs:27:7: error: [GHC-53633]
     Pattern match is redundant
     In a case alternative: 2 -> ...
 
@@ -35,11 +34,11 @@ T14546a.hs:29:4: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
     Pattern match(es) are non-exhaustive
     In a case alternative: Patterns of type ‘Integer’ not matched: 0
 
-T14546a.hs:30:7: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+T14546a.hs:30:7: error: [GHC-53633]
     Pattern match is redundant
     In a case alternative: 1 -> ...
 
-T14546a.hs:31:7: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+T14546a.hs:31:7: error: [GHC-53633]
     Pattern match is redundant
     In a case alternative: 2 -> ...
 
@@ -47,10 +46,11 @@ T14546a.hs:33:4: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
     Pattern match(es) are non-exhaustive
     In a case alternative: Patterns of type ‘Integer’ not matched: 3
 
-T14546a.hs:34:7: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+T14546a.hs:34:7: error: [GHC-53633]
     Pattern match is redundant
     In a case alternative: 1 -> ...
 
-T14546a.hs:35:7: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+T14546a.hs:35:7: error: [GHC-53633]
     Pattern match is redundant
     In a case alternative: 2 -> ...
+

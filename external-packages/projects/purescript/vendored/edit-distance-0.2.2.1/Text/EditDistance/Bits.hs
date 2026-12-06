@@ -7,7 +7,7 @@ module Text.EditDistance.Bits (
 import Prelude (fromInteger)
 
 import Data.Tuple (snd)
-import Data.Bool (Bool(False), otherwise)
+import Data.Bool (otherwise)
 import Data.Function (($), (.))
 import Data.Eq (Eq((/=)))
 import Data.Ord (Ord((<=)))
@@ -31,17 +31,15 @@ import qualified Data.IntMap as IM
 foldl'3k :: (forall res. (a, b, c) -> x -> ((a, b, c) -> res) -> res)
          -> (a, b, c) -> [x] -> (a, b, c)
 foldl'3k f = go
-  where go (!_, !_, !_) _      | False = undefined
-        go ( a,  b,  c) []     = (a, b, c)
-        go ( a,  b,  c) (x:xs) = f (a, b, c) x $ \abc -> go abc xs
+  where go (!a, !b, !c) []     = (a, b, c)
+        go (!a, !b, !c) (x:xs) = f (a, b, c) x $ \abc -> go abc xs
 
 {-# INLINE foldl'5k #-}
 foldl'5k :: (forall res. (a, b, c, d, e) -> x -> ((a, b, c, d, e) -> res) -> res)
          -> (a, b, c, d, e) -> [x] -> (a, b, c, d, e)
 foldl'5k f = go
-  where go (!_, !_, !_, !_, !_) _      | False = undefined
-        go ( a,  b,  c,  d,  e) []     = (a, b, c, d, e)
-        go ( a,  b,  c,  d,  e) (x:xs) = f (a, b, c, d, e) x $ \abcde -> go abcde xs
+  where go (!a, !b, !c, !d, !e) []     = (a, b, c, d, e)
+        go (!a, !b, !c, !d, !e) (x:xs) = f (a, b, c, d, e) x $ \abcde -> go abcde xs
 
 -- Based on the algorithm presented in "A Bit-Vector Algorithm for Computing Levenshtein and Damerau Edit Distances" in PSC'02 (Heikki Hyyro).
 -- See http://www.cs.uta.fi/~helmu/pubs/psc02.pdf and http://www.cs.uta.fi/~helmu/pubs/PSCerr.html for an explanation

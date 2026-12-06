@@ -298,7 +298,7 @@ checkPkgTrust pkgs = do
                      $ DriverPackageNotTrusted state pkg
     if isEmptyBag errors
       then return ()
-      else liftIO $ throwErrors sec $ mkMessages errors
+      else throwErrorsWithWarnings sec $ mkMessages errors
 
 
 {- **********************************************************************

@@ -1,16 +1,16 @@
 
-T14546b.hs:7:7: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+T14546b.hs:7:7: error: [GHC-53633]
     Pattern match is redundant
     In a case alternative: ('f' : 'o' : _) -> ...
 
-T14546b.hs:8:7: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+T14546b.hs:8:7: error: [GHC-53633]
     Pattern match is redundant
     In a case alternative: "bar" -> ...
 
-T14546b.hs:12:7: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+T14546b.hs:12:7: error: [GHC-53633]
     Pattern match is redundant
     In a case alternative: "bar" -> ...
 
-T14546b.hs:13:7: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+T14546b.hs:13:7: error: [GHC-53633]
     Pattern match is redundant
     In a case alternative: "baz" -> ...

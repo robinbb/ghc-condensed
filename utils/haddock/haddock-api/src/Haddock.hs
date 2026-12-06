@@ -726,7 +726,6 @@ unsetPatternMatchWarnings dflags =
       [ Opt_WarnIncompletePatterns
       , Opt_WarnIncompleteUniPatterns
       , Opt_WarnIncompletePatternsRecUpd
-      , Opt_WarnOverlappingPatterns
       ]
 
 -------------------------------------------------------------------------------

@@ -1,4 +1,4 @@
 
-ds021.hs:11:11: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+ds021.hs:11:11: error: [GHC-53633]
     Pattern match is redundant
     In an equation for ‘f’: f x y z | False = ...

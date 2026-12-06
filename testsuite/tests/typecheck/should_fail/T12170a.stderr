@@ -1,3 +1,9 @@
+T12170a.hs:30:28: warning: [GHC-88464] [-Wdeferred-out-of-scope-variables (in -Wdefault)]
+    Variable not in scope: join :: m0 (f0 ()) -> IO ()
+    Suggested fix:
+      Add ‘join’ to the import list in the import of ‘Control.Monad’
+      (at T12170a.hs:7:1-40).
+
 T12170a.hs:30:28: error: [GHC-83865]
     • Couldn't match type ‘Ref m0’ with ‘IORef’
       Expected: Ref IO (f0 ()) -> IO ()

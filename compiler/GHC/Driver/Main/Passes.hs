@@ -42,6 +42,7 @@ import GHC.Driver.Main.Hsc
       iface_core_bindings,
       handleWarningsThrowErrors,
       ioMsgMaybe,
+      throwErrorsWithWarnings,
       hscSimpleIface )
 
 import GHC.Driver.Plugins
@@ -284,7 +285,7 @@ hscParse' mod_summary
 
               sec <- getSourceErrorContext
               logDiagnostics (GhcPsMessage <$> warns)
-              unless (isEmptyMessages errs) $ throwErrors sec (GhcPsMessage <$> errs)
+              unless (isEmptyMessages errs) $ throwErrorsWithWarnings sec (GhcPsMessage <$> errs)
               return transformed
 
 checkBidirectionFormatChars :: PsLoc -> StringBuffer -> Maybe (NonEmpty (PsLoc, Char, String))
@@ -833,6 +834,10 @@ hscDesugarAndSimplify summary (FrontendTypecheck tc_result) tc_warnings mb_old_h
       print_config = initPrintConfig dflags
       !tcm_plugins_ref = tcg_plugins tc_result
 
+  -- The typechecker's warnings join the logged ones first, so that a
+  -- failing desugar reports them too (see 'throwErrorsWithWarnings').
+  logDiagnostics tc_warnings
+
   -- Desugar, if appropriate
   --
   -- We usually desugar even when we are not generating code, otherwise we
@@ -860,7 +865,7 @@ hscDesugarAndSimplify summary (FrontendTypecheck tc_result) tc_warnings mb_old_h
 
   -- Report the warnings from both typechecking and desugar together
   w <- getDiagnostics
-  liftIO $ printOrThrowDiagnostics logger print_config diag_opts (unionMessages tc_warnings w)
+  liftIO $ printOrThrowDiagnostics logger print_config diag_opts w
   clearDiagnostics
 
   -- Simplify, if appropriate, and (whether we simplified or not) generate an
@@ -1363,7 +1368,7 @@ checkPkgTrust pkgs = do
                      $ DriverPackageNotTrusted state pkg
     if isEmptyBag errors
       then return ()
-      else liftIO $ throwErrors sec $ mkMessages errors
+      else throwErrorsWithWarnings sec $ mkMessages errors
 
 -- | Set module to unsafe and (potentially) wipe trust information.
 --

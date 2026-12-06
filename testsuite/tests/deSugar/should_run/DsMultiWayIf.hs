@@ -23,7 +23,6 @@ table  = [(1, "one"), (100, "hundred")]
 
 f t x = if | l <- length t, l > 2, l < 5 -> "length is 3 or 4"
            | Just y <- lookup x t -> y
-           | False -> "impossible"
            | null t -> "empty"
 
 main = do

@@ -12,7 +12,6 @@
 -- @since 2.13.0.0
 module Database.Persist.ImplicitIdDef.Internal where
 
-import Data.String (fromString)
 import Prelude (fromInteger)
 
 import Data.Maybe (Maybe(Just, Nothing))
@@ -20,7 +19,7 @@ import Data.Bool (Bool)
 import Data.Function (($))
 import Data.Functor (Functor((<$)))
 import Data.String (String)
-import Prelude (Integer, error)
+import Prelude (Integer)
 
 import Data.Foldable (asum)
 import Data.Proxy
@@ -209,8 +208,6 @@ fieldTypeFromTypeable = go (typeRep @t)
                 FTTypeCon Nothing $ Text.pack $ tyConName tyCon
             App trA trB ->
                 FTApp (go trA) (go trB)
-            Fun _ _ ->
-                error "No functions in field defs."
 
 -- | Remove the default attribute of the 'ImplicitIdDef' column. This will
 -- require you to provide an ID for the model with every insert, using

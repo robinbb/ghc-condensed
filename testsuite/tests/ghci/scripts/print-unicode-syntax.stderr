@@ -32,7 +32,7 @@
         []
       In the expression: if | [] → 0
 
-<interactive>:32:6: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+<interactive>:32:6: error: [GHC-53633]
     Pattern match is redundant
     In a multi-way if alternative: | True → ...
 

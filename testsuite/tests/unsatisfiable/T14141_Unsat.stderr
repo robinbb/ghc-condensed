@@ -1,8 +1,8 @@
-T14141_Unsat.hs:27:1: warning: [GHC-94210] [-Woverlapping-patterns (in -Wdefault)]
+T14141_Unsat.hs:27:1: error: [GHC-94210]
     Pattern match has inaccessible right hand side
     In an equation for ‘f’: f MkD = ...
 
-T14141_Unsat.hs:42:1: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+T14141_Unsat.hs:42:1: error: [GHC-53633]
     Pattern match is redundant
     In an equation for ‘exhaustive’: exhaustive B = ...
 

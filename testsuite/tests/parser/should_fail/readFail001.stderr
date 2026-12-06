@@ -10,3 +10,8 @@ readFail001.hs:108:42: error: [GHC-76037]
 readFail001.hs:113:23: error: [GHC-76037]
     Not in scope: type constructor or class ‘Foo’
 
+readFail001.hs:114:11: warning: [GHC-63394] [-Wx-partial (in -Wextended-warnings)]
+    In the use of ‘head’
+    (imported from Prelude, but defined in GHC.Internal.List):
+    "This is a partial function, it throws an error on empty lists. Use pattern matching, 'Data.List.uncons' or 'Data.Maybe.listToMaybe' instead. Consider refactoring to use "Data.List.NonEmpty"."
+

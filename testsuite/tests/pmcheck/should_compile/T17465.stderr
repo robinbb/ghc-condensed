@@ -1,20 +1,20 @@
 
-T17465.hs:7:5: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+T17465.hs:7:5: error: [GHC-53633]
     Pattern match is redundant
     In an equation for ‘f’: f _ | False = ...
 
-T17465.hs:12:5: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+T17465.hs:12:5: error: [GHC-53633]
     Pattern match is redundant
     In an equation for ‘g’: g () | False = ...
 
-T17465.hs:13:5: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+T17465.hs:13:5: error: [GHC-53633]
     Pattern match is redundant
     In an equation for ‘g’: g () | False = ...
 
-T17465.hs:18:5: warning: [GHC-94210] [-Woverlapping-patterns (in -Wdefault)]
+T17465.hs:18:5: error: [GHC-94210]
     Pattern match has inaccessible right hand side
     In an equation for ‘h’: h x | () <- x, False = ...
 
-T17465.hs:19:5: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+T17465.hs:19:5: error: [GHC-53633]
     Pattern match is redundant
     In an equation for ‘h’: h x | False = ...

@@ -880,7 +880,6 @@ data WarningFlag =
    | Opt_WarnMissingSignatures
    | Opt_WarnMissingLocalSignatures
    | Opt_WarnNameShadowing
-   | Opt_WarnOverlappingPatterns
    | Opt_WarnTypeDefaults
    | Opt_WarnUnusedTopBinds
    | Opt_WarnUnusedPatternBinds
@@ -1021,7 +1020,6 @@ warnFlagNames wflag = case wflag of
   Opt_WarnNonCanonicalMonoidInstances             -> "noncanonical-monoid-instances" :| []
   Opt_WarnOrphans                                 -> "orphans" :| []
   Opt_WarnOverflowedLiterals                      -> "overflowed-literals" :| []
-  Opt_WarnOverlappingPatterns                     -> "overlapping-patterns" :| []
   Opt_WarnMissedSpecs                             -> "missed-specialisations" :| ["missed-specializations"]
   Opt_WarnAllMissedSpecs                          -> "all-missed-specialisations" :| ["all-missed-specializations"]
   Opt_WarnSafe                                    -> "safe" :| []
@@ -1188,8 +1186,7 @@ smallestWarningGroupsForCategory = [W_extended_warnings]
 -- | Warnings enabled unless specified otherwise
 standardWarnings :: [WarningFlag]
 standardWarnings -- see Note [Documenting warning flags]
-    = [ Opt_WarnOverlappingPatterns,
-        Opt_WarnDeprecatedFlags,
+    = [ Opt_WarnDeprecatedFlags,
         Opt_WarnDeferredTypeErrors,
         Opt_WarnTypedHoles,
         Opt_WarnDeferredOutOfScopeVariables,

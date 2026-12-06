@@ -1376,11 +1376,6 @@ encodeTypeRep (App f x)
  <> encodeWord 2
  <> encodeTypeRep f
  <> encodeTypeRep x
-encodeTypeRep (Fun arg res)
-  = encodeListLen 3
- <> encodeWord 3
- <> encodeTypeRep arg
- <> encodeTypeRep res
 
 -- | @since 0.2.0.0
 instance Typeable a => Serialise (TypeRep (a :: k)) where

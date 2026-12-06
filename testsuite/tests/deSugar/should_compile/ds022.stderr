@@ -1,8 +1,8 @@
-
-ds022.hs:27:1: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+ds022.hs:26:1: error: [GHC-53633]
     Pattern match is redundant
     In an equation for ‘i’: i 1 0.011e2 = ...
 
-ds022.hs:28:1: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+ds022.hs:27:1: error: [GHC-53633]
     Pattern match is redundant
     In an equation for ‘i’: i 2 2.20000 = ...
+

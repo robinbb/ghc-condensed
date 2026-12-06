@@ -16,16 +16,19 @@ Use ``-W⟨wflag⟩`` to turn on an individual warning or a collection, or use
 Use ``-Werror`` to make all warnings into fatal errors, or ``-Werror=⟨wflag⟩`` to
 make a specific warning into an error. Reverse this with ``-Wwarn`` to make all
 warnings non-fatal, or ``-Wwarn=⟨wflag⟩`` to make a specific warning non-fatal.
-Six former warnings are plain errors in this compiler and have no flag:
-an unused import (see :ref:`unused imports <unused-imports>`), a dodgy
-import (see :ref:`dodgy imports <dodgy-imports>`), an operator spelling
-that some extension reads as syntax (see
+Seven former warnings are plain errors in this compiler and have no
+flag: an unused import (see :ref:`unused imports <unused-imports>`), a
+dodgy import (see :ref:`dodgy imports <dodgy-imports>`), an operator
+spelling that some extension reads as syntax (see
 :ref:`operator whitespace <operator-whitespace-ext-conflict>`), an
 unrecognised ``-W`` flag (see
 :ref:`unrecognised warning flags <unrecognised-warning-flags>`), an
 unused local binding (see
-:ref:`unused local bindings <unused-local-binds>`) and inaccessible code
-(see :ref:`inaccessible code <inaccessible-code>`).
+:ref:`unused local bindings <unused-local-binds>`), inaccessible code
+(see :ref:`inaccessible code <inaccessible-code>`) and a redundant
+pattern match (see :ref:`overlapping patterns <overlapping-patterns>`).
+A module that fails to compile still reports its warnings, beside the
+errors; GHC used to drop them.
 
 .. note::
    In GHC < 8 the syntax for ``-W⟨wflag⟩`` was ``-fwarn-⟨wflag⟩``
@@ -56,7 +59,6 @@ as ``-Wno-...`` for every individual warning in the group.
     .. hlist::
         :columns: 3
 
-        * :ghc-flag:`-Woverlapping-patterns`
         * :ghc-flag:`-Wwarnings-deprecations`
         * :ghc-flag:`-Wdeprecations`
         * :ghc-flag:`-Wdeprecated-flags`
@@ -1473,58 +1475,55 @@ cases are:
     The flag :ghc-flag:`-Worphans` warns about user-written orphan rules or
     instances.
 
-.. ghc-flag:: -Woverlapping-patterns
-    :shortdesc: warn about overlapping patterns
-    :type: dynamic
-    :reverse: -Wno-overlapping-patterns
-    :category:
+.. _overlapping-patterns:
 
-    :since: at least 5.04
+.. index::
+   single: overlapping patterns
+   single: patterns, overlapping
 
-    .. index::
-       single: overlapping patterns, warning
-       single: patterns, overlapping
+A redundant pattern match is an error in this compiler, not a warning,
+and there is no flag for it: ``-Woverlapping-patterns`` and its
+``-Wno-``, ``-Werror=`` and ``-Wwarn=`` forms no longer exist. A clause
+that earlier clauses make unreachable, or a right-hand side the checker
+proves inaccessible, stops the module, e.g., ::
 
-    By default, the compiler will warn you if a set of patterns are
-    overlapping, e.g., ::
+    f :: String -> Int
+    f []     = 0
+    f (_:xs) = 1
+    f "2"    = 2
 
-        f :: String -> Int
-        f []     = 0
-        f (_:xs) = 1
-        f "2"    = 2
+where the last pattern match in ``f`` won't ever be reached, as the
+second pattern overlaps it. The checker runs on every module, under
+``-w`` too, and it never reports a clause as redundant that is not, even
+when ``-fmax-pmcheck-models`` cuts it short.
 
-    where the last pattern match in ``f`` won't ever be reached, as the
-    second pattern overlaps it. More often than not, redundant patterns
-    is a programmer mistake/error, so this option is enabled by default.
+If the programmer is dead set on keeping a redundant clause, for example
+to prevent bitrot, they can make use of a guard scrutinising
+``GHC.Exts.considerAccessible`` to prevent the checker from flagging the
+parent clause as redundant: ::
 
-    If the programmer is dead set on keeping a redundant clause,
-    for example to prevent bitrot, they can make use of a guard
-    scrutinising ``GHC.Exts.considerAccessible`` to prevent the
-    checker from flagging the parent clause as redundant: ::
+    g :: String -> Int
+    g []                       = 0
+    g (_:xs)                   = 1
+    g "2" | considerAccessible = 2 -- No error!
 
-        g :: String -> Int
-        g []                       = 0
-        g (_:xs)                   = 1
-        g "2" | considerAccessible = 2 -- No warning!
+Note that ``considerAccessible`` should come as the last statement of
+the guard in order not to impact the results of the checker. E.g., if
+you write ::
 
-    Note that ``considerAccessible`` should come as the last statement of
-    the guard in order not to impact the results of the checker. E.g., if
-    you write ::
+    h :: Bool -> Int
+    h x = case (x, x) of
+      (True,  True)  -> 1
+      (False, False) -> 2
+      (True,  False) | considerAccessible, False <- x -> 3
 
-        h :: Bool -> Int
-        h x = case (x, x) of
-          (True,  True)  -> 1
-          (False, False) -> 2
-          (True,  False) | considerAccessible, False <- x -> 3
+The pattern-match checker takes you by your word, will conclude that
+``False <- x`` might fail and warn that the pattern-match is
+inexhaustive. Put ``considerAccessible`` last to avoid such confusions.
 
-    The pattern-match checker takes you by your word, will conclude
-    that ``False <- x`` might fail and warn that the pattern-match
-    is inexhaustive. Put ``considerAccessible`` last to avoid such
-    confusions.
-
-    Note that due to technical limitations, ``considerAccessible`` does not
-    make inaccessible code acceptable: that is an error (see
-    :ref:`inaccessible code <inaccessible-code>`).
+Note that due to technical limitations, ``considerAccessible`` does not
+make inaccessible code acceptable: that is an error (see
+:ref:`inaccessible code <inaccessible-code>`).
 
 .. _inaccessible-code:
 

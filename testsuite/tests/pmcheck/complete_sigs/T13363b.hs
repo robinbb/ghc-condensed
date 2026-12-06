@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -Wincomplete-patterns -Woverlapping-patterns #-}
+{-# OPTIONS_GHC -Wincomplete-patterns #-}
 {-# LANGUAGE PatternSynonyms #-}
 
 module Lib where

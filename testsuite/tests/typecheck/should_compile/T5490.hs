@@ -304,7 +304,6 @@ hGetIfNth (PSucc p) (HNth (PSucc p') x) =
           inst _ = hTailDropComm' in
         case inst p' of
           HTailDropComm → hGetIfNth p (HNth p' x ∷ HElemOf (HTail l))
-    _          → undefined
 hGetIfNth _        _                  = Nothing
 
 elem0 ∷ HNonEmpty l ⇒ HElemOf l → Maybe (HHead l)

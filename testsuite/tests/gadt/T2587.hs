@@ -1,5 +1,5 @@
 {-# LANGUAGE GADTs, ExistentialQuantification #-}
-{-# OPTIONS_GHC -O -fno-warn-overlapping-patterns #-}
+{-# OPTIONS_GHC -O #-}
 
 -- #2587
 -- Actually this bug related to free variables and
@@ -16,5 +16,4 @@ data Gadt a where Value :: Gadt Double
 
 bug = [ match undefined | ps <- undefined, _ <- ps ]
   where
-        match (Existential _) = undefined
         match (Existential _) = undefined

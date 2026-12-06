@@ -89,8 +89,8 @@ test('InstEqContext3', normal, compile, [''])
 
 test('InstContextNorm', normal, compile, [''])
 
-test('GivenCheck', normal, compile, [''])
-test('GivenCheckSwap', normal, compile, [''])
+test('GivenCheck', normal, compile_fail, [''])
+test('GivenCheckSwap', normal, compile_fail, [''])
 test('GivenCheckDecomp', normal, compile, [''])
 test('GivenCheckTop', normal, compile, [''])
 

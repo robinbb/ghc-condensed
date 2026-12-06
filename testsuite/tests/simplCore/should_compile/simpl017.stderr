@@ -1,3 +1,11 @@
+simpl017.hs:43:5: warning: [GHC-22705] [-Wnoncanonical-monad-instances (in -Wdefault)]
+    Noncanonical ‘return’ definition detected
+    in the instance declaration for ‘Monad (E' RValue m)’.
+    ‘return’ will eventually be removed in favour of ‘pure’
+    Suggested fix:
+      Either remove definition for ‘return’ (recommended) or define as ‘return = pure’
+      See also: https://gitlab.haskell.org/ghc/ghc/-/wikis/proposal/monad-of-no-return
+
 simpl017.hs:57:5: error: [GHC-83865]
     • Couldn't match type: [E m i] -> E' v0 m a
                      with: forall v. [E m i] -> E' v m a

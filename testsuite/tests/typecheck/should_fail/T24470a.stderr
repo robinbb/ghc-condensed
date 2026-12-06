@@ -1,6 +1,11 @@
+T24470a.hs:9:24: warning: [GHC-16382] [-Wimplicit-rhs-quantification (in -Wdefault)]
+    The variable ‘j’ occurs free on the RHS of the type declaration
+    The next version of GHC will reject this program, no longer implicitly quantify over ‘j’
+    Suggested fix: Bind ‘j’ on the LHS of the type declaration
 
 T24470a.hs:9:24: error: [GHC-84925]
     • The arity of ‘SynBad’ is insufficiently high to accommodate
       an implicit binding for the ‘j’ type variable.
     • Use ‘@j’ on the LHS or ‘forall j.’ on the RHS to bring it into scope.
     • In the type synonym declaration for ‘SynBad’
+

@@ -11,4 +11,4 @@ import Data.Bool (Bool(True))
 -- things in mk_sum.
 
 p = True
-  where (# _x | #) = (# | True #)
+  where (# | _x #) = (# | True #)

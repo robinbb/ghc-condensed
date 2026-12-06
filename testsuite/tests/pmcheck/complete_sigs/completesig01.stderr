@@ -1,4 +1,4 @@
 
-completesig01.hs:19:1: warning: [GHC-53633] [-Woverlapping-patterns (in -Wdefault)]
+completesig01.hs:19:1: error: [GHC-53633]
     Pattern match is redundant
     In an equation for ‘b’: b C = ...

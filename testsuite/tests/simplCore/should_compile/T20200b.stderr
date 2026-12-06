@@ -1,4 +1,4 @@
-T20200b.hs:10:1: warning: [GHC-94210] [-Woverlapping-patterns (in -Wdefault)]
+T20200b.hs:10:1: error: [GHC-94210]
     Pattern match has inaccessible right hand side
     In an equation for ‘xrecTuple’: xrecTuple (a :& (b :& _)) = ...
 

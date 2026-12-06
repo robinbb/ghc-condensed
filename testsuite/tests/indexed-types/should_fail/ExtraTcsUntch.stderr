@@ -1,3 +1,8 @@
+ExtraTcsUntch.hs:18:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
+    • No explicit implementation for
+        ‘op’
+    • In the instance declaration for ‘C [a] [a]’
+
 ExtraTcsUntch.hs:32:18: error: [GHC-83865]
     • Couldn't match expected type: F Int
                   with actual type: [p0]

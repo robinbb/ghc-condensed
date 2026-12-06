@@ -1,3 +1,10 @@
+Forall1Bad.hs:11:19: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+    • Found type wildcard ‘_’ standing for ‘a’
+      Where: ‘a’ is a rigid type variable bound by
+               the inferred type of fall :: a -> a
+               at Forall1Bad.hs:11:16
+    • In the type signature: fall :: forall a. _ -> a
+
 Forall1Bad.hs:16:8: error: [GHC-83865]
     • Couldn't match expected type ‘Char’ with actual type ‘Bool’
     • In the expression: fall True

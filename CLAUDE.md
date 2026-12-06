@@ -105,7 +105,9 @@ Read first:
   and likewise drops a removed warning flag from a generated module's
   OPTIONS_GHC pragma (the alex on the PATH, which generates alex's own
   lexer, writes `-fno-warn-unused-imports`; an unrecognised flag is an
-  error).
+  error), and deletes the wildcard alternative happy writes at the end
+  of every parser's token case when the grammar's token patterns cover
+  every token (purescript's CST parser; a redundant match is an error).
   A corpus package that runs happy at build time must name it in
   `build-tool-depends`, or cabal takes the unpatched happy on the nix PATH
   (alex's cabal file carries the field). alex injects only CPP and
@@ -332,6 +334,27 @@ defer the error, a given error reported outside the deferral path, and
 `considerAccessible` does not silence it. A test whose point was the
 pattern-match checker's treatment of such a branch loses it to the
 typechecker: the branch goes, or the test becomes `compile_fail`.
+
+A redundant pattern match is an error with no flag as well: a clause that
+earlier clauses make unreachable, or a right-hand side the desugarer's
+checker proves inaccessible (GHC-94210, beside the typechecker's
+GHC-40564), stops the module, under `-w` too, and the checker now runs on
+every module (`needToRunPmCheck` is `requiresPMC`), which a generated
+parser under `-w` pays for (T20261, 5 percent more allocation). Never
+reach for `considerAccessible` to get code past the checker: correct the
+match (delete the dead clause, split the test, or scrutinise a parameter
+or a function result the checker cannot see). The checker sees literal
+scrutinees and bound values (`let [] = "a"`, `case True of`); a newtype
+cast in a scrutinee is opaque to the solver (`core_expr` in
+GHC.HsToCore.Pmc.Solver), since looking through it reported `case C "abc"
+of C v -> v` as redundant, upstream's TODO. A module that fails prints
+its warnings beside its errors (`throwErrorsWithWarnings` in
+GHC.Driver.Main.Hsc puts the logged warnings into the exception; GHC
+dropped them), so a warning test turned compile_fail keeps its other
+warnings. A run test's compile stderr is never compared, so its sites
+show only in the testsuite run. hpc reports and Core dumps regenerate
+with any compiler, since nothing in those passes changes; check hpc
+sources under `-fhpc`, whose ticks hide guards from the checker.
 
 ## Removing an extension
 

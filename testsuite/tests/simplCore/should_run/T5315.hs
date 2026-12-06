@@ -9,7 +9,7 @@
 import Prelude (fromInteger)
 import Data.Function (($))
 import System.IO (putStrLn)
-import Prelude (undefined, type (~))
+import Prelude (type (~))
 import Data.Kind (Type)
 infixr 7 :*, .*
 infix  8 :*:, .*.
@@ -46,11 +46,9 @@ instance HNonEmpty (h :* t) where
 
 hHead ∷ HNonEmpty l ⇒ HList l → HHead l
 hHead (h :* _) = h
-hHead _        = undefined
 
 hTail ∷ HNonEmpty l ⇒ HList l → HList (HTail l)
 hTail (_ :* t) = t
-hTail _        = undefined
 
 data HFromWitness n l where
   HFromFirst ∷ HFromWitness First l
@@ -76,7 +74,6 @@ hFrom ∷ ∀ n l . HFromClass n l ⇒ HIndex n → HList l → HList (HFrom n l
 hFrom First    l = l
 hFrom (Next p) l = case hFromWitness ∷ HFromWitness n l of
   HFromNext  → hFrom p (hTail l)
-  _          → undefined
 
 type HNth n l = HHead (HFrom n l)
 
@@ -85,7 +82,6 @@ hNth ∷ ∀ n l . (HFromClass n l, HNonEmpty (HFrom n l))
 hNth First l    = hHead l
 hNth (Next p) l = case hFromWitness ∷ HFromWitness n l of
   HFromNext → hNth p (hTail l)
-  _         → undefined
 
 main = putStrLn $ hNth (Next First) (0 .*. "Test")
 

@@ -1,4 +1,3 @@
-
 T23176.hs:7:1: error: [GHC-52083]
     The binder ‘f’
     cannot be assigned a fixed runtime representation, not even by defaulting.
@@ -14,10 +13,18 @@ T23176.hs:7:1: error: [GHC-52083]
     cannot be assigned a fixed runtime representation, not even by defaulting.
     Suggested fix: Add a type signature.
 
-T23176.hs:8:1: error: [GHC-52083]
-    The pattern binding
-    cannot be assigned a fixed runtime representation, not even by defaulting.
-    Suggested fix: Add a type signature.
+T23176.hs:7:5: warning: [GHC-88464] [-Wdeferred-out-of-scope-variables (in -Wdefault)]
+    Variable not in scope: outOfScope
+
+T23176.hs:7:20: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+    • Found type wildcard ‘_’ standing for ‘w1 :: TYPE (r s)’
+      Where: ‘k’, ‘r’, ‘s’, ‘w1’ are rigid type variables bound by
+               the inferred type of <expression> :: w1
+               at T23176.hs:7:5-35
+    • In an expression type signature: (_ :: TYPE (r s))
+      In the expression: outOfScope :: (_ :: TYPE (r s))
+      In an equation for ‘f’: f = outOfScope :: (_ :: TYPE (r s))
+    • Relevant bindings include f :: w (bound at T23176.hs:7:1)
 
 T23176.hs:8:1: error: [GHC-52083]
     The pattern binding
@@ -28,3 +35,33 @@ T23176.hs:8:1: error: [GHC-52083]
     The pattern binding
     cannot be assigned a fixed runtime representation, not even by defaulting.
     Suggested fix: Add a type signature.
+
+T23176.hs:8:1: error: [GHC-52083]
+    The pattern binding
+    cannot be assigned a fixed runtime representation, not even by defaulting.
+    Suggested fix: Add a type signature.
+
+T23176.hs:8:7: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+    • Found type wildcard ‘_’ standing for ‘w :: TYPE (r0 s0)’
+      Where: ‘k_awe’ is an ambiguous type variable
+             ‘r_awf’ is an ambiguous type variable
+             ‘s_awg’ is an ambiguous type variable
+             ‘w’ is a rigid type variable bound by
+               the inferred type of g :: w
+               at T23176.hs:8:1-42
+    • In a pattern type signature: _
+      In the pattern: g :: _
+      In a pattern binding: (g :: _) = outOfScope :: (_ :: TYPE (r s))
+
+T23176.hs:8:12: warning: [GHC-88464] [-Wdeferred-out-of-scope-variables (in -Wdefault)]
+    Variable not in scope: outOfScope
+
+T23176.hs:8:27: warning: [GHC-88464] [-Wpartial-type-signatures (in -Wdefault)]
+    • Found type wildcard ‘_’ standing for ‘w1 :: TYPE (r s)’
+      Where: ‘k’, ‘r’, ‘s’, ‘w1’ are rigid type variables bound by
+               the inferred type of <expression> :: w1
+               at T23176.hs:8:12-42
+    • In an expression type signature: (_ :: TYPE (r s))
+      In the expression: outOfScope :: (_ :: TYPE (r s))
+      In a pattern binding: (g :: _) = outOfScope :: (_ :: TYPE (r s))
+

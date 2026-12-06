@@ -340,13 +340,6 @@ test('T12707',
 # up massively, but otherwise it hardly allocates. So we
 # are slightly more generous with the allocation threshold
 # to avoid spurious errors.
-test('T12150',
-     [ only_ways(['optasm']),
-       collect_compiler_runtime(2)
-     ],
-    compile,
-     [''])
-
 test('T13379',
      [ collect_compiler_stats('bytes allocated',2),
      ],

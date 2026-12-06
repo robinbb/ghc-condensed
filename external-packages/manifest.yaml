@@ -762,6 +762,10 @@ packages:
     data/HappyTemplate.hs and in the two checked-in parsers of the frontend;
     the copies of the cabal and libtests projects carry the same edit
     (PureScript's 2.0.2 copy has no such binding)
+    The unreachable wildcard alternative of the checked-in attribute-grammar
+    parser (Happy.Frontend.AttrGrammar.Parser, a happy output under -w)
+    goes, since this compiler rejects a redundant clause; the three vendored
+    copies the same.
 - name: hashable
   version: 1.5.1.0
   tier: 1
@@ -4625,6 +4629,10 @@ packages:
     sdist: jmacro-0.6.18
   note: no tag for 0.6.18 in https://github.com/Happstack/jmacro.git
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: the four `jfromGADT _
+    = error "impossible"` equations of Language.Javascript.JMacro.Base go,
+    since this compiler rejects a redundant clause
 - name: json
   version: '0.11'
   tier: 2
@@ -4902,6 +4910,9 @@ packages:
     OverloadedRecordDot. Later hunk: an unused local binding is an error in
     this compiler, so testsrc/Listtest.hs spells its two type-fixing types
     bindings _types
+    The ErrorCallWithLocation equation of testsrc's errorCallMsg, which the
+    ErrorCall equation covers, goes, since this compiler rejects a redundant
+    clause.
 - name: mmorph
   version: 1.2.2
   tier: 2
@@ -5290,6 +5301,10 @@ packages:
     drops the unused definitions of ForeignRefSpec, and TypeLitFieldDefsSpec
     and NestedSymbolsInTypeSpec lose their -Wno-unused-local-binds pragma, a
     flag this compiler lacks
+    The Fun alternative of Database.Persist.ImplicitIdDef.Internal's
+    field-type conversion, which the App alternative covers, goes, since
+    this compiler rejects a redundant clause, and with it the error import
+    item and the fromString import that only its message used.
 - name: persistent-template
   version: 2.12.0.0
   tier: 2
@@ -5544,6 +5559,9 @@ packages:
     Later hunk: the 2 tight or prefix dots (f.g, (.f)) of one file take
     spaces, since this compiler rejects a prefix or tight infix dot outside
     OverloadedRecordDot
+    The Fun equation of encodeTypeRep in Codec.Serialise.Class, which the
+    App equation covers, goes, since this compiler rejects a redundant
+    clause (the PureScript vendored copy the same).
 - name: servant
   version: 0.20.3.0
   tier: 2
@@ -5802,6 +5820,9 @@ packages:
     gives its pattern-bound stream getters the types Maybe Handle -> IO stdin
     and so on, since the class-method pairs generalised into ambiguity without
     the monomorphism restriction, which this compiler no longer has
+    The unreachable `wbToInt _ = 15` of Data.Streaming.Zlib.Lowlevel goes,
+    since this compiler rejects a redundant clause (the PureScript vendored
+    copy the same).
 - name: string-interpolate
   version: 1.0.0.0
   tier: 2
@@ -6879,6 +6900,12 @@ packages:
     git: https://github.com/phadej/edit-distance.git
     tag: v0.2.2.1
   tests: false
+  patched: >-
+    deliberate exception to the no-modification rule: the `| False` forcing
+    clauses of foldl'3k and foldl'5k in Text.EditDistance.Bits become bang
+    patterns on the live equations, since this compiler rejects a redundant
+    clause (the vendored copies under projects/cabal and projects/purescript
+    the same)
 - name: fdo-notify
   version: 0.3.1
   tier: 3

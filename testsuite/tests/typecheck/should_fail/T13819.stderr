@@ -1,3 +1,8 @@
+T13819.hs:13:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
+    • No explicit implementation for
+        either ‘<*>’ or ‘liftA2’
+    • In the instance declaration for ‘Applicative A’
+
 T13819.hs:14:17: error: [GHC-83865]
     • Expected kind ‘Type -> Type’,
         but ‘_ -> WrappedMonad A _’ has kind ‘Type’
@@ -5,4 +10,9 @@ T13819.hs:14:17: error: [GHC-83865]
       In the expression: pure @(_ -> WrappedMonad A _) @(_ -> A _) pure
       In an equation for ‘pure’:
           pure = pure @(_ -> WrappedMonad A _) @(_ -> A _) pure
+
+T13819.hs:16:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
+    • No explicit implementation for
+        ‘>>=’
+    • In the instance declaration for ‘Monad A’
 

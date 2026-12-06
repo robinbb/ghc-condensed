@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Woverlapping-patterns #-}
 
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE ViewPatterns #-}

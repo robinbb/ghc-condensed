@@ -40,6 +40,3 @@ assertRaises check act = do
 
 errorCallMsg :: ErrorCall -> String
 errorCallMsg (ErrorCall msg)               = msg
-#if MIN_VERSION_base(4,9,0)
-errorCallMsg (ErrorCallWithLocation msg _) = msg
-#endif

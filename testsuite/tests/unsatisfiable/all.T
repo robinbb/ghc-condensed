@@ -11,10 +11,10 @@ test('UnsatDefault', normal, compile_fail, [''])
 test('UnsatDefer', exit_code(1), compile_and_run, ['-fdefer-type-errors'])
 test('UnsatFunDeps', normal, compile, [''])
 test('UnsatInstance', normal, compile_fail, [''])
-test('UnsatPMWarnings', normal, compile, ['-Woverlapping-patterns -Wincomplete-patterns'])
+test('UnsatPMWarnings', normal, compile, ['-Wincomplete-patterns'])
 
-test('T11503_Unsat', normal, compile, ['-Woverlapping-patterns -Wincomplete-patterns'])
-test('T14141_Unsat', normal, compile, ['-Woverlapping-patterns -Wincomplete-patterns'])
+test('T11503_Unsat', normal, compile, ['-Wincomplete-patterns'])
+test('T14141_Unsat', normal, compile_fail, ['-Wincomplete-patterns'])
 test('T14339_Unsat', normal, compile_fail, [''])
 test('T15232_Unsat', normal, compile, ['-Wredundant-constraints'])
 

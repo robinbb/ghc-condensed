@@ -108,7 +108,6 @@ improve err mess
 > let' _ ( Opnd ( Itrm _ ) ) _ = error "4.5"
 > let' _ ( Opnd ( Idec _ ) ) _ = error "4.6"
 > let' _ ( Opnd _ ) _ = error "5"
-> let' _ _ ( Opnd _ ) = error "6"
 
 
 

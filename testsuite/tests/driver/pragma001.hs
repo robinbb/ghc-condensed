@@ -25,5 +25,5 @@ module Pragma001 () where
 
 -- This will make a warning if the pragma isn't picked up
 
-foo _ = ()
-foo _ = ()
+data T = T { field :: () }
+foo = T {}

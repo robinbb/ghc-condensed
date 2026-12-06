@@ -207,9 +207,6 @@ N.B. Implies needs extended sg
 >		   Symbol_Name nm'   -> nm'
 >		   Datatype_Name nmL -> Name " Unexpected Datatype "
 
-> unparse_dc sg _
->	= " dc not implemented "
-
 
 
 > unparse_fmls sg ( dc : dcl )
