@@ -3,12 +3,6 @@ module T5455 where
 
 import Data.String (String)
 
--- No error message for this one:
--- the pattern will never be demanded
-
-w :: String -> String
-w x = let (_:_) = x in "1"
-
 -- We should get just one error message here
 
 w2 :: String -> String

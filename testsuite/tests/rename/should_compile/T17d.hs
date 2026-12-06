@@ -6,14 +6,13 @@ module Temp (foo, bar, quux) where
 
 import Prelude (fromInteger)
 
-import Data.Bool (Bool(True))
 import Data.Int (Int)
 
 top :: Int
 top = 1
 
 foo :: ()
-foo = let True = True in ()
+foo = ()
 
 bar :: Int -> Int
 bar match = 1

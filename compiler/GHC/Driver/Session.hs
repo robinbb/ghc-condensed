@@ -2404,7 +2404,6 @@ wWarningFlagsDeps = [minBound..maxBound] >>= \x -> case x of
   Opt_WarnUnusedDoBind -> warnSpec x
   Opt_WarnUnusedForalls -> warnSpec x
   Opt_WarnUnusedMatches -> warnSpec x
-  Opt_WarnUnusedPatternBinds -> warnSpec x
   Opt_WarnUnusedTopBinds -> warnSpec x
   Opt_WarnUnusedTypePatterns -> warnSpec x
   Opt_WarnUnusedRecordWildcards -> warnSpec x

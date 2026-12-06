@@ -16,7 +16,7 @@ Use ``-W⟨wflag⟩`` to turn on an individual warning or a collection, or use
 Use ``-Werror`` to make all warnings into fatal errors, or ``-Werror=⟨wflag⟩`` to
 make a specific warning into an error. Reverse this with ``-Wwarn`` to make all
 warnings non-fatal, or ``-Wwarn=⟨wflag⟩`` to make a specific warning non-fatal.
-Seven former warnings are plain errors in this compiler and have no
+Eight former warnings are plain errors in this compiler and have no
 flag: an unused import (see :ref:`unused imports <unused-imports>`), a
 dodgy import (see :ref:`dodgy imports <dodgy-imports>`), an operator
 spelling that some extension reads as syntax (see
@@ -25,8 +25,10 @@ unrecognised ``-W`` flag (see
 :ref:`unrecognised warning flags <unrecognised-warning-flags>`), an
 unused local binding (see
 :ref:`unused local bindings <unused-local-binds>`), inaccessible code
-(see :ref:`inaccessible code <inaccessible-code>`) and a redundant
-pattern match (see :ref:`overlapping patterns <overlapping-patterns>`).
+(see :ref:`inaccessible code <inaccessible-code>`), a redundant
+pattern match (see :ref:`overlapping patterns <overlapping-patterns>`)
+and a pattern binding that binds no variable (see
+:ref:`unused pattern bindings <unused-pattern-binds>`).
 A module that fails to compile still reports its warnings, beside the
 errors; GHC used to drop them.
 
@@ -1682,8 +1684,7 @@ Char``, and ``u ~ Int``, and thus ``t ~ u`` cannot hold.
 
 .. ghc-flag:: -Wunused-binds
     :shortdesc: warn about bindings that are unused. Alias for
-        :ghc-flag:`-Wunused-top-binds` and
-        :ghc-flag:`-Wunused-pattern-binds`
+        :ghc-flag:`-Wunused-top-binds`
     :type: dynamic
     :reverse: -Wno-unused-binds
     :category:
@@ -1695,9 +1696,9 @@ Char``, and ``u ~ Int``, and thus ``t ~ u`` cannot hold.
        single: binds, unused
 
     Report any function definitions which are unused. An alias for
-
-    -  :ghc-flag:`-Wunused-top-binds`
-    -  :ghc-flag:`-Wunused-pattern-binds`
+    :ghc-flag:`-Wunused-top-binds`; an unused local binding and a pattern
+    binding that binds no variable are errors with no flag in this
+    compiler.
 
 .. ghc-flag:: -Wunused-top-binds
     :shortdesc: warn about top-level bindings that are unused
@@ -1735,33 +1736,31 @@ Char``, and ``u ~ Int``, and thus ``t ~ u`` cannot hold.
                                      -- right-hand side of another unused binding
         _w = True                    -- No warning: _w starts with an underscore
 
-.. ghc-flag:: -Wunused-pattern-binds
-    :shortdesc: warn about pattern match bindings that are unused
-    :type: dynamic
-    :reverse: -Wno-unused-pattern-binds
-    :category:
+.. _unused-pattern-binds:
 
-    :since: 8.0
+.. index::
+   single: unused binds, warning
+   single: binds, unused
 
-    .. index::
-       single: unused binds, warning
-       single: binds, unused
+A pattern binding that binds no variables at all is an error in this
+compiler, not a warning, and there is no flag for it:
+``-Wunused-pattern-binds`` and its ``-Wno-``, ``-Werror=`` and
+``-Wwarn=`` forms no longer exist. The exceptions are a lone wild-card
+pattern, a banged pattern, and any pattern but a lazy one under
+:extension:`Strict`, which bangs it. For example: ::
 
-    Warn if a pattern binding binds no variables at all, unless it is a
-    lone wild-card pattern, or a banged pattern. For example: ::
+    Just _ = rhs3    -- Error: unused pattern binding
+    (_, _) = rhs4    -- Error: unused pattern binding
+    _  = rhs3        -- No error: lone wild-card pattern
+    !() = rhs4       -- No error: banged pattern; behaves like seq
 
-        Just _ = rhs3    -- Warning: unused pattern binding
-        (_, _) = rhs4    -- Warning: unused pattern binding
-        _  = rhs3        -- No warning: lone wild-card pattern
-        !() = rhs4       -- No warning: banged pattern; behaves like seq
-
-    In general a lazy pattern binding `p = e` is a no-op if `p` does not
-    bind any variables.
-    The motivation for allowing lone wild-card patterns is they are not
-    very different from ``_v = rhs3``, which elicits no warning; and
-    they can be useful to add a type constraint, e.g. ``_ = x::Int``. A
-    banged pattern (see :ref:`bang-patterns`) is *not* a no-op, because
-    it forces evaluation, and is useful as an alternative to ``seq``.
+In general a lazy pattern binding ``p = e`` is a no-op if ``p`` does not
+bind any variables, whatever the type of ``p``. The motivation for
+allowing lone wild-card patterns is they are not very different from
+``_v = rhs3``, which elicits no error; and they can be useful to add a
+type constraint, e.g. ``_ = x::Int``. A banged pattern (see
+:ref:`bang-patterns`) is *not* a no-op, because it forces evaluation,
+and is useful as an alternative to ``seq``.
 
 .. _unused-local-binds:
 

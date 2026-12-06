@@ -882,7 +882,6 @@ data WarningFlag =
    | Opt_WarnNameShadowing
    | Opt_WarnTypeDefaults
    | Opt_WarnUnusedTopBinds
-   | Opt_WarnUnusedPatternBinds
    | Opt_WarnUnusedMatches
    | Opt_WarnUnusedTypePatterns
    | Opt_WarnUnusedForalls
@@ -1040,7 +1039,6 @@ warnFlagNames wflag = case wflag of
   Opt_WarnUnusedDoBind                            -> "unused-do-bind" :| []
   Opt_WarnUnusedForalls                           -> "unused-foralls" :| []
   Opt_WarnUnusedMatches                           -> "unused-matches" :| []
-  Opt_WarnUnusedPatternBinds                      -> "unused-pattern-binds" :| []
   Opt_WarnUnusedTopBinds                          -> "unused-top-binds" :| []
   Opt_WarnUnusedTypePatterns                      -> "unused-type-patterns" :| []
   Opt_WarnUnusedRecordWildcards                   -> "unused-record-wildcards" :| []
@@ -1232,7 +1230,6 @@ minusWOpts :: [WarningFlag]
 minusWOpts
     = standardWarnings ++
       [ Opt_WarnUnusedTopBinds,
-        Opt_WarnUnusedPatternBinds,
         Opt_WarnUnusedMatches,
         Opt_WarnUnusedForalls,
         Opt_WarnIncompletePatterns,
@@ -1277,6 +1274,4 @@ minusWcompatOpts
 
 -- | Things you get with @-Wunused-binds@.
 unusedBindsFlags :: [WarningFlag]
-unusedBindsFlags = [ Opt_WarnUnusedTopBinds
-                   , Opt_WarnUnusedPatternBinds
-                   ]
+unusedBindsFlags = [ Opt_WarnUnusedTopBinds ]

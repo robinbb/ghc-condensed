@@ -356,6 +356,15 @@ show only in the testsuite run. hpc reports and Core dumps regenerate
 with any compiler, since nothing in those passes changes; check hpc
 sources under `-fhpc`, whose ticks hide guards from the checker.
 
+A pattern binding that binds no variable is an error with no flag as
+well (`Just _ = e`, `() = e`, `[] = e`): a lazy one is a no-op whatever
+the pattern's type, unboxed tuples included. A lone `_`, a bang, a
+splice, and any pattern but `~p` under `Strict` are exempt; the `Strict`
+case is the fork's, since the desugarer adds that bang after the renamer
+reports (`isOkNoBindPattern` in GHC.Rename.Bind). Bang a binding kept as
+an assertion; delete one that was a no-op. The renamer reports it, so
+the module shows none of its typechecker diagnostics.
+
 ## Removing an extension
 
 The inventory of sites, from the removals done so far:

@@ -1,0 +1,3 @@
+
+mod64.hs:3:9: error: [GHC-61367]
+    This pattern-binding binds no variables: ['a'] = "a"

@@ -44,7 +44,6 @@ import GHC.Rename.Names
 import GHC.Rename.Env
 import GHC.Rename.Fixity
 import GHC.Rename.Utils
-import GHC.Driver.DynFlags
 
 import GHC.Data.BooleanFormula ( bfTraverse )
 import GHC.Data.FastString     ( FastString )
@@ -517,10 +516,10 @@ rnBind _ bind@(PatBind { pat_lhs = pat
               bind' = bind { pat_rhs  = grhss'
                            , pat_ext = fvs' }
 
-        -- Warn if the pattern binds no variables
+        -- A pattern binding that binds no variables is an error
         -- See Note [Pattern bindings that bind no variables]
-        ; whenWOptM Opt_WarnUnusedPatternBinds $
-          when (null bndrs && not (isOkNoBindPattern pat)) $
+        ; strict <- xoptM LangExt.Strict
+        ; when (null bndrs && not (isOkNoBindPattern strict pat)) $
           addTcRnDiagnostic (TcRnUnusedPatternBinds bind')
 
         ; fvs' `seq` -- See Note [Free-variable space leak]
@@ -557,14 +556,23 @@ rnBind sig_fn (PatSynBind x bind)
 rnBind _ (VarBind { var_ext = x }) = dataConCantHappen x
 
  -- See Note [Pattern bindings that bind no variables]
-isOkNoBindPattern :: LPat GhcRn -> Bool
-isOkNoBindPattern (L _ pat) =
+isOkNoBindPattern :: Bool        -- ^ Strict is on
+                  -> LPat GhcRn -> Bool
+isOkNoBindPattern strict (L _ pat) =
   case pat of
     WildPat{}       -> True -- Exception (1)
     BangPat {}      -> True -- Exception (2) #9127, #13646
-    p -> patternContainsSplice p -- Exception (3)
+    p | strict && not (is_lazy p) -> True -- Exception (4)
+      | otherwise -> patternContainsSplice p -- Exception (3)
 
     where
+      -- The desugarer's decideBangHood: under Strict a pattern binding gets
+      -- a bang unless its outermost pattern, through parentheses, is lazy
+      is_lazy :: Pat GhcRn -> Bool
+      is_lazy (ParPat _ (L _ p)) = is_lazy p
+      is_lazy (LazyPat {})       = True
+      is_lazy _                  = False
+
       lpatternContainsSplice :: LPat GhcRn -> Bool
       lpatternContainsSplice (L _ p) = patternContainsSplice p
       patternContainsSplice :: Pat GhcRn -> Bool
@@ -602,9 +610,11 @@ isOkNoBindPattern (L _ pat) =
 
 {- Note [Pattern bindings that bind no variables]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Generally, we want to warn about pattern bindings like
+Generally, we reject pattern bindings like
   Just _ = e
-because they don't do anything!  But we have three exceptions:
+because they don't do anything!  (Upstream GHC warns, under
+-Wunused-pattern-binds; this compiler makes it an error with no flag.)
+But we have four exceptions:
 
 (1) A wildcard pattern
        _ = rhs
@@ -623,6 +633,12 @@ because they don't do anything!  But we have three exceptions:
    It is impossible to determine whether or not th-lhs really
    binds any variable. You have to recurse all the way into the pattern to check
    it doesn't contain any splices like this. See #22057.
+
+(4) Any pattern but a lazy one under Strict
+      Just _ = e      -- with -XStrict
+   The desugarer's decideBangHood gives it a bang (and takes the bang off a
+   ~p), after this check runs, so it is a strict binding like (2) and the
+   renamer looks at the extension itself.
 
 Note [Free-variable space leak]
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

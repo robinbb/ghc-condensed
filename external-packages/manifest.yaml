@@ -5304,7 +5304,10 @@ packages:
     The Fun alternative of Database.Persist.ImplicitIdDef.Internal's
     field-type conversion, which the App alternative covers, goes, since
     this compiler rejects a redundant clause, and with it the error import
-    item and the fromString import that only its message used.
+    item and the fromString import that only its message used. The eight
+    label assertions of the test suite's OverloadedLabelSpec, pattern
+    bindings that bind nothing, get a bang, since this compiler rejects
+    such a binding when it is lazy.
 - name: persistent-template
   version: 2.12.0.0
   tier: 2

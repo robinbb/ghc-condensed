@@ -464,15 +464,16 @@ data TcRnMessage where
   -}
   TcRnImplicitLift :: Name -> ![HsCtxt] -> TcRnMessage
 
-  {-| TcRnUnusedPatternBinds is a warning (controlled with -Wunused-pattern-binds)
-      that occurs if a pattern binding binds no variables at all, unless it is a
-      lone wild-card pattern, or a banged pattern.
+  {-| TcRnUnusedPatternBinds is an error (upstream a warning, controlled with
+      -Wunused-pattern-binds) that occurs if a pattern binding binds no
+      variables at all, unless it is a lone wild-card pattern, a banged
+      pattern, or any pattern but a lazy one under Strict, which bangs it.
 
      Example:
-        Just _ = rhs3    -- Warning: unused pattern binding
-        (_, _) = rhs4    -- Warning: unused pattern binding
-        _  = rhs3        -- No warning: lone wild-card pattern
-        !() = rhs4       -- No warning: banged pattern; behaves like seq
+        Just _ = rhs3    -- Error: unused pattern binding
+        (_, _) = rhs4    -- Error: unused pattern binding
+        _  = rhs3        -- No error: lone wild-card pattern
+        !() = rhs4       -- No error: banged pattern; behaves like seq
 
      Test cases: rename/{T13646,T17c,T17e,T7085}
   -}

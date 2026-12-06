@@ -1980,7 +1980,7 @@ instance Diagnostic TcRnMessage where
     TcRnImplicitLift{}
       -> WarningWithFlag Opt_WarnImplicitLift
     TcRnUnusedPatternBinds{}
-      -> WarningWithFlag Opt_WarnUnusedPatternBinds
+      -> ErrorWithoutFlag
     TcRnDodgyImports{}
       -> ErrorWithoutFlag
     TcRnDodgyExports{}

@@ -16,7 +16,7 @@ import Data.List (isInfixOf)
 
 main = do
     prog <- getProgName
-    let True = "cgrun025" `isInfixOf` prog
+    let !True = "cgrun025" `isInfixOf` prog
     hPutStr stderr (shows prog "\n")
     args <- getArgs
     hPutStr stderr (shows args "\n")

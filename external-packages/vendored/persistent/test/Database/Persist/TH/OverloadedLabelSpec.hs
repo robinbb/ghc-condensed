@@ -1,3 +1,4 @@
+{-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
@@ -50,9 +51,9 @@ spec :: Spec
 spec = describe "OverloadedLabels" $ do
     it "works for monomorphic labels" $ do
         let
-            UserName = #name
-            OrganizationName = #name
-            DogName = #name
+            !UserName = #name
+            !OrganizationName = #name
+            !DogName = #name
 
         compiles
 
@@ -61,22 +62,22 @@ spec = describe "OverloadedLabels" $ do
             _name :: (_) => EntityField rec a
             _name = #name
 
-            UserName = _name
-            OrganizationName = _name
-            DogName = _name
+            !UserName = _name
+            !OrganizationName = _name
+            !DogName = _name
 
         compiles
 
     it "works for id labels" $ do
         let
-            UserId = #id
+            !UserId = #id
             _orgId = #id :: EntityField Organization OrganizationId
 
         compiles
 
     it "works for Primary labels" $ do
         let
-            StudentId = #id
+            !StudentId = #id
             _studentId = #id :: EntityField Student StudentId
 
         compiles

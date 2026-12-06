@@ -1,6 +1,6 @@
 # Deleted warning flags
 
-**7 warning flags deleted.**
+**8 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
@@ -153,3 +153,17 @@ The entries below are alphabetical. For each flag it gives:
 - Notes: Correct a flagged match; never guard it with `considerAccessible`.
   The checker sees literal scrutinees and bound values, a function result is
   opaque. A failing module reports its warnings now, a driver change.
+
+`-Wunused-pattern-binds`
+
+- Deleted: 2026-12-05.
+- Now: Error, no flag.
+- Codes: GHC-61367, `TcRnUnusedPatternBinds` (a pattern binding that binds
+  no variable), an error with the warning's message. A lone `_`, a bang, a
+  splice, and any pattern but `~p` under `Strict` are exempt.
+- Groups: `-W` (`-Wextra`), `-Wunused-binds`.
+- Files: compiler 5, testsuite 31, docs 1, CLAUDE.md; corpus 3.
+- Lines: +149 −156, net −7.
+- Notes: Bang a binding kept as an assertion; delete one that was a no-op.
+  The `Strict` exemption is the fork's: the desugarer bangs the binding
+  after the renamer reports it. The renamer error hides typechecker ones.

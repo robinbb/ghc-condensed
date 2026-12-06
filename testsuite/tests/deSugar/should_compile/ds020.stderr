@@ -11,10 +11,10 @@ ds020.hs:25:1: error: [GHC-53633]
     Pattern match is redundant
     In an equation for ‘f’: f x@(~[]) = ...
 
-ds020.hs:34:1: error: [GHC-53633]
+ds020.hs:31:1: error: [GHC-53633]
     Pattern match is redundant
     In a pattern binding: (x1 : xs1 : ys1) = ...
 
-ds020.hs:35:1: error: [GHC-53633]
+ds020.hs:32:1: error: [GHC-53633]
     Pattern match is redundant
     In a pattern binding: (~x : ~xs : ~ys) = ...

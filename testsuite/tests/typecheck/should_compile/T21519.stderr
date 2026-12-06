@@ -1,0 +1,6 @@
+T21519.hs:7:1: error: [GHC-61367]
+    This pattern-binding binds no variables: (##) = (##)
+
+T21519.hs:17:13: error: [GHC-61367]
+    This pattern-binding binds no variables: (##) = g2 True
+

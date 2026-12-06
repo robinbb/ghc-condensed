@@ -1,5 +1,3 @@
-{-# OPTIONS_GHC -fwarn-unused-pattern-binds #-}
-
 -- #17
 
 module Temp (foo, bar, quux) where
