@@ -120,6 +120,7 @@ data FlagInfo
 fromFlagOpt :: FlagInfo -> String
 fromFlagOpt (FlagOpt x) = x
 fromFlagOpt (FlagOptRare x) = x
+fromFlagOpt _ = error "fromFlagOpt: unexpected argument"
 
 -- | A function to take a string, and a value, and either produce an error message
 --   (@Left@), or a modified value (@Right@).

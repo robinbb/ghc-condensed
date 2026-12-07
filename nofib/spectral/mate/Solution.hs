@@ -1,6 +1,7 @@
 module Solution (solve) where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (foldr, length, null, repeat, take, (++))
 import Data.Maybe (Maybe(Just, Nothing))
@@ -34,6 +35,7 @@ solution bd c n | n > 0 =
 			   	Just (Solution mif [])
 			   else other
 		Just rs -> Just (Solution mif rs)
+solution _ _ _ = error "solution: unexpected arguments"
 
 replies :: Board -> Colour -> Int -> Maybe [(MoveInFull, Solution)]
 replies bd c n | n==0 = if null mds then Just [] else Nothing
@@ -48,6 +50,7 @@ replies bd c n | n==0 = if null mds then Just [] else Nothing
 		Just s ->  case rest of
 				Nothing -> Nothing
 				Just ms -> Just ((mif,s):ms)
+replies _ _ _ = error "replies: unexpected arguments"
 
 showResult Nothing = "No solution!\n"
 showResult (Just s) = showSoln (compact s) 1

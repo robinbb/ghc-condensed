@@ -917,7 +917,7 @@ happyReduction_1 (happy_x_6 `HappyStk`
         case happyOut4 happy_x_6 of { happy_var_6 ->
         happyIn4
                  (Let happy_var_2 happy_var_4 happy_var_6
-        ) `HappyStk` happyRest}}}
+        ) `HappyStk` happyRest}}; _ -> error "happyReduce_1: unexpected value" }
 
 happyReduce_2 = happySpecReduce_3  0# happyReduction_2
 happyReduction_2 happy_x_3
@@ -981,14 +981,14 @@ happyReduction_8 happy_x_1
          =  case happyOutTok happy_x_1 of { (TokenInt happy_var_1) ->
         happyIn4
                  (Int happy_var_1
-        )}
+        ); _ -> error "happyReduce_8: unexpected value" }
 
 happyReduce_9 = happySpecReduce_1  0# happyReduction_9
 happyReduction_9 happy_x_1
          =  case happyOutTok happy_x_1 of { (TokenSym happy_var_1) ->
         happyIn4
                  (Var happy_var_1
-        )}
+        ); _ -> error "happyReduce_9: unexpected value" }
 
 happyReduce_10 = happySpecReduce_1  0# happyReduction_10
 happyReduction_10 happy_x_1

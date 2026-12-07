@@ -1,12 +1,12 @@
 
-EmptyCase003.hs:19:6: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+EmptyCase003.hs:18:6: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a \case alternative: Patterns of type ‘A a’ not matched: _
 
-EmptyCase003.hs:36:6: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+EmptyCase003.hs:35:6: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a \case alternative: Patterns of type ‘C a’ not matched: _
 
-EmptyCase003.hs:41:6: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+EmptyCase003.hs:40:6: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a \case alternative: Patterns of type ‘C Int’ not matched: _

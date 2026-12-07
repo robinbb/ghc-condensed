@@ -21,6 +21,7 @@
 module ShellCheck.Formatter.Diff (format, ShellCheck.Formatter.Diff.runTests) where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Either (Either(Left, Right))
 import Data.Tuple (fst)
@@ -193,6 +194,7 @@ formatRegion color lf (DiffRegion left right diffs) =
     getStrings LinefeedMissing list@((Both _ _):_) = noLF : map format list
     getStrings LinefeedMissing list@((First _):_) = noLF : map format list
     getStrings LinefeedMissing (last:rest) = format last : getStrings LinefeedMissing rest
+    getStrings _ _ = error "getStrings: unexpected arguments"
 
     tup (a,b) = (show a) ++ "," ++ (show b)
     format (Both x _) = ' ':x

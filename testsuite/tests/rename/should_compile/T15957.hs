@@ -3,6 +3,7 @@
 module T15957 where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Function (($))
 import Control.Monad (Monad(return))
@@ -17,6 +18,7 @@ g1 P{..} = x + 3 -- x from .. is used
 g2 P{x, ..} = x + y -- y from .. is used, even if it's in a weird style
 
 old P{..} | x < 5 = 10
+old _ = error "old: unexpected argument"
 
 -- Record wildcards in lets have different scoping rules.. they bring
 -- all the identifiers into scope

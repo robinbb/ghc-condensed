@@ -16,6 +16,7 @@ import AbstractVals2
 import SuccsAndPreds2
 
 import Data.List(nub) -- 1.3
+import Prelude (error)
 
 -- ==========================================================--
 --
@@ -141,6 +142,7 @@ amIsaHOF :: Domain -> Bool
 amIsaHOF (Func dss dt)
    = amContainsFunctionSpace dt ||
      myAny amContainsFunctionSpace dss
+amIsaHOF _ = error "amIsaHOF: unexpected argument"
 
 
 -- ==========================================================--
@@ -158,6 +160,7 @@ amContainsFunctionSpace (Func _ _)    = True
 amIsDataFn :: Domain -> Bool
 
 amIsDataFn (Func _ dt) = not (amContainsFunctionSpace dt)
+amIsDataFn _ = error "amIsDataFn: unexpected argument"
 
 
 -- ==========================================================--
@@ -202,6 +205,7 @@ amMeetIRoutes (Lift2 ds)
    = Stop2 :
      Up2   :
      map UpUp2 (myListVariants (map avTopR ds) (map amMeetIRoutes ds))
+amMeetIRoutes _ = error "amMeetIRoutes: unexpected argument"
 
 
 -- ==========================================================--

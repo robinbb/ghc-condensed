@@ -7,6 +7,7 @@
 > , selfRefVal
 > , rightRefVal
 > ) where
+> import Prelude (error)
 
 > import Data.List (dropWhile, elem, null, reverse, span)
 > import Data.Bool (not, otherwise, (&&), (||))
@@ -34,8 +35,11 @@
 >  deriving (Show,Eq,Ord)
 
 > subRefVal   (AgTok_SubRef x)       = x
+> subRefVal _ = error "subRefVal: unexpected argument"
 > selfRefVal  (AgTok_SelfRef x)      = x
+> selfRefVal _ = error "selfRefVal: unexpected argument"
 > rightRefVal (AgTok_RightmostRef x) = x
+> rightRefVal _ = error "rightRefVal: unexpected argument"
 
 > data AgRule
 >   = SelfAssign String [AgToken]

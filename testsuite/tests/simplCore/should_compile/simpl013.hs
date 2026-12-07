@@ -8,6 +8,7 @@ module Foo2 where
 
 import Data.Char (Char)
 import Data.Int (Int)
+import Prelude (error)
 
 data FooBar  = Foo | Bar
 
@@ -20,3 +21,4 @@ f :: PS P -> Char
 f (C (P1 _)   P0)       = 'a'
 f (C (P1 Bar) (P1 Bar)) = 'b'
 f (C (P1 _)   (P1 Bar)) = 'c'
+f _ = error "f: unexpected argument"

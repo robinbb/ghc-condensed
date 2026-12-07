@@ -66,6 +66,7 @@ parsePattern = Pattern . fmap (map $ f '*') . f "**" . split isPathSeparator
             pre:mid_post -> case unsnoc mid_post of
                 Nothing -> Literal pre
                 Just (mid, post) -> Wildcard pre mid post
+            _ -> error "f: unexpected value"
 
 
 -- [Note: Conversion of parts to String]

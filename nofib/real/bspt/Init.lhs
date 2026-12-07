@@ -11,6 +11,7 @@
 >		unlabelButtons,mark,reset)
 
 > where
+> import Prelude (error)
 > import Prelude (fromInteger)
 > import Data.List ((++))
 > import Data.Bool (otherwise)
@@ -135,6 +136,7 @@
 
 > inside :: [Int] -> [Int]
 > inside [top,left,width,height] = [top+1,left+1,width-2,height-2]
+> inside _ = error "inside: unexpected argument"
 
 	toScreenRegion: Set up the whole screen as the current text window	
 
@@ -217,6 +219,7 @@
 > 				 		line [x,y+height,x+width,y+height],
 > 						line [x+width,y+height,x+width,y],
 > 						line [x+width,y,x,y]]
+> drawBox _ = error "drawBox: unexpected argument"
 
 
 	reset: Disclaims control of the window when GMS is Quit.

@@ -2,6 +2,7 @@
  module DataTypes where
 
  import Prelude (fromInteger)
+ import Prelude (error)
 
  import Data.List (all, concat, elem, map, null, repeat, reverse, span, take,
                    unlines, unwords, zipWith, (++))
@@ -173,6 +174,7 @@
        userFormat (QuantumResult str) = str
        userFormat (QuantumAnalysis anal) =
                "( " ++ unwords (map userFormat anal) ++ " )"
+       userFormat _ = error "userFormat: unexpected argument"
 
 
 
@@ -253,6 +255,7 @@
        getMonth "10" = "Oct"
        getMonth "11" = "Nov"
        getMonth "12" = "Dec"
+       getMonth _ = error "getMonth: unexpected argument"
 
        canon name = case span (/= ',') name of
                        (a,[',',' ',b]) -> b : ". " ++ a
@@ -586,12 +589,14 @@
                        'n' -> BlacksSq Knight
                        'b' -> BlacksSq Bishop  
                        'p' -> BlacksSq Pawn
+                       _ -> error "pc: unexpected value"
        mkPieces ('/':rest) = mkPieces rest
        mkPieces (c:rest) | isDigit c =
                case span isDigit rest of
                  (cs,rest') -> take (read (c:cs)) (repeat VacantSq) 
                                        ++ mkPieces rest'
        mkPieces [] = []
+       mkPieces _ = error "mkPieces: unexpected argument"
 
  startBoard :: Board   -- the uni before the big bang.
  startBoard = buildBoard "rnbqkbnr/pppppppp/32/PPPPPPPP/RNBQKBNR"

@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -fwarn-incomplete-patterns #-}
 {-# LANGUAGE TypeFamilies, EmptyCase #-}
 
 -- Check interaction between Newtypes and Type Families

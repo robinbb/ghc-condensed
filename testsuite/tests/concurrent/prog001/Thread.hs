@@ -4,6 +4,7 @@ module Thread (threadTesting1) where
 import Data.Eq ((==))
 import Control.Monad ((>>), (>>=))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Control.Monad (Monad(return))
 import Data.Int (Int)
@@ -65,6 +66,7 @@ t1 m (1:1:x) (0:0:y) = putMVar m 203
 t1 m (1:1:x) (0:1:y) = putMVar m 204
 t1 m (1:1:x) (1:0:y) = putMVar m 201
 t1 m (1:1:x) (1:1:y) = putMVar m 202
+t1 _ _ _ = error "t1: unexpected arguments"
 
 
 t2 :: MVar Int -> Stream -> Stream -> IO()

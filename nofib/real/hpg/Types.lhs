@@ -299,6 +299,7 @@ printing the generated program.
 >         =  showParen (is_op vn) (showString vn)
 >            where
 >            is_op (c:cs)  =  not (isAlpha c)
+>            is_op _ = error "is_op: unexpected argument"
 >     showsPrec d (Val_exp v)        =  showsPrec d v
 >     showsPrec d (Tagged_exp c es)
 >         =  showParen (d > apply_prec)

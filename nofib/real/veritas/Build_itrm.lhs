@@ -4,7 +4,7 @@ itrm building functions used by parser
 
 > import Prelude (fromInteger, negate)
 > import Data.List (and, map, reverse, (++))
-> import Data.Bool (Bool(False, True), not, (&&))
+> import Data.Bool (Bool(False, True), otherwise, (&&))
 > import Data.Function ((.))
 > import Data.String (String)
 > import Text.Read (read)
@@ -70,6 +70,7 @@ improve err mess
 > binder' _ ( Prs_Err x ) _ = Prs_Err x
 
 > binder' _ _ ( Prs_Err x ) = Prs_Err x
+> binder' _ _ _ = error "binder': unexpected arguments"
 
 
 
@@ -85,6 +86,7 @@ improve err mess
 
 > cond' ( Opnd ( Idec dc ) ) ( Opnd ( Itrm tm1 ) ) ( Opnd ( Itrm tm2 ))
 >	= Opnd ( Itrm ( Cond dc tm1 tm2 [] [] ))
+> cond' _ _ _ = error "cond': unexpected arguments"
 
 
 
@@ -139,7 +141,7 @@ infix binders x , -> etc
 > 	= opnd ( Binder bdr dc shft_tm [] [ifx_bdr] )
 >	  where
 >	  shft_tm | anon     = shift_trm [] 1 tm
->		  | not anon = tm
+>		  | otherwise = tm
 
 infix operators , /\. \/ etc
 
@@ -231,6 +233,7 @@ include following as optimisation?
 > fetch_arg ( Opnd ( Itrm tm )) = tm
 
 > fetch_arg ( Opr ( OpItrm op ) _ _ ) = op
+> fetch_arg _ = error "fetch_arg: unexpected argument"
 
 
 
@@ -240,6 +243,7 @@ include following as optimisation?
 
 > decpair' att ( Opnd ( Idec dc1 )) ( Opnd ( Idec dc2 ))
 >	= ( Opnd . Idec ) ( Decpair dc1 dc2 att )
+> decpair' _ _ _ = error "decpair': unexpected arguments"
 
 
 
@@ -247,6 +251,7 @@ include following as optimisation?
 >	= ( Opnd . Idec ) ( Symbol_dec tm ( sym_nm nm : attL ) )
 
 > symbol_dec' ( Prs_Err mess ) nm _ = Prs_Err mess
+> symbol_dec' _ _ _ = error "symbol_dec': unexpected arguments"
 
 
 
@@ -266,6 +271,7 @@ include following as optimisation?
 >	  ctrs = ctr' [] [] ctr_defs
 >	  clear ( Opnd ( Idec dc ) : dcl ) = dc : clear dcl
 >	  clear [] = []
+>	  clear _ = error "clear: unexpected argument"
 
 
 
@@ -290,6 +296,7 @@ include following as optimisation?
 
 > check_arg _ ( Prs_Err mesg : argl )
 >	= Bad mesg
+> check_arg _ _ = error "check_arg: unexpected arguments"
 
 
 
@@ -301,6 +308,7 @@ include following as optimisation?
 
 > extend' ( Prs_Err mesg ) _
 >	= Prs_Err mesg
+> extend' _ _ = error "extend': unexpected arguments"
 
 
 
@@ -316,6 +324,7 @@ include following as optimisation?
 >	  where
 >	  tm = make_tm fmls rhs
 >	  srt = Constant ( Univ 0 ) [] [] -- temporary - need sort fn
+> def' _ _ _ = error "def': unexpected arguments"
 
 
 > make_tm ( Opnd ( Idec dc ) : dcl ) rhs
@@ -323,6 +332,7 @@ include following as optimisation?
 
 > make_tm [] rhs
 >	= rhs
+> make_tm _ _ = error "make_tm: unexpected arguments"
 
 
 > add_sg_att ( Prs_Err mesg ) _ = Prs_Err mesg
@@ -332,6 +342,7 @@ include following as optimisation?
 
 > add_sg_att ( Opnd ( Isgn ( Extend  dc sg attl ))) att
 >	= Opnd ( Isgn ( Extend dc sg ( att : attl )))
+> add_sg_att _ _ = error "add_sg_att: unexpected arguments"
 
 
 
@@ -348,6 +359,8 @@ include following as optimisation?
 >	  clr itml (( Opnd ( Itrm tm )) : tml ) = clr ( tm : itml ) tml
 >	  clr itml [] = Ok itml
 >	  clr _ ( Prs_Err mesg : _ ) = Bad mesg
+>	  clr _ _ = error "clr: unexpected arguments"
+> recurse' _ _ = error "recurse': unexpected arguments"
 
 
 

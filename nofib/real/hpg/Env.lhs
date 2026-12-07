@@ -35,6 +35,7 @@ The interface is as follows:
 >     ) where
 
 > import Prelude (fromInteger)
+> import Prelude (error)
 > import Data.List (drop, head, iterate, length, map, sum, take, (++), (!!))
 > import Data.Tuple (fst, snd)
 > import Data.Bool (Bool(True))
@@ -143,6 +144,7 @@ will not occur.
 >        where
 >        x :: Int
 >        x  =  fromIntegral (fst (properFraction (r * (fromIntegral (n+one)))))
+> upto _ _ _ = error "upto: unexpected arguments"
 
 \end{haskell}
 
@@ -168,6 +170,7 @@ as the integer divided by the sum of the integers in the list.
 >        where
 >        f ((i,x):ps') n | n < i  =  xc x
 >                        | True   =  f ps' (n-i)
+>        f _ _ = error "f: unexpected arguments"
 
 \end{haskell}
 
@@ -348,5 +351,6 @@ It is an error for the lambda environment to be empty.
 > pop_lambda :: Xcont (Val_name,Value) -> Cont
 > pop_lambda lc (MkEnv rs cs tns vns te ve ((vn,v):le) op)
 >     =  lc (vn,v) (MkEnv rs cs tns vns te ve le op)
+> pop_lambda _ _ = error "pop_lambda: unexpected arguments"
 
 \end{haskell}

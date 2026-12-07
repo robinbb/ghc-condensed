@@ -102,6 +102,7 @@ generate some error messages.
 > getPrioNames (TokenNonassoc s) = s
 > getPrioNames (TokenLeft s)     = s
 > getPrioNames (TokenRight s)    = s
+> getPrioNames _ = error "getPrioNames: unexpected argument"
 
 > getExpect ds
 >         = case [ n | (TokenExpect n) <- ds ] of

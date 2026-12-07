@@ -7,4 +7,5 @@ import Mod164_B ()
 f x = 
   case x of
     A.D1 -> 'a'
+    _ -> 'b'
 

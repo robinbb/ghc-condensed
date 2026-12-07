@@ -6,6 +6,7 @@ module T10507 where
 
 import Data.Type.Equality ( (:~:)(Refl) )
 import Prelude (Maybe(..), undefined)
+import Prelude (error)
 import GHC.TypeLits ( Nat, type (<=))
 
 data V (n::Nat)
@@ -18,3 +19,4 @@ uext :: (1 <= m, m <= n) => V m -> V n -> V n
 uext e w =
   case testEq e w of
     Just Refl -> e
+    _ -> error "uext: unexpected value"

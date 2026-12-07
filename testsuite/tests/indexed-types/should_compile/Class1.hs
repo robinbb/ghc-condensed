@@ -7,6 +7,7 @@ module Class1 where
 import Data.Maybe (Maybe(Nothing))
 
 import Data.Kind (Type)
+import Prelude (error)
 
 class C a where
   foo :: a x -> a y
@@ -18,6 +19,7 @@ class C (T a) => D a where
 
 instance C Maybe where
   foo Nothing = Nothing
+  foo _ = error "foo: unexpected argument"
 
 instance D () where
   type T () = Maybe

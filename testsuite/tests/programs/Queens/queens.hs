@@ -2,6 +2,7 @@
 -- This version Colin Runciman, March 2000.
 
 import Prelude (fromInteger)
+import Prelude (error)
 import Data.List (concat, filter, head, map, null, unlines, zipWith, (++))
 import Data.Bool (Bool(True), (&&))
 import Data.Eq (Eq((/=), (==)))
@@ -30,6 +31,7 @@ cp [] y = []
 cp (a:x) y = map (a:) y ++ cp x y
 
 safe (a:b) = no_threat a b 1
+safe _ = error "safe: unexpected argument"
 
 no_threat a [] m = True
 no_threat a (b:y) m =

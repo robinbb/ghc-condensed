@@ -20,6 +20,7 @@
 module Quad(quadoct) where
 
 import Types
+import Prelude (error)
 
 quadoct o = qo o Q_Empty
 
@@ -54,4 +55,5 @@ qo o@(O_Full s) (Q_Sub t k) = Q_Sub t z
                      z = [ qo o (k0) , qo o (k1) ,
                            qo o (k2) , qo o (k3) ]
 qo (O_Full s ) (q         ) = Q_Full s
+qo _ _ = error "qo: unexpected arguments"
 

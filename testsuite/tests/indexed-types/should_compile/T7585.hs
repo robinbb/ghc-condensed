@@ -6,6 +6,7 @@ module Bug where
 import Data.Bool (Bool(False, True))
 
 import Data.Kind
+import Prelude (error)
 
 data SBool :: Bool -> Type where
   SFalse :: SBool False
@@ -22,3 +23,4 @@ type family (a :: [k]) :==: (b :: [k]) :: Bool where
 
 (%==%) :: SList ls1 -> SList ls2 -> SBool (ls1 :==: ls2)
 SNil %==% (SCons _ _) = SFalse
+_ %==% _ = error "%==%: unexpected arguments"

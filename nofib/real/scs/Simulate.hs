@@ -47,6 +47,7 @@ simulate circuit seed dt end_time temp rbc	= select trace
 		source ((t0, v0) : (t1, v1) : rest)	| t0 >= t1	= error "sources must have increasing times"
 							| t' < t1	= v0 + (v1 - v0) * (t' - t0) / (t1 - t0)
 							| otherwise	= source ((t1, v1) : rest)
+		source _ = error "source: unexpected argument"
 
 	tunnel    (t, s, o, r)			= select (zip cumulative_probabilities new_states)
 	  where

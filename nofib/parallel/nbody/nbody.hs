@@ -23,6 +23,7 @@
 -- This program uses CnC to calculate the accelerations of the bodies in a 3D system.
 
 import Prelude (fromInteger, fromRational)
+import Prelude (error)
 import Data.List (concat, foldl, map)
 import Data.Bool (otherwise)
 import Data.Function (($))
@@ -135,6 +136,7 @@ main =
        let accList = case args of
                       []  -> run (3::Int)
 		      [s] -> run (read s)
+                      _ -> error "main: unexpected value"
        --putStrLn $ show accList;
        -- Do a meaningless sum to generate a small output:
        --putStrLn $ show (foldl (\sum (_,(x,y,z)) -> sum + x+y+z) 0 accList)

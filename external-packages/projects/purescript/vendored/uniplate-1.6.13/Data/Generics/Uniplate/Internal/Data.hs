@@ -362,6 +362,7 @@ transformBis_ ts | isJust hitBoxM = op (sliceMe 1 n)
                         t = Just $ Transformer tk $ op (sliceMe (i+1) to) . tr . gmapT (op $ sliceMe from i)
 
                 f a [] = a `Map.union` map_fromAscList (mapMaybe (g $ map_keysSet a) univ)
+                f _ _ = error "f: unexpected arguments"
 
                 g a t = if b then Nothing else Just (t, Nothing)
                     where b = Set.null $ a `Set.intersection` (hitBox ! t)

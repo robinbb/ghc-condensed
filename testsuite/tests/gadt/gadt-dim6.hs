@@ -12,4 +12,5 @@ data T a where
 -- Tests scoped annotations 
 foo :: T a -> a -> a 
 foo (C y (x::b)) (z::a) = z + 1 
+foo _ _ = error "foo: unexpected arguments"
 

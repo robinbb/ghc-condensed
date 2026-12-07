@@ -7,6 +7,7 @@ import Data.Functor (Functor(fmap))
 import Control.Monad (Monad(return, (>>), (>>=)))
 import System.IO (IO)
 import Prelude (undefined, type (~))
+import Prelude (error)
 
 import Control.Monad.State.Strict( StateT )  
 import Control.Monad.Trans ( lift )
@@ -50,3 +51,4 @@ applyToState _ _ = snd `fmap` runApplyMonad undefined undefined
 
 showContextSeries :: (Apply p, ApplyState p ~ Tree) => FL p x y -> TreeIO ()
 showContextSeries (p:>:_) = (undefined >>= lift . applyToState p) >>  return ()
+showContextSeries _ = error "showContextSeries: unexpected argument"

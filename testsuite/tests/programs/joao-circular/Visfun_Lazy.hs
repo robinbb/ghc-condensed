@@ -1,5 +1,6 @@
 module Visfun_Lazy where
 import Prelude (fromInteger)
+import Prelude (error)
 import Data.List (length, (++))
 import Data.Bool (Bool(False, True), (&&), (||))
 import Data.Eq (Eq((/=), (==)))
@@ -1016,13 +1017,13 @@ gettype id fid env =
 gettypefp id lstfp =
  case lstfp of { ( (:) p ls ) -> case p of { (C_AParam_1 t n) -> (if (id==n) then t else (gettypefp id ls)) } ; ( [] ) -> (C_Errortype_1 ) }
 head_T_Errs t =
- case t of { ( (:) s _ ) -> s }
+ case t of { ( (:) s _ ) -> s; _ -> error "head_T_Errs: unexpected value" }
 head_T_Fmts t =
- case t of { ( (:) s _ ) -> s }
+ case t of { ( (:) s _ ) -> s; _ -> error "head_T_Fmts: unexpected value" }
 head_T_Mins t =
- case t of { ( (:) s _ ) -> s }
+ case t of { ( (:) s _ ) -> s; _ -> error "head_T_Mins: unexpected value" }
 head_T_Reqs t =
- case t of { ( (:) f _ ) -> f }
+ case t of { ( (:) f _ ) -> f; _ -> error "head_T_Reqs: unexpected value" }
 hv a b =
  (C_Join_1 (C_Dup_1 (C_Beside_1 a b) (C_Above_1 a b)))
 hvc a b =
@@ -1050,7 +1051,7 @@ isinttype t =
 join i lt rt =
  case rt of { ( [] ) -> lt ; ( (:) x rt2 ) -> (((initLst_Str lt)++((:) ((lastLst_Str lt)++x) ([] )))++(add_glue i rt2)) }
 lastLst_Str l =
- case l of { ( (:) x ( [] ) ) -> x ; ( (:) _ ls ) -> (lastLst_Str ls) }
+ case l of { ( (:) x ( [] ) ) -> x ; ( (:) _ ls ) -> (lastLst_Str ls); _ -> error "lastLst_Str: unexpected value" }
 last_w f =
  case f of { (C_Elem_1 _ pll _ _) -> pll }
 map_With_fmts f fs =
@@ -1068,7 +1069,7 @@ narrow_frame i f =
 narrow_ll i f =
  case f of { (C_F_1 s l) -> (C_F_1 s (l-i)) }
 newlines ls =
- case ls of { ( (:) x ( [] ) ) -> x ; ( (:) x xs ) -> ((x++"\n")++(newlines xs)) }
+ case ls of { ( (:) x ( [] ) ) -> x ; ( (:) x xs ) -> ((x++"\n")++(newlines xs)); _ -> error "newlines: unexpected value" }
 notFits delta f =
  case f of { (C_Elem_1 _ _ dw _) -> (dw>delta) }
 nullFormats fs =
@@ -1139,7 +1140,7 @@ splitAt_T_Fmts i tm =
 splitAt_T_Mins i tm =
  (if (i<=0) then (C_CPair_Lst_T_Mins_1 ([] ) tm) else case tm of { ( [] ) -> (C_CPair_Lst_T_Mins_1 ([] ) ([] )) ; ( (:) x xs ) -> let { (a) = (splitAt_T_Mins (i-1) xs) ; (xs2) = (fst_Pair_Lst_T_Mins a) ; (xs22) = (snd_Pair_Lst_T_Mins a) } in (C_CPair_Lst_T_Mins_1 ((:) x xs2) xs22) } )
 tail_T_Reqs t =
- case t of { ( (:) _ tr ) -> tr }
+ case t of { ( (:) _ tr ) -> tr; _ -> error "tail_T_Reqs: unexpected value" }
 text_fmts s =
  ((:) (s2fmt s) ([] ))
 third_t t =

@@ -6,6 +6,7 @@
 
 module EtaAbstract where
 import Prelude (fromInteger)
+import Prelude (error)
 import Data.List (drop, filter, last, length, map, null, takeWhile, (++))
 import Data.Bool (not, otherwise)
 import Data.Function (flip, (.))
@@ -73,6 +74,7 @@ eaMain (scname, (tau, ALam vs (tau2, rhs))) argTs resT
          appTypes     = map (eaCurry resT) appArgTLists
          newBody      = eaMakeApChain (myZip2 newArgsTypes appTypes) (tau2, rhs)
      in (scname, (tau, ALam (vs++newArgs) newBody))
+eaMain _ _ _ = error "eaMain: unexpected arguments"
 
 
 -- ==========================================================--

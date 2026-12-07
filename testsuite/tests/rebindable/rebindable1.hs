@@ -1,6 +1,7 @@
 
 module RebindableCase1 where
         {
+        import Prelude (error);
 --      import Prelude;
         import Prelude(undefined,Maybe(..), (==) );
 
@@ -46,6 +47,7 @@ module RebindableCase1 where
 
         test_fromInteger_pattern 1 = undefined;
         test_fromInteger_pattern (-1) = undefined;
+        test_fromInteger_pattern _ = error "test_fromInteger_pattern: unexpected argument";
 
         test_fromRational_pattern 0.5 = undefined;
         test_fromRational_pattern (-0.5) = undefined;

@@ -85,9 +85,11 @@ data Stream a = Snil | Scons a (Stream a)  deriving (Eq,Show{-was:Text-})
 
 shead :: Stream a -> a
 shead (Scons x xs) = x
+shead _ = error "shead: unexpected argument"
 
 stail :: Stream a -> Stream a
 stail (Scons x xs) = xs
+stail _ = error "stail: unexpected argument"
 
 snull :: Stream a -> Bool
 snull Snil = True
@@ -103,11 +105,13 @@ stake 0 xs = xs
 --should be: stake (i+1) (Scons x xs) = Scons x (stake i xs)
 stake i (Scons x xs) | i < 0     = error "Signal.stake: < 0"
                      | otherwise = Scons x (stake (i-1) xs)
+stake _ _ = error "stake: unexpected arguments"
 
 sdrop 0 xs = xs
 --should be:sdrop (i+1) (Scons x xs) = sdrop i xs
 sdrop i (Scons x xs) | i < 0     = error "Signal.sdrop: < 0"
                      | otherwise = sdrop i xs
+sdrop _ _ = error "sdrop: unexpected arguments"
 
 smap2 :: (a->b->c) -> Stream a -> Stream b -> Stream c
 smap2 f as bs =

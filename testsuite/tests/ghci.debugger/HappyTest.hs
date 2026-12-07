@@ -61,6 +61,7 @@ happyReduction_1 ((HappyAbsSyn4  happy_var_6) `HappyStk`
 	 = HappyAbsSyn4
 		 (Let happy_var_2 happy_var_4 happy_var_6
 	) `HappyStk` happyRest
+happyReduction_1 _ = error "happyReduction_1: unexpected argument"
 
 happyReduce_2 = happySpecReduce_1  0# happyReduction_2
 happyReduction_2 (HappyAbsSyn5  happy_var_1)
@@ -233,6 +234,7 @@ lexer ('*':cs) = TokenTimes : lexer cs
 lexer ('/':cs) = TokenDiv : lexer cs
 lexer ('(':cs) = TokenOB : lexer cs
 lexer (')':cs) = TokenCB : lexer cs
+lexer _ = error "lexer: unexpected argument"
 
 lexNum cs = TokenInt (read num) : lexer rest
 	where (num,rest) = span isDigit cs
@@ -368,7 +370,7 @@ data HappyAddr = HappyA# Addr#
 -- Shifting a token
 
 happyShift new_state 0# tk st sts stk@(x `HappyStk` _) =
-     let i = (case x of { HappyErrorToken (I# (i)) -> i }) in
+     let i = (case x of { HappyErrorToken (I# (i)) -> i; _ -> error "happyFail: unexpected token" }) in
 --     trace "shifting the error token" $
      happyDoAction i tk new_state (HappyCons (st) (sts)) (stk)
 

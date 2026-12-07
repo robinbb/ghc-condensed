@@ -6,6 +6,7 @@ module Bug where
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Prelude (undefined)
+import Prelude (error)
 
 data AST s a
   where
@@ -37,3 +38,4 @@ pattern SymP s <- Sym (prj -> Just s)
 fun :: AST AB a -> AST AB a
 fun (SymP A :$ _) = undefined
 fun (SymP B :$ _) = undefined
+fun _ = error "fun: unexpected argument"

@@ -8,6 +8,7 @@ module Development.Shake.Internal.Progress(
     ) where
 
 import Prelude (fromInteger, fromRational)
+import Prelude (error)
 
 import Data.Bool (Bool(False), otherwise, (&&), (||))
 import Data.Function (const, flip, ($), (.))
@@ -286,6 +287,7 @@ generateHTML :: [(FilePath, [ProgressEntry])] -> IO LBS.ByteString
 generateHTML xs = do
     report <- readDataFileHTML "progress.html"
     let f "data/progress-data.js" = pure $ LBS.pack $ "var progress =\n" ++ generateJSON xs
+        f _ = error "f: unexpected argument"
     runTemplate f report
 
 generateJSON :: [(FilePath, [ProgressEntry])] -> String

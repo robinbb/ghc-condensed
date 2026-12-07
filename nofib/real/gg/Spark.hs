@@ -55,6 +55,7 @@ data Trace = T Int [Int]
 outlinesTrace :: [Trace] -> [[Point]]
 outlinesTrace [T n a] = map (\x->[Pt n x]) a
 outlinesTrace (T n a:more) = map2 (:) (map (\x->Pt n x) a) (outlinesTrace more)
+outlinesTrace _ = error "outlinesTrace: unexpected argument"
 
 pam [] _ = []
 pam (f:fs) a = f a:pam fs a

@@ -8,6 +8,7 @@ import Text.Read (Read(readList, readsPrec), lex, readParen)
 import Text.Show (Show(showList, showsPrec), showParen, showString)
 import Prelude (Floating(sqrt), Fractional((/)),
                 Num(abs, fromInteger, negate, signum, (*), (+), (-)))
+import Prelude (error)
 import Numbers
 {- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 -- section 2: Vectors
@@ -45,6 +46,7 @@ instance Num Vector where
 	abs v		= Vec [len v]
 	signum v	= norm v
 	fromInteger 0	= Vec [0,0,0]
+	fromInteger _ = error "fromInteger: unexpected argument"
 
 instance Show Vector where
 	showsPrec p (Vec v) = showParen (p>9) (showString "vec ". showList v)

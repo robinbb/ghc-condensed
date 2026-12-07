@@ -616,7 +616,7 @@ reportWarnings dflags report_mode (DsMatchContext kind loc) vars
     flag_i = overlapping kind
     flag_u = exhaustive dflags kind
     flag_b = redundantBang dflags
-    check_type = ExhaustivityCheckType (exhaustiveWarningFlag kind)
+    check_type = exhaustivityCheckType kind
     gen_mode = case report_mode of -- See Note [Case split inhabiting patterns]
       ReportEmptyCase -> CaseSplitTopLevel
       _               -> MinimalCover

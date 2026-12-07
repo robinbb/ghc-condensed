@@ -1,35 +1,35 @@
-EmptyCase005.hs:28:8: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+EmptyCase005.hs:27:8: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a case alternative:
         Patterns of type ‘Void3’ not matched: Void3 _
 
-EmptyCase005.hs:71:8: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+EmptyCase005.hs:70:8: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a case alternative:
         Patterns of type ‘T ()’ not matched:
             T1
             T2
 
-EmptyCase005.hs:77:8: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+EmptyCase005.hs:76:8: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a case alternative:
         Patterns of type ‘T Bool’ not matched:
             MkTBool GHC.Internal.Types.False
             MkTBool GHC.Internal.Types.True
 
-EmptyCase005.hs:83:8: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+EmptyCase005.hs:82:8: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a case alternative:
         Patterns of type ‘T Int’ not matched: MkTInt _
 
-EmptyCase005.hs:95:8: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+EmptyCase005.hs:94:8: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a case alternative:
         Patterns of type ‘G Int’ not matched:
             MkV GHC.Internal.Types.False
             MkV GHC.Internal.Types.True
 
-EmptyCase005.hs:105:8: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+EmptyCase005.hs:104:8: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a case alternative: Patterns of type ‘H Int’ not matched: _
 

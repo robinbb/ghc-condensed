@@ -3,6 +3,7 @@ module T19883 where
 
 import GHC.Types
 import qualified Prelude
+import Prelude (error)
 
 class Eq (a :: TYPE r) where
   (==) :: a -> a -> Bool
@@ -12,3 +13,4 @@ class Num (a :: TYPE r) where
 
 roundDef :: forall (a :: TYPE IntRep) . (Eq a, Num a) => a -> ()
 roundDef 0 = ()
+roundDef _ = error "roundDef: unexpected argument"

@@ -105,6 +105,7 @@ instance (Eq a, Fractional a) => Fractional (Ps a) where
 	(0 :+: fs) / (0 :+: gs) = fs / gs
 	(f :+: fs) / (g :+: gs) = let q = f/g in
 		q :+: (fs - q.*gs)/(g :+: gs)
+	_ / _ = error "/: unexpected arguments"
 
 compose Pz _ = Pz
 compose (f :+: _) Pz = f :+: Pz
@@ -114,6 +115,7 @@ compose (f :+: fs) gs = (f :+: Pz) + gs*(compose fs gs)	--(4)
 revert (0 :+: fs) = rs where
 	rs = 0 :+: 1/(compose fs rs)
 revert (f0 :+: f1 :+: Pz) = -1/f1 :+: 1/f1 :+: Pz	--(5)
+revert _ = error "revert: unexpected argument"
 
 deriv Pz = Pz
 deriv (_ :+: fs) = deriv1 fs 1 where
@@ -129,6 +131,7 @@ instance (Eq a, Fractional a) => Floating (Ps a) where
 	sqrt (0 :+: 0 :+: fs) = 0 :+: (sqrt fs)
 	sqrt (1 :+: fs) = qs where
 		qs = 1 + integral((deriv (1:+:fs))/(2.*qs))
+	sqrt _ = error "sqrt: unexpected argument"
 
 expx = 1 + (integral expx)
 sinx = integral cosx

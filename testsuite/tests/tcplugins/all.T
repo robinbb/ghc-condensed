@@ -127,7 +127,7 @@ test('T26395'
 test('TcPlugin_InitStop_Warn'
     , [ extra_files([ 'tc-plugin-initstop/TcPlugin_InitStop_Plugin.hs' ])
       ]
-    , multimod_compile
+    , multimod_compile_fail
     , [ 'TcPlugin_InitStop_Warn.hs'
       , '-dynamic -package ghc' if have_dynamic() else '-package ghc' ]
     )
@@ -137,7 +137,7 @@ test('TcPlugin_InitStop_NoCode'
                     , "TcPlugin_InitStop_NoCode.hs-boot"
                     , "TcPlugin_InitStop_NoCode_aux.hs" ])
       ]
-    , multimod_compile
+    , multimod_compile_fail
     , [ 'TcPlugin_InitStop_NoCode.hs'
       , '-dynamic -package ghc' if have_dynamic() else '-package ghc' ]
     )

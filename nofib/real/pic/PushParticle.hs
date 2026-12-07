@@ -6,6 +6,7 @@
 module PushParticle (pushParticle) where
 
 import Prelude (fromInteger, fromRational)
+import Prelude (error)
 
 import Data.Ord (Ord(max, (<), (>=)))
 import Prelude (Fractional((/)), Integral(rem), Num(abs, (*), (+), (-)),
@@ -60,3 +61,4 @@ pushParticle (((xPos,yPos):xyPos), ((xVel,yVel):xyVel))
 			    else yT
 	    (maxAcc'', maxVel'', (xyPos', xyVel')) =
 		pushParticle (xyPos, xyVel) (xElec, yElec) dt maxAcc' maxVel'
+pushParticle _ _ _ _ _ = error "pushParticle: unexpected arguments"

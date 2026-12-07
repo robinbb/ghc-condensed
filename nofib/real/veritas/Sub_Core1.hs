@@ -170,6 +170,7 @@ select_trm tm iL
 		= sel_trm iL (tmL!!i) dcL
 
 	  sel_trm [] tm dcL = (tm,dcL)
+	  sel_trm _ _ _ = error "sel_trm: unexpected arguments"
 
 --          sel_trm _ _ _ = error "Subterm"  -- ** exn
 
@@ -185,6 +186,7 @@ select_trm tm iL
 	  sel_dec (i:iL) (Decpair dc1 dc2 _) dcL
 		| i==0 = sel_dec iL dc1 dcL
 	        | i==1 = sel_dec iL dc2 (dc1:dcL)
+	  sel_dec _ _ _ = error "sel_dec: unexpected arguments"
 
 --	  sel_dec _ _ _ = error "Subterm" -- ** exn
 
@@ -210,6 +212,7 @@ replace_trm tm1 tm2 iL
 
 	  swap i (x:xL) y
 		= x : swap (i-1) xL y
+	  swap _ _ _ = error "swap: unexpected arguments"
 
 --	  swap _ _ _ = error "Subterm" -- ** exn
 
@@ -259,6 +262,7 @@ replace_trm tm1 tm2 iL
 	  rep_dec (i:iL) (Decpair dc1 dc2 inf)
 		| i==0 = Decpair (rep_dec iL dc1) dc2 inf
 		| i==1 = Decpair dc1 (rep_dec iL dc2) inf
+	  rep_dec _ _ = error "rep_dec: unexpected arguments"
 
 --	  rep_dec _ _ = error "Subterm" -- ** exn
 
@@ -384,6 +388,7 @@ nth_sgn i (Combine sg1 sg2 k _ _)
 
 nth_sgn i (Share sg _ _ _ _ _)
 	= nth_sgn (i-1) sg
+nth_sgn _ _ = error "nth_sgn: unexpected arguments"
 
 --nth_sgn i (Empty _)
 --	= error	"Nth_Sgn" -- ** exn
@@ -399,6 +404,7 @@ nth_sgn i (Share sg _ _ _ _ _)
 nth_dec i sg
 	= case nth_sgn i sg of
 	      Extend dc _ _ -> dc
+	      _ -> error "nth_sgn: unexpected value"
 --	      _ 	    -> error "NthDec" -- ** exn
 
 

@@ -1,22 +1,22 @@
-EmptyCase002.hs:20:6: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+EmptyCase002.hs:19:6: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a \case alternative: Patterns of type ‘T’ not matched: MkT _
 
-EmptyCase002.hs:47:6: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+EmptyCase002.hs:46:6: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a \case alternative:
         Patterns of type ‘T1 B’ not matched:
             MkT1 B1
             MkT1 B2
 
-EmptyCase002.hs:51:6: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+EmptyCase002.hs:50:6: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a \case alternative:
         Patterns of type ‘T1 (E Int)’ not matched:
             MkT1 GHC.Internal.Types.False
             MkT1 GHC.Internal.Types.True
 
-EmptyCase002.hs:55:6: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+EmptyCase002.hs:54:6: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a \case alternative:
         Patterns of type ‘T1

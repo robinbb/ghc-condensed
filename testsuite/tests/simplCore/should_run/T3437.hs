@@ -14,6 +14,7 @@ module Main where
 
 import Data.Eq ((==))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List ((++))
 import Data.Int (Int)
@@ -23,5 +24,6 @@ import Prelude (Num((-)))
 go :: [Int] -> [Int] -> [Int]
 go (0:xs) !k = k
 go (n:xs) !k = go (n-1 : xs) (k ++ k)
+go _ _ = error "go: unexpected arguments"
 
 main = print (go [100000000] [])

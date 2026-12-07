@@ -973,6 +973,7 @@ instance JTypeCheck JStat where
     typecheck (AntiStat _) = undefined --oyvey
     typecheck (BreakStat _) = return JTStat
     typecheck (ForeignStat i t) = integrateLocalType t >>= addEnv i >> return JTStat
+    typecheck _ = error "typecheck: unexpected argument"
 
 typecheckWithBlock :: (JsToDoc a, JMacro a, JTypeCheck a) => a -> TMonad JType
 typecheckWithBlock stat = typecheck stat `withContext` (return $ "In statement: " ++ (T.unpack . displayT . renderCompact $ renderJs stat))

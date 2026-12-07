@@ -504,6 +504,7 @@ laLayout l (s:ss) (t1@(l1, n1, w1, c1) :
    | n1 < s
    = (l1, n1, Lrbrace, "}") :
      laLayout l ss (t1:t2:ts)
+laLayout _ _ _ = error "laLayout: unexpected arguments"
 
 
 -- ==========================================================--
@@ -1195,6 +1196,7 @@ paAType
 paInfixDecl env toks
   = let dump (ExprVar v) = v
         dump (ExprCon c) = c
+        dump _ = error "dump: unexpected argument"
     in
     pa_UpdateFixityEnv
        (pgThen3

@@ -1,4 +1,3 @@
-{-# OPTIONS -fwarn-incomplete-patterns #-}
 module ShouldCompile where
 
 -- should *not* produce a warning about non-exhaustive patterns

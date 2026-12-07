@@ -1,5 +1,4 @@
 -- Test the COMPLETE pragmas for SChar, SNat, SSymbol, and TypeRep.
-{-# OPTIONS_GHC -Wincomplete-patterns #-}
 module CLC149 where
 
 import Data.Kind

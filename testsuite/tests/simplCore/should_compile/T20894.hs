@@ -4,6 +4,7 @@ module T20894 where
 
 import Data.Eq ((==))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Prelude (Int)
 
@@ -24,3 +25,4 @@ evalChurchId :: Int -> Int -> Int
 evalChurchId i arg =
   case eval (S (S (church i)) :$ LitE (IntLit arg) ) of
     LitV (IntLit res) -> res
+    _ -> error "evalChurchId: unexpected value"

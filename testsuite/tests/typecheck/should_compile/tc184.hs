@@ -8,6 +8,7 @@ module ShouldCompile where
 import Data.Bool (Bool)
 import Data.String (String)
 import Text.Show (Show(show))
+import Prelude (error)
 
 -- A record with an 'existential' context that binds no
 -- type vars, so record selectors should be OK
@@ -21,3 +22,4 @@ instance Show Test1 where
 -- to derive generic to/from 
 data Test2 = (?val::Bool) => Test2 String
 f (Test2 s) | ?val = s
+f _ = error "f: unexpected argument"

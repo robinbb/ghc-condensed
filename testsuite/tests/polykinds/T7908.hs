@@ -4,6 +4,7 @@ module T7908 where
 
 import Data.Eq ((==))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Function (($))
 import Data.Int (Int)
@@ -48,7 +49,8 @@ data Fin (m :: Nat)  (n :: Nat) where
 -- N.B. not total!
 nat2fin :: Nat' f -> Hidden Nat' -> Hidden (Fin f)
 nat2fin (S _) (Hide Z) = return' Fz
-nat2fin (S f) n = n >>>= (\case S n -> (nat2fin f (return' n) >>>= (\fn -> return' $ Fs fn)))
+nat2fin (S f) n = n >>>= (\case S n -> (nat2fin f (return' n) >>>= (\fn -> return' $ Fs fn)); _ -> error "nat2fin: unexpected value")
+nat2fin _ _ = error "nat2fin: unexpected arguments"
 
 fin2int :: Hidden (Fin f) -> Int
 fin2int f = f >>- go

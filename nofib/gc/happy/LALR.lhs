@@ -249,6 +249,7 @@ Unfortunately, the code's a little opaque.
 >	   	(case indexInto 0 gotoix (itemSets ++ reverse newSets) of
 >			Just j  -> (i,  ((x,j):g):gotos, newSets)
 >			Nothing -> (i+1,((x,i):g):gotos, gotoix:newSets))
+>	numberSets _ _ = error "numberSets: unexpected arguments"
 
 Finally, do some fiddling around to get this all in the form we want.
 

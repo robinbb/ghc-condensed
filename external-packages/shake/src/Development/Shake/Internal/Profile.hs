@@ -4,6 +4,7 @@ module Development.Shake.Internal.Profile(writeProfile) where
 
 import Control.Monad ((>>=))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Either (Either)
 import Data.Bool (not, otherwise, (||))
@@ -145,6 +146,7 @@ generateHTML :: [ProfileEntry] -> IO LBS.ByteString
 generateHTML xs = do
     report <- readDataFileHTML "profile.html"
     let f "data/profile-data.js" = pure $ LBS.pack $ "var profile =\n" ++ generateJSON xs
+        f _ = error "f: unexpected argument"
     runTemplate f report
 
 

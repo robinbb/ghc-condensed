@@ -38,6 +38,7 @@ to be selected at stage 2 above.
 >     ) where
 
 > import Prelude (fromInteger)
+> import Prelude (error)
 > import Data.List (length, map, (++))
 > import Data.Bool (Bool(False, True), not, otherwise)
 > import Data.Char (Char)
@@ -150,6 +151,7 @@ The other functions in this section work in a similar manner.
 > gen_plus_exp :: Genfn Value
 > gen_plus_exp dp (Num_val k n)
 >     =  binary_exp plus_name (dp-one) (Num_val k 1) (Num_val k (n-one))
+> gen_plus_exp _ _ = error "gen_plus_exp: unexpected arguments"
 
 \end{haskell}
 
@@ -160,6 +162,7 @@ The other functions in this section work in a similar manner.
 > gen_minus_exp :: Genfn Value
 > gen_minus_exp dp (Num_val k n)
 >     =  binary_exp minus_name (dp-one) (Num_val k (n+one)) (Num_val k 1)
+> gen_minus_exp _ _ = error "gen_minus_exp: unexpected arguments"
 
 \end{haskell}
 
@@ -170,6 +173,7 @@ The other functions in this section work in a similar manner.
 > gen_mult_exp :: Genfn Value
 > gen_mult_exp dp n'@(Num_val k n)
 >     =  binary_exp mult_name (dp-one) n' (Num_val k 1)
+> gen_mult_exp _ _ = error "gen_mult_exp: unexpected arguments"
 
 \end{haskell}
 
@@ -183,9 +187,11 @@ to ensure that \prog{n} is non-zero.
 > gen_div_exp :: Genfn Value
 > gen_div_exp dp n'@(Num_val k n)
 >     =  binary_exp div_name (dp-one) n' (Num_val k 1)
+> gen_div_exp _ _ = error "gen_div_exp: unexpected arguments"
 
 > div_filter :: Value -> Bool
 > div_filter (Num_val _ n)  =  n /= 0
+> div_filter _ = error "div_filter: unexpected argument"
 
 \end{haskell}
 
@@ -196,6 +202,7 @@ to ensure that \prog{n} is non-zero.
 > gen_neg_exp :: Genfn Value
 > gen_neg_exp dp (Num_val k n)
 >     =  unary_exp negate_name (dp-one) (Num_val k (negate n))
+> gen_neg_exp _ _ = error "gen_neg_exp: unexpected arguments"
 
 \end{haskell}
 
@@ -215,6 +222,7 @@ environment.
 >                     gen_exp (dp-one) (int_val (n-n'')) (\e ->
 >                     ec (Apply_exp (Apply_exp (Id_exp plus_name) (Id_exp vn))
 >                                   e))))
+> gen_int_id_exp _ _ _ = error "gen_int_id_exp: unexpected arguments"
 
 \end{haskell}
 

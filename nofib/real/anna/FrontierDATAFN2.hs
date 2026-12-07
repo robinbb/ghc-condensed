@@ -10,6 +10,7 @@
 
 module FrontierDATAFN2 where
 import Prelude (fromInteger)
+import Prelude (error)
 import Data.List (filter, head, length, map, tail, (++))
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool(False, True), not)
@@ -151,6 +152,7 @@ fdFind s_or_l hexpr (Func dss (Lift2 dts)) small_argds big_argds
          (Rep2 lofact midfact hifacts,
           lofact_memo_additions ++
           midfact_memo_additions ++ hifact_memo_additions)
+fdFind _ _ _ _ _ _ _ _ _ _ = error "fdFind: unexpected arguments"
 
 
 -- ==========================================================--
@@ -203,28 +205,33 @@ fdIdent p  = p
 fdLo1 :: Route -> Route
 fdLo1 Stop1     = Zero
 fdLo1 (Up1 rs)  = One
+fdLo1 _ = error "fdLo1: unexpected argument"
 
 fdHi1 :: Route -> Int -> Route -> Route
 fdHi1 bottom n Stop1     = bottom
 fdHi1 bottom n (Up1 rs)  = rs ## n
+fdHi1 _ _ _ = error "fdHi1: unexpected arguments"
 
 fdLo2 :: Route -> Route
 fdLo2 Stop2       = Zero
 fdLo2 Up2         = One
 fdLo2 (UpUp2 rs)  = One
+fdLo2 _ = error "fdLo2: unexpected argument"
 
 fdMid2 :: Route -> Route
 fdMid2 Stop2       = Zero
 fdMid2 Up2         = Zero
 fdMid2 (UpUp2 rs)  = One
+fdMid2 _ = error "fdMid2: unexpected argument"
 
 fdHi2 :: Route -> Int -> Route -> Route
 fdHi2 bottom n Stop2       = bottom
 fdHi2 bottom n Up2         = bottom
 fdHi2 bottom n (UpUp2 rs)  = rs ## n
+fdHi2 _ _ _ = error "fdHi2: unexpected arguments"
 
 fdIsZero :: Route -> Bool
-fdIsZero x = case x of {Zero -> True; One -> False}
+fdIsZero x = case x of {Zero -> True; One -> False; _ -> error "fdIsZero: unexpected value" }
 
 
 -- ==========================================================--

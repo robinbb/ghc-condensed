@@ -1,8 +1,5 @@
-T20024: Uncaught exception ghc-internal:GHC.Internal.Control.Exception.Base.PatternMatchFail:
-
-T20024.hs:5:12-35: Non-exhaustive guards in pattern binding
-
-
-HasCallStack backtrace:
-  throw, called at libraries/ghc-internal/src/GHC/Internal/Control/Exception/Base.hs:434:30 in ghc-internal:GHC.Internal.Control.Exception.Base
+T20024.hs:5:18: error: [GHC-62161]
+    Pattern match(es) are non-exhaustive
+    In a pattern binding guards:
+        Guards do not cover entire pattern space
 

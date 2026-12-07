@@ -112,6 +112,7 @@ positionPiece x (Board _ n _ ts) = ts !! (n - x)
 
 lastPiece::ChessSet -> Tile
 lastPiece (Board _ _ _ (t:ts)) = t
+lastPiece _ = error "lastPiece: unexpected argument"
 
 firstPiece::ChessSet -> Tile
 firstPiece (Board _ _ f _) = f
@@ -151,6 +152,7 @@ printBoard s trail@((i,j):xs) n
      (n `mod` s /=0)= (show j)++(spaces (s*s) j)++(printBoard s xs    (n+1))
    | (n `mod` s /=0)= "*"     ++(spaces (s*s) 1)++(printBoard s trail (n+1))
    | (n `mod` s ==0)= "*\n"                     ++(printBoard s trail (n+1))
+printBoard _ _ _ = error "printBoard: unexpected arguments"
 
 spaces s y = take ((logTen s) - (logTen y) + 1) [' ',' '..]
 	     where

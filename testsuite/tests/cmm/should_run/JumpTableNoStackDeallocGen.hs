@@ -34,6 +34,7 @@ printVarDecl i = do
       _
         | even i -> "+"
         | odd i -> "-"
+      _ -> error "op: unexpected value"
 
 addVars :: [Int] -> String
 addVars = opVars "+"

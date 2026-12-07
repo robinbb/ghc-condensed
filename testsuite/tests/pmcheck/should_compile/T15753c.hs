@@ -3,7 +3,6 @@
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
 {-# LANGUAGE UndecidableInstances #-}
-{-# OPTIONS_GHC -Wincomplete-patterns #-}
 
 -- NB: After fixing #22652 this program right produces warnings
 --     because (F u1 u1 ~ Char) is unsatisfiable

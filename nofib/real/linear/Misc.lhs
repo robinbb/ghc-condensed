@@ -12,6 +12,7 @@ module Misc where
 
 import Data.Eq ((==))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (map, (++))
 import Data.Bool (Bool(True), otherwise, (&&))
@@ -38,11 +39,14 @@ forceVec :: [Float] -> [Float]
 forceVec v =
     case (f v) of
     True -> v
+    _ -> error "forceVec: unexpected value"
     where
     f [] = True
     f (x:xs) = case (forceFloat x) of
                 True -> case (f xs) of
                          True -> True
+                         _ -> error "f: unexpected value"
+                _ -> error "f: unexpected value"
 
 forceInt :: Int -> Bool
 forceInt 0 = True

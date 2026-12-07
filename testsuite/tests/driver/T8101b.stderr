@@ -1,6 +1,6 @@
 [1 of 1] Compiling A                ( T8101b.hs, nothing )
 
-T8101b.hs:11:9: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+T8101b.hs:11:9: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a case alternative:
         Patterns of type ‘ABC’ not matched:

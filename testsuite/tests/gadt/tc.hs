@@ -83,6 +83,7 @@ cast2 (Arr a1 a2) (Arr b1 b2) f
   = let   C1 x = cast2 a1 b1 (C1 f)
           C2 y = cast2 a2 b2 (C2 x)
     in y
+cast2 _ _ _ = error "cast2: unexpected arguments"
 
 data Equal a b where
   Equal :: Equal c c
@@ -93,6 +94,7 @@ cmpTy (Arr a1 a2) (Arr b1 b2)
   = do  { Equal <- cmpTy a1 b1
         ; Equal <- cmpTy a2 b2
         ; return Equal }
+cmpTy _ _ = error "cmpTy: unexpected arguments"
 
 -- Typechecking terms
 tc :: UTerm -> TyEnv g -> Typed (Term g)
@@ -110,14 +112,14 @@ tc (UApp e1 e2) env
     case tc e2 env of { Typed arg_ty e2' ->
     case cmpTy arg_ty bndr_ty of
         Nothing -> error "Type error"
-        Just Equal -> Typed body_ty (App e1' e2') }}
+        Just Equal -> Typed body_ty (App e1' e2') }; _ -> error "tc: unexpected value" }
 tc (UIf e1 e2 e3) env
   = case tc e1 env of { Typed Bool e1' ->
     case tc e2 env of { Typed t2   e2' ->
     case tc e3 env of { Typed t3   e3' ->
     case cmpTy t2 t3 of
         Nothing -> error "Type error"
-        Just Equal -> Typed t2 (If e1' e2' e3') }}}
+        Just Equal -> Typed t2 (If e1' e2' e3') }}; _ -> error "tc: unexpected value" }
 
 showType :: Ty a -> String
 showType Bool = "Bool"

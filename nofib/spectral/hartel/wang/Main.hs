@@ -23,6 +23,7 @@ type
             r_s'=((-) :: (Double -> Double -> Double)) a_s (((*) :: (Double -> Double -> Double)) r_fact a_r);
             r_fact=((/) :: (Double -> Double -> Double)) a_e a_b
          } in  (:) (a_a,a_b,a_c,a_r) (f_el21 ((:) (r_e',r_f',a_g,r_s') a_rest));
+    f_el21 _ = error "f_el21: unexpected argument";
     f_el22::[T_tuple] -> [T_tuple];
     f_el22 (a_a:a_b:[])=(:) a_a ((:) a_b []);
     f_el22 ((a_a,a_b,a_c,a_r):a_row:a_rest)=
@@ -34,6 +35,7 @@ type
             r_res=f_el22 ((:) a_row a_rest);
             r_fact=((/) :: (Double -> Double -> Double)) a_c r_f
          } in  (:) (r_a',a_b,r_g',r_s') r_res;
+    f_el22 _ = error "f_el22: unexpected argument";
     f_el23::[T_tuple] -> [T_tuple];
     f_el23 (a_a:[])=(:) a_a [];
     f_el23 ((a_a,a_b,a_c,a_r):a_row:a_rest)=
@@ -43,6 +45,7 @@ type
             r_res=f_el23 ((:) a_row a_rest);
             r_fact=((/) :: (Double -> Double -> Double)) a_c r_f
          } in  (:) (a_a,a_b,(0.00000 :: Double),r_g') r_res;
+    f_el23 _ = error "f_el23: unexpected argument";
     c_el2::[T_tuple] -> [T_tuple];
     c_el2=(.) f_el22 f_el21;
     c_eldia::[T_tuple] -> [T_tuple];
@@ -171,12 +174,14 @@ type
          } in  f_foldl a_op (f_strict a_op a_r a_a) a_x;
     f_foldl1::(t1 -> t1 -> t1) -> [t1] -> t1;
     f_foldl1 a_op (a_a:a_x)=f_foldl a_op a_a a_x;
+    f_foldl1 _ _ = error "f_foldl1: unexpected arguments";
     f_foldr::(t1 -> t2 -> t2) -> t2 -> [t1] -> t2;
     f_foldr a_op a_r []=a_r;
     f_foldr a_op a_r (a_a:a_x)=a_op a_a (f_foldr a_op a_r a_x);
     f_foldr1::(t1 -> t1 -> t1) -> [t1] -> t1;
     f_foldr1 a_op (a_a:[])=a_a;
     f_foldr1 a_op (a_a:a_b:a_x)=a_op a_a (f_foldr1 a_op ((:) a_b a_x));
+    f_foldr1 _ _ = error "f_foldr1: unexpected arguments";
     f_fst::(t1,t2) -> t1;
     f_fst (a_a,a_b)=a_a;
     f_id::t1 -> t1;
@@ -193,6 +198,7 @@ type
         then []
         else
             ((:) a_a (f_init a_x));
+    f_init _ = error "f_init: unexpected argument";
     f_iterate::(t1 -> t1) -> t1 -> [t1];
     f_iterate a_f a_x=(:) a_x (f_iterate a_f (a_f a_x));
     f_last::[t1] -> t1;
@@ -226,6 +232,7 @@ type
         then a_a
         else
             (f_limit ((:) a_b a_x));
+    f_limit _ = error "f_limit: unexpected argument";
     f_lines::[Char] -> [[Char]];
     f_lines []=[];
     f_lines (a_a:a_x)=

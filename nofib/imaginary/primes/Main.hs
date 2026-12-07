@@ -1,6 +1,7 @@
 
 import Control.Monad (fail, (>>=))
 import Prelude (fromInteger)
+import Prelude (error)
 import Data.List (filter, head, iterate, map, (!!))
 import Data.Bool (Bool)
 import Data.Function (const, ($))
@@ -17,6 +18,7 @@ isdivs n x = mod x n /= 0
 
 the_filter :: [Int] -> [Int]
 the_filter (n:ns) = filter (isdivs n) ns
+the_filter _ = error "the_filter: unexpected argument"
 
 prime :: Int -> Int
 prime n = map head (iterate the_filter [2..n*n]) !! n

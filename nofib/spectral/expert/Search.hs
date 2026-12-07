@@ -19,6 +19,7 @@ import Result
 import Table
 import Knowledge
 import Match
+import Prelude (error)
 
 -- A call to `solve' returns a list of solutions and questions of type
 -- `Solution'. Each solution will be preceded by the questions to which `solve'
@@ -37,6 +38,7 @@ freshCopy (Soln env vs) p =
    tab = updateList newTable (zip xs [Var v | v <- take n vs])
    xs = vars p
    n = length xs
+freshCopy _ _ = error "freshCopy: unexpected arguments"
 
 -- The arguments to `solve' are: a database of stored definitions and
 -- information gained from answers to questions, a partial solution
@@ -77,6 +79,7 @@ try db (Soln env vs) g (Term "if" [p,newg]) =
    if fails m then [] else solve db (Soln (answer m) vs) newg
    where
    m = match env g p
+try _ _ _ _ = error "try: unexpected arguments"
 
 -- If the solver must ask a question then that question is returned in the list
 -- of solutions. The answer is then looked up in the table `info' of
@@ -91,6 +94,7 @@ ask info (Soln env vs) g =
    if ans then [Soln env vs] else [] where
    ans = answer (find info sp)
    sp  = showPhrase (subst env g)
+ask _ _ _ = error "ask: unexpected arguments"
 	-- SLPJ Nov 99
 	-- I've hauled out sp as a common sub expression; it was
 	-- duplicated before.  If we don't haul it out, it's a matter

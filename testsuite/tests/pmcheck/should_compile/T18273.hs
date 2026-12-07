@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -fforce-recomp -Wincomplete-patterns #-}
+{-# OPTIONS_GHC -fforce-recomp #-}
 {-# LANGUAGE EmptyCase #-}
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE TypeFamilies #-}

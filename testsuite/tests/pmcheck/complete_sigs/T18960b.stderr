@@ -1,4 +1,4 @@
-T18960b.hs:13:7: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+T18960b.hs:13:7: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a case alternative:
         Patterns of type ‘((), GHC.Internal.Base.String)’ not matched:
@@ -8,7 +8,7 @@ T18960b.hs:13:7: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
             P ((), ['h'])
             ...
 
-T18960b.hs:20:7: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+T18960b.hs:20:7: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a case alternative:
         Patterns of type ‘((), GHC.Internal.Base.String)’ not matched:

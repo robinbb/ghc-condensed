@@ -8,6 +8,7 @@
 module Main
 where
 import Prelude (fromInteger)
+import Prelude (error)
 import Data.List (filter, length, (++))
 import Data.Tuple (fst, snd)
 import Data.Bool (Bool(False, True))
@@ -214,6 +215,7 @@ directoryService
       n <- case args of
         []  -> return 10000
         [s] -> return (read s :: Int)
+        _ -> error "directoryPoster2: unexpected value"
 
       c <- atomically (newTChan)
       t <- atomically (newTVar [])

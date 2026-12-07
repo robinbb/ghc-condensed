@@ -13,10 +13,12 @@ pattern P2 <- 1#
 f :: Int# -> Int#
 f P1 = 42#
 f P2 = 44#
+f _ = error "f: unexpected argument"
 
 g :: Int# -> Int
 g P1 = 42
 g P2 = 44
+g _ = error "g: unexpected argument"
 
 main = do
     print $ I# (f 0#)

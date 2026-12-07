@@ -16,6 +16,7 @@ where {
 type
     T_t_std_real=Double;
     f_f_std_error ((a_x,a_s):a_y)=abortstr a_s;
+    f_f_std_error _ = error "f_f_std_error: unexpected argument";
     f_f_std_index a_lst a_n=(!!) a_lst a_n;
     f_id_THEPRIME a_x=a_x;
     f_eq_c a_x a_y=((==) :: (Int -> Int -> Bool)) (fromEnum a_x) (fromEnum a_y);
@@ -118,6 +119,7 @@ type
 type
     T_t_Misc_SCALAR=T_t_std_real;
     f_f_Misc_hd (a_f_Misc__a:a_f_Misc__l)=a_f_Misc__a;
+    f_f_Misc_hd _ = error "f_f_Misc_hd: unexpected argument";
     f_f_Misc_tl []=[];
     f_f_Misc_tl (a_f_Misc__a:a_f_Misc__l)=a_f_Misc__l;
     f_f_Misc_fs [] a_f_Misc__y1 a_f_Misc__y2 a_wC_Misc_0_=(++) a_f_Misc__y1 a_f_Misc__y2;
@@ -156,6 +158,7 @@ type
             then r_wC_Misc_5_
             else
                 r_wC_Misc_6_;
+    f_f_Misc_share _ _ = error "f_f_Misc_share: unexpected arguments";
     f_f_Misc_spl2 [] a_f_Misc__y a_wC_Misc_8_=a_f_Misc__y;
     f_f_Misc_spl2 a_f_Misc__x a_f_Misc__y a_f_Misc__s=
         let {
@@ -327,7 +330,9 @@ data
     f_f_Gd_is_terminal (F_T_Gd_Terminal a_wC_Gd_0_)=True;
     f_f_Gd_is_terminal (F_T_Gd_Interior a_wC_Gd_1_)=False;
     f_f_Gd_find_terminal (F_T_Gd_Terminal a_f_Gd__x)=a_f_Gd__x;
+    f_f_Gd_find_terminal _ = error "f_f_Gd_find_terminal: unexpected argument";
     f_f_Gd_find_interior (F_T_Gd_Interior a_f_Gd__x)=a_f_Gd__x;
+    f_f_Gd_find_interior _ = error "f_f_Gd_find_interior: unexpected argument";
     f_f_Gd_map_GDTtraverse a_f_Gd__s a_f_Gd__c []=[];
     f_f_Gd_map_GDTtraverse a_f_Gd__s a_f_Gd__c (a_f_Gd__a:a_f_Gd__r)=(:) (f_f_Gd_GDTtraverse a_f_Gd__a a_f_Gd__s a_f_Gd__c) (f_f_Gd_map_GDTtraverse a_f_Gd__s a_f_Gd__c a_f_Gd__r);
     f_f_Gd_map_GDTtraverse_1 a_f_Gd__s a_f_Gd__c [] a_f_Gd__q=[];
@@ -450,18 +455,22 @@ data
     f_f_Csg_is_composed (F_T_Csg_Compose a_wC_Csg_15_ a_wC_Csg_16_ a_wC_Csg_17_)=True;
     f_f_Csg_CSGtraverse a_f_Csg__query (F_T_Csg_Primitive a_f_Csg__prim) a_f_Csg__solve a_wC_Csg_18_=a_f_Csg__solve a_f_Csg__prim a_f_Csg__query;
     f_f_Csg_CSGtraverse a_f_Csg__query (F_T_Csg_Compose a_f_Csg__l a_f_Csg__op a_f_Csg__r) a_f_Csg__solve a_f_Csg__combine=a_f_Csg__combine (f_f_Csg_CSGtraverse a_f_Csg__query a_f_Csg__l a_f_Csg__solve a_f_Csg__combine) a_f_Csg__op (f_f_Csg_CSGtraverse a_f_Csg__query a_f_Csg__r a_f_Csg__solve a_f_Csg__combine);
+    f_f_Csg_CSGtraverse _ _ _ _ = error "f_f_Csg_CSGtraverse: unexpected arguments";
     f_f_Csg_CSGtraverse_1 a_wC_Csg_19_ C_T_Csg_Fullsolid a_wC_Csg_20_ a_wC_Csg_21_ a_f_Csg__fullsolve=a_f_Csg__fullsolve;
     f_f_Csg_CSGtraverse_1 a_f_Csg__query (F_T_Csg_Primitive a_f_Csg__prim) a_f_Csg__solve a_wC_Csg_22_ a_wC_Csg_23_=a_f_Csg__solve a_f_Csg__prim a_f_Csg__query;
     f_f_Csg_CSGtraverse_1 a_f_Csg__query (F_T_Csg_Compose a_f_Csg__l a_f_Csg__op a_f_Csg__r) a_f_Csg__solve a_f_Csg__combine a_f_Csg__full=a_f_Csg__combine (f_f_Csg_CSGtraverse_1 a_f_Csg__query a_f_Csg__l a_f_Csg__solve a_f_Csg__combine a_f_Csg__full) a_f_Csg__op (f_f_Csg_CSGtraverse_1 a_f_Csg__query a_f_Csg__r a_f_Csg__solve a_f_Csg__combine a_f_Csg__full);
+    f_f_Csg_CSGtraverse_1 _ _ _ _ _ = error "f_f_Csg_CSGtraverse_1: unexpected arguments";
     f_f_Csg_CSGtraverse_2 a_wC_Csg_24_ C_T_Csg_Fullsolid a_wC_Csg_25_ a_wC_Csg_26_ a_f_Csg__fullsolve a_wC_Csg_27_=a_f_Csg__fullsolve;
     f_f_Csg_CSGtraverse_2 a_wC_Csg_28_ C_T_Csg_Emptysolid a_wC_Csg_29_ a_wC_Csg_30_ a_wC_Csg_31_ a_f_Csg__emptysolve=a_f_Csg__emptysolve;
     f_f_Csg_CSGtraverse_2 a_f_Csg__query (F_T_Csg_Primitive a_f_Csg__prim) a_f_Csg__solve a_wC_Csg_32_ a_wC_Csg_33_ a_wC_Csg_34_=a_f_Csg__solve a_f_Csg__prim a_f_Csg__query;
     f_f_Csg_CSGtraverse_2 a_f_Csg__query (F_T_Csg_Compose a_f_Csg__l a_f_Csg__op a_f_Csg__r) a_f_Csg__solve a_f_Csg__combine a_f_Csg__full a_f_Csg__empty=a_f_Csg__combine (f_f_Csg_CSGtraverse_2 a_f_Csg__query a_f_Csg__l a_f_Csg__solve a_f_Csg__combine a_f_Csg__full a_f_Csg__empty) a_f_Csg__op (f_f_Csg_CSGtraverse_2 a_f_Csg__query a_f_Csg__r a_f_Csg__solve a_f_Csg__combine a_f_Csg__full a_f_Csg__empty);
     f_f_Csg_CSGtraverse_3 (F_T_Csg_Primitive a_f_Csg__prim) a_f_Csg__solve a_wC_Csg_35_=a_f_Csg__solve a_f_Csg__prim;
     f_f_Csg_CSGtraverse_3 (F_T_Csg_Compose a_f_Csg__l a_f_Csg__op a_f_Csg__r) a_f_Csg__solve a_f_Csg__combine=a_f_Csg__combine (f_f_Csg_CSGtraverse_3 a_f_Csg__l a_f_Csg__solve a_f_Csg__combine) a_f_Csg__op (f_f_Csg_CSGtraverse_3 a_f_Csg__r a_f_Csg__solve a_f_Csg__combine);
+    f_f_Csg_CSGtraverse_3 _ _ _ = error "f_f_Csg_CSGtraverse_3: unexpected arguments";
     f_f_Csg_CSGtraverse_4 C_T_Csg_Fullsolid a_wC_Csg_36_ a_wC_Csg_37_ a_f_Csg__fullsolve=a_f_Csg__fullsolve;
     f_f_Csg_CSGtraverse_4 (F_T_Csg_Primitive a_f_Csg__prim) a_f_Csg__solve a_wC_Csg_38_ a_wC_Csg_39_=a_f_Csg__solve a_f_Csg__prim;
     f_f_Csg_CSGtraverse_4 (F_T_Csg_Compose a_f_Csg__l a_f_Csg__op a_f_Csg__r) a_f_Csg__solve a_f_Csg__combine a_f_Csg__full=a_f_Csg__combine (f_f_Csg_CSGtraverse_4 a_f_Csg__l a_f_Csg__solve a_f_Csg__combine a_f_Csg__full) a_f_Csg__op (f_f_Csg_CSGtraverse_4 a_f_Csg__r a_f_Csg__solve a_f_Csg__combine a_f_Csg__full);
+    f_f_Csg_CSGtraverse_4 _ _ _ _ = error "f_f_Csg_CSGtraverse_4: unexpected arguments";
     f_f_Csg_CSGtraverse_5 C_T_Csg_Emptysolid a_wC_Csg_40_ a_wC_Csg_41_ a_wC_Csg_42_ a_f_Csg__emptysolve=a_f_Csg__emptysolve;
     f_f_Csg_CSGtraverse_5 C_T_Csg_Fullsolid a_wC_Csg_43_ a_wC_Csg_44_ a_f_Csg__fullsolve a_wC_Csg_45_=a_f_Csg__fullsolve;
     f_f_Csg_CSGtraverse_5 (F_T_Csg_Primitive a_f_Csg__prim) a_f_Csg__solve a_wC_Csg_46_ a_wC_Csg_47_ a_wC_Csg_48_=a_f_Csg__solve a_f_Csg__prim;
@@ -998,6 +1007,7 @@ type
             r_f_main__d=((-) :: (Double -> Double -> Double)) a_f_main__xmax a_f_main__xmin;
             r_wC_area_68_=((*) :: (Double -> Double -> Double)) r_f_main__d r_f_main__d
          } in  r_wC_area_68_;
+    f_f_main_quad_area _ = error "f_f_main_quad_area: unexpected argument";
     f_f_main_add_areas []=(0.00000 :: Double);
     f_f_main_add_areas (a_f_main__a:a_f_main__l)=((+) :: (Double -> Double -> Double)) a_f_main__a (f_f_main_add_areas a_f_main__l);
     f_f_main_area a_f_main__sdsm=f_f_Gd_GDTtraverse a_f_main__sdsm f_f_main_quad_area f_f_main_add_areas;
@@ -1058,12 +1068,14 @@ type
          } in  f_foldl a_op (f_strict a_op a_r a_a) a_x;
     f_foldl1::(t1 -> t1 -> t1) -> [t1] -> t1;
     f_foldl1 a_op (a_a:a_x)=f_foldl a_op a_a a_x;
+    f_foldl1 _ _ = error "f_foldl1: unexpected arguments";
     f_foldr::(t1 -> t2 -> t2) -> t2 -> [t1] -> t2;
     f_foldr a_op a_r []=a_r;
     f_foldr a_op a_r (a_a:a_x)=a_op a_a (f_foldr a_op a_r a_x);
     f_foldr1::(t1 -> t1 -> t1) -> [t1] -> t1;
     f_foldr1 a_op (a_a:[])=a_a;
     f_foldr1 a_op (a_a:a_b:a_x)=a_op a_a (f_foldr1 a_op ((:) a_b a_x));
+    f_foldr1 _ _ = error "f_foldr1: unexpected arguments";
     f_fst::(t1,t2) -> t1;
     f_fst (a_a,a_b)=a_a;
     f_id::t1 -> t1;
@@ -1080,6 +1092,7 @@ type
         then []
         else
             ((:) a_a (f_init a_x));
+    f_init _ = error "f_init: unexpected argument";
     f_iterate::(t1 -> t1) -> t1 -> [t1];
     f_iterate a_f a_x=(:) a_x (f_iterate a_f (a_f a_x));
     f_last::[t1] -> t1;
@@ -1113,6 +1126,7 @@ type
         then a_a
         else
             (f_limit ((:) a_b a_x));
+    f_limit _ = error "f_limit: unexpected argument";
     f_lines::[Char] -> [[Char]];
     f_lines []=[];
     f_lines (a_a:a_x)=

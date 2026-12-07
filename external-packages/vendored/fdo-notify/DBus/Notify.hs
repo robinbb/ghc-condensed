@@ -293,3 +293,4 @@ catName :: Category -> String
 catName c = catName' (show c)
     where
         catName' (c:cs) = map toLower $ c: (uncurry (++) . second ('.':) . span isLower $ cs)
+        catName' _ = error "catName': unexpected argument"

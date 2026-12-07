@@ -16,3 +16,4 @@ doSomething n f =
     case n of
       1 -> error "hello"
       3 -> error "hello"
+      _ -> error "doSomething: unexpected value"

@@ -258,6 +258,7 @@ The program starts with a module header which just exports \prog{main}.
 \begin{haskell}
 
 > module Main (main) where
+> import Prelude (error)
 
 > import Control.Monad (fail, (>>=))
 > import Prelude (fromInteger)
@@ -475,6 +476,7 @@ argument, \prog{sp} is a pair of the flag and its type (as strings).
 >     =  writeln (phead n ++ match '-' flag ++ do_readstring n r)
 > do_one_flag n r (['-',flag], _)
 >     =  writeln (phead n ++ match '-' flag ++ do_readval n r)
+> do_one_flag _ _ _ = error "do_one_flag: unexpected arguments"
 
 \end{haskell}
 

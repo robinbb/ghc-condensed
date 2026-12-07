@@ -14,6 +14,7 @@ main = do
         (x:y:[]) -> putStrLn "z"
     case str of
         (x:xs) -> putStrLn xs
+        _ -> error "main: unexpected value"
     case "\0abc" of
         (x:xs) -> putStrLn xs
     case "zażółćz" of

@@ -1,8 +1,5 @@
-{-# OPTIONS_GHC -Wmissing-signatures -Werror=incomplete-patterns #-}
+{-# OPTIONS_GHC -Werror=missing-signatures #-}
 module WerrorFail where
 
-import Data.Maybe (Maybe(Nothing))
-
--- this should generate incomplete-patterns warning
-foo :: Maybe a -> ()
-foo Nothing = ()
+-- this should generate a missing-signatures warning, which the -Werror= makes fatal
+foo x = x

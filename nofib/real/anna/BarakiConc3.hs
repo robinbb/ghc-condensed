@@ -6,6 +6,7 @@
 
 module BarakiConc3 where
 import Prelude (fromInteger)
+import Prelude (error)
 import Data.List (all, foldl1, map, take)
 import Data.Bool (Bool, not, (&&), (||))
 import Data.Function ((.))
@@ -73,6 +74,7 @@ bcEApp rho (DXFunc dxss dxt) (Rep rep)
    = let repDomain = dxApplyDSubst_2 (DXFunc dxss dxt)
      in
          bcEdotFdotC rho dxt repDomain rep dxss
+bcEApp _ _ _ = error "bcEApp: unexpected arguments"
 
 
 -- =============================================--
@@ -130,6 +132,7 @@ bcEdotF
          evb Two = f
          evb (Lift1 es) = Rep1 f1f0 (map evb es)
          evb (Lift2 es) = Rep2 f1f0 f1f0 (map evb es)
+         evb _ = error "evb: unexpected argument"
 
          ev Two Zero               = f
          ev Two One                = f_top_rep
@@ -140,12 +143,14 @@ bcEdotF
          ev (Lift2 es) Stop2       = Rep2 f1f0 f1f0 (map evb es)
          ev (Lift2 es) Up2         = Rep2 f_top f1f0 (map evb es)
          ev (Lift2 es) (UpUp2 rs)  = Rep2 f_top f_top (myZipWith2 ev es rs)
+         ev _ _ = error "ev: unexpected arguments"
 
          evLookup = utSureLookup rho "bcEdotF" alpha
          evD = bcGetD evLookup
          evR = bcGetR evLookup
      in
          ev evD evR
+bcEdotF _ _ _ _ = error "bcEdotF: unexpected arguments"
 
 
 
@@ -170,6 +175,7 @@ bcFdotC rho dxs newDs (Func dss dt) rep
            = MkFrel (myZipWith2 (bcEApp rho) dxs fels)
      in
          new_rep
+bcFdotC _ _ _ _ _ = error "bcFdotC: unexpected arguments"
 
 
 -- ==========================================================--
@@ -236,6 +242,7 @@ bcEdotFdotC rho g_e fDomain@(Func fds fdt) f f_cs
          e_dot_f_dot_c   = bcEdotF rho g_e fd_dot_c f_dot_c
      in
          Rep e_dot_f_dot_c
+bcEdotFdotC _ _ _ _ _ = error "bcEdotFdotC: unexpected arguments"
 
 
 -- ==========================================================--

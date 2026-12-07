@@ -1,5 +1,4 @@
 {-# LANGUAGE PatternSynonyms #-}
-{-# OPTIONS_GHC -Wincomplete-patterns #-}
 
 module T20551 where
 

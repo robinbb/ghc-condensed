@@ -1,12 +1,7 @@
 [1 of 3] Compiling A                ( A.hs, interpreted )[interactive-session]
 [2 of 3] Compiling B                ( B.hs, interpreted )[interactive-session]
 [3 of 3] Compiling C                ( C.hs, interpreted )[interactive-session]
-A.hs:10:1: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
-    Pattern match(es) are non-exhaustive
-    In an equation for ‘incompletePattern’:
-        Patterns of type ‘Int’ not matched: p where p is not one of {0}
-
-A.hs:13:15: warning: [GHC-40910] [-Wunused-matches (in -Wextra)]
+A.hs:9:15: warning: [GHC-40910] [-Wunused-matches (in -Wextra)]
     Defined but not used: ‘x’
 
 C.hs:10:7: error: [GHC-88464]

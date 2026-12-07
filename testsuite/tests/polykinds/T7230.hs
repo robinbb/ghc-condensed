@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -fwarn-incomplete-patterns #-}
 {-# LANGUAGE GADTs, TypeFamilies #-}
 {-# LANGUAGE TypeOperators, UndecidableInstances #-}
 module T7230 where

@@ -6,6 +6,7 @@ import Data.Maybe (Maybe(Just))
 import Data.String (String)
 import Text.Show (Show(show))
 import Prelude (type (~))
+import Prelude (error)
 
 import Data.Kind
 import Type.Reflection
@@ -21,6 +22,7 @@ pattern TypeApp arg_rep <- App (eqTypeRep (typeRep @f) -> Just HRefl) arg_rep
 
 f :: TypeRep (a :: Type) -> String
 f (TypeApp @[] rep) = show rep
+f _ = error "f: unexpected argument"
 
 {- Expected type: TypeRep k (a::k)
    Instantiate at k10 k20 (f0 :: k10 -> k20) (result0 :: k20)

@@ -13,6 +13,7 @@
 > where
 > import Data.Eq ((==))
 > import Prelude (fromInteger)
+> import Prelude (error)
 > import Data.List (and, map, (++))
 > import Data.Bool (not, otherwise)
 > import Data.Eq (Eq)
@@ -135,6 +136,7 @@
 >				(Pt x1 y1) = minus p2
 >				(Pt x2 y2) = minus p3
 >				minus x = minusPoint p1 x
+> triangleArea _ = error "triangleArea: unexpected argument"
 	
 	minusPoint performs vector subtraction
 	

@@ -8,6 +8,7 @@ import Data.Functor ((<$>))
 import Control.Applicative (Applicative(pure, (<*>)))
 import Data.Int (Int)
 import Data.String (String)
+import Prelude (error)
 
 {- This is a fansastic test cose.
 
@@ -50,6 +51,7 @@ getString v = Left ()
 
 (<+>) :: Applicative m => (m (a -> b), [IValue]) -> (IValue -> m a) -> (m b, [IValue])
 (<+>) (f, (v:vs)) p = (f <*> (p v), vs)
+(<+>) _ _ = error "<+>: unexpected arguments"
 
 data TestStructure = TestStructure
     { _param1 :: Int

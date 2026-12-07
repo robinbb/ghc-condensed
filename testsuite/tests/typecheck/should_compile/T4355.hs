@@ -15,6 +15,7 @@ import System.IO (IO)
 import Data.Kind (Type)
 import Data.Typeable
 import Data.Maybe
+import Prelude (error)
 
 class (Eq t, Typeable t) => Transformer (t :: Type) (a :: Type) | t -> a where
     transform :: (LayoutClass l a) => t -> l a ->
@@ -61,6 +62,7 @@ instance (Typeable a, Show ts, HList ts a, LayoutClass l a)
                             currLayout = (if cur then id else transform' t) (EL (det l) id)
                         }
                     where cur = (i == currIndex mt)
+    handleMessage _ _ = error "handleMessage: unexpected arguments"
 
 data SomeMessage = forall a. Message a => SomeMessage a
 

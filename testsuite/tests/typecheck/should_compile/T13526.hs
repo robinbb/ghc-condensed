@@ -14,6 +14,7 @@ instance {-# OVERLAPPING #-} C [Char] where
 
 instance C a => C [a] where
   op (x:xs) = [op x]
+  op _ = error "op: unexpected argument"
 
 instance C a => C (Maybe a) where
   op x = error "urk"

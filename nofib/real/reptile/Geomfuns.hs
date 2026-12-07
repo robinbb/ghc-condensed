@@ -7,6 +7,7 @@ mapx, mapy, col, row, lrinvert, antirotate, place, rotatecw,
 
 import Data.Eq ((==))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (map, (++))
 import Data.Char (Char)
@@ -25,11 +26,14 @@ swapxy :: [Int] -> [Int]
 --xs [x1,y1,x2,y2] = [x1,x2]
 --ys [x1,y1,x2,y2] = [y1,y2]
 swapxy [x1,y1,x2,y2] = [y1,x1,y2,x2]
+swapxy _ = error "swapxy: unexpected argument"
 
 mapx, mapy :: (Int -> Int) -> [Int] -> [Int]
 
 mapx f [x1,y1,x2,y2] = [f x1, y1, f x2, y2]
+mapx _ _ = error "mapx: unexpected arguments"
 mapy f [x1,y1,x2,y2] = [x1, f y1, x2, f y2]
+mapy _ _ = error "mapy: unexpected arguments"
 
 toright, down :: Int -> [[Int]] -> [[Int]]
 
@@ -70,6 +74,7 @@ t4 [c1,c2,c3,c4] = c1 ++
                    (down ss . toright ss) c4
                    where
                    ss = xymax
+t4 _ = error "t4: unexpected argument"
 
 -- a tile function specifically for use with t4
 --CR ditto

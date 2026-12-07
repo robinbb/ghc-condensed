@@ -8,6 +8,7 @@
 module ExplicitSpecificityA1 where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (map)
 import Data.Either (Either)
@@ -92,10 +93,12 @@ pattern Pat5 x y = C7 x y
 bar3 :: (T7 a) -> ()
 bar3 (Pat1 x y) = ()
 bar3 (Pat2 x y) = ()
+bar3 _ = error "bar3: unexpected argument"
 
 bar4 :: (T8 a) -> ()
 bar4 (Pat3 x y) = ()
 bar4 (Pat4 x y) = ()
+bar4 _ = error "bar4: unexpected argument"
 
 -- Existential variable quantification
 data HList = HNil

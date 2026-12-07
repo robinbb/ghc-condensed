@@ -4,6 +4,7 @@
 
 module Utils where
 import Prelude (fromInteger)
+import Prelude (error)
 import Data.List (foldl, foldr, length, map, take, zipWith, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True), otherwise, (&&), (||))
@@ -239,6 +240,7 @@ utiInterleave is []  = utiNil
 utiInterleave is iss = foldl1 glue iss
                        where glue is1 is2 = is1 `utiAppend` (is `utiAppend` is2)
                              foldl1 f (x:xs) = foldl f x xs
+                             foldl1 _ _ = error "foldl1: unexpected arguments"
 
 
 -- ==========================================================--
@@ -413,6 +415,7 @@ utSetUnion (MkSet (a:as)) (MkSet (b:bs))
     | a < b   = MkSet (a: (unMkSet (utSetUnion (MkSet as) (MkSet (b:bs)))))
     | a == b  = MkSet (a: (unMkSet (utSetUnion (MkSet as) (MkSet bs))))
     | a > b   = MkSet (b: (unMkSet (utSetUnion (MkSet (a:as)) (MkSet bs))))
+utSetUnion _ _ = error "utSetUnion: unexpected arguments"
 
 
 -- ==========================================================--
@@ -426,6 +429,7 @@ utSetIntersection (MkSet (a:as)) (MkSet (b:bs))
     | a < b   = utSetIntersection (MkSet as) (MkSet (b:bs))
     | a == b  = MkSet (a: (unMkSet (utSetIntersection (MkSet as) (MkSet bs))))
     | a > b   = utSetIntersection (MkSet (a:as)) (MkSet bs)
+utSetIntersection _ _ = error "utSetIntersection: unexpected arguments"
 
 
 -- ==========================================================--
@@ -439,6 +443,7 @@ utSetSubtraction (MkSet (a:as)) (MkSet (b:bs))
     | a < b   = MkSet (a: (unMkSet (utSetSubtraction (MkSet as) (MkSet (b:bs)))))
     | a == b  = utSetSubtraction (MkSet as) (MkSet bs)
     | a > b   = utSetSubtraction (MkSet (a:as)) (MkSet bs)
+utSetSubtraction _ _ = error "utSetSubtraction: unexpected arguments"
 
 
 -- ==========================================================--

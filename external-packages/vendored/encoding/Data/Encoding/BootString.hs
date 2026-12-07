@@ -107,6 +107,7 @@ decodeValue bs bias i k w (x:xs)
 	where
 	ni = i + x*w
 	t  = getT bs k bias
+decodeValue _ _ _ _ _ _ = error "decodeValue: unexpected arguments"
 
 decodeValues :: ByteSource m => BootString -> Int -> [Int] -> m [(Char,Int)]
 decodeValues bs len xs = decodeValues' bs (init_n bs) 0 (init_bias bs) len xs
@@ -201,4 +202,5 @@ instance Encoding BootString where
                                 Nothing -> punyDecode base nbase
                                 Just ww -> throwException (IllegalCharacter ww)
 	Nothing -> punyDecode [] wrds
+        _ -> error "decode: unexpected value"
     encodeable bs c = True -- XXX: hm, really?

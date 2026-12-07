@@ -18,6 +18,7 @@ import Text.Read (read)
 import Text.Show (Show(show))
 import System.IO (putStr, readFile)
 import Prelude (Float)
+import Prelude (error)
 import Data.Char
 
 --
@@ -90,6 +91,7 @@ lexer (c:cs)
       | isSpace c = lexer cs
       | isAlpha c = lexSTR (c:cs)
       | isDigit c = lexINT (c:cs)
+lexer _ = error "lexer: unexpected argument"
 
 lexINT cs =
    case span isDigit cs of

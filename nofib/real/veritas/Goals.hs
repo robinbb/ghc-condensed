@@ -235,6 +235,7 @@ initialize dset thy styp spec NONE
           exp NONE
 		= end_x 	./.
 		  return_err "no state"
+initialize _ _ _ _ _ = error "initialize: unexpected arguments"
 
 
 get_tree :: (Option String) -> (Option String) -> (Option String) ->
@@ -255,6 +256,7 @@ get_tree dset thy styp spec errmesg
                   parse_fn = case st of
                                    "Thm" -> mkspec ThmSpec parse_trm sp
                                    "Trm" -> mkspec TrmSpec parse_trm sp
+                                   _ -> error "parse_fn: unexpected value"
 --                                   "Dec" -> mkspec DecSpec parse_dec sp
 --                                   "Sgn" -> mkspec SgnSpec parse_sgn sp
 --                                   _     -> return_err "Bad Type"

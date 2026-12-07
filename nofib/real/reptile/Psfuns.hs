@@ -4,6 +4,7 @@
 module Psfuns(pos8head, introline, lf, tile4, concrep) where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (concat, map, repeat, take, (++))
 import Data.Char (Char)
@@ -24,6 +25,7 @@ pos8head coords =  header ++ pamcat (map newf [1 .. 8]) coords
 			    "/print0\n{\n} def\n"
 		   topos [x1,y1,x2,y2] = show x1++" "++show y1++" moveto\n"++
 				         show x2++" "++show y2++" lineto\n"
+		   topos _ = error "topos: unexpected argument"
 		   pamcat (f:fs) a = f a ++ pamcat fs a
 		   pamcat [] a = []
 		   fpat h f coords = h ++
@@ -50,6 +52,7 @@ tile4 [n1,n2,n3,n4] = introline ++
                       "\nshowpage\n"
 		      where
 		      posrow i j = rowline ++ concrep 4 (sq i ++ sq j)
+tile4 _ = error "tile4: unexpected argument"
 
 -- 36 is the size of the postscript square
 psmax :: Int

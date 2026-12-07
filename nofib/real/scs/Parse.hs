@@ -49,6 +49,7 @@ exact	= transform (\((sign, int), (frac, fact)) -> sign * (int + frac) * fact) (
   	sign			= transform make_sign (option (character '-'))
 	make_sign ""		=  1 % 1
 	make_sign "-"		= -1 % 1
+	make_sign _ = error "make_sign: unexpected argument"
 
 	integer			= transform make_integer (parse_while isDigit)
 	make_integer s		= read s % 1
@@ -56,6 +57,7 @@ exact	= transform (\((sign, int), (frac, fact)) -> sign * (int + frac) * fact) (
 	fraction		= transform make_fraction (option (remove_left (character' '.') (parse_while isDigit)))
 	make_fraction [ ]	= 0 % 1
 	make_fraction [s]	= read s % read ('1' : map (const '0') s)
+	make_fraction _ = error "make_fraction: unexpected argument"
 
 	factor			= transform make_factor (option (parse_if' (`elem` "afpnumkMGTPE")))
 	make_factor "a"		= 1 % 1000000000000000000
@@ -71,6 +73,7 @@ exact	= transform (\((sign, int), (frac, fact)) -> sign * (int + frac) * fact) (
 	make_factor "T"		= 1000000000000 % 1
 	make_factor "P"		= 1000000000000000 % 1
 	make_factor "E"		= 1000000000000000000 % 1
+	make_factor _ = error "make_factor: unexpected argument"
 
 integer :: Parser Integer
 integer = transform read (choice [cons (character '-') (parse_while isDigit), parse_while isDigit])

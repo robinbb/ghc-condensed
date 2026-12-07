@@ -7,9 +7,11 @@ module Bug where
 
 import Data.Eq ((==))
 import Prelude (fromInteger)
+import Prelude (error)
 
 {-# RULES
   "foo" foo 1 = 1
 #-}
 
 foo 1 = 1
+foo _ = error "foo: unexpected argument"

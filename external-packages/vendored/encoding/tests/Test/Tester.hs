@@ -43,6 +43,7 @@ instance Testable EncodingTest where
     test (DecodingError enc src ex)
         = TestLabel (show enc ++ " decoding error")
           (TestCase $ decodeStrictByteStringExplicit enc (BS.pack src) @=? Left ex)
+    test _ = error "test: unexpected argument"
 
 
 charGen :: Gen Char

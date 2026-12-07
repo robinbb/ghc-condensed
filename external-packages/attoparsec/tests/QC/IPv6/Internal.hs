@@ -143,6 +143,7 @@ maybeIPv6AddrTokens s =
     case readText s of
          Done r l -> traceShow (r,l) $ if r==T.empty then Just l else Nothing
          Fail {}  -> Nothing
+         _ -> error "maybeIPv6AddrTokens: unexpected value"
   where
     readText s = feed (parse (many1 $ ipv4Addr <|> sixteenBit <|> doubleColon <|> colon) s) T.empty
 

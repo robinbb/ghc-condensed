@@ -1,6 +1,7 @@
 module GRIP where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (dropWhile, elem, span, tail)
 import Data.Bool (Bool(True), otherwise)
@@ -106,6 +107,7 @@ instance Parse Line where
 
 instance Ord Line where
 	(<=) x@(Ln _ (Act b _ _ _ _ _) _) y@(Ln _ (Act b' _ _ _ _ _) _) = b<=b'
+	(<=) _ _ = error "<=: unexpected arguments"
 
 data PElement = PE String Int deriving (Eq,Show{-was:Text-})
 

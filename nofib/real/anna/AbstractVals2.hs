@@ -10,6 +10,7 @@ import Data.Bool (Bool(False, True), not, otherwise, (&&))
 import BaseDefs
 import Utils
 import MyUtils
+import Prelude (error)
 
 
 infix 9 <<   -- Below-or-equal for Routes
@@ -69,6 +70,7 @@ avTopR_aux (Func dss (Lift2 dts))
          hfs = map avTopR_aux hf_domains
      in
          Rep2 lf lf hfs
+avTopR_aux _ = error "avTopR_aux: unexpected argument"
 
 
 -- ==========================================================--
@@ -109,6 +111,7 @@ avBottomR_aux (Func dss (Lift2 dts))
          hfs = map avBottomR_aux hf_domains
      in
          Rep2 lf lf hfs
+avBottomR_aux _ = error "avBottomR_aux: unexpected argument"
 
 
 -- ==========================================================--
@@ -189,6 +192,7 @@ UpUp2 rs1    <<   UpUp2 rs2   = avLEQR_list rs1 rs2
 UpUp2 rs1    <<   _           = False
 
 Rep rep1     <<   Rep rep2    = avBelowEQrep rep1 rep2
+_ << _ = error "<<: unexpected arguments"
 
 
 -- ==========================================================--
@@ -285,6 +289,7 @@ avBelowEQrep (Rep2 lf1 mf1 hfs1) (Rep2 lf2 mf2 hfs2)
    = avBelowEQfrontier lf1 lf2 &&
      avBelowEQfrontier mf1 mf2 &&
      myAndWith2 avBelowEQrep hfs1 hfs2
+avBelowEQrep _ _ = error "avBelowEQrep: unexpected arguments"
 
 
 -- ==========================================================--
@@ -311,6 +316,7 @@ p@(UpUp2 rs1)  \/  UpUp2 rs2      = UpUp2 (myZipWith2 (\/) rs1 rs2)
 p@(UpUp2 rs1)  \/  q              = p
 
 p@(Rep rep1)   \/  q@(Rep rep2)   = Rep (avLUBrep rep1 rep2)
+_ \/ _ = error "\\/: unexpected arguments"
 
 
 -- ==========================================================--
@@ -341,6 +347,7 @@ avLUBrep (Rep1 lf1 hfs1) (Rep1 lf2 hfs2)
 avLUBrep (Rep2 lf1 mf1 hfs1) (Rep2 lf2 mf2 hfs2)
    = Rep2 (avLUBfrontier lf1 lf2) (avLUBfrontier mf1 mf2)
           (myZipWith2 avLUBrep hfs1 hfs2)
+avLUBrep _ _ = error "avLUBrep: unexpected arguments"
 
 
 -- ==========================================================--
@@ -377,6 +384,7 @@ p@(UpUp2 rs1)  /\  q@(UpUp2 rs2)    = UpUp2 (myZipWith2 (/\) rs1 rs2)
 p@(UpUp2 rs1)  /\  q                = q
 
 p@(Rep rep1)   /\  q@(Rep rep2)     = Rep (avGLBrep rep1 rep2)
+_ /\ _ = error "/\\: unexpected arguments"
 
 
 -- ==========================================================--
@@ -407,6 +415,7 @@ avGLBrep (Rep1 lf1 hfs1) (Rep1 lf2 hfs2)
 avGLBrep (Rep2 lf1 mf1 hfs1) (Rep2 lf2 mf2 hfs2)
    = Rep2 (avGLBfrontier lf1 lf2) (avGLBfrontier mf1 mf2)
           (myZipWith2 avGLBrep hfs1 hfs2)
+avGLBrep _ _ = error "avGLBrep: unexpected arguments"
 
 
 -- ==========================================================--

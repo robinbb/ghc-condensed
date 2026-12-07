@@ -1,0 +1,19 @@
+S.hs:6:1: warning: [GHC-61505]
+    Pattern match checker ran into -fmax-pmcheck-models=30 limit, so
+      • Redundant clauses might not be reported at all
+      • Redundant clauses might be reported as inaccessible
+      • Patterns reported as unmatched might actually be matched
+    Suggested fix:
+      Increase the limit or resolve the warnings to suppress this message.
+
+S.hs:6:1: error: [GHC-62161]
+    Pattern match(es) are non-exhaustive
+    In an equation for ‘s’:
+        Patterns of type ‘T’, ‘T’, ‘T’, ‘T’, ‘T’, ‘T’, ‘T’, ‘T’, ‘T’, ‘T’,
+                         ‘T’, ‘T’, ‘T’, ‘T’, ‘T’, ‘T’, ‘T’, ‘T’, ‘T’, ‘T’ not matched:
+            B _ B _ B _ B _ _ _ _ _ _ _ _ _ _ _ _ _
+            B _ A B B _ B _ _ _ _ _ _ _ _ _ _ _ _ _
+            B _ B _ A B B _ _ _ _ _ _ _ _ _ _ _ _ _
+            B _ A B A B B _ _ _ _ _ _ _ _ _ _ _ _ _
+            ...
+

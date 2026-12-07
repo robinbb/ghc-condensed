@@ -9,6 +9,7 @@
 
 module SmallerLattice where
 import Prelude (fromInteger)
+import Prelude (error)
 import Data.List (concat, drop, filter, foldl, foldl1, foldr, head, init,
                   last, length, map, maximum, minimum, null, reverse,
                   splitAt, tail, take, takeWhile, (++))
@@ -146,6 +147,7 @@ slMakeSequence table scaleup_ratio dss lowlimit highlimit
 
          -- remove path costs
          clean ((Lift1 ds,s),c) = (s,ds)
+         clean _ = error "clean: unexpected argument"
 
          -- the limiting sequence length
          limit = minimum (map length initially)

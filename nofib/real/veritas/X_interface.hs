@@ -211,6 +211,7 @@ x_multi_get_i_args x_get_fn i
 
 x_get_esc_seq ( a : b : ist , rsps , glno )
 	= reTurn [ a , b ] ( ist , rsps , glno )
+x_get_esc_seq _ = error "x_get_esc_seq: unexpected argument"
 
 
 
@@ -482,6 +483,7 @@ x_set_full :: [Int] -> String -> String -> Xio_fn
 x_set_full (i:int) title display
 	= x_send x_set_full_esc_seq                    ...
           x_send_argL [show i, title, display]
+x_set_full _ _ _ = error "x_set_full: unexpected arguments"
 
 
 

@@ -1,6 +1,7 @@
 module ThmTactics where
 
 import Prelude (fromInteger, negate)
+import Prelude (error)
 
 import Data.List (drop, filter, foldl, head, length, map, take, (++))
 import Data.Tuple (snd)
@@ -135,7 +136,9 @@ complete_thm_input lt gst (ThmSpec tm)
 	  where
 	  exp NONE = reTurn NONE
 	  exp ( SOME [OutText s]) = reTurn ( SOME [s] )
+	  exp _ = error "exp: unexpected argument"
 	  form = [InComment "Complete Theorem", InMultiText "Derivation" ""]
+complete_thm_input _ _ _ = error "complete_thm_input: unexpected arguments"
 
 {-
 (******************************************************************************)
@@ -303,6 +306,7 @@ disj_input lt gst _
 
 	  exp ( SOME [OutRadio s1,OutText s2] )
 		= reTurn ( SOME [s1,s2] )
+	  exp _ = error "exp: unexpected argument"
 
 	  form = [InComment "Disjunction",
 		  InRadio "Argument Type" 0 ["Derivation","Specification"],
@@ -456,6 +460,7 @@ ind_valid th pL dnL
 	  SOME (TrmDone tm) = head (drop i dnL)
 	  th1 = rep_beta (specialise th tm) pL
 	  mp th1 (SOME (ThmDone th2)) = modus_ponens th1 th2
+	  mp _ _ = error "mp: unexpected arguments"
 
 
 
@@ -475,8 +480,10 @@ axiom_arg_fn gst lt (ThmSpec tm)
 	  exp NONE = reTurn NONE
 
 	  exp ( SOME [OutText s] ) = reTurn ( SOME [s] )
+	  exp _ = error "exp: unexpected argument"
 
 	  form = [InComment "Tactic: Axiom", InSingleText "Name Of Axiom" ""]
+axiom_arg_fn _ _ _ = error "axiom_arg_fn: unexpected arguments"
 
 
 
@@ -711,10 +718,12 @@ lemma_input gst lt (ThmSpec tm)
 
 	  exp ( SOME [OutText s1,OutText s2] )
 		= reTurn ( SOME [s1,s2] )
+	  exp _ = error "exp: unexpected argument"
 
 	  form = [InComment "Add lemma",
 		  InSingleText "Name " "",
 		  InMultiText "Lemma" ""]
+lemma_input _ _ _ = error "lemma_input: unexpected arguments"
 
 {-
 
@@ -881,6 +890,7 @@ exists_elim_input gst lt (ThmSpec tm)
 	  form = [InComment "Exists Elimination",
 		  InMultiText "Existential Object" "",
 		  InRadio "Type of Object" 0 ["Derivation","Specification"]]
+exists_elim_input _ _ _ = error "exists_elim_input: unexpected arguments"
 	
 
 strip split_tac auto_tac

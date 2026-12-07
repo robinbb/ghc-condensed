@@ -243,6 +243,7 @@ combine :: [(State, ConflictSet)] -> [Var] -> [Var]
 combine []                 acc = acc
 combine ((s, Known cs):css) acc =
   if maxLevel s `notElem` cs then cs else combine css (cs `union` acc)
+combine _ _ = error "combine: unexpected arguments"
 
 bj' :: CSP -> Transform (State, ConflictSet) (State, ConflictSet)
 bj' csp = foldTree f
@@ -260,6 +261,7 @@ fc csp = domainWipeOut csp . lookupCache csp . cacheChecks csp (emptyTable csp)
 collect :: [ConflictSet] -> [Var]
 collect [] = []
 collect (Known cs:css) = cs `union` (collect css)
+collect _ = error "collect: unexpected argument"
 
 domainWipeOut :: CSP -> Transform ((State, ConflictSet), Table) (State, ConflictSet)
 domainWipeOut CSP{vars=vars} t = mapTree f t

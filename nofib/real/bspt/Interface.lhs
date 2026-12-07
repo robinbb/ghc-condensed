@@ -7,6 +7,7 @@
 > where
 
 > import Prelude (fromInteger)
+> import Prelude (error)
 > import Data.List (length, map, (++))
 > import Data.Ord (Ord((<)))
 > import Data.String (String)
@@ -47,6 +48,7 @@
 >	indicate op actions ++ modeller newstate more
 >	where
 >	(actions,newstate) = perform current operation
+> modeller _ _ = error "modeller: unexpected arguments"
 
 > perform :: BSPT -> Operation -> ([String],BSPT)
 > perform current (Partition,_)
@@ -165,6 +167,7 @@
 > boolOp Union current operand = union current operand
 > boolOp Intersect current operand = intersection current operand
 > boolOp Subtract current operand = subtract_YORK current operand
+> boolOp _ _ _ = error "boolOp: unexpected arguments"
 
          validate - ensures that all polygons defined are closed, is have more then two
                 vertices

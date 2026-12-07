@@ -273,7 +273,7 @@ testKillDoubleWait = unless isWindows $ do
         ("INT", True) -> case res of
             Left e -> case fromException e of
                 Just UserInterrupt -> putStrLn "result ok"
-                Nothing -> error $ "expected UserInterrupt, got  " ++ show e
+                _ -> error $ "expected UserInterrupt, got  " ++ show e
             Right _ -> error $ "expected exception, got " ++ show res
         _ -> case res of
             Left e -> error $ "waitForProcess threw: " ++ show e

@@ -9,6 +9,7 @@ import Data.Bool (Bool(False), not)
 import Data.Function (($), (.))
 import Data.Functor ((<$>))
 import Data.String (String)
+import Prelude (error)
 import Text.Show (Show(show))
 
 import GHC.Driver.Session
@@ -103,6 +104,7 @@ ppSync InMemory = "M"
 
 readSync 'D' = OnDisk
 readSync 'M' = InMemory
+readSync _ = error "readSync: unexpected character"
 
 type Mod =
   ( String -- module name

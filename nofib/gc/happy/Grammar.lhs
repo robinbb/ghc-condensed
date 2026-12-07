@@ -247,6 +247,7 @@ Start symbols...
 >		-- default start token is the first non-terminal in the grammar
 >	lookupStart (TokenName s Nothing  _) = Succeeded first_nt
 >	lookupStart (TokenName s (Just n) _) = mapToName n
+>	lookupStart _ = error "lookupStart: unexpected argument"
 >	in
 
 >	parEs (map lookupStart starts)	`thenE` \ start_toks ->
@@ -464,6 +465,7 @@ So is this.
 >        formattedSelfRules' = concat $ intersperse ", " $ map formatSelfRule selfRules
 >        formatSelfRule (SelfAssign [] toks)   = defaultAttr++" = "++(formatTokens toks)
 >        formatSelfRule (SelfAssign attr toks) = attr++" = "++(formatTokens toks)
+>        formatSelfRule _ = error "formatSelfRule: unexpected argument"
 
 >        subRulesMap :: [(Int,[(String,[AgToken])])]
 >        subRulesMap = map     (\l   -> foldr (\ (_,x) (i,xs) -> (i,x:xs))
@@ -487,6 +489,7 @@ So is this.
 >        formattedConditions = concat $ intersperse "++" $ localConditions : (map (\i -> "happyConditions_"++(show i)) prods)
 >        localConditions = "["++(concat $ intersperse ", " $ map formatCondition conditions)++"]"
 >        formatCondition (Conditional toks) = formatTokens toks
+>        formatCondition _ = error "formatCondition: unexpected argument"
 
 >        formatSubRule i ([],toks)   = defaultAttr++" = "++(formatTokens toks)
 >        formatSubRule i (attr,toks) = attr++" = "++(formatTokens toks)
@@ -508,6 +511,7 @@ So is this.
 >            | i `elem` prods = "("++x++" happySubAttrs_"++(show i)++") "
 >            | otherwise      = error "lhs "++(show i)++" is not a non-terminal"
 >        formatToken (AgTok_Unknown x)     = x++" "
+>        formatToken _ = error "formatToken: unexpected argument"
 
 
 -----------------------------------------------------------------------------
@@ -544,6 +548,7 @@ So is this.
 >				 	`parE` \_ -> go r acc used
 >			   	  else go r (reverse (mkHappyVar j) ++ acc)
 >					 (j : used)
+>			  _ -> error "a: unexpected value"
 >
 >		c:r  -> go r (c:acc) used
 

@@ -172,6 +172,7 @@ minmax (a:as)  = case True of
                   otherwise      -> f :#: s
                  where
                      (f :#: s) = minmax as
+minmax _ = error "minmax: unexpected argument"
 
 ivAbs (Pt a)    = Pt (abs a)
 ivAbs (a :#: b) | a<=0 && 0<=b   = 0 :#: (max (abs a) (abs b))
@@ -245,17 +246,27 @@ sqr (a :#: b) | a > 0     = a*a :#: b*b
 -- Other Functions specific to interval type
 
 tophalf (a :#: b) = (a+b)/2 :#: b
+tophalf _ = error "tophalf: unexpected argument"
 bothalf (a :#: b) = a :#: (a+b)/2
+bothalf _ = error "bothalf: unexpected argument"
 topbit  (a :#: b) = (a+b)/2-0.001 :#: b
+topbit _ = error "topbit: unexpected argument"
 
 lo (a :#: b) = a
+lo _ = error "lo: unexpected argument"
 hi (a :#: b) = b
+hi _ = error "hi: unexpected argument"
 
 down (a :#: b) = Pt a
+down _ = error "down: unexpected argument"
 up   (a :#: b) = Pt b
+up _ = error "up: unexpected argument"
 
 unpt (Pt a) = a
+unpt _ = error "unpt: unexpected argument"
 
 mid1 (a :#: b) = Pt (a + (b-a)/3)
+mid1 _ = error "mid1: unexpected argument"
 mid2 (a :#: b) = Pt (b - (b-a)/3)
+mid2 _ = error "mid2: unexpected argument"
 

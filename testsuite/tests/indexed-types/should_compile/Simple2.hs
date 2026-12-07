@@ -4,6 +4,7 @@ module ShouldCompile where
 
 import Data.Eq ((==))
 import Prelude (fromInteger, fromRational)
+import Prelude (error)
 
 import Data.Bool (Bool(False, True))
 import Data.Char (Char)
@@ -46,4 +47,5 @@ instance C3 Bool where
 -- then.
 instance C3 Float where
   foo3 1.0 = undefined
+  foo3 _ = error "foo3: unexpected argument"
   bar3 _   = 1.0

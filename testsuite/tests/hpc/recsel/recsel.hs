@@ -3,6 +3,7 @@
 import Data.Eq ((==))
 import Control.Monad (fail, (>>=), (>>))
 import Prelude (fromInteger)
+import Prelude (error)
 import Data.Either (Either(Left))
 import Data.Tuple (snd)
 import Data.Bool (Bool(False))
@@ -43,6 +44,7 @@ fN f = fooN f
 fP Foo{fooP = Just x} = x
 fP _ = 0
 fQ Foo{fooQ = Just 42} = 1
+fQ _ = error "fQ: unexpected argument"
 
 recSel (n, TopLevelBox [s]) | any (`isPrefixOf` s) ["foo", "bar"] = Just (n, s)
 recSel _ = Nothing

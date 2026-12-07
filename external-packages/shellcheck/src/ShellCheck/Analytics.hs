@@ -22,6 +22,7 @@
 module ShellCheck.Analytics (checker, optionalChecks, ShellCheck.Analytics.runTests) where
 
 import Prelude (fromInteger, negate)
+import Prelude (error)
 
 import Data.Tuple (fst, snd)
 import Data.Bool (Bool(False, True), not, (&&), (||))
@@ -358,6 +359,7 @@ dist a b
           eachDiag a [] diags = []
           eachDiag a (bch:bs) (lastDiag:diags) = oneDiag a bs nextDiag lastDiag : eachDiag a bs diags
               where nextDiag = head (tail diags)
+          eachDiag _ _ _ = error "eachDiag: unexpected arguments"
           oneDiag a b diagAbove diagBelow = thisdiag
               where doDiag [] b nw n w = []
                     doDiag a [] nw n w = []
@@ -652,6 +654,7 @@ checkShebangParameters _ (T_Script _ (T_Literal id sb) _) =
   where
     isMultiWord = length (words sb) > 2 && not (sb `matches` re)
     re = mkRegex "env +(-S|--split-string)"
+checkShebangParameters _ _ = error "checkShebangParameters: unexpected arguments"
 
 prop_checkShebang1 = verifyNotTree checkShebang "#!/usr/bin/env bash -x\necho cow"
 prop_checkShebang2 = verifyNotTree checkShebang "#! /bin/sh  -l "
@@ -687,6 +690,7 @@ checkShebang params (T_Script _ (T_Literal id sb) _) = execWriter $ do
             err id 2239 "Ensure the shebang uses an absolute path to the interpreter."
         when ("/" `isSuffixOf` head (words sb)) $
             err id 2246 "This shebang specifies a directory. Ensure the interpreter is a file."
+checkShebang _ _ = error "checkShebang: unexpected arguments"
 
 
 prop_checkForInQuoted = verify checkForInQuoted "for f in \"$(ls)\"; do echo foo; done"
@@ -1323,6 +1327,7 @@ checkNumberComparisons params (TC_Binary id typ op lhs rhs) = do
       invert ('\\':s) = invert s
       invert "<=" = ">"
       invert ">=" = "<"
+      invert _ = error "invert: unexpected argument"
 
       floatRegex = mkRegex "^[-+]?[0-9]+\\.[0-9]+$"
 checkNumberComparisons _ _ = return ()
@@ -2102,6 +2107,7 @@ findSubshelled (StackScopeEnd:rest) ((reason, scope):oldScopes) deadVars =
     findSubshelled rest oldScopes $
         foldl (\m (_, token, var, _) ->
             Map.insert var (Dead token reason) m) deadVars scope
+findSubshelled _ _ _ = error "findSubshelled: unexpected arguments"
 
 
 -- FIXME: This is a very strange way of doing it.
@@ -2672,6 +2678,7 @@ checkWhileReadPitfalls params (T_WhileExpression id [command] contents)
         ]
     -- Use flag parsing, e.g. "-an" -> "a", "n"
     hasFlag ('-':flag) = elem flag . map snd . getAllFlags
+    hasFlag _ = error "hasFlag: unexpected argument"
     -- Simple string match, e.g. "-an" -> "-an"
     hasArgument arg = elem arg . mapMaybe getLiteralString . fromJust . getCommandArgv
     addFlag string cmd = fixWith [replaceEnd (getId $ getCommandTokenOrThis cmd) params 0 (' ':string)]
@@ -2988,6 +2995,7 @@ checkUnpassedInFunctions params root =
 
     getFunction ((name, _, _):_) =
         (name, functionMap Map.! name)
+    getFunction _ = error "getFunction: unexpected argument"
 
 
 prop_checkOverridingPath1 = verify checkOverridingPath "PATH=\"$var/$foo\""
@@ -3232,6 +3240,7 @@ checkTestArgumentSplitting params t =
         -- var[x] and x*2 look like globs
         when (shellType params /= Ksh && isGlob token) $
             err (getId token) 2255 "[ ] does not apply arithmetic evaluation. Evaluate with $((..)) for numbers, or use string comparator for strings."
+    checkNumericalGlob _ _ = error "checkNumericalGlob: unexpected arguments"
 
 
 prop_checkReadWithoutR1 = verify checkReadWithoutR "read -a foo"
@@ -3910,6 +3919,7 @@ checkForLoopGlobVariables _ t =
     check (T_NormalWord _ parts) =
         when (any isGlob parts) $
             mapM_ suggest $ filter isQuoteableExpansion parts
+    check _ = error "check: unexpected argument"
     suggest t = info (getId t) 2231
         "Quote expansions in this for loop glob to prevent wordsplitting, e.g. \"$dir\"/*.txt ."
 
@@ -4592,6 +4602,7 @@ checkEqualsInCommand params originalToken =
                 indirectionMsg (getId cmd)
 
             _ -> genericMsg (getId cmd)
+    msg _ _ _ = error "msg: unexpected arguments"
 
 
 prop_checkSecondArgIsComparison1 = verify checkSecondArgIsComparison "foo = $bar"
@@ -5212,6 +5223,7 @@ checkExpansionWithRedirection params t =
             _ -> return ()
 
     checkCmd captureId (T_Redirecting _ redirs _) = foldr (walk captureId) (return ()) redirs
+    checkCmd _ _ = error "checkCmd: unexpected arguments"
 
     walk captureId t acc =
         case t of

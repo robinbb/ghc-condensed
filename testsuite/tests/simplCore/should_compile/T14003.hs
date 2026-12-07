@@ -5,6 +5,7 @@
 module T14003 (pat1, pat2, pat3, pat4) where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Prelude (Num((+)))
@@ -19,6 +20,7 @@ hi :: SPEC
 hi SPEC (Just x) (Just y) (Just z) = x+y+z
 hi SPEC (Just x) _        _        = hi SPEC (Just x) (Just 42) Nothing
 hi SPEC Nothing  _        _        = 42
+hi _ _ _ _ = error "hi: unexpected arguments"
 
 pat1 :: Int -> Int
 pat1 n = hi SPEC (Just n) (Just 4) (Just 0)

@@ -4,6 +4,7 @@
 module RaeBlogPost where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Maybe (Maybe(Nothing))
 import Data.Bool (Bool(True))
@@ -38,6 +39,7 @@ data TypeRep a where
 zero :: TypeRep a -> a
 zero TInt            = 0
 zero (TApp TMaybe _) = Nothing
+zero _ = error "zero: unexpected argument"
 
 data Nat = Zero | Succ Nat
 type family a + b where

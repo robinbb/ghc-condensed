@@ -6,7 +6,6 @@
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE UndecidableInstances #-} -- MonadBase
 #if __GLASGOW_HASKELL__ < 802
-{-# OPTIONS_GHC -fno-warn-incomplete-patterns #-}
 #endif
 module Hedgehog.Internal.Tree (
     Tree

@@ -15,6 +15,7 @@ main = putStr (shows true_or_false "\n")
           -1# -> False
           0#  -> True
           1#  -> False
+          _ -> error "main: unexpected value"
 
     imp1 = Imp s "Imp1" s s
     imp2 = Imp s "Imp2" s s

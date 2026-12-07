@@ -4,6 +4,7 @@ module Main (main) where
 import Data.Eq ((==))
 import Control.Monad ((>>=), (>>))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Bool (Bool(False), otherwise)
 import Data.Function (($), (.))
@@ -152,6 +153,7 @@ doPut wordSize chunkSize end = case (wordSize, chunkSize, end) of
     (8, 4,  Little)      -> putWord64N4Little
     (8, 8,  Little)      -> putWord64N8Little
     (8, 16, Little)      -> putWord64N16Little
+    _ -> error "doPut: unexpected value"
 
 ------------------------------------------------------------------------
 
@@ -211,6 +213,7 @@ doGet wordSize chunkSize end =
     (8, 4,Little)   -> fmap fromIntegral . getWord64N4Little
     (8, 8,Little)   -> fmap fromIntegral . getWord64N8Little
     (8, 16,Little)  -> fmap fromIntegral . getWord64N16Little
+    _ -> error "doGet: unexpected value"
 
 ------------------------------------------------------------------------
 

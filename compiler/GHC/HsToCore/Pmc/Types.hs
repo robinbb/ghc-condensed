@@ -263,7 +263,7 @@ data CheckResult a
   -- ^ A hole for redundancy info and covered sets.
   , cr_uncov   :: !Nablas
   -- ^ The set of uncovered values falling out at the bottom.
-  --   (for -Wincomplete-patterns, but also important state for the algorithm)
+  --   (for the exhaustiveness check, but also important state for the algorithm)
   , cr_approx  :: !Precision
   -- ^ A flag saying whether we ran into the 'maxPmCheckModels' limit for the
   -- purpose of suggesting to crank it up in the warning message. Writer state.

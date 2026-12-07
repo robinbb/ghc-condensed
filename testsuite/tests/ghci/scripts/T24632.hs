@@ -3,6 +3,7 @@
 module T24632 where
 
 import Prelude (type (~))
+import Prelude (error)
 
 import GHC.TypeLits
 import Data.Proxy
@@ -13,6 +14,7 @@ data N (n :: Nat) where
 
 f :: forall n. KnownNat n => (1 <= n => N n) -> N n
 f c = case cmpNat @1 @n Proxy Proxy of EQI -> c
+                                       _ -> error "f: unexpected value"
 
 g :: KnownNat n => N n
 g = f S

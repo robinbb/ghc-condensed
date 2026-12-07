@@ -62,7 +62,7 @@ module Strip
                         alternative-layout-rule-transitional
                         unrecognised-warning-flags unused-local-binds
                         inaccessible-code overlapping-patterns
-                        unused-pattern-binds].freeze
+                        unused-pattern-binds incomplete-patterns].freeze
   REMOVED_WARNING_FLAG = /\s*-(?:W(?:no-|error=|warn=|no-error=)?|f(?:no-)?warn-)(?:#{REMOVED_WARNINGS.join('|')})\b/
 
 

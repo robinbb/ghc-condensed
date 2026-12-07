@@ -16,6 +16,7 @@ module TcFail where
 
 import Data.Eq ((==))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (null)
 import Data.Bool (Bool(False, True), (&&))
@@ -49,15 +50,19 @@ search
 
 hd :: [a] -> a
 hd (a:as) = a
+hd _ = error "hd: unexpected argument"
 
 tl :: [a] -> [a]
 tl (a:as) = as
+tl _ = error "tl: unexpected argument"
 
 ordIntGt :: Int -> Int -> Bool
 ordIntGt 2 3 = True
+ordIntGt _ _ = error "ordIntGt: unexpected arguments"
 
 eqIntEq :: Int -> Int -> Bool
 eqIntEq  2 3 = True
+eqIntEq _ _ = error "eqIntEq: unexpected arguments"
 
 
 

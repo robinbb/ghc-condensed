@@ -1,5 +1,5 @@
 
-T17836b.hs:11:1: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+T17836b.hs:11:1: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In an equation for ‘massive’:
         Patterns of type ‘T recty’ not matched:

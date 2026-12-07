@@ -6,6 +6,7 @@ import Data.String (String)
 import Text.Show (ShowS, showChar, showString, shows)
 import Vectors
 import EdgePlate
+import Prelude (error)
 -- ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 -- Postscript driver for hiddenline program
 -- Last update 14 Januari 92
@@ -30,6 +31,7 @@ plotFrom currentPoint [] = \s->s
 plotFrom currentPoint (l:ls)
 	| s(l) == currentPoint = lineTo (t(l)) . plotFrom (t(l)) ls
 	| s(l) /= currentPoint = flush . plot (l:ls)
+plotFrom _ _ = error "plotFrom: unexpected arguments"
 moveTo v = shows (x(v)) . showChar ' ' . shows (y(v)) . showString " moveto "
 lineTo v = shows (x(v)) . showChar ' ' . shows (y(v)) . showString " lineto "
 flush	 = showString "\nstroke newpath\n"

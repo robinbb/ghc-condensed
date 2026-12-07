@@ -106,7 +106,7 @@ getDotGit = do
   isFile <- doesFileExist dotGit
   if | isDir -> return dotGit
      | not isFile -> oops
-     | isFile ->
+     | otherwise ->
          splitAt 8 `fmap` readFile dotGit >>= \case
            ("gitdir: ", relDir) -> do
              isRelDir <- doesDirectoryExist relDir

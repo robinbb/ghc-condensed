@@ -177,6 +177,8 @@ toExtension e = case e of
 #endif
 #endif
 
+  Exts.ImpredicativeTypes         -> Nothing
+
   -- NB: when adding a case here, you may also need to update `fromExtension`
 
 
@@ -336,6 +338,13 @@ fromExtension e = case e of
 #if MIN_VERSION_template_haskell(2,23,0)
   TH.NamedDefaults                     -> Nothing
   TH.OrPatterns                        -> Nothing
+#endif
+
+-- 2.25.0 ---------------------------------------
+
+#if MIN_VERSION_template_haskell(2,25,0)
+  TH.Modifiers                         -> Nothing
+  TH.LazyFieldAnnotations              -> Nothing
 #endif
 
   -- NB: when adding a case here, you may also need to update `toExtension`

@@ -121,7 +121,7 @@ library
       Database.Persist.Compatible.TH
       Database.Persist.Compatible.Types
 
-    ghc-options:      -Wall -Werror=incomplete-patterns
+    ghc-options:      -Wall
     default-language: Haskell2010
 
 test-suite test

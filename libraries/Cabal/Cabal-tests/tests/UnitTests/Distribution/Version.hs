@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -Wno-incomplete-patterns
+{-# OPTIONS_GHC
                 -Wno-deprecations
                 -Wno-unused-binds #-} --FIXME
 module UnitTests.Distribution.Version (versionTests) where

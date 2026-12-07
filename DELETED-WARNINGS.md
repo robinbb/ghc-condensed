@@ -1,6 +1,6 @@
 # Deleted warning flags
 
-**8 warning flags deleted.**
+**9 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
@@ -167,3 +167,22 @@ The entries below are alphabetical. For each flag it gives:
 - Notes: Bang a binding kept as an assertion; delete one that was a no-op.
   The `Strict` exemption is the fork's: the desugarer bangs the binding
   after the renamer reports it. The renamer error hides typechecker ones.
+
+`-Wincomplete-patterns`
+
+- Deleted: 2026-12-06.
+- Now: Error, no flag.
+- Codes: GHC-62161, `DsNonExhaustivePatterns`, an error with the warning's
+  message in the contexts the flag covered: the equations of a function, the
+  alternatives of a `case`, `\case`, `\cases` or multi-way if, and the
+  guards of a pattern binding. The same code stays a warning under
+  `-Wincomplete-uni-patterns` (a lambda, a pattern binding, a lazy pattern)
+  and `-Wincomplete-record-updates`.
+- Groups: `-W` (`-Wextra`).
+- Files: compiler 8, libraries 16, utils 11, hadrian 1, nofib 184, testsuite
+  559, docs 5, CLAUDE.md; corpus 108.
+- Lines: +3,576 −1,551, net +2,025 (a catch-all equation or alternative per
+  site: 559 testsuite and 184 nofib files).
+- Notes: A catch-all after a bare variable pattern is a redundant match,
+  itself an error. happy's `$$` token cases are strict bindings (hadrian,
+  the corpus happy-lib copies). A warm Hadrian root hides library sites.

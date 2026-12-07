@@ -5,6 +5,7 @@
 module T13822 where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Maybe (Maybe(Nothing))
 import Data.Bool (Bool(False))
@@ -44,6 +45,7 @@ zero = \case
   TyInt           -> 0
   TyBool          -> False
   TyApp TyMaybe _ -> Nothing
+  _ -> error "zero: unexpected value"
 
 
 -- Inferred type:

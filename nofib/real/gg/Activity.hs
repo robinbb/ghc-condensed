@@ -60,6 +60,7 @@ data Trace = T Int [Int]
 outlinesTrace :: [Trace] -> [[Point]]
 outlinesTrace [T n a] = map (\x->[Pt n x]) a
 outlinesTrace (T n a:more) = map2 (:) (map (\x->Pt n x) a) (outlinesTrace more)
+outlinesTrace _ = error "outlinesTrace: unexpected argument"
 
 aggr IDLE (i,_,_,_,t) = printFloat (percentage i t) ++ "%"
 aggr REDN (_,r,_,_,t) = printFloat (percentage r t) ++ "%"

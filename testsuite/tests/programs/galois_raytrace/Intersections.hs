@@ -9,6 +9,7 @@ module Intersections
     ) where
 
 import Prelude (fromInteger, fromRational, negate)
+import Prelude (error)
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
@@ -45,6 +46,7 @@ clampIntervals ivals@(False, is@((i, True, p) : is'), isOpen)
   = clampIntervals (True, is', isOpen)
   | otherwise
   = ivals
+clampIntervals _ = error "clampIntervals: unexpected argument"
 
 intersections ray (Union p q)
   = unionIntervals is js

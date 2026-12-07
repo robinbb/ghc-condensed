@@ -76,6 +76,7 @@ type
     f_findlaststate ((F_At a_t a_wire a_what):a_es) a_st=f_findlaststate a_es (f_update1 a_st a_wire a_what);
     f_recalculate::T_func2 -> Int -> Int -> [T_threestate] -> T_event;
     f_recalculate (F_Fn a_f a_x a_y)=a_f a_x a_y;
+    f_recalculate _ = error "f_recalculate: unexpected argument";
     c_getdep::[[Int]];
     c_getdep=f_foldl f_inserte [[]|a_i<-[(1 :: Int)..c_nwires]] [F_Pak a_x (f_d a_x)|a_x<-[(0 :: Int)..((-) :: (Int -> Int -> Int)) c_nwires (1 :: Int)]];
     f_update2::[[Int]] -> Int -> [Int] -> [[Int]];
@@ -265,12 +266,14 @@ type
          } in  f_foldl a_op (f_strict a_op a_r a_a) a_x;
     f_foldl1::(t1 -> t1 -> t1) -> [t1] -> t1;
     f_foldl1 a_op (a_a:a_x)=f_foldl a_op a_a a_x;
+    f_foldl1 _ _ = error "f_foldl1: unexpected arguments";
     f_foldr::(t1 -> t2 -> t2) -> t2 -> [t1] -> t2;
     f_foldr a_op a_r []=a_r;
     f_foldr a_op a_r (a_a:a_x)=a_op a_a (f_foldr a_op a_r a_x);
     f_foldr1::(t1 -> t1 -> t1) -> [t1] -> t1;
     f_foldr1 a_op (a_a:[])=a_a;
     f_foldr1 a_op (a_a:a_b:a_x)=a_op a_a (f_foldr1 a_op ((:) a_b a_x));
+    f_foldr1 _ _ = error "f_foldr1: unexpected arguments";
     f_fst::(t1,t2) -> t1;
     f_fst (a_a,a_b)=a_a;
     f_id::t1 -> t1;
@@ -287,6 +290,7 @@ type
         then []
         else
             ((:) a_a (f_init a_x));
+    f_init _ = error "f_init: unexpected argument";
     f_iterate::(t1 -> t1) -> t1 -> [t1];
     f_iterate a_f a_x=(:) a_x (f_iterate a_f (a_f a_x));
     f_last::[t1] -> t1;
@@ -320,6 +324,7 @@ type
         then a_a
         else
             (f_limit ((:) a_b a_x));
+    f_limit _ = error "f_limit: unexpected argument";
     f_lines::[Char] -> [[Char]];
     f_lines []=[];
     f_lines (a_a:a_x)=

@@ -1,4 +1,3 @@
-{-# OPTIONS -fwarn-incomplete-patterns #-}
 
 -- Test for incomplete-pattern warnings
 -- None should cause a warning

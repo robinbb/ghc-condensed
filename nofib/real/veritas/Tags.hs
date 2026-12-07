@@ -19,6 +19,7 @@ import Kernel
 import Core_datatype
 
 import Vtslib ()
+import Prelude (error)
 
 type Tag_table = [ Tag ]
 
@@ -31,16 +32,22 @@ tgL = ( [ ("reflex" , [ Term_Arg ]            , [ Thm_Fn reflex_fn ] ) ,
 	    ])
 
 reflex_fn [ Tg_Trm tm ] = reflex tm
+reflex_fn _ = error "reflex_fn: unexpected argument"
 
 beta_fn [ Tg_Thm th , Tg_Int iL ] = beta_rw th iL
+beta_fn _ = error "beta_fn: unexpected argument"
 
 eta_fn [ Tg_Thm th , Tg_Int iL ] = eta_rw th iL
+eta_fn _ = error "eta_fn: unexpected argument"
 
 symmetry_fn [ Tg_Thm th ] = symmetry th
+symmetry_fn _ = error "symmetry_fn: unexpected argument"
 
 taut_fn [ Tg_Trm tm ] = taut tm
+taut_fn _ = error "taut_fn: unexpected argument"
 
 if_true_fn [ Tg_Thm th1 , Tg_Thm th2 , Tg_Int iL ] = cond_true_rw th1 th2 iL
+if_true_fn _ = error "if_true_fn: unexpected argument"
 
 
 

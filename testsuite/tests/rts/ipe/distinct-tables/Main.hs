@@ -24,6 +24,7 @@ main = do
     -- on Windows
     printIp = print . stripIpSrc
     stripIpSrc (Just ip) = ip { ipSrcFile = "" }
+    stripIpSrc _ = error "stripIpSrc: unexpected argument"
 
 data A = ACon ()
 data B = BCon A

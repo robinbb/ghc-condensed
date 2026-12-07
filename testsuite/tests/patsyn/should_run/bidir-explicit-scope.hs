@@ -2,6 +2,7 @@
 module Main where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (length, replicate)
 import Data.Function (($))
@@ -14,5 +15,6 @@ pattern First x <- x:_ where
 
 foo :: [a] -> [a]
 foo xs@(First x) = replicate (length xs + 1) x
+foo _ = error "foo: unexpected argument"
 
 main = mapM_ print $ First ()

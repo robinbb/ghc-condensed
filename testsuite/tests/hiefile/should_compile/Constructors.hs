@@ -2,6 +2,7 @@ module Constructors where
 
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (map, reverse, sum)
 import Data.Function (($), (.))
@@ -40,3 +41,4 @@ unnorf' x@(Norf (f1@(Quux _ n), _, f2@(Quux f3 _))) =
   where
     aux fx = unfoo f2 * unfoo fx * unfoo f3
     x' = sum . map unfoo . unnorf $ x
+unnorf' _ = error "unnorf': unexpected argument"

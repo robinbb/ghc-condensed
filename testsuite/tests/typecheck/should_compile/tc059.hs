@@ -1,6 +1,7 @@
 module ShouldSucceed where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Bool (Bool(False, True))
 import Data.Int (Int)
@@ -15,6 +16,7 @@ instance Eq2 Int where
 
 instance (Eq2 a) => Eq2 [a] where
  deq (a:as) (b:bs) = if (deq a (foo b)) then (deq as (foo bs)) else False
+ deq _ _ = error "deq: unexpected arguments"
  foo x = x
 
 f x = deq x [1]

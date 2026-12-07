@@ -10,6 +10,7 @@ module Network.Info (
 
 import Control.Monad ((>>=), (>>))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (concat, concatMap, map)
 import Data.Function (flip, ($), (.))
@@ -198,3 +199,4 @@ group = map2 $ \x y -> (fromIntegral x) `shiftL` 8 + (fromIntegral y)
 map2 :: (a -> a -> b) -> [a] -> [b]
 map2 _ [] = []
 map2 f (x:y:zs) = f x y : map2 f zs
+map2 _ _ = error "map2: unexpected arguments"

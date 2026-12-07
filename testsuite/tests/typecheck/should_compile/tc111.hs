@@ -9,11 +9,14 @@ module ShouldCompile where
 
 import Data.Eq ((==))
 import Prelude (fromInteger)
+import Prelude (error)
 
 {-# NOINLINE [1] foo #-}
 foo 1 = 2
+foo _ = error "foo: unexpected argument"
 {-# NOINLINE [1] bar #-}
 bar 0 = 1
+bar _ = error "bar: unexpected argument"
 
 foobar = 2
 

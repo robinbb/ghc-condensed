@@ -216,6 +216,7 @@ The formal definition of \texttt{fold1} is
 >fold1 :: (a->b->b) -> (a->b) -> [a] -> b
 >fold1 f g [a]   = g a
 >fold1 f g (a:x) = f a (fold1 f g x)
+>fold1 _ _ _ = error "fold1: unexpected arguments"
 
 \end{mcode}
 (The first line is a \emph{type declaration}, stating that \verb"fold1"
@@ -344,6 +345,7 @@ as a list of paragraphs:
 
 >new w ls      = [w]:ls
 >glue w (l:ls) = (w:l):ls
+>glue _ _ = error "glue: unexpected arguments"
 
 \end{mcode}
 (Here, the binary operator \verb"++" is list concatenation.)
@@ -522,6 +524,7 @@ The program resulting from this data refinement is as follows.
 >     new w ([l],n,0)   = ([w]:[l], length w, 0)
 >     new w p           = ([w]:ls , length w, cost p) where (ls,_,_) = p
 >     glue w (l:ls,n,m) = ((w:l):ls, length w + 1 + n, m)
+>     glue _ _ = error "glue: unexpected arguments"
 >     the (ls,n,m)      = ls
 >     width_hd (ls,n,m) = n
 >     cost_tl (ls,n,m)  = m
@@ -1243,6 +1246,7 @@ The definition of \texttt{startr} is
 
 >startr :: Length -> (SymList Par, Width, Length)
 >startr a | a <= maxw = (cons' (0,0,0) nil',a,1)
+>startr _ = error "startr: unexpected argument"
 
 \end{mcode}
 

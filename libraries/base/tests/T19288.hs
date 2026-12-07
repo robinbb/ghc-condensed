@@ -16,7 +16,7 @@ data Dat (x :: Proxy 1) = MkD1
 
 evil :: Maybe (Nat :~~: Symbol)
 evil = eqTypeRep (case (typeRepKind (typeRep :: TypeRep Dat)) of
-                          (Fun (App _ x) _) -> typeRepKind x)
+                          (Fun (App _ x) _) -> typeRepKind x; _ -> error "evil: unexpected value")
                  (typeRep :: TypeRep Symbol)
 
 

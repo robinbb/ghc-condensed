@@ -38,5 +38,6 @@ main = do  putStrLn $(do { info <- reify ''R
                                  do { info' <- reify n
                                     ; lift (pprint info ++ "\n" ++ pprint info')
                                     }
+                             _ -> error "main: unexpected value"
                          })
            print (foo (MkR { foo = 42 }))

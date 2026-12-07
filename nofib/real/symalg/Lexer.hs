@@ -6,6 +6,7 @@ import Data.Eq (Eq((==)))
 import Data.String (String)
 
 import Data.Char -- 1.3
+import Prelude (error)
 
 -- lexeme
 data Lexeme = Ide String
@@ -51,6 +52,7 @@ lexer r@(c:s) =
 					'/' -> ("/=",ss)
 					_   -> ([c],s)
 			_	  -> ([c],s)
+	getOp _ = error "getOp: unexpected argument"
 
 	lexerNum r = ((Num (ds++f)), t) where (ds,s) = span isDigit r
 				              (f,t) = lexFracExp s

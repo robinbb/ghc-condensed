@@ -4,6 +4,7 @@
 module Progfuns (tileprompt, tilequit, tiletrans, potatotile, State) where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (concat, map, words, zip, (++))
 import Data.Tuple (fst, snd)
@@ -99,6 +100,7 @@ tiletrans (dlist,sel,tilist) (('c':'s':' ':rest):inpt) =
 	  ("",(dlist,sel,tilist),inpt)
         where
 	nearline [x0,y0,x1,y1] = [nearx x0, neary y0, nearx x1, neary y1]
+	nearline _ = error "nearline: unexpected argument"
 	nstoilrest = nearline (stoil rest)
 	wnstoilrest = wline nstoilrest
 	cssr = cs nstoilrest
@@ -140,6 +142,7 @@ tiletrans (dlist,sel,tilist) (('p':'u':'t':' ':rest):inpt) =
 tiletrans state ("":inpt) = (helpend ++ todesign,state,inpt)
 
 tiletrans state (_:inpt)= ("",state,inpt)
+tiletrans _ _ = error "tiletrans: unexpected arguments"
 
 todesign', totile', tofiddle', tohelp' :: [Char] -> Trans
 
@@ -319,6 +322,7 @@ t4' _ (dlist,sel,tilist) inpt =
 
 assoc :: (Eq a) => a -> [(a,b)] -> b
 assoc i ((j,v):ivs) = if i == j then v else assoc i ivs
+assoc _ _ = error "assoc: unexpected arguments"
 
 q :: [Char] -> Trans
 q _ state _ = ("",state,[])

@@ -49,6 +49,7 @@
 >        = case parse_itm ( tgL , sg ) s of
 >              ( Opnd ( Itrm itm )) -> Ok itm
 >              Prs_Err mesg         -> Bad mesg
+>              _ -> error "unexpected: unexpected value"
 
 > parse_Thm_M sg ps str
 >	= if is_valid_Thm th
@@ -526,6 +527,7 @@ result list of terms (tmL).
 >	  ctr "true"  = T
 >	  ctr "false" = F
 >	  ctr "bool"  = Bool'
+>	  ctr _ = error "ctr: unexpected argument"
 >	  ( tmL , tkL2 ) = term' sg tmnL tkL
 
 
@@ -673,6 +675,7 @@ constant symbols
 >	  ctr "true"  = T
 >	  ctr "false" = F
 >	  ctr "bool"  = Bool'
+>	  ctr _ = error "ctr: unexpected argument"
 
 parenthesised term
 
@@ -690,6 +693,7 @@ symbol names
 
 > aterm sg tmnl ( tk : tkl )
 >	= ( Prs_Err (" unexpected '" ++ disp_tk tk ++ "' (aterm -- no tmnl check)" ) , dmy )
+> aterm _ _ _ = error "aterm: unexpected arguments"
 
 end aterm
 
@@ -1361,6 +1365,7 @@ the new operator onto the operator stack).
 >	  opnds' = add_op op_nm op_tpe opnds
 
 > flush opnds [] _ _ = ( opnds , [] )
+> flush _ _ _ _ = error "flush: unexpected arguments"
 
 
 
@@ -1460,6 +1465,7 @@ the binder are known.
 >	  map_bdr "\184" = ( Sigma  , 90 )
 >	  map_bdr "\182" = ( Imp    , 20 )
 >	  map_bdr "\187" = ( Delta  , 10 )
+>	  map_bdr _ = error "map_bdr: unexpected argument"
 
 
 
@@ -1492,6 +1498,7 @@ does not map into a Binary_conn in the resultant itrm.)
 >	  map_op "\180" = ( Or , 30 )
 >	  map_op "="    = ( Eq' , 15 )
 >	  map_op "\172" = ( Issubtype , 70 )
+>	  map_op _ = error "map_op: unexpected argument"
 
 
 
@@ -1558,6 +1565,7 @@ decpair "tree" respectively.
 
 > lookup' ( Empty _ ) nm i
 >	= Prs_Err ( " Undefined symbol: " ++ nm )
+> lookup' _ _ _ = error "lookup': unexpected arguments"
 
 
 
@@ -1628,6 +1636,7 @@ identifier (nm).
 
 > lookup_dc' ( Def _ _ [ ( _ , Symbol_Name nm' )] ) _ nm i j
 >	= lookup_nm nm' nm i j
+> lookup_dc' _ _ _ _ _ = error "lookup_dc': unexpected arguments"
 
 
 
@@ -1721,6 +1730,7 @@ not be evaluated if the declaration argument is not Idec.)
 >	= ( tgL , extend dc sg )	
 >	  where
 >	  dc = build_dc sg idc
+> pst_extend _ _ = error "pst_extend: unexpected arguments"
 
 
 

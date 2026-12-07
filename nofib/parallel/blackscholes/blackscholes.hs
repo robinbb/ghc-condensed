@@ -209,6 +209,7 @@ main = do args <- getArgs
   	         []      -> (10000, 1000)
   	         [b]     -> (10, read b)
 	         [b,n] -> (read n, read b)
+  	         _ -> error "main: unexpected value"
 
           if granularity > numOptions
 	   then error "Granularity must be bigger than numOptions!!"

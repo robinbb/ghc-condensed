@@ -39,6 +39,7 @@ parsePPM
 
 chopColors [] = []
 chopColors (a:b:c:ds) = (ord a, ord b, ord c) : chopColors ds
+chopColors _ = error "chopColors: unexpected argument"
 
 chop n [] = []
 chop n xs = h : chop n t
@@ -63,4 +64,3 @@ showPPM wid ht pss
   = header ++ concat [[chr r, chr g, chr b] | ps <- pss, (r, g, b) <-ps]
   where
     header = "P6\n#Galois\n" ++ show wid ++ " " ++ show ht ++ "\n255\n"
-showPPM _ _ _ = error "incorrect length of bitmap string"

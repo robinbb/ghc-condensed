@@ -10,6 +10,7 @@ module Main (main) where
 
 import Control.Monad (fail, (>>=))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (concat, foldl, length, map, reverse, span, sum, (++))
 import Data.Bool (otherwise)
@@ -40,10 +41,12 @@ expand ('[':x)	= alphabeticRule x
 expand x	= constantRule x
 
 constantRule (c:rest) = [ c:z | z <- expand rest ]
+constantRule _ = error "constantRule: unexpected argument"
 
 alphabeticRule (a:'-':b:']':rest)
   | a <= b  	= [c:z | c <- [a..b],	      z <- expand rest]
   | otherwise	= [c:z | c <- reverse [b..a], z <- expand rest]
+alphabeticRule _ = error "alphabeticRule: unexpected argument"
 
 numericRule x
   = [ pad (show i) ++ z

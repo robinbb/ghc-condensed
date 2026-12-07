@@ -5,6 +5,7 @@ module MaybeM
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True))
+import Prelude (error)
 
 --1.3: data  Maybe x  =  Just x | Nothing
 returnM               ::  x -> Maybe x
@@ -26,6 +27,7 @@ filterM               ::  (x -> Bool) -> Maybe x -> Maybe x
 p `filterM` xM        =   xM `thenM` (\x -> p x `guardM` returnM x)
 theM                  ::  Maybe x -> x
 theM (Just x)         =   x
+theM _ = error "theM: unexpected argument"
 existsM               ::  Maybe x -> Bool
 existsM (Just x)      =   True
 existsM Nothing       =   False

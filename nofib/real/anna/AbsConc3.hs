@@ -11,6 +11,7 @@ import Data.Eq (Eq((==)))
 import Data.Ord (Ord((<)))
 import Data.Int (Int)
 import Prelude (Num((+)))
+import Prelude (error)
 import BaseDefs
 import MyUtils
 import AbstractVals2
@@ -49,8 +50,10 @@ acUncurryWRT (Func ds_s dt_s) (Func ds_b dt_b)
                  Func ds_ol dt_ol
                    -> Func (myZipWith2 acUncurryWRT ds_s ds_ol)
                            (acUncurryWRT dt_s dt_ol)
+                 _ -> error "big_arity: unexpected value"
      in
         totally_fixed
+acUncurryWRT _ _ = error "acUncurryWRT: unexpected arguments"
 
 
 -- ==========================================================--
@@ -98,6 +101,7 @@ acConc s_or_l big_d small_d small_r
             = if isFn then acNormAndCurried small_d big_d else (big_d, big_d)
          isOk = acCompatible big_d_c small_d
          small_rep = case small_r of Rep rep -> rep
+                                     _ -> error "small_rep: unexpected value"
      in
          if    big_d == small_d
          then  small_r
@@ -131,6 +135,7 @@ acConcData s_or_l (Lift2 dbs) (Lift2 dss) Up2
    = Up2
 acConcData s_or_l (Lift2 dbs) (Lift2 dss) (UpUp2 rs)
    = UpUp2 (myZipWith3 (acConc s_or_l) dbs dss rs)
+acConcData _ _ _ _ = error "acConcData: unexpected arguments"
 
 
 -- ==========================================================--
@@ -149,6 +154,7 @@ acConcRep s_or_l big_d_c@(Func dss_b_c dt_b_c)
               = acConcTarget s_or_l dt_b_c concd_source_d concd_source
        in
            concd_all
+acConcRep _ _ _ _ _ = error "acConcRep: unexpected arguments"
 
 
 -- ==========================================================--
@@ -215,6 +221,7 @@ acConcTarget
                   if     null xxss_fin
                   then   xxt_b
                   else   Func xxss_fin xxt_b
+         doOne _ _ = error "doOne: unexpected arguments"
          hfs_big = myZipWith3 (acConcTarget s_or_l) hfds_targ hfds_small hfs
      in
          Rep1 lf hfs_big
@@ -234,9 +241,11 @@ acConcTarget
                   if     null xxss_fin
                   then   xxt_b
                   else   Func xxss_fin xxt_b
+         doOne _ _ = error "doOne: unexpected arguments"
          hfs_big = myZipWith3 (acConcTarget s_or_l) hfds_targ hfds_small hfs
      in
          Rep2 lf mf hfs_big
+acConcTarget _ _ _ _ = error "acConcTarget: unexpected arguments"
 
 
 
@@ -385,6 +394,7 @@ acConcSource s_or_l (Func dss_b (Lift2 dts_b))
             = myZipWith3 (acConcSource s_or_l) hf_big_domains hf_small_domains hfs
      in
          Rep2 new_lf new_mf new_hfs
+acConcSource _ _ _ _ = error "acConcSource: unexpected arguments"
 
 
 -- ==========================================================--
@@ -406,6 +416,7 @@ acConcSourceD (Func dss_b (Lift1 dts_b)) (Func dss_s (Lift1 dts_s))
               in     if null ess2
               then   et
               else   Func ess2 et
+         drop_lf_ar _ = error "drop_lf_ar: unexpected argument"
      in
          Func dss_b (Lift1 hf_res2)
 
@@ -414,6 +425,8 @@ acConcSourceD (Func dss_b (Lift2 dts_b)) (Func dss_s (Lift2 dts_s))
         acConcSourceD (Func dss_b (Lift1 dts_b)) (Func dss_s (Lift1 dts_s))
      of
         Func dss_res (Lift1 dts_res) -> Func dss_res (Lift2 dts_res)
+        _ -> error "acConcSourceD: unexpected value"
+acConcSourceD _ _ = error "acConcSourceD: unexpected arguments"
 
 
 -- ==========================================================--

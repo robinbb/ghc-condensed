@@ -81,6 +81,7 @@ forceTree :: Tree Join -> ()
 forceTree (Node k l r) | k == k && forceTree l == () && forceTree r == () = ()
 forceTree (Leaf k e)   | k == k && e == e = ()
 forceTree Empty = ()
+forceTree _ = error "forceTree: unexpected argument"
 
 
 {-

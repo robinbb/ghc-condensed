@@ -44,6 +44,7 @@ tt1Bit (a,b) =
               Zero -> p
               One  -> q
               Top  -> Top
+              _ -> error "f: unexpected value"
   in f
 
 tt2Bit :: TT2 -> Bit -> Bit -> Bit
@@ -163,12 +164,14 @@ intToSigBit i
   | i==1  =  One
   | i==8  =  Bot
   | i==9  =  Top
+intToSigBit _ = error "intToSigBit: unexpected argument"
 
 sigToIntBit :: Bit -> Int
 sigToIntBit Zero = 0
 sigToIntBit One  = 1
 sigToIntBit Bot  = 8
 sigToIntBit Top  = 9
+sigToIntBit _ = error "sigToIntBit: unexpected argument"
 
 passBit :: Bit -> Bit -> Bit
 passBit c a =
@@ -177,6 +180,7 @@ passBit c a =
     Zero -> Bot
     One  -> a
     Top  -> Top
+    _ -> error "passBit: unexpected value"
 
 instance Num Bit where
   (+) = or2

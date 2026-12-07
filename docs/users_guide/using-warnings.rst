@@ -16,7 +16,7 @@ Use ``-W⟨wflag⟩`` to turn on an individual warning or a collection, or use
 Use ``-Werror`` to make all warnings into fatal errors, or ``-Werror=⟨wflag⟩`` to
 make a specific warning into an error. Reverse this with ``-Wwarn`` to make all
 warnings non-fatal, or ``-Wwarn=⟨wflag⟩`` to make a specific warning non-fatal.
-Eight former warnings are plain errors in this compiler and have no
+Nine former warnings are plain errors in this compiler and have no
 flag: an unused import (see :ref:`unused imports <unused-imports>`), a
 dodgy import (see :ref:`dodgy imports <dodgy-imports>`), an operator
 spelling that some extension reads as syntax (see
@@ -26,18 +26,19 @@ unrecognised ``-W`` flag (see
 unused local binding (see
 :ref:`unused local bindings <unused-local-binds>`), inaccessible code
 (see :ref:`inaccessible code <inaccessible-code>`), a redundant
-pattern match (see :ref:`overlapping patterns <overlapping-patterns>`)
-and a pattern binding that binds no variable (see
-:ref:`unused pattern bindings <unused-pattern-binds>`).
+pattern match (see :ref:`overlapping patterns <overlapping-patterns>`),
+a pattern binding that binds no variable (see
+:ref:`unused pattern bindings <unused-pattern-binds>`) and a pattern
+match that can fail (see :ref:`incomplete patterns <incomplete-patterns>`).
 A module that fails to compile still reports its warnings, beside the
 errors; GHC used to drop them.
 
 .. note::
    In GHC < 8 the syntax for ``-W⟨wflag⟩`` was ``-fwarn-⟨wflag⟩``
-   (e.g. ``-fwarn-incomplete-patterns``).
+   (e.g. ``-fwarn-unused-matches``).
    This spelling is deprecated, but still accepted for backwards compatibility.
    Likewise, ``-Wno-⟨wflag⟩`` used to be ``fno-warn-⟨wflag⟩``
-   (e.g. ``-fno-warn-incomplete-patterns``).
+   (e.g. ``-fno-warn-unused-matches``).
 
 
 Warning groups
@@ -108,7 +109,6 @@ as ``-Wno-...`` for every individual warning in the group.
         * :ghc-flag:`-Wunused-binds`
         * :ghc-flag:`-Wunused-matches`
         * :ghc-flag:`-Wunused-foralls`
-        * :ghc-flag:`-Wincomplete-patterns`
         * :ghc-flag:`-Wdodgy-exports`
         * :ghc-flag:`-Wunbanged-strict-patterns`
 
@@ -1003,29 +1003,30 @@ cases are:
     where an implicit ``lift`` can accidentally conceal a variable
     used at a wrong stage.
 
-.. ghc-flag:: -Wincomplete-patterns
-    :shortdesc: warn when a pattern match could fail
-    :type: dynamic
-    :reverse: -Wno-incomplete-patterns
-    :category:
+.. _incomplete-patterns:
 
-    :since: 5.04
+.. index::
+   single: incomplete patterns, error
+   single: patterns, incomplete
 
-    .. index::
-       single: incomplete patterns, warning
-       single: patterns, incomplete
+A pattern match that can fail at runtime is an error in this compiler,
+not a warning, and there is no flag for it: ``-Wincomplete-patterns``
+and its ``-Wno-``, ``-Werror=`` and ``-Wwarn=`` forms no longer exist.
+The function ``g`` below would fail when applied to a non-empty list,
+so the module does not compile: ::
 
-    The option :ghc-flag:`-Wincomplete-patterns` warns about places where a
-    pattern-match might fail at runtime. The function ``g`` below will
-    fail when applied to non-empty lists, so the compiler will emit a
-    warning about this when :ghc-flag:`-Wincomplete-patterns` is enabled. ::
+    g [] = 2
 
-        g [] = 2
-
-    This option isn't enabled by default because it can be a bit noisy,
-    and it doesn't always indicate a bug in the program. However, it's
-    generally considered good practice to cover all the cases in your
-    functions, and it is switched on by :ghc-flag:`-W`.
+The error covers the constructs that allow several alternatives: the
+equations of a function, a ``case`` expression, ``\case`` and
+``\cases`` and a multi-way if, and the guards of a pattern binding. A
+construct with a single pattern, a lambda, a pattern binding or a lazy
+pattern, may still fail at runtime; :ghc-flag:`-Wincomplete-uni-patterns`
+warns about those, and :ghc-flag:`-Wincomplete-record-updates` about a
+record update that can fail. A match that is complete only by an
+invariant the compiler cannot see gets a final alternative that calls
+``error``, or a ``COMPLETE`` pragma (see :ref:`complete-pragma`) when
+pattern synonyms cover the type.
 
 
 .. ghc-flag:: -Wincomplete-uni-patterns
@@ -1037,10 +1038,11 @@ cases are:
 
     :since: 7.2
 
-    The flag :ghc-flag:`-Wincomplete-uni-patterns` is similar to
-    :ghc-flag:`-Wincomplete-patterns`, except that it applies only to
-    lambda-expressions and pattern bindings, constructs that only allow a
-    single pattern: ::
+    The flag :ghc-flag:`-Wincomplete-uni-patterns` warns about a
+    pattern match that might fail at runtime in a lambda-expression or a
+    pattern binding, the constructs that only allow a single pattern (a
+    match with several alternatives that can fail is an error, see
+    :ref:`incomplete patterns <incomplete-patterns>`): ::
 
         h = \[] -> 2
         Just k = f y

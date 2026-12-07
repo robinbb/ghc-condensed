@@ -2,6 +2,7 @@ module Stream (Stream, carry, addStream, rationalToStream,
                 streamToFloat, addFiniteStream, negate', average) where
 
 import Prelude (fromInteger, negate)
+import Prelude (error)
 
 import Data.List (foldr, length, map, take, (++))
 import Data.Bool (Bool, not, otherwise, (&&), (||))
@@ -46,6 +47,7 @@ addStream :: Stream -> Stream -> Stream
 addStream (x1:x2:x3:xs) (y1:y2:y3:ys) = (u+c):(addStream (x2:x3:xs) (y2:y3:ys))
                                 where u = interim x1 x2 y1 y2
                                       c = carry x2 x3 y2 y3
+addStream _ _ = error "addStream: unexpected arguments"
 
 
 
@@ -60,6 +62,7 @@ carry x1 x2 y1 y2
         |t==(-1) && not (minus1 x2 y2) = 0
         |t==0                           = 0
         where t = x1+y1
+carry _ _ _ _ = error "carry: unexpected arguments"
 
 
 
@@ -74,6 +77,7 @@ interim x1 x2 y1 y2
                 |t==(-1) && not (minus1 x2 y2) = -1
                 |t==0                           = 0
                 where t = x1+y1
+interim _ _ _ _ = error "interim: unexpected arguments"
 
 
 
@@ -118,6 +122,7 @@ add' :: Stream -> Stream -> Stream
 add' u v = normalise (f u v)
        where f [] [] = []
              f (x:xs) (y:ys) = (x+y):f xs ys
+             f _ _ = error "f: unexpected arguments"
 
 
 -- Normalise the sum
@@ -126,6 +131,7 @@ normalise = foldr f [0]
             where f x (y:ys) = (u:v:ys)
                               where u = (x+y) `div` 2
                                     v = (x+y) `mod` 2
+                  f _ _ = error "f: unexpected arguments"
 
 
 -- Negate a stream
@@ -143,6 +149,7 @@ average xs ys = div2 (add xs ys)
 -- Addition of two streams, using [-2,-1,0,1,2]
 add :: Stream -> Stream -> Stream
 add (x:xs) (y:ys) = (x+y):(add xs ys)
+add _ _ = error "add: unexpected arguments"
 
 
 -- Then divided by 2, [-2,-1,0,1,2] -> [-1,0,1]
@@ -160,6 +167,7 @@ div2 ((-1):(-1):xs)     = div2 ((-2):1:xs)
 div2 ((-1):0:xs)        = div2 (0:(-2):xs)
 div2 ((-1):1:xs)        = div2 (0:(-1):xs)
 div2 ((-1):2:xs)        = div2 (0:0:xs)
+div2 _ = error "div2: unexpected argument"
 
 
 

@@ -248,12 +248,14 @@ ToDo: what happens if a Call turns up ???
 >         else  eval co de args 
 >                    (lkup alts (get_head 
 >                                    (eval co de new_args functional_param)))
+> eval _ _ _ _ = error "eval: unexpected arguments"
 
 Auxiliary for evaluating Case expressions.
 
 > get_head Zero                  = RZero
 > get_head One                   = ROne
 > get_head (Case ((Par n):_) _)  = RP n
+> get_head _ = error "get_head: unexpected argument"
 
 Copy args based on directions in a list of selectors.
 Also returns a boolean which is True if an Empty has been
@@ -274,6 +276,7 @@ corresponding output position.
 >           = case args !! (n-1) of
 >                Empty -> cax True ps (Empty:res)
 >                other -> cax empty ps (other:res)
+>        cax _ _ _ = error "cax: unexpected arguments"
 
 > lkup env k = head ( [v | (kk,v) <- env, kk == k] ++ 
 >                       [error ( "Can't look up " ) ] )
@@ -540,10 +543,12 @@ arguments.
 >     in
 >         NBranch sels (map (expand_pfx_tree n_minus_1 w i enums . mk_trivial_tree) 
 >                        new_sels)
+> expand_pfx_tree _ _ _ _ _ = error "expand_pfx_tree: unexpected arguments"
 
 > upd :: Int -> [a] -> a -> [a]
 > upd 0 (y:ys) x = x:ys
 > upd n (y:ys) x = y:upd (n-1) ys x
+> upd _ _ _ = error "upd: unexpected arguments"
 
 In the second phase, the prefix trees are traversed to generate
 CDS templates (full of Magic, but no Zero or One).
@@ -612,6 +617,7 @@ first need to count the @Magic@s.
 > 
 > count_magic Magic             = 1
 > count_magic (Case sels alts)  = sum (map (count_magic . snd) alts)
+> count_magic _ = error "count_magic: unexpected argument"
 
 We don't expect to see anything else at this stage.
 Now make $2^n$ lists, each of length $n$, each with a different
@@ -630,6 +636,7 @@ sequence of @Zero@s and @One@s.  Use these to label the
 >                      in  (l2, a_done:as_done)
 >        lalt l0 (ret, cds) = case label_cds cds l0 of 
 >                               (l1, cds_done) -> (l1, (ret, cds_done))
+> label_cds _ _ = error "label_cds: unexpected arguments"
 
 Finally:
 

@@ -12,6 +12,7 @@
 module Parser ( parse, P ) where
 import Control.Monad ((>>))
 import Prelude (fromInteger, negate)
+import Prelude (error)
 import Data.List (foldr, map, replicate, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (snd)
@@ -81,8 +82,7 @@ alex	:: { (Maybe (AlexPosn,Code), [Directive], Scanner, Maybe (AlexPosn,Code)) }
 	: maybe_code directives macdefs scanner maybe_code { ($1,$2,$4,$5) }
 
 maybe_code :: { Maybe (AlexPosn,Code) }
-	: CODE				{ case $1 of T pos (CodeT code) ->
-						Just (pos,code) }
+	: CODE				{ case $1 of { T pos (CodeT code) -> Just (pos,code); _ -> unexpectedToken } }
 	| {- empty -}			{ Nothing }
 
 directives :: { [Directive] }
@@ -151,7 +151,7 @@ startcode :: { String }
 	| ID	 			{ $1 }
 
 rhs	:: { (AlexPosn, Maybe Code) }
-	: CODE 				{ case $1 of T pos (CodeT code) -> (pos, Just code) }
+	: CODE 				{ case $1 of { T pos (CodeT code) -> (pos, Just code); _ -> unexpectedToken } }
 	| ';'				{ (tokPosn $1, Nothing) }
 
 context :: { Maybe CharSet, RExp, RightContext RExp }
@@ -165,8 +165,7 @@ left_ctx :: { CharSet }
 right_ctx :: { RightContext RExp }
 	: '$'		{ RightContextRExp (Ch (charSetSingleton '\n')) }
 	| '/' rexp	{ RightContextRExp $2 }
-        | '/' CODE	{ RightContextCode (case $2 of
-						T _ (CodeT code) -> code) }
+        | '/' CODE	{ RightContextCode (case $2 of { T _ (CodeT code) -> code; _ -> unexpectedToken }) }
 	| {- empty -}	{ NoRightContext }
 
 rexp	:: { RExp }
@@ -235,7 +234,7 @@ sets	:: { [CharSet] }
 
 smac	:: { (AlexPosn,String) }
  	: '.'				{ (tokPosn $1, ".") }
-	| SMAC				{ case $1 of T p (SMacT s) -> (p, s) }
+	| SMAC				{ case $1 of { T p (SMacT s) -> (p, s); _ -> unexpectedToken } }
 
 {
 happyError :: P a
@@ -263,5 +262,11 @@ lookupEncoding s = case map toLower s of
   "utf-8"      -> return UTF8
   "utf8"       -> return UTF8
   _            -> failP ("encoding " ++ show s ++ " not supported")
+
+-- The grammar hands each action the kind of token it names (CODE is
+-- T _ (CodeT _), SMAC is T _ (SMacT _)); the catch-alls are for the
+-- exhaustiveness check.
+unexpectedToken :: a
+unexpectedToken = error "Parser: unexpected token"
 
 }

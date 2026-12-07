@@ -29,6 +29,7 @@ gen :: [Format] -> Q Exp
 gen [D]   = [| \n -> show n |]
 gen [S]   = [| \s -> s |]
 gen [L s] = stringE s
+gen _ = error "gen: unexpected argument"
 
 -- Here we generate the Haskell code for the splice
 -- from an input format string.

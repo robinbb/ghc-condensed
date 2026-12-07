@@ -2,6 +2,7 @@
 module Main (main) where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))
@@ -30,4 +31,5 @@ makeTupleOrExpr :: [Expr] -> Maybe Token -> Expr
 makeTupleOrExpr [e] Nothing = e
 makeTupleOrExpr es@(_:_) (Just t) = E10 (spanning es t)
 makeTupleOrExpr es@(_:_) Nothing  = E10 (getSpan es)
+makeTupleOrExpr _ _ = error "makeTupleOrExpr: unexpected arguments"
 

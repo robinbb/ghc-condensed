@@ -20,6 +20,7 @@
 module Raster(draw,cdraw) where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Char (Char)
 import Data.Function ((.))
@@ -76,6 +77,7 @@ cout (x,y) w (Q_Sub a l) = e . f . g . h
     g = cout (x  ,y+n) n (l2)
     h = cout (x+n,y+n) n (l3)
     n = w `div` 2
+cout _ _ _ = error "cout: unexpected arguments"
 
 coutlines :: (Int,Int) -> Int -> Color -> [Int] -> [Int]
 coutlines (x,y) l colour = \next -> x:y:l:r:g:b:next
@@ -103,6 +105,7 @@ out (x,y) w (Q_Sub a l) = e . f . g . h
     g = out (x  ,y+n) n (l2)
     h = out (x+n,y+n) n (l3)
     n = w `div` 2
+out _ _ _ = error "out: unexpected arguments"
 
 outlines :: (Int,Int) -> Int -> Color -> [Int] -> [Int]
 outlines (x,y) l s = \n -> x:y:l:l:(shade s):n

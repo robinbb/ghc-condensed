@@ -8,6 +8,7 @@ import Data.Functor (Functor)
 import Data.String (String)
 
 import Control.Applicative
+import Prelude (error)
 
 data Box a = Box a
   deriving Functor
@@ -41,3 +42,4 @@ run
   <*> mb pure x3
   <*> mb pure x4
   <*> mb pure x5
+run _ = error "run: unexpected argument"

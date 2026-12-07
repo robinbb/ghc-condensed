@@ -11,3 +11,11 @@ Plugin shutdown for module TcPlugin_InitStop_NoCode_aux
 Plugin starting for module TcPlugin_InitStop_NoCode
 Plugin post-tc for module TcPlugin_InitStop_NoCode
 Plugin shutdown for module TcPlugin_InitStop_NoCode
+TcPlugin_InitStop_NoCode.hs:13:1: error: [GHC-62161]
+    Pattern match(es) are non-exhaustive
+    In an equation for ‘f’: Patterns of type ‘Bool’ not matched: False
+
+TcPlugin_InitStop_NoCode.hs:16:1: error: [GHC-62161]
+    Pattern match(es) are non-exhaustive
+    In an equation for ‘g’: Patterns of type ‘Bool’ not matched: True
+

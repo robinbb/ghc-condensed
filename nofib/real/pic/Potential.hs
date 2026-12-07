@@ -6,6 +6,7 @@
 module Potential (potential) where
 
 import Prelude (fromInteger, fromRational, negate)
+import Prelude (error)
 
 import Data.Bool (otherwise)
 import Data.Eq (Eq((==)))
@@ -62,6 +63,7 @@ vCycle phi rho n depth =
 laplacianOp :: Mesh -> Range -> Value
 laplacianOp mesh [iLo, i, iHi, jLo, j, jHi] =
         -(mesh!(iLo,j)+mesh!(i,jHi)+mesh!(i,jLo)+mesh!(iHi,j)-4*mesh!(i,j))
+laplacianOp _ _ = error "laplacianOp: unexpected arguments"
 
 
 -- subtract laplacian of mesh from mesh'
@@ -73,6 +75,7 @@ residual mesh mesh' n =
 	where
 	    residualOp mesh' mesh [iLo, i, iHi, jLo, j, jHi] =
 		mesh'!(i,j) - laplacianOp mesh [iLo, i, iHi, jLo, j, jHi]
+	    residualOp _ _ _ = error "residualOp: unexpected arguments"
 
 
 relax :: Phi -> Rho -> Indx -> Phi
@@ -82,6 +85,7 @@ relax mesh mesh' n =
 	    relaxOp mesh' mesh [iLo, i, iHi, jLo, j, jHi] =
 		0.25 * mesh'!(i,j) +
 	        0.25 * (mesh!(iLo,j)+mesh!(i,jLo)+mesh!(i,jHi)+mesh!(iHi,j))
+	    relaxOp _ _ _ = error "relaxOp: unexpected arguments"
 
 correct :: Phi -> Mesh -> Indx -> Indx -> Phi
 correct phi eCoarse n' nHalf =

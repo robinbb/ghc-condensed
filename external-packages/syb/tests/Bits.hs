@@ -3,6 +3,7 @@ module Bits (tests) where
 
 import Data.Eq ((==))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (concat, drop, length, map, take, (++))
 import Data.Tuple (fst)
@@ -95,6 +96,7 @@ fixedNat2bin p x | p>0 =
   ( ( if even x then Zero else One )
   : fixedNat2bin (p - 1) (x `div` 2)
   )
+fixedNat2bin _ _ = error "fixedNat2bin: unexpected arguments"
 
 
 -- Decode a natural

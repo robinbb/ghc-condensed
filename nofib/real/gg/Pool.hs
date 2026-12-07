@@ -1,6 +1,7 @@
 module Pool(poolGraph)  where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List ((++))
 import Data.Bool (otherwise)
@@ -62,3 +63,4 @@ outlineGraphs traces = aux traces
 			(pas,pbs) = aux ts
 			t = n*2
 			t' = n*2+1
+		aux _ = error "aux: unexpected argument"

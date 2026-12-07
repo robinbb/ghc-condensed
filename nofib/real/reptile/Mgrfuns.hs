@@ -10,6 +10,7 @@ module Mgrfuns(
        stringto, standout, textregion, textreset) where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (foldr, length, (++))
 import Data.Bool ((||))
@@ -46,6 +47,7 @@ dragcircle [x1,y1,x2,y2] =
 	circle [x1,y1,r]
         where
 	r = bcroot (square (diff x1 x2) + square (diff y1 y2))
+dragcircle _ = error "dragcircle: unexpected argument"
 
 dragline = "%l\n"
 

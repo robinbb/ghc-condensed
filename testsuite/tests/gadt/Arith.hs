@@ -113,10 +113,12 @@ bot = bot
 
 canFormsLam :: ISVAL v -> DER g v (TyArr ty1 ty2) -> ISLAMBDA v
 canFormsLam ISVALAbs _ = ISLAMBDA
+canFormsLam _ _ = error "canFormsLam: unexpected arguments"
 -- canFormsLam ISVALLit _ = bot         <== unfortunately I cannot catch this ... requires some exhaustiveness check :-(
 
 canFormsLit :: ISVAL v -> DER g v TyBase -> ISLIT v
 canFormsLit ISVALLit _ = ISLIT
+canFormsLit _ _ = error "canFormsLit: unexpected arguments"
 
 data NULL
 

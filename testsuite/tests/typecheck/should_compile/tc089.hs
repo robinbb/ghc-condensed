@@ -8,6 +8,7 @@ one :: a
 one = one
 
 head (x:xs) = x
+head _ = error "head: unexpected argument"
 
 bottom xs = head xs
 

@@ -8,6 +8,7 @@
 > import Type_defs
 
 > import Core_datatype ()
+> import Prelude (error)
 
 > infixr 9 <:
 
@@ -118,6 +119,7 @@ vanilla Maybe composed with IO fn
 >	= case f u of
 >		Ok t    -> Ok (( s , t ) , u )
 >		Bad err -> Bad err
+> _ |>| _ = error "|>|: unexpected arguments"
 
 
 
@@ -235,6 +237,7 @@ split a list on a given element
 >			[]    -> [[a]]
 
 > split _ [] = []
+> split _ _ = error "split: unexpected arguments"
 
 
 
@@ -266,6 +269,7 @@ append a character to the end of a list
 
 > genuid ( ins , rsps , ( gno : gnoL ) )
 >	= ( ( ins , rsps , gnoL ) , Ok ( show gno ) , [] )
+> genuid _ = error "genuid: unexpected argument"
 
 
 

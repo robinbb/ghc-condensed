@@ -10,6 +10,7 @@ import Data.Int (Int)
 
 import Data.Kind (Type)
 import Data.Proxy
+import Prelude (error)
 
 newtype Rep (ki :: kon -> Type) (phi :: Nat -> Type) (code :: [[Atom kon]])
   = Rep (NS (PoA ki phi) code)
@@ -94,3 +95,4 @@ instance Family Singl FamRoseInt CodesRoseInt where
                                          El (Leaf x)   -> Rep (pat3 (NA_K (SInt x) :* NP0))
                  IdxListRoseInt -> \case El []     -> Rep (pat2 NP0)
                                          El (x:xs) -> Rep (pat1 (NA_I (El x) :* (NA_I (El xs) :* NP0)))
+                 _ -> error "sfrom': unexpected value"

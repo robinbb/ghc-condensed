@@ -4,6 +4,7 @@ module T10997_1 where
 import Data.Maybe (Maybe)
 
 import T10997_1a
+import Prelude (error)
 
 {- With ghc-7.10.2:
 
@@ -16,3 +17,4 @@ import T10997_1a
 
 bar :: (Showable a) => Maybe a -> Maybe a
 bar (Just' a) = Just' a
+bar _ = error "bar: unexpected argument"

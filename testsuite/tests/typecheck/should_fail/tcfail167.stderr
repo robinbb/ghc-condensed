@@ -1,5 +1,5 @@
 
-tcfail167.hs:17:14: error: [GHC-40564]
+tcfail167.hs:16:14: error: [GHC-40564]
     • Inaccessible code in
         a pattern with constructor: C2 :: T Float,
         in an equation for ‘inaccessible’

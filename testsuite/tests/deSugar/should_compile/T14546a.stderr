@@ -30,7 +30,7 @@ T14546a.hs:27:7: error: [GHC-53633]
     Pattern match is redundant
     In a case alternative: 2 -> ...
 
-T14546a.hs:29:4: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+T14546a.hs:29:4: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a case alternative: Patterns of type ‘Integer’ not matched: 0
 
@@ -42,7 +42,7 @@ T14546a.hs:31:7: error: [GHC-53633]
     Pattern match is redundant
     In a case alternative: 2 -> ...
 
-T14546a.hs:33:4: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+T14546a.hs:33:4: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a case alternative: Patterns of type ‘Integer’ not matched: 3
 

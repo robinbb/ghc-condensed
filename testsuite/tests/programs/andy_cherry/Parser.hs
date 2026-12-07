@@ -57,9 +57,11 @@
  readString ('\\':'"':r) str = readString r ('"':str)
  readString ('"':r) str     = StringToken (reverse str) : pgnLexer r
  readString (c:r) str       = readString r (c:str)
+ readString _ _ = error "readString: unexpected arguments"
 
  readComment ('}':r) str = CommentToken (revwords str []) : pgnLexer r
  readComment (c:r) str = readComment r (c:str)
+ readComment _ _ = error "readComment: unexpected arguments"
 
  revwords (c:r) wds
     | isSpace c = revwords r wds

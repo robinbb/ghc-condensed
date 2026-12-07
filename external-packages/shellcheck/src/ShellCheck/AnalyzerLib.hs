@@ -21,6 +21,7 @@
 module ShellCheck.AnalyzerLib where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Tuple (fst, snd)
 import Data.Bool (Bool(False, True), not, (&&), (||))
@@ -319,7 +320,9 @@ determineShell fallbackShell t = fromMaybe Bash $
     getCandidate t@T_Script {} = fromShebang t
     getCandidate (T_Annotation _ annotations s) =
         headOrDefault (fromShebang s) [s | ShellOverride s <- annotations]
+    getCandidate _ = error "getCandidate: unexpected argument"
     fromShebang (T_Script _ (T_Literal _ s) _) = executableFromShebang s
+    fromShebang _ = error "fromShebang: unexpected argument"
 
 -- Given a root node, make a map from Id to parent Token.
 -- This is used to populate parentMap in Parameters
@@ -333,6 +336,7 @@ getParentTree t =
         case x of
           _:rest -> case rest of []    -> put (rest, map)
                                  (x:_) -> put (rest, Map.insert (getId t) x map)
+          _ -> error "post: unexpected value"
 
 -- Given a root node, make a map from Id to Token
 getTokenMap :: Token -> Map.Map Id Token

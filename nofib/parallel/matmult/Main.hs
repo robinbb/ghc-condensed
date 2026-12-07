@@ -179,6 +179,7 @@ prodEscalar v1 v2 = sum (zipWith (*) v1 v2)
 ------- foldl, strict in head element
 foldl1' :: NFData a => (a->a->a) -> [a] -> a
 foldl1' f (x:xs) = foldl' f x xs
+foldl1' _ _ = error "foldl1': unexpected arguments"
 
 foldl'           ::  NFData a => (a -> b -> a) -> a -> [b] -> a
 foldl' f a []     = a

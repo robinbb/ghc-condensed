@@ -2,7 +2,6 @@
 {-# LANGUAGE BangPatterns #-}
 {-# OPTIONS_GHC -Wno-x-internalDebugShowMessages #-}
 {-# OPTIONS_GHC -Wno-incomplete-uni-patterns #-}
-{-# OPTIONS_GHC -Wno-incomplete-patterns #-}
 {-# OPTIONS_GHC -Wno-orphans #-}
 {-# OPTIONS_GHC -Wno-x-partial #-}
 
@@ -506,6 +505,7 @@ changeAddDecl3 libdir top = do
       f d (l1:l2:ls) = (l1:d:l2':ls)
         where
           l2' = setEntryDP l2 (DifferentLine 2 0)
+      f _ _ = error "changeAddDecl3: fewer than two declarations"
 
       replaceTopLevelDecls :: ParsedSource -> Transform ParsedSource
       replaceTopLevelDecls m = return $ insertAt f m decl'

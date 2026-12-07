@@ -5,26 +5,31 @@ module ShouldCompile where
 
 import Data.Eq ((==))
 import Prelude (fromInteger, fromRational)
+import Prelude (error)
 
 f 1 1.1 = []
 f 2 2.2 = []
 f 3 3.3 = []
 f 4 4.4 = []
+f _ _ = error "f: unexpected arguments"
 
 g 11111111111111111111111 1.11111111111111111 = []
 g 22222222222222222222222 2.22222222222222222 = []
 g 33333333333333333333333 3.33333333333333333 = []
 g 44444444444444444444444 4.44444444444444444 = []
+g _ _ = error "g: unexpected arguments"
 
 h 'a'       ""                  = []
 h '\''      "foo"               = []
 h '"'       ('b':'a':'r':[])    = []
 h '\o250'   blob                = []
+h _ _ = error "h: unexpected arguments"
 
 i 1 1.1     = []
 i 2 2.2     = []
 i 1 0.011e2 = []
 i 2 2.20000 = []
+i _ _ = error "i: unexpected arguments"
 
 {-
 j one@1 oneone@1.1

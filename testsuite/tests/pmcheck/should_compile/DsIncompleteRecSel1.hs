@@ -4,6 +4,7 @@ module DsIncompleteRecSel1 where
 
 import Data.Eq ((==))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Bool (Bool(False, True))
 import Data.Int (Int)
@@ -29,3 +30,4 @@ pattern N{n} = (n :: Int)
 nat :: Int -> Int
 nat 0   = 1
 nat a@N{} = n a
+nat _ = error "nat: unexpected argument"

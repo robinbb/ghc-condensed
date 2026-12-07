@@ -4,6 +4,7 @@
 
 import Control.Monad (fail, (>>=))
 import Prelude (fromInteger)
+import Prelude (error)
 import Data.List (dropWhile, foldr, head, span, tail, zipWith3, (!!))
 import Data.Bool ((||))
 import Data.Function (const, ($))
@@ -35,6 +36,7 @@ spiral (Wheel s ms ns:ws) ps qs input =
   -- but GHC doesn't know that. We do this so that stuff
   -- isn't floated to top-level into a CAF.
   q = min (input^4) (head qs)
+spiral _ _ _ _ = error "spiral: unexpected arguments"
 
 squares :: [Int] -> [Int]
 squares primes = [p*p | p <- primes]

@@ -1,5 +1,6 @@
 module Solve(solve,alt) where
 import Prelude (fromInteger)
+import Prelude (error)
 import Data.Eq (Eq((==)))
 import Prelude (Fractional((/)), Num((*), (+), (-)))
 import Numbers
@@ -28,5 +29,6 @@ alt (Plt _ (l1:l2:_)) p =
 	where
 	sl1 = s(l1) ; hl1 = h(l1) ; hl2 = h(l2)
 	[(lambda,mu)] = solve hl1 hl2 (p-sl1)
+alt _ _ = error "alt: unexpected arguments"
 	-- this is always solvable
 

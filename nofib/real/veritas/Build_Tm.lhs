@@ -29,6 +29,7 @@
 
 > build_trm ( SG sg ) oth
 >	= error ("Error: " ++ unparse sg oth ++ "|\n")
+> build_trm _ _ = error "build_trm: unexpected arguments"
 
 
 
@@ -129,6 +130,7 @@ have to deduce term if not explicitely given (type is U-1)
 
 > build_trm' ( SG isg ) oth
 >	= error ("Unimplemented construction: " ++ unparse' isg oth ++ "|\n")
+> build_trm' _ _ = error "build_trm': unexpected arguments"
 
 
 

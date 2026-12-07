@@ -2,6 +2,7 @@
 {-# LANGUAGE MagicHash #-}
 
 import Prelude (fromInteger)
+import Prelude (error)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (otherwise)
 import System.IO (IO, print)
@@ -28,4 +29,5 @@ collectWeaks = \w -> getClosureData w >>= go []
     go acc w@(WeakClosure {weakLink})
       | Just next <- weakLink = getBoxedClosureData next >>= go (w:acc)
       | otherwise = return (w:acc)
+    go _ _ = error "go: unexpected arguments"
 

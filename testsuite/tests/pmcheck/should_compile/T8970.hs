@@ -1,5 +1,4 @@
 {-# LANGUAGE GADTs, TypeFamilies #-}
-{-# OPTIONS_GHC -fwarn-incomplete-patterns #-}
 
 module T8970 where
 

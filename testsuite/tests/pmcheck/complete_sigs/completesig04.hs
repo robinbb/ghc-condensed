@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -Wincomplete-patterns -fforce-recomp #-}
+{-# OPTIONS_GHC -fforce-recomp #-}
 -- Test that a COMPLETE pragma over constructors of different types is a valid
 -- declaration, but that it's not suggested in any warning.
 module TyMismatch where

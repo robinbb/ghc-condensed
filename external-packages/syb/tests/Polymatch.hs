@@ -33,6 +33,7 @@ fromConstrL l = unIDL . gunfold k z
     f' = case cast x of
           (Just x') -> Just (f x')
           _         -> Nothing
+  k _ = error "k: unexpected argument"
 
 
 -- Helper datatype

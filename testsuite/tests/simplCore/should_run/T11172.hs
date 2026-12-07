@@ -1,5 +1,4 @@
 {-# LANGUAGE UnboxedTuples #-}
-{-# OPTIONS_GHC -fno-warn-incomplete-patterns #-}
 module Main where
 
 import Data.Either (Either(Left, Right))
@@ -8,6 +7,7 @@ import Data.Int (Int)
 import Data.String (String)
 import Text.Show (Show)
 import System.IO (IO, print)
+import Prelude (error)
 
 data JSONState = JSONState [()] () () deriving Show
 
@@ -27,6 +27,7 @@ wks_s6yS ww_s6yH =
         Right r_a4aB -> eta_B1 (Right (r_a4aB, ()), ())
     of
         Right ww_s6ze -> (# ww_s6ze #)
+        _ -> error "wks_s6yS: unexpected value"
 
 ks_a49u :: (Either a b, t) -> Either a1 (Either a b, JSONState)
 ks_a49u (ww_s6yH, _) = case wks_s6yS ww_s6yH of
@@ -39,6 +40,7 @@ wks_s6z7 ww_s6yW = case (
         Right _ -> ks_a49u (ww_s6yW, JSONState [] () ())
     ) of
         Right ww_s6zh -> (# ww_s6zh #)
+        _ -> error "wks_s6z7: unexpected value"
 
 ks_X3Sb :: Either () Int -> Either String (Either () Int, JSONState)
 ks_X3Sb ww_s6yW = case wks_s6z7 ww_s6yW of

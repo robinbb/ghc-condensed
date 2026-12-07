@@ -78,6 +78,7 @@ fromCapture (Ann _ x) = fromCapture x
 fromCapture (Value x) = x
 fromCapture (Missing x) = x
 fromCapture (Ctor x _) = x
+fromCapture _ = error "fromCapture: unexpected argument"
 
 
 -- | Remove all Missing values by using any previous instances as default values

@@ -20,6 +20,7 @@ import qualified Data.Set
 sieve :: [Integer]
 sieve = sieve' [2..]
         where sieve' (x:xs) = x:(sieve' . filter (\n -> n `mod` x /= 0) $ xs)
+              sieve' _ = error "sieve': unexpected argument"
 
 -- sum (take 5555 sieve)
 -- 143086552
@@ -42,6 +43,7 @@ primes2 = 2:(filter (not . multiple primes2) [3,5..])
           where multiple (x:xs) n  | x*x > n = False
                                    | n `mod` x == 0 = True
                                    | otherwise = multiple xs n
+                multiple _ _ = error "multiple: unexpected arguments"
 -- sum (take 5555 primes2)
 -- 143086552
 -- (0.56 secs, 22138868 bytes)

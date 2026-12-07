@@ -6,6 +6,7 @@ alistind, initalist, mark, unmark, sqid, sqas, btlocate, newas,
        pam, put, ineights, tpatformat, rot, inv, turn, squas, inbox) where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (drop, map, take, (++))
 import Data.Char (Char)
@@ -75,6 +76,7 @@ sqas x y = [tlx x, tly y]
 
 sqid :: [Int] -> (Int,Int)
 sqid [x,y] = (tlidy y, tlidx x)
+sqid _ = error "sqid: unexpected argument"
 
 -- squas returns the coordinates associated with a particular
 -- tilist square.
@@ -87,9 +89,11 @@ squas (ln1,ln2) = [tpxorig + ln2 * tpxygap, tpyorig + ln1 * tpxygap]
 
 btlocate :: [Int] -> [Int]
 btlocate [x,y] = if inbigtile x y then sqas x y else [0,0]
+btlocate _ = error "btlocate: unexpected argument"
 
 put :: [Int] -> [[Int]] -> [Char]
 put [x,y] = place x y
+put _ = error "put: unexpected argument"
 
 -- for grouping tiles in rows for printing them out
 
@@ -129,6 +133,7 @@ inbox [xp,yp] = inbox' 1
                   else inbox' (n+1)
                   where
                   [x,y,w,h] = picbox n
+inbox _ = error "inbox: unexpected argument"
 
 tpatformat :: [[Int]] -> [Char]
 tpatformat [] = ""
@@ -137,6 +142,7 @@ tpatformat (ln:lns) = formline ln ++ "\n" ++ tpatformat lns
                       formline (n:ns) = if (ns /= []) then
                                           show n ++ " " ++ formline ns
 				        else show n
+                      formline _ = error "formline: unexpected argument"
 
 pam :: (a -> b -> c) -> [a] -> b -> [c]
 pam f xs y = map (\x -> f x y) xs --CR

@@ -7,6 +7,7 @@ module QuasiExpr where
 import Data.String (String)
 import Text.Show (Show)
 import Prelude (Integer, Integral(div), Num((*), (+), (-)), undefined)
+import Prelude (error)
 
 import Language.Haskell.TH
 import Language.Haskell.TH.Quote
@@ -31,6 +32,7 @@ eval (BinopExpr op x y) = (opToFun op) (eval x) (eval y)
     opToFun SubOp = (-)
     opToFun MulOp = (*)
     opToFun DivOp = div
+eval _ = error "eval: unexpected argument"
 
 expr = QuasiQuoter parseExprExp undefined undefined undefined
 

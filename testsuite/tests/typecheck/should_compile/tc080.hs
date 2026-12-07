@@ -4,6 +4,7 @@
 module ShouldSucceed where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (all, dropWhile, length, map, null, tail, (++))
 import Data.Bool (Bool(True))
@@ -25,6 +26,7 @@ class Parse a where
 
        parseFile string | all forced x = x
                        where x = map parseLine (lines' string)
+       parseFile _ = error "parseFile: unexpected argument"
        parseLine = pl . parse where pl (a,_) = a
        parse = parseType . whiteSpace
        forced x = True
@@ -33,9 +35,11 @@ instance Parse Int where
        parseType str = pl (span' isDigit str)
                where    pl (l,r) = (strToInt l,r)
        forced n | n>=0 = True
+       forced _ = error "forced: unexpected argument"
 
 instance Parse Char where
        parseType (ch:str) = (ch,str)
+       parseType _ = error "parseType: unexpected argument"
        forced n = True
 
 instance (Parse a) => Parse [a] where
@@ -47,6 +51,7 @@ separatedBy :: Char -> String -> [String]
 separatedBy ch [] = []
 separatedBy ch xs = twaddle ch (span' (\x->x/=ch) xs)
                where    twaddle ch (l,_:r) = l:separatedBy ch r
+                        twaddle _ _ = error "twaddle: unexpected arguments"
 
 whiteSpace :: String -> String
 whiteSpace = dropWhile isSpace

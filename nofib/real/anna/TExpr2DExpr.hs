@@ -6,6 +6,7 @@
 
 module TExpr2DExpr where
 import Prelude (fromInteger)
+import Prelude (error)
 import Data.List (concat, drop, length, map, take, zip, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Eq (Eq((==)))
@@ -47,6 +48,7 @@ txGetInstantiations simplest usage
                          DXFunc (drop basis_arity dxss2) dxt2)
                    else (dxss2, dxt2)
             in  gi dxt1 new_dxt2 ++ concat (myZipWith2 gi dxss1 new_dxss2)
+        gi _ _ = error "gi: unexpected arguments"
 
         consistent acc [] = acc
         consistent acc ((v,dx):rest)

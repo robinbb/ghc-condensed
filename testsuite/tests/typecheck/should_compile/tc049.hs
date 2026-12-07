@@ -1,6 +1,7 @@
 module ShouldSucceed where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Bool (Bool(False, True))
 import Data.Eq (Eq((==)))
@@ -32,6 +33,7 @@ mem3 x [] = False
 mem3 x (y:ys) = if [x] == [y] then mem4 x ys else False
 
 mem4 y (x:xs) = mem3 y xs
+mem4 _ _ = error "mem4: unexpected arguments"
 
 ---------------------------------------
 

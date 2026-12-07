@@ -2333,6 +2333,7 @@ readAndOr = do
             readLineBreak
             return $ case op of T_AND_IF id -> T_AndIf id
                                 T_OR_IF  id -> T_OrIf id
+                                _ -> error "readAndOr: unexpected value"
 
     return $ if null annotations
                 then andOr

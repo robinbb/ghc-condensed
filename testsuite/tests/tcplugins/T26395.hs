@@ -6,7 +6,6 @@
 
 {-# OPTIONS_GHC -fplugin=T26395_Plugin #-}
 
-{-# OPTIONS_GHC -Wincomplete-patterns #-}
 
 module T26395 where
 

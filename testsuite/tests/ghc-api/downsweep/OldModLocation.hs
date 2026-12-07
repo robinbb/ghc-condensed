@@ -8,6 +8,7 @@ import Data.Function (($), (.))
 import Control.Monad (mapM_)
 import Data.Eq (Eq((/=)))
 import Data.String (String)
+import Prelude (error)
 import GHC
 import GHC.Driver.Make
 import GHC.Driver.Session
@@ -70,3 +71,4 @@ main = do
 writeMod :: [String] -> IO ()
 writeMod src@(head -> stripPrefix "module " -> Just (takeWhile (/=' ') -> mod))
   = writeFile (mod++".hs") $ unlines src
+writeMod _ = error "writeMod: not a module"

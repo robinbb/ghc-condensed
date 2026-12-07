@@ -2,6 +2,6 @@
 module M where {
 ;;;;;;;;import Prelude;;x = 1;;y = 2;
 v = do {;;;;;;;;;;;;;;;;;;;;;;;x <- [1];;return x;;};
-f x = case x of { ;;;;;;2 -> 'a';;;;;;3->'b';;;;;;;;;;;};;;
+f x = case x of { ;;;;;;2 -> 'a';;;;;;3->'b';;;;;;;;;;; _ -> error "f: unexpected value" };;;
 g x = case x of { ;;;;;;;;;; _ -> "aa"; }
 }

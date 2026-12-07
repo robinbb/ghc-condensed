@@ -89,6 +89,7 @@ instance TestEquality SColor where
 E %==% E = True
 T c1 a1 x1 b1 %==% T c2 a2 x2 b2 =
   isJust (testEquality c1 c2) && a1 %==% a2 && x1 == x2 && b1 %==% b2
+_ %==% _ = error "%==%: unexpected arguments"
 
 instance Eq a => Eq (RBSet a) where
   (Root t1) == (Root t2) = t1 %==% t2
@@ -144,6 +145,7 @@ balanceL B (IN R a x (T R b y c)) z d = IN R (T B a x b) y (T B c z d)
 balanceL c (IN B a x b) z d           = IN c (T B a x b) z d
 balanceL c (IN R a@(T B _ _ _) x b@(T B _ _ _)) z d = IN c (T R a x b) z d
 balanceL c (IN R a@E x b@E) z d       = IN c (T R a x b) z d
+balanceL _ _ _ _ = error "balanceL: unexpected arguments"
 
 
 balanceR :: SColor c -> CT n c1 a -> a -> IR n a -> IR (Incr c n) a
@@ -152,6 +154,7 @@ balanceR B a x (IN R b y (T R c z d)) = IN R (T B a x b) y (T B c z d)
 balanceR c a x (IN B b z d)           = IN c a x (T B b z d)
 balanceR c a x (IN R b@(T B _ _ _) z d@(T B _ _ _)) = IN c a x (T R b z d)
 balanceR c a x (IN R b@E z d@E)       = IN c a x (T R b z d)
+balanceR _ _ _ _ = error "balanceR: unexpected arguments"
 
 
  -- DELETION --
@@ -225,6 +228,7 @@ remove (T B E _ E) = DEE
 remove (T B E _ (T R a x b)) = DT B a x b
 remove (T B (T R a x b) _ E) = DT B a x b
 remove (T color l y r) = bubbleL color (removeMax l) (max l) r
+remove _ = error "remove: unexpected argument"
 
 -- remove the maximum element of the tree
 removeMax :: CT n c a -> DT n a
@@ -240,6 +244,7 @@ redden :: CT (S n) c a -> DT n a
 redden (T B a x y)  = DT R a x y
 redden (T BB a x y) = DT B a x y
 redden (T R a x y)  = DT NB a x y
+redden _ = error "redden: unexpected argument"
 
 -- assert that a tree is red. Dynamically fail otherwise
 -- this is a cheat that Haskell let's us get away with, but Agda
@@ -260,6 +265,7 @@ dbalanceL BB (DT NB a@(T B _ _ _) x (T B b y c)) z d =
   case (dbalanceL B (redden a) x b) of
     r@(DT R _ _ _)  -> DT B (assertRed r)  y (T B c z d)
     (DT B a1 x1 y1) -> DT B (T B a1 x1 y1) y (T B c z d)
+    _ -> error "dbalanceL: unexpected value"
 -- fall through cases (same as insert)
 dbalanceL c (DT B a x b) z d                         = DT c (T B a x b) z d
 dbalanceL c (DT R a@(T B _ _ _) x b@(T B _ _ _)) z d = DT c (T R a x b) z d
@@ -278,6 +284,7 @@ dbalanceR BB a x (DT NB (T B b y c) z d@(T B _ _ _)) =
   case (dbalanceR B c z (redden d)) of
         r@(DT R _ _ _)  -> DT B (T B a x b) y (assertRed r)
         (DT B a1 x1 y1) -> DT B (T B a x b) y (T B a1 x1 y1)
+        _ -> error "dbalanceR: unexpected value"
 
 dbalanceR c a x (DT B b z d)           = DT c a x (T B b z d)
 dbalanceR c a x (DT R b@(T B _ _ _) z d@(T B _ _ _)) = DT c a x (T R b z d)

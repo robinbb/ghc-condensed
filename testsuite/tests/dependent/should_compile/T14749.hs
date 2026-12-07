@@ -5,6 +5,7 @@ module T14749 where
 import Data.Maybe (Maybe(Nothing))
 
 import Data.Kind
+import Prelude (error)
 
 data KIND = STAR | KIND :> KIND
 
@@ -29,3 +30,4 @@ data TyRep k t where
 zero :: TyRep STAR a -> I a
 zero x = case x of
             TyApp TyMaybe _ -> Nothing
+            _ -> error "zero: unexpected value"

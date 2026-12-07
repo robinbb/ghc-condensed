@@ -3,6 +3,7 @@ module Move (
   showMoveInFull, showMoves, moveDetailsFor, kingincheck) where
 
 import Prelude (fromInteger, negate)
+import Prelude (error)
 
 import Data.List (any, concat, foldr, map, (++))
 import Data.Maybe (Maybe(Just, Nothing), maybe)
@@ -40,6 +41,7 @@ showMove withPiece (MoveInFull p@(c,k) sq (Move sq' mcp mpp)) =
 	(maybe "" (\pp -> "(" ++ showPiece pp ++ ")") mpp)
 
 showMoves (mif:mifs) = showMoveInFull mif ++ showMovesAfter mif mifs
+showMoves _ = error "showMoves: unexpected argument"
 
 showMovesAfter _ [] = ""
 showMovesAfter (MoveInFull p' sq' _) (mif@(MoveInFull p sq _):mifs) =

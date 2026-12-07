@@ -14,6 +14,7 @@ import Data.String (String)
 import Text.Read (read)
 import Text.Show (Show(show))
 import Prelude (Integral(toInteger), Num(fromInteger), seq)
+import Prelude (error)
 
 import Text.HTML.TagSoup.Type
 import Text.HTML.TagSoup.Options
@@ -116,6 +117,7 @@ output ParseOptions{..} x = (if optTagTextMerge then tagTextMerge else id) $ go 
             where (y,a) = chars $ next x
         go x | Just a <- fromWarn x = if optTagWarning then pos x $ TagWarning (fromString a) : go (next x) else go (next x)
         go x | isEof x = []
+        go _ = error "go: unexpected argument"
 
         atts :: ((Position,[Tag str]),[Out]) -> ( ((Position,[Tag str]),[Out]) , [(str,str)] )
         atts x | isAttName x = second ((a,b):) $ atts z
@@ -160,6 +162,7 @@ entityChr x s | isEntityNum x = chr_ $ read s
               | isEntityHex x = chr_ $ fst $ head $ readHex s
     where chr_ x | inRange (toInteger $ ord minBound, toInteger $ ord maxBound) x = chr $ fromInteger x
                  | otherwise = '?'
+entityChr _ _ = error "entityChr: unexpected arguments"
 
 
 isEof (_,[]) = True; isEof _ = False
@@ -183,6 +186,7 @@ fromChr (_,Char x:_) = Just x ; fromChr _ = Nothing
 fromWarn (_,Warn x:_) = Just x ; fromWarn _ = Nothing
 
 getEntityEnd (_,EntityEnd b:_) = b
+getEntityEnd _ = error "getEntityEnd: unexpected argument"
 
 
 -- Merge all adjacent TagText bits

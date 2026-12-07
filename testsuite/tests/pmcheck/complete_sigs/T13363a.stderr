@@ -1,4 +1,4 @@
 
-T13363a.hs:22:1: error: [GHC-53633]
+T13363a.hs:21:1: error: [GHC-53633]
     Pattern match is redundant
     In an equation for ‘catchAll’: catchAll _ = ...

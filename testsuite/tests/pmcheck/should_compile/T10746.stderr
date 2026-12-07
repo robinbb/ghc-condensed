@@ -1,4 +1,4 @@
-T10746.hs:12:10: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+T10746.hs:11:10: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a case alternative:
         Patterns of type ‘Bool’ not matched:

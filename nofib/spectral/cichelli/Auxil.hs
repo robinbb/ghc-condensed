@@ -1,6 +1,7 @@
 module Auxil where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (all, concat, foldr, head, last, length, map, (++))
 import Data.Maybe (Maybe(Just, Nothing))
@@ -30,6 +31,7 @@ freq c = assoc c freqtab
 
 assoc :: (Eq a) => a -> [(a,b)] -> b
 assoc x ((y,z):yzs) = if x == y then z else assoc x yzs
+assoc _ _ = error "assoc: unexpected arguments"
 
 assocm :: (Eq a) => a -> [(a,b)] -> Maybe b
 assocm x [] = Nothing

@@ -23,6 +23,7 @@ main = print =<< test
 
 f :: Bool -> Bool -> Bool
 f True = error "urk"
+f _ = error "f: unexpected argument"
 -- f False = \y -> y
 
 {-

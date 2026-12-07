@@ -16,6 +16,7 @@ mechvel@botik.ru
 
 import Control.Monad (fail, (>>=))
 import Prelude (fromInteger)
+import Prelude (error)
 import Data.List (map)
 import Data.Bool ((&&))
 import Data.Eq (Eq((==)))
@@ -48,6 +49,7 @@ main =  do
 
           max' [x]      = x
           max' (x:y:xs) = if x<y then max' (y:xs)  else  max' (x:xs)
+          max' _ = error "max': unexpected argument"
 
           -- boo = all test tripls    -- this tests gcdE
 	--

@@ -180,3 +180,4 @@ token display function used in debugging messages
 > disp_tk ( Rvd str ) = str
 
 > disp_tk ( Clr str ) = str
+> disp_tk _ = error "disp_tk: unexpected argument"

@@ -64,6 +64,7 @@ symbol (SG sg) i j
 	        else TM_Err "Malformed symbol"
 	  where
     	  share_map = get_share_map sg
+symbol _ _ _ = error "symbol: unexpected arguments"
 
 
 
@@ -74,6 +75,7 @@ symbol (SG sg) i j
 universe (SG sg) i
 	| i>=0 = TM (Constant (Univ i) [] []) (Constant (Univ (i+1)) [] []) sg
 	| i<0  = TM_Err "Malformed Universe"
+universe _ _ = error "universe: unexpected arguments"
 
 
 
@@ -210,6 +212,7 @@ outof _ = TM_Err " outof: argument invalid"
 
 bool_sm (SG sg)
 	= TM (Constant Bool' [] []) (Constant (Univ 0) [] []) sg
+bool_sm _ = error "bool_sm: unexpected argument"
 
 
 
@@ -220,10 +223,12 @@ bool_sm (SG sg)
 {- true formation -}
 
 true_sm (SG sg) = TM (Constant T [] []) (Constant Bool' [] []) sg
+true_sm _ = error "true_sm: unexpected argument"
 
 {- false formation -}
 
 false_sm (SG sg) = TM (Constant F [] []) (Constant Bool' [] []) sg
+false_sm _ = error "false_sm: unexpected argument"
 
 
 
@@ -323,6 +328,7 @@ equal (TM tm1 _ sg1) (TM tm2 _ sg2)
 	    	TM (Binary' Eq' tm1 tm2 [] []) (Constant Bool' [] []) sg1
 	    else
 		TM_Err "Malformed equality"
+equal _ _ = error "equal: unexpected arguments"
 
 
 
@@ -386,6 +392,7 @@ constructor (SG sg) i j k
 		   TM_Err "Malformed constructor"
 	  where
     	  share_map = get_share_map sg
+constructor _ _ _ _ = error "constructor: unexpected arguments"
 
 
 
@@ -402,7 +409,9 @@ recurse tmL (TM (tm@(Binder Pi (Symbol_dec tm1 _) _ _ _)) _ sg)
 	  where
     	  (tyL,_) = clause_types sg tm1 tm
 	  ok (TM _ tm1 sg1 , tm2) = eq_sgn sg sg1 && eq_trm tm1 tm2
+	  ok _ = error "ok: unexpected argument"
 	  fst (TM tm _ _) = tm
+	  fst _ = error "fst: unexpected argument"
 
 recurse _ _ = TM_Err "recurse error (2)"
 
@@ -440,6 +449,7 @@ set_Trm_att (TM_Err mesg) _ _ = TM_Err mesg
 
 get_Trm_att (TM tm _ _) iL
 	= get_trm_att tm iL
+get_Trm_att _ _ = error "get_Trm_att: unexpected arguments"
 
 
 
@@ -447,6 +457,7 @@ get_Trm_att (TM tm _ _) iL
 {- return the internal representation of a term -}
 
 internal_Trm (TM tm1 tm2 sg) = (tm1,tm2,sg)
+internal_Trm _ = error "internal_Trm: unexpected argument"
 
 
 
@@ -493,6 +504,7 @@ combine (SG sg1) (SG sg2)
 	  sm2 = get_share_map sg2
 	  offset = length sm2
 	  update i = i + offset
+combine _ _ = error "combine: unexpected arguments"
 
 
 
@@ -511,6 +523,7 @@ share (SG sg) i j
     	  sg1 = nth_sgn i sg
 	  sg2 = nth_sgn j sg
 	  sm  = get_share_map sg
+share _ _ _ = error "share: unexpected arguments"
 
 
 
@@ -519,6 +532,7 @@ share (SG sg) i j
 {- Return the attributes of a signature -}
 
 get_Sgn_att (SG sg) = get_sgn_att sg
+get_Sgn_att _ = error "get_Sgn_att: unexpected argument"
 
 
 
@@ -527,6 +541,7 @@ get_Sgn_att (SG sg) = get_sgn_att sg
 {- Set the attributes of a signature -}
 
 set_Sgn_att (SG sg) att = (SG (set_sgn_att sg att))
+set_Sgn_att _ _ = error "set_Sgn_att: unexpected arguments"
 
 
 
@@ -535,6 +550,7 @@ set_Sgn_att (SG sg) att = (SG (set_sgn_att sg att))
 {- Return the internal representation of a signature -}
 
 internal_Sgn (SG sg) = sg
+internal_Sgn _ = error "internal_Sgn: unexpected argument"
 
 
 
@@ -554,6 +570,7 @@ symbol_dec (TM tm1 tm2 sg)
 	= case typ_of_trm sg tm2 of
 	      Constant (Univ _) _ _ -> DC (Symbol_dec tm1 []) sg
 	      _ 		    -> DC_Err "Malformed symbol declaration"
+symbol_dec _ = error "symbol_dec: unexpected argument"
 
 
 
@@ -574,6 +591,7 @@ axiom_dec _ = DC_Err "Malformed axiom declaration"
 
 def (TM tm1 tm2 sg)
 	= DC (Def tm1 tm2 []) sg
+def _ = error "def: unexpected argument"
 
 
 
@@ -602,10 +620,12 @@ make_data tmLL (TH tm sg)
 		  tm3 = shift_trm [] (-1) tm1
 		  tm4 = shift_trm [] 1 tm2
 	  fst (TM tm _ _) = tm
+	  fst _ = error "fst: unexpected argument"
 	  is_base tmL = not (exists (eq_trm (Sym 0 0 [] [])) (map fst tmL))
 	  gen_proof tmL = foldr mk_exists (Constant T [] [])
 				( reverse (map fst tmL))
 	  sg1 = Extend (Symbol_dec (Constant (Univ 0) [] []) []) sg []
+make_data _ _ = error "make_data: unexpected arguments"
 
 
 
@@ -639,6 +659,7 @@ decpair _ = DC_Err "Malformed declaation pair"
 
 get_Dec_att (DC dc _)
 	= get_dec_att dc
+get_Dec_att _ = error "get_Dec_att: unexpected argument"
 
 
 
@@ -648,6 +669,7 @@ get_Dec_att (DC dc _)
 
 set_Dec_att (DC dc sg) att
 	= DC (set_dec_att dc att) sg
+set_Dec_att _ _ = error "set_Dec_att: unexpected arguments"
 
 
 
@@ -656,6 +678,7 @@ set_Dec_att (DC dc sg) att
 {- Return the internal representation of a declaration -}
 
 internal_Dec (DC dc sg) = (dc,sg)
+internal_Dec _ = error "internal_Dec: unexpected argument"
 
 
 
@@ -679,6 +702,7 @@ axiom (SG sg) i j
 	           TH_Err "Malformed Axiom"
 	  where
 	  share_map = get_share_map sg
+axiom _ _ _ = error "axiom: unexpected arguments"
 
 
 
@@ -798,6 +822,7 @@ taut _ = TH_Err "argument must be a term of sort `bool'"
 
 reflex (TM tm _ sg)
 	= TH (Binary' Eq' tm tm [] []) sg
+reflex _ = error "reflex: unexpected argument"
 
 
 
@@ -821,6 +846,7 @@ beta_rw (TH tm sg) i
 	      (App (Binder Lambda dc tm1 _ _) tm2 _ _ ,_)
 		   -> TH (replace_trm tm (subst_trm dc tm1 tm2) i) sg
 	      _    -> TH_Err "Invalid beta reduction"
+beta_rw _ _ = error "beta_rw: unexpected arguments"
 
 
 
@@ -837,6 +863,7 @@ eta_rw (TH tm sg) i
 		     else
 	                 TH_Err "Invalid eta reduction"
 	      _   -> TH_Err "Invlaid eta reduction (2)"
+eta_rw _ _ = error "eta_rw: unexpected arguments"
 
 
 
@@ -856,6 +883,7 @@ cond_true_rw (TH tm1 sg1) (TH tm2 sg2) i
 	      	     sg3 = foldr (\ dc -> \ sg -> Extend dc sg []) sg2 dcL
 
 	      _   -> TH_Err "cond_true_rw: error 2"
+cond_true_rw _ _ _ = error "cond_true_rw: unexpected arguments"
 
 
 
@@ -876,6 +904,7 @@ cond_false_rw (TH tm1 sg1) (TH tm2 sg2) i
 	      	     sg3 = foldr (\ dc -> \ sg -> Extend dc sg []) sg2 dcL
 
 	      _   -> TH_Err "cond_false_rw: error 2"
+cond_false_rw _ _ _ = error "cond_false_rw: unexpected arguments"
 
 
 
@@ -1042,6 +1071,7 @@ weaken (SG sg1) (TH tm sg2)
 	      	     share_map = get_share_map sg1
 
 	      NONE -> TH_Err "Weaken error"
+weaken _ _ = error "weaken: unexpected arguments"
 
 
 
@@ -1049,6 +1079,7 @@ weaken (SG sg1) (TH tm sg2)
 
 set_Thm_att (TH tm sg) iL att
 	= TH (set_trm_att tm iL att) sg
+set_Thm_att _ _ _ = error "set_Thm_att: unexpected arguments"
 
 
 
@@ -1056,6 +1087,7 @@ set_Thm_att (TH tm sg) iL att
 
 get_Thm_att (TH tm sg) iL
 	= get_trm_att tm iL
+get_Thm_att _ _ = error "get_Thm_att: unexpected arguments"
 
 
 
@@ -1286,27 +1318,34 @@ write_obj magic_str type_str obj file
 
 eq_Trm (TM tm1 _ sg1 ) (TM tm2 _ sg2 )
 	= eq_trm tm1 tm2 && eq_sgn sg1 sg2
+eq_Trm _ _ = error "eq_Trm: unexpected arguments"
 
 eq_Sgn (SG sg1) (SG sg2)
 	= eq_sgn sg1 sg2
+eq_Sgn _ _ = error "eq_Sgn: unexpected arguments"
 
 eq_Dec (DC dc1 sg1 ) (DC dc2 sg2 )
 	= eq_dec dc1 dc2 && eq_sgn sg1 sg2
+eq_Dec _ _ = error "eq_Dec: unexpected arguments"
 
 eq_Thm (TH tm1 sg1) (TH tm2 sg2)
 	= eq_trm tm1 tm2 && eq_sgn sg1 sg2
+eq_Thm _ _ = error "eq_Thm: unexpected arguments"
 
 typ_of_Trm (TM _ tm sg)
 	= TM tm ( typ_of_trm sg tm ) sg
+typ_of_Trm _ = error "typ_of_Trm: unexpected argument"
 
 typ_of_Dec ( DC dc sg )
 	= TM tm1 tm2 sg
 	  where
 	  tm1 = typ_of_dec dc
 	  tm2 = typ_of_trm sg tm1
+typ_of_Dec _ = error "typ_of_Dec: unexpected argument"
 
 typ_of_Thm ( TH tm sg )
 	= TM tm ( Constant Bool' [] [] ) sg
+typ_of_Thm _ = error "typ_of_Thm: unexpected argument"
 
 
 
@@ -1320,6 +1359,7 @@ shift_Trm i (SG sg1) (TM tm1 tm2 sg2)
 	  where
 	  sg3 = nth_sgn i sg1
 	  sm  = get_share_map sg2
+shift_Trm _ _ _ = error "shift_Trm: unexpected arguments"
 
 
 

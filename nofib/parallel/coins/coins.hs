@@ -202,3 +202,4 @@ main = do
            5 -> print $ length (pay1 0 arg coins1 (map (\(c,q) -> (c,0)) coins1))
            6 -> print $ payN arg coins1
            7 -> print $ payN_par 4 arg coins1
+           _ -> error "main: unexpected value"

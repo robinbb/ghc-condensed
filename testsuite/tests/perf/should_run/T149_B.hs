@@ -20,6 +20,7 @@ playerMostOccur2 (x:xs)
  | numOccur x (x:xs) > numOccur pmo xs = x
  | otherwise = pmo
     where pmo = playerMostOccur2 xs
+playerMostOccur2 _ = error "playerMostOccur2: unexpected argument"
 
 numOccur :: Int -> [Int] -> Int
 numOccur i is = length is

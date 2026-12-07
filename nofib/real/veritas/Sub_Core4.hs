@@ -124,6 +124,7 @@ add_type (Const i j k tmL att) ty
 
 add_type (Recurse tmL tm tyL att) ty
 	= Recurse tmL tm (ty:tyL) att
+add_type _ _ = error "add_type: unexpected arguments"
 
 
 
@@ -163,6 +164,7 @@ make_rec (fntype@( Binder Pi dc tm _ _)) clause_ty (ty:tyL)
 	  where
 	  ty1 = make_rec (shift_trm [] 1 fntype) (shift_trm [] 1 clause_ty) tyL
 	  ty2 = subst_trm dc tm ty
+make_rec _ _ _ = error "make_rec: unexpected arguments"
 
 
 
@@ -182,6 +184,7 @@ gen_type i (fntype@(Binder Pi dc tm _ _)) rectypeL const (ty : tyL)
 				then [Sym i 1 [] []]
 				else []
 	  ty1 = gen_type (i+1) fntype1 rectypeL1 const1 tyL
+gen_type _ _ _ _ _ = error "gen_type: unexpected arguments"
 
 --gen_type _ _ _ _ _ = error "VTS_ERROR" -- ** exn
 
@@ -216,9 +219,11 @@ get_datatype_info sg (App tm1 tm2 _ _)
 get_datatype_info sg (Const i j k _ _)
 	= case shift_dec (get_share_map sg) i dc of
 		 Data dcL tmLLL _ -> (i,j,[],dcL,tmLLL)
+		 _ -> error "gen_typeL: unexpected value"
 --		 _ 		  -> error "VTS_ERROR" -- ** exn
 	  where
 	  dc = extract_dc j (nth_dec i sg)
+get_datatype_info _ _ = error "get_datatype_info: unexpected arguments"
 
 --get_datatype_info _ _ = error "VTS_ERROR" -- ** exn
 
@@ -247,6 +252,7 @@ shift i j tm
 	  where
 	  bind tm = Binder Pi (Symbol_dec (Sym 0 0 [] []) []) tm [] []
 	  body (Binder _ _ tm _ _) = tm
+	  body _ = error "body: unexpected argument"
 --	  body _ = error "System_Error" -- ** exn	
 	  tm1 = for i bind tm
 	  tm2 = shift_trm [] j tm1
@@ -416,6 +422,7 @@ split_def (Decpair dc1 dc2 _)
 	  (dc4,tm3,tm4) = split_def dc2
 	  tm5 = shift_trm [] 1 (subst_trm dc1 tm4 tm1)
 	  tm6 = subst_trm dc1 tm3 tm1
+split_def _ = error "split_def: unexpected argument"
 
 --split_def _ = error "VTS_ERROR" -- ** exn
 

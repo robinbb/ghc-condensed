@@ -3318,7 +3318,7 @@ option, you can set the reverse option:
 
 .. code-block:: none
 
-    ghci> :set -Wno-incomplete-patterns -XMultiWayIf
+    ghci> :set -Wno-incomplete-uni-patterns -XMultiWayIf
 
 :ref:`flag-reference` lists the reverse for each option where
 applicable.

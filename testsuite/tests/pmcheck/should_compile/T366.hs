@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -XGADTs -fwarn-incomplete-patterns #-}
+{-# OPTIONS_GHC -XGADTs #-}
 
 module T366 where
 

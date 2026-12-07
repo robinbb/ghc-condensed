@@ -31,6 +31,7 @@ where
 
 import Data.Eq ((==))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Ord (Ord)
 import Prelude (Fractional((/)), Integral(mod), Num((*), (-)),
@@ -72,6 +73,7 @@ hsv h s v = case hi of
     3 -> RGB p q v
     4 -> RGB t p v
     5 -> RGB v p q
+    _ -> error "hsv: unexpected value"
  where
   hi = floor (h/60) `mod` 6
   f = mod1 (h/60)

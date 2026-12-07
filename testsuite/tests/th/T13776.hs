@@ -4,6 +4,7 @@ module T13776 where
 
 import Data.Eq ((==))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (sum)
 import Data.Int (Int)
@@ -27,6 +28,8 @@ spliceExp2 = $(conE '[])
 
 splicePat1 :: (Int, Int) -> ()
 splicePat1 $(conP '(,) [litP (integerL 1), litP (integerL 1)]) = ()
+splicePat1 _ = error "splicePat1: unexpected argument"
 
 splicePat2 :: [Int] -> ()
 splicePat2 $(conP '[] []) = ()
+splicePat2 _ = error "splicePat2: unexpected argument"

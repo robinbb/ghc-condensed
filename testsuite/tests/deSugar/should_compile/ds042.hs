@@ -3,6 +3,7 @@
 module ShouldCompile where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Ord (Ord((>)))
 import Data.Int (Int)
@@ -12,3 +13,4 @@ f :: Int -> (Int,Int)
 f x = 
   case f x of
     (a,b) | a > 0 -> f (x-1)
+    _ -> error "f: unexpected value"

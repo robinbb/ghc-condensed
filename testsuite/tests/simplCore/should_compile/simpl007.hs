@@ -215,9 +215,11 @@ isLog x = ty x == LOG
 
 logBase x
     | isLog x = head (tail (argList x))
+logBase _ = error "logBase: unexpected argument"
 
 logExp x
     | isLog x = head (argList x)
+logExp _ = error "logExp: unexpected argument"
 
 -------------------------------------------------------------------------------
 

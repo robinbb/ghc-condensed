@@ -10,6 +10,7 @@ import Data.Eq (Eq((==)))
 import Data.Ord (Ord((>)))
 import Data.Int (Int)
 import Prelude (Num((+)))
+import Prelude (error)
 import BaseDefs
 import Utils
 import MyUtils
@@ -57,6 +58,7 @@ spSuccsR (Lift2 ds) (UpUp2 rs)
 
 spSuccsR d@(Func _ _) (Rep r)
    = map Rep (spSuccsRep d r)
+spSuccsR _ _ = error "spSuccsR: unexpected arguments"
 
 
 -- ==========================================================--
@@ -84,8 +86,10 @@ spSuccsRep (Func dss (Lift2 dts)) (Rep2 lf mf hfs)
          isoSuccs  = spSuccsRep isoDomain isoRoute
          isoRouteInv (Rep1 lfi [Rep1 mfi hfsi])
             = Rep2 lfi mfi hfsi
+         isoRouteInv _ = error "isoRouteInv: unexpected argument"
      in
          map isoRouteInv isoSuccs
+spSuccsRep _ _ = error "spSuccsRep: unexpected arguments"
 
 
 -- ==========================================================--
@@ -117,6 +121,7 @@ spLLift initTops initDss hfDomains hfs_reps
                               hfDomains hfs_reps
          new_lf = case foldr1 avLUBrep zapped_hfs of
                          RepTwo fr -> fr
+                         _ -> error "new_lf: unexpected value"
      in
          Rep1 new_lf hfs_reps
 
@@ -131,6 +136,7 @@ spLLift_aux des_arity initTops initDss (Func dss (Lift1 dts)) (Rep1 lf hfs)
    = spLLift_reduce_arity_as_top des_arity initTops initDss (RepTwo lf)
 spLLift_aux des_arity initTops initDss (Func dss (Lift2 dts)) (Rep2 lf mf hfs)
    = spLLift_reduce_arity_as_top des_arity initTops initDss (RepTwo lf)
+spLLift_aux _ _ _ _ _ = error "spLLift_aux: unexpected arguments"
 
 
 -- ==========================================================--
@@ -147,6 +153,7 @@ spLLift_reduce_arity_as_top des_arity initTops initDss
          new_f0 = spMax0FromMin1_aux initTops initDss new_f1
      in
          RepTwo (Min1Max0 des_arity new_f1 new_f0)
+spLLift_reduce_arity_as_top _ _ _ _ = error "spLLift_reduce_arity_as_top: unexpected arguments"
 
 
 -- ==========================================================--
@@ -189,6 +196,7 @@ spPredsR (Lift2 ds) (UpUp2 rs)
 
 spPredsR d@(Func _ _) (Rep r)
    = map Rep (spPredsRep d r)
+spPredsR _ _ = error "spPredsR: unexpected arguments"
 
 
 -- ==========================================================--
@@ -217,8 +225,10 @@ spPredsRep (Func dss (Lift2 dts)) (Rep2 lf mf hfs)
          isoPreds  = spPredsRep isoDomain isoRoute
          isoRouteInv (Rep1 lfi [Rep1 mfi hfsi])
             = Rep2 lfi mfi hfsi
+         isoRouteInv _ = error "isoRouteInv: unexpected argument"
      in
          map isoRouteInv isoPreds
+spPredsRep _ _ = error "spPredsRep: unexpected arguments"
 
 
 -- ==========================================================--
@@ -262,7 +272,7 @@ spGEmb_aux lf (Lift2 dss)
 spGEmb_aux lf (Func dss dt)
    = spGEmb_aux
         (case spGEmb_increase_arity_ignore lf dss of
-           RepTwo re -> re)
+           RepTwo re -> re; _ -> error "spGEmb_aux: unexpected value")
         dt
 
 

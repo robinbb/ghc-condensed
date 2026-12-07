@@ -2,6 +2,7 @@
 module T17176 (Foo(Bar,bar,Baz)) where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Int (Int)
 
@@ -17,3 +18,4 @@ pattern Woz{baz} = Baz{baz=baz}
 
 foo = Baz { baz = 42 }
 woo (Woz{baz=z}) = z
+woo _ = error "woo: unexpected argument"

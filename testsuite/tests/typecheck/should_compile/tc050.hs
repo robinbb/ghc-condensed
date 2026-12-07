@@ -2,6 +2,7 @@ module ShouldSucceed where
 
 import Data.Eq ((==))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Bool (Bool(False, True))
 import Data.Int (Int)
@@ -20,6 +21,7 @@ instance Foo Int where
  o_and x 0 = 0
  o_and 0 x = 0
  o_and 1 1 = 1
+ o_and _ _ = error "o_and: unexpected arguments"
 
 
 f x y = o_and x False

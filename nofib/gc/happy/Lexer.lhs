@@ -10,6 +10,7 @@ The lexer.
 >       Token(..),
 >       TokenId(..),
 >       lexer ) where
+> import Prelude (error)
 
 > import Prelude (fromInteger)
 > import Data.List (dropWhile, foldl, reverse, takeWhile, (++))
@@ -37,6 +38,7 @@ The lexer.
 > tokenToId (TokenInfo _ i) = i
 > tokenToId (TokenNum _ i) = i
 > tokenToId (TokenKW i) = i
+> tokenToId _ = error "tokenToId: unexpected argument"
 
 > instance Eq Token where
 >       i == i' = tokenToId i == tokenToId i'

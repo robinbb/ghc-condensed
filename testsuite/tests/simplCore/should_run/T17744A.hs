@@ -3,6 +3,7 @@
 module T17744A where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Function (($), (.))
 import Data.Functor (Functor(fmap))
@@ -54,6 +55,7 @@ class (Parsing m, InputParsing m) => InputCharParsing m
 feed :: ByteString -> Parser t r -> Parser t r
 feed s (Result s' r) = Result (mappend s' s) r
 feed s (Delay _ f) = f s
+feed _ _ = error "feed: unexpected arguments"
 
 completeResults :: Parser t r -> Int
 completeResults (Result _ _) = 1

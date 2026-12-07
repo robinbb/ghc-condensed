@@ -46,6 +46,7 @@ programname [build] [OPTIONS] [FILES}
 module System.Console.CmdArgs.Explicit.Help(HelpFormat(..), helpText) where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Tuple (uncurry)
 import Data.Bool (Bool(False), not, (&&), (||))
@@ -174,6 +175,7 @@ helpFlag x = [cols [unwords $ map ("-"++) a2, unwords $ map ("--"++) b2, ' ' : f
                 _ -> ""
 
 cols (x:xs) = Cols $ ("  "++x) : map (' ':) xs
+cols _ = error "cols: unexpected argument"
 space xs = [Line "" | not $ null xs] ++ xs
 
 

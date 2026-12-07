@@ -12,6 +12,7 @@ import System.IO (IO, print)
 import T13750a
 
 import GHC.Exts (Constraint)
+import Prelude (error)
 
 class MyShow a where
   myShow :: a -> String
@@ -22,9 +23,11 @@ instance MyShow Char where
 gshowS :: (All2 MyShow xss) => NS xss -> String
 gshowS (Z xs)  = gshowP xs
 gshowS (S xss) = gshowS xss
+gshowS _ = error "gshowS: unexpected argument"
 
 gshowP :: (All MyShow xs) => NP xs -> String
 gshowP (x :* Nil) = myShow x
+gshowP _ = error "gshowP: unexpected argument"
 
 class (AllF c xs) => All (c :: k -> Constraint) (xs :: [k])
   -- where foo :: Proxy c     -- This makes it not seg-fault

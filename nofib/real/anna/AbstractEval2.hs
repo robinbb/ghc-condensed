@@ -11,6 +11,7 @@ import Utils
 import MyUtils
 import AbstractVals2
 import Apply
+import Prelude (error)
 
 -- ==========================================================--
 --
@@ -54,6 +55,7 @@ aeEvalExact :: HExpr Naam -> [HExpr Naam] -> Route
 aeEvalExact (HLam vs e) args
    = case aeEval (aeSubst (myZip2 vs args) e) of
        {HPoint p -> p; _ -> panic "aeEvalExact"}
+aeEvalExact _ _ = error "aeEvalExact: unexpected arguments"
 
 
 -- ==========================================================--

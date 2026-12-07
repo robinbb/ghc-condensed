@@ -2,6 +2,7 @@
 module Test.Tasty.ExpectedFailure (expectFail, expectFailBecause, ignoreTest, ignoreTestBecause, wrapTest) where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (foldr, map, (++))
 import Data.Either (Either(Left, Right))
@@ -114,6 +115,7 @@ wrapTest wrap = go
     go (PlusTestOptions plus tree) = PlusTestOptions plus (go tree)
     go (WithResource spec gentree) = WithResource spec (go . gentree)
     go (AskOptions f) = AskOptions (go . f)
+    go _ = error "go: unexpected argument"
 
 
 -- | Marks all tests in the given test suite as expected failures: The tests will

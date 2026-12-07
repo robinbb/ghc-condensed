@@ -10,6 +10,7 @@ module Main where
 
 import Data.Eq ((==))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (head, (++))
 import Data.Maybe (Maybe(Just))
@@ -38,6 +39,7 @@ main = do
        line pre a r f = pre ++ "(" ++ csv f a "" ++ "): " ++ f r ++ "\n"
        csv f [a]   s  = s ++ f a
        csv f (a:b) s  = s ++ f a ++ "," ++ csv f b s
+       csv _ _ _ = error "csv: unexpected arguments"
 
 ack :: Int -> Int -> Int
 ack 0 n = n+1

@@ -45,6 +45,7 @@ par_tree_map f (Node left right) 	=
             l' <- rpar (l `using` rtree)
             r' <- rtree r
             return (Node l' r')
+         partree _ = error "partree: unexpected argument"
 
 rtree t = force_tree t `pseq` return t
 

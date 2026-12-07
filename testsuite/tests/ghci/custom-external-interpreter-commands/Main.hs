@@ -94,6 +94,7 @@ instance Bin.Binary (Some Bin.Binary ClientCommand) where
     fmap Some $ case tag of
       0 -> SquareCommand <$> Bin.get
       1 -> MulCommand <$> Bin.get <*> Bin.get
+      _ -> error "get: unexpected value"
 
 
 customTag :: Word8

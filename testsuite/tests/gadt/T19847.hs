@@ -3,6 +3,7 @@
 module T19847 where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool(False))
@@ -20,3 +21,4 @@ def :: TypeRep a -> a
 def x = case x of
   Is @Int  -> 10
   Is @Bool -> False
+  _ -> error "def: unexpected value"

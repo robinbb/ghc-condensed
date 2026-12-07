@@ -17,6 +17,7 @@ import Data.String (String)
 import Result
 import Table
 import Data.List(nub)--1.3
+import Prelude (error)
 
 -- The type `Phrase' is a tree-like data structure for storing sentences and
 -- phrases. A phrase is usually a term consisting of a word with a list of
@@ -39,6 +40,7 @@ showPhrase (Var x) = x
 showPhrase (Term x []) = x
 showPhrase (Term op [p1,p2]) =
    showPhrase p1 ++ " " ++ op ++ " " ++ showPhrase p2
+showPhrase _ = error "showPhrase: unexpected argument"
 
 -- Each parser takes a list of words and returns a Phrase. The parsers for
 -- rules, goals and relations involve finding the joining word and the two
@@ -64,6 +66,7 @@ relation ws =
 noun [a,x] | elem a ["a","an","the"]  =  noun [a++" "++x]
 noun [x] | ('A' <= head x) && (head x <= 'Z') = Var x
 noun [x]  =  Term x []
+noun _ = error "noun: unexpected argument"
 
 split ws f op g =
    Term op [f lhs, g rhs]
@@ -83,8 +86,10 @@ definitions ls =
    def v = [r | r<-rs, verb r == v]
    verbs = nub [verb r | r<-rs]
    verb (Term "if" [Term v ns, g]) = v
+   verb _ = error "verb: unexpected argument"
    rs = [rule (words l) | l<-ls]
 
 relevant defs (Term v ns) =
    if fails lookup then [] else answer lookup where
    lookup = find defs v
+relevant _ _ = error "relevant: unexpected arguments"

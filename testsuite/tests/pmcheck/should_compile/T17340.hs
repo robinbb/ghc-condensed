@@ -3,6 +3,7 @@
 module T17340 where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Bool (Bool(False, True), not)
 import Data.Int (Int)
@@ -45,6 +46,7 @@ i :: Bool -> Int
 i True       = 1
 i !x | x     = 2 -- redundant
      | not x = 3 -- accessible. This one will stay alive, so warn for the bang
+i _ = error "i: unexpected argument"
 
 newtype T2 a = T2 a
 w :: T2 a -> Bool -> ()
@@ -57,3 +59,4 @@ z :: T2 a -> Bool -> ()
 z _ True                = ()
 z t2 !x | T2 _ <- t2, x = () -- redundant
         | !_ <- t2, x   = () -- inaccessible
+z _ _ = error "z: unexpected arguments"

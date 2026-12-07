@@ -2,6 +2,7 @@ Compute digits of e
 Due to John Hughes, Aug 2001
 
 > module Main where
+> import Prelude (error)
 > import Prelude (fromInteger)
 > import Data.List (concat, head, iterate, map, tail, take, (++))
 > import Data.Bool (otherwise)
@@ -57,6 +58,7 @@ works.
 >         remainder = d `mod` base
 > 	  nextcarry:fraction = carryPropagate (base+1) ds
 >         dCorrected = d + nextcarry
+> carryPropagate _ _ = error "carryPropagate: unexpected arguments"
 
 > e :: Int -> String
 > e n =

@@ -11,6 +11,7 @@
 module Basics(showrj,showlj, azip, module Data.Array) where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (dropWhile, length, (++))
 import Data.Bool (otherwise)
@@ -49,5 +50,6 @@ azip :: [a] -> [b] -> [(a,b)]
 
 azip [] [] = []
 azip ( x : ls ) ( x' : ls' ) = (x,x') : (azip ls ls')
+azip _ _ = error "azip: unexpected arguments"
 
 

@@ -45,7 +45,7 @@ example, consider these two candidate definitions of ``absurd``:
     absurd x = case x of {}      -- (B)
 
 We much prefer (B). Why? Because GHC can figure out that
-``(True :~: False)`` is an empty type. So (B) has no partiality and GHC
-is able to compile with :ghc-flag:`-Wincomplete-patterns` and
-:ghc-flag:`-Werror`. On the other hand (A) looks dangerous, and GHC doesn't
+``(True :~: False)`` is an empty type. So (B) has no partiality and the
+exhaustiveness check (see :ref:`incomplete patterns <incomplete-patterns>`)
+accepts it. On the other hand (A) looks dangerous, and GHC doesn't
 check to make sure that, in fact, the function can never get called.

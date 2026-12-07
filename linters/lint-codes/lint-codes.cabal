@@ -37,7 +37,6 @@ executable lint-codes
     -Wall
     -Wcompat
     -fwarn-missing-local-signatures
-    -fwarn-incomplete-patterns
     -fwarn-incomplete-uni-patterns
     -fwarn-missing-deriving-strategies
     -fno-warn-unticked-promoted-constructors

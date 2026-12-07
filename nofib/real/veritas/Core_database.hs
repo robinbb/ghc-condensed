@@ -9,6 +9,7 @@ import Data.Eq (Eq)
 import Data.Enum (Enum(toEnum))
 import Data.Int (Int)
 import Prelude (Num((+)))
+import Prelude (error)
 
 import Dcore
 
@@ -184,6 +185,7 @@ trm_to_str' (Const i j k _ _)
 
 trm_to_str' (Recurse tmL tm _ _)
 	= encode_trm_tag RECURSE_TAG : trmL_to_str tmL ++ trm_to_str tm
+trm_to_str' _ = error "trm_to_str': unexpected argument"
 
 
 
@@ -348,6 +350,7 @@ s_to_trm' (ch:s1)
 		     where
 		     (tmL,s2) = s_to_trmL s1
 		     (tm,s3)  = str_to_trm s2
+s_to_trm' _ = error "s_to_trm': unexpected argument"
 
 
 
@@ -378,6 +381,7 @@ s_to_dec' (ch:s1)
 		     where
 		     (dc1,s2) = str_to_dec s1
 		     (dc2,s3) = str_to_dec s2
+s_to_dec' _ = error "s_to_dec': unexpected argument"
 
 
 
@@ -408,6 +412,7 @@ s_to_sgn' (ch:s1)
 		     (j,s4) = str_to_int s3
 		     (k,s5) = str_to_int s4
 		     sm = get_share_map sg
+s_to_sgn' _ = error "s_to_sgn': unexpected argument"
 
 
 
@@ -431,16 +436,19 @@ str_to_attL s = str_to_list str_to_att s
 
 str_to_binder (ch:s1)
 	= (decode_binder_tag ch,s1)
+str_to_binder _ = error "str_to_binder: unexpected argument"
 
 
 str_to_unary (ch:s1)
 	= (decode_unary_tag ch,s1)
+str_to_unary _ = error "str_to_unary: unexpected argument"
 
 
 str_to_binary :: [Int] -> (Binary_conn, [Int])
 
 str_to_binary (ch:s1)
 	= (decode_binary_tag ch,s1)
+str_to_binary _ = error "str_to_binary: unexpected argument"
 
 
 str_to_constant (ch:s1)
@@ -451,9 +459,11 @@ str_to_constant (ch:s1)
 	      UNIV_TAG  -> (Univ i,s2)
 			   where
 			   (i,s2) = str_to_int s1
+str_to_constant _ = error "str_to_constant: unexpected argument"
 
 {-
 temp function
 -}
 
 str_to_att ( a : x)  = ( ( Name_Style , Symbol_Name ( Name [ toEnum a ]) ) , x )
+str_to_att _ = error "str_to_att: unexpected argument"

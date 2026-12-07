@@ -16,6 +16,7 @@ where {
         let {
             r_do_check=f_tc c_main_gamma c_main_ns a_expr;
             f_get_tpe (F_OK (a_phi,a_tpe))=a_tpe;
+            f_get_tpe _ = error "f_get_tpe: unexpected argument";
             f_failure_check C_FAILURE=True;
             f_failure_check a_x=False
          } in
@@ -271,6 +272,7 @@ type
     f_next_name a_ns=tail (f_concat (f_map ((.) ((:) '.') strict_show_i) a_ns));
     f_deplete::T_name_supply -> T_name_supply;
     f_deplete (a_n:a_ns)=(:) (((+) :: (Int -> Int -> Int)) a_n (2 :: Int)) a_ns;
+    f_deplete _ = error "f_deplete: unexpected argument";
     f_split::T_name_supply -> (T_name_supply,T_name_supply);
     f_split a_ns=((:) (0 :: Int) a_ns,(:) (1 :: Int) a_ns);
     f_name_sequence::T_name_supply -> [T_tvname];
@@ -326,6 +328,7 @@ type
     f_tcap1::T_tvname -> (T_reply (T_subst,[T_type_exp])) -> T_reply (T_subst,T_type_exp);
     f_tcap1 a_tvn C_FAILURE=C_FAILURE;
     f_tcap1 a_tvn (F_OK (a_phi,(a_t1:a_t2:[])))=f_tcap2 a_tvn (f_unify a_phi (a_t1,f_arrow a_t2 (F_TVAR a_tvn)));
+    f_tcap1 _ _ = error "f_tcap1: unexpected arguments";
     f_tcap2::T_tvname -> (T_reply T_subst) -> T_reply (T_subst,T_type_exp);
     f_tcap2 a_tvn C_FAILURE=C_FAILURE;
     f_tcap2 a_tvn (F_OK a_phi)=F_OK (a_phi,a_phi a_tvn);
@@ -398,6 +401,7 @@ type
          } in  f_tcletrec2 r_gamma' a_ns r_nbvs' a_e (f_unifyl a_phi (f_zip2 a_ts r_ts'));
     f_old_bvar::(T_tvname,T_type_scheme) -> T_type_exp;
     f_old_bvar (a_x,(F_SCHEME [] a_t))=a_t;
+    f_old_bvar _ = error "f_old_bvar: unexpected argument";
     f_tcletrec2::T_type_env -> T_name_supply -> T_type_env -> T_vexp -> (T_reply T_subst) -> T_reply (T_subst,T_type_exp);
     f_tcletrec2 a_gamma a_ns a_nbvs a_e C_FAILURE=C_FAILURE;
     f_tcletrec2 a_gamma a_ns a_nbvs a_e (F_OK a_phi)=
@@ -471,12 +475,14 @@ type
          } in  f_foldl a_op (f_strict a_op a_r a_a) a_x;
     f_foldl1::(t1 -> t1 -> t1) -> [t1] -> t1;
     f_foldl1 a_op (a_a:a_x)=f_foldl a_op a_a a_x;
+    f_foldl1 _ _ = error "f_foldl1: unexpected arguments";
     f_foldr::(t1 -> t2 -> t2) -> t2 -> [t1] -> t2;
     f_foldr a_op a_r []=a_r;
     f_foldr a_op a_r (a_a:a_x)=a_op a_a (f_foldr a_op a_r a_x);
     f_foldr1::(t1 -> t1 -> t1) -> [t1] -> t1;
     f_foldr1 a_op (a_a:[])=a_a;
     f_foldr1 a_op (a_a:a_b:a_x)=a_op a_a (f_foldr1 a_op ((:) a_b a_x));
+    f_foldr1 _ _ = error "f_foldr1: unexpected arguments";
     f_fst::(t1,t2) -> t1;
     f_fst (a_a,a_b)=a_a;
     f_id::t1 -> t1;
@@ -493,6 +499,7 @@ type
         then []
         else
             ((:) a_a (f_init a_x));
+    f_init _ = error "f_init: unexpected argument";
     f_iterate::(t1 -> t1) -> t1 -> [t1];
     f_iterate a_f a_x=(:) a_x (f_iterate a_f (a_f a_x));
     f_last::[t1] -> t1;
@@ -526,6 +533,7 @@ type
         then a_a
         else
             (f_limit ((:) a_b a_x));
+    f_limit _ = error "f_limit: unexpected argument";
     f_lines::[Char] -> [[Char]];
     f_lines []=[];
     f_lines (a_a:a_x)=

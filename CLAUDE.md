@@ -365,6 +365,31 @@ reports (`isOkNoBindPattern` in GHC.Rename.Bind). Bang a binding kept as
 an assertion; delete one that was a no-op. The renamer reports it, so
 the module shows none of its typechecker diagnostics.
 
+A pattern match that can fail is an error with no flag as well
+(GHC-62161): the equations of a function, the alternatives of a `case`,
+`\case`, `\cases` or multi-way if, and the guards of a pattern binding
+must cover every value the checker cannot rule out, under `-w` too. A
+lambda, a pattern binding and a lazy pattern keep the
+`-Wincomplete-uni-patterns` warning, a record update its
+`-Wincomplete-record-updates`; so a test of a runtime `PatternMatchFail`
+goes through a lambda or a pattern binding. The fix is a final
+alternative that calls `error` (what the match did at runtime), a
+`COMPLETE` pragma when pattern synonyms cover the type, or the real
+missing case; a catch-all after a bare variable pattern is a redundant
+match, itself an error. happy's coerce mode binds a token's payload
+with a one-alternative `case` (`$$`, or a plain `$n` on a token):
+`tokenCasesToStrictLets` in `hadrian/src/Rules/Generate.hs` and
+`tokLets` in the corpus happy-lib copies write it as a strict pattern
+binding instead, the nine checked-in happy outputs in the corpus carry
+that shape, and a grammar's own `case $1 of` on a token needs a
+catch-all (alex's Parser.y, GHC's Parser.y accessors through
+`unexpectedToken`). The checker runs under `-fno-code`, so a sweep
+without a build finds the sites (`sweep-ip.rb` of 2026-12-06: 926 in
+the testsuite, nofib and library tests), but a warm Hadrian root never
+recompiles an unchanged library module, since GHC's recompilation check
+ignores the compiler binary: wipe `_build-lateccs/stage1` before
+trusting a library count for a new flagless error.
+
 ## Removing an extension
 
 The inventory of sites, from the removals done so far:

@@ -26,6 +26,7 @@ import Test.Tasty.HUnit
 
 import Data.Generics
 import Data.List
+import Prelude (error)
 
 data System     = S [Function]                     deriving (Typeable, Data)
 
@@ -71,6 +72,7 @@ decsSyst (S l) = nub $ map (\(F n _) -> n) l
 -- Names referenced in an expression
 refsExpr :: Expression -> [Name]
 refsExpr (Var n) = [n]
+refsExpr _ = error "refsExpr: unexpected argument"
 
 -- Names referenced in an equation
 refsEqua :: Equation -> [Name]

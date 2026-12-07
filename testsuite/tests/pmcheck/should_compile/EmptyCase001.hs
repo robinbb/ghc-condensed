@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -fwarn-incomplete-patterns  #-}
 {-# LANGUAGE EmptyCase          #-}
 
 -- Check some predefined types

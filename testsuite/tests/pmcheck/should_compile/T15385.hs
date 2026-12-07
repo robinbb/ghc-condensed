@@ -1,7 +1,6 @@
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE MultiWayIf #-}
 {-# LANGUAGE TypeOperators #-}
-{-# OPTIONS_GHC -Wincomplete-patterns #-}
 module T15385 where
 
 import Data.Bool (Bool)

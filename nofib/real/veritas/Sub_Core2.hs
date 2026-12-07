@@ -15,6 +15,7 @@
 module Sub_Core2 where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (init, length, map, (++), (!!))
 import Data.Bool (Bool(False, True), (&&))
@@ -185,6 +186,7 @@ create_table j (Decpair dc1 dc2 _) (Pair tm1 tm2 _ _ _)
 
 create_table j (Symbol_dec _ _) tm
 	= (j,[(j,tm)])
+create_table _ _ _ = error "create_table: unexpected arguments"
 
 --create_table _ _ _
 --	= error "SubstError" -- ** exn
@@ -197,8 +199,10 @@ create_table j (Symbol_dec _ _) tm
 subst_sm table n i j tyL att
 	| i==n = case assoc j table of
 		  	SOME tm -> shift_trm [] n tm
+		  	_ -> error "f2: unexpected value"
 --		  	NONE    -> error "System_Error" -- ** exn
 	| i/=n = Sym (i-1) j tyL att
+subst_sm _ _ _ _ _ _ = error "subst_sm: unexpected arguments"
 
 
 
@@ -255,6 +259,7 @@ ext_indices dc j
                 = ext (i-1) dc1 (j+1) l ((dc2,j+1:l):cl)
 
 	  ext i _ j _ ((dc,l):cl) = ext (i-1) dc (j+1) l cl
+	  ext _ _ _ _ _ = error "ext: unexpected arguments"
 
 
 
@@ -320,6 +325,7 @@ extract_dc i dc
 
       	  extract i (Decpair dc1 dc2 _) dcL
 		= extract (i-1) dc1 (dc2:dcL)
+	  extract _ _ _ = error "extract: unexpected arguments"
 	
 --      	  extract _ _ _ = error "BadIndex" -- ** exn
 
@@ -332,6 +338,7 @@ remake_ty (Binder q dc tm _ _) [] tm1
 
 remake_ty (Binder q dc tm tmL att) (_:l) tm1
 	= Binder q dc (remake_ty tm l tm1) tmL att
+remake_ty _ _ _ = error "remake_ty: unexpected arguments"
 
 --remake_ty _ _ _ =
 --	    error "VTS_ERROR" -- ** exn
@@ -393,6 +400,7 @@ typ_of_dec (dc@(Decpair dc1 dc2 _))
 			then Binary' And (typ_of_dec dc1)
 				(shift_trm [] (-1) (typ_of_dec dc2)) [] []
 	    		else Sym 0 0 [] []-- TEMPORARY DEBUG SYM 0 NOT CORRECTerror "System_Error" -- ** exn
+typ_of_dec _ = error "typ_of_dec: unexpected argument"
 
 --typ_of_dec _ = error "System_Error" -- ** exn
 
@@ -422,6 +430,7 @@ mk_sms (dc@(Decpair dc1 dc2 _)) i j
 	  where
 	  (sms1, j1) = mk_sms dc1 i (j+1)
 	  (sms2, j2) = mk_sms dc2 i j1
+mk_sms _ _ _ = error "mk_sms: unexpected arguments"
 
 --mk_sms _ _ _ =
 --	    error "VTS_ERROR" -- ** exn

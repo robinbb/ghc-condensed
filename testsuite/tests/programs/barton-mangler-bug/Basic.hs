@@ -91,6 +91,7 @@ instance Show Event where
 instance Eq Event where
   (TimeEvent x) == (TimeEvent y) = x == y
   (BurstEvent i e) == (BurstEvent i' e') = (i' == i) && (e' == e)
+  _ == _ = error "==: unexpected arguments"
 eventOccurs:: Event -> Float -> Float
 eventOccurs (TimeEvent t) x = if x < t then x else t
 eventOccurs (FunctionEvent f) x = stepEval f x
@@ -282,6 +283,7 @@ instance Signal BasicSignal where
         wins = (Window LocalZero (TimeEvent (fromPhysical period)) sig) |>
                 nullWindow
     in PieceContRep (cycleWindows wins)
+  toSig _ = error "toSig: unexpected argument"
 sumSig:: (Physical a, Physical b, Signal s, Signal s') =>
          (s a b) -> (s' a b) -> SignalRep a b
 sumSig f f' =

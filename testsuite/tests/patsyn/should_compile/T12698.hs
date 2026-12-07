@@ -44,6 +44,7 @@ eqT a b =
     (TB, TB) -> Just HRefl
     (TL, TL) -> Just HRefl
     (TP, TP) -> Just HRefl
+    _ -> error "eqT: unexpected value"
 
 pattern List :: () => [] ~~ b => T b
 pattern List <- (eqT (ty @(Type -> Type) @[]) -> Just HRefl)

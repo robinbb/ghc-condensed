@@ -277,6 +277,7 @@ main = do
         assertEqual (length retFunPayload) 59
         wds <- mapM (getWordFromConstr01 . stackFieldClosure) retFunPayload
         assertEqual wds [1 .. 59]
+      _ -> error "main: unexpected value"
   traceM "Test 29"
   testSize any_ret_fun_arg_gen_big_frame# (3 + 59)
   traceM "Test 30"

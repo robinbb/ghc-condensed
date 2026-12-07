@@ -151,10 +151,12 @@ import Data.Array;--1.3
             f_strict a_f a_x=seq a_x (a_f a_x)
          } in  f_foldl a_op (f_strict a_op a_r a_a) a_x;
     f_foldl1 a_op (a_a:a_x)=f_foldl a_op a_a a_x;
+    f_foldl1 _ _ = error "f_foldl1: unexpected arguments";
     f_foldr a_op a_r []=a_r;
     f_foldr a_op a_r (a_a:a_x)=a_op a_a (f_foldr a_op a_r a_x);
     f_foldr1 a_op (a_a:[])=a_a;
     f_foldr1 a_op (a_a:a_b:a_x)=a_op a_a (f_foldr1 a_op ((:) a_b a_x));
+    f_foldr1 _ _ = error "f_foldr1: unexpected arguments";
     f_fst (a_a,a_b)=a_a;
     f_id a_x=a_x;
     f_index a_x=
@@ -167,6 +169,7 @@ import Data.Array;--1.3
         then []
         else 
             ((:) a_a (f_init a_x));
+    f_init _ = error "f_init: unexpected argument";
     f_iterate a_f a_x=(:) a_x (f_iterate a_f (a_f a_x));
     f_last a_x=(!!) a_x (((-) :: (Int -> Int -> Int)) (length a_x) (1 :: Int));
     f_lay []=[];
@@ -194,6 +197,7 @@ import Data.Array;--1.3
         then a_a
         else 
             (f_limit ((:) a_b a_x));
+    f_limit _ = error "f_limit: unexpected argument";
     f_lines []=[];
     f_lines (a_a:a_x)=
         let { 

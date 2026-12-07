@@ -1,5 +1,4 @@
 {-# OPTIONS_GHC -Wall
-                -Werror=incomplete-patterns
                 -Werror=missing-fields #-}
 
 module Werror03 where

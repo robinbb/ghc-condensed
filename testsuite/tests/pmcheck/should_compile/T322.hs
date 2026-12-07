@@ -1,4 +1,4 @@
-{-# OPTIONS -fwarn-incomplete-patterns -Werror #-}
+{-# OPTIONS -Werror #-}
 
 module T322 where
 

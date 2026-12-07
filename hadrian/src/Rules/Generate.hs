@@ -185,6 +185,71 @@ dropUnusedTemplateImports builder file = do
             , "      = (Happy_GHC_Exts.I# st) : happy_list_to_list sts\n#endif" ) ] )
       ]
 
+-- | happy's coerce mode (@-c@, which Hadrian passes) binds a token's
+-- payload with a one-alternative case, @case happyOutTok x of { (Pat v) ->@,
+-- and closes every case of a reduction with one run of braces after the
+-- action. The pattern names the token the parse table matched, so the
+-- match cannot fail, but a non-exhaustive case alternative is an error in
+-- this compiler (DELETED-WARNINGS.md) while a pattern binding may still be
+-- partial, so every token case becomes a strict pattern binding,
+-- @let { !(Pat v) = happyOutTok x } in@, and its brace leaves the closing
+-- run. A case on a nonterminal (@happyOut<n>@, a @HappyWrap<n>@ newtype)
+-- is complete and stays. The corpus's copies of happy-lib generate this
+-- shape themselves (ProduceCode.lhs, @tokLets@).
+tokenCasesToStrictLets :: FilePath -> Action ()
+tokenCasesToStrictLets file = do
+    src <- liftIO $ BS.readFile file
+    liftIO $ BS.writeFile file (BS.concat (map fixBlock (blocks (BS.lines src))))
+  where
+    blank = BS.all (`elem` (" \t\r" :: String))
+    -- a reduction is a run of non-blank lines holding a happyReduction_ line
+    blocks [] = []
+    blocks ls@(l : rest0) = case break blank ls of
+        ([], _)     -> BS.unlines [l] : blocks rest0
+        (run, rest) -> BS.unlines run : blocks rest
+    fixBlock b
+      | not (any (BS.pack "happyReduction_" `BS.isPrefixOf`) ls) = b
+      | m == 0 = b
+      | otherwise = case candidates of
+          [] -> error ("tokenCasesToStrictLets: no run of " ++ show k
+                       ++ " closing braces in a reduction of " ++ file)
+          is -> let i = last is
+                    b' = BS.concat [BS.take i b, BS.replicate (k - m) '}', BS.drop (i + k) b]
+                in BS.unlines (map rewrite (BS.lines b'))
+      where
+        ls = BS.lines b
+        kinds = [ tok | l <- ls, Just tok <- [caseKind l] ]
+        k = length kinds
+        m = length (filter id kinds)
+        caseKind l
+          | BS.pack "case happyOutTok " `BS.isInfixOf` l
+          , BS.pack " of { " `BS.isInfixOf` l = Just True
+          | BS.pack "case happyOut" `BS.isInfixOf` l
+          , BS.pack " of { (HappyWrap" `BS.isInfixOf` l = Just False
+          | otherwise = Nothing
+        run = BS.replicate k '}'
+        candidates = [ i | i <- occurrences 0
+                         , i == 0 || BS.index b (i - 1) /= '}'
+                         , i + k >= BS.length b || BS.index b (i + k) /= '}' ]
+        occurrences off = case BS.breakSubstring run (BS.drop off b) of
+            (pre, rest) | BS.null rest -> []
+                        | otherwise -> let i = off + BS.length pre in i : occurrences (i + 1)
+        trimEnd = BS.dropWhileEnd (`elem` (" \t\r" :: String))
+        rewrite l = case BS.breakSubstring (BS.pack "case happyOutTok ") l of
+            (pre, rest)
+              | BS.null rest -> l
+              | otherwise ->
+                  let body = BS.drop (BS.length (BS.pack "case happyOutTok ")) rest
+                      (var, afterVar) = BS.break (== ' ') body
+                      pat0 = trimEnd (BS.drop (BS.length (BS.pack " of { ")) afterVar)
+                      pat | BS.pack "->" `BS.isSuffixOf` pat0
+                          = trimEnd (BS.take (BS.length pat0 - 2) pat0)
+                          | otherwise = pat0
+                  in if BS.pack " of { " `BS.isPrefixOf` afterVar
+                       then BS.concat [ pre, BS.pack "let { !(", pat, BS.pack ") = happyOutTok "
+                                      , var, BS.pack " } in " ]
+                       else l
+
 generatePackageCode :: Context -> Rules ()
 generatePackageCode context@(Context stage pkg _ _) = do
     root <- buildRootRules
@@ -199,6 +264,7 @@ generatePackageCode context@(Context stage pkg _ _) = do
         need [src, pkg_setup]
         build $ target context builder [src] [file]
         when (builder == Happy) $ dropRemovedPragmas file
+        when (builder == Happy) $ tokenCasesToStrictLets file
         when (builder == Happy || builder == Alex) $ dropUnusedTemplateImports builder file
         let boot = src -<.> "hs-boot"
         whenM (doesFileExist boot) $ do

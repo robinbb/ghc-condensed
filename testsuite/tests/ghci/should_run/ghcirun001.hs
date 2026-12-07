@@ -14,6 +14,7 @@ data FourArrow = A | B | C | D | E | ABE | AC | BD | CDE
                  deriving (Eq)
 
 dom E   = ABE
+dom _ = error "dom: unexpected argument"
 
 cod A   = AC
 cod B   = BD

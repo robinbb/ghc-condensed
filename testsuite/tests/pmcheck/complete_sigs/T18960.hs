@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -Wincomplete-patterns -fforce-recomp #-}
+{-# OPTIONS_GHC -fforce-recomp #-}
 {-# LANGUAGE PatternSynonyms #-}
 
 module T18960 where

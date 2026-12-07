@@ -10,6 +10,7 @@
 
 
 > import Prelude (fromInteger)
+> import Prelude (error)
 > import Data.List (filter, map)
 > import Data.Bool (otherwise, (||))
 > import Data.Function ((.))
@@ -47,6 +48,7 @@
 >				where
 >				(operation,residue') = toOperation command residue
 >				command = (toCommand . mkPoint) head
+> interpret _ = error "interpret: unexpected argument"
 
 	toOperation: Produces an operation from a command and a string
 		this involves interpreting a returning any list of points

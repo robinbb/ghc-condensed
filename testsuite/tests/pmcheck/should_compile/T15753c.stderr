@@ -1,18 +1,18 @@
-T15753c.hs:49:5: error: [GHC-94210]
+T15753c.hs:48:5: error: [GHC-94210]
     Pattern match has inaccessible right hand side
     In an equation for ‘g1’:
         g1 Refl su1 su2 | STrue <- sIsUnit su1 = ...
 
-T15753c.hs:50:5: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+T15753c.hs:49:5: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a case alternative:
         Patterns of type ‘SUnit u2’ not matched: SUnit
 
-T15753c.hs:55:1: error: [GHC-94210]
+T15753c.hs:54:1: error: [GHC-94210]
     Pattern match has inaccessible right hand side
     In an equation for ‘g2’: g2 Refl su1 su2 = ...
 
-T15753c.hs:58:9: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+T15753c.hs:57:9: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a case alternative:
         Patterns of type ‘SUnit u2’ not matched: SUnit

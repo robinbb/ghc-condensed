@@ -92,6 +92,7 @@ writeState state
 
 totalTime :: History -> Int
 totalTime ((time, _) : _) = time
+totalTime _ = error "totalTime: unexpected argument"
 
 writeHistory :: History -> ShowS
 writeHistory [ ] = id

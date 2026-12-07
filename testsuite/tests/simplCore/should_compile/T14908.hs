@@ -67,6 +67,7 @@ instance Arbitrary Expr where
                               2 -> (:&:) <$> gen (n-1) <*> gen (n-1)
                               3 -> (:|:) <$> gen (n-1) <*> gen (n-1)
                               4 -> Not <$> gen (n-1)
+                              _ -> error "arbitrary: unexpected value"
 
 main = do
   [a,b] <- map (read :: String -> Int) <$> getArgs

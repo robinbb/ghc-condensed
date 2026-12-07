@@ -6,6 +6,7 @@
 
 module FrontierGENERIC2 where
 import Prelude (fromInteger, negate)
+import Prelude (error)
 import Data.List (drop, head, length, map, tail, take, (++))
 import Data.Maybe (Maybe(Just))
 import Data.Bool (Bool(False, True))
@@ -46,6 +47,7 @@ fsMakeFrontierRep s_or_l naive hexpr func_domain big_arg_ds
                  non_func_domain   -> (True, panic "fsMakeFrontierRep(2)")
          getRep (Rep rep)
             = rep
+         getRep _ = error "getRep: unexpected argument"
          upper_bound
             = getRep upper_boundR
          lower_bound
@@ -197,6 +199,7 @@ fsFind
                      naive
      in
          Rep2 lofact midfact hifacts
+fsFind _ _ _ _ _ _ _ _ _ = error "fsFind: unexpected arguments"
 
 
 -- ==========================================================--
@@ -213,12 +216,14 @@ fsApp [ALo1] xs h
    = case fsEvalConst h xs of
         Stop1  -> Zero
         Up1 _  -> One
+        _ -> error "fsApp: unexpected value"
 
 fsApp ((AHi1 n x d):as) xs h
    = let app_res       = fsEvalConst h (take n xs)
          nth_upp_obj   = case app_res of
                             Stop1   -> avBottomR d
                             Up1 rs  -> rs ## x
+                            _ -> error "nth_upp_obj: unexpected value"
      in
          fsApp as (drop n xs) (HPoint nth_upp_obj)
 
@@ -227,12 +232,14 @@ fsApp [ALo2] xs h
         Stop2    -> Zero
         Up2      -> One
         UpUp2 _  -> One
+        _ -> error "fsApp: unexpected value"
 
 fsApp [AMid2] xs h
    = case fsEvalConst h xs of
         Stop2    -> Zero
         Up2      -> Zero
         UpUp2 _  -> One
+        _ -> error "fsApp: unexpected value"
 
 fsApp ((AHi2 n x d):as) xs h
    = let app_res       = fsEvalConst h (take n xs)
@@ -240,8 +247,10 @@ fsApp ((AHi2 n x d):as) xs h
                             Stop2     -> avBottomR d
                             Up2       -> avBottomR d
                             UpUp2 rs  -> rs ## x
+                            _ -> error "nth_upp_obj: unexpected value"
      in
          fsApp as (drop n xs) (HPoint nth_upp_obj)
+fsApp _ _ _ = error "fsApp: unexpected arguments"
 
 
 -- ==========================================================--
@@ -253,6 +262,7 @@ fsEvalConst :: HExpr Naam ->
 fsEvalConst h@(HLam _ _) xs = aeEvalExact h xs
 fsEvalConst h@(HPoint p) [] = p
 fsEvalConst h@(HPoint _) xs = aeEvalConst (HVAp h xs)
+fsEvalConst _ _ = error "fsEvalConst: unexpected arguments"
 
 
 -- ==========================================================--
@@ -341,6 +351,7 @@ fsFs_aux
             = rs
          makeBigger (r:rs) (s:ss) (b:bs)
             = acConc s_or_l b s r : makeBigger rs ss bs
+         makeBigger _ _ _ = error "makeBigger: unexpected arguments"
      in
          if      fmIsNothing edges
          then    (sort trial_max_yy, sort trial_min_xx)

@@ -30,3 +30,4 @@ getfd h@(FileHandle _ mvar) =
    case cast dev of
      Just fd -> return (FD.fdFD fd)
      Nothing -> error "getfd"
+getfd _ = error "getfd: unexpected argument"

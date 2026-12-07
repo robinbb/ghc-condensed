@@ -6,6 +6,7 @@
 import Data.Eq ((==))
 import Control.Monad ((>>))
 import Prelude (fromInteger, negate)
+import Prelude (error)
 import Data.Bool (Bool(True))
 import System.IO (print)
 import Data.Function (const)
@@ -35,13 +36,13 @@ subtractionNotNegation = 3 -4
 negativePattern =
     case -3 of { (- 3) ->
     case -4 of { - 4 ->
-    True } }
+    True; _ -> error "negativePattern: unexpected value" }; _ -> error "negativePattern: unexpected value" }
 -- not legal H98 syntax:  case -4 of { _x @ -4 ->
 -- (parentheses needed)    case -5 of { ~ -5 ->
 
 subtractionNotNegationPattern =
     -- defines infix '-' (shadowing Prelude definition)
-    let { 3 -4 = True } in (3 - 4)
+    let { 3 -4 = True; _ - _ = error "(-): unexpected arguments" } in (3 - 4)
 
 precedenceOfNegationCantBeChanged =
     let { (-) = undefined; infix 9 - } in const (- 3 * 4) (-)

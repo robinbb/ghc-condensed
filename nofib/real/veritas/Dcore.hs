@@ -34,6 +34,7 @@ str_to_int :: [Int] -> (Int, [Int])
 
 str_to_int ( ch1 : ch2 : s )
 	= (ch1*256+ch2,s)
+str_to_int _ = error "str_to_int: unexpected argument"
 
 
 

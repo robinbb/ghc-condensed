@@ -43,6 +43,7 @@ gApplyQ qs t = reverse (snd (gfoldlQ k z t))
     where
       k :: ([GQ r], [r]) -> GenericQ ([GQ r], [r])
       k (GQ q : qs, rs) child = (qs, q child : rs)
+      k _ _ = error "k: unexpected arguments"
       z = (qs, [])
 
 newtype R r x = R { unR :: r }
@@ -83,6 +84,7 @@ gApplyQ' qs t = reverse (snd (gfoldlQ k z t))
       k (XQ q : qs, rs) child = (qs, q' child : rs)
         where
           q' = error "Twin mismatch" `extQ` q
+      k _ _ = error "k: unexpected arguments"
 
 
 -----------------------------------------------------------------------------

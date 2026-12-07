@@ -1,4 +1,4 @@
-
-ds043.hs:13:3: error: [GHC-53633]
+ds043.hs:14:3: error: [GHC-53633]
     Pattern match is redundant
     In a case alternative: B {e = True, f = False} -> ...
+

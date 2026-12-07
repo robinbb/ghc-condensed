@@ -6,7 +6,7 @@ T14546d.hs:7:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
                                                ‘GHC.Internal.Num.-’)
     • In the instance declaration for ‘Num D’
 
-T14546d.hs:11:5: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+T14546d.hs:11:5: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a case alternative: Patterns of type ‘D’ not matched: 3
 

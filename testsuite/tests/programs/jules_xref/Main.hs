@@ -5,6 +5,7 @@ module Main where
 
 import Control.Monad ((>>=))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (reverse, span, (++))
 import Data.Maybe (Maybe(Just, Nothing))
@@ -97,6 +98,7 @@ avCombine t1 h1 t2 h2 t3 h3 ak av ck cv
       (ABranch t21 bk bv t22 _) = t2
       max1 :: Int -> Int -> Int
       max1 n m = 1 + (if n > m then n else m)
+avCombine _ _ _ _ _ _ _ _ _ _ = error "avCombine: unexpected arguments"
 
 
 -- ==========================================================--

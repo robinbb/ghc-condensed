@@ -14,6 +14,7 @@ import Data.Type.Equality
   ( (:~:)(Refl) )
 import Unsafe.Coerce
   ( unsafeCoerce )
+import Prelude (error)
 
 passGetterIndex
   :: forall (js :: [Type]) (jss :: [[Type]]) (s :: Type) (as :: [Type])
@@ -32,6 +33,7 @@ passGetterIndex (SSameSucc ( same1 :: SSameLength t_js t_as ) ) js views =
               -> ConsViewer same3 (Proxy @t_is) (Proxy @(Tail iss)) Proxy
           --      -> ConsViewer same3 (Proxy @t_is) (Proxy @bss) Proxy
                 ( passGetterIndex @t_js @(MapTail jss) @s @t_as same1 ks getters )
+passGetterIndex _ _ _ = error "passGetterIndex: unexpected arguments"
 
 data Viewers (iss :: [[Type]]) (s :: Type) (as :: [Type]) where
   -- NilViewer ...

@@ -1,5 +1,4 @@
 {-# LANGUAGE PatternSynonyms #-}
-{-# OPTIONS_GHC -fwarn-incomplete-patterns #-}
 module T14326 where
 
 import Prelude (fromInteger)

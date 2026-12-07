@@ -157,6 +157,7 @@ power_series ps terms (CR_ x')
                     | otherwise = t + f xs cs
       where
         t = rnd (c*(x%1))
+    f _ _ = error "f: unexpected arguments"
 
 piBy2,piBy4,log2,sqrt1By2 :: CR
 piBy2    = div2n pi 1

@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -Wincomplete-patterns -fforce-recomp #-}
+{-# OPTIONS_GHC -fforce-recomp #-}
 {-# LANGUAGE BangPatterns, GADTs, EmptyCase #-}
 
 -- | All examples from https://arxiv.org/abs/1702.02281

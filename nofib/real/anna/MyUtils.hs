@@ -147,6 +147,7 @@ myCartesianProduct (xs:xss)
 mySeq :: (Eq a) => a -> b -> b
 
 mySeq x y | x == x = y
+mySeq _ _ = error "mySeq: unexpected arguments"
 
 
 -- ==========================================================--

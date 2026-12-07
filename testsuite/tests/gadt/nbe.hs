@@ -89,6 +89,7 @@ infer g (If _ e _)      = infer g e
 inferVar :: TyEnv g -> Var g t -> Ty t
 inferVar (Cons t h) (SVar x) = inferVar h x
 inferVar (Cons t h) (ZVar)   = t
+inferVar _ _ = error "inferVar: unexpected arguments"
 
 -- tree monad ------------------------------------------------------------------
 

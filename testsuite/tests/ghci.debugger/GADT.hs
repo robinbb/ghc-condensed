@@ -9,6 +9,7 @@ data SafeList x y where
 
 safeHead :: SafeList x NonEmpty -> x
 safeHead (Cons x _) = x
+safeHead _ = error "safeHead: unexpected list"
 
 foo = Cons (3 :: Int) (Cons 6 (Cons 9 Nil))
 

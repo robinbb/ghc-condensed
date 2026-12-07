@@ -4,6 +4,7 @@
 
 import Control.Monad (fail, (>>=))
 import Prelude (fromInteger)
+import Prelude (error)
 import Data.List (head, tail, zipWith, (++), (!!))
 import Data.Bool (Bool(True), (&&), (||))
 import Data.Function (const, ($))
@@ -35,9 +36,11 @@ sieve (Wheel s ns:ws) ps qs input =
   sieve ws (tail ps) (tail qs) input
   where
   noFactor = if s<=2 then const True else notDivBy ps qs
+sieve _ _ _ _ = error "sieve: unexpected arguments"
 
 notDivBy (p:ps) (q:qs) n =
   q > n || n `mod` p > 0 && notDivBy ps qs n
+notDivBy _ _ _ = error "notDivBy: unexpected arguments"
 
 squares :: [Int] -> [Int]
 squares ps = [p*p | p<-ps]

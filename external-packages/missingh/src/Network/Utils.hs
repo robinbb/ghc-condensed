@@ -61,6 +61,7 @@ import Network.Socket
 import qualified System.Posix.Signals
 #endif
 import           Control.Exception (bracketOnError)
+import Prelude (error)
 
 {- | Sets up the system for networking.  Similar to the built-in
 withSocketsDo (and actually, calls it), but also sets the SIGPIPE
@@ -110,3 +111,4 @@ showSockAddr (SockAddrUnix x) = return $ "UNIX socket at " ++ x
 showSockAddr sa@(SockAddrInet port _host) =
     do (Just h,_) <- getNameInfo [NI_NUMERICHOST] True False sa
        return $ "IPv4 host " ++ h ++ ", port " ++ (show port)
+showSockAddr _ = error "showSockAddr: unexpected argument"

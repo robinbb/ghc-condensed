@@ -1,7 +1,6 @@
 {-# LANGUAGE TemplateHaskell #-}
 -- | This module pins the constructor set of the generated @FocusNestR@
 -- datatype exactly, so escalate an incomplete 'describeFocus' to an error.
-{-# OPTIONS_GHC -Werror=incomplete-patterns #-}
 
 -- | Regression test for 'mkRouteConsOpts' in focus (module-split) mode.
 --

@@ -1,5 +1,5 @@
 {-# LANGUAGE TypeFamilies, GADTs #-}
-{-# OPTIONS_GHC -Wincomplete-patterns -Werror #-}
+{-# OPTIONS_GHC -Werror #-}
 
 module T22652 where
 

@@ -25,6 +25,7 @@ module Result where
 
 import Data.Bool (Bool(False, True), not)
 import Data.Function ((.))
+import Prelude (error)
 
 data Result a r = Answer a | Reason r
 
@@ -35,6 +36,7 @@ succeeds (Answer a) = True
 succeeds _ = False
 
 answer (Answer a) = a
+answer _ = error "answer: unexpected argument"
 
 
 failure r = Reason r
@@ -42,6 +44,7 @@ failure r = Reason r
 fails = not . succeeds
 
 reason (Reason r) = r
+reason _ = error "reason: unexpected argument"
 
 
 -- The second representation of results, invaluable for use in search

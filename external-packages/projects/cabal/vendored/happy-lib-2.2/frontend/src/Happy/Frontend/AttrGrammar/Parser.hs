@@ -171,33 +171,33 @@ happyReduce_5 = happySpecReduce_3  2# happyReduction_5
 happyReduction_5 happy_x_3
         happy_x_2
         happy_x_1
-         =  case happyOutTok happy_x_1 of { happy_var_1 -> 
+         =  let { !(happy_var_1) = happyOutTok happy_x_1 } in 
         case happyOut8 happy_x_3 of { (HappyWrap8 happy_var_3) -> 
         happyIn7
                  (SelfAssign $ MkAgSelfAssign (selfRefVal happy_var_1) happy_var_3
-        )}}
+        )}
 
 happyReduce_6 :: () => Happy_GHC_Exts.Int# -> AgToken -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_6 = happySpecReduce_3  2# happyReduction_6
 happyReduction_6 happy_x_3
         happy_x_2
         happy_x_1
-         =  case happyOutTok happy_x_1 of { happy_var_1 -> 
+         =  let { !(happy_var_1) = happyOutTok happy_x_1 } in 
         case happyOut8 happy_x_3 of { (HappyWrap8 happy_var_3) -> 
         happyIn7
                  (SubAssign $ MkAgSubAssign (subRefVal happy_var_1) happy_var_3
-        )}}
+        )}
 
 happyReduce_7 :: () => Happy_GHC_Exts.Int# -> AgToken -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_7 = happySpecReduce_3  2# happyReduction_7
 happyReduction_7 happy_x_3
         happy_x_2
         happy_x_1
-         =  case happyOutTok happy_x_1 of { happy_var_1 -> 
+         =  let { !(happy_var_1) = happyOutTok happy_x_1 } in 
         case happyOut8 happy_x_3 of { (HappyWrap8 happy_var_3) -> 
         happyIn7
                  (RightmostAssign (rightRefVal happy_var_1) happy_var_3
-        )}}
+        )}
 
 happyReduce_8 :: () => Happy_GHC_Exts.Int# -> AgToken -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_8 = happySpecReduce_2  2# happyReduction_8
@@ -215,63 +215,63 @@ happyReduction_9 (happy_x_4 `HappyStk`
         happy_x_2 `HappyStk`
         happy_x_1 `HappyStk`
         happyRest)
-         = case happyOutTok happy_x_1 of { happy_var_1 -> 
+         = let { !(happy_var_1) = happyOutTok happy_x_1 } in 
         case happyOut9 happy_x_2 of { (HappyWrap9 happy_var_2) -> 
-        case happyOutTok happy_x_3 of { happy_var_3 -> 
+        let { !(happy_var_3) = happyOutTok happy_x_3 } in 
         case happyOut8 happy_x_4 of { (HappyWrap8 happy_var_4) -> 
         happyIn8
                  ([happy_var_1] ++ happy_var_2 ++ [happy_var_3] ++ happy_var_4
-        ) `HappyStk` happyRest}}}}
+        ) `HappyStk` happyRest}}
 
 happyReduce_10 :: () => Happy_GHC_Exts.Int# -> AgToken -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_10 = happySpecReduce_2  3# happyReduction_10
 happyReduction_10 happy_x_2
         happy_x_1
-         =  case happyOutTok happy_x_1 of { happy_var_1 -> 
+         =  let { !(happy_var_1) = happyOutTok happy_x_1 } in 
         case happyOut8 happy_x_2 of { (HappyWrap8 happy_var_2) -> 
         happyIn8
                  (happy_var_1 : happy_var_2
-        )}}
+        )}
 
 happyReduce_11 :: () => Happy_GHC_Exts.Int# -> AgToken -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_11 = happySpecReduce_2  3# happyReduction_11
 happyReduction_11 happy_x_2
         happy_x_1
-         =  case happyOutTok happy_x_1 of { happy_var_1 -> 
+         =  let { !(happy_var_1) = happyOutTok happy_x_1 } in 
         case happyOut8 happy_x_2 of { (HappyWrap8 happy_var_2) -> 
         happyIn8
                  (happy_var_1 : happy_var_2
-        )}}
+        )}
 
 happyReduce_12 :: () => Happy_GHC_Exts.Int# -> AgToken -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_12 = happySpecReduce_2  3# happyReduction_12
 happyReduction_12 happy_x_2
         happy_x_1
-         =  case happyOutTok happy_x_1 of { happy_var_1 -> 
+         =  let { !(happy_var_1) = happyOutTok happy_x_1 } in 
         case happyOut8 happy_x_2 of { (HappyWrap8 happy_var_2) -> 
         happyIn8
                  (happy_var_1 : happy_var_2
-        )}}
+        )}
 
 happyReduce_13 :: () => Happy_GHC_Exts.Int# -> AgToken -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_13 = happySpecReduce_2  3# happyReduction_13
 happyReduction_13 happy_x_2
         happy_x_1
-         =  case happyOutTok happy_x_1 of { happy_var_1 -> 
+         =  let { !(happy_var_1) = happyOutTok happy_x_1 } in 
         case happyOut8 happy_x_2 of { (HappyWrap8 happy_var_2) -> 
         happyIn8
                  (happy_var_1 : happy_var_2
-        )}}
+        )}
 
 happyReduce_14 :: () => Happy_GHC_Exts.Int# -> AgToken -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_14 = happySpecReduce_2  3# happyReduction_14
 happyReduction_14 happy_x_2
         happy_x_1
-         =  case happyOutTok happy_x_1 of { happy_var_1 -> 
+         =  let { !(happy_var_1) = happyOutTok happy_x_1 } in 
         case happyOut8 happy_x_2 of { (HappyWrap8 happy_var_2) -> 
         happyIn8
                  (happy_var_1 : happy_var_2
-        )}}
+        )}
 
 happyReduce_15 :: () => Happy_GHC_Exts.Int# -> AgToken -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_15 = happySpecReduce_0  3# happyReduction_15
@@ -286,73 +286,73 @@ happyReduction_16 (happy_x_4 `HappyStk`
         happy_x_2 `HappyStk`
         happy_x_1 `HappyStk`
         happyRest)
-         = case happyOutTok happy_x_1 of { happy_var_1 -> 
+         = let { !(happy_var_1) = happyOutTok happy_x_1 } in 
         case happyOut9 happy_x_2 of { (HappyWrap9 happy_var_2) -> 
-        case happyOutTok happy_x_3 of { happy_var_3 -> 
+        let { !(happy_var_3) = happyOutTok happy_x_3 } in 
         case happyOut9 happy_x_4 of { (HappyWrap9 happy_var_4) -> 
         happyIn9
                  ([happy_var_1] ++ happy_var_2 ++ [happy_var_3] ++ happy_var_4
-        ) `HappyStk` happyRest}}}}
+        ) `HappyStk` happyRest}}
 
 happyReduce_17 :: () => Happy_GHC_Exts.Int# -> AgToken -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_17 = happySpecReduce_2  4# happyReduction_17
 happyReduction_17 happy_x_2
         happy_x_1
-         =  case happyOutTok happy_x_1 of { happy_var_1 -> 
+         =  let { !(happy_var_1) = happyOutTok happy_x_1 } in 
         case happyOut9 happy_x_2 of { (HappyWrap9 happy_var_2) -> 
         happyIn9
                  (happy_var_1 : happy_var_2
-        )}}
+        )}
 
 happyReduce_18 :: () => Happy_GHC_Exts.Int# -> AgToken -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_18 = happySpecReduce_2  4# happyReduction_18
 happyReduction_18 happy_x_2
         happy_x_1
-         =  case happyOutTok happy_x_1 of { happy_var_1 -> 
+         =  let { !(happy_var_1) = happyOutTok happy_x_1 } in 
         case happyOut9 happy_x_2 of { (HappyWrap9 happy_var_2) -> 
         happyIn9
                  (happy_var_1 : happy_var_2
-        )}}
+        )}
 
 happyReduce_19 :: () => Happy_GHC_Exts.Int# -> AgToken -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_19 = happySpecReduce_2  4# happyReduction_19
 happyReduction_19 happy_x_2
         happy_x_1
-         =  case happyOutTok happy_x_1 of { happy_var_1 -> 
+         =  let { !(happy_var_1) = happyOutTok happy_x_1 } in 
         case happyOut9 happy_x_2 of { (HappyWrap9 happy_var_2) -> 
         happyIn9
                  (happy_var_1 : happy_var_2
-        )}}
+        )}
 
 happyReduce_20 :: () => Happy_GHC_Exts.Int# -> AgToken -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_20 = happySpecReduce_2  4# happyReduction_20
 happyReduction_20 happy_x_2
         happy_x_1
-         =  case happyOutTok happy_x_1 of { happy_var_1 -> 
+         =  let { !(happy_var_1) = happyOutTok happy_x_1 } in 
         case happyOut9 happy_x_2 of { (HappyWrap9 happy_var_2) -> 
         happyIn9
                  (happy_var_1 : happy_var_2
-        )}}
+        )}
 
 happyReduce_21 :: () => Happy_GHC_Exts.Int# -> AgToken -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_21 = happySpecReduce_2  4# happyReduction_21
 happyReduction_21 happy_x_2
         happy_x_1
-         =  case happyOutTok happy_x_1 of { happy_var_1 -> 
+         =  let { !(happy_var_1) = happyOutTok happy_x_1 } in 
         case happyOut8 happy_x_2 of { (HappyWrap8 happy_var_2) -> 
         happyIn9
                  (happy_var_1 : happy_var_2
-        )}}
+        )}
 
 happyReduce_22 :: () => Happy_GHC_Exts.Int# -> AgToken -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_22 = happySpecReduce_2  4# happyReduction_22
 happyReduction_22 happy_x_2
         happy_x_1
-         =  case happyOutTok happy_x_1 of { happy_var_1 -> 
+         =  let { !(happy_var_1) = happyOutTok happy_x_1 } in 
         case happyOut9 happy_x_2 of { (HappyWrap9 happy_var_2) -> 
         happyIn9
                  (happy_var_1 : happy_var_2
-        )}}
+        )}
 
 happyReduce_23 :: () => Happy_GHC_Exts.Int# -> AgToken -> Happy_GHC_Exts.Int# -> Happy_IntList -> HappyStk (HappyAbsSyn ) -> P (HappyAbsSyn )
 happyReduce_23 = happySpecReduce_0  4# happyReduction_23

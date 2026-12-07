@@ -3,6 +3,7 @@ module Trit (Trit, rationalToTrit, getIntegral, getFraction, getFraction',
                 ) where
 
 import Prelude (fromInteger, negate)
+import Prelude (error)
 
 import Data.List (init, last, take, (++))
 import Data.Tuple (fst, snd)
@@ -63,6 +64,7 @@ addTrits (m1, (x1:x2:xs)) (m2, (y1:y2:ys)) = (u,addStream (x1:x2:xs) (y1:y2:ys))
                                            where u' = addFiniteStream m1 m2
                                                  c = [carry x1 x2 y1 y2]
                                                  u = addFiniteStream u' c
+addTrits _ _ = error "addTrits: unexpected arguments"
 
 
 
@@ -75,6 +77,7 @@ subTrits x y = addTrits x (neg y)
 -- Shift left = *2 operation with Trit
 shiftLeft :: Trit -> Trit
 shiftLeft (x, (y:ys)) = (x++ [y], ys)
+shiftLeft _ = error "shiftLeft: unexpected argument"
 
 
 -- Shift right = /2 operation with Trit
@@ -107,6 +110,7 @@ multiply (a0:a1:x) (b0:b1:y) = average p q
                                                  (average (mulOneDigit b0 x)
                                                           (mulOneDigit a0 y))
                                      q = (a0*b0:a0*b1:a1*b1:(multiply x y))
+multiply _ _ = error "multiply: unexpected arguments"
 
 
 

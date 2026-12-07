@@ -1,6 +1,7 @@
 module Eval (eval,getPrec) where
 
 import Prelude (fromInteger, negate)
+import Prelude (error)
 
 import Data.List (map)
 import Data.Bool (Bool(False, True))
@@ -84,6 +85,7 @@ getBuiltin1 "rat"  = aBnf2Bef1 "rat"  rtoRational
 getBuiltin1 "neg"  = aBnf2Bef1 "neg" negation where
 			negation :: BasicNumber -> Integer -> BasicNumber
 			negation x _ = 0-x
+getBuiltin1 _ = error "getBuiltin1: unexpected argument"
 
 -- convert arithmetic functions on numbers to those on expressions
 
@@ -122,6 +124,7 @@ getBuiltin2 "lt"  _ _ = bBnf2Bef  "lt"  lt
 getBuiltin2 "gt"  _ _ = bBnf2Bef  "gt"  gt
 getBuiltin2 "gte" _ _ = bBnf2Bef  "gte" gte
 getBuiltin2 "lte" _ _ = bBnf2Bef  "lte" lte
+getBuiltin2 _ _ _ = error "getBuiltin2: unexpected arguments"
 
 -- convert Haskell boolean to basic expression
 bool2bexp :: Bool -> BasicExp

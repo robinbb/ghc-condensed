@@ -18,6 +18,7 @@
 %
 
 > module Prime (multiTest) where
+> import Prelude (error)
 > import Data.List (iterate, length, map, splitAt, take)
 > import Data.Bool (Bool(False, True), (||))
 > import Data.Function ((.))
@@ -88,5 +89,6 @@ in the range @0..ns@ from the random numbers @rs@.
 > uniform (n:ns) (r:rs) = if t == n then t: uniform ns rs
 >                                   else t: map ((`mod` 65536). toInteger) rs
 >                         where t  = toInteger r `mod` (n+1)
+> uniform _ _ = error "uniform: unexpected arguments"
 
 This concludes the Prime testing algorithm.

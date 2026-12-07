@@ -2,6 +2,7 @@
 
 import Data.Eq ((==))
 import Prelude (fromInteger)
+import Prelude (error)
 import Data.Int (Int)
 import System.IO (putStrLn)
 data T1 = T1
@@ -15,3 +16,4 @@ f n = C3 (C1 T1) n
 main = case f 23 of
           C3 y z -> case y of
                         C1 T1 -> putStrLn "ok"
+                        _ -> error "main: unexpected value"

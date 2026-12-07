@@ -27,6 +27,7 @@ f1 :: RealFloat a => A a -> a -> [a] -> D a
 f1 (A a1) m ps0 = D (zip tickvs []) labelvs
   where
     range _ | m == m = if m==0 then (-1,1) else (m, m)
+    range _ = error "range: unexpected argument"
     labelvs   = map fromRational $ f3 (fromIntegral a1) (range ps0)
     tickvs    = map fromRational $ f3 (fromIntegral a1) (head labelvs, head labelvs)
 

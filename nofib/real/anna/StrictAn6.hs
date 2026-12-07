@@ -5,6 +5,7 @@
 
 module StrictAn6 where
 import Prelude (fromInteger)
+import Prelude (error)
 import Data.List (concat, elem, filter, head, init, last, length, map,
                   notElem, null, (++))
 import Data.Maybe (Maybe(Just))
@@ -75,15 +76,15 @@ saMain typedTree typeDAR simplestTEnv freeVars builtins dataDefs flags table
          result
             = concat (map (saPrinter statics mindless_inv) saResult)
          pLim
-            = case head (filter isP flags) of {PolyLim n -> n}
+            = case head (filter isP flags) of {PolyLim n -> n; _ -> error "saMain: unexpected value" }
          mLim
-            = case head (filter isM flags) of {MonoLim n -> n}
+            = case head (filter isM flags) of {MonoLim n -> n; _ -> error "saMain: unexpected value" }
          lLim
-            = case head (filter isL flags) of {LowerLim n -> n}
+            = case head (filter isL flags) of {LowerLim n -> n; _ -> error "saMain: unexpected value" }
          uLim
-            = case head (filter isU flags) of {UpperLim n -> n}
+            = case head (filter isU flags) of {UpperLim n -> n; _ -> error "saMain: unexpected value" }
          sRat
-            = case head (filter isS flags) of {ScaleUp n -> n}
+            = case head (filter isS flags) of {ScaleUp n -> n; _ -> error "saMain: unexpected value" }
          isP x
             = case x of {PolyLim _ -> True; _ -> False}
          isM x
@@ -237,6 +238,7 @@ saGroups statics beta ((True, defs):rest)
 
 -- ==========================================================--
 --
+saGroups _ _ _ = error "saGroups: unexpected arguments"
 saFixStartup :: StaticComponent ->
                 [Naam] ->             -- names of fns in groups
                 [Domain] ->           -- final domains of functions
@@ -483,6 +485,7 @@ saFixMain
                               lev
          (safe_fixes_at_this_size, live_fixes_at_this_size)
             = case last thisSizeInfo of SASL ss ls -> (ss, ls)
+                                        _ -> error "saFixMain: unexpected value"
          final_domains
             = myZipWith2 saMkFunc final_arg_dss targ_ds
          finished_result
@@ -708,6 +711,7 @@ saIsResult (SAResult _ _ _)  = True
 saIsResult anyElse           = False
 
 saGetResult (SAResult name domain route) = route
+saGetResult _ = error "saGetResult: unexpected argument"
 
 
 -- ==========================================================--
@@ -737,6 +741,7 @@ saPrinter statics mi (SAGiveUp names)
    = "Giving up on " ++
      interleave " and " (map (\n -> "\"" ++ n ++ "\"") names) ++
      ".\n"
+saPrinter _ _ _ = error "saPrinter: unexpected arguments"
 
 
 saPrinter_aux use []
@@ -770,6 +775,7 @@ saUndoCAFkludge (saInfo:saInfos)
                     -> [saInfo]
                  SAGiveUp names
                     -> [saInfo]
+                 _ -> error "saUndoCAFkludge: unexpected value"
      in
          this ++ rest
 
@@ -798,15 +804,20 @@ saMkFunc dss dt = Func dss dt
 --
 saSequenceIsEmpty (use, noUse)       = null use
 saGetNextRec      ((u:us), noUse)    = u
+saGetNextRec _ = error "saGetNextRec: unexpected argument"
 saGetNextNonRec   (([u]:us), noUse)  = u
+saGetNextNonRec _ = error "saGetNextNonRec: unexpected argument"
 saGetSeqTail      (u:us, noUse)      = (us, noUse)
+saGetSeqTail _ = error "saGetSeqTail: unexpected argument"
 saGivenUpEarly    (use, noUse)       = not (null noUse)
 
 
 -- ==========================================================--
 --
 saGetArgs (Func dss dt) = dss
+saGetArgs _ = error "saGetArgs: unexpected argument"
 saGetRes  (Func dss dt) = dt
+saGetRes _ = error "saGetRes: unexpected argument"
 
 
 -- ==========================================================--
@@ -898,9 +909,9 @@ sa statics beta (dtau, AVar v)
          accounted_for
             = case v_lookup of {Just _ -> True; _ -> False}
          v_lookup_result
-            = case v_lookup of {Just x -> x}
+            = case v_lookup of {Just x -> x; _ -> error "sa: unexpected value" }
          v_lookup_point
-            = case v_lookup_result of {HPoint p -> p}
+            = case v_lookup_result of {HPoint p -> p; _ -> error "sa: unexpected value" }
          use_baraki
             = NoBaraki `notElem` (utSCflags statics)
          (pLim, _, _, _, _)
@@ -957,8 +968,9 @@ sa statics beta (dtau, ACase (dtau_sw, expr_sw) alts)
                 anyElse   -> False
 
          v_sw_pt = case utSureLookup beta "sa(??)"
-                        (case expr_sw of AVar v_sw -> v_sw)
+                        (case expr_sw of AVar v_sw -> v_sw; _ -> error "v_sw_pt: unexpected value")
                    of HPoint p -> p
+                      _ -> error "v_sw_pt: unexpected value"
 
          doCaseOpt = NoCaseOpt `notElem` (utSCflags statics)
 
@@ -1075,6 +1087,7 @@ saMkCargs ((typename, tvars, calts):rest)
         f (TDefVar v) = ConstrVar (find v tvars)
         f (TDefCons _ _) = ConstrRec
         find v (v2:vs) = if v == v2 then 0 else 1 + find v vs
+        find _ _ = error "find: unexpected arguments"
 
 
 -- ==========================================================--

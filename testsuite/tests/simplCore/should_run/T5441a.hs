@@ -5,6 +5,7 @@ import Data.String (String)
 
 import Unsafe.Coerce (unsafeCoerce)
 import GHC.Base (Any)
+import Prelude (error)
 
 listmap :: (a -> b) -> [a] -> [b]
 listmap f []       = []
@@ -19,12 +20,14 @@ inject m i = i
 {-# NOINLINE look #-}
 look :: Nat -> String -> Char
 look Z _ = '0'
+look _ _ = error "look: unexpected arguments"
 
 showDigit :: Nat -> () -> Nat -> Char
 showDigit base prf d = look (inject base d) ""
 
 toDigits :: Nat -> Nat -> [Nat]
 toDigits Z Z = [Z]
+toDigits _ _ = error "toDigits: unexpected arguments"
 
 coe1 :: (Nat -> String) -> Any
 coe1 = unsafeCoerce

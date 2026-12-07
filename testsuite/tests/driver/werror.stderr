@@ -12,7 +12,7 @@ werror.hs:11:1: error: [GHC-38417] [-Wmissing-signatures (in -Wall), Werror=miss
 werror.hs:11:1: error: [GHC-40910] [-Wunused-top-binds (in -Wextra, -Wunused-binds), Werror=unused-top-binds]
     Defined but not used: ‘f’
 
-werror.hs:11:1: error: [GHC-62161] [-Wincomplete-patterns (in -Wextra), Werror=incomplete-patterns]
+werror.hs:11:1: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In an equation for ‘f’: Patterns of type ‘[a]’ not matched: (_:_)
 

@@ -1,48 +1,83 @@
 
 ==================== CorePrep ====================
 Result size of CorePrep
-  = {terms: 29, types: 19, coercions: 0, joins: 0/0}
+  = {terms: 60, types: 38, coercions: 0, joins: 0/1}
 
--- RHS size: {terms: 14, types: 10, coercions: 0, joins: 0/0}
-T23270.f :: forall a. GHC.Internal.Maybe.Maybe a -> GHC.Types.Int
+-- RHS size: {terms: 5, types: 1, coercions: 0, joins: 0/0}
+$dIP_sat :: [GHC.Internal.Types.Char]
+[LclId]
+$dIP_sat
+  = case "T23270.hs"# of $dIP_sat [Occ=Once1] { __DEFAULT ->
+    GHC.Internal.Types.unpackCString# $dIP_sat
+    }
+
+-- RHS size: {terms: 5, types: 1, coercions: 0, joins: 0/0}
+$dIP_sat :: [GHC.Internal.Types.Char]
+[LclId]
+$dIP_sat
+  = case "T23270"# of $dIP_sat [Occ=Once1] { __DEFAULT ->
+    GHC.Internal.Types.unpackCString# $dIP_sat
+    }
+
+-- RHS size: {terms: 5, types: 1, coercions: 0, joins: 0/0}
+$dIP_sat :: [GHC.Internal.Types.Char]
+[LclId]
+$dIP_sat
+  = case "main"# of $dIP_sat [Occ=Once1] { __DEFAULT ->
+    GHC.Internal.Types.unpackCString# $dIP_sat
+    }
+
+-- RHS size: {terms: 8, types: 0, coercions: 0, joins: 0/0}
+$dIP_sat :: GHC.Internal.Stack.Types.SrcLoc
+[LclId, Unf=OtherCon []]
+$dIP_sat
+  = GHC.Internal.Stack.Types.SrcLoc
+      $dIP_sat $dIP_sat $dIP_sat 11# 22# 11# 27#
+
+-- RHS size: {terms: 5, types: 1, coercions: 0, joins: 0/0}
+$dIP_sat :: [GHC.Internal.Types.Char]
+[LclId]
+$dIP_sat
+  = case "error"# of $dIP_sat [Occ=Once1] { __DEFAULT ->
+    GHC.Internal.Types.unpackCString# $dIP_sat
+    }
+
+-- RHS size: {terms: 3, types: 3, coercions: 0, joins: 0/0}
+$dIP_sat
+  :: ([GHC.Internal.Types.Char], GHC.Internal.Stack.Types.SrcLoc)
+[LclId, Unf=OtherCon []]
+$dIP_sat = ($dIP_sat, $dIP_sat)
+
+-- RHS size: {terms: 3, types: 0, coercions: 0, joins: 0/0}
+$dIP :: GHC.Internal.Stack.Types.CallStack
+[GblId]
+$dIP
+  = GHC.Internal.Stack.Types.pushCallStack
+      $dIP_sat GHC.Internal.Stack.Types.emptyCallStack
+
+-- RHS size: {terms: 18, types: 13, coercions: 0, joins: 0/1}
+T23270.f
+  :: forall a. GHC.Internal.Maybe.Maybe a -> GHC.Internal.Types.Int
 [GblId, Arity=1, Unf=OtherCon []]
 T23270.f
   = \ (@a) (x [Occ=Once1!] :: GHC.Internal.Maybe.Maybe a) ->
       case x of {
-        GHC.Internal.Maybe.Nothing -> GHC.Types.I# 0#;
+        GHC.Internal.Maybe.Nothing -> GHC.Internal.Types.I# 0#;
         GHC.Internal.Maybe.Just _ [Occ=Dead] ->
-          case "T23270.hs:9:7-28|case"# of sat [Occ=Once1, Dmd=SL]
-          { __DEFAULT ->
-          case GHC.Internal.Control.Exception.Base.patError
-                 @GHC.Types.LiftedRep @() sat
-          of {}
-          }
+          let {
+            f_sat [Occ=Once1] :: [GHC.Internal.Types.Char]
+            [LclId]
+            f_sat
+              = case "f: unexpected value"# of f_sat [Occ=Once1] { __DEFAULT ->
+                GHC.Internal.Types.unpackCString# f_sat
+                } } in
+          GHC.Internal.Err.error
+            @GHC.Internal.Types.LiftedRep
+            @GHC.Internal.Types.Int
+            (GHC.Internal.Classes.IP.C:IP
+               @"callStack" @GHC.Internal.Stack.Types.CallStack $dIP)
+            f_sat
       }
-
--- RHS size: {terms: 1, types: 0, coercions: 0, joins: 0/0}
-$trModule1 :: GHC.Prim.Addr#
-[GblId, Unf=OtherCon []]
-$trModule1 = "main"#
-
--- RHS size: {terms: 2, types: 0, coercions: 0, joins: 0/0}
-$trModule2 :: GHC.Types.TrName
-[GblId, Unf=OtherCon []]
-$trModule2 = GHC.Types.TrNameS $trModule1
-
--- RHS size: {terms: 1, types: 0, coercions: 0, joins: 0/0}
-$trModule3 :: GHC.Prim.Addr#
-[GblId, Unf=OtherCon []]
-$trModule3 = "T23270"#
-
--- RHS size: {terms: 2, types: 0, coercions: 0, joins: 0/0}
-$trModule4 :: GHC.Types.TrName
-[GblId, Unf=OtherCon []]
-$trModule4 = GHC.Types.TrNameS $trModule3
-
--- RHS size: {terms: 3, types: 0, coercions: 0, joins: 0/0}
-T23270.$trModule :: GHC.Types.Module
-[GblId, Unf=OtherCon []]
-T23270.$trModule = GHC.Types.Module $trModule2 $trModule4
 
 
 

@@ -1,5 +1,5 @@
 {-# LANGUAGE PatternSynonyms #-}
-{-# OPTIONS_GHC -fforce-recomp -Wincomplete-patterns #-}
+{-# OPTIONS_GHC -fforce-recomp #-}
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False))

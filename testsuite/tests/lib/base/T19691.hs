@@ -10,6 +10,7 @@ import Text.Show (Show)
 import System.IO (IO, print)
 import Data.Kind
 import Type.Reflection
+import Prelude (error)
 
 type Dict :: Constraint -> Type
 data Dict cls where
@@ -30,6 +31,7 @@ toDict TypeRep = Dict
 
 witness :: TypeRep as -> Maybe (WitnessList as)
 witness (App _ TypeRep) = Just WitnessList
+witness _ = error "witness: unexpected argument"
 
 main :: IO ()
 main = do

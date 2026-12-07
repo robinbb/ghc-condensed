@@ -1,5 +1,3 @@
-WerrorFail.hs:8:1: error: [GHC-62161] [-Wincomplete-patterns (in -Wextra), Werror=incomplete-patterns]
-    Pattern match(es) are non-exhaustive
-    In an equation for ‘foo’:
-        Patterns of type ‘Maybe a’ not matched: GHC.Internal.Maybe.Just _
+WerrorFail.hs:5:1: error: [GHC-38417] [-Wmissing-signatures (in -Wall), Werror=missing-signatures]
+    Top-level binding with no type signature: foo :: p -> p
 

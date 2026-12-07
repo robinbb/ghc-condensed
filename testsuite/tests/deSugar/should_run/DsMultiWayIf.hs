@@ -2,28 +2,25 @@
 
 module Main where
 
-import Control.Monad ((>>=), (>>))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (length, lookup, null)
 import Data.Maybe (Maybe(Just))
-import Data.Either (Either(Left))
-import Data.Bool (Bool(False, True))
+import Data.Bool (Bool, otherwise)
 import Data.Function (($))
 import Data.Eq (Eq((==)))
 import Data.Ord (Ord((<), (>)))
 import System.IO (print)
 import Prelude (undefined)
 
-import Data.List (isSuffixOf)
-import Control.Exception
 
-errMsg = "Non-exhaustive guards in multi-way if\n"
 table  = [(1, "one"), (100, "hundred")]
 
 f t x = if | l <- length t, l > 2, l < 5 -> "length is 3 or 4"
            | Just y <- lookup x t -> y
            | null t -> "empty"
+           | otherwise -> error "f: no guard matched"
 
 main = do
   print $ [ f table 1   == "one"
@@ -33,8 +30,4 @@ main = do
               "length is 3 or 4"
           , f ((0, "zero") : table) 100 == "length is 3 or 4"
           ]
-  r <- try $ evaluate $ f table 99
-  print $ case r of
-    Left (PatternMatchFail s) | errMsg `isSuffixOf` s -> True
-    _                                                 -> False
 

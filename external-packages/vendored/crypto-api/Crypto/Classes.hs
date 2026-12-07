@@ -45,6 +45,7 @@ module Crypto.Classes
 
 import Control.Monad ((>>=))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (drop, foldl', head, iterate, length, map, (++))
 import Data.Maybe (Maybe(Just, Nothing))
@@ -324,6 +325,7 @@ getIV g =
             bytes = ivBlockSizeBytes iv
             gen = genBytes bytes g
             fromRight (Right x) = x
+            fromRight _ = error "fromRight: unexpected argument"
             iv  = IV (fst  . fromRight $ gen)
         in case gen of
                 Left err -> Left err

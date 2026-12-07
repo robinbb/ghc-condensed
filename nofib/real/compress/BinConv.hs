@@ -11,6 +11,7 @@
 module BinConv (codes_to_ascii, ascii_to_codes, dec_to_binx) where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (length, reverse, take, (++))
 import Data.Function ((.))
@@ -59,5 +60,6 @@ ascii_to_codes [x,y]
         = [(x * 16) + y_rem]
           where
           (_, y_rem) = divRem y 16
+ascii_to_codes _ = error "ascii_to_codes: unexpected argument"
 
 divRem x y = (x `div` y, x `rem` y) -- missing from PreludeCore ?

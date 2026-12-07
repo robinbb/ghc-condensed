@@ -85,6 +85,7 @@ EXCEPTIONS
 > exists x              = True
 
 > the (Just x)          = x
+> the _ = error "the: unexpected argument"
 
 > Nothing ||| y          = y
 > x ||| y                = x
@@ -169,7 +170,9 @@ PARSING
 > data SYNVAL	= Expr EXPR | List [SYNVAL] | MkString String
 
 > unExpr (Expr e)       = e
+> unExpr _ = error "unExpr: unexpected argument"
 > unString (MkString s)   = s
+> unString _ = error "unString: unexpected argument"
 
 > parse                 = unExpr . fst . the . p_expr
 > parse_eqn s = (lhs, rhs)
@@ -188,7 +191,9 @@ Some parsing tools:
 > seQ                   :: ([SYNVAL] -> SYNVAL) -> ([PARSER] -> PARSER)
 > seQ f ps              = build (mk_list f) (foldr (seq2 mk_cons) empty ps)
 > mk_cons x (List xs)   = List (x:xs)
+> mk_cons _ _ = error "mk_cons: unexpected arguments"
 > mk_list f (List xs)   = f xs
+> mk_list _ _ = error "mk_list: unexpected arguments"
 
 > empty                 :: PARSER
 > empty s               = succeed (List [], s)
@@ -214,19 +219,23 @@ The parser itself:
 
 > p_eqn = seQ q_eqn [p_expr, look_for '=', p_expr]
 > q_eqn [lhs, eq, rhs] = List [lhs, rhs]
+> q_eqn _ = error "q_eqn: unexpected argument"
 
 > p_expr = seQ q_op [p_term, p_op, p_term] ## p_term
 > q_op [Expr a, MkString op, Expr b] = Expr (Func op [a, b])
+> q_op _ = error "q_op: unexpected argument"
 
 > p_term = seQ q_func [p_ident, look_for '(',
 >                       list_of p_expr ',', look_for ')'] ## p_prim
 > q_func [MkString fun, lb, List args, rb] = Expr (Func fun (map unExpr args))
+> q_func _ = error "q_func: unexpected argument"
 
 > p_prim = p_name ## seQ (!! 1) [look_for '(', p_expr, look_for ')']
 
 > p_name = build q_name p_ident
 > q_name (MkString s) = if s!!0 >= 'a' && s!!0 <= 'z' then Expr (Var s)
 >			else Expr (Func s [])
+> q_name _ = error "q_name: unexpected argument"
 
 > p_ident = sp (string_of alphanum)
 
@@ -284,9 +293,11 @@ SUBTERMS and REPLACEMENT
 > replace t [] u = u
 > replace (Func f a) (i:k) u = Func f (modify a i replace')
 >                              where replace' t = replace t k u
+> replace _ _ _ = error "replace: unexpected arguments"
 
 > modify (x:a) 0 f = (f x) : a
 > modify (x:a) i f = x : (modify a (i-1) f)
+> modify _ _ _ = error "modify: unexpected arguments"
 
 
 MATCHING
@@ -354,9 +365,11 @@ Discrimination nets use matching on linearized prefix strings:
 
 > g_first (Func f a : z) = Afunc f
 > g_first (Var v : z) = Avar
+> g_first _ = error "g_first: unexpected argument"
 
 > g_rest (Func f a : z) = a ++ z
 > g_rest (Var v : z) = z
+> g_rest _ = error "g_rest: unexpected argument"
 
 > g_skip = tail
 
@@ -404,6 +417,7 @@ default to use for variables) or a return of an equation list:
 >       = if is_switch d' then Switch [] d'
 >         else  d'
 >         where d' = thread z e (Return eqns)
+> thread _ _ _ = error "thread: unexpected arguments"
 
 > map_dnet :: (a -> b) -> DISC_NET a -> DISC_NET b
 > map_dnet f (Switch alist defalt)
@@ -490,6 +504,7 @@ RECURSIVE PATH ORDERING
 
 > multi_ext :: EXTENSION
 > multi_ext ord (Func f a, Func g b) = multi ord (a, b)
+> multi_ext _ _ = error "multi_ext: unexpected arguments"
 
 > lex_ext :: EXTENSION
 > lex_ext ord (Func f a, Func g b)
@@ -502,6 +517,7 @@ RECURSIVE PATH ORDERING
 >           confirm Greater   = quant all (lt ord) (Func f a) b
 >           confirm Less      = quant all (lt ord) (Func g b) a
 >           confirm Unrelated = False
+> lex_ext _ _ = error "lex_ext: unexpected arguments"
 
 > rpo :: ORDERING FUNC -> EXTENSION -> ORDERING EXPR
 > rpo ord ext = rpo'
@@ -547,6 +563,7 @@ SUPERPOSITION
 > strict_super :: EXPR -> EXPR -> [(PATH, SUBST)]
 > strict_super t (Func f a)
 >       = [ (i:k, s) | (i, u) <- ([0..] `zip` a), (k, s) <- superpose t u ]
+> strict_super _ _ = error "strict_super: unexpected arguments"
 
 > mk_crit :: EQUATION -> EQUATION -> (PATH, SUBST) -> CRIT_PAIR
 > mk_crit (Eqn n1 (l1, r1)) (Eqn n2 (l2, r2)) (k, s)
@@ -636,6 +653,7 @@ BENCHMARK
 > rank "E" = 1
 > rank "*" = 2
 > rank "I" = 3
+> rank _ = error "rank: unexpected argument"
 
 > group_order = rpo (rank_order rank) lex_ext
 

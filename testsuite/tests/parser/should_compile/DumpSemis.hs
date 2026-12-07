@@ -3,6 +3,7 @@ module DumpSemis where
 import Data.Eq ((==))
 import Control.Monad ((>>))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Eq (Eq)
 import Data.Ord (Ord)
@@ -51,5 +52,6 @@ fot x =
    ; 2 -> 'c' ; -- case 2
    ; 3 -> 'd'   -- case 3
           ;;;   -- case 4
+   _ -> error "fot: unexpected value"
    }
 ;

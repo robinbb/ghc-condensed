@@ -6,6 +6,7 @@ nearx,neary, deline, orient, display, cs,
   wwscale, wscale, wline, showoris) where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (concat, foldl, map, reverse, zipWith, (++))
 import Data.Tuple (snd)
@@ -54,6 +55,7 @@ orient m n = case n of
              6 -> tbinvert m . rotatecw m
              7 -> lrinvert m
              8 -> lrinvert m . rotatecw m
+             _ -> error "orient: unexpected value"
 
 pixdist :: Int
 pixdist = 10
@@ -80,6 +82,7 @@ online [x0,y0,x1,y1] xp yp =
 	c2 = square (diff x0 xp) + square (diff y0 yp)
         dx = rabs (rsub (torat xp) xp')
         dy = rabs (rsub (torat yp) yp')
+online _ _ _ = error "online: unexpected arguments"
 
 --CR renamed firstline as thisline, firstcircs as thesecircs
 --CR note allowance for argument order bug using \\ instead of difference
@@ -96,6 +99,7 @@ deline ls [px,py] =
       (thisline, thesecircs) = pl
       restcircs = listremove1 (concat (map snd ls)) thesecircs
       decircs = (concat . map decirc) (restcircs \\ thesecircs)
+deline _ _ = error "deline: unexpected arguments"
 
 --CR remove1 xs y is xs with 1st occurrence (if any) of y removed
 remove1 :: (Eq a) => [a] -> a -> [a]
@@ -166,6 +170,7 @@ cs [x0,y0,x1,y1] =
 	where
 	(circles0,ids0) = circsym x0 y0
 	(circles1,ids1) = circsym x1 y1
+cs _ = error "cs: unexpected argument"
 
 decirc :: Int -> [Char]
 decirc n  = (undo . symcircs) (n * dpxygap + dpxyorig)

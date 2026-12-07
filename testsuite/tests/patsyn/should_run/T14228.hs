@@ -5,6 +5,7 @@ module Main where
 import Control.Monad ((>>))
 
 import System.IO (putStrLn)
+import Prelude (error)
 
 type Maybe' t = (# t | () #)
 
@@ -17,6 +18,7 @@ pattern Nothing' = (# | () #)
 foo x = case x of
   Nothing' -> putStrLn "nothing"
   Just' _ -> putStrLn "just"
+  _ -> error "foo: unexpected value"
 
 main = do
   putStrLn "Nothing'"

@@ -869,7 +869,6 @@ data WarningFlag =
    | Opt_WarnDuplicateConstraints
    | Opt_WarnRedundantConstraints
    | Opt_WarnHiShadows
-   | Opt_WarnIncompletePatterns
    | Opt_WarnIncompleteUniPatterns
    | Opt_WarnIncompletePatternsRecUpd
    | Opt_WarnOverflowedLiterals
@@ -997,7 +996,6 @@ warnFlagNames wflag = case wflag of
   Opt_WarnDuplicateExports                        -> "duplicate-exports" :| []
   Opt_WarnHiShadows                               -> "hi-shadowing" :| []
   Opt_WarnImplicitKindVars                        -> "implicit-kind-vars" :| []
-  Opt_WarnIncompletePatterns                      -> "incomplete-patterns" :| []
   Opt_WarnIncompletePatternsRecUpd                -> "incomplete-record-updates" :| []
   Opt_WarnIncompleteUniPatterns                   -> "incomplete-uni-patterns" :| []
   Opt_WarnInlineRuleShadowing                     -> "inline-rule-shadowing" :| []
@@ -1232,7 +1230,6 @@ minusWOpts
       [ Opt_WarnUnusedTopBinds,
         Opt_WarnUnusedMatches,
         Opt_WarnUnusedForalls,
-        Opt_WarnIncompletePatterns,
         Opt_WarnDodgyExports,
         Opt_WarnUnbangedStrictPatterns
       ]

@@ -111,6 +111,7 @@ mkClosure eq f = match . iterate f
   where
       match (a:b:c) | a `eq` b = a
       match (_:c)              = match c
+      match _ = error "match: unexpected argument"
 
 -- fold-binary.
 -- It combines the element of the list argument in balanced mannerism.
@@ -192,6 +193,7 @@ assocMaybeErr env k = case [ val | (key,val) <- env, k == key] of
 
 
 deSucc (Succeeded e) = e
+deSucc _ = error "deSucc: unexpected argument"
 
 mapAccumL :: (a -> b -> (c,a)) -> a -> [b] -> ([c],a)
 mapAccumL f s [] = ([],s)

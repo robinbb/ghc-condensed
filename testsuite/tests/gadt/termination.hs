@@ -3,6 +3,7 @@
 module Termination where
 
 import Data.Either (Either(Left))
+import Prelude (error)
 
 {- Message from Jim Apple to Haskell-Cafe, 7/1/07
 
@@ -179,6 +180,7 @@ help2 (ReduceSucc (ReduceSimple (ReplaceApply
         (ReplaceVarEq _ (LiftLambda (LiftApply (LiftVarLess _) (LiftVarLess _)))))) y)
   = case help2 y of
       Equal -> Equal
+help2 _ = error "help2: unexpected argument"
 
 help3 :: Infinite (Apply Omega Omega)
 help3 x = case help2 x of

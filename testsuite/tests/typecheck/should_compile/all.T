@@ -2,9 +2,6 @@ import re
 
 # Args to vtc are: extra compile flags
 
-def f( name, opts ):
-  opts.extra_hc_opts = '-fno-warn-incomplete-patterns'
-
 def normalise_type_vars(s):
   """
   Normalise away the trailing digits from type variable OccNames
@@ -12,7 +9,6 @@ def normalise_type_vars(s):
   """
   return re.sub(r'([a-z])[0-9]+', r'\1', s)
 
-setTestOpts(f)
 
 test('tc001', normal, compile, [''])
 test('tc002', normal, compile, [''])

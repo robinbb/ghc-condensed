@@ -74,6 +74,7 @@ assert_32_64 actual expected32 expected64 = do
       expected
           | word_size == 4 = expected32
           | word_size == 8 = expected64
+          | True = error "assert_32_64: unexpected word size"
       word_size = pc_WORD_SIZE (platformConstants (targetPlatform dflags))
     case actual == expected of
         True -> return ()

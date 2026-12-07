@@ -8,6 +8,7 @@ import Data.Functor ((<$>))
 import Control.Applicative (Applicative(pure, (<*>)))
 import Data.Int (Int)
 import Data.String (String)
+import Prelude (error)
 
 data IValue = IDefault
             | IInt Int
@@ -31,6 +32,7 @@ getString v = Left ()
 
 (<+>) :: (Either x (a -> b), [IValue]) -> (IValue -> Either x a) -> (Either x b, [IValue])
 (<+>) (f, (v:vs)) p = (f <*> (p v), vs)
+(<+>) _ _ = error "<+>: unexpected arguments"
 
 data TestStructure = TestStructure
     { _param1 :: Int

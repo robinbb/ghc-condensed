@@ -17,6 +17,7 @@ module Main (main) where
 
 import Control.Monad (fail, (>>=))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (concat, dropWhile, elem, foldr, foldr1, head, map, null,
                   repeat, scanl, scanr, take, unlines, zipWith, (++))
@@ -64,6 +65,7 @@ ltGraph (Node (n,x) xs) = (n, x, map labelOf xs) : concat (map ltGraph xs)
 unGraph              :: LabGraph a -> GenTree a
 unGraph ((n,x,cs):ts) = Node x (map (unGraph . find) cs)
                         where find c = dropWhile (\(d,_,_) -> c/=d) ts
+unGraph _ = error "unGraph: unexpected argument"
 
 
 -- Build tree but avoid duplicating shared parts: ----------------------------
@@ -75,6 +77,7 @@ unGraph' lg   = ung lg `startingWith` []
                                  (mmapl (ung . find) cs `bind` \ts ->
                                   retURN (Node (n,x) ts))
                            where find c = dropWhile (\(d,_,_) -> c/=d) ts
+       ung _ = error "ung: unexpected argument"
 
 visited      :: Label -> SM [Label] Bool
 visited n     = fetch                               `bind` \us ->
@@ -136,6 +139,7 @@ draw (Node x ts) = grp (s1 ++ pad width x ++ "]") (space (width+3)) (stLoop ts)
 
        rsLoop [t]    = grp s5 "  " (draw t)
        rsLoop (t:ts) = grp s6 s4 (draw t) ++ [s4] ++ rsLoop ts
+       rsLoop _ = error "rsLoop: unexpected argument"
 
        grp fst rst   = zipWith (++) (fst:repeat rst)
 
@@ -154,6 +158,7 @@ showGraph [] = "[]\n"
 showGraph xs = "[" ++ loop (map show xs)
                where loop [x]    = x ++ "]\n"
                      loop (x:xs) = x ++ ",\n " ++ loop xs
+                     loop _ = error "loop: unexpected argument"
 
 -- Examples: -----------------------------------------------------------------
 

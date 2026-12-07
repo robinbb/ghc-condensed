@@ -8,6 +8,7 @@ module Main where
 import Control.Monad ((>>), (>>=))
 import Data.String (fromString)
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Bool (Bool, (||))
 import Data.Char (Char)
@@ -47,6 +48,7 @@ data Grammar a
 
 instance Ord a => Semigroup (Grammar a) where
     Tokens s f <> Tokens s' g = Tokens (s <> s') $ \c -> f c || g c
+    _ <> _ = error "<>: unexpected arguments"
     {-# INLINE (<>) #-}
 
 token :: Eq a => a -> Grammar a
@@ -75,6 +77,7 @@ runTokenParser = \grammar stream -> case grammar of
         (!consumed, !rest) = Text.span tst stream
         in Success rest consumed
     X !grammar -> runTokenParser grammar stream
+    _ -> error "runTokenParser: unexpected value"
 
 testGrammar1 :: Grammar Char
 testGrammar1 = let

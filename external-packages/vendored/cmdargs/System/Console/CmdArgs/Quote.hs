@@ -187,6 +187,7 @@ inline xs = map (dec $ addEnv xs []) xs
 
         dec env (FunD n cs) = FunD n $ map (clause env) cs
         dec env (ValD p x ds) = ValD p (body (addEnv ds env) x) ds
+        dec _ _ = error "dec: unexpected arguments"
 
         clause env (Clause ps x ds) = Clause ps (body (addEnv ds env) x) ds
 

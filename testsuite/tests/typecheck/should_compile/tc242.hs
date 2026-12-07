@@ -6,6 +6,7 @@ import Prelude (error, seq)
 
 f1 :: forall a. [a] -> [a]
 f1 (x:xs) = xs ++ [ x :: a ]   -- OK
+f1 _ = error "f1: unexpected argument"
 
 f2 :: forall a. [a] -> [a]
 f2 = \(x:xs) -> xs ++ [ x :: a ]   -- OK

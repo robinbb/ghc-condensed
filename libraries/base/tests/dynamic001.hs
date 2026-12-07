@@ -3,6 +3,7 @@ module Main(main) where
 
 import Control.Monad ((>>))
 import Prelude (fromInteger, fromRational, negate)
+import Prelude (error)
 
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))
@@ -98,6 +99,7 @@ showListLn ls = '[' : ' ' : go ls
  where
    go    [x] = show x ++ "\n]"
    go (x:xs) = show x ++ '\n':',':' ':go xs
+   go _ = error "go: unexpected argument"
 
 {-
 test8 = toDyn (mkAppTy listTc)

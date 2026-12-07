@@ -661,6 +661,7 @@ noNegSpaces = go 0 . reduceDoc where
     go k (Nest k' d) = go (k+k') d
     go k (Union d1 d2) = (if nonEmptySet d1 then (&&) (go k d1) else id) (go k d2)
     go k NoDoc = True
+    go _ _ = error "go: unexpected arguments"
 
 counterexample_fail9 :: Doc ()
 counterexample_fail9 =  text "a" <> ( nest 2 ( text "b") $$  text "c")
@@ -852,6 +853,7 @@ prettyDoc d =
         Nest k d           -> text "nest" <+> integer (fromIntegral k) <> semi <+> prettyDoc d
         Union d1 d2        -> sep [text "union", parens (prettyDoc d1), parens (prettyDoc d2)]
         NoDoc              -> text "nodoc"
+        _ -> error "prettyDoc: unexpected value"
 
 -- TODO: map strategy for Docs to avoid code duplication
 -- Debug: Doc -> [Layout]
@@ -909,6 +911,7 @@ mergeTexts = merge where
     merge (TextBeside s d) = TextBeside s (merge d)
     merge (Nest k d) = Nest k (merge d)
     merge (Union d1 d2) = Union (merge d1) (merge d2)
+    merge _ = error "merge: unexpected argument"
     mergeText t1 t2 =
       NoAnnot (Str $ tdToStr (annotToTd t1) ++ tdToStr (annotToTd t2))
               (annotSize t1 + annotSize t2)

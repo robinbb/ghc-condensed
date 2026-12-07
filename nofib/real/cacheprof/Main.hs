@@ -178,8 +178,11 @@ isNoCC NoCC       = True
 isNoCC (CC _ _ _) = False
 
 ccGetFileNm (CC filenm ln funcnm) = filenm
+ccGetFileNm _ = error "ccGetFileNm: unexpected argument"
 ccGetLineNo (CC filenm ln funcnm) = ln
+ccGetLineNo _ = error "ccGetLineNo: unexpected argument"
 ccGetFuncNm (CC filenm ln funcnm) = funcnm
+ccGetFuncNm _ = error "ccGetFuncNm: unexpected argument"
 
 
 
@@ -296,6 +299,7 @@ data Annot
 getAnnOp (AnnR w o) = o
 getAnnOp (AnnM w o) = o
 getAnnOp (AnnW w o) = o
+getAnnOp _ = error "getAnnOp: unexpected argument"
 
 isAnnC (AnnC _) = True
 isAnnC _        = False
@@ -688,6 +692,7 @@ identify_bbs
 
              where
                 last_Real_lines1 = last (filter isReal lines1)
+        merge_bbs _ = error "merge_bbs: unexpected argument"
 
 {-----------------------------------------------------------}
 {--- Stage 5.  Add insn count annotations to BBs.        ---}
@@ -808,6 +813,7 @@ annsOf opcode operands
               |  opcode == O_popl
               -> case operands of
                     [op1] -> [AnnR 4 the_sp_plus_8, AnnW 4 op1]
+                    _ -> error "annsOf: unexpected value"
 
               |  opcode == O_ret
               -> [AnnR 4 the_sp_plus_8]
@@ -1318,6 +1324,7 @@ synth_1_wrk line@(Real ln cc insn@(Insn ann opcode operands))
         useIncAnns (AnnM sz op)
            = incSequence 1 "cacheprof_level1_reads" ++
              incSequence 1 "cacheprof_level1_writes"
+        useIncAnns _ = error "useIncAnns: unexpected argument"
 
 -- generate a sequence to increment a 64-bit counter in
 -- memory, labelled "name", by k
@@ -1443,6 +1450,7 @@ main = do
               0 -> return ""
               1 -> readFile "runtime_files/cacheprof_hooks1_x86.s"
               2 -> readFile "runtime_files/cacheprof_hooks2_x86.s"
+              _ -> error "main: unexpected value"
 
       salt <- length <$> getArgs
       let f = take (max salt 9999999) input
@@ -1474,6 +1482,7 @@ doFile prof_level args input_text
                              0 -> simplified
                              1 -> with_synth_1
                              2 -> with_synth_2
+                             _ -> error "with_synth: unexpected value"
          peepholed      = peephole with_synth
          final          = final_cleanup peepholed
 

@@ -13,6 +13,7 @@ module Layout( setup,dpxyorig, dpxygap, dpxynum,invisibletext,
 
 import Data.Eq ((==))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List ((++))
 import Data.Bool (Bool, (&&))
@@ -123,6 +124,7 @@ picbox 5 = [picxorig,picyorig + picxygap,72,72]
 picbox 6 = [picxorig + picxygap,picyorig + picxygap,72,72]
 picbox 7 = [picxorig + (2 * picxygap),picyorig + picxygap,72,72]
 picbox 8 = [picxorig + (3 * picxygap),picyorig + picxygap,72,72]
+picbox _ = error "picbox: unexpected argument"
 
 textarea :: [Int]
 textarea = [50,550,300,300]
@@ -186,6 +188,7 @@ modemark str =
 	  "tile" -> tmcirc ++ undo (dmcirc ++ amcirc ++ hmcirc)
 	  "alter"-> amcirc ++ undo (dmcirc ++ tmcirc ++ hmcirc)
 	  "help" -> hmcirc ++ undo (dmcirc ++ tmcirc ++ amcirc)
+	  _ -> error "modemark: unexpected value"
 
 menumark :: [Char] -> [Char]
 menumark "tsave" = circ 30 tmxorig (tmyorig + (2 * tmxygap))
@@ -195,6 +198,7 @@ menumark "t4"    = circ 30 tmxorig (tmyorig + (5 * tmxygap))
 menumark "dsave" = circ 30 dmxorig (dmyorig +  dmxygap)
 menumark "dget"  = circ 30 dmxorig (dmyorig + (2 * dmxygap))
 menumark "dclear"= circ 30 dmxorig (dmyorig + (3 * dmxygap))
+menumark _ = error "menumark: unexpected argument"
 
 unmenumark :: [Char] -> [Char]
 unmenumark = undo . menumark
@@ -204,6 +208,7 @@ incirc xc yc r xp yp = square (xp - xc) + square (yp - yc) <= square r
 
 indgrid :: [Int] -> Bool
 indgrid [x0,y0,x1,y1] = indesign x0 y0 && indesign x1 y1
+indgrid _ = error "indgrid: unexpected argument"
 
 inbigtile, indesign :: Int -> Int -> Bool
 inbigtile = inrect tpxorig tpyorig tpwh tpwh

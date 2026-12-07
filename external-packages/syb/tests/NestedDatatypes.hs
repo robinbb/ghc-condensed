@@ -17,6 +17,7 @@ undecidable instances.
 
 import Data.Eq ((==))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Dynamic
 import Data.Generics
@@ -38,6 +39,7 @@ instance (Data a, Data [a]) => Data (Nest a)
     gunfold k z c = case constrIndex c of
                       1 -> k (z Box)
                       2 -> k (z Wrap)
+                      _ -> error "gunfold: unexpected value"
     dataTypeOf _ = nestDataType
 
 boxConstr    = mkConstr nestDataType "Box"  [] Prefix

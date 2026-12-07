@@ -13,6 +13,7 @@ import Utils
 import Dependancy
 
 import Data.List(nub) -- 1.3
+import Prelude (error)
 
 -- ==========================================================--
 --
@@ -65,6 +66,8 @@ mdTypeDependancy tdl
              where
                 findAIn ((tn, tvl, cal):rest) | a==tn      = (tn, tvl, cal)
                                               | otherwise  = findAIn rest
+                findAIn _ = error "findAIn: unexpected argument"
+        singleRec _ = error "singleRec: unexpected argument"
 
 
 -- ==========================================================--
@@ -79,6 +82,7 @@ mdIsRecursiveType typedependancy typeName
         search ((rf, names):rest)
            | typeName `elem` names   = rf
            | otherwise               = search rest
+        search _ = error "search: unexpected argument"
 
 
 -- ==========================================================--

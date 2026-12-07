@@ -3,7 +3,7 @@ module GHC.HsToCore.Pmc.Utils (
 
         tracePm, traceWhenFailPm, mkPmId,
         overlapping, exhaustive, redundantBang,
-        exhaustiveWarningFlag,
+        exhaustivityCheckType,
         isMatchContextPmChecked, isMatchContextPmChecked_SinglePat,
         needToRunPmCheck
 
@@ -25,6 +25,7 @@ import GHC.Types.SrcLoc
 import GHC.Utils.Outputable
 import GHC.Utils.Logger
 import GHC.HsToCore.Monad
+import GHC.HsToCore.Errors.Types (ExhaustivityCheckType(..))
 
 import Control.Monad
 
@@ -58,33 +59,41 @@ overlapping :: HsMatchContext fn -> Bool
 overlapping RecUpd = False
 overlapping _      = True
 
--- | Check whether the exhaustiveness checker should run (exhaustiveness only)
+-- | Check whether the exhaustiveness checker should run (exhaustiveness
+-- only). It always does where a non-exhaustive match is an error.
 exhaustive :: DynFlags -> HsMatchContext fn -> Bool
-exhaustive  dflags = maybe False (`wopt` dflags) . exhaustiveWarningFlag
+exhaustive dflags ctxt = case exhaustivityCheckType ctxt of
+  ExhaustivityError     -> True
+  ExhaustivityWarning f -> wopt f dflags
+  NoExhaustivityCheck   -> False
 
 -- | Check whether unnecessary bangs should be warned about
 redundantBang :: DynFlags -> Bool
 redundantBang dflags = wopt Opt_WarnRedundantBangPatterns dflags
 
--- | Denotes whether an exhaustiveness check is supported, and if so,
--- via which 'WarningFlag' it's controlled.
--- Returns 'Nothing' if check is not supported.
-exhaustiveWarningFlag :: HsMatchContext fn -> Maybe WarningFlag
-exhaustiveWarningFlag FunRhs{}           = Just Opt_WarnIncompletePatterns
-exhaustiveWarningFlag CaseAlt            = Just Opt_WarnIncompletePatterns
-exhaustiveWarningFlag IfAlt              = Just Opt_WarnIncompletePatterns
-exhaustiveWarningFlag (LamAlt LamSingle) = Just Opt_WarnIncompleteUniPatterns
-exhaustiveWarningFlag (LamAlt _case)     = Just Opt_WarnIncompletePatterns
-exhaustiveWarningFlag PatBindRhs         = Just Opt_WarnIncompleteUniPatterns
-exhaustiveWarningFlag PatBindGuards      = Just Opt_WarnIncompletePatterns
-exhaustiveWarningFlag RecUpd             = Just Opt_WarnIncompletePatternsRecUpd
-exhaustiveWarningFlag LazyPatCtx         = Just Opt_WarnIncompleteUniPatterns
-exhaustiveWarningFlag ThPatSplice        = Nothing
-exhaustiveWarningFlag PatSynCtx          = Nothing
-exhaustiveWarningFlag ThPatQuote         = Nothing
--- Don't warn about incomplete patterns in list comprehensions, pattern guards
+-- | Denotes whether an exhaustiveness check is supported for a context
+-- and, if so, whether a non-exhaustive match there is an error with no
+-- flag (it was the -Wincomplete-patterns warning) or a warning under a
+-- flag.
+exhaustivityCheckType :: HsMatchContext fn -> ExhaustivityCheckType
+exhaustivityCheckType FunRhs{}           = ExhaustivityError
+exhaustivityCheckType CaseAlt            = ExhaustivityError
+exhaustivityCheckType IfAlt              = ExhaustivityError
+exhaustivityCheckType (LamAlt LamSingle) = uni_patterns
+exhaustivityCheckType (LamAlt _case)     = ExhaustivityError
+exhaustivityCheckType PatBindRhs         = uni_patterns
+exhaustivityCheckType PatBindGuards      = ExhaustivityError
+exhaustivityCheckType RecUpd             = ExhaustivityWarning Opt_WarnIncompletePatternsRecUpd
+exhaustivityCheckType LazyPatCtx         = uni_patterns
+exhaustivityCheckType ThPatSplice        = NoExhaustivityCheck
+exhaustivityCheckType PatSynCtx          = NoExhaustivityCheck
+exhaustivityCheckType ThPatQuote         = NoExhaustivityCheck
+-- Don't check incomplete patterns in list comprehensions, pattern guards
 -- etc. They are often *supposed* to be incomplete
-exhaustiveWarningFlag StmtCtxt{}         = Nothing
+exhaustivityCheckType StmtCtxt{}         = NoExhaustivityCheck
+
+uni_patterns :: ExhaustivityCheckType
+uni_patterns = ExhaustivityWarning Opt_WarnIncompleteUniPatterns
 
 -- | Check whether any part of pattern match checking is enabled for this
 -- 'HsMatchContext' (does not matter whether it is the redundancy check or the

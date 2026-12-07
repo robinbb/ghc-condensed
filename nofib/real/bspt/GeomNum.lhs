@@ -7,6 +7,7 @@
 >	)
 
 > where
+> import Prelude (error)
 
 > import Prelude (fromInteger, negate)
 > import Data.Bool (Bool, (&&))
@@ -60,3 +61,4 @@
 
 > grid :: Numb -> Numb
 > grid (x:%%1) = (div (x+5) 10 * 10) :%% 1
+> grid _ = error "grid: unexpected argument"

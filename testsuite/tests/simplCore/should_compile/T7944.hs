@@ -3,6 +3,7 @@ module T7944 where
 import Data.Function (($))
 
 import GHC.Exts
+import Prelude (error)
 
 -- Force specialisation of "go"
 
@@ -13,6 +14,7 @@ go SPEC (_:xs) m
  = go SPEC xs
  -- This would be the "worker function" of the fold
  $ Unary m
+go _ _ _ = error "go: unexpected arguments"
 
 
 -- Both constructors are necessary, despite only one being used

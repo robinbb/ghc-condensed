@@ -11,6 +11,7 @@ import Data.String (String)
 import Text.Read (read)
 import Text.Show (Show(show))
 import Prelude (Integer, Integral(div), Num((*), (+), (-)), undefined)
+import Prelude (error)
 
 import Data.Data
 import Language.Haskell.TH as TH
@@ -38,6 +39,7 @@ eval (BinopExpr op x y) = (opToFun op) (eval x) (eval y)
     opToFun SubOp = (-)
     opToFun MulOp = (*)
     opToFun DivOp = (div)
+eval _ = error "eval: unexpected argument"
 
 small :: CharParser st Char
 small   = lower <|> char '_'

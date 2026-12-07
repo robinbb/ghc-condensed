@@ -23,6 +23,7 @@ instance Num N where
 f x = case x of
         1 -> False
         0 -> True
+        _ -> error "f: unexpected value"
 
 g x = case x of
         1 -> False
@@ -46,6 +47,7 @@ instance IsString S where
 fs x = case x of
         "." -> False
         ""  -> True
+        _ -> error "fs: unexpected value"
 
 gs x = case x of
         "." -> False

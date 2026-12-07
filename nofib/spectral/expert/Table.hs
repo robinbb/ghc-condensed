@@ -33,6 +33,7 @@ EXPORTS:
 
 module Table where
 import Prelude (fromInteger)
+import Prelude (error)
 import Data.List (drop, foldr, length, take, (++), (!!))
 import Data.Tuple (fst)
 import Data.Bool (otherwise)
@@ -54,18 +55,21 @@ find (Fork left (k,v) right) key
    | key <  k  =  find left key
    | key == k  =  success v
    | key >  k  =  find right key
+find _ _ = error "find: unexpected arguments"
 
 enter Empty key val = Fork Empty (key,val) Empty
 enter (Fork left (k,v) right) key val
    | key <  k  =  Fork (enter left key val) (k,v) right
    | key == k  =  Fork left (k,v) right
    | key >  k  =  Fork left (k,v) (enter right key val)
+enter _ _ _ = error "enter: unexpected arguments"
 
 update Empty key val  =  Fork Empty (key,val) Empty
 update (Fork left (k,v) right) key val
    | key <  k  =  Fork (update left key val) (k,v) right
    | key == k  =  Fork left (key,val) right
    | key >  k  =  Fork left (k,v) (update right key val)
+update _ _ _ = error "update: unexpected arguments"
 
 delete Empty key =  Empty
 delete (Fork left (k,v) right) key
@@ -77,6 +81,8 @@ delete (Fork left (k,v) right) key
    graft left right = Fork left e right' where (e,right') = leftmost right
    leftmost (Fork Empty e r) = (e,r)
    leftmost (Fork l e r) = (e2, Fork l' e r)  where (e2,l') = leftmost l
+   leftmost _ = error "leftmost: unexpected argument"
+delete _ _ = error "delete: unexpected arguments"
 
 -- `enterList t es' adds a list of new entries. It is lazy in es (but may build
 -- a poorly balanced tree).

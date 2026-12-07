@@ -14,6 +14,7 @@ module Surface
     ) where
 
 import Prelude (fromInteger, fromRational)
+import Prelude (error)
 
 import Data.Function (($))
 import Data.Ord (Ord((>)))
@@ -113,6 +114,7 @@ planarUV face p0
     CylinderBottom -> (2, (x + 1) / 2, (z + 1) / 2)
 
     ConeBase       -> (1, (x + 1) / 2, (z + 1) / 2)
+    _ -> error "evalSurface: unexpected value"
   where x = xCoord p0
         y = yCoord p0
         z = zCoord p0

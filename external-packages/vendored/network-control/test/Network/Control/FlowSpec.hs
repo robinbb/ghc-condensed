@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -Wno-orphans -Wno-incomplete-patterns #-}
+{-# OPTIONS_GHC -Wno-orphans #-}
 
 module Network.Control.FlowSpec (spec) where
 

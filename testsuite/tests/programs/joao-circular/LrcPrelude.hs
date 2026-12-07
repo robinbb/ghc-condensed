@@ -10,6 +10,7 @@ module LrcPrelude  where
 
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (replicate, (!!))
 import Data.Bool (Bool(False, True))
@@ -41,6 +42,7 @@ lrc_tree_insert a b (Fork (c,d) l r)
         | a < c  = (Fork (c,d) (lrc_tree_insert a b l) r)
         | a == c = (Fork (a,b) l r)
         | a > c  = (Fork (c,d) l (lrc_tree_insert a b r))
+lrc_tree_insert _ _ _ = error "lrc_tree_insert: unexpected arguments"
 
 type MAP a b = (BTree (a,b),b)
 
@@ -56,6 +58,7 @@ lrc_map_application a ((Fork (b,c) l r),d)
       | a == b = c
       | a < b  = lrc_map_application a (l,d)
       | a > b  = lrc_map_application a (r,d)
+lrc_map_application _ _ = error "lrc_map_application: unexpected arguments"
 
 
 lrc_map_in :: (Eq a , Ord a) => a -> (MAP a b) -> Bool
@@ -64,6 +67,7 @@ lrc_map_in a ((Fork (b,c) l r),d)
       | a == b = True
       | a < b  = lrc_map_in a (l,d)
       | a > b  = lrc_map_in a (r,d)
+lrc_map_in _ _ = error "lrc_map_in: unexpected arguments"
 
 lrc_map_update :: (Eq a , Ord a) => (MAP a b) -> (MAP a b) -> (MAP a b)
 lrc_map_update e1 e2 = e1   -- XXXXXXXXXXXXXXXX

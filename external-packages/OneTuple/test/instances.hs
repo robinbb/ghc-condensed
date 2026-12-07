@@ -1,6 +1,5 @@
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -Wincomplete-patterns -Werror=incomplete-patterns #-}
-{-# OPTIONS_GHC -fwarn-incomplete-patterns -Werror #-}
+{-# OPTIONS_GHC -Werror #-}
 module Main where
 
 import Prelude  -- prelude-imports: no dump; list the names by hand

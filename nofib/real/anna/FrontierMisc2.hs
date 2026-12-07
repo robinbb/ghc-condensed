@@ -6,6 +6,7 @@
 
 module FrontierMisc2 where
 import Prelude (fromInteger)
+import Prelude (error)
 import Data.List (foldr, length, null, take)
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool(False, True))
@@ -32,6 +33,7 @@ fsZULB (Rep1 lfu hfsu) (Rep1 lfl hfsl)
 
 fsZULB (Rep2 lfu mfu hfsu) (Rep2 lfl mfl hfsl)
    = Rep2 (fsZULB_2 lfu lfl) (fsZULB_2 mfu mfl) (myZipWith2 fsZULB hfsu hfsl)
+fsZULB _ _ = error "fsZULB: unexpected arguments"
 
 fsZULB_2 (Min1Max0 aru f1u f0u) (Min1Max0 arl f1l f0l)
    = Min1Max0 aru f1l f0u

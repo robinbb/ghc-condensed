@@ -13,7 +13,7 @@ let ten = 10 :: Integer
 let i = Just ten
 :p i
 
-case i of Just j -> Control.Exception.evaluate j
+case i of { Just j -> Control.Exception.evaluate j; Nothing -> return 0 }
 :p i
 
 :l Test.hs

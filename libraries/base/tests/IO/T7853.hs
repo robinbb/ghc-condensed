@@ -1,4 +1,5 @@
 import Prelude (fromInteger)
+import Prelude (error)
 import Data.List (length, map)
 import Data.Either (Either, either)
 import Data.Function (($))
@@ -33,3 +34,4 @@ toByte :: String -> Word8
 toByte [] = 0
 toByte ('1':xs) = (2 ^ length xs) + toByte xs
 toByte ('0':xs) = toByte xs
+toByte _ = error "toByte: unexpected argument"

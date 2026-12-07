@@ -5,6 +5,7 @@ module ShouldCompile where
 
 import Data.Eq ((==))
 import Prelude (fromRational)
+import Prelude (error)
 
 import Data.Bool (Bool)
 import Data.Int (Int)
@@ -19,6 +20,7 @@ flatten :: Int          -- Indentation
 
 flatten n nlp 0.0 seqs = flattenS nlp seqs
 flatten n nlp 1.0 seqs = flatten n nlp 1.1 ((n,1.2) : seqs)
+flatten _ _ _ _ = error "flatten: unexpected arguments"
 
 flattenS :: Bool -> [(Int, Float)] -> String
 flattenS nlp [] = ""

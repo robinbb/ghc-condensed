@@ -15,28 +15,41 @@ where {
 data
     T_jobdef=C_EMPTYJOBDEF | F_JOBDEF Int Int Int T_jobdef T_jobdef;
     f_sel_1_JOBDEF (F_JOBDEF a_int_1 a_int_2 a_int_3 a_jobdef_4 a_jobdef_5)=a_int_1;
+    f_sel_1_JOBDEF _ = error "f_sel_1_JOBDEF: unexpected argument";
     f_sel_2_JOBDEF (F_JOBDEF a_int_1 a_int_2 a_int_3 a_jobdef_4 a_jobdef_5)=a_int_2;
+    f_sel_2_JOBDEF _ = error "f_sel_2_JOBDEF: unexpected argument";
     f_sel_3_JOBDEF (F_JOBDEF a_int_1 a_int_2 a_int_3 a_jobdef_4 a_jobdef_5)=a_int_3;
+    f_sel_3_JOBDEF _ = error "f_sel_3_JOBDEF: unexpected argument";
     f_sel_4_JOBDEF (F_JOBDEF a_int_1 a_int_2 a_int_3 a_jobdef_4 a_jobdef_5)=a_jobdef_4;
+    f_sel_4_JOBDEF _ = error "f_sel_4_JOBDEF: unexpected argument";
     f_sel_5_JOBDEF (F_JOBDEF a_int_1 a_int_2 a_int_3 a_jobdef_4 a_jobdef_5)=a_jobdef_5;
+    f_sel_5_JOBDEF _ = error "f_sel_5_JOBDEF: unexpected argument";
     f_isEMPTYJOBDEF::T_jobdef -> Bool;
     f_isEMPTYJOBDEF C_EMPTYJOBDEF=True;
     f_isEMPTYJOBDEF a_any=False;
 data
     T_jobstat=C_EMPTYJOBSTAT | F_JOBSTAT Int Int Int Int T_jobdef;
     f_sel_1_JOBSTAT (F_JOBSTAT a_int_1 a_int_2 a_int_3 a_int_4 a_jobdef_5)=a_int_1;
+    f_sel_1_JOBSTAT _ = error "f_sel_1_JOBSTAT: unexpected argument";
     f_sel_2_JOBSTAT (F_JOBSTAT a_int_1 a_int_2 a_int_3 a_int_4 a_jobdef_5)=a_int_2;
+    f_sel_2_JOBSTAT _ = error "f_sel_2_JOBSTAT: unexpected argument";
     f_sel_3_JOBSTAT (F_JOBSTAT a_int_1 a_int_2 a_int_3 a_int_4 a_jobdef_5)=a_int_3;
+    f_sel_3_JOBSTAT _ = error "f_sel_3_JOBSTAT: unexpected argument";
     f_sel_4_JOBSTAT (F_JOBSTAT a_int_1 a_int_2 a_int_3 a_int_4 a_jobdef_5)=a_int_4;
+    f_sel_4_JOBSTAT _ = error "f_sel_4_JOBSTAT: unexpected argument";
     f_sel_5_JOBSTAT (F_JOBSTAT a_int_1 a_int_2 a_int_3 a_int_4 a_jobdef_5)=a_jobdef_5;
+    f_sel_5_JOBSTAT _ = error "f_sel_5_JOBSTAT: unexpected argument";
     f_isEMPTYJOBSTAT::T_jobstat -> Bool;
     f_isEMPTYJOBSTAT C_EMPTYJOBSTAT=True;
     f_isEMPTYJOBSTAT a_any=False;
 data
     T_tree t1=F_LEAF Int | F_TREE (T_tree t1) (T_tree t1);
     f_sel_1_TREE (F_TREE a_tree_1 a_tree_2)=a_tree_1;
+    f_sel_1_TREE _ = error "f_sel_1_TREE: unexpected argument";
     f_sel_2_TREE (F_TREE a_tree_1 a_tree_2)=a_tree_2;
+    f_sel_2_TREE _ = error "f_sel_2_TREE: unexpected argument";
     f_sel_1_LEAF (F_LEAF a_int_1)=a_int_1;
+    f_sel_1_LEAF _ = error "f_sel_1_LEAF: unexpected argument";
     f_mktree a_t1 a_t2=F_TREE a_t1 a_t2;
     f_isLEAF::(T_tree t1) -> Bool;
     f_isLEAF (F_LEAF a_n)=True;
@@ -219,6 +232,7 @@ data
                 (f_addjob a_prest a_jobs))))
             else
                 (f_addjob a_prest (f_ackn a_parent a_jobs));
+    f_addjob _ _ = error "f_addjob: unexpected arguments";
     f_perform::[T_proc] -> Int -> T_paar [T_proc];
     f_perform [] a_s=F_PAAR [] [];
     f_perform ((F_PROC a_pid a_jobst):a_prest) a_s=
@@ -369,12 +383,14 @@ data
          } in  f_foldl a_op (f_strict a_op a_r a_a) a_x;
     f_foldl1::(t1 -> t1 -> t1) -> [t1] -> t1;
     f_foldl1 a_op (a_a:a_x)=f_foldl a_op a_a a_x;
+    f_foldl1 _ _ = error "f_foldl1: unexpected arguments";
     f_foldr::(t1 -> t2 -> t2) -> t2 -> [t1] -> t2;
     f_foldr a_op a_r []=a_r;
     f_foldr a_op a_r (a_a:a_x)=a_op a_a (f_foldr a_op a_r a_x);
     f_foldr1::(t1 -> t1 -> t1) -> [t1] -> t1;
     f_foldr1 a_op (a_a:[])=a_a;
     f_foldr1 a_op (a_a:a_b:a_x)=a_op a_a (f_foldr1 a_op ((:) a_b a_x));
+    f_foldr1 _ _ = error "f_foldr1: unexpected arguments";
     f_fst::(t1,t2) -> t1;
     f_fst (a_a,a_b)=a_a;
     f_id::t1 -> t1;
@@ -391,6 +407,7 @@ data
         then []
         else
             ((:) a_a (f_init a_x));
+    f_init _ = error "f_init: unexpected argument";
     f_iterate::(t1 -> t1) -> t1 -> [t1];
     f_iterate a_f a_x=(:) a_x (f_iterate a_f (a_f a_x));
     f_last::[t1] -> t1;
@@ -424,6 +441,7 @@ data
         then a_a
         else
             (f_limit ((:) a_b a_x));
+    f_limit _ = error "f_limit: unexpected argument";
     f_lines::[Char] -> [[Char]];
     f_lines []=[];
     f_lines (a_a:a_x)=

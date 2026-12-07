@@ -1,11 +1,13 @@
 module T22404 where
 
 import Data.Bool (Bool(False, True))
+import Prelude (error)
 
 {-# NOINLINE foo #-}
 foo :: [a] -> (a,a)
 foo [x,y]  = (x,y)
 foo (x:xs) = foo xs
+foo _ = error "foo: unexpected argument"
 
 data T = A | B | C | D
 

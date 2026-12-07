@@ -157,7 +157,7 @@ importing any modules it requires:
 > import Data.List (filter, foldl, foldr, head, map, maximum, repeat, zip,
 >                   (++))
 > import Data.Tuple (fst)
-> import Data.Bool (Bool(False, True), not, (||))
+> import Data.Bool (Bool(False, True), not, otherwise, (||))
 > import Data.Char (Char)
 > import Data.Function ((.))
 > import Data.Eq (Eq((==)))
@@ -613,7 +613,7 @@ language notation.
 >   rhss' = map freeVars (rhssOf defns)
 >   freeInRhss = setUnionList (map freeVarsOf rhss')
 >   defnsFree | isRec     = setDifference freeInRhss binderSet
->	      | not isRec = freeInRhss
+>	      | otherwise = freeInRhss
 >   body' = freeVars body
 >   bodyFree = setDifference (freeVarsOf body') binderSet
 
@@ -1168,7 +1168,7 @@ section.
 >   freeToLevel_d (name, rhs) = ((name, levelOf rhs'), rhs')
 >				where rhs' = freeToLevel_e level envRhs rhs
 >   envRhs | isRec     = [(name,maxRhsLevel) | name <- binders] ++ env
->          | not isRec = env
+>          | otherwise = env
 
 Notice that the level of the whole let(rec) expression is that of the body.
 This is valid provided the body refers to all the binders directly or
@@ -1500,7 +1500,7 @@ the work:
 >   env' = assocBinders binders binders' ++ env
 >   (ns3, rhss') = mapAccuml (rename_e rhsEnv) ns2 (rhssOf defns)
 >   rhsEnv |     isRec = env'
->	   | not isRec = env
+>	   | otherwise = env
 
 @newBinder@ is just like @newName@, but works over @(Name,a)@ binders.
 

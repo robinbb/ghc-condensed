@@ -1,6 +1,7 @@
 -- !!! ds018 -- explicit lists and tuples (with disabled LARGE tuples!)
 --
 module ShouldCompile where
+import Prelude (error)
 
 -- exprs
 
@@ -42,8 +43,10 @@ g x y z = (x,y,z,x,y,z,
 -- pats
 
 fa [a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z] = x
+fa _ = error "fa: unexpected argument"
 
 fb [] = []
+fb _ = error "fb: unexpected argument"
 
 {- See above
 ga (a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z,

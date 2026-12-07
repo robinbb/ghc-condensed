@@ -2,7 +2,7 @@
 
 pattern Single x = [x]
 :i Single
-let foo (Single x) = Single (not x)
+let foo (Single x) = Single (not x); foo xs = xs
 :t foo
 foo [True]
 foo [True, False]

@@ -1,8 +1,8 @@
 
-T17215.hs:17:5: warning: [-Wincomplete-patterns (in -Wextra)]
+T17215.hs:17:5: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In an equation for ‘bir’: Patterns not matched: True
 
-T17215.hs:39:7: warning: [-Wincomplete-patterns (in -Wextra)]
+T17215.hs:39:7: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In an equation for ‘boz’: Patterns not matched: True

@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -fwarn-incomplete-patterns #-}
 {-# LANGUAGE GADTs, EmptyCase #-}
 
 -- Check interaction between Newtypes and GADTs

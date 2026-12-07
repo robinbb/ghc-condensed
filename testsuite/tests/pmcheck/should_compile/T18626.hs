@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -Wincomplete-patterns -fforce-recomp #-}
+{-# OPTIONS_GHC -fforce-recomp #-}
 
 module Lib where
 

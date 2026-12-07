@@ -2,6 +2,7 @@
 
 module Main where
         {
+        import Prelude (error);
 --      import Prelude;
         import qualified Prelude;
         import Prelude(String,undefined,Maybe(..),IO,putStrLn,
@@ -130,6 +131,7 @@ module Main where
         test_fromInteger_pattern :: Integer -> String;
         test_fromInteger_pattern a@1 = "1=" ++ (Prelude.show a);
         test_fromInteger_pattern a@(-2) = "(-2)=" ++ (Prelude.show a);
+        test_fromInteger_pattern _ = error "test_fromInteger_pattern: unexpected argument";
 
         test_fromRational_pattern :: Rational -> String;
         test_fromRational_pattern a@0.5 = "0.5=" ++ (Prelude.show a);

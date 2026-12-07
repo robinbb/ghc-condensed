@@ -1055,7 +1055,7 @@ instance GShow1 v V1 where
 
 v1ShowsPrec :: Int -> V1 p -> ShowS
 #if __GLASGOW_HASKELL__ >= 708
-v1ShowsPrec _ _  x = case x of {}
+v1ShowsPrec _ v _ = case v of {}
 #else
 v1ShowsPrec _ _ !_ = undefined
 #endif

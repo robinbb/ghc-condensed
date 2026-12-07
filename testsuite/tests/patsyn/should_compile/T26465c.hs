@@ -6,6 +6,7 @@
 module T26465c where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Ord (Ord((>=)))
 import Data.Int (Int)
@@ -49,6 +50,8 @@ pattern P2 <- ( g2 -> (# | (# #) #) )
 
 y1 :: Int -> Int
 y1 P1 = P1
+y1 _ = error "y1: unexpected argument"
 
 y2 :: Int# -> Int#
 y2 P2 = P2
+y2 _ = error "y2: unexpected argument"

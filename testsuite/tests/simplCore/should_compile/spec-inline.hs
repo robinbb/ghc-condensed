@@ -14,6 +14,7 @@
 module Roman where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (otherwise)
@@ -35,3 +36,4 @@ foo n = n `seq` go (Just n) (Just (6::Int))
                  | otherwise -> go (Just (n-1)) (Just (m+m))
       where
         m = x+x+x+x+x+x+x
+    go _ _ = error "go: unexpected arguments"

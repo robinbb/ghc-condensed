@@ -2,6 +2,7 @@
 module Test where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (reverse)
 import Data.Maybe (Maybe(Just, Nothing))
@@ -16,6 +17,7 @@ f1 Nothing  = Nothing
 f2 :: [forall a. [a] -> [a]] -> Maybe ([Int], [Char])
 f2 [g] = Just (g [3], g "hello")
 f2 []  = Nothing
+f2 _ = error "f2: unexpected argument"
 
 g1  = (f1 . Just) reverse
 

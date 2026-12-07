@@ -202,8 +202,8 @@ test('T8959a',
 # Requires readelf
 test('T703', unless(opsys('linux'), skip), makefile_test, [])
 test('T2182', normal, makefile_test, [])
-test('T8101', normal, compile, ['-Wall -fno-code'])
-test('T8101b', normal, multimod_compile,
+test('T8101', normal, compile_fail, ['-Wall -fno-code'])
+test('T8101b', normal, multimod_compile_fail,
      ['T8101b', '-Wall -fno-code'])
 test('T10600', normal, compile_fail, ['-fno-code'])
 

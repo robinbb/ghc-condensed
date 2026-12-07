@@ -2,6 +2,7 @@ module RealM (RealT, evalReal, int2Real, addReal, subReal, mulReal,
               divReal, sqrtReal) where
 
 import Prelude (negate)
+import Prelude (error)
 
 import Data.Bool ((&&))
 import Data.Function ((.))
@@ -30,6 +31,7 @@ numberTree = treeFrom 0
 scale :: Integer -> Integer -> Integer
 scale x n | n <= 0 = (x * 10^(1-n) + 5) `quot` 10
 scale x n | n > 0  = (x `quot` 10^(n-1) + 5) `quot` 10
+scale _ _ = error "scale: unexpected arguments"
 -------------------------------------------------------------------------------
 
 
@@ -52,6 +54,7 @@ msd x k = if (xk >= 1) && (xk < 10)
 evalReal :: RealT -> Integer -> Integer
 evalReal (RealC tree) tol | tol <= 0 = lookupTree tree tol
 evalReal (RealC tree) tol | tol > 0  = scale (lookupTree tree 0) tol
+evalReal _ _ = error "evalReal: unexpected arguments"
 -------------------------------------------------------------------------------
 
 
@@ -61,10 +64,12 @@ lookupTree tree n = followPath (getPath (1-n) []) tree
                         getPath 1 p          = p
                         getPath n p | even n = getPath (n `quot` 2) (0:p)
                         getPath n p | odd n  = getPath (n `quot` 2) (1:p)
+                        getPath _ _ = error "getPath: unexpected arguments"
 
                         followPath [] (TreeC x _ _)      = x
                         followPath (0:ps) (TreeC x lc _) = followPath ps lc
                         followPath (1:ps) (TreeC x _ rc) = followPath ps rc
+                        followPath _ _ = error "followPath: unexpected arguments"
 -------------------------------------------------------------------------------
 
 

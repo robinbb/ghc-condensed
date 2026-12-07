@@ -1,4 +1,4 @@
-{-# OPTIONS_GHC -Wincomplete-patterns -fforce-recomp #-}
+{-# OPTIONS_GHC -fforce-recomp #-}
 {-# LANGUAGE GADTs, TypeFamilies, BangPatterns #-}
 
 module T18533 where

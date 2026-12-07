@@ -4,6 +4,7 @@
 module KindEqualities2 where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Maybe (Maybe(Nothing))
 import Data.Bool (Bool(False))
@@ -47,5 +48,6 @@ zero :: forall (a :: Ty 'Star). TyRep Star a -> I a
 zero TyInt = 0
 zero TyBool = False
 zero (TyApp TyMaybe TyInt) = Nothing
+zero _ = error "zero: unexpected argument"
 
 main = print $ zero (TyApp TyMaybe TyInt)

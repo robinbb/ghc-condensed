@@ -5,7 +5,6 @@
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DeriveLift #-}
 {-# OPTIONS_GHC -fno-warn-missing-fields #-}
-{-# OPTIONS_GHC -fno-warn-incomplete-patterns #-}
 -- | NOTE: This module should be considered internal, and will be hidden in
 -- future releases.
 module Text.Shakespeare

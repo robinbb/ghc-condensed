@@ -1240,6 +1240,8 @@ buildAssignment scope t = do
                 f id t@T_NormalWord {} = CFValueComputed id $ [CFStringVariable var | mode == Append] ++ tokenToParts t
                 f id t@(T_Literal _ str) = CFValueComputed id $ [CFStringVariable var | mode == Append] ++ tokenToParts t
                 f _ T_Array {} = CFValueArray
+                f _ _ = error "f: unexpected arguments"
+            _ -> error "buildAssignment: unexpected value"
 
     registerNode (getId t) op
     return op

@@ -4,6 +4,7 @@ temorary unparser - Flagged_Itrms to strings
 
 > import Data.Eq ((==))
 > import Prelude (fromInteger, negate)
+> import Prelude (error)
 > import Data.List (concat, map, reverse, (++))
 > import Data.Ord (Ord((>)))
 > import Data.String (String)
@@ -21,20 +22,26 @@ temorary unparser - Flagged_Itrms to strings
 unparse functions ro allow editor to type check
 
 > unparse_trm ( SG isg ) _ = unparse' isg
+> unparse_trm _ _ = error "unparse_trm: unexpected arguments"
 
 > unparse_Trm _ _ ( TM itm _ isg ) = unparse' isg itm
+> unparse_Trm _ _ _ = error "unparse_Trm: unexpected arguments"
 
 > unparse_sgn _ _ isg  = unparse_sg' isg
 
 > unparse_Sgn _ _ ( SG isg )  = unparse_sg' isg
+> unparse_Sgn _ _ _ = error "unparse_Sgn: unexpected arguments"
 
 
 > unparse_dec ( SG isg ) _ idc = unparse_dc isg idc
+> unparse_dec _ _ _ = error "unparse_dec: unexpected arguments"
 
 > unparse_Dec _ _ ( DC idc isg ) = unparse_dc isg idc
+> unparse_Dec _ _ _ = error "unparse_Dec: unexpected arguments"
 
 
 > unparse_Thm _ _ ( TH itm isg ) = unparse' isg itm
+> unparse_Thm _ _ _ = error "unparse_Thm: unexpected arguments"
 
 
 > unparse_th ( TH tm sg )
@@ -86,6 +93,7 @@ other (debugging) unparses
 >	= case attval Symbol_Style att  of
 >		Named   -> lookUp sg n1 n2 (-1)
 >		Indexed -> "\168" ++ show n1 ++ "," ++ show n2 ++ "\169"
+>		_ -> error "unparse: unexpected value"
 
 > unparse' sg ( Const i j k _ _ )
 > 	= lookUp sg i j k
@@ -166,6 +174,7 @@ N.B. Implies needs extended sg
 > unparse_bdr Choose = "\229"
 
 > unparse_bdr Delta = "\196"
+> unparse_bdr _ = error "unparse_bdr: unexpected argument"
 
 
 
@@ -175,6 +184,7 @@ N.B. Implies needs extended sg
 >	  nm = case attval Name_Style attL of
 >		   Symbol_Name nm'   -> nm'
 >		   Datatype_Name nmL -> Name " Unexpected Datatype "
+>		   _ -> error "nm: unexpected value"
 
 > unparse_dc sg ( Axiom_dec tm attL )
 >	= unparse_nm nm ++ " :a: " ++ unparse' sg tm
@@ -182,6 +192,7 @@ N.B. Implies needs extended sg
 >	  nm = case attval Name_Style attL of
 >		   Symbol_Name nm'   -> nm'
 >		   Datatype_Name nmL -> Name " Unexpected Datatype "
+>		   _ -> error "nm: unexpected value"
 
 > unparse_dc sg ( Decpair dc1 dc2 _ )
 >	= " ( " ++ unparse_dc sg dc1 ++ " ; " ++ unparse_dc sg2 dc2 ++ " ) "
@@ -199,6 +210,7 @@ N.B. Implies needs extended sg
 >	  nm : nmL = case attval Name_Style attL of
 >		  	 Symbol_Name nm'    -> [ Name " Unexpected Symbol " ]
 >		   	 Datatype_Name nmL' -> nmL'
+>		  	 _ -> error "nm: unexpected value"
 
 > unparse_dc sg ( Def tm srt attL )
 >	= unparse_nm nm ++ " \189 " ++ unparse' sg tm
@@ -206,6 +218,7 @@ N.B. Implies needs extended sg
 >	  nm = case attval Name_Style attL of
 >		   Symbol_Name nm'   -> nm'
 >		   Datatype_Name nmL -> Name " Unexpected Datatype "
+>		   _ -> error "nm: unexpected value"
 
 
 
@@ -219,6 +232,7 @@ N.B. Implies needs extended sg
 >	= unparse_nm nm ++ " " ++ unparse_ctr sg ctr ++ " | " ++ unparse_ctrs sg nml ctrl
 
 > unparse_ctrs _ [] [] = ""
+> unparse_ctrs _ _ _ = error "unparse_ctrs: unexpected arguments"
 
 
 > unparse_ctr sg ( arg : argl )
@@ -298,6 +312,7 @@ N.B. Implies needs extended sg
 >	  nm = case attval Name_Style attL of
 >		   Symbol_Name nm'   -> nm'
 >		   Datatype_Name nmL -> Name " Unexpected Datatype "
+>		   _ -> error "nm: unexpected value"
 
 > lookup_dc ( Axiom_dec tm attL ) _ 0 _
 >	= case nm of
@@ -307,6 +322,7 @@ N.B. Implies needs extended sg
 >	  nm = case attval Name_Style attL of
 >		   Symbol_Name nm'   -> nm'
 >		   Datatype_Name nmL -> Name " Unexpected Datatype "
+>		   _ -> error "nm: unexpected value"
 
 
 > lookup_dc ( Decpair dc1 dc2 attL ) dcl i k | i > 0
@@ -314,6 +330,7 @@ N.B. Implies needs extended sg
 >--		Grouped   -> --HERE
 >		Grouped   ->  lookup_dc dc1 ( dc2 : dcl ) (i-1) k
 >		Ungrouped -> lookup_dc dc1 ( dc2 : dcl ) (i-1) k
+>		_ -> error "lookup_dc: unexpected value"
 
 > lookup_dc ( Data _ _ attL ) _ 0 k
 >	= lookup_ctr nmL k
@@ -321,6 +338,7 @@ N.B. Implies needs extended sg
 >	  nmL = case attval Name_Style attL of
 >		   Symbol_Name nm'    -> [ nm' ] -- error cond (change?)
 >		   Datatype_Name nmL' -> nmL'
+>		   _ -> error "nmL: unexpected value"
 
 > lookup_dc ( Def _ _ attL ) _ 0 _
 >	= case nm of
@@ -330,6 +348,7 @@ N.B. Implies needs extended sg
 >	  nm = case attval Name_Style attL of
 >		   Symbol_Name nm'   -> nm'
 >		   Datatype_Name nmL -> Name " Unexpected Datatype "
+>		   _ -> error "nm: unexpected value"
 
 > lookup_dc _ ( dc : dcl ) i k | i > 0
 >	= lookup_dc dc dcl (i-1) k
@@ -352,6 +371,7 @@ N.B. Implies needs extended sg
 
 > lookup_ctr [] _
 >	= " Constructor not found "
+> lookup_ctr _ _ = error "lookup_ctr: unexpected arguments"
 
 
 
@@ -384,6 +404,7 @@ unparse signature
 > unparse_sg ( Opnd ( Isgn sg )) = unparse_sg' sg
 
 > unparse_sg ( Prs_Err mesg ) = mesg
+> unparse_sg _ = error "unparse_sg: unexpected argument"
 
 
 
@@ -393,4 +414,5 @@ unparse signature
 
 > unparse_sg' ( Extend dc sg _ )
 >	= unparse_dc ( Empty [] ) dc ++ " ;\n" ++ unparse_sg' sg
+> unparse_sg' _ = error "unparse_sg': unexpected argument"
 

@@ -1,6 +1,7 @@
 module Game where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (foldr, map, (++))
 import Data.Bool (otherwise)
@@ -32,6 +33,7 @@ alternate player f g board = move:alternate opposition g f board'
 opposite :: Piece -> Piece
 opposite X = O
 opposite O = X
+opposite _ = error "opposite: unexpected argument"
 
 
 best :: Player -> [Board] -> [Evaluation] -> Move
@@ -40,6 +42,8 @@ best f (b:bs) (s:ss) = best' b s bs ss
 	best' b s [] [] = (b,s)
 	best' b s (b':bs) (s':ss) | s==(f s s') = best' b s bs ss
 				  | otherwise 	    = best' b' s' bs ss
+	best' _ _ _ _ = error "best': unexpected arguments"
+best _ _ _ = error "best: unexpected arguments"
 
 showMove :: Move -> String
 showMove (b,e) = show e ++ "\n" ++ showBoard b

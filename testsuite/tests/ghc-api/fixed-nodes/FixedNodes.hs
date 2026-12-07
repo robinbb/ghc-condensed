@@ -38,6 +38,7 @@ convertToFixed (ModuleNodeCompile ms) =
   -- Simulate having a pre-compiled module by creating a ModuleNodeFixed
   -- with the module summary information
   ModuleNodeFixed (msKey ms) (ms_location ms) { ml_hs_file_ospath = Nothing }
+convertToFixed _ = error "convertToFixed: unexpected argument"
 
 
 -- | Load a module graph and report the result

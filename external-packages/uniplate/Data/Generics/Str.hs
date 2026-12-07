@@ -83,6 +83,7 @@ strList x = builder (f x)
     where
         f (Two (One x) xs) cons nil = x `cons` f xs cons nil
         f Zero cons nil = nil
+        f _ _ _ = error "f: unexpected arguments"
 
 
 -- | Convert a list to a 'Str'
@@ -109,3 +110,4 @@ strStructure x = (g x [], fst . f x)
             where
                 (a2,rs2) = f a rs1
                 (b2,rs3) = f b rs2
+        f _ _ = error "f: unexpected arguments"

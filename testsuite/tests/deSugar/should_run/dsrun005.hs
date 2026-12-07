@@ -43,7 +43,7 @@ import Data.Eq (Eq((==)))
 import System.IO (print)
 
 f :: Eq a => a -> [b] -> [b] -> Bool
-f a [] [] = (a==a)
+f = \a [] [] -> (a==a)
 
 main = print (f True "" "Hallo")
 

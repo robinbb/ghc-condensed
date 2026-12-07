@@ -21,6 +21,7 @@ the following GHC extensions:
 module Main where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Function (flip, id, ($), (.))
 import Data.Ord (Ord(max))
@@ -232,13 +233,17 @@ instance Rec (PHom (->) (->)) (FAlt a) (Alt a) where
     f,g :: FAlt a (Alt a) s -> Alt a s
     f FZero = Zero
     f (FSucc1 a b) = Succ1 a b
+    f _ = error "f: unexpected argument"
     g (FSucc2 a b) = Succ2 a b
+    g _ = error "g: unexpected argument"
 
   out = mkPHom f g where
     f,g :: Alt a s -> FAlt a (Alt a) s
     f Zero = FZero
     f (Succ1 a b) = FSucc1 a b
+    f _ = error "f: unexpected argument"
     g (Succ2 a b) = FSucc2 a b
+    g _ = error "g: unexpected argument"
 
 instance HFunctor (PHom (->) (->)) (FAlt a) where
   hmap p = mkPHom hf hg where
@@ -262,8 +267,10 @@ pairUp xs = let (K21 xss) = (fstPHom (fold (mkPHom phi psi))) xs in xss
    phi :: FAlt y (K2 v (r,[(y,r)])) s -> K2 [(y,r)] (y,z) s
    phi FZero                       = K21 []
    phi (FSucc1 x1 (K22 (x2, xss))) = K21 ((x1, x2):xss) 
+   phi _ = error "phi: unexpected argument"
 
    psi :: FAlt y (K2 z w) s -> K2 [x] (y,z) s
    psi (FSucc2 x (K21 xss)) = K22 (x, xss) 
+   psi _ = error "psi: unexpected argument"
 
 main = print (Succ1 (0::Int) $ Succ2 1 $ Succ1 2 $ Succ2 3 $ Succ1 4 $ Succ2 5 Zero)

@@ -5,6 +5,7 @@
 
 module Parser2 where
 import Prelude (fromInteger)
+import Prelude (error)
 import Data.List (and, concat, dropWhile, elem, foldl, head, length, map,
                   reverse, sum, takeWhile, (++))
 import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
@@ -85,6 +86,7 @@ paFailed (POk _ _) = False
 
 paGetItem :: PResult a -> a
 paGetItem (POk item _) = item
+paGetItem _ = error "paGetItem: unexpected argument"
 
 paGetRest :: PResult a -> [Token]
 paGetRest (POk _ rest) = rest
@@ -270,6 +272,7 @@ paSyntax
                     "\" on line " ++ show ( n :: Int ))
 
         get_parse (POk prog [(999999, "$$$")]) = prog
+        get_parse _ = error "get_parse: unexpected argument"
 
 -- ================================================--
 paProgram = paThen3 f paTypeDefList (paLit ";;") paScdefs
@@ -457,6 +460,7 @@ paExpr5c = paAlts [((== "*"),   paThen2 FoundOp (paLit "*") paExpr5),
 paExpr6 = (paOneOrMore paAtomic) `paApply` mk_ap_chain
             where
               mk_ap_chain (fn:args) = foldl EAp fn args
+              mk_ap_chain _ = error "mk_ap_chain: unexpected argument"
 
 -- ================================================--
 paAtomic = paAlts [(paIsCname, paConstr),
@@ -557,6 +561,7 @@ paValidTypeDefs tds rda
                            | tname `elem` group &&  rf    = group
                            | tname `elem` group && not rf = []
                            | otherwise                    = groupOf tname rest
+                       groupOf _ _ = error "groupOf: unexpected arguments"
 
 
 -- ==========================================================--

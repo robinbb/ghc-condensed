@@ -5,6 +5,7 @@ module Main where
 import Data.Eq ((==))
 import Control.Monad ((>>=))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Maybe (Maybe(Nothing))
 import Data.Bool (Bool)
@@ -162,6 +163,7 @@ checkE (VarA n ty) sr =
   do { TJ t <- succeed(checkT ty)
      ; v <- checkV n t sr
      ; return(EJ t (Var v)) }
+checkE _ _ = error "checkE: unexpected arguments"
 
 -----------------------------------------------------
 data ComAst

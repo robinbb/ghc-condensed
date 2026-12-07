@@ -109,6 +109,7 @@ data
     f_take_drop::Int -> [t1] -> [t1] -> T_split [t1];
     f_take_drop 0 a_pref a_lst=F_SPLIT a_pref a_lst;
     f_take_drop a_n a_pref (a_h:a_t)=f_take_drop (((-) :: (Int -> Int -> Int)) a_n (1 :: Int)) ((:) a_h a_pref) a_t;
+    f_take_drop _ _ _ = error "f_take_drop: unexpected arguments";
     f_solve_puzzle::T_conf -> Int -> Int -> T_solution;
     f_solve_puzzle (F_CONF a_hole a_disk_list) a_delta a_max_shift=
         let {
@@ -304,12 +305,14 @@ data
          } in  f_foldl a_op (f_strict a_op a_r a_a) a_x;
     f_foldl1::(t1 -> t1 -> t1) -> [t1] -> t1;
     f_foldl1 a_op (a_a:a_x)=f_foldl a_op a_a a_x;
+    f_foldl1 _ _ = error "f_foldl1: unexpected arguments";
     f_foldr::(t1 -> t2 -> t2) -> t2 -> [t1] -> t2;
     f_foldr a_op a_r []=a_r;
     f_foldr a_op a_r (a_a:a_x)=a_op a_a (f_foldr a_op a_r a_x);
     f_foldr1::(t1 -> t1 -> t1) -> [t1] -> t1;
     f_foldr1 a_op (a_a:[])=a_a;
     f_foldr1 a_op (a_a:a_b:a_x)=a_op a_a (f_foldr1 a_op ((:) a_b a_x));
+    f_foldr1 _ _ = error "f_foldr1: unexpected arguments";
     f_fst::(t1,t2) -> t1;
     f_fst (a_a,a_b)=a_a;
     f_id::t1 -> t1;
@@ -326,6 +329,7 @@ data
         then []
         else
             ((:) a_a (f_init a_x));
+    f_init _ = error "f_init: unexpected argument";
     f_iterate::(t1 -> t1) -> t1 -> [t1];
     f_iterate a_f a_x=(:) a_x (f_iterate a_f (a_f a_x));
     f_last::[t1] -> t1;
@@ -359,6 +363,7 @@ data
         then a_a
         else
             (f_limit ((:) a_b a_x));
+    f_limit _ = error "f_limit: unexpected argument";
     f_lines::[Char] -> [[Char]];
     f_lines []=[];
     f_lines (a_a:a_x)=

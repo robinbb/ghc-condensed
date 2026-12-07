@@ -1,5 +1,4 @@
 {-# LANGUAGE UnliftedDatatypes  #-}
-{-# OPTIONS_GHC -fwarn-incomplete-patterns #-}
 module Lib where
 import Data.Char (Char)
 import System.IO (IO, putChar)

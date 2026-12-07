@@ -11,6 +11,7 @@ module PrologData(Id, Atom, Term(..), term, termlist, varsIn,
                   Database, emptyDb, renClauses, addClause, Parser ) where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (concat, dropWhile, elem, foldr1, map, (++))
 import Data.Bool (Bool(False), otherwise, (&&), (||))
@@ -73,6 +74,7 @@ addClause (Db rss) r@(Struct a _ :== _)
                           | n==a        = (n,rs++[r]) : rss'
 		          | n<a         = h : update rss'
                           | otherwise   = (a,[r]) : h : rss'
+addClause _ _ = error "addClause: unexpected arguments"
 
 --- Output functions (defined as instances of Text):
 
@@ -101,6 +103,7 @@ instance Show Database where
 showWithSep          :: Show a => String -> [a] -> ShowS
 showWithSep s [x]     = shows x
 showWithSep s (x:xs)  = shows x . showString s . showWithSep s xs
+showWithSep _ _ = error "showWithSep: unexpected arguments"
 
 showWithTerm         :: Show a => String -> [a] -> ShowS
 showWithTerm s xs     = foldr1 (.) [shows x . showString s | x<-xs]

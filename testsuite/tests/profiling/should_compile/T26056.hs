@@ -3,6 +3,7 @@ module M where
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Bool (Bool)
 import Prelude (seq)
+import Prelude (error)
 
 import GHC.Exts      ( Any )
 import Unsafe.Coerce ( unsafeCoerce )
@@ -19,6 +20,7 @@ testSubList Nothing final = final
 
 myHead :: [a] -> a
 myHead (x:_) = x
+myHead _ = error "myHead: unexpected argument"
 
 konst :: () -> ([a] -> a) -> [a] -> a
 konst _ x = x

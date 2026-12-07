@@ -40,6 +40,7 @@ mkCon ty = case ty of
     "Word16#" -> "W16#"
     "Word32#" -> "W32#"
     "Word64#" -> "W64#"
+    _ -> error "mkCon: unexpected value"
 
 -- Construct a function like the one below, varying the types in the sums based on the
 -- given type tuples.
@@ -52,7 +53,8 @@ mkFun n (t1,t2,t3) =
     "{-# NOINLINE fun" ++ show n ++ " #-}\n" ++
     "fun" ++ show n ++ " :: (# " ++ t1 ++" | " ++ t2 ++ " #) -> (# " ++ t1 ++" | " ++ t3 ++ " #)\n" ++
     "fun" ++ show n ++ " x = case x of\n" ++
-    "  (# x1 | #) -> (# x1 | #) :: (# " ++ t1 ++ " | " ++ t3 ++ " #)"
+    "  (# x1 | #) -> (# x1 | #) :: (# " ++ t1 ++ " | " ++ t3 ++ " #)\n" ++
+    "  (# | _ #) -> error \"fun" ++ show n ++ ": unexpected alternative\""
 
 -- Generate functions for all the tuple combinations.
 mkFuns _ [] = ""
@@ -69,7 +71,7 @@ mkTest n (t1,_,_)=
     let test_name = "test" ++ show n
         test_code = test_name ++ " =\n" ++
                     "  let in_val = (maxBound)\n" ++
-                    "      out_val = case in_val of " ++ mkCon t1 ++ " x -> case fun" ++ show n ++ " (# x | #) of (# y | #) -> " ++ mkCon t1 ++ " y\n" ++
+                    "      out_val = case in_val of " ++ mkCon t1 ++ " x -> case fun" ++ show n ++ " (# x | #) of { (# y | #) -> " ++ mkCon t1 ++ " y; (# | _ #) -> error \"" ++ test_name ++ ": unexpected alternative\" }\n" ++
                     "  in in_val == out_val"
     in (test_code,test_name)
 

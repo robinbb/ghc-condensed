@@ -234,6 +234,7 @@ coupleNested t1 t2 =
                                                return $ Suspend $ LeftF $ fmap (coupleNested (return x)) s
                                             (Suspend (LeftF s1), Suspend (LeftF s2)) -> 
                                                return $ Suspend $ LeftF $ fmap (coupleNested $ suspend $ LeftF s1) s2
+                                            _ -> error "coupleNested: unexpected value"
              }
 
 seesaw :: (Monad m, Functor s1, Functor s2) => 

@@ -5,6 +5,7 @@ module Main (main) where
 
 import Control.Monad ((>>))
 import Prelude (fromInteger, fromRational)
+import Prelude (error)
 
 import Data.List (map)
 import Data.Function (($), (.))
@@ -35,6 +36,7 @@ doubleX32FromList [D# x0, D# x1, D# x2, D# x3, D# x4, D# x5, D# x6, D# x7, D# x8
   (packDoubleX2# (# x8, x9 #)) (packDoubleX2# (# x10, x11 #)) (packDoubleX2# (# x12, x13 #)) (packDoubleX2# (# x14, x15 #))
   (packDoubleX2# (# x16, x17 #)) (packDoubleX2# (# x18, x19 #)) (packDoubleX2# (# x20, x21 #)) (packDoubleX2# (# x22, x23 #))
   (packDoubleX2# (# x24, x25 #)) (packDoubleX2# (# x26, x27 #)) (packDoubleX2# (# x28, x29 #)) (packDoubleX2# (# x30, x31 #))
+doubleX32FromList _ = error "doubleX32FromList: unexpected argument"
 {-# NOINLINE doubleX32FromList #-}
 
 broadcastDoubleX32 :: Double -> DoubleX32

@@ -5,6 +5,7 @@
 module Main where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Either (Either(Left, Right))
 import Data.Function ((.))
@@ -138,12 +139,14 @@ pmapList :: forall a b. (a -> b) -> [a] -> [b]
 pmapList f l = pmapu g l where
   g :: forall n. NatV n -> El n (Es [a]) -> El n (Es [b])
   g ZeW x = f x
+  g _ _ = error "g: unexpected arguments"
 
 -- ... or use pmapu directly
 pmapExample1 :: [String]
 pmapExample1 = pmapu f [1..10::Int] where
   f :: forall n. NatV n -> El n (Es [Int]) -> El n (Es [String])
   f ZeW = show
+  f _ = error "f: unexpected argument"
 
 -- Example: Either
 instance Generic (Either a b) where
@@ -160,6 +163,7 @@ pmapEither f g = pmapu h where
   h :: forall n. NatV n -> El n (Es (Either a1 b1)) -> El n (Es (Either a2 b2))
   h ZeW = f
   h (SuW ZeW) = g
+  h _ = error "h: unexpected argument"
 
 
 main = print pmapExample1

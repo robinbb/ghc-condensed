@@ -50,6 +50,7 @@ import Numeric (showHex)
 import Test.QuickCheck
 
 arguments (T_SimpleCommand _ _ (cmd:args)) = args
+arguments _ = error "arguments: unexpected argument"
 
 -- Is this a type of loop?
 isLoop t = case t of
@@ -512,6 +513,7 @@ braceExpand (T_NormalWord id list) = take 1000 $ do
         item <- items
         braceExpand item
     part x = return x
+braceExpand _ = error "braceExpand: unexpected argument"
 
 -- Maybe get a SimpleCommand from immediate wrappers like T_Redirections
 getCommand t =

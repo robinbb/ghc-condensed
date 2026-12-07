@@ -5,6 +5,7 @@
 module T3013 where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Int (Int)
 
@@ -15,3 +16,4 @@ data T where
 
 f :: T -> T
 f A = D 3
+f _ = error "f: unexpected argument"

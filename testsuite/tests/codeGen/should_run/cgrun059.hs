@@ -40,6 +40,7 @@ getModule (PackageData rs@(root:rest)) file =
             do
                 bHi <- doesFileExist "/does/not/exist"
                 return [("","") | bHi]
+getModule _ _ = error "getModule: unexpected arguments"
 
 main = getModule (PackageData ["7"]) "13"
 

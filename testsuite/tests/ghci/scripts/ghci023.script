@@ -5,6 +5,7 @@ putStrLn "-- via stdin"
   { f 0 = 1
   ; f 1 = w
     where { w = 2 }
+  ; f _ = 0
   ; y = 3
   }
 :}
@@ -16,6 +17,7 @@ putStrLn "-- layout rule instead of explicit braces and semicolons works too"
    g 0 = 1
    g 1 = w
     where w = 2
+   g _ = 0
    z = 3
 :}
 print (g 0,g 1,z)

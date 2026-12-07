@@ -433,6 +433,7 @@ happyReduction_9 ((HappyAbsSyn7  happy_var_4) `HappyStk`
          = HappyAbsSyn7
                  ([happy_var_1] ++ happy_var_2 ++ [happy_var_3] ++ happy_var_4
         ) `HappyStk` happyRest
+happyReduction_9 _ = error "happyReduction_9: unexpected argument"
 
 happyReduce_10 = happySpecReduce_2  7 happyReduction_10
 happyReduction_10 (HappyAbsSyn7  happy_var_2)
@@ -488,6 +489,7 @@ happyReduction_16 ((HappyAbsSyn7  happy_var_4) `HappyStk`
          = HappyAbsSyn7
                  ([happy_var_1] ++ happy_var_2 ++ [happy_var_3] ++ happy_var_4
         ) `HappyStk` happyRest
+happyReduction_16 _ = error "happyReduction_16: unexpected argument"
 
 happyReduce_17 = happySpecReduce_2  8 happyReduction_17
 happyReduction_17 (HappyAbsSyn7  happy_var_2)
@@ -642,7 +644,7 @@ newtype HappyState b c = HappyState
 -- Shifting a token
 
 happyShift new_state (1) tk st sts stk@(x `HappyStk` _) =
-     let i = (case x of { HappyErrorToken (i) -> i }) in
+     let i = (case x of { HappyErrorToken (i) -> i; _ -> error "happyShift: unexpected token" }) in
 --     trace "shifting the error token" $
      new_state i i tk (HappyState (new_state)) ((st):(sts)) (stk)
 
@@ -661,18 +663,21 @@ happySpecReduce_1 i fn (1) tk st sts stk
 happySpecReduce_1 nt fn j tk _ sts@(((st@(HappyState (action))):(_))) (v1`HappyStk`stk')
      = let r = fn v1 in
        happySeq r (action nt j tk st sts (r `HappyStk` stk'))
+happySpecReduce_1 _ _ _ _ _ _ _ = error "happySpecReduce_1: unexpected arguments"
 
 happySpecReduce_2 i fn (1) tk st sts stk
      = happyFail (1) tk st sts stk
 happySpecReduce_2 nt fn j tk _ ((_):(sts@(((st@(HappyState (action))):(_))))) (v1`HappyStk`v2`HappyStk`stk')
      = let r = fn v1 v2 in
        happySeq r (action nt j tk st sts (r `HappyStk` stk'))
+happySpecReduce_2 _ _ _ _ _ _ _ = error "happySpecReduce_2: unexpected arguments"
 
 happySpecReduce_3 i fn (1) tk st sts stk
      = happyFail (1) tk st sts stk
 happySpecReduce_3 nt fn j tk _ ((_):(((_):(sts@(((st@(HappyState (action))):(_))))))) (v1`HappyStk`v2`HappyStk`v3`HappyStk`stk')
      = let r = fn v1 v2 v3 in
        happySeq r (action nt j tk st sts (r `HappyStk` stk'))
+happySpecReduce_3 _ _ _ _ _ _ _ = error "happySpecReduce_3: unexpected arguments"
 
 happyReduce k i fn (1) tk st sts stk
      = happyFail (1) tk st sts stk
@@ -681,6 +686,7 @@ happyReduce k nt fn j tk st sts stk
          sts1@(((st1@(HappyState (action))):(_))) ->
                 let r = fn stk in  -- it doesn't hurt to always seq here...
                        happyDoSeq r (action nt j tk st1 sts1 r)
+         _ -> error "happyReduce: unexpected value"
 
 happyMonadReduce k nt fn (1) tk st sts stk
      = happyFail (1) tk st sts stk
@@ -705,6 +711,7 @@ happyMonad2Reduce k nt fn j tk st sts stk =
 
 happyDrop (0) l = l
 happyDrop n ((_):(t)) = happyDrop (n - ((1) :: Int)) t
+happyDrop _ _ = error "happyDrop: unexpected arguments"
 
 happyDropStk (0) l = l
 happyDropStk n (x `HappyStk` xs) = happyDropStk (n - ((1)::Int)) xs

@@ -9,6 +9,7 @@ import Data.Eq (Eq((==)))
 import Data.Ord (Ord((<)))
 import Data.Int (Int)
 import Data.String (String)
+import Prelude (error)
 
 type Token = (Int, Int, Lex, String)
 
@@ -21,4 +22,5 @@ laLayout l (s:ss) (t1@(l1, n1, w1, c1) :
    | n1 < s    = laLayout l2 (n2:s:ss) ts
    | n1 == s   = []   -- Otherwise laLayout is bottom!
    | otherwise = laLayout l ss (t1:t2:ts)
+laLayout _ _ _ = error "laLayout: unexpected arguments"
 

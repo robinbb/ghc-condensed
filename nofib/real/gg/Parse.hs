@@ -9,6 +9,7 @@
  import Data.String (String)
  import Data.Char -- 1.3
  import StdLib
+ import Prelude (error)
  class Parse a where
 	parseFile :: String -> [a]
 	parseLine :: String -> a
@@ -21,6 +22,7 @@
 			-- has no monomorphism restriction: unannotated it generalises
 			-- and `forced` becomes ambiguous.
 			where x = map parseLine (lines' string) :: [a]
+ 	parseFile _ = error "parseFile: unexpected argument"
 	parseLine = pl . parse where pl (a,_) = a
  	parse = parseType . whiteSpace
 	forced x = True
@@ -29,8 +31,10 @@
         parseType str = pl (span' isDigit str)
 		where 	pl (l,r) = (strToInt l,r)
         forced n | n>=0 = True
+        forced _ = error "forced: unexpected argument"
  instance Parse Char where
 	parseType (ch:str) = (ch,str)
+	parseType _ = error "parseType: unexpected argument"
 	forced n = True
  instance (Parse a) => Parse [a] where
          parseType more = (map parseLine (seperatedBy ',' (l++",")),out)
@@ -40,5 +44,6 @@
  seperatedBy ch [] = []
  seperatedBy ch xs = twaddle ch (span' (\x->x/=ch) xs)
 		where	twaddle ch (l,_:r) = l:seperatedBy ch r
+                        twaddle _ _ = error "twaddle: unexpected arguments"
  whiteSpace :: String -> String
  whiteSpace = dropWhile isSpace

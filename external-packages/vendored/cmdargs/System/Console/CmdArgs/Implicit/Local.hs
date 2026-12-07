@@ -168,6 +168,7 @@ value_ name x
     | isNothing mty = errFlag name $ show x
     | readerBool ty =
         let f (Right x) = x
+            f _ = error "f: unexpected argument"
             upd b x = setField (name, f $ readerRead ty (getField name x) $ show b) x
         in (fixup, flagBool [] upd "")
     | otherwise =

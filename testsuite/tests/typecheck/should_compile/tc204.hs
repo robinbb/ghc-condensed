@@ -25,6 +25,7 @@ data Arg = E Integer | T Bool deriving (Eq, Show)
 foo :: Integer -> [Arg] -> IO String
 foo 1 as = do { let ?err = "my custom error"
                ; return (show (firstE as)) }
+foo _ _ = error "foo: unexpected arguments"
 
 firstE :: (?err :: String) => [Arg] -> Integer
 firstE = error "urk"

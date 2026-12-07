@@ -163,6 +163,7 @@ readsolnvect x
 collect_by4 [] = []
 collect_by4 (a:b:c:d:xs)
     = [a,b,c,d]: (collect_by4 xs)
+collect_by4 _ = error "collect_by4: unexpected argument"
 \end{code}
 
 
@@ -463,6 +464,7 @@ include_wells m (a:as) (b:bs) (c:cs) (d:ds)
    = if (as == []) then include_well m a b c d
      else  include_wells m' as bs cs ds
      where m' = include_well m a b c d
+include_wells _ _ _ _ _ = error "include_wells: unexpected arguments"
 
 include_well m well_pos wellg wellh welldw
          = include_dw m'' welldw

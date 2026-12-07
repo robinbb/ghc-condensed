@@ -1,6 +1,7 @@
 module Main where
 import Control.Monad ((>>))
 import Prelude (fromInteger)
+import Prelude (error)
 import Data.List (length)
 import Data.Tuple (fst)
 import Data.Bool (otherwise)
@@ -25,6 +26,7 @@ lcs3 a b = fst $ aux (a, length a) (b, length b)
         let (sa,na) = aux (as,la-1) (b,lb)
             (sb,nb) = aux (a,la) (bs,lb-1) in
         if na > nb then (sa,na) else (sb,nb)
+    aux _ _ = error "aux: unexpected arguments"
 
 f :: Integer -> Integer -> Integer
 f acc 0 = acc

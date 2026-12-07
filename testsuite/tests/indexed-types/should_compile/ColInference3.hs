@@ -7,6 +7,7 @@ import Data.Bool (Bool(False, True), otherwise)
 import Data.Function (flip, ($))
 import Text.Show (Show)
 import System.IO (print)
+import Prelude (error)
 
 type family Elem c
 
@@ -20,6 +21,7 @@ instance Col [a] where
   isEmpty         = null
   add             = flip (:)
   headTail (x:xs) =  (x,xs)
+  headTail _ = error "headTail: unexpected argument"
 
 type instance Elem [a] = a
 
@@ -33,6 +35,7 @@ instance Col (Sequence a) where
   add     s x = Snoc s x
 
   headTail (Snoc s x) = (x,s)
+  headTail _ = error "headTail: unexpected argument"
 
 type instance Elem (Sequence a) = a
 

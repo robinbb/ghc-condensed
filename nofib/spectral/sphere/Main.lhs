@@ -36,6 +36,7 @@ suite URL: http://www.csg.lcs.mit.edu/impala/
 16 July, 1998, David J. King (d.j.king@open.ac.uk)
 
 > module Main where
+> import Prelude (error)
 
 > import Prelude (fromInteger, fromRational, negate)
 > import Data.List (foldr, head, map, null, tail, (++))
@@ -93,9 +94,11 @@ type declarations
 
 > lightpos :: Light -> Vector
 > lightpos (Point pos col) = pos
+> lightpos _ = error "lightpos: unexpected argument"
 
 > lightdir :: Light -> Vector
 > lightdir (Directional dir col) = fst (vecnorm dir)
+> lightdir _ = error "lightdir: unexpected argument"
 
 > lightcolour :: Light -> Vector
 > lightcolour (Directional dir col) = col

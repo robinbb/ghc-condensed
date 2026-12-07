@@ -65,5 +65,6 @@ f n (MkStream _ _ _ _ _ _ _ _ _ rest)
   = -- garbage collection *HERE*, please!
     -- (forced by the closure for n-1)
     (True, munch (n - 1) rest)
+f _ _ = error "f: unexpected arguments"
 
 -- munch and f are mutually recursive, just to be nasty

@@ -19,6 +19,7 @@
 module Bug where
 
 import Data.Kind (Type)
+import Prelude (error)
 
 class Category arr where
   idA  :: arr a a
@@ -65,6 +66,7 @@ data Lambda terminal (exp :: Type -> Type -> Type) prod env t where
 interp :: CartesianClosed terminal exp prod arr =>
           Lambda terminal exp prod s t -> arr s t
 interp (Unit)       = terminal -- Terminal terminal arr => arr a terminal
+interp _ = error "interp: unexpected argument"
 -- interp (Var Z)      = second
 -- interp (Var (S v))  = first `comp` interp (Var v)
 -- interp (Lam e)      = curryA (interp e)

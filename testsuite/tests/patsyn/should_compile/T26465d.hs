@@ -11,6 +11,7 @@ import Data.Kind
   ( Constraint )
 import GHC.Exts
   ( TYPE )
+import Prelude (error)
 
 type HasP :: forall r. TYPE r -> Constraint
 class HasP a where
@@ -26,3 +27,4 @@ pattern P1 <- ( g -> (# | (# #) #) )
   where P1 = m (# #)
 
 test P1 = P1
+test _ = error "test: unexpected argument"

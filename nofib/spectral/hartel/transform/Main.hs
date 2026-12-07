@@ -294,6 +294,7 @@ data
     f_token_cmp' (F_PRAG a_xs) (F_PRAG a_ys)=f_cmp_string a_xs a_ys;
     f_token_cmp' (F_ERR a_xs) (F_ERR a_ys)=f_cmp_string a_xs a_ys;
     f_token_cmp' C_LAYOUT C_LAYOUT=c_cmp_equal;
+    f_token_cmp' _ _ = error "f_token_cmp': unexpected arguments";
     f_lex::[Char] -> [T_token];
     f_lex []=[];
     f_lex (' ':a_cs)=f_lex a_cs;
@@ -620,6 +621,7 @@ type
                 (f_subexpr' r_lookup);
     f_subexpr'::[(T_sub_env,T_expr)] -> T_expr;
     f_subexpr' ((a_r',a_e'):a_rest)=f_subexpr a_e' a_r';
+    f_subexpr' _ = error "f_subexpr': unexpected argument";
     f_inlstat::T_stat -> T_program -> T_stat;
     f_inlstat a_s a_r=f_inlexpr a_s a_r;
     f_inlexprlist::[T_expr] -> T_program -> [T_expr];
@@ -636,6 +638,7 @@ type
     f_eql'::[(T_var,T_expr)] -> [(T_var,T_expr)] -> T_program -> T_program;
     f_eql' (("output",(F_Var a_new)):[]) a_reps a_rest=f_sub (f_map f_eqldef (f_replace_output a_new a_rest)) ((++) a_reps ((:) (a_new,
         F_Var "output") []));
+    f_eql' _ _ _ = error "f_eql': unexpected arguments";
     f_replace_output::T_var -> [T_def] -> [T_def];
     f_replace_output a_new []=[];
     f_replace_output a_new ((F_Caf (a_old:[]) a_e):a_ds)=
@@ -643,6 +646,7 @@ type
         then ((:) (F_Caf ((:) "output" []) a_e) a_ds)
         else
             ((:) (F_Caf ((:) a_old []) a_e) (f_replace_output a_new a_ds));
+    f_replace_output _ _ = error "f_replace_output: unexpected arguments";
     f_eqldef::T_def -> T_def;
     f_eqldef (F_Caf a_vs a_e)=F_Caf a_vs a_e;
     f_eqldef (F_Def a_f a_vs a_e C_NoWhere)=F_Def a_f a_vs a_e C_NoWhere;
@@ -673,6 +677,7 @@ type
             r_x'_xs=f_uniqsort_names ((:) a_v [a_w|(F_Caf (a_w:[]) a_ew)<-a_ds,((==) :: (Int -> Int -> Bool)) (f_cmp_expr a_ew a_ev) c_cmp_equal])
          } in  (++) (f_cafsort r_lss) ((++) ((:) (F_Caf ((:) r_x' []) a_ev) [
             F_Caf ((:) a_x []) (F_Var r_x')|a_x<-r_xs]) (f_cafsort r_grt));
+    f_cafsort _ = error "f_cafsort: unexpected argument";
     f_use::T_program -> T_program;
     f_useprg::[T_name] -> T_program -> T_program;
     f_use a_prog=f_useprg ((:) "output" []) a_prog;
@@ -790,6 +795,7 @@ type
     f_cmp_expr' (F_Tuple a_es) (F_Tuple a_es')=f_cmp_expr_list a_es a_es';
     f_cmp_expr' (F_Var a_v) (F_Var a_v')=f_cmp_var a_v a_v';
     f_cmp_expr' (F_Lit a_n) (F_Lit a_n')=f_cmp_name a_n a_n';
+    f_cmp_expr' _ _ = error "f_cmp_expr': unexpected arguments";
     f_cmp_expr_list::[T_expr] -> [T_expr] -> Int;
     f_cmp_expr_list a_x a_y=f_list_cmp f_cmp_expr a_x a_y;
     f_cmp_var::T_var -> T_var -> Int;
@@ -815,11 +821,13 @@ type
     c_p_def::T_def_pattern;
     c_p_caf=
         let {
-            f_caf ((F_Var a_v):a_eq:a_e:a_s:[])=F_Caf ((:) a_v []) a_e
+            f_caf ((F_Var a_v):a_eq:a_e:a_s:[])=F_Caf ((:) a_v []) a_e;
+            f_caf _ = error "f_caf: unexpected argument";
          } in  f_patapp f_caf (f_patseqs ((:) c_p_ident ((:) c_p_eq ((:) c_p_expr ((:) c_p_semi [])))));
     c_p_def=
         let {
-            f_def ((F_Var a_f):(F_Tuple a_vs):a_eq:a_e:a_s:[])=F_Def a_f [a_v|(F_Var a_v)<-a_vs] a_e C_NoWhere
+            f_def ((F_Var a_f):(F_Tuple a_vs):a_eq:a_e:a_s:[])=F_Def a_f [a_v|(F_Var a_v)<-a_vs] a_e C_NoWhere;
+            f_def _ = error "f_def: unexpected argument";
          } in  f_patapp f_def (f_patseqs ((:) c_p_ident ((:) c_p_ident_list ((:) c_p_eq ((:) c_p_expr
             ((:) c_p_semi []))))));
     c_p_eq::T_expr_pattern;
@@ -862,24 +870,29 @@ type
          } in  f_patapp f_tuple (f_patrep1 c_p_ident);
     c_p_tail_expr=
         let {
-            f_tail (a_t:a_e:[])=F_Tail (1 :: Int) a_e
+            f_tail (a_t:a_e:[])=F_Tail (1 :: Int) a_e;
+            f_tail _ = error "f_tail: unexpected argument";
          } in  f_patapp f_tail (f_patseqs ((:) c_p_tail ((:) c_p_expr [])));
     c_p_cons_expr=
         let {
-            f_cns (a_c:a_s:a_e:[])=F_Cons (1 :: Int) a_s a_e
+            f_cns (a_c:a_s:a_e:[])=F_Cons (1 :: Int) a_s a_e;
+            f_cns _ = error "f_cns: unexpected argument";
          } in  f_patapp f_cns (f_patseqs ((:) c_p_cons ((:) c_p_simp ((:) c_p_expr []))));
     c_p_map_expr=
         let {
-            f_map (a_m:(F_Var a_f):(F_Tuple a_es):[])=F_Map (1 :: Int) a_f a_es
+            f_map (a_m:(F_Var a_f):(F_Tuple a_es):[])=F_Map (1 :: Int) a_f a_es;
+            f_map _ = error "f_map: unexpected argument";
          } in  f_patapp f_map (f_patseqs ((:) c_p_map ((:) c_p_ident ((:) c_p_simp_list []))));
     c_p_maps_expr=
         let {
-            f_maps (a_m:(F_Var a_f):(F_Var a_g):a_s:(F_Tuple a_es):[])=F_Maps (1 :: Int) a_f a_g a_s a_es
+            f_maps (a_m:(F_Var a_f):(F_Var a_g):a_s:(F_Tuple a_es):[])=F_Maps (1 :: Int) a_f a_g a_s a_es;
+            f_maps _ = error "f_maps: unexpected argument";
          } in  f_patapp f_maps (f_patseqs ((:) c_p_maps ((:) c_p_ident ((:) c_p_ident ((:) c_p_simp
             ((:) c_p_simp_list []))))));
     c_p_ap_expr=
         let {
-            f_ap ((F_Var a_f):(F_Tuple a_es):[])=F_Ap a_f a_es
+            f_ap ((F_Var a_f):(F_Tuple a_es):[])=F_Ap a_f a_es;
+            f_ap _ = error "f_ap: unexpected argument";
          } in  f_patapp f_ap (f_patseqs ((:) c_p_ident ((:) c_p_simp_list [])));
     c_p_simp=f_patalts ((:) c_p_ident ((:) c_p_numb ((:) c_p_pack [])));
     c_p_pack=f_patapp (flip (!!) (1 :: Int)) (f_patseqs ((:) c_p_open ((:) (f_patalts
@@ -890,7 +903,8 @@ type
          } in  f_patseq f_tuple c_p_tuple_comma c_p_expr;
     c_p_tuple_comma=
         let {
-            f_comma (a_e:a_c:[])=a_e
+            f_comma (a_e:a_c:[])=a_e;
+            f_comma _ = error "f_comma: unexpected argument";
          } in  f_patrep1 (f_patapp f_comma (f_patseqs ((:) c_p_expr ((:) c_p_comma []))));
     c_p_ident=f_patmatch f_is_name f_variable;
     c_p_numb=f_patmatch f_is_numb f_literal;
@@ -898,9 +912,11 @@ type
     f_literal::T_token -> T_expr;
     f_variable (F_NAME a_x)=F_Var a_x;
     f_variable (F_SYMB a_x)=F_Var a_x;
+    f_variable _ = error "f_variable: unexpected argument";
     f_literal (F_NUMB a_x)=F_Lit a_x;
     f_literal (F_NAME a_x)=F_Lit a_x;
     f_literal (F_SYMB a_x)=F_Lit a_x;
+    f_literal _ = error "f_literal: unexpected argument";
     f_is_numb::T_token -> Bool;
     f_is_name::T_token -> Bool;
     f_is_numb (F_NUMB a_n)=True;
@@ -955,12 +971,14 @@ type
          } in  f_foldl a_op (f_strict a_op a_r a_a) a_x;
     f_foldl1::(t1 -> t1 -> t1) -> [t1] -> t1;
     f_foldl1 a_op (a_a:a_x)=f_foldl a_op a_a a_x;
+    f_foldl1 _ _ = error "f_foldl1: unexpected arguments";
     f_foldr::(t1 -> t2 -> t2) -> t2 -> [t1] -> t2;
     f_foldr a_op a_r []=a_r;
     f_foldr a_op a_r (a_a:a_x)=a_op a_a (f_foldr a_op a_r a_x);
     f_foldr1::(t1 -> t1 -> t1) -> [t1] -> t1;
     f_foldr1 a_op (a_a:[])=a_a;
     f_foldr1 a_op (a_a:a_b:a_x)=a_op a_a (f_foldr1 a_op ((:) a_b a_x));
+    f_foldr1 _ _ = error "f_foldr1: unexpected arguments";
     f_fst::(t1,t2) -> t1;
     f_fst (a_a,a_b)=a_a;
     f_id::t1 -> t1;
@@ -977,6 +995,7 @@ type
         then []
         else
             ((:) a_a (f_init a_x));
+    f_init _ = error "f_init: unexpected argument";
     f_iterate::(t1 -> t1) -> t1 -> [t1];
     f_iterate a_f a_x=(:) a_x (f_iterate a_f (a_f a_x));
     f_last::[t1] -> t1;
@@ -1010,6 +1029,7 @@ type
         then a_a
         else
             (f_limit ((:) a_b a_x));
+    f_limit _ = error "f_limit: unexpected argument";
     f_lines::[Char] -> [[Char]];
     f_lines []=[];
     f_lines (a_a:a_x)=

@@ -11,6 +11,7 @@
 > import EuclidGMS (Face(..),Location(..),Partition,
 >		    newRegion,getPart,bisect,location,flip_YORK)
 > import Stdlib (mappair)
+> import Prelude (error)
 
 > -- -------- Type decls ------------------------
 
@@ -25,6 +26,7 @@
 > 		rules cell@(Cell Out _ _) tree = tree
 > 		rules tree cell@(Cell In _ _) = cell
 > 		rules tree cell@(Cell Out _ _) = tree
+> 		rules _ _ = error "rules: unexpected arguments"
 
 
 > intersection :: BSPT -> BSPT -> BSPT
@@ -35,6 +37,7 @@
 > 		rules cell@(Cell Out _ _) tree = cell
 > 		rules tree cell@(Cell In _ _) = tree
 > 		rules tree cell@(Cell Out _ _) = cell
+> 		rules _ _ = error "rules: unexpected arguments"
 		
 > subtract_YORK :: BSPT -> BSPT -> BSPT
 > subtract_YORK x y = intersection x (complement y)
@@ -92,9 +95,11 @@
 
 > onParallel :: Partition -> BSPT -> (BSPT,BSPT)
 > onParallel p (BSP t _ rear fore) = (rear,fore)
+> onParallel _ _ = error "onParallel: unexpected arguments"
 
 > onAntiparallel :: Partition -> BSPT -> (BSPT,BSPT)
 > onAntiparallel p (BSP t _ rear fore) = (fore,rear)
+> onAntiparallel _ _ = error "onAntiparallel: unexpected arguments"
 
 > pinPostinNeg :: Partition -> BSPT -> (BSPT,BSPT)
 > pinPostinNeg p (BSP t (faces,region) tRear tFore)
@@ -102,6 +107,7 @@
 >			   tForepFore)
 > 		 	  where
 > 			  (tForepRear,tForepFore) = partTree p tFore
+> pinPostinNeg _ _ = error "pinPostinNeg: unexpected arguments"
 
 > pinPostinPos :: Partition -> BSPT -> (BSPT,BSPT)
 > pinPostinPos p (BSP t (faces,region) tRear tFore)
@@ -109,6 +115,7 @@
 >			   bsp' t (faces,newRegion region (flip_YORK p)) tRear tForepFore)
 > 			  where
 > 			  (tForepRear,tForepFore) = partTree p tFore
+> pinPostinPos _ _ = error "pinPostinPos: unexpected arguments"
 
 > pinNegtinPos :: Partition -> BSPT -> (BSPT,BSPT)
 > pinNegtinPos p (BSP t (faces,region) tRear tFore)
@@ -116,6 +123,7 @@
 >			   bsp' t (faces,newRegion region (flip_YORK p)) tRearpFore tFore)
 > 			  where
 > 			  (tRearpRear,tRearpFore) = partTree p tRear
+> pinNegtinPos _ _ = error "pinNegtinPos: unexpected arguments"
 
 > pinNegtinNeg :: Partition -> BSPT -> (BSPT,BSPT)
 > pinNegtinNeg p (BSP t (faces,region) tRear tFore)
@@ -123,6 +131,7 @@
 >			   tRearpFore)
 > 				where
 > 				(tRearpRear,tRearpFore) = partTree p tRear
+> pinNegtinNeg _ _ = error "pinNegtinNeg: unexpected arguments"
 
 > inBoth :: Partition -> BSPT -> (BSPT,BSPT)
 > inBoth p (BSP t (faces,region) tRear tFore)
@@ -136,6 +145,7 @@
 >		(tLeft,tRight) = bisect t p'
 >		(pLeft,pRight) = bisect p (getPart t)
 >		p' = getPart p
+> inBoth _ _ = error "inBoth: unexpected arguments"
 
 
 
@@ -146,3 +156,4 @@
 >		where
 >		compCell In = Cell Out
 >		compCell Out = Cell In
+>		compCell _ = error "compCell: unexpected argument"

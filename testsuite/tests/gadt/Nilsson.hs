@@ -7,6 +7,7 @@ module Nilsson where
 import Data.Function (const, id, (.))
 import Data.String (String)
 import Prelude (Double, undefined)
+import Prelude (error)
 
 data Event a = NoEvent | Event a
 
@@ -190,6 +191,7 @@ compPrim (SF {sfTF = tf10}) (SF {sfTF = tf20}) = SF {sfTF = tf0}
         cpAXA (FDC b) sf2 fd3     = cpCXA b sf2 fd3
         cpAXA fd1     sf2 (FDC d) = sfConst d
         cpAXA fd1 (SFArr _ fd2) fd3 = sfArr (fdComp (fdComp fd1 fd2) fd3)
+        cpAXA _ _ _ = error "cpAXA: unexpected arguments"
 
         cpAX :: FunDesc a b -> SF' b c -> SF' a c
         cpAX FDI           sf2 = sf2
@@ -227,6 +229,7 @@ compPrim (SF {sfTF = tf10}) (SF {sfTF = tf20}) = SF {sfTF = tf0}
                 cpCXAAux (SFArr _ fd2) = sfConst (f3 ((fdFun fd2) b))
                 cpCXAAux (SFAcc _ _ _ cne) = sfConst (vfyNoEv b (f3 cne))
                 cpCXAAux (SFCpAXA _ fd21 sf22 fd23) = cpCXA ((fdFun fd21) b) sf22 (fdComp fd23 fd3)
+                cpCXAAux _ = error "cpCXAAux: unexpected argument"
 
 {- -- For SPJ: This version works
         cpCXA :: b -> SF' b c -> FunDesc c d -> SF' a d

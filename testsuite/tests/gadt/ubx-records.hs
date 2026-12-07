@@ -7,6 +7,7 @@ module Main where
 
 import Control.Monad ((>>))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Bool (Bool)
 import Data.Int (Int)
@@ -24,6 +25,7 @@ f xv yv = T1 { w = (0,0), x = xv, y = yv }
 
 g :: T a -> T a
 g (T1 {x=xv, y=yv}) = T2 { w = (0,0), x = xv }
+g _ = error "g: unexpected argument"
 
 -- h :: Num a => T a any -> a
 h v = x v + 1

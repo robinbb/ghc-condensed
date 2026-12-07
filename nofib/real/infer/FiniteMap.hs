@@ -22,6 +22,7 @@ thenFM                                ::  FM a b -> FM a b -> FM a b
 (MkFM abs1) `thenFM` (MkFM abs2)      =   MkFM (abs2 ++ abs1)
 plusFM                                ::  (Eq a) => FM a b -> FM a b -> FM a b
 f `plusFM` g  |  f `disjointFM` g     =   f `thenFM` g
+_ `plusFM` _ = error "plusFM: unexpected arguments"
 lookupFM                              ::  (Eq a) => FM a b -> a -> b
 lookupFM f a                          =   lookupElseFM (error "lookup") f a
 lookupElseFM                          ::  (Eq a) => b -> FM a b -> a -> b

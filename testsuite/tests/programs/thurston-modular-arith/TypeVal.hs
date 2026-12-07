@@ -5,6 +5,7 @@
 module TypeVal where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List ((++))
 import Data.Bool (Bool(False, True))
@@ -69,6 +70,7 @@ instance ValToType Integer where
                    case valToType (n+1) of {Wrapper x ->
                    case x of {(_ :: t) ->
                    Wrapper (undefined :: Pred t)}}
+    valToType _ = error "valToType: unexpected argument"
 
 --- ValToType (a,b)
 --- Doesn't work.  Perhaps a bug in ghc?

@@ -1,6 +1,7 @@
 module Test where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Eq (Eq((==)))
 import Data.Int (Int)
@@ -507,3 +508,4 @@ foo x | x == 497 = 497
 foo x | x == 498 = 498
 foo x | x == 499 = 499
 foo x | x == 500 = 500
+foo _ = error "foo: unexpected argument"

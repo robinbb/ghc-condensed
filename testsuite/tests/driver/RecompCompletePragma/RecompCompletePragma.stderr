@@ -1,30 +1,30 @@
-RecompCompletePragmaB.hs:12:1: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+RecompCompletePragmaB.hs:12:14: warning: [GHC-62161] [-Wincomplete-uni-patterns (in -Wall)]
     Pattern match(es) are non-exhaustive
-    In an equation for ‘usePattern’:
+    In a lambda abstraction:
         Patterns of type ‘Int’ not matched: p where p is not one of {P}
 
-RecompCompletePragmaB.hs:15:1: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+RecompCompletePragmaB.hs:15:15: warning: [GHC-62161] [-Wincomplete-uni-patterns (in -Wall)]
     Pattern match(es) are non-exhaustive
-    In an equation for ‘usePattern2’:
+    In a lambda abstraction:
         Patterns of type ‘Bool’ not matched:
             GHC.Internal.Types.False
             True
 
-RecompCompletePragmaB.hs:15:1: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+RecompCompletePragmaB.hs:15:15: warning: [GHC-62161] [-Wincomplete-uni-patterns (in -Wall)]
     Pattern match(es) are non-exhaustive
-    In an equation for ‘usePattern2’:
+    In a lambda abstraction:
         Patterns of type ‘Bool’ not matched:
             GHC.Internal.Types.False
             True
 
-RecompCompletePragmaB.hs:12:1: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+RecompCompletePragmaB.hs:12:14: warning: [GHC-62161] [-Wincomplete-uni-patterns (in -Wall)]
     Pattern match(es) are non-exhaustive
-    In an equation for ‘usePattern’:
+    In a lambda abstraction:
         Patterns of type ‘Int’ not matched: p where p is not one of {P}
 
-RecompCompletePragmaB.hs:15:1: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+RecompCompletePragmaB.hs:15:15: warning: [GHC-62161] [-Wincomplete-uni-patterns (in -Wall)]
     Pattern match(es) are non-exhaustive
-    In an equation for ‘usePattern2’:
+    In a lambda abstraction:
         Patterns of type ‘Bool’ not matched:
             GHC.Internal.Types.False
             True

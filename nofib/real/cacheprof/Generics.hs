@@ -73,18 +73,23 @@ data Lex
 
 
 unLReg (LReg s) = s
+unLReg _ = error "unLReg: unexpected argument"
 isLReg lx = case lx of { LReg _ -> True; _ -> False }
 
 unLNum (LNum s) = s
+unLNum _ = error "unLNum: unexpected argument"
 isLNum lx = case lx of { LNum _ -> True; _ -> False }
 
 unLLiteral (LLiteral s) = s
+unLLiteral _ = error "unLLiteral: unexpected argument"
 isLLiteral lx = case lx of { LLiteral _ -> True; _ -> False }
 
 unLName (LName s) = s
+unLName _ = error "unLName: unexpected argument"
 isLName lx = case lx of { LName _ -> True; _ -> False }
 
 unLLabel (LLabel s) = s
+unLLabel _ = error "unLLabel: unexpected argument"
 isLLabel lx = case lx of { LLabel _ -> True; _ -> False }
 
 

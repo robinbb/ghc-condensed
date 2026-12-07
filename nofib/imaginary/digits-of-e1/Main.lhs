@@ -2,6 +2,7 @@ Compute the digits of "e" using continued fractions.
 Original program due to Dale Thurston, Aug 2001
 
 > module Main where
+> import Prelude (error)
 > import Control.Monad (fail, (>>=))
 > import Prelude (fromInteger)
 > import Data.Bool ((&&), (||))
@@ -43,12 +44,14 @@ digit regardless of what the input is; i.e., to see if the interval
 >      = q:ratTrans (c,d,a-q*c,b-q*d) xs
 >   where q = b `div` d
 > ratTrans (a,b,c,d) (x:xs) = ratTrans (b,a+x*b,d,c+x*d) xs
+> ratTrans _ _ = error "ratTrans: unexpected arguments"
 
 Finally, we convert a continued fraction to digits by repeatedly multiplying by 10.
 
 > takeDigits :: Int -> ContFrac -> [Integer]
 > takeDigits 0 _ = []
 > takeDigits n (x:xs) = x:takeDigits (n-1) (ratTrans (10,0,0,1) xs)
+> takeDigits _ _ = error "takeDigits: unexpected arguments"
 
 > e :: Int -> [Integer]
 > e n = takeDigits n eContFrac

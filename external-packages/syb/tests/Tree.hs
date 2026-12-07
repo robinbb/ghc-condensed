@@ -5,6 +5,7 @@ module Tree (tests) where
 
 import Control.Monad ((>>))
 import Prelude (fromRational)
+import Prelude (error)
 
 import Data.List (head, length, tail)
 import Data.Tuple (snd)
@@ -43,6 +44,7 @@ tree2data :: forall a. Data a => Tree String -> Maybe a
 tree2data = gdefault `extR` atString
   where
     atString (Node x []) = Just x
+    atString _ = error "atString: unexpected argument"
     gdefault (Node x ts) = res
       where
 

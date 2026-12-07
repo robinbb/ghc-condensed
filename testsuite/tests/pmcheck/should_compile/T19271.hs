@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wincomplete-patterns #-}
 module T19271 where
 
 import Data.Bool (Bool)

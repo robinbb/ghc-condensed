@@ -175,6 +175,7 @@ multsys wordsize xs = (as,bs,ready,ra,rb,prod)
         g st [] = []
         g (0:sts) xs = 0 : g sts xs
         g (1:sts) (x:xs) = x : g sts xs
+        g _ _ = error "g: unexpected arguments"
 
 -------------------------------------------------------------------
 -- The multiplier circuit specification
@@ -219,6 +220,7 @@ add k (x:xs) (y:ys) cin
   where
   (cout,s) = fulladd x y c
   (c,ss) = add (k-1) xs ys cin
+add _ _ _ _ = error "add: unexpected arguments"
 
 halfadd :: B -> B -> (B,B)
 halfadd x y = (and2 x y, xor x y)
@@ -260,12 +262,14 @@ wreg :: Int -> B -> [B] -> [B]
 wreg 0 sto [] = []
 wreg n sto (x:xs) =
   breg sto x : wreg (n-1) sto xs
+wreg _ _ _ = error "wreg: unexpected arguments"
 
 wlat :: Int -> [B] -> [B]
 wlat 0 xs = []
 --should be:wlat (k+1) (x:xs) = latch x : wlat k xs
 wlat k (x:xs) | k < 0 = error "wlat"
 	      | otherwise = latch x : wlat (k-1) xs
+wlat _ _ = error "wlat: unexpected arguments"
 
 -------------------------------------------------------------------
 -- Primitive components
@@ -281,6 +285,7 @@ inv = lift11 forceBit f
   where f :: Bit -> Bit
         f 0 = 1
         f 1 = 0
+        f _ = error "f: unexpected argument"
 
 and2 = lift21 forceBit f
   where f :: Bit -> Bit -> Bit
@@ -288,6 +293,7 @@ and2 = lift21 forceBit f
         f 0 1 = 0
         f 1 0 = 0
         f 1 1 = 1
+        f _ _ = error "f: unexpected arguments"
 
 nand2 = lift21 forceBit f
   where f :: Bit -> Bit -> Bit
@@ -295,6 +301,7 @@ nand2 = lift21 forceBit f
         f 0 1 = 1
         f 1 0 = 1
         f 1 1 = 0
+        f _ _ = error "f: unexpected arguments"
 
 or2 = lift21 forceBit f
   where f :: Bit -> Bit -> Bit
@@ -302,6 +309,7 @@ or2 = lift21 forceBit f
         f 0 1 = 1
         f 1 0 = 1
         f 1 1 = 1
+        f _ _ = error "f: unexpected arguments"
 
 nor2 = lift21 forceBit f
   where f :: Bit -> Bit -> Bit
@@ -309,6 +317,7 @@ nor2 = lift21 forceBit f
         f 0 1 = 0
         f 1 0 = 0
         f 1 1 = 0
+        f _ _ = error "f: unexpected arguments"
 
 or3 = lift31 forceBit f
   where f :: Bit -> Bit -> Bit -> Bit
@@ -320,6 +329,7 @@ or3 = lift31 forceBit f
         f 1 0 1 = 1
         f 1 1 0 = 1
         f 1 1 1 = 1
+        f _ _ _ = error "f: unexpected arguments"
 
 xor = lift21 forceBit f
   where f :: Bit -> Bit -> Bit
@@ -327,6 +337,7 @@ xor = lift21 forceBit f
         f 0 1 = 1
         f 1 0 = 1
         f 1 1 = 0
+        f _ _ = error "f: unexpected arguments"
 
 -------------------------------------------------------------------
 -- Wide gates
@@ -377,6 +388,7 @@ lift21 force f (y:ys) (z:zs) =
 --lift21 force f ys [] = []
 lift21 force f (y:ys) (z:zs) =
    (f y z : lift21 force f ys zs) -- ??? space leak here?
+lift21 _ _ _ _ = error "lift21: unexpected arguments"
 
 lift31 force f [] ys zs = []
 lift31 force f xs [] zs = []
@@ -514,5 +526,6 @@ returning the value on the ys signal at the first cycle that xs is
 when :: B -> W -> [Int]
 when (0:xs) w = when xs (map tail w)
 when (1:xs) w = map head w
+when _ _ = error "when: unexpected arguments"
 
 -------------------------------------------------------------------

@@ -6,6 +6,7 @@
 
 module PrintResults where
 import Prelude (fromInteger, negate)
+import Prelude (error)
 import Data.List (concat, elem, head, length, map, maximum, minimum,
                   reverse, sum, zip, (++))
 import Data.Bool (Bool, otherwise, (||))
@@ -59,6 +60,7 @@ prAllPoints d
 	f Two = [ [(-1) :: Int], [0 :: Int] ]
         f (Lift1 ds) = prLift (prCrossList (map f ds))
         f (Lift2 ds) = prLift (prLift (prCrossList (map f ds)))
+	f _ = error "f: unexpected argument"
 
         -- g normalises the numbers in a domain so the lowest is zero
         g d = map (map (mySubtract (minimum (concat d)))) d
@@ -78,6 +80,7 @@ prWidth :: Domain -> Int
 prWidth Two         = 1 :: Int
 prWidth (Lift1 ds)  = sum (map prWidth ds)
 prWidth (Lift2 ds)  = sum (map prWidth ds)
+prWidth _ = error "prWidth: unexpected argument"
 
 
 -- ==========================================================--
@@ -87,6 +90,7 @@ prLiftsIn :: Domain -> Int
 prLiftsIn Two         = 2 :: Int
 prLiftsIn (Lift1 ds)  = 1 + maximum (map prLiftsIn ds)
 prLiftsIn (Lift2 ds)  = 2 + maximum (map prLiftsIn ds)
+prLiftsIn _ = error "prLiftsIn: unexpected argument"
 
 
 -- ==========================================================--
@@ -127,6 +131,7 @@ prRouteMain d@(Lift2 ds) Up2
    = copy (prWidth d) 1
 prRouteMain d@(Lift2 ds) (UpUp2 rs)
    = map (prSucc 2) (prRouteMain_cross ds rs)
+prRouteMain _ _ = error "prRouteMain: unexpected arguments"
 
 prRouteMain_cross ds rs
    = concat fixedRoutes

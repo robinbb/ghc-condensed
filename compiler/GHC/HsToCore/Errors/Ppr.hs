@@ -259,8 +259,10 @@ instance Diagnostic DsMessage where
     DsOverlappingPatterns{}     -> ErrorWithoutFlag
     DsInaccessibleRhs{}         -> ErrorWithoutFlag
     DsMaxPmCheckModelsReached{} -> WarningWithoutFlag
-    DsNonExhaustivePatterns _ (ExhaustivityCheckType mb_flag) _ _ _
-      -> maybe WarningWithoutFlag WarningWithFlag mb_flag
+    DsNonExhaustivePatterns _ check_type _ _ _ -> case check_type of
+      ExhaustivityError     -> ErrorWithoutFlag
+      ExhaustivityWarning f -> WarningWithFlag f
+      NoExhaustivityCheck   -> WarningWithoutFlag
     DsTopLevelBindsNotAllowed{}                 -> ErrorWithoutFlag
     DsUselessSpecialisePragma{}                 -> WarningWithFlag Opt_WarnUselessSpecialisations
     DsOrphanRule{}                              -> WarningWithFlag Opt_WarnOrphans

@@ -4,6 +4,7 @@ import Data.Maybe (Maybe(Just, Nothing))
 import Data.String (String)
 
 import Control.Applicative
+import Prelude (error)
 
 data X = X
   (Maybe String)
@@ -42,4 +43,5 @@ run
   <*> mb pure x7
   <*> mb pure x8
   <*> mb pure x9
+run _ = error "run: unexpected argument"
 

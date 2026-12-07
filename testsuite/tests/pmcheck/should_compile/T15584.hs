@@ -1,5 +1,4 @@
 {-# LANGUAGE EmptyCase #-}
-{-# OPTIONS -Wincomplete-patterns #-}
 module T15584 where
 
 import Data.Void

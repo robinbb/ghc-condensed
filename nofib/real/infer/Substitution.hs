@@ -11,6 +11,7 @@ import Type           (TVarId, MonoType (TVar, TCon), freeTVarMono)
 import FiniteMap      (FM, emptyFM, lookupElseFM, makeFM,
                        thenFM, mapFM, domFM)
 import MaybeM         (thenM, returnM, failM, guardM)
+import Prelude (error)
 data  Sub  =  MkSub (FM TVarId MonoType)
 rep                           ::  Sub -> FM TVarId MonoType
 rep (MkSub f)                 =   f
@@ -39,6 +40,7 @@ unify (TCon j ts) (TCon k us) s       =  (j == k) `guardM` unifies ts us s
 unifies                               :: [MonoType] -> [MonoType] -> Sub -> Maybe Sub
 unifies [] [] s                       =  returnM s
 unifies (t:ts) (u:us) s               =  unify t u s `thenM` (\s' -> unifies ts us s')
+unifies _ _ _ = error "unifies: unexpected arguments"
 unifyTVar                             :: TVarId -> MonoType -> Sub -> Maybe Sub
 unifyTVar x t s | x `elem` domSub s     =  unify (lookupSub s x) t s
                 | TVar x == t         =  returnM s

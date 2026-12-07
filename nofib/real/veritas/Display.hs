@@ -249,6 +249,7 @@ show_obj sg ps lt attL ty sp win err
 				      "Dec" -> show_Dec sg ps lt attL
 -}
 				      _     -> show_error
+	  exp _ = error "exp: unexpected argument"
 
 --	  exp _ = reTurn ""
 

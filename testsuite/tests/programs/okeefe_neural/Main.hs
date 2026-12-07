@@ -3,6 +3,7 @@ module Main(main) where
 
 import Data.Eq ((==))
 import Prelude (fromInteger, fromRational, negate)
+import Prelude (error)
 
 import Data.List (head, length, map, tail)
 import Data.Bool (Bool(True))
@@ -68,15 +69,19 @@ minit m n g =
 
 vadd [] [] = []
 vadd (x:xs) (y:ys) = x+y : vadd xs ys
+vadd _ _ = error "vadd: unexpected arguments"
 
 madd [] [] = []
 madd (xs:xss) (ys:yss) = vadd xs ys : madd xss yss
+madd _ _ = error "madd: unexpected arguments"
 
 vaddx [] [] _ = []
 vaddx (x:xs) (y:ys) a = x+y*a : vaddx xs ys a
+vaddx _ _ _ = error "vaddx: unexpected arguments"
 
 vsub [] [] = []
 vsub (x:xs) (y:ys) = x-y : vsub xs ys
+vsub _ _ = error "vsub: unexpected arguments"
 
 vmulx [] _ = []
 vmulx (x:xs) a = x*a : vmulx xs a
@@ -89,23 +94,29 @@ vdist xs ys =
   where loop []     []     s = s
         loop (x:xs) (y:ys) s = loop xs ys (s+d*d)
                                where d = x-y
+        loop _ _ _ = error "loop: unexpected arguments"
 
 vdot xs ys =
   loop xs ys 0.0
   where loop []     []     s = s
         loop (x:xs) (y:ys) s = loop xs ys (s+x*y)
+        loop _ _ _ = error "loop: unexpected arguments"
 
 vmmul []     []     = []
 vmmul (x:xs) (r:rs) =
   loop xs rs (vmulx r x)
   where loop []     []     ws = ws
         loop (x:xs) (r:rs) ws = loop xs rs (vaddx ws r x)
+        loop _ _ _ = error "loop: unexpected arguments"
+vmmul _ _ = error "vmmul: unexpected arguments"
 
 vupdate []     _  []     _ = []
 vupdate (r:rs) xs (y:ys) c = vaddx r xs (y*c) : vupdate rs xs ys c
+vupdate _ _ _ _ = error "vupdate: unexpected arguments"
 
 vscale [] [] = []
 vscale (x:xs) (y:ys) = x*y*(1.0-y) : vscale xs ys
+vscale _ _ = error "vscale: unexpected arguments"
 
 sigmoid x = 1.0/(1.0 + exp (0.0-x))
 

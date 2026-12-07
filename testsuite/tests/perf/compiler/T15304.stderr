@@ -1,9 +1,9 @@
-T15304.hs:682:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
+T15304.hs:683:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
     • No explicit implementation for
         ‘GHC.Internal.Real.fromRational’ and (either ‘recip’ or ‘/’)
     • In the instance declaration for ‘Fractional Cl3’
 
-T15304.hs:684:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
+T15304.hs:685:10: warning: [GHC-06201] [-Wmissing-methods (in -Wdefault)]
     • No explicit implementation for
         ‘GHC.Internal.Float.asinh’,
         ‘GHC.Internal.Float.acosh’, and ‘GHC.Internal.Float.atanh’

@@ -10,4 +10,5 @@ import Prelude  -- prelude-imports: no dump; list the names by hand
 
 $( case reverse "no" of
         [] -> return []
+        _ -> error "the splice fails"
  )

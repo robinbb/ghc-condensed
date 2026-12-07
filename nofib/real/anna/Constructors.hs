@@ -6,6 +6,7 @@
 
 module Constructors where
 import Prelude (fromInteger)
+import Prelude (error)
 import Data.List (foldr, head, length, map, (++))
 import Data.Bool (Bool(False, True), otherwise)
 import Data.Eq (Eq((==)))
@@ -55,6 +56,7 @@ coMakeConstructorInstance mi cargs simplest_init usage
 
         (actualSources, actualTarget)
            = case actual of Func dss dt -> (dss, dt)
+                            _ -> error "coMakeConstructorInstance: unexpected value"
 
         ----------------------------------------------------------------
         --                                                            --
@@ -66,6 +68,7 @@ coMakeConstructorInstance mi cargs simplest_init usage
                 (True,  Lift1 [Two])  -> (panic "cMCI(1)",  [Stop1, Up1 [Zero]])
                 (False, Lift1 dts)    -> (dts,              [Stop1])
                 (False, Two)          -> (panic "cMCI(2)",  [Zero])
+                _ -> error "coMakeConstructorInstance: unexpected value"
 
         all_product_points
            = myCartesianProduct (map amAllRoutes target_domain_products)
@@ -76,6 +79,7 @@ coMakeConstructorInstance mi cargs simplest_init usage
                 (True,  Lift1 [Two])  -> [Up1 [One]]
                 (False, Lift1 dts)    -> map Up1   all_product_points
                 (False, Two)          -> [One]
+                _ -> error "coMakeConstructorInstance: unexpected value"
 
         tagTable
            = [(p, arg_bottoms)
@@ -95,7 +99,9 @@ coMakeConstructorInstance mi cargs simplest_init usage
 
         xpts p
            | recursive   = case p of UpUp2 rs -> rs
+                                     _ -> error "magic: unexpected value"
            | otherwise   = case p of Up1 rs   -> rs
+                                     _ -> error "magic: unexpected value"
 
         ----------------------------------------------------------------
         --                                                            --
@@ -151,6 +157,7 @@ coCGen_aux mi tt (Func dss gDomain@(Func dss2 dt))
                             MkFrel ys <- inMinInverse mi gDomain g x] )
                -- *** don't know if the avMinfrel is really necessary *** --
      in  coCGen_aux mi newtt (Func (dss++dss2) dt)
+coCGen_aux _ _ _ = error "coCGen_aux: unexpected arguments"
 
 
 -- ==========================================================--

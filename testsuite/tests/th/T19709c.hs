@@ -1,5 +1,5 @@
 {-# LANGUAGE TemplateHaskell #-}
-{-# OPTIONS_GHC -Wincomplete-patterns -Werror #-}
+{-# OPTIONS_GHC -Werror #-}
 
 module T19709c where
 

@@ -1,5 +1,4 @@
 {-# LANGUAGE TypeFamilies, GADTs #-}
-{-# OPTIONS_GHC -fwarn-incomplete-patterns #-}
 
 module PMC001 where
 

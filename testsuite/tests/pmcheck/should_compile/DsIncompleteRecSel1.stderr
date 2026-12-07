@@ -1,4 +1,4 @@
-DsIncompleteRecSel1.hs:14:5: warning: [GHC-17335] [-Wincomplete-record-selectors (in -Wall)]
+DsIncompleteRecSel1.hs:15:5: warning: [GHC-17335] [-Wincomplete-record-selectors (in -Wall)]
     Selecting the record field ‘x’ may fail for the following constructors:
       T2
 

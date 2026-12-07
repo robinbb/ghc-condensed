@@ -266,6 +266,7 @@ data
         let {
             (r_ta,r_dr)=f_takedrop (((-) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_t
          } in  ((:) a_h r_ta,r_dr);
+    f_takedrop _ _ = error "f_takedrop: unexpected arguments";
     f_xcount::Int -> Int -> [Int];
     f_xcount a_a a_b=
         if (((<) :: (Int -> Int -> Bool)) a_a a_b)
@@ -335,31 +336,43 @@ data
 data
     T_tree t1=F_LEAF t1 | F_TREE t1 (T_tree t1) (T_tree t1) | C_ERROR_TREE;
     f_sel_1_TREE (F_TREE a_arg_1 a_tree_2 a_tree_3)=a_arg_1;
+    f_sel_1_TREE _ = error "f_sel_1_TREE: unexpected argument";
     f_sel_2_TREE (F_TREE a_arg_1 a_tree_2 a_tree_3)=a_tree_2;
+    f_sel_2_TREE _ = error "f_sel_2_TREE: unexpected argument";
     f_sel_3_TREE (F_TREE a_arg_1 a_tree_2 a_tree_3)=a_tree_3;
+    f_sel_3_TREE _ = error "f_sel_3_TREE: unexpected argument";
     f_sel_1_LEAF (F_LEAF a_arg_1)=a_arg_1;
+    f_sel_1_LEAF _ = error "f_sel_1_LEAF: unexpected argument";
 data
     T_lab_tree t1=C_NilLt | F_LAB_TREE t1 (T_tree t1) | C_ERROR_LAB_TREE;
     f_sel_1_LAB_TREE (F_LAB_TREE a_arg_1 a_tree_2)=a_arg_1;
+    f_sel_1_LAB_TREE _ = error "f_sel_1_LAB_TREE: unexpected argument";
     f_sel_2_LAB_TREE (F_LAB_TREE a_arg_1 a_tree_2)=a_tree_2;
+    f_sel_2_LAB_TREE _ = error "f_sel_2_LAB_TREE: unexpected argument";
 type
     T_set t1=T_lab_tree t1;
     f_top (F_LAB_TREE a_repr a_tr)=a_repr;
+    f_top _ = error "f_top: unexpected argument";
     f_singleton a_x=F_LAB_TREE a_x (f_single_tree a_x);
     f_set_eq a_cmp C_NilLt C_NilLt=True;
     f_set_eq a_cmp C_NilLt a_any=False;
     f_set_eq a_cmp a_any C_NilLt=False;
     f_set_eq a_cmp (F_LAB_TREE a_l1 a_t1) (F_LAB_TREE a_l2 a_t2)=((==) :: (Int -> Int -> Bool)) (a_cmp a_l1 a_l2) c_cmp_equal;
+    f_set_eq _ _ _ = error "f_set_eq: unexpected arguments";
     c_empty_set=C_NilLt;
     f_is_empty C_NilLt=True;
     f_is_empty a_any=False;
     f_is_member a_cmp (F_LAB_TREE a_lbl a_tre) a_p=f_tree_member a_cmp a_tre a_p;
+    f_is_member _ _ _ = error "f_is_member: unexpected arguments";
     f_my_union a_cmp (F_LAB_TREE a_lbl_l a_left) (F_LAB_TREE a_lbl_r a_right)=F_LAB_TREE a_lbl_l (f_tree_union a_cmp a_left a_right);
+    f_my_union _ _ _ = error "f_my_union: unexpected arguments";
     f_select_and_label a_cmp a_min a_lub (F_LAB_TREE a_lbl a_tre)=F_LAB_TREE a_lbl (f_tree_sel a_cmp a_min a_lub a_tre);
+    f_select_and_label _ _ _ _ = error "f_select_and_label: unexpected arguments";
     f_showset a_f C_NilLt="()";
     f_showset a_f (F_LAB_TREE a_lbl (F_LEAF a_key))=(++) "{" ((++) (a_f a_lbl) ((++) " " ((++) (a_f a_key) "}")));
     f_showset a_f (F_LAB_TREE a_lbl (F_TREE a_key a_lft a_rght))=(++) "{" ((++) (a_f a_lbl) ((++) " " ((++) (a_f a_key)
         ((++) " " ((++) (f_showtree a_f a_lft) ((++) " " ((++) (f_showtree a_f a_rght) "}")))))));
+    f_showset _ _ = error "f_showset: unexpected arguments";
     f_single_tree::t1 -> T_tree t1;
     f_single_tree a_x=F_LEAF a_x;
     f_tree_member::(t1 -> t1 -> Int) -> (T_tree t1) -> t1 -> Bool;
@@ -369,15 +382,19 @@ type
         then (f_tree_member a_cmp a_right a_p)
         else
             (f_tree_member a_cmp a_left a_p);
+    f_tree_member _ _ _ = error "f_tree_member: unexpected arguments";
     f_t_max::(T_tree t1) -> t1;
     f_t_max (F_LEAF a_key)=a_key;
     f_t_max (F_TREE a_key a_left a_right)=f_t_max a_right;
+    f_t_max _ = error "f_t_max: unexpected argument";
     f_t_min::(T_tree t1) -> t1;
     f_t_min (F_LEAF a_key)=a_key;
     f_t_min (F_TREE a_key a_left a_right)=f_t_min a_left;
+    f_t_min _ = error "f_t_min: unexpected argument";
     f_flatten::(T_tree t1) -> [t1];
     f_flatten (F_LEAF a_key)=(:) a_key [];
     f_flatten (F_TREE a_key a_left a_right)=(++) (f_flatten a_left) (f_flatten a_right);
+    f_flatten _ = error "f_flatten: unexpected argument";
     f_make_tree::Int -> [t1] -> T_lab_tree t1;
     f_make_tree a_n (a_h:[])=F_LAB_TREE a_h (f_single_tree a_h);
     f_make_tree a_n a_lst=
@@ -425,12 +442,14 @@ type
                     if (((<=) :: (Int -> Int -> Bool)) (a_cmp a_lub (f_t_min a_right)) c_cmp_equal)
                     then (f_my_sel a_left)
                     else
-                        (F_LAB_TREE r_max_r (F_TREE r_max_l r_lt r_rt))
+                        (F_LAB_TREE r_max_r (F_TREE r_max_l r_lt r_rt));
+            f_my_sel _ = error "f_my_sel: unexpected argument";
          } in  r_tr;
     f_showtree::(t1 -> [Char]) -> (T_tree t1) -> [Char];
     f_showtree a_f (F_LEAF a_key)=(++) "[" ((++) (a_f a_key) "()]");
     f_showtree a_f (F_TREE a_key a_lft a_rght)=(++) "[" ((++) (a_f a_key) ((++) (f_showtree a_f a_lft) ((++)
         (f_showtree a_f a_rght) "]")));
+    f_showtree _ _ = error "f_showtree: unexpected arguments";
     c_cmp_less::Int;
     c_cmp_less=((negate) :: (Int -> Int)) (1 :: Int);
     c_cmp_equal::Int;
@@ -698,12 +717,14 @@ data
          } in  f_foldl a_op (f_strict a_op a_r a_a) a_x;
     f_foldl1::(t1 -> t1 -> t1) -> [t1] -> t1;
     f_foldl1 a_op (a_a:a_x)=f_foldl a_op a_a a_x;
+    f_foldl1 _ _ = error "f_foldl1: unexpected arguments";
     f_foldr::(t1 -> t2 -> t2) -> t2 -> [t1] -> t2;
     f_foldr a_op a_r []=a_r;
     f_foldr a_op a_r (a_a:a_x)=a_op a_a (f_foldr a_op a_r a_x);
     f_foldr1::(t1 -> t1 -> t1) -> [t1] -> t1;
     f_foldr1 a_op (a_a:[])=a_a;
     f_foldr1 a_op (a_a:a_b:a_x)=a_op a_a (f_foldr1 a_op ((:) a_b a_x));
+    f_foldr1 _ _ = error "f_foldr1: unexpected arguments";
     f_fst::(t1,t2) -> t1;
     f_fst (a_a,a_b)=a_a;
     f_id::t1 -> t1;
@@ -720,6 +741,7 @@ data
         then []
         else
             ((:) a_a (f_init a_x));
+    f_init _ = error "f_init: unexpected argument";
     f_iterate::(t1 -> t1) -> t1 -> [t1];
     f_iterate a_f a_x=(:) a_x (f_iterate a_f (a_f a_x));
     f_last::[t1] -> t1;
@@ -753,6 +775,7 @@ data
         then a_a
         else
             (f_limit ((:) a_b a_x));
+    f_limit _ = error "f_limit: unexpected argument";
     f_lines::[Char] -> [[Char]];
     f_lines []=[];
     f_lines (a_a:a_x)=

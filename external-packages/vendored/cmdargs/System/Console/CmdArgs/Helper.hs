@@ -225,6 +225,7 @@ instance Packer a => Packer [a] where
 instance (Packer a, Packer b) => Packer (a -> b) where
     pack f = Func $ NoShow $ pack . f . unpack
     unpack (Func (NoShow f)) = unpack . f . pack
+    unpack _ = error "unpack: unexpected argument"
 
 instance Packer Value where
     pack (Value x) = pack x
@@ -335,4 +336,5 @@ instance Packer FlagInfo where
         "FlagOpt" -> FlagOpt $ get "fromFlagOpt" $ ctor name x
         "FlagOptRare" -> FlagOptRare $ get "fromFlagOpt" $ ctor name x
         "FlagNone" -> FlagNone
+        _ -> error "unpack: unexpected value"
     unpack _ = FlagNone

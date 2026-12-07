@@ -10,6 +10,7 @@ Utilities module for the fully lazy lambda lifter
 >		bagInsert, bagUnion,
 >	mapAccuml
 > ) where
+> import Prelude (error)
 >
 
 \section{Association lists}
@@ -70,6 +71,7 @@ Now the basic combining functions.
 >	merge xs@(x:xs') ys@(y:ys') | x<y   = x : merge xs' ys
 >			    	    | x==y  = x : merge xs' ys'
 >			    	    | x>y   = y : merge xs ys'
+>	merge _ _ = error "merge: unexpected arguments"
 
 > setIntersect (MkSet xs) (MkSet ys) =
 >   MkSet (intersect xs ys) where
@@ -78,6 +80,7 @@ Now the basic combining functions.
 >	intersect xs@(x:xs') ys@(y:ys') | x<y   = intersect xs' ys
 >					| x==y  = x : intersect xs' ys'
 >					| x>y	= intersect xs ys'
+>	intersect _ _ = error "intersect: unexpected arguments"
 
 > setDifference (MkSet xs) (MkSet ys) =
 >   MkSet (difference xs ys) where
@@ -86,6 +89,7 @@ Now the basic combining functions.
 >	difference xs@(x:xs') ys@(y:ys') | x<y   = x : difference xs' ys
 >					 | x==y  = difference xs' ys'
 >					 | x>y	 = difference xs ys'
+>	difference _ _ = error "difference: unexpected arguments"
 
 > setUnionList ss = foldr setUnion setEmpty ss
 

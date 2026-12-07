@@ -362,6 +362,7 @@ rA_N9
     c3XXX h3XXX o3XXX n1 n3 c2 c4 c5 c6
     (A n6 n7 n9 c8 h2 h61 h62 h8))
   = n9
+rA_N9 _ = error "rA_N9: unexpected argument"
 
 rG_N9
   (Nuc
@@ -370,6 +371,7 @@ rG_N9
     c3XXX h3XXX o3XXX n1 n3 c2 c4 c5 c6
     (G n2 n7 n9 c8 o6 h1 h21 h22 h8))
   = n9
+rG_N9 _ = error "rG_N9: unexpected argument"
 
 -- Define remaining atoms for each nucleotide type.
 
@@ -394,6 +396,7 @@ absolute_pos (Var i t n) p = tfo_apply t p
 atom_pos atom v@(Var i t n) = absolute_pos v (atom n)
 
 get_var id (v@(Var i t n):lst) = if i _EQ_INT_ id then v else get_var id lst
+get_var _ _ = error "get_var: unexpected arguments"
 
 make_relative_nuc
   t

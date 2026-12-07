@@ -1,4 +1,4 @@
-T14773b.hs:7:10: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+T14773b.hs:7:10: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a pattern binding guards:
         Guards do not cover entire pattern space

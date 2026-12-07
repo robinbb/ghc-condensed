@@ -3,9 +3,11 @@
 module ShouldCompile where
 import Data.Eq ( (==) )
 import Prelude ( fromInteger )
+import Prelude ( error )
 f 0 = 1
 f 1 = 2
 f 3 = 6
+f _ = error "f: unexpected argument"
 <document comment>
 <document comment>
 
@@ -13,9 +15,9 @@ f 3 = 6
 haddockA033.hs:3:1: warning: [GHC-94458] [-Winvalid-haddock]
     A Haddock comment cannot appear in this position and will be ignored.
 
-haddockA033.hs:8:1: warning: [GHC-94458] [-Winvalid-haddock]
+haddockA033.hs:9:1: warning: [GHC-94458] [-Winvalid-haddock]
     A Haddock comment cannot appear in this position and will be ignored.
 
-haddockA033.hs:10:1: warning: [GHC-94458] [-Winvalid-haddock]
+haddockA033.hs:11:1: warning: [GHC-94458] [-Winvalid-haddock]
     A Haddock comment cannot appear in this position and will be ignored.
 

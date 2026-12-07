@@ -3,6 +3,7 @@
 module ShouldCompile where
 
 import Prelude (type (~))
+import Prelude (error)
 
 data Z
 data S a
@@ -19,4 +20,5 @@ data EQ a b = forall q . (a ~ b) => Refl
 
 zerol :: Nat n -> EQ n (Sum Z n)
 zerol NZ = Refl
+zerol _ = error "zerol: unexpected argument"
 -- zerol (NS n) = case zerol n of Refl -> Refl

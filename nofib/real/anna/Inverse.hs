@@ -9,6 +9,7 @@ import Data.List (filter, foldr1, map, null, take)
 import Data.Bool (Bool(False, True), otherwise)
 import Data.Eq (Eq((==)))
 import Prelude (Num((-)))
+import Prelude (error)
 import BaseDefs
 import Utils
 import MyUtils
@@ -24,6 +25,7 @@ inMinInverse :: Bool -> Domain -> Route -> Route -> [FrontierElem]
 inMinInverse mindless fDomain (Rep f) res
    | mindless   = second (inMMI_mindless fDomain f res)
    | otherwise  = second (inMMI fDomain f res)
+inMinInverse _ _ _ _ = error "inMinInverse: unexpected arguments"
 
 
 -- ==========================================================--
@@ -33,6 +35,7 @@ inMaxInverse :: Bool -> Domain -> Route -> Route -> [FrontierElem]
 inMaxInverse mindless fDomain (Rep f) res
    | mindless   = first (inMMI_mindless fDomain f res)
    | otherwise  = first (inMMI fDomain f res)
+inMaxInverse _ _ _ _ = error "inMaxInverse: unexpected arguments"
 
 
 -- ==========================================================--
@@ -42,6 +45,7 @@ inMMI_mindless :: Domain -> Rep -> Route -> ([FrontierElem], [FrontierElem])
 inMMI_mindless (Func dss dt) f a
    = let totalInverseImage = inInverse_mindless dss f a
      in (avMaxfrel totalInverseImage, avMinfrel totalInverseImage)
+inMMI_mindless _ _ _ = error "inMMI_mindless: unexpected arguments"
 
 
 -- ==========================================================--
@@ -105,6 +109,7 @@ inMMI (Func dss (Lift2 dts)) (Rep2 lf mf hfs) a
          isoA Stop2        = Stop1
          isoA Up2          = Up1 [Stop1]
          isoA (UpUp2 rs)   = Up1 [Up1 rs]
+         isoA _ = error "isoA: unexpected argument"
      in
          inMMI isoD isoR (isoA a)
 
@@ -180,7 +185,7 @@ inInverse_mindless argDomains f a
    = let isPartialApp
             = case a of { Rep _ -> True; _ -> False }
          aRep
-            = case a of { Rep r -> r }
+            = case a of { Rep r -> r; _ -> error "inInverse_mindless: unexpected value" }
          actualArgDomains
             = if     isPartialApp
               then   take (amRepArity f - amRepArity aRep) argDomains

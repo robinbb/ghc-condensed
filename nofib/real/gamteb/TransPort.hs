@@ -6,6 +6,7 @@
 module TransPort (transPort) where
 
 import Prelude (fromInteger, negate)
+import Prelude (error)
 
 import Data.List ((++))
 import Data.Bool (Bool)
@@ -78,6 +79,7 @@ noCollision p@(Part pos dir w e eIndx cell seed) prob surf =
 				    (res, stat) = transPort p' prob
 			    	  in
 				  (res, stat++stat')))
+	    _ -> error "noCollision: unexpected value"
 
 
 -- collision is in cylinder, do collision physics

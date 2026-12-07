@@ -10,6 +10,7 @@ import Vtslib
 import Type_defs
 
 import Edlib
+import Prelude (error)
 
 
 
@@ -45,6 +46,7 @@ process_flags pattern [] = Ok ([], [])
 
 process_flags pattern ("--" : argL)
 	= Ok ([], argL)
+process_flags _ _ = error "process_flags: unexpected arguments"
 
 {-
 process_flags pattern (arg : argL)

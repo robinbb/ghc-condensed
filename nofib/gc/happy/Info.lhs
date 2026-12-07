@@ -7,6 +7,7 @@ Generating info files.
 > module Info (genInfoFile) where
 
 > import Prelude (fromInteger)
+> import Prelude (error)
 > import Data.List (filter, foldr, foldr1, length, map, splitAt, zipWith,
 >                   (++))
 > import Data.Function (id, (.))
@@ -166,6 +167,7 @@ Produce a file of parser information, useful for debugging the parser.
 >	. interleave "\n"
 >		(map (\a -> str "\t\t\t(" . showAction' a . str ")")
 >		 (nub (filter (/= a) as)))
+>   showAction' _ = error "showAction': unexpected argument"
 
 >   showGoto (nt, NoGoto)
 >   	= id

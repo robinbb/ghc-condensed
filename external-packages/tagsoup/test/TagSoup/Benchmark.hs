@@ -69,6 +69,7 @@ benchWith (str,bs,lbs) bench = do
             c2 <- f bs
             c3 <- f lbs
             return [[header],c1,c2,c3]
+        row _ = error "row: unexpected argument"
 
         strict = reverse . reverse
 
@@ -156,6 +157,7 @@ grid xs = unlines $ map (concat . zipWith f cols) xs
 delay2 :: [[[String]]] -> [[[String]]]
 delay2 xs = map (map head) xs : (if all (null . tail) (concat xs) then [] else delay2 $ map (map tl) xs)
     where tl (x:xs) = if null xs then x:xs else xs
+          tl _ = error "tl: unexpected argument"
 
 
 ---------------------------------------------------------------------

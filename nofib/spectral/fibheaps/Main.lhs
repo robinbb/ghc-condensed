@@ -271,6 +271,7 @@ functionally.
 >            combine i [t] next rest = (i, t) : startup (i+1) next rest
 >            combine i (t1:t2:ts) next rest =
 >                combine i ts (link t1 t2 : next) rest
+>    doLinks _ = error "doLinks: unexpected argument"
 >
 >    getMin (tt:rest) = foldl chooseMin (tt,EmptyBag) rest
 >      where chooseMin (tt1,b) tt2 =
@@ -278,6 +279,7 @@ functionally.
 >                    (tt1,ConsBag tt2 b)
 >                else
 >                    (tt2,ConsBag tt1 b)
+>    getMin _ = error "getMin: unexpected argument"
 >
 >    (new_tt,new_f) = getMin (doLinks (elems a))
 >  in

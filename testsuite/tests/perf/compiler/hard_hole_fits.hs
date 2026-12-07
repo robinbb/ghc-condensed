@@ -11,6 +11,8 @@ import Data.Int (Int)
 
 import Language.Haskell.Syntax.Expr
 import GHC (GhcPs)
+import Prelude (error)
+import Data.String (fromString)
 
 testMe :: HsExpr GhcPs -> Int
 testMe (HsVar a b) = _
@@ -44,3 +46,4 @@ testMe (HsUntypedBracket xb hb) = _
 testMe (HsTypedSplice xs hs) = _
 testMe (HsUntypedSplice xs hs) = _
 testMe (HsStatic xs gl) = _
+testMe _ = error "testMe: unexpected argument"

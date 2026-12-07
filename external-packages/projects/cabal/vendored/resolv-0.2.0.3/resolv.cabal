@@ -106,7 +106,6 @@ library
     -Wall
     -Wcompat
     -Wunused-packages
-    -Wincomplete-patterns
 
 test-suite resolv.
   default-language:    Haskell2010

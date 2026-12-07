@@ -24,6 +24,7 @@ expressions (see section~\ref{exp.lambda}).
 >     ) where
 
 > import Prelude (fromInteger)
+> import Prelude (error)
 > import Data.List (head, last, length, map, take, zip, zipWith, (!!))
 > import Data.Tuple (fst)
 > import Data.Bool (Bool(False, True), otherwise)
@@ -98,6 +99,7 @@ of depth $\leq$ \prog{dp}.
 >                          in
 >                              cmap (rep (length vrng)
 >                                   (gen_id_val (dp-one) id')) vsc')
+>            vsc _ = error "vsc: unexpected argument"
 >        in
 >            cmap (rep 2 (gen_id_val (dp - one) id)) vsc
 

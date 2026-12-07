@@ -111,6 +111,7 @@ Main exported function
 >                                    putStrLn "GLR-Happy doesn't support multiple start points (yet)"
 >                                    putStrLn "Defaulting to first start point."
 >                                    return s
+>                          _ -> error "show_st: unexpected value"
 >     mkFiles basename tbls parseName template_dir header trailer options g
 
 
@@ -322,6 +323,7 @@ It also shares identical reduction values as CAFs
 >	                 -> "Shift " ++ show st ++ " " ++ mkReds rs
 >       LR'Multiple rs r@(LR'Reduce{})
 >	                 -> "Reduce " ++ mkReds (r:rs)
+>       _ -> error "getTok: unexpected value"
 >    where
 >     mkReds rs = "[" ++ tail (concat [ "," ++ mkRed r | LR'Reduce r _ <- rs ]) ++ "]"
 

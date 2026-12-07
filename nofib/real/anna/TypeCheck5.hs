@@ -6,6 +6,7 @@
 
 module TypeCheck5 where
 import Prelude (fromInteger)
+import Prelude (error)
 import Data.List (concat, elem, foldr, head, length, map, notElem, zip,
                   (++))
 import Data.Maybe (Maybe(Just, Nothing))
@@ -107,6 +108,7 @@ tcShowtExpr t
        pretty' b (TCons notArrow cl)
 	   = " (" ++ notArrow ++
 	      concat (map (pretty' True) cl) ++ ")"
+       pretty' _ _ = error "pretty': unexpected arguments"
        lookup tvname []
           = panic "tcShowtExpr: Type name lookup failed"
        lookup tvname (t:ts) | t==tvname = 1
@@ -145,6 +147,7 @@ tcCheck baseTypes ns (tdefs, expr)
         good (Fail x2) = False
 
         (rootSubst, _, annoTree) = f tcResult where f (Ok x) = x
+                                                    f _ = error "f: unexpected argument"
 
         rootTree = tcSubstAnnTree rootSubst annoTree
 
@@ -386,6 +389,7 @@ tcOldUnified :: [Subst] -> [[TExpr]] -> [TExpr]
 tcOldUnified [] [] = []
 tcOldUnified (u:us) (og:ogs)
       = (tcSub_type u (head og)): tcOldUnified us ogs
+tcOldUnified _ _ = error "tcOldUnified: unexpected arguments"
 
 
 -- ==========================================================--
@@ -676,6 +680,7 @@ tccase1 tds gamma ns sw reOals reOres newTVs tdInUse
         rhsTc1 nsl (g:gs) (r:rs)
            = tc tds (g++gamma) nsl1 r : rhsTc1 nsl2 gs rs
              where (nsl1, nsl2) = tcSplit nsl
+        rhsTc1 _ _ _ = error "rhsTc1: unexpected arguments"
         (ns1, ns2) = tcSplit ns
 
 
@@ -767,6 +772,7 @@ tcUnifySet sub (e1:e2:e3:es)
    = tcUnifySet newSub (e2:e3:es)
      where
         newSub = tcDeOksel (tcUnify sub (e1, e2))
+tcUnifySet _ _ = error "tcUnifySet: unexpected arguments"
 
 
 -- ======================================================--
@@ -821,6 +827,7 @@ tcGetAllGammas tvl []           [] = []
 tcGetAllGammas tvl (calt:calts) (cparams:cparamss) =
       tcGetGammaN tvl calt cparams :
          tcGetAllGammas tvl calts cparamss
+tcGetAllGammas _ _ _ = error "tcGetAllGammas: unexpected arguments"
 
 
 -- ======================================================--
@@ -941,6 +948,7 @@ tcap1 tvn (Fail m)
    = Fail m
 tcap1 tvn (Ok (phi, [t1, t2], [ae1, ae2]))
    = tcap2 tvn (tcUnify phi (t1, t2 `TArr` (TVar tvn))) [ae1, ae2]
+tcap1 _ _ = error "tcap1: unexpected arguments"
 
 
 -- ======================================================--
@@ -951,6 +959,7 @@ tcap2 tvn (Ok phi) [ae1, ae2]
    = Ok (phi, finalType, (finalType, AAp ae1 ae2))
      where
         finalType = tcApply_sub phi tvn
+tcap2 _ _ _ = error "tcap2: unexpected arguments"
 
 
 -- ==========================================================--
@@ -1097,6 +1106,7 @@ tcletrec1 tds gamma ns xs nbvs e (Ok (phi, ts, rhsAnnExprs))
 -- ======================================================--
 --
 tcOld_bvar (x, Scheme [] t) = t
+tcOld_bvar _ = error "tcOld_bvar: unexpected argument"
 
 
 -- ======================================================--

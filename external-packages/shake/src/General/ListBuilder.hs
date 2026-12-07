@@ -44,6 +44,7 @@ unflattenTree t xs = fst $ f t xs
         f (Branch a b) xs = (Branch a2 b2, xs3)
             where (a2, xs2) = f a xs
                   (b2, xs3) = f b xs2
+        f _ _ = error "f: unexpected arguments"
 
 newListBuilder :: a -> ListBuilder a
 newListBuilder = ListBuilder . Leaf

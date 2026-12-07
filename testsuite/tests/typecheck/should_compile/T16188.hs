@@ -8,6 +8,7 @@ import Data.Bool (Bool(False, True))
 
 import Data.Kind (Type)
 import Data.Type.Bool (type (&&))
+import Prelude (error)
 
 data TyFun :: Type -> Type -> Type
 type a ~> b = TyFun a b -> Type
@@ -45,6 +46,7 @@ blah :: forall (t :: Type) (re :: RegExp t).
 blah (SApp sre1 sre2)
   = case (sReNotEmpty sre1, sReNotEmpty sre2) of
       (STrue, STrue) -> ()
+      _ -> error "blah: unexpected value"
 
 {-  [W] ReNotEmpty alpha ~ True
 --> fundeps

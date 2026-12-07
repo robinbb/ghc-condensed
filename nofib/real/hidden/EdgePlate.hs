@@ -1,6 +1,7 @@
 module EdgePlate(Edge,edgeT,edgeH, s,h,t, Plate(Plt),n,
 		 Input,Object,makeObject) where
 import Prelude (fromInteger)
+import Prelude (error)
 import Data.List (drop, reverse, take, zipWith, (++))
 import Data.Int (Int)
 import Prelude (Num((*), (+), (-)))
@@ -41,6 +42,7 @@ data Plate = Plt Int [Edge]
 
 n :: Plate -> Vector
 n(Plt _ (l1:l2:ls)) = norm( h(l1) * h(l2) )
+n _ = error "n: unexpected argument"
 
 type Object = [Plate]
 

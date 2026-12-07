@@ -239,7 +239,8 @@
                        Friendly -> []
                        Baddy -> []
                        Vacant -> 
-                         [ PlayMove Pawn (x,y) (x,y+del*2) BigPawnMove])
+                         [ PlayMove Pawn (x,y) (x,y+del*2) BigPawnMove]; _ -> error "pawn_moves: unexpected value")
+                 _ -> error "pawn_moves: unexpected value"
        left_pc = case lookupBoard brd (x-1,y+del) of
                         Baddy -> [mkPlayMove Pawn (x,y) (x-1,y+del) ]
                         _ -> []

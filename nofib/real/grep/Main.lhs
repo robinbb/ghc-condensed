@@ -126,6 +126,7 @@ non-deterministic automaton.
 >      where
 >        helper (ea, []) = ea
 >        helper (ea, [f]) = f ea
+>        helper _ = error "helper: unexpected argument"
 >
 > nnFactor :: Parser Char NFAproducer
 > nnFactor =

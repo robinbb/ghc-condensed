@@ -7,6 +7,7 @@ module Main where
 
 import Control.Monad ((>>))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Bool (Bool(True))
 import Data.Function (($))
@@ -29,6 +30,7 @@ mkC a =
     in  C{..}
 
 sumC C{..} = x + y
+sumC _ = error "sumC: unexpected argument"
 
 foo x b =
     let y = x+1

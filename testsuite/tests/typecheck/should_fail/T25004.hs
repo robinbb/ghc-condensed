@@ -1,5 +1,4 @@
 {-# LANGUAGE RequiredTypeArguments, EmptyCase #-}
-{-# OPTIONS -Wincomplete-patterns #-}
 
 module T25004 where
 

@@ -1,6 +1,7 @@
 module Problem(readProblem) where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (concat, filter, foldr, head, last, lines, reverse,
                   splitAt, take, words, zipWith)
@@ -46,6 +47,7 @@ parseSquare r f  c  =
 	      'b' -> Bishop
 	      'n' -> Knight
 	      'p' -> Pawn
+              _ -> error "kin: unexpected value"
 
 parseGoal :: [String] -> (Colour, Int)
 parseGoal [gltxt] = (c, n)
@@ -53,3 +55,4 @@ parseGoal [gltxt] = (c, n)
         ws = words gltxt
         c  = read (head ws)
         n  = read (last ws)
+parseGoal _ = error "parseGoal: unexpected argument"

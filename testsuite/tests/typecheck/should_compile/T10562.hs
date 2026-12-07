@@ -16,3 +16,4 @@ instance Eq (QueryRep qtyp a) where
 
 instance (Ord a) => Ord (QueryRep qtyp a) where
   compare (QOp a) (QOp b) = a `compare` b
+  compare _ _ = error "compare: unexpected arguments"

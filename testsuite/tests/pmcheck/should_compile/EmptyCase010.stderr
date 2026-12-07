@@ -1,29 +1,29 @@
 
-EmptyCase010.hs:30:7: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+EmptyCase010.hs:29:7: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a \case alternative:
         Patterns of type ‘Baz GC a’ not matched:
             Baz MkGC1
             Baz (MkGC2 _)
 
-EmptyCase010.hs:34:7: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+EmptyCase010.hs:33:7: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a \case alternative:
         Patterns of type ‘Baz GC T1’ not matched: Baz MkGC1
 
-EmptyCase010.hs:43:7: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+EmptyCase010.hs:42:7: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a \case alternative:
         Patterns of type ‘Baz GD Maybe’ not matched:
             Baz MkGD1
             Baz MkGD3
 
-EmptyCase010.hs:47:9: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+EmptyCase010.hs:46:9: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a case alternative:
         Patterns of type ‘Baz GD (Either Int)’ not matched: Baz MkGD3
 
-EmptyCase010.hs:51:7: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+EmptyCase010.hs:50:7: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a \case alternative:
         Patterns of type ‘Baz GD f’ not matched:
@@ -31,17 +31,17 @@ EmptyCase010.hs:51:7: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
             Baz MkGD2
             Baz MkGD3
 
-EmptyCase010.hs:63:7: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+EmptyCase010.hs:62:7: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a \case alternative:
         Patterns of type ‘Baz (DC ()) a’ not matched: Baz _
 
-EmptyCase010.hs:75:7: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+EmptyCase010.hs:74:7: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a \case alternative:
         Patterns of type ‘Baz (DC Bool) [Int]’ not matched: Baz MkDC2
 
-EmptyCase010.hs:79:9: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+EmptyCase010.hs:78:9: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a case alternative:
         Patterns of type ‘Baz f a’ not matched: Baz _

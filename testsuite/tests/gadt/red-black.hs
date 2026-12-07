@@ -4,6 +4,7 @@ module ShouldCompile where
 
 import Data.Ord (Ord((<=), (>)))
 import Data.Int (Int)
+import Prelude (error)
 
 -- data RBTree = forall n. Root (SubTree Black n)
 
@@ -28,6 +29,7 @@ ins n (BNode x m y) | n <= m = black (ins n x) m y
 ins n (BNode x m y) | n > m  = black x m (ins n y)
 ins n (RNode x m y) | n <= m = RNode (ins n x) m y
 ins n (RNode x m y) | n > m  = RNode x m (ins n y)
+ins _ _ = error "ins: unexpected arguments"
 
 black :: SubTree c n -> Int -> SubTree d n -> SubTree Black (S n)
 black (RNode (Fix u) v c) w (x@(RNode _ _ _)) = Fix(RNode (blacken u) v (BNode c w x))

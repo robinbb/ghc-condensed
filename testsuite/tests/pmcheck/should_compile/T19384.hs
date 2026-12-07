@@ -10,6 +10,7 @@ import Data.Eq ((==))
 import Data.Eq (Eq)
 import Data.Ratio (Rational)
 import Prelude (Fractional(fromRational), Num)
+import Prelude (error)
 
 foo_small :: ()
 foo_small = case 2e2 :: Rational of
@@ -33,8 +34,10 @@ bar :: ()
 bar = case 2e102 :: T of
   2e101 -> () -- not redundant, pattern evaluates to MkT
   2e102 -> () -- redundant, pattern also evaluates to MkT
+  _ -> error "bar: unexpected value"
 
 baz :: ()
 baz = case 2e1 :: T of
   2e1 -> () -- not redundant, pattern evaluates to MkT
   2e2 -> () -- redundant, pattern also evaluates to MkT
+  _ -> error "baz: unexpected value"

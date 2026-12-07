@@ -26,7 +26,7 @@ main = do
   print $ (\cases 1 _ -> error "no"; x y -> x + y) 4 5
   (Just 4) & ("23" & \cases
     "23" Nothing -> print "failed"
-    s (Just x) -> putStrLn $ s ++ show x)
+    s (Just x) -> putStrLn $ s ++ show x; _ _ -> error "putStrLn: unexpected value")
 
   unboxed 1 2# (# 3, "4"# #)
 

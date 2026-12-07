@@ -7,6 +7,7 @@ import Data.Function (($))
 
 import GHC.Exts
 import GHC.IO
+import Prelude (error)
 
 main :: IO ()
 main = do
@@ -17,4 +18,5 @@ main = do
             (# s3, a_arr #) -> case unsafeFreezeByteArray# b_marr s2 of
               (# s4, b_arr #) -> case compareByteArrays# a_arr 0# b_arr 1# 4# of
                 0# -> (# s4, () #)
+                _ -> error "main: unexpected value"
 

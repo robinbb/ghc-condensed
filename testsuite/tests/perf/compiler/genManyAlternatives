@@ -35,3 +35,4 @@ i=1; while test $i -lt $SIZE; do
   printf "f A%03d = 199%03d\n" $i $i >> $MODULE.hs
   i=$((i+1))
 done
+echo "f A0 = 1990000" >> $MODULE.hs

@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wincomplete-patterns #-}
 {-# LANGUAGE PatternSynonyms #-}
 {-# LANGUAGE ViewPatterns #-}
 

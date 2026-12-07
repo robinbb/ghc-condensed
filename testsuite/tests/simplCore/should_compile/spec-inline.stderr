@@ -1,19 +1,81 @@
 
 ==================== Tidy Core ====================
 Result size of Tidy Core
-  = {terms: 136, types: 55, coercions: 0, joins: 0/0}
+  = {terms: 175, types: 73, coercions: 0, joins: 0/0}
 
 -- RHS size: {terms: 1, types: 0, coercions: 0, joins: 0/0}
 lvl :: GHC.Internal.Prim.Addr#
 [GblId, Unf=OtherCon []]
-lvl = "spec-inline.hs:(27,5)-(37,25)|function go"#
+lvl = "error"#
 
--- RHS size: {terms: 2, types: 2, coercions: 0, joins: 0/0}
-Roman.foo3 :: ()
+-- RHS size: {terms: 2, types: 0, coercions: 0, joins: 0/0}
+lvl1 :: [GHC.Internal.Types.Char]
+[GblId]
+lvl1 = GHC.Internal.Types.unpackCString# lvl
+
+-- RHS size: {terms: 1, types: 0, coercions: 0, joins: 0/0}
+lvl2 :: GHC.Internal.Prim.Addr#
+[GblId, Unf=OtherCon []]
+lvl2 = "main"#
+
+-- RHS size: {terms: 2, types: 0, coercions: 0, joins: 0/0}
+lvl3 :: [GHC.Internal.Types.Char]
+[GblId]
+lvl3 = GHC.Internal.Types.unpackCString# lvl2
+
+-- RHS size: {terms: 1, types: 0, coercions: 0, joins: 0/0}
+lvl4 :: GHC.Internal.Prim.Addr#
+[GblId, Unf=OtherCon []]
+lvl4 = "Roman"#
+
+-- RHS size: {terms: 2, types: 0, coercions: 0, joins: 0/0}
+lvl5 :: [GHC.Internal.Types.Char]
+[GblId]
+lvl5 = GHC.Internal.Types.unpackCString# lvl4
+
+-- RHS size: {terms: 1, types: 0, coercions: 0, joins: 0/0}
+lvl6 :: GHC.Internal.Prim.Addr#
+[GblId, Unf=OtherCon []]
+lvl6 = "spec-inline.hs"#
+
+-- RHS size: {terms: 2, types: 0, coercions: 0, joins: 0/0}
+lvl7 :: [GHC.Internal.Types.Char]
+[GblId]
+lvl7 = GHC.Internal.Types.unpackCString# lvl6
+
+-- RHS size: {terms: 8, types: 0, coercions: 0, joins: 0/0}
+lvl8 :: GHC.Internal.Stack.Types.SrcLoc
+[GblId, Unf=OtherCon []]
+lvl8
+  = GHC.Internal.Stack.Types.SrcLoc lvl3 lvl5 lvl7 39# 14# 39# 19#
+
+-- RHS size: {terms: 4, types: 0, coercions: 0, joins: 0/0}
+lvl9 :: GHC.Internal.Stack.Types.CallStack
+[GblId, Unf=OtherCon []]
+lvl9
+  = GHC.Internal.Stack.Types.PushCallStack
+      lvl1 lvl8 GHC.Internal.Stack.Types.EmptyCallStack
+
+-- RHS size: {terms: 1, types: 0, coercions: 0, joins: 0/0}
+lvl10 :: GHC.Internal.Prim.Addr#
+[GblId, Unf=OtherCon []]
+lvl10 = "go: unexpected arguments"#
+
+-- RHS size: {terms: 2, types: 0, coercions: 0, joins: 0/0}
+lvl11 :: [GHC.Internal.Types.Char]
+[GblId]
+lvl11 = GHC.Internal.Types.unpackCString# lvl10
+
+-- RHS size: {terms: 4, types: 4, coercions: 0, joins: 0/0}
+Roman.foo3 :: Int
 [GblId, Str=b, Cpr=b]
 Roman.foo3
-  = GHC.Internal.Control.Exception.Base.patError
-      @GHC.Internal.Types.LiftedRep @() lvl
+  = error
+      @GHC.Internal.Types.LiftedRep
+      @Int
+      (GHC.Internal.Classes.IP.C:IP
+         @"callStack" @GHC.Internal.Stack.Types.CallStack lvl9)
+      lvl11
 
 Rec {
 -- RHS size: {terms: 40, types: 5, coercions: 0, joins: 0/0}

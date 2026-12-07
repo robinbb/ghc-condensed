@@ -72,6 +72,7 @@ This will never terminate.
 >   where
 >       match (a:b:c) | a `eq` b = a
 >       match (_:c)              = match c
+>       match _ = error "match: unexpected argument"
 
 > foldb :: (a -> a -> a) -> [a] -> a
 > foldb f [] = error "can't reduce an empty list using foldb"

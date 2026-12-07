@@ -1444,6 +1444,7 @@ analyzeStragglers ctx state stragglers = do
         writeSTRef (cOutput ctx) state
         writeSTRef (cNode ctx) entry
         transferFunctionValue ctx def
+    f _ = error "f: unexpected argument"
 
 
 

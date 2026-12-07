@@ -4,6 +4,7 @@
 import Control.Monad ((>>))
 import System.IO (print)
 import GHC.Exts
+import Prelude (error)
 
 main = do
   --Newly implemented: don't parse this as subtraction (Prelude.-):
@@ -11,5 +12,5 @@ main = do
   print (F# (negateFloat# -3.0#))
   print (D# (negateDouble# -3.0##))
   --nor this as  let (-) f 1# = ...
-  print (let { f -1# = True } in f (-1#))
+  print (let { f -1# = True; f _ = error "f: unexpected argument" } in f (-1#))
 

@@ -5,6 +5,7 @@ module T23002
 
 import Data.Eq ((==))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (length, zip, zipWith, (!!))
 import Data.Function (($))
@@ -36,6 +37,7 @@ bfEnc a b = aux a b 0
                     b =  ((t `shiftL` 8) `shiftR` 24)
                     c =  ((t `shiftL` 16) `shiftR` 24)
                     d =  ((t `shiftL` 24) `shiftR` 24)
+    aux _ _ _ = error "aux: unexpected arguments"
 
 
 bfDec :: BF -> [Word32] -> [Word32]
@@ -60,6 +62,7 @@ string2Pbox k = array (0,17) [(fromIntegral i,xtext!!i) | i <- [0..17]]
         doShift (w:ws) i = w `shiftL` (8*(3 - (i `mod` 4))) : doShift ws (i+1)
         compress4 []            = []
         compress4 (a:b:c:d:etc) = (a .|. b .|. c .|. d) : compress4 etc
+        compress4 _ = error "compress4: unexpected argument"
 
 procKey :: [Word32] -> BF -> Word32 -> BF
 procKey (l:r:[]) tpbf@(BF p s0 s1 s2 s3) 1042 = tpbf
@@ -70,6 +73,8 @@ procKey (l:r:[]) tpbf@(BF p s0 s1 s2 s3)    i = procKey [nl,nr] (newbf i) (i+2)
                 | x <  530 = (BF p s0 (s1//[(x-274,nl),(x-273,nr)]) s2 s3)
                 | x <  786 = (BF p s0 s1 (s2//[(x-530,nl),(x-529,nr)]) s3)
                 | x < 1042 = (BF p s0 s1 s2 (s3//[(x-786,nl),(x-785,nr)]))
+        newbf _ = error "newbf: unexpected argument"
+procKey _ _ _ = error "procKey: unexpected arguments"
 
 
 

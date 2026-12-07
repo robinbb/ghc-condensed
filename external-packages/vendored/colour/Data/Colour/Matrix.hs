@@ -23,6 +23,7 @@ THE SOFTWARE.
 module Data.Colour.Matrix where
 
 import Prelude (negate)
+import Prelude (error)
 
 import Data.List (map, sum, zipWith)
 import Data.Function ((.))
@@ -39,8 +40,10 @@ inverse m@[[a,b,c],[d,e,f],[g,h,i]] =
   ,[(d*h-e*g)/det, -(a*h-b*g)/det, (a*e-b*d)/det]]
  where
   det = determinant m
+inverse _ = error "inverse: unexpected argument"
 determinant [[a,b,c],[d,e,f],[g,h,i]] =
   a*(e*i-f*h) - b*(d*i-f*g) + c*(d*h-e*g)
+determinant _ = error "determinant: unexpected argument"
 
 mult l x = map (sum . (zipWith (*) x)) l
 

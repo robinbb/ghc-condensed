@@ -65,6 +65,7 @@ clause p = clause' p ([] , [])
            clause' (Dis p q)       x   = clause' p (clause' q x)
            clause' (Sym s)       (c,a) = (insert s c , a)
            clause' (Not (Sym s)) (c,a) = (c , insert s a)
+           clause' _ _ = error "clause': unexpected arguments"
 
 -- the main pipeline from propositional formulae to printed clauses
 clauses = concat . map disp . unicl . split . disin . negin . elim . parse
@@ -132,6 +133,7 @@ opri '>' = 2
 opri '|' = 3
 opri '&' = 4
 opri '~' = 5
+opri _ = error "opri: unexpected argument"
 
 -- parsing a propositional formula
 parse t = f where [Ast f] = parse' t []
@@ -152,6 +154,7 @@ red (Ast p : Lex '>' : Ast q : s) = Ast (Imp q p) : s
 red (Ast p : Lex '|' : Ast q : s) = Ast (Dis q p) : s
 red (Ast p : Lex '&' : Ast q : s) = Ast (Con q p) : s
 red (Ast p : Lex '~' : s) = Ast (Not p) : s
+red _ = error "red: unexpected argument"
 
 -- iterative reduction of the parse stack
 redstar = while ((/=) 0 . spri) red

@@ -44,6 +44,7 @@ f1 x = case x of
   3 -> 1
   4 -> 2
   3;4;5 -> 3
+  _ -> error "f1: unexpected value"
 
 f2 y = case y of
   (_:2:_ ; 1:_) | length y /= 2 -> 1
@@ -58,6 +59,7 @@ f4 :: Ordering -> Bool -> Int
 f4 (LT; EQ) True  = 1
 f4 LT       False = 2
 f4 _        False = 3
+f4 _ _ = error "f4: unexpected arguments"
 {-# NOINLINE f4 #-}
 
 a3 = (\(1 ; 2) -> 3) 1

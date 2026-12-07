@@ -55,6 +55,7 @@ placePEs (pes,on) | checkPEs (tail pes) on =
 		showActive (length pes) (length used) ++
 		showUsed pes used ++ setfont "NORM"
 		where used = if on==[] then tail pes else on
+placePEs _ = error "placePEs: unexpected argument"
 		
 
 cms2pts :: Int -> Int
@@ -87,6 +88,7 @@ showUsed (m:pes) on = moveto (Pt 2 2) ++ setfont "SMALL" ++ text "Configuration:
 	where
 	f pe | elem pe on = ("SMALLBOLD",showPE pe)
 	     | otherwise = ("SMALL",showPE pe)
+showUsed _ _ = error "showUsed: unexpected arguments"
 
 dopes left pes = concat (map2 format (places 0) pes)
         where

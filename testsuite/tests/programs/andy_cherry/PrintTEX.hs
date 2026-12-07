@@ -132,6 +132,7 @@
        rest = case ch of
                "#" -> an ++ " mate"
                _   -> ch ++ an
+ printableMove _ = error "printableMove: unexpected argument"
 
  mkTeXBoard :: Board -> [String]
  mkTeXBoard (Board arr _ _) = 

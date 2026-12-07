@@ -31,6 +31,7 @@ replaceInExpr (Tick t e) = Tick t (replaceInExpr e)
 replaceInExpr (Cast e co) = Cast (replaceInExpr e) co
 replaceInExpr (Case e b ty alts) = Case (replaceInExpr e) b ty (map replaceInAlt alts)
 replaceInExpr (Type ty) = Type ty
+replaceInExpr _ = error "replaceInExpr: unexpected argument"
 
 replaceInAlt :: CoreAlt -> CoreAlt
 replaceInAlt (Alt ac bs e) = Alt ac bs (replaceInExpr e)

@@ -138,6 +138,7 @@
                . head                  -- should check for only *one* object
  prog OutputParser _ 
                = userFormat
+ prog _ _ = error "prog: unexpected arguments"
 
 
 

@@ -4,6 +4,7 @@ module ManyQueue where
 
 import Data.Eq ((==))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (cycle, (++))
 import Data.Function (($))
@@ -26,11 +27,13 @@ writeMQueue :: (MQueue a) -> a -> IO (MQueue a)
 writeMQueue (MQueue (x:xs)) el = do
   putMVar x el
   return (MQueue xs)
+writeMQueue _ _ = error "writeMQueue: unexpected arguments"
 
 readMQueue :: (MQueue a) -> IO (MQueue a, a)
 readMQueue (MQueue (x:xs)) = do
   el <- takeMVar x
   return ((MQueue xs), el)
+readMQueue _ = error "readMQueue: unexpected argument"
 
 elements :: [Int]
 elements = [0] ++ [1 .. iTERATIONS] -- workaround

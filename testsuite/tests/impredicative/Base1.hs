@@ -5,6 +5,7 @@
 module Base1 where
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Function (id)
+import Prelude (error)
 -- basic examples of impredicative instantiation of variables
 
 data MEither a b = MLeft a
@@ -29,6 +30,7 @@ test2 m = case (test1 id) of
 
 test3 :: MEither a b -> b
 test3 (MRight x) = x
+test3 _ = error "test3: unexpected argument"
 
 test4 = test3 (test1 id)
 

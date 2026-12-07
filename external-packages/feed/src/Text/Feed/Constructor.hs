@@ -1,4 +1,3 @@
-{-# OPTIONS -fno-warn-incomplete-patterns #-}
 
 --------------------------------------------------------------------
 -- |
@@ -147,7 +146,7 @@ withFeedItems is fe =
     (case fe of
        Feed.Types.AtomFeed f -> Feed.Types.AtomFeed f {Atom.feedEntries = []}
        Feed.Types.RSSFeed f -> Feed.Types.RSSFeed f {rssChannel = (rssChannel f) {rssItems = []}}
-       Feed.Types.RSS1Feed f -> Feed.Types.RSS1Feed f {feedItems = []})
+       Feed.Types.RSS1Feed f -> Feed.Types.RSS1Feed f {feedItems = []}; _ -> error "withFeedItems: unexpected value")
     is
 
 newItem :: FeedKind -> Feed.Types.Item

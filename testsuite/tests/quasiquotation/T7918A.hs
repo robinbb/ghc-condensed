@@ -12,11 +12,13 @@ qq = QuasiQuoter {
                                 "e2" -> [| id True |]
                                 "e3" -> [| True || False |]
                                 "e4" -> [| False |]
+                                _ -> error "quoteExp: unexpected value"
        , quoteType = \str -> case str of
                                 "t1" -> [t| Bool |]
                                 "t2" -> [t| Maybe Bool |]
                                 "t3" -> [t| Either Bool Int |]
                                 "t4" -> [t| Int |]
+                                _ -> error "quoteExp: unexpected value"
        , quotePat  = let x = VarP (mkName "x")
                          y = VarP (mkName "y")
                      in \str -> case str of
@@ -24,5 +26,6 @@ qq = QuasiQuoter {
                                   "p2" -> return $ ConP 'Just [] [x]
                                   "p3" -> return $ TupP [x, y]
                                   "p4" -> return $ y
+                                  _ -> error "y: unexpected value"
        , quoteDec  = undefined
        }

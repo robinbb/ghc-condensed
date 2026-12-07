@@ -34,9 +34,9 @@ This is where Or-patterns help. With :extension:`OrPatterns` we can write: ::
   tasty (Cupcake; Cookie) = True
   tasty (Liquorice; Raisins) = False
 
-If we extend ``Sweet`` by another constructor, we'll now get a warning
-about a non-exhaustive pattern match -– given we compile with
-:ghc-flag:`-Wincomplete-patterns`.
+If we extend ``Sweet`` by another constructor, the pattern match is now
+non-exhaustive, which is an error (see
+:ref:`incomplete patterns <incomplete-patterns>`).
 
 Or-patterns are particularly useful in pattern matches that need to handle a
 high number of constructors. It is not uncommon to see pattern matches that deal

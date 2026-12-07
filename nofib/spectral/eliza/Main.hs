@@ -47,6 +47,7 @@ answer st l            = (response, newKeyTab kt st)
                   | otherwise = (makeResponse a (head rs), (key,as):es)
                          where rs           = replies key l
                                (key,(a:as)) = e
+       ans _ = error "ans: unexpected argument"
 
 -- Find all possible replies (without leading string for given key ------------
 
@@ -97,6 +98,7 @@ type Key      = Words
 
 repeated		  :: State -> (String, State)
 repeated (kt, (r:rp))      = (r, (kt, rp))
+repeated _ = error "repeated: unexpected argument"
 
 newKeyTab                 :: KeyTable -> State -> State
 newKeyTab kt' (kt, rp)     = (kt', rp)

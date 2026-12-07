@@ -3,6 +3,7 @@ module Converter (rationalToGray, grayToSignIO, signToGray, Gray, startF, startC
 
 import Control.Monad ((>>=), (>>))
 import Prelude (fromInteger, negate)
+import Prelude (error)
 
 import Data.List (take)
 import Data.Bool (otherwise)
@@ -57,6 +58,7 @@ f (x:xs) (1,1)
             |x==0       = c:0:ds
             |x==1       = 0:f xs (0,0)
             where c:ds = f xs (1,1)
+f _ _ = error "f: unexpected arguments"
 
 
 
@@ -76,6 +78,7 @@ signToGray (1:xs)       = 1:f'(signToGray xs)
 signToGray ((-1):xs)    = 0:signToGray xs
 signToGray (0:xs)       = c:1:(f' ds)
                         where c:ds = signToGray xs
+signToGray _ = error "signToGray: unexpected argument"
 
 
 
@@ -92,11 +95,14 @@ grayToSignIO (x1:x2:xs) = do
                                             return ((-1):co))
                                    else (do co <- unsafeInterleaveIO (grayToSignIO (x1:f' xs))
                                             return (0:co))
+grayToSignIO _ = error "grayToSignIO: unexpected argument"
 
 -- Flip the first bit of an infinite stream
 f' (x:xs) = (f'' x):xs
             where f'' 1 = 0
                   f'' 0 = 1
+                  f'' _ = error "f'': unexpected argument"
+f' _ = error "f': unexpected argument"
 
 
 -- Launch two threads which run concurrently, test for the first digit of the stream (1, 0 or bottom)
@@ -115,6 +121,7 @@ threadTesting xs = do   m <- newEmptyMVar
 f1 :: MVar Int -> Stream -> IO()
 f1 m (0:xs) = putMVar m 2
 f1 m (1:xs) = putMVar m 1
+f1 _ _ = error "f1: unexpected arguments"
 
 -- Test case 2, when the first bit is completely ignored, esp in case it was a bottom
 -- If the second bit is 1, then we can output, don't care value of the first bit
@@ -123,6 +130,7 @@ f2 :: MVar Int -> Stream -> IO()
 f2 m (c1:c2:xs)
                 |c2==1          = putMVar m 3
                 |otherwise      = yield
+f2 _ _ = error "f2: unexpected arguments"
 
 
 

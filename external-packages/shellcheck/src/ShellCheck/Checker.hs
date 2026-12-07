@@ -401,6 +401,7 @@ prop_canEnableOptionalsWithRc = result == [2244]
 prop_sourcePathRedirectsName = result == [2086]
   where
     f "dir/myscript" _ _ "lib" = return "foo/lib"
+    f _ _ _ _ = error "f: unexpected arguments"
     result = checkWithIncludesAndSourcePath [("foo/lib", "echo $1")] f emptyCheckSpec {
         csScript = "#!/bin/bash\nsource lib",
         csFilename = "dir/myscript",
@@ -410,6 +411,7 @@ prop_sourcePathRedirectsName = result == [2086]
 prop_sourcePathAddsAnnotation = result == [2086]
   where
     f "dir/myscript" _ ["mypath"] "lib" = return "foo/lib"
+    f _ _ _ _ = error "f: unexpected arguments"
     result = checkWithIncludesAndSourcePath [("foo/lib", "echo $1")] f emptyCheckSpec {
         csScript = "#!/bin/bash\n# shellcheck source-path=mypath\nsource lib",
         csFilename = "dir/myscript",
@@ -419,6 +421,7 @@ prop_sourcePathAddsAnnotation = result == [2086]
 prop_sourcePathWorksWithSpaces = result == [2086]
   where
     f "dir/myscript" _ ["my path"] "lib" = return "foo/lib"
+    f _ _ _ _ = error "f: unexpected arguments"
     result = checkWithIncludesAndSourcePath [("foo/lib", "echo $1")] f emptyCheckSpec {
         csScript = "#!/bin/bash\n# shellcheck source-path='my path'\nsource lib",
         csFilename = "dir/myscript",

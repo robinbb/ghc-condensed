@@ -17,6 +17,7 @@ module Crypto.Modes (
         ) where
 
 import Prelude (negate)
+import Prelude (error)
 
 import Data.Maybe (Maybe(Just, Nothing))
 import Data.Tuple (fst, snd)
@@ -130,6 +131,7 @@ xorend  :: Int -> (Int,[Word8]) -> Maybe (Word8,(Int,[Word8]))
 xorend bsize (0, []) = Nothing
 xorend bsize (n, x:xs) | n <= bsize = Just (x,((n-1),xs))
                        | otherwise = Just (0,((n-1),(x:xs)))
+xorend _ _ = error "xorend: unexpected arguments"
 
 -- |Accumulator based double operation
 dblw :: Bool -> (Int,[Int],Bool) -> Word8 -> ((Int,[Int],Bool), Word8)
@@ -177,6 +179,7 @@ encodeB k n = B.pack $ if lr > k then takel (lr - k) r else pad (k - lr) r
        pad n xs = 0 : pad (n-1) xs
        takel 0 xs = xs
        takel n (_:xs) = takel (n-1) xs
+       takel _ _ = error "takel: unexpected arguments"
        r = go n []
        lr = genericLength r
 
@@ -195,6 +198,7 @@ encodeL k n = L.pack $ if lr > k then takel (lr - k) r else pad (k - lr) r
         pad n xs = 0 : pad (n-1) xs
         takel 0 xs = xs
         takel n (_:xs) = takel (n-1) xs
+        takel _ _ = error "takel: unexpected arguments"
         r = go n []
         lr = genericLength r
 

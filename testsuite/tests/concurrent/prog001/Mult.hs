@@ -4,6 +4,7 @@ module Main where
 import Data.Eq ((==))
 import Control.Monad ((>>=))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (drop, head, tail, take, (!!))
 import Control.Monad (Monad(return))
@@ -238,9 +239,11 @@ mult xs ys = do
                                                   let c4 = head t0
                                                   let d4 = fl (tail t0)
                                                   return (c4:1:0:0:0:d4)
+                                           _ -> error "mult: unexpected value"
 
 
 
 f0' 0 = 1
 f0' 1 = 0
+f0' _ = error "f0': unexpected argument"
 

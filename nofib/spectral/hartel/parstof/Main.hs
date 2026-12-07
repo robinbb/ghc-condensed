@@ -147,7 +147,8 @@ data
             f_scancomm_SWI_105 []=C_Commt_fail;
             f_scancomm_SWI_105 (a_fst:a_tailprog)=
                 let {
-                    f_scancomm_SWI_104 (a_head:a_tailprog_tl)=F_Commt_succ a_tailprog_tl a_line
+                    f_scancomm_SWI_104 (a_head:a_tailprog_tl)=F_Commt_succ a_tailprog_tl a_line;
+                    f_scancomm_SWI_104 _ = error "f_scancomm_SWI_104: unexpected argument";
                  } in
                     if (f_ceq a_fst '\o012')
                     then (f_scancomm a_tailprog (((+) :: (Int -> Int -> Int)) a_line (1 :: Int)))
@@ -189,7 +190,8 @@ data
                 let {
                     (r_toktag,r_tokval)=a_tok
                  } in  ((r_toktag,r_tokval,a_line),a_prog_tail);
-            f_maketoken_SWI_7 (a_prog_hd:a_prog_tl)=(f_mvltok_error c_tok_error a_prog_hd c_err_lexical a_line,a_prog_tl)
+            f_maketoken_SWI_7 (a_prog_hd:a_prog_tl)=(f_mvltok_error c_tok_error a_prog_hd c_err_lexical a_line,a_prog_tl);
+            f_maketoken_SWI_7 _ = error "f_maketoken_SWI_7: unexpected argument";
          } in  f_maketoken_SWI_9 (a_dolex a_prog);
     f_lexer a_lexitem a_stream=
         let {
@@ -218,7 +220,8 @@ data
             f_sort_split_do_SWI_99 (a_li_hd:a_li_tl)=
                 let {
                     (r_tailfst,r_scnd)=f_sort_split_do (((-) :: (Int -> Int -> Int)) a_len (1 :: Int)) a_li_tl
-                 } in  ((:) a_li_hd r_tailfst,r_scnd)
+                 } in  ((:) a_li_hd r_tailfst,r_scnd);
+            f_sort_split_do_SWI_99 _ = error "f_sort_split_do_SWI_99: unexpected argument";
          } in
             if (((==) :: (Int -> Int -> Bool)) a_len (0 :: Int))
             then ([],a_li)
@@ -299,6 +302,7 @@ data
                 then (f_lalt_stree_mustbe_do r_fli a_stream)
                 else
                     C_Lex_fail;
+            f_lalt_stree_mustbe_SWI_71 _ = error "f_lalt_stree_mustbe_SWI_71: unexpected argument";
             (r_ch,r_fli)=a_chf
          } in  f_lalt_stree_mustbe_SWI_71 a_stream;
     f_lalt_stree_split a_len a_chfli=
@@ -311,7 +315,8 @@ data
                     if (((==) :: (Int -> Int -> Bool)) a_len (1 :: Int))
                     then ((:) a_chf [],r_ch,a_chfli_tl)
                     else
-                        ((:) a_chf r_onehalf,r_pivot,r_twohalf)
+                        ((:) a_chf r_onehalf,r_pivot,r_twohalf);
+            f_lalt_stree_split_SWI_76 _ = error "f_lalt_stree_split_SWI_76: unexpected argument";
          } in  f_lalt_stree_split_SWI_76 a_chfli;
     f_lalt_stree_choose a_left a_lastleft a_right a_stream=
         let {
@@ -319,7 +324,8 @@ data
                 if (f_clt a_lastleft a_str_hd)
                 then (a_right a_stream)
                 else
-                    (a_left a_stream)
+                    (a_left a_stream);
+            f_lalt_stree_choose_SWI_77 _ = error "f_lalt_stree_choose_SWI_77: unexpected argument";
          } in  f_lalt_stree_choose_SWI_77 a_stream;
     f_lalt_stree a_chfli=
         let {
@@ -445,7 +451,8 @@ data
          } in  f_lexmatch_do_SWI_62 a_str;
     f_lexmatch a_str=
         let {
-            f_lexmatch_SWI_61 (a_str_hd:a_str_tl)=((:) a_str_hd [],f_lexmatch_do a_str)
+            f_lexmatch_SWI_61 (a_str_hd:a_str_tl)=((:) a_str_hd [],f_lexmatch_do a_str);
+            f_lexmatch_SWI_61 _ = error "f_lexmatch_SWI_61: unexpected argument";
          } in  f_lexmatch_SWI_61 a_str;
     c_lex_TYPE=f_lexmatch "TYPE";
     c_tok_FTYPE=(16 :: Int);
@@ -562,6 +569,7 @@ data
     f_do_tokenize a_prog a_lineno=
         let {
             f_do_tokenize_SWI_2 (a_prog_hd:a_prog_tl)=(:) (f_mvltok_error c_tok_error a_prog_hd c_err_comment a_lineno) [];
+            f_do_tokenize_SWI_2 _ = error "f_do_tokenize_SWI_2: unexpected argument";
             f_do_tokenize_SWI_5 C_Commt_fail=f_do_tokenize_SWI_2 a_prog;
             f_do_tokenize_SWI_5 (F_Commt_succ a_prog_nospace a_lineno_ns)=
                 let {
@@ -686,7 +694,8 @@ data
                     if (((==) :: (Int -> Int -> Bool)) r_tok_id a_tokiden)
                     then (F_Par_succ (a_cvtf r_tok_val) a_tokli_tl)
                     else
-                        (F_Par_fail C_Emess_uk)
+                        (F_Par_fail C_Emess_uk);
+            f_parlit_SWI_18 _ = error "f_parlit_SWI_18: unexpected argument";
          } in  f_parlit_SWI_18 a_tokli;
     f_fparoper a_oper a_tok=a_oper;
     f_fpar_opermk a_tok_iden=f_parlit (f_fparoper a_tok_iden) a_tok_iden;
@@ -751,19 +760,23 @@ data
                     (_,_,r_line)=a_tok
                  } in  (++) "line " ((++) (f_i2str r_line) ((++) ((:) ',' ((:) ' '
                     ((:) '\o042' []))) ((++) (f_first (25 :: Int) (f_printtoklist a_tokli)) ((++) ((:) '.' ((:) '.'
-                    ((:) '.' ((:) '\o042' ": ")))) ((++) a_errmes ((:) '\o012' []))))))
+                    ((:) '.' ((:) '\o042' ": ")))) ((++) a_errmes ((:) '\o012' []))))));
+            f_fparerr_SWI_83 _ = error "f_fparerr_SWI_83: unexpected argument";
          } in  f_fparerr_SWI_83 a_tokli;
     f_fpargetchar a_tokval=
         let {
-            f_fpargetchar_SWI_81 (F_Tokv_ch a_i)=a_i
+            f_fpargetchar_SWI_81 (F_Tokv_ch a_i)=a_i;
+            f_fpargetchar_SWI_81 _ = error "f_fpargetchar_SWI_81: unexpected argument";
          } in  f_fpargetchar_SWI_81 a_tokval;
     f_fpargetint a_tokval=
         let {
-            f_fpargetint_SWI_80 (F_Tokv_i a_i)=a_i
+            f_fpargetint_SWI_80 (F_Tokv_i a_i)=a_i;
+            f_fpargetint_SWI_80 _ = error "f_fpargetint_SWI_80: unexpected argument";
          } in  f_fpargetint_SWI_80 a_tokval;
     f_fpargetname a_tokval=
         let {
-            f_fpargetname_SWI_79 (F_Tokv_str a_name)=a_name
+            f_fpargetname_SWI_79 (F_Tokv_str a_name)=a_name;
+            f_fpargetname_SWI_79 _ = error "f_fpargetname_SWI_79: unexpected argument";
          } in  f_fpargetname_SWI_79 a_tokval;
     f_fparoptoapp_left_do a_ope_li a_ope_ex=
         let {
@@ -796,7 +809,8 @@ data
                 if (((==) :: (Int -> Int -> Bool)) a_n (1 :: Int))
                 then a_head
                 else
-                    (f_select (((-) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_tail)
+                    (f_select (((-) :: (Int -> Int -> Int)) a_n (1 :: Int)) a_tail);
+            f_select_SWI_85 _ = error "f_select_SWI_85: unexpected argument";
          } in  f_select_SWI_85 a_li;
     f_fparoptoapp_right a_ope=
         let {
@@ -870,6 +884,7 @@ data
                 let {
                     (_,_,r_line)=a_tok
                  } in  F_Par_fail (F_Emess_known (a_errfun a_tokli) r_line);
+            f_parfail_SWI_14 _ = error "f_parfail_SWI_14: unexpected argument";
             r_parres=a_patt a_tokli
          } in  f_parfail_SWI_16 r_parres;
     f_parrep_right a_join a_init a_par a_tokli=
@@ -877,7 +892,8 @@ data
             f_parrep_right_SWI_28 (F_Par_fail a_mess)=F_Par_succ a_init a_tokli;
             f_parrep_right_SWI_28 (F_Par_succ a_val a_tokli_tl)=
                 let {
-                    f_parrep_right_SWI_27 (F_Par_succ a_lival a_tokli_tltl)=F_Par_succ (a_join a_val a_lival) a_tokli_tltl
+                    f_parrep_right_SWI_27 (F_Par_succ a_lival a_tokli_tltl)=F_Par_succ (a_join a_val a_lival) a_tokli_tltl;
+                    f_parrep_right_SWI_27 _ = error "f_parrep_right_SWI_27: unexpected argument";
                  } in  f_parrep_right_SWI_27 (f_parrep_right a_join a_init a_par a_tokli_tl)
          } in  f_parrep_right_SWI_28 (a_par a_tokli);
     c_par_tparname=f_parseq f_fparsel2 (f_parlit f_fpardroptok c_tok_hash) (f_parcvt f_m_ptype_tparname (f_parlit f_fpargetname c_tok_lowid));
@@ -903,7 +919,8 @@ data
             f_parrepplus_right_SWI_31 (F_Par_fail a_mess)=F_Par_fail a_mess;
             f_parrepplus_right_SWI_31 (F_Par_succ a_val a_tokli_tl)=
                 let {
-                    f_parrepplus_right_SWI_30 (F_Par_succ a_lival a_tokli_tltl)=F_Par_succ (a_join a_val a_lival) a_tokli_tltl
+                    f_parrepplus_right_SWI_30 (F_Par_succ a_lival a_tokli_tltl)=F_Par_succ (a_join a_val a_lival) a_tokli_tltl;
+                    f_parrepplus_right_SWI_30 _ = error "f_parrepplus_right_SWI_30: unexpected argument";
                  } in  f_parrepplus_right_SWI_30 (f_parrep_right a_join a_init a_par a_tokli_tl)
          } in  f_parrepplus_right_SWI_31 (a_par a_tokli);
     f_par_letlist_mk a_lhs_exp a_letli=
@@ -922,7 +939,8 @@ data
          } in  f_par_appexpr_mk_do_SWI_41 a_li;
     f_par_appexpr_mk a_appli=
         let {
-            f_par_appexpr_mk_SWI_40 (a_app:a_li_tl)=f_par_appexpr_mk_do a_app a_li_tl
+            f_par_appexpr_mk_SWI_40 (a_app:a_li_tl)=f_par_appexpr_mk_do a_app a_li_tl;
+            f_par_appexpr_mk_SWI_40 _ = error "f_par_appexpr_mk_SWI_40: unexpected argument";
          } in  f_par_appexpr_mk_SWI_40 a_appli;
     f_paropt a_noval a_par a_tokli=
         let {
@@ -1096,12 +1114,14 @@ data
          } in  f_foldl a_op (f_strict a_op a_r a_a) a_x;
     f_foldl1::(t1 -> t1 -> t1) -> [t1] -> t1;
     f_foldl1 a_op (a_a:a_x)=f_foldl a_op a_a a_x;
+    f_foldl1 _ _ = error "f_foldl1: unexpected arguments";
     f_foldr::(t1 -> t2 -> t2) -> t2 -> [t1] -> t2;
     f_foldr a_op a_r []=a_r;
     f_foldr a_op a_r (a_a:a_x)=a_op a_a (f_foldr a_op a_r a_x);
     f_foldr1::(t1 -> t1 -> t1) -> [t1] -> t1;
     f_foldr1 a_op (a_a:[])=a_a;
     f_foldr1 a_op (a_a:a_b:a_x)=a_op a_a (f_foldr1 a_op ((:) a_b a_x));
+    f_foldr1 _ _ = error "f_foldr1: unexpected arguments";
     f_fst::(t1,t2) -> t1;
     f_fst (a_a,a_b)=a_a;
     f_id::t1 -> t1;
@@ -1118,6 +1138,7 @@ data
         then []
         else
             ((:) a_a (f_init a_x));
+    f_init _ = error "f_init: unexpected argument";
     f_iterate::(t1 -> t1) -> t1 -> [t1];
     f_iterate a_f a_x=(:) a_x (f_iterate a_f (a_f a_x));
     f_last::[t1] -> t1;
@@ -1151,6 +1172,7 @@ data
         then a_a
         else
             (f_limit ((:) a_b a_x));
+    f_limit _ = error "f_limit: unexpected argument";
     f_lines::[Char] -> [[Char]];
     f_lines []=[];
     f_lines (a_a:a_x)=

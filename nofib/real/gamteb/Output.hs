@@ -6,6 +6,7 @@
 module Output (outGamteb) where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List ((++))
 import Data.Char (Char)
@@ -56,6 +57,7 @@ outStats stats =
 		      "Weight of roulette gains: "]
 	    showStats [] [] = ""
 	    showStats (t:ts) (s:ss) = t ++ show s ++ "\n" ++ showStats ts ss
+	    showStats _ _ = error "showStats: unexpected arguments"
 
 
 -- output result list

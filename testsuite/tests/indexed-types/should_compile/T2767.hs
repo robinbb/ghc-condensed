@@ -7,6 +7,7 @@ import Control.Monad ((>>), (>>=))
 import Control.Monad (Monad(return))
 
 import Data.Kind (Type)
+import Prelude (error)
 
 main = return ()
 
@@ -18,6 +19,7 @@ eval' Fail       wl = continue wl
 -- continue :: Solver solver => [(Label solver,Tree solver a)] -> solver [a] 
 continue ((past,t):wl) = do gotoSM past
                             eval' t wl
+continue _ = error "continue: unexpected argument"
 data Tree s a
                 = Fail
                 | NewVar (Term s -> Tree s a)

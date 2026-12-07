@@ -65,6 +65,7 @@ where {
         let {
             r_i=(++) "i" (strict_show_i a_k)
          } in  (:) ((++) "LET " ((++) a_v ((++) "=head " ((++) r_i " IN\n ")))) (f_inht' a_k a_vs);
+    f_inht _ _ = error "f_inht: unexpected arguments";
     f_inht'::Int -> [[Char]] -> [[Char]];
     f_inht' a_k []=[];
     f_inht' a_k a_vs=
@@ -236,6 +237,7 @@ type
     f_showcomplexlist::[Complex_type] -> [Char];
     f_showcomplexlist (a_a:a_as)=(++) "[" ((++) (f_showcomplex a_a) ((++) (f_concat [(++) ", "
         (f_showcomplex a_a')|a_a'<-a_as]) "] "));
+    f_showcomplexlist _ = error "f_showcomplexlist: unexpected argument";
     f_showcomplex::Complex_type -> [Char];
     f_showcomplex a_ri=(++) "C " ((++) (f_showreal (realPart a_ri)) ((++) " " (f_showreal
         (imagPart a_ri))));
@@ -316,12 +318,14 @@ type
          } in  f_foldl a_op (f_strict a_op a_r a_a) a_x;
     f_foldl1::(t1 -> t1 -> t1) -> [t1] -> t1;
     f_foldl1 a_op (a_a:a_x)=f_foldl a_op a_a a_x;
+    f_foldl1 _ _ = error "f_foldl1: unexpected arguments";
     f_foldr::(t1 -> t2 -> t2) -> t2 -> [t1] -> t2;
     f_foldr a_op a_r []=a_r;
     f_foldr a_op a_r (a_a:a_x)=a_op a_a (f_foldr a_op a_r a_x);
     f_foldr1::(t1 -> t1 -> t1) -> [t1] -> t1;
     f_foldr1 a_op (a_a:[])=a_a;
     f_foldr1 a_op (a_a:a_b:a_x)=a_op a_a (f_foldr1 a_op ((:) a_b a_x));
+    f_foldr1 _ _ = error "f_foldr1: unexpected arguments";
     f_fst::(t1,t2) -> t1;
     f_fst (a_a,a_b)=a_a;
     f_id::t1 -> t1;
@@ -338,6 +342,7 @@ type
         then []
         else
             ((:) a_a (f_init a_x));
+    f_init _ = error "f_init: unexpected argument";
     f_iterate::(t1 -> t1) -> t1 -> [t1];
     f_iterate a_f a_x=(:) a_x (f_iterate a_f (a_f a_x));
     f_last::[t1] -> t1;
@@ -371,6 +376,7 @@ type
         then a_a
         else
             (f_limit ((:) a_b a_x));
+    f_limit _ = error "f_limit: unexpected argument";
     f_lines::[Char] -> [[Char]];
     f_lines []=[];
     f_lines (a_a:a_x)=

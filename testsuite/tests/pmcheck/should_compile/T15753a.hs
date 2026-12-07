@@ -1,6 +1,5 @@
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE TypeOperators #-}
-{-# OPTIONS_GHC -Wincomplete-patterns #-}
 module Bug where
 
 import Data.Bool (Bool)

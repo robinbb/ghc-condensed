@@ -25,6 +25,7 @@ import Data.List (drop, last, (++))
 import Data.Maybe (Maybe(Just, Nothing))
 
 import Data.Semigroup
+import Prelude (error)
 
 
 -- Get element 0 or a default. Like `head` but safe.
@@ -46,6 +47,7 @@ lastOrDefault _ list = last list
 sconcat1 :: (Semigroup t) => [t] -> t
 sconcat1 [x] = x
 sconcat1 (x:xs) = x <> sconcat1 xs
+sconcat1 _ = error "sconcat1: unexpected argument"
 
 sconcatOrDefault def [] = def
 sconcatOrDefault _ list = sconcat1 list

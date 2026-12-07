@@ -14,6 +14,7 @@ import Data.Eq (Eq)
 import Data.Ord (Ord)
 import Text.Show (Show)
 import Prelude (undefined)
+import Prelude (error)
 
 import Data.Kind (Type)
 
@@ -94,6 +95,7 @@ sizeTerm term =
       eval = undefined
       _setSizes sizes = cata $ \case
         UnsizedFW (UnsizedRecursionF be env) -> BasicExpr ZeroSF
+        _ -> error "_setSizes: unexpected value"
       clean = undefined
       hoist = undefined
       maybeSized = pure sizingTerm

@@ -5,6 +5,7 @@
 module TestWrappedNode where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Int (Int)
 
@@ -12,6 +13,7 @@ class Foo a where { op :: a -> Int }
 
 instance {-# OVERLAPPABLE #-} Foo a => Foo [a] where    -- NB overlap
   op (x:xs) = op x
+  op _ = error "op: unexpected argument"
 instance {-# OVERLAPPING #-} Foo [Int] where            -- NB overlap
   op x = 1
 

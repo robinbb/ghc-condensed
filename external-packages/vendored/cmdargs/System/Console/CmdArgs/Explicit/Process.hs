@@ -2,6 +2,7 @@
 module System.Console.CmdArgs.Explicit.Process(process) where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Either (Either(Left, Right))
 import Data.Tuple (fst, snd)
@@ -126,6 +127,7 @@ processArg mode s_@S{args=x:ys, argsCount=count} = case argsPick mode count of
             Right v -> s{val=v}
     where
         s = s_{args=ys, argsCount=count+1}
+processArg _ _ = error "processArg: unexpected arguments"
 
 
 -- find the minimum and maximum allowed number of arguments (Nothing=infinite)

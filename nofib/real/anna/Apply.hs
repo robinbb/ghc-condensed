@@ -6,6 +6,7 @@
 
 module Apply where
 import Prelude (fromInteger)
+import Prelude (error)
 import Data.List (drop, length, map, null, take)
 import Data.Bool (not, otherwise, (&&))
 import Data.Function (flip)
@@ -22,6 +23,7 @@ import AbstractVals2
 apApply :: Route -> [Route] -> Route
 
 apApply (Rep func) args = apPapConst (apPap func args)
+apApply _ _ = error "apApply: unexpected arguments"
 
 
 -- ==========================================================--

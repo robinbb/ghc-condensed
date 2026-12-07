@@ -7,6 +7,7 @@ module Board(
   colourOf, kindOf, opponent, onboard)  where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (foldr, map, reverse, unlines, (++), (!!))
 import Data.Maybe (Maybe(Just, Nothing))
@@ -85,6 +86,7 @@ rmPieceAt White sq (Board wkss bkss) = Board (rPa sq wkss) bkss
 rmPieceAt Black sq (Board wkss bkss) = Board wkss (rPa sq bkss)
 
 rPa sq (ks@(k,s):kss) = if s==sq then kss else ks : rPa sq kss
+rPa _ _ = error "rPa: unexpected arguments"
 
 putPieceAt sq (White,k) (Board wkss bkss) = Board ((k,sq):wkss) bkss
 putPieceAt sq (Black,k) (Board wkss bkss) = Board wkss ((k,sq):bkss)
@@ -95,6 +97,7 @@ kingSquare Black (Board _ kss) = kSq kss
 
 kSq ((King,s):_)   = s
 kSq (       _:kss) = kSq kss
+kSq _ = error "kSq: unexpected argument"
 
 opponent Black = White
 opponent White = Black

@@ -7,6 +7,7 @@ fillrect, undo, undraw, drawlines) where
 
 import Data.Eq ((==))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (concat, map, take, (++))
 import Data.Char (Char)
@@ -26,6 +27,7 @@ rectangle [x1,y1,x2,y2] = line [x1,y1,x2,y1] ++
                           line [x2,y1,x2,y2] ++
 			  line [x1,y1,x1,y2] ++
 			  line [x1,y2,x2,y2]
+rectangle _ = error "rectangle: unexpected argument"
 
 fillrect :: [Int] -> [Char]
 fillrect [x0,y0,x1,y1] = shade (diff x0 x1)
@@ -34,6 +36,7 @@ fillrect [x0,y0,x1,y1] = shade (diff x0 x1)
 			 vline n = line [n,y0,n,y1]
 			 shade 0 = vline m
 		         shade n = vline (m+n) ++ shade (n-1)
+fillrect _ = error "fillrect: unexpected argument"
 
 squ :: Int -> Int -> Int -> [Char]
 squ n x y = rectangle [x, y, x+n, y+n]

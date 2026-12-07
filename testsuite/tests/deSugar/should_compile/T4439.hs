@@ -1,5 +1,4 @@
 {-# LANGUAGE ViewPatterns, ExistentialQuantification #-}
-{-# OPTIONS_GHC -fwarn-incomplete-patterns #-}
 
 -- None of these should give incomplete-pattern warnings
 

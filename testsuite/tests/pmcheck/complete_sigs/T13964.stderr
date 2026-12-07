@@ -1,5 +1,5 @@
 
-T13964.hs:24:1: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+T13964.hs:23:1: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In an equation for ‘catchAll’:
         Patterns of type ‘Boolean’ not matched: T

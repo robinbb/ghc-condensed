@@ -10,10 +10,12 @@ module Main where
 import Data.List (null)
 import Data.Bool (Bool(False, True))
 import System.IO (IO, print)
+import Prelude (error)
 
 foo xs ys = case (# null xs, null ys #) of
               (# True, False #) -> "One"
               (# False, True #) -> "Two"
+              _ -> error "foo: unexpected value"
 
 main :: IO ()
 main = print (foo [] "ok")

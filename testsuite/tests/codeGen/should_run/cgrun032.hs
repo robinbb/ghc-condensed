@@ -23,3 +23,4 @@ data Bar
 foo :: Bar -> Bar -> Int#
 
 foo (Bar1 (I# i) _ _) (Bar1 (I# j) _ _) = i +# j
+foo _ _ = error "foo: unexpected arguments"

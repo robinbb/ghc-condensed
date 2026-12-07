@@ -33,7 +33,7 @@ module TG_iter ( tg_iter ) where
 import Prelude (fromInteger)
 
 import Data.List (zipWith, (++))
-import Data.Bool (Bool(False), (&&), (||))
+import Data.Bool (Bool(False), otherwise, (&&), (||))
 import Data.Ord (Ord(max, (<), (<=), (>)))
 import Data.Int (Int)
 import Data.String (String)
@@ -102,7 +102,9 @@ tg_iter
 			"presure:\n" ++ (shows (retrieve_obj new_p) "\n") ++
 			"velocities:\n" ++ (shows (retrieve_obj new_u) "\n")
 		tmp_p | normalize_obj new_p = retrieve_obj new_p
+		      | otherwise = error "tmp_p: guard failed"
 		(tmp_u_x,tmp_u_y) | normalize_obj new_u = retrieve_obj new_u
+		                  | otherwise = error "tmp_u: guard failed"
 		max_tol = max tol_u tol_p
 		tol_u =
 			tol_cal ((s_elems tmp_u_x)++(s_elems tmp_u_y))
@@ -111,13 +113,16 @@ tg_iter
 			False
 			where
 			(old_u_x,old_u_y) | normalize_obj old_u = retrieve_obj old_u
+			                  | otherwise = error "old_u: guard failed"
 		tol_p | normalize_obj old_p =
 			tol_cal (s_elems tmp_p)
 			(subs tmp_p (retrieve_obj old_p)) False
+		      | otherwise = error "tol_p: guard failed"
 		-- step 1a
 		rh1a | normalize_obj old_p && normalize_obj old_u =
 			get_rh1 el_det_fac v_asb_table v_steer p_steer
 			(retrieve_obj old_p,retrieve_obj old_u)
+		     | otherwise = error "rh1a: guard failed"
 		del_u1a =
 			jcb_method 1 el_det_fac v_asb_table v_steer
 			bry_nodes rh1a (2/dlt_t) max_jcb_iter jcb_toler relax
@@ -126,6 +131,7 @@ tg_iter
 		rh1b | normalize_obj u1a =
 			get_rh1 el_det_fac v_asb_table v_steer p_steer
 			(retrieve_obj old_p,retrieve_obj u1a)
+		     | otherwise = error "rh1b: guard failed"
 		del_u1b =
 			jcb_method 1 el_det_fac v_asb_table v_steer
 			bry_nodes rh1b (1/dlt_t) max_jcb_iter jcb_toler relax
@@ -135,13 +141,16 @@ tg_iter
 			pack_obj
 			(get_rh2 el_det_fac p_asb_table v_steer p_fixed
 			(retrieve_obj u1b))
+		    | otherwise = error "rh2: guard failed"
 		del_p | normalize_obj rh2 =
 			pack_obj (chl_method chl_fac (retrieve_obj rh2) (2/dlt_t))
+		      | otherwise = error "del_p: guard failed"
 		new_p =
 			pack_obj (add_mat (retrieve_obj old_p) (retrieve_obj del_p))
 		-- step 3
 		rh3 | normalize_obj del_p =
 			get_rh3 el_det_fac v_asb_table p_steer (retrieve_obj del_p)
+		    | otherwise = error "rh3: guard failed"
 		del_u3 =
 			jcb_method 3 el_det_fac v_asb_table v_steer
 			bry_nodes rh3 (2/dlt_t) max_jcb_iter jcb_toler relax

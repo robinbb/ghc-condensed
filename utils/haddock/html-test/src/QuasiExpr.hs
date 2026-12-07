@@ -29,6 +29,7 @@ eval (BinopExpr op x y) = (opToFun op) (eval x) (eval y)
     opToFun SubOp = (-)
     opToFun MulOp = (*)
     opToFun DivOp = div
+eval _ = error "eval: unexpected expression"
 
 expr = QuasiQuoter parseExprExp undefined undefined undefined
 

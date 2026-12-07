@@ -1414,6 +1414,7 @@ arbitrarySizedBoundedIntegral =
   withBounds $ \mn mx ->
   let ilog2 1 = 0
       ilog2 n | n > 0 = 1 + ilog2 (n `div` 2)
+      ilog2 _ = error "ilog2: unexpected argument"
 
       -- How many bits are needed to represent this type?
       -- (This number is an upper bound, not exact.)

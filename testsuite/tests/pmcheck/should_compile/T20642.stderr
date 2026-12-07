@@ -3,14 +3,14 @@ T20642.hs:16:3: warning: [GHC-62161] [-Wincomplete-uni-patterns (in -Wall)]
     In a pattern binding:
         Patterns of type ‘([a], [a])’ not matched: (_, [])
 
-T20642.hs:20:7: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+T20642.hs:20:7: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In a case alternative:
         Patterns of type ‘Maybe a’ not matched:
             GHC.Internal.Maybe.Nothing
             GHC.Internal.Maybe.Just _
 
-T20642.hs:24:1: warning: [GHC-62161] [-Wincomplete-patterns (in -Wextra)]
+T20642.hs:24:1: error: [GHC-62161]
     Pattern match(es) are non-exhaustive
     In an equation for ‘g’:
         Patterns of type ‘(Bool, [a])’ not matched: (_, (_:_))

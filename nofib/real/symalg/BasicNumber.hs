@@ -32,6 +32,7 @@ makeReal (BasIntegerC a)  = BasRealC (int2Real a)
 
 makeRational (a@(BasRationalC _)) = a
 makeRational (BasIntegerC a)      = BasRationalC (a % 1)
+makeRational _ = error "makeRational: unexpected argument"
 -------------------------------------------------------------------------------
 
 instance Eq BasicNumber where

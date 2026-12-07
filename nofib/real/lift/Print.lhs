@@ -3,8 +3,9 @@
 
 > import Data.Eq ((==))
 > import Prelude (fromInteger)
+> import Prelude (error)
 > import Data.List (foldr, map)
-> import Data.Bool (Bool(False, True), not)
+> import Data.Bool (Bool(False, True), otherwise)
 > import Data.Char (Char)
 > import Data.Function ((.))
 > import Data.Int (Int)
@@ -48,7 +49,7 @@ The function @ppr@ does most of the work.
 >   ]
 >   where
 >   keyword | isrec     = "letrec"
->	    | not isrec = "let"
+>	    | otherwise = "let"
 > ppr pb (ELam args body) =
 >   i_concat [ i_str "\\[",
 >	       i_interleave (i_str ",") (map pb args),
@@ -124,6 +125,7 @@ above.
 >		    	where glue is1 is2 = is1 `i_append` (is `i_append` is2)
 >                             foldr1 f [x] = x
 >			      foldr1 f (x:xs) = f x (foldr1 f xs)
+>                             foldr1 _ _ = error "foldr1: unexpected arguments"
 
 Finally @i_num@ converts an integer  to an @Iseq@.
 

@@ -459,3 +459,4 @@ instance (Normal a) => Normal (Maybe a) where
 instance (Normal a) => Normal (S_array a) where
 	normal a@(Mk_t_Array b s def_v b_trie)
 		| normal b `andAnd` normal s `andAnd` normal def_v `andAnd` normal b_trie = True
+	normal _ = error "normal: unexpected argument"

@@ -3,6 +3,7 @@
 module Main where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Bool (Bool(True), otherwise, (&&))
 import Data.Function (($))
@@ -21,6 +22,7 @@ x5 = if | True -> if | x < 0 -> 1 | True -> 2
 
 x6 = if | x < 10 -> if | x < 20 -> "yes"
                        | x < 0 -> "no"
+                       | otherwise -> error "x6: no guard matched"
         | otherwise -> "maybe"
 
 x7 = (if | True -> 0)

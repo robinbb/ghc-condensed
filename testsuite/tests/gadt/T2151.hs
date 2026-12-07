@@ -1,6 +1,7 @@
 {-# LANGUAGE GADTs #-}
 
 module T2151 where
+import Prelude (error)
 
 data Type a where
     Func :: Type a -> Type b -> Type (a -> b)
@@ -11,3 +12,4 @@ data PF a where
 
 test :: Type a -> a -> a
 test (PF (Func _ _)) ID = ID
+test _ _ = error "test: unexpected arguments"

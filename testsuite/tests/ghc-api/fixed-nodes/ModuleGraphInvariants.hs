@@ -27,11 +27,13 @@ import Control.Exception.Context
 import GHC.Utils.Outputable
 import Data.List
 import Data.IORef (newIORef)
+import Prelude (error)
 
 -- | Convert a ModuleNodeCompile to a ModuleNodeFixed
 convertToFixed :: ModuleNodeInfo -> ModuleNodeInfo
 convertToFixed (ModuleNodeCompile ms) =
   ModuleNodeFixed (msKey ms) (ms_location ms) { ml_hs_file_ospath = Nothing }
+convertToFixed _ = error "convertToFixed: unexpected argument"
 
 -- | Test a module graph and report if it matches expected invariant violations
 testModuleGraph :: String -> ModuleGraph -> [ModuleGraphInvariantError] -> Ghc ()

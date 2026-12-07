@@ -3,6 +3,7 @@
 >  (fft, fftinv,  dft, dftinv,  sft, sct)
 
 > where
+> import Prelude (error)
 
 > import Data.List (concat, cycle, drop, head, iterate, length, map, repeat,
 >                   sum, tail, take, takeWhile, zipWith)
@@ -43,6 +44,7 @@
 >    evns = everyNth 2
 >    odds = everyNth 2 . tail
 >    n = length xs
+> ffth _ _ = error "ffth: unexpected arguments"
 
 
   Discrete Fourier Transform (fft generalized to non-binary orders)
@@ -77,6 +79,7 @@
 >    dftOfSection k = repl f
 >                          (dfth fs (fsectionOfxs k) (us `toThe` f))
 >    fsectionOfxs k = everyNth f (drop k xs)
+> dfth _ _ _ = error "dfth: unexpected arguments"
 
 
   Slow Fourier Transform
@@ -131,9 +134,11 @@
 >  | n==1             = []
 >  | n `mod` p == 0   = p: factorsh (n `div` p) (p:ps)
 >  | otherwise        = factorsh n ps
+> factorsh _ _ = error "factorsh: unexpected arguments"
 
 > primes:: [Int]
 > primes = map head (iterate sieve [2..])
 > sieve(p:xs) = [x| x<-xs, x `mod` p /= 0]
+> sieve _ = error "sieve: unexpected argument"
 
 

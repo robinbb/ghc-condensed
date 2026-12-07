@@ -20,6 +20,7 @@ module Main where
 
 import Control.Monad (fail, (>>=))
 import Prelude (fromRational)
+import Prelude (error)
 
 import Data.List (concat, sum, take, zipWith, (++))
 import Data.Int (Int)
@@ -177,6 +178,7 @@ Numerical Lists
 
 instance Num a => Num [a] where
 	negate (f:fs) = (negate f):(negate fs)
+	negate _ = error "negate: unexpected argument"
 	l + []        = l
 	[] + l	  = l
 	(f:fs) + (g:gs) = (f+g):fs+gs

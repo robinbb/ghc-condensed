@@ -9,6 +9,7 @@ import Data.String (String)
 import Text.Show (Show(show))
 import System.IO (putStrLn)
 import Prelude (undefined)
+import Prelude (error)
 
 import GHC.Exts
 import GHC.Types
@@ -19,6 +20,7 @@ import System.Mem (performMajorGC)
 showAlt0 :: (# Void# | (# #) | () #) -> String
 showAlt0 (# | (# #) | #) = "(# | (# #) | #)"
 showAlt0 (# | | () #) = "(# | | () #)"
+showAlt0 _ = error "showAlt0: unexpected argument"
 
 showAlt1 :: (# Void | Float# #) -> String
 showAlt1 (# _ | #) = "(# Void | #)"

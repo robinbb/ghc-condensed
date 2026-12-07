@@ -17,6 +17,7 @@ module ShouldCompile
 where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (map, (++))
 import Prelude (Num)
@@ -28,6 +29,7 @@ class Y a b | a -> b where
 
 instance Y [[a]] a where
     y ((x:_):_) = X x
+    y _ = error "y: unexpected argument"
 
 g :: Num a => [X a] -> [X a]
 g xs = h xs

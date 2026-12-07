@@ -11,6 +11,7 @@ import Data.Int (Int)
 import Data.String (String)
 
 import qualified Data.Kind as K (Type)
+import Prelude (error)
 
 data Typed
 data Untyped
@@ -32,13 +33,17 @@ data Expr :: K.Type -> K.Type -> K.Type {- tu a -} where
 
 bug1 :: Expr Typed Bool -> ()
 bug1 (Const TypeBool False) = ()
+bug1 _ = error "bug1: unexpected argument"
 
 bug2a :: Expr Typed Bool -> ()
 bug2a (Var2 x (TypeBool :: Type Bool)) = ()
+bug2a _ = error "bug2a: unexpected argument"
 
 bug2c :: Expr Typed Bool -> ()
 bug2c (Var2 x TypeBool) = ()
+bug2c _ = error "bug2c: unexpected argument"
 
 bug2b :: Expr Typed (TU Typed Bool) -> ()
 bug2b (Var2 x TypeBool) = ()
+bug2b _ = error "bug2b: unexpected argument"
 

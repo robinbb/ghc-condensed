@@ -10,6 +10,7 @@
 module Main ( main ) where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Function (($))
 import Data.Int (Int)
@@ -22,10 +23,12 @@ data Val = VFn !F |  VInt !Int  -- mutually recursive
 
 f :: Val -> Val
 f (VFn (F f)) = f 4
+f _ = error "f: unexpected argument"
 
 main = print (f (VFn (F $ (\x -> VInt (x+3)))))
 
 instance Show Val where
   show (VInt n) = show n
+  show _ = error "show: unexpected argument"
 
 

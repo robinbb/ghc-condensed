@@ -2,6 +2,7 @@ module T27917 where
 
 import Data.Maybe (Maybe(Just))
 import Prelude (undefined)
+import Prelude (error)
 
 pair :: forall p q. Maybe p -> q -> (p, q)
 pair _ _ = undefined
@@ -14,6 +15,7 @@ use _ = ()
 
 isMaybe :: Maybe a -> ()
 isMaybe (Just {}) = ()
+isMaybe _ = error "isMaybe: unexpected argument"
 
 -- #27917 reported that foo1 was accepted but foo2 was rejected!
 foo1 = \y -> (isMaybe y, use (pair y ids))

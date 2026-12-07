@@ -5,6 +5,7 @@
 import Data.Eq ((==))
 import Control.Monad ((>>), (>>=))
 import Prelude (fromInteger)
+import Prelude (error)
 import Data.List (last, length, map)
 import Data.Bool (Bool(False, True), otherwise)
 import Control.Monad (Monad(return), sequence)
@@ -17,10 +18,14 @@ import System.IO.Unsafe
 awk True  True  z     = 1
 awk False y     True  = 2
 awk x     False False = 3
+awk _ _ _ = error "awk: unexpected arguments"
 
 awk'1 True  True  z     = 1
+awk'1 _ _ _ = error "awk'1: unexpected arguments"
 awk'2 False y     True  = 2
+awk'2 _ _ _ = error "awk'2: unexpected arguments"
 awk'3 x     False False = 3
+awk'3 _ _ _ = error "awk'3: unexpected arguments"
 
 awk' x y z | ppm [a1'1,a1'2,a1'3] (x,y,z) = awk'1 x y z
            | ppm [a2'1,a2'2,a2'3] (x,y,z) = awk'2 x y z

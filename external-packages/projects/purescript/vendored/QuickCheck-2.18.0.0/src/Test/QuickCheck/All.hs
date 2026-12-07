@@ -116,6 +116,7 @@ infoType (ClassOpI _ ty _ _) = ty
 infoType (DataConI _ ty _ _) = ty
 infoType (VarI _ ty _ _) = ty
 #endif
+infoType _ = error "infoType: unexpected argument"
 
 deconstructType :: Error -> Type -> Q ([Name], Cxt, Type)
 deconstructType err (ForallT xs ctx ty) = do

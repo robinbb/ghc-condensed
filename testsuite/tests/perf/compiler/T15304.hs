@@ -27,6 +27,7 @@ import Prelude (Double, Floating(acos, asin, atan, cos, cosh, exp, log, pi,
                   sin, sinh, sqrt, tan, tanh), Fractional(recip, (/)),
                 Num(abs, fromInteger, negate, signum, (*), (+), (-)),
                 RealFloat(atan2), ($!), (^))
+import Prelude (error)
 
 data Cl3 where
   R   :: !Double -> Cl3 -- Real Scalar Sub-algebra (G0)
@@ -769,3 +770,4 @@ projEigs cliffor =
 reduce :: Cl3 -> Cl3
 reduce r@R{} = r
 reduce aps@APS{} = aps
+reduce _ = error "reduce: unexpected argument"

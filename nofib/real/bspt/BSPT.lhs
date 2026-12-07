@@ -10,6 +10,7 @@
 
 > where
 > import Prelude (fromInteger)
+> import Prelude (error)
 > import Data.List (map, sum, (++))
 > import Data.Bool (otherwise, (&&))
 > import Data.Function ((.))
@@ -173,6 +174,7 @@
 
 > heuristic :: Faces -> Line
 > heuristic (Fc _ l:_) = l
+> heuristic _ = error "heuristic: unexpected argument"
 
 
 	updateFaces : Takes a list of faces and produces a new list
@@ -245,6 +247,7 @@
 > 		where
 > 		filterInside In face = [face]
 > 		filterInside Out _ = []
+> 		filterInside _ _ = error "filterInside: unexpected arguments"
 
 
 	foldBSPT : folds up a BSPT applying nodeop to the partition, node
@@ -296,6 +299,7 @@
 >                        else triangles (p1:ps++[p2])
 >                              where
 >                              (left,right) = partPoints (convert p1 p2) ps
+> triangles _ = error "triangles: unexpected argument"
 
 
 

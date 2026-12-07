@@ -6,6 +6,7 @@
 module Main where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (replicate)
 import Data.Maybe (Maybe(Just))
@@ -24,3 +25,4 @@ goodStack x = fromJust (Just x)          --no stack overflow
 badStack  x = unsafePerformIO (return x) --stack overflow
 
 fromJust (Just x) = x
+fromJust _ = error "fromJust: unexpected argument"

@@ -334,6 +334,7 @@ forward (l:ls) (p:ps) b
      where
         y'  = msub y (vouter y1 l)
         (y1:y) = swaprow 0 p b
+forward _ _ _ = error "forward: unexpected arguments"
 
 
 backward [[u]] p y = map (map (/u)) y
@@ -343,6 +344,7 @@ backward ((u1:u):us) (p:ps) (y:ys)
        x = swaprow 0 p (xk:nextx)
        xk = map (/u1) (vsub y (vmmult u nextx))
        nextx = backward us ps ys
+backward _ _ _ = error "backward: unexpected arguments"
 
 
 
@@ -381,6 +383,7 @@ findpivot a
        loc_of_max n (x:xs)
                 = if (absfloat x) == absmax then n
                   else loc_of_max (n+1) xs
+       loc_of_max _ _ = error "loc_of_max: unexpected arguments"
 
 
 absfloat :: Float -> Float

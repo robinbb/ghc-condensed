@@ -12,6 +12,7 @@ import Utils
 import AbstractVals2
 import AbstractEval2
 import Apply
+import Prelude (error)
 
 -- ==========================================================--
 --
@@ -32,6 +33,7 @@ siVectorise (HApp f a)
 siVectorise h@(HVar _) = h
 siVectorise h@(HPoint _) = h
 siVectorise (HMeet es) = HMeet (map siVectorise es)
+siVectorise _ = error "siVectorise: unexpected argument"
 
 
 -- ==========================================================--
@@ -57,6 +59,7 @@ siHOpt p@(HPoint _)   = p
 siHOpt v@(HVar _)     = v
 siHOpt (HLam vs e)    = HLam vs (siHOpt e)
 siHOpt (HTable t)     = HTable (map2nd siHOpt t)
+siHOpt _ = error "siHOpt: unexpected argument"
 
 
 -- ==========================================================--

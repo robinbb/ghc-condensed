@@ -16,9 +16,11 @@ import Data.Maybe
 
 head :: AnyT [a] -> AnyT a
 head (decompose -> ("(:)",[x,_])) = x
+head _ = error "head: unexpected argument"
 
 tail :: AnyT [a] -> AnyT [a]
 tail (decompose -> ("(:)",[_,x])) = x
+tail _ = error "tail: unexpected argument"
 
 cons :: AnyT a -> AnyT [a] -> AnyT [a]
 cons x y = compose y "(:)" [x,y]
@@ -27,9 +29,11 @@ uncons :: AnyT [a] -> Maybe (AnyT a, AnyT [a])
 uncons x = case decompose x of
     ("[]",[]) -> Nothing
     ("(:)",[a,b]) -> Just (a,b)
+    _ -> error "uncons: unexpected value"
 
 null :: AnyT [a] -> Bool
 null x | isList x = ctor x == "[]"
+null _ = error "null: unexpected argument"
 
 just_ :: AnyT (Maybe a) -> AnyT a -> AnyT (Maybe a)
 just_ w x = compose w "Just" [x]
@@ -45,12 +49,14 @@ append x y | typeOf x == typeOf y = f x y
     where f x y = case uncons x of
                        Nothing -> y
                        Just (a,b) -> cons a $ f b y
+append _ _ = error "append: unexpected arguments"
 
 reverse :: AnyT [a] -> AnyT [a]
 reverse xs | isList xs = rev xs (nil_ xs)
     where rev xs acc = case uncons xs of
                            Nothing -> acc
                            Just (x,xs) -> rev xs (cons x acc)
+reverse _ = error "reverse: unexpected argument"
 
 
 isString x = typeName x == "[Char]"

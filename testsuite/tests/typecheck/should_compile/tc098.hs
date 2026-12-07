@@ -4,11 +4,13 @@ module ShouldSucceed where
 
 import Data.Eq (Eq((==)))
 import Data.Ord (Ordering)
+import Prelude (error)
 
 type Cp a =  a -> a -> Ordering
 
 m :: Eq a => Cp a -> [a] -> a
 m            _       [x,y,z] =  if x==y then x else z
+m _ _ = error "m: unexpected arguments"
 
 cpPairs :: Cp [j] -> (a,[j]) -> (a,[j]) -> Ordering
 cpPairs    cp        (_,p)      (_,q)   =  cp p q

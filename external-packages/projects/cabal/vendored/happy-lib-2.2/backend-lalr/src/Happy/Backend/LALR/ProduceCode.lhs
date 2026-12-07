@@ -345,13 +345,27 @@ happyMonadReduce to get polymorphic recursion.  Sigh.
 >               tokLets code''
 >                  | coerce && not (null cases)
 >                       = interleave ("\n"++indentStr) cases
->                       . code'' . str (replicate (length cases) '}')
+>                       . code'' . str (replicate (length nt_cases) '}')
 >                  | otherwise = code''
 >
->               cases = [ str "case " . extract t . strspace . mkDummyVar n
->                       . str " of { " . tokPattern n t . str " -> "
+>               -- A terminal's payload is bound by a strict pattern binding:
+>               -- the pattern names the token the parse table matched, so
+>               -- the match cannot fail, but the compiler this corpus is
+>               -- built with rejects a non-exhaustive case alternative
+>               -- while a pattern binding may be partial. A nonterminal's
+>               -- HappyWrap case is complete and closes with the braces
+>               -- after the code.
+>               cases = [ if is_nt t
+>                           then str "case " . extract t . strspace . mkDummyVar n
+>                                . str " of { " . tokPattern n t . str " -> "
+>                           else str "let { !(" . tokPattern n t . str ") = happyOutTok "
+>                                . mkDummyVar n . str " } in "
 >                       | (n,t) <- zip [1..] toks,
 >                         n `elem` vars_used ]
+>
+>               nt_cases = [ t | (n,t) <- zip [1..] toks, n `elem` vars_used, is_nt t ]
+>
+>               is_nt t = t >= firstStartTok && t < fst_term
 >
 >               extract t | t >= firstStartTok && t < fst_term = mkHappyOut t
 >                         | otherwise                     = str "happyOutTok"

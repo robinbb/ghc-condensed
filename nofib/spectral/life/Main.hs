@@ -2,6 +2,7 @@
 -- (from John Launchbury)
 
 import Prelude (fromInteger)
+import Prelude (error)
 import Data.List (concat, foldr, init, iterate, last, length, map, tail,
                   take, zip, zip3, zipWith3, (++))
 import Data.Bool (otherwise, (||))
@@ -49,12 +50,14 @@ disp (gen,xss) =
 
 star 0 = "  "
 star 1 = " o"
+star _ = error "star: unexpected argument"
 glue s xs ys = xs ++ s ++ ys
 
 -- Test to see if we have reached a fixpoint
 
 limit (x:y:xs) | x==y      = [x]
                | otherwise = x : limit (y:xs)
+limit _ = error "limit: unexpected argument"
 
 -- Generating and displaying a sequence of generations.  Rather than
 -- display all the generations, we just display the number of generations

@@ -4,6 +4,7 @@
 module T14554 where
 
 import Prelude (undefined)
+import Prelude (error)
 
 import Data.Kind
 
@@ -35,3 +36,4 @@ type family IT t
 zero :: TyRep X a -> IT a
 zero x = case x of
             TFnApp TID a -> undefined
+            _ -> error "zero: unexpected value"

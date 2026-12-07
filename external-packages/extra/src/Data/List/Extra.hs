@@ -498,6 +498,7 @@ minimumOn f (x:xs) = g x (f x) xs
 groupSort :: Ord k => [(k, v)] -> [(k, [v])]
 groupSort = map (\x -> (fst $ headErr x, map snd x)) . groupOn fst . sortOn fst
     where headErr (x:_) = x
+          headErr _ = error "headErr: unexpected argument"
 
 -- | A combination of 'group' and 'sort', using a part of the value to compare on.
 --
@@ -711,6 +712,7 @@ split :: (a -> Bool) -> [a] -> [[a]]
 split f [] = [[]]
 split f (x:xs) | f x = [] : split f xs
 split f (x:xs) | y:ys <- split f xs = (x:y) : ys
+split _ _ = error "split: unexpected arguments"
 
 
 -- | A version of 'dropWhileEnd' but with different strictness properties.

@@ -3,6 +3,7 @@ module Arithmetic where
 import Data.Eq ((==))
 import Control.Monad ((>>=), (>>))
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (drop, tail, take, (!!))
 import Control.Monad (Monad(return))
@@ -27,22 +28,26 @@ negateGray = fl
 -- The stream must represent a real number in (-1/2, 1/2) only
 mul2 :: Gray -> Gray
 mul2 (x:1:xs) = (x:fl xs)
+mul2 _ = error "mul2: unexpected argument"
 
 
 -- Division by 2, the result is to be in (-1/2, 1/2)
 div2 :: Gray -> Gray
 div2 (x:xs) = x:1:(fl xs)
+div2 _ = error "div2: unexpected argument"
 
 
 -- Addition by 1, the input must be in (-1,0)
 plusOne :: Gray -> Gray
 plusOne (0:xs) = 1:fl xs
+plusOne _ = error "plusOne: unexpected argument"
 
 
 
 -- Subtraction by 1, the input must be in (0,1)
 minusOne :: Gray -> Gray
 minusOne (1:xs) = 0:fl xs
+minusOne _ = error "minusOne: unexpected argument"
 
 
 
@@ -157,6 +162,7 @@ addition xs ys = do
                                                    let ty = drop 3 ys
                                                    t <- unsafeInterleaveIO (addition (fl (x2:fl tx)) (y1:fl ty))
                                                    return (1:1:t)
+                                           _ -> error "addition: unexpected value"
 
 
 
@@ -183,6 +189,7 @@ t1 m (0:as) (0:bs) = putMVar m 1
 t1 m (1:as) (1:bs) = putMVar m 2
 t1 m (0:as) (1:bs) = putMVar m 3
 t1 m (1:as) (0:bs) = putMVar m 4
+t1 _ _ _ = error "t1: unexpected arguments"
 
 
 t2 :: MVar Int -> Stream -> Stream -> IO()

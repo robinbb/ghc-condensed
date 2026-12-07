@@ -2,6 +2,7 @@
 module Crypto.Util where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List ((++))
 import Data.Maybe (Maybe(Just, Nothing))
@@ -134,5 +135,6 @@ collect i (b:bs)
         | len >= i = [B.take i b]
   where
   len = B.length b
+collect _ _ = error "collect: unexpected arguments"
 {-# INLINE collect #-}
 

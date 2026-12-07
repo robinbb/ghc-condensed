@@ -25,6 +25,7 @@
 module ShellCheck.Checks.Commands (checker, optionalChecks, ShellCheck.Checks.Commands.runTests) where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.Tuple (fst, snd)
 import Data.Bool (Bool(False, True), not, otherwise, (&&), (||))
@@ -549,6 +550,7 @@ checkFindActionPrecedence = CommandCheck (Basename "find") (f . arguments)
         if and (zipWith ($) pattern list)
         then warnFor (list !! (length pattern - 1))
         else f rest
+    f _ = error "f: unexpected argument"
     isMatch = isParam [ "-name", "-regex", "-iname", "-iregex", "-wholename", "-iwholename" ]
     isAction = isParam [ "-exec", "-execdir", "-delete", "-print", "-print0", "-fls", "-fprint", "-fprint0", "-fprintf", "-ls", "-ok", "-okdir", "-printf" ]
     isParam strs t = fromMaybe False $ do
@@ -761,6 +763,7 @@ getPrintfFormats = getFormats
                 (if precision == "*" then "*" else "") ++
                 typ ++ getFormats rest
             Nothing -> take 1 rest ++ getFormats rest
+            _ -> error "regexBasedGetFormats: unexpected value"
       where
         -- constructed based on specifications in "man printf"
         re = mkRegex "^#?-?\\+? ?0?(\\*|\\d*)\\.?(\\d*|\\*)(hh|h|l|ll|q|L|j|z|Z|t)?([diouxXfFeEgGaAcsbqQSC])((\n|.)*)"
@@ -912,6 +915,7 @@ checkFindWithoutPath = CommandCheck (Basename "find") f
     f t@(T_SimpleCommand _ _ (cmd:args)) =
         unless (t `hasFlag` "help" || hasPath args) $
             info (getId cmd) 2185 "Some finds don't have a default path. Specify '.' explicitly."
+    f _ = error "f: unexpected argument"
 
     -- This is a bit of a kludge. find supports flag arguments both before and
     -- after the path, as well as multiple non-flag arguments that are not the
@@ -1223,6 +1227,7 @@ checkSudoRedirect = CommandCheck (Basename "sudo") f
         case t_redir of
             Just (T_Redirecting _ redirs _) ->
                 mapM_ warnAbout redirs
+            _ -> error "f: unexpected value"
     warnAbout (T_FdRedirect _ s (T_IoFile id op file))
         | (null s || s == "&") && not (special file) =
         case op of

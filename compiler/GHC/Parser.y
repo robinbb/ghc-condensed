@@ -57,6 +57,7 @@ import GHC.Data.Maybe          ( orElse )
 
 import GHC.Utils.Error
 import GHC.Utils.Misc          ( looksLikePackageName, fstOf3, sndOf3, thdOf3 )
+import GHC.Utils.Panic         ( panic )
 import GHC.Prelude hiding ( head, init, last, tail )
 import qualified GHC.Data.Strict as Strict
 
@@ -992,6 +993,7 @@ exportlist :: { ([EpToken ","], OrdList (LIE GhcPs)) }
 
         -- trailing comma:
         | exportlist1 ',' {% case $1 of
+                               NilOL -> panic "exportlist1 ','" -- never empty
                                SnocOL hs t -> do
                                  t' <- addTrailingCommaA t (epTok $2)
                                  return ([], snocOL hs t')}
@@ -1000,9 +1002,8 @@ exportlist :: { ([EpToken ","], OrdList (LIE GhcPs)) }
 exportlist1 :: { OrdList (LIE GhcPs) }
         : exportlist1 ',' export_cs
                           {% let ls = $1
-                             in if isNilOL ls
-                                  then return (ls `appOL` $3)
-                                  else case ls of
+                             in case ls of
+                                         NilOL -> return (ls `appOL` $3)
                                          SnocOL hs t -> do
                                            t' <- addTrailingCommaA t (epTok $2)
                                            return (snocOL hs t' `appOL` $3)}
@@ -1048,6 +1049,7 @@ qcnames :: { [LocatedA ImpExpQcSpec] }
 
 qcnames1 :: { [LocatedA ImpExpQcSpec] }     -- A reversed list
         :  qcnames1 ',' qcname_ext_w_wildcard  {% case $1 of
+                                                    [] -> panic "qcnames1 ','" -- never empty
                                                     ((L la (ImpExpQcWildcard m_kw tok _)):t) ->
                                                        do { return ($3 : L la (ImpExpQcWildcard m_kw tok (epTok $2)) : t) }
                                                     (l:t) ->
@@ -1179,6 +1181,7 @@ importlist :: { ([EpToken ","], OrdList (LIE GhcPs)) }
 
         -- trailing comma:
         | importlist1 ',' {% case $1 of
+                               NilOL -> panic "importlist1 ','" -- never empty
                                SnocOL hs t -> do
                                  t' <- addTrailingCommaA t (epTok $2)
                                  return ([], snocOL hs t')}
@@ -1187,9 +1190,8 @@ importlist :: { ([EpToken ","], OrdList (LIE GhcPs)) }
 importlist1 :: { OrdList (LIE GhcPs) }
         : importlist1 ',' import
                           {% let ls = $1
-                             in if isNilOL ls
-                                  then return (ls `appOL` $3)
-                                  else case ls of
+                             in case ls of
+                                         NilOL -> return (ls `appOL` $3)
                                          SnocOL hs t -> do
                                            t' <- addTrailingCommaA t (epTok $2)
                                            return (snocOL hs t' `appOL` $3)}
@@ -1221,6 +1223,7 @@ infix   :: { Located FixityDirection }
 
 ops     :: { Located (OrdList (LocatedN RdrName)) }
         : ops ',' op       {% case (unLoc $1) of
+                                NilOL -> panic "ops ','" -- never empty
                                 SnocOL hs t -> do
                                   t' <- addTrailingCommaN t (gl $2)
                                   return (sLL $1 $> (snocOL hs t' `appOL` unitOL $3)) }
@@ -1365,6 +1368,7 @@ standalone_kind_sig :: { LStandaloneKindSig GhcPs }
 sks_vars :: { Located [LocatedN RdrName] }  -- Returned in reverse order
   : sks_vars ',' oqtycon
       {% case unLoc $1 of
+           [] -> panic "sks_vars ','" -- never empty
            (h:t) -> do
              h' <- addTrailingCommaN h (gl $2)
              return (sLL $1 $> ($3 : h' : t)) }
@@ -1785,18 +1789,16 @@ decl_cls  : at_decl_cls                 { $1 }
                           ; amsA' (sLL $1 $> $ SigD noExtField $ ClassOpSig (AnnSig (epUniTok $3) Nothing (Just (epTok $1))) True [v] $4) }}
 
 decls_cls :: { Located ([EpToken ";"],OrdList (LHsDecl GhcPs)) }  -- Reversed
-          : decls_cls ';' decl_cls      {% if isNilOL (snd $ unLoc $1)
-                                             then return (sLL $1 $> ((fst $ unLoc $1) ++ [mzEpTok $2]
-                                                                    , unitOL $3))
-                                            else case (snd $ unLoc $1) of
+          : decls_cls ';' decl_cls      {% case (snd $ unLoc $1) of
+                                              NilOL -> return (sLL $1 $> ((fst $ unLoc $1) ++ [mzEpTok $2]
+                                                                         , unitOL $3))
                                               SnocOL hs t -> do
                                                  t' <- addTrailingSemiA t (epTok $2)
                                                  return (sLL $1 $> (fst $ unLoc $1
                                                                 , snocOL hs t' `appOL` unitOL $3)) }
-          | decls_cls ';'               {% if isNilOL (snd $ unLoc $1)
-                                             then return (sLZ $1 $> ( (fst $ unLoc $1) ++ [mzEpTok $2]
-                                                                                   ,snd $ unLoc $1))
-                                             else case (snd $ unLoc $1) of
+          | decls_cls ';'               {% case (snd $ unLoc $1) of
+                                               NilOL -> return (sLZ $1 $> ( (fst $ unLoc $1) ++ [mzEpTok $2]
+                                                                                         ,snd $ unLoc $1))
                                                SnocOL hs t -> do
                                                   t' <- addTrailingSemiA t (epTok $2)
                                                   return (sLZ $1 $> (fst $ unLoc $1
@@ -1831,18 +1833,16 @@ decl_inst  : at_decl_inst               { sL1 $1 (unitOL (sL1a $1 (InstD noExtFi
            | decl                       { sL1 $1 (unitOL $1) }
 
 decls_inst :: { Located ([EpToken ";"],OrdList (LHsDecl GhcPs)) }   -- Reversed
-           : decls_inst ';' decl_inst   {% if isNilOL (snd $ unLoc $1)
-                                             then return (sLL $1 $> ((fst $ unLoc $1) ++ [mzEpTok $2]
-                                                                    , unLoc $3))
-                                             else case (snd $ unLoc $1) of
+           : decls_inst ';' decl_inst   {% case (snd $ unLoc $1) of
+                                               NilOL -> return (sLL $1 $> ((fst $ unLoc $1) ++ [mzEpTok $2]
+                                                                          , unLoc $3))
                                                SnocOL hs t -> do
                                                   t' <- addTrailingSemiA t (epTok $2)
                                                   return (sLL $1 $> (fst $ unLoc $1
                                                                  , snocOL hs t' `appOL` unLoc $3)) }
-           | decls_inst ';'             {% if isNilOL (snd $ unLoc $1)
-                                             then return (sLZ $1 $> ((fst $ unLoc $1) ++ [mzEpTok $2]
-                                                                                   ,snd $ unLoc $1))
-                                             else case (snd $ unLoc $1) of
+           | decls_inst ';'             {% case (snd $ unLoc $1) of
+                                               NilOL -> return (sLZ $1 $> ((fst $ unLoc $1) ++ [mzEpTok $2]
+                                                                                         ,snd $ unLoc $1))
                                                SnocOL hs t -> do
                                                   t' <- addTrailingSemiA t (epTok $2)
                                                   return (sLZ $1 $> (fst $ unLoc $1
@@ -1869,10 +1869,9 @@ where_inst :: { Located ((EpToken "where", (EpToken "{", EpToken "}", [EpToken "
 -- Declarations in binding groups other than classes and instances
 --
 decls   :: { Located (EpaLocation, [EpToken ";"], OrdList (LHsDecl GhcPs)) }
-        : decls ';' decl    {% if isNilOL (thdOf3 $ unLoc $1)
-                                 then return (sLL $2 $> (glR $3, (sndOf3 $ unLoc $1) ++ (msemiA $2)
-                                                        , unitOL $3))
-                                 else case (thdOf3 $ unLoc $1) of
+        : decls ';' decl    {% case (thdOf3 $ unLoc $1) of
+                                   NilOL -> return (sLL $2 $> (glR $3, (sndOf3 $ unLoc $1) ++ (msemiA $2)
+                                                              , unitOL $3))
                                    SnocOL hs t -> do
                                       t' <- addTrailingSemiA t (epTok $2)
                                       let { this = unitOL $3;
@@ -1880,10 +1879,9 @@ decls   :: { Located (EpaLocation, [EpToken ";"], OrdList (LHsDecl GhcPs)) }
                                             these = rest `appOL` this }
                                       return (rest `seq` this `seq` these `seq`
                                                  (sLL $1 $> (glEE (fstOf3 $ unLoc $1) $3, sndOf3 $ unLoc $1, these))) }
-        | decls ';'          {% if isNilOL (thdOf3 $ unLoc $1)
-                                  then return (sLZ $1 $> (glR $2, (sndOf3 $ unLoc $1) ++ (msemiA $2)
-                                                          ,thdOf3 $ unLoc $1))
-                                  else case (thdOf3 $ unLoc $1) of
+        | decls ';'          {% case (thdOf3 $ unLoc $1) of
+                                    NilOL -> return (sLZ $1 $> (glR $2, (sndOf3 $ unLoc $1) ++ (msemiA $2)
+                                                                ,thdOf3 $ unLoc $1))
                                     SnocOL hs t -> do
                                        t' <- addTrailingSemiA t (epTok $2)
                                        return (sLZ $1 $> (glEEz $1 $2, sndOf3 $ unLoc $1, snocOL hs t')) }
@@ -2049,15 +2047,13 @@ warning_category :: { Maybe (LocatedA (InWarningCategory GhcPs)) }
         | {- empty -}                  { Nothing }
 
 warnings :: { OrdList (LWarnDecl GhcPs) }
-        : warnings ';' warning         {% if isNilOL $1
-                                           then return ($1 `appOL` $3)
-                                           else case $1 of
+        : warnings ';' warning         {% case $1 of
+                                             NilOL -> return ($1 `appOL` $3)
                                              SnocOL hs t -> do
                                               t' <- addTrailingSemiA t (epTok $2)
                                               return (snocOL hs t' `appOL` $3) }
-        | warnings ';'                 {% if isNilOL $1
-                                           then return $1
-                                           else case $1 of
+        | warnings ';'                 {% case $1 of
+                                             NilOL -> return $1
                                              SnocOL hs t -> do
                                               t' <- addTrailingSemiA t (epTok $2)
                                               return (snocOL hs t') }
@@ -2078,15 +2074,13 @@ namespace_spec :: { Located (NamespaceSpecifier GhcPs) }
 
 deprecations :: { OrdList (LWarnDecl GhcPs) }
         : deprecations ';' deprecation
-                                       {% if isNilOL $1
-                                           then return ($1 `appOL` $3)
-                                           else case $1 of
+                                       {% case $1 of
+                                             NilOL -> return ($1 `appOL` $3)
                                              SnocOL hs t -> do
                                               t' <- addTrailingSemiA t (epTok $2)
                                               return (snocOL hs t' `appOL` $3) }
-        | deprecations ';'             {% if isNilOL $1
-                                           then return $1
-                                           else case $1 of
+        | deprecations ';'             {% case $1 of
+                                             NilOL -> return $1
                                              SnocOL hs t -> do
                                               t' <- addTrailingSemiA t (epTok $2)
                                               return (snocOL hs t') }
@@ -2104,10 +2098,9 @@ strings :: { Located ((EpToken "[", EpToken "]"), [LocatedA (WithHsDocIdentifier
     | '[' stringlist ']' { sLL $1 $> $ ((epTok $1,epTok $3),fromOL (unLoc $2)) }
 
 stringlist :: { Located (OrdList (LocatedA (WithHsDocIdentifiers (StringLiteral GhcPs) GhcPs))) }
-    : stringlist ',' STRING {% if isNilOL (unLoc $1)
-                                then return (sLL $1 $> (unLoc $1 `snocOL`
-                                                  (stringLiteralToHsDocWst (L (gl $3) (getStringLiteral $3)))))
-                                else case (unLoc $1) of
+    : stringlist ',' STRING {% case (unLoc $1) of
+                                   NilOL -> return (sLL $1 $> (unLoc $1 `snocOL`
+                                                         (stringLiteralToHsDocWst (L (gl $3) (getStringLiteral $3)))))
                                    SnocOL hs t -> do
                                      t' <- addTrailingCommaA t (epTok $2)
                                      return (sLL $1 $> (snocOL hs t' `snocOL`
@@ -3303,6 +3296,7 @@ lexps :: { forall b. DisambECP b => PV [LocatedA b] }
         : lexps ',' texp           { $1 >>= \ $1 ->
                                      unECP $3 >>= \ $3 ->
                                      case $1 of
+                                       [] -> panic "lexps ','" -- never empty
                                        (h:t) -> do
                                          h' <- addTrailingCommaA h (epTok $2)
                                          return (((:) $! $3) $! (h':t)) }
@@ -3390,6 +3384,7 @@ guardquals :: { Located [LStmt GhcPs (LHsExpr GhcPs)] }
 guardquals1 :: { Located [LStmt GhcPs (LHsExpr GhcPs)] }
     : guardquals1 ',' qual  {% runPV $3 >>= \ $3 ->
                                case unLoc $1 of
+                                 [] -> panic "guardquals1 ','" -- never empty
                                  (h:t) -> do
                                    h' <- addTrailingCommaA h (epTok $2)
                                    return (sLL $1 $> ($3 : (h':t))) }
@@ -3640,11 +3635,13 @@ fieldToUpdate
 dbinds  :: { Located [LIPBind GhcPs] } -- reversed
         : dbinds ';' dbind
                       {% case unLoc $1 of
+                           [] -> panic "dbinds ';' dbind" -- never empty
                            (h:t) -> do
                              h' <- addTrailingSemiA h (epTok $2)
                              return (let { this = $3; rest = h':t }
                                 in rest `seq` this `seq` sLL $1 $> (this : rest)) }
         | dbinds ';'  {% case unLoc $1 of
+                           [] -> panic "dbinds ';'" -- never empty
                            (h:t) -> do
                              h' <- addTrailingSemiA h (epTok $2)
                              return (sLZ $1 $> (h':t)) }
@@ -4125,76 +4122,147 @@ bars :: { ([EpToken "|"],Int) }     -- One or more bars
 happyError :: P a
 happyError = srcParseFail
 
+-- The grammar hands each token accessor below the kind of token it names
+-- (%token VARID { L _ (ITvarid _) } and so on), so no other token reaches
+-- one; the catch-all equations are for the exhaustiveness check.
+unexpectedToken :: String -> GenLocated l Token -> a
+unexpectedToken what (L _ tok) = panic (what ++ ": unexpected token " ++ show tok)
+
 getVARID          (L _ (ITvarid    x)) = x
+getVARID          tok = unexpectedToken "getVARID" tok
 getCONID          (L _ (ITconid    x)) = x
+getCONID          tok = unexpectedToken "getCONID" tok
 getVARSYM         (L _ (ITvarsym   x)) = x
+getVARSYM         tok = unexpectedToken "getVARSYM" tok
 getCONSYM         (L _ (ITconsym   x)) = x
+getCONSYM         tok = unexpectedToken "getCONSYM" tok
 getQVARID         (L _ (ITqvarid   x)) = x
+getQVARID         tok = unexpectedToken "getQVARID" tok
 getQCONID         (L _ (ITqconid   x)) = x
+getQCONID         tok = unexpectedToken "getQCONID" tok
 getQVARSYM        (L _ (ITqvarsym  x)) = x
+getQVARSYM        tok = unexpectedToken "getQVARSYM" tok
 getQCONSYM        (L _ (ITqconsym  x)) = x
+getQCONSYM        tok = unexpectedToken "getQCONSYM" tok
 getIPDUPVARID     (L _ (ITdupipvarid   x)) = x
+getIPDUPVARID     tok = unexpectedToken "getIPDUPVARID" tok
 getLABELVARID     (L _ (ITlabelvarid _ x)) = x
+getLABELVARID     tok = unexpectedToken "getLABELVARID" tok
 getCHAR           (L _ (ITchar   _ x)) = x
+getCHAR           tok = unexpectedToken "getCHAR" tok
 getSTRING         (L _ (ITstring _ _ x)) = x
+getSTRING         tok = unexpectedToken "getSTRING" tok
 getINTEGER        (L _ (ITinteger x))  = x
+getINTEGER        tok = unexpectedToken "getINTEGER" tok
 getRATIONAL       (L _ (ITrational x)) = x
+getRATIONAL       tok = unexpectedToken "getRATIONAL" tok
 getPRIMCHAR       (L _ (ITprimchar _ x)) = x
+getPRIMCHAR       tok = unexpectedToken "getPRIMCHAR" tok
 getPRIMSTRING     (L _ (ITprimstring _ x)) = x
+getPRIMSTRING     tok = unexpectedToken "getPRIMSTRING" tok
 getPRIMINTEGER    (L _ (ITprimint  _ x)) = x
+getPRIMINTEGER    tok = unexpectedToken "getPRIMINTEGER" tok
 getPRIMWORD       (L _ (ITprimword _ x)) = x
+getPRIMWORD       tok = unexpectedToken "getPRIMWORD" tok
 getPRIMINTEGER8   (L _ (ITprimint8 _ x)) = x
+getPRIMINTEGER8   tok = unexpectedToken "getPRIMINTEGER8" tok
 getPRIMINTEGER16  (L _ (ITprimint16 _ x)) = x
+getPRIMINTEGER16  tok = unexpectedToken "getPRIMINTEGER16" tok
 getPRIMINTEGER32  (L _ (ITprimint32 _ x)) = x
+getPRIMINTEGER32  tok = unexpectedToken "getPRIMINTEGER32" tok
 getPRIMINTEGER64  (L _ (ITprimint64 _ x)) = x
+getPRIMINTEGER64  tok = unexpectedToken "getPRIMINTEGER64" tok
 getPRIMWORD8      (L _ (ITprimword8 _ x)) = x
+getPRIMWORD8      tok = unexpectedToken "getPRIMWORD8" tok
 getPRIMWORD16     (L _ (ITprimword16 _ x)) = x
+getPRIMWORD16     tok = unexpectedToken "getPRIMWORD16" tok
 getPRIMWORD32     (L _ (ITprimword32 _ x)) = x
+getPRIMWORD32     tok = unexpectedToken "getPRIMWORD32" tok
 getPRIMWORD64     (L _ (ITprimword64 _ x)) = x
+getPRIMWORD64     tok = unexpectedToken "getPRIMWORD64" tok
 getPRIMFLOAT      (L _ (ITprimfloat x)) = x
+getPRIMFLOAT      tok = unexpectedToken "getPRIMFLOAT" tok
 getPRIMDOUBLE     (L _ (ITprimdouble x)) = x
+getPRIMDOUBLE     tok = unexpectedToken "getPRIMDOUBLE" tok
 getINLINE         (L _ (ITinline_prag _ inl conl)) = (inl,conl)
+getINLINE         tok = unexpectedToken "getINLINE" tok
 getSPEC_INLINE    (L _ (ITspec_inline_prag src True))  = (Inline,FunLike)
 getSPEC_INLINE    (L _ (ITspec_inline_prag src False)) = (NoInline,FunLike)
+getSPEC_INLINE    tok = unexpectedToken "getSPEC_INLINE" tok
 getCOMPLETE_PRAGs (L _ (ITcomplete_prag x)) = x
+getCOMPLETE_PRAGs tok = unexpectedToken "getCOMPLETE_PRAGs" tok
 
 getINTEGERs       (L _ (ITinteger (IL src _ _))) = src
+getINTEGERs       tok = unexpectedToken "getINTEGERs" tok
 getCHARs          (L _ (ITchar       src _)) = src
+getCHARs          tok = unexpectedToken "getCHARs" tok
 getSTRINGs        (L _ (ITstring   src _ _)) = src
+getSTRINGs        tok = unexpectedToken "getSTRINGs" tok
 getPRIMCHARs      (L _ (ITprimchar   src _)) = src
+getPRIMCHARs      tok = unexpectedToken "getPRIMCHARs" tok
 getPRIMSTRINGs    (L _ (ITprimstring src _)) = src
+getPRIMSTRINGs    tok = unexpectedToken "getPRIMSTRINGs" tok
 getPRIMINTEGERs   (L _ (ITprimint    src _)) = src
+getPRIMINTEGERs   tok = unexpectedToken "getPRIMINTEGERs" tok
 getPRIMWORDs      (L _ (ITprimword   src _)) = src
+getPRIMWORDs      tok = unexpectedToken "getPRIMWORDs" tok
 getPRIMINTEGER8s  (L _ (ITprimint8   src _)) = src
+getPRIMINTEGER8s  tok = unexpectedToken "getPRIMINTEGER8s" tok
 getPRIMINTEGER16s (L _ (ITprimint16  src _)) = src
+getPRIMINTEGER16s tok = unexpectedToken "getPRIMINTEGER16s" tok
 getPRIMINTEGER32s (L _ (ITprimint32  src _)) = src
+getPRIMINTEGER32s tok = unexpectedToken "getPRIMINTEGER32s" tok
 getPRIMINTEGER64s (L _ (ITprimint64  src _)) = src
+getPRIMINTEGER64s tok = unexpectedToken "getPRIMINTEGER64s" tok
 getPRIMWORD8s     (L _ (ITprimword8  src _)) = src
+getPRIMWORD8s     tok = unexpectedToken "getPRIMWORD8s" tok
 getPRIMWORD16s    (L _ (ITprimword16 src _)) = src
+getPRIMWORD16s    tok = unexpectedToken "getPRIMWORD16s" tok
 getPRIMWORD32s    (L _ (ITprimword32 src _)) = src
+getPRIMWORD32s    tok = unexpectedToken "getPRIMWORD32s" tok
 getPRIMWORD64s    (L _ (ITprimword64 src _)) = src
+getPRIMWORD64s    tok = unexpectedToken "getPRIMWORD64s" tok
 
 getLABELVARIDs    (L _ (ITlabelvarid src _)) = src
+getLABELVARIDs    tok = unexpectedToken "getLABELVARIDs" tok
 
 -- See Note [Pragma source text] in "GHC.Types.SourceText" for the following
 getINLINE_PRAGs       (L _ (ITinline_prag       src _ _)) = src
+getINLINE_PRAGs       tok = unexpectedToken "getINLINE_PRAGs" tok
 getOPAQUE_PRAGs       (L _ (ITopaque_prag       src))     = src
+getOPAQUE_PRAGs       tok = unexpectedToken "getOPAQUE_PRAGs" tok
 getSPEC_PRAGs         (L _ (ITspec_prag         src))     = src
+getSPEC_PRAGs         tok = unexpectedToken "getSPEC_PRAGs" tok
 getSPEC_INLINE_PRAGs  (L _ (ITspec_inline_prag  src _))   = src
+getSPEC_INLINE_PRAGs  tok = unexpectedToken "getSPEC_INLINE_PRAGs" tok
 getSOURCE_PRAGs       (L _ (ITsource_prag       src)) = src
+getSOURCE_PRAGs       tok = unexpectedToken "getSOURCE_PRAGs" tok
 getRULES_PRAGs        (L _ (ITrules_prag        src)) = src
+getRULES_PRAGs        tok = unexpectedToken "getRULES_PRAGs" tok
 getWARNING_PRAGs      (L _ (ITwarning_prag      src)) = src
+getWARNING_PRAGs      tok = unexpectedToken "getWARNING_PRAGs" tok
 getDEPRECATED_PRAGs   (L _ (ITdeprecated_prag   src)) = src
+getDEPRECATED_PRAGs   tok = unexpectedToken "getDEPRECATED_PRAGs" tok
 getSCC_PRAGs          (L _ (ITscc_prag          src)) = src
+getSCC_PRAGs          tok = unexpectedToken "getSCC_PRAGs" tok
 getUNPACK_PRAGs       (L _ (ITunpack_prag       src)) = src
+getUNPACK_PRAGs       tok = unexpectedToken "getUNPACK_PRAGs" tok
 getNOUNPACK_PRAGs     (L _ (ITnounpack_prag     src)) = src
+getNOUNPACK_PRAGs     tok = unexpectedToken "getNOUNPACK_PRAGs" tok
 getANN_PRAGs          (L _ (ITann_prag          src)) = src
+getANN_PRAGs          tok = unexpectedToken "getANN_PRAGs" tok
 getMINIMAL_PRAGs      (L _ (ITminimal_prag      src)) = src
+getMINIMAL_PRAGs      tok = unexpectedToken "getMINIMAL_PRAGs" tok
 getOVERLAPPABLE_PRAGs (L _ (IToverlappable_prag src)) = src
+getOVERLAPPABLE_PRAGs tok = unexpectedToken "getOVERLAPPABLE_PRAGs" tok
 getOVERLAPPING_PRAGs  (L _ (IToverlapping_prag  src)) = src
+getOVERLAPPING_PRAGs  tok = unexpectedToken "getOVERLAPPING_PRAGs" tok
 getOVERLAPS_PRAGs     (L _ (IToverlaps_prag     src)) = src
+getOVERLAPS_PRAGs     tok = unexpectedToken "getOVERLAPS_PRAGs" tok
 getINCOHERENT_PRAGs   (L _ (ITincoherent_prag   src)) = src
+getINCOHERENT_PRAGs   tok = unexpectedToken "getINCOHERENT_PRAGs" tok
 getCTYPEs             (L _ (ITctype             src)) = src
+getCTYPEs             tok = unexpectedToken "getCTYPEs" tok
 
 getStringLiteral l = StringLiteral (getSTRINGs l) (getSTRING l)
 

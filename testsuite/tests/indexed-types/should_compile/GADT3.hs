@@ -5,6 +5,7 @@
 module GADT3 where
 
 import Prelude (type (~))
+import Prelude (error)
 
 data EQUAL x y where
   EQUAL :: x~y => EQUAL x y
@@ -28,4 +29,5 @@ data FOO n where
 
 foo :: Nat m -> Nat n -> FOO n -> FOO (PLUS m n)
 foo Zero n s = case plus_zero n of EQUAL -> s
+foo _ _ _ = error "foo: unexpected arguments"
 

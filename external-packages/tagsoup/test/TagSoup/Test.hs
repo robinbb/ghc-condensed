@@ -186,6 +186,7 @@ optionsTests = check $ \(HTML x) -> all (f x) $ replicateM 3 [False,True]
                 bool "pos" (if pos then alternatePos tags else all (not . isTagPosition) tags)
             where tags = parseTagsOptions parseOptions{optTagPosition=pos,optTagWarning=warn,optTagTextMerge=merge} str
                   bool x b = b || error ("optionsTests failed with " ++ x ++ " on " ++ show (pos,warn,merge,str,tags))
+        f _ _ = error "f: unexpected arguments"
 
         -- optTagTextMerge implies no adjacent TagText cells
         -- and none separated by only warnings or positions

@@ -4,6 +4,7 @@ Michaelson for SML, converted to (parallel) Haskell by Kevin Hammond!
 > {-# LANGUAGE BangPatterns,CPP #-}
 > import Control.Monad (fail, (>>=))
 > import Prelude (fromInteger, fromRational, negate)
+> import Prelude (error)
 > import Data.List (map, (++))
 > import Data.Bool (Bool(False, True), otherwise, (||), (&&))
 > import Data.Function (($))
@@ -105,6 +106,7 @@ really_in_poly (p,q,r) (A,B,C) Vs
 >	| otherwise = is
 >	where is@(in_poly,s) = really_in_poly (p,q,r) (a,b,c) ((x2,y2,z2):vs)
 > 	      s1 =             cross_dot_sign (x2-p,y2-q,z2-r) (x2-x1,y2-y1,z2-z1) (a,b,c)
+> really_in_poly _ _ _ = error "really_in_poly: unexpected arguments"
 
 in_poly_test (p,q,r) (A,B,C) Vs
    tests if point (p,q,r) is inside the polygon with vertices Vs & normal
@@ -133,6 +135,7 @@ in_poly_test (p,q,r) (A,B,C) Vs
 >		  p = u+distance*l
 >		  q = v+distance*m
 >		  r = w+distance*n
+> testForImpact _ _ = error "testForImpact: unexpected arguments"
 
 
 (* return impact with small distance *)

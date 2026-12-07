@@ -133,6 +133,7 @@ other_typ (Cond _ _ _ tmL _) = tmL
 other_typ (Constant _ tmL _) = tmL
 
 other_typ (Recurse _ _ tmL _) = tmL
+other_typ _ = error "other_typ: unexpected argument"
 
 
 
@@ -166,6 +167,7 @@ typ_of_trm' sg (App tm1 tm2 _ _)
 	       _        -> case typ_of_trm' sg tm1 of
 		                Binder Pi dc tm3 _ _
 				     -> subst_trm dc tm3 tm2
+		                _ -> error "other_typ: unexpected value"
 --		                _    -> error "TypeOfTerm" -- ** exn
 
 typ_of_trm' sg (Pair tm1 tm2 tm3 _ _)
@@ -218,6 +220,7 @@ typ_of_bnd sg Lambda dc tm
 
 typ_of_bnd sg Choose dc tm
 	= Binder Subtype dc tm [] []
+typ_of_bnd _ _ _ _ = error "typ_of_bnd: unexpected arguments"
 
 --typ_of_bnd _ _ _ _ = error "System_Error" -- ** exn
 
@@ -283,6 +286,7 @@ eval (Unary Not tm _ _)
 eval (Cond dc tm1 tm2 _ _)
 	= eval (subst_trm dc tm1 (Constant T [] [])) &&
 	    eval (subst_trm dc tm1 (Constant F [] []))
+eval _ = error "eval: unexpected argument"
 
 --eval _ = error "EvalError" -- ** exn
 
@@ -302,6 +306,7 @@ truth_table (Symbol_dec (Constant Bool' _ _ ) _)
 
 truth_table (Decpair dc1 dc2 _)
 	= make_pair (truth_table dc1) (truth_table dc2)
+truth_table _ = error "truth_table: unexpected argument"
 
 --truth_table _ = error "EvalError" -- ** exn
 
@@ -361,6 +366,7 @@ occurs' n (Axiom_dec tm _)
 
 occurs' n (Decpair dc1 dc2 _)
 	= occurs' n dc1 || occurs' (n+1) dc2
+occurs' _ _ = error "occurs': unexpected arguments"
 
 --occurs' _ _ = error "VTS_ERROR" -- ** exn
 
@@ -385,6 +391,7 @@ get_trm_att tm iL
 		(Cond _ _ _ _ att)    -> att
 		(Const _ _ _ _ att)   -> att
 		(Recurse _ _ _ att)   -> att
+		_ -> error "occurs: unexpected value"
 	  where
 	  (subtm,_) = select_trm tm iL
 
@@ -404,6 +411,7 @@ set_trm_att tm iL att
 	  set (Cond dc tm1 tm2 tmL _)  = Cond dc tm1 tm2 tmL att
 	  set (Const i j k tmL _)      = Const i j k tmL att
 	  set (Recurse tmL tm tyL _)   = Recurse tmL tm tyL att
+    	  set _ = error "set: unexpected argument"
 
 	  (subtm,_) = select_trm tm iL
 

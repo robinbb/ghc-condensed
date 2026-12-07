@@ -1,4 +1,3 @@
-
 ds020.hs:14:1: error: [GHC-53633]
     Pattern match is redundant
     In an equation for ‘a’: a ~(~[], ~[], ~[]) = ...
@@ -6,6 +5,11 @@ ds020.hs:14:1: error: [GHC-53633]
 ds020.hs:17:1: error: [GHC-53633]
     Pattern match is redundant
     In an equation for ‘b’: b ~(~x : ~xs : ~ys) = ...
+
+ds020.hs:21:1: error: [GHC-62161]
+    Pattern match(es) are non-exhaustive
+    In an equation for ‘d’:
+        Patterns of type ‘a’ not matched: p where p is not one of {11, 12}
 
 ds020.hs:25:1: error: [GHC-53633]
     Pattern match is redundant
@@ -18,3 +22,9 @@ ds020.hs:31:1: error: [GHC-53633]
 ds020.hs:32:1: error: [GHC-53633]
     Pattern match is redundant
     In a pattern binding: (~x : ~xs : ~ys) = ...
+
+ds020.hs:43:9: error: [GHC-62161]
+    Pattern match(es) are non-exhaustive
+    In a pattern binding guards:
+        Guards do not cover entire pattern space
+

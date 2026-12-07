@@ -1,4 +1,5 @@
 import Prelude (fromInteger)
+import Prelude (error)
 import Data.List (foldr, length, map)
 import Data.Bool (otherwise, (&&))
 import Data.Function (($), (.))
@@ -13,6 +14,7 @@ infixr  ->!,=\
 
 g u v w (x:y:z) = i(v x y)(u x y (w z) z)(x:w(y:z))
 g u v w [x]     = [x,512]
+g _ _ _ _ = error "g: unexpected arguments"
 q u v w nil     = u : 95 : z v : w
 
 long = several . length

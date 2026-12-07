@@ -309,11 +309,13 @@ mult [ ] [ ] = []
 mult [x] [ ] = []
 mult [ ] [y] = []
 mult [x] [y] = [bmult x y]
+mult _ _ = error "mult: unexpected arguments"
 
 sub  [ ] [ ] = []
 sub  [x] [ ] = [x]
 sub  [ ] [y] = [bneg y]
 sub  [x] [y] = [bsub x y]
+sub _ _ = error "sub: unexpected arguments"
 
 sumblocks xs = if blocks /= [] then [bsum blocks]
                else []

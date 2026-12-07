@@ -3,6 +3,7 @@
 module Main (main) where
 
 import Prelude (fromInteger)
+import Prelude (error)
 
 import Data.List (replicate)
 import Data.Function (($))
@@ -40,6 +41,7 @@ runWidget w = case w of
   Free (StepIO io) -> do
     _ <- io
     undefined
+  _ -> error "runWidget: unexpected value"
 
 -- Uncommenting this hid the original bug.
 --main :: IO ()

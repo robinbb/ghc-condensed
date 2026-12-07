@@ -15,6 +15,7 @@ import MyUtils
 import Utils
 import AbstractVals2
 import SuccsAndPreds2
+import Prelude (error)
 
 
 infix 9 %%
@@ -31,6 +32,7 @@ bmNorm (Lift2 ds)  r@Stop2        =  r
 bmNorm (Lift2 ds)  r@Up2          =  r
 bmNorm (Lift2 ds)    (UpUp2 rs)   =  UpUp2 (myZipWith2 bmNorm ds rs)
 bmNorm d             (Rep rep)    =  Rep (bmNorm_rep d rep)
+bmNorm _ _ = error "bmNorm: unexpected arguments"
 
 
 bmNorm_rep (Func dss Two) (RepTwo fr)
@@ -47,6 +49,7 @@ bmNorm_rep (Func dss (Lift2 dts)) (Rep2 lf mf hfs)
      in
          Rep2 (bmNorm_2 dss lf) (bmNorm_2 dss mf)
               (myZipWith2 bmNorm_rep hf_domains hfs)
+bmNorm_rep _ _ = error "bmNorm_rep: unexpected arguments"
 
 
 bmNorm_2 dss (Min1Max0 ar f1 f0)
@@ -64,6 +67,7 @@ bmNorm_frel dss (MkFrel fels)
 bmGLB :: Route -> Route -> Route
 
 bmGLB (Rep rep1) (Rep rep2) = Rep (bmGLBrep rep1 rep2)
+bmGLB _ _ = error "bmGLB: unexpected arguments"
 
 
 -- ==========================================================--
@@ -77,6 +81,7 @@ bmGLBrep (Rep1 lf1 hfs1) (Rep1 lf2 hfs2)
 bmGLBrep (Rep2 lf1 mf1 hfs1) (Rep2 lf2 mf2 hfs2)
    = Rep2 (bmGLBfrontier lf1 lf2) (bmGLBfrontier mf1 mf2)
           (myZipWith2 bmGLBrep hfs1 hfs2)
+bmGLBrep _ _ = error "bmGLBrep: unexpected arguments"
 
 
 -- ==========================================================--
@@ -131,6 +136,7 @@ UpUp2 rs1    %%   UpUp2 rs2   = myAndWith2 (%%) rs1 rs2
 UpUp2 rs1    %%   _           = False
 
 Rep rep1     %%   Rep rep2    = bmBelowEQrep rep1 rep2
+_ %% _ = error "%%: unexpected arguments"
 
 
 -- ==========================================================--
@@ -148,6 +154,7 @@ bmBelowEQrep (Rep2 lf1 mf1 hfs1) (Rep2 lf2 mf2 hfs2)
    = bmBelowEQfrontier lf1 lf2 &&
      bmBelowEQfrontier mf1 mf2 &&
      myAndWith2 bmBelowEQrep hfs1 hfs2
+bmBelowEQrep _ _ = error "bmBelowEQrep: unexpected arguments"
 
 
 -- ==========================================================--

@@ -1,5 +1,4 @@
 {-# LANGUAGE PatternSynonyms #-}
-{-# OPTIONS_GHC -Wincomplete-patterns #-}
 {-# LANGUAGE GADTs #-}
 module T14135 where
 
