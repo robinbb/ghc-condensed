@@ -1,8 +1,6 @@
 {-# LANGUAGE CPP #-}
 module Data.Function.Compat (
   module Base
-, (&)
-, applyWhen
 ) where
 import Data.Function as Base
 

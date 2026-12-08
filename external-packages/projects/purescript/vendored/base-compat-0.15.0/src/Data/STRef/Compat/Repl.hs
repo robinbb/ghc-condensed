@@ -1,5 +1,4 @@
 {-# LANGUAGE PackageImports #-}
-{-# OPTIONS_GHC -Wno-dodgy-exports #-}
 -- | Reexports "Data.STRef.Compat"
 -- from a globally unique namespace.
 module Data.STRef.Compat.Repl (

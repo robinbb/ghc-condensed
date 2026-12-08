@@ -2,7 +2,6 @@
 {-# LANGUAGE Trustworthy #-}
 module Data.Type.Coercion.Compat (
   module Base
-, gcoerceWith
 ) where
 
 

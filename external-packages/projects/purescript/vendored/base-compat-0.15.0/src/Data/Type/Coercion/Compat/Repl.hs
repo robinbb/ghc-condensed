@@ -1,5 +1,4 @@
 {-# LANGUAGE PackageImports #-}
-{-# OPTIONS_GHC -Wno-dodgy-exports #-}
 -- | Reexports "Data.Type.Coercion.Compat"
 -- from a globally unique namespace.
 module Data.Type.Coercion.Compat.Repl (

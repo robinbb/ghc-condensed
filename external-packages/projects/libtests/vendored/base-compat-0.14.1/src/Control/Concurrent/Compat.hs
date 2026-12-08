@@ -1,8 +1,6 @@
 {-# LANGUAGE Trustworthy #-}
 module Control.Concurrent.Compat (
   module Base
-, forkFinally
-, forkOSWithUnmask
 ) where
 
 

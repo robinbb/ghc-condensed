@@ -9,7 +9,8 @@ docs:
          []
        documentation structure:
          re-exported module(s): [Data.Functor.Identity]
-           []
+           [GHC.Internal.Data.Functor.Identity.Identity{GHC.Internal.Data.Functor.Identity.Identity,
+                                                        GHC.Internal.Data.Functor.Identity.Identity}]
          re-exported module(s): [Data.Maybe]
            [GHC.Internal.Data.Maybe.maybe,
             GHC.Internal.Maybe.Maybe{GHC.Internal.Maybe.Maybe,

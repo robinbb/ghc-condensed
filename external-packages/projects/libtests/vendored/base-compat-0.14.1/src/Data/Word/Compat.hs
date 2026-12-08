@@ -1,8 +1,5 @@
 module Data.Word.Compat (
   module Base
-, byteSwap16
-, byteSwap32
-, byteSwap64
 ) where
 
 

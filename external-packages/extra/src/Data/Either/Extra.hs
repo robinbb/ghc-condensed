@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP, ConstraintKinds #-}
-{-# OPTIONS_GHC -fno-warn-duplicate-exports #-}
 
 -- | This module extends "Data.Either" with extra operations, particularly
 --   to quickly extract from inside an 'Either'. Some of these operations are
@@ -9,7 +8,7 @@
 --   <https://hackage.haskell.org/package/either either>.
 module Data.Either.Extra(
     module Data.Either,
-    fromLeft, fromRight, fromEither,
+    fromEither,
     fromLeft', fromRight',
     eitherToMaybe, maybeToEither,
     mapLeft, mapRight,

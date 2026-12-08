@@ -5,7 +5,11 @@
 #endif
 module Basement.Compat.Semigroup
     ( Semigroup(..)
+#if MIN_VERSION_base(4,9,0)
+    , ListNonEmpty
+#else
     , ListNonEmpty(..)
+#endif
     ) where
 
 #if MIN_VERSION_base(4,9,0)

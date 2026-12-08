@@ -2,7 +2,6 @@
 {-# LANGUAGE Trustworthy #-}
 module Numeric.Natural.Compat (
   module Base
-, minusNaturalMaybe
 ) where
 
 

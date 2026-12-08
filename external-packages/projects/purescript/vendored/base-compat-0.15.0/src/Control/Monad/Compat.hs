@@ -1,8 +1,5 @@
 module Control.Monad.Compat (
   module Base
-, Monad
-, MonadFail
-, fail
 , MonadPlus(..)
 ) where
 

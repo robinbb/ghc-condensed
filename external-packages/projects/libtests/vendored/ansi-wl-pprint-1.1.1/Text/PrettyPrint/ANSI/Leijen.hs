@@ -148,7 +148,7 @@ module Text.PrettyPrint.ANSI.Leijen
    -- * Rendering and displaying documents
 
    -- ** Simple (i.e., rendered) documents
-   SimpleDoc(..),
+   SimpleDoc,
    renderPretty, renderCompact, renderSmart,
    displayS,
    displayIO,

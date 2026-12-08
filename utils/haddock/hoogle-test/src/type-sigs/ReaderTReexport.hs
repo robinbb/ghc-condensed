@@ -1,5 +1,6 @@
 {-# LANGUAGE Haskell2010 #-}
-module ReaderTReexport (ReaderT(..), runReaderT) where
+-- runReaderT is exported as a field of ReaderT: a duplicate export is an error
+module ReaderTReexport (ReaderT(..)) where
 
 
 

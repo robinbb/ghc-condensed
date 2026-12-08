@@ -1,5 +1,4 @@
 {-# LANGUAGE PackageImports #-}
-{-# OPTIONS_GHC -Wno-dodgy-exports #-}
 -- | Reexports "Data.Foldable1.Compat"
 -- from a globally unique namespace.
 module Data.Foldable1.Compat.Repl.Batteries (

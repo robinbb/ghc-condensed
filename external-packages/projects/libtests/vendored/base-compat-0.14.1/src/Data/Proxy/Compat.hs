@@ -1,7 +1,6 @@
 {-# LANGUAGE CPP #-}
 module Data.Proxy.Compat (
   module Base,
-  asProxyTypeOf
 ) where
 
 #if MIN_VERSION_base(4,10,0)

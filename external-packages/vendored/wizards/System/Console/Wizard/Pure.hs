@@ -3,7 +3,7 @@ module System.Console.Wizard.Pure
         ( Pure 
         , UnexpectedEOI (..)
         , runPure
-        , PureState (..)
+        , PureState
         ) where
 
 import Data.List (head, lines, null, tail)

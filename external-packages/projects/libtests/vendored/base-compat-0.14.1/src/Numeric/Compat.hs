@@ -1,11 +1,6 @@
 {-# LANGUAGE CPP #-}
 module Numeric.Compat (
   module Base
-, showBin
-, showFFloatAlt
-, showGFloatAlt
-, showHFloat
-, readBin
 ) where
 
 import Numeric as Base

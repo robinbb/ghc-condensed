@@ -5,7 +5,6 @@
 #endif
 module Foreign.ForeignPtr.Compat (
   module Base
-, plusForeignPtr
 ) where
 
 import Foreign.ForeignPtr as Base

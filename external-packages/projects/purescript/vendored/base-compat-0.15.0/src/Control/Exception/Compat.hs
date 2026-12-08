@@ -7,7 +7,6 @@
 #endif
 module Control.Exception.Compat (
   module Base
-, throw
 ) where
 
 import Control.Exception as Base

@@ -1,8 +1,6 @@
 {-# LANGUAGE CPP, PackageImports #-}
 module Data.Bitraversable.Compat (
   module Base
-, firstA
-, secondA
 ) where
 
 

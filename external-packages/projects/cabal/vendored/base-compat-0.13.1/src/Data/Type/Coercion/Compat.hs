@@ -5,7 +5,6 @@
 module Data.Type.Coercion.Compat (
 #if MIN_VERSION_base(4,7,0)
   module Base
-, gcoerceWith
 #endif
 ) where
 

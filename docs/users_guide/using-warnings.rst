@@ -16,9 +16,11 @@ Use ``-W⟨wflag⟩`` to turn on an individual warning or a collection, or use
 Use ``-Werror`` to make all warnings into fatal errors, or ``-Werror=⟨wflag⟩`` to
 make a specific warning into an error. Reverse this with ``-Wwarn`` to make all
 warnings non-fatal, or ``-Wwarn=⟨wflag⟩`` to make a specific warning non-fatal.
-Ten former warnings are plain errors in this compiler and have no
+Twelve former warnings are plain errors in this compiler and have no
 flag: an unused import (see :ref:`unused imports <unused-imports>`), a
-dodgy import (see :ref:`dodgy imports <dodgy-imports>`), an operator
+dodgy import (see :ref:`dodgy imports <dodgy-imports>`), a dodgy export
+(see :ref:`dodgy exports <dodgy-exports>`), a duplicate export (see
+:ref:`duplicate exports <duplicate-exports>`), an operator
 spelling that some extension reads as syntax (see
 :ref:`operator whitespace <operator-whitespace-ext-conflict>`), an
 unrecognised ``-W`` flag (see
@@ -69,7 +71,6 @@ as ``-Wno-...`` for every individual warning in the group.
         * :ghc-flag:`-Wdeprecations`
         * :ghc-flag:`-Wdeprecated-flags`
         * :ghc-flag:`-Wunrecognised-pragmas`
-        * :ghc-flag:`-Wduplicate-exports`
         * :ghc-flag:`-Wderiving-defaults`
         * :ghc-flag:`-Woverflowed-literals`
         * :ghc-flag:`-Wempty-enumerations`
@@ -113,7 +114,6 @@ as ``-Wno-...`` for every individual warning in the group.
         * :ghc-flag:`-Wunused-binds`
         * :ghc-flag:`-Wunused-matches`
         * :ghc-flag:`-Wunused-foralls`
-        * :ghc-flag:`-Wdodgy-exports`
         * :ghc-flag:`-Wunbanged-strict-patterns`
 
 .. ghc-flag:: -Wextra
@@ -770,20 +770,31 @@ custom warning category (``-Wx-...``) is always recognised.
     that is hard to debug because it results in a crash, hence this
     warning.
 
-.. ghc-flag:: -Wdodgy-exports
-    :shortdesc: warn about dodgy exports
-    :type: dynamic
-    :reverse: -Wno-dodgy-exports
-    :category:
+.. _dodgy-exports:
 
-    :since: 6.12
+.. index::
+   single: dodgy exports
+   single: exports, dodgy
 
-    Causes a warning to be emitted when a datatype ``T`` is exported
-    with all constructors, i.e. ``T(..)``, but is it just a type
-    synonym.
+An export item that cannot mean what it says is an error in this compiler,
+not a warning, and there is no flag for it: ``-Wdodgy-exports`` and its
+``-Wno-``, ``-Werror=`` and ``-Wwarn=`` forms no longer exist. The three
+cases are:
 
-    Also causes a warning to be emitted when a module is re-exported,
-    but that module exports nothing.
+-  A type or class ``T`` exported with all its children, i.e. ``T(..)``
+   (or ``T(type ..)``, ``T(data ..)``), when ``T`` has none in scope: a
+   type synonym, a type or data family, a class without methods, or a
+   type whose constructors and fields are not in scope, so that the item
+   exports nothing but ``T`` itself.
+
+-  A ``module M`` item that exports nothing, because nothing is in scope
+   both unqualified and as ``M.x``, as after ``import M ()`` or
+   ``import qualified M``. A Backpack signature's ``module M`` item is not
+   checked: it is a requirement the implementing module fills, as in
+   ``signature A (module A, T)``.
+
+-  A namespace wildcard, ``type ..`` or ``data ..``, that matches no name
+   the module defines.
 
 .. _dodgy-imports:
 
@@ -914,24 +925,24 @@ cases are:
     Here the call to ``(==)`` makes GHC think that the ``(Eq a)``
     constraint is needed, so no warning is issued.
 
-.. ghc-flag:: -Wduplicate-exports
-    :shortdesc: warn when an entity is exported multiple times
-    :type: dynamic
-    :reverse: -Wno-duplicate-exports
-    :category:
+.. _duplicate-exports:
 
-    :since: at least 5.04
+.. index::
+   single: duplicate exports
+   single: export lists, duplicates
 
-    :default: on
-
-    .. index::
-       single: duplicate exports, warning
-       single: export lists, duplicates
-
-    Have the compiler warn about duplicate entries in export lists. This
-    is useful information if you maintain large export lists, and want
-    to avoid the continued export of a definition after you've deleted
-    (one) mention of it in the export list.
+An entity exported twice is an error in this compiler, not a warning, and
+there is no flag for it: ``-Wduplicate-exports`` and its ``-Wno-``,
+``-Werror=`` and ``-Wwarn=`` forms no longer exist. An export list does
+not compile when it names an entity in two items explicitly (``f, f``;
+``T(..), T(A)``; ``C(m), m``), or in one item alone and in another that
+covers it (``fmap, Functor(..)``; ``module Data.Functor, fmap``), when it
+names the same ``module M`` twice, a namespace wildcard ``type ..`` or
+``data ..`` twice, or a named default declaration twice. The same entity
+exported by two ``module`` items, or by a ``module`` item and a ``T(..)``
+item, or as a class and as its associated type (``C(..), T(..)``), is
+still accepted, as GHC accepted it: see ``Note [Exporting duplicate
+declarations]`` in ``GHC.Tc.Gen.Export``.
 
 .. ghc-flag:: -Whi-shadowing
     :shortdesc: *(deprecated)*

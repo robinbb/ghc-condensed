@@ -291,8 +291,43 @@ A dodgy import is an error with no flag too (`DELETED-WARNINGS.md`): a
 `T(..)` item for a `T` with no constructors, fields or methods to bring
 along (a synonym, an abstract type). Found by building, or beforehand
 from export lists: the interface dumps of the built libraries and the
-corpus dist, as `dodgy-corpus.rb` did on 2026-11-30 (in
-`baselines/dodgy-imports-2026-11-30/`).
+corpus dist, as `dodgy-corpus.rb` did on 2026-11-30 (a scratch tool,
+gone with its `baselines/` directory; `external-packages/export-scan.rb`
+is the export-side successor).
+
+A dodgy export and a duplicate export are errors with no flag as well
+(`DELETED-WARNINGS.md`): a `T(..)` item whose `T` has no child in scope (a
+synonym, a type or data family, a class without methods, a type imported
+abstractly), a `module M` item that exports nothing (`import qualified M`,
+`import M ()`, a module of named defaults alone; a Backpack signature's is
+exempt, being a requirement the merge fills: `signature A(module A, T)`,
+bkp54's `module N` of a qualified import), a `type ..` or `data ..` wildcard
+matching nothing; and an entity named in two export items explicitly or
+alone beside an item that covers it (`f, f`; `T(..), T(A)`; `C(m), m`;
+`module M, f`), a `module M` twice, a wildcard twice, a named default twice.
+Two `module` items, `T(..)` beside `module M`, and a class beside its
+associated type (`C(..), T(..)`) still pass (`dupExport_ok` in
+GHC.Tc.Gen.Export): a fixture that needs the same name exported twice with
+and without a warning re-exports it through a `module` item
+(ExportWarnings_base's `module Unwarned`, an import alias; ExportWarnings6's
+`module` of itself; base's GHC.Num exports Integer and Natural through
+`module Undeprecated`, an alias of two imports, beside the deprecated
+`Integer(IN, IP, IS)` and `Natural(NS, NB)`). Hadrian compiles every stage-1
+module with `-Wall`, so a plain build log with neither warning is the record
+for the tree once no pragma names a flag (GHC.Num's `-Wno-duplicate-exports`
+hid its two sites); in the corpus a package without `-W` hides a dodgy
+export and a pragma or `-w` hides either, so three tools measure before the
+flags go: `build-warnings/sweep.rb` typechecks every source of the test
+roots with the flags forced (one file at a time, so a third of the files do
+not typecheck and hide their sites; the run finds the rest, and haddock's
+own fixtures under `utils/haddock/*-test/src` are outside the roots),
+`external-packages/export-scan.rb` checks the corpus's `T(..)` and
+`module M` items against the dist's interface files, and
+`external-packages/typecheck.rb` typechecks a built package against the
+dist's package database with the flags forced (base-compat's 83 names listed
+beside `module Base`, extra's 12). A name a `module` re-export already
+covers is deleted from the list, resolved for the base the corpus pins, not
+guarded.
 
 An unused local binding is an error with no flag as well: a let- or
 where-bound function or variable, or a variable of a local pattern

@@ -1,9 +1,6 @@
 {-# LANGUAGE CPP #-}
 module System.IO.Compat (
   module Base
-, getContents'
-, hGetContents'
-, readFile'
 ) where
 
 import System.IO as Base

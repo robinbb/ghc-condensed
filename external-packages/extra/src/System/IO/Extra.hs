@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP #-}
-{-# OPTIONS_GHC -fno-warn-duplicate-exports #-}
 
 -- | More IO functions. The functions include ones for reading files with specific encodings,
 --   strictly reading files, and writing files with encodings. There are also some simple
@@ -12,7 +11,7 @@ module System.IO.Extra(
     -- * Read encoding
     readFileEncoding, readFileUTF8, readFileBinary,
     -- * Strict reading
-    readFile', readFileEncoding', readFileUTF8', readFileBinary',
+    readFileEncoding', readFileUTF8', readFileBinary',
     -- * Write with encoding
     writeFileEncoding, writeFileUTF8, writeFileBinary,
     -- * Temporary files

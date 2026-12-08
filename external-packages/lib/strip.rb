@@ -63,7 +63,8 @@ module Strip
                         unrecognised-warning-flags unused-local-binds
                         inaccessible-code overlapping-patterns
                         unused-pattern-binds incomplete-patterns
-                        incomplete-uni-patterns].freeze
+                        incomplete-uni-patterns dodgy-exports
+                        duplicate-exports].freeze
   REMOVED_WARNING_FLAG = /\s*-(?:W(?:no-|error=|warn=|no-error=)?|f(?:no-)?warn-)(?:#{REMOVED_WARNINGS.join('|')})\b/
 
 

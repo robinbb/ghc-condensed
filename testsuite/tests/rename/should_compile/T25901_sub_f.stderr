@@ -1,10 +1,15 @@
-T25901_sub_f.hs:6:7: warning: [GHC-75356] [-Wdodgy-exports (in -Wextra)]
+T25901_sub_f.hs:5:7: error: [GHC-47854]
+    ‘C’ is exported by ‘C(data ..)’ and ‘C(type ..)’
+
+T25901_sub_f.hs:6:7: error: [GHC-75356]
     The export item ‘D(type ..)’ suggests that
     ‘D’ has associated types,
     but it is not a class
 
-T25901_sub_f.hs:8:7: warning: [GHC-75356] [-Wdodgy-exports (in -Wextra)]
+T25901_sub_f.hs:8:7: error: [GHC-47854]
+    ‘T’ is exported by ‘type T(type ..)’ and ‘type T(..)’
+
+T25901_sub_f.hs:8:7: error: [GHC-75356]
     The export item ‘type T(type ..)’ suggests that
     ‘T’ has associated types,
     but it is not a class
-

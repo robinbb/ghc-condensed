@@ -410,7 +410,15 @@ exports_from_avail (Just rdr_items) rdr_env imports this_mod
                  }
 
             ; checkErr exportValid (TcRnExportedModNotImported mod)
-            ; warnIf (exportValid && null gre_prs) $
+              -- A signature's `module M` item is a requirement that the
+              -- merge with the implementing module fills, not a re-export
+              -- of what is in scope here: `signature A(module A, T)` with
+              -- no declaration of its own, `signature A(module N)` of a
+              -- qualified import (bkp54), `module Prelude` in a signature
+              -- (bkpreex07). The error (GHC's -Wdodgy-exports warning,
+              -- which this fork deletes) would reject every such signature.
+            ; hsc_src <- tcg_src <$> getGblEnv
+            ; warnIf (exportValid && null gre_prs && hsc_src /= HsigFile) $
                 TcRnDodgyExports (DodgyExportsNullModule  mod)
 
             ; traceRn "efa" (ppr mod $$ ppr all_gres)
@@ -1051,7 +1059,8 @@ check_occs occs ie gres
   where
 
     -- Check for distinct children exported with the same OccName (an error) or
-    -- for duplicate exports of the same child (a warning).
+    -- for duplicate exports of the same child (an error too, with no flag,
+    -- where GHC warned under -Wduplicate-exports).
     --
     -- See Note [Exporting duplicate declarations].
     check :: ExportOccMap -> GlobalRdrElt -> RnM ExportOccMap
@@ -1133,7 +1142,8 @@ the same thing. What do we mean precisely? There are two main situations to cons
 
   1. We export two distinct Names with identical OccNames. This is an error.
   2. We export the same Name in two different export items. This is usually
-     a warning, but see below.
+     an error (GHC made it a warning, under -Wduplicate-exports, a flag this
+     fork deletes), but see below.
 
 Record fields belonging to different datatypes have different OccNames even
 when they share a label, as explained in Note [Record field namespacing] in

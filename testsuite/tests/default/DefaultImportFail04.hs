@@ -9,3 +9,7 @@ import System.IO (print)
 import ReExportShowSumModule
 
 main = print mempty
+
+-- the import is the test, and an unused import is an error
+_dummy :: Dummy
+_dummy = Dummy

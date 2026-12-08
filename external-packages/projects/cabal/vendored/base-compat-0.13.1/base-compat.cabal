@@ -74,8 +74,6 @@ library
   build-depends:
       base >= 4.3 && < 5
   if !os(windows) && !os(halvm)
-  ghc-options:
-      -fno-warn-duplicate-exports
   if impl(ghc >= 7.10)
     ghc-options: -fno-warn-trustworthy-safe
 

@@ -1984,7 +1984,7 @@ instance Diagnostic TcRnMessage where
     TcRnDodgyImports{}
       -> ErrorWithoutFlag
     TcRnDodgyExports{}
-      -> WarningWithFlag Opt_WarnDodgyExports
+      -> ErrorWithoutFlag
     TcRnMissingImportList{}
       -> WarningWithFlag Opt_WarnMissingImportList
     TcRnUnsafeDueToPlugin{}
@@ -2112,9 +2112,9 @@ instance Diagnostic TcRnMessage where
     TcRnPatSynBundledWithWrongType{}
       -> ErrorWithoutFlag
     TcRnDupeModuleExport{}
-      -> WarningWithFlag Opt_WarnDuplicateExports
+      -> ErrorWithoutFlag
     TcRnDupeWildcardExport{}
-      -> WarningWithFlag Opt_WarnDuplicateExports
+      -> ErrorWithoutFlag
     TcRnExportedModNotImported{}
       -> ErrorWithoutFlag
     TcRnMissingExportList{}
@@ -2122,9 +2122,9 @@ instance Diagnostic TcRnMessage where
     TcRnExportHiddenDefault{}
       -> ErrorWithoutFlag
     TcRnDuplicateExport{}
-      -> WarningWithFlag Opt_WarnDuplicateExports
+      -> ErrorWithoutFlag
     TcRnDuplicateNamedDefaultExport{}
-      -> WarningWithFlag Opt_WarnDuplicateExports
+      -> ErrorWithoutFlag
     TcRnExportedParentChildMismatch{}
       -> ErrorWithoutFlag
     TcRnExportedSubordinateNotFound{}

@@ -2,19 +2,9 @@
 {-# LANGUAGE BangPatterns, PatternGuards #-}
 module Data.Bits.Compat (
   module Base
-, bitDefault
-, testBitDefault
-, popCountDefault
-, (.^.)
-, (.>>.)
-, (.<<.)
 #if MIN_VERSION_base(4,5,0)
-, (!>>.)
-, (!<<.)
 #endif
 #if MIN_VERSION_base(4,7,0)
-, toIntegralSized
-, oneBits
 #endif
 ) where
 

@@ -2,7 +2,6 @@
 {-# LANGUAGE Trustworthy #-}
 module Text.Read.Lex.Compat (
   module Base
-, readBinP
 ) where
 
 import Text.Read.Lex as Base

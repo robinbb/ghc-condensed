@@ -1,8 +1,5 @@
 module Data.IORef.Compat (
   module Base
-, modifyIORef'
-, atomicModifyIORef'
-, atomicWriteIORef
 ) where
 
 

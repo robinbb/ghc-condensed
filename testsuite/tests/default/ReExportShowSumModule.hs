@@ -2,4 +2,6 @@
 
 module ReExportShowSumModule (module ExportShowSum) where
 
-import ExportShowSum ()
+-- Dummy alone: an import list names no default, and the re-export must
+-- export something
+import ExportShowSum (Dummy(..))

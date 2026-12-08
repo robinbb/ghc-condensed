@@ -1,6 +1,6 @@
 {-# LANGUAGE TypeFamilies #-}
 
-module Exp (C, C(type T), T, foo, S)
+module Exp (C(type T), foo, S)
 where
 
 import Data.Kind (Type)

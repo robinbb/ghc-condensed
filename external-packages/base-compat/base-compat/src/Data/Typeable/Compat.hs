@@ -8,9 +8,6 @@
 module Data.Typeable.Compat (
   module Base
 #if MIN_VERSION_base(4,10,0)
-, heqT
-, decT
-, hdecT
 #endif
 ) where
 

@@ -1,6 +1,6 @@
 {-# LANGUAGE DeriveFunctor, TypeOperators, GeneralizedNewtypeDeriving, Trustworthy, ExistentialQuantification, EmptyDataDecls #-}
 module System.Console.Wizard.Internal ( Wizard (..)
-                                      , PromptString (..)
+                                      , PromptString
                                       , (:+:) (..)
                                       , (:<:)
                                       , inject

@@ -1,7 +1,7 @@
 {-# LANGUAGE MagicHash #-}
 {-# OPTIONS_HADDOCK not-home #-}
 -- don't warn that some but not all of Integer and Natural are deprecated
-{-# OPTIONS_GHC -Wno-incomplete-export-warnings -Wno-duplicate-exports #-}
+{-# OPTIONS_GHC -Wno-incomplete-export-warnings #-}
 
 -- |
 -- Module      :  GHC.Num
@@ -17,8 +17,10 @@
 
 module GHC.Num
    ( Num(..)
-   , Integer
-   , Natural
+     -- Integer and Natural themselves, not deprecated: a duplicate export
+     -- is an error, and a module item beside the deprecated items below
+     -- is the one form that is not a duplicate
+   , module Undeprecated
    , subtract
    , quotRemInteger
    , integerToWord
@@ -385,3 +387,4 @@ module GHC.Num
 where
 
 import GHC.Internal.Num
+import GHC.Internal.Num as Undeprecated (Integer, Natural)

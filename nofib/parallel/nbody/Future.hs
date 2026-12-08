@@ -1,4 +1,4 @@
-module Future (Eval(..), Future, runEval, rseq, fork, join, deep) where
+module Future (Eval, Future, runEval, rseq, fork, join, deep) where
 
 import Control.Monad ((>>=))
 

@@ -5,7 +5,6 @@
 module Numeric.Natural.Compat (
 #if MIN_VERSION_base(4,8,0)
   module Base
-, minusNaturalMaybe
 #endif
 ) where
 

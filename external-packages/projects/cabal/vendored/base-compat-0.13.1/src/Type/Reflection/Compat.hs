@@ -13,9 +13,6 @@
 module Type.Reflection.Compat (
 #if MIN_VERSION_base(4,10,0)
   module Base
-, withTypeable
-, pattern TypeRep
-, decTypeRep
 #endif
 ) where
 

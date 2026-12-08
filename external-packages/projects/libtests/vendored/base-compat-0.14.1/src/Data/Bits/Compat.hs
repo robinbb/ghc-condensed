@@ -2,16 +2,6 @@
 {-# LANGUAGE BangPatterns, PatternGuards #-}
 module Data.Bits.Compat (
   module Base
-, bitDefault
-, testBitDefault
-, popCountDefault
-, (.^.)
-, (.>>.)
-, (.<<.)
-, (!>>.)
-, (!<<.)
-, toIntegralSized
-, oneBits
 ) where
 
 import Data.Bits as Base

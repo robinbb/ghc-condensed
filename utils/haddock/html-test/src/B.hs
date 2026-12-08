@@ -1,5 +1,6 @@
 {-# LANGUAGE Haskell2010 #-}
-module B ( module A, test, reExport, X(..) ) where
+-- reExport is exported through `module A`: a duplicate export is an error
+module B ( module A, test, X(..) ) where
 import Prelude
 import A ( A(..), test2, reExport, X(..) )
 

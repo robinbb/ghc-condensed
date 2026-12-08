@@ -72,8 +72,7 @@ library
     build-depends:
       foldable1-classes-compat >= 0.1 && < 0.2,
       OneTuple                 >= 0.4 && < 0.5
-  ghc-options:
-      -Wno-duplicate-exports -Wno-trustworthy-safe
+  ghc-options: -Wno-trustworthy-safe
 
   hs-source-dirs:
       src

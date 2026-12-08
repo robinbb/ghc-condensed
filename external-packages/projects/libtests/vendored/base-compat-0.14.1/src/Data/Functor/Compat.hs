@@ -2,10 +2,6 @@
 module Data.Functor.Compat (
   module Base
 , Functor(..)
-, ($>)
-, void
-, (<&>)
-, unzip
 ) where
 import Data.Functor as Base
 

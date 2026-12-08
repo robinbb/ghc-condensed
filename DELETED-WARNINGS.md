@@ -1,6 +1,6 @@
 # Deleted warning flags
 
-**10 warning flags deleted.**
+**12 warning flags deleted.**
 
 Beside the language extensions
 ([DELETED-EXTENSIONS.md](DELETED-EXTENSIONS.md)) this fork deletes warning
@@ -205,6 +205,46 @@ The entries below are alphabetical. For each flag it gives:
   levity-polymorphic where `panic` is not (the lexer). happy's `$$` token
   cases end with `_ -> notHappyAtAll` (hadrian, the corpus happy-lib
   copies).
+
+`-Wdodgy-exports`
+
+- Deleted: 2026-12-08.
+- Now: Error, no flag.
+- Codes: `TcRnDodgyExports`: GHC-75356 (`DodgyExportsEmptyParent`, a
+  `T(..)` item with nothing to bring along: a synonym, a type or data
+  family, a class without methods, a type imported abstractly), GHC-64649
+  (`DodgyExportsNullModule`, a `module M` item that exports nothing; a
+  signature file's is exempt, being a requirement the merge fills) and
+  GHC-09224 (`DodgyExportsWildcard`, a `type ..` or `data ..` wildcard
+  matching nothing), errors with the warning's messages.
+- Groups: `-W`.
+- Files: compiler 6, libraries 1, nofib 2, testsuite 46, utils 5, docs 1,
+  `build-warnings/` 1, CLAUDE.md; corpus 546 (one commit with
+  `-Wduplicate-exports`).
+- Lines: +447 −313, net +134 (183 of the added lines are
+  `build-warnings/sweep.rb`; shared with `-Wduplicate-exports`).
+- Notes: `T(..)` of a type imported abstractly is the common case. Found
+  without a build from the dist's interface files
+  (`external-packages/export-scan.rb`) and by `build-warnings/sweep.rb`.
+
+`-Wduplicate-exports`
+
+- Deleted: 2026-12-08.
+- Now: Error, no flag.
+- Codes: GHC-47854, `TcRnDuplicateExport` (an entity named explicitly in
+  two items, or alone in one and covered by another), GHC-51876,
+  `TcRnDupeModuleExport` (`module M` twice), GHC-34992,
+  `TcRnDupeWildcardExport` (a namespace wildcard twice) and GHC-31584,
+  `TcRnDuplicateNamedDefaultExport` (a named default twice), errors with
+  the warning's messages.
+- Groups: `-Wdefault`.
+- Files: compiler 6, libraries 1, nofib 2, testsuite 46, utils 5, docs 1,
+  `build-warnings/` 1, CLAUDE.md; corpus 546 (one commit with
+  `-Wdodgy-exports`).
+- Lines: +447 −313, net +134 (shared with `-Wdodgy-exports`).
+- Notes: Two `module` items, `T(..)` beside `module M`, or a class beside
+  its associated type still pass (`dupExport_ok`). A pragma or `-w` hides
+  a site from the logs: `external-packages/typecheck.rb` forces the flags.
 
 ## Changed defaults
 

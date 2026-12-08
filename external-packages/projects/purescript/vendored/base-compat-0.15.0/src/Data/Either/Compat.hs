@@ -1,10 +1,6 @@
 {-# LANGUAGE CPP #-}
 module Data.Either.Compat (
   module Base
-, isLeft
-, isRight
-, fromLeft
-, fromRight
 ) where
 import Data.Either as Base
 

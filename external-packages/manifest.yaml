@@ -135,7 +135,8 @@ packages:
     tag: 0.15.0
   tests: false
   patched: >-
-    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses ghc-prim, whose version macros alone its sources used (resolved for ghc-prim-0.14.0 in src/Data/Tuple/Compat.hs); the cabal, libtests, PureScript copies carry the same edit
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses ghc-prim, whose version macros alone its sources used (resolved for ghc-prim-0.14.0 in src/Data/Tuple/Compat.hs); the cabal, libtests, PureScript copies carry the same edit.
+    Later hunk: a duplicate export is an error in this compiler, so 32 Compat modules lose the explicit export of the 83 names their `module Base` re-export already exports from base-4.23, and the cabal file its -Wno-duplicate-exports; a dodgy export is an error too, so the 65 Repl modules lose their -Wno-dodgy-exports pragma (none of them exports nothing) and mk-repl-modules/MkReplModules.hs no longer writes it; the cabal (0.13.1: 81 names in 31 modules), libtests (0.14.1) and PureScript (0.15.0) copies carry the same edits
 - name: base-orphans
   version: 0.9.4
   tier: 1
@@ -536,7 +537,8 @@ packages:
     rejects a prefix or tight infix dot outside OverloadedRecordDot. Later
     hunk: a pattern match that can fail is an error in this compiler, so
     Data.List.Extra's split and headErr get a catch-all equation.
-    Later hunk: an unused package is an error in this compiler, so the test-suite 'extra-test' loses directory, unix, which no module of it imports
+    Later hunk: an unused package is an error in this compiler, so the test-suite 'extra-test' loses directory, unix, which no module of it imports.
+    Later hunk: a duplicate export is an error in this compiler, so four modules lose the explicit export of the names their `module` re-export already exports from base-4.23 (Data.List.Extra's (!?), unsnoc, compareLength, nubOrd and nubOrdBy; Data.List.NonEmpty.Extra's sortOn, nubOrd, nubOrdBy and compareLength; Data.Either.Extra's fromLeft and fromRight; System.IO.Extra's readFile') and their -fno-warn-duplicate-exports pragmas
 - name: fgl
   version: 5.8.3.1
   tier: 1
@@ -959,7 +961,8 @@ packages:
     compiler: the private parsers-0.12.12 copy's src/Text/Parser/Token.hs
     get an error alternative and its cabal file loses
     -Wincomplete-uni-patterns.
-    Later hunk: an unused package is an error in this compiler, so the test-suite 'hpc-test' loses text, which no module of it imports
+    Later hunk: an unused package is an error in this compiler, so the test-suite 'hpc-test' loses text, which no module of it imports.
+    Later hunk: a dodgy export is an error in this compiler, so the private ansi-wl-pprint-1.1.1 copy's Text/PrettyPrint/ANSI/Leijen.hs exports the synonym SimpleDoc without (..)
   note: >-
     in-tree test package, linked by intree.rb; its harness takes the compiler
     and the hpc binary from GHC and HPC
@@ -1991,7 +1994,8 @@ packages:
     src/Test/Digest.hs, src/Test/Directory.hs, src/Test/FilePattern.hs,
     src/Test/Files.hs, src/Test/History.hs, src/Test/Random.hs,
     src/Test/Self.hs, src/Test/Type.hs, src/Test/Unicode.hs get an error
-    alternative
+    alternative.
+    Later hunk: a dodgy export is an error in this compiler, so Development/Shake/Internal/Core/Types.hs exports DatabasePoly without (..), its constructor being out of scope there
 - name: shakespeare
   version: 2.2.0
   tier: 1
@@ -2942,7 +2946,8 @@ packages:
     tag: 0.15.0
   tests: true
   patched: >-
-    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses ghc-prim, whose version macros alone its sources used (resolved for ghc-prim-0.14.0 in src/Data/Tuple/Compat.hs); the libtests copy carries the same edit
+    deliberate exception to the no-modification rule: an unused package is an error in this compiler, so the library loses ghc-prim, whose version macros alone its sources used (resolved for ghc-prim-0.14.0 in src/Data/Tuple/Compat.hs); the libtests copy carries the same edit.
+    Later hunk: a duplicate export is an error in this compiler, so two Compat modules lose the explicit export of the three names their `module Base` re-export already exports from base-4.23 (Data.Bitraversable.Compat's firstA and secondA, Numeric.Natural.Compat's minusNaturalMaybe), and the cabal file its -Wno-duplicate-exports; a dodgy export is an error too, so the 65 Repl modules lose their -Wno-dodgy-exports pragma; the libtests 0.14.1 copy carries the same edits
 - name: base-unicode-symbols
   version: 0.2.4.2
   tier: 2
@@ -2991,7 +2996,8 @@ packages:
     as Type, since this compiler no longer reads * as a kind. Later hunk: an
     unused local binding is an error in this compiler, so the two unused
     unboxed as-pattern binders of Basement.UArray.Mutable are spelt _bytes#
-    and _od#; PureScript's 0.0.16 copy carries the same edit
+    and _od#; PureScript's 0.0.16 copy carries the same edit.
+    Later hunk: a dodgy export is an error in this compiler, so Basement/Compat/Semigroup.hs exports ListNonEmpty without (..) where it is a synonym of NonEmpty (base 4.9 and later); PureScript's basement-0.0.16 copy carries the same edit
 - name: bimap
   version: 0.5.0
   tier: 2
@@ -4512,7 +4518,8 @@ packages:
     restriction, which this compiler no longer has. Later hunk:
     Hedgehog.Internal.Tree loses -Wno-incomplete-patterns from its pragma, a
     flag this compiler lacks.
-    Later hunk: an unused package is an error in this compiler, so the test-suite 'test' loses pretty-show, text, which no module of it imports
+    Later hunk: an unused package is an error in this compiler, so the test-suite 'test' loses pretty-show, text, which no module of it imports.
+    Later hunk: a duplicate export is an error in this compiler, so Hedgehog/Internal/Prelude.hs loses the explicit export of MonadFail, which its `module Prelude` re-export exports, and its -fno-warn-duplicate-exports pragma
 - name: heist
   version: 1.1.1.2
   tier: 2
@@ -5868,7 +5875,8 @@ packages:
     test/Database/Persist/TH/SharedPrimaryKeySpec.hs,
     test/Database/Persist/THSpec.hs get an error alternative; the cabal file
     loses -Wincomplete-uni-patterns, a flag this compiler lacks.
-    Later hunk: an unused package is an error in this compiler, so the library loses fast-logger, replace-megaparsec, which no module of it imports; the test-suite 'test' loses attoparsec, base64-bytestring, blaze-html, conduit, deepseq, fast-logger, http-api-data, monad-logger, mtl, path-pieces, resource-pool, resourcet, scientific, silently, th-lift-instances, transformers, unliftio, unliftio-core, unordered-containers, vector, which no module of it imports
+    Later hunk: an unused package is an error in this compiler, so the library loses fast-logger, replace-megaparsec, which no module of it imports; the test-suite 'test' loses attoparsec, base64-bytestring, blaze-html, conduit, deepseq, fast-logger, http-api-data, monad-logger, mtl, path-pieces, resource-pool, resourcet, scientific, silently, th-lift-instances, transformers, unliftio, unliftio-core, unordered-containers, vector, which no module of it imports.
+    Later hunk: a duplicate export is an error in this compiler, so Database/Persist/Class/PersistEntity.hs exports Entity (..) alone, the item having named Entity, entityKey and entityVal beside the wildcard that brings them
 - name: persistent-template
   version: 2.12.0.0
   tier: 2
@@ -7135,7 +7143,8 @@ packages:
     into a Run constraint without the monomorphism restriction, which this
     compiler no longer has. Later hunk: a pattern binding or a lambda whose
     pattern can fail is an error in this compiler, so the matches of
-    System/Console/Wizard/Pure.hs get an error alternative
+    System/Console/Wizard/Pure.hs get an error alternative.
+    Later hunk: a dodgy export is an error in this compiler, so System/Console/Wizard.hs and System/Console/Wizard/Internal.hs export the synonym PromptString, and System/Console/Wizard/Pure.hs the synonym PureState, without (..)
 - name: wl-pprint-annotated
   version: 0.1.0.2
   tier: 2
@@ -7872,7 +7881,7 @@ packages:
     compiler lacks; a pattern binding or a lambda whose pattern can fail is
     an error in this compiler: the private alex-3.5.4.2 copy's src/Parser.hs
     get an error alternative.
-    Later hunk: an unused package is an error in this compiler, so the the private protolude-0.3.5 copy's library loses array, transformers-compat, which no module of it imports; the the private aeson-better-errors-0.9.1.4 copy's library loses transformers-compat, unordered-containers, void, which no module of it imports; the the private bower-json-1.1.0.0 copy's library loses ghc-prim, scientific, transformers, unordered-containers, vector, which no module of it imports; the the private monoidal-containers-0.6.8.0 copy's library loses these, whose version macros alone its sources used (resolved for these-1.2.1 in src/Data/HashMap/Monoidal.hs, src/Data/IntMap/Monoidal.hs, src/Data/IntMap/Monoidal/Strict.hs, src/Data/Map/Monoidal.hs, src/Data/Map/Monoidal/Strict.hs); Cabal leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); aeson-better-errors leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); array leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); bower-json leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); boxes leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); cborg leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); cheapskate leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); clock leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); cryptonite leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); data-ordlist leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); deepseq leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); dlist leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); edit-distance leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); file-embed leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); language-javascript leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); lens leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); lifted-async leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); lifted-base leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); memory leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); monad-control leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); monoidal-containers leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); mtl leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); parallel leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); parsec leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); process leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); regex-tdfa leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); safe leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); scientific leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); semialign leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); semigroups leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); serialise leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); sourcemap leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); stringsearch leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); template-haskell leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); these leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); transformers-base leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); vector leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); witherable leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); the executable 'purs' loses -Wno-unused-packages, so the check runs there; the test-suite 'tests' loses -Wno-unused-packages, so the check runs there
+    Later hunk: an unused package is an error in this compiler, so the the private protolude-0.3.5 copy's library loses array, transformers-compat, which no module of it imports; the the private aeson-better-errors-0.9.1.4 copy's library loses transformers-compat, unordered-containers, void, which no module of it imports; the the private bower-json-1.1.0.0 copy's library loses ghc-prim, scientific, transformers, unordered-containers, vector, which no module of it imports; the the private monoidal-containers-0.6.8.0 copy's library loses these, whose version macros alone its sources used (resolved for these-1.2.1 in src/Data/HashMap/Monoidal.hs, src/Data/IntMap/Monoidal.hs, src/Data/IntMap/Monoidal/Strict.hs, src/Data/Map/Monoidal.hs, src/Data/Map/Monoidal/Strict.hs); Cabal leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); aeson-better-errors leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); array leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); bower-json leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); boxes leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); cborg leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); cheapskate leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); clock leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); cryptonite leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); data-ordlist leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); deepseq leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); dlist leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); edit-distance leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); file-embed leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); language-javascript leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); lens leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); lifted-async leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); lifted-base leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); memory leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); monad-control leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); monoidal-containers leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); mtl leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); parallel leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); parsec leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); process leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); regex-tdfa leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); safe leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); scientific leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); semialign leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); semigroups leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); serialise leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); sourcemap leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); stringsearch leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); template-haskell leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); these leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); transformers-base leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); vector leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); witherable leaves the common stanza defaults (moves into library, test-suite 'tests', which import it); the executable 'purs' loses -Wno-unused-packages, so the check runs there; the test-suite 'tests' loses -Wno-unused-packages, so the check runs there.
 - name: SafeSemaphore
   version: 0.10.1
   tier: 3

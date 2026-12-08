@@ -1,11 +1,8 @@
 {-# LANGUAGE CPP #-}
 module Control.Monad.Compat (
   module Base
-, Monad
 #if MIN_VERSION_base(4,9,0)
-, MonadFail
 #endif
-, fail
 , MonadPlus(..)
 #if !(MIN_VERSION_base(4,8,0))
 , foldM

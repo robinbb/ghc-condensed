@@ -29,14 +29,8 @@ module Test (
         -- ** Records
         R(..), R1(..),
 
-        -- | test that we can export record selectors on their own:
-        p, q, u,
-
         -- * Class declarations
         C(a,b), D(..), E, F(..),
-
-        -- | Test that we can export a class method on its own:
-        a,
 
         -- * Function types
         f, g,
@@ -104,7 +98,7 @@ module Test (
         since2  -- ^ @since 2.0
       , since3  -- ^ @since 3.0
       , SinceType(..) -- ^ @since 4.0
-      , SinceClass(..) -- ^ @since 5.0
+      , SinceClass -- ^ @since 5.0
    ) where
 
 import Prelude (fromInteger)

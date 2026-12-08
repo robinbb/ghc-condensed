@@ -1,5 +1,4 @@
 {-# LANGUAGE PackageImports #-}
-{-# OPTIONS_GHC -fno-warn-dodgy-exports #-}
 -- | Reexports "Data.Typeable.Compat"
 -- from a globally unique namespace.
 module Data.Typeable.Compat.Repl (

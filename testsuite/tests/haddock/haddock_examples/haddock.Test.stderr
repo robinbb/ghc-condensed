@@ -34,11 +34,8 @@ visible a = a
 module Test (
         <IEGroup: 1>, <IEGroup: 2>, T(..), T2, T3(..), T4(..), T5(..),
         T6(..), N1(..), N2(..), N3(..), N4, N5(..), N6(..), N7(..),
-        <IEGroup: 2>, R(..), R1(..),
-         test that we can export record selectors on their own:, p, q, u,
-        <IEGroup: 1>, C(a, b), D(..), E, F(..),
-         Test that we can export a class method on its own:, a,
-        <IEGroup: 1>, f, g, <IEGroup: 1>, <IEDocNamed: aux1>,
+        <IEGroup: 2>, R(..), R1(..), <IEGroup: 1>, C(a, b), D(..), E,
+        F(..), <IEGroup: 1>, f, g, <IEGroup: 1>, <IEDocNamed: aux1>,
         <IEDocNamed: aux2>, <IEDocNamed: aux3>, <IEDocNamed: aux4>,
         <IEDocNamed: aux5>, <IEDocNamed: aux6>, <IEDocNamed: aux7>,
         <IEDocNamed: aux8>, <IEDocNamed: aux9>, <IEDocNamed: aux10>,
@@ -59,7 +56,7 @@ module Test (
         since1 {docstring:  @since 1.0}, since2 {docstring:  @since 2.0},
         since3 {docstring:  @since 3.0},
         SinceType(..) {docstring:  @since 4.0},
-        SinceClass(..) {docstring:  @since 5.0}
+        SinceClass {docstring:  @since 5.0}
     ) where
 import Prelude ( fromInteger )
 import Data.Maybe ( Maybe )
@@ -243,16 +240,4 @@ since3 = undefined
 data SinceType = SinceType
 class SinceClass a
 
-
-Test.hs:33:9: warning: [GHC-47854] [-Wduplicate-exports (in -Wdefault)]
-    ‘p’ is exported by ‘p’ and ‘R(..)’
-
-Test.hs:33:12: warning: [GHC-47854] [-Wduplicate-exports (in -Wdefault)]
-    ‘q’ is exported by ‘q’ and ‘R(..)’
-
-Test.hs:33:15: warning: [GHC-47854] [-Wduplicate-exports (in -Wdefault)]
-    ‘u’ is exported by ‘u’ and ‘R(..)’
-
-Test.hs:39:9: warning: [GHC-47854] [-Wduplicate-exports (in -Wdefault)]
-    ‘a’ is exported by ‘a’ and ‘C(a, b)’
 

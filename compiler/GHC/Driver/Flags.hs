@@ -866,8 +866,7 @@ codeGenFlags = EnumSet.fromList
 
 data WarningFlag =
 -- See Note [Updating flag description in the User's Guide] in GHC.Driver.Session
-     Opt_WarnDuplicateExports
-   | Opt_WarnDuplicateConstraints
+     Opt_WarnDuplicateConstraints
    | Opt_WarnRedundantConstraints
    | Opt_WarnHiShadows
    | Opt_WarnIncompletePatternsRecUpd
@@ -890,7 +889,6 @@ data WarningFlag =
    | Opt_WarnDeprecatedFlags
    | Opt_WarnMissingMonadFailInstances               -- since 8.0, has no effect since 8.8
    | Opt_WarnSemigroup                               -- since 8.0, has no effect since 9.8
-   | Opt_WarnDodgyExports
    | Opt_WarnOrphans
    | Opt_WarnAutoOrphans
    | Opt_WarnIdentities
@@ -988,12 +986,10 @@ warnFlagNames wflag = case wflag of
   Opt_WarnDeprecatedFlags                         -> "deprecated-flags" :| []
   Opt_WarnDerivingDefaults                        -> "deriving-defaults" :| []
   Opt_WarnDerivingTypeable                        -> "deriving-typeable" :| []
-  Opt_WarnDodgyExports                            -> "dodgy-exports" :| []
   Opt_WarnDodgyForeignImports                     -> "dodgy-foreign-imports" :| []
   Opt_WarnEmptyEnumerations                       -> "empty-enumerations" :| []
   Opt_WarnDuplicateConstraints                    -> "duplicate-constraints" :| []
   Opt_WarnRedundantConstraints                    -> "redundant-constraints" :| []
-  Opt_WarnDuplicateExports                        -> "duplicate-exports" :| []
   Opt_WarnHiShadows                               -> "hi-shadowing" :| []
   Opt_WarnImplicitKindVars                        -> "implicit-kind-vars" :| []
   Opt_WarnIncompletePatternsRecUpd                -> "incomplete-record-updates" :| []
@@ -1188,7 +1184,6 @@ standardWarnings -- see Note [Documenting warning flags]
         Opt_WarnPartialTypeSignatures,
         Opt_WarnUnrecognisedPragmas,
         Opt_WarnMisplacedPragmas,
-        Opt_WarnDuplicateExports,
         Opt_WarnDerivingDefaults,
         Opt_WarnOverflowedLiterals,
         Opt_WarnEmptyEnumerations,
@@ -1237,7 +1232,6 @@ minusWOpts
       [ Opt_WarnUnusedTopBinds,
         Opt_WarnUnusedMatches,
         Opt_WarnUnusedForalls,
-        Opt_WarnDodgyExports,
         Opt_WarnUnbangedStrictPatterns
       ]
 

@@ -1,13 +1,6 @@
 {-# LANGUAGE CPP #-}
 module Debug.Trace.Compat (
   module Base
-, traceId
-, traceShowId
-, traceM
-, traceShowM
-, traceWith
-, traceShowWith
-, traceEventWith
 ) where
 
 

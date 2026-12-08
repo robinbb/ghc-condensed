@@ -1,6 +1,5 @@
 module Data.Bool.Compat (
   module Base
-, bool
 ) where
 
 

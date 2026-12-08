@@ -1,5 +1,4 @@
 {-# LANGUAGE CPP, TupleSections, ConstraintKinds #-}
-{-# OPTIONS_GHC -fno-warn-duplicate-exports #-}
 
 -- | This module extends "Data.List" with extra functions of a similar nature.
 --   The package also exports the existing "Data.List" functions.
@@ -19,13 +18,13 @@ module Data.List.Extra(
     wordsBy, linesBy,
     breakOn, breakOnEnd, splitOn, split, chunksOf,
     -- * Basics
-    headDef, lastDef, (!?), notNull, list, unsnoc, cons, snoc,
-    drop1, dropEnd1, mconcatMap, compareLength, comparingLength,
+    headDef, lastDef, notNull, list, cons, snoc,
+    drop1, dropEnd1, mconcatMap, comparingLength,
     -- * Enum operations
     enumerate,
     -- * List operations
     groupSort, groupSortOn, groupSortBy,
-    nubOrd, nubOrdBy, nubOrdOn,
+    nubOrdOn,
     nubOn, groupOn, groupOnKey,
     nubSort, nubSortBy, nubSortOn,
     maximumOn, minimumOn,

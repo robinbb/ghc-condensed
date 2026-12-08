@@ -3,7 +3,6 @@ module Data.Proxy.Compat (
 #if MIN_VERSION_base(4,7,0)
   module Base,
 #endif
-  asProxyTypeOf
 ) where
 
 #if MIN_VERSION_base(4,7,0)

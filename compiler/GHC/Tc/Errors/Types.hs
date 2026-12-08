@@ -500,9 +500,10 @@ data TcRnMessage where
       See 'DodgyImportsReason' for the different cases.
   -}
   TcRnDodgyImports :: !DodgyImportsReason -> TcRnMessage
-  {-| TcRnDodgyExports is a group of warnings (controlled with -Wdodgy-exports).
+  {-| TcRnDodgyExports is a group of errors with no flag (the warnings of
+      -Wdodgy-exports, a flag this fork deletes).
 
-      See 'DodgyExportsReason' for the different warnings.
+      See 'DodgyExportsReason' for the different cases.
   -}
   TcRnDodgyExports :: !DodgyExportsReason -> TcRnMessage
   {-| TcRnMissingImportList is a warning (controlled by -Wmissing-import-lists) that occurs when
@@ -1484,7 +1485,8 @@ data TcRnMessage where
   -}
   TcRnPatSynBundledWithWrongType :: Type -> Type -> TcRnMessage
 
-  {-| TcRnDupeModuleExport is a warning controlled by @-Wduplicate-exports@ that
+  {-| TcRnDupeModuleExport is an error with no flag (a warning of
+      @-Wduplicate-exports@, a flag this fork deletes) that
       occurs when a module appears more than once in an export list.
 
       Example(s):
@@ -1496,7 +1498,8 @@ data TcRnMessage where
   -}
   TcRnDupeModuleExport :: ModuleName -> TcRnMessage
 
-  {-| TcRnDupeWildcardExport is a warning controlled by @-Wduplicate-exports@ that
+  {-| TcRnDupeWildcardExport is an error with no flag (a warning of
+      @-Wduplicate-exports@, a flag this fork deletes) that
       occurs when a namespace-specified wildcard @type ..@ or @data ..@ appears
       more than once in an export list.
 
@@ -1537,7 +1540,8 @@ data TcRnMessage where
   -}
   TcRnExportHiddenDefault :: IE GhcPs -> TcRnMessage
 
-  {-| TcRnDuplicateExport is a warning (controlled by -Wduplicate-exports) that occurs
+  {-| TcRnDuplicateExport is an error with no flag (a warning of
+      -Wduplicate-exports, a flag this fork deletes) that occurs
       when an identifier appears in an export list more than once.
 
       Example(s): None
@@ -1551,7 +1555,8 @@ data TcRnMessage where
   -}
   TcRnDuplicateExport :: GlobalRdrElt -> IE GhcPs -> IE GhcPs -> TcRnMessage
 
-  {-| TcRnDuplicateNamedDefaultExport is a warning (controlled by -Wduplicate-exports)
+  {-| TcRnDuplicateNamedDefaultExport is an error with no flag (a warning of
+      -Wduplicate-exports, a flag this fork deletes)
       that occurs when a named default declaration appears in an export list
       more than once.
 
@@ -6183,7 +6188,8 @@ data DodgyImportsReason =
   DodgyImportsHiding !ImportLookupReason
   deriving (Generic)
 
--- | Different types of warnings for dodgy exports.
+-- | Different types of errors for dodgy exports (the warnings of
+-- -Wdodgy-exports, a flag this fork deletes).
 data DodgyExportsReason =
   {-| An export of the form 'T(..)' for a type constructor 'T' does not actually export anything
       beside 'T' itself.

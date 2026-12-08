@@ -9,7 +9,7 @@ module Development.Shake.Internal.Core.Types(
     newLocal, localClearMutable, localMergeMutable,
     Traces, newTrace, addTrace, flattenTraces,
     DependsList, flattenDepends, enumerateDepends, addDepends, addDepends1, newDepends,
-    Stack, Step(..), Result(..), Database, DatabasePoly(..), Depends(..), Status(..), Trace(..), BS_Store,
+    Stack, Step(..), Result(..), Database, DatabasePoly, Depends(..), Status(..), Trace(..), BS_Store,
     getResult, exceptionStack, statusType, addStack, addCallStack,
     incStep, emptyStack, topStack, showTopStack,
     stepKey, StepKey(..),

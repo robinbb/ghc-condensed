@@ -6,8 +6,6 @@
 #endif
 module Data.Traversable.Compat (
   module Base
-, mapAccumM
-, forAccumM
 ) where
 
 import Data.Traversable as Base

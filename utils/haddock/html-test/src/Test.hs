@@ -29,14 +29,8 @@ module Test (
 	-- ** Records
 	R(..), R1(..),
 
-	-- | test that we can export record selectors on their own:
-	p, q, u,
-
 	-- * Class declarations
 	C(a,b), D(..), E, F(..),
-
-	-- | Test that we can export a class method on its own:
-	a,
 
 	-- * Function types
 	f, g,

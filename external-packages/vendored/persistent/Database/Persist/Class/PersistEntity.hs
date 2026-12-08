@@ -18,7 +18,9 @@ module Database.Persist.Class.PersistEntity
     , Filter (..)
     , FilterValue (..)
     , BackendSpecificFilter
-    , Entity (.., Entity, entityKey, entityVal)
+      -- a duplicate export is an error, and (..) names Entity, entityKey
+      -- and entityVal already
+    , Entity (..)
     , ViaPersistEntity (..)
     , recordName
     , entityValues

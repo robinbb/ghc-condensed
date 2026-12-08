@@ -1,7 +1,9 @@
 unit impl where
     module A where
         data T = T
-    module B(module A, module B) where
+    -- a module re-export that exports nothing is an error, and B
+    -- defines only an instance: it exports module A alone
+    module B(module A) where
         import Prelude
         import A
         instance Show T where

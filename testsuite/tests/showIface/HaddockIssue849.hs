@@ -10,7 +10,9 @@ import Data.Tuple (curry, fst, snd, uncurry)
 
 import Data.Tuple (swap)
 
-import qualified Data.Functor.Identity
+-- a module re-export that exports nothing is an error, so Identity is
+-- imported unqualified
+import Data.Functor.Identity (Identity(Identity))
 import qualified Data.Maybe
 import qualified Data.Tuple
 

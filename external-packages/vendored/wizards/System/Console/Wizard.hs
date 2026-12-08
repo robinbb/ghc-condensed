@@ -5,7 +5,7 @@ module System.Console.Wizard
     ( -- * Wizards
       -- $intro
       Wizard (..)   
-    , PromptString (..)
+    , PromptString
     , run
     , (:<:)
     , (:+:)

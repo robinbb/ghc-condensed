@@ -1,9 +1,6 @@
 {-# LANGUAGE CPP #-}
 module System.IO.Error.Compat (
   module Base
-, isResourceVanishedError
-, resourceVanishedErrorType
-, isResourceVanishedErrorType
 ) where
 
 
